@@ -1,6 +1,7 @@
 package bluetooth
 
 import (
+	"context"
 	androidBluetooth "github.com/AndroidGoLab/binder/android/bluetooth"
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/parcel"
@@ -15,13 +16,12 @@ type SystemServiceMessageRegisterAdapter struct {
 var _ parcel.Parcelable = (*SystemServiceMessageRegisterAdapter)(nil)
 
 func (s *SystemServiceMessageRegisterAdapter) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
-	if s.Binder == nil {
-		p.WriteNullStrongBinder()
-	} else {
-		p.WriteStrongBinder(s.Binder.AsBinder().Handle())
+	if _err := binder.WriteBinderToParcel(ctx, p, binder.InterfaceBinder(s.Binder), nil); _err != nil {
+		return _err
 	}
 
 	parcel.WriteParcelableFooter(p, _headerPos)
@@ -41,11 +41,14 @@ func (s *SystemServiceMessageRegisterAdapter) UnmarshalParcel(
 		return nil
 	}
 
-	_binderHandle, _err := p.ReadStrongBinder()
+	_binderBinder, _err := binder.ReadBinderFromParcel(p, nil, binder.CallerIdentity{})
 	if _err != nil {
 		return _err
 	}
-	s.Binder = androidBluetooth.NewBluetoothManagerCallbackProxy(binder.NewProxyBinder(nil, binder.CallerIdentity{}, _binderHandle))
+	s.Binder = nil
+	if _binderBinder != nil {
+		s.Binder = androidBluetooth.NewBluetoothManagerCallbackProxy(_binderBinder)
+	}
 
 	parcel.SkipToParcelableEnd(p, _endPos)
 	return nil

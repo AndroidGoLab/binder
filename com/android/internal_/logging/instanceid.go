@@ -1,6 +1,7 @@
 package logging
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -13,6 +14,7 @@ type InstanceId struct {
 var _ parcel.Parcelable = (*InstanceId)(nil)
 
 func (s *InstanceId) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.Id)

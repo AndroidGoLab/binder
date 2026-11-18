@@ -51,6 +51,10 @@ func (p *EphemeralResolverProxy) GetEphemeralResolveInfoList(
 	sequence int32,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIEphemeralResolver)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEphemeralResolver, MethodIEphemeralResolverGetEphemeralResolveInfoList)
@@ -60,7 +64,9 @@ func (p *EphemeralResolverProxy) GetEphemeralResolveInfoList(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		if digestPrefix == nil {
 			_data.WriteInt32(-1)
 		} else {
@@ -75,7 +81,9 @@ func (p *EphemeralResolverProxy) GetEphemeralResolveInfoList(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				if digestPrefix == nil {
 					_data.WriteInt32(-1)
@@ -107,6 +115,10 @@ func (p *EphemeralResolverProxy) GetEphemeralIntentFilterList(
 	sequence int32,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIEphemeralResolver)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEphemeralResolver, MethodIEphemeralResolverGetEphemeralIntentFilterList)
@@ -116,7 +128,9 @@ func (p *EphemeralResolverProxy) GetEphemeralIntentFilterList(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteString16(hostName)
 		_data.WriteInt32(sequence)
 	} else {
@@ -124,7 +138,9 @@ func (p *EphemeralResolverProxy) GetEphemeralIntentFilterList(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteString16(hostName)
 			case 2:
@@ -168,11 +184,13 @@ func (s *EphemeralResolverStub) OnTransaction(
 	case TransactionIEphemeralResolverGetEphemeralResolveInfoList:
 		var _arg_callback os.IRemoteCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = os.NewRemoteCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = os.NewRemoteCallbackProxy(_callbackBinder)
+			}
 		}
 		var _arg_digestPrefix []int32
 		{
@@ -202,11 +220,13 @@ func (s *EphemeralResolverStub) OnTransaction(
 	case TransactionIEphemeralResolverGetEphemeralIntentFilterList:
 		var _arg_callback os.IRemoteCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = os.NewRemoteCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = os.NewRemoteCallbackProxy(_callbackBinder)
+			}
 		}
 		_arg_hostName, _err := _data.ReadString16()
 		if _err != nil {

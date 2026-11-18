@@ -1,6 +1,7 @@
 package input
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type VirtualKeyboardConfig struct {
 var _ parcel.Parcelable = (*VirtualKeyboardConfig)(nil)
 
 func (s *VirtualKeyboardConfig) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(-1) // null Super

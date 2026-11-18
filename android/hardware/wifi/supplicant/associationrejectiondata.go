@@ -1,6 +1,7 @@
 package supplicant
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -20,6 +21,7 @@ type AssociationRejectionData struct {
 var _ parcel.Parcelable = (*AssociationRejectionData)(nil)
 
 func (s *AssociationRejectionData) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -31,7 +33,7 @@ func (s *AssociationRejectionData) MarshalParcel(
 	p.WritePaddedByte(byte(s.MboAssocDisallowedReason))
 	p.WriteBool(s.IsOceRssiBasedAssocRejectAttrPresent)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.OceRssiBasedAssocRejectData.MarshalParcel(p); _err != nil {
+	if _err := s.OceRssiBasedAssocRejectData.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 

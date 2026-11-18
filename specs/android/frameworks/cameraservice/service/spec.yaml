@@ -12,9 +12,17 @@ interfaces:
             - name: listener
               type:
                 name: ICameraServiceListener
+                binding:
+                    canonical: android.frameworks.cameraservice.service.ICameraServiceListener
+                    package: android.frameworks.cameraservice.service
+                    type: ICameraServiceListener
               direction: in
           return_type:
             name: CameraStatusAndId
+            binding:
+                canonical: android.frameworks.cameraservice.service.CameraStatusAndId
+                package: android.frameworks.cameraservice.service
+                type: CameraStatusAndId
             is_array: true
         - name: connectDevice
           transaction_code_offset: 1
@@ -22,26 +30,46 @@ interfaces:
             - name: callback
               type:
                 name: ICameraDeviceCallback
+                binding:
+                    canonical: android.frameworks.cameraservice.device.ICameraDeviceCallback
+                    package: android.frameworks.cameraservice.device
+                    type: ICameraDeviceCallback
               direction: in
             - name: cameraId
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: ICameraDeviceUser
+            binding:
+                canonical: android.frameworks.cameraservice.device.ICameraDeviceUser
+                package: android.frameworks.cameraservice.device
+                type: ICameraDeviceUser
         - name: getCameraCharacteristics
           transaction_code_offset: 2
           params:
             - name: cameraId
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: CameraMetadata
+            binding:
+                canonical: android.frameworks.cameraservice.device.CameraMetadata
+                package: android.frameworks.cameraservice.device
+                type: CameraMetadata
         - name: getCameraVendorTagSections
           transaction_code_offset: 3
           return_type:
             name: ProviderIdAndVendorTagSections
+            binding:
+                canonical: android.frameworks.cameraservice.common.ProviderIdAndVendorTagSections
+                package: android.frameworks.cameraservice.common
+                type: ProviderIdAndVendorTagSections
             is_array: true
         - name: removeListener
           transaction_code_offset: 4
@@ -49,9 +77,15 @@ interfaces:
             - name: listener
               type:
                 name: ICameraServiceListener
+                binding:
+                    canonical: android.frameworks.cameraservice.service.ICameraServiceListener
+                    package: android.frameworks.cameraservice.service
+                    type: ICameraServiceListener
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
     - name: ICameraServiceListener
@@ -64,30 +98,48 @@ interfaces:
             - name: status
               type:
                 name: CameraDeviceStatus
+                binding:
+                    canonical: android.frameworks.cameraservice.service.CameraDeviceStatus
+                    package: android.frameworks.cameraservice.service
+                    type: CameraDeviceStatus
               direction: in
             - name: cameraId
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: physicalCameraId
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onStatusChanged
           transaction_code_offset: 1
           params:
             - name: status
               type:
                 name: CameraDeviceStatus
+                binding:
+                    canonical: android.frameworks.cameraservice.service.CameraDeviceStatus
+                    package: android.frameworks.cameraservice.service
+                    type: CameraDeviceStatus
               direction: in
             - name: cameraId
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
 parcelables:
@@ -96,12 +148,20 @@ parcelables:
         - name: deviceStatus
           type:
             name: CameraDeviceStatus
+            binding:
+                canonical: android.frameworks.cameraservice.service.CameraDeviceStatus
+                package: android.frameworks.cameraservice.service
+                type: CameraDeviceStatus
         - name: cameraId
           type:
             name: String
+            binding:
+                canonical: String
         - name: unavailPhysicalCameraIds
           type:
             name: String
+            binding:
+                canonical: String
             is_array: true
       annotations:
         - VintfStability

@@ -1,6 +1,7 @@
 package companion
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -24,6 +25,7 @@ type AssociationInfo struct {
 var _ parcel.Parcelable = (*AssociationInfo)(nil)
 
 func (s *AssociationInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.Id)

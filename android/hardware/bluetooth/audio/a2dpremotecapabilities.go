@@ -1,6 +1,7 @@
 package audio
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,12 +16,13 @@ type A2dpRemoteCapabilities struct {
 var _ parcel.Parcelable = (*A2dpRemoteCapabilities)(nil)
 
 func (s *A2dpRemoteCapabilities) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(s.Seid)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.Id.MarshalParcel(p); _err != nil {
+	if _err := s.Id.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteByteArray(s.Capabilities)

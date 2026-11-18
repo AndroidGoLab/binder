@@ -54,7 +54,7 @@ func (p *AppOpsAsyncNotedCallbackProxy) OpNoted(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := op.MarshalParcel(_data); _err != nil {
+		if _err := op.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -63,7 +63,7 @@ func (p *AppOpsAsyncNotedCallbackProxy) OpNoted(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := op.MarshalParcel(_data); _err != nil {
+				if _err := op.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}

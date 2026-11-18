@@ -636,11 +636,8 @@ func newCmdAndroidHardwareContexthubIContextHub_OnHostEndpointConnected() *cobra
 
 			var flagHostEndpointInfo contexthub.HostEndpointInfo
 			flagHostEndpointInfo.HostEndpointId, _ = cmd.Flags().GetUint16("hostEndpointInfo-host-endpoint-id")
-			if _hostEndpointInfo_type, _ := cmd.Flags().GetString("hostEndpointInfo-type"); _hostEndpointInfo_type != "" {
-				if _err := json.Unmarshal([]byte(_hostEndpointInfo_type), &flagHostEndpointInfo.Type); _err != nil {
-					return fmt.Errorf("invalid JSON for hostEndpointInfo-type: %w", _err)
-				}
-			}
+			_hostEndpointInfo_type, _ := cmd.Flags().GetInt32("hostEndpointInfo-type")
+			flagHostEndpointInfo.Type = contexthub.HostEndpointInfoType(_hostEndpointInfo_type)
 			flagHostEndpointInfo.PackageName, _ = cmd.Flags().GetString("hostEndpointInfo-package-name")
 			flagHostEndpointInfo.AttributionTag, _ = cmd.Flags().GetString("hostEndpointInfo-attribution-tag")
 
@@ -658,7 +655,7 @@ func newCmdAndroidHardwareContexthubIContextHub_OnHostEndpointConnected() *cobra
 
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 	cmd.Flags().Uint16("hostEndpointInfo-host-endpoint-id", 0, "hostEndpointInfo.HostEndpointId (uint16)")
-	cmd.Flags().String("hostEndpointInfo-type", "", "hostEndpointInfo.Type (JSON)")
+	cmd.Flags().Int32("hostEndpointInfo-type", 0, "hostEndpointInfo.Type (enum)")
 	cmd.Flags().String("hostEndpointInfo-package-name", "", "hostEndpointInfo.PackageName (string)")
 	cmd.Flags().String("hostEndpointInfo-attribution-tag", "", "hostEndpointInfo.AttributionTag (string)")
 

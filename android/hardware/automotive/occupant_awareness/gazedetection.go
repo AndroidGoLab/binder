@@ -1,6 +1,7 @@
 package occupant_awareness
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -19,6 +20,7 @@ type GazeDetection struct {
 var _ parcel.Parcelable = (*GazeDetection)(nil)
 
 func (s *GazeDetection) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

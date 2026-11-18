@@ -1,6 +1,7 @@
 package session
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -12,6 +13,7 @@ type MediaControllerPlaybackInfo struct {
 var _ parcel.Parcelable = (*MediaControllerPlaybackInfo)(nil)
 
 func (s *MediaControllerPlaybackInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

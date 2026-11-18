@@ -1,6 +1,7 @@
 package usb
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -22,6 +23,7 @@ type UsbPortStatus struct {
 var _ parcel.Parcelable = (*UsbPortStatus)(nil)
 
 func (s *UsbPortStatus) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.CurrentMode)

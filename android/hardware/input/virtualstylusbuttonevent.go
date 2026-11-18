@@ -1,6 +1,7 @@
 package input
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,6 +16,7 @@ type VirtualStylusButtonEvent struct {
 var _ parcel.Parcelable = (*VirtualStylusButtonEvent)(nil)
 
 func (s *VirtualStylusButtonEvent) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.Action)

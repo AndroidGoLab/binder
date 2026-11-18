@@ -62,6 +62,10 @@ func (p *SmartspaceManagerProxy) CreateSmartspaceSession(
 	token binder.IBinder,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISmartspaceManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISmartspaceManager, MethodISmartspaceManagerCreateSmartspaceSession)
@@ -72,30 +76,34 @@ func (p *SmartspaceManagerProxy) CreateSmartspaceSession(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := config.MarshalParcel(_data); _err != nil {
+		if _err := config.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := sessionId.MarshalParcel(_data); _err != nil {
+		if _err := sessionId.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := config.MarshalParcel(_data); _err != nil {
+				if _err := config.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := sessionId.MarshalParcel(_data); _err != nil {
+				if _err := sessionId.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
-				binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -124,11 +132,11 @@ func (p *SmartspaceManagerProxy) NotifySmartspaceEvent(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := sessionId.MarshalParcel(_data); _err != nil {
+		if _err := sessionId.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := event.MarshalParcel(_data); _err != nil {
+		if _err := event.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -137,12 +145,12 @@ func (p *SmartspaceManagerProxy) NotifySmartspaceEvent(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := sessionId.MarshalParcel(_data); _err != nil {
+				if _err := sessionId.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := event.MarshalParcel(_data); _err != nil {
+				if _err := event.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -171,7 +179,7 @@ func (p *SmartspaceManagerProxy) RequestSmartspaceUpdate(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := sessionId.MarshalParcel(_data); _err != nil {
+		if _err := sessionId.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -180,7 +188,7 @@ func (p *SmartspaceManagerProxy) RequestSmartspaceUpdate(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := sessionId.MarshalParcel(_data); _err != nil {
+				if _err := sessionId.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -202,6 +210,10 @@ func (p *SmartspaceManagerProxy) RegisterSmartspaceUpdates(
 	callback ISmartspaceCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISmartspaceManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISmartspaceManager, MethodISmartspaceManagerRegisterSmartspaceUpdates)
@@ -211,21 +223,25 @@ func (p *SmartspaceManagerProxy) RegisterSmartspaceUpdates(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := sessionId.MarshalParcel(_data); _err != nil {
+		if _err := sessionId.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := sessionId.MarshalParcel(_data); _err != nil {
+				if _err := sessionId.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -245,6 +261,10 @@ func (p *SmartspaceManagerProxy) UnregisterSmartspaceUpdates(
 	callback ISmartspaceCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISmartspaceManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISmartspaceManager, MethodISmartspaceManagerUnregisterSmartspaceUpdates)
@@ -254,21 +274,25 @@ func (p *SmartspaceManagerProxy) UnregisterSmartspaceUpdates(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := sessionId.MarshalParcel(_data); _err != nil {
+		if _err := sessionId.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := sessionId.MarshalParcel(_data); _err != nil {
+				if _err := sessionId.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -295,7 +319,7 @@ func (p *SmartspaceManagerProxy) DestroySmartspaceSession(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := sessionId.MarshalParcel(_data); _err != nil {
+		if _err := sessionId.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -304,7 +328,7 @@ func (p *SmartspaceManagerProxy) DestroySmartspaceSession(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := sessionId.MarshalParcel(_data); _err != nil {
+				if _err := sessionId.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -370,11 +394,11 @@ func (s *SmartspaceManagerStub) OnTransaction(
 		}
 		var _arg_token binder.IBinder
 		{
-			_tokenHandle, _err := _data.ReadStrongBinder()
+			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_token = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _tokenHandle)
+			_arg_token = _tokenBinder
 		}
 		_err := s.Impl.CreateSmartspaceSession(ctx, _arg_config, _arg_sessionId, _arg_token)
 		return nil, _err
@@ -435,11 +459,13 @@ func (s *SmartspaceManagerStub) OnTransaction(
 		}
 		var _arg_callback ISmartspaceCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewSmartspaceCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewSmartspaceCallbackProxy(_callbackBinder)
+			}
 		}
 		_err := s.Impl.RegisterSmartspaceUpdates(ctx, _arg_sessionId, _arg_callback)
 		return nil, _err
@@ -458,11 +484,13 @@ func (s *SmartspaceManagerStub) OnTransaction(
 		}
 		var _arg_callback ISmartspaceCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewSmartspaceCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewSmartspaceCallbackProxy(_callbackBinder)
+			}
 		}
 		_err := s.Impl.UnregisterSmartspaceUpdates(ctx, _arg_sessionId, _arg_callback)
 		return nil, _err

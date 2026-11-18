@@ -436,6 +436,8 @@ func newCmdAndroidHardwareUsbIUsb_SwitchRole() *cobra.Command {
 			}
 
 			var flagRole usb.PortRole
+			_role_tag, _ := cmd.Flags().GetInt32("role-tag")
+			flagRole.Tag = usb.PortRoleTag(_role_tag)
 			_role_power_role, _ := cmd.Flags().GetInt32("role-power-role")
 			flagRole.PowerRole = usb.PortPowerRole(_role_power_role)
 			_role_data_role, _ := cmd.Flags().GetInt32("role-data-role")
@@ -463,6 +465,7 @@ func newCmdAndroidHardwareUsbIUsb_SwitchRole() *cobra.Command {
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 	cmd.Flags().String("portName", "", "portName (string)")
 	_ = cmd.MarkFlagRequired("portName")
+	cmd.Flags().Int32("role-tag", 0, "role.Tag (enum)")
 	cmd.Flags().Int32("role-power-role", 0, "role.PowerRole (enum)")
 	cmd.Flags().Int32("role-data-role", 0, "role.DataRole (enum)")
 	cmd.Flags().Int32("role-mode", 0, "role.Mode (enum)")
@@ -707,6 +710,8 @@ func newCmdAndroidHardwareUsbIUsbCallback_NotifyRoleSwitchStatus() *cobra.Comman
 			}
 
 			var flagNewRole usb.PortRole
+			_newRole_tag, _ := cmd.Flags().GetInt32("newRole-tag")
+			flagNewRole.Tag = usb.PortRoleTag(_newRole_tag)
 			_newRole_power_role, _ := cmd.Flags().GetInt32("newRole-power-role")
 			flagNewRole.PowerRole = usb.PortPowerRole(_newRole_power_role)
 			_newRole_data_role, _ := cmd.Flags().GetInt32("newRole-data-role")
@@ -740,6 +745,7 @@ func newCmdAndroidHardwareUsbIUsbCallback_NotifyRoleSwitchStatus() *cobra.Comman
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 	cmd.Flags().String("portName", "", "portName (string)")
 	_ = cmd.MarkFlagRequired("portName")
+	cmd.Flags().Int32("newRole-tag", 0, "newRole.Tag (enum)")
 	cmd.Flags().Int32("newRole-power-role", 0, "newRole.PowerRole (enum)")
 	cmd.Flags().Int32("newRole-data-role", 0, "newRole.DataRole (enum)")
 	cmd.Flags().Int32("newRole-mode", 0, "newRole.Mode (enum)")

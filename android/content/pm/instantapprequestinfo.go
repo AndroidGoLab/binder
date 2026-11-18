@@ -1,6 +1,7 @@
 package pm
 
 import (
+	"context"
 	types "github.com/AndroidGoLab/binder/android/content/types"
 	osTypes "github.com/AndroidGoLab/binder/android/os/types"
 	"github.com/AndroidGoLab/binder/parcel"
@@ -18,12 +19,13 @@ type InstantAppRequestInfo struct {
 var _ parcel.Parcelable = (*InstantAppRequestInfo)(nil)
 
 func (s *InstantAppRequestInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.Flg)
 	if s.Intent != nil {
 		p.WriteInt32(1)
-		if _err := s.Intent.MarshalParcel(p); _err != nil {
+		if _err := s.Intent.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {
@@ -32,7 +34,7 @@ func (s *InstantAppRequestInfo) MarshalParcel(
 	p.WriteInt32(-1) // null HostDigestPrefix
 	if s.UserHandle != nil {
 		p.WriteInt32(1)
-		if _err := s.UserHandle.MarshalParcel(p); _err != nil {
+		if _err := s.UserHandle.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {

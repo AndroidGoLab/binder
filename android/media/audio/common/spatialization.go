@@ -1,6 +1,7 @@
 package common
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -12,6 +13,7 @@ type Spatialization struct {
 var _ parcel.Parcelable = (*Spatialization)(nil)
 
 func (s *Spatialization) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

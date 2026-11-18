@@ -1,6 +1,7 @@
 package autofill
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type UserData struct {
 var _ parcel.Parcelable = (*UserData)(nil)
 
 func (s *UserData) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteString16(s.Id)

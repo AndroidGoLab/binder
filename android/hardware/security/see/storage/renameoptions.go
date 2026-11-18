@@ -1,6 +1,7 @@
 package storage
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,6 +16,7 @@ type RenameOptions struct {
 var _ parcel.Parcelable = (*RenameOptions)(nil)
 
 func (s *RenameOptions) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

@@ -57,7 +57,7 @@ func (p *ContentProtectionServiceProxy) OnLoginDetected(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := events.MarshalParcel(_data); _err != nil {
+		if _err := events.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -66,7 +66,7 @@ func (p *ContentProtectionServiceProxy) OnLoginDetected(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := events.MarshalParcel(_data); _err != nil {
+				if _err := events.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -87,6 +87,10 @@ func (p *ContentProtectionServiceProxy) OnUpdateAllowlistRequest(
 	callback binder.IBinder,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIContentProtectionService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentProtectionService, MethodIContentProtectionServiceOnUpdateAllowlistRequest)
@@ -94,13 +98,17 @@ func (p *ContentProtectionServiceProxy) OnUpdateAllowlistRequest(
 		"Landroid/os/IBinder;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, callback, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, callback, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, callback, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, callback, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -155,11 +163,11 @@ func (s *ContentProtectionServiceStub) OnTransaction(
 	case TransactionIContentProtectionServiceOnUpdateAllowlistRequest:
 		var _arg_callback binder.IBinder
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle)
+			_arg_callback = _callbackBinder
 		}
 		_err := s.Impl.OnUpdateAllowlistRequest(ctx, _arg_callback)
 		return nil, _err

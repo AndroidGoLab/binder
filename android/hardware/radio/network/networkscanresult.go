@@ -1,6 +1,7 @@
 package network
 
 import (
+	"context"
 	radio "github.com/AndroidGoLab/binder/android/hardware/radio"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -21,6 +22,7 @@ const (
 var _ parcel.Parcelable = (*NetworkScanResult)(nil)
 
 func (s *NetworkScanResult) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -32,7 +34,7 @@ func (s *NetworkScanResult) MarshalParcel(
 		p.WriteInt32(int32(len(s.NetworkInfos)))
 		for _, _item := range s.NetworkInfos {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}

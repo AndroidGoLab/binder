@@ -1,7 +1,8 @@
 package ims
 
 import (
-	net "github.com/AndroidGoLab/binder/android/net"
+	"context"
+	types "github.com/AndroidGoLab/binder/android/net/types"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -9,18 +10,19 @@ import (
 
 type RtpHeaderExtensionType struct {
 	LocalIdentifier int32
-	Uri             *net.Uri
+	Uri             *types.Uri
 }
 
 var _ parcel.Parcelable = (*RtpHeaderExtensionType)(nil)
 
 func (s *RtpHeaderExtensionType) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.LocalIdentifier)
 	if s.Uri != nil {
 		p.WriteInt32(1)
-		if _err := s.Uri.MarshalParcel(p); _err != nil {
+		if _err := s.Uri.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {
@@ -43,7 +45,7 @@ func (s *RtpHeaderExtensionType) UnmarshalParcel(
 			return _err
 		}
 		if _flag != 0 {
-			s.Uri = &net.Uri{}
+			s.Uri = &types.Uri{}
 			if _err = s.Uri.UnmarshalParcel(p); _err != nil {
 				return _err
 			}

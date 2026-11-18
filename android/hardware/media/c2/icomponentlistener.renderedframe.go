@@ -1,6 +1,7 @@
 package c2
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,6 +16,7 @@ type IComponentListenerRenderedFrame struct {
 var _ parcel.Parcelable = (*IComponentListenerRenderedFrame)(nil)
 
 func (s *IComponentListenerRenderedFrame) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

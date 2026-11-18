@@ -1,7 +1,8 @@
 package window
 
 import (
-	bufferstreams "github.com/AndroidGoLab/binder/android/graphics/bufferstreams"
+	"context"
+	types "github.com/AndroidGoLab/binder/android/graphics/bufferstreams/types"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -10,15 +11,16 @@ import (
 type ClientWindowFrames struct {
 	IsParentFrameClippedByDisplayCutout bool
 	CompatScale                         float32
-	Frame                               bufferstreams.Frame
+	Frame                               types.Frame
 }
 
 var _ parcel.Parcelable = (*ClientWindowFrames)(nil)
 
 func (s *ClientWindowFrames) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
-	if _err := s.Frame.MarshalParcel(p); _err != nil {
+	if _err := s.Frame.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(-1) // null DisplayFrame

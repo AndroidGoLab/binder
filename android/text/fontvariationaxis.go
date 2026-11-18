@@ -1,6 +1,7 @@
 package text
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -12,6 +13,7 @@ type FontVariationAxis struct {
 var _ parcel.Parcelable = (*FontVariationAxis)(nil)
 
 func (s *FontVariationAxis) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

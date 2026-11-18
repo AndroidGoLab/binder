@@ -12,10 +12,14 @@ interfaces:
             - name: dsuSlot
               type:
                 name: String
+                binding:
+                    canonical: String
               annotations:
                 - utf8InCpp
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
           annotations:
             - EnforcePermission
         - name: createPartition
@@ -24,64 +28,90 @@ interfaces:
             - name: name
               type:
                 name: String
+                binding:
+                    canonical: String
               annotations:
                 - utf8InCpp
             - name: size
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: readOnly
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: int
+            binding:
+                canonical: int
           annotations:
             - EnforcePermission
         - name: closePartition
           transaction_code_offset: 2
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
           annotations:
             - EnforcePermission
         - name: finishInstallation
           transaction_code_offset: 3
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
           annotations:
             - EnforcePermission
         - name: getInstallationProgress
           transaction_code_offset: 4
           return_type:
             name: GsiProgress
+            binding:
+                canonical: android.gsi.GsiProgress
+                package: android.gsi
+                type: GsiProgress
           annotations:
             - EnforcePermission
         - name: abort
           transaction_code_offset: 5
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
           annotations:
             - EnforcePermission
         - name: isInUse
           transaction_code_offset: 6
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
           annotations:
             - RequiresNoPermission
         - name: isInstalled
           transaction_code_offset: 7
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
           annotations:
             - RequiresNoPermission
         - name: isEnabled
           transaction_code_offset: 8
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
           annotations:
             - EnforcePermission
         - name: remove
           transaction_code_offset: 9
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
           annotations:
             - EnforcePermission
         - name: setEnable
@@ -90,11 +120,17 @@ interfaces:
             - name: enable
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: oneShot
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
           annotations:
             - EnforcePermission
         - name: setAshmem
@@ -103,12 +139,18 @@ interfaces:
             - name: fd
               type:
                 name: ParcelFileDescriptor
+                binding:
+                    canonical: ParcelFileDescriptor
               direction: in
             - name: size
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
           annotations:
             - EnforcePermission
         - name: submitFromAshmem
@@ -117,8 +159,12 @@ interfaces:
             - name: bytes
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
           annotations:
             - EnforcePermission
         - name: getAvbPublicKey
@@ -127,20 +173,30 @@ interfaces:
             - name: dst
               type:
                 name: AvbPublicKey
+                binding:
+                    canonical: android.gsi.AvbPublicKey
+                    package: android.gsi
+                    type: AvbPublicKey
               direction: out
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
           annotations:
             - EnforcePermission
         - name: suggestScratchSize
           transaction_code_offset: 14
           return_type:
             name: long
+            binding:
+                canonical: long
           annotations:
             - EnforcePermission
         - name: getActiveDsuSlot
           transaction_code_offset: 15
           return_type:
             name: String
+            binding:
+                canonical: String
           annotations:
             - EnforcePermission

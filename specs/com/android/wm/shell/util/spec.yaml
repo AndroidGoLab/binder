@@ -4,3 +4,11 @@ package: com.android.wm.shell.util
 go_package: com/android/wm/shell/util
 parcelables:
     - name: GroupedRecentTaskInfo
+      java_wire_format:
+        - name: Tasks
+          write_method: typed_array
+        - name: SplitBounds
+          write_method: typed_object
+        - name: Type
+          write_method: int32
+      confined_java_codec: true

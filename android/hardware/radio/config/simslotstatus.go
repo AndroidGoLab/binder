@@ -1,6 +1,7 @@
 package config
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -17,6 +18,7 @@ type SimSlotStatus struct {
 var _ parcel.Parcelable = (*SimSlotStatus)(nil)
 
 func (s *SimSlotStatus) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -29,7 +31,7 @@ func (s *SimSlotStatus) MarshalParcel(
 		p.WriteInt32(int32(len(s.PortInfo)))
 		for _, _item := range s.PortInfo {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}

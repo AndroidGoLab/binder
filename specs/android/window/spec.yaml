@@ -12,9 +12,13 @@ interfaces:
             - name: triggerBack
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IBackAnimationRunner
       descriptor: android.window.IBackAnimationRunner
       oneway: true
@@ -23,30 +27,50 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onAnimationStart
           transaction_code_offset: 1
           params:
             - name: apps
               type:
                 name: RemoteAnimationTarget
+                binding:
+                    canonical: android.view.RemoteAnimationTarget
+                    package: android.view
+                    type: RemoteAnimationTarget
                 is_array: true
               direction: in
             - name: wallpapers
               type:
                 name: RemoteAnimationTarget
+                binding:
+                    canonical: android.view.RemoteAnimationTarget
+                    package: android.view
+                    type: RemoteAnimationTarget
                 is_array: true
               direction: in
             - name: nonApps
               type:
                 name: RemoteAnimationTarget
+                binding:
+                    canonical: android.view.RemoteAnimationTarget
+                    package: android.view
+                    type: RemoteAnimationTarget
                 is_array: true
               direction: in
             - name: finishedCallback
               type:
                 name: IBackAnimationFinishedCallback
+                binding:
+                    canonical: android.window.IBackAnimationFinishedCallback
+                    package: android.window
+                    type: IBackAnimationFinishedCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IDisplayAreaOrganizer
       descriptor: android.window.IDisplayAreaOrganizer
       oneway: true
@@ -57,31 +81,53 @@ interfaces:
             - name: displayAreaInfo
               type:
                 name: DisplayAreaInfo
+                binding:
+                    canonical: android.window.DisplayAreaInfo
+                    package: android.window
+                    type: DisplayAreaInfo
               direction: in
             - name: leash
               type:
                 name: SurfaceControl
+                binding:
+                    canonical: android.view.SurfaceControl
+                    package: android.view
+                    type: SurfaceControl
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onDisplayAreaVanished
           transaction_code_offset: 1
           params:
             - name: displayAreaInfo
               type:
                 name: DisplayAreaInfo
+                binding:
+                    canonical: android.window.DisplayAreaInfo
+                    package: android.window
+                    type: DisplayAreaInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onDisplayAreaInfoChanged
           transaction_code_offset: 2
           params:
             - name: displayAreaInfo
               type:
                 name: DisplayAreaInfo
+                binding:
+                    canonical: android.window.DisplayAreaInfo
+                    package: android.window
+                    type: DisplayAreaInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IDisplayAreaOrganizerController
       descriptor: android.window.IDisplayAreaOrganizerController
       methods:
@@ -91,51 +137,91 @@ interfaces:
             - name: organizer
               type:
                 name: IDisplayAreaOrganizer
+                binding:
+                    canonical: android.window.IDisplayAreaOrganizer
+                    package: android.window
+                    type: IDisplayAreaOrganizer
               direction: in
             - name: displayAreaFeature
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: ParceledListSlice
+            binding:
+                canonical: android.content.pm.ParceledListSlice
+                package: android.content.pm
+                type: ParceledListSlice
             type_args:
                 - name: DisplayAreaAppearedInfo
+                  binding:
+                    canonical: android.window.DisplayAreaAppearedInfo
+                    package: android.window
+                    type: DisplayAreaAppearedInfo
         - name: unregisterOrganizer
           transaction_code_offset: 1
           params:
             - name: organizer
               type:
                 name: IDisplayAreaOrganizer
+                binding:
+                    canonical: android.window.IDisplayAreaOrganizer
+                    package: android.window
+                    type: IDisplayAreaOrganizer
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: createTaskDisplayArea
           transaction_code_offset: 2
           params:
             - name: organizer
               type:
                 name: IDisplayAreaOrganizer
+                binding:
+                    canonical: android.window.IDisplayAreaOrganizer
+                    package: android.window
+                    type: IDisplayAreaOrganizer
               direction: in
             - name: displayId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: parentFeatureId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: name
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: DisplayAreaAppearedInfo
+            binding:
+                canonical: android.window.DisplayAreaAppearedInfo
+                package: android.window
+                type: DisplayAreaAppearedInfo
         - name: deleteTaskDisplayArea
           transaction_code_offset: 3
           params:
             - name: taskDisplayArea
               type:
                 name: WindowContainerToken
+                binding:
+                    canonical: android.window.WindowContainerToken
+                    package: android.window
+                    type: WindowContainerToken
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IDumpCallback
       descriptor: android.window.IDumpCallback
       methods:
@@ -146,9 +232,13 @@ interfaces:
             - name: outFd
               type:
                 name: ParcelFileDescriptor
+                binding:
+                    canonical: ParcelFileDescriptor
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IGlobalDragListener
       descriptor: android.window.IGlobalDragListener
       oneway: true
@@ -159,22 +249,38 @@ interfaces:
             - name: taskInfo
               type:
                 name: ActivityManager.RunningTaskInfo
+                binding:
+                    canonical: android.app.ActivityManager.RunningTaskInfo
+                    package: android.app
+                    type: ActivityManager.RunningTaskInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onUnhandledDrop
           transaction_code_offset: 1
           params:
             - name: event
               type:
                 name: DragEvent
+                binding:
+                    canonical: android.view.DragEvent
+                    package: android.view
+                    type: DragEvent
               direction: in
             - name: callback
               type:
                 name: IUnhandledDragCallback
+                binding:
+                    canonical: android.window.IUnhandledDragCallback
+                    package: android.window
+                    type: IUnhandledDragCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IOnBackInvokedCallback
       descriptor: android.window.IOnBackInvokedCallback
       oneway: true
@@ -185,26 +291,42 @@ interfaces:
             - name: backMotionEvent
               type:
                 name: BackMotionEvent
+                binding:
+                    canonical: android.window.BackMotionEvent
+                    package: android.window
+                    type: BackMotionEvent
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onBackProgressed
           transaction_code_offset: 1
           params:
             - name: backMotionEvent
               type:
                 name: BackMotionEvent
+                binding:
+                    canonical: android.window.BackMotionEvent
+                    package: android.window
+                    type: BackMotionEvent
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onBackCancelled
           transaction_code_offset: 2
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onBackInvoked
           transaction_code_offset: 3
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IRemoteTransition
       descriptor: android.window.IRemoteTransition
       oneway: true
@@ -215,59 +337,99 @@ interfaces:
             - name: token
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
               direction: in
             - name: info
               type:
                 name: TransitionInfo
+                binding:
+                    canonical: android.window.TransitionInfo
+                    package: android.window
+                    type: TransitionInfo
               direction: in
             - name: t
               type:
                 name: SurfaceControl.Transaction
+                binding:
+                    canonical: android.view.SurfaceControl.Transaction
+                    package: android.view
+                    type: SurfaceControl.Transaction
               direction: in
             - name: finishCallback
               type:
                 name: IRemoteTransitionFinishedCallback
+                binding:
+                    canonical: android.window.IRemoteTransitionFinishedCallback
+                    package: android.window
+                    type: IRemoteTransitionFinishedCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: mergeAnimation
           transaction_code_offset: 1
           params:
             - name: transition
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
               direction: in
             - name: info
               type:
                 name: TransitionInfo
+                binding:
+                    canonical: android.window.TransitionInfo
+                    package: android.window
+                    type: TransitionInfo
               direction: in
             - name: t
               type:
                 name: SurfaceControl.Transaction
+                binding:
+                    canonical: android.view.SurfaceControl.Transaction
+                    package: android.view
+                    type: SurfaceControl.Transaction
               direction: in
             - name: mergeTarget
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
               direction: in
             - name: finishCallback
               type:
                 name: IRemoteTransitionFinishedCallback
+                binding:
+                    canonical: android.window.IRemoteTransitionFinishedCallback
+                    package: android.window
+                    type: IRemoteTransitionFinishedCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onTransitionConsumed
           transaction_code_offset: 2
           params:
             - name: transition
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
               direction: in
             - name: aborted
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IRemoteTransitionFinishedCallback
       descriptor: android.window.IRemoteTransitionFinishedCallback
       methods:
@@ -277,13 +439,23 @@ interfaces:
             - name: wct
               type:
                 name: WindowContainerTransaction
+                binding:
+                    canonical: android.window.WindowContainerTransaction
+                    package: android.window
+                    type: WindowContainerTransaction
               direction: in
             - name: sct
               type:
                 name: SurfaceControl.Transaction
+                binding:
+                    canonical: android.view.SurfaceControl.Transaction
+                    package: android.view
+                    type: SurfaceControl.Transaction
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IScreenRecordingCallback
       descriptor: android.window.IScreenRecordingCallback
       oneway: true
@@ -294,8 +466,12 @@ interfaces:
             - name: visibleInScreenRecording
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: ISurfaceSyncGroup
       descriptor: android.window.ISurfaceSyncGroup
       methods:
@@ -305,24 +481,38 @@ interfaces:
             - name: parentSyncGroupToken
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
               direction: in
             - name: parentSyncGroupMerge
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: addToSync
           transaction_code_offset: 1
           params:
             - name: surfaceSyncGroup
               type:
                 name: ISurfaceSyncGroup
+                binding:
+                    canonical: android.window.ISurfaceSyncGroup
+                    package: android.window
+                    type: ISurfaceSyncGroup
               direction: in
             - name: parentSyncGroupMerge
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
     - name: ISurfaceSyncGroupCompletedListener
       descriptor: android.window.ISurfaceSyncGroupCompletedListener
       methods:
@@ -331,6 +521,8 @@ interfaces:
           oneway: true
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: ITaskFpsCallback
       descriptor: android.window.ITaskFpsCallback
       oneway: true
@@ -341,9 +533,13 @@ interfaces:
             - name: fps
               type:
                 name: float
+                binding:
+                    canonical: float
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: ITaskFragmentOrganizer
       descriptor: android.window.ITaskFragmentOrganizer
       oneway: true
@@ -354,9 +550,15 @@ interfaces:
             - name: transaction
               type:
                 name: TaskFragmentTransaction
+                binding:
+                    canonical: android.window.TaskFragmentTransaction
+                    package: android.window
+                    type: TaskFragmentTransaction
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: ITaskFragmentOrganizerController
       descriptor: android.window.ITaskFragmentOrganizerController
       methods:
@@ -366,13 +568,21 @@ interfaces:
             - name: organizer
               type:
                 name: ITaskFragmentOrganizer
+                binding:
+                    canonical: android.window.ITaskFragmentOrganizer
+                    package: android.window
+                    type: ITaskFragmentOrganizer
               direction: in
             - name: isSystemOrganizer
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - JavaPassthrough
         - name: unregisterOrganizer
@@ -381,78 +591,130 @@ interfaces:
             - name: organizer
               type:
                 name: ITaskFragmentOrganizer
+                binding:
+                    canonical: android.window.ITaskFragmentOrganizer
+                    package: android.window
+                    type: ITaskFragmentOrganizer
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: registerRemoteAnimations
           transaction_code_offset: 2
           params:
             - name: organizer
               type:
                 name: ITaskFragmentOrganizer
+                binding:
+                    canonical: android.window.ITaskFragmentOrganizer
+                    package: android.window
+                    type: ITaskFragmentOrganizer
               direction: in
             - name: definition
               type:
                 name: RemoteAnimationDefinition
+                binding:
+                    canonical: android.view.RemoteAnimationDefinition
+                    package: android.view
+                    type: RemoteAnimationDefinition
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: unregisterRemoteAnimations
           transaction_code_offset: 3
           params:
             - name: organizer
               type:
                 name: ITaskFragmentOrganizer
+                binding:
+                    canonical: android.window.ITaskFragmentOrganizer
+                    package: android.window
+                    type: ITaskFragmentOrganizer
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: isActivityEmbedded
           transaction_code_offset: 4
           params:
             - name: activityToken
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
               direction: in
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: onTransactionHandled
           transaction_code_offset: 5
           params:
             - name: transactionToken
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
               direction: in
             - name: wct
               type:
                 name: WindowContainerTransaction
+                binding:
+                    canonical: android.window.WindowContainerTransaction
+                    package: android.window
+                    type: WindowContainerTransaction
               direction: in
             - name: transitionType
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: shouldApplyIndependently
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: applyTransaction
           transaction_code_offset: 6
           params:
             - name: wct
               type:
                 name: WindowContainerTransaction
+                binding:
+                    canonical: android.window.WindowContainerTransaction
+                    package: android.window
+                    type: WindowContainerTransaction
               direction: in
             - name: transitionType
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: shouldApplyIndependently
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: remoteTransition
               type:
                 name: RemoteTransition
+                binding:
+                    canonical: android.window.RemoteTransition
+                    package: android.window
+                    type: RemoteTransition
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: ITaskOrganizer
       descriptor: android.window.ITaskOrganizer
       oneway: true
@@ -463,82 +725,134 @@ interfaces:
             - name: info
               type:
                 name: StartingWindowInfo
+                binding:
+                    canonical: android.window.StartingWindowInfo
+                    package: android.window
+                    type: StartingWindowInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: removeStartingWindow
           transaction_code_offset: 1
           params:
             - name: removalInfo
               type:
                 name: StartingWindowRemovalInfo
+                binding:
+                    canonical: android.window.StartingWindowRemovalInfo
+                    package: android.window
+                    type: StartingWindowRemovalInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: copySplashScreenView
           transaction_code_offset: 2
           params:
             - name: taskId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onAppSplashScreenViewRemoved
           transaction_code_offset: 3
           params:
             - name: taskId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onTaskAppeared
           transaction_code_offset: 4
           params:
             - name: taskInfo
               type:
                 name: ActivityManager.RunningTaskInfo
+                binding:
+                    canonical: android.app.ActivityManager.RunningTaskInfo
+                    package: android.app
+                    type: ActivityManager.RunningTaskInfo
               direction: in
             - name: leash
               type:
                 name: SurfaceControl
+                binding:
+                    canonical: android.view.SurfaceControl
+                    package: android.view
+                    type: SurfaceControl
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onTaskVanished
           transaction_code_offset: 5
           params:
             - name: taskInfo
               type:
                 name: ActivityManager.RunningTaskInfo
+                binding:
+                    canonical: android.app.ActivityManager.RunningTaskInfo
+                    package: android.app
+                    type: ActivityManager.RunningTaskInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onTaskInfoChanged
           transaction_code_offset: 6
           params:
             - name: taskInfo
               type:
                 name: ActivityManager.RunningTaskInfo
+                binding:
+                    canonical: android.app.ActivityManager.RunningTaskInfo
+                    package: android.app
+                    type: ActivityManager.RunningTaskInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onBackPressedOnTaskRoot
           transaction_code_offset: 7
           params:
             - name: taskInfo
               type:
                 name: ActivityManager.RunningTaskInfo
+                binding:
+                    canonical: android.app.ActivityManager.RunningTaskInfo
+                    package: android.app
+                    type: ActivityManager.RunningTaskInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onImeDrawnOnTask
           transaction_code_offset: 8
           params:
             - name: taskId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: ITaskOrganizerController
       descriptor: android.window.ITaskOrganizerController
       methods:
@@ -548,116 +862,200 @@ interfaces:
             - name: organizer
               type:
                 name: ITaskOrganizer
+                binding:
+                    canonical: android.window.ITaskOrganizer
+                    package: android.window
+                    type: ITaskOrganizer
           return_type:
             name: ParceledListSlice
+            binding:
+                canonical: android.content.pm.ParceledListSlice
+                package: android.content.pm
+                type: ParceledListSlice
             type_args:
                 - name: TaskAppearedInfo
+                  binding:
+                    canonical: android.window.TaskAppearedInfo
+                    package: android.window
+                    type: TaskAppearedInfo
         - name: unregisterTaskOrganizer
           transaction_code_offset: 1
           params:
             - name: organizer
               type:
                 name: ITaskOrganizer
+                binding:
+                    canonical: android.window.ITaskOrganizer
+                    package: android.window
+                    type: ITaskOrganizer
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: createRootTask
           transaction_code_offset: 2
           params:
             - name: displayId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: windowingMode
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: launchCookie
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
             - name: removeWithTaskOrganizer
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: deleteRootTask
           transaction_code_offset: 3
           params:
             - name: task
               type:
                 name: WindowContainerToken
+                binding:
+                    canonical: android.window.WindowContainerToken
+                    package: android.window
+                    type: WindowContainerToken
               direction: in
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: getChildTasks
           transaction_code_offset: 4
           params:
             - name: parent
               type:
                 name: WindowContainerToken
+                binding:
+                    canonical: android.window.WindowContainerToken
+                    package: android.window
+                    type: WindowContainerToken
               direction: in
             - name: activityTypes
               type:
                 name: int
+                binding:
+                    canonical: int
                 is_array: true
               direction: in
           return_type:
             name: List
+            binding:
+                canonical: List
             type_args:
                 - name: ActivityManager.RunningTaskInfo
+                  binding:
+                    canonical: android.app.ActivityManager.RunningTaskInfo
+                    package: android.app
+                    type: ActivityManager.RunningTaskInfo
         - name: getRootTasks
           transaction_code_offset: 5
           params:
             - name: displayId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: activityTypes
               type:
                 name: int
+                binding:
+                    canonical: int
                 is_array: true
               direction: in
           return_type:
             name: List
+            binding:
+                canonical: List
             type_args:
                 - name: ActivityManager.RunningTaskInfo
+                  binding:
+                    canonical: android.app.ActivityManager.RunningTaskInfo
+                    package: android.app
+                    type: ActivityManager.RunningTaskInfo
         - name: getImeTarget
           transaction_code_offset: 6
           params:
             - name: display
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: WindowContainerToken
+            binding:
+                canonical: android.window.WindowContainerToken
+                package: android.window
+                type: WindowContainerToken
         - name: setInterceptBackPressedOnTaskRoot
           transaction_code_offset: 7
           params:
             - name: task
               type:
                 name: WindowContainerToken
+                binding:
+                    canonical: android.window.WindowContainerToken
+                    package: android.window
+                    type: WindowContainerToken
               direction: in
             - name: interceptBackPressed
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: restartTaskTopActivityProcessIfVisible
           transaction_code_offset: 8
           params:
             - name: task
               type:
                 name: WindowContainerToken
+                binding:
+                    canonical: android.window.WindowContainerToken
+                    package: android.window
+                    type: WindowContainerToken
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: updateCameraCompatControlState
           transaction_code_offset: 9
           params:
             - name: task
               type:
                 name: WindowContainerToken
+                binding:
+                    canonical: android.window.WindowContainerToken
+                    package: android.window
+                    type: WindowContainerToken
               direction: in
             - name: state
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: ITransactionReadyCallback
       descriptor: android.window.ITransactionReadyCallback
       methods:
@@ -667,10 +1065,16 @@ interfaces:
             - name: t
               type:
                 name: Transaction
+                binding:
+                    canonical: android.view.SurfaceControl.Transaction
+                    package: android.view
+                    type: SurfaceControl.Transaction
                 is_nullable: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: ITransitionMetricsReporter
       descriptor: android.window.ITransitionMetricsReporter
       oneway: true
@@ -681,11 +1085,17 @@ interfaces:
             - name: transitionToken
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
             - name: startTime
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: ITransitionPlayer
       descriptor: android.window.ITransitionPlayer
       oneway: true
@@ -696,34 +1106,58 @@ interfaces:
             - name: transitionToken
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
               direction: in
             - name: info
               type:
                 name: TransitionInfo
+                binding:
+                    canonical: android.window.TransitionInfo
+                    package: android.window
+                    type: TransitionInfo
               direction: in
             - name: t
               type:
                 name: SurfaceControl.Transaction
+                binding:
+                    canonical: android.view.SurfaceControl.Transaction
+                    package: android.view
+                    type: SurfaceControl.Transaction
               direction: in
             - name: finishT
               type:
                 name: SurfaceControl.Transaction
+                binding:
+                    canonical: android.view.SurfaceControl.Transaction
+                    package: android.view
+                    type: SurfaceControl.Transaction
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: requestStartTransition
           transaction_code_offset: 1
           params:
             - name: transitionToken
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
               direction: in
             - name: request
               type:
                 name: TransitionRequestInfo
+                binding:
+                    canonical: android.window.TransitionRequestInfo
+                    package: android.window
+                    type: TransitionRequestInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: ITrustedPresentationListener
       descriptor: android.window.ITrustedPresentationListener
       oneway: true
@@ -734,15 +1168,21 @@ interfaces:
             - name: enteredTrustedStateIds
               type:
                 name: int
+                binding:
+                    canonical: int
                 is_array: true
               direction: in
             - name: exitedTrustedStateIds
               type:
                 name: int
+                binding:
+                    canonical: int
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IUnhandledDragCallback
       descriptor: android.window.IUnhandledDragCallback
       oneway: true
@@ -753,8 +1193,12 @@ interfaces:
             - name: handled
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IWindowContainerToken
       descriptor: android.window.IWindowContainerToken
     - name: IWindowContainerTransactionCallback
@@ -767,12 +1211,20 @@ interfaces:
             - name: id
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: t
               type:
                 name: SurfaceControl.Transaction
+                binding:
+                    canonical: android.view.SurfaceControl.Transaction
+                    package: android.view
+                    type: SurfaceControl.Transaction
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IWindowOrganizerController
       descriptor: android.window.IWindowOrganizerController
       methods:
@@ -782,111 +1234,191 @@ interfaces:
             - name: t
               type:
                 name: WindowContainerTransaction
+                binding:
+                    canonical: android.window.WindowContainerTransaction
+                    package: android.window
+                    type: WindowContainerTransaction
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: applySyncTransaction
           transaction_code_offset: 1
           params:
             - name: t
               type:
                 name: WindowContainerTransaction
+                binding:
+                    canonical: android.window.WindowContainerTransaction
+                    package: android.window
+                    type: WindowContainerTransaction
               direction: in
             - name: callback
               type:
                 name: IWindowContainerTransactionCallback
+                binding:
+                    canonical: android.window.IWindowContainerTransactionCallback
+                    package: android.window
+                    type: IWindowContainerTransactionCallback
               direction: in
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: startNewTransition
           transaction_code_offset: 2
           params:
             - name: type
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: t
               type:
                 name: WindowContainerTransaction
+                binding:
+                    canonical: android.window.WindowContainerTransaction
+                    package: android.window
+                    type: WindowContainerTransaction
                 is_nullable: true
               direction: in
           return_type:
             name: IBinder
+            binding:
+                canonical: IBinder
         - name: startTransition
           transaction_code_offset: 3
           params:
             - name: transitionToken
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
             - name: t
               type:
                 name: WindowContainerTransaction
+                binding:
+                    canonical: android.window.WindowContainerTransaction
+                    package: android.window
+                    type: WindowContainerTransaction
                 is_nullable: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: startLegacyTransition
           transaction_code_offset: 4
           params:
             - name: type
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: adapter
               type:
                 name: RemoteAnimationAdapter
+                binding:
+                    canonical: android.view.RemoteAnimationAdapter
+                    package: android.view
+                    type: RemoteAnimationAdapter
               direction: in
             - name: syncCallback
               type:
                 name: IWindowContainerTransactionCallback
+                binding:
+                    canonical: android.window.IWindowContainerTransactionCallback
+                    package: android.window
+                    type: IWindowContainerTransactionCallback
               direction: in
             - name: t
               type:
                 name: WindowContainerTransaction
+                binding:
+                    canonical: android.window.WindowContainerTransaction
+                    package: android.window
+                    type: WindowContainerTransaction
               direction: in
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: finishTransition
           transaction_code_offset: 5
           params:
             - name: transitionToken
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
               direction: in
             - name: t
               type:
                 name: WindowContainerTransaction
+                binding:
+                    canonical: android.window.WindowContainerTransaction
+                    package: android.window
+                    type: WindowContainerTransaction
                 is_nullable: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getTaskOrganizerController
           transaction_code_offset: 6
           return_type:
             name: ITaskOrganizerController
+            binding:
+                canonical: android.window.ITaskOrganizerController
+                package: android.window
+                type: ITaskOrganizerController
         - name: getDisplayAreaOrganizerController
           transaction_code_offset: 7
           return_type:
             name: IDisplayAreaOrganizerController
+            binding:
+                canonical: android.window.IDisplayAreaOrganizerController
+                package: android.window
+                type: IDisplayAreaOrganizerController
         - name: getTaskFragmentOrganizerController
           transaction_code_offset: 8
           return_type:
             name: ITaskFragmentOrganizerController
+            binding:
+                canonical: android.window.ITaskFragmentOrganizerController
+                package: android.window
+                type: ITaskFragmentOrganizerController
         - name: registerTransitionPlayer
           transaction_code_offset: 9
           params:
             - name: player
               type:
                 name: ITransitionPlayer
+                binding:
+                    canonical: android.window.ITransitionPlayer
+                    package: android.window
+                    type: ITransitionPlayer
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getTransitionMetricsReporter
           transaction_code_offset: 10
           return_type:
             name: ITransitionMetricsReporter
+            binding:
+                canonical: android.window.ITransitionMetricsReporter
+                package: android.window
+                type: ITransitionMetricsReporter
         - name: getApplyToken
           transaction_code_offset: 11
           return_type:
             name: IBinder
+            binding:
+                canonical: IBinder
     - name: IWindowlessStartingSurfaceCallback
       descriptor: android.window.IWindowlessStartingSurfaceCallback
       methods:
@@ -896,9 +1428,15 @@ interfaces:
             - name: addedSurface
               type:
                 name: SurfaceControl
+                binding:
+                    canonical: android.view.SurfaceControl
+                    package: android.view
+                    type: SurfaceControl
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
 parcelables:
     - name: ActivityWindowInfo
       java_wire_format:
@@ -915,9 +1453,17 @@ parcelables:
         - name: mParentSyncGroup
           type:
             name: ISurfaceSyncGroup
+            binding:
+                canonical: android.window.ISurfaceSyncGroup
+                package: android.window
+                type: ISurfaceSyncGroup
         - name: mTransactionReadyCallback
           type:
             name: ITransactionReadyCallback
+            binding:
+                canonical: android.window.ITransactionReadyCallback
+                package: android.window
+                type: ITransactionReadyCallback
     - name: BackAnimationAdapter
       java_wire_format:
         - name: Runner

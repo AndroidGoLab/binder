@@ -19,6 +19,7 @@ import (
 	"github.com/AndroidGoLab/binder/android/app/contentsuggestions"
 	"github.com/AndroidGoLab/binder/android/graphics"
 	os2 "github.com/AndroidGoLab/binder/android/os"
+	os3 "github.com/AndroidGoLab/binder/com/android/internal_/os"
 )
 
 // Register adds all generated commands for this AIDL package to root.
@@ -113,6 +114,7 @@ func newCmdAndroidAppContentsuggestionsIContentSuggestionsManager() *cobra.Comma
 	cmd.AddCommand(newCmdAndroidAppContentsuggestionsIContentSuggestionsManager_SuggestContentSelections())
 	cmd.AddCommand(newCmdAndroidAppContentsuggestionsIContentSuggestionsManager_ClassifyContentSelections())
 	cmd.AddCommand(newCmdAndroidAppContentsuggestionsIContentSuggestionsManager_NotifyInteraction())
+	cmd.AddCommand(newCmdAndroidAppContentsuggestionsIContentSuggestionsManager_IsEnabled())
 	cmd.AddCommand(newCmdAndroidAppContentsuggestionsIContentSuggestionsManager_ResetTemporaryService())
 	cmd.AddCommand(newCmdAndroidAppContentsuggestionsIContentSuggestionsManager_SetTemporaryService())
 	cmd.AddCommand(newCmdAndroidAppContentsuggestionsIContentSuggestionsManager_SetDefaultServiceEnabled())
@@ -381,6 +383,61 @@ func newCmdAndroidAppContentsuggestionsIContentSuggestionsManager_NotifyInteract
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 	cmd.Flags().String("requestId", "", "requestId (string)")
 	_ = cmd.MarkFlagRequired("requestId")
+
+	return cmd
+}
+
+func newCmdAndroidAppContentsuggestionsIContentSuggestionsManager_IsEnabled() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "is-enabled",
+		Short: "Call IsEnabled(receiver IResultReceiver)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.app.contentsuggestions.IContentSuggestionsManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := contentsuggestions.NewContentSuggestionsManagerProxy(svc)
+
+			flagReceiverName, err := cmd.Flags().GetString("receiver")
+			if err != nil {
+				return fmt.Errorf("reading flag receiver: %w", err)
+			}
+			flagReceiverBinder, err := conn.GetService(ctx, flagReceiverName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for receiver: %w", flagReceiverName, err)
+			}
+			var flagReceiver os3.IResultReceiver = os3.NewResultReceiverProxy(flagReceiverBinder)
+
+			err = svcProxy.IsEnabled(ctx, flagReceiver)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("receiver", "", "receiver (service name for IResultReceiver)")
+	_ = cmd.MarkFlagRequired("receiver")
 
 	return cmd
 }

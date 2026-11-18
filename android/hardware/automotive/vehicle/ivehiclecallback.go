@@ -62,7 +62,7 @@ func (p *VehicleCallbackProxy) OnGetValues(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := responses.MarshalParcel(_data); _err != nil {
+		if _err := responses.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -71,7 +71,7 @@ func (p *VehicleCallbackProxy) OnGetValues(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := responses.MarshalParcel(_data); _err != nil {
+				if _err := responses.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -100,7 +100,7 @@ func (p *VehicleCallbackProxy) OnSetValues(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := responses.MarshalParcel(_data); _err != nil {
+		if _err := responses.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -109,7 +109,7 @@ func (p *VehicleCallbackProxy) OnSetValues(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := responses.MarshalParcel(_data); _err != nil {
+				if _err := responses.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -140,7 +140,7 @@ func (p *VehicleCallbackProxy) OnPropertyEvent(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := propValues.MarshalParcel(_data); _err != nil {
+		if _err := propValues.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(sharedMemoryFileCount)
@@ -150,7 +150,7 @@ func (p *VehicleCallbackProxy) OnPropertyEvent(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := propValues.MarshalParcel(_data); _err != nil {
+				if _err := propValues.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -181,7 +181,7 @@ func (p *VehicleCallbackProxy) OnPropertySetError(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := errors.MarshalParcel(_data); _err != nil {
+		if _err := errors.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -190,7 +190,7 @@ func (p *VehicleCallbackProxy) OnPropertySetError(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := errors.MarshalParcel(_data); _err != nil {
+				if _err := errors.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}

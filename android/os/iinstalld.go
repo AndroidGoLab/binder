@@ -356,7 +356,7 @@ func (p *InstalldProxy) CreateAppData(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := args.MarshalParcel(_data); _err != nil {
+		if _err := args.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -365,7 +365,7 @@ func (p *InstalldProxy) CreateAppData(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := args.MarshalParcel(_data); _err != nil {
+				if _err := args.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -396,6 +396,7 @@ func (p *InstalldProxy) CreateAppData(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -418,7 +419,7 @@ func (p *InstalldProxy) CreateAppDataBatched(
 			_data.WriteInt32(int32(len(args)))
 			for _, _item := range args {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -434,7 +435,7 @@ func (p *InstalldProxy) CreateAppDataBatched(
 					_data.WriteInt32(int32(len(args)))
 					for _, _item := range args {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _result, _err
 						}
 					}
@@ -480,6 +481,7 @@ func (p *InstalldProxy) CreateAppDataBatched(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -496,7 +498,7 @@ func (p *InstalldProxy) ReconcileSdkData(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := args.MarshalParcel(_data); _err != nil {
+		if _err := args.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -505,7 +507,7 @@ func (p *InstalldProxy) ReconcileSdkData(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := args.MarshalParcel(_data); _err != nil {
+				if _err := args.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -948,6 +950,7 @@ func (p *InstalldProxy) GetAppSize(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1036,6 +1039,7 @@ func (p *InstalldProxy) GetUserSize(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1124,6 +1128,7 @@ func (p *InstalldProxy) GetExternalSize(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1212,6 +1217,7 @@ func (p *InstalldProxy) GetAppCrates(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1281,6 +1287,7 @@ func (p *InstalldProxy) GetUserCrates(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1529,6 +1536,7 @@ func (p *InstalldProxy) Dexopt(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1672,6 +1680,7 @@ func (p *InstalldProxy) MergeProfiles(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1738,6 +1747,7 @@ func (p *InstalldProxy) DumpProfiles(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1799,6 +1809,7 @@ func (p *InstalldProxy) CopySystemProfile(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1993,6 +2004,7 @@ func (p *InstalldProxy) CreateProfileSnapshot(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2416,6 +2428,7 @@ func (p *InstalldProxy) DeleteOdex(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2501,6 +2514,7 @@ func (p *InstalldProxy) ReconcileSecondaryDexFile(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2567,6 +2581,7 @@ func (p *InstalldProxy) HashSecondaryDexFile(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2638,6 +2653,7 @@ func (p *InstalldProxy) IsQuotaSupported(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2709,6 +2725,7 @@ func (p *InstalldProxy) PrepareAppProfile(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2775,6 +2792,7 @@ func (p *InstalldProxy) SnapshotAppData(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -3196,6 +3214,7 @@ func (p *InstalldProxy) GetOdexVisibility(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -3206,6 +3225,10 @@ func (p *InstalldProxy) CreateFsveritySetupAuthToken(
 ) (IInstalldIFsveritySetupAuthToken, error) {
 	var _result IInstalldIFsveritySetupAuthToken
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInstalld)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInstalld, MethodIInstalldCreateFsveritySetupAuthToken)
@@ -3238,16 +3261,24 @@ func (p *InstalldProxy) CreateFsveritySetupAuthToken(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
 
-	_handle, _err := _reply.ReadStrongBinder()
+	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
 		return _result, _err
 	}
-	_result = NewInstalldIFsveritySetupAuthTokenProxy(binder.NewProxyBinder(p.Remote.Transport(), p.Remote.Identity(), _handle))
+	if _binder != nil {
+		_result = NewInstalldIFsveritySetupAuthTokenProxy(_binder)
+	}
+
 	return _result, nil
 }
 
@@ -3259,16 +3290,22 @@ func (p *InstalldProxy) EnableFsverity(
 ) (int32, error) {
 	var _result int32
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInstalld)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInstalld, MethodIInstalldEnableFsverity)
 	_compiledDescs := []string{
-		"Landroid/os/IInstalld/IFsveritySetupAuthToken;",
+		"Landroid/os/IInstalld$IFsveritySetupAuthToken;",
 		"Ljava/lang/String;",
 		"Ljava/lang/String;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, authToken.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(authToken), p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 		_data.WriteString16(filePath)
 		_data.WriteString16(packageName)
 	} else {
@@ -3276,7 +3313,9 @@ func (p *InstalldProxy) EnableFsverity(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, authToken.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(authToken), p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			case 1:
 				_data.WriteString16(filePath)
 			case 2:
@@ -3295,6 +3334,11 @@ func (p *InstalldProxy) EnableFsverity(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -3304,6 +3348,7 @@ func (p *InstalldProxy) EnableFsverity(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -3404,7 +3449,7 @@ func (s *InstalldStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -3443,7 +3488,7 @@ func (s *InstalldStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -3822,7 +3867,7 @@ func (s *InstalldStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -3849,7 +3894,7 @@ func (s *InstalldStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -4707,21 +4752,36 @@ func (s *InstalldStub) OnTransaction(
 		}
 		_result, _err := s.Impl.CreateFsveritySetupAuthToken(ctx, _arg_authFd, _arg_uid)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		binder.WriteBinderToParcel(ctx, _reply, _result.AsBinder(), s.Transport)
+		if _err := binder.WriteBinderToParcel(ctx, _reply, binder.InterfaceBinder(_result), s.Transport); _err != nil {
+			return nil, _err
+		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIInstalldEnableFsverity:
 		var _arg_authToken IInstalldIFsveritySetupAuthToken
 		{
-			_authTokenHandle, _err := _data.ReadStrongBinder()
+			_authTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_authToken = NewInstalldIFsveritySetupAuthTokenProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _authTokenHandle))
+			if _authTokenBinder != nil {
+				_arg_authToken = NewInstalldIFsveritySetupAuthTokenProxy(_authTokenBinder)
+			}
 		}
 		_arg_filePath, _err := _data.ReadString16()
 		if _err != nil {
@@ -4733,12 +4793,23 @@ func (s *InstalldStub) OnTransaction(
 		}
 		_result, _err := s.Impl.EnableFsverity(ctx, _arg_authToken, _arg_filePath, _arg_packageName)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(_result)
+		_replyOwned = false
 		return _reply, nil
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

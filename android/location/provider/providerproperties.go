@@ -1,6 +1,7 @@
 package provider
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -21,6 +22,7 @@ type ProviderProperties struct {
 var _ parcel.Parcelable = (*ProviderProperties)(nil)
 
 func (s *ProviderProperties) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteBool(s.HasNetworkRequirement)

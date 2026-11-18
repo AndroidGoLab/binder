@@ -1,6 +1,7 @@
 package credentials
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -16,6 +17,7 @@ type CreateCredentialRequest struct {
 var _ parcel.Parcelable = (*CreateCredentialRequest)(nil)
 
 func (s *CreateCredentialRequest) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteString(s.Type)

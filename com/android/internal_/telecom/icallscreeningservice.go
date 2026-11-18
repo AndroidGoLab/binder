@@ -47,6 +47,10 @@ func (p *CallScreeningServiceProxy) ScreenCall(
 	call androidTelecom.ParcelableCall,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorICallScreeningService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICallScreeningService, MethodICallScreeningServiceScreenCall)
@@ -55,9 +59,11 @@ func (p *CallScreeningServiceProxy) ScreenCall(
 		"Landroid/telecom/ParcelableCall;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, adapter.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(adapter), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(1)
-		if _err := call.MarshalParcel(_data); _err != nil {
+		if _err := call.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -65,10 +71,12 @@ func (p *CallScreeningServiceProxy) ScreenCall(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, adapter.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(adapter), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := call.MarshalParcel(_data); _err != nil {
+				if _err := call.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -110,11 +118,13 @@ func (s *CallScreeningServiceStub) OnTransaction(
 	case TransactionICallScreeningServiceScreenCall:
 		var _arg_adapter ICallScreeningAdapter
 		{
-			_adapterHandle, _err := _data.ReadStrongBinder()
+			_adapterBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_adapter = NewCallScreeningAdapterProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _adapterHandle))
+			if _adapterBinder != nil {
+				_arg_adapter = NewCallScreeningAdapterProxy(_adapterBinder)
+			}
 		}
 		var _arg_call androidTelecom.ParcelableCall
 		{

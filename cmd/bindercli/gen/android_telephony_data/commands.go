@@ -18,8 +18,9 @@ import (
 	"github.com/AndroidGoLab/binder/cmd/bindercli/output"
 	"github.com/spf13/cobra"
 
-	"github.com/AndroidGoLab/binder/android/telephony"
+	"github.com/AndroidGoLab/binder/android/net/types"
 	"github.com/AndroidGoLab/binder/android/telephony/data"
+	"github.com/AndroidGoLab/binder/com/android/internal_/telephony"
 )
 
 // Register adds all generated commands for this AIDL package to root.
@@ -38,6 +39,7 @@ func newCmdAndroidTelephonyDataIDataService() *cobra.Command {
 
 	cmd.AddCommand(newCmdAndroidTelephonyDataIDataService_CreateDataServiceProvider())
 	cmd.AddCommand(newCmdAndroidTelephonyDataIDataService_RemoveDataServiceProvider())
+	cmd.AddCommand(newCmdAndroidTelephonyDataIDataService_SetupDataCall())
 	cmd.AddCommand(newCmdAndroidTelephonyDataIDataService_DeactivateDataCall())
 	cmd.AddCommand(newCmdAndroidTelephonyDataIDataService_SetInitialAttachApn())
 	cmd.AddCommand(newCmdAndroidTelephonyDataIDataService_SetDataProfile())
@@ -149,6 +151,117 @@ func newCmdAndroidTelephonyDataIDataService_RemoveDataServiceProvider() *cobra.C
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 	cmd.Flags().Int32("slotId", 0, "slotId (int32)")
 	_ = cmd.MarkFlagRequired("slotId")
+
+	return cmd
+}
+
+func newCmdAndroidTelephonyDataIDataService_SetupDataCall() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "setup-data-call",
+		Short: "Call SetupDataCall(slotId int32, accessNetwork int32, dataProfile DataProfile, isRoaming bool, allowRoaming bool, reason int32, linkProperties *LinkProperties, pduSessionId int32, sliceInfo NetworkSliceInfo, trafficDescriptor TrafficDescriptor, matchAllRuleAllowed bool, callback IDataServiceCallback)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.telephony.data.IDataService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := data.NewDataServiceProxy(svc)
+
+			flagSlotId, err := cmd.Flags().GetInt32("slotId")
+			if err != nil {
+				return fmt.Errorf("reading flag slotId: %w", err)
+			}
+
+			flagAccessNetwork, err := cmd.Flags().GetInt32("accessNetwork")
+			if err != nil {
+				return fmt.Errorf("reading flag accessNetwork: %w", err)
+			}
+
+			var flagDataProfile data.DataProfile
+
+			flagIsRoaming, err := cmd.Flags().GetBool("isRoaming")
+			if err != nil {
+				return fmt.Errorf("reading flag isRoaming: %w", err)
+			}
+
+			flagAllowRoaming, err := cmd.Flags().GetBool("allowRoaming")
+			if err != nil {
+				return fmt.Errorf("reading flag allowRoaming: %w", err)
+			}
+
+			flagReason, err := cmd.Flags().GetInt32("reason")
+			if err != nil {
+				return fmt.Errorf("reading flag reason: %w", err)
+			}
+
+			var flagLinkProperties *types.LinkProperties
+			flagPduSessionId, err := cmd.Flags().GetInt32("pduSessionId")
+			if err != nil {
+				return fmt.Errorf("reading flag pduSessionId: %w", err)
+			}
+
+			var flagSliceInfo data.NetworkSliceInfo
+
+			var flagTrafficDescriptor data.TrafficDescriptor
+
+			flagMatchAllRuleAllowed, err := cmd.Flags().GetBool("matchAllRuleAllowed")
+			if err != nil {
+				return fmt.Errorf("reading flag matchAllRuleAllowed: %w", err)
+			}
+
+			flagCallbackName, err := cmd.Flags().GetString("callback")
+			if err != nil {
+				return fmt.Errorf("reading flag callback: %w", err)
+			}
+			flagCallbackBinder, err := conn.GetService(ctx, flagCallbackName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for callback: %w", flagCallbackName, err)
+			}
+			var flagCallback data.IDataServiceCallback = data.NewDataServiceCallbackProxy(flagCallbackBinder)
+
+			err = svcProxy.SetupDataCall(ctx, flagSlotId, flagAccessNetwork, flagDataProfile, flagIsRoaming, flagAllowRoaming, flagReason, flagLinkProperties, flagPduSessionId, flagSliceInfo, flagTrafficDescriptor, flagMatchAllRuleAllowed, flagCallback)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("slotId", 0, "slotId (int32)")
+	_ = cmd.MarkFlagRequired("slotId")
+	cmd.Flags().Int32("accessNetwork", 0, "accessNetwork (int32)")
+	_ = cmd.MarkFlagRequired("accessNetwork")
+	cmd.Flags().Bool("isRoaming", false, "isRoaming (bool)")
+	_ = cmd.MarkFlagRequired("isRoaming")
+	cmd.Flags().Bool("allowRoaming", false, "allowRoaming (bool)")
+	_ = cmd.MarkFlagRequired("allowRoaming")
+	cmd.Flags().Int32("reason", 0, "reason (int32)")
+	_ = cmd.MarkFlagRequired("reason")
+	cmd.Flags().Int32("pduSessionId", 0, "pduSessionId (int32)")
+	_ = cmd.MarkFlagRequired("pduSessionId")
+	cmd.Flags().Bool("matchAllRuleAllowed", false, "matchAllRuleAllowed (bool)")
+	_ = cmd.MarkFlagRequired("matchAllRuleAllowed")
+	cmd.Flags().String("callback", "", "callback (service name for IDataServiceCallback)")
+	_ = cmd.MarkFlagRequired("callback")
 
 	return cmd
 }

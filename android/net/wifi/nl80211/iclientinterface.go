@@ -95,6 +95,7 @@ func (p *ClientInterfaceProxy) GetPacketCounters(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -138,6 +139,7 @@ func (p *ClientInterfaceProxy) SignalPoll(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -168,6 +170,7 @@ func (p *ClientInterfaceProxy) GetMacAddress(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -198,6 +201,7 @@ func (p *ClientInterfaceProxy) GetInterfaceName(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -206,6 +210,10 @@ func (p *ClientInterfaceProxy) GetWifiScannerImpl(
 ) (IWifiScannerImpl, error) {
 	var _result IWifiScannerImpl
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIClientInterface)
 
@@ -219,16 +227,24 @@ func (p *ClientInterfaceProxy) GetWifiScannerImpl(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
 
-	_handle, _err := _reply.ReadStrongBinder()
+	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
 		return _result, _err
 	}
-	_result = NewWifiScannerImplProxy(binder.NewProxyBinder(p.Remote.Transport(), p.Remote.Identity(), _handle))
+	if _binder != nil {
+		_result = NewWifiScannerImplProxy(_binder)
+	}
+
 	return _result, nil
 }
 
@@ -239,6 +255,10 @@ func (p *ClientInterfaceProxy) SendMgmtFrame(
 	mcs int32,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIClientInterface)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIClientInterface, MethodIClientInterfaceSendMgmtFrame)
@@ -249,7 +269,9 @@ func (p *ClientInterfaceProxy) SendMgmtFrame(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteByteArray(frame)
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(mcs)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
@@ -258,7 +280,9 @@ func (p *ClientInterfaceProxy) SendMgmtFrame(
 			case 0:
 				_data.WriteByteArray(frame)
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 2:
 				_data.WriteInt32(mcs)
 			}
@@ -354,12 +378,25 @@ func (s *ClientInterfaceStub) OnTransaction(
 	case TransactionIClientInterfaceGetWifiScannerImpl:
 		_result, _err := s.Impl.GetWifiScannerImpl(ctx)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		binder.WriteBinderToParcel(ctx, _reply, _result.AsBinder(), s.Transport)
+		if _err := binder.WriteBinderToParcel(ctx, _reply, binder.InterfaceBinder(_result), s.Transport); _err != nil {
+			return nil, _err
+		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIClientInterfaceSendMgmtFrame:
 		var _arg_frame []byte
@@ -372,11 +409,13 @@ func (s *ClientInterfaceStub) OnTransaction(
 		}
 		var _arg_callback ISendMgmtFrameEvent
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewSendMgmtFrameEventProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewSendMgmtFrameEventProxy(_callbackBinder)
+			}
 		}
 		_arg_mcs, _err := _data.ReadInt32()
 		if _err != nil {

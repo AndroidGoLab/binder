@@ -1,6 +1,7 @@
 package types
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type AutofillId struct {
 var _ parcel.Parcelable = (*AutofillId)(nil)
 
 func (s *AutofillId) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.ViewId)

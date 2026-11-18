@@ -21,7 +21,7 @@ const (
 
 type IPacProxyInstalledListener interface {
 	AsBinder() binder.IBinder
-	OnPacProxyInstalled(ctx context.Context, network any, proxy any) error
+	OnPacProxyInstalled(ctx context.Context, network Network, proxy *ProxyInfo) error
 }
 
 type PacProxyInstalledListenerProxy struct {
@@ -42,14 +42,40 @@ var _ IPacProxyInstalledListener = (*PacProxyInstalledListenerProxy)(nil)
 
 func (p *PacProxyInstalledListenerProxy) OnPacProxyInstalled(
 	ctx context.Context,
-	network any,
-	proxy any,
+	network Network,
+	proxy *ProxyInfo,
 ) error {
+	if proxy != nil {
+		return fmt.Errorf("android.net.ProxyInfo proxy: %w", parcel.ErrIncompleteCodec)
+	}
 	_data := parcel.New()
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPacProxyInstalledListener)
-	// WARNING: param network (type any) cannot be serialized — type not resolved
-	// WARNING: param proxy (type any) cannot be serialized — type not resolved
+	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPacProxyInstalledListener, MethodIPacProxyInstalledListenerOnPacProxyInstalled)
+	_compiledDescs := []string{
+		"Landroid/net/Network;",
+		"Landroid/net/ProxyInfo;",
+	}
+	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+		_data.WriteInt32(1)
+		if _err := network.MarshalParcel(ctx, _data); _err != nil {
+			return _err
+		}
+		_data.WriteInt32(0)
+	} else {
+		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _, _pi := range _paramMap {
+			switch _pi {
+			case 0:
+				_data.WriteInt32(1)
+				if _err := network.MarshalParcel(ctx, _data); _err != nil {
+					return _err
+				}
+			case 1:
+				_data.WriteInt32(0)
+			}
+		}
+	}
 
 	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIPacProxyInstalledListener, MethodIPacProxyInstalledListenerOnPacProxyInstalled)
 	if _err != nil {
@@ -84,8 +110,28 @@ func (s *PacProxyInstalledListenerStub) OnTransaction(
 
 	switch code {
 	case TransactionIPacProxyInstalledListenerOnPacProxyInstalled:
-		var _arg_network any
-		var _arg_proxy any
+		var _arg_network Network
+		{
+			_nullInd, _err := _data.ReadInt32()
+			if _err != nil {
+				return nil, _err
+			}
+			if _nullInd != 0 {
+				if _err = _arg_network.UnmarshalParcel(_data); _err != nil {
+					return nil, _err
+				}
+			}
+		}
+		var _arg_proxy *ProxyInfo
+		{
+			_marker, _err := _data.ReadInt32()
+			if _err != nil {
+				return nil, _err
+			}
+			if _marker != 0 {
+				return nil, fmt.Errorf("android.net.ProxyInfo _arg_proxy: %w", parcel.ErrIncompleteCodec)
+			}
+		}
 		_err := s.Impl.OnPacProxyInstalled(ctx, _arg_network, _arg_proxy)
 		return nil, _err
 	default:
@@ -97,7 +143,7 @@ func (s *PacProxyInstalledListenerStub) OnTransaction(
 // provide to NewPacProxyInstalledListenerStub. It contains only the business methods,
 // without AsBinder (which is provided by the stub itself).
 type IPacProxyInstalledListenerServer interface {
-	OnPacProxyInstalled(ctx context.Context, network any, proxy any) error
+	OnPacProxyInstalled(ctx context.Context, network Network, proxy *ProxyInfo) error
 }
 
 type pacProxyInstalledListenerStubWrapper struct {
@@ -111,8 +157,8 @@ func (w *pacProxyInstalledListenerStubWrapper) AsBinder() binder.IBinder {
 
 func (w *pacProxyInstalledListenerStubWrapper) OnPacProxyInstalled(
 	ctx context.Context,
-	network any,
-	proxy any,
+	network Network,
+	proxy *ProxyInfo,
 ) error {
 	return w.impl.OnPacProxyInstalled(ctx, network, proxy)
 }

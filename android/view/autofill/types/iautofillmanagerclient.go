@@ -9,3 +9,18 @@ import (
 type IAutoFillManagerClient interface {
 	AsBinder() binder.IBinder
 }
+type AutoFillManagerClientProxy struct {
+	Remote binder.IBinder
+}
+
+func NewAutoFillManagerClientProxy(
+	remote binder.IBinder,
+) *AutoFillManagerClientProxy {
+	return &AutoFillManagerClientProxy{Remote: remote}
+}
+
+func (p *AutoFillManagerClientProxy) AsBinder() binder.IBinder {
+	return p.Remote
+}
+
+var _ IAutoFillManagerClient = (*AutoFillManagerClientProxy)(nil)

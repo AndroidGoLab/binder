@@ -70,11 +70,11 @@ func (p *RecognitionStatusCallbackProxy) OnKeyphraseDetected(
 	_data.WriteInterfaceToken(DescriptorIRecognitionStatusCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRecognitionStatusCallback, MethodIRecognitionStatusCallbackOnKeyphraseDetected)
 	_compiledDescs := []string{
-		"LSoundTrigger/KeyphraseRecognitionEvent;",
+		"Landroid/hardware/soundtrigger/SoundTrigger$KeyphraseRecognitionEvent;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := recognitionEvent.MarshalParcel(_data); _err != nil {
+		if _err := recognitionEvent.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -83,7 +83,7 @@ func (p *RecognitionStatusCallbackProxy) OnKeyphraseDetected(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := recognitionEvent.MarshalParcel(_data); _err != nil {
+				if _err := recognitionEvent.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -108,11 +108,11 @@ func (p *RecognitionStatusCallbackProxy) OnGenericSoundTriggerDetected(
 	_data.WriteInterfaceToken(DescriptorIRecognitionStatusCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRecognitionStatusCallback, MethodIRecognitionStatusCallbackOnGenericSoundTriggerDetected)
 	_compiledDescs := []string{
-		"LSoundTrigger/GenericRecognitionEvent;",
+		"Landroid/hardware/soundtrigger/SoundTrigger$GenericRecognitionEvent;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := recognitionEvent.MarshalParcel(_data); _err != nil {
+		if _err := recognitionEvent.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -121,7 +121,7 @@ func (p *RecognitionStatusCallbackProxy) OnGenericSoundTriggerDetected(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := recognitionEvent.MarshalParcel(_data); _err != nil {
+				if _err := recognitionEvent.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}

@@ -79,18 +79,18 @@ func (p *DescramblerProxy) Descramble(
 			_data.WriteInt32(int32(len(subSamples)))
 			for _, _item := range subSamples {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
 		}
 		_data.WriteInt32(1)
-		if _err := srcBuffer.MarshalParcel(_data); _err != nil {
+		if _err := srcBuffer.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt64(srcOffset)
 		_data.WriteInt32(1)
-		if _err := dstBuffer.MarshalParcel(_data); _err != nil {
+		if _err := dstBuffer.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt64(dstOffset)
@@ -107,21 +107,21 @@ func (p *DescramblerProxy) Descramble(
 					_data.WriteInt32(int32(len(subSamples)))
 					for _, _item := range subSamples {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _result, _err
 						}
 					}
 				}
 			case 2:
 				_data.WriteInt32(1)
-				if _err := srcBuffer.MarshalParcel(_data); _err != nil {
+				if _err := srcBuffer.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 3:
 				_data.WriteInt64(srcOffset)
 			case 4:
 				_data.WriteInt32(1)
-				if _err := dstBuffer.MarshalParcel(_data); _err != nil {
+				if _err := dstBuffer.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 5:
@@ -149,6 +149,7 @@ func (p *DescramblerProxy) Descramble(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -220,6 +221,7 @@ func (p *DescramblerProxy) RequiresSecureDecoderComponent(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 

@@ -10,25 +10,43 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: setDirectionality
           transaction_code_offset: 1
           params:
             - name: directionality
               type:
                 name: Directionality
+                binding:
+                    canonical: android.hardware.tests.extension.vibrator.Directionality
+                    package: android.hardware.tests.extension.vibrator
+                    type: Directionality
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: perform
           transaction_code_offset: 2
           params:
             - name: effect
               type:
                 name: VendorEffect
+                binding:
+                    canonical: android.hardware.tests.extension.vibrator.VendorEffect
+                    package: android.hardware.tests.extension.vibrator
+                    type: VendorEffect
             - name: callback
               type:
                 name: IVibratorCallback
+                binding:
+                    canonical: android.hardware.vibrator.IVibratorCallback
+                    package: android.hardware.vibrator
+                    type: IVibratorCallback
           return_type:
             name: int
+            binding:
+                canonical: int
       constants:
         - name: CAP_VENDOR_DIRECTIONALITY
           type: int

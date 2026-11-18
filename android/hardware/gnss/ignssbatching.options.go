@@ -1,6 +1,7 @@
 package gnss
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,6 +16,7 @@ type IGnssBatchingOptions struct {
 var _ parcel.Parcelable = (*IGnssBatchingOptions)(nil)
 
 func (s *IGnssBatchingOptions) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

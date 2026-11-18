@@ -1,6 +1,7 @@
 package displayhash
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type DisplayHash struct {
 var _ parcel.Parcelable = (*DisplayHash)(nil)
 
 func (s *DisplayHash) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt64(s.TimeMillis)

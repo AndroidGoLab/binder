@@ -1,6 +1,7 @@
 package media
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type TrackSecondaryOutputInfo struct {
 var _ parcel.Parcelable = (*TrackSecondaryOutputInfo)(nil)
 
 func (s *TrackSecondaryOutputInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

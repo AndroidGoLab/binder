@@ -1,6 +1,7 @@
 package ims
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -12,6 +13,7 @@ type MediaThreshold struct {
 var _ parcel.Parcelable = (*MediaThreshold)(nil)
 
 func (s *MediaThreshold) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(-1) // null RtpPacketLossRate

@@ -1,6 +1,7 @@
 package supplicant
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,6 +16,7 @@ type P2pClientEapolIpAddressInfo struct {
 var _ parcel.Parcelable = (*P2pClientEapolIpAddressInfo)(nil)
 
 func (s *P2pClientEapolIpAddressInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

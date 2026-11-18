@@ -1,6 +1,7 @@
 package wifi
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type IWifiChipEventCallbackIfaceInfo struct {
 var _ parcel.Parcelable = (*IWifiChipEventCallbackIfaceInfo)(nil)
 
 func (s *IWifiChipEventCallbackIfaceInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

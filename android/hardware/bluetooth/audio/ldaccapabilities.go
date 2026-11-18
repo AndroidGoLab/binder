@@ -1,6 +1,7 @@
 package audio
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -16,6 +17,7 @@ type LdacCapabilities struct {
 var _ parcel.Parcelable = (*LdacCapabilities)(nil)
 
 func (s *LdacCapabilities) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

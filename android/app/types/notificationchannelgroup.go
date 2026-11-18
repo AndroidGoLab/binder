@@ -1,6 +1,7 @@
 package types
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type NotificationChannelGroup struct {
 var _ parcel.Parcelable = (*NotificationChannelGroup)(nil)
 
 func (s *NotificationChannelGroup) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(0)     // placeholder (byte)1

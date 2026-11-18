@@ -109,6 +109,7 @@ func (p *TranscodingClientCallbackProxy) OpenFileDescriptor(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -224,7 +225,7 @@ func (p *TranscodingClientCallbackProxy) OnTranscodingFinished(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(sessionId)
 		_data.WriteInt32(1)
-		if _err := result.MarshalParcel(_data); _err != nil {
+		if _err := result.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -235,7 +236,7 @@ func (p *TranscodingClientCallbackProxy) OnTranscodingFinished(
 				_data.WriteInt32(sessionId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := result.MarshalParcel(_data); _err != nil {
+				if _err := result.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}

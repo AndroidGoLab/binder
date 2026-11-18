@@ -76,7 +76,7 @@ func (p *DesktopModeProxy) ShowDesktopApps(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(displayId)
 		_data.WriteInt32(1)
-		if _err := remoteTransition.MarshalParcel(_data); _err != nil {
+		if _err := remoteTransition.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -87,7 +87,7 @@ func (p *DesktopModeProxy) ShowDesktopApps(
 				_data.WriteInt32(displayId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := remoteTransition.MarshalParcel(_data); _err != nil {
+				if _err := remoteTransition.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -269,6 +269,7 @@ func (p *DesktopModeProxy) GetVisibleTaskCount(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -281,11 +282,11 @@ func (p *DesktopModeProxy) OnDesktopSplitSelectAnimComplete(
 	_data.WriteInterfaceToken(DescriptorIDesktopMode)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDesktopMode, MethodIDesktopModeOnDesktopSplitSelectAnimComplete)
 	_compiledDescs := []string{
-		"Landroid/app/ActivityManager/RunningTaskInfo;",
+		"Landroid/app/ActivityManager$RunningTaskInfo;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := taskInfo.MarshalParcel(_data); _err != nil {
+		if _err := taskInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -294,7 +295,7 @@ func (p *DesktopModeProxy) OnDesktopSplitSelectAnimComplete(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := taskInfo.MarshalParcel(_data); _err != nil {
+				if _err := taskInfo.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -315,6 +316,10 @@ func (p *DesktopModeProxy) SetTaskListener(
 	listener IDesktopTaskListener,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIDesktopMode)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDesktopMode, MethodIDesktopModeSetTaskListener)
@@ -322,13 +327,17 @@ func (p *DesktopModeProxy) SetTaskListener(
 		"Lcom/android/wm/shell/desktopmode/IDesktopTaskListener;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -455,11 +464,13 @@ func (s *DesktopModeStub) OnTransaction(
 	case TransactionIDesktopModeSetTaskListener:
 		var _arg_listener IDesktopTaskListener
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = NewDesktopTaskListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = NewDesktopTaskListenerProxy(_listenerBinder)
+			}
 		}
 		_err := s.Impl.SetTaskListener(ctx, _arg_listener)
 		return nil, _err

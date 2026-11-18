@@ -1,6 +1,7 @@
 package telecom
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type CallAudioState struct {
 var _ parcel.Parcelable = (*CallAudioState)(nil)
 
 func (s *CallAudioState) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(0) // placeholder (byte)(isMuted?1:0)

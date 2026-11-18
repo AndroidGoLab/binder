@@ -176,7 +176,7 @@ func (p *PhoneStateListenerProxy) OnServiceStateChanged(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := serviceState.MarshalParcel(_data); _err != nil {
+		if _err := serviceState.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -185,7 +185,7 @@ func (p *PhoneStateListenerProxy) OnServiceStateChanged(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := serviceState.MarshalParcel(_data); _err != nil {
+				if _err := serviceState.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -310,7 +310,7 @@ func (p *PhoneStateListenerProxy) OnCellLocationChanged(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := location.MarshalParcel(_data); _err != nil {
+		if _err := location.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -319,7 +319,7 @@ func (p *PhoneStateListenerProxy) OnCellLocationChanged(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := location.MarshalParcel(_data); _err != nil {
+				if _err := location.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -482,11 +482,11 @@ func (p *PhoneStateListenerProxy) OnSignalStrengthsChanged(
 	_data.WriteInterfaceToken(DescriptorIPhoneStateListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnSignalStrengthsChanged)
 	_compiledDescs := []string{
-		"Landroid/hardware/radio/network/SignalStrength;",
+		"Landroid/telephony/SignalStrength;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := signalStrength.MarshalParcel(_data); _err != nil {
+		if _err := signalStrength.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -495,7 +495,7 @@ func (p *PhoneStateListenerProxy) OnSignalStrengthsChanged(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := signalStrength.MarshalParcel(_data); _err != nil {
+				if _err := signalStrength.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -529,7 +529,7 @@ func (p *PhoneStateListenerProxy) OnCellInfoChanged(
 			_data.WriteInt32(int32(len(cellInfo)))
 			for _, _item := range cellInfo {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -545,7 +545,7 @@ func (p *PhoneStateListenerProxy) OnCellInfoChanged(
 					_data.WriteInt32(int32(len(cellInfo)))
 					for _, _item := range cellInfo {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -576,7 +576,7 @@ func (p *PhoneStateListenerProxy) OnPreciseCallStateChanged(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := callState.MarshalParcel(_data); _err != nil {
+		if _err := callState.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -585,7 +585,7 @@ func (p *PhoneStateListenerProxy) OnPreciseCallStateChanged(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := callState.MarshalParcel(_data); _err != nil {
+				if _err := callState.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -614,7 +614,7 @@ func (p *PhoneStateListenerProxy) OnPreciseDataConnectionStateChanged(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := dataConnectionState.MarshalParcel(_data); _err != nil {
+		if _err := dataConnectionState.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -623,7 +623,7 @@ func (p *PhoneStateListenerProxy) OnPreciseDataConnectionStateChanged(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := dataConnectionState.MarshalParcel(_data); _err != nil {
+				if _err := dataConnectionState.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -652,7 +652,7 @@ func (p *PhoneStateListenerProxy) OnDataConnectionRealTimeInfoChanged(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := dcRtInfo.MarshalParcel(_data); _err != nil {
+		if _err := dcRtInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -661,7 +661,7 @@ func (p *PhoneStateListenerProxy) OnDataConnectionRealTimeInfoChanged(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := dcRtInfo.MarshalParcel(_data); _err != nil {
+				if _err := dcRtInfo.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -882,7 +882,7 @@ func (p *PhoneStateListenerProxy) OnDisplayInfoChanged(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := telephonyDisplayInfo.MarshalParcel(_data); _err != nil {
+		if _err := telephonyDisplayInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -891,7 +891,7 @@ func (p *PhoneStateListenerProxy) OnDisplayInfoChanged(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := telephonyDisplayInfo.MarshalParcel(_data); _err != nil {
+				if _err := telephonyDisplayInfo.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -916,11 +916,11 @@ func (p *PhoneStateListenerProxy) OnPhoneCapabilityChanged(
 	_data.WriteInterfaceToken(DescriptorIPhoneStateListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnPhoneCapabilityChanged)
 	_compiledDescs := []string{
-		"Landroid/hardware/radio/config/PhoneCapability;",
+		"Landroid/telephony/PhoneCapability;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := capability.MarshalParcel(_data); _err != nil {
+		if _err := capability.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -929,7 +929,7 @@ func (p *PhoneStateListenerProxy) OnPhoneCapabilityChanged(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := capability.MarshalParcel(_data); _err != nil {
+				if _err := capability.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1027,7 +1027,7 @@ func (p *PhoneStateListenerProxy) OnCallStatesChanged(
 			_data.WriteInt32(int32(len(callStateList)))
 			for _, _item := range callStateList {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1043,7 +1043,7 @@ func (p *PhoneStateListenerProxy) OnCallStatesChanged(
 					_data.WriteInt32(int32(len(callStateList)))
 					for _, _item := range callStateList {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -1119,12 +1119,12 @@ func (p *PhoneStateListenerProxy) OnOutgoingEmergencyCall(
 	_data.WriteInterfaceToken(DescriptorIPhoneStateListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnOutgoingEmergencyCall)
 	_compiledDescs := []string{
-		"Landroid/hardware/radio/voice/EmergencyNumber;",
+		"Landroid/telephony/emergency/EmergencyNumber;",
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := placedEmergencyNumber.MarshalParcel(_data); _err != nil {
+		if _err := placedEmergencyNumber.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(subscriptionId)
@@ -1134,7 +1134,7 @@ func (p *PhoneStateListenerProxy) OnOutgoingEmergencyCall(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := placedEmergencyNumber.MarshalParcel(_data); _err != nil {
+				if _err := placedEmergencyNumber.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -1162,12 +1162,12 @@ func (p *PhoneStateListenerProxy) OnOutgoingEmergencySms(
 	_data.WriteInterfaceToken(DescriptorIPhoneStateListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnOutgoingEmergencySms)
 	_compiledDescs := []string{
-		"Landroid/hardware/radio/voice/EmergencyNumber;",
+		"Landroid/telephony/emergency/EmergencyNumber;",
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := sentEmergencyNumber.MarshalParcel(_data); _err != nil {
+		if _err := sentEmergencyNumber.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(subscriptionId)
@@ -1177,7 +1177,7 @@ func (p *PhoneStateListenerProxy) OnOutgoingEmergencySms(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := sentEmergencyNumber.MarshalParcel(_data); _err != nil {
+				if _err := sentEmergencyNumber.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -1245,7 +1245,7 @@ func (p *PhoneStateListenerProxy) OnImsCallDisconnectCauseChanged(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := imsReasonInfo.MarshalParcel(_data); _err != nil {
+		if _err := imsReasonInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -1254,7 +1254,7 @@ func (p *PhoneStateListenerProxy) OnImsCallDisconnectCauseChanged(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := imsReasonInfo.MarshalParcel(_data); _err != nil {
+				if _err := imsReasonInfo.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1291,7 +1291,7 @@ func (p *PhoneStateListenerProxy) OnRegistrationFailed(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := cellIdentity.MarshalParcel(_data); _err != nil {
+		if _err := cellIdentity.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(chosenPlmn)
@@ -1304,7 +1304,7 @@ func (p *PhoneStateListenerProxy) OnRegistrationFailed(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := cellIdentity.MarshalParcel(_data); _err != nil {
+				if _err := cellIdentity.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -1337,11 +1337,11 @@ func (p *PhoneStateListenerProxy) OnBarringInfoChanged(
 	_data.WriteInterfaceToken(DescriptorIPhoneStateListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPhoneStateListener, MethodIPhoneStateListenerOnBarringInfoChanged)
 	_compiledDescs := []string{
-		"Landroid/hardware/radio/network/BarringInfo;",
+		"Landroid/telephony/BarringInfo;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := barringInfo.MarshalParcel(_data); _err != nil {
+		if _err := barringInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -1350,7 +1350,7 @@ func (p *PhoneStateListenerProxy) OnBarringInfoChanged(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := barringInfo.MarshalParcel(_data); _err != nil {
+				if _err := barringInfo.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1384,7 +1384,7 @@ func (p *PhoneStateListenerProxy) OnPhysicalChannelConfigChanged(
 			_data.WriteInt32(int32(len(configs)))
 			for _, _item := range configs {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1400,7 +1400,7 @@ func (p *PhoneStateListenerProxy) OnPhysicalChannelConfigChanged(
 					_data.WriteInt32(int32(len(configs)))
 					for _, _item := range configs {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -1510,7 +1510,7 @@ func (p *PhoneStateListenerProxy) OnLinkCapacityEstimateChanged(
 			_data.WriteInt32(int32(len(linkCapacityEstimateList)))
 			for _, _item := range linkCapacityEstimateList {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1526,7 +1526,7 @@ func (p *PhoneStateListenerProxy) OnLinkCapacityEstimateChanged(
 					_data.WriteInt32(int32(len(linkCapacityEstimateList)))
 					for _, _item := range linkCapacityEstimateList {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -1557,7 +1557,7 @@ func (p *PhoneStateListenerProxy) OnMediaQualityStatusChanged(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := mediaQualityStatus.MarshalParcel(_data); _err != nil {
+		if _err := mediaQualityStatus.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -1566,7 +1566,7 @@ func (p *PhoneStateListenerProxy) OnMediaQualityStatusChanged(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := mediaQualityStatus.MarshalParcel(_data); _err != nil {
+				if _err := mediaQualityStatus.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}

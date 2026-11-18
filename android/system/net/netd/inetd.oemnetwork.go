@@ -1,6 +1,7 @@
 package netd
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type INetdOemNetwork struct {
 var _ parcel.Parcelable = (*INetdOemNetwork)(nil)
 
 func (s *INetdOemNetwork) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

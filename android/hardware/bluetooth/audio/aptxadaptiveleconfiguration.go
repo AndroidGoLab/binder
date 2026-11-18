@@ -1,6 +1,7 @@
 package audio
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -18,6 +19,7 @@ type AptxAdaptiveLeConfiguration struct {
 var _ parcel.Parcelable = (*AptxAdaptiveLeConfiguration)(nil)
 
 func (s *AptxAdaptiveLeConfiguration) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

@@ -50,11 +50,11 @@ func (p *SurfacePackageResultCallbackProxy) OnResult(
 	_data.WriteInterfaceToken(DescriptorISurfacePackageResultCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISurfacePackageResultCallback, MethodISurfacePackageResultCallbackOnResult)
 	_compiledDescs := []string{
-		"LSurfaceControlViewHost/SurfacePackage;",
+		"Landroid/view/SurfaceControlViewHost$SurfacePackage;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := result.MarshalParcel(_data); _err != nil {
+		if _err := result.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -63,7 +63,7 @@ func (p *SurfacePackageResultCallbackProxy) OnResult(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := result.MarshalParcel(_data); _err != nil {
+				if _err := result.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}

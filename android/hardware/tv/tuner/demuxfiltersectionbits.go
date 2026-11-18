@@ -1,6 +1,7 @@
 package tuner
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,6 +16,7 @@ type DemuxFilterSectionBits struct {
 var _ parcel.Parcelable = (*DemuxFilterSectionBits)(nil)
 
 func (s *DemuxFilterSectionBits) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

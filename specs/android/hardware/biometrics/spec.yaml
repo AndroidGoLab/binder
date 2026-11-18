@@ -13,49 +13,77 @@ interfaces:
             - name: requestReason
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onAuthenticationStopped
           transaction_code_offset: 1
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onAuthenticationSucceeded
           transaction_code_offset: 2
           params:
             - name: requestReason
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onAuthenticationFailed
           transaction_code_offset: 3
           params:
             - name: requestReason
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onAuthenticationAcquired
           transaction_code_offset: 4
           params:
             - name: biometricSourceType
               type:
                 name: BiometricSourceType
+                binding:
+                    canonical: android.hardware.biometrics.BiometricSourceType
+                    package: android.hardware.biometrics
+                    type: BiometricSourceType
               direction: in
             - name: requestReason
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: acquiredInfo
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IAuthService
       descriptor: android.hardware.biometrics.IAuthService
       methods:
@@ -65,14 +93,26 @@ interfaces:
             - name: sensorId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: callback
               type:
                 name: ITestSessionCallback
+                binding:
+                    canonical: android.hardware.biometrics.ITestSessionCallback
+                    package: android.hardware.biometrics
+                    type: ITestSessionCallback
             - name: opPackageName
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: ITestSession
+            binding:
+                canonical: android.hardware.biometrics.ITestSession
+                package: android.hardware.biometrics
+                type: ITestSession
           annotations:
             - EnforcePermission
         - name: getSensorProperties
@@ -81,16 +121,26 @@ interfaces:
             - name: opPackageName
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: List
+            binding:
+                canonical: List
             type_args:
                 - name: SensorPropertiesInternal
+                  binding:
+                    canonical: android.hardware.biometrics.SensorPropertiesInternal
+                    package: android.hardware.biometrics
+                    type: SensorPropertiesInternal
           annotations:
             - EnforcePermission
         - name: getUiPackage
           transaction_code_offset: 2
           return_type:
             name: String
+            binding:
+                canonical: String
           annotations:
             - EnforcePermission
         - name: authenticate
@@ -99,121 +149,199 @@ interfaces:
             - name: token
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
             - name: sessionId
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: receiver
               type:
                 name: IBiometricServiceReceiver
+                binding:
+                    canonical: android.hardware.biometrics.IBiometricServiceReceiver
+                    package: android.hardware.biometrics
+                    type: IBiometricServiceReceiver
             - name: opPackageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: promptInfo
               type:
                 name: PromptInfo
+                binding:
+                    canonical: android.hardware.biometrics.PromptInfo
+                    package: android.hardware.biometrics
+                    type: PromptInfo
               direction: in
           return_type:
             name: long
+            binding:
+                canonical: long
         - name: cancelAuthentication
           transaction_code_offset: 4
           params:
             - name: token
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
             - name: opPackageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: requestId
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: canAuthenticate
           transaction_code_offset: 5
           params:
             - name: opPackageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: authenticators
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: getLastAuthenticationTime
           transaction_code_offset: 6
           params:
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: authenticators
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: long
+            binding:
+                canonical: long
         - name: hasEnrolledBiometrics
           transaction_code_offset: 7
           params:
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: opPackageName
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: registerEnabledOnKeyguardCallback
           transaction_code_offset: 8
           params:
             - name: callback
               type:
                 name: IBiometricEnabledOnKeyguardCallback
+                binding:
+                    canonical: android.hardware.biometrics.IBiometricEnabledOnKeyguardCallback
+                    package: android.hardware.biometrics
+                    type: IBiometricEnabledOnKeyguardCallback
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: registerAuthenticationStateListener
           transaction_code_offset: 9
           params:
             - name: listener
               type:
                 name: AuthenticationStateListener
+                binding:
+                    canonical: android.hardware.biometrics.AuthenticationStateListener
+                    package: android.hardware.biometrics
+                    type: AuthenticationStateListener
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: unregisterAuthenticationStateListener
           transaction_code_offset: 10
           params:
             - name: listener
               type:
                 name: AuthenticationStateListener
+                binding:
+                    canonical: android.hardware.biometrics.AuthenticationStateListener
+                    package: android.hardware.biometrics
+                    type: AuthenticationStateListener
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: invalidateAuthenticatorIds
           transaction_code_offset: 11
           params:
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: fromSensorId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: callback
               type:
                 name: IInvalidationCallback
+                binding:
+                    canonical: android.hardware.biometrics.IInvalidationCallback
+                    package: android.hardware.biometrics
+                    type: IInvalidationCallback
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getAuthenticatorIds
           transaction_code_offset: 12
           params:
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: long
+            binding:
+                canonical: long
             is_array: true
         - name: resetLockoutTimeBound
           transaction_code_offset: 13
@@ -221,77 +349,119 @@ interfaces:
             - name: token
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
             - name: opPackageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: fromSensorId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: hardwareAuthToken
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: resetLockout
           transaction_code_offset: 14
           params:
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: hardwareAuthToken
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getButtonLabel
           transaction_code_offset: 15
           params:
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: opPackageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: authenticators
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: CharSequence
+            binding:
+                canonical: CharSequence
         - name: getPromptMessage
           transaction_code_offset: 16
           params:
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: opPackageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: authenticators
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: CharSequence
+            binding:
+                canonical: CharSequence
         - name: getSettingName
           transaction_code_offset: 17
           params:
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: opPackageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: authenticators
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: CharSequence
+            binding:
+                canonical: CharSequence
     - name: IBiometricAuthenticator
       descriptor: android.hardware.biometrics.IBiometricAuthenticator
       methods:
@@ -301,27 +471,47 @@ interfaces:
             - name: callback
               type:
                 name: ITestSessionCallback
+                binding:
+                    canonical: android.hardware.biometrics.ITestSessionCallback
+                    package: android.hardware.biometrics
+                    type: ITestSessionCallback
             - name: opPackageName
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: ITestSession
+            binding:
+                canonical: android.hardware.biometrics.ITestSession
+                package: android.hardware.biometrics
+                type: ITestSession
         - name: getSensorProperties
           transaction_code_offset: 1
           params:
             - name: opPackageName
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: SensorPropertiesInternal
+            binding:
+                canonical: android.hardware.biometrics.SensorPropertiesInternal
+                package: android.hardware.biometrics
+                type: SensorPropertiesInternal
         - name: dumpSensorServiceStateProto
           transaction_code_offset: 2
           params:
             - name: clearSchedulerBuffer
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: prepareForAuthentication
           transaction_code_offset: 3
@@ -329,122 +519,194 @@ interfaces:
             - name: requireConfirmation
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: token
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
             - name: operationId
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: sensorReceiver
               type:
                 name: IBiometricSensorReceiver
+                binding:
+                    canonical: android.hardware.biometrics.IBiometricSensorReceiver
+                    package: android.hardware.biometrics
+                    type: IBiometricSensorReceiver
             - name: opPackageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: requestId
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: cookie
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: allowBackgroundAuthentication
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: isForLegacyFingerprintManager
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: startPreparedClient
           transaction_code_offset: 4
           params:
             - name: cookie
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: cancelAuthenticationFromService
           transaction_code_offset: 5
           params:
             - name: token
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
             - name: opPackageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: requestId
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: isHardwareDetected
           transaction_code_offset: 6
           params:
             - name: opPackageName
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: hasEnrolledTemplates
           transaction_code_offset: 7
           params:
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: opPackageName
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: getLockoutModeForUser
           transaction_code_offset: 8
           params:
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: invalidateAuthenticatorId
           transaction_code_offset: 9
           params:
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: callback
               type:
                 name: IInvalidationCallback
+                binding:
+                    canonical: android.hardware.biometrics.IInvalidationCallback
+                    package: android.hardware.biometrics
+                    type: IInvalidationCallback
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getAuthenticatorId
           transaction_code_offset: 10
           params:
             - name: callingUserId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: long
+            binding:
+                canonical: long
         - name: resetLockout
           transaction_code_offset: 11
           params:
             - name: token
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
             - name: opPackageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: hardwareAuthToken
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IBiometricContextListener
       descriptor: android.hardware.biometrics.IBiometricContextListener
       oneway: true
@@ -455,24 +717,38 @@ interfaces:
             - name: FoldState
               type:
                 name: FoldState
+                binding:
+                    canonical: android.hardware.biometrics.IBiometricContextListener.FoldState
+                    package: android.hardware.biometrics
+                    type: IBiometricContextListener.FoldState
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onDisplayStateChanged
           transaction_code_offset: 1
           params:
             - name: displayState
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onHardwareIgnoreTouchesChanged
           transaction_code_offset: 2
           params:
             - name: shouldIgnore
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
       nested_types:
         - IBiometricContextListener.FoldState
     - name: IBiometricEnabledOnKeyguardCallback
@@ -485,11 +761,17 @@ interfaces:
             - name: enabled
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IBiometricSensorReceiver
       descriptor: android.hardware.biometrics.IBiometricSensorReceiver
       oneway: true
@@ -500,52 +782,80 @@ interfaces:
             - name: sensorId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: token
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onAuthenticationFailed
           transaction_code_offset: 1
           params:
             - name: sensorId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onError
           transaction_code_offset: 2
           params:
             - name: sensorId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: cookie
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: error
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: vendorCode
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onAcquired
           transaction_code_offset: 3
           params:
             - name: sensorId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: acquiredInfo
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: vendorCode
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IBiometricService
       descriptor: android.hardware.biometrics.IBiometricService
       methods:
@@ -555,14 +865,26 @@ interfaces:
             - name: sensorId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: callback
               type:
                 name: ITestSessionCallback
+                binding:
+                    canonical: android.hardware.biometrics.ITestSessionCallback
+                    package: android.hardware.biometrics
+                    type: ITestSessionCallback
             - name: opPackageName
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: ITestSession
+            binding:
+                canonical: android.hardware.biometrics.ITestSession
+                package: android.hardware.biometrics
+                type: ITestSession
           annotations:
             - EnforcePermission
         - name: getSensorProperties
@@ -571,10 +893,18 @@ interfaces:
             - name: opPackageName
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: List
+            binding:
+                canonical: List
             type_args:
                 - name: SensorPropertiesInternal
+                  binding:
+                    canonical: android.hardware.biometrics.SensorPropertiesInternal
+                    package: android.hardware.biometrics
+                    type: SensorPropertiesInternal
           annotations:
             - EnforcePermission
         - name: authenticate
@@ -583,24 +913,42 @@ interfaces:
             - name: token
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
             - name: operationId
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: receiver
               type:
                 name: IBiometricServiceReceiver
+                binding:
+                    canonical: android.hardware.biometrics.IBiometricServiceReceiver
+                    package: android.hardware.biometrics
+                    type: IBiometricServiceReceiver
             - name: opPackageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: promptInfo
               type:
                 name: PromptInfo
+                binding:
+                    canonical: android.hardware.biometrics.PromptInfo
+                    package: android.hardware.biometrics
+                    type: PromptInfo
               direction: in
           return_type:
             name: long
+            binding:
+                canonical: long
           annotations:
             - EnforcePermission
         - name: cancelAuthentication
@@ -609,14 +957,22 @@ interfaces:
             - name: token
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
             - name: opPackageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: requestId
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: canAuthenticate
@@ -625,17 +981,27 @@ interfaces:
             - name: opPackageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: callingUserId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: authenticators
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: int
+            binding:
+                canonical: int
           annotations:
             - EnforcePermission
         - name: getLastAuthenticationTime
@@ -644,11 +1010,17 @@ interfaces:
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: authenticators
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: long
+            binding:
+                canonical: long
           annotations:
             - EnforcePermission
         - name: hasEnrolledBiometrics
@@ -657,11 +1029,17 @@ interfaces:
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: opPackageName
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
           annotations:
             - EnforcePermission
         - name: registerAuthenticator
@@ -670,17 +1048,29 @@ interfaces:
             - name: id
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: modality
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: strength
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: authenticator
               type:
                 name: IBiometricAuthenticator
+                binding:
+                    canonical: android.hardware.biometrics.IBiometricAuthenticator
+                    package: android.hardware.biometrics
+                    type: IBiometricAuthenticator
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: registerEnabledOnKeyguardCallback
@@ -689,8 +1079,14 @@ interfaces:
             - name: callback
               type:
                 name: IBiometricEnabledOnKeyguardCallback
+                binding:
+                    canonical: android.hardware.biometrics.IBiometricEnabledOnKeyguardCallback
+                    package: android.hardware.biometrics
+                    type: IBiometricEnabledOnKeyguardCallback
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: onReadyForAuthentication
@@ -699,11 +1095,17 @@ interfaces:
             - name: requestId
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: cookie
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: invalidateAuthenticatorIds
@@ -712,14 +1114,24 @@ interfaces:
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: fromSensorId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: callback
               type:
                 name: IInvalidationCallback
+                binding:
+                    canonical: android.hardware.biometrics.IInvalidationCallback
+                    package: android.hardware.biometrics
+                    type: IInvalidationCallback
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: getAuthenticatorIds
@@ -728,8 +1140,12 @@ interfaces:
             - name: callingUserId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: long
+            binding:
+                canonical: long
             is_array: true
           annotations:
             - EnforcePermission
@@ -739,22 +1155,34 @@ interfaces:
             - name: token
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
             - name: opPackageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: fromSensorId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: hardwareAuthToken
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: resetLockout
@@ -763,13 +1191,19 @@ interfaces:
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: hardwareAuthToken
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: getCurrentStrength
@@ -778,8 +1212,12 @@ interfaces:
             - name: sensorId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: int
+            binding:
+                canonical: int
           annotations:
             - EnforcePermission
         - name: getCurrentModality
@@ -788,17 +1226,27 @@ interfaces:
             - name: opPackageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: callingUserId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: authenticators
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: int
+            binding:
+                canonical: int
           annotations:
             - EnforcePermission
         - name: getSupportedModalities
@@ -807,8 +1255,12 @@ interfaces:
             - name: authenticators
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: int
+            binding:
+                canonical: int
           annotations:
             - EnforcePermission
     - name: IBiometricServiceLockoutResetCallback
@@ -821,11 +1273,19 @@ interfaces:
             - name: sensorId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: callback
               type:
                 name: IRemoteCallback
+                binding:
+                    canonical: android.os.IRemoteCallback
+                    package: android.os
+                    type: IRemoteCallback
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IBiometricServiceReceiver
       descriptor: android.hardware.biometrics.IBiometricServiceReceiver
       oneway: true
@@ -836,53 +1296,81 @@ interfaces:
             - name: authenticationType
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onAuthenticationFailed
           transaction_code_offset: 1
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onError
           transaction_code_offset: 2
           params:
             - name: modality
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: error
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: vendorCode
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onAcquired
           transaction_code_offset: 3
           params:
             - name: acquiredInfo
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: message
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onDialogDismissed
           transaction_code_offset: 4
           params:
             - name: reason
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onSystemEvent
           transaction_code_offset: 5
           params:
             - name: event
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IBiometricStateListener
       descriptor: android.hardware.biometrics.IBiometricStateListener
       oneway: true
@@ -893,30 +1381,46 @@ interfaces:
             - name: newState
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onBiometricAction
           transaction_code_offset: 1
           params:
             - name: action
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onEnrollmentsChanged
           transaction_code_offset: 2
           params:
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: sensorId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: hasEnrollments
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IBiometricSysuiReceiver
       descriptor: android.hardware.biometrics.IBiometricSysuiReceiver
       oneway: true
@@ -927,41 +1431,61 @@ interfaces:
             - name: reason
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: credentialAttestation
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onTryAgainPressed
           transaction_code_offset: 1
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onDeviceCredentialPressed
           transaction_code_offset: 2
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onSystemEvent
           transaction_code_offset: 3
           params:
             - name: event
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onDialogAnimatedIn
           transaction_code_offset: 4
           params:
             - name: startFingerprintNow
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onStartFingerprintNow
           transaction_code_offset: 5
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IInvalidationCallback
       descriptor: android.hardware.biometrics.IInvalidationCallback
       methods:
@@ -969,6 +1493,8 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: ITestSession
       descriptor: android.hardware.biometrics.ITestSession
       methods:
@@ -978,8 +1504,12 @@ interfaces:
             - name: enableTestHal
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: startEnroll
@@ -988,8 +1518,12 @@ interfaces:
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: finishEnroll
@@ -998,8 +1532,12 @@ interfaces:
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: acceptAuthentication
@@ -1008,8 +1546,12 @@ interfaces:
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: rejectAuthentication
@@ -1018,8 +1560,12 @@ interfaces:
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: notifyAcquired
@@ -1028,11 +1574,17 @@ interfaces:
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: acquireInfo
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: notifyError
@@ -1041,11 +1593,17 @@ interfaces:
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: errorCode
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: cleanupInternalState
@@ -1054,8 +1612,12 @@ interfaces:
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
     - name: ITestSessionCallback
@@ -1068,16 +1630,24 @@ interfaces:
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onCleanupFinished
           transaction_code_offset: 1
           params:
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
 parcelables:
     - name: BiometricSourceType
     - name: ComponentInfoInternal

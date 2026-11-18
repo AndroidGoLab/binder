@@ -1,7 +1,10 @@
 package telephony
 
 import (
-	types "github.com/AndroidGoLab/binder/android/telephony/data/types"
+	"context"
+	"fmt"
+	types "github.com/AndroidGoLab/binder/android/net/types"
+	dataTypes "github.com/AndroidGoLab/binder/android/telephony/data/types"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,23 +17,28 @@ type PreciseDataConnectionState struct {
 	NetworkType             int32
 	FailCause               int32
 	NetworkValidationStatus int32
-	ApnSetting              *types.ApnSetting
+	LinkProperties          *types.LinkProperties
+	ApnSetting              *dataTypes.ApnSetting
 }
 
 var _ parcel.Parcelable = (*PreciseDataConnectionState)(nil)
 
 func (s *PreciseDataConnectionState) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.TransportType)
 	p.WriteInt32(s.Id)
 	p.WriteInt32(s.State)
 	p.WriteInt32(s.NetworkType)
-	p.WriteInt32(0) // null LinkProperties
+	if s.LinkProperties != nil {
+		return fmt.Errorf("android.net.LinkProperties PreciseDataConnectionState.LinkProperties: %w", parcel.ErrIncompleteCodec)
+	}
+	p.WriteInt32(0)
 	p.WriteInt32(s.FailCause)
 	if s.ApnSetting != nil {
 		p.WriteInt32(1)
-		if _err := s.ApnSetting.MarshalParcel(p); _err != nil {
+		if _err := s.ApnSetting.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {
@@ -62,14 +70,18 @@ func (s *PreciseDataConnectionState) UnmarshalParcel(
 		return _err
 	}
 	{
-		_opaqueFlag, _opaqueErr := p.ReadInt32()
-		if _opaqueErr != nil {
-			return _opaqueErr
+		if p.Len()-p.Position() < 4 {
+			return fmt.Errorf("android.net.LinkProperties PreciseDataConnectionState.LinkProperties: missing marker: %w", parcel.ErrIncompleteCodec)
 		}
-		if _opaqueFlag != 0 {
-			return nil // non-null LinkProperties: cannot skip unknown-size typed object
+		_present, _err := p.ReadInt32()
+		if _err != nil {
+			return _err
+		}
+		if _present != 0 {
+			return fmt.Errorf("android.net.LinkProperties PreciseDataConnectionState.LinkProperties: %w", parcel.ErrIncompleteCodec)
 		}
 	}
+	s.LinkProperties = nil
 	s.FailCause, _err = p.ReadInt32()
 	if _err != nil {
 		return _err
@@ -80,7 +92,7 @@ func (s *PreciseDataConnectionState) UnmarshalParcel(
 			return _err
 		}
 		if _flag != 0 {
-			s.ApnSetting = &types.ApnSetting{}
+			s.ApnSetting = &dataTypes.ApnSetting{}
 			if _err = s.ApnSetting.UnmarshalParcel(p); _err != nil {
 				return _err
 			}

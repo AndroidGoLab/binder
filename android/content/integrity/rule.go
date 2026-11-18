@@ -1,6 +1,7 @@
 package integrity
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -13,6 +14,7 @@ type Rule struct {
 var _ parcel.Parcelable = (*Rule)(nil)
 
 func (s *Rule) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(-1) // null Formula

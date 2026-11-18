@@ -1,6 +1,7 @@
 package media
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -16,6 +17,7 @@ type RtcpConfig struct {
 var _ parcel.Parcelable = (*RtcpConfig)(nil)
 
 func (s *RtcpConfig) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

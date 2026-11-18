@@ -178,6 +178,7 @@ func (p *DisplayEventConnectionProxy) GetLatestVsyncEventData(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -213,6 +214,7 @@ func (p *DisplayEventConnectionProxy) GetSchedulingPolicy(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -249,7 +251,7 @@ func (s *DisplayEventConnectionStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _arg_outChannel.MarshalParcel(_reply); _err != nil {
+		if _err := _arg_outChannel.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -278,7 +280,7 @@ func (s *DisplayEventConnectionStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -291,7 +293,7 @@ func (s *DisplayEventConnectionStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil

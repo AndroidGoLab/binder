@@ -1,6 +1,7 @@
 package supplicant
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,6 +16,7 @@ type DppConnectionKeys struct {
 var _ parcel.Parcelable = (*DppConnectionKeys)(nil)
 
 func (s *DppConnectionKeys) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

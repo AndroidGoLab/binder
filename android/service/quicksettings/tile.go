@@ -1,6 +1,7 @@
 package quicksettings
 
 import (
+	"context"
 	app "github.com/AndroidGoLab/binder/android/app"
 	drawable "github.com/AndroidGoLab/binder/android/graphics/drawable"
 	"github.com/AndroidGoLab/binder/parcel"
@@ -22,14 +23,15 @@ type Tile struct {
 var _ parcel.Parcelable = (*Tile)(nil)
 
 func (s *Tile) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(0) // placeholder (byte)1
-	if _err := s.Icon.MarshalParcel(p); _err != nil {
+	if _err := s.Icon.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(0) // placeholder (byte)1
-	if _err := s.PendingIntent.MarshalParcel(p); _err != nil {
+	if _err := s.PendingIntent.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(s.State)

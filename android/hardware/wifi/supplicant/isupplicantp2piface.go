@@ -404,6 +404,10 @@ func (p *SupplicantP2pIfaceProxy) AddNetwork(
 ) (ISupplicantP2pNetwork, error) {
 	var _result ISupplicantP2pNetwork
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISupplicantP2pIface)
 
@@ -417,16 +421,24 @@ func (p *SupplicantP2pIfaceProxy) AddNetwork(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
 
-	_handle, _err := _reply.ReadStrongBinder()
+	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
 		return _result, _err
 	}
-	_result = NewSupplicantP2pNetworkProxy(binder.NewProxyBinder(p.Remote.Transport(), p.Remote.Identity(), _handle))
+	if _binder != nil {
+		_result = NewSupplicantP2pNetworkProxy(_binder)
+	}
+
 	return _result, nil
 }
 
@@ -697,6 +709,7 @@ func (p *SupplicantP2pIfaceProxy) Connect(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -727,6 +740,7 @@ func (p *SupplicantP2pIfaceProxy) CreateNfcHandoverRequestMessage(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -757,6 +771,7 @@ func (p *SupplicantP2pIfaceProxy) CreateNfcHandoverSelectMessage(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -919,6 +934,7 @@ func (p *SupplicantP2pIfaceProxy) GetDeviceAddress(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -949,6 +965,7 @@ func (p *SupplicantP2pIfaceProxy) GetEdmg(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -996,6 +1013,7 @@ func (p *SupplicantP2pIfaceProxy) GetGroupCapability(
 		return _result, _err
 	}
 	_result = P2pGroupCapabilityMask(_raw)
+
 	return _result, nil
 }
 
@@ -1026,6 +1044,7 @@ func (p *SupplicantP2pIfaceProxy) GetName(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1035,6 +1054,10 @@ func (p *SupplicantP2pIfaceProxy) GetNetwork(
 ) (ISupplicantP2pNetwork, error) {
 	var _result ISupplicantP2pNetwork
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISupplicantP2pIface)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceGetNetwork)
@@ -1063,16 +1086,24 @@ func (p *SupplicantP2pIfaceProxy) GetNetwork(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
 
-	_handle, _err := _reply.ReadStrongBinder()
+	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
 		return _result, _err
 	}
-	_result = NewSupplicantP2pNetworkProxy(binder.NewProxyBinder(p.Remote.Transport(), p.Remote.Identity(), _handle))
+	if _binder != nil {
+		_result = NewSupplicantP2pNetworkProxy(_binder)
+	}
+
 	return _result, nil
 }
 
@@ -1119,6 +1150,7 @@ func (p *SupplicantP2pIfaceProxy) GetSsid(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1150,6 +1182,7 @@ func (p *SupplicantP2pIfaceProxy) GetType(
 		return _result, _err
 	}
 	_result = IfaceType(_raw)
+
 	return _result, nil
 }
 
@@ -1244,6 +1277,7 @@ func (p *SupplicantP2pIfaceProxy) ListNetworks(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1298,6 +1332,10 @@ func (p *SupplicantP2pIfaceProxy) RegisterCallback(
 	callback ISupplicantP2pIfaceCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISupplicantP2pIface)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISupplicantP2pIface, MethodISupplicantP2pIfaceRegisterCallback)
@@ -1305,13 +1343,17 @@ func (p *SupplicantP2pIfaceProxy) RegisterCallback(
 		"Landroid/hardware/wifi/supplicant/ISupplicantP2pIfaceCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -1326,6 +1368,11 @@ func (p *SupplicantP2pIfaceProxy) RegisterCallback(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1720,6 +1767,7 @@ func (p *SupplicantP2pIfaceProxy) RequestServiceDiscovery(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1766,7 +1814,7 @@ func (p *SupplicantP2pIfaceProxy) SetDisallowedFrequencies(
 			_data.WriteInt32(int32(len(ranges)))
 			for _, _item := range ranges {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1782,7 +1830,7 @@ func (p *SupplicantP2pIfaceProxy) SetDisallowedFrequencies(
 					_data.WriteInt32(int32(len(ranges)))
 					for _, _item := range ranges {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -2620,6 +2668,7 @@ func (p *SupplicantP2pIfaceProxy) StartWpsPinDisplay(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2897,7 +2946,7 @@ func (p *SupplicantP2pIfaceProxy) ConnectWithParams(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := connectInfo.MarshalParcel(_data); _err != nil {
+		if _err := connectInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -2906,7 +2955,7 @@ func (p *SupplicantP2pIfaceProxy) ConnectWithParams(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := connectInfo.MarshalParcel(_data); _err != nil {
+				if _err := connectInfo.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -2932,6 +2981,7 @@ func (p *SupplicantP2pIfaceProxy) ConnectWithParams(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2948,7 +2998,7 @@ func (p *SupplicantP2pIfaceProxy) FindWithParams(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := discoveryInfo.MarshalParcel(_data); _err != nil {
+		if _err := discoveryInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -2957,7 +3007,7 @@ func (p *SupplicantP2pIfaceProxy) FindWithParams(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := discoveryInfo.MarshalParcel(_data); _err != nil {
+				if _err := discoveryInfo.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -2995,7 +3045,7 @@ func (p *SupplicantP2pIfaceProxy) ConfigureExtListenWithParams(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := extListenInfo.MarshalParcel(_data); _err != nil {
+		if _err := extListenInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -3004,7 +3054,7 @@ func (p *SupplicantP2pIfaceProxy) ConfigureExtListenWithParams(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := extListenInfo.MarshalParcel(_data); _err != nil {
+				if _err := extListenInfo.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -3042,7 +3092,7 @@ func (p *SupplicantP2pIfaceProxy) AddGroupWithConfigurationParams(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := groupConfigurationParams.MarshalParcel(_data); _err != nil {
+		if _err := groupConfigurationParams.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -3051,7 +3101,7 @@ func (p *SupplicantP2pIfaceProxy) AddGroupWithConfigurationParams(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := groupConfigurationParams.MarshalParcel(_data); _err != nil {
+				if _err := groupConfigurationParams.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -3089,7 +3139,7 @@ func (p *SupplicantP2pIfaceProxy) CreateGroupOwner(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := groupOwnerInfo.MarshalParcel(_data); _err != nil {
+		if _err := groupOwnerInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -3098,7 +3148,7 @@ func (p *SupplicantP2pIfaceProxy) CreateGroupOwner(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := groupOwnerInfo.MarshalParcel(_data); _err != nil {
+				if _err := groupOwnerInfo.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -3232,12 +3282,25 @@ func (s *SupplicantP2pIfaceStub) OnTransaction(
 	case TransactionISupplicantP2pIfaceAddNetwork:
 		_result, _err := s.Impl.AddNetwork(ctx)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		binder.WriteBinderToParcel(ctx, _reply, _result.AsBinder(), s.Transport)
+		if _err := binder.WriteBinderToParcel(ctx, _reply, binder.InterfaceBinder(_result), s.Transport); _err != nil {
+			return nil, _err
+		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionISupplicantP2pIfaceAddUpnpService:
 		_arg_version, _err := _data.ReadInt32()
@@ -3466,12 +3529,25 @@ func (s *SupplicantP2pIfaceStub) OnTransaction(
 		}
 		_result, _err := s.Impl.GetNetwork(ctx, _arg_id)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		binder.WriteBinderToParcel(ctx, _reply, _result.AsBinder(), s.Transport)
+		if _err := binder.WriteBinderToParcel(ctx, _reply, binder.InterfaceBinder(_result), s.Transport); _err != nil {
+			return nil, _err
+		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionISupplicantP2pIfaceGetSsid:
 		var _arg_peerAddress []byte
@@ -3572,19 +3648,32 @@ func (s *SupplicantP2pIfaceStub) OnTransaction(
 	case TransactionISupplicantP2pIfaceRegisterCallback:
 		var _arg_callback ISupplicantP2pIfaceCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewSupplicantP2pIfaceCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewSupplicantP2pIfaceCallbackProxy(_callbackBinder)
+			}
 		}
 		_err := s.Impl.RegisterCallback(ctx, _arg_callback)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionISupplicantP2pIfaceReinvoke:
 		_arg_persistentNetworkId, _err := _data.ReadInt32()

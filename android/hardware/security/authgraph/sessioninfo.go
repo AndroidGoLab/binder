@@ -1,6 +1,7 @@
 package authgraph
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,6 +16,7 @@ type SessionInfo struct {
 var _ parcel.Parcelable = (*SessionInfo)(nil)
 
 func (s *SessionInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -24,14 +26,14 @@ func (s *SessionInfo) MarshalParcel(
 		p.WriteInt32(int32(len(s.SharedKeys)))
 		for _, _item := range s.SharedKeys {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}
 	}
 	p.WriteByteArray(s.SessionId)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.Signature.MarshalParcel(p); _err != nil {
+	if _err := s.Signature.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 

@@ -88,7 +88,7 @@ func (p *FaceServiceReceiverProxy) OnEnrollResult(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := face.MarshalParcel(_data); _err != nil {
+		if _err := face.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(remaining)
@@ -98,7 +98,7 @@ func (p *FaceServiceReceiverProxy) OnEnrollResult(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := face.MarshalParcel(_data); _err != nil {
+				if _err := face.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -170,7 +170,7 @@ func (p *FaceServiceReceiverProxy) OnAuthenticationSucceeded(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := face.MarshalParcel(_data); _err != nil {
+		if _err := face.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(_identity.UserID)
@@ -181,7 +181,7 @@ func (p *FaceServiceReceiverProxy) OnAuthenticationSucceeded(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := face.MarshalParcel(_data); _err != nil {
+				if _err := face.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -311,7 +311,7 @@ func (p *FaceServiceReceiverProxy) OnRemoved(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := face.MarshalParcel(_data); _err != nil {
+		if _err := face.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(remaining)
@@ -321,7 +321,7 @@ func (p *FaceServiceReceiverProxy) OnRemoved(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := face.MarshalParcel(_data); _err != nil {
+				if _err := face.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -501,7 +501,7 @@ func (p *FaceServiceReceiverProxy) OnAuthenticationFrame(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := frame.MarshalParcel(_data); _err != nil {
+		if _err := frame.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -510,7 +510,7 @@ func (p *FaceServiceReceiverProxy) OnAuthenticationFrame(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := frame.MarshalParcel(_data); _err != nil {
+				if _err := frame.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -539,7 +539,7 @@ func (p *FaceServiceReceiverProxy) OnEnrollmentFrame(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := frame.MarshalParcel(_data); _err != nil {
+		if _err := frame.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -548,7 +548,7 @@ func (p *FaceServiceReceiverProxy) OnEnrollmentFrame(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := frame.MarshalParcel(_data); _err != nil {
+				if _err := frame.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}

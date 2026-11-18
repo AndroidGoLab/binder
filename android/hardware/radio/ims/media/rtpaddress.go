@@ -1,6 +1,7 @@
 package media
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type RtpAddress struct {
 var _ parcel.Parcelable = (*RtpAddress)(nil)
 
 func (s *RtpAddress) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

@@ -1,6 +1,7 @@
 package nfc
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -13,6 +14,7 @@ type TechListParcel struct {
 var _ parcel.Parcelable = (*TechListParcel)(nil)
 
 func (s *TechListParcel) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.Count)

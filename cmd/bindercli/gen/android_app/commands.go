@@ -19,21 +19,28 @@ import (
 	"github.com/AndroidGoLab/binder/cmd/bindercli/output"
 	"github.com/spf13/cobra"
 
+	"github.com/AndroidGoLab/binder/android/accessibilityservice"
+	types2 "github.com/AndroidGoLab/binder/android/accessibilityservice/types"
 	"github.com/AndroidGoLab/binder/android/app"
 	"github.com/AndroidGoLab/binder/android/app/assist"
 	"github.com/AndroidGoLab/binder/android/app/backup"
 	"github.com/AndroidGoLab/binder/android/app/servertransaction"
 	"github.com/AndroidGoLab/binder/android/content"
+	"github.com/AndroidGoLab/binder/android/content/pm"
+	"github.com/AndroidGoLab/binder/android/content/pm/types"
 	"github.com/AndroidGoLab/binder/android/content/res"
 	"github.com/AndroidGoLab/binder/android/graphics"
 	"github.com/AndroidGoLab/binder/android/net"
 	os2 "github.com/AndroidGoLab/binder/android/os"
+	"github.com/AndroidGoLab/binder/android/service/notification"
 	"github.com/AndroidGoLab/binder/android/service/voice"
 	"github.com/AndroidGoLab/binder/android/view"
 	"github.com/AndroidGoLab/binder/android/view/autofill"
 	"github.com/AndroidGoLab/binder/android/view/translation"
 	"github.com/AndroidGoLab/binder/android/window"
+	app2 "github.com/AndroidGoLab/binder/com/android/internal_/app"
 	"github.com/AndroidGoLab/binder/com/android/internal_/infra"
+	os3 "github.com/AndroidGoLab/binder/com/android/internal_/os"
 	"github.com/AndroidGoLab/binder/com/android/internal_/policy"
 )
 
@@ -62,6 +69,7 @@ func Register(root *cobra.Command) {
 	root.AddCommand(newCmdAndroidAppIGameModeListener())
 	root.AddCommand(newCmdAndroidAppIGameStateListener())
 	root.AddCommand(newCmdAndroidAppIGrammaticalInflectionManager())
+	root.AddCommand(newCmdAndroidAppIInstantAppResolver())
 	root.AddCommand(newCmdAndroidAppIInstrumentationWatcher())
 	root.AddCommand(newCmdAndroidAppILocalWallpaperColorConsumer())
 	root.AddCommand(newCmdAndroidAppILocaleManager())
@@ -4775,6 +4783,8 @@ func newCmdAndroidAppIActivityManager() *cobra.Command {
 	cmd.AddCommand(newCmdAndroidAppIActivityManager_GetIntentSenderWithFeature())
 	cmd.AddCommand(newCmdAndroidAppIActivityManager_CancelIntentSender())
 	cmd.AddCommand(newCmdAndroidAppIActivityManager_GetInfoForIntentSender())
+	cmd.AddCommand(newCmdAndroidAppIActivityManager_RegisterIntentSenderCancelListenerEx())
+	cmd.AddCommand(newCmdAndroidAppIActivityManager_UnregisterIntentSenderCancelListener())
 	cmd.AddCommand(newCmdAndroidAppIActivityManager_EnterSafeMode())
 	cmd.AddCommand(newCmdAndroidAppIActivityManager_NoteWakeupAlarm())
 	cmd.AddCommand(newCmdAndroidAppIActivityManager_RemoveContentProvider())
@@ -4786,6 +4796,7 @@ func newCmdAndroidAppIActivityManager() *cobra.Command {
 	cmd.AddCommand(newCmdAndroidAppIActivityManager_MoveActivityTaskToBack())
 	cmd.AddCommand(newCmdAndroidAppIActivityManager_GetMemoryInfo())
 	cmd.AddCommand(newCmdAndroidAppIActivityManager_GetProcessesInErrorState())
+	cmd.AddCommand(newCmdAndroidAppIActivityManager_ClearApplicationUserData())
 	cmd.AddCommand(newCmdAndroidAppIActivityManager_StopAppForUser())
 	cmd.AddCommand(newCmdAndroidAppIActivityManager_RegisterForegroundServiceObserver())
 	cmd.AddCommand(newCmdAndroidAppIActivityManager_ForceStopPackage())
@@ -4800,6 +4811,7 @@ func newCmdAndroidAppIActivityManager() *cobra.Command {
 	cmd.AddCommand(newCmdAndroidAppIActivityManager_ResumeAppSwitches())
 	cmd.AddCommand(newCmdAndroidAppIActivityManager_BindBackupAgent())
 	cmd.AddCommand(newCmdAndroidAppIActivityManager_BackupAgentCreated())
+	cmd.AddCommand(newCmdAndroidAppIActivityManager_UnbindBackupAgent())
 	cmd.AddCommand(newCmdAndroidAppIActivityManager_HandleIncomingUser())
 	cmd.AddCommand(newCmdAndroidAppIActivityManager_AddPackageDependency())
 	cmd.AddCommand(newCmdAndroidAppIActivityManager_KillApplication())
@@ -4828,6 +4840,8 @@ func newCmdAndroidAppIActivityManager() *cobra.Command {
 	cmd.AddCommand(newCmdAndroidAppIActivityManager_RegisterProcessObserver())
 	cmd.AddCommand(newCmdAndroidAppIActivityManager_UnregisterProcessObserver())
 	cmd.AddCommand(newCmdAndroidAppIActivityManager_IsIntentSenderTargetedToPackage())
+	cmd.AddCommand(newCmdAndroidAppIActivityManager_UpdatePersistentConfiguration())
+	cmd.AddCommand(newCmdAndroidAppIActivityManager_UpdatePersistentConfigurationWithAttribution())
 	cmd.AddCommand(newCmdAndroidAppIActivityManager_GetProcessPss())
 	cmd.AddCommand(newCmdAndroidAppIActivityManager_ShowBootMessage())
 	cmd.AddCommand(newCmdAndroidAppIActivityManager_KillAllBackgroundProcesses())
@@ -4841,6 +4855,7 @@ func newCmdAndroidAppIActivityManager() *cobra.Command {
 	cmd.AddCommand(newCmdAndroidAppIActivityManager_GetLaunchedFromUid())
 	cmd.AddCommand(newCmdAndroidAppIActivityManager_UnstableProviderDied())
 	cmd.AddCommand(newCmdAndroidAppIActivityManager_IsIntentSenderAnActivity())
+	cmd.AddCommand(newCmdAndroidAppIActivityManager_StartActivityAsUser())
 	cmd.AddCommand(newCmdAndroidAppIActivityManager_StartActivityAsUserWithFeature())
 	cmd.AddCommand(newCmdAndroidAppIActivityManager_StopUser())
 	cmd.AddCommand(newCmdAndroidAppIActivityManager_StopUserWithDelayedLocking())
@@ -4910,6 +4925,7 @@ func newCmdAndroidAppIActivityManager() *cobra.Command {
 	cmd.AddCommand(newCmdAndroidAppIActivityManager_SetRenderThread())
 	cmd.AddCommand(newCmdAndroidAppIActivityManager_SetHasTopUi())
 	cmd.AddCommand(newCmdAndroidAppIActivityManager_CancelTaskWindowTransition())
+	cmd.AddCommand(newCmdAndroidAppIActivityManager_ScheduleApplicationInfoChanged())
 	cmd.AddCommand(newCmdAndroidAppIActivityManager_SetPersistentVrThread())
 	cmd.AddCommand(newCmdAndroidAppIActivityManager_WaitForNetworkStateUpdate())
 	cmd.AddCommand(newCmdAndroidAppIActivityManager_BackgroundAllowlistUid())
@@ -8350,7 +8366,7 @@ func newCmdAndroidAppIActivityManager_StopServiceToken() *cobra.Command {
 func newCmdAndroidAppIActivityManager_SetProcessLimit() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "set-process-limit",
-		Short: "Call SetProcessLimit(max int32)",
+		Short: "Call SetProcessLimit(max_ int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
 			ctx := context.Background()
 
@@ -8373,12 +8389,12 @@ func newCmdAndroidAppIActivityManager_SetProcessLimit() *cobra.Command {
 
 			svcProxy := app.NewActivityManagerProxy(svc)
 
-			flagMax, err := cmd.Flags().GetInt32("max")
+			flagMax_, err := cmd.Flags().GetInt32("max_")
 			if err != nil {
-				return fmt.Errorf("reading flag max: %w", err)
+				return fmt.Errorf("reading flag max_: %w", err)
 			}
 
-			err = svcProxy.SetProcessLimit(ctx, flagMax)
+			err = svcProxy.SetProcessLimit(ctx, flagMax_)
 			if err != nil {
 				return err
 			}
@@ -8391,8 +8407,8 @@ func newCmdAndroidAppIActivityManager_SetProcessLimit() *cobra.Command {
 	}
 
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
-	cmd.Flags().Int32("max", 0, "max (int32)")
-	_ = cmd.MarkFlagRequired("max")
+	cmd.Flags().Int32("max_", 0, "max_ (int32)")
+	_ = cmd.MarkFlagRequired("max_")
 
 	return cmd
 }
@@ -9468,6 +9484,140 @@ func newCmdAndroidAppIActivityManager_GetInfoForIntentSender() *cobra.Command {
 	return cmd
 }
 
+func newCmdAndroidAppIActivityManager_RegisterIntentSenderCancelListenerEx() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "register-intent-sender-cancel-listener-ex",
+		Short: "Call RegisterIntentSenderCancelListenerEx(sender IIntentSender, receiver IResultReceiver) -> bool",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.app.IActivityManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := app.NewActivityManagerProxy(svc)
+
+			flagSenderName, err := cmd.Flags().GetString("sender")
+			if err != nil {
+				return fmt.Errorf("reading flag sender: %w", err)
+			}
+			flagSenderBinder, err := conn.GetService(ctx, flagSenderName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for sender: %w", flagSenderName, err)
+			}
+			var flagSender content.IIntentSender = content.NewIntentSenderProxy(flagSenderBinder)
+
+			flagReceiverName, err := cmd.Flags().GetString("receiver")
+			if err != nil {
+				return fmt.Errorf("reading flag receiver: %w", err)
+			}
+			flagReceiverBinder, err := conn.GetService(ctx, flagReceiverName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for receiver: %w", flagReceiverName, err)
+			}
+			var flagReceiver os3.IResultReceiver = os3.NewResultReceiverProxy(flagReceiverBinder)
+
+			result, err := svcProxy.RegisterIntentSenderCancelListenerEx(ctx, flagSender, flagReceiver)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("sender", "", "sender (service name for IIntentSender)")
+	_ = cmd.MarkFlagRequired("sender")
+	cmd.Flags().String("receiver", "", "receiver (service name for IResultReceiver)")
+	_ = cmd.MarkFlagRequired("receiver")
+
+	return cmd
+}
+
+func newCmdAndroidAppIActivityManager_UnregisterIntentSenderCancelListener() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "unregister-intent-sender-cancel-listener",
+		Short: "Call UnregisterIntentSenderCancelListener(sender IIntentSender, receiver IResultReceiver)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.app.IActivityManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := app.NewActivityManagerProxy(svc)
+
+			flagSenderName, err := cmd.Flags().GetString("sender")
+			if err != nil {
+				return fmt.Errorf("reading flag sender: %w", err)
+			}
+			flagSenderBinder, err := conn.GetService(ctx, flagSenderName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for sender: %w", flagSenderName, err)
+			}
+			var flagSender content.IIntentSender = content.NewIntentSenderProxy(flagSenderBinder)
+
+			flagReceiverName, err := cmd.Flags().GetString("receiver")
+			if err != nil {
+				return fmt.Errorf("reading flag receiver: %w", err)
+			}
+			flagReceiverBinder, err := conn.GetService(ctx, flagReceiverName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for receiver: %w", flagReceiverName, err)
+			}
+			var flagReceiver os3.IResultReceiver = os3.NewResultReceiverProxy(flagReceiverBinder)
+
+			err = svcProxy.UnregisterIntentSenderCancelListener(ctx, flagSender, flagReceiver)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("sender", "", "sender (service name for IIntentSender)")
+	_ = cmd.MarkFlagRequired("sender")
+	cmd.Flags().String("receiver", "", "receiver (service name for IResultReceiver)")
+	_ = cmd.MarkFlagRequired("receiver")
+
+	return cmd
+}
+
 func newCmdAndroidAppIActivityManager_EnterSafeMode() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "enter-safe-mode",
@@ -10128,6 +10278,75 @@ func newCmdAndroidAppIActivityManager_GetProcessesInErrorState() *cobra.Command 
 	}
 
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidAppIActivityManager_ClearApplicationUserData() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "clear-application-user-data",
+		Short: "Call ClearApplicationUserData(packageName string, keepState bool, observer IPackageDataObserver) -> bool",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.app.IActivityManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := app.NewActivityManagerProxy(svc)
+
+			flagPackageName, err := cmd.Flags().GetString("packageName")
+			if err != nil {
+				return fmt.Errorf("reading flag packageName: %w", err)
+			}
+
+			flagKeepState, err := cmd.Flags().GetBool("keepState")
+			if err != nil {
+				return fmt.Errorf("reading flag keepState: %w", err)
+			}
+
+			flagObserverName, err := cmd.Flags().GetString("observer")
+			if err != nil {
+				return fmt.Errorf("reading flag observer: %w", err)
+			}
+			flagObserverBinder, err := conn.GetService(ctx, flagObserverName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for observer: %w", flagObserverName, err)
+			}
+			var flagObserver types.IPackageDataObserver = pm.NewPackageDataObserverProxy(flagObserverBinder)
+
+			result, err := svcProxy.ClearApplicationUserData(ctx, flagPackageName, flagKeepState, flagObserver)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("packageName", "", "packageName (string)")
+	_ = cmd.MarkFlagRequired("packageName")
+	cmd.Flags().Bool("keepState", false, "keepState (bool)")
+	_ = cmd.MarkFlagRequired("keepState")
+	cmd.Flags().String("observer", "", "observer (service name for IPackageDataObserver)")
+	_ = cmd.MarkFlagRequired("observer")
 
 	return cmd
 }
@@ -10897,6 +11116,51 @@ func newCmdAndroidAppIActivityManager_BackupAgentCreated() *cobra.Command {
 	return cmd
 }
 
+func newCmdAndroidAppIActivityManager_UnbindBackupAgent() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "unbind-backup-agent",
+		Short: "Call UnbindBackupAgent(appInfo ApplicationInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.app.IActivityManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := app.NewActivityManagerProxy(svc)
+
+			var flagAppInfo types.ApplicationInfo
+
+			err = svcProxy.UnbindBackupAgent(ctx, flagAppInfo)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
 func newCmdAndroidAppIActivityManager_HandleIncomingUser() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "handle-incoming-user",
@@ -11578,7 +11842,7 @@ func newCmdAndroidAppIActivityManager_HandleApplicationStrictModeViolation() *co
 func newCmdAndroidAppIActivityManager_RegisterStrictModeCallback() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "register-strict-mode-callback",
-		Short: "Call RegisterStrictModeCallback(binder binder.IBinder)",
+		Short: "Call RegisterStrictModeCallback(binder_ binder.IBinder)",
 		RunE: func(cmd *cobra.Command, args []string) error {
 			ctx := context.Background()
 
@@ -11601,16 +11865,16 @@ func newCmdAndroidAppIActivityManager_RegisterStrictModeCallback() *cobra.Comman
 
 			svcProxy := app.NewActivityManagerProxy(svc)
 
-			flagBinderName, err := cmd.Flags().GetString("binder")
+			flagBinder_Name, err := cmd.Flags().GetString("binder_")
 			if err != nil {
-				return fmt.Errorf("reading flag binder: %w", err)
+				return fmt.Errorf("reading flag binder_: %w", err)
 			}
-			flagBinder, err := conn.GetService(ctx, flagBinderName)
+			flagBinder_, err := conn.GetService(ctx, flagBinder_Name)
 			if err != nil {
-				return fmt.Errorf("resolving binder %q: %w", flagBinderName, err)
+				return fmt.Errorf("resolving binder %q: %w", flagBinder_Name, err)
 			}
 
-			err = svcProxy.RegisterStrictModeCallback(ctx, flagBinder)
+			err = svcProxy.RegisterStrictModeCallback(ctx, flagBinder_)
 			if err != nil {
 				return err
 			}
@@ -11623,8 +11887,8 @@ func newCmdAndroidAppIActivityManager_RegisterStrictModeCallback() *cobra.Comman
 	}
 
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
-	cmd.Flags().String("binder", "", "binder (service name)")
-	_ = cmd.MarkFlagRequired("binder")
+	cmd.Flags().String("binder_", "", "binder_ (service name)")
+	_ = cmd.MarkFlagRequired("binder_")
 
 	return cmd
 }
@@ -12493,6 +12757,110 @@ func newCmdAndroidAppIActivityManager_IsIntentSenderTargetedToPackage() *cobra.C
 	return cmd
 }
 
+func newCmdAndroidAppIActivityManager_UpdatePersistentConfiguration() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "update-persistent-configuration",
+		Short: "Call UpdatePersistentConfiguration(values Configuration)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.app.IActivityManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := app.NewActivityManagerProxy(svc)
+
+			var flagValues res.Configuration
+
+			err = svcProxy.UpdatePersistentConfiguration(ctx, flagValues)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidAppIActivityManager_UpdatePersistentConfigurationWithAttribution() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "update-persistent-configuration-with-attribution",
+		Short: "Call UpdatePersistentConfigurationWithAttribution(values Configuration, callingPackageName string, callingAttributionTag string)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.app.IActivityManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := app.NewActivityManagerProxy(svc)
+
+			var flagValues res.Configuration
+
+			flagCallingPackageName, err := cmd.Flags().GetString("callingPackageName")
+			if err != nil {
+				return fmt.Errorf("reading flag callingPackageName: %w", err)
+			}
+
+			flagCallingAttributionTag, err := cmd.Flags().GetString("callingAttributionTag")
+			if err != nil {
+				return fmt.Errorf("reading flag callingAttributionTag: %w", err)
+			}
+
+			err = svcProxy.UpdatePersistentConfigurationWithAttribution(ctx, flagValues, flagCallingPackageName, flagCallingAttributionTag)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callingPackageName", "", "callingPackageName (string)")
+	_ = cmd.MarkFlagRequired("callingPackageName")
+	cmd.Flags().String("callingAttributionTag", "", "callingAttributionTag (string)")
+	_ = cmd.MarkFlagRequired("callingAttributionTag")
+
+	return cmd
+}
+
 func newCmdAndroidAppIActivityManager_GetProcessPss() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "get-process-pss",
@@ -13182,6 +13550,106 @@ func newCmdAndroidAppIActivityManager_IsIntentSenderAnActivity() *cobra.Command 
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 	cmd.Flags().String("sender", "", "sender (service name for IIntentSender)")
 	_ = cmd.MarkFlagRequired("sender")
+
+	return cmd
+}
+
+func newCmdAndroidAppIActivityManager_StartActivityAsUser() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "start-activity-as-user",
+		Short: "Call StartActivityAsUser(caller IApplicationThread, intent Intent, resolvedType string, resultTo binder.IBinder, resultWho string, requestCode int32, flags int32, profilerInfo ProfilerInfo, options Bundle) -> int32",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.app.IActivityManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := app.NewActivityManagerProxy(svc)
+
+			flagCallerName, err := cmd.Flags().GetString("caller")
+			if err != nil {
+				return fmt.Errorf("reading flag caller: %w", err)
+			}
+			flagCallerBinder, err := conn.GetService(ctx, flagCallerName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for caller: %w", flagCallerName, err)
+			}
+			var flagCaller app.IApplicationThread = app.NewApplicationThreadProxy(flagCallerBinder)
+
+			var flagIntent content.Intent
+
+			flagResolvedType, err := cmd.Flags().GetString("resolvedType")
+			if err != nil {
+				return fmt.Errorf("reading flag resolvedType: %w", err)
+			}
+
+			flagResultToName, err := cmd.Flags().GetString("resultTo")
+			if err != nil {
+				return fmt.Errorf("reading flag resultTo: %w", err)
+			}
+			flagResultTo, err := conn.GetService(ctx, flagResultToName)
+			if err != nil {
+				return fmt.Errorf("resolving binder %q: %w", flagResultToName, err)
+			}
+
+			flagResultWho, err := cmd.Flags().GetString("resultWho")
+			if err != nil {
+				return fmt.Errorf("reading flag resultWho: %w", err)
+			}
+
+			flagRequestCode, err := cmd.Flags().GetInt32("requestCode")
+			if err != nil {
+				return fmt.Errorf("reading flag requestCode: %w", err)
+			}
+
+			flagFlags, err := cmd.Flags().GetInt32("flags")
+			if err != nil {
+				return fmt.Errorf("reading flag flags: %w", err)
+			}
+
+			var flagProfilerInfo app.ProfilerInfo
+
+			var flagOptions os2.Bundle
+
+			result, err := svcProxy.StartActivityAsUser(ctx, flagCaller, flagIntent, flagResolvedType, flagResultTo, flagResultWho, flagRequestCode, flagFlags, flagProfilerInfo, flagOptions)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("caller", "", "caller (service name for IApplicationThread)")
+	_ = cmd.MarkFlagRequired("caller")
+	cmd.Flags().String("resolvedType", "", "resolvedType (string)")
+	_ = cmd.MarkFlagRequired("resolvedType")
+	cmd.Flags().String("resultTo", "", "resultTo (service name)")
+	_ = cmd.MarkFlagRequired("resultTo")
+	cmd.Flags().String("resultWho", "", "resultWho (string)")
+	_ = cmd.MarkFlagRequired("resultWho")
+	cmd.Flags().Int32("requestCode", 0, "requestCode (int32)")
+	_ = cmd.MarkFlagRequired("requestCode")
+	cmd.Flags().Int32("flags", 0, "flags (int32)")
+	_ = cmd.MarkFlagRequired("flags")
 
 	return cmd
 }
@@ -16920,6 +17388,60 @@ func newCmdAndroidAppIActivityManager_CancelTaskWindowTransition() *cobra.Comman
 	return cmd
 }
 
+func newCmdAndroidAppIActivityManager_ScheduleApplicationInfoChanged() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "schedule-application-info-changed",
+		Short: "Call ScheduleApplicationInfoChanged(packageNames []string)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.app.IActivityManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := app.NewActivityManagerProxy(svc)
+
+			flagPackageNamesStr, err := cmd.Flags().GetString("packageNames")
+			if err != nil {
+				return fmt.Errorf("reading flag packageNames: %w", err)
+			}
+			var flagPackageNames []string
+			if flagPackageNamesStr != "" {
+				flagPackageNames = strings.Split(flagPackageNamesStr, ",")
+			}
+
+			err = svcProxy.ScheduleApplicationInfoChanged(ctx, flagPackageNames)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("packageNames", "", "packageNames (comma-separated)")
+	_ = cmd.MarkFlagRequired("packageNames")
+
+	return cmd
+}
+
 func newCmdAndroidAppIActivityManager_SetPersistentVrThread() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "set-persistent-vr-thread",
@@ -19507,8 +20029,20 @@ func newCmdAndroidAppIActivityTaskManager() *cobra.Command {
 	}
 
 	cmd.AddCommand(newCmdAndroidAppIActivityTaskManager_StartActivity())
+	cmd.AddCommand(newCmdAndroidAppIActivityTaskManager_StartActivities())
+	cmd.AddCommand(newCmdAndroidAppIActivityTaskManager_StartActivityAsUser())
+	cmd.AddCommand(newCmdAndroidAppIActivityTaskManager_StartNextMatchingActivity())
+	cmd.AddCommand(newCmdAndroidAppIActivityTaskManager_StartActivityIntentSender())
+	cmd.AddCommand(newCmdAndroidAppIActivityTaskManager_StartActivityAndWait())
+	cmd.AddCommand(newCmdAndroidAppIActivityTaskManager_StartActivityWithConfig())
+	cmd.AddCommand(newCmdAndroidAppIActivityTaskManager_StartVoiceActivity())
 	cmd.AddCommand(newCmdAndroidAppIActivityTaskManager_GetVoiceInteractorPackageName())
+	cmd.AddCommand(newCmdAndroidAppIActivityTaskManager_StartAssistantActivity())
+	cmd.AddCommand(newCmdAndroidAppIActivityTaskManager_StartActivityFromGameSession())
+	cmd.AddCommand(newCmdAndroidAppIActivityTaskManager_StartRecentsActivity())
 	cmd.AddCommand(newCmdAndroidAppIActivityTaskManager_StartActivityFromRecents())
+	cmd.AddCommand(newCmdAndroidAppIActivityTaskManager_StartActivityAsCaller())
+	cmd.AddCommand(newCmdAndroidAppIActivityTaskManager_IsActivityStartAllowedOnDisplay())
 	cmd.AddCommand(newCmdAndroidAppIActivityTaskManager_UnhandledBack())
 	cmd.AddCommand(newCmdAndroidAppIActivityTaskManager_GetActivityClientController())
 	cmd.AddCommand(newCmdAndroidAppIActivityTaskManager_GetFrontActivityScreenCompatMode())
@@ -19534,6 +20068,7 @@ func newCmdAndroidAppIActivityTaskManager() *cobra.Command {
 	cmd.AddCommand(newCmdAndroidAppIActivityTaskManager_StartSystemLockTaskMode())
 	cmd.AddCommand(newCmdAndroidAppIActivityTaskManager_StopSystemLockTaskMode())
 	cmd.AddCommand(newCmdAndroidAppIActivityTaskManager_FinishVoiceTask())
+	cmd.AddCommand(newCmdAndroidAppIActivityTaskManager_AddAppTask())
 	cmd.AddCommand(newCmdAndroidAppIActivityTaskManager_GetAppTaskThumbnailSize())
 	cmd.AddCommand(newCmdAndroidAppIActivityTaskManager_ReleaseSomeActivities())
 	cmd.AddCommand(newCmdAndroidAppIActivityTaskManager_GetTaskDescriptionIcon())
@@ -19568,6 +20103,7 @@ func newCmdAndroidAppIActivityTaskManager() *cobra.Command {
 	cmd.AddCommand(newCmdAndroidAppIActivityTaskManager_UpdateLockTaskFeatures())
 	cmd.AddCommand(newCmdAndroidAppIActivityTaskManager_RegisterRemoteAnimationForNextActivityStart())
 	cmd.AddCommand(newCmdAndroidAppIActivityTaskManager_RegisterRemoteAnimationsForDisplay())
+	cmd.AddCommand(newCmdAndroidAppIActivityTaskManager_AlwaysShowUnsupportedCompileSdkWarning())
 	cmd.AddCommand(newCmdAndroidAppIActivityTaskManager_SetVrThread())
 	cmd.AddCommand(newCmdAndroidAppIActivityTaskManager_SetPersistentVrThread())
 	cmd.AddCommand(newCmdAndroidAppIActivityTaskManager_StopAppSwitches())
@@ -19690,6 +20226,671 @@ func newCmdAndroidAppIActivityTaskManager_StartActivity() *cobra.Command {
 	return cmd
 }
 
+func newCmdAndroidAppIActivityTaskManager_StartActivities() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "start-activities",
+		Short: "Call StartActivities(caller IApplicationThread, intents []Intent, resolvedTypes []string, resultTo binder.IBinder, options Bundle) -> int32",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.app.IActivityTaskManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := app.NewActivityTaskManagerProxy(svc)
+
+			flagCallerName, err := cmd.Flags().GetString("caller")
+			if err != nil {
+				return fmt.Errorf("reading flag caller: %w", err)
+			}
+			flagCallerBinder, err := conn.GetService(ctx, flagCallerName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for caller: %w", flagCallerName, err)
+			}
+			var flagCaller app.IApplicationThread = app.NewApplicationThreadProxy(flagCallerBinder)
+
+			flagIntentsJSON, err := cmd.Flags().GetString("intents")
+			if err != nil {
+				return fmt.Errorf("reading flag intents: %w", err)
+			}
+			var flagIntents []content.Intent
+			if flagIntentsJSON != "" {
+				if err := json.Unmarshal([]byte(flagIntentsJSON), &flagIntents); err != nil {
+					return fmt.Errorf("invalid JSON for intents: %w", err)
+				}
+			}
+
+			flagResolvedTypesStr, err := cmd.Flags().GetString("resolvedTypes")
+			if err != nil {
+				return fmt.Errorf("reading flag resolvedTypes: %w", err)
+			}
+			var flagResolvedTypes []string
+			if flagResolvedTypesStr != "" {
+				flagResolvedTypes = strings.Split(flagResolvedTypesStr, ",")
+			}
+
+			flagResultToName, err := cmd.Flags().GetString("resultTo")
+			if err != nil {
+				return fmt.Errorf("reading flag resultTo: %w", err)
+			}
+			flagResultTo, err := conn.GetService(ctx, flagResultToName)
+			if err != nil {
+				return fmt.Errorf("resolving binder %q: %w", flagResultToName, err)
+			}
+
+			var flagOptions os2.Bundle
+
+			result, err := svcProxy.StartActivities(ctx, flagCaller, flagIntents, flagResolvedTypes, flagResultTo, flagOptions)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("caller", "", "caller (service name for IApplicationThread)")
+	_ = cmd.MarkFlagRequired("caller")
+	cmd.Flags().String("intents", "", "intents (JSON []Intent)")
+	_ = cmd.MarkFlagRequired("intents")
+	cmd.Flags().String("resolvedTypes", "", "resolvedTypes (comma-separated)")
+	_ = cmd.MarkFlagRequired("resolvedTypes")
+	cmd.Flags().String("resultTo", "", "resultTo (service name)")
+	_ = cmd.MarkFlagRequired("resultTo")
+
+	return cmd
+}
+
+func newCmdAndroidAppIActivityTaskManager_StartActivityAsUser() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "start-activity-as-user",
+		Short: "Call StartActivityAsUser(caller IApplicationThread, intent Intent, resolvedType string, resultTo binder.IBinder, resultWho string, requestCode int32, flags int32, profilerInfo ProfilerInfo, options Bundle) -> int32",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.app.IActivityTaskManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := app.NewActivityTaskManagerProxy(svc)
+
+			flagCallerName, err := cmd.Flags().GetString("caller")
+			if err != nil {
+				return fmt.Errorf("reading flag caller: %w", err)
+			}
+			flagCallerBinder, err := conn.GetService(ctx, flagCallerName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for caller: %w", flagCallerName, err)
+			}
+			var flagCaller app.IApplicationThread = app.NewApplicationThreadProxy(flagCallerBinder)
+
+			var flagIntent content.Intent
+
+			flagResolvedType, err := cmd.Flags().GetString("resolvedType")
+			if err != nil {
+				return fmt.Errorf("reading flag resolvedType: %w", err)
+			}
+
+			flagResultToName, err := cmd.Flags().GetString("resultTo")
+			if err != nil {
+				return fmt.Errorf("reading flag resultTo: %w", err)
+			}
+			flagResultTo, err := conn.GetService(ctx, flagResultToName)
+			if err != nil {
+				return fmt.Errorf("resolving binder %q: %w", flagResultToName, err)
+			}
+
+			flagResultWho, err := cmd.Flags().GetString("resultWho")
+			if err != nil {
+				return fmt.Errorf("reading flag resultWho: %w", err)
+			}
+
+			flagRequestCode, err := cmd.Flags().GetInt32("requestCode")
+			if err != nil {
+				return fmt.Errorf("reading flag requestCode: %w", err)
+			}
+
+			flagFlags, err := cmd.Flags().GetInt32("flags")
+			if err != nil {
+				return fmt.Errorf("reading flag flags: %w", err)
+			}
+
+			var flagProfilerInfo app.ProfilerInfo
+
+			var flagOptions os2.Bundle
+
+			result, err := svcProxy.StartActivityAsUser(ctx, flagCaller, flagIntent, flagResolvedType, flagResultTo, flagResultWho, flagRequestCode, flagFlags, flagProfilerInfo, flagOptions)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("caller", "", "caller (service name for IApplicationThread)")
+	_ = cmd.MarkFlagRequired("caller")
+	cmd.Flags().String("resolvedType", "", "resolvedType (string)")
+	_ = cmd.MarkFlagRequired("resolvedType")
+	cmd.Flags().String("resultTo", "", "resultTo (service name)")
+	_ = cmd.MarkFlagRequired("resultTo")
+	cmd.Flags().String("resultWho", "", "resultWho (string)")
+	_ = cmd.MarkFlagRequired("resultWho")
+	cmd.Flags().Int32("requestCode", 0, "requestCode (int32)")
+	_ = cmd.MarkFlagRequired("requestCode")
+	cmd.Flags().Int32("flags", 0, "flags (int32)")
+	_ = cmd.MarkFlagRequired("flags")
+
+	return cmd
+}
+
+func newCmdAndroidAppIActivityTaskManager_StartNextMatchingActivity() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "start-next-matching-activity",
+		Short: "Call StartNextMatchingActivity(callingActivity binder.IBinder, intent Intent, options Bundle) -> bool",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.app.IActivityTaskManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := app.NewActivityTaskManagerProxy(svc)
+
+			flagCallingActivityName, err := cmd.Flags().GetString("callingActivity")
+			if err != nil {
+				return fmt.Errorf("reading flag callingActivity: %w", err)
+			}
+			flagCallingActivity, err := conn.GetService(ctx, flagCallingActivityName)
+			if err != nil {
+				return fmt.Errorf("resolving binder %q: %w", flagCallingActivityName, err)
+			}
+
+			var flagIntent content.Intent
+
+			var flagOptions os2.Bundle
+
+			result, err := svcProxy.StartNextMatchingActivity(ctx, flagCallingActivity, flagIntent, flagOptions)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callingActivity", "", "callingActivity (service name)")
+	_ = cmd.MarkFlagRequired("callingActivity")
+
+	return cmd
+}
+
+func newCmdAndroidAppIActivityTaskManager_StartActivityIntentSender() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "start-activity-intent-sender",
+		Short: "Call StartActivityIntentSender(caller IApplicationThread, target IIntentSender, whitelistToken binder.IBinder, fillInIntent Intent, resolvedType string, resultTo binder.IBinder, resultWho string, requestCode int32, flagsMask int32, flagsValues int32, options Bundle) -> int32",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.app.IActivityTaskManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := app.NewActivityTaskManagerProxy(svc)
+
+			flagCallerName, err := cmd.Flags().GetString("caller")
+			if err != nil {
+				return fmt.Errorf("reading flag caller: %w", err)
+			}
+			flagCallerBinder, err := conn.GetService(ctx, flagCallerName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for caller: %w", flagCallerName, err)
+			}
+			var flagCaller app.IApplicationThread = app.NewApplicationThreadProxy(flagCallerBinder)
+
+			flagTargetName, err := cmd.Flags().GetString("target")
+			if err != nil {
+				return fmt.Errorf("reading flag target: %w", err)
+			}
+			flagTargetBinder, err := conn.GetService(ctx, flagTargetName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for target: %w", flagTargetName, err)
+			}
+			var flagTarget content.IIntentSender = content.NewIntentSenderProxy(flagTargetBinder)
+
+			flagWhitelistTokenName, err := cmd.Flags().GetString("whitelistToken")
+			if err != nil {
+				return fmt.Errorf("reading flag whitelistToken: %w", err)
+			}
+			flagWhitelistToken, err := conn.GetService(ctx, flagWhitelistTokenName)
+			if err != nil {
+				return fmt.Errorf("resolving binder %q: %w", flagWhitelistTokenName, err)
+			}
+
+			var flagFillInIntent content.Intent
+
+			flagResolvedType, err := cmd.Flags().GetString("resolvedType")
+			if err != nil {
+				return fmt.Errorf("reading flag resolvedType: %w", err)
+			}
+
+			flagResultToName, err := cmd.Flags().GetString("resultTo")
+			if err != nil {
+				return fmt.Errorf("reading flag resultTo: %w", err)
+			}
+			flagResultTo, err := conn.GetService(ctx, flagResultToName)
+			if err != nil {
+				return fmt.Errorf("resolving binder %q: %w", flagResultToName, err)
+			}
+
+			flagResultWho, err := cmd.Flags().GetString("resultWho")
+			if err != nil {
+				return fmt.Errorf("reading flag resultWho: %w", err)
+			}
+
+			flagRequestCode, err := cmd.Flags().GetInt32("requestCode")
+			if err != nil {
+				return fmt.Errorf("reading flag requestCode: %w", err)
+			}
+
+			flagFlagsMask, err := cmd.Flags().GetInt32("flagsMask")
+			if err != nil {
+				return fmt.Errorf("reading flag flagsMask: %w", err)
+			}
+
+			flagFlagsValues, err := cmd.Flags().GetInt32("flagsValues")
+			if err != nil {
+				return fmt.Errorf("reading flag flagsValues: %w", err)
+			}
+
+			var flagOptions os2.Bundle
+
+			result, err := svcProxy.StartActivityIntentSender(ctx, flagCaller, flagTarget, flagWhitelistToken, flagFillInIntent, flagResolvedType, flagResultTo, flagResultWho, flagRequestCode, flagFlagsMask, flagFlagsValues, flagOptions)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("caller", "", "caller (service name for IApplicationThread)")
+	_ = cmd.MarkFlagRequired("caller")
+	cmd.Flags().String("target", "", "target (service name for IIntentSender)")
+	_ = cmd.MarkFlagRequired("target")
+	cmd.Flags().String("whitelistToken", "", "whitelistToken (service name)")
+	_ = cmd.MarkFlagRequired("whitelistToken")
+	cmd.Flags().String("resolvedType", "", "resolvedType (string)")
+	_ = cmd.MarkFlagRequired("resolvedType")
+	cmd.Flags().String("resultTo", "", "resultTo (service name)")
+	_ = cmd.MarkFlagRequired("resultTo")
+	cmd.Flags().String("resultWho", "", "resultWho (string)")
+	_ = cmd.MarkFlagRequired("resultWho")
+	cmd.Flags().Int32("requestCode", 0, "requestCode (int32)")
+	_ = cmd.MarkFlagRequired("requestCode")
+	cmd.Flags().Int32("flagsMask", 0, "flagsMask (int32)")
+	_ = cmd.MarkFlagRequired("flagsMask")
+	cmd.Flags().Int32("flagsValues", 0, "flagsValues (int32)")
+	_ = cmd.MarkFlagRequired("flagsValues")
+
+	return cmd
+}
+
+func newCmdAndroidAppIActivityTaskManager_StartActivityAndWait() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "start-activity-and-wait",
+		Short: "Call StartActivityAndWait(caller IApplicationThread, intent Intent, resolvedType string, resultTo binder.IBinder, resultWho string, requestCode int32, flags int32, profilerInfo ProfilerInfo, options Bundle) -> WaitResult",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.app.IActivityTaskManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := app.NewActivityTaskManagerProxy(svc)
+
+			flagCallerName, err := cmd.Flags().GetString("caller")
+			if err != nil {
+				return fmt.Errorf("reading flag caller: %w", err)
+			}
+			flagCallerBinder, err := conn.GetService(ctx, flagCallerName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for caller: %w", flagCallerName, err)
+			}
+			var flagCaller app.IApplicationThread = app.NewApplicationThreadProxy(flagCallerBinder)
+
+			var flagIntent content.Intent
+
+			flagResolvedType, err := cmd.Flags().GetString("resolvedType")
+			if err != nil {
+				return fmt.Errorf("reading flag resolvedType: %w", err)
+			}
+
+			flagResultToName, err := cmd.Flags().GetString("resultTo")
+			if err != nil {
+				return fmt.Errorf("reading flag resultTo: %w", err)
+			}
+			flagResultTo, err := conn.GetService(ctx, flagResultToName)
+			if err != nil {
+				return fmt.Errorf("resolving binder %q: %w", flagResultToName, err)
+			}
+
+			flagResultWho, err := cmd.Flags().GetString("resultWho")
+			if err != nil {
+				return fmt.Errorf("reading flag resultWho: %w", err)
+			}
+
+			flagRequestCode, err := cmd.Flags().GetInt32("requestCode")
+			if err != nil {
+				return fmt.Errorf("reading flag requestCode: %w", err)
+			}
+
+			flagFlags, err := cmd.Flags().GetInt32("flags")
+			if err != nil {
+				return fmt.Errorf("reading flag flags: %w", err)
+			}
+
+			var flagProfilerInfo app.ProfilerInfo
+
+			var flagOptions os2.Bundle
+
+			result, err := svcProxy.StartActivityAndWait(ctx, flagCaller, flagIntent, flagResolvedType, flagResultTo, flagResultWho, flagRequestCode, flagFlags, flagProfilerInfo, flagOptions)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("caller", "", "caller (service name for IApplicationThread)")
+	_ = cmd.MarkFlagRequired("caller")
+	cmd.Flags().String("resolvedType", "", "resolvedType (string)")
+	_ = cmd.MarkFlagRequired("resolvedType")
+	cmd.Flags().String("resultTo", "", "resultTo (service name)")
+	_ = cmd.MarkFlagRequired("resultTo")
+	cmd.Flags().String("resultWho", "", "resultWho (string)")
+	_ = cmd.MarkFlagRequired("resultWho")
+	cmd.Flags().Int32("requestCode", 0, "requestCode (int32)")
+	_ = cmd.MarkFlagRequired("requestCode")
+	cmd.Flags().Int32("flags", 0, "flags (int32)")
+	_ = cmd.MarkFlagRequired("flags")
+
+	return cmd
+}
+
+func newCmdAndroidAppIActivityTaskManager_StartActivityWithConfig() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "start-activity-with-config",
+		Short: "Call StartActivityWithConfig(caller IApplicationThread, intent Intent, resolvedType string, resultTo binder.IBinder, resultWho string, requestCode int32, startFlags int32, newConfig Configuration, options Bundle) -> int32",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.app.IActivityTaskManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := app.NewActivityTaskManagerProxy(svc)
+
+			flagCallerName, err := cmd.Flags().GetString("caller")
+			if err != nil {
+				return fmt.Errorf("reading flag caller: %w", err)
+			}
+			flagCallerBinder, err := conn.GetService(ctx, flagCallerName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for caller: %w", flagCallerName, err)
+			}
+			var flagCaller app.IApplicationThread = app.NewApplicationThreadProxy(flagCallerBinder)
+
+			var flagIntent content.Intent
+
+			flagResolvedType, err := cmd.Flags().GetString("resolvedType")
+			if err != nil {
+				return fmt.Errorf("reading flag resolvedType: %w", err)
+			}
+
+			flagResultToName, err := cmd.Flags().GetString("resultTo")
+			if err != nil {
+				return fmt.Errorf("reading flag resultTo: %w", err)
+			}
+			flagResultTo, err := conn.GetService(ctx, flagResultToName)
+			if err != nil {
+				return fmt.Errorf("resolving binder %q: %w", flagResultToName, err)
+			}
+
+			flagResultWho, err := cmd.Flags().GetString("resultWho")
+			if err != nil {
+				return fmt.Errorf("reading flag resultWho: %w", err)
+			}
+
+			flagRequestCode, err := cmd.Flags().GetInt32("requestCode")
+			if err != nil {
+				return fmt.Errorf("reading flag requestCode: %w", err)
+			}
+
+			flagStartFlags, err := cmd.Flags().GetInt32("startFlags")
+			if err != nil {
+				return fmt.Errorf("reading flag startFlags: %w", err)
+			}
+
+			var flagNewConfig res.Configuration
+
+			var flagOptions os2.Bundle
+
+			result, err := svcProxy.StartActivityWithConfig(ctx, flagCaller, flagIntent, flagResolvedType, flagResultTo, flagResultWho, flagRequestCode, flagStartFlags, flagNewConfig, flagOptions)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("caller", "", "caller (service name for IApplicationThread)")
+	_ = cmd.MarkFlagRequired("caller")
+	cmd.Flags().String("resolvedType", "", "resolvedType (string)")
+	_ = cmd.MarkFlagRequired("resolvedType")
+	cmd.Flags().String("resultTo", "", "resultTo (service name)")
+	_ = cmd.MarkFlagRequired("resultTo")
+	cmd.Flags().String("resultWho", "", "resultWho (string)")
+	_ = cmd.MarkFlagRequired("resultWho")
+	cmd.Flags().Int32("requestCode", 0, "requestCode (int32)")
+	_ = cmd.MarkFlagRequired("requestCode")
+	cmd.Flags().Int32("startFlags", 0, "startFlags (int32)")
+	_ = cmd.MarkFlagRequired("startFlags")
+
+	return cmd
+}
+
+func newCmdAndroidAppIActivityTaskManager_StartVoiceActivity() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "start-voice-activity",
+		Short: "Call StartVoiceActivity(intent Intent, resolvedType string, session IVoiceInteractionSession, interactor IVoiceInteractor, flags int32, profilerInfo ProfilerInfo, options Bundle) -> int32",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.app.IActivityTaskManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := app.NewActivityTaskManagerProxy(svc)
+
+			var flagIntent content.Intent
+
+			flagResolvedType, err := cmd.Flags().GetString("resolvedType")
+			if err != nil {
+				return fmt.Errorf("reading flag resolvedType: %w", err)
+			}
+
+			flagSessionName, err := cmd.Flags().GetString("session")
+			if err != nil {
+				return fmt.Errorf("reading flag session: %w", err)
+			}
+			flagSessionBinder, err := conn.GetService(ctx, flagSessionName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for session: %w", flagSessionName, err)
+			}
+			var flagSession voice.IVoiceInteractionSession = voice.NewVoiceInteractionSessionProxy(flagSessionBinder)
+
+			flagInteractorName, err := cmd.Flags().GetString("interactor")
+			if err != nil {
+				return fmt.Errorf("reading flag interactor: %w", err)
+			}
+			flagInteractorBinder, err := conn.GetService(ctx, flagInteractorName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for interactor: %w", flagInteractorName, err)
+			}
+			var flagInteractor app2.IVoiceInteractor = app2.NewVoiceInteractorProxy(flagInteractorBinder)
+
+			flagFlags, err := cmd.Flags().GetInt32("flags")
+			if err != nil {
+				return fmt.Errorf("reading flag flags: %w", err)
+			}
+
+			var flagProfilerInfo app.ProfilerInfo
+
+			var flagOptions os2.Bundle
+
+			result, err := svcProxy.StartVoiceActivity(ctx, flagIntent, flagResolvedType, flagSession, flagInteractor, flagFlags, flagProfilerInfo, flagOptions)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("resolvedType", "", "resolvedType (string)")
+	_ = cmd.MarkFlagRequired("resolvedType")
+	cmd.Flags().String("session", "", "session (service name for IVoiceInteractionSession)")
+	_ = cmd.MarkFlagRequired("session")
+	cmd.Flags().String("interactor", "", "interactor (service name for IVoiceInteractor)")
+	_ = cmd.MarkFlagRequired("interactor")
+	cmd.Flags().Int32("flags", 0, "flags (int32)")
+	_ = cmd.MarkFlagRequired("flags")
+
+	return cmd
+}
+
 func newCmdAndroidAppIActivityTaskManager_GetVoiceInteractorPackageName() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "get-voice-interactor-package-name",
@@ -19744,6 +20945,188 @@ func newCmdAndroidAppIActivityTaskManager_GetVoiceInteractorPackageName() *cobra
 	return cmd
 }
 
+func newCmdAndroidAppIActivityTaskManager_StartAssistantActivity() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "start-assistant-activity",
+		Short: "Call StartAssistantActivity(intent Intent, resolvedType string, options Bundle) -> int32",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.app.IActivityTaskManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := app.NewActivityTaskManagerProxy(svc)
+
+			var flagIntent content.Intent
+
+			flagResolvedType, err := cmd.Flags().GetString("resolvedType")
+			if err != nil {
+				return fmt.Errorf("reading flag resolvedType: %w", err)
+			}
+
+			var flagOptions os2.Bundle
+
+			result, err := svcProxy.StartAssistantActivity(ctx, flagIntent, flagResolvedType, flagOptions)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("resolvedType", "", "resolvedType (string)")
+	_ = cmd.MarkFlagRequired("resolvedType")
+
+	return cmd
+}
+
+func newCmdAndroidAppIActivityTaskManager_StartActivityFromGameSession() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "start-activity-from-game-session",
+		Short: "Call StartActivityFromGameSession(caller IApplicationThread, intent Intent, taskId int32) -> int32",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.app.IActivityTaskManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := app.NewActivityTaskManagerProxy(svc)
+
+			flagCallerName, err := cmd.Flags().GetString("caller")
+			if err != nil {
+				return fmt.Errorf("reading flag caller: %w", err)
+			}
+			flagCallerBinder, err := conn.GetService(ctx, flagCallerName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for caller: %w", flagCallerName, err)
+			}
+			var flagCaller app.IApplicationThread = app.NewApplicationThreadProxy(flagCallerBinder)
+
+			var flagIntent content.Intent
+
+			flagTaskId, err := cmd.Flags().GetInt32("taskId")
+			if err != nil {
+				return fmt.Errorf("reading flag taskId: %w", err)
+			}
+
+			result, err := svcProxy.StartActivityFromGameSession(ctx, flagCaller, flagIntent, flagTaskId)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("caller", "", "caller (service name for IApplicationThread)")
+	_ = cmd.MarkFlagRequired("caller")
+	cmd.Flags().Int32("taskId", 0, "taskId (int32)")
+	_ = cmd.MarkFlagRequired("taskId")
+
+	return cmd
+}
+
+func newCmdAndroidAppIActivityTaskManager_StartRecentsActivity() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "start-recents-activity",
+		Short: "Call StartRecentsActivity(intent Intent, eventTime int64, recentsAnimationRunner IRecentsAnimationRunner)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.app.IActivityTaskManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := app.NewActivityTaskManagerProxy(svc)
+
+			var flagIntent content.Intent
+
+			flagEventTime, err := cmd.Flags().GetInt64("eventTime")
+			if err != nil {
+				return fmt.Errorf("reading flag eventTime: %w", err)
+			}
+
+			flagRecentsAnimationRunnerName, err := cmd.Flags().GetString("recentsAnimationRunner")
+			if err != nil {
+				return fmt.Errorf("reading flag recentsAnimationRunner: %w", err)
+			}
+			flagRecentsAnimationRunnerBinder, err := conn.GetService(ctx, flagRecentsAnimationRunnerName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for recentsAnimationRunner: %w", flagRecentsAnimationRunnerName, err)
+			}
+			var flagRecentsAnimationRunner view.IRecentsAnimationRunner = view.NewRecentsAnimationRunnerProxy(flagRecentsAnimationRunnerBinder)
+
+			err = svcProxy.StartRecentsActivity(ctx, flagIntent, flagEventTime, flagRecentsAnimationRunner)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int64("eventTime", 0, "eventTime (int64)")
+	_ = cmd.MarkFlagRequired("eventTime")
+	cmd.Flags().String("recentsAnimationRunner", "", "recentsAnimationRunner (service name for IRecentsAnimationRunner)")
+	_ = cmd.MarkFlagRequired("recentsAnimationRunner")
+
+	return cmd
+}
+
 func newCmdAndroidAppIActivityTaskManager_StartActivityFromRecents() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "start-activity-from-recents",
@@ -19792,6 +21175,172 @@ func newCmdAndroidAppIActivityTaskManager_StartActivityFromRecents() *cobra.Comm
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 	cmd.Flags().Int32("taskId", 0, "taskId (int32)")
 	_ = cmd.MarkFlagRequired("taskId")
+
+	return cmd
+}
+
+func newCmdAndroidAppIActivityTaskManager_StartActivityAsCaller() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "start-activity-as-caller",
+		Short: "Call StartActivityAsCaller(caller IApplicationThread, intent Intent, resolvedType string, resultTo binder.IBinder, resultWho string, requestCode int32, flags int32, profilerInfo ProfilerInfo, options Bundle, ignoreTargetSecurity bool) -> int32",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.app.IActivityTaskManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := app.NewActivityTaskManagerProxy(svc)
+
+			flagCallerName, err := cmd.Flags().GetString("caller")
+			if err != nil {
+				return fmt.Errorf("reading flag caller: %w", err)
+			}
+			flagCallerBinder, err := conn.GetService(ctx, flagCallerName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for caller: %w", flagCallerName, err)
+			}
+			var flagCaller app.IApplicationThread = app.NewApplicationThreadProxy(flagCallerBinder)
+
+			var flagIntent content.Intent
+
+			flagResolvedType, err := cmd.Flags().GetString("resolvedType")
+			if err != nil {
+				return fmt.Errorf("reading flag resolvedType: %w", err)
+			}
+
+			flagResultToName, err := cmd.Flags().GetString("resultTo")
+			if err != nil {
+				return fmt.Errorf("reading flag resultTo: %w", err)
+			}
+			flagResultTo, err := conn.GetService(ctx, flagResultToName)
+			if err != nil {
+				return fmt.Errorf("resolving binder %q: %w", flagResultToName, err)
+			}
+
+			flagResultWho, err := cmd.Flags().GetString("resultWho")
+			if err != nil {
+				return fmt.Errorf("reading flag resultWho: %w", err)
+			}
+
+			flagRequestCode, err := cmd.Flags().GetInt32("requestCode")
+			if err != nil {
+				return fmt.Errorf("reading flag requestCode: %w", err)
+			}
+
+			flagFlags, err := cmd.Flags().GetInt32("flags")
+			if err != nil {
+				return fmt.Errorf("reading flag flags: %w", err)
+			}
+
+			var flagProfilerInfo app.ProfilerInfo
+
+			var flagOptions os2.Bundle
+
+			flagIgnoreTargetSecurity, err := cmd.Flags().GetBool("ignoreTargetSecurity")
+			if err != nil {
+				return fmt.Errorf("reading flag ignoreTargetSecurity: %w", err)
+			}
+
+			result, err := svcProxy.StartActivityAsCaller(ctx, flagCaller, flagIntent, flagResolvedType, flagResultTo, flagResultWho, flagRequestCode, flagFlags, flagProfilerInfo, flagOptions, flagIgnoreTargetSecurity)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("caller", "", "caller (service name for IApplicationThread)")
+	_ = cmd.MarkFlagRequired("caller")
+	cmd.Flags().String("resolvedType", "", "resolvedType (string)")
+	_ = cmd.MarkFlagRequired("resolvedType")
+	cmd.Flags().String("resultTo", "", "resultTo (service name)")
+	_ = cmd.MarkFlagRequired("resultTo")
+	cmd.Flags().String("resultWho", "", "resultWho (string)")
+	_ = cmd.MarkFlagRequired("resultWho")
+	cmd.Flags().Int32("requestCode", 0, "requestCode (int32)")
+	_ = cmd.MarkFlagRequired("requestCode")
+	cmd.Flags().Int32("flags", 0, "flags (int32)")
+	_ = cmd.MarkFlagRequired("flags")
+	cmd.Flags().Bool("ignoreTargetSecurity", false, "ignoreTargetSecurity (bool)")
+	_ = cmd.MarkFlagRequired("ignoreTargetSecurity")
+
+	return cmd
+}
+
+func newCmdAndroidAppIActivityTaskManager_IsActivityStartAllowedOnDisplay() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "is-activity-start-allowed-on-display",
+		Short: "Call IsActivityStartAllowedOnDisplay(displayId int32, intent Intent, resolvedType string) -> bool",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.app.IActivityTaskManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := app.NewActivityTaskManagerProxy(svc)
+
+			flagDisplayId, err := cmd.Flags().GetInt32("displayId")
+			if err != nil {
+				return fmt.Errorf("reading flag displayId: %w", err)
+			}
+
+			var flagIntent content.Intent
+
+			flagResolvedType, err := cmd.Flags().GetString("resolvedType")
+			if err != nil {
+				return fmt.Errorf("reading flag resolvedType: %w", err)
+			}
+
+			result, err := svcProxy.IsActivityStartAllowedOnDisplay(ctx, flagDisplayId, flagIntent, flagResolvedType)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("displayId", 0, "displayId (int32)")
+	_ = cmd.MarkFlagRequired("displayId")
+	cmd.Flags().String("resolvedType", "", "resolvedType (string)")
+	_ = cmd.MarkFlagRequired("resolvedType")
 
 	return cmd
 }
@@ -21042,6 +22591,66 @@ func newCmdAndroidAppIActivityTaskManager_FinishVoiceTask() *cobra.Command {
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 	cmd.Flags().String("session", "", "session (service name for IVoiceInteractionSession)")
 	_ = cmd.MarkFlagRequired("session")
+
+	return cmd
+}
+
+func newCmdAndroidAppIActivityTaskManager_AddAppTask() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "add-app-task",
+		Short: "Call AddAppTask(activityToken binder.IBinder, intent Intent, description ActivityManagerTaskDescription, thumbnail Bitmap) -> int32",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.app.IActivityTaskManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := app.NewActivityTaskManagerProxy(svc)
+
+			flagActivityTokenName, err := cmd.Flags().GetString("activityToken")
+			if err != nil {
+				return fmt.Errorf("reading flag activityToken: %w", err)
+			}
+			flagActivityToken, err := conn.GetService(ctx, flagActivityTokenName)
+			if err != nil {
+				return fmt.Errorf("resolving binder %q: %w", flagActivityTokenName, err)
+			}
+
+			var flagIntent content.Intent
+
+			var flagDescription app.ActivityManagerTaskDescription
+
+			var flagThumbnail graphics.Bitmap
+
+			result, err := svcProxy.AddAppTask(ctx, flagActivityToken, flagIntent, flagDescription, flagThumbnail)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("activityToken", "", "activityToken (service name)")
+	_ = cmd.MarkFlagRequired("activityToken")
 
 	return cmd
 }
@@ -22547,7 +24156,7 @@ func newCmdAndroidAppIActivityTaskManager_CancelTaskWindowTransition() *cobra.Co
 func newCmdAndroidAppIActivityTaskManager_GetTaskSnapshot() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "get-task-snapshot",
-		Short: "Call GetTaskSnapshot(taskId int32, isLowResolution bool) -> AndroidWindowTaskSnapshot",
+		Short: "Call GetTaskSnapshot(taskId int32, isLowResolution bool) -> TaskSnapshot",
 		RunE: func(cmd *cobra.Command, args []string) error {
 			ctx := context.Background()
 
@@ -22604,7 +24213,7 @@ func newCmdAndroidAppIActivityTaskManager_GetTaskSnapshot() *cobra.Command {
 func newCmdAndroidAppIActivityTaskManager_TakeTaskSnapshot() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "take-task-snapshot",
-		Short: "Call TakeTaskSnapshot(taskId int32, updateCache bool) -> AndroidWindowTaskSnapshot",
+		Short: "Call TakeTaskSnapshot(taskId int32, updateCache bool) -> TaskSnapshot",
 		RunE: func(cmd *cobra.Command, args []string) error {
 			ctx := context.Background()
 
@@ -22907,6 +24516,51 @@ func newCmdAndroidAppIActivityTaskManager_RegisterRemoteAnimationsForDisplay() *
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 	cmd.Flags().Int32("displayId", 0, "displayId (int32)")
 	_ = cmd.MarkFlagRequired("displayId")
+
+	return cmd
+}
+
+func newCmdAndroidAppIActivityTaskManager_AlwaysShowUnsupportedCompileSdkWarning() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "always-show-unsupported-compile-sdk-warning",
+		Short: "Call AlwaysShowUnsupportedCompileSdkWarning(activity ComponentName)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.app.IActivityTaskManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := app.NewActivityTaskManagerProxy(svc)
+
+			var flagActivity content.ComponentName
+
+			err = svcProxy.AlwaysShowUnsupportedCompileSdkWarning(ctx, flagActivity)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 
 	return cmd
 }
@@ -23699,7 +25353,7 @@ func newCmdAndroidAppIActivityTaskManager_SetRunningRemoteTransitionDelegate() *
 func newCmdAndroidAppIActivityTaskManager_StartBackNavigation() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "start-back-navigation",
-		Short: "Call StartBackNavigation(navigationObserver RemoteCallback, adaptor BackAnimationAdapter) -> AndroidWindowBackNavigationInfo",
+		Short: "Call StartBackNavigation(navigationObserver RemoteCallback, adaptor BackAnimationAdapter) -> BackNavigationInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
 			ctx := context.Background()
 
@@ -24973,10 +26627,14 @@ func newCmdAndroidAppIApplicationThread() *cobra.Command {
 		Short: "android.app.IApplicationThread methods",
 	}
 
+	cmd.AddCommand(newCmdAndroidAppIApplicationThread_ScheduleReceiver())
 	cmd.AddCommand(newCmdAndroidAppIApplicationThread_ScheduleReceiverList())
+	cmd.AddCommand(newCmdAndroidAppIApplicationThread_ScheduleCreateService())
 	cmd.AddCommand(newCmdAndroidAppIApplicationThread_ScheduleStopService())
+	cmd.AddCommand(newCmdAndroidAppIApplicationThread_BindApplication())
 	cmd.AddCommand(newCmdAndroidAppIApplicationThread_RunIsolatedEntryPoint())
 	cmd.AddCommand(newCmdAndroidAppIApplicationThread_ScheduleExit())
+	cmd.AddCommand(newCmdAndroidAppIApplicationThread_ScheduleServiceArgs())
 	cmd.AddCommand(newCmdAndroidAppIApplicationThread_UpdateTimeZone())
 	cmd.AddCommand(newCmdAndroidAppIApplicationThread_ProcessInBackground())
 	cmd.AddCommand(newCmdAndroidAppIApplicationThread_ScheduleBindService())
@@ -24986,6 +26644,9 @@ func newCmdAndroidAppIApplicationThread() *cobra.Command {
 	cmd.AddCommand(newCmdAndroidAppIApplicationThread_ScheduleLowMemory())
 	cmd.AddCommand(newCmdAndroidAppIApplicationThread_ProfilerControl())
 	cmd.AddCommand(newCmdAndroidAppIApplicationThread_SetSchedulingGroup())
+	cmd.AddCommand(newCmdAndroidAppIApplicationThread_ScheduleCreateBackupAgent())
+	cmd.AddCommand(newCmdAndroidAppIApplicationThread_ScheduleDestroyBackupAgent())
+	cmd.AddCommand(newCmdAndroidAppIApplicationThread_ScheduleOnNewSceneTransitionInfo())
 	cmd.AddCommand(newCmdAndroidAppIApplicationThread_ScheduleSuicide())
 	cmd.AddCommand(newCmdAndroidAppIApplicationThread_DispatchPackageBroadcast())
 	cmd.AddCommand(newCmdAndroidAppIApplicationThread_ScheduleCrash())
@@ -25007,23 +26668,135 @@ func newCmdAndroidAppIApplicationThread() *cobra.Command {
 	cmd.AddCommand(newCmdAndroidAppIApplicationThread_RequestAssistContextExtras())
 	cmd.AddCommand(newCmdAndroidAppIApplicationThread_ScheduleTranslucentConversionComplete())
 	cmd.AddCommand(newCmdAndroidAppIApplicationThread_SetProcessState())
+	cmd.AddCommand(newCmdAndroidAppIApplicationThread_ScheduleInstallProvider())
 	cmd.AddCommand(newCmdAndroidAppIApplicationThread_UpdateTimePrefs())
 	cmd.AddCommand(newCmdAndroidAppIApplicationThread_ScheduleEnterAnimationComplete())
 	cmd.AddCommand(newCmdAndroidAppIApplicationThread_NotifyCleartextNetwork())
 	cmd.AddCommand(newCmdAndroidAppIApplicationThread_StartBinderTracking())
 	cmd.AddCommand(newCmdAndroidAppIApplicationThread_StopBinderTrackingAndDump())
+	cmd.AddCommand(newCmdAndroidAppIApplicationThread_ScheduleLocalVoiceInteractionStarted())
 	cmd.AddCommand(newCmdAndroidAppIApplicationThread_HandleTrustStorageUpdate())
 	cmd.AddCommand(newCmdAndroidAppIApplicationThread_AttachAgent())
 	cmd.AddCommand(newCmdAndroidAppIApplicationThread_AttachStartupAgents())
+	cmd.AddCommand(newCmdAndroidAppIApplicationThread_ScheduleApplicationInfoChanged())
 	cmd.AddCommand(newCmdAndroidAppIApplicationThread_SetNetworkBlockSeq())
 	cmd.AddCommand(newCmdAndroidAppIApplicationThread_ScheduleTransaction())
 	cmd.AddCommand(newCmdAndroidAppIApplicationThread_ScheduleTaskFragmentTransaction())
+	cmd.AddCommand(newCmdAndroidAppIApplicationThread_RequestDirectActions())
 	cmd.AddCommand(newCmdAndroidAppIApplicationThread_PerformDirectAction())
 	cmd.AddCommand(newCmdAndroidAppIApplicationThread_NotifyContentProviderPublishStatus())
+	cmd.AddCommand(newCmdAndroidAppIApplicationThread_InstrumentWithoutRestart())
 	cmd.AddCommand(newCmdAndroidAppIApplicationThread_UpdateUiTranslationState())
 	cmd.AddCommand(newCmdAndroidAppIApplicationThread_ScheduleTimeoutService())
 	cmd.AddCommand(newCmdAndroidAppIApplicationThread_ScheduleTimeoutServiceForType())
 	cmd.AddCommand(newCmdAndroidAppIApplicationThread_SchedulePing())
+
+	return cmd
+}
+
+func newCmdAndroidAppIApplicationThread_ScheduleReceiver() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "schedule-receiver",
+		Short: "Call ScheduleReceiver(intent Intent, info ActivityInfo, compatInfo CompatibilityInfo, resultCode int32, data string, extras Bundle, ordered bool, assumeDelivered bool, sendingUser int32, processState int32, sentFromUid int32, sentFromPackage string)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.app.IApplicationThread")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := app.NewApplicationThreadProxy(svc)
+
+			var flagIntent content.Intent
+
+			var flagInfo types.ActivityInfo
+
+			var flagCompatInfo res.CompatibilityInfo
+
+			flagResultCode, err := cmd.Flags().GetInt32("resultCode")
+			if err != nil {
+				return fmt.Errorf("reading flag resultCode: %w", err)
+			}
+
+			flagData, err := cmd.Flags().GetString("data")
+			if err != nil {
+				return fmt.Errorf("reading flag data: %w", err)
+			}
+
+			var flagExtras os2.Bundle
+
+			flagOrdered, err := cmd.Flags().GetBool("ordered")
+			if err != nil {
+				return fmt.Errorf("reading flag ordered: %w", err)
+			}
+
+			flagAssumeDelivered, err := cmd.Flags().GetBool("assumeDelivered")
+			if err != nil {
+				return fmt.Errorf("reading flag assumeDelivered: %w", err)
+			}
+
+			flagSendingUser, err := cmd.Flags().GetInt32("sendingUser")
+			if err != nil {
+				return fmt.Errorf("reading flag sendingUser: %w", err)
+			}
+
+			flagProcessState, err := cmd.Flags().GetInt32("processState")
+			if err != nil {
+				return fmt.Errorf("reading flag processState: %w", err)
+			}
+
+			flagSentFromUid, err := cmd.Flags().GetInt32("sentFromUid")
+			if err != nil {
+				return fmt.Errorf("reading flag sentFromUid: %w", err)
+			}
+
+			flagSentFromPackage, err := cmd.Flags().GetString("sentFromPackage")
+			if err != nil {
+				return fmt.Errorf("reading flag sentFromPackage: %w", err)
+			}
+
+			err = svcProxy.ScheduleReceiver(ctx, flagIntent, flagInfo, flagCompatInfo, flagResultCode, flagData, flagExtras, flagOrdered, flagAssumeDelivered, flagSendingUser, flagProcessState, flagSentFromUid, flagSentFromPackage)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("resultCode", 0, "resultCode (int32)")
+	_ = cmd.MarkFlagRequired("resultCode")
+	cmd.Flags().String("data", "", "data (string)")
+	_ = cmd.MarkFlagRequired("data")
+	cmd.Flags().Bool("ordered", false, "ordered (bool)")
+	_ = cmd.MarkFlagRequired("ordered")
+	cmd.Flags().Bool("assumeDelivered", false, "assumeDelivered (bool)")
+	_ = cmd.MarkFlagRequired("assumeDelivered")
+	cmd.Flags().Int32("sendingUser", 0, "sendingUser (int32)")
+	_ = cmd.MarkFlagRequired("sendingUser")
+	cmd.Flags().Int32("processState", 0, "processState (int32)")
+	_ = cmd.MarkFlagRequired("processState")
+	cmd.Flags().Int32("sentFromUid", 0, "sentFromUid (int32)")
+	_ = cmd.MarkFlagRequired("sentFromUid")
+	cmd.Flags().String("sentFromPackage", "", "sentFromPackage (string)")
+	_ = cmd.MarkFlagRequired("sentFromPackage")
 
 	return cmd
 }
@@ -25084,6 +26857,71 @@ func newCmdAndroidAppIApplicationThread_ScheduleReceiverList() *cobra.Command {
 	return cmd
 }
 
+func newCmdAndroidAppIApplicationThread_ScheduleCreateService() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "schedule-create-service",
+		Short: "Call ScheduleCreateService(token binder.IBinder, info ServiceInfo, compatInfo CompatibilityInfo, processState int32)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.app.IApplicationThread")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := app.NewApplicationThreadProxy(svc)
+
+			flagTokenName, err := cmd.Flags().GetString("token")
+			if err != nil {
+				return fmt.Errorf("reading flag token: %w", err)
+			}
+			flagToken, err := conn.GetService(ctx, flagTokenName)
+			if err != nil {
+				return fmt.Errorf("resolving binder %q: %w", flagTokenName, err)
+			}
+
+			var flagInfo types.ServiceInfo
+
+			var flagCompatInfo res.CompatibilityInfo
+
+			flagProcessState, err := cmd.Flags().GetInt32("processState")
+			if err != nil {
+				return fmt.Errorf("reading flag processState: %w", err)
+			}
+
+			err = svcProxy.ScheduleCreateService(ctx, flagToken, flagInfo, flagCompatInfo, flagProcessState)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("token", "", "token (service name)")
+	_ = cmd.MarkFlagRequired("token")
+	cmd.Flags().Int32("processState", 0, "processState (int32)")
+	_ = cmd.MarkFlagRequired("processState")
+
+	return cmd
+}
+
 func newCmdAndroidAppIApplicationThread_ScheduleStopService() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "schedule-stop-service",
@@ -25134,6 +26972,209 @@ func newCmdAndroidAppIApplicationThread_ScheduleStopService() *cobra.Command {
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 	cmd.Flags().String("token", "", "token (service name)")
 	_ = cmd.MarkFlagRequired("token")
+
+	return cmd
+}
+
+func newCmdAndroidAppIApplicationThread_BindApplication() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "bind-application",
+		Short: "Call BindApplication(packageName string, info ApplicationInfo, sdkSandboxClientAppVolumeUuid string, sdkSandboxClientAppPackage string, isSdkInSandbox bool, providerList ProviderInfoList, testName ComponentName, profilerInfo ProfilerInfo, testArguments Bundle, testWatcher IInstrumentationWatcher, uiAutomationConnection IUiAutomationConnection, debugMode int32, enableBinderTracking bool, trackAllocation bool, restrictedBackupMode bool, persistent bool, config Configuration, compatInfo CompatibilityInfo, services map[any]any, coreSettings Bundle, buildSerial string, autofillOptions AutofillOptions, contentCaptureOptions ContentCaptureOptions, disabledCompatChanges []int64, serializedSystemFontMap SharedMemory, startRequestedElapsedTime int64, startRequestedUptime int64)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.app.IApplicationThread")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := app.NewApplicationThreadProxy(svc)
+
+			flagPackageName, err := cmd.Flags().GetString("packageName")
+			if err != nil {
+				return fmt.Errorf("reading flag packageName: %w", err)
+			}
+
+			var flagInfo types.ApplicationInfo
+
+			flagSdkSandboxClientAppVolumeUuid, err := cmd.Flags().GetString("sdkSandboxClientAppVolumeUuid")
+			if err != nil {
+				return fmt.Errorf("reading flag sdkSandboxClientAppVolumeUuid: %w", err)
+			}
+
+			flagSdkSandboxClientAppPackage, err := cmd.Flags().GetString("sdkSandboxClientAppPackage")
+			if err != nil {
+				return fmt.Errorf("reading flag sdkSandboxClientAppPackage: %w", err)
+			}
+
+			flagIsSdkInSandbox, err := cmd.Flags().GetBool("isSdkInSandbox")
+			if err != nil {
+				return fmt.Errorf("reading flag isSdkInSandbox: %w", err)
+			}
+
+			var flagProviderList types.ProviderInfoList
+
+			var flagTestName content.ComponentName
+
+			var flagProfilerInfo app.ProfilerInfo
+
+			var flagTestArguments os2.Bundle
+
+			flagTestWatcherName, err := cmd.Flags().GetString("testWatcher")
+			if err != nil {
+				return fmt.Errorf("reading flag testWatcher: %w", err)
+			}
+			flagTestWatcherBinder, err := conn.GetService(ctx, flagTestWatcherName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for testWatcher: %w", flagTestWatcherName, err)
+			}
+			var flagTestWatcher app.IInstrumentationWatcher = app.NewInstrumentationWatcherProxy(flagTestWatcherBinder)
+
+			flagUiAutomationConnectionName, err := cmd.Flags().GetString("uiAutomationConnection")
+			if err != nil {
+				return fmt.Errorf("reading flag uiAutomationConnection: %w", err)
+			}
+			flagUiAutomationConnectionBinder, err := conn.GetService(ctx, flagUiAutomationConnectionName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for uiAutomationConnection: %w", flagUiAutomationConnectionName, err)
+			}
+			var flagUiAutomationConnection app.IUiAutomationConnection = app.NewUiAutomationConnectionProxy(flagUiAutomationConnectionBinder)
+
+			flagDebugMode, err := cmd.Flags().GetInt32("debugMode")
+			if err != nil {
+				return fmt.Errorf("reading flag debugMode: %w", err)
+			}
+
+			flagEnableBinderTracking, err := cmd.Flags().GetBool("enableBinderTracking")
+			if err != nil {
+				return fmt.Errorf("reading flag enableBinderTracking: %w", err)
+			}
+
+			flagTrackAllocation, err := cmd.Flags().GetBool("trackAllocation")
+			if err != nil {
+				return fmt.Errorf("reading flag trackAllocation: %w", err)
+			}
+
+			flagRestrictedBackupMode, err := cmd.Flags().GetBool("restrictedBackupMode")
+			if err != nil {
+				return fmt.Errorf("reading flag restrictedBackupMode: %w", err)
+			}
+
+			flagPersistent, err := cmd.Flags().GetBool("persistent")
+			if err != nil {
+				return fmt.Errorf("reading flag persistent: %w", err)
+			}
+
+			var flagConfig res.Configuration
+
+			var flagCompatInfo res.CompatibilityInfo
+
+			flagServicesJSON, err := cmd.Flags().GetString("services")
+			if err != nil {
+				return fmt.Errorf("reading flag services: %w", err)
+			}
+			var flagServices map[any]any
+			if flagServicesJSON != "" {
+				if err := json.Unmarshal([]byte(flagServicesJSON), &flagServices); err != nil {
+					return fmt.Errorf("invalid JSON for services: %w", err)
+				}
+			}
+
+			var flagCoreSettings os2.Bundle
+
+			flagBuildSerial, err := cmd.Flags().GetString("buildSerial")
+			if err != nil {
+				return fmt.Errorf("reading flag buildSerial: %w", err)
+			}
+
+			var flagAutofillOptions content.AutofillOptions
+
+			var flagContentCaptureOptions content.ContentCaptureOptions
+
+			flagDisabledCompatChangesStr, err := cmd.Flags().GetString("disabledCompatChanges")
+			if err != nil {
+				return fmt.Errorf("reading flag disabledCompatChanges: %w", err)
+			}
+			var flagDisabledCompatChanges []int64
+			if flagDisabledCompatChangesStr != "" {
+				for _, _s := range strings.Split(flagDisabledCompatChangesStr, ",") {
+					_v, _err := strconv.ParseInt(strings.TrimSpace(_s), 0, 64)
+					if _err != nil {
+						return fmt.Errorf("invalid int64 in disabledCompatChanges: %w", _err)
+					}
+					flagDisabledCompatChanges = append(flagDisabledCompatChanges, int64(_v))
+				}
+			}
+
+			var flagSerializedSystemFontMap os2.SharedMemory
+
+			flagStartRequestedElapsedTime, err := cmd.Flags().GetInt64("startRequestedElapsedTime")
+			if err != nil {
+				return fmt.Errorf("reading flag startRequestedElapsedTime: %w", err)
+			}
+
+			flagStartRequestedUptime, err := cmd.Flags().GetInt64("startRequestedUptime")
+			if err != nil {
+				return fmt.Errorf("reading flag startRequestedUptime: %w", err)
+			}
+
+			err = svcProxy.BindApplication(ctx, flagPackageName, flagInfo, flagSdkSandboxClientAppVolumeUuid, flagSdkSandboxClientAppPackage, flagIsSdkInSandbox, flagProviderList, flagTestName, flagProfilerInfo, flagTestArguments, flagTestWatcher, flagUiAutomationConnection, flagDebugMode, flagEnableBinderTracking, flagTrackAllocation, flagRestrictedBackupMode, flagPersistent, flagConfig, flagCompatInfo, flagServices, flagCoreSettings, flagBuildSerial, flagAutofillOptions, flagContentCaptureOptions, flagDisabledCompatChanges, flagSerializedSystemFontMap, flagStartRequestedElapsedTime, flagStartRequestedUptime)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("packageName", "", "packageName (string)")
+	_ = cmd.MarkFlagRequired("packageName")
+	cmd.Flags().String("sdkSandboxClientAppVolumeUuid", "", "sdkSandboxClientAppVolumeUuid (string)")
+	_ = cmd.MarkFlagRequired("sdkSandboxClientAppVolumeUuid")
+	cmd.Flags().String("sdkSandboxClientAppPackage", "", "sdkSandboxClientAppPackage (string)")
+	_ = cmd.MarkFlagRequired("sdkSandboxClientAppPackage")
+	cmd.Flags().Bool("isSdkInSandbox", false, "isSdkInSandbox (bool)")
+	_ = cmd.MarkFlagRequired("isSdkInSandbox")
+	cmd.Flags().String("testWatcher", "", "testWatcher (service name for IInstrumentationWatcher)")
+	_ = cmd.MarkFlagRequired("testWatcher")
+	cmd.Flags().String("uiAutomationConnection", "", "uiAutomationConnection (service name for IUiAutomationConnection)")
+	_ = cmd.MarkFlagRequired("uiAutomationConnection")
+	cmd.Flags().Int32("debugMode", 0, "debugMode (int32)")
+	_ = cmd.MarkFlagRequired("debugMode")
+	cmd.Flags().Bool("enableBinderTracking", false, "enableBinderTracking (bool)")
+	_ = cmd.MarkFlagRequired("enableBinderTracking")
+	cmd.Flags().Bool("trackAllocation", false, "trackAllocation (bool)")
+	_ = cmd.MarkFlagRequired("trackAllocation")
+	cmd.Flags().Bool("restrictedBackupMode", false, "restrictedBackupMode (bool)")
+	_ = cmd.MarkFlagRequired("restrictedBackupMode")
+	cmd.Flags().Bool("persistent", false, "persistent (bool)")
+	_ = cmd.MarkFlagRequired("persistent")
+	cmd.Flags().String("services", "", "services (JSON map[any]any)")
+	_ = cmd.MarkFlagRequired("services")
+	cmd.Flags().String("buildSerial", "", "buildSerial (string)")
+	_ = cmd.MarkFlagRequired("buildSerial")
+	cmd.Flags().String("disabledCompatChanges", "", "disabledCompatChanges (comma-separated int64)")
+	_ = cmd.MarkFlagRequired("disabledCompatChanges")
+	cmd.Flags().Int64("startRequestedElapsedTime", 0, "startRequestedElapsedTime (int64)")
+	_ = cmd.MarkFlagRequired("startRequestedElapsedTime")
+	cmd.Flags().Int64("startRequestedUptime", 0, "startRequestedUptime (int64)")
+	_ = cmd.MarkFlagRequired("startRequestedUptime")
 
 	return cmd
 }
@@ -25238,6 +27279,62 @@ func newCmdAndroidAppIApplicationThread_ScheduleExit() *cobra.Command {
 	}
 
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidAppIApplicationThread_ScheduleServiceArgs() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "schedule-service-args",
+		Short: "Call ScheduleServiceArgs(token binder.IBinder, args ParceledListSlice)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.app.IApplicationThread")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := app.NewApplicationThreadProxy(svc)
+
+			flagTokenName, err := cmd.Flags().GetString("token")
+			if err != nil {
+				return fmt.Errorf("reading flag token: %w", err)
+			}
+			flagToken, err := conn.GetService(ctx, flagTokenName)
+			if err != nil {
+				return fmt.Errorf("resolving binder %q: %w", flagTokenName, err)
+			}
+
+			var flagArgs types.ParceledListSlice
+
+			err = svcProxy.ScheduleServiceArgs(ctx, flagToken, flagArgs)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("token", "", "token (service name)")
+	_ = cmd.MarkFlagRequired("token")
 
 	return cmd
 }
@@ -25803,6 +27900,166 @@ func newCmdAndroidAppIApplicationThread_SetSchedulingGroup() *cobra.Command {
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 	cmd.Flags().Int32("group", 0, "group (int32)")
 	_ = cmd.MarkFlagRequired("group")
+
+	return cmd
+}
+
+func newCmdAndroidAppIApplicationThread_ScheduleCreateBackupAgent() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "schedule-create-backup-agent",
+		Short: "Call ScheduleCreateBackupAgent(app ApplicationInfo, backupMode int32, operationType int32)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.app.IApplicationThread")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := app.NewApplicationThreadProxy(svc)
+
+			var flagApp types.ApplicationInfo
+
+			flagBackupMode, err := cmd.Flags().GetInt32("backupMode")
+			if err != nil {
+				return fmt.Errorf("reading flag backupMode: %w", err)
+			}
+
+			flagOperationType, err := cmd.Flags().GetInt32("operationType")
+			if err != nil {
+				return fmt.Errorf("reading flag operationType: %w", err)
+			}
+
+			err = svcProxy.ScheduleCreateBackupAgent(ctx, flagApp, flagBackupMode, flagOperationType)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("backupMode", 0, "backupMode (int32)")
+	_ = cmd.MarkFlagRequired("backupMode")
+	cmd.Flags().Int32("operationType", 0, "operationType (int32)")
+	_ = cmd.MarkFlagRequired("operationType")
+
+	return cmd
+}
+
+func newCmdAndroidAppIApplicationThread_ScheduleDestroyBackupAgent() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "schedule-destroy-backup-agent",
+		Short: "Call ScheduleDestroyBackupAgent(app ApplicationInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.app.IApplicationThread")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := app.NewApplicationThreadProxy(svc)
+
+			var flagApp types.ApplicationInfo
+
+			err = svcProxy.ScheduleDestroyBackupAgent(ctx, flagApp)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidAppIApplicationThread_ScheduleOnNewSceneTransitionInfo() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "schedule-on-new-scene-transition-info",
+		Short: "Call ScheduleOnNewSceneTransitionInfo(token binder.IBinder, info ActivityOptionsSceneTransitionInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.app.IApplicationThread")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := app.NewApplicationThreadProxy(svc)
+
+			flagTokenName, err := cmd.Flags().GetString("token")
+			if err != nil {
+				return fmt.Errorf("reading flag token: %w", err)
+			}
+			flagToken, err := conn.GetService(ctx, flagTokenName)
+			if err != nil {
+				return fmt.Errorf("resolving binder %q: %w", flagTokenName, err)
+			}
+
+			var flagInfo app.ActivityOptionsSceneTransitionInfo
+
+			err = svcProxy.ScheduleOnNewSceneTransitionInfo(ctx, flagToken, flagInfo)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("token", "", "token (service name)")
+	_ = cmd.MarkFlagRequired("token")
 
 	return cmd
 }
@@ -27116,6 +29373,51 @@ func newCmdAndroidAppIApplicationThread_SetProcessState() *cobra.Command {
 	return cmd
 }
 
+func newCmdAndroidAppIApplicationThread_ScheduleInstallProvider() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "schedule-install-provider",
+		Short: "Call ScheduleInstallProvider(provider ProviderInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.app.IApplicationThread")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := app.NewApplicationThreadProxy(svc)
+
+			var flagProvider types.ProviderInfo
+
+			err = svcProxy.ScheduleInstallProvider(ctx, flagProvider)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
 func newCmdAndroidAppIApplicationThread_UpdateTimePrefs() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "update-time-prefs",
@@ -27367,6 +29669,72 @@ func newCmdAndroidAppIApplicationThread_StopBinderTrackingAndDump() *cobra.Comma
 	return cmd
 }
 
+func newCmdAndroidAppIApplicationThread_ScheduleLocalVoiceInteractionStarted() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "schedule-local-voice-interaction-started",
+		Short: "Call ScheduleLocalVoiceInteractionStarted(token binder.IBinder, voiceInteractor IVoiceInteractor)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.app.IApplicationThread")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := app.NewApplicationThreadProxy(svc)
+
+			flagTokenName, err := cmd.Flags().GetString("token")
+			if err != nil {
+				return fmt.Errorf("reading flag token: %w", err)
+			}
+			flagToken, err := conn.GetService(ctx, flagTokenName)
+			if err != nil {
+				return fmt.Errorf("resolving binder %q: %w", flagTokenName, err)
+			}
+
+			flagVoiceInteractorName, err := cmd.Flags().GetString("voiceInteractor")
+			if err != nil {
+				return fmt.Errorf("reading flag voiceInteractor: %w", err)
+			}
+			flagVoiceInteractorBinder, err := conn.GetService(ctx, flagVoiceInteractorName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for voiceInteractor: %w", flagVoiceInteractorName, err)
+			}
+			var flagVoiceInteractor app2.IVoiceInteractor = app2.NewVoiceInteractorProxy(flagVoiceInteractorBinder)
+
+			err = svcProxy.ScheduleLocalVoiceInteractionStarted(ctx, flagToken, flagVoiceInteractor)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("token", "", "token (service name)")
+	_ = cmd.MarkFlagRequired("token")
+	cmd.Flags().String("voiceInteractor", "", "voiceInteractor (service name for IVoiceInteractor)")
+	_ = cmd.MarkFlagRequired("voiceInteractor")
+
+	return cmd
+}
+
 func newCmdAndroidAppIApplicationThread_HandleTrustStorageUpdate() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "handle-trust-storage-update",
@@ -27506,6 +29874,51 @@ func newCmdAndroidAppIApplicationThread_AttachStartupAgents() *cobra.Command {
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 	cmd.Flags().String("dataDir", "", "dataDir (string)")
 	_ = cmd.MarkFlagRequired("dataDir")
+
+	return cmd
+}
+
+func newCmdAndroidAppIApplicationThread_ScheduleApplicationInfoChanged() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "schedule-application-info-changed",
+		Short: "Call ScheduleApplicationInfoChanged(ai ApplicationInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.app.IApplicationThread")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := app.NewApplicationThreadProxy(svc)
+
+			var flagAi types.ApplicationInfo
+
+			err = svcProxy.ScheduleApplicationInfoChanged(ctx, flagAi)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 
 	return cmd
 }
@@ -27662,6 +30075,76 @@ func newCmdAndroidAppIApplicationThread_ScheduleTaskFragmentTransaction() *cobra
 	return cmd
 }
 
+func newCmdAndroidAppIApplicationThread_RequestDirectActions() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "request-direct-actions",
+		Short: "Call RequestDirectActions(activityToken binder.IBinder, intractor IVoiceInteractor, cancellationCallback RemoteCallback, callback RemoteCallback)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.app.IApplicationThread")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := app.NewApplicationThreadProxy(svc)
+
+			flagActivityTokenName, err := cmd.Flags().GetString("activityToken")
+			if err != nil {
+				return fmt.Errorf("reading flag activityToken: %w", err)
+			}
+			flagActivityToken, err := conn.GetService(ctx, flagActivityTokenName)
+			if err != nil {
+				return fmt.Errorf("resolving binder %q: %w", flagActivityTokenName, err)
+			}
+
+			flagIntractorName, err := cmd.Flags().GetString("intractor")
+			if err != nil {
+				return fmt.Errorf("reading flag intractor: %w", err)
+			}
+			flagIntractorBinder, err := conn.GetService(ctx, flagIntractorName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for intractor: %w", flagIntractorName, err)
+			}
+			var flagIntractor app2.IVoiceInteractor = app2.NewVoiceInteractorProxy(flagIntractorBinder)
+
+			var flagCancellationCallback os2.RemoteCallback
+
+			var flagCallback os2.RemoteCallback
+
+			err = svcProxy.RequestDirectActions(ctx, flagActivityToken, flagIntractor, flagCancellationCallback, flagCallback)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("activityToken", "", "activityToken (service name)")
+	_ = cmd.MarkFlagRequired("activityToken")
+	cmd.Flags().String("intractor", "", "intractor (service name for IVoiceInteractor)")
+	_ = cmd.MarkFlagRequired("intractor")
+
+	return cmd
+}
+
 func newCmdAndroidAppIApplicationThread_PerformDirectAction() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "perform-direct-action",
@@ -27784,6 +30267,79 @@ func newCmdAndroidAppIApplicationThread_NotifyContentProviderPublishStatus() *co
 	_ = cmd.MarkFlagRequired("authorities")
 	cmd.Flags().Bool("published", false, "published (bool)")
 	_ = cmd.MarkFlagRequired("published")
+
+	return cmd
+}
+
+func newCmdAndroidAppIApplicationThread_InstrumentWithoutRestart() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "instrument-without-restart",
+		Short: "Call InstrumentWithoutRestart(instrumentationName ComponentName, instrumentationArgs Bundle, instrumentationWatcher IInstrumentationWatcher, instrumentationUiConnection IUiAutomationConnection, targetInfo ApplicationInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.app.IApplicationThread")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := app.NewApplicationThreadProxy(svc)
+
+			var flagInstrumentationName content.ComponentName
+
+			var flagInstrumentationArgs os2.Bundle
+
+			flagInstrumentationWatcherName, err := cmd.Flags().GetString("instrumentationWatcher")
+			if err != nil {
+				return fmt.Errorf("reading flag instrumentationWatcher: %w", err)
+			}
+			flagInstrumentationWatcherBinder, err := conn.GetService(ctx, flagInstrumentationWatcherName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for instrumentationWatcher: %w", flagInstrumentationWatcherName, err)
+			}
+			var flagInstrumentationWatcher app.IInstrumentationWatcher = app.NewInstrumentationWatcherProxy(flagInstrumentationWatcherBinder)
+
+			flagInstrumentationUiConnectionName, err := cmd.Flags().GetString("instrumentationUiConnection")
+			if err != nil {
+				return fmt.Errorf("reading flag instrumentationUiConnection: %w", err)
+			}
+			flagInstrumentationUiConnectionBinder, err := conn.GetService(ctx, flagInstrumentationUiConnectionName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for instrumentationUiConnection: %w", flagInstrumentationUiConnectionName, err)
+			}
+			var flagInstrumentationUiConnection app.IUiAutomationConnection = app.NewUiAutomationConnectionProxy(flagInstrumentationUiConnectionBinder)
+
+			var flagTargetInfo types.ApplicationInfo
+
+			err = svcProxy.InstrumentWithoutRestart(ctx, flagInstrumentationName, flagInstrumentationArgs, flagInstrumentationWatcher, flagInstrumentationUiConnection, flagTargetInfo)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("instrumentationWatcher", "", "instrumentationWatcher (service name for IInstrumentationWatcher)")
+	_ = cmd.MarkFlagRequired("instrumentationWatcher")
+	cmd.Flags().String("instrumentationUiConnection", "", "instrumentationUiConnection (service name for IUiAutomationConnection)")
+	_ = cmd.MarkFlagRequired("instrumentationUiConnection")
 
 	return cmd
 }
@@ -30705,6 +33261,139 @@ func newCmdAndroidAppIGrammaticalInflectionManager_GetSystemGrammaticalGender() 
 	return cmd
 }
 
+func newCmdAndroidAppIInstantAppResolver() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "android.app.IInstantAppResolver",
+		Short: "android.app.IInstantAppResolver methods",
+	}
+
+	cmd.AddCommand(newCmdAndroidAppIInstantAppResolver_GetInstantAppResolveInfoList())
+	cmd.AddCommand(newCmdAndroidAppIInstantAppResolver_GetInstantAppIntentFilterList())
+
+	return cmd
+}
+
+func newCmdAndroidAppIInstantAppResolver_GetInstantAppResolveInfoList() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "get-instant-app-resolve-info-list",
+		Short: "Call GetInstantAppResolveInfoList(request InstantAppRequestInfo, sequence int32, callback IRemoteCallback)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.app.IInstantAppResolver")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := app.NewInstantAppResolverProxy(svc)
+
+			var flagRequest types.InstantAppRequestInfo
+
+			flagSequence, err := cmd.Flags().GetInt32("sequence")
+			if err != nil {
+				return fmt.Errorf("reading flag sequence: %w", err)
+			}
+
+			flagCallbackName, err := cmd.Flags().GetString("callback")
+			if err != nil {
+				return fmt.Errorf("reading flag callback: %w", err)
+			}
+			flagCallbackBinder, err := conn.GetService(ctx, flagCallbackName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for callback: %w", flagCallbackName, err)
+			}
+			var flagCallback os2.IRemoteCallback = os2.NewRemoteCallbackProxy(flagCallbackBinder)
+
+			err = svcProxy.GetInstantAppResolveInfoList(ctx, flagRequest, flagSequence, flagCallback)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("sequence", 0, "sequence (int32)")
+	_ = cmd.MarkFlagRequired("sequence")
+	cmd.Flags().String("callback", "", "callback (service name for IRemoteCallback)")
+	_ = cmd.MarkFlagRequired("callback")
+
+	return cmd
+}
+
+func newCmdAndroidAppIInstantAppResolver_GetInstantAppIntentFilterList() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "get-instant-app-intent-filter-list",
+		Short: "Call GetInstantAppIntentFilterList(request InstantAppRequestInfo, callback IRemoteCallback)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.app.IInstantAppResolver")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := app.NewInstantAppResolverProxy(svc)
+
+			var flagRequest types.InstantAppRequestInfo
+
+			flagCallbackName, err := cmd.Flags().GetString("callback")
+			if err != nil {
+				return fmt.Errorf("reading flag callback: %w", err)
+			}
+			flagCallbackBinder, err := conn.GetService(ctx, flagCallbackName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for callback: %w", flagCallbackName, err)
+			}
+			var flagCallback os2.IRemoteCallback = os2.NewRemoteCallbackProxy(flagCallbackBinder)
+
+			err = svcProxy.GetInstantAppIntentFilterList(ctx, flagRequest, flagCallback)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callback", "", "callback (service name for IRemoteCallback)")
+	_ = cmd.MarkFlagRequired("callback")
+
+	return cmd
+}
+
 func newCmdAndroidAppIInstrumentationWatcher() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "android.app.IInstrumentationWatcher",
@@ -31187,6 +33876,9 @@ func newCmdAndroidAppINotificationManager() *cobra.Command {
 	cmd.AddCommand(newCmdAndroidAppINotificationManager_AreBubblesAllowed())
 	cmd.AddCommand(newCmdAndroidAppINotificationManager_AreBubblesEnabled())
 	cmd.AddCommand(newCmdAndroidAppINotificationManager_GetBubblePreferenceForPackage())
+	cmd.AddCommand(newCmdAndroidAppINotificationManager_CreateNotificationChannelGroups())
+	cmd.AddCommand(newCmdAndroidAppINotificationManager_CreateNotificationChannels())
+	cmd.AddCommand(newCmdAndroidAppINotificationManager_CreateNotificationChannelsForPackage())
 	cmd.AddCommand(newCmdAndroidAppINotificationManager_GetConversations())
 	cmd.AddCommand(newCmdAndroidAppINotificationManager_GetConversationsForPackage())
 	cmd.AddCommand(newCmdAndroidAppINotificationManager_GetNotificationChannelGroupsForPackage())
@@ -31222,11 +33914,37 @@ func newCmdAndroidAppINotificationManager() *cobra.Command {
 	cmd.AddCommand(newCmdAndroidAppINotificationManager_GetHistoricalNotifications())
 	cmd.AddCommand(newCmdAndroidAppINotificationManager_GetHistoricalNotificationsWithAttribution())
 	cmd.AddCommand(newCmdAndroidAppINotificationManager_GetNotificationHistory())
+	cmd.AddCommand(newCmdAndroidAppINotificationManager_RegisterListener())
+	cmd.AddCommand(newCmdAndroidAppINotificationManager_UnregisterListener())
+	cmd.AddCommand(newCmdAndroidAppINotificationManager_CancelNotificationFromListener())
+	cmd.AddCommand(newCmdAndroidAppINotificationManager_CancelNotificationsFromListener())
+	cmd.AddCommand(newCmdAndroidAppINotificationManager_SnoozeNotificationUntilContextFromListener())
+	cmd.AddCommand(newCmdAndroidAppINotificationManager_SnoozeNotificationUntilFromListener())
 	cmd.AddCommand(newCmdAndroidAppINotificationManager_RequestBindListener())
+	cmd.AddCommand(newCmdAndroidAppINotificationManager_RequestUnbindListener())
 	cmd.AddCommand(newCmdAndroidAppINotificationManager_RequestUnbindListenerComponent())
 	cmd.AddCommand(newCmdAndroidAppINotificationManager_RequestBindProvider())
+	cmd.AddCommand(newCmdAndroidAppINotificationManager_RequestUnbindProvider())
+	cmd.AddCommand(newCmdAndroidAppINotificationManager_SetNotificationsShownFromListener())
+	cmd.AddCommand(newCmdAndroidAppINotificationManager_GetActiveNotificationsFromListener())
+	cmd.AddCommand(newCmdAndroidAppINotificationManager_GetSnoozedNotificationsFromListener())
+	cmd.AddCommand(newCmdAndroidAppINotificationManager_ClearRequestedListenerHints())
+	cmd.AddCommand(newCmdAndroidAppINotificationManager_RequestHintsFromListener())
+	cmd.AddCommand(newCmdAndroidAppINotificationManager_GetHintsFromListener())
 	cmd.AddCommand(newCmdAndroidAppINotificationManager_GetHintsFromListenerNoToken())
+	cmd.AddCommand(newCmdAndroidAppINotificationManager_RequestInterruptionFilterFromListener())
+	cmd.AddCommand(newCmdAndroidAppINotificationManager_GetInterruptionFilterFromListener())
+	cmd.AddCommand(newCmdAndroidAppINotificationManager_SetOnNotificationPostedTrimFromListener())
 	cmd.AddCommand(newCmdAndroidAppINotificationManager_SetInterruptionFilter())
+	cmd.AddCommand(newCmdAndroidAppINotificationManager_UpdateNotificationChannelGroupFromPrivilegedListener())
+	cmd.AddCommand(newCmdAndroidAppINotificationManager_UpdateNotificationChannelFromPrivilegedListener())
+	cmd.AddCommand(newCmdAndroidAppINotificationManager_GetNotificationChannelsFromPrivilegedListener())
+	cmd.AddCommand(newCmdAndroidAppINotificationManager_GetNotificationChannelGroupsFromPrivilegedListener())
+	cmd.AddCommand(newCmdAndroidAppINotificationManager_ApplyEnqueuedAdjustmentFromAssistant())
+	cmd.AddCommand(newCmdAndroidAppINotificationManager_ApplyAdjustmentFromAssistant())
+	cmd.AddCommand(newCmdAndroidAppINotificationManager_ApplyAdjustmentsFromAssistant())
+	cmd.AddCommand(newCmdAndroidAppINotificationManager_UnsnoozeNotificationFromAssistant())
+	cmd.AddCommand(newCmdAndroidAppINotificationManager_UnsnoozeNotificationFromSystemListener())
 	cmd.AddCommand(newCmdAndroidAppINotificationManager_GetEffectsSuppressor())
 	cmd.AddCommand(newCmdAndroidAppINotificationManager_MatchesCallFilter())
 	cmd.AddCommand(newCmdAndroidAppINotificationManager_CleanUpCallersAfter())
@@ -31249,6 +33967,7 @@ func newCmdAndroidAppINotificationManager() *cobra.Command {
 	cmd.AddCommand(newCmdAndroidAppINotificationManager_GetZenModeConfig())
 	cmd.AddCommand(newCmdAndroidAppINotificationManager_GetConsolidatedNotificationPolicy())
 	cmd.AddCommand(newCmdAndroidAppINotificationManager_SetZenMode())
+	cmd.AddCommand(newCmdAndroidAppINotificationManager_NotifyConditions())
 	cmd.AddCommand(newCmdAndroidAppINotificationManager_IsNotificationPolicyAccessGranted())
 	cmd.AddCommand(newCmdAndroidAppINotificationManager_GetNotificationPolicy())
 	cmd.AddCommand(newCmdAndroidAppINotificationManager_SetNotificationPolicy())
@@ -31265,6 +33984,7 @@ func newCmdAndroidAppINotificationManager() *cobra.Command {
 	cmd.AddCommand(newCmdAndroidAppINotificationManager_RemoveAutomaticZenRules())
 	cmd.AddCommand(newCmdAndroidAppINotificationManager_GetRuleInstanceCount())
 	cmd.AddCommand(newCmdAndroidAppINotificationManager_GetAutomaticZenRuleState())
+	cmd.AddCommand(newCmdAndroidAppINotificationManager_SetAutomaticZenRuleState())
 	cmd.AddCommand(newCmdAndroidAppINotificationManager_GetBackupPayload())
 	cmd.AddCommand(newCmdAndroidAppINotificationManager_ApplyRestore())
 	cmd.AddCommand(newCmdAndroidAppINotificationManager_GetAppActiveNotifications())
@@ -31276,6 +33996,8 @@ func newCmdAndroidAppINotificationManager() *cobra.Command {
 	cmd.AddCommand(newCmdAndroidAppINotificationManager_GetPrivateNotificationsAllowed())
 	cmd.AddCommand(newCmdAndroidAppINotificationManager_PullStats())
 	cmd.AddCommand(newCmdAndroidAppINotificationManager_GetListenerFilter())
+	cmd.AddCommand(newCmdAndroidAppINotificationManager_SetListenerFilter())
+	cmd.AddCommand(newCmdAndroidAppINotificationManager_MigrateNotificationFilter())
 	cmd.AddCommand(newCmdAndroidAppINotificationManager_SetToastRateLimitingEnabled())
 	cmd.AddCommand(newCmdAndroidAppINotificationManager_RegisterCallNotificationEventListener())
 	cmd.AddCommand(newCmdAndroidAppINotificationManager_UnregisterCallNotificationEventListener())
@@ -33023,6 +35745,169 @@ func newCmdAndroidAppINotificationManager_GetBubblePreferenceForPackage() *cobra
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
 			f := output.NewFormatter(mode, os.Stdout)
 			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("pkg", "", "pkg (string)")
+	_ = cmd.MarkFlagRequired("pkg")
+	cmd.Flags().Int32("uid", 0, "uid (int32)")
+	_ = cmd.MarkFlagRequired("uid")
+
+	return cmd
+}
+
+func newCmdAndroidAppINotificationManager_CreateNotificationChannelGroups() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "create-notification-channel-groups",
+		Short: "Call CreateNotificationChannelGroups(pkg string, channelGroupList ParceledListSlice)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.app.INotificationManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := app.NewNotificationManagerProxy(svc)
+
+			flagPkg, err := cmd.Flags().GetString("pkg")
+			if err != nil {
+				return fmt.Errorf("reading flag pkg: %w", err)
+			}
+
+			var flagChannelGroupList types.ParceledListSlice
+
+			err = svcProxy.CreateNotificationChannelGroups(ctx, flagPkg, flagChannelGroupList)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("pkg", "", "pkg (string)")
+	_ = cmd.MarkFlagRequired("pkg")
+
+	return cmd
+}
+
+func newCmdAndroidAppINotificationManager_CreateNotificationChannels() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "create-notification-channels",
+		Short: "Call CreateNotificationChannels(pkg string, channelsList ParceledListSlice)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.app.INotificationManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := app.NewNotificationManagerProxy(svc)
+
+			flagPkg, err := cmd.Flags().GetString("pkg")
+			if err != nil {
+				return fmt.Errorf("reading flag pkg: %w", err)
+			}
+
+			var flagChannelsList types.ParceledListSlice
+
+			err = svcProxy.CreateNotificationChannels(ctx, flagPkg, flagChannelsList)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("pkg", "", "pkg (string)")
+	_ = cmd.MarkFlagRequired("pkg")
+
+	return cmd
+}
+
+func newCmdAndroidAppINotificationManager_CreateNotificationChannelsForPackage() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "create-notification-channels-for-package",
+		Short: "Call CreateNotificationChannelsForPackage(pkg string, uid int32, channelsList ParceledListSlice)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.app.INotificationManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := app.NewNotificationManagerProxy(svc)
+
+			flagPkg, err := cmd.Flags().GetString("pkg")
+			if err != nil {
+				return fmt.Errorf("reading flag pkg: %w", err)
+			}
+
+			flagUid, err := cmd.Flags().GetInt32("uid")
+			if err != nil {
+				return fmt.Errorf("reading flag uid: %w", err)
+			}
+
+			var flagChannelsList types.ParceledListSlice
+
+			err = svcProxy.CreateNotificationChannelsForPackage(ctx, flagPkg, flagUid, flagChannelsList)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
 			return nil
 		},
 	}
@@ -35093,6 +37978,412 @@ func newCmdAndroidAppINotificationManager_GetNotificationHistory() *cobra.Comman
 	return cmd
 }
 
+func newCmdAndroidAppINotificationManager_RegisterListener() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "register-listener",
+		Short: "Call RegisterListener(listener INotificationListener, component ComponentName, userid int32)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.app.INotificationManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := app.NewNotificationManagerProxy(svc)
+
+			flagListenerName, err := cmd.Flags().GetString("listener")
+			if err != nil {
+				return fmt.Errorf("reading flag listener: %w", err)
+			}
+			flagListenerBinder, err := conn.GetService(ctx, flagListenerName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for listener: %w", flagListenerName, err)
+			}
+			var flagListener notification.INotificationListener = notification.NewNotificationListenerProxy(flagListenerBinder)
+
+			var flagComponent content.ComponentName
+
+			flagUserid, err := cmd.Flags().GetInt32("userid")
+			if err != nil {
+				return fmt.Errorf("reading flag userid: %w", err)
+			}
+
+			err = svcProxy.RegisterListener(ctx, flagListener, flagComponent, flagUserid)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("listener", "", "listener (service name for INotificationListener)")
+	_ = cmd.MarkFlagRequired("listener")
+	cmd.Flags().Int32("userid", 0, "userid (int32)")
+	_ = cmd.MarkFlagRequired("userid")
+
+	return cmd
+}
+
+func newCmdAndroidAppINotificationManager_UnregisterListener() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "unregister-listener",
+		Short: "Call UnregisterListener(listener INotificationListener, userid int32)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.app.INotificationManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := app.NewNotificationManagerProxy(svc)
+
+			flagListenerName, err := cmd.Flags().GetString("listener")
+			if err != nil {
+				return fmt.Errorf("reading flag listener: %w", err)
+			}
+			flagListenerBinder, err := conn.GetService(ctx, flagListenerName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for listener: %w", flagListenerName, err)
+			}
+			var flagListener notification.INotificationListener = notification.NewNotificationListenerProxy(flagListenerBinder)
+
+			flagUserid, err := cmd.Flags().GetInt32("userid")
+			if err != nil {
+				return fmt.Errorf("reading flag userid: %w", err)
+			}
+
+			err = svcProxy.UnregisterListener(ctx, flagListener, flagUserid)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("listener", "", "listener (service name for INotificationListener)")
+	_ = cmd.MarkFlagRequired("listener")
+	cmd.Flags().Int32("userid", 0, "userid (int32)")
+	_ = cmd.MarkFlagRequired("userid")
+
+	return cmd
+}
+
+func newCmdAndroidAppINotificationManager_CancelNotificationFromListener() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "cancel-notification-from-listener",
+		Short: "Call CancelNotificationFromListener(token INotificationListener, pkg string, tag string, id int32)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.app.INotificationManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := app.NewNotificationManagerProxy(svc)
+
+			flagTokenName, err := cmd.Flags().GetString("token")
+			if err != nil {
+				return fmt.Errorf("reading flag token: %w", err)
+			}
+			flagTokenBinder, err := conn.GetService(ctx, flagTokenName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for token: %w", flagTokenName, err)
+			}
+			var flagToken notification.INotificationListener = notification.NewNotificationListenerProxy(flagTokenBinder)
+
+			flagPkg, err := cmd.Flags().GetString("pkg")
+			if err != nil {
+				return fmt.Errorf("reading flag pkg: %w", err)
+			}
+
+			flagTag, err := cmd.Flags().GetString("tag")
+			if err != nil {
+				return fmt.Errorf("reading flag tag: %w", err)
+			}
+
+			flagId, err := cmd.Flags().GetInt32("id")
+			if err != nil {
+				return fmt.Errorf("reading flag id: %w", err)
+			}
+
+			err = svcProxy.CancelNotificationFromListener(ctx, flagToken, flagPkg, flagTag, flagId)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("token", "", "token (service name for INotificationListener)")
+	_ = cmd.MarkFlagRequired("token")
+	cmd.Flags().String("pkg", "", "pkg (string)")
+	_ = cmd.MarkFlagRequired("pkg")
+	cmd.Flags().String("tag", "", "tag (string)")
+	_ = cmd.MarkFlagRequired("tag")
+	cmd.Flags().Int32("id", 0, "id (int32)")
+	_ = cmd.MarkFlagRequired("id")
+
+	return cmd
+}
+
+func newCmdAndroidAppINotificationManager_CancelNotificationsFromListener() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "cancel-notifications-from-listener",
+		Short: "Call CancelNotificationsFromListener(token INotificationListener, keys []string)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.app.INotificationManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := app.NewNotificationManagerProxy(svc)
+
+			flagTokenName, err := cmd.Flags().GetString("token")
+			if err != nil {
+				return fmt.Errorf("reading flag token: %w", err)
+			}
+			flagTokenBinder, err := conn.GetService(ctx, flagTokenName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for token: %w", flagTokenName, err)
+			}
+			var flagToken notification.INotificationListener = notification.NewNotificationListenerProxy(flagTokenBinder)
+
+			flagKeysStr, err := cmd.Flags().GetString("keys")
+			if err != nil {
+				return fmt.Errorf("reading flag keys: %w", err)
+			}
+			var flagKeys []string
+			if flagKeysStr != "" {
+				flagKeys = strings.Split(flagKeysStr, ",")
+			}
+
+			err = svcProxy.CancelNotificationsFromListener(ctx, flagToken, flagKeys)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("token", "", "token (service name for INotificationListener)")
+	_ = cmd.MarkFlagRequired("token")
+	cmd.Flags().String("keys", "", "keys (comma-separated)")
+	_ = cmd.MarkFlagRequired("keys")
+
+	return cmd
+}
+
+func newCmdAndroidAppINotificationManager_SnoozeNotificationUntilContextFromListener() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "snooze-notification-until-context-from-listener",
+		Short: "Call SnoozeNotificationUntilContextFromListener(token INotificationListener, key string, snoozeCriterionId string)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.app.INotificationManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := app.NewNotificationManagerProxy(svc)
+
+			flagTokenName, err := cmd.Flags().GetString("token")
+			if err != nil {
+				return fmt.Errorf("reading flag token: %w", err)
+			}
+			flagTokenBinder, err := conn.GetService(ctx, flagTokenName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for token: %w", flagTokenName, err)
+			}
+			var flagToken notification.INotificationListener = notification.NewNotificationListenerProxy(flagTokenBinder)
+
+			flagKey, err := cmd.Flags().GetString("key")
+			if err != nil {
+				return fmt.Errorf("reading flag key: %w", err)
+			}
+
+			flagSnoozeCriterionId, err := cmd.Flags().GetString("snoozeCriterionId")
+			if err != nil {
+				return fmt.Errorf("reading flag snoozeCriterionId: %w", err)
+			}
+
+			err = svcProxy.SnoozeNotificationUntilContextFromListener(ctx, flagToken, flagKey, flagSnoozeCriterionId)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("token", "", "token (service name for INotificationListener)")
+	_ = cmd.MarkFlagRequired("token")
+	cmd.Flags().String("key", "", "key (string)")
+	_ = cmd.MarkFlagRequired("key")
+	cmd.Flags().String("snoozeCriterionId", "", "snoozeCriterionId (string)")
+	_ = cmd.MarkFlagRequired("snoozeCriterionId")
+
+	return cmd
+}
+
+func newCmdAndroidAppINotificationManager_SnoozeNotificationUntilFromListener() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "snooze-notification-until-from-listener",
+		Short: "Call SnoozeNotificationUntilFromListener(token INotificationListener, key string, until int64)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.app.INotificationManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := app.NewNotificationManagerProxy(svc)
+
+			flagTokenName, err := cmd.Flags().GetString("token")
+			if err != nil {
+				return fmt.Errorf("reading flag token: %w", err)
+			}
+			flagTokenBinder, err := conn.GetService(ctx, flagTokenName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for token: %w", flagTokenName, err)
+			}
+			var flagToken notification.INotificationListener = notification.NewNotificationListenerProxy(flagTokenBinder)
+
+			flagKey, err := cmd.Flags().GetString("key")
+			if err != nil {
+				return fmt.Errorf("reading flag key: %w", err)
+			}
+
+			flagUntil, err := cmd.Flags().GetInt64("until")
+			if err != nil {
+				return fmt.Errorf("reading flag until: %w", err)
+			}
+
+			err = svcProxy.SnoozeNotificationUntilFromListener(ctx, flagToken, flagKey, flagUntil)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("token", "", "token (service name for INotificationListener)")
+	_ = cmd.MarkFlagRequired("token")
+	cmd.Flags().String("key", "", "key (string)")
+	_ = cmd.MarkFlagRequired("key")
+	cmd.Flags().Int64("until", 0, "until (int64)")
+	_ = cmd.MarkFlagRequired("until")
+
+	return cmd
+}
+
 func newCmdAndroidAppINotificationManager_RequestBindListener() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "request-bind-listener",
@@ -35134,6 +38425,61 @@ func newCmdAndroidAppINotificationManager_RequestBindListener() *cobra.Command {
 	}
 
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidAppINotificationManager_RequestUnbindListener() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "request-unbind-listener",
+		Short: "Call RequestUnbindListener(token INotificationListener)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.app.INotificationManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := app.NewNotificationManagerProxy(svc)
+
+			flagTokenName, err := cmd.Flags().GetString("token")
+			if err != nil {
+				return fmt.Errorf("reading flag token: %w", err)
+			}
+			flagTokenBinder, err := conn.GetService(ctx, flagTokenName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for token: %w", flagTokenName, err)
+			}
+			var flagToken notification.INotificationListener = notification.NewNotificationListenerProxy(flagTokenBinder)
+
+			err = svcProxy.RequestUnbindListener(ctx, flagToken)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("token", "", "token (service name for INotificationListener)")
+	_ = cmd.MarkFlagRequired("token")
 
 	return cmd
 }
@@ -35228,6 +38574,434 @@ func newCmdAndroidAppINotificationManager_RequestBindProvider() *cobra.Command {
 	return cmd
 }
 
+func newCmdAndroidAppINotificationManager_RequestUnbindProvider() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "request-unbind-provider",
+		Short: "Call RequestUnbindProvider(token IConditionProvider)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.app.INotificationManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := app.NewNotificationManagerProxy(svc)
+
+			flagTokenName, err := cmd.Flags().GetString("token")
+			if err != nil {
+				return fmt.Errorf("reading flag token: %w", err)
+			}
+			flagTokenBinder, err := conn.GetService(ctx, flagTokenName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for token: %w", flagTokenName, err)
+			}
+			var flagToken notification.IConditionProvider = notification.NewConditionProviderProxy(flagTokenBinder)
+
+			err = svcProxy.RequestUnbindProvider(ctx, flagToken)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("token", "", "token (service name for IConditionProvider)")
+	_ = cmd.MarkFlagRequired("token")
+
+	return cmd
+}
+
+func newCmdAndroidAppINotificationManager_SetNotificationsShownFromListener() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-notifications-shown-from-listener",
+		Short: "Call SetNotificationsShownFromListener(token INotificationListener, keys []string)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.app.INotificationManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := app.NewNotificationManagerProxy(svc)
+
+			flagTokenName, err := cmd.Flags().GetString("token")
+			if err != nil {
+				return fmt.Errorf("reading flag token: %w", err)
+			}
+			flagTokenBinder, err := conn.GetService(ctx, flagTokenName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for token: %w", flagTokenName, err)
+			}
+			var flagToken notification.INotificationListener = notification.NewNotificationListenerProxy(flagTokenBinder)
+
+			flagKeysStr, err := cmd.Flags().GetString("keys")
+			if err != nil {
+				return fmt.Errorf("reading flag keys: %w", err)
+			}
+			var flagKeys []string
+			if flagKeysStr != "" {
+				flagKeys = strings.Split(flagKeysStr, ",")
+			}
+
+			err = svcProxy.SetNotificationsShownFromListener(ctx, flagToken, flagKeys)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("token", "", "token (service name for INotificationListener)")
+	_ = cmd.MarkFlagRequired("token")
+	cmd.Flags().String("keys", "", "keys (comma-separated)")
+	_ = cmd.MarkFlagRequired("keys")
+
+	return cmd
+}
+
+func newCmdAndroidAppINotificationManager_GetActiveNotificationsFromListener() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "get-active-notifications-from-listener",
+		Short: "Call GetActiveNotificationsFromListener(token INotificationListener, keys []string, trim int32) -> ParceledListSlice",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.app.INotificationManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := app.NewNotificationManagerProxy(svc)
+
+			flagTokenName, err := cmd.Flags().GetString("token")
+			if err != nil {
+				return fmt.Errorf("reading flag token: %w", err)
+			}
+			flagTokenBinder, err := conn.GetService(ctx, flagTokenName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for token: %w", flagTokenName, err)
+			}
+			var flagToken notification.INotificationListener = notification.NewNotificationListenerProxy(flagTokenBinder)
+
+			flagKeysStr, err := cmd.Flags().GetString("keys")
+			if err != nil {
+				return fmt.Errorf("reading flag keys: %w", err)
+			}
+			var flagKeys []string
+			if flagKeysStr != "" {
+				flagKeys = strings.Split(flagKeysStr, ",")
+			}
+
+			flagTrim, err := cmd.Flags().GetInt32("trim")
+			if err != nil {
+				return fmt.Errorf("reading flag trim: %w", err)
+			}
+
+			result, err := svcProxy.GetActiveNotificationsFromListener(ctx, flagToken, flagKeys, flagTrim)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("token", "", "token (service name for INotificationListener)")
+	_ = cmd.MarkFlagRequired("token")
+	cmd.Flags().String("keys", "", "keys (comma-separated)")
+	_ = cmd.MarkFlagRequired("keys")
+	cmd.Flags().Int32("trim", 0, "trim (int32)")
+	_ = cmd.MarkFlagRequired("trim")
+
+	return cmd
+}
+
+func newCmdAndroidAppINotificationManager_GetSnoozedNotificationsFromListener() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "get-snoozed-notifications-from-listener",
+		Short: "Call GetSnoozedNotificationsFromListener(token INotificationListener, trim int32) -> ParceledListSlice",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.app.INotificationManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := app.NewNotificationManagerProxy(svc)
+
+			flagTokenName, err := cmd.Flags().GetString("token")
+			if err != nil {
+				return fmt.Errorf("reading flag token: %w", err)
+			}
+			flagTokenBinder, err := conn.GetService(ctx, flagTokenName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for token: %w", flagTokenName, err)
+			}
+			var flagToken notification.INotificationListener = notification.NewNotificationListenerProxy(flagTokenBinder)
+
+			flagTrim, err := cmd.Flags().GetInt32("trim")
+			if err != nil {
+				return fmt.Errorf("reading flag trim: %w", err)
+			}
+
+			result, err := svcProxy.GetSnoozedNotificationsFromListener(ctx, flagToken, flagTrim)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("token", "", "token (service name for INotificationListener)")
+	_ = cmd.MarkFlagRequired("token")
+	cmd.Flags().Int32("trim", 0, "trim (int32)")
+	_ = cmd.MarkFlagRequired("trim")
+
+	return cmd
+}
+
+func newCmdAndroidAppINotificationManager_ClearRequestedListenerHints() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "clear-requested-listener-hints",
+		Short: "Call ClearRequestedListenerHints(token INotificationListener)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.app.INotificationManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := app.NewNotificationManagerProxy(svc)
+
+			flagTokenName, err := cmd.Flags().GetString("token")
+			if err != nil {
+				return fmt.Errorf("reading flag token: %w", err)
+			}
+			flagTokenBinder, err := conn.GetService(ctx, flagTokenName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for token: %w", flagTokenName, err)
+			}
+			var flagToken notification.INotificationListener = notification.NewNotificationListenerProxy(flagTokenBinder)
+
+			err = svcProxy.ClearRequestedListenerHints(ctx, flagToken)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("token", "", "token (service name for INotificationListener)")
+	_ = cmd.MarkFlagRequired("token")
+
+	return cmd
+}
+
+func newCmdAndroidAppINotificationManager_RequestHintsFromListener() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "request-hints-from-listener",
+		Short: "Call RequestHintsFromListener(token INotificationListener, hints int32)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.app.INotificationManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := app.NewNotificationManagerProxy(svc)
+
+			flagTokenName, err := cmd.Flags().GetString("token")
+			if err != nil {
+				return fmt.Errorf("reading flag token: %w", err)
+			}
+			flagTokenBinder, err := conn.GetService(ctx, flagTokenName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for token: %w", flagTokenName, err)
+			}
+			var flagToken notification.INotificationListener = notification.NewNotificationListenerProxy(flagTokenBinder)
+
+			flagHints, err := cmd.Flags().GetInt32("hints")
+			if err != nil {
+				return fmt.Errorf("reading flag hints: %w", err)
+			}
+
+			err = svcProxy.RequestHintsFromListener(ctx, flagToken, flagHints)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("token", "", "token (service name for INotificationListener)")
+	_ = cmd.MarkFlagRequired("token")
+	cmd.Flags().Int32("hints", 0, "hints (int32)")
+	_ = cmd.MarkFlagRequired("hints")
+
+	return cmd
+}
+
+func newCmdAndroidAppINotificationManager_GetHintsFromListener() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "get-hints-from-listener",
+		Short: "Call GetHintsFromListener(token INotificationListener) -> int32",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.app.INotificationManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := app.NewNotificationManagerProxy(svc)
+
+			flagTokenName, err := cmd.Flags().GetString("token")
+			if err != nil {
+				return fmt.Errorf("reading flag token: %w", err)
+			}
+			flagTokenBinder, err := conn.GetService(ctx, flagTokenName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for token: %w", flagTokenName, err)
+			}
+			var flagToken notification.INotificationListener = notification.NewNotificationListenerProxy(flagTokenBinder)
+
+			result, err := svcProxy.GetHintsFromListener(ctx, flagToken)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("token", "", "token (service name for INotificationListener)")
+	_ = cmd.MarkFlagRequired("token")
+
+	return cmd
+}
+
 func newCmdAndroidAppINotificationManager_GetHintsFromListenerNoToken() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "get-hints-from-listener-no-token",
@@ -35267,6 +39041,185 @@ func newCmdAndroidAppINotificationManager_GetHintsFromListenerNoToken() *cobra.C
 	}
 
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidAppINotificationManager_RequestInterruptionFilterFromListener() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "request-interruption-filter-from-listener",
+		Short: "Call RequestInterruptionFilterFromListener(token INotificationListener, interruptionFilter int32)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.app.INotificationManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := app.NewNotificationManagerProxy(svc)
+
+			flagTokenName, err := cmd.Flags().GetString("token")
+			if err != nil {
+				return fmt.Errorf("reading flag token: %w", err)
+			}
+			flagTokenBinder, err := conn.GetService(ctx, flagTokenName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for token: %w", flagTokenName, err)
+			}
+			var flagToken notification.INotificationListener = notification.NewNotificationListenerProxy(flagTokenBinder)
+
+			flagInterruptionFilter, err := cmd.Flags().GetInt32("interruptionFilter")
+			if err != nil {
+				return fmt.Errorf("reading flag interruptionFilter: %w", err)
+			}
+
+			err = svcProxy.RequestInterruptionFilterFromListener(ctx, flagToken, flagInterruptionFilter)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("token", "", "token (service name for INotificationListener)")
+	_ = cmd.MarkFlagRequired("token")
+	cmd.Flags().Int32("interruptionFilter", 0, "interruptionFilter (int32)")
+	_ = cmd.MarkFlagRequired("interruptionFilter")
+
+	return cmd
+}
+
+func newCmdAndroidAppINotificationManager_GetInterruptionFilterFromListener() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "get-interruption-filter-from-listener",
+		Short: "Call GetInterruptionFilterFromListener(token INotificationListener) -> int32",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.app.INotificationManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := app.NewNotificationManagerProxy(svc)
+
+			flagTokenName, err := cmd.Flags().GetString("token")
+			if err != nil {
+				return fmt.Errorf("reading flag token: %w", err)
+			}
+			flagTokenBinder, err := conn.GetService(ctx, flagTokenName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for token: %w", flagTokenName, err)
+			}
+			var flagToken notification.INotificationListener = notification.NewNotificationListenerProxy(flagTokenBinder)
+
+			result, err := svcProxy.GetInterruptionFilterFromListener(ctx, flagToken)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("token", "", "token (service name for INotificationListener)")
+	_ = cmd.MarkFlagRequired("token")
+
+	return cmd
+}
+
+func newCmdAndroidAppINotificationManager_SetOnNotificationPostedTrimFromListener() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-on-notification-posted-trim-from-listener",
+		Short: "Call SetOnNotificationPostedTrimFromListener(token INotificationListener, trim int32)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.app.INotificationManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := app.NewNotificationManagerProxy(svc)
+
+			flagTokenName, err := cmd.Flags().GetString("token")
+			if err != nil {
+				return fmt.Errorf("reading flag token: %w", err)
+			}
+			flagTokenBinder, err := conn.GetService(ctx, flagTokenName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for token: %w", flagTokenName, err)
+			}
+			var flagToken notification.INotificationListener = notification.NewNotificationListenerProxy(flagTokenBinder)
+
+			flagTrim, err := cmd.Flags().GetInt32("trim")
+			if err != nil {
+				return fmt.Errorf("reading flag trim: %w", err)
+			}
+
+			err = svcProxy.SetOnNotificationPostedTrimFromListener(ctx, flagToken, flagTrim)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("token", "", "token (service name for INotificationListener)")
+	_ = cmd.MarkFlagRequired("token")
+	cmd.Flags().Int32("trim", 0, "trim (int32)")
+	_ = cmd.MarkFlagRequired("trim")
 
 	return cmd
 }
@@ -35331,6 +39284,572 @@ func newCmdAndroidAppINotificationManager_SetInterruptionFilter() *cobra.Command
 	_ = cmd.MarkFlagRequired("interruptionFilter")
 	cmd.Flags().Bool("fromUser", false, "fromUser (bool)")
 	_ = cmd.MarkFlagRequired("fromUser")
+
+	return cmd
+}
+
+func newCmdAndroidAppINotificationManager_UpdateNotificationChannelGroupFromPrivilegedListener() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "update-notification-channel-group-from-privileged-listener",
+		Short: "Call UpdateNotificationChannelGroupFromPrivilegedListener(token INotificationListener, pkg string, user UserHandle, group NotificationChannelGroup)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.app.INotificationManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := app.NewNotificationManagerProxy(svc)
+
+			flagTokenName, err := cmd.Flags().GetString("token")
+			if err != nil {
+				return fmt.Errorf("reading flag token: %w", err)
+			}
+			flagTokenBinder, err := conn.GetService(ctx, flagTokenName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for token: %w", flagTokenName, err)
+			}
+			var flagToken notification.INotificationListener = notification.NewNotificationListenerProxy(flagTokenBinder)
+
+			flagPkg, err := cmd.Flags().GetString("pkg")
+			if err != nil {
+				return fmt.Errorf("reading flag pkg: %w", err)
+			}
+
+			var flagUser os2.UserHandle
+
+			var flagGroup app.NotificationChannelGroup
+
+			err = svcProxy.UpdateNotificationChannelGroupFromPrivilegedListener(ctx, flagToken, flagPkg, flagUser, flagGroup)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("token", "", "token (service name for INotificationListener)")
+	_ = cmd.MarkFlagRequired("token")
+	cmd.Flags().String("pkg", "", "pkg (string)")
+	_ = cmd.MarkFlagRequired("pkg")
+
+	return cmd
+}
+
+func newCmdAndroidAppINotificationManager_UpdateNotificationChannelFromPrivilegedListener() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "update-notification-channel-from-privileged-listener",
+		Short: "Call UpdateNotificationChannelFromPrivilegedListener(token INotificationListener, pkg string, user UserHandle, channel NotificationChannel)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.app.INotificationManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := app.NewNotificationManagerProxy(svc)
+
+			flagTokenName, err := cmd.Flags().GetString("token")
+			if err != nil {
+				return fmt.Errorf("reading flag token: %w", err)
+			}
+			flagTokenBinder, err := conn.GetService(ctx, flagTokenName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for token: %w", flagTokenName, err)
+			}
+			var flagToken notification.INotificationListener = notification.NewNotificationListenerProxy(flagTokenBinder)
+
+			flagPkg, err := cmd.Flags().GetString("pkg")
+			if err != nil {
+				return fmt.Errorf("reading flag pkg: %w", err)
+			}
+
+			var flagUser os2.UserHandle
+
+			var flagChannel app.NotificationChannel
+
+			err = svcProxy.UpdateNotificationChannelFromPrivilegedListener(ctx, flagToken, flagPkg, flagUser, flagChannel)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("token", "", "token (service name for INotificationListener)")
+	_ = cmd.MarkFlagRequired("token")
+	cmd.Flags().String("pkg", "", "pkg (string)")
+	_ = cmd.MarkFlagRequired("pkg")
+
+	return cmd
+}
+
+func newCmdAndroidAppINotificationManager_GetNotificationChannelsFromPrivilegedListener() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "get-notification-channels-from-privileged-listener",
+		Short: "Call GetNotificationChannelsFromPrivilegedListener(token INotificationListener, pkg string, user UserHandle) -> ParceledListSlice",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.app.INotificationManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := app.NewNotificationManagerProxy(svc)
+
+			flagTokenName, err := cmd.Flags().GetString("token")
+			if err != nil {
+				return fmt.Errorf("reading flag token: %w", err)
+			}
+			flagTokenBinder, err := conn.GetService(ctx, flagTokenName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for token: %w", flagTokenName, err)
+			}
+			var flagToken notification.INotificationListener = notification.NewNotificationListenerProxy(flagTokenBinder)
+
+			flagPkg, err := cmd.Flags().GetString("pkg")
+			if err != nil {
+				return fmt.Errorf("reading flag pkg: %w", err)
+			}
+
+			var flagUser os2.UserHandle
+
+			result, err := svcProxy.GetNotificationChannelsFromPrivilegedListener(ctx, flagToken, flagPkg, flagUser)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("token", "", "token (service name for INotificationListener)")
+	_ = cmd.MarkFlagRequired("token")
+	cmd.Flags().String("pkg", "", "pkg (string)")
+	_ = cmd.MarkFlagRequired("pkg")
+
+	return cmd
+}
+
+func newCmdAndroidAppINotificationManager_GetNotificationChannelGroupsFromPrivilegedListener() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "get-notification-channel-groups-from-privileged-listener",
+		Short: "Call GetNotificationChannelGroupsFromPrivilegedListener(token INotificationListener, pkg string, user UserHandle) -> ParceledListSlice",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.app.INotificationManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := app.NewNotificationManagerProxy(svc)
+
+			flagTokenName, err := cmd.Flags().GetString("token")
+			if err != nil {
+				return fmt.Errorf("reading flag token: %w", err)
+			}
+			flagTokenBinder, err := conn.GetService(ctx, flagTokenName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for token: %w", flagTokenName, err)
+			}
+			var flagToken notification.INotificationListener = notification.NewNotificationListenerProxy(flagTokenBinder)
+
+			flagPkg, err := cmd.Flags().GetString("pkg")
+			if err != nil {
+				return fmt.Errorf("reading flag pkg: %w", err)
+			}
+
+			var flagUser os2.UserHandle
+
+			result, err := svcProxy.GetNotificationChannelGroupsFromPrivilegedListener(ctx, flagToken, flagPkg, flagUser)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("token", "", "token (service name for INotificationListener)")
+	_ = cmd.MarkFlagRequired("token")
+	cmd.Flags().String("pkg", "", "pkg (string)")
+	_ = cmd.MarkFlagRequired("pkg")
+
+	return cmd
+}
+
+func newCmdAndroidAppINotificationManager_ApplyEnqueuedAdjustmentFromAssistant() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "apply-enqueued-adjustment-from-assistant",
+		Short: "Call ApplyEnqueuedAdjustmentFromAssistant(token INotificationListener, adjustment Adjustment)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.app.INotificationManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := app.NewNotificationManagerProxy(svc)
+
+			flagTokenName, err := cmd.Flags().GetString("token")
+			if err != nil {
+				return fmt.Errorf("reading flag token: %w", err)
+			}
+			flagTokenBinder, err := conn.GetService(ctx, flagTokenName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for token: %w", flagTokenName, err)
+			}
+			var flagToken notification.INotificationListener = notification.NewNotificationListenerProxy(flagTokenBinder)
+
+			var flagAdjustment notification.Adjustment
+
+			err = svcProxy.ApplyEnqueuedAdjustmentFromAssistant(ctx, flagToken, flagAdjustment)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("token", "", "token (service name for INotificationListener)")
+	_ = cmd.MarkFlagRequired("token")
+
+	return cmd
+}
+
+func newCmdAndroidAppINotificationManager_ApplyAdjustmentFromAssistant() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "apply-adjustment-from-assistant",
+		Short: "Call ApplyAdjustmentFromAssistant(token INotificationListener, adjustment Adjustment)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.app.INotificationManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := app.NewNotificationManagerProxy(svc)
+
+			flagTokenName, err := cmd.Flags().GetString("token")
+			if err != nil {
+				return fmt.Errorf("reading flag token: %w", err)
+			}
+			flagTokenBinder, err := conn.GetService(ctx, flagTokenName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for token: %w", flagTokenName, err)
+			}
+			var flagToken notification.INotificationListener = notification.NewNotificationListenerProxy(flagTokenBinder)
+
+			var flagAdjustment notification.Adjustment
+
+			err = svcProxy.ApplyAdjustmentFromAssistant(ctx, flagToken, flagAdjustment)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("token", "", "token (service name for INotificationListener)")
+	_ = cmd.MarkFlagRequired("token")
+
+	return cmd
+}
+
+func newCmdAndroidAppINotificationManager_ApplyAdjustmentsFromAssistant() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "apply-adjustments-from-assistant",
+		Short: "Call ApplyAdjustmentsFromAssistant(token INotificationListener, adjustments []Adjustment)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.app.INotificationManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := app.NewNotificationManagerProxy(svc)
+
+			flagTokenName, err := cmd.Flags().GetString("token")
+			if err != nil {
+				return fmt.Errorf("reading flag token: %w", err)
+			}
+			flagTokenBinder, err := conn.GetService(ctx, flagTokenName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for token: %w", flagTokenName, err)
+			}
+			var flagToken notification.INotificationListener = notification.NewNotificationListenerProxy(flagTokenBinder)
+
+			flagAdjustmentsJSON, err := cmd.Flags().GetString("adjustments")
+			if err != nil {
+				return fmt.Errorf("reading flag adjustments: %w", err)
+			}
+			var flagAdjustments []notification.Adjustment
+			if flagAdjustmentsJSON != "" {
+				if err := json.Unmarshal([]byte(flagAdjustmentsJSON), &flagAdjustments); err != nil {
+					return fmt.Errorf("invalid JSON for adjustments: %w", err)
+				}
+			}
+
+			err = svcProxy.ApplyAdjustmentsFromAssistant(ctx, flagToken, flagAdjustments)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("token", "", "token (service name for INotificationListener)")
+	_ = cmd.MarkFlagRequired("token")
+	cmd.Flags().String("adjustments", "", "adjustments (JSON []Adjustment)")
+	_ = cmd.MarkFlagRequired("adjustments")
+
+	return cmd
+}
+
+func newCmdAndroidAppINotificationManager_UnsnoozeNotificationFromAssistant() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "unsnooze-notification-from-assistant",
+		Short: "Call UnsnoozeNotificationFromAssistant(token INotificationListener, key string)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.app.INotificationManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := app.NewNotificationManagerProxy(svc)
+
+			flagTokenName, err := cmd.Flags().GetString("token")
+			if err != nil {
+				return fmt.Errorf("reading flag token: %w", err)
+			}
+			flagTokenBinder, err := conn.GetService(ctx, flagTokenName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for token: %w", flagTokenName, err)
+			}
+			var flagToken notification.INotificationListener = notification.NewNotificationListenerProxy(flagTokenBinder)
+
+			flagKey, err := cmd.Flags().GetString("key")
+			if err != nil {
+				return fmt.Errorf("reading flag key: %w", err)
+			}
+
+			err = svcProxy.UnsnoozeNotificationFromAssistant(ctx, flagToken, flagKey)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("token", "", "token (service name for INotificationListener)")
+	_ = cmd.MarkFlagRequired("token")
+	cmd.Flags().String("key", "", "key (string)")
+	_ = cmd.MarkFlagRequired("key")
+
+	return cmd
+}
+
+func newCmdAndroidAppINotificationManager_UnsnoozeNotificationFromSystemListener() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "unsnooze-notification-from-system-listener",
+		Short: "Call UnsnoozeNotificationFromSystemListener(token INotificationListener, key string)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.app.INotificationManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := app.NewNotificationManagerProxy(svc)
+
+			flagTokenName, err := cmd.Flags().GetString("token")
+			if err != nil {
+				return fmt.Errorf("reading flag token: %w", err)
+			}
+			flagTokenBinder, err := conn.GetService(ctx, flagTokenName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for token: %w", flagTokenName, err)
+			}
+			var flagToken notification.INotificationListener = notification.NewNotificationListenerProxy(flagTokenBinder)
+
+			flagKey, err := cmd.Flags().GetString("key")
+			if err != nil {
+				return fmt.Errorf("reading flag key: %w", err)
+			}
+
+			err = svcProxy.UnsnoozeNotificationFromSystemListener(ctx, flagToken, flagKey)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("token", "", "token (service name for INotificationListener)")
+	_ = cmd.MarkFlagRequired("token")
+	cmd.Flags().String("key", "", "key (string)")
+	_ = cmd.MarkFlagRequired("key")
 
 	return cmd
 }
@@ -36390,6 +40909,81 @@ func newCmdAndroidAppINotificationManager_SetZenMode() *cobra.Command {
 	return cmd
 }
 
+func newCmdAndroidAppINotificationManager_NotifyConditions() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "notify-conditions",
+		Short: "Call NotifyConditions(pkg string, provider IConditionProvider, conditions []Condition)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.app.INotificationManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := app.NewNotificationManagerProxy(svc)
+
+			flagPkg, err := cmd.Flags().GetString("pkg")
+			if err != nil {
+				return fmt.Errorf("reading flag pkg: %w", err)
+			}
+
+			flagProviderName, err := cmd.Flags().GetString("provider")
+			if err != nil {
+				return fmt.Errorf("reading flag provider: %w", err)
+			}
+			flagProviderBinder, err := conn.GetService(ctx, flagProviderName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for provider: %w", flagProviderName, err)
+			}
+			var flagProvider notification.IConditionProvider = notification.NewConditionProviderProxy(flagProviderBinder)
+
+			flagConditionsJSON, err := cmd.Flags().GetString("conditions")
+			if err != nil {
+				return fmt.Errorf("reading flag conditions: %w", err)
+			}
+			var flagConditions []notification.Condition
+			if flagConditionsJSON != "" {
+				if err := json.Unmarshal([]byte(flagConditionsJSON), &flagConditions); err != nil {
+					return fmt.Errorf("invalid JSON for conditions: %w", err)
+				}
+			}
+
+			err = svcProxy.NotifyConditions(ctx, flagPkg, flagProvider, flagConditions)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("pkg", "", "pkg (string)")
+	_ = cmd.MarkFlagRequired("pkg")
+	cmd.Flags().String("provider", "", "provider (service name for IConditionProvider)")
+	_ = cmd.MarkFlagRequired("provider")
+	cmd.Flags().String("conditions", "", "conditions (JSON []Condition)")
+	_ = cmd.MarkFlagRequired("conditions")
+
+	return cmd
+}
+
 func newCmdAndroidAppINotificationManager_IsNotificationPolicyAccessGranted() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "is-notification-policy-access-granted",
@@ -37219,6 +41813,58 @@ func newCmdAndroidAppINotificationManager_GetAutomaticZenRuleState() *cobra.Comm
 	return cmd
 }
 
+func newCmdAndroidAppINotificationManager_SetAutomaticZenRuleState() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-automatic-zen-rule-state",
+		Short: "Call SetAutomaticZenRuleState(id string, condition Condition)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.app.INotificationManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := app.NewNotificationManagerProxy(svc)
+
+			flagId, err := cmd.Flags().GetString("id")
+			if err != nil {
+				return fmt.Errorf("reading flag id: %w", err)
+			}
+
+			var flagCondition notification.Condition
+
+			err = svcProxy.SetAutomaticZenRuleState(ctx, flagId, flagCondition)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("id", "", "id (string)")
+	_ = cmd.MarkFlagRequired("id")
+
+	return cmd
+}
+
 func newCmdAndroidAppINotificationManager_GetBackupPayload() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "get-backup-payload",
@@ -37788,6 +42434,126 @@ func newCmdAndroidAppINotificationManager_GetListenerFilter() *cobra.Command {
 	}
 
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidAppINotificationManager_SetListenerFilter() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-listener-filter",
+		Short: "Call SetListenerFilter(cn ComponentName, nlf NotificationListenerFilter)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.app.INotificationManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := app.NewNotificationManagerProxy(svc)
+
+			var flagCn content.ComponentName
+
+			var flagNlf notification.NotificationListenerFilter
+
+			err = svcProxy.SetListenerFilter(ctx, flagCn, flagNlf)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidAppINotificationManager_MigrateNotificationFilter() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "migrate-notification-filter",
+		Short: "Call MigrateNotificationFilter(token INotificationListener, defaultTypes int32, disallowedPkgs []string)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.app.INotificationManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := app.NewNotificationManagerProxy(svc)
+
+			flagTokenName, err := cmd.Flags().GetString("token")
+			if err != nil {
+				return fmt.Errorf("reading flag token: %w", err)
+			}
+			flagTokenBinder, err := conn.GetService(ctx, flagTokenName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for token: %w", flagTokenName, err)
+			}
+			var flagToken notification.INotificationListener = notification.NewNotificationListenerProxy(flagTokenBinder)
+
+			flagDefaultTypes, err := cmd.Flags().GetInt32("defaultTypes")
+			if err != nil {
+				return fmt.Errorf("reading flag defaultTypes: %w", err)
+			}
+
+			flagDisallowedPkgsStr, err := cmd.Flags().GetString("disallowedPkgs")
+			if err != nil {
+				return fmt.Errorf("reading flag disallowedPkgs: %w", err)
+			}
+			var flagDisallowedPkgs []string
+			if flagDisallowedPkgsStr != "" {
+				flagDisallowedPkgs = strings.Split(flagDisallowedPkgsStr, ",")
+			}
+
+			err = svcProxy.MigrateNotificationFilter(ctx, flagToken, flagDefaultTypes, flagDisallowedPkgs)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("token", "", "token (service name for INotificationListener)")
+	_ = cmd.MarkFlagRequired("token")
+	cmd.Flags().Int32("defaultTypes", 0, "defaultTypes (int32)")
+	_ = cmd.MarkFlagRequired("defaultTypes")
+	cmd.Flags().String("disallowedPkgs", "", "disallowedPkgs (comma-separated)")
+	_ = cmd.MarkFlagRequired("disallowedPkgs")
 
 	return cmd
 }
@@ -40549,11 +45315,14 @@ func newCmdAndroidAppIUiAutomationConnection() *cobra.Command {
 		Short: "android.app.IUiAutomationConnection methods",
 	}
 
+	cmd.AddCommand(newCmdAndroidAppIUiAutomationConnection_Connect())
 	cmd.AddCommand(newCmdAndroidAppIUiAutomationConnection_Disconnect())
 	cmd.AddCommand(newCmdAndroidAppIUiAutomationConnection_InjectInputEvent())
 	cmd.AddCommand(newCmdAndroidAppIUiAutomationConnection_InjectInputEventToInputFilter())
 	cmd.AddCommand(newCmdAndroidAppIUiAutomationConnection_SyncInputTransactions())
 	cmd.AddCommand(newCmdAndroidAppIUiAutomationConnection_SetRotation())
+	cmd.AddCommand(newCmdAndroidAppIUiAutomationConnection_TakeScreenshot())
+	cmd.AddCommand(newCmdAndroidAppIUiAutomationConnection_TakeSurfaceControlScreenshot())
 	cmd.AddCommand(newCmdAndroidAppIUiAutomationConnection_ClearWindowContentFrameStats())
 	cmd.AddCommand(newCmdAndroidAppIUiAutomationConnection_GetWindowContentFrameStats())
 	cmd.AddCommand(newCmdAndroidAppIUiAutomationConnection_ClearWindowAnimationFrameStats())
@@ -40566,6 +45335,68 @@ func newCmdAndroidAppIUiAutomationConnection() *cobra.Command {
 	cmd.AddCommand(newCmdAndroidAppIUiAutomationConnection_Shutdown())
 	cmd.AddCommand(newCmdAndroidAppIUiAutomationConnection_ExecuteShellCommandWithStderr())
 	cmd.AddCommand(newCmdAndroidAppIUiAutomationConnection_GetAdoptedShellPermissions())
+
+	return cmd
+}
+
+func newCmdAndroidAppIUiAutomationConnection_Connect() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "connect",
+		Short: "Call Connect(client IAccessibilityServiceClient, flags int32)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.app.IUiAutomationConnection")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := app.NewUiAutomationConnectionProxy(svc)
+
+			flagClientName, err := cmd.Flags().GetString("client")
+			if err != nil {
+				return fmt.Errorf("reading flag client: %w", err)
+			}
+			flagClientBinder, err := conn.GetService(ctx, flagClientName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for client: %w", flagClientName, err)
+			}
+			var flagClient types2.IAccessibilityServiceClient = accessibilityservice.NewAccessibilityServiceClientProxy(flagClientBinder)
+
+			flagFlags, err := cmd.Flags().GetInt32("flags")
+			if err != nil {
+				return fmt.Errorf("reading flag flags: %w", err)
+			}
+
+			err = svcProxy.Connect(ctx, flagClient, flagFlags)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("client", "", "client (service name for IAccessibilityServiceClient)")
+	_ = cmd.MarkFlagRequired("client")
+	cmd.Flags().Int32("flags", 0, "flags (int32)")
+	_ = cmd.MarkFlagRequired("flags")
 
 	return cmd
 }
@@ -40813,6 +45644,100 @@ func newCmdAndroidAppIUiAutomationConnection_SetRotation() *cobra.Command {
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 	cmd.Flags().Int32("rotation", 0, "rotation (int32)")
 	_ = cmd.MarkFlagRequired("rotation")
+
+	return cmd
+}
+
+func newCmdAndroidAppIUiAutomationConnection_TakeScreenshot() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "take-screenshot",
+		Short: "Call TakeScreenshot(crop Rect, listener ScreenCaptureScreenCaptureListener) -> bool",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.app.IUiAutomationConnection")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := app.NewUiAutomationConnectionProxy(svc)
+
+			var flagCrop graphics.Rect
+
+			var flagListener window.ScreenCaptureScreenCaptureListener
+
+			result, err := svcProxy.TakeScreenshot(ctx, flagCrop, flagListener)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidAppIUiAutomationConnection_TakeSurfaceControlScreenshot() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "take-surface-control-screenshot",
+		Short: "Call TakeSurfaceControlScreenshot(surfaceControl SurfaceControl, listener ScreenCaptureScreenCaptureListener) -> bool",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.app.IUiAutomationConnection")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := app.NewUiAutomationConnectionProxy(svc)
+
+			var flagSurfaceControl view.SurfaceControl
+
+			var flagListener window.ScreenCaptureScreenCaptureListener
+
+			result, err := svcProxy.TakeSurfaceControlScreenshot(ctx, flagSurfaceControl, flagListener)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 
 	return cmd
 }
@@ -42445,7 +47370,7 @@ func newCmdAndroidAppIUiModeManager_SetCustomNightModeEnd() *cobra.Command {
 func newCmdAndroidAppIUiModeManager_RequestProjection() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "request-projection",
-		Short: "Call RequestProjection(binder binder.IBinder, projectionType int32) -> bool",
+		Short: "Call RequestProjection(binder_ binder.IBinder, projectionType int32) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
 			ctx := context.Background()
 
@@ -42468,13 +47393,13 @@ func newCmdAndroidAppIUiModeManager_RequestProjection() *cobra.Command {
 
 			svcProxy := app.NewUiModeManagerProxy(svc)
 
-			flagBinderName, err := cmd.Flags().GetString("binder")
+			flagBinder_Name, err := cmd.Flags().GetString("binder_")
 			if err != nil {
-				return fmt.Errorf("reading flag binder: %w", err)
+				return fmt.Errorf("reading flag binder_: %w", err)
 			}
-			flagBinder, err := conn.GetService(ctx, flagBinderName)
+			flagBinder_, err := conn.GetService(ctx, flagBinder_Name)
 			if err != nil {
-				return fmt.Errorf("resolving binder %q: %w", flagBinderName, err)
+				return fmt.Errorf("resolving binder %q: %w", flagBinder_Name, err)
 			}
 
 			flagProjectionType, err := cmd.Flags().GetInt32("projectionType")
@@ -42482,7 +47407,7 @@ func newCmdAndroidAppIUiModeManager_RequestProjection() *cobra.Command {
 				return fmt.Errorf("reading flag projectionType: %w", err)
 			}
 
-			result, err := svcProxy.RequestProjection(ctx, flagBinder, flagProjectionType)
+			result, err := svcProxy.RequestProjection(ctx, flagBinder_, flagProjectionType)
 			if err != nil {
 				return err
 			}
@@ -42495,8 +47420,8 @@ func newCmdAndroidAppIUiModeManager_RequestProjection() *cobra.Command {
 	}
 
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
-	cmd.Flags().String("binder", "", "binder (service name)")
-	_ = cmd.MarkFlagRequired("binder")
+	cmd.Flags().String("binder_", "", "binder_ (service name)")
+	_ = cmd.MarkFlagRequired("binder_")
 	cmd.Flags().Int32("projectionType", 0, "projectionType (int32)")
 	_ = cmd.MarkFlagRequired("projectionType")
 

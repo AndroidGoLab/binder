@@ -1,6 +1,7 @@
 package net
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -22,6 +23,7 @@ type LinkQualityInfo struct {
 var _ parcel.Parcelable = (*LinkQualityInfo)(nil)
 
 func (s *LinkQualityInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.ObjectType)

@@ -58,6 +58,10 @@ func (p *TunerDescramblerProxy) SetDemuxSource(
 	tunerDemux ITunerDemux,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITunerDescrambler)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITunerDescrambler, MethodITunerDescramblerSetDemuxSource)
@@ -65,13 +69,17 @@ func (p *TunerDescramblerProxy) SetDemuxSource(
 		"Landroid/media/tv/tuner/ITunerDemux;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, tunerDemux.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(tunerDemux), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, tunerDemux.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(tunerDemux), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -86,6 +94,11 @@ func (p *TunerDescramblerProxy) SetDemuxSource(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -141,6 +154,10 @@ func (p *TunerDescramblerProxy) AddPid(
 	optionalSourceFilter ITunerFilter,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITunerDescrambler)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITunerDescrambler, MethodITunerDescramblerAddPid)
@@ -150,21 +167,25 @@ func (p *TunerDescramblerProxy) AddPid(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := pid.MarshalParcel(_data); _err != nil {
+		if _err := pid.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		binder.WriteBinderToParcel(ctx, _data, optionalSourceFilter.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(optionalSourceFilter), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := pid.MarshalParcel(_data); _err != nil {
+				if _err := pid.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, optionalSourceFilter.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(optionalSourceFilter), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -179,6 +200,11 @@ func (p *TunerDescramblerProxy) AddPid(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -193,6 +219,10 @@ func (p *TunerDescramblerProxy) RemovePid(
 	optionalSourceFilter ITunerFilter,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITunerDescrambler)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITunerDescrambler, MethodITunerDescramblerRemovePid)
@@ -202,21 +232,25 @@ func (p *TunerDescramblerProxy) RemovePid(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := pid.MarshalParcel(_data); _err != nil {
+		if _err := pid.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		binder.WriteBinderToParcel(ctx, _data, optionalSourceFilter.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(optionalSourceFilter), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := pid.MarshalParcel(_data); _err != nil {
+				if _err := pid.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, optionalSourceFilter.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(optionalSourceFilter), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -231,6 +265,11 @@ func (p *TunerDescramblerProxy) RemovePid(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -290,19 +329,32 @@ func (s *TunerDescramblerStub) OnTransaction(
 	case TransactionITunerDescramblerSetDemuxSource:
 		var _arg_tunerDemux ITunerDemux
 		{
-			_tunerDemuxHandle, _err := _data.ReadStrongBinder()
+			_tunerDemuxBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_tunerDemux = NewTunerDemuxProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _tunerDemuxHandle))
+			if _tunerDemuxBinder != nil {
+				_arg_tunerDemux = NewTunerDemuxProxy(_tunerDemuxBinder)
+			}
 		}
 		_err := s.Impl.SetDemuxSource(ctx, _arg_tunerDemux)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionITunerDescramblerSetKeyToken:
 		var _arg_keyToken []byte
@@ -336,19 +388,32 @@ func (s *TunerDescramblerStub) OnTransaction(
 		}
 		var _arg_optionalSourceFilter ITunerFilter
 		{
-			_optionalSourceFilterHandle, _err := _data.ReadStrongBinder()
+			_optionalSourceFilterBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_optionalSourceFilter = NewTunerFilterProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _optionalSourceFilterHandle))
+			if _optionalSourceFilterBinder != nil {
+				_arg_optionalSourceFilter = NewTunerFilterProxy(_optionalSourceFilterBinder)
+			}
 		}
 		_err := s.Impl.AddPid(ctx, _arg_pid, _arg_optionalSourceFilter)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionITunerDescramblerRemovePid:
 		var _arg_pid tvTuner.DemuxPid
@@ -365,19 +430,32 @@ func (s *TunerDescramblerStub) OnTransaction(
 		}
 		var _arg_optionalSourceFilter ITunerFilter
 		{
-			_optionalSourceFilterHandle, _err := _data.ReadStrongBinder()
+			_optionalSourceFilterBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_optionalSourceFilter = NewTunerFilterProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _optionalSourceFilterHandle))
+			if _optionalSourceFilterBinder != nil {
+				_arg_optionalSourceFilter = NewTunerFilterProxy(_optionalSourceFilterBinder)
+			}
 		}
 		_err := s.Impl.RemovePid(ctx, _arg_pid, _arg_optionalSourceFilter)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionITunerDescramblerClose:
 		_err := s.Impl.Close(ctx)

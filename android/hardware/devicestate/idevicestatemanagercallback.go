@@ -59,7 +59,7 @@ func (p *DeviceStateManagerCallbackProxy) OnDeviceStateInfoChanged(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := info.MarshalParcel(_data); _err != nil {
+		if _err := info.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -68,7 +68,7 @@ func (p *DeviceStateManagerCallbackProxy) OnDeviceStateInfoChanged(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := info.MarshalParcel(_data); _err != nil {
+				if _err := info.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -89,6 +89,10 @@ func (p *DeviceStateManagerCallbackProxy) OnRequestActive(
 	token binder.IBinder,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIDeviceStateManagerCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDeviceStateManagerCallback, MethodIDeviceStateManagerCallbackOnRequestActive)
@@ -96,13 +100,17 @@ func (p *DeviceStateManagerCallbackProxy) OnRequestActive(
 		"Landroid/os/IBinder;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -121,6 +129,10 @@ func (p *DeviceStateManagerCallbackProxy) OnRequestCanceled(
 	token binder.IBinder,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIDeviceStateManagerCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDeviceStateManagerCallback, MethodIDeviceStateManagerCallbackOnRequestCanceled)
@@ -128,13 +140,17 @@ func (p *DeviceStateManagerCallbackProxy) OnRequestCanceled(
 		"Landroid/os/IBinder;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -189,22 +205,22 @@ func (s *DeviceStateManagerCallbackStub) OnTransaction(
 	case TransactionIDeviceStateManagerCallbackOnRequestActive:
 		var _arg_token binder.IBinder
 		{
-			_tokenHandle, _err := _data.ReadStrongBinder()
+			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_token = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _tokenHandle)
+			_arg_token = _tokenBinder
 		}
 		_err := s.Impl.OnRequestActive(ctx, _arg_token)
 		return nil, _err
 	case TransactionIDeviceStateManagerCallbackOnRequestCanceled:
 		var _arg_token binder.IBinder
 		{
-			_tokenHandle, _err := _data.ReadStrongBinder()
+			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_token = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _tokenHandle)
+			_arg_token = _tokenBinder
 		}
 		_err := s.Impl.OnRequestCanceled(ctx, _arg_token)
 		return nil, _err

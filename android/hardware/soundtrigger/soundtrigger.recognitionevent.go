@@ -1,6 +1,7 @@
 package soundtrigger
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -12,6 +13,7 @@ type SoundTriggerRecognitionEvent struct {
 var _ parcel.Parcelable = (*SoundTriggerRecognitionEvent)(nil)
 
 func (s *SoundTriggerRecognitionEvent) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

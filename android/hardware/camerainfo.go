@@ -1,6 +1,7 @@
 package hardware
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type CameraInfo struct {
 var _ parcel.Parcelable = (*CameraInfo)(nil)
 
 func (s *CameraInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.Facing)

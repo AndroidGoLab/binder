@@ -1,6 +1,7 @@
 package types
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -28,11 +29,12 @@ type ResolveInfo struct {
 var _ parcel.Parcelable = (*ResolveInfo)(nil)
 
 func (s *ResolveInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	if s.ActivityInfo != nil {
 		p.WriteInt32(1)
-		if _err := s.ActivityInfo.MarshalParcel(p); _err != nil {
+		if _err := s.ActivityInfo.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {

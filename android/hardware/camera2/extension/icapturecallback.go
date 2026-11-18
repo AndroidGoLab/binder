@@ -291,7 +291,7 @@ func (p *CaptureCallbackProxy) OnCaptureCompleted(
 		_data.WriteInt64(shutterTimestamp)
 		_data.WriteInt32(requestId)
 		_data.WriteInt32(1)
-		if _err := results.MarshalParcel(_data); _err != nil {
+		if _err := results.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -304,7 +304,7 @@ func (p *CaptureCallbackProxy) OnCaptureCompleted(
 				_data.WriteInt32(requestId)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := results.MarshalParcel(_data); _err != nil {
+				if _err := results.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}

@@ -1,6 +1,7 @@
 package search
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type Query struct {
 var _ parcel.Parcelable = (*Query)(nil)
 
 func (s *Query) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteString16(s.Input)

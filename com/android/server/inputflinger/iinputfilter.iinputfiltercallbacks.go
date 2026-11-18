@@ -59,7 +59,7 @@ func (p *InputFilterIInputFilterCallbacksProxy) SendKeyEvent(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := event.MarshalParcel(_data); _err != nil {
+		if _err := event.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -68,7 +68,7 @@ func (p *InputFilterIInputFilterCallbacksProxy) SendKeyEvent(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := event.MarshalParcel(_data); _err != nil {
+				if _err := event.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -145,20 +145,28 @@ func (p *InputFilterIInputFilterCallbacksProxy) CreateInputFilterThread(
 ) (IInputThread, error) {
 	var _result IInputThread
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInputFilterIInputFilterCallbacks)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputFilterIInputFilterCallbacks, MethodIInputFilterIInputFilterCallbacksCreateInputFilterThread)
 	_compiledDescs := []string{
-		"Lcom/android/server/inputflinger/IInputThread/IInputThreadCallback;",
+		"Lcom/android/server/inputflinger/IInputThread$IInputThreadCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -173,16 +181,24 @@ func (p *InputFilterIInputFilterCallbacksProxy) CreateInputFilterThread(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
 
-	_handle, _err := _reply.ReadStrongBinder()
+	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
 		return _result, _err
 	}
-	_result = NewInputThreadProxy(binder.NewProxyBinder(p.Remote.Transport(), p.Remote.Identity(), _handle))
+	if _binder != nil {
+		_result = NewInputThreadProxy(_binder)
+	}
+
 	return _result, nil
 }
 
@@ -250,20 +266,35 @@ func (s *InputFilterIInputFilterCallbacksStub) OnTransaction(
 	case TransactionIInputFilterIInputFilterCallbacksCreateInputFilterThread:
 		var _arg_callback IInputThreadIInputThreadCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewInputThreadIInputThreadCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewInputThreadIInputThreadCallbackProxy(_callbackBinder)
+			}
 		}
 		_result, _err := s.Impl.CreateInputFilterThread(ctx, _arg_callback)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		binder.WriteBinderToParcel(ctx, _reply, _result.AsBinder(), s.Transport)
+		if _err := binder.WriteBinderToParcel(ctx, _reply, binder.InterfaceBinder(_result), s.Transport); _err != nil {
+			return nil, _err
+		}
+		_replyOwned = false
 		return _reply, nil
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

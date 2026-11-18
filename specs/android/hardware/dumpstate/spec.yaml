@@ -12,31 +12,47 @@ interfaces:
             - name: fd
               type:
                 name: ParcelFileDescriptor
+                binding:
+                    canonical: ParcelFileDescriptor
                 is_array: true
               direction: in
             - name: mode
               type:
                 name: DumpstateMode
+                binding:
+                    canonical: android.hardware.dumpstate.IDumpstateDevice.DumpstateMode
+                    package: android.hardware.dumpstate
+                    type: IDumpstateDevice.DumpstateMode
               direction: in
             - name: timeoutMillis
               type:
                 name: long
+                binding:
+                    canonical: long
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getVerboseLoggingEnabled
           transaction_code_offset: 1
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: setVerboseLoggingEnabled
           transaction_code_offset: 2
           params:
             - name: enable
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       constants:
         - name: ERROR_UNSUPPORTED_MODE
           type: int

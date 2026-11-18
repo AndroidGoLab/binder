@@ -1,6 +1,7 @@
 package presence
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -13,6 +14,7 @@ type PresPublishTriggerType struct {
 var _ parcel.Parcelable = (*PresPublishTriggerType)(nil)
 
 func (s *PresPublishTriggerType) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.PublishTriggerType)

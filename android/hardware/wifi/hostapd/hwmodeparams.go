@@ -1,6 +1,7 @@
 package hostapd
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -23,6 +24,7 @@ type HwModeParams struct {
 var _ parcel.Parcelable = (*HwModeParams)(nil)
 
 func (s *HwModeParams) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

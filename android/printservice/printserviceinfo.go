@@ -1,6 +1,7 @@
 package printservice
 
 import (
+	"context"
 	pm "github.com/AndroidGoLab/binder/android/content/pm"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -18,13 +19,14 @@ type PrintServiceInfo struct {
 var _ parcel.Parcelable = (*PrintServiceInfo)(nil)
 
 func (s *PrintServiceInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteString16(s.Id)
 	p.WriteInt32(0) // placeholder (byte)(mIsEnabled?1:0)
 	if s.ResolveInfo != nil {
 		p.WriteInt32(1)
-		if _err := s.ResolveInfo.MarshalParcel(p); _err != nil {
+		if _err := s.ResolveInfo.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {

@@ -1,6 +1,7 @@
 package accessibility
 
 import (
+	"context"
 	graphics "github.com/AndroidGoLab/binder/android/graphics"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -24,6 +25,7 @@ type AccessibilityWindowInfo struct {
 var _ parcel.Parcelable = (*AccessibilityWindowInfo)(nil)
 
 func (s *AccessibilityWindowInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.DisplayId)
@@ -33,7 +35,7 @@ func (s *AccessibilityWindowInfo) MarshalParcel(
 	p.WriteInt32(s.Id)
 	p.WriteInt32(s.ParentId)
 	p.WriteInt32(s.TaskId)
-	if _err := s.RegionInScreen.MarshalParcel(p); _err != nil {
+	if _err := s.RegionInScreen.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(-1) // null Title

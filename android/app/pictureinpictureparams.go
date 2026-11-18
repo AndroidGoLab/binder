@@ -1,6 +1,7 @@
 package app
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,6 +16,7 @@ type PictureInPictureParams struct {
 var _ parcel.Parcelable = (*PictureInPictureParams)(nil)
 
 func (s *PictureInPictureParams) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(-1) // null UserActions

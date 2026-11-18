@@ -12,5 +12,9 @@ interfaces:
             - name: token
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: boolean
+            binding:
+                canonical: boolean

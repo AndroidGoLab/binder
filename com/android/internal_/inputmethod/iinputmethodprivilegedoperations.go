@@ -133,6 +133,10 @@ func (p *InputMethodPrivilegedOperationsProxy) ReportStartInputAsync(
 	startInputToken binder.IBinder,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInputMethodPrivilegedOperations)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsReportStartInputAsync)
@@ -140,13 +144,17 @@ func (p *InputMethodPrivilegedOperationsProxy) ReportStartInputAsync(
 		"Landroid/os/IBinder;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, startInputToken, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, startInputToken, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, startInputToken, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, startInputToken, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -177,12 +185,12 @@ func (p *InputMethodPrivilegedOperationsProxy) CreateInputContentUriToken(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := contentUri.MarshalParcel(_data); _err != nil {
+		if _err := contentUri.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(packageName)
 		_data.WriteInt32(1)
-		if _err := future.MarshalParcel(_data); _err != nil {
+		if _err := future.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -191,14 +199,14 @@ func (p *InputMethodPrivilegedOperationsProxy) CreateInputContentUriToken(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := contentUri.MarshalParcel(_data); _err != nil {
+				if _err := contentUri.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteString16(packageName)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := future.MarshalParcel(_data); _err != nil {
+				if _err := future.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -262,7 +270,7 @@ func (p *InputMethodPrivilegedOperationsProxy) SetInputMethod(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(id)
 		_data.WriteInt32(1)
-		if _err := future.MarshalParcel(_data); _err != nil {
+		if _err := future.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -273,7 +281,7 @@ func (p *InputMethodPrivilegedOperationsProxy) SetInputMethod(
 				_data.WriteString16(id)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := future.MarshalParcel(_data); _err != nil {
+				if _err := future.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -296,6 +304,10 @@ func (p *InputMethodPrivilegedOperationsProxy) SetInputMethodAndSubtype(
 	future infra.AndroidFuture,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInputMethodPrivilegedOperations)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsSetInputMethodAndSubtype)
@@ -307,11 +319,11 @@ func (p *InputMethodPrivilegedOperationsProxy) SetInputMethodAndSubtype(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(id)
 		_data.WriteInt32(1)
-		if _err := subtype.MarshalParcel(_data); _err != nil {
+		if _err := subtype.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := future.MarshalParcel(_data); _err != nil {
+		if _err := future.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -322,12 +334,12 @@ func (p *InputMethodPrivilegedOperationsProxy) SetInputMethodAndSubtype(
 				_data.WriteString16(id)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := subtype.MarshalParcel(_data); _err != nil {
+				if _err := subtype.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
 				_data.WriteInt32(1)
-				if _err := future.MarshalParcel(_data); _err != nil {
+				if _err := future.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -355,20 +367,20 @@ func (p *InputMethodPrivilegedOperationsProxy) HideMySoftInput(
 	_data.WriteInterfaceToken(DescriptorIInputMethodPrivilegedOperations)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsHideMySoftInput)
 	_compiledDescs := []string{
-		"LImeTracker/Token;",
+		"Landroid/view/inputmethod/ImeTracker$Token;",
 		"I",
 		"I",
 		"Lcom/android/internal/infra/AndroidFuture;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := statsToken.MarshalParcel(_data); _err != nil {
+		if _err := statsToken.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(flags)
 		_data.WriteInt32(reason)
 		_data.WriteInt32(1)
-		if _err := future.MarshalParcel(_data); _err != nil {
+		if _err := future.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -377,7 +389,7 @@ func (p *InputMethodPrivilegedOperationsProxy) HideMySoftInput(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := statsToken.MarshalParcel(_data); _err != nil {
+				if _err := statsToken.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -386,7 +398,7 @@ func (p *InputMethodPrivilegedOperationsProxy) HideMySoftInput(
 				_data.WriteInt32(reason)
 			case 3:
 				_data.WriteInt32(1)
-				if _err := future.MarshalParcel(_data); _err != nil {
+				if _err := future.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -414,20 +426,20 @@ func (p *InputMethodPrivilegedOperationsProxy) ShowMySoftInput(
 	_data.WriteInterfaceToken(DescriptorIInputMethodPrivilegedOperations)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsShowMySoftInput)
 	_compiledDescs := []string{
-		"LImeTracker/Token;",
+		"Landroid/view/inputmethod/ImeTracker$Token;",
 		"I",
 		"I",
 		"Lcom/android/internal/infra/AndroidFuture;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := statsToken.MarshalParcel(_data); _err != nil {
+		if _err := statsToken.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(flags)
 		_data.WriteInt32(reason)
 		_data.WriteInt32(1)
-		if _err := future.MarshalParcel(_data); _err != nil {
+		if _err := future.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -436,7 +448,7 @@ func (p *InputMethodPrivilegedOperationsProxy) ShowMySoftInput(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := statsToken.MarshalParcel(_data); _err != nil {
+				if _err := statsToken.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -445,7 +457,7 @@ func (p *InputMethodPrivilegedOperationsProxy) ShowMySoftInput(
 				_data.WriteInt32(reason)
 			case 3:
 				_data.WriteInt32(1)
-				if _err := future.MarshalParcel(_data); _err != nil {
+				if _err := future.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -511,7 +523,7 @@ func (p *InputMethodPrivilegedOperationsProxy) SwitchToPreviousInputMethod(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := future.MarshalParcel(_data); _err != nil {
+		if _err := future.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -520,7 +532,7 @@ func (p *InputMethodPrivilegedOperationsProxy) SwitchToPreviousInputMethod(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := future.MarshalParcel(_data); _err != nil {
+				if _err := future.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -552,7 +564,7 @@ func (p *InputMethodPrivilegedOperationsProxy) SwitchToNextInputMethod(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(onlyCurrentIme)
 		_data.WriteInt32(1)
-		if _err := future.MarshalParcel(_data); _err != nil {
+		if _err := future.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -563,7 +575,7 @@ func (p *InputMethodPrivilegedOperationsProxy) SwitchToNextInputMethod(
 				_data.WriteBool(onlyCurrentIme)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := future.MarshalParcel(_data); _err != nil {
+				if _err := future.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -592,7 +604,7 @@ func (p *InputMethodPrivilegedOperationsProxy) ShouldOfferSwitchingToNextInputMe
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := future.MarshalParcel(_data); _err != nil {
+		if _err := future.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -601,7 +613,7 @@ func (p *InputMethodPrivilegedOperationsProxy) ShouldOfferSwitchingToNextInputMe
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := future.MarshalParcel(_data); _err != nil {
+				if _err := future.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -640,19 +652,25 @@ func (p *InputMethodPrivilegedOperationsProxy) ApplyImeVisibilityAsync(
 	statsToken viewInputmethod.ImeTrackerToken,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInputMethodPrivilegedOperations)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputMethodPrivilegedOperations, MethodIInputMethodPrivilegedOperationsApplyImeVisibilityAsync)
 	_compiledDescs := []string{
 		"Landroid/os/IBinder;",
 		"Z",
-		"LImeTracker/Token;",
+		"Landroid/view/inputmethod/ImeTracker$Token;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, showOrHideInputToken, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, showOrHideInputToken, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteBool(setVisible)
 		_data.WriteInt32(1)
-		if _err := statsToken.MarshalParcel(_data); _err != nil {
+		if _err := statsToken.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -660,12 +678,14 @@ func (p *InputMethodPrivilegedOperationsProxy) ApplyImeVisibilityAsync(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, showOrHideInputToken, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, showOrHideInputToken, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteBool(setVisible)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := statsToken.MarshalParcel(_data); _err != nil {
+				if _err := statsToken.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -819,11 +839,11 @@ func (s *InputMethodPrivilegedOperationsStub) OnTransaction(
 	case TransactionIInputMethodPrivilegedOperationsReportStartInputAsync:
 		var _arg_startInputToken binder.IBinder
 		{
-			_startInputTokenHandle, _err := _data.ReadStrongBinder()
+			_startInputTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_startInputToken = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _startInputTokenHandle)
+			_arg_startInputToken = _startInputTokenBinder
 		}
 		_err := s.Impl.ReportStartInputAsync(ctx, _arg_startInputToken)
 		return nil, _err
@@ -1051,11 +1071,11 @@ func (s *InputMethodPrivilegedOperationsStub) OnTransaction(
 	case TransactionIInputMethodPrivilegedOperationsApplyImeVisibilityAsync:
 		var _arg_showOrHideInputToken binder.IBinder
 		{
-			_showOrHideInputTokenHandle, _err := _data.ReadStrongBinder()
+			_showOrHideInputTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_showOrHideInputToken = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _showOrHideInputTokenHandle)
+			_arg_showOrHideInputToken = _showOrHideInputTokenBinder
 		}
 		_arg_setVisible, _err := _data.ReadBool()
 		if _err != nil {

@@ -1,6 +1,7 @@
 package media
 
 import (
+	"context"
 	common "github.com/AndroidGoLab/binder/android/media/audio/common"
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/parcel"
@@ -23,6 +24,7 @@ type AudioMix struct {
 var _ parcel.Parcelable = (*AudioMix)(nil)
 
 func (s *AudioMix) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -32,28 +34,26 @@ func (s *AudioMix) MarshalParcel(
 		p.WriteInt32(int32(len(s.Criteria)))
 		for _, _item := range s.Criteria {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}
 	}
 	p.WriteInt32(int32(s.MixType))
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.Format.MarshalParcel(p); _err != nil {
+	if _err := s.Format.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(s.RouteFlags)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.Device.MarshalParcel(p); _err != nil {
+	if _err := s.Device.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(s.CbFlags)
 	p.WriteBool(s.AllowPrivilegedMediaPlaybackCapture)
 	p.WriteBool(s.VoiceCommunicationCaptureAllowed)
-	if s.MToken == nil {
-		p.WriteNullStrongBinder()
-	} else {
-		p.WriteStrongBinder(s.MToken.Handle())
+	if _err := binder.WriteBinderToParcel(ctx, p, s.MToken, nil); _err != nil {
+		return _err
 	}
 
 	parcel.WriteParcelableFooter(p, _headerPos)
@@ -170,13 +170,11 @@ func (s *AudioMix) UnmarshalParcel(
 		return nil
 	}
 
-	_mTokenHandle, _err := p.ReadStrongBinder()
+	_mTokenBinder, _err := binder.ReadBinderFromParcel(p, nil, binder.CallerIdentity{})
 	if _err != nil {
 		return _err
 	}
-	if _mTokenHandle != 0 {
-		s.MToken = binder.NewProxyBinder(nil, binder.CallerIdentity{}, _mTokenHandle)
-	}
+	s.MToken = _mTokenBinder
 
 	parcel.SkipToParcelableEnd(p, _endPos)
 	return nil

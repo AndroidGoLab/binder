@@ -1,6 +1,7 @@
 package impl
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -12,6 +13,7 @@ type CameraMetadataNative struct {
 var _ parcel.Parcelable = (*CameraMetadataNative)(nil)
 
 func (s *CameraMetadataNative) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

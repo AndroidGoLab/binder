@@ -13,26 +13,38 @@ interfaces:
             - name: completedPercent
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onSuccess
           transaction_code_offset: 1
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onScheduled
           transaction_code_offset: 2
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onError
           transaction_code_offset: 3
           params:
             - name: error
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IRecognitionListener
       descriptor: android.speech.IRecognitionListener
       oneway: true
@@ -43,98 +55,154 @@ interfaces:
             - name: params
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onBeginningOfSpeech
           transaction_code_offset: 1
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onRmsChanged
           transaction_code_offset: 2
           params:
             - name: rmsdB
               type:
                 name: float
+                binding:
+                    canonical: float
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onBufferReceived
           transaction_code_offset: 3
           params:
             - name: buffer
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onEndOfSpeech
           transaction_code_offset: 4
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onError
           transaction_code_offset: 5
           params:
             - name: error
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onResults
           transaction_code_offset: 6
           params:
             - name: results
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onPartialResults
           transaction_code_offset: 7
           params:
             - name: results
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onSegmentResults
           transaction_code_offset: 8
           params:
             - name: results
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onEndOfSegmentedSession
           transaction_code_offset: 9
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onLanguageDetection
           transaction_code_offset: 10
           params:
             - name: results
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onEvent
           transaction_code_offset: 11
           params:
             - name: eventType
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: params
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - UnsupportedAppUsage
     - name: IRecognitionService
@@ -147,72 +215,128 @@ interfaces:
             - name: recognizerIntent
               type:
                 name: Intent
+                binding:
+                    canonical: android.content.Intent
+                    package: android.content
+                    type: Intent
               direction: in
             - name: listener
               type:
                 name: IRecognitionListener
+                binding:
+                    canonical: android.speech.IRecognitionListener
+                    package: android.speech
+                    type: IRecognitionListener
               direction: in
             - name: attributionSource
               type:
                 name: AttributionSource
+                binding:
+                    canonical: android.content.AttributionSource
+                    package: android.content
+                    type: AttributionSource
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: stopListening
           transaction_code_offset: 1
           params:
             - name: listener
               type:
                 name: IRecognitionListener
+                binding:
+                    canonical: android.speech.IRecognitionListener
+                    package: android.speech
+                    type: IRecognitionListener
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: cancel
           transaction_code_offset: 2
           params:
             - name: listener
               type:
                 name: IRecognitionListener
+                binding:
+                    canonical: android.speech.IRecognitionListener
+                    package: android.speech
+                    type: IRecognitionListener
               direction: in
             - name: isShutdown
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: checkRecognitionSupport
           transaction_code_offset: 3
           params:
             - name: recognizerIntent
               type:
                 name: Intent
+                binding:
+                    canonical: android.content.Intent
+                    package: android.content
+                    type: Intent
               direction: in
             - name: attributionSource
               type:
                 name: AttributionSource
+                binding:
+                    canonical: android.content.AttributionSource
+                    package: android.content
+                    type: AttributionSource
               direction: in
             - name: listener
               type:
                 name: IRecognitionSupportCallback
+                binding:
+                    canonical: android.speech.IRecognitionSupportCallback
+                    package: android.speech
+                    type: IRecognitionSupportCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: triggerModelDownload
           transaction_code_offset: 4
           params:
             - name: recognizerIntent
               type:
                 name: Intent
+                binding:
+                    canonical: android.content.Intent
+                    package: android.content
+                    type: Intent
               direction: in
             - name: attributionSource
               type:
                 name: AttributionSource
+                binding:
+                    canonical: android.content.AttributionSource
+                    package: android.content
+                    type: AttributionSource
               direction: in
             - name: listener
               type:
                 name: IModelDownloadListener
+                binding:
+                    canonical: android.speech.IModelDownloadListener
+                    package: android.speech
+                    type: IModelDownloadListener
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IRecognitionServiceManager
       descriptor: android.speech.IRecognitionServiceManager
       oneway: true
@@ -223,29 +347,49 @@ interfaces:
             - name: componentName
               type:
                 name: ComponentName
+                binding:
+                    canonical: android.content.ComponentName
+                    package: android.content
+                    type: ComponentName
               direction: in
             - name: clientToken
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
               direction: in
             - name: onDevice
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: callback
               type:
                 name: IRecognitionServiceManagerCallback
+                binding:
+                    canonical: android.speech.IRecognitionServiceManagerCallback
+                    package: android.speech
+                    type: IRecognitionServiceManagerCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setTemporaryComponent
           transaction_code_offset: 1
           params:
             - name: componentName
               type:
                 name: ComponentName
+                binding:
+                    canonical: android.content.ComponentName
+                    package: android.content
+                    type: ComponentName
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IRecognitionServiceManagerCallback
       descriptor: android.speech.IRecognitionServiceManagerCallback
       oneway: true
@@ -256,17 +400,27 @@ interfaces:
             - name: service
               type:
                 name: IRecognitionService
+                binding:
+                    canonical: android.speech.IRecognitionService
+                    package: android.speech
+                    type: IRecognitionService
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onError
           transaction_code_offset: 1
           params:
             - name: errorCode
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IRecognitionSupportCallback
       descriptor: android.speech.IRecognitionSupportCallback
       oneway: true
@@ -277,18 +431,28 @@ interfaces:
             - name: recognitionSupport
               type:
                 name: RecognitionSupport
+                binding:
+                    canonical: android.speech.RecognitionSupport
+                    package: android.speech
+                    type: RecognitionSupport
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onError
           transaction_code_offset: 1
           params:
             - name: error
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
 parcelables:
     - name: AlternativeSpan
       java_wire_format:

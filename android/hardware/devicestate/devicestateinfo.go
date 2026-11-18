@@ -1,6 +1,7 @@
 package devicestate
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,6 +16,7 @@ type DeviceStateInfo struct {
 var _ parcel.Parcelable = (*DeviceStateInfo)(nil)
 
 func (s *DeviceStateInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.Length)

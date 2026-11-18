@@ -1,6 +1,7 @@
 package metrics
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type NetworkEvent struct {
 var _ parcel.Parcelable = (*NetworkEvent)(nil)
 
 func (s *NetworkEvent) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.NetworkType)

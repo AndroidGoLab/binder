@@ -1,6 +1,7 @@
 package time
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type UnixEpochTime struct {
 var _ parcel.Parcelable = (*UnixEpochTime)(nil)
 
 func (s *UnixEpochTime) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt64(s.ElapsedRealtimeMillis)

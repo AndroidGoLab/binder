@@ -1,6 +1,7 @@
 package telephony
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -16,6 +17,7 @@ type UiccPortInfo struct {
 var _ parcel.Parcelable = (*UiccPortInfo)(nil)
 
 func (s *UiccPortInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteString(s.IccId)

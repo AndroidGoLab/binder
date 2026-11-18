@@ -1,6 +1,7 @@
 package recovery
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,6 +16,7 @@ type KeyChainSnapshot struct {
 var _ parcel.Parcelable = (*KeyChainSnapshot)(nil)
 
 func (s *KeyChainSnapshot) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.SnapshotVersion)

@@ -1,6 +1,7 @@
 package accessibility
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -12,6 +13,7 @@ type AccessibilityWindowInfoWindowListSparseArray struct {
 var _ parcel.Parcelable = (*AccessibilityWindowInfoWindowListSparseArray)(nil)
 
 func (s *AccessibilityWindowInfoWindowListSparseArray) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

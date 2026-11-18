@@ -1,6 +1,7 @@
 package bluetooth
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type BluetoothGattIncludedService struct {
 var _ parcel.Parcelable = (*BluetoothGattIncludedService)(nil)
 
 func (s *BluetoothGattIncludedService) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(-1) // null (newParcelUuid(mUuid))

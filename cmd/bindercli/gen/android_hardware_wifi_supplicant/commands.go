@@ -161,6 +161,7 @@ func newCmdAndroidHardwareWifiSupplicantISupplicant() *cobra.Command {
 	cmd.AddCommand(newCmdAndroidHardwareWifiSupplicantISupplicant_IsDebugShowKeysEnabled())
 	cmd.AddCommand(newCmdAndroidHardwareWifiSupplicantISupplicant_IsDebugShowTimestampEnabled())
 	cmd.AddCommand(newCmdAndroidHardwareWifiSupplicantISupplicant_ListInterfaces())
+	cmd.AddCommand(newCmdAndroidHardwareWifiSupplicantISupplicant_RegisterCallback())
 	cmd.AddCommand(newCmdAndroidHardwareWifiSupplicantISupplicant_RemoveInterface())
 	cmd.AddCommand(newCmdAndroidHardwareWifiSupplicantISupplicant_SetConcurrencyPriority())
 	cmd.AddCommand(newCmdAndroidHardwareWifiSupplicantISupplicant_SetDebugParams())
@@ -538,6 +539,61 @@ func newCmdAndroidHardwareWifiSupplicantISupplicant_ListInterfaces() *cobra.Comm
 	}
 
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidHardwareWifiSupplicantISupplicant_RegisterCallback() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "register-callback",
+		Short: "Call RegisterCallback(callback ISupplicantCallback)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.hardware.wifi.supplicant.ISupplicant")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := supplicant.NewSupplicantProxy(svc)
+
+			flagCallbackName, err := cmd.Flags().GetString("callback")
+			if err != nil {
+				return fmt.Errorf("reading flag callback: %w", err)
+			}
+			flagCallbackBinder, err := conn.GetService(ctx, flagCallbackName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for callback: %w", flagCallbackName, err)
+			}
+			var flagCallback supplicant.ISupplicantCallback = supplicant.NewSupplicantCallbackProxy(flagCallbackBinder)
+
+			err = svcProxy.RegisterCallback(ctx, flagCallback)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callback", "", "callback (service name for ISupplicantCallback)")
+	_ = cmd.MarkFlagRequired("callback")
 
 	return cmd
 }
@@ -950,6 +1006,7 @@ func newCmdAndroidHardwareWifiSupplicantISupplicantP2pIface() *cobra.Command {
 	cmd.AddCommand(newCmdAndroidHardwareWifiSupplicantISupplicantP2pIface_Invite())
 	cmd.AddCommand(newCmdAndroidHardwareWifiSupplicantISupplicantP2pIface_ListNetworks())
 	cmd.AddCommand(newCmdAndroidHardwareWifiSupplicantISupplicantP2pIface_ProvisionDiscovery())
+	cmd.AddCommand(newCmdAndroidHardwareWifiSupplicantISupplicantP2pIface_RegisterCallback())
 	cmd.AddCommand(newCmdAndroidHardwareWifiSupplicantISupplicantP2pIface_Reinvoke())
 	cmd.AddCommand(newCmdAndroidHardwareWifiSupplicantISupplicantP2pIface_Reject())
 	cmd.AddCommand(newCmdAndroidHardwareWifiSupplicantISupplicantP2pIface_RemoveBonjourService())
@@ -2375,6 +2432,61 @@ func newCmdAndroidHardwareWifiSupplicantISupplicantP2pIface_ProvisionDiscovery()
 	_ = cmd.MarkFlagRequired("peerAddress")
 	cmd.Flags().Int32("provisionMethod", 0, "provisionMethod (WpsProvisionMethod enum)")
 	_ = cmd.MarkFlagRequired("provisionMethod")
+
+	return cmd
+}
+
+func newCmdAndroidHardwareWifiSupplicantISupplicantP2pIface_RegisterCallback() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "register-callback",
+		Short: "Call RegisterCallback(callback ISupplicantP2pIfaceCallback)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.hardware.wifi.supplicant.ISupplicantP2pIface")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := supplicant.NewSupplicantP2pIfaceProxy(svc)
+
+			flagCallbackName, err := cmd.Flags().GetString("callback")
+			if err != nil {
+				return fmt.Errorf("reading flag callback: %w", err)
+			}
+			flagCallbackBinder, err := conn.GetService(ctx, flagCallbackName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for callback: %w", flagCallbackName, err)
+			}
+			var flagCallback supplicant.ISupplicantP2pIfaceCallback = supplicant.NewSupplicantP2pIfaceCallbackProxy(flagCallbackBinder)
+
+			err = svcProxy.RegisterCallback(ctx, flagCallback)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callback", "", "callback (service name for ISupplicantP2pIfaceCallback)")
+	_ = cmd.MarkFlagRequired("callback")
 
 	return cmd
 }
@@ -7095,6 +7207,7 @@ func newCmdAndroidHardwareWifiSupplicantISupplicantStaIface() *cobra.Command {
 	cmd.AddCommand(newCmdAndroidHardwareWifiSupplicantISupplicantStaIface_ListNetworks())
 	cmd.AddCommand(newCmdAndroidHardwareWifiSupplicantISupplicantStaIface_Reassociate())
 	cmd.AddCommand(newCmdAndroidHardwareWifiSupplicantISupplicantStaIface_Reconnect())
+	cmd.AddCommand(newCmdAndroidHardwareWifiSupplicantISupplicantStaIface_RegisterCallback())
 	cmd.AddCommand(newCmdAndroidHardwareWifiSupplicantISupplicantStaIface_SetQosPolicyFeatureEnabled())
 	cmd.AddCommand(newCmdAndroidHardwareWifiSupplicantISupplicantStaIface_SendQosPolicyResponse())
 	cmd.AddCommand(newCmdAndroidHardwareWifiSupplicantISupplicantStaIface_RemoveAllQosPolicies())
@@ -8551,6 +8664,61 @@ func newCmdAndroidHardwareWifiSupplicantISupplicantStaIface_Reconnect() *cobra.C
 	}
 
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidHardwareWifiSupplicantISupplicantStaIface_RegisterCallback() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "register-callback",
+		Short: "Call RegisterCallback(callback ISupplicantStaIfaceCallback)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.hardware.wifi.supplicant.ISupplicantStaIface")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := supplicant.NewSupplicantStaIfaceProxy(svc)
+
+			flagCallbackName, err := cmd.Flags().GetString("callback")
+			if err != nil {
+				return fmt.Errorf("reading flag callback: %w", err)
+			}
+			flagCallbackBinder, err := conn.GetService(ctx, flagCallbackName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for callback: %w", flagCallbackName, err)
+			}
+			var flagCallback supplicant.ISupplicantStaIfaceCallback = supplicant.NewSupplicantStaIfaceCallbackProxy(flagCallbackBinder)
+
+			err = svcProxy.RegisterCallback(ctx, flagCallback)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callback", "", "callback (service name for ISupplicantStaIfaceCallback)")
+	_ = cmd.MarkFlagRequired("callback")
 
 	return cmd
 }
@@ -10523,6 +10691,7 @@ func newCmdAndroidHardwareWifiSupplicantISupplicantStaIfaceCallback() *cobra.Com
 	cmd.AddCommand(newCmdAndroidHardwareWifiSupplicantISupplicantStaIfaceCallback_OnWpsEventSuccess())
 	cmd.AddCommand(newCmdAndroidHardwareWifiSupplicantISupplicantStaIfaceCallback_OnQosPolicyReset())
 	cmd.AddCommand(newCmdAndroidHardwareWifiSupplicantISupplicantStaIfaceCallback_OnQosPolicyRequest())
+	cmd.AddCommand(newCmdAndroidHardwareWifiSupplicantISupplicantStaIfaceCallback_OnMloLinksInfoChanged())
 	cmd.AddCommand(newCmdAndroidHardwareWifiSupplicantISupplicantStaIfaceCallback_OnDppConfigReceived())
 	cmd.AddCommand(newCmdAndroidHardwareWifiSupplicantISupplicantStaIfaceCallback_OnDppConnectionStatusResultSent())
 	cmd.AddCommand(newCmdAndroidHardwareWifiSupplicantISupplicantStaIfaceCallback_OnBssFrequencyChanged())
@@ -12396,6 +12565,57 @@ func newCmdAndroidHardwareWifiSupplicantISupplicantStaIfaceCallback_OnQosPolicyR
 	_ = cmd.MarkFlagRequired("qosPolicyRequestId")
 	cmd.Flags().String("qosPolicyData", "", "qosPolicyData (JSON []QosPolicyData)")
 	_ = cmd.MarkFlagRequired("qosPolicyData")
+
+	return cmd
+}
+
+func newCmdAndroidHardwareWifiSupplicantISupplicantStaIfaceCallback_OnMloLinksInfoChanged() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-mlo-links-info-changed",
+		Short: "Call OnMloLinksInfoChanged(reason ISupplicantStaIfaceCallbackMloLinkInfoChangeReason)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.hardware.wifi.supplicant.ISupplicantStaIfaceCallback")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := supplicant.NewSupplicantStaIfaceCallbackProxy(svc)
+
+			flagReasonRaw, err := cmd.Flags().GetInt32("reason")
+			if err != nil {
+				return fmt.Errorf("reading flag reason: %w", err)
+			}
+			flagReason := supplicant.ISupplicantStaIfaceCallbackMloLinkInfoChangeReason(flagReasonRaw)
+
+			err = svcProxy.OnMloLinksInfoChanged(ctx, flagReason)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("reason", 0, "reason (ISupplicantStaIfaceCallbackMloLinkInfoChangeReason enum)")
+	_ = cmd.MarkFlagRequired("reason")
 
 	return cmd
 }

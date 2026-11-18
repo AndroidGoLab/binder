@@ -1,6 +1,7 @@
 package core
 
 import (
+	"context"
 	common "github.com/AndroidGoLab/binder/android/media/audio/common"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -21,6 +22,7 @@ const (
 var _ parcel.Parcelable = (*IBluetoothHfpConfig)(nil)
 
 func (s *IBluetoothHfpConfig) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -28,7 +30,7 @@ func (s *IBluetoothHfpConfig) MarshalParcel(
 		p.WriteInt32(0)
 	} else {
 		p.WriteInt32(1)
-		if _err := s.IsEnabled.MarshalParcel(p); _err != nil {
+		if _err := s.IsEnabled.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	}
@@ -36,7 +38,7 @@ func (s *IBluetoothHfpConfig) MarshalParcel(
 		p.WriteInt32(0)
 	} else {
 		p.WriteInt32(1)
-		if _err := s.SampleRate.MarshalParcel(p); _err != nil {
+		if _err := s.SampleRate.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	}
@@ -44,7 +46,7 @@ func (s *IBluetoothHfpConfig) MarshalParcel(
 		p.WriteInt32(0)
 	} else {
 		p.WriteInt32(1)
-		if _err := s.Volume.MarshalParcel(p); _err != nil {
+		if _err := s.Volume.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	}

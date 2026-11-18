@@ -80,6 +80,10 @@ func (p *SoundTriggerInjectionProxy) RegisterGlobalEventInjection(
 	globalInjection IInjectGlobalEvent,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISoundTriggerInjection)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionRegisterGlobalEventInjection)
@@ -87,13 +91,17 @@ func (p *SoundTriggerInjectionProxy) RegisterGlobalEventInjection(
 		"Landroid/media/soundtrigger_middleware/IInjectGlobalEvent;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, globalInjection.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(globalInjection), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, globalInjection.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(globalInjection), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -112,6 +120,10 @@ func (p *SoundTriggerInjectionProxy) OnRestarted(
 	globalSession IInjectGlobalEvent,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISoundTriggerInjection)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionOnRestarted)
@@ -119,13 +131,17 @@ func (p *SoundTriggerInjectionProxy) OnRestarted(
 		"Landroid/media/soundtrigger_middleware/IInjectGlobalEvent;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, globalSession.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(globalSession), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, globalSession.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(globalSession), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -144,6 +160,10 @@ func (p *SoundTriggerInjectionProxy) OnFrameworkDetached(
 	globalSession IInjectGlobalEvent,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISoundTriggerInjection)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionOnFrameworkDetached)
@@ -151,13 +171,17 @@ func (p *SoundTriggerInjectionProxy) OnFrameworkDetached(
 		"Landroid/media/soundtrigger_middleware/IInjectGlobalEvent;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, globalSession.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(globalSession), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, globalSession.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(globalSession), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -177,6 +201,10 @@ func (p *SoundTriggerInjectionProxy) OnClientAttached(
 	globalSession IInjectGlobalEvent,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISoundTriggerInjection)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionOnClientAttached)
@@ -185,16 +213,24 @@ func (p *SoundTriggerInjectionProxy) OnClientAttached(
 		"Landroid/media/soundtrigger_middleware/IInjectGlobalEvent;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
-		binder.WriteBinderToParcel(ctx, _data, globalSession.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+			return _err
+		}
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(globalSession), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, globalSession.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(globalSession), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -213,6 +249,10 @@ func (p *SoundTriggerInjectionProxy) OnClientDetached(
 	token binder.IBinder,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISoundTriggerInjection)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionOnClientDetached)
@@ -220,13 +260,17 @@ func (p *SoundTriggerInjectionProxy) OnClientDetached(
 		"Landroid/os/IBinder;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -248,6 +292,10 @@ func (p *SoundTriggerInjectionProxy) OnSoundModelLoaded(
 	globalSession IInjectGlobalEvent,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISoundTriggerInjection)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionOnSoundModelLoaded)
@@ -259,7 +307,7 @@ func (p *SoundTriggerInjectionProxy) OnSoundModelLoaded(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := model.MarshalParcel(_data); _err != nil {
+		if _err := model.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		if phrases == nil {
@@ -268,20 +316,24 @@ func (p *SoundTriggerInjectionProxy) OnSoundModelLoaded(
 			_data.WriteInt32(int32(len(phrases)))
 			for _, _item := range phrases {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
 		}
-		binder.WriteBinderToParcel(ctx, _data, modelInjection.AsBinder(), p.Remote.Transport())
-		binder.WriteBinderToParcel(ctx, _data, globalSession.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(modelInjection), p.Remote.Transport()); _err != nil {
+			return _err
+		}
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(globalSession), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := model.MarshalParcel(_data); _err != nil {
+				if _err := model.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -291,15 +343,19 @@ func (p *SoundTriggerInjectionProxy) OnSoundModelLoaded(
 					_data.WriteInt32(int32(len(phrases)))
 					for _, _item := range phrases {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
 				}
 			case 2:
-				binder.WriteBinderToParcel(ctx, _data, modelInjection.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(modelInjection), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 3:
-				binder.WriteBinderToParcel(ctx, _data, globalSession.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(globalSession), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -320,6 +376,10 @@ func (p *SoundTriggerInjectionProxy) OnParamSet(
 	modelSession IInjectModelEvent,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISoundTriggerInjection)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionOnParamSet)
@@ -331,7 +391,9 @@ func (p *SoundTriggerInjectionProxy) OnParamSet(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(modelParam)
 		_data.WriteInt32(value)
-		binder.WriteBinderToParcel(ctx, _data, modelSession.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(modelSession), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -341,7 +403,9 @@ func (p *SoundTriggerInjectionProxy) OnParamSet(
 			case 1:
 				_data.WriteInt32(value)
 			case 2:
-				binder.WriteBinderToParcel(ctx, _data, modelSession.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(modelSession), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -363,6 +427,10 @@ func (p *SoundTriggerInjectionProxy) OnRecognitionStarted(
 	modelSession IInjectModelEvent,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISoundTriggerInjection)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionOnRecognitionStarted)
@@ -375,11 +443,15 @@ func (p *SoundTriggerInjectionProxy) OnRecognitionStarted(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(audioSessionToken)
 		_data.WriteInt32(1)
-		if _err := config.MarshalParcel(_data); _err != nil {
+		if _err := config.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		binder.WriteBinderToParcel(ctx, _data, recognitionInjection.AsBinder(), p.Remote.Transport())
-		binder.WriteBinderToParcel(ctx, _data, modelSession.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(recognitionInjection), p.Remote.Transport()); _err != nil {
+			return _err
+		}
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(modelSession), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -388,13 +460,17 @@ func (p *SoundTriggerInjectionProxy) OnRecognitionStarted(
 				_data.WriteInt32(audioSessionToken)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := config.MarshalParcel(_data); _err != nil {
+				if _err := config.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
-				binder.WriteBinderToParcel(ctx, _data, recognitionInjection.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(recognitionInjection), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 3:
-				binder.WriteBinderToParcel(ctx, _data, modelSession.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(modelSession), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -413,6 +489,10 @@ func (p *SoundTriggerInjectionProxy) OnRecognitionStopped(
 	recognitionSession IInjectRecognitionEvent,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISoundTriggerInjection)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionOnRecognitionStopped)
@@ -420,13 +500,17 @@ func (p *SoundTriggerInjectionProxy) OnRecognitionStopped(
 		"Landroid/media/soundtrigger_middleware/IInjectRecognitionEvent;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, recognitionSession.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(recognitionSession), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, recognitionSession.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(recognitionSession), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -445,6 +529,10 @@ func (p *SoundTriggerInjectionProxy) OnSoundModelUnloaded(
 	modelSession IInjectModelEvent,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISoundTriggerInjection)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISoundTriggerInjection, MethodISoundTriggerInjectionOnSoundModelUnloaded)
@@ -452,13 +540,17 @@ func (p *SoundTriggerInjectionProxy) OnSoundModelUnloaded(
 		"Landroid/media/soundtrigger_middleware/IInjectModelEvent;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, modelSession.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(modelSession), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, modelSession.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(modelSession), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -514,63 +606,71 @@ func (s *SoundTriggerInjectionStub) OnTransaction(
 	case TransactionISoundTriggerInjectionRegisterGlobalEventInjection:
 		var _arg_globalInjection IInjectGlobalEvent
 		{
-			_globalInjectionHandle, _err := _data.ReadStrongBinder()
+			_globalInjectionBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_globalInjection = NewInjectGlobalEventProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _globalInjectionHandle))
+			if _globalInjectionBinder != nil {
+				_arg_globalInjection = NewInjectGlobalEventProxy(_globalInjectionBinder)
+			}
 		}
 		_err := s.Impl.RegisterGlobalEventInjection(ctx, _arg_globalInjection)
 		return nil, _err
 	case TransactionISoundTriggerInjectionOnRestarted:
 		var _arg_globalSession IInjectGlobalEvent
 		{
-			_globalSessionHandle, _err := _data.ReadStrongBinder()
+			_globalSessionBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_globalSession = NewInjectGlobalEventProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _globalSessionHandle))
+			if _globalSessionBinder != nil {
+				_arg_globalSession = NewInjectGlobalEventProxy(_globalSessionBinder)
+			}
 		}
 		_err := s.Impl.OnRestarted(ctx, _arg_globalSession)
 		return nil, _err
 	case TransactionISoundTriggerInjectionOnFrameworkDetached:
 		var _arg_globalSession IInjectGlobalEvent
 		{
-			_globalSessionHandle, _err := _data.ReadStrongBinder()
+			_globalSessionBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_globalSession = NewInjectGlobalEventProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _globalSessionHandle))
+			if _globalSessionBinder != nil {
+				_arg_globalSession = NewInjectGlobalEventProxy(_globalSessionBinder)
+			}
 		}
 		_err := s.Impl.OnFrameworkDetached(ctx, _arg_globalSession)
 		return nil, _err
 	case TransactionISoundTriggerInjectionOnClientAttached:
 		var _arg_token binder.IBinder
 		{
-			_tokenHandle, _err := _data.ReadStrongBinder()
+			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_token = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _tokenHandle)
+			_arg_token = _tokenBinder
 		}
 		var _arg_globalSession IInjectGlobalEvent
 		{
-			_globalSessionHandle, _err := _data.ReadStrongBinder()
+			_globalSessionBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_globalSession = NewInjectGlobalEventProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _globalSessionHandle))
+			if _globalSessionBinder != nil {
+				_arg_globalSession = NewInjectGlobalEventProxy(_globalSessionBinder)
+			}
 		}
 		_err := s.Impl.OnClientAttached(ctx, _arg_token, _arg_globalSession)
 		return nil, _err
 	case TransactionISoundTriggerInjectionOnClientDetached:
 		var _arg_token binder.IBinder
 		{
-			_tokenHandle, _err := _data.ReadStrongBinder()
+			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_token = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _tokenHandle)
+			_arg_token = _tokenBinder
 		}
 		_err := s.Impl.OnClientDetached(ctx, _arg_token)
 		return nil, _err
@@ -610,19 +710,23 @@ func (s *SoundTriggerInjectionStub) OnTransaction(
 		}
 		var _arg_modelInjection IInjectModelEvent
 		{
-			_modelInjectionHandle, _err := _data.ReadStrongBinder()
+			_modelInjectionBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_modelInjection = NewInjectModelEventProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _modelInjectionHandle))
+			if _modelInjectionBinder != nil {
+				_arg_modelInjection = NewInjectModelEventProxy(_modelInjectionBinder)
+			}
 		}
 		var _arg_globalSession IInjectGlobalEvent
 		{
-			_globalSessionHandle, _err := _data.ReadStrongBinder()
+			_globalSessionBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_globalSession = NewInjectGlobalEventProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _globalSessionHandle))
+			if _globalSessionBinder != nil {
+				_arg_globalSession = NewInjectGlobalEventProxy(_globalSessionBinder)
+			}
 		}
 		_err := s.Impl.OnSoundModelLoaded(ctx, _arg_model, _arg_phrases, _arg_modelInjection, _arg_globalSession)
 		return nil, _err
@@ -637,11 +741,13 @@ func (s *SoundTriggerInjectionStub) OnTransaction(
 		}
 		var _arg_modelSession IInjectModelEvent
 		{
-			_modelSessionHandle, _err := _data.ReadStrongBinder()
+			_modelSessionBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_modelSession = NewInjectModelEventProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _modelSessionHandle))
+			if _modelSessionBinder != nil {
+				_arg_modelSession = NewInjectModelEventProxy(_modelSessionBinder)
+			}
 		}
 		_err = s.Impl.OnParamSet(ctx, _arg_modelParam, _arg_value, _arg_modelSession)
 		return nil, _err
@@ -664,41 +770,49 @@ func (s *SoundTriggerInjectionStub) OnTransaction(
 		}
 		var _arg_recognitionInjection IInjectRecognitionEvent
 		{
-			_recognitionInjectionHandle, _err := _data.ReadStrongBinder()
+			_recognitionInjectionBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_recognitionInjection = NewInjectRecognitionEventProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _recognitionInjectionHandle))
+			if _recognitionInjectionBinder != nil {
+				_arg_recognitionInjection = NewInjectRecognitionEventProxy(_recognitionInjectionBinder)
+			}
 		}
 		var _arg_modelSession IInjectModelEvent
 		{
-			_modelSessionHandle, _err := _data.ReadStrongBinder()
+			_modelSessionBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_modelSession = NewInjectModelEventProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _modelSessionHandle))
+			if _modelSessionBinder != nil {
+				_arg_modelSession = NewInjectModelEventProxy(_modelSessionBinder)
+			}
 		}
 		_err = s.Impl.OnRecognitionStarted(ctx, _arg_audioSessionToken, _arg_config, _arg_recognitionInjection, _arg_modelSession)
 		return nil, _err
 	case TransactionISoundTriggerInjectionOnRecognitionStopped:
 		var _arg_recognitionSession IInjectRecognitionEvent
 		{
-			_recognitionSessionHandle, _err := _data.ReadStrongBinder()
+			_recognitionSessionBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_recognitionSession = NewInjectRecognitionEventProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _recognitionSessionHandle))
+			if _recognitionSessionBinder != nil {
+				_arg_recognitionSession = NewInjectRecognitionEventProxy(_recognitionSessionBinder)
+			}
 		}
 		_err := s.Impl.OnRecognitionStopped(ctx, _arg_recognitionSession)
 		return nil, _err
 	case TransactionISoundTriggerInjectionOnSoundModelUnloaded:
 		var _arg_modelSession IInjectModelEvent
 		{
-			_modelSessionHandle, _err := _data.ReadStrongBinder()
+			_modelSessionBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_modelSession = NewInjectModelEventProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _modelSessionHandle))
+			if _modelSessionBinder != nil {
+				_arg_modelSession = NewInjectModelEventProxy(_modelSessionBinder)
+			}
 		}
 		_err := s.Impl.OnSoundModelUnloaded(ctx, _arg_modelSession)
 		return nil, _err

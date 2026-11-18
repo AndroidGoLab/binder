@@ -1,6 +1,7 @@
 package ims
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,12 +15,15 @@ type ImsFeatureContainer struct {
 var _ parcel.Parcelable = (*ImsFeatureContainer)(nil)
 
 func (s *ImsFeatureContainer) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
-	p.WriteNullStrongBinder() // null ImsFeature
-	p.WriteInt32(-1)          // null ImsConfig
-	p.WriteInt32(-1)          // null ImsRegistration
-	p.WriteInt32(-1)          // null SipTransport
+	if _err := p.WriteBinderReference(ctx, parcel.BinderReference{}); _err != nil {
+		return _err
+	}
+	p.WriteInt32(-1) // null ImsConfig
+	p.WriteInt32(-1) // null ImsRegistration
+	p.WriteInt32(-1) // null SipTransport
 	p.WriteInt32(s.State)
 	p.WriteInt64(s.Capabilities)
 	return nil
@@ -28,7 +32,7 @@ func (s *ImsFeatureContainer) MarshalParcel(
 func (s *ImsFeatureContainer) UnmarshalParcel(
 	p *parcel.Parcel,
 ) error {
-	if _, _, _binderErr := p.ReadNullableStrongBinder(); _binderErr != nil {
+	if _, _binderErr := p.ReadBinderReference(); _binderErr != nil {
 		return _binderErr
 	}
 	return nil // opaque ImsConfig: cannot skip without known wire format

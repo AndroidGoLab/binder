@@ -1,6 +1,7 @@
 package telecom
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -12,6 +13,7 @@ type CallScreeningServiceParcelableCallResponse struct {
 var _ parcel.Parcelable = (*CallScreeningServiceParcelableCallResponse)(nil)
 
 func (s *CallScreeningServiceParcelableCallResponse) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

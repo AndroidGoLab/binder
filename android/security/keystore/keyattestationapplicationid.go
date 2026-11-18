@@ -1,6 +1,7 @@
 package keystore
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -13,6 +14,7 @@ type KeyAttestationApplicationId struct {
 var _ parcel.Parcelable = (*KeyAttestationApplicationId)(nil)
 
 func (s *KeyAttestationApplicationId) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -22,7 +24,7 @@ func (s *KeyAttestationApplicationId) MarshalParcel(
 		p.WriteInt32(int32(len(s.PackageInfos)))
 		for _, _item := range s.PackageInfos {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}

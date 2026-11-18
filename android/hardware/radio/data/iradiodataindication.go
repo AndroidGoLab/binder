@@ -74,7 +74,7 @@ func (p *RadioDataIndicationProxy) DataCallListChanged(
 			_data.WriteInt32(int32(len(dcList)))
 			for _, _item := range dcList {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -92,7 +92,7 @@ func (p *RadioDataIndicationProxy) DataCallListChanged(
 					_data.WriteInt32(int32(len(dcList)))
 					for _, _item := range dcList {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -126,7 +126,7 @@ func (p *RadioDataIndicationProxy) KeepaliveStatus(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(type_))
 		_data.WriteInt32(1)
-		if _err := status.MarshalParcel(_data); _err != nil {
+		if _err := status.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -137,7 +137,7 @@ func (p *RadioDataIndicationProxy) KeepaliveStatus(
 				_data.WriteInt32(int32(type_))
 			case 1:
 				_data.WriteInt32(1)
-				if _err := status.MarshalParcel(_data); _err != nil {
+				if _err := status.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -169,7 +169,7 @@ func (p *RadioDataIndicationProxy) PcoData(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(type_))
 		_data.WriteInt32(1)
-		if _err := pco.MarshalParcel(_data); _err != nil {
+		if _err := pco.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -180,7 +180,7 @@ func (p *RadioDataIndicationProxy) PcoData(
 				_data.WriteInt32(int32(type_))
 			case 1:
 				_data.WriteInt32(1)
-				if _err := pco.MarshalParcel(_data); _err != nil {
+				if _err := pco.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -212,7 +212,7 @@ func (p *RadioDataIndicationProxy) UnthrottleApn(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(type_))
 		_data.WriteInt32(1)
-		if _err := dataProfileInfo.MarshalParcel(_data); _err != nil {
+		if _err := dataProfileInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -223,7 +223,7 @@ func (p *RadioDataIndicationProxy) UnthrottleApn(
 				_data.WriteInt32(int32(type_))
 			case 1:
 				_data.WriteInt32(1)
-				if _err := dataProfileInfo.MarshalParcel(_data); _err != nil {
+				if _err := dataProfileInfo.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -255,7 +255,7 @@ func (p *RadioDataIndicationProxy) SlicingConfigChanged(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(type_))
 		_data.WriteInt32(1)
-		if _err := slicingConfig.MarshalParcel(_data); _err != nil {
+		if _err := slicingConfig.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -266,7 +266,7 @@ func (p *RadioDataIndicationProxy) SlicingConfigChanged(
 				_data.WriteInt32(int32(type_))
 			case 1:
 				_data.WriteInt32(1)
-				if _err := slicingConfig.MarshalParcel(_data); _err != nil {
+				if _err := slicingConfig.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}

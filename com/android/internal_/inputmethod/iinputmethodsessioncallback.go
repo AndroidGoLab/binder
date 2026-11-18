@@ -45,6 +45,10 @@ func (p *InputMethodSessionCallbackProxy) SessionCreated(
 	session IInputMethodSession,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInputMethodSessionCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputMethodSessionCallback, MethodIInputMethodSessionCallbackSessionCreated)
@@ -52,13 +56,17 @@ func (p *InputMethodSessionCallbackProxy) SessionCreated(
 		"Lcom/android/internal/inputmethod/IInputMethodSession;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, session.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(session), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, session.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(session), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -98,11 +106,13 @@ func (s *InputMethodSessionCallbackStub) OnTransaction(
 	case TransactionIInputMethodSessionCallbackSessionCreated:
 		var _arg_session IInputMethodSession
 		{
-			_sessionHandle, _err := _data.ReadStrongBinder()
+			_sessionBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_session = NewInputMethodSessionProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _sessionHandle))
+			if _sessionBinder != nil {
+				_arg_session = NewInputMethodSessionProxy(_sessionBinder)
+			}
 		}
 		_err := s.Impl.SessionCreated(ctx, _arg_session)
 		return nil, _err

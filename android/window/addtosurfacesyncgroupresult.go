@@ -1,6 +1,7 @@
 package window
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -15,18 +16,15 @@ type AddToSurfaceSyncGroupResult struct {
 var _ parcel.Parcelable = (*AddToSurfaceSyncGroupResult)(nil)
 
 func (s *AddToSurfaceSyncGroupResult) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
-	if s.MParentSyncGroup == nil {
-		p.WriteNullStrongBinder()
-	} else {
-		p.WriteStrongBinder(s.MParentSyncGroup.AsBinder().Handle())
+	if _err := binder.WriteBinderToParcel(ctx, p, binder.InterfaceBinder(s.MParentSyncGroup), nil); _err != nil {
+		return _err
 	}
-	if s.MTransactionReadyCallback == nil {
-		p.WriteNullStrongBinder()
-	} else {
-		p.WriteStrongBinder(s.MTransactionReadyCallback.AsBinder().Handle())
+	if _err := binder.WriteBinderToParcel(ctx, p, binder.InterfaceBinder(s.MTransactionReadyCallback), nil); _err != nil {
+		return _err
 	}
 
 	parcel.WriteParcelableFooter(p, _headerPos)
@@ -46,22 +44,28 @@ func (s *AddToSurfaceSyncGroupResult) UnmarshalParcel(
 		return nil
 	}
 
-	_mParentSyncGroupHandle, _err := p.ReadStrongBinder()
+	_mParentSyncGroupBinder, _err := binder.ReadBinderFromParcel(p, nil, binder.CallerIdentity{})
 	if _err != nil {
 		return _err
 	}
-	s.MParentSyncGroup = NewSurfaceSyncGroupProxy(binder.NewProxyBinder(nil, binder.CallerIdentity{}, _mParentSyncGroupHandle))
+	s.MParentSyncGroup = nil
+	if _mParentSyncGroupBinder != nil {
+		s.MParentSyncGroup = NewSurfaceSyncGroupProxy(_mParentSyncGroupBinder)
+	}
 
 	if p.Position() >= _endPos {
 		parcel.SkipToParcelableEnd(p, _endPos)
 		return nil
 	}
 
-	_mTransactionReadyCallbackHandle, _err := p.ReadStrongBinder()
+	_mTransactionReadyCallbackBinder, _err := binder.ReadBinderFromParcel(p, nil, binder.CallerIdentity{})
 	if _err != nil {
 		return _err
 	}
-	s.MTransactionReadyCallback = NewTransactionReadyCallbackProxy(binder.NewProxyBinder(nil, binder.CallerIdentity{}, _mTransactionReadyCallbackHandle))
+	s.MTransactionReadyCallback = nil
+	if _mTransactionReadyCallbackBinder != nil {
+		s.MTransactionReadyCallback = NewTransactionReadyCallbackProxy(_mTransactionReadyCallbackBinder)
+	}
 
 	parcel.SkipToParcelableEnd(p, _endPos)
 	return nil

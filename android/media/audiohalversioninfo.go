@@ -1,6 +1,7 @@
 package media
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -12,6 +13,7 @@ type AudioHalVersionInfo struct {
 var _ parcel.Parcelable = (*AudioHalVersionInfo)(nil)
 
 func (s *AudioHalVersionInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(0) // null HalVersion

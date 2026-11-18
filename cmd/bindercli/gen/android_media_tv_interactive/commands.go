@@ -2014,6 +2014,7 @@ func newCmdAndroidMediaTvInteractiveITvInteractiveAppManager() *cobra.Command {
 	cmd.AddCommand(newCmdAndroidMediaTvInteractiveITvInteractiveAppManager_NotifyRecordingTuned())
 	cmd.AddCommand(newCmdAndroidMediaTvInteractiveITvInteractiveAppManager_NotifyRecordingError())
 	cmd.AddCommand(newCmdAndroidMediaTvInteractiveITvInteractiveAppManager_NotifyRecordingScheduled())
+	cmd.AddCommand(newCmdAndroidMediaTvInteractiveITvInteractiveAppManager_CreateSession())
 	cmd.AddCommand(newCmdAndroidMediaTvInteractiveITvInteractiveAppManager_ReleaseSession())
 	cmd.AddCommand(newCmdAndroidMediaTvInteractiveITvInteractiveAppManager_NotifyTuned())
 	cmd.AddCommand(newCmdAndroidMediaTvInteractiveITvInteractiveAppManager_NotifyTrackSelected())
@@ -2036,6 +2037,8 @@ func newCmdAndroidMediaTvInteractiveITvInteractiveAppManager() *cobra.Command {
 	cmd.AddCommand(newCmdAndroidMediaTvInteractiveITvInteractiveAppManager_CreateMediaView())
 	cmd.AddCommand(newCmdAndroidMediaTvInteractiveITvInteractiveAppManager_RelayoutMediaView())
 	cmd.AddCommand(newCmdAndroidMediaTvInteractiveITvInteractiveAppManager_RemoveMediaView())
+	cmd.AddCommand(newCmdAndroidMediaTvInteractiveITvInteractiveAppManager_RegisterCallback())
+	cmd.AddCommand(newCmdAndroidMediaTvInteractiveITvInteractiveAppManager_UnregisterCallback())
 
 	return cmd
 }
@@ -4041,6 +4044,82 @@ func newCmdAndroidMediaTvInteractiveITvInteractiveAppManager_NotifyRecordingSche
 	return cmd
 }
 
+func newCmdAndroidMediaTvInteractiveITvInteractiveAppManager_CreateSession() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "create-session",
+		Short: "Call CreateSession(client ITvInteractiveAppClient, iAppServiceId string, type_ int32, seq int32)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.media.tv.interactive.ITvInteractiveAppManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := interactive.NewTvInteractiveAppManagerProxy(svc)
+
+			flagClientName, err := cmd.Flags().GetString("client")
+			if err != nil {
+				return fmt.Errorf("reading flag client: %w", err)
+			}
+			flagClientBinder, err := conn.GetService(ctx, flagClientName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for client: %w", flagClientName, err)
+			}
+			var flagClient interactive.ITvInteractiveAppClient = interactive.NewTvInteractiveAppClientProxy(flagClientBinder)
+
+			flagIAppServiceId, err := cmd.Flags().GetString("iAppServiceId")
+			if err != nil {
+				return fmt.Errorf("reading flag iAppServiceId: %w", err)
+			}
+
+			flagType_, err := cmd.Flags().GetInt32("type_")
+			if err != nil {
+				return fmt.Errorf("reading flag type_: %w", err)
+			}
+
+			flagSeq, err := cmd.Flags().GetInt32("seq")
+			if err != nil {
+				return fmt.Errorf("reading flag seq: %w", err)
+			}
+
+			err = svcProxy.CreateSession(ctx, flagClient, flagIAppServiceId, flagType_, flagSeq)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("client", "", "client (service name for ITvInteractiveAppClient)")
+	_ = cmd.MarkFlagRequired("client")
+	cmd.Flags().String("iAppServiceId", "", "iAppServiceId (string)")
+	_ = cmd.MarkFlagRequired("iAppServiceId")
+	cmd.Flags().Int32("type_", 0, "type_ (int32)")
+	_ = cmd.MarkFlagRequired("type_")
+	cmd.Flags().Int32("seq", 0, "seq (int32)")
+	_ = cmd.MarkFlagRequired("seq")
+
+	return cmd
+}
+
 func newCmdAndroidMediaTvInteractiveITvInteractiveAppManager_ReleaseSession() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "release-session",
@@ -5383,6 +5462,116 @@ func newCmdAndroidMediaTvInteractiveITvInteractiveAppManager_RemoveMediaView() *
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 	cmd.Flags().String("sessionToken", "", "sessionToken (service name)")
 	_ = cmd.MarkFlagRequired("sessionToken")
+
+	return cmd
+}
+
+func newCmdAndroidMediaTvInteractiveITvInteractiveAppManager_RegisterCallback() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "register-callback",
+		Short: "Call RegisterCallback(callback ITvInteractiveAppManagerCallback)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.media.tv.interactive.ITvInteractiveAppManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := interactive.NewTvInteractiveAppManagerProxy(svc)
+
+			flagCallbackName, err := cmd.Flags().GetString("callback")
+			if err != nil {
+				return fmt.Errorf("reading flag callback: %w", err)
+			}
+			flagCallbackBinder, err := conn.GetService(ctx, flagCallbackName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for callback: %w", flagCallbackName, err)
+			}
+			var flagCallback interactive.ITvInteractiveAppManagerCallback = interactive.NewTvInteractiveAppManagerCallbackProxy(flagCallbackBinder)
+
+			err = svcProxy.RegisterCallback(ctx, flagCallback)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callback", "", "callback (service name for ITvInteractiveAppManagerCallback)")
+	_ = cmd.MarkFlagRequired("callback")
+
+	return cmd
+}
+
+func newCmdAndroidMediaTvInteractiveITvInteractiveAppManager_UnregisterCallback() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "unregister-callback",
+		Short: "Call UnregisterCallback(callback ITvInteractiveAppManagerCallback)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.media.tv.interactive.ITvInteractiveAppManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := interactive.NewTvInteractiveAppManagerProxy(svc)
+
+			flagCallbackName, err := cmd.Flags().GetString("callback")
+			if err != nil {
+				return fmt.Errorf("reading flag callback: %w", err)
+			}
+			flagCallbackBinder, err := conn.GetService(ctx, flagCallbackName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for callback: %w", flagCallbackName, err)
+			}
+			var flagCallback interactive.ITvInteractiveAppManagerCallback = interactive.NewTvInteractiveAppManagerCallbackProxy(flagCallbackBinder)
+
+			err = svcProxy.UnregisterCallback(ctx, flagCallback)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callback", "", "callback (service name for ITvInteractiveAppManagerCallback)")
+	_ = cmd.MarkFlagRequired("callback")
 
 	return cmd
 }

@@ -1,6 +1,7 @@
 package android
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -12,6 +13,7 @@ type OMXFenceParcelable struct {
 var _ parcel.Parcelable = (*OMXFenceParcelable)(nil)
 
 func (s *OMXFenceParcelable) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

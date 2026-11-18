@@ -118,6 +118,10 @@ func (p *RemoteViewsFactoryProxy) OnDestroy(
 	intent content.Intent,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIRemoteViewsFactory)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRemoteViewsFactory, MethodIRemoteViewsFactoryOnDestroy)
@@ -126,7 +130,7 @@ func (p *RemoteViewsFactoryProxy) OnDestroy(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := intent.MarshalParcel(_data); _err != nil {
+		if _err := intent.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -135,7 +139,7 @@ func (p *RemoteViewsFactoryProxy) OnDestroy(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := intent.MarshalParcel(_data); _err != nil {
+				if _err := intent.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -178,6 +182,7 @@ func (p *RemoteViewsFactoryProxy) GetCount(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -229,6 +234,7 @@ func (p *RemoteViewsFactoryProxy) GetViewAt(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -264,6 +270,7 @@ func (p *RemoteViewsFactoryProxy) GetLoadingView(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -294,6 +301,7 @@ func (p *RemoteViewsFactoryProxy) GetViewTypeCount(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -340,6 +348,7 @@ func (p *RemoteViewsFactoryProxy) GetItemId(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -370,6 +379,7 @@ func (p *RemoteViewsFactoryProxy) HasStableIds(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -400,6 +410,7 @@ func (p *RemoteViewsFactoryProxy) IsCreated(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -435,6 +446,7 @@ func (p *RemoteViewsFactoryProxy) GetRemoteCollectionItems(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -511,7 +523,7 @@ func (s *RemoteViewsFactoryStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -524,7 +536,7 @@ func (s *RemoteViewsFactoryStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -581,7 +593,7 @@ func (s *RemoteViewsFactoryStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil

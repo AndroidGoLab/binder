@@ -1,6 +1,7 @@
 package audio
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -13,6 +14,7 @@ type IBluetoothAudioProviderLeAudioDataPathConfigurationDataPathConfiguration st
 var _ parcel.Parcelable = (*IBluetoothAudioProviderLeAudioDataPathConfigurationDataPathConfiguration)(nil)
 
 func (s *IBluetoothAudioProviderLeAudioDataPathConfigurationDataPathConfiguration) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

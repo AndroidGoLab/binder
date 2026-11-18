@@ -15,7 +15,9 @@ import (
 	"github.com/AndroidGoLab/binder/cmd/bindercli/output"
 	"github.com/spf13/cobra"
 
+	"github.com/AndroidGoLab/binder/android/media"
 	"github.com/AndroidGoLab/binder/android/media/musicrecognition"
+	os2 "github.com/AndroidGoLab/binder/android/os"
 )
 
 // Register adds all generated commands for this AIDL package to root.
@@ -154,8 +156,56 @@ func newCmdAndroidMediaMusicrecognitionIMusicRecognitionManagerCallback() *cobra
 		Short: "android.media.musicrecognition.IMusicRecognitionManagerCallback methods",
 	}
 
+	cmd.AddCommand(newCmdAndroidMediaMusicrecognitionIMusicRecognitionManagerCallback_OnRecognitionSucceeded())
 	cmd.AddCommand(newCmdAndroidMediaMusicrecognitionIMusicRecognitionManagerCallback_OnRecognitionFailed())
 	cmd.AddCommand(newCmdAndroidMediaMusicrecognitionIMusicRecognitionManagerCallback_OnAudioStreamClosed())
+
+	return cmd
+}
+
+func newCmdAndroidMediaMusicrecognitionIMusicRecognitionManagerCallback_OnRecognitionSucceeded() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-recognition-succeeded",
+		Short: "Call OnRecognitionSucceeded(result MediaMetadata, extras Bundle)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.media.musicrecognition.IMusicRecognitionManagerCallback")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := musicrecognition.NewMusicRecognitionManagerCallbackProxy(svc)
+
+			var flagResult media.MediaMetadata
+
+			var flagExtras os2.Bundle
+
+			err = svcProxy.OnRecognitionSucceeded(ctx, flagResult, flagExtras)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 
 	return cmd
 }
@@ -259,7 +309,72 @@ func newCmdAndroidMediaMusicrecognitionIMusicRecognitionService() *cobra.Command
 		Short: "android.media.musicrecognition.IMusicRecognitionService methods",
 	}
 
+	cmd.AddCommand(newCmdAndroidMediaMusicrecognitionIMusicRecognitionService_OnAudioStreamStarted())
 	cmd.AddCommand(newCmdAndroidMediaMusicrecognitionIMusicRecognitionService_GetAttributionTag())
+
+	return cmd
+}
+
+func newCmdAndroidMediaMusicrecognitionIMusicRecognitionService_OnAudioStreamStarted() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-audio-stream-started",
+		Short: "Call OnAudioStreamStarted(fd int32, audioFormat AudioFormat, callback IMusicRecognitionServiceCallback)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.media.musicrecognition.IMusicRecognitionService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := musicrecognition.NewMusicRecognitionServiceProxy(svc)
+
+			flagFd, err := cmd.Flags().GetInt32("fd")
+			if err != nil {
+				return fmt.Errorf("reading flag fd: %w", err)
+			}
+
+			var flagAudioFormat media.AudioFormat
+
+			flagCallbackName, err := cmd.Flags().GetString("callback")
+			if err != nil {
+				return fmt.Errorf("reading flag callback: %w", err)
+			}
+			flagCallbackBinder, err := conn.GetService(ctx, flagCallbackName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for callback: %w", flagCallbackName, err)
+			}
+			var flagCallback musicrecognition.IMusicRecognitionServiceCallback = musicrecognition.NewMusicRecognitionServiceCallbackProxy(flagCallbackBinder)
+
+			err = svcProxy.OnAudioStreamStarted(ctx, flagFd, flagAudioFormat, flagCallback)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("fd", 0, "fd (int32)")
+	_ = cmd.MarkFlagRequired("fd")
+	cmd.Flags().String("callback", "", "callback (service name for IMusicRecognitionServiceCallback)")
+	_ = cmd.MarkFlagRequired("callback")
 
 	return cmd
 }
@@ -325,7 +440,55 @@ func newCmdAndroidMediaMusicrecognitionIMusicRecognitionServiceCallback() *cobra
 		Short: "android.media.musicrecognition.IMusicRecognitionServiceCallback methods",
 	}
 
+	cmd.AddCommand(newCmdAndroidMediaMusicrecognitionIMusicRecognitionServiceCallback_OnRecognitionSucceeded())
 	cmd.AddCommand(newCmdAndroidMediaMusicrecognitionIMusicRecognitionServiceCallback_OnRecognitionFailed())
+
+	return cmd
+}
+
+func newCmdAndroidMediaMusicrecognitionIMusicRecognitionServiceCallback_OnRecognitionSucceeded() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-recognition-succeeded",
+		Short: "Call OnRecognitionSucceeded(result MediaMetadata, extras Bundle)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.media.musicrecognition.IMusicRecognitionServiceCallback")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := musicrecognition.NewMusicRecognitionServiceCallbackProxy(svc)
+
+			var flagResult media.MediaMetadata
+
+			var flagExtras os2.Bundle
+
+			err = svcProxy.OnRecognitionSucceeded(ctx, flagResult, flagExtras)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 
 	return cmd
 }

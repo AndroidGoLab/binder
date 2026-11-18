@@ -1,6 +1,7 @@
 package sim
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -17,6 +18,7 @@ type PhonebookRecordInfo struct {
 var _ parcel.Parcelable = (*PhonebookRecordInfo)(nil)
 
 func (s *PhonebookRecordInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

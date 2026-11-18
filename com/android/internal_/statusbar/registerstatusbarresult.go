@@ -1,6 +1,7 @@
 package statusbar
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -23,6 +24,7 @@ type RegisterStatusBarResult struct {
 var _ parcel.Parcelable = (*RegisterStatusBarResult)(nil)
 
 func (s *RegisterStatusBarResult) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(-1) // null Icons
@@ -33,7 +35,9 @@ func (s *RegisterStatusBarResult) MarshalParcel(
 	p.WriteInt32(s.ImeBackDisposition)
 	p.WriteBool(s.ShowImeSwitcher)
 	p.WriteInt32(s.DisabledFlags2)
-	p.WriteNullStrongBinder() // null ImeToken
+	if _err := p.WriteBinderReference(ctx, parcel.BinderReference{}); _err != nil {
+		return _err
+	}
 	p.WriteBool(s.NavbarColorManagedByIme)
 	p.WriteInt32(s.Behavior)
 	p.WriteInt32(s.RequestedVisibleTypes)

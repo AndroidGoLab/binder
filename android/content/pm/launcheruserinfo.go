@@ -1,6 +1,7 @@
 package pm
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -13,6 +14,7 @@ type LauncherUserInfo struct {
 var _ parcel.Parcelable = (*LauncherUserInfo)(nil)
 
 func (s *LauncherUserInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(-1) // null UserType

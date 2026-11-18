@@ -1,6 +1,7 @@
 package face
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -12,6 +13,7 @@ type FaceSensorConfigurations struct {
 var _ parcel.Parcelable = (*FaceSensorConfigurations)(nil)
 
 func (s *FaceSensorConfigurations) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(0)  // placeholder (byte)(mResetLockoutRequiresChallenge?1:0)

@@ -1,6 +1,7 @@
 package contentsuggestions
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -13,6 +14,7 @@ type ContentSelection struct {
 var _ parcel.Parcelable = (*ContentSelection)(nil)
 
 func (s *ContentSelection) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteString16(s.SelectionId)

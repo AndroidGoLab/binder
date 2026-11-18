@@ -3,10 +3,10 @@ package telephony
 import (
 	"context"
 	"fmt"
-	app "github.com/AndroidGoLab/binder/android/app"
-	content "github.com/AndroidGoLab/binder/android/content"
-	net "github.com/AndroidGoLab/binder/android/net"
-	os "github.com/AndroidGoLab/binder/android/os"
+	appTypes "github.com/AndroidGoLab/binder/android/app/types"
+	contentTypes "github.com/AndroidGoLab/binder/android/content/types"
+	types "github.com/AndroidGoLab/binder/android/net/types"
+	osTypes "github.com/AndroidGoLab/binder/android/os/types"
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -49,17 +49,17 @@ const (
 
 type IMms interface {
 	AsBinder() binder.IBinder
-	SendMessage(ctx context.Context, subId int32, callingPkg string, contentUri net.Uri, locationUrl string, configOverrides os.Bundle, sentIntent app.PendingIntent, messageId int64) error
-	DownloadMessage(ctx context.Context, subId int32, callingPkg string, locationUrl string, contentUri net.Uri, configOverrides os.Bundle, downloadedIntent app.PendingIntent, messageId int64) error
-	ImportTextMessage(ctx context.Context, callingPkg string, address string, type_ int32, text string, timestampMillis int64, seen bool, read bool) (net.Uri, error)
-	ImportMultimediaMessage(ctx context.Context, callingPkg string, contentUri net.Uri, messageId string, timestampSecs int64, seen bool, read bool) (net.Uri, error)
-	DeleteStoredMessage(ctx context.Context, callingPkg string, messageUri net.Uri) (bool, error)
+	SendMessage(ctx context.Context, subId int32, callingPkg string, contentUri types.Uri, locationUrl string, configOverrides osTypes.Bundle, sentIntent appTypes.PendingIntent, messageId int64) error
+	DownloadMessage(ctx context.Context, subId int32, callingPkg string, locationUrl string, contentUri types.Uri, configOverrides osTypes.Bundle, downloadedIntent appTypes.PendingIntent, messageId int64) error
+	ImportTextMessage(ctx context.Context, callingPkg string, address string, type_ int32, text string, timestampMillis int64, seen bool, read bool) (types.Uri, error)
+	ImportMultimediaMessage(ctx context.Context, callingPkg string, contentUri types.Uri, messageId string, timestampSecs int64, seen bool, read bool) (types.Uri, error)
+	DeleteStoredMessage(ctx context.Context, callingPkg string, messageUri types.Uri) (bool, error)
 	DeleteStoredConversation(ctx context.Context, callingPkg string, conversationId int64) (bool, error)
-	UpdateStoredMessageStatus(ctx context.Context, callingPkg string, messageUri net.Uri, statusValues content.ContentValues) (bool, error)
+	UpdateStoredMessageStatus(ctx context.Context, callingPkg string, messageUri types.Uri, statusValues contentTypes.ContentValues) (bool, error)
 	ArchiveStoredConversation(ctx context.Context, callingPkg string, conversationId int64, archived bool) (bool, error)
-	AddTextMessageDraft(ctx context.Context, callingPkg string, address string, text string) (net.Uri, error)
-	AddMultimediaMessageDraft(ctx context.Context, callingPkg string, contentUri net.Uri) (net.Uri, error)
-	SendStoredMessage(ctx context.Context, subId int32, callingPkg string, messageUri net.Uri, configOverrides os.Bundle, sentIntent app.PendingIntent) error
+	AddTextMessageDraft(ctx context.Context, callingPkg string, address string, text string) (types.Uri, error)
+	AddMultimediaMessageDraft(ctx context.Context, callingPkg string, contentUri types.Uri) (types.Uri, error)
+	SendStoredMessage(ctx context.Context, subId int32, callingPkg string, messageUri types.Uri, configOverrides osTypes.Bundle, sentIntent appTypes.PendingIntent) error
 	SetAutoPersisting(ctx context.Context, callingPkg string, enabled bool) error
 	GetAutoPersisting(ctx context.Context) (bool, error)
 }
@@ -84,14 +84,18 @@ func (p *MmsProxy) SendMessage(
 	ctx context.Context,
 	subId int32,
 	callingPkg string,
-	contentUri net.Uri,
+	contentUri types.Uri,
 	locationUrl string,
-	configOverrides os.Bundle,
-	sentIntent app.PendingIntent,
+	configOverrides osTypes.Bundle,
+	sentIntent appTypes.PendingIntent,
 	messageId int64,
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMms)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMms, MethodIMmsSendMessage)
@@ -109,16 +113,16 @@ func (p *MmsProxy) SendMessage(
 		_data.WriteInt32(subId)
 		_data.WriteString16(callingPkg)
 		_data.WriteInt32(1)
-		if _err := contentUri.MarshalParcel(_data); _err != nil {
+		if _err := contentUri.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(locationUrl)
 		_data.WriteInt32(1)
-		if _err := configOverrides.MarshalParcel(_data); _err != nil {
+		if _err := configOverrides.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := sentIntent.MarshalParcel(_data); _err != nil {
+		if _err := sentIntent.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt64(messageId)
@@ -133,19 +137,19 @@ func (p *MmsProxy) SendMessage(
 				_data.WriteString16(callingPkg)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := contentUri.MarshalParcel(_data); _err != nil {
+				if _err := contentUri.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 3:
 				_data.WriteString16(locationUrl)
 			case 4:
 				_data.WriteInt32(1)
-				if _err := configOverrides.MarshalParcel(_data); _err != nil {
+				if _err := configOverrides.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 5:
 				_data.WriteInt32(1)
-				if _err := sentIntent.MarshalParcel(_data); _err != nil {
+				if _err := sentIntent.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 6:
@@ -166,6 +170,11 @@ func (p *MmsProxy) SendMessage(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -179,13 +188,17 @@ func (p *MmsProxy) DownloadMessage(
 	subId int32,
 	callingPkg string,
 	locationUrl string,
-	contentUri net.Uri,
-	configOverrides os.Bundle,
-	downloadedIntent app.PendingIntent,
+	contentUri types.Uri,
+	configOverrides osTypes.Bundle,
+	downloadedIntent appTypes.PendingIntent,
 	messageId int64,
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMms)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMms, MethodIMmsDownloadMessage)
@@ -204,15 +217,15 @@ func (p *MmsProxy) DownloadMessage(
 		_data.WriteString16(callingPkg)
 		_data.WriteString16(locationUrl)
 		_data.WriteInt32(1)
-		if _err := contentUri.MarshalParcel(_data); _err != nil {
+		if _err := contentUri.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := configOverrides.MarshalParcel(_data); _err != nil {
+		if _err := configOverrides.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := downloadedIntent.MarshalParcel(_data); _err != nil {
+		if _err := downloadedIntent.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt64(messageId)
@@ -229,17 +242,17 @@ func (p *MmsProxy) DownloadMessage(
 				_data.WriteString16(locationUrl)
 			case 3:
 				_data.WriteInt32(1)
-				if _err := contentUri.MarshalParcel(_data); _err != nil {
+				if _err := contentUri.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 4:
 				_data.WriteInt32(1)
-				if _err := configOverrides.MarshalParcel(_data); _err != nil {
+				if _err := configOverrides.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 5:
 				_data.WriteInt32(1)
-				if _err := downloadedIntent.MarshalParcel(_data); _err != nil {
+				if _err := downloadedIntent.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 6:
@@ -260,6 +273,11 @@ func (p *MmsProxy) DownloadMessage(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -277,8 +295,8 @@ func (p *MmsProxy) ImportTextMessage(
 	timestampMillis int64,
 	seen bool,
 	read bool,
-) (net.Uri, error) {
-	var _result net.Uri
+) (types.Uri, error) {
+	var _result types.Uri
 	_data := parcel.New()
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMms)
@@ -346,19 +364,20 @@ func (p *MmsProxy) ImportTextMessage(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
 func (p *MmsProxy) ImportMultimediaMessage(
 	ctx context.Context,
 	callingPkg string,
-	contentUri net.Uri,
+	contentUri types.Uri,
 	messageId string,
 	timestampSecs int64,
 	seen bool,
 	read bool,
-) (net.Uri, error) {
-	var _result net.Uri
+) (types.Uri, error) {
+	var _result types.Uri
 	_data := parcel.New()
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMms)
@@ -374,7 +393,7 @@ func (p *MmsProxy) ImportMultimediaMessage(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callingPkg)
 		_data.WriteInt32(1)
-		if _err := contentUri.MarshalParcel(_data); _err != nil {
+		if _err := contentUri.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(messageId)
@@ -389,7 +408,7 @@ func (p *MmsProxy) ImportMultimediaMessage(
 				_data.WriteString16(callingPkg)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := contentUri.MarshalParcel(_data); _err != nil {
+				if _err := contentUri.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 2:
@@ -428,13 +447,14 @@ func (p *MmsProxy) ImportMultimediaMessage(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
 func (p *MmsProxy) DeleteStoredMessage(
 	ctx context.Context,
 	callingPkg string,
-	messageUri net.Uri,
+	messageUri types.Uri,
 ) (bool, error) {
 	var _result bool
 	_data := parcel.New()
@@ -448,7 +468,7 @@ func (p *MmsProxy) DeleteStoredMessage(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callingPkg)
 		_data.WriteInt32(1)
-		if _err := messageUri.MarshalParcel(_data); _err != nil {
+		if _err := messageUri.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -459,7 +479,7 @@ func (p *MmsProxy) DeleteStoredMessage(
 				_data.WriteString16(callingPkg)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := messageUri.MarshalParcel(_data); _err != nil {
+				if _err := messageUri.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -485,6 +505,7 @@ func (p *MmsProxy) DeleteStoredMessage(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -536,14 +557,15 @@ func (p *MmsProxy) DeleteStoredConversation(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
 func (p *MmsProxy) UpdateStoredMessageStatus(
 	ctx context.Context,
 	callingPkg string,
-	messageUri net.Uri,
-	statusValues content.ContentValues,
+	messageUri types.Uri,
+	statusValues contentTypes.ContentValues,
 ) (bool, error) {
 	var _result bool
 	_data := parcel.New()
@@ -558,11 +580,11 @@ func (p *MmsProxy) UpdateStoredMessageStatus(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callingPkg)
 		_data.WriteInt32(1)
-		if _err := messageUri.MarshalParcel(_data); _err != nil {
+		if _err := messageUri.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(1)
-		if _err := statusValues.MarshalParcel(_data); _err != nil {
+		if _err := statusValues.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -573,12 +595,12 @@ func (p *MmsProxy) UpdateStoredMessageStatus(
 				_data.WriteString16(callingPkg)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := messageUri.MarshalParcel(_data); _err != nil {
+				if _err := messageUri.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 2:
 				_data.WriteInt32(1)
-				if _err := statusValues.MarshalParcel(_data); _err != nil {
+				if _err := statusValues.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -604,6 +626,7 @@ func (p *MmsProxy) UpdateStoredMessageStatus(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -660,6 +683,7 @@ func (p *MmsProxy) ArchiveStoredConversation(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -668,8 +692,8 @@ func (p *MmsProxy) AddTextMessageDraft(
 	callingPkg string,
 	address string,
 	text string,
-) (net.Uri, error) {
-	var _result net.Uri
+) (types.Uri, error) {
+	var _result types.Uri
 	_data := parcel.New()
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMms)
@@ -721,15 +745,16 @@ func (p *MmsProxy) AddTextMessageDraft(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
 func (p *MmsProxy) AddMultimediaMessageDraft(
 	ctx context.Context,
 	callingPkg string,
-	contentUri net.Uri,
-) (net.Uri, error) {
-	var _result net.Uri
+	contentUri types.Uri,
+) (types.Uri, error) {
+	var _result types.Uri
 	_data := parcel.New()
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMms)
@@ -741,7 +766,7 @@ func (p *MmsProxy) AddMultimediaMessageDraft(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callingPkg)
 		_data.WriteInt32(1)
-		if _err := contentUri.MarshalParcel(_data); _err != nil {
+		if _err := contentUri.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -752,7 +777,7 @@ func (p *MmsProxy) AddMultimediaMessageDraft(
 				_data.WriteString16(callingPkg)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := contentUri.MarshalParcel(_data); _err != nil {
+				if _err := contentUri.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -783,6 +808,7 @@ func (p *MmsProxy) AddMultimediaMessageDraft(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -790,11 +816,15 @@ func (p *MmsProxy) SendStoredMessage(
 	ctx context.Context,
 	subId int32,
 	callingPkg string,
-	messageUri net.Uri,
-	configOverrides os.Bundle,
-	sentIntent app.PendingIntent,
+	messageUri types.Uri,
+	configOverrides osTypes.Bundle,
+	sentIntent appTypes.PendingIntent,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMms)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMms, MethodIMmsSendStoredMessage)
@@ -809,15 +839,15 @@ func (p *MmsProxy) SendStoredMessage(
 		_data.WriteInt32(subId)
 		_data.WriteString16(callingPkg)
 		_data.WriteInt32(1)
-		if _err := messageUri.MarshalParcel(_data); _err != nil {
+		if _err := messageUri.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := configOverrides.MarshalParcel(_data); _err != nil {
+		if _err := configOverrides.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := sentIntent.MarshalParcel(_data); _err != nil {
+		if _err := sentIntent.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -830,17 +860,17 @@ func (p *MmsProxy) SendStoredMessage(
 				_data.WriteString16(callingPkg)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := messageUri.MarshalParcel(_data); _err != nil {
+				if _err := messageUri.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 3:
 				_data.WriteInt32(1)
-				if _err := configOverrides.MarshalParcel(_data); _err != nil {
+				if _err := configOverrides.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 4:
 				_data.WriteInt32(1)
-				if _err := sentIntent.MarshalParcel(_data); _err != nil {
+				if _err := sentIntent.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -857,6 +887,11 @@ func (p *MmsProxy) SendStoredMessage(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -938,6 +973,7 @@ func (p *MmsProxy) GetAutoPersisting(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -973,7 +1009,7 @@ func (s *MmsStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		var _arg_contentUri net.Uri
+		var _arg_contentUri types.Uri
 		{
 			_nullInd, _err := _data.ReadInt32()
 			if _err != nil {
@@ -989,7 +1025,7 @@ func (s *MmsStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		var _arg_configOverrides os.Bundle
+		var _arg_configOverrides osTypes.Bundle
 		{
 			_nullInd, _err := _data.ReadInt32()
 			if _err != nil {
@@ -1001,7 +1037,7 @@ func (s *MmsStub) OnTransaction(
 				}
 			}
 		}
-		var _arg_sentIntent app.PendingIntent
+		var _arg_sentIntent appTypes.PendingIntent
 		{
 			_nullInd, _err := _data.ReadInt32()
 			if _err != nil {
@@ -1022,11 +1058,22 @@ func (s *MmsStub) OnTransaction(
 		}
 		_err = s.Impl.SendMessage(ctx, _arg_subId, _arg_callingPkg, _arg_contentUri, _arg_locationUrl, _arg_configOverrides, _arg_sentIntent, _arg_messageId)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIMmsDownloadMessage:
 		_arg_subId, _err := _data.ReadInt32()
@@ -1041,7 +1088,7 @@ func (s *MmsStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		var _arg_contentUri net.Uri
+		var _arg_contentUri types.Uri
 		{
 			_nullInd, _err := _data.ReadInt32()
 			if _err != nil {
@@ -1053,7 +1100,7 @@ func (s *MmsStub) OnTransaction(
 				}
 			}
 		}
-		var _arg_configOverrides os.Bundle
+		var _arg_configOverrides osTypes.Bundle
 		{
 			_nullInd, _err := _data.ReadInt32()
 			if _err != nil {
@@ -1065,7 +1112,7 @@ func (s *MmsStub) OnTransaction(
 				}
 			}
 		}
-		var _arg_downloadedIntent app.PendingIntent
+		var _arg_downloadedIntent appTypes.PendingIntent
 		{
 			_nullInd, _err := _data.ReadInt32()
 			if _err != nil {
@@ -1086,11 +1133,22 @@ func (s *MmsStub) OnTransaction(
 		}
 		_err = s.Impl.DownloadMessage(ctx, _arg_subId, _arg_callingPkg, _arg_locationUrl, _arg_contentUri, _arg_configOverrides, _arg_downloadedIntent, _arg_messageId)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIMmsImportTextMessage:
 		_arg_callingPkg, _err := _data.ReadString16()
@@ -1129,7 +1187,7 @@ func (s *MmsStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -1138,7 +1196,7 @@ func (s *MmsStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		var _arg_contentUri net.Uri
+		var _arg_contentUri types.Uri
 		{
 			_nullInd, _err := _data.ReadInt32()
 			if _err != nil {
@@ -1174,7 +1232,7 @@ func (s *MmsStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -1183,7 +1241,7 @@ func (s *MmsStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		var _arg_messageUri net.Uri
+		var _arg_messageUri types.Uri
 		{
 			_nullInd, _err := _data.ReadInt32()
 			if _err != nil {
@@ -1227,7 +1285,7 @@ func (s *MmsStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		var _arg_messageUri net.Uri
+		var _arg_messageUri types.Uri
 		{
 			_nullInd, _err := _data.ReadInt32()
 			if _err != nil {
@@ -1239,7 +1297,7 @@ func (s *MmsStub) OnTransaction(
 				}
 			}
 		}
-		var _arg_statusValues content.ContentValues
+		var _arg_statusValues contentTypes.ContentValues
 		{
 			_nullInd, _err := _data.ReadInt32()
 			if _err != nil {
@@ -1303,7 +1361,7 @@ func (s *MmsStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -1312,7 +1370,7 @@ func (s *MmsStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		var _arg_contentUri net.Uri
+		var _arg_contentUri types.Uri
 		{
 			_nullInd, _err := _data.ReadInt32()
 			if _err != nil {
@@ -1332,7 +1390,7 @@ func (s *MmsStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -1345,7 +1403,7 @@ func (s *MmsStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		var _arg_messageUri net.Uri
+		var _arg_messageUri types.Uri
 		{
 			_nullInd, _err := _data.ReadInt32()
 			if _err != nil {
@@ -1357,7 +1415,7 @@ func (s *MmsStub) OnTransaction(
 				}
 			}
 		}
-		var _arg_configOverrides os.Bundle
+		var _arg_configOverrides osTypes.Bundle
 		{
 			_nullInd, _err := _data.ReadInt32()
 			if _err != nil {
@@ -1369,7 +1427,7 @@ func (s *MmsStub) OnTransaction(
 				}
 			}
 		}
-		var _arg_sentIntent app.PendingIntent
+		var _arg_sentIntent appTypes.PendingIntent
 		{
 			_nullInd, _err := _data.ReadInt32()
 			if _err != nil {
@@ -1383,11 +1441,22 @@ func (s *MmsStub) OnTransaction(
 		}
 		_err = s.Impl.SendStoredMessage(ctx, _arg_subId, _arg_callingPkg, _arg_messageUri, _arg_configOverrides, _arg_sentIntent)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIMmsSetAutoPersisting:
 		_arg_callingPkg, _err := _data.ReadString16()
@@ -1425,17 +1494,17 @@ func (s *MmsStub) OnTransaction(
 // provide to NewMmsStub. It contains only the business methods,
 // without AsBinder (which is provided by the stub itself).
 type IMmsServer interface {
-	SendMessage(ctx context.Context, subId int32, callingPkg string, contentUri net.Uri, locationUrl string, configOverrides os.Bundle, sentIntent app.PendingIntent, messageId int64) error
-	DownloadMessage(ctx context.Context, subId int32, callingPkg string, locationUrl string, contentUri net.Uri, configOverrides os.Bundle, downloadedIntent app.PendingIntent, messageId int64) error
-	ImportTextMessage(ctx context.Context, callingPkg string, address string, type_ int32, text string, timestampMillis int64, seen bool, read bool) (net.Uri, error)
-	ImportMultimediaMessage(ctx context.Context, callingPkg string, contentUri net.Uri, messageId string, timestampSecs int64, seen bool, read bool) (net.Uri, error)
-	DeleteStoredMessage(ctx context.Context, callingPkg string, messageUri net.Uri) (bool, error)
+	SendMessage(ctx context.Context, subId int32, callingPkg string, contentUri types.Uri, locationUrl string, configOverrides osTypes.Bundle, sentIntent appTypes.PendingIntent, messageId int64) error
+	DownloadMessage(ctx context.Context, subId int32, callingPkg string, locationUrl string, contentUri types.Uri, configOverrides osTypes.Bundle, downloadedIntent appTypes.PendingIntent, messageId int64) error
+	ImportTextMessage(ctx context.Context, callingPkg string, address string, type_ int32, text string, timestampMillis int64, seen bool, read bool) (types.Uri, error)
+	ImportMultimediaMessage(ctx context.Context, callingPkg string, contentUri types.Uri, messageId string, timestampSecs int64, seen bool, read bool) (types.Uri, error)
+	DeleteStoredMessage(ctx context.Context, callingPkg string, messageUri types.Uri) (bool, error)
 	DeleteStoredConversation(ctx context.Context, callingPkg string, conversationId int64) (bool, error)
-	UpdateStoredMessageStatus(ctx context.Context, callingPkg string, messageUri net.Uri, statusValues content.ContentValues) (bool, error)
+	UpdateStoredMessageStatus(ctx context.Context, callingPkg string, messageUri types.Uri, statusValues contentTypes.ContentValues) (bool, error)
 	ArchiveStoredConversation(ctx context.Context, callingPkg string, conversationId int64, archived bool) (bool, error)
-	AddTextMessageDraft(ctx context.Context, callingPkg string, address string, text string) (net.Uri, error)
-	AddMultimediaMessageDraft(ctx context.Context, callingPkg string, contentUri net.Uri) (net.Uri, error)
-	SendStoredMessage(ctx context.Context, subId int32, callingPkg string, messageUri net.Uri, configOverrides os.Bundle, sentIntent app.PendingIntent) error
+	AddTextMessageDraft(ctx context.Context, callingPkg string, address string, text string) (types.Uri, error)
+	AddMultimediaMessageDraft(ctx context.Context, callingPkg string, contentUri types.Uri) (types.Uri, error)
+	SendStoredMessage(ctx context.Context, subId int32, callingPkg string, messageUri types.Uri, configOverrides osTypes.Bundle, sentIntent appTypes.PendingIntent) error
 	SetAutoPersisting(ctx context.Context, callingPkg string, enabled bool) error
 	GetAutoPersisting(ctx context.Context) (bool, error)
 }
@@ -1453,10 +1522,10 @@ func (w *mmsStubWrapper) SendMessage(
 	ctx context.Context,
 	subId int32,
 	callingPkg string,
-	contentUri net.Uri,
+	contentUri types.Uri,
 	locationUrl string,
-	configOverrides os.Bundle,
-	sentIntent app.PendingIntent,
+	configOverrides osTypes.Bundle,
+	sentIntent appTypes.PendingIntent,
 	messageId int64,
 ) error {
 	return w.impl.SendMessage(ctx, subId, callingPkg, contentUri, locationUrl, configOverrides, sentIntent, messageId)
@@ -1467,9 +1536,9 @@ func (w *mmsStubWrapper) DownloadMessage(
 	subId int32,
 	callingPkg string,
 	locationUrl string,
-	contentUri net.Uri,
-	configOverrides os.Bundle,
-	downloadedIntent app.PendingIntent,
+	contentUri types.Uri,
+	configOverrides osTypes.Bundle,
+	downloadedIntent appTypes.PendingIntent,
 	messageId int64,
 ) error {
 	return w.impl.DownloadMessage(ctx, subId, callingPkg, locationUrl, contentUri, configOverrides, downloadedIntent, messageId)
@@ -1484,26 +1553,26 @@ func (w *mmsStubWrapper) ImportTextMessage(
 	timestampMillis int64,
 	seen bool,
 	read bool,
-) (net.Uri, error) {
+) (types.Uri, error) {
 	return w.impl.ImportTextMessage(ctx, callingPkg, address, type_, text, timestampMillis, seen, read)
 }
 
 func (w *mmsStubWrapper) ImportMultimediaMessage(
 	ctx context.Context,
 	callingPkg string,
-	contentUri net.Uri,
+	contentUri types.Uri,
 	messageId string,
 	timestampSecs int64,
 	seen bool,
 	read bool,
-) (net.Uri, error) {
+) (types.Uri, error) {
 	return w.impl.ImportMultimediaMessage(ctx, callingPkg, contentUri, messageId, timestampSecs, seen, read)
 }
 
 func (w *mmsStubWrapper) DeleteStoredMessage(
 	ctx context.Context,
 	callingPkg string,
-	messageUri net.Uri,
+	messageUri types.Uri,
 ) (bool, error) {
 	return w.impl.DeleteStoredMessage(ctx, callingPkg, messageUri)
 }
@@ -1519,8 +1588,8 @@ func (w *mmsStubWrapper) DeleteStoredConversation(
 func (w *mmsStubWrapper) UpdateStoredMessageStatus(
 	ctx context.Context,
 	callingPkg string,
-	messageUri net.Uri,
-	statusValues content.ContentValues,
+	messageUri types.Uri,
+	statusValues contentTypes.ContentValues,
 ) (bool, error) {
 	return w.impl.UpdateStoredMessageStatus(ctx, callingPkg, messageUri, statusValues)
 }
@@ -1539,15 +1608,15 @@ func (w *mmsStubWrapper) AddTextMessageDraft(
 	callingPkg string,
 	address string,
 	text string,
-) (net.Uri, error) {
+) (types.Uri, error) {
 	return w.impl.AddTextMessageDraft(ctx, callingPkg, address, text)
 }
 
 func (w *mmsStubWrapper) AddMultimediaMessageDraft(
 	ctx context.Context,
 	callingPkg string,
-	contentUri net.Uri,
-) (net.Uri, error) {
+	contentUri types.Uri,
+) (types.Uri, error) {
 	return w.impl.AddMultimediaMessageDraft(ctx, callingPkg, contentUri)
 }
 
@@ -1555,9 +1624,9 @@ func (w *mmsStubWrapper) SendStoredMessage(
 	ctx context.Context,
 	subId int32,
 	callingPkg string,
-	messageUri net.Uri,
-	configOverrides os.Bundle,
-	sentIntent app.PendingIntent,
+	messageUri types.Uri,
+	configOverrides osTypes.Bundle,
+	sentIntent appTypes.PendingIntent,
 ) error {
 	return w.impl.SendStoredMessage(ctx, subId, callingPkg, messageUri, configOverrides, sentIntent)
 }

@@ -56,6 +56,10 @@ func (p *AmbientContextDetectionServiceProxy) StartDetection(
 	statusCallback os.RemoteCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAmbientContextDetectionService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAmbientContextDetectionService, MethodIAmbientContextDetectionServiceStartDetection)
@@ -67,16 +71,16 @@ func (p *AmbientContextDetectionServiceProxy) StartDetection(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := request.MarshalParcel(_data); _err != nil {
+		if _err := request.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(packageName)
 		_data.WriteInt32(1)
-		if _err := detectionResultCallback.MarshalParcel(_data); _err != nil {
+		if _err := detectionResultCallback.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := statusCallback.MarshalParcel(_data); _err != nil {
+		if _err := statusCallback.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -85,19 +89,19 @@ func (p *AmbientContextDetectionServiceProxy) StartDetection(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := request.MarshalParcel(_data); _err != nil {
+				if _err := request.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteString16(packageName)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := detectionResultCallback.MarshalParcel(_data); _err != nil {
+				if _err := detectionResultCallback.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 3:
 				_data.WriteInt32(1)
-				if _err := statusCallback.MarshalParcel(_data); _err != nil {
+				if _err := statusCallback.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -152,6 +156,10 @@ func (p *AmbientContextDetectionServiceProxy) QueryServiceStatus(
 	callback os.RemoteCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAmbientContextDetectionService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAmbientContextDetectionService, MethodIAmbientContextDetectionServiceQueryServiceStatus)
@@ -171,7 +179,7 @@ func (p *AmbientContextDetectionServiceProxy) QueryServiceStatus(
 		}
 		_data.WriteString16(packageName)
 		_data.WriteInt32(1)
-		if _err := callback.MarshalParcel(_data); _err != nil {
+		if _err := callback.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -191,7 +199,7 @@ func (p *AmbientContextDetectionServiceProxy) QueryServiceStatus(
 				_data.WriteString16(packageName)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := callback.MarshalParcel(_data); _err != nil {
+				if _err := callback.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}

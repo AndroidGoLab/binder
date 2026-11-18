@@ -16,6 +16,7 @@ import (
 	"github.com/AndroidGoLab/binder/cmd/bindercli/output"
 	"github.com/spf13/cobra"
 
+	backup2 "github.com/AndroidGoLab/binder/android/app/backup"
 	"github.com/AndroidGoLab/binder/android/content/pm"
 	"github.com/AndroidGoLab/binder/com/android/internal_/backup"
 	"github.com/AndroidGoLab/binder/com/android/internal_/infra"
@@ -24,6 +25,7 @@ import (
 // Register adds all generated commands for this AIDL package to root.
 func Register(root *cobra.Command) {
 	root.AddCommand(newCmdComAndroidInternalBackupIBackupTransport())
+	root.AddCommand(newCmdComAndroidInternalBackupIObbBackupService())
 	root.AddCommand(newCmdComAndroidInternalBackupITransportStatusCallback())
 }
 
@@ -1556,6 +1558,205 @@ func newCmdComAndroidInternalBackupIBackupTransport_GetBackupManagerMonitor() *c
 	}
 
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalBackupIObbBackupService() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "com.android.internal.backup.IObbBackupService",
+		Short: "com.android.internal.backup.IObbBackupService methods",
+	}
+
+	cmd.AddCommand(newCmdComAndroidInternalBackupIObbBackupService_BackupObbs())
+	cmd.AddCommand(newCmdComAndroidInternalBackupIObbBackupService_RestoreObbFile())
+
+	return cmd
+}
+
+func newCmdComAndroidInternalBackupIObbBackupService_BackupObbs() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "backup-obbs",
+		Short: "Call BackupObbs(packageName string, data int32, token int32, callbackBinder IBackupManager)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.backup.IObbBackupService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := backup.NewObbBackupServiceProxy(svc)
+
+			flagPackageName, err := cmd.Flags().GetString("packageName")
+			if err != nil {
+				return fmt.Errorf("reading flag packageName: %w", err)
+			}
+
+			flagData, err := cmd.Flags().GetInt32("data")
+			if err != nil {
+				return fmt.Errorf("reading flag data: %w", err)
+			}
+
+			flagToken, err := cmd.Flags().GetInt32("token")
+			if err != nil {
+				return fmt.Errorf("reading flag token: %w", err)
+			}
+
+			flagCallbackBinderName, err := cmd.Flags().GetString("callbackBinder")
+			if err != nil {
+				return fmt.Errorf("reading flag callbackBinder: %w", err)
+			}
+			flagCallbackBinderBinder, err := conn.GetService(ctx, flagCallbackBinderName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for callbackBinder: %w", flagCallbackBinderName, err)
+			}
+			var flagCallbackBinder backup2.IBackupManager = backup2.NewBackupManagerProxy(flagCallbackBinderBinder)
+
+			err = svcProxy.BackupObbs(ctx, flagPackageName, flagData, flagToken, flagCallbackBinder)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("packageName", "", "packageName (string)")
+	_ = cmd.MarkFlagRequired("packageName")
+	cmd.Flags().Int32("data", 0, "data (int32)")
+	_ = cmd.MarkFlagRequired("data")
+	cmd.Flags().Int32("token", 0, "token (int32)")
+	_ = cmd.MarkFlagRequired("token")
+	cmd.Flags().String("callbackBinder", "", "callbackBinder (service name for IBackupManager)")
+	_ = cmd.MarkFlagRequired("callbackBinder")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalBackupIObbBackupService_RestoreObbFile() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "restore-obb-file",
+		Short: "Call RestoreObbFile(pkgName string, data int32, fileSize int64, type_ int32, path string, mode int64, mtime int64, token int32, callbackBinder IBackupManager)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.backup.IObbBackupService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := backup.NewObbBackupServiceProxy(svc)
+
+			flagPkgName, err := cmd.Flags().GetString("pkgName")
+			if err != nil {
+				return fmt.Errorf("reading flag pkgName: %w", err)
+			}
+
+			flagData, err := cmd.Flags().GetInt32("data")
+			if err != nil {
+				return fmt.Errorf("reading flag data: %w", err)
+			}
+
+			flagFileSize, err := cmd.Flags().GetInt64("fileSize")
+			if err != nil {
+				return fmt.Errorf("reading flag fileSize: %w", err)
+			}
+
+			flagType_, err := cmd.Flags().GetInt32("type_")
+			if err != nil {
+				return fmt.Errorf("reading flag type_: %w", err)
+			}
+
+			flagPath, err := cmd.Flags().GetString("path")
+			if err != nil {
+				return fmt.Errorf("reading flag path: %w", err)
+			}
+
+			flagMode, err := cmd.Flags().GetInt64("mode")
+			if err != nil {
+				return fmt.Errorf("reading flag mode: %w", err)
+			}
+
+			flagMtime, err := cmd.Flags().GetInt64("mtime")
+			if err != nil {
+				return fmt.Errorf("reading flag mtime: %w", err)
+			}
+
+			flagToken, err := cmd.Flags().GetInt32("token")
+			if err != nil {
+				return fmt.Errorf("reading flag token: %w", err)
+			}
+
+			flagCallbackBinderName, err := cmd.Flags().GetString("callbackBinder")
+			if err != nil {
+				return fmt.Errorf("reading flag callbackBinder: %w", err)
+			}
+			flagCallbackBinderBinder, err := conn.GetService(ctx, flagCallbackBinderName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for callbackBinder: %w", flagCallbackBinderName, err)
+			}
+			var flagCallbackBinder backup2.IBackupManager = backup2.NewBackupManagerProxy(flagCallbackBinderBinder)
+
+			err = svcProxy.RestoreObbFile(ctx, flagPkgName, flagData, flagFileSize, flagType_, flagPath, flagMode, flagMtime, flagToken, flagCallbackBinder)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("pkgName", "", "pkgName (string)")
+	_ = cmd.MarkFlagRequired("pkgName")
+	cmd.Flags().Int32("data", 0, "data (int32)")
+	_ = cmd.MarkFlagRequired("data")
+	cmd.Flags().Int64("fileSize", 0, "fileSize (int64)")
+	_ = cmd.MarkFlagRequired("fileSize")
+	cmd.Flags().Int32("type_", 0, "type_ (int32)")
+	_ = cmd.MarkFlagRequired("type_")
+	cmd.Flags().String("path", "", "path (string)")
+	_ = cmd.MarkFlagRequired("path")
+	cmd.Flags().Int64("mode", 0, "mode (int64)")
+	_ = cmd.MarkFlagRequired("mode")
+	cmd.Flags().Int64("mtime", 0, "mtime (int64)")
+	_ = cmd.MarkFlagRequired("mtime")
+	cmd.Flags().Int32("token", 0, "token (int32)")
+	_ = cmd.MarkFlagRequired("token")
+	cmd.Flags().String("callbackBinder", "", "callbackBinder (service name for IBackupManager)")
+	_ = cmd.MarkFlagRequired("callbackBinder")
 
 	return cmd
 }

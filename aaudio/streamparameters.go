@@ -1,6 +1,7 @@
 package aaudio
 
 import (
+	"context"
 	common "github.com/AndroidGoLab/binder/android/media/audio/common"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -31,6 +32,7 @@ type StreamParameters struct {
 var _ parcel.Parcelable = (*StreamParameters)(nil)
 
 func (s *StreamParameters) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -39,7 +41,7 @@ func (s *StreamParameters) MarshalParcel(
 	p.WriteInt32(s.DeviceId)
 	p.WriteInt32(s.SharingMode)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.AudioFormat.MarshalParcel(p); _err != nil {
+	if _err := s.AudioFormat.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(s.Direction)
@@ -55,7 +57,7 @@ func (s *StreamParameters) MarshalParcel(
 	p.WriteInt32(s.HardwareSamplesPerFrame)
 	p.WriteInt32(s.HardwareSampleRate)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.HardwareAudioFormat.MarshalParcel(p); _err != nil {
+	if _err := s.HardwareAudioFormat.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 

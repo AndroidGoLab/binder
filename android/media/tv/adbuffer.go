@@ -1,6 +1,7 @@
 package tv
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -18,6 +19,7 @@ type AdBuffer struct {
 var _ parcel.Parcelable = (*AdBuffer)(nil)
 
 func (s *AdBuffer) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.Id)

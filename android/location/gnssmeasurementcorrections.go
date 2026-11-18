@@ -1,6 +1,7 @@
 package location
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -19,6 +20,7 @@ type GnssMeasurementCorrections struct {
 var _ parcel.Parcelable = (*GnssMeasurementCorrections)(nil)
 
 func (s *GnssMeasurementCorrections) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteFloat64(s.LatitudeDegrees)

@@ -1,6 +1,7 @@
 package wifi
 
 import (
+	"context"
 	common "github.com/AndroidGoLab/binder/android/hardware/wifi/common"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -30,6 +31,7 @@ type RttConfig struct {
 var _ parcel.Parcelable = (*RttConfig)(nil)
 
 func (s *RttConfig) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -37,7 +39,7 @@ func (s *RttConfig) MarshalParcel(
 	p.WriteInt32(int32(s.Type))
 	p.WriteInt32(int32(s.Peer))
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.Channel.MarshalParcel(p); _err != nil {
+	if _err := s.Channel.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(s.BurstPeriod)
@@ -58,7 +60,7 @@ func (s *RttConfig) MarshalParcel(
 		p.WriteInt32(int32(len(s.VendorData)))
 		for _, _item := range s.VendorData {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}

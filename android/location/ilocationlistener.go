@@ -53,6 +53,10 @@ func (p *LocationListenerProxy) OnLocationChanged(
 	onCompleteCallback os.IRemoteCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorILocationListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILocationListener, MethodILocationListenerOnLocationChanged)
@@ -67,12 +71,14 @@ func (p *LocationListenerProxy) OnLocationChanged(
 			_data.WriteInt32(int32(len(locations)))
 			for _, _item := range locations {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
 		}
-		binder.WriteBinderToParcel(ctx, _data, onCompleteCallback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(onCompleteCallback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -84,13 +90,15 @@ func (p *LocationListenerProxy) OnLocationChanged(
 					_data.WriteInt32(int32(len(locations)))
 					for _, _item := range locations {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
 				}
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, onCompleteCallback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(onCompleteCallback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -220,11 +228,13 @@ func (s *LocationListenerStub) OnTransaction(
 		}
 		var _arg_onCompleteCallback os.IRemoteCallback
 		{
-			_onCompleteCallbackHandle, _err := _data.ReadStrongBinder()
+			_onCompleteCallbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_onCompleteCallback = os.NewRemoteCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _onCompleteCallbackHandle))
+			if _onCompleteCallbackBinder != nil {
+				_arg_onCompleteCallback = os.NewRemoteCallbackProxy(_onCompleteCallbackBinder)
+			}
 		}
 		_err := s.Impl.OnLocationChanged(ctx, _arg_locations, _arg_onCompleteCallback)
 		return nil, _err

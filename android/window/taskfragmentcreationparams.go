@@ -1,6 +1,7 @@
 package window
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,15 +15,24 @@ type TaskFragmentCreationParams struct {
 var _ parcel.Parcelable = (*TaskFragmentCreationParams)(nil)
 
 func (s *TaskFragmentCreationParams) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
-	p.WriteInt32(-1)          // null Organizer
-	p.WriteNullStrongBinder() // null FragmentToken
-	p.WriteNullStrongBinder() // null OwnerToken
-	p.WriteInt32(-1)          // null InitialRelativeBounds
+	p.WriteInt32(-1) // null Organizer
+	if _err := p.WriteBinderReference(ctx, parcel.BinderReference{}); _err != nil {
+		return _err
+	}
+	if _err := p.WriteBinderReference(ctx, parcel.BinderReference{}); _err != nil {
+		return _err
+	}
+	p.WriteInt32(-1) // null InitialRelativeBounds
 	p.WriteInt32(s.WindowingMode)
-	p.WriteNullStrongBinder() // null PairedPrimaryFragmentToken
-	p.WriteNullStrongBinder() // null PairedActivityToken
+	if _err := p.WriteBinderReference(ctx, parcel.BinderReference{}); _err != nil {
+		return _err
+	}
+	if _err := p.WriteBinderReference(ctx, parcel.BinderReference{}); _err != nil {
+		return _err
+	}
 	p.WriteBool(s.AllowTransitionWhenEmpty)
 	return nil
 }

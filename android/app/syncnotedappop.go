@@ -1,6 +1,7 @@
 package app
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,6 +16,7 @@ type SyncNotedAppOp struct {
 var _ parcel.Parcelable = (*SyncNotedAppOp)(nil)
 
 func (s *SyncNotedAppOp) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.Flg)

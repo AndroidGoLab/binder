@@ -1,6 +1,7 @@
 package app
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,6 +16,7 @@ type MessageSamplingConfig struct {
 var _ parcel.Parcelable = (*MessageSamplingConfig)(nil)
 
 func (s *MessageSamplingConfig) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.SampledOpCode)

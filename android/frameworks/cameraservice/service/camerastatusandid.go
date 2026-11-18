@@ -1,6 +1,7 @@
 package service
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,6 +16,7 @@ type CameraStatusAndId struct {
 var _ parcel.Parcelable = (*CameraStatusAndId)(nil)
 
 func (s *CameraStatusAndId) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

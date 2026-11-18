@@ -1,6 +1,7 @@
 package app
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -13,6 +14,7 @@ type LocaleConfig struct {
 var _ parcel.Parcelable = (*LocaleConfig)(nil)
 
 func (s *LocaleConfig) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.Status)

@@ -1,6 +1,7 @@
 package common
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -21,6 +22,7 @@ type OperationContext struct {
 var _ parcel.Parcelable = (*OperationContext)(nil)
 
 func (s *OperationContext) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -34,7 +36,7 @@ func (s *OperationContext) MarshalParcel(
 		p.WriteInt32(0)
 	} else {
 		p.WriteInt32(1)
-		if _err := s.AuthenticateReason.MarshalParcel(p); _err != nil {
+		if _err := s.AuthenticateReason.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	}
@@ -43,7 +45,7 @@ func (s *OperationContext) MarshalParcel(
 		p.WriteInt32(0)
 	} else {
 		p.WriteInt32(1)
-		if _err := s.OperationState.MarshalParcel(p); _err != nil {
+		if _err := s.OperationState.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	}

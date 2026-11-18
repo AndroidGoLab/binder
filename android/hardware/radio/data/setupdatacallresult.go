@@ -1,6 +1,7 @@
 package data
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -40,6 +41,7 @@ const (
 var _ parcel.Parcelable = (*SetupDataCallResult)(nil)
 
 func (s *SetupDataCallResult) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -55,7 +57,7 @@ func (s *SetupDataCallResult) MarshalParcel(
 		p.WriteInt32(int32(len(s.Addresses)))
 		for _, _item := range s.Addresses {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}
@@ -87,7 +89,7 @@ func (s *SetupDataCallResult) MarshalParcel(
 	p.WriteInt32(s.MtuV4)
 	p.WriteInt32(s.MtuV6)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.DefaultQos.MarshalParcel(p); _err != nil {
+	if _err := s.DefaultQos.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	if s.QosSessions == nil {
@@ -96,7 +98,7 @@ func (s *SetupDataCallResult) MarshalParcel(
 		p.WriteInt32(int32(len(s.QosSessions)))
 		for _, _item := range s.QosSessions {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}
@@ -107,7 +109,7 @@ func (s *SetupDataCallResult) MarshalParcel(
 		p.WriteInt32(0)
 	} else {
 		p.WriteInt32(1)
-		if _err := s.SliceInfo.MarshalParcel(p); _err != nil {
+		if _err := s.SliceInfo.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	}
@@ -117,7 +119,7 @@ func (s *SetupDataCallResult) MarshalParcel(
 		p.WriteInt32(int32(len(s.TrafficDescriptors)))
 		for _, _item := range s.TrafficDescriptors {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}

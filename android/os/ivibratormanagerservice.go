@@ -104,6 +104,7 @@ func (p *VibratorManagerServiceProxy) GetVibratorIds(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -155,6 +156,7 @@ func (p *VibratorManagerServiceProxy) GetVibratorInfo(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -201,6 +203,7 @@ func (p *VibratorManagerServiceProxy) IsVibrating(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -211,6 +214,10 @@ func (p *VibratorManagerServiceProxy) RegisterVibratorStateListener(
 ) (bool, error) {
 	var _result bool
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIVibratorManagerService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVibratorManagerService, MethodIVibratorManagerServiceRegisterVibratorStateListener)
@@ -220,7 +227,9 @@ func (p *VibratorManagerServiceProxy) RegisterVibratorStateListener(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(vibratorId)
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -228,7 +237,9 @@ func (p *VibratorManagerServiceProxy) RegisterVibratorStateListener(
 			case 0:
 				_data.WriteInt32(vibratorId)
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -243,6 +254,11 @@ func (p *VibratorManagerServiceProxy) RegisterVibratorStateListener(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -252,6 +268,7 @@ func (p *VibratorManagerServiceProxy) RegisterVibratorStateListener(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -262,6 +279,10 @@ func (p *VibratorManagerServiceProxy) UnregisterVibratorStateListener(
 ) (bool, error) {
 	var _result bool
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIVibratorManagerService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVibratorManagerService, MethodIVibratorManagerServiceUnregisterVibratorStateListener)
@@ -271,7 +292,9 @@ func (p *VibratorManagerServiceProxy) UnregisterVibratorStateListener(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(vibratorId)
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -279,7 +302,9 @@ func (p *VibratorManagerServiceProxy) UnregisterVibratorStateListener(
 			case 0:
 				_data.WriteInt32(vibratorId)
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -294,6 +319,11 @@ func (p *VibratorManagerServiceProxy) UnregisterVibratorStateListener(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -303,6 +333,7 @@ func (p *VibratorManagerServiceProxy) UnregisterVibratorStateListener(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -331,11 +362,11 @@ func (p *VibratorManagerServiceProxy) SetAlwaysOnEffect(
 		_data.WriteString16(opPkg)
 		_data.WriteInt32(alwaysOnId)
 		_data.WriteInt32(1)
-		if _err := vibration.MarshalParcel(_data); _err != nil {
+		if _err := vibration.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(1)
-		if _err := attributes.MarshalParcel(_data); _err != nil {
+		if _err := attributes.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -350,12 +381,12 @@ func (p *VibratorManagerServiceProxy) SetAlwaysOnEffect(
 				_data.WriteInt32(alwaysOnId)
 			case 3:
 				_data.WriteInt32(1)
-				if _err := vibration.MarshalParcel(_data); _err != nil {
+				if _err := vibration.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 4:
 				_data.WriteInt32(1)
-				if _err := attributes.MarshalParcel(_data); _err != nil {
+				if _err := attributes.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -381,6 +412,7 @@ func (p *VibratorManagerServiceProxy) SetAlwaysOnEffect(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -395,6 +427,10 @@ func (p *VibratorManagerServiceProxy) Vibrate(
 	token binder.IBinder,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIVibratorManagerService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVibratorManagerService, MethodIVibratorManagerServiceVibrate)
@@ -412,15 +448,17 @@ func (p *VibratorManagerServiceProxy) Vibrate(
 		_data.WriteInt32(deviceId)
 		_data.WriteString16(opPkg)
 		_data.WriteInt32(1)
-		if _err := vibration.MarshalParcel(_data); _err != nil {
+		if _err := vibration.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := attributes.MarshalParcel(_data); _err != nil {
+		if _err := attributes.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(reason)
-		binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -433,18 +471,20 @@ func (p *VibratorManagerServiceProxy) Vibrate(
 				_data.WriteString16(opPkg)
 			case 3:
 				_data.WriteInt32(1)
-				if _err := vibration.MarshalParcel(_data); _err != nil {
+				if _err := vibration.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 4:
 				_data.WriteInt32(1)
-				if _err := attributes.MarshalParcel(_data); _err != nil {
+				if _err := attributes.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 5:
 				_data.WriteString16(reason)
 			case 6:
-				binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -459,6 +499,11 @@ func (p *VibratorManagerServiceProxy) Vibrate(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -473,6 +518,10 @@ func (p *VibratorManagerServiceProxy) CancelVibrate(
 	token binder.IBinder,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIVibratorManagerService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVibratorManagerService, MethodIVibratorManagerServiceCancelVibrate)
@@ -482,7 +531,9 @@ func (p *VibratorManagerServiceProxy) CancelVibrate(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(usageFilter)
-		binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -490,7 +541,9 @@ func (p *VibratorManagerServiceProxy) CancelVibrate(
 			case 0:
 				_data.WriteInt32(usageFilter)
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -505,6 +558,11 @@ func (p *VibratorManagerServiceProxy) CancelVibrate(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -628,7 +686,7 @@ func (s *VibratorManagerServiceStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -653,20 +711,33 @@ func (s *VibratorManagerServiceStub) OnTransaction(
 		}
 		var _arg_listener IVibratorStateListener
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = NewVibratorStateListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = NewVibratorStateListenerProxy(_listenerBinder)
+			}
 		}
 		_result, _err := s.Impl.RegisterVibratorStateListener(ctx, _arg_vibratorId, _arg_listener)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteBool(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIVibratorManagerServiceUnregisterVibratorStateListener:
 		_arg_vibratorId, _err := _data.ReadInt32()
@@ -675,20 +746,33 @@ func (s *VibratorManagerServiceStub) OnTransaction(
 		}
 		var _arg_listener IVibratorStateListener
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = NewVibratorStateListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = NewVibratorStateListenerProxy(_listenerBinder)
+			}
 		}
 		_result, _err := s.Impl.UnregisterVibratorStateListener(ctx, _arg_vibratorId, _arg_listener)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteBool(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIVibratorManagerServiceSetAlwaysOnEffect:
 		_arg_uid, _err := _data.ReadInt32()
@@ -779,19 +863,30 @@ func (s *VibratorManagerServiceStub) OnTransaction(
 		}
 		var _arg_token binder.IBinder
 		{
-			_tokenHandle, _err := _data.ReadStrongBinder()
+			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_token = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _tokenHandle)
+			_arg_token = _tokenBinder
 		}
 		_err = s.Impl.Vibrate(ctx, _arg_uid, _arg_deviceId, _arg_opPkg, _arg_vibration, _arg_attributes, _arg_reason, _arg_token)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIVibratorManagerServiceCancelVibrate:
 		_arg_usageFilter, _err := _data.ReadInt32()
@@ -800,19 +895,30 @@ func (s *VibratorManagerServiceStub) OnTransaction(
 		}
 		var _arg_token binder.IBinder
 		{
-			_tokenHandle, _err := _data.ReadStrongBinder()
+			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_token = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _tokenHandle)
+			_arg_token = _tokenBinder
 		}
 		_err = s.Impl.CancelVibrate(ctx, _arg_usageFilter, _arg_token)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIVibratorManagerServicePerformHapticFeedback:
 		_arg_uid, _err := _data.ReadInt32()

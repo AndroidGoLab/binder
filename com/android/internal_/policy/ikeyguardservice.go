@@ -3,8 +3,8 @@ package policy
 import (
 	"context"
 	"fmt"
-	content "github.com/AndroidGoLab/binder/android/content"
-	os "github.com/AndroidGoLab/binder/android/os"
+	contentTypes "github.com/AndroidGoLab/binder/android/content/types"
+	types "github.com/AndroidGoLab/binder/android/os/types"
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -87,13 +87,13 @@ type IKeyguardService interface {
 	OnScreenTurnedOff(ctx context.Context) error
 	SetKeyguardEnabled(ctx context.Context, enabled bool) error
 	OnSystemReady(ctx context.Context) error
-	DoKeyguardTimeout(ctx context.Context, options os.Bundle) error
+	DoKeyguardTimeout(ctx context.Context, options types.Bundle) error
 	SetSwitchingUser(ctx context.Context, switching bool) error
 	SetCurrentUser(ctx context.Context) error
 	OnBootCompleted(ctx context.Context) error
 	StartKeyguardExitAnimation(ctx context.Context, startTime int64, fadeoutDuration int64) error
 	OnShortPowerPressedGoHome(ctx context.Context) error
-	DismissKeyguardToLaunch(ctx context.Context, intentToLaunch content.Intent) error
+	DismissKeyguardToLaunch(ctx context.Context, intentToLaunch contentTypes.Intent) error
 	OnSystemKeyPressed(ctx context.Context, keycode int32) error
 	ShowDismissibleKeyguard(ctx context.Context) error
 }
@@ -156,6 +156,10 @@ func (p *KeyguardServiceProxy) AddStateMonitorCallback(
 	callback IKeyguardStateCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIKeyguardService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeyguardService, MethodIKeyguardServiceAddStateMonitorCallback)
@@ -163,13 +167,17 @@ func (p *KeyguardServiceProxy) AddStateMonitorCallback(
 		"Lcom/android/internal/policy/IKeyguardStateCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -188,6 +196,10 @@ func (p *KeyguardServiceProxy) VerifyUnlock(
 	callback IKeyguardExitCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIKeyguardService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeyguardService, MethodIKeyguardServiceVerifyUnlock)
@@ -195,13 +207,17 @@ func (p *KeyguardServiceProxy) VerifyUnlock(
 		"Lcom/android/internal/policy/IKeyguardExitCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -221,6 +237,10 @@ func (p *KeyguardServiceProxy) Dismiss(
 	message string,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIKeyguardService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeyguardService, MethodIKeyguardServiceDismiss)
@@ -229,14 +249,18 @@ func (p *KeyguardServiceProxy) Dismiss(
 		"Ljava/lang/CharSequence;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteString16(message)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteString16(message)
 			}
@@ -411,6 +435,10 @@ func (p *KeyguardServiceProxy) OnScreenTurningOn(
 	callback IKeyguardDrawnCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIKeyguardService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeyguardService, MethodIKeyguardServiceOnScreenTurningOn)
@@ -418,13 +446,17 @@ func (p *KeyguardServiceProxy) OnScreenTurningOn(
 		"Lcom/android/internal/policy/IKeyguardDrawnCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -536,7 +568,7 @@ func (p *KeyguardServiceProxy) OnSystemReady(
 
 func (p *KeyguardServiceProxy) DoKeyguardTimeout(
 	ctx context.Context,
-	options os.Bundle,
+	options types.Bundle,
 ) error {
 	_data := parcel.New()
 	defer _data.Recycle()
@@ -547,7 +579,7 @@ func (p *KeyguardServiceProxy) DoKeyguardTimeout(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := options.MarshalParcel(_data); _err != nil {
+		if _err := options.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -556,7 +588,7 @@ func (p *KeyguardServiceProxy) DoKeyguardTimeout(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := options.MarshalParcel(_data); _err != nil {
+				if _err := options.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -707,9 +739,13 @@ func (p *KeyguardServiceProxy) OnShortPowerPressedGoHome(
 
 func (p *KeyguardServiceProxy) DismissKeyguardToLaunch(
 	ctx context.Context,
-	intentToLaunch content.Intent,
+	intentToLaunch contentTypes.Intent,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIKeyguardService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeyguardService, MethodIKeyguardServiceDismissKeyguardToLaunch)
@@ -718,7 +754,7 @@ func (p *KeyguardServiceProxy) DismissKeyguardToLaunch(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := intentToLaunch.MarshalParcel(_data); _err != nil {
+		if _err := intentToLaunch.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -727,7 +763,7 @@ func (p *KeyguardServiceProxy) DismissKeyguardToLaunch(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := intentToLaunch.MarshalParcel(_data); _err != nil {
+				if _err := intentToLaunch.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -828,33 +864,39 @@ func (s *KeyguardServiceStub) OnTransaction(
 	case TransactionIKeyguardServiceAddStateMonitorCallback:
 		var _arg_callback IKeyguardStateCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewKeyguardStateCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewKeyguardStateCallbackProxy(_callbackBinder)
+			}
 		}
 		_err := s.Impl.AddStateMonitorCallback(ctx, _arg_callback)
 		return nil, _err
 	case TransactionIKeyguardServiceVerifyUnlock:
 		var _arg_callback IKeyguardExitCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewKeyguardExitCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewKeyguardExitCallbackProxy(_callbackBinder)
+			}
 		}
 		_err := s.Impl.VerifyUnlock(ctx, _arg_callback)
 		return nil, _err
 	case TransactionIKeyguardServiceDismiss:
 		var _arg_callback IKeyguardDismissCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewKeyguardDismissCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewKeyguardDismissCallbackProxy(_callbackBinder)
+			}
 		}
 		_arg_message, _err := _data.ReadString16()
 		if _err != nil {
@@ -903,11 +945,13 @@ func (s *KeyguardServiceStub) OnTransaction(
 	case TransactionIKeyguardServiceOnScreenTurningOn:
 		var _arg_callback IKeyguardDrawnCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewKeyguardDrawnCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewKeyguardDrawnCallbackProxy(_callbackBinder)
+			}
 		}
 		_err := s.Impl.OnScreenTurningOn(ctx, _arg_callback)
 		return nil, _err
@@ -931,7 +975,7 @@ func (s *KeyguardServiceStub) OnTransaction(
 		_err := s.Impl.OnSystemReady(ctx)
 		return nil, _err
 	case TransactionIKeyguardServiceDoKeyguardTimeout:
-		var _arg_options os.Bundle
+		var _arg_options types.Bundle
 		{
 			_nullInd, _err := _data.ReadInt32()
 			if _err != nil {
@@ -976,7 +1020,7 @@ func (s *KeyguardServiceStub) OnTransaction(
 		_err := s.Impl.OnShortPowerPressedGoHome(ctx)
 		return nil, _err
 	case TransactionIKeyguardServiceDismissKeyguardToLaunch:
-		var _arg_intentToLaunch content.Intent
+		var _arg_intentToLaunch contentTypes.Intent
 		{
 			_nullInd, _err := _data.ReadInt32()
 			if _err != nil {
@@ -1025,13 +1069,13 @@ type IKeyguardServiceServer interface {
 	OnScreenTurnedOff(ctx context.Context) error
 	SetKeyguardEnabled(ctx context.Context, enabled bool) error
 	OnSystemReady(ctx context.Context) error
-	DoKeyguardTimeout(ctx context.Context, options os.Bundle) error
+	DoKeyguardTimeout(ctx context.Context, options types.Bundle) error
 	SetSwitchingUser(ctx context.Context, switching bool) error
 	SetCurrentUser(ctx context.Context) error
 	OnBootCompleted(ctx context.Context) error
 	StartKeyguardExitAnimation(ctx context.Context, startTime int64, fadeoutDuration int64) error
 	OnShortPowerPressedGoHome(ctx context.Context) error
-	DismissKeyguardToLaunch(ctx context.Context, intentToLaunch content.Intent) error
+	DismissKeyguardToLaunch(ctx context.Context, intentToLaunch contentTypes.Intent) error
 	OnSystemKeyPressed(ctx context.Context, keycode int32) error
 	ShowDismissibleKeyguard(ctx context.Context) error
 }
@@ -1156,7 +1200,7 @@ func (w *keyguardServiceStubWrapper) OnSystemReady(
 
 func (w *keyguardServiceStubWrapper) DoKeyguardTimeout(
 	ctx context.Context,
-	options os.Bundle,
+	options types.Bundle,
 ) error {
 	return w.impl.DoKeyguardTimeout(ctx, options)
 }
@@ -1196,7 +1240,7 @@ func (w *keyguardServiceStubWrapper) OnShortPowerPressedGoHome(
 
 func (w *keyguardServiceStubWrapper) DismissKeyguardToLaunch(
 	ctx context.Context,
-	intentToLaunch content.Intent,
+	intentToLaunch contentTypes.Intent,
 ) error {
 	return w.impl.DismissKeyguardToLaunch(ctx, intentToLaunch)
 }

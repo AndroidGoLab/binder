@@ -164,7 +164,7 @@ func (p *WifiNanIfaceEventCallbackProxy) EventClusterEvent(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := event.MarshalParcel(_data); _err != nil {
+		if _err := event.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -173,7 +173,7 @@ func (p *WifiNanIfaceEventCallbackProxy) EventClusterEvent(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := event.MarshalParcel(_data); _err != nil {
+				if _err := event.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -202,7 +202,7 @@ func (p *WifiNanIfaceEventCallbackProxy) EventDataPathConfirm(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := event.MarshalParcel(_data); _err != nil {
+		if _err := event.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -211,7 +211,7 @@ func (p *WifiNanIfaceEventCallbackProxy) EventDataPathConfirm(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := event.MarshalParcel(_data); _err != nil {
+				if _err := event.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -240,7 +240,7 @@ func (p *WifiNanIfaceEventCallbackProxy) EventDataPathRequest(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := event.MarshalParcel(_data); _err != nil {
+		if _err := event.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -249,7 +249,7 @@ func (p *WifiNanIfaceEventCallbackProxy) EventDataPathRequest(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := event.MarshalParcel(_data); _err != nil {
+				if _err := event.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -278,7 +278,7 @@ func (p *WifiNanIfaceEventCallbackProxy) EventDataPathScheduleUpdate(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := event.MarshalParcel(_data); _err != nil {
+		if _err := event.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -287,7 +287,7 @@ func (p *WifiNanIfaceEventCallbackProxy) EventDataPathScheduleUpdate(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := event.MarshalParcel(_data); _err != nil {
+				if _err := event.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -348,7 +348,7 @@ func (p *WifiNanIfaceEventCallbackProxy) EventDisabled(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := status.MarshalParcel(_data); _err != nil {
+		if _err := status.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -357,7 +357,7 @@ func (p *WifiNanIfaceEventCallbackProxy) EventDisabled(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := status.MarshalParcel(_data); _err != nil {
+				if _err := status.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -386,7 +386,7 @@ func (p *WifiNanIfaceEventCallbackProxy) EventFollowupReceived(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := event.MarshalParcel(_data); _err != nil {
+		if _err := event.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -395,7 +395,7 @@ func (p *WifiNanIfaceEventCallbackProxy) EventFollowupReceived(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := event.MarshalParcel(_data); _err != nil {
+				if _err := event.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -424,7 +424,7 @@ func (p *WifiNanIfaceEventCallbackProxy) EventMatch(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := event.MarshalParcel(_data); _err != nil {
+		if _err := event.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -433,7 +433,7 @@ func (p *WifiNanIfaceEventCallbackProxy) EventMatch(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := event.MarshalParcel(_data); _err != nil {
+				if _err := event.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -502,7 +502,7 @@ func (p *WifiNanIfaceEventCallbackProxy) EventPublishTerminated(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WritePaddedByte(sessionId)
 		_data.WriteInt32(1)
-		if _err := status.MarshalParcel(_data); _err != nil {
+		if _err := status.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -513,7 +513,7 @@ func (p *WifiNanIfaceEventCallbackProxy) EventPublishTerminated(
 				_data.WritePaddedByte(sessionId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := status.MarshalParcel(_data); _err != nil {
+				if _err := status.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -545,7 +545,7 @@ func (p *WifiNanIfaceEventCallbackProxy) EventSubscribeTerminated(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WritePaddedByte(sessionId)
 		_data.WriteInt32(1)
-		if _err := status.MarshalParcel(_data); _err != nil {
+		if _err := status.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -556,7 +556,7 @@ func (p *WifiNanIfaceEventCallbackProxy) EventSubscribeTerminated(
 				_data.WritePaddedByte(sessionId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := status.MarshalParcel(_data); _err != nil {
+				if _err := status.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -588,7 +588,7 @@ func (p *WifiNanIfaceEventCallbackProxy) EventTransmitFollowup(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(id))
 		_data.WriteInt32(1)
-		if _err := status.MarshalParcel(_data); _err != nil {
+		if _err := status.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -599,7 +599,7 @@ func (p *WifiNanIfaceEventCallbackProxy) EventTransmitFollowup(
 				_data.WriteInt32(int32(id))
 			case 1:
 				_data.WriteInt32(1)
-				if _err := status.MarshalParcel(_data); _err != nil {
+				if _err := status.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -628,7 +628,7 @@ func (p *WifiNanIfaceEventCallbackProxy) EventSuspensionModeChanged(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := event.MarshalParcel(_data); _err != nil {
+		if _err := event.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -637,7 +637,7 @@ func (p *WifiNanIfaceEventCallbackProxy) EventSuspensionModeChanged(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := event.MarshalParcel(_data); _err != nil {
+				if _err := event.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -671,11 +671,11 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyCapabilitiesResponse(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(id))
 		_data.WriteInt32(1)
-		if _err := status.MarshalParcel(_data); _err != nil {
+		if _err := status.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := capabilities.MarshalParcel(_data); _err != nil {
+		if _err := capabilities.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -686,12 +686,12 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyCapabilitiesResponse(
 				_data.WriteInt32(int32(id))
 			case 1:
 				_data.WriteInt32(1)
-				if _err := status.MarshalParcel(_data); _err != nil {
+				if _err := status.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
 				_data.WriteInt32(1)
-				if _err := capabilities.MarshalParcel(_data); _err != nil {
+				if _err := capabilities.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -723,7 +723,7 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyConfigResponse(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(id))
 		_data.WriteInt32(1)
-		if _err := status.MarshalParcel(_data); _err != nil {
+		if _err := status.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -734,7 +734,7 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyConfigResponse(
 				_data.WriteInt32(int32(id))
 			case 1:
 				_data.WriteInt32(1)
-				if _err := status.MarshalParcel(_data); _err != nil {
+				if _err := status.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -766,7 +766,7 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyCreateDataInterfaceResponse(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(id))
 		_data.WriteInt32(1)
-		if _err := status.MarshalParcel(_data); _err != nil {
+		if _err := status.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -777,7 +777,7 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyCreateDataInterfaceResponse(
 				_data.WriteInt32(int32(id))
 			case 1:
 				_data.WriteInt32(1)
-				if _err := status.MarshalParcel(_data); _err != nil {
+				if _err := status.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -809,7 +809,7 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyDeleteDataInterfaceResponse(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(id))
 		_data.WriteInt32(1)
-		if _err := status.MarshalParcel(_data); _err != nil {
+		if _err := status.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -820,7 +820,7 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyDeleteDataInterfaceResponse(
 				_data.WriteInt32(int32(id))
 			case 1:
 				_data.WriteInt32(1)
-				if _err := status.MarshalParcel(_data); _err != nil {
+				if _err := status.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -852,7 +852,7 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyDisableResponse(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(id))
 		_data.WriteInt32(1)
-		if _err := status.MarshalParcel(_data); _err != nil {
+		if _err := status.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -863,7 +863,7 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyDisableResponse(
 				_data.WriteInt32(int32(id))
 			case 1:
 				_data.WriteInt32(1)
-				if _err := status.MarshalParcel(_data); _err != nil {
+				if _err := status.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -895,7 +895,7 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyEnableResponse(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(id))
 		_data.WriteInt32(1)
-		if _err := status.MarshalParcel(_data); _err != nil {
+		if _err := status.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -906,7 +906,7 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyEnableResponse(
 				_data.WriteInt32(int32(id))
 			case 1:
 				_data.WriteInt32(1)
-				if _err := status.MarshalParcel(_data); _err != nil {
+				if _err := status.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -940,7 +940,7 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyInitiateDataPathResponse(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(id))
 		_data.WriteInt32(1)
-		if _err := status.MarshalParcel(_data); _err != nil {
+		if _err := status.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(ndpInstanceId)
@@ -952,7 +952,7 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyInitiateDataPathResponse(
 				_data.WriteInt32(int32(id))
 			case 1:
 				_data.WriteInt32(1)
-				if _err := status.MarshalParcel(_data); _err != nil {
+				if _err := status.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
@@ -986,7 +986,7 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyRespondToDataPathIndicationRespon
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(id))
 		_data.WriteInt32(1)
-		if _err := status.MarshalParcel(_data); _err != nil {
+		if _err := status.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -997,7 +997,7 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyRespondToDataPathIndicationRespon
 				_data.WriteInt32(int32(id))
 			case 1:
 				_data.WriteInt32(1)
-				if _err := status.MarshalParcel(_data); _err != nil {
+				if _err := status.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1031,7 +1031,7 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyStartPublishResponse(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(id))
 		_data.WriteInt32(1)
-		if _err := status.MarshalParcel(_data); _err != nil {
+		if _err := status.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WritePaddedByte(sessionId)
@@ -1043,7 +1043,7 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyStartPublishResponse(
 				_data.WriteInt32(int32(id))
 			case 1:
 				_data.WriteInt32(1)
-				if _err := status.MarshalParcel(_data); _err != nil {
+				if _err := status.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
@@ -1079,7 +1079,7 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyStartSubscribeResponse(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(id))
 		_data.WriteInt32(1)
-		if _err := status.MarshalParcel(_data); _err != nil {
+		if _err := status.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WritePaddedByte(sessionId)
@@ -1091,7 +1091,7 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyStartSubscribeResponse(
 				_data.WriteInt32(int32(id))
 			case 1:
 				_data.WriteInt32(1)
-				if _err := status.MarshalParcel(_data); _err != nil {
+				if _err := status.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
@@ -1125,7 +1125,7 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyStopPublishResponse(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(id))
 		_data.WriteInt32(1)
-		if _err := status.MarshalParcel(_data); _err != nil {
+		if _err := status.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -1136,7 +1136,7 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyStopPublishResponse(
 				_data.WriteInt32(int32(id))
 			case 1:
 				_data.WriteInt32(1)
-				if _err := status.MarshalParcel(_data); _err != nil {
+				if _err := status.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1168,7 +1168,7 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyStopSubscribeResponse(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(id))
 		_data.WriteInt32(1)
-		if _err := status.MarshalParcel(_data); _err != nil {
+		if _err := status.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -1179,7 +1179,7 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyStopSubscribeResponse(
 				_data.WriteInt32(int32(id))
 			case 1:
 				_data.WriteInt32(1)
-				if _err := status.MarshalParcel(_data); _err != nil {
+				if _err := status.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1211,7 +1211,7 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyTerminateDataPathResponse(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(id))
 		_data.WriteInt32(1)
-		if _err := status.MarshalParcel(_data); _err != nil {
+		if _err := status.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -1222,7 +1222,7 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyTerminateDataPathResponse(
 				_data.WriteInt32(int32(id))
 			case 1:
 				_data.WriteInt32(1)
-				if _err := status.MarshalParcel(_data); _err != nil {
+				if _err := status.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1254,7 +1254,7 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifySuspendResponse(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(id))
 		_data.WriteInt32(1)
-		if _err := status.MarshalParcel(_data); _err != nil {
+		if _err := status.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -1265,7 +1265,7 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifySuspendResponse(
 				_data.WriteInt32(int32(id))
 			case 1:
 				_data.WriteInt32(1)
-				if _err := status.MarshalParcel(_data); _err != nil {
+				if _err := status.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1297,7 +1297,7 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyResumeResponse(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(id))
 		_data.WriteInt32(1)
-		if _err := status.MarshalParcel(_data); _err != nil {
+		if _err := status.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -1308,7 +1308,7 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyResumeResponse(
 				_data.WriteInt32(int32(id))
 			case 1:
 				_data.WriteInt32(1)
-				if _err := status.MarshalParcel(_data); _err != nil {
+				if _err := status.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1340,7 +1340,7 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyTransmitFollowupResponse(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(id))
 		_data.WriteInt32(1)
-		if _err := status.MarshalParcel(_data); _err != nil {
+		if _err := status.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -1351,7 +1351,7 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyTransmitFollowupResponse(
 				_data.WriteInt32(int32(id))
 			case 1:
 				_data.WriteInt32(1)
-				if _err := status.MarshalParcel(_data); _err != nil {
+				if _err := status.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1380,7 +1380,7 @@ func (p *WifiNanIfaceEventCallbackProxy) EventPairingRequest(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := event.MarshalParcel(_data); _err != nil {
+		if _err := event.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -1389,7 +1389,7 @@ func (p *WifiNanIfaceEventCallbackProxy) EventPairingRequest(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := event.MarshalParcel(_data); _err != nil {
+				if _err := event.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1418,7 +1418,7 @@ func (p *WifiNanIfaceEventCallbackProxy) EventPairingConfirm(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := event.MarshalParcel(_data); _err != nil {
+		if _err := event.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -1427,7 +1427,7 @@ func (p *WifiNanIfaceEventCallbackProxy) EventPairingConfirm(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := event.MarshalParcel(_data); _err != nil {
+				if _err := event.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1461,7 +1461,7 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyInitiatePairingResponse(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(id))
 		_data.WriteInt32(1)
-		if _err := status.MarshalParcel(_data); _err != nil {
+		if _err := status.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(pairingInstanceId)
@@ -1473,7 +1473,7 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyInitiatePairingResponse(
 				_data.WriteInt32(int32(id))
 			case 1:
 				_data.WriteInt32(1)
-				if _err := status.MarshalParcel(_data); _err != nil {
+				if _err := status.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
@@ -1507,7 +1507,7 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyRespondToPairingIndicationRespons
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(id))
 		_data.WriteInt32(1)
-		if _err := status.MarshalParcel(_data); _err != nil {
+		if _err := status.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -1518,7 +1518,7 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyRespondToPairingIndicationRespons
 				_data.WriteInt32(int32(id))
 			case 1:
 				_data.WriteInt32(1)
-				if _err := status.MarshalParcel(_data); _err != nil {
+				if _err := status.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1547,7 +1547,7 @@ func (p *WifiNanIfaceEventCallbackProxy) EventBootstrappingRequest(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := event.MarshalParcel(_data); _err != nil {
+		if _err := event.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -1556,7 +1556,7 @@ func (p *WifiNanIfaceEventCallbackProxy) EventBootstrappingRequest(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := event.MarshalParcel(_data); _err != nil {
+				if _err := event.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1585,7 +1585,7 @@ func (p *WifiNanIfaceEventCallbackProxy) EventBootstrappingConfirm(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := event.MarshalParcel(_data); _err != nil {
+		if _err := event.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -1594,7 +1594,7 @@ func (p *WifiNanIfaceEventCallbackProxy) EventBootstrappingConfirm(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := event.MarshalParcel(_data); _err != nil {
+				if _err := event.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1628,7 +1628,7 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyInitiateBootstrappingResponse(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(id))
 		_data.WriteInt32(1)
-		if _err := status.MarshalParcel(_data); _err != nil {
+		if _err := status.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(bootstrappingInstanceId)
@@ -1640,7 +1640,7 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyInitiateBootstrappingResponse(
 				_data.WriteInt32(int32(id))
 			case 1:
 				_data.WriteInt32(1)
-				if _err := status.MarshalParcel(_data); _err != nil {
+				if _err := status.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
@@ -1674,7 +1674,7 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyRespondToBootstrappingIndicationR
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(id))
 		_data.WriteInt32(1)
-		if _err := status.MarshalParcel(_data); _err != nil {
+		if _err := status.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -1685,7 +1685,7 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyRespondToBootstrappingIndicationR
 				_data.WriteInt32(int32(id))
 			case 1:
 				_data.WriteInt32(1)
-				if _err := status.MarshalParcel(_data); _err != nil {
+				if _err := status.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1717,7 +1717,7 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyTerminatePairingResponse(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(id))
 		_data.WriteInt32(1)
-		if _err := status.MarshalParcel(_data); _err != nil {
+		if _err := status.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -1728,7 +1728,7 @@ func (p *WifiNanIfaceEventCallbackProxy) NotifyTerminatePairingResponse(
 				_data.WriteInt32(int32(id))
 			case 1:
 				_data.WriteInt32(1)
-				if _err := status.MarshalParcel(_data); _err != nil {
+				if _err := status.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}

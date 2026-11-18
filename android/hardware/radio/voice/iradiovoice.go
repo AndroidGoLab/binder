@@ -266,7 +266,7 @@ func (p *RadioVoiceProxy) Dial(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(serial)
 		_data.WriteInt32(1)
-		if _err := dialInfo.MarshalParcel(_data); _err != nil {
+		if _err := dialInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -277,7 +277,7 @@ func (p *RadioVoiceProxy) Dial(
 				_data.WriteInt32(serial)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := dialInfo.MarshalParcel(_data); _err != nil {
+				if _err := dialInfo.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -319,7 +319,7 @@ func (p *RadioVoiceProxy) EmergencyDial(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(serial)
 		_data.WriteInt32(1)
-		if _err := dialInfo.MarshalParcel(_data); _err != nil {
+		if _err := dialInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(categories)
@@ -342,7 +342,7 @@ func (p *RadioVoiceProxy) EmergencyDial(
 				_data.WriteInt32(serial)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := dialInfo.MarshalParcel(_data); _err != nil {
+				if _err := dialInfo.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
@@ -455,7 +455,7 @@ func (p *RadioVoiceProxy) GetCallForwardStatus(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(serial)
 		_data.WriteInt32(1)
-		if _err := callInfo.MarshalParcel(_data); _err != nil {
+		if _err := callInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -466,7 +466,7 @@ func (p *RadioVoiceProxy) GetCallForwardStatus(
 				_data.WriteInt32(serial)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := callInfo.MarshalParcel(_data); _err != nil {
+				if _err := callInfo.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1172,7 +1172,7 @@ func (p *RadioVoiceProxy) SetCallForward(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(serial)
 		_data.WriteInt32(1)
-		if _err := callInfo.MarshalParcel(_data); _err != nil {
+		if _err := callInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -1183,7 +1183,7 @@ func (p *RadioVoiceProxy) SetCallForward(
 				_data.WriteInt32(serial)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := callInfo.MarshalParcel(_data); _err != nil {
+				if _err := callInfo.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1358,6 +1358,10 @@ func (p *RadioVoiceProxy) SetResponseFunctions(
 	radioVoiceIndication IRadioVoiceIndication,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIRadioVoice)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRadioVoice, MethodIRadioVoiceSetResponseFunctions)
@@ -1366,16 +1370,24 @@ func (p *RadioVoiceProxy) SetResponseFunctions(
 		"Landroid/hardware/radio/voice/IRadioVoiceIndication;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, radioVoiceResponse.AsBinder(), p.Remote.Transport())
-		binder.WriteBinderToParcel(ctx, _data, radioVoiceIndication.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(radioVoiceResponse), p.Remote.Transport()); _err != nil {
+			return _err
+		}
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(radioVoiceIndication), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, radioVoiceResponse.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(radioVoiceResponse), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, radioVoiceIndication.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(radioVoiceIndication), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -1961,19 +1973,23 @@ func (s *RadioVoiceStub) OnTransaction(
 	case TransactionIRadioVoiceSetResponseFunctions:
 		var _arg_radioVoiceResponse IRadioVoiceResponse
 		{
-			_radioVoiceResponseHandle, _err := _data.ReadStrongBinder()
+			_radioVoiceResponseBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_radioVoiceResponse = NewRadioVoiceResponseProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _radioVoiceResponseHandle))
+			if _radioVoiceResponseBinder != nil {
+				_arg_radioVoiceResponse = NewRadioVoiceResponseProxy(_radioVoiceResponseBinder)
+			}
 		}
 		var _arg_radioVoiceIndication IRadioVoiceIndication
 		{
-			_radioVoiceIndicationHandle, _err := _data.ReadStrongBinder()
+			_radioVoiceIndicationBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_radioVoiceIndication = NewRadioVoiceIndicationProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _radioVoiceIndicationHandle))
+			if _radioVoiceIndicationBinder != nil {
+				_arg_radioVoiceIndication = NewRadioVoiceIndicationProxy(_radioVoiceIndicationBinder)
+			}
 		}
 		_err := s.Impl.SetResponseFunctions(ctx, _arg_radioVoiceResponse, _arg_radioVoiceIndication)
 		return nil, _err

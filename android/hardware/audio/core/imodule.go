@@ -181,7 +181,7 @@ func (p *ModuleProxy) SetModuleDebug(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := debug.MarshalParcel(_data); _err != nil {
+		if _err := debug.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -190,7 +190,7 @@ func (p *ModuleProxy) SetModuleDebug(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := debug.MarshalParcel(_data); _err != nil {
+				if _err := debug.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -220,6 +220,10 @@ func (p *ModuleProxy) GetTelephony(
 ) (ITelephony, error) {
 	var _result ITelephony
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIModule)
 
@@ -233,16 +237,24 @@ func (p *ModuleProxy) GetTelephony(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
 
-	_handle, _err := _reply.ReadStrongBinder()
+	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
 		return _result, _err
 	}
-	_result = NewTelephonyProxy(binder.NewProxyBinder(p.Remote.Transport(), p.Remote.Identity(), _handle))
+	if _binder != nil {
+		_result = NewTelephonyProxy(_binder)
+	}
+
 	return _result, nil
 }
 
@@ -251,6 +263,10 @@ func (p *ModuleProxy) GetBluetooth(
 ) (IBluetooth, error) {
 	var _result IBluetooth
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIModule)
 
@@ -264,16 +280,24 @@ func (p *ModuleProxy) GetBluetooth(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
 
-	_handle, _err := _reply.ReadStrongBinder()
+	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
 		return _result, _err
 	}
-	_result = NewBluetoothProxy(binder.NewProxyBinder(p.Remote.Transport(), p.Remote.Identity(), _handle))
+	if _binder != nil {
+		_result = NewBluetoothProxy(_binder)
+	}
+
 	return _result, nil
 }
 
@@ -282,6 +306,10 @@ func (p *ModuleProxy) GetBluetoothA2dp(
 ) (IBluetoothA2dp, error) {
 	var _result IBluetoothA2dp
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIModule)
 
@@ -295,16 +323,24 @@ func (p *ModuleProxy) GetBluetoothA2dp(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
 
-	_handle, _err := _reply.ReadStrongBinder()
+	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
 		return _result, _err
 	}
-	_result = NewBluetoothA2dpProxy(binder.NewProxyBinder(p.Remote.Transport(), p.Remote.Identity(), _handle))
+	if _binder != nil {
+		_result = NewBluetoothA2dpProxy(_binder)
+	}
+
 	return _result, nil
 }
 
@@ -313,6 +349,10 @@ func (p *ModuleProxy) GetBluetoothLe(
 ) (IBluetoothLe, error) {
 	var _result IBluetoothLe
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIModule)
 
@@ -326,16 +366,24 @@ func (p *ModuleProxy) GetBluetoothLe(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
 
-	_handle, _err := _reply.ReadStrongBinder()
+	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
 		return _result, _err
 	}
-	_result = NewBluetoothLeProxy(binder.NewProxyBinder(p.Remote.Transport(), p.Remote.Identity(), _handle))
+	if _binder != nil {
+		_result = NewBluetoothLeProxy(_binder)
+	}
+
 	return _result, nil
 }
 
@@ -353,7 +401,7 @@ func (p *ModuleProxy) ConnectExternalDevice(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := templateIdAndAdditionalData.MarshalParcel(_data); _err != nil {
+		if _err := templateIdAndAdditionalData.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -362,7 +410,7 @@ func (p *ModuleProxy) ConnectExternalDevice(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := templateIdAndAdditionalData.MarshalParcel(_data); _err != nil {
+				if _err := templateIdAndAdditionalData.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -393,6 +441,7 @@ func (p *ModuleProxy) ConnectExternalDevice(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -482,6 +531,7 @@ func (p *ModuleProxy) GetAudioPatches(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -533,6 +583,7 @@ func (p *ModuleProxy) GetAudioPort(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -581,6 +632,7 @@ func (p *ModuleProxy) GetAudioPortConfigs(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -629,6 +681,7 @@ func (p *ModuleProxy) GetAudioPorts(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -677,6 +730,7 @@ func (p *ModuleProxy) GetAudioRoutes(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -741,6 +795,7 @@ func (p *ModuleProxy) GetAudioRoutesForAudioPort(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -750,15 +805,19 @@ func (p *ModuleProxy) OpenInputStream(
 ) (IModuleOpenInputStreamReturn, error) {
 	var _result IModuleOpenInputStreamReturn
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIModule)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIModule, MethodIModuleOpenInputStream)
 	_compiledDescs := []string{
-		"Landroid/hardware/audio/core/IModule/OpenInputStreamArguments;",
+		"Landroid/hardware/audio/core/IModule$OpenInputStreamArguments;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := args.MarshalParcel(_data); _err != nil {
+		if _err := args.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -767,7 +826,7 @@ func (p *ModuleProxy) OpenInputStream(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := args.MarshalParcel(_data); _err != nil {
+				if _err := args.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -784,6 +843,11 @@ func (p *ModuleProxy) OpenInputStream(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -798,6 +862,7 @@ func (p *ModuleProxy) OpenInputStream(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -807,15 +872,19 @@ func (p *ModuleProxy) OpenOutputStream(
 ) (IModuleOpenOutputStreamReturn, error) {
 	var _result IModuleOpenOutputStreamReturn
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIModule)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIModule, MethodIModuleOpenOutputStream)
 	_compiledDescs := []string{
-		"Landroid/hardware/audio/core/IModule/OpenOutputStreamArguments;",
+		"Landroid/hardware/audio/core/IModule$OpenOutputStreamArguments;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := args.MarshalParcel(_data); _err != nil {
+		if _err := args.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -824,7 +893,7 @@ func (p *ModuleProxy) OpenOutputStream(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := args.MarshalParcel(_data); _err != nil {
+				if _err := args.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -841,6 +910,11 @@ func (p *ModuleProxy) OpenOutputStream(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -855,6 +929,7 @@ func (p *ModuleProxy) OpenOutputStream(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -890,6 +965,7 @@ func (p *ModuleProxy) GetSupportedPlaybackRateFactors(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -907,7 +983,7 @@ func (p *ModuleProxy) SetAudioPatch(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := requested.MarshalParcel(_data); _err != nil {
+		if _err := requested.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -916,7 +992,7 @@ func (p *ModuleProxy) SetAudioPatch(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := requested.MarshalParcel(_data); _err != nil {
+				if _err := requested.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -947,6 +1023,7 @@ func (p *ModuleProxy) SetAudioPatch(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -965,7 +1042,7 @@ func (p *ModuleProxy) SetAudioPortConfig(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := requested.MarshalParcel(_data); _err != nil {
+		if _err := requested.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -974,7 +1051,7 @@ func (p *ModuleProxy) SetAudioPortConfig(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := requested.MarshalParcel(_data); _err != nil {
+				if _err := requested.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -995,6 +1072,11 @@ func (p *ModuleProxy) SetAudioPortConfig(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+
+	_result, _err = _reply.ReadBool()
+	if _err != nil {
+		return _result, _err
+	}
 	{
 		_nullInd, _err := _reply.ReadInt32()
 		if _err != nil {
@@ -1007,10 +1089,6 @@ func (p *ModuleProxy) SetAudioPortConfig(
 		}
 	}
 
-	_result, _err = _reply.ReadBool()
-	if _err != nil {
-		return _result, _err
-	}
 	return _result, nil
 }
 
@@ -1123,6 +1201,7 @@ func (p *ModuleProxy) GetMasterMute(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1194,6 +1273,7 @@ func (p *ModuleProxy) GetMasterVolume(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1265,6 +1345,7 @@ func (p *ModuleProxy) GetMicMute(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1354,6 +1435,7 @@ func (p *ModuleProxy) GetMicrophones(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1485,6 +1567,10 @@ func (p *ModuleProxy) GetSoundDose(
 ) (sounddose.ISoundDose, error) {
 	var _result sounddose.ISoundDose
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIModule)
 
@@ -1498,16 +1584,24 @@ func (p *ModuleProxy) GetSoundDose(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
 
-	_handle, _err := _reply.ReadStrongBinder()
+	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
 		return _result, _err
 	}
-	_result = sounddose.NewSoundDoseProxy(binder.NewProxyBinder(p.Remote.Transport(), p.Remote.Identity(), _handle))
+	if _binder != nil {
+		_result = sounddose.NewSoundDoseProxy(_binder)
+	}
+
 	return _result, nil
 }
 
@@ -1538,6 +1632,7 @@ func (p *ModuleProxy) GenerateHwAvSyncId(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1616,6 +1711,7 @@ func (p *ModuleProxy) GetVendorParameters(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1639,7 +1735,7 @@ func (p *ModuleProxy) SetVendorParameters(
 			_data.WriteInt32(int32(len(parameters)))
 			for _, _item := range parameters {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1656,7 +1752,7 @@ func (p *ModuleProxy) SetVendorParameters(
 					_data.WriteInt32(int32(len(parameters)))
 					for _, _item := range parameters {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -1691,6 +1787,10 @@ func (p *ModuleProxy) AddDeviceEffect(
 	effect audioEffect.IEffect,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIModule)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIModule, MethodIModuleAddDeviceEffect)
@@ -1700,7 +1800,9 @@ func (p *ModuleProxy) AddDeviceEffect(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(portConfigId)
-		binder.WriteBinderToParcel(ctx, _data, effect.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(effect), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -1708,7 +1810,9 @@ func (p *ModuleProxy) AddDeviceEffect(
 			case 0:
 				_data.WriteInt32(portConfigId)
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, effect.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(effect), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -1723,6 +1827,11 @@ func (p *ModuleProxy) AddDeviceEffect(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1737,6 +1846,10 @@ func (p *ModuleProxy) RemoveDeviceEffect(
 	effect audioEffect.IEffect,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIModule)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIModule, MethodIModuleRemoveDeviceEffect)
@@ -1746,7 +1859,9 @@ func (p *ModuleProxy) RemoveDeviceEffect(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(portConfigId)
-		binder.WriteBinderToParcel(ctx, _data, effect.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(effect), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -1754,7 +1869,9 @@ func (p *ModuleProxy) RemoveDeviceEffect(
 			case 0:
 				_data.WriteInt32(portConfigId)
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, effect.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(effect), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -1769,6 +1886,11 @@ func (p *ModuleProxy) RemoveDeviceEffect(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1838,6 +1960,7 @@ func (p *ModuleProxy) GetMmapPolicyInfos(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1868,6 +1991,7 @@ func (p *ModuleProxy) SupportsVariableLatency(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1898,6 +2022,7 @@ func (p *ModuleProxy) GetAAudioMixerBurstCount(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1928,6 +2053,7 @@ func (p *ModuleProxy) GetAAudioHardwareBurstMinUsec(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2019,42 +2145,94 @@ func (s *ModuleStub) OnTransaction(
 	case TransactionIModuleGetTelephony:
 		_result, _err := s.Impl.GetTelephony(ctx)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		binder.WriteBinderToParcel(ctx, _reply, _result.AsBinder(), s.Transport)
+		if _err := binder.WriteBinderToParcel(ctx, _reply, binder.InterfaceBinder(_result), s.Transport); _err != nil {
+			return nil, _err
+		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIModuleGetBluetooth:
 		_result, _err := s.Impl.GetBluetooth(ctx)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		binder.WriteBinderToParcel(ctx, _reply, _result.AsBinder(), s.Transport)
+		if _err := binder.WriteBinderToParcel(ctx, _reply, binder.InterfaceBinder(_result), s.Transport); _err != nil {
+			return nil, _err
+		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIModuleGetBluetoothA2dp:
 		_result, _err := s.Impl.GetBluetoothA2dp(ctx)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		binder.WriteBinderToParcel(ctx, _reply, _result.AsBinder(), s.Transport)
+		if _err := binder.WriteBinderToParcel(ctx, _reply, binder.InterfaceBinder(_result), s.Transport); _err != nil {
+			return nil, _err
+		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIModuleGetBluetoothLe:
 		_result, _err := s.Impl.GetBluetoothLe(ctx)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		binder.WriteBinderToParcel(ctx, _reply, _result.AsBinder(), s.Transport)
+		if _err := binder.WriteBinderToParcel(ctx, _reply, binder.InterfaceBinder(_result), s.Transport); _err != nil {
+			return nil, _err
+		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIModuleConnectExternalDevice:
 		var _arg_templateIdAndAdditionalData common.AudioPort
@@ -2077,7 +2255,7 @@ func (s *ModuleStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -2108,7 +2286,7 @@ func (s *ModuleStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -2127,7 +2305,7 @@ func (s *ModuleStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -2145,7 +2323,7 @@ func (s *ModuleStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -2165,7 +2343,7 @@ func (s *ModuleStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -2185,7 +2363,7 @@ func (s *ModuleStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -2209,7 +2387,7 @@ func (s *ModuleStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -2230,15 +2408,26 @@ func (s *ModuleStub) OnTransaction(
 		}
 		_result, _err := s.Impl.OpenInputStream(ctx, _arg_args)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIModuleOpenOutputStream:
 		var _arg_args IModuleOpenOutputStreamArguments
@@ -2255,15 +2444,26 @@ func (s *ModuleStub) OnTransaction(
 		}
 		_result, _err := s.Impl.OpenOutputStream(ctx, _arg_args)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIModuleGetSupportedPlaybackRateFactors:
 		_result, _err := s.Impl.GetSupportedPlaybackRateFactors(ctx)
@@ -2274,7 +2474,7 @@ func (s *ModuleStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -2299,7 +2499,7 @@ func (s *ModuleStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -2326,7 +2526,7 @@ func (s *ModuleStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteBool(_result)
 		_reply.WriteInt32(1)
-		if _err := _arg_suggested.MarshalParcel(_reply); _err != nil {
+		if _err := _arg_suggested.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -2439,7 +2639,7 @@ func (s *ModuleStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -2489,12 +2689,25 @@ func (s *ModuleStub) OnTransaction(
 	case TransactionIModuleGetSoundDose:
 		_result, _err := s.Impl.GetSoundDose(ctx)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		binder.WriteBinderToParcel(ctx, _reply, _result.AsBinder(), s.Transport)
+		if _err := binder.WriteBinderToParcel(ctx, _reply, binder.InterfaceBinder(_result), s.Transport); _err != nil {
+			return nil, _err
+		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIModuleGenerateHwAvSyncId:
 		_result, _err := s.Impl.GenerateHwAvSyncId(ctx)
@@ -2539,7 +2752,7 @@ func (s *ModuleStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -2586,19 +2799,32 @@ func (s *ModuleStub) OnTransaction(
 		}
 		var _arg_effect audioEffect.IEffect
 		{
-			_effectHandle, _err := _data.ReadStrongBinder()
+			_effectBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_effect = audioEffect.NewEffectProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _effectHandle))
+			if _effectBinder != nil {
+				_arg_effect = audioEffect.NewEffectProxy(_effectBinder)
+			}
 		}
 		_err = s.Impl.AddDeviceEffect(ctx, _arg_portConfigId, _arg_effect)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIModuleRemoveDeviceEffect:
 		_arg_portConfigId, _err := _data.ReadInt32()
@@ -2607,19 +2833,32 @@ func (s *ModuleStub) OnTransaction(
 		}
 		var _arg_effect audioEffect.IEffect
 		{
-			_effectHandle, _err := _data.ReadStrongBinder()
+			_effectBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_effect = audioEffect.NewEffectProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _effectHandle))
+			if _effectBinder != nil {
+				_arg_effect = audioEffect.NewEffectProxy(_effectBinder)
+			}
 		}
 		_err = s.Impl.RemoveDeviceEffect(ctx, _arg_portConfigId, _arg_effect)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIModuleGetMmapPolicyInfos:
 		_raw_mmapPolicyType, _err := _data.ReadInt32()
@@ -2640,7 +2879,7 @@ func (s *ModuleStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}

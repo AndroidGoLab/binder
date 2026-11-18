@@ -1,6 +1,7 @@
 package hardware
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -12,6 +13,7 @@ type HardwareBuffer struct {
 var _ parcel.Parcelable = (*HardwareBuffer)(nil)
 
 func (s *HardwareBuffer) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

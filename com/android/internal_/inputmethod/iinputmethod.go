@@ -105,15 +105,19 @@ func (p *InputMethodProxy) InitializeInternal(
 	params IInputMethodInitParams,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInputMethod)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputMethod, MethodIInputMethodInitializeInternal)
 	_compiledDescs := []string{
-		"Lcom/android/internal/inputmethod/IInputMethod/InitParams;",
+		"Lcom/android/internal/inputmethod/IInputMethod$InitParams;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := params.MarshalParcel(_data); _err != nil {
+		if _err := params.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -122,7 +126,7 @@ func (p *InputMethodProxy) InitializeInternal(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := params.MarshalParcel(_data); _err != nil {
+				if _err := params.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -144,6 +148,10 @@ func (p *InputMethodProxy) OnCreateInlineSuggestionsRequest(
 	cb IInlineSuggestionsRequestCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInputMethod)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputMethod, MethodIInputMethodOnCreateInlineSuggestionsRequest)
@@ -153,21 +161,25 @@ func (p *InputMethodProxy) OnCreateInlineSuggestionsRequest(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := requestInfo.MarshalParcel(_data); _err != nil {
+		if _err := requestInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		binder.WriteBinderToParcel(ctx, _data, cb.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(cb), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := requestInfo.MarshalParcel(_data); _err != nil {
+				if _err := requestInfo.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, cb.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(cb), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -186,6 +198,10 @@ func (p *InputMethodProxy) BindInput(
 	binding viewInputmethod.InputBinding,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInputMethod)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputMethod, MethodIInputMethodBindInput)
@@ -194,7 +210,7 @@ func (p *InputMethodProxy) BindInput(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := binding.MarshalParcel(_data); _err != nil {
+		if _err := binding.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -203,7 +219,7 @@ func (p *InputMethodProxy) BindInput(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := binding.MarshalParcel(_data); _err != nil {
+				if _err := binding.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -240,15 +256,19 @@ func (p *InputMethodProxy) StartInput(
 	params IInputMethodStartInputParams,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInputMethod)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputMethod, MethodIInputMethodStartInput)
 	_compiledDescs := []string{
-		"Lcom/android/internal/inputmethod/IInputMethod/StartInputParams;",
+		"Lcom/android/internal/inputmethod/IInputMethod$StartInputParams;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := params.MarshalParcel(_data); _err != nil {
+		if _err := params.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -257,7 +277,7 @@ func (p *InputMethodProxy) StartInput(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := params.MarshalParcel(_data); _err != nil {
+				if _err := params.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -311,6 +331,10 @@ func (p *InputMethodProxy) CreateSession(
 	callback IInputMethodSessionCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInputMethod)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputMethod, MethodIInputMethodCreateSession)
@@ -320,21 +344,25 @@ func (p *InputMethodProxy) CreateSession(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := channel.MarshalParcel(_data); _err != nil {
+		if _err := channel.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := channel.MarshalParcel(_data); _err != nil {
+				if _err := channel.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -354,6 +382,10 @@ func (p *InputMethodProxy) SetSessionEnabled(
 	enabled bool,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInputMethod)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputMethod, MethodIInputMethodSetSessionEnabled)
@@ -362,14 +394,18 @@ func (p *InputMethodProxy) SetSessionEnabled(
 		"Z",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, session.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(session), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteBool(enabled)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, session.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(session), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteBool(enabled)
 			}
@@ -393,24 +429,30 @@ func (p *InputMethodProxy) ShowSoftInput(
 	resultReceiver os.ResultReceiver,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInputMethod)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputMethod, MethodIInputMethodShowSoftInput)
 	_compiledDescs := []string{
 		"Landroid/os/IBinder;",
-		"LImeTracker/Token;",
+		"Landroid/view/inputmethod/ImeTracker$Token;",
 		"I",
 		"Landroid/os/ResultReceiver;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, showInputToken, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, showInputToken, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(1)
-		if _err := statsToken.MarshalParcel(_data); _err != nil {
+		if _err := statsToken.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(flags)
 		_data.WriteInt32(1)
-		if _err := resultReceiver.MarshalParcel(_data); _err != nil {
+		if _err := resultReceiver.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -418,17 +460,19 @@ func (p *InputMethodProxy) ShowSoftInput(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, showInputToken, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, showInputToken, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := statsToken.MarshalParcel(_data); _err != nil {
+				if _err := statsToken.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
 				_data.WriteInt32(flags)
 			case 3:
 				_data.WriteInt32(1)
-				if _err := resultReceiver.MarshalParcel(_data); _err != nil {
+				if _err := resultReceiver.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -452,24 +496,30 @@ func (p *InputMethodProxy) HideSoftInput(
 	resultReceiver os.ResultReceiver,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInputMethod)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputMethod, MethodIInputMethodHideSoftInput)
 	_compiledDescs := []string{
 		"Landroid/os/IBinder;",
-		"LImeTracker/Token;",
+		"Landroid/view/inputmethod/ImeTracker$Token;",
 		"I",
 		"Landroid/os/ResultReceiver;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, hideInputToken, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, hideInputToken, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(1)
-		if _err := statsToken.MarshalParcel(_data); _err != nil {
+		if _err := statsToken.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(flags)
 		_data.WriteInt32(1)
-		if _err := resultReceiver.MarshalParcel(_data); _err != nil {
+		if _err := resultReceiver.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -477,17 +527,19 @@ func (p *InputMethodProxy) HideSoftInput(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, hideInputToken, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, hideInputToken, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := statsToken.MarshalParcel(_data); _err != nil {
+				if _err := statsToken.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
 				_data.WriteInt32(flags)
 			case 3:
 				_data.WriteInt32(1)
-				if _err := resultReceiver.MarshalParcel(_data); _err != nil {
+				if _err := resultReceiver.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -540,6 +592,10 @@ func (p *InputMethodProxy) ChangeInputMethodSubtype(
 	subtype viewInputmethod.InputMethodSubtype,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInputMethod)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputMethod, MethodIInputMethodChangeInputMethodSubtype)
@@ -548,7 +604,7 @@ func (p *InputMethodProxy) ChangeInputMethodSubtype(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := subtype.MarshalParcel(_data); _err != nil {
+		if _err := subtype.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -557,7 +613,7 @@ func (p *InputMethodProxy) ChangeInputMethodSubtype(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := subtype.MarshalParcel(_data); _err != nil {
+				if _err := subtype.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -581,6 +637,10 @@ func (p *InputMethodProxy) CanStartStylusHandwriting(
 	isConnectionlessForDelegation bool,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInputMethod)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputMethod, MethodIInputMethodCanStartStylusHandwriting)
@@ -592,9 +652,11 @@ func (p *InputMethodProxy) CanStartStylusHandwriting(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(requestId)
-		binder.WriteBinderToParcel(ctx, _data, connectionlessCallback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(connectionlessCallback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(1)
-		if _err := cursorAnchorInfo.MarshalParcel(_data); _err != nil {
+		if _err := cursorAnchorInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteBool(isConnectionlessForDelegation)
@@ -605,10 +667,12 @@ func (p *InputMethodProxy) CanStartStylusHandwriting(
 			case 0:
 				_data.WriteInt32(requestId)
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, connectionlessCallback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(connectionlessCallback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 2:
 				_data.WriteInt32(1)
-				if _err := cursorAnchorInfo.MarshalParcel(_data); _err != nil {
+				if _err := cursorAnchorInfo.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 3:
@@ -644,7 +708,7 @@ func (p *InputMethodProxy) StartStylusHandwriting(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(requestId)
 		_data.WriteInt32(1)
-		if _err := channel.MarshalParcel(_data); _err != nil {
+		if _err := channel.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		if events == nil {
@@ -653,7 +717,7 @@ func (p *InputMethodProxy) StartStylusHandwriting(
 			_data.WriteInt32(int32(len(events)))
 			for _, _item := range events {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -666,7 +730,7 @@ func (p *InputMethodProxy) StartStylusHandwriting(
 				_data.WriteInt32(requestId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := channel.MarshalParcel(_data); _err != nil {
+				if _err := channel.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
@@ -676,7 +740,7 @@ func (p *InputMethodProxy) StartStylusHandwriting(
 					_data.WriteInt32(int32(len(events)))
 					for _, _item := range events {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -859,11 +923,13 @@ func (s *InputMethodStub) OnTransaction(
 		}
 		var _arg_cb IInlineSuggestionsRequestCallback
 		{
-			_cbHandle, _err := _data.ReadStrongBinder()
+			_cbBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_cb = NewInlineSuggestionsRequestCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _cbHandle))
+			if _cbBinder != nil {
+				_arg_cb = NewInlineSuggestionsRequestCallbackProxy(_cbBinder)
+			}
 		}
 		_err := s.Impl.OnCreateInlineSuggestionsRequest(ctx, _arg_requestInfo, _arg_cb)
 		return nil, _err
@@ -922,22 +988,26 @@ func (s *InputMethodStub) OnTransaction(
 		}
 		var _arg_callback IInputMethodSessionCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewInputMethodSessionCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewInputMethodSessionCallbackProxy(_callbackBinder)
+			}
 		}
 		_err := s.Impl.CreateSession(ctx, _arg_channel, _arg_callback)
 		return nil, _err
 	case TransactionIInputMethodSetSessionEnabled:
 		var _arg_session IInputMethodSession
 		{
-			_sessionHandle, _err := _data.ReadStrongBinder()
+			_sessionBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_session = NewInputMethodSessionProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _sessionHandle))
+			if _sessionBinder != nil {
+				_arg_session = NewInputMethodSessionProxy(_sessionBinder)
+			}
 		}
 		_arg_enabled, _err := _data.ReadBool()
 		if _err != nil {
@@ -948,11 +1018,11 @@ func (s *InputMethodStub) OnTransaction(
 	case TransactionIInputMethodShowSoftInput:
 		var _arg_showInputToken binder.IBinder
 		{
-			_showInputTokenHandle, _err := _data.ReadStrongBinder()
+			_showInputTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_showInputToken = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _showInputTokenHandle)
+			_arg_showInputToken = _showInputTokenBinder
 		}
 		var _arg_statsToken viewInputmethod.ImeTrackerToken
 		{
@@ -987,11 +1057,11 @@ func (s *InputMethodStub) OnTransaction(
 	case TransactionIInputMethodHideSoftInput:
 		var _arg_hideInputToken binder.IBinder
 		{
-			_hideInputTokenHandle, _err := _data.ReadStrongBinder()
+			_hideInputTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_hideInputToken = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _hideInputTokenHandle)
+			_arg_hideInputToken = _hideInputTokenBinder
 		}
 		var _arg_statsToken viewInputmethod.ImeTrackerToken
 		{
@@ -1052,11 +1122,13 @@ func (s *InputMethodStub) OnTransaction(
 		}
 		var _arg_connectionlessCallback IConnectionlessHandwritingCallback
 		{
-			_connectionlessCallbackHandle, _err := _data.ReadStrongBinder()
+			_connectionlessCallbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_connectionlessCallback = NewConnectionlessHandwritingCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _connectionlessCallbackHandle))
+			if _connectionlessCallbackBinder != nil {
+				_arg_connectionlessCallback = NewConnectionlessHandwritingCallbackProxy(_connectionlessCallbackBinder)
+			}
 		}
 		var _arg_cursorAnchorInfo viewInputmethod.CursorAnchorInfo
 		{

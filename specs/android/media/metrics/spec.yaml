@@ -12,164 +12,260 @@ interfaces:
             - name: sessionId
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: metrics
               type:
                 name: PlaybackMetrics
+                binding:
+                    canonical: android.media.metrics.PlaybackMetrics
+                    package: android.media.metrics
+                    type: PlaybackMetrics
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getPlaybackSessionId
           transaction_code_offset: 1
           params:
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: String
+            binding:
+                canonical: String
         - name: getRecordingSessionId
           transaction_code_offset: 2
           params:
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: String
+            binding:
+                canonical: String
         - name: reportNetworkEvent
           transaction_code_offset: 3
           params:
             - name: sessionId
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: event
               type:
                 name: NetworkEvent
+                binding:
+                    canonical: android.media.metrics.NetworkEvent
+                    package: android.media.metrics
+                    type: NetworkEvent
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: reportPlaybackErrorEvent
           transaction_code_offset: 4
           params:
             - name: sessionId
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: event
               type:
                 name: PlaybackErrorEvent
+                binding:
+                    canonical: android.media.metrics.PlaybackErrorEvent
+                    package: android.media.metrics
+                    type: PlaybackErrorEvent
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: reportPlaybackStateEvent
           transaction_code_offset: 5
           params:
             - name: sessionId
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: event
               type:
                 name: PlaybackStateEvent
+                binding:
+                    canonical: android.media.metrics.PlaybackStateEvent
+                    package: android.media.metrics
+                    type: PlaybackStateEvent
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: reportTrackChangeEvent
           transaction_code_offset: 6
           params:
             - name: sessionId
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: event
               type:
                 name: TrackChangeEvent
+                binding:
+                    canonical: android.media.metrics.TrackChangeEvent
+                    package: android.media.metrics
+                    type: TrackChangeEvent
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: reportEditingEndedEvent
           transaction_code_offset: 7
           params:
             - name: sessionId
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: event
               type:
                 name: EditingEndedEvent
+                binding:
+                    canonical: android.media.metrics.EditingEndedEvent
+                    package: android.media.metrics
+                    type: EditingEndedEvent
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getTranscodingSessionId
           transaction_code_offset: 8
           params:
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: String
+            binding:
+                canonical: String
         - name: getEditingSessionId
           transaction_code_offset: 9
           params:
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: String
+            binding:
+                canonical: String
         - name: getBundleSessionId
           transaction_code_offset: 10
           params:
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: String
+            binding:
+                canonical: String
         - name: reportBundleMetrics
           transaction_code_offset: 11
           params:
             - name: sessionId
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: metrics
               type:
                 name: PersistableBundle
+                binding:
+                    canonical: android.os.PersistableBundle
+                    package: android.os
+                    type: PersistableBundle
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: releaseSessionId
           transaction_code_offset: 12
           params:
             - name: sessionId
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
 parcelables:
     - name: EditingEndedEvent
       java_wire_format:

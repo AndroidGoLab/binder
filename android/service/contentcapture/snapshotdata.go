@@ -1,6 +1,7 @@
 package contentcapture
 
 import (
+	"context"
 	assist "github.com/AndroidGoLab/binder/android/app/assist"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -15,12 +16,13 @@ type SnapshotData struct {
 var _ parcel.Parcelable = (*SnapshotData)(nil)
 
 func (s *SnapshotData) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(-1) // null AssistData
 	if s.AssistStructure != nil {
 		p.WriteInt32(1)
-		if _err := s.AssistStructure.MarshalParcel(p); _err != nil {
+		if _err := s.AssistStructure.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {
@@ -28,7 +30,7 @@ func (s *SnapshotData) MarshalParcel(
 	}
 	if s.AssistContent != nil {
 		p.WriteInt32(1)
-		if _err := s.AssistContent.MarshalParcel(p); _err != nil {
+		if _err := s.AssistContent.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {

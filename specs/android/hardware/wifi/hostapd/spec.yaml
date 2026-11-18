@@ -12,63 +12,101 @@ interfaces:
             - name: ifaceParams
               type:
                 name: IfaceParams
+                binding:
+                    canonical: android.hardware.wifi.hostapd.IfaceParams
+                    package: android.hardware.wifi.hostapd
+                    type: IfaceParams
               direction: in
             - name: nwParams
               type:
                 name: NetworkParams
+                binding:
+                    canonical: android.hardware.wifi.hostapd.NetworkParams
+                    package: android.hardware.wifi.hostapd
+                    type: NetworkParams
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: forceClientDisconnect
           transaction_code_offset: 1
           params:
             - name: ifaceName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: clientAddress
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: reasonCode
               type:
                 name: Ieee80211ReasonCode
+                binding:
+                    canonical: android.hardware.wifi.hostapd.Ieee80211ReasonCode
+                    package: android.hardware.wifi.hostapd
+                    type: Ieee80211ReasonCode
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: registerCallback
           transaction_code_offset: 2
           params:
             - name: callback
               type:
                 name: IHostapdCallback
+                binding:
+                    canonical: android.hardware.wifi.hostapd.IHostapdCallback
+                    package: android.hardware.wifi.hostapd
+                    type: IHostapdCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: removeAccessPoint
           transaction_code_offset: 3
           params:
             - name: ifaceName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setDebugParams
           transaction_code_offset: 4
           params:
             - name: level
               type:
                 name: DebugLevel
+                binding:
+                    canonical: android.hardware.wifi.hostapd.DebugLevel
+                    package: android.hardware.wifi.hostapd
+                    type: DebugLevel
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: terminate
           transaction_code_offset: 5
           oneway: true
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
     - name: IHostapdCallback
@@ -81,9 +119,15 @@ interfaces:
             - name: apInfo
               type:
                 name: ApInfo
+                binding:
+                    canonical: android.hardware.wifi.hostapd.ApInfo
+                    package: android.hardware.wifi.hostapd
+                    type: ApInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onConnectedClientsChanged
           transaction_code_offset: 1
           oneway: true
@@ -91,9 +135,15 @@ interfaces:
             - name: clientInfo
               type:
                 name: ClientInfo
+                binding:
+                    canonical: android.hardware.wifi.hostapd.ClientInfo
+                    package: android.hardware.wifi.hostapd
+                    type: ClientInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onFailure
           transaction_code_offset: 2
           oneway: true
@@ -101,13 +151,19 @@ interfaces:
             - name: ifaceName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: instanceName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
 parcelables:
@@ -116,25 +172,45 @@ parcelables:
         - name: ifaceName
           type:
             name: String
+            binding:
+                canonical: String
         - name: apIfaceInstance
           type:
             name: String
+            binding:
+                canonical: String
         - name: freqMhz
           type:
             name: int
+            binding:
+                canonical: int
         - name: channelBandwidth
           type:
             name: ChannelBandwidth
+            binding:
+                canonical: android.hardware.wifi.hostapd.ChannelBandwidth
+                package: android.hardware.wifi.hostapd
+                type: ChannelBandwidth
         - name: generation
           type:
             name: Generation
+            binding:
+                canonical: android.hardware.wifi.hostapd.Generation
+                package: android.hardware.wifi.hostapd
+                type: Generation
         - name: apIfaceInstanceMacAddress
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: vendorData
           type:
             name: OuiKeyedData
+            binding:
+                canonical: android.hardware.wifi.common.OuiKeyedData
+                package: android.hardware.wifi.common
+                type: OuiKeyedData
             is_array: true
           annotations:
             - nullable
@@ -145,19 +221,33 @@ parcelables:
         - name: bandMask
           type:
             name: BandMask
+            binding:
+                canonical: android.hardware.wifi.hostapd.BandMask
+                package: android.hardware.wifi.hostapd
+                type: BandMask
         - name: acsChannelFreqRangesMhz
           type:
             name: FrequencyRange
+            binding:
+                canonical: android.hardware.wifi.hostapd.FrequencyRange
+                package: android.hardware.wifi.hostapd
+                type: FrequencyRange
             is_array: true
         - name: enableAcs
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: acsShouldExcludeDfs
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: channel
           type:
             name: int
+            binding:
+                canonical: int
       annotations:
         - VintfStability
     - name: ClientInfo
@@ -165,16 +255,24 @@ parcelables:
         - name: ifaceName
           type:
             name: String
+            binding:
+                canonical: String
         - name: apIfaceInstance
           type:
             name: String
+            binding:
+                canonical: String
         - name: clientAddress
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: isConnected
           type:
             name: boolean
+            binding:
+                canonical: boolean
       annotations:
         - VintfStability
     - name: FrequencyRange
@@ -182,9 +280,13 @@ parcelables:
         - name: startMhz
           type:
             name: int
+            binding:
+                canonical: int
         - name: endMhz
           type:
             name: int
+            binding:
+                canonical: int
       annotations:
         - VintfStability
     - name: HwModeParams
@@ -192,36 +294,60 @@ parcelables:
         - name: enable80211N
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: enable80211AC
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: enable80211AX
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: enable6GhzBand
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: enableHeSingleUserBeamformer
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: enableHeSingleUserBeamformee
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: enableHeMultiUserBeamformer
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: enableHeTargetWakeTime
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: enableEdmg
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: enable80211BE
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: maximumChannelBandwidth
           type:
             name: ChannelBandwidth
+            binding:
+                canonical: android.hardware.wifi.hostapd.ChannelBandwidth
+                package: android.hardware.wifi.hostapd
+                type: ChannelBandwidth
       annotations:
         - VintfStability
     - name: IfaceParams
@@ -229,16 +355,30 @@ parcelables:
         - name: name
           type:
             name: String
+            binding:
+                canonical: String
         - name: hwModeParams
           type:
             name: HwModeParams
+            binding:
+                canonical: android.hardware.wifi.hostapd.HwModeParams
+                package: android.hardware.wifi.hostapd
+                type: HwModeParams
         - name: channelParams
           type:
             name: ChannelParams
+            binding:
+                canonical: android.hardware.wifi.hostapd.ChannelParams
+                package: android.hardware.wifi.hostapd
+                type: ChannelParams
             is_array: true
         - name: vendorData
           type:
             name: OuiKeyedData
+            binding:
+                canonical: android.hardware.wifi.common.OuiKeyedData
+                package: android.hardware.wifi.common
+                type: OuiKeyedData
             is_array: true
           annotations:
             - nullable
@@ -249,22 +389,36 @@ parcelables:
         - name: ssid
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: isHidden
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: encryptionType
           type:
             name: EncryptionType
+            binding:
+                canonical: android.hardware.wifi.hostapd.EncryptionType
+                package: android.hardware.wifi.hostapd
+                type: EncryptionType
         - name: passphrase
           type:
             name: String
+            binding:
+                canonical: String
         - name: isMetered
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: vendorElements
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
       annotations:
         - VintfStability

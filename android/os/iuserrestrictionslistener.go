@@ -58,11 +58,11 @@ func (p *UserRestrictionsListenerProxy) OnUserRestrictionsChanged(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt32(1)
-		if _err := newRestrictions.MarshalParcel(_data); _err != nil {
+		if _err := newRestrictions.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := prevRestrictions.MarshalParcel(_data); _err != nil {
+		if _err := prevRestrictions.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -73,12 +73,12 @@ func (p *UserRestrictionsListenerProxy) OnUserRestrictionsChanged(
 				_data.WriteInt32(_identity.UserID)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := newRestrictions.MarshalParcel(_data); _err != nil {
+				if _err := newRestrictions.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
 				_data.WriteInt32(1)
-				if _err := prevRestrictions.MarshalParcel(_data); _err != nil {
+				if _err := prevRestrictions.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}

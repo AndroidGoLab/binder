@@ -3,9 +3,9 @@ package telephony
 import (
 	"context"
 	"fmt"
-	app "github.com/AndroidGoLab/binder/android/app"
-	net "github.com/AndroidGoLab/binder/android/net"
-	os "github.com/AndroidGoLab/binder/android/os"
+	types "github.com/AndroidGoLab/binder/android/app/types"
+	netTypes "github.com/AndroidGoLab/binder/android/net/types"
+	osTypes "github.com/AndroidGoLab/binder/android/os/types"
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -95,12 +95,12 @@ type ISms interface {
 	GetAllMessagesFromIccEfForSubscriber(ctx context.Context, subId int32, callingPkg string) ([]SmsRawData, error)
 	UpdateMessageOnIccEfForSubscriber(ctx context.Context, subId int32, callingPkg string, messageIndex int32, newStatus int32, pdu []byte) (bool, error)
 	CopyMessageToIccEfForSubscriber(ctx context.Context, subId int32, callingPkg string, status int32, pdu []byte, smsc []byte) (bool, error)
-	SendDataForSubscriber(ctx context.Context, subId int32, callingPkg string, callingattributionTag string, destAddr string, scAddr string, destPort int32, data []byte, sentIntent app.PendingIntent, deliveryIntent app.PendingIntent) error
-	SendTextForSubscriber(ctx context.Context, subId int32, callingPkg string, callingAttributionTag string, destAddr string, scAddr string, text string, sentIntent app.PendingIntent, deliveryIntent app.PendingIntent, persistMessageForNonDefaultSmsApp bool, messageId int64) error
-	SendTextForSubscriberWithOptions(ctx context.Context, subId int32, callingPkg string, callingAttributionTag string, destAddr string, scAddr string, text string, sentIntent app.PendingIntent, deliveryIntent app.PendingIntent, persistMessageForNonDefaultSmsApp bool, priority int32, expectMore bool, validityPeriod int32) error
-	InjectSmsPduForSubscriber(ctx context.Context, subId int32, pdu []byte, format string, receivedIntent app.PendingIntent) error
-	SendMultipartTextForSubscriber(ctx context.Context, subId int32, callingPkg string, callingAttributionTag string, destinationAddress string, scAddress string, parts []string, sentIntents []app.PendingIntent, deliveryIntents []app.PendingIntent, persistMessageForNonDefaultSmsApp bool, messageId int64) error
-	SendMultipartTextForSubscriberWithOptions(ctx context.Context, subId int32, callingPkg string, callingAttributionTag string, destinationAddress string, scAddress string, parts []string, sentIntents []app.PendingIntent, deliveryIntents []app.PendingIntent, persistMessageForNonDefaultSmsApp bool, priority int32, expectMore bool, validityPeriod int32) error
+	SendDataForSubscriber(ctx context.Context, subId int32, callingPkg string, callingattributionTag string, destAddr string, scAddr string, destPort int32, data []byte, sentIntent types.PendingIntent, deliveryIntent types.PendingIntent) error
+	SendTextForSubscriber(ctx context.Context, subId int32, callingPkg string, callingAttributionTag string, destAddr string, scAddr string, text string, sentIntent types.PendingIntent, deliveryIntent types.PendingIntent, persistMessageForNonDefaultSmsApp bool, messageId int64) error
+	SendTextForSubscriberWithOptions(ctx context.Context, subId int32, callingPkg string, callingAttributionTag string, destAddr string, scAddr string, text string, sentIntent types.PendingIntent, deliveryIntent types.PendingIntent, persistMessageForNonDefaultSmsApp bool, priority int32, expectMore bool, validityPeriod int32) error
+	InjectSmsPduForSubscriber(ctx context.Context, subId int32, pdu []byte, format string, receivedIntent types.PendingIntent) error
+	SendMultipartTextForSubscriber(ctx context.Context, subId int32, callingPkg string, callingAttributionTag string, destinationAddress string, scAddress string, parts []string, sentIntents []types.PendingIntent, deliveryIntents []types.PendingIntent, persistMessageForNonDefaultSmsApp bool, messageId int64) error
+	SendMultipartTextForSubscriberWithOptions(ctx context.Context, subId int32, callingPkg string, callingAttributionTag string, destinationAddress string, scAddress string, parts []string, sentIntents []types.PendingIntent, deliveryIntents []types.PendingIntent, persistMessageForNonDefaultSmsApp bool, priority int32, expectMore bool, validityPeriod int32) error
 	EnableCellBroadcastForSubscriber(ctx context.Context, subId int32, messageIdentifier int32, ranType int32) (bool, error)
 	DisableCellBroadcastForSubscriber(ctx context.Context, subId int32, messageIdentifier int32, ranType int32) (bool, error)
 	EnableCellBroadcastRangeForSubscriber(ctx context.Context, subId int32, startMessageId int32, endMessageId int32, ranType int32) (bool, error)
@@ -114,11 +114,11 @@ type ISms interface {
 	GetPreferredSmsSubscription(ctx context.Context) (int32, error)
 	GetImsSmsFormatForSubscriber(ctx context.Context, subId int32) (string, error)
 	IsSMSPromptEnabled(ctx context.Context) (bool, error)
-	SendStoredText(ctx context.Context, subId int32, callingPkg string, callingAttributionTag string, messageUri net.Uri, scAddress string, sentIntent app.PendingIntent, deliveryIntent app.PendingIntent) error
-	SendStoredMultipartText(ctx context.Context, subId int32, callingPkg string, callingAttributeTag string, messageUri net.Uri, scAddress string, sentIntents []app.PendingIntent, deliveryIntents []app.PendingIntent) error
-	GetCarrierConfigValuesForSubscriber(ctx context.Context, subId int32) (os.Bundle, error)
-	CreateAppSpecificSmsToken(ctx context.Context, subId int32, callingPkg string, intent app.PendingIntent) (string, error)
-	CreateAppSpecificSmsTokenWithPackageInfo(ctx context.Context, subId int32, callingPkg string, prefixes string, intent app.PendingIntent) (string, error)
+	SendStoredText(ctx context.Context, subId int32, callingPkg string, callingAttributionTag string, messageUri netTypes.Uri, scAddress string, sentIntent types.PendingIntent, deliveryIntent types.PendingIntent) error
+	SendStoredMultipartText(ctx context.Context, subId int32, callingPkg string, callingAttributeTag string, messageUri netTypes.Uri, scAddress string, sentIntents []types.PendingIntent, deliveryIntents []types.PendingIntent) error
+	GetCarrierConfigValuesForSubscriber(ctx context.Context, subId int32) (osTypes.Bundle, error)
+	CreateAppSpecificSmsToken(ctx context.Context, subId int32, callingPkg string, intent types.PendingIntent) (string, error)
+	CreateAppSpecificSmsTokenWithPackageInfo(ctx context.Context, subId int32, callingPkg string, prefixes string, intent types.PendingIntent) (string, error)
 	SetStorageMonitorMemoryStatusOverride(ctx context.Context, subId int32, isStorageAvailable bool) error
 	ClearStorageMonitorMemoryStatusOverride(ctx context.Context, subId int32) error
 	CheckSmsShortCodeDestination(ctx context.Context, subId int32, callingApk string, destAddress string, countryIso string) (int32, error)
@@ -211,6 +211,7 @@ func (p *SmsProxy) GetAllMessagesFromIccEfForSubscriber(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -277,6 +278,7 @@ func (p *SmsProxy) UpdateMessageOnIccEfForSubscriber(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -343,6 +345,7 @@ func (p *SmsProxy) CopyMessageToIccEfForSubscriber(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -355,10 +358,14 @@ func (p *SmsProxy) SendDataForSubscriber(
 	scAddr string,
 	destPort int32,
 	data []byte,
-	sentIntent app.PendingIntent,
-	deliveryIntent app.PendingIntent,
+	sentIntent types.PendingIntent,
+	deliveryIntent types.PendingIntent,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISms)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISms, MethodISmsSendDataForSubscriber)
@@ -382,11 +389,11 @@ func (p *SmsProxy) SendDataForSubscriber(
 		_data.WriteInt32(destPort)
 		_data.WriteByteArray(data)
 		_data.WriteInt32(1)
-		if _err := sentIntent.MarshalParcel(_data); _err != nil {
+		if _err := sentIntent.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := deliveryIntent.MarshalParcel(_data); _err != nil {
+		if _err := deliveryIntent.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -409,12 +416,12 @@ func (p *SmsProxy) SendDataForSubscriber(
 				_data.WriteByteArray(data)
 			case 7:
 				_data.WriteInt32(1)
-				if _err := sentIntent.MarshalParcel(_data); _err != nil {
+				if _err := sentIntent.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 8:
 				_data.WriteInt32(1)
-				if _err := deliveryIntent.MarshalParcel(_data); _err != nil {
+				if _err := deliveryIntent.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -431,6 +438,11 @@ func (p *SmsProxy) SendDataForSubscriber(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -447,12 +459,16 @@ func (p *SmsProxy) SendTextForSubscriber(
 	destAddr string,
 	scAddr string,
 	text string,
-	sentIntent app.PendingIntent,
-	deliveryIntent app.PendingIntent,
+	sentIntent types.PendingIntent,
+	deliveryIntent types.PendingIntent,
 	persistMessageForNonDefaultSmsApp bool,
 	messageId int64,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISms)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISms, MethodISmsSendTextForSubscriber)
@@ -476,11 +492,11 @@ func (p *SmsProxy) SendTextForSubscriber(
 		_data.WriteString16(scAddr)
 		_data.WriteString16(text)
 		_data.WriteInt32(1)
-		if _err := sentIntent.MarshalParcel(_data); _err != nil {
+		if _err := sentIntent.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := deliveryIntent.MarshalParcel(_data); _err != nil {
+		if _err := deliveryIntent.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteBool(persistMessageForNonDefaultSmsApp)
@@ -503,12 +519,12 @@ func (p *SmsProxy) SendTextForSubscriber(
 				_data.WriteString16(text)
 			case 6:
 				_data.WriteInt32(1)
-				if _err := sentIntent.MarshalParcel(_data); _err != nil {
+				if _err := sentIntent.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 7:
 				_data.WriteInt32(1)
-				if _err := deliveryIntent.MarshalParcel(_data); _err != nil {
+				if _err := deliveryIntent.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 8:
@@ -529,6 +545,11 @@ func (p *SmsProxy) SendTextForSubscriber(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -545,14 +566,18 @@ func (p *SmsProxy) SendTextForSubscriberWithOptions(
 	destAddr string,
 	scAddr string,
 	text string,
-	sentIntent app.PendingIntent,
-	deliveryIntent app.PendingIntent,
+	sentIntent types.PendingIntent,
+	deliveryIntent types.PendingIntent,
 	persistMessageForNonDefaultSmsApp bool,
 	priority int32,
 	expectMore bool,
 	validityPeriod int32,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISms)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISms, MethodISmsSendTextForSubscriberWithOptions)
@@ -578,11 +603,11 @@ func (p *SmsProxy) SendTextForSubscriberWithOptions(
 		_data.WriteString16(scAddr)
 		_data.WriteString16(text)
 		_data.WriteInt32(1)
-		if _err := sentIntent.MarshalParcel(_data); _err != nil {
+		if _err := sentIntent.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := deliveryIntent.MarshalParcel(_data); _err != nil {
+		if _err := deliveryIntent.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteBool(persistMessageForNonDefaultSmsApp)
@@ -607,12 +632,12 @@ func (p *SmsProxy) SendTextForSubscriberWithOptions(
 				_data.WriteString16(text)
 			case 6:
 				_data.WriteInt32(1)
-				if _err := sentIntent.MarshalParcel(_data); _err != nil {
+				if _err := sentIntent.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 7:
 				_data.WriteInt32(1)
-				if _err := deliveryIntent.MarshalParcel(_data); _err != nil {
+				if _err := deliveryIntent.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 8:
@@ -637,6 +662,11 @@ func (p *SmsProxy) SendTextForSubscriberWithOptions(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -650,9 +680,13 @@ func (p *SmsProxy) InjectSmsPduForSubscriber(
 	subId int32,
 	pdu []byte,
 	format string,
-	receivedIntent app.PendingIntent,
+	receivedIntent types.PendingIntent,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISms)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISms, MethodISmsInjectSmsPduForSubscriber)
@@ -667,7 +701,7 @@ func (p *SmsProxy) InjectSmsPduForSubscriber(
 		_data.WriteByteArray(pdu)
 		_data.WriteString16(format)
 		_data.WriteInt32(1)
-		if _err := receivedIntent.MarshalParcel(_data); _err != nil {
+		if _err := receivedIntent.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -682,7 +716,7 @@ func (p *SmsProxy) InjectSmsPduForSubscriber(
 				_data.WriteString16(format)
 			case 3:
 				_data.WriteInt32(1)
-				if _err := receivedIntent.MarshalParcel(_data); _err != nil {
+				if _err := receivedIntent.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -699,6 +733,11 @@ func (p *SmsProxy) InjectSmsPduForSubscriber(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -715,12 +754,16 @@ func (p *SmsProxy) SendMultipartTextForSubscriber(
 	destinationAddress string,
 	scAddress string,
 	parts []string,
-	sentIntents []app.PendingIntent,
-	deliveryIntents []app.PendingIntent,
+	sentIntents []types.PendingIntent,
+	deliveryIntents []types.PendingIntent,
 	persistMessageForNonDefaultSmsApp bool,
 	messageId int64,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISms)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISms, MethodISmsSendMultipartTextForSubscriber)
@@ -756,7 +799,7 @@ func (p *SmsProxy) SendMultipartTextForSubscriber(
 			_data.WriteInt32(int32(len(sentIntents)))
 			for _, _item := range sentIntents {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -767,7 +810,7 @@ func (p *SmsProxy) SendMultipartTextForSubscriber(
 			_data.WriteInt32(int32(len(deliveryIntents)))
 			for _, _item := range deliveryIntents {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -804,7 +847,7 @@ func (p *SmsProxy) SendMultipartTextForSubscriber(
 					_data.WriteInt32(int32(len(sentIntents)))
 					for _, _item := range sentIntents {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -816,7 +859,7 @@ func (p *SmsProxy) SendMultipartTextForSubscriber(
 					_data.WriteInt32(int32(len(deliveryIntents)))
 					for _, _item := range deliveryIntents {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -839,6 +882,11 @@ func (p *SmsProxy) SendMultipartTextForSubscriber(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -855,14 +903,18 @@ func (p *SmsProxy) SendMultipartTextForSubscriberWithOptions(
 	destinationAddress string,
 	scAddress string,
 	parts []string,
-	sentIntents []app.PendingIntent,
-	deliveryIntents []app.PendingIntent,
+	sentIntents []types.PendingIntent,
+	deliveryIntents []types.PendingIntent,
 	persistMessageForNonDefaultSmsApp bool,
 	priority int32,
 	expectMore bool,
 	validityPeriod int32,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISms)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISms, MethodISmsSendMultipartTextForSubscriberWithOptions)
@@ -900,7 +952,7 @@ func (p *SmsProxy) SendMultipartTextForSubscriberWithOptions(
 			_data.WriteInt32(int32(len(sentIntents)))
 			for _, _item := range sentIntents {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -911,7 +963,7 @@ func (p *SmsProxy) SendMultipartTextForSubscriberWithOptions(
 			_data.WriteInt32(int32(len(deliveryIntents)))
 			for _, _item := range deliveryIntents {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -950,7 +1002,7 @@ func (p *SmsProxy) SendMultipartTextForSubscriberWithOptions(
 					_data.WriteInt32(int32(len(sentIntents)))
 					for _, _item := range sentIntents {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -962,7 +1014,7 @@ func (p *SmsProxy) SendMultipartTextForSubscriberWithOptions(
 					_data.WriteInt32(int32(len(deliveryIntents)))
 					for _, _item := range deliveryIntents {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -989,6 +1041,11 @@ func (p *SmsProxy) SendMultipartTextForSubscriberWithOptions(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1050,6 +1107,7 @@ func (p *SmsProxy) EnableCellBroadcastForSubscriber(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1106,6 +1164,7 @@ func (p *SmsProxy) DisableCellBroadcastForSubscriber(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1167,6 +1226,7 @@ func (p *SmsProxy) EnableCellBroadcastRangeForSubscriber(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1228,6 +1288,7 @@ func (p *SmsProxy) DisableCellBroadcastRangeForSubscriber(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1274,6 +1335,7 @@ func (p *SmsProxy) GetPremiumSmsPermission(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1325,6 +1387,7 @@ func (p *SmsProxy) GetPremiumSmsPermissionForSubscriber(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1468,6 +1531,7 @@ func (p *SmsProxy) IsImsSmsSupportedForSubscriber(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1514,6 +1578,7 @@ func (p *SmsProxy) IsSmsSimPickActivityNeeded(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1544,6 +1609,7 @@ func (p *SmsProxy) GetPreferredSmsSubscription(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1590,6 +1656,7 @@ func (p *SmsProxy) GetImsSmsFormatForSubscriber(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1620,6 +1687,7 @@ func (p *SmsProxy) IsSMSPromptEnabled(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1628,12 +1696,16 @@ func (p *SmsProxy) SendStoredText(
 	subId int32,
 	callingPkg string,
 	callingAttributionTag string,
-	messageUri net.Uri,
+	messageUri netTypes.Uri,
 	scAddress string,
-	sentIntent app.PendingIntent,
-	deliveryIntent app.PendingIntent,
+	sentIntent types.PendingIntent,
+	deliveryIntent types.PendingIntent,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISms)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISms, MethodISmsSendStoredText)
@@ -1651,16 +1723,16 @@ func (p *SmsProxy) SendStoredText(
 		_data.WriteString16(callingPkg)
 		_data.WriteString16(callingAttributionTag)
 		_data.WriteInt32(1)
-		if _err := messageUri.MarshalParcel(_data); _err != nil {
+		if _err := messageUri.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(scAddress)
 		_data.WriteInt32(1)
-		if _err := sentIntent.MarshalParcel(_data); _err != nil {
+		if _err := sentIntent.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := deliveryIntent.MarshalParcel(_data); _err != nil {
+		if _err := deliveryIntent.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -1675,19 +1747,19 @@ func (p *SmsProxy) SendStoredText(
 				_data.WriteString16(callingAttributionTag)
 			case 3:
 				_data.WriteInt32(1)
-				if _err := messageUri.MarshalParcel(_data); _err != nil {
+				if _err := messageUri.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 4:
 				_data.WriteString16(scAddress)
 			case 5:
 				_data.WriteInt32(1)
-				if _err := sentIntent.MarshalParcel(_data); _err != nil {
+				if _err := sentIntent.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 6:
 				_data.WriteInt32(1)
-				if _err := deliveryIntent.MarshalParcel(_data); _err != nil {
+				if _err := deliveryIntent.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1704,6 +1776,11 @@ func (p *SmsProxy) SendStoredText(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1717,12 +1794,16 @@ func (p *SmsProxy) SendStoredMultipartText(
 	subId int32,
 	callingPkg string,
 	callingAttributeTag string,
-	messageUri net.Uri,
+	messageUri netTypes.Uri,
 	scAddress string,
-	sentIntents []app.PendingIntent,
-	deliveryIntents []app.PendingIntent,
+	sentIntents []types.PendingIntent,
+	deliveryIntents []types.PendingIntent,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISms)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISms, MethodISmsSendStoredMultipartText)
@@ -1740,7 +1821,7 @@ func (p *SmsProxy) SendStoredMultipartText(
 		_data.WriteString16(callingPkg)
 		_data.WriteString16(callingAttributeTag)
 		_data.WriteInt32(1)
-		if _err := messageUri.MarshalParcel(_data); _err != nil {
+		if _err := messageUri.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(scAddress)
@@ -1750,7 +1831,7 @@ func (p *SmsProxy) SendStoredMultipartText(
 			_data.WriteInt32(int32(len(sentIntents)))
 			for _, _item := range sentIntents {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1761,7 +1842,7 @@ func (p *SmsProxy) SendStoredMultipartText(
 			_data.WriteInt32(int32(len(deliveryIntents)))
 			for _, _item := range deliveryIntents {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1778,7 +1859,7 @@ func (p *SmsProxy) SendStoredMultipartText(
 				_data.WriteString16(callingAttributeTag)
 			case 3:
 				_data.WriteInt32(1)
-				if _err := messageUri.MarshalParcel(_data); _err != nil {
+				if _err := messageUri.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 4:
@@ -1790,7 +1871,7 @@ func (p *SmsProxy) SendStoredMultipartText(
 					_data.WriteInt32(int32(len(sentIntents)))
 					for _, _item := range sentIntents {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -1802,7 +1883,7 @@ func (p *SmsProxy) SendStoredMultipartText(
 					_data.WriteInt32(int32(len(deliveryIntents)))
 					for _, _item := range deliveryIntents {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -1821,6 +1902,11 @@ func (p *SmsProxy) SendStoredMultipartText(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1832,8 +1918,8 @@ func (p *SmsProxy) SendStoredMultipartText(
 func (p *SmsProxy) GetCarrierConfigValuesForSubscriber(
 	ctx context.Context,
 	subId int32,
-) (os.Bundle, error) {
-	var _result os.Bundle
+) (osTypes.Bundle, error) {
+	var _result osTypes.Bundle
 	_data := parcel.New()
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISms)
@@ -1877,6 +1963,7 @@ func (p *SmsProxy) GetCarrierConfigValuesForSubscriber(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1884,10 +1971,14 @@ func (p *SmsProxy) CreateAppSpecificSmsToken(
 	ctx context.Context,
 	subId int32,
 	callingPkg string,
-	intent app.PendingIntent,
+	intent types.PendingIntent,
 ) (string, error) {
 	var _result string
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISms)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISms, MethodISmsCreateAppSpecificSmsToken)
@@ -1900,7 +1991,7 @@ func (p *SmsProxy) CreateAppSpecificSmsToken(
 		_data.WriteInt32(subId)
 		_data.WriteString16(callingPkg)
 		_data.WriteInt32(1)
-		if _err := intent.MarshalParcel(_data); _err != nil {
+		if _err := intent.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -1913,7 +2004,7 @@ func (p *SmsProxy) CreateAppSpecificSmsToken(
 				_data.WriteString16(callingPkg)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := intent.MarshalParcel(_data); _err != nil {
+				if _err := intent.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -1930,6 +2021,11 @@ func (p *SmsProxy) CreateAppSpecificSmsToken(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1939,6 +2035,7 @@ func (p *SmsProxy) CreateAppSpecificSmsToken(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1947,10 +2044,14 @@ func (p *SmsProxy) CreateAppSpecificSmsTokenWithPackageInfo(
 	subId int32,
 	callingPkg string,
 	prefixes string,
-	intent app.PendingIntent,
+	intent types.PendingIntent,
 ) (string, error) {
 	var _result string
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISms)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISms, MethodISmsCreateAppSpecificSmsTokenWithPackageInfo)
@@ -1965,7 +2066,7 @@ func (p *SmsProxy) CreateAppSpecificSmsTokenWithPackageInfo(
 		_data.WriteString16(callingPkg)
 		_data.WriteString16(prefixes)
 		_data.WriteInt32(1)
-		if _err := intent.MarshalParcel(_data); _err != nil {
+		if _err := intent.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -1980,7 +2081,7 @@ func (p *SmsProxy) CreateAppSpecificSmsTokenWithPackageInfo(
 				_data.WriteString16(prefixes)
 			case 3:
 				_data.WriteInt32(1)
-				if _err := intent.MarshalParcel(_data); _err != nil {
+				if _err := intent.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -1997,6 +2098,11 @@ func (p *SmsProxy) CreateAppSpecificSmsTokenWithPackageInfo(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -2006,6 +2112,7 @@ func (p *SmsProxy) CreateAppSpecificSmsTokenWithPackageInfo(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2159,6 +2266,7 @@ func (p *SmsProxy) CheckSmsShortCodeDestination(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2210,6 +2318,7 @@ func (p *SmsProxy) GetSmscAddressFromIccEfForSubscriber(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2266,6 +2375,7 @@ func (p *SmsProxy) SetSmscAddressOnIccEfForSubscriber(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2312,6 +2422,7 @@ func (p *SmsProxy) GetSmsCapacityOnIccForSubscriber(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2358,6 +2469,7 @@ func (p *SmsProxy) ResetAllCellBroadcastRanges(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2404,6 +2516,7 @@ func (p *SmsProxy) GetWapMessageSize(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2452,7 +2565,7 @@ func (s *SmsStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -2563,7 +2676,7 @@ func (s *SmsStub) OnTransaction(
 			}
 			_arg_data = _bytes
 		}
-		var _arg_sentIntent app.PendingIntent
+		var _arg_sentIntent types.PendingIntent
 		{
 			_nullInd, _err := _data.ReadInt32()
 			if _err != nil {
@@ -2575,7 +2688,7 @@ func (s *SmsStub) OnTransaction(
 				}
 			}
 		}
-		var _arg_deliveryIntent app.PendingIntent
+		var _arg_deliveryIntent types.PendingIntent
 		{
 			_nullInd, _err := _data.ReadInt32()
 			if _err != nil {
@@ -2589,11 +2702,22 @@ func (s *SmsStub) OnTransaction(
 		}
 		_err = s.Impl.SendDataForSubscriber(ctx, _arg_subId, _arg_callingPkg, _arg_callingattributionTag, _arg_destAddr, _arg_scAddr, _arg_destPort, _arg_data, _arg_sentIntent, _arg_deliveryIntent)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionISmsSendTextForSubscriber:
 		_arg_subId, _err := _data.ReadInt32()
@@ -2620,7 +2744,7 @@ func (s *SmsStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		var _arg_sentIntent app.PendingIntent
+		var _arg_sentIntent types.PendingIntent
 		{
 			_nullInd, _err := _data.ReadInt32()
 			if _err != nil {
@@ -2632,7 +2756,7 @@ func (s *SmsStub) OnTransaction(
 				}
 			}
 		}
-		var _arg_deliveryIntent app.PendingIntent
+		var _arg_deliveryIntent types.PendingIntent
 		{
 			_nullInd, _err := _data.ReadInt32()
 			if _err != nil {
@@ -2654,11 +2778,22 @@ func (s *SmsStub) OnTransaction(
 		}
 		_err = s.Impl.SendTextForSubscriber(ctx, _arg_subId, _arg_callingPkg, _arg_callingAttributionTag, _arg_destAddr, _arg_scAddr, _arg_text, _arg_sentIntent, _arg_deliveryIntent, _arg_persistMessageForNonDefaultSmsApp, _arg_messageId)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionISmsSendTextForSubscriberWithOptions:
 		_arg_subId, _err := _data.ReadInt32()
@@ -2685,7 +2820,7 @@ func (s *SmsStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		var _arg_sentIntent app.PendingIntent
+		var _arg_sentIntent types.PendingIntent
 		{
 			_nullInd, _err := _data.ReadInt32()
 			if _err != nil {
@@ -2697,7 +2832,7 @@ func (s *SmsStub) OnTransaction(
 				}
 			}
 		}
-		var _arg_deliveryIntent app.PendingIntent
+		var _arg_deliveryIntent types.PendingIntent
 		{
 			_nullInd, _err := _data.ReadInt32()
 			if _err != nil {
@@ -2727,11 +2862,22 @@ func (s *SmsStub) OnTransaction(
 		}
 		_err = s.Impl.SendTextForSubscriberWithOptions(ctx, _arg_subId, _arg_callingPkg, _arg_callingAttributionTag, _arg_destAddr, _arg_scAddr, _arg_text, _arg_sentIntent, _arg_deliveryIntent, _arg_persistMessageForNonDefaultSmsApp, _arg_priority, _arg_expectMore, _arg_validityPeriod)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionISmsInjectSmsPduForSubscriber:
 		_arg_subId, _err := _data.ReadInt32()
@@ -2750,7 +2896,7 @@ func (s *SmsStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		var _arg_receivedIntent app.PendingIntent
+		var _arg_receivedIntent types.PendingIntent
 		{
 			_nullInd, _err := _data.ReadInt32()
 			if _err != nil {
@@ -2764,11 +2910,22 @@ func (s *SmsStub) OnTransaction(
 		}
 		_err = s.Impl.InjectSmsPduForSubscriber(ctx, _arg_subId, _arg_pdu, _arg_format, _arg_receivedIntent)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionISmsSendMultipartTextForSubscriber:
 		_arg_subId, _err := _data.ReadInt32()
@@ -2810,7 +2967,7 @@ func (s *SmsStub) OnTransaction(
 				}
 			}
 		}
-		var _arg_sentIntents []app.PendingIntent
+		var _arg_sentIntents []types.PendingIntent
 		{
 			_count, _err := _data.ReadInt32()
 			if _err != nil {
@@ -2820,7 +2977,7 @@ func (s *SmsStub) OnTransaction(
 				return nil, fmt.Errorf("array count too large: %d", _count)
 			}
 			if _count >= 0 {
-				_arg_sentIntents = make([]app.PendingIntent, _count)
+				_arg_sentIntents = make([]types.PendingIntent, _count)
 				for _i := int32(0); _i < _count; _i++ {
 					if _, _err = _data.ReadInt32(); _err != nil {
 						return nil, _err
@@ -2831,7 +2988,7 @@ func (s *SmsStub) OnTransaction(
 				}
 			}
 		}
-		var _arg_deliveryIntents []app.PendingIntent
+		var _arg_deliveryIntents []types.PendingIntent
 		{
 			_count, _err := _data.ReadInt32()
 			if _err != nil {
@@ -2841,7 +2998,7 @@ func (s *SmsStub) OnTransaction(
 				return nil, fmt.Errorf("array count too large: %d", _count)
 			}
 			if _count >= 0 {
-				_arg_deliveryIntents = make([]app.PendingIntent, _count)
+				_arg_deliveryIntents = make([]types.PendingIntent, _count)
 				for _i := int32(0); _i < _count; _i++ {
 					if _, _err = _data.ReadInt32(); _err != nil {
 						return nil, _err
@@ -2862,11 +3019,22 @@ func (s *SmsStub) OnTransaction(
 		}
 		_err = s.Impl.SendMultipartTextForSubscriber(ctx, _arg_subId, _arg_callingPkg, _arg_callingAttributionTag, _arg_destinationAddress, _arg_scAddress, _arg_parts, _arg_sentIntents, _arg_deliveryIntents, _arg_persistMessageForNonDefaultSmsApp, _arg_messageId)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionISmsSendMultipartTextForSubscriberWithOptions:
 		_arg_subId, _err := _data.ReadInt32()
@@ -2908,7 +3076,7 @@ func (s *SmsStub) OnTransaction(
 				}
 			}
 		}
-		var _arg_sentIntents []app.PendingIntent
+		var _arg_sentIntents []types.PendingIntent
 		{
 			_count, _err := _data.ReadInt32()
 			if _err != nil {
@@ -2918,7 +3086,7 @@ func (s *SmsStub) OnTransaction(
 				return nil, fmt.Errorf("array count too large: %d", _count)
 			}
 			if _count >= 0 {
-				_arg_sentIntents = make([]app.PendingIntent, _count)
+				_arg_sentIntents = make([]types.PendingIntent, _count)
 				for _i := int32(0); _i < _count; _i++ {
 					if _, _err = _data.ReadInt32(); _err != nil {
 						return nil, _err
@@ -2929,7 +3097,7 @@ func (s *SmsStub) OnTransaction(
 				}
 			}
 		}
-		var _arg_deliveryIntents []app.PendingIntent
+		var _arg_deliveryIntents []types.PendingIntent
 		{
 			_count, _err := _data.ReadInt32()
 			if _err != nil {
@@ -2939,7 +3107,7 @@ func (s *SmsStub) OnTransaction(
 				return nil, fmt.Errorf("array count too large: %d", _count)
 			}
 			if _count >= 0 {
-				_arg_deliveryIntents = make([]app.PendingIntent, _count)
+				_arg_deliveryIntents = make([]types.PendingIntent, _count)
 				for _i := int32(0); _i < _count; _i++ {
 					if _, _err = _data.ReadInt32(); _err != nil {
 						return nil, _err
@@ -2968,11 +3136,22 @@ func (s *SmsStub) OnTransaction(
 		}
 		_err = s.Impl.SendMultipartTextForSubscriberWithOptions(ctx, _arg_subId, _arg_callingPkg, _arg_callingAttributionTag, _arg_destinationAddress, _arg_scAddress, _arg_parts, _arg_sentIntents, _arg_deliveryIntents, _arg_persistMessageForNonDefaultSmsApp, _arg_priority, _arg_expectMore, _arg_validityPeriod)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionISmsEnableCellBroadcastForSubscriber:
 		_arg_subId, _err := _data.ReadInt32()
@@ -3215,7 +3394,7 @@ func (s *SmsStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		var _arg_messageUri net.Uri
+		var _arg_messageUri netTypes.Uri
 		{
 			_nullInd, _err := _data.ReadInt32()
 			if _err != nil {
@@ -3231,7 +3410,7 @@ func (s *SmsStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		var _arg_sentIntent app.PendingIntent
+		var _arg_sentIntent types.PendingIntent
 		{
 			_nullInd, _err := _data.ReadInt32()
 			if _err != nil {
@@ -3243,7 +3422,7 @@ func (s *SmsStub) OnTransaction(
 				}
 			}
 		}
-		var _arg_deliveryIntent app.PendingIntent
+		var _arg_deliveryIntent types.PendingIntent
 		{
 			_nullInd, _err := _data.ReadInt32()
 			if _err != nil {
@@ -3257,11 +3436,22 @@ func (s *SmsStub) OnTransaction(
 		}
 		_err = s.Impl.SendStoredText(ctx, _arg_subId, _arg_callingPkg, _arg_callingAttributionTag, _arg_messageUri, _arg_scAddress, _arg_sentIntent, _arg_deliveryIntent)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionISmsSendStoredMultipartText:
 		_arg_subId, _err := _data.ReadInt32()
@@ -3276,7 +3466,7 @@ func (s *SmsStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		var _arg_messageUri net.Uri
+		var _arg_messageUri netTypes.Uri
 		{
 			_nullInd, _err := _data.ReadInt32()
 			if _err != nil {
@@ -3292,7 +3482,7 @@ func (s *SmsStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		var _arg_sentIntents []app.PendingIntent
+		var _arg_sentIntents []types.PendingIntent
 		{
 			_count, _err := _data.ReadInt32()
 			if _err != nil {
@@ -3302,7 +3492,7 @@ func (s *SmsStub) OnTransaction(
 				return nil, fmt.Errorf("array count too large: %d", _count)
 			}
 			if _count >= 0 {
-				_arg_sentIntents = make([]app.PendingIntent, _count)
+				_arg_sentIntents = make([]types.PendingIntent, _count)
 				for _i := int32(0); _i < _count; _i++ {
 					if _, _err = _data.ReadInt32(); _err != nil {
 						return nil, _err
@@ -3313,7 +3503,7 @@ func (s *SmsStub) OnTransaction(
 				}
 			}
 		}
-		var _arg_deliveryIntents []app.PendingIntent
+		var _arg_deliveryIntents []types.PendingIntent
 		{
 			_count, _err := _data.ReadInt32()
 			if _err != nil {
@@ -3323,7 +3513,7 @@ func (s *SmsStub) OnTransaction(
 				return nil, fmt.Errorf("array count too large: %d", _count)
 			}
 			if _count >= 0 {
-				_arg_deliveryIntents = make([]app.PendingIntent, _count)
+				_arg_deliveryIntents = make([]types.PendingIntent, _count)
 				for _i := int32(0); _i < _count; _i++ {
 					if _, _err = _data.ReadInt32(); _err != nil {
 						return nil, _err
@@ -3336,11 +3526,22 @@ func (s *SmsStub) OnTransaction(
 		}
 		_err = s.Impl.SendStoredMultipartText(ctx, _arg_subId, _arg_callingPkg, _arg_callingAttributeTag, _arg_messageUri, _arg_scAddress, _arg_sentIntents, _arg_deliveryIntents)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionISmsGetCarrierConfigValuesForSubscriber:
 		_arg_subId, _err := _data.ReadInt32()
@@ -3355,7 +3556,7 @@ func (s *SmsStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -3368,7 +3569,7 @@ func (s *SmsStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		var _arg_intent app.PendingIntent
+		var _arg_intent types.PendingIntent
 		{
 			_nullInd, _err := _data.ReadInt32()
 			if _err != nil {
@@ -3382,12 +3583,23 @@ func (s *SmsStub) OnTransaction(
 		}
 		_result, _err := s.Impl.CreateAppSpecificSmsToken(ctx, _arg_subId, _arg_callingPkg, _arg_intent)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteString16(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionISmsCreateAppSpecificSmsTokenWithPackageInfo:
 		_arg_subId, _err := _data.ReadInt32()
@@ -3402,7 +3614,7 @@ func (s *SmsStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		var _arg_intent app.PendingIntent
+		var _arg_intent types.PendingIntent
 		{
 			_nullInd, _err := _data.ReadInt32()
 			if _err != nil {
@@ -3416,12 +3628,23 @@ func (s *SmsStub) OnTransaction(
 		}
 		_result, _err := s.Impl.CreateAppSpecificSmsTokenWithPackageInfo(ctx, _arg_subId, _arg_callingPkg, _arg_prefixes, _arg_intent)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteString16(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionISmsSetStorageMonitorMemoryStatusOverride:
 		_arg_subId, _err := _data.ReadInt32()
@@ -3574,12 +3797,12 @@ type ISmsServer interface {
 	GetAllMessagesFromIccEfForSubscriber(ctx context.Context, subId int32, callingPkg string) ([]SmsRawData, error)
 	UpdateMessageOnIccEfForSubscriber(ctx context.Context, subId int32, callingPkg string, messageIndex int32, newStatus int32, pdu []byte) (bool, error)
 	CopyMessageToIccEfForSubscriber(ctx context.Context, subId int32, callingPkg string, status int32, pdu []byte, smsc []byte) (bool, error)
-	SendDataForSubscriber(ctx context.Context, subId int32, callingPkg string, callingattributionTag string, destAddr string, scAddr string, destPort int32, data []byte, sentIntent app.PendingIntent, deliveryIntent app.PendingIntent) error
-	SendTextForSubscriber(ctx context.Context, subId int32, callingPkg string, callingAttributionTag string, destAddr string, scAddr string, text string, sentIntent app.PendingIntent, deliveryIntent app.PendingIntent, persistMessageForNonDefaultSmsApp bool, messageId int64) error
-	SendTextForSubscriberWithOptions(ctx context.Context, subId int32, callingPkg string, callingAttributionTag string, destAddr string, scAddr string, text string, sentIntent app.PendingIntent, deliveryIntent app.PendingIntent, persistMessageForNonDefaultSmsApp bool, priority int32, expectMore bool, validityPeriod int32) error
-	InjectSmsPduForSubscriber(ctx context.Context, subId int32, pdu []byte, format string, receivedIntent app.PendingIntent) error
-	SendMultipartTextForSubscriber(ctx context.Context, subId int32, callingPkg string, callingAttributionTag string, destinationAddress string, scAddress string, parts []string, sentIntents []app.PendingIntent, deliveryIntents []app.PendingIntent, persistMessageForNonDefaultSmsApp bool, messageId int64) error
-	SendMultipartTextForSubscriberWithOptions(ctx context.Context, subId int32, callingPkg string, callingAttributionTag string, destinationAddress string, scAddress string, parts []string, sentIntents []app.PendingIntent, deliveryIntents []app.PendingIntent, persistMessageForNonDefaultSmsApp bool, priority int32, expectMore bool, validityPeriod int32) error
+	SendDataForSubscriber(ctx context.Context, subId int32, callingPkg string, callingattributionTag string, destAddr string, scAddr string, destPort int32, data []byte, sentIntent types.PendingIntent, deliveryIntent types.PendingIntent) error
+	SendTextForSubscriber(ctx context.Context, subId int32, callingPkg string, callingAttributionTag string, destAddr string, scAddr string, text string, sentIntent types.PendingIntent, deliveryIntent types.PendingIntent, persistMessageForNonDefaultSmsApp bool, messageId int64) error
+	SendTextForSubscriberWithOptions(ctx context.Context, subId int32, callingPkg string, callingAttributionTag string, destAddr string, scAddr string, text string, sentIntent types.PendingIntent, deliveryIntent types.PendingIntent, persistMessageForNonDefaultSmsApp bool, priority int32, expectMore bool, validityPeriod int32) error
+	InjectSmsPduForSubscriber(ctx context.Context, subId int32, pdu []byte, format string, receivedIntent types.PendingIntent) error
+	SendMultipartTextForSubscriber(ctx context.Context, subId int32, callingPkg string, callingAttributionTag string, destinationAddress string, scAddress string, parts []string, sentIntents []types.PendingIntent, deliveryIntents []types.PendingIntent, persistMessageForNonDefaultSmsApp bool, messageId int64) error
+	SendMultipartTextForSubscriberWithOptions(ctx context.Context, subId int32, callingPkg string, callingAttributionTag string, destinationAddress string, scAddress string, parts []string, sentIntents []types.PendingIntent, deliveryIntents []types.PendingIntent, persistMessageForNonDefaultSmsApp bool, priority int32, expectMore bool, validityPeriod int32) error
 	EnableCellBroadcastForSubscriber(ctx context.Context, subId int32, messageIdentifier int32, ranType int32) (bool, error)
 	DisableCellBroadcastForSubscriber(ctx context.Context, subId int32, messageIdentifier int32, ranType int32) (bool, error)
 	EnableCellBroadcastRangeForSubscriber(ctx context.Context, subId int32, startMessageId int32, endMessageId int32, ranType int32) (bool, error)
@@ -3593,11 +3816,11 @@ type ISmsServer interface {
 	GetPreferredSmsSubscription(ctx context.Context) (int32, error)
 	GetImsSmsFormatForSubscriber(ctx context.Context, subId int32) (string, error)
 	IsSMSPromptEnabled(ctx context.Context) (bool, error)
-	SendStoredText(ctx context.Context, subId int32, callingPkg string, callingAttributionTag string, messageUri net.Uri, scAddress string, sentIntent app.PendingIntent, deliveryIntent app.PendingIntent) error
-	SendStoredMultipartText(ctx context.Context, subId int32, callingPkg string, callingAttributeTag string, messageUri net.Uri, scAddress string, sentIntents []app.PendingIntent, deliveryIntents []app.PendingIntent) error
-	GetCarrierConfigValuesForSubscriber(ctx context.Context, subId int32) (os.Bundle, error)
-	CreateAppSpecificSmsToken(ctx context.Context, subId int32, callingPkg string, intent app.PendingIntent) (string, error)
-	CreateAppSpecificSmsTokenWithPackageInfo(ctx context.Context, subId int32, callingPkg string, prefixes string, intent app.PendingIntent) (string, error)
+	SendStoredText(ctx context.Context, subId int32, callingPkg string, callingAttributionTag string, messageUri netTypes.Uri, scAddress string, sentIntent types.PendingIntent, deliveryIntent types.PendingIntent) error
+	SendStoredMultipartText(ctx context.Context, subId int32, callingPkg string, callingAttributeTag string, messageUri netTypes.Uri, scAddress string, sentIntents []types.PendingIntent, deliveryIntents []types.PendingIntent) error
+	GetCarrierConfigValuesForSubscriber(ctx context.Context, subId int32) (osTypes.Bundle, error)
+	CreateAppSpecificSmsToken(ctx context.Context, subId int32, callingPkg string, intent types.PendingIntent) (string, error)
+	CreateAppSpecificSmsTokenWithPackageInfo(ctx context.Context, subId int32, callingPkg string, prefixes string, intent types.PendingIntent) (string, error)
 	SetStorageMonitorMemoryStatusOverride(ctx context.Context, subId int32, isStorageAvailable bool) error
 	ClearStorageMonitorMemoryStatusOverride(ctx context.Context, subId int32) error
 	CheckSmsShortCodeDestination(ctx context.Context, subId int32, callingApk string, destAddress string, countryIso string) (int32, error)
@@ -3656,8 +3879,8 @@ func (w *smsStubWrapper) SendDataForSubscriber(
 	scAddr string,
 	destPort int32,
 	data []byte,
-	sentIntent app.PendingIntent,
-	deliveryIntent app.PendingIntent,
+	sentIntent types.PendingIntent,
+	deliveryIntent types.PendingIntent,
 ) error {
 	return w.impl.SendDataForSubscriber(ctx, subId, callingPkg, callingattributionTag, destAddr, scAddr, destPort, data, sentIntent, deliveryIntent)
 }
@@ -3670,8 +3893,8 @@ func (w *smsStubWrapper) SendTextForSubscriber(
 	destAddr string,
 	scAddr string,
 	text string,
-	sentIntent app.PendingIntent,
-	deliveryIntent app.PendingIntent,
+	sentIntent types.PendingIntent,
+	deliveryIntent types.PendingIntent,
 	persistMessageForNonDefaultSmsApp bool,
 	messageId int64,
 ) error {
@@ -3686,8 +3909,8 @@ func (w *smsStubWrapper) SendTextForSubscriberWithOptions(
 	destAddr string,
 	scAddr string,
 	text string,
-	sentIntent app.PendingIntent,
-	deliveryIntent app.PendingIntent,
+	sentIntent types.PendingIntent,
+	deliveryIntent types.PendingIntent,
 	persistMessageForNonDefaultSmsApp bool,
 	priority int32,
 	expectMore bool,
@@ -3701,7 +3924,7 @@ func (w *smsStubWrapper) InjectSmsPduForSubscriber(
 	subId int32,
 	pdu []byte,
 	format string,
-	receivedIntent app.PendingIntent,
+	receivedIntent types.PendingIntent,
 ) error {
 	return w.impl.InjectSmsPduForSubscriber(ctx, subId, pdu, format, receivedIntent)
 }
@@ -3714,8 +3937,8 @@ func (w *smsStubWrapper) SendMultipartTextForSubscriber(
 	destinationAddress string,
 	scAddress string,
 	parts []string,
-	sentIntents []app.PendingIntent,
-	deliveryIntents []app.PendingIntent,
+	sentIntents []types.PendingIntent,
+	deliveryIntents []types.PendingIntent,
 	persistMessageForNonDefaultSmsApp bool,
 	messageId int64,
 ) error {
@@ -3730,8 +3953,8 @@ func (w *smsStubWrapper) SendMultipartTextForSubscriberWithOptions(
 	destinationAddress string,
 	scAddress string,
 	parts []string,
-	sentIntents []app.PendingIntent,
-	deliveryIntents []app.PendingIntent,
+	sentIntents []types.PendingIntent,
+	deliveryIntents []types.PendingIntent,
 	persistMessageForNonDefaultSmsApp bool,
 	priority int32,
 	expectMore bool,
@@ -3848,10 +4071,10 @@ func (w *smsStubWrapper) SendStoredText(
 	subId int32,
 	callingPkg string,
 	callingAttributionTag string,
-	messageUri net.Uri,
+	messageUri netTypes.Uri,
 	scAddress string,
-	sentIntent app.PendingIntent,
-	deliveryIntent app.PendingIntent,
+	sentIntent types.PendingIntent,
+	deliveryIntent types.PendingIntent,
 ) error {
 	return w.impl.SendStoredText(ctx, subId, callingPkg, callingAttributionTag, messageUri, scAddress, sentIntent, deliveryIntent)
 }
@@ -3861,10 +4084,10 @@ func (w *smsStubWrapper) SendStoredMultipartText(
 	subId int32,
 	callingPkg string,
 	callingAttributeTag string,
-	messageUri net.Uri,
+	messageUri netTypes.Uri,
 	scAddress string,
-	sentIntents []app.PendingIntent,
-	deliveryIntents []app.PendingIntent,
+	sentIntents []types.PendingIntent,
+	deliveryIntents []types.PendingIntent,
 ) error {
 	return w.impl.SendStoredMultipartText(ctx, subId, callingPkg, callingAttributeTag, messageUri, scAddress, sentIntents, deliveryIntents)
 }
@@ -3872,7 +4095,7 @@ func (w *smsStubWrapper) SendStoredMultipartText(
 func (w *smsStubWrapper) GetCarrierConfigValuesForSubscriber(
 	ctx context.Context,
 	subId int32,
-) (os.Bundle, error) {
+) (osTypes.Bundle, error) {
 	return w.impl.GetCarrierConfigValuesForSubscriber(ctx, subId)
 }
 
@@ -3880,7 +4103,7 @@ func (w *smsStubWrapper) CreateAppSpecificSmsToken(
 	ctx context.Context,
 	subId int32,
 	callingPkg string,
-	intent app.PendingIntent,
+	intent types.PendingIntent,
 ) (string, error) {
 	return w.impl.CreateAppSpecificSmsToken(ctx, subId, callingPkg, intent)
 }
@@ -3890,7 +4113,7 @@ func (w *smsStubWrapper) CreateAppSpecificSmsTokenWithPackageInfo(
 	subId int32,
 	callingPkg string,
 	prefixes string,
-	intent app.PendingIntent,
+	intent types.PendingIntent,
 ) (string, error) {
 	return w.impl.CreateAppSpecificSmsTokenWithPackageInfo(ctx, subId, callingPkg, prefixes, intent)
 }

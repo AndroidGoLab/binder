@@ -1,6 +1,7 @@
 package contexthub
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type NanoappRpcService struct {
 var _ parcel.Parcelable = (*NanoappRpcService)(nil)
 
 func (s *NanoappRpcService) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

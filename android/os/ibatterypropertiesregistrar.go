@@ -82,6 +82,11 @@ func (p *BatteryPropertiesRegistrarProxy) GetProperty(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+
+	_result, _err = _reply.ReadInt32()
+	if _err != nil {
+		return _result, _err
+	}
 	{
 		_nullInd, _err := _reply.ReadInt32()
 		if _err != nil {
@@ -94,10 +99,6 @@ func (p *BatteryPropertiesRegistrarProxy) GetProperty(
 		}
 	}
 
-	_result, _err = _reply.ReadInt32()
-	if _err != nil {
-		return _result, _err
-	}
 	return _result, nil
 }
 
@@ -155,7 +156,7 @@ func (s *BatteryPropertiesRegistrarStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(_result)
 		_reply.WriteInt32(1)
-		if _err := _arg_prop.MarshalParcel(_reply); _err != nil {
+		if _err := _arg_prop.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil

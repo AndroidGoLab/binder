@@ -32,6 +32,7 @@ func newCmdComAndroidServerInputflingerIInputFilterIInputFilterCallbacks() *cobr
 
 	cmd.AddCommand(newCmdComAndroidServerInputflingerIInputFilterIInputFilterCallbacks_SendKeyEvent())
 	cmd.AddCommand(newCmdComAndroidServerInputflingerIInputFilterIInputFilterCallbacks_OnModifierStateChanged())
+	cmd.AddCommand(newCmdComAndroidServerInputflingerIInputFilterIInputFilterCallbacks_CreateInputFilterThread())
 
 	return cmd
 }
@@ -162,6 +163,61 @@ func newCmdComAndroidServerInputflingerIInputFilterIInputFilterCallbacks_OnModif
 	_ = cmd.MarkFlagRequired("modifierState")
 	cmd.Flags().Int32("lockedModifierState", 0, "lockedModifierState (int32)")
 	_ = cmd.MarkFlagRequired("lockedModifierState")
+
+	return cmd
+}
+
+func newCmdComAndroidServerInputflingerIInputFilterIInputFilterCallbacks_CreateInputFilterThread() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "create-input-filter-thread",
+		Short: "Call CreateInputFilterThread(callback IInputThreadIInputThreadCallback) -> IInputThread",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.server.inputflinger.IInputFilter.IInputFilterCallbacks")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := inputflinger.NewInputFilterIInputFilterCallbacksProxy(svc)
+
+			flagCallbackName, err := cmd.Flags().GetString("callback")
+			if err != nil {
+				return fmt.Errorf("reading flag callback: %w", err)
+			}
+			flagCallbackBinder, err := conn.GetService(ctx, flagCallbackName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for callback: %w", flagCallbackName, err)
+			}
+			var flagCallback inputflinger.IInputThreadIInputThreadCallback = inputflinger.NewInputThreadIInputThreadCallbackProxy(flagCallbackBinder)
+
+			result, err := svcProxy.CreateInputFilterThread(ctx, flagCallback)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callback", "", "callback (service name for IInputThreadIInputThreadCallback)")
+	_ = cmd.MarkFlagRequired("callback")
 
 	return cmd
 }

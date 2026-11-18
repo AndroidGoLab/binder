@@ -63,6 +63,10 @@ func (p *ActivityControllerProxy) ActivityStarting(
 ) (bool, error) {
 	var _result bool
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIActivityController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIActivityController, MethodIActivityControllerActivityStarting)
@@ -72,7 +76,7 @@ func (p *ActivityControllerProxy) ActivityStarting(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := intent.MarshalParcel(_data); _err != nil {
+		if _err := intent.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(pkg)
@@ -82,7 +86,7 @@ func (p *ActivityControllerProxy) ActivityStarting(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := intent.MarshalParcel(_data); _err != nil {
+				if _err := intent.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -101,6 +105,11 @@ func (p *ActivityControllerProxy) ActivityStarting(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -110,6 +119,7 @@ func (p *ActivityControllerProxy) ActivityStarting(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -156,6 +166,7 @@ func (p *ActivityControllerProxy) ActivityResuming(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -227,6 +238,7 @@ func (p *ActivityControllerProxy) AppCrashed(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -283,6 +295,7 @@ func (p *ActivityControllerProxy) AppEarlyNotResponding(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -339,6 +352,7 @@ func (p *ActivityControllerProxy) AppNotResponding(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -385,6 +399,7 @@ func (p *ActivityControllerProxy) SystemNotResponding(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -430,12 +445,23 @@ func (s *ActivityControllerStub) OnTransaction(
 		}
 		_result, _err := s.Impl.ActivityStarting(ctx, _arg_intent, _arg_pkg)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteBool(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIActivityControllerActivityResuming:
 		_arg_pkg, _err := _data.ReadString16()

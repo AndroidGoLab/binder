@@ -53,7 +53,7 @@ func (p *CountryListenerProxy) OnCountryDetected(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := country.MarshalParcel(_data); _err != nil {
+		if _err := country.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -62,7 +62,7 @@ func (p *CountryListenerProxy) OnCountryDetected(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := country.MarshalParcel(_data); _err != nil {
+				if _err := country.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}

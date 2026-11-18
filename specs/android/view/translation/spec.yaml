@@ -13,28 +13,48 @@ interfaces:
             - name: request
               type:
                 name: TranslationRequest
+                binding:
+                    canonical: android.view.translation.TranslationRequest
+                    package: android.view.translation
+                    type: TranslationRequest
               direction: in
             - name: sessionId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: transport
               type:
                 name: ICancellationSignal
+                binding:
+                    canonical: android.os.ICancellationSignal
+                    package: android.os
+                    type: ICancellationSignal
               direction: in
             - name: callback
               type:
                 name: ITranslationCallback
+                binding:
+                    canonical: android.service.translation.ITranslationCallback
+                    package: android.service.translation
+                    type: ITranslationCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onFinishTranslationSession
           transaction_code_offset: 1
           params:
             - name: sessionId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: ITranslationManager
       descriptor: android.view.translation.ITranslationManager
       oneway: true
@@ -45,150 +65,256 @@ interfaces:
             - name: sourceFormat
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: destFormat
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: receiver
               type:
                 name: ResultReceiver
+                binding:
+                    canonical: android.os.ResultReceiver
+                    package: android.os
+                    type: ResultReceiver
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: registerTranslationCapabilityCallback
           transaction_code_offset: 1
           params:
             - name: callback
               type:
                 name: IRemoteCallback
+                binding:
+                    canonical: android.os.IRemoteCallback
+                    package: android.os
+                    type: IRemoteCallback
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: unregisterTranslationCapabilityCallback
           transaction_code_offset: 2
           params:
             - name: callback
               type:
                 name: IRemoteCallback
+                binding:
+                    canonical: android.os.IRemoteCallback
+                    package: android.os
+                    type: IRemoteCallback
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onSessionCreated
           transaction_code_offset: 3
           params:
             - name: translationContext
               type:
                 name: TranslationContext
+                binding:
+                    canonical: android.view.translation.TranslationContext
+                    package: android.view.translation
+                    type: TranslationContext
               direction: in
             - name: sessionId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: receiver
               type:
                 name: IResultReceiver
+                binding:
+                    canonical: com.android.internal.os.IResultReceiver
+                    package: com.android.internal.os
+                    type: IResultReceiver
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: updateUiTranslationState
           transaction_code_offset: 4
           params:
             - name: state
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: sourceSpec
               type:
                 name: TranslationSpec
+                binding:
+                    canonical: android.view.translation.TranslationSpec
+                    package: android.view.translation
+                    type: TranslationSpec
               direction: in
             - name: targetSpec
               type:
                 name: TranslationSpec
+                binding:
+                    canonical: android.view.translation.TranslationSpec
+                    package: android.view.translation
+                    type: TranslationSpec
               direction: in
             - name: viewIds
               type:
                 name: List
+                binding:
+                    canonical: List
                 type_args:
                     - name: AutofillId
+                      binding:
+                        canonical: android.view.autofill.AutofillId
+                        package: android.view.autofill
+                        type: AutofillId
               direction: in
             - name: token
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
             - name: taskId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: uiTranslationSpec
               type:
                 name: UiTranslationSpec
+                binding:
+                    canonical: android.view.translation.UiTranslationSpec
+                    package: android.view.translation
+                    type: UiTranslationSpec
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: registerUiTranslationStateCallback
           transaction_code_offset: 5
           params:
             - name: callback
               type:
                 name: IRemoteCallback
+                binding:
+                    canonical: android.os.IRemoteCallback
+                    package: android.os
+                    type: IRemoteCallback
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: unregisterUiTranslationStateCallback
           transaction_code_offset: 6
           params:
             - name: callback
               type:
                 name: IRemoteCallback
+                binding:
+                    canonical: android.os.IRemoteCallback
+                    package: android.os
+                    type: IRemoteCallback
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getServiceSettingsActivity
           transaction_code_offset: 7
           params:
             - name: result
               type:
                 name: IResultReceiver
+                binding:
+                    canonical: com.android.internal.os.IResultReceiver
+                    package: com.android.internal.os
+                    type: IResultReceiver
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onTranslationFinished
           transaction_code_offset: 8
           params:
             - name: activityDestroyed
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: token
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
             - name: componentName
               type:
                 name: ComponentName
+                binding:
+                    canonical: android.content.ComponentName
+                    package: android.content
+                    type: ComponentName
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: ITranslationServiceCallback
       descriptor: android.view.translation.ITranslationServiceCallback
       oneway: true
@@ -199,9 +325,15 @@ interfaces:
             - name: capability
               type:
                 name: TranslationCapability
+                binding:
+                    canonical: android.view.translation.TranslationCapability
+                    package: android.view.translation
+                    type: TranslationCapability
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
 parcelables:
     - name: TranslationCapability
       java_wire_format:

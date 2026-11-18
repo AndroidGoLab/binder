@@ -1,6 +1,7 @@
 package media
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,6 +16,7 @@ type TranscodingResultParcel struct {
 var _ parcel.Parcelable = (*TranscodingResultParcel)(nil)
 
 func (s *TranscodingResultParcel) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -24,7 +26,7 @@ func (s *TranscodingResultParcel) MarshalParcel(
 		p.WriteInt32(0)
 	} else {
 		p.WriteInt32(1)
-		if _err := s.SessionStats.MarshalParcel(p); _err != nil {
+		if _err := s.SessionStats.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	}

@@ -8,9 +8,13 @@ parcelables:
         - name: resourceCost
           type:
             name: int
+            binding:
+                canonical: int
         - name: conflictingDevices
           type:
             name: String
+            binding:
+                canonical: String
             is_array: true
       annotations:
         - VintfStability
@@ -19,12 +23,20 @@ parcelables:
         - name: tagId
           type:
             name: int
+            binding:
+                canonical: int
         - name: tagName
           type:
             name: String
+            binding:
+                canonical: String
         - name: tagType
           type:
             name: CameraMetadataType
+            binding:
+                canonical: android.hardware.camera.common.CameraMetadataType
+                package: android.hardware.camera.common
+                type: CameraMetadataType
       annotations:
         - VintfStability
     - name: VendorTagSection
@@ -32,9 +44,15 @@ parcelables:
         - name: sectionName
           type:
             name: String
+            binding:
+                canonical: String
         - name: tags
           type:
             name: VendorTag
+            binding:
+                canonical: android.hardware.camera.common.VendorTag
+                package: android.hardware.camera.common
+                type: VendorTag
             is_array: true
       annotations:
         - VintfStability

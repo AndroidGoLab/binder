@@ -1,6 +1,7 @@
 package os
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -12,6 +13,7 @@ type ParcelUuid struct {
 var _ parcel.Parcelable = (*ParcelUuid)(nil)
 
 func (s *ParcelUuid) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt64(0) // placeholder GetMostSignificantBits()

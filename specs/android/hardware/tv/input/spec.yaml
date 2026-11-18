@@ -12,22 +12,34 @@ interfaces:
             - name: deviceId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: streamId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getStreamConfigurations
           transaction_code_offset: 1
           params:
             - name: deviceId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: TvStreamConfig
+            binding:
+                canonical: android.hardware.tv.input.TvStreamConfig
+                package: android.hardware.tv.input
+                type: TvStreamConfig
             is_array: true
         - name: openStream
           transaction_code_offset: 2
@@ -35,58 +47,100 @@ interfaces:
             - name: deviceId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: streamId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: NativeHandle
+            binding:
+                canonical: android.hardware.common.NativeHandle
+                package: android.hardware.common
+                type: NativeHandle
         - name: setCallback
           transaction_code_offset: 3
           params:
             - name: callback
               type:
                 name: ITvInputCallback
+                binding:
+                    canonical: android.hardware.tv.input.ITvInputCallback
+                    package: android.hardware.tv.input
+                    type: ITvInputCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setTvMessageEnabled
           transaction_code_offset: 4
           params:
             - name: deviceId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: streamId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: type
               type:
                 name: TvMessageEventType
+                binding:
+                    canonical: android.hardware.tv.input.TvMessageEventType
+                    package: android.hardware.tv.input
+                    type: TvMessageEventType
               direction: in
             - name: enabled
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getTvMessageQueueDesc
           transaction_code_offset: 5
           params:
             - name: queue
               type:
                 name: MQDescriptor
+                binding:
+                    canonical: android.hardware.common.fmq.MQDescriptor
+                    package: android.hardware.common.fmq
+                    type: MQDescriptor
                 type_args:
                     - name: byte
+                      binding:
+                        canonical: byte
                     - name: SynchronizedReadWrite
+                      binding:
+                        canonical: android.hardware.common.fmq.SynchronizedReadWrite
+                        package: android.hardware.common.fmq
+                        type: SynchronizedReadWrite
               direction: out
             - name: deviceId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: streamId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
       constants:
         - name: STATUS_UNKNOWN
           type: int
@@ -111,18 +165,30 @@ interfaces:
             - name: event
               type:
                 name: TvInputEvent
+                binding:
+                    canonical: android.hardware.tv.input.TvInputEvent
+                    package: android.hardware.tv.input
+                    type: TvInputEvent
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: notifyTvMessageEvent
           transaction_code_offset: 1
           params:
             - name: event
               type:
                 name: TvMessageEvent
+                binding:
+                    canonical: android.hardware.tv.input.TvMessageEvent
+                    package: android.hardware.tv.input
+                    type: TvMessageEvent
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
 parcelables:
@@ -131,18 +197,34 @@ parcelables:
         - name: deviceId
           type:
             name: int
+            binding:
+                canonical: int
         - name: type
           type:
             name: TvInputType
+            binding:
+                canonical: android.hardware.tv.input.TvInputType
+                package: android.hardware.tv.input
+                type: TvInputType
         - name: portId
           type:
             name: int
+            binding:
+                canonical: int
         - name: cableConnectionStatus
           type:
             name: CableConnectionStatus
+            binding:
+                canonical: android.hardware.tv.input.CableConnectionStatus
+                package: android.hardware.tv.input
+                type: CableConnectionStatus
         - name: audioDevice
           type:
             name: AudioDevice
+            binding:
+                canonical: android.media.audio.common.AudioDevice
+                package: android.media.audio.common
+                type: AudioDevice
       annotations:
         - VintfStability
     - name: TvInputEvent
@@ -150,9 +232,17 @@ parcelables:
         - name: type
           type:
             name: TvInputEventType
+            binding:
+                canonical: android.hardware.tv.input.TvInputEventType
+                package: android.hardware.tv.input
+                type: TvInputEventType
         - name: deviceInfo
           type:
             name: TvInputDeviceInfo
+            binding:
+                canonical: android.hardware.tv.input.TvInputDeviceInfo
+                package: android.hardware.tv.input
+                type: TvInputDeviceInfo
       annotations:
         - VintfStability
     - name: TvMessage
@@ -160,12 +250,18 @@ parcelables:
         - name: subType
           type:
             name: String
+            binding:
+                canonical: String
         - name: groupId
           type:
             name: long
+            binding:
+                canonical: long
         - name: dataLengthBytes
           type:
             name: int
+            binding:
+                canonical: int
       constants:
         - name: NO_GROUP_ID
           type: long
@@ -177,16 +273,28 @@ parcelables:
         - name: type
           type:
             name: TvMessageEventType
+            binding:
+                canonical: android.hardware.tv.input.TvMessageEventType
+                package: android.hardware.tv.input
+                type: TvMessageEventType
         - name: streamId
           type:
             name: int
+            binding:
+                canonical: int
         - name: messages
           type:
             name: TvMessage
+            binding:
+                canonical: android.hardware.tv.input.TvMessage
+                package: android.hardware.tv.input
+                type: TvMessage
             is_array: true
         - name: deviceId
           type:
             name: int
+            binding:
+                canonical: int
       annotations:
         - VintfStability
     - name: TvStreamConfig
@@ -194,12 +302,18 @@ parcelables:
         - name: streamId
           type:
             name: int
+            binding:
+                canonical: int
         - name: maxVideoWidth
           type:
             name: int
+            binding:
+                canonical: int
         - name: maxVideoHeight
           type:
             name: int
+            binding:
+                canonical: int
       annotations:
         - VintfStability
 enums:

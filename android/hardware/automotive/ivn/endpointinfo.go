@@ -1,6 +1,7 @@
 package ivn
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -16,6 +17,7 @@ type EndpointInfo struct {
 var _ parcel.Parcelable = (*EndpointInfo)(nil)
 
 func (s *EndpointInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -23,7 +25,7 @@ func (s *EndpointInfo) MarshalParcel(
 	p.WriteString16(s.IpAddress)
 	p.WriteInt32(s.PortNumber)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.HardwareId.MarshalParcel(p); _err != nil {
+	if _err := s.HardwareId.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 

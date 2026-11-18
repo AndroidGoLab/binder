@@ -80,6 +80,7 @@ func (p *SharedSecretProxy) GetSharedSecretParameters(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -102,7 +103,7 @@ func (p *SharedSecretProxy) ComputeSharedSecret(
 			_data.WriteInt32(int32(len(params)))
 			for _, _item := range params {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -118,7 +119,7 @@ func (p *SharedSecretProxy) ComputeSharedSecret(
 					_data.WriteInt32(int32(len(params)))
 					for _, _item := range params {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _result, _err
 						}
 					}
@@ -146,6 +147,7 @@ func (p *SharedSecretProxy) ComputeSharedSecret(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -181,7 +183,7 @@ func (s *SharedSecretStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil

@@ -1,6 +1,7 @@
 package media
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -18,6 +19,7 @@ type CodecParams struct {
 var _ parcel.Parcelable = (*CodecParams)(nil)
 
 func (s *CodecParams) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -27,7 +29,7 @@ func (s *CodecParams) MarshalParcel(
 	p.WritePaddedByte(s.SamplingRateKHz)
 	p.WriteBool(s.DtxEnabled)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.CodecSpecificParams.MarshalParcel(p); _err != nil {
+	if _err := s.CodecSpecificParams.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 

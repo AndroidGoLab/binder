@@ -1,6 +1,7 @@
 package c2
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -17,6 +18,7 @@ type ValueRange struct {
 var _ parcel.Parcelable = (*ValueRange)(nil)
 
 func (s *ValueRange) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

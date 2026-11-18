@@ -58,7 +58,7 @@ func (p *GnssAntennaInfoListenerProxy) OnGnssAntennaInfoChanged(
 			_data.WriteInt32(int32(len(antennaInfos)))
 			for _, _item := range antennaInfos {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -74,7 +74,7 @@ func (p *GnssAntennaInfoListenerProxy) OnGnssAntennaInfoChanged(
 					_data.WriteInt32(int32(len(antennaInfos)))
 					for _, _item := range antennaInfos {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}

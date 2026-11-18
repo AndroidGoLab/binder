@@ -1,6 +1,7 @@
 package telephony
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type DataThrottlingRequest struct {
 var _ parcel.Parcelable = (*DataThrottlingRequest)(nil)
 
 func (s *DataThrottlingRequest) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.DataThrottlingAction)

@@ -58,11 +58,11 @@ func (p *AudioDeviceVolumeDispatcherProxy) DispatchDeviceVolumeChanged(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := device.MarshalParcel(_data); _err != nil {
+		if _err := device.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := vol.MarshalParcel(_data); _err != nil {
+		if _err := vol.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -71,12 +71,12 @@ func (p *AudioDeviceVolumeDispatcherProxy) DispatchDeviceVolumeChanged(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := device.MarshalParcel(_data); _err != nil {
+				if _err := device.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := vol.MarshalParcel(_data); _err != nil {
+				if _err := vol.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -111,11 +111,11 @@ func (p *AudioDeviceVolumeDispatcherProxy) DispatchDeviceVolumeAdjusted(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := device.MarshalParcel(_data); _err != nil {
+		if _err := device.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := vol.MarshalParcel(_data); _err != nil {
+		if _err := vol.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(direction)
@@ -126,12 +126,12 @@ func (p *AudioDeviceVolumeDispatcherProxy) DispatchDeviceVolumeAdjusted(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := device.MarshalParcel(_data); _err != nil {
+				if _err := device.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := vol.MarshalParcel(_data); _err != nil {
+				if _err := vol.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:

@@ -1,6 +1,7 @@
 package classification
 
 import (
+	"context"
 	assist "github.com/AndroidGoLab/binder/android/app/assist"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -14,11 +15,12 @@ type FieldClassificationRequest struct {
 var _ parcel.Parcelable = (*FieldClassificationRequest)(nil)
 
 func (s *FieldClassificationRequest) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	if s.AssistStructure != nil {
 		p.WriteInt32(1)
-		if _err := s.AssistStructure.MarshalParcel(p); _err != nil {
+		if _err := s.AssistStructure.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {

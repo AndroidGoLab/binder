@@ -13,73 +13,127 @@ interfaces:
             - name: connected
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onFillRequest
           transaction_code_offset: 1
           params:
             - name: request
               type:
                 name: FillRequest
+                binding:
+                    canonical: android.service.autofill.FillRequest
+                    package: android.service.autofill
+                    type: FillRequest
               direction: in
             - name: callback
               type:
                 name: IFillCallback
+                binding:
+                    canonical: android.service.autofill.IFillCallback
+                    package: android.service.autofill
+                    type: IFillCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onFillCredentialRequest
           transaction_code_offset: 2
           params:
             - name: request
               type:
                 name: FillRequest
+                binding:
+                    canonical: android.service.autofill.FillRequest
+                    package: android.service.autofill
+                    type: FillRequest
               direction: in
             - name: callback
               type:
                 name: IFillCallback
+                binding:
+                    canonical: android.service.autofill.IFillCallback
+                    package: android.service.autofill
+                    type: IFillCallback
               direction: in
             - name: client
               type:
                 name: IAutoFillManagerClient
+                binding:
+                    canonical: android.view.autofill.IAutoFillManagerClient
+                    package: android.view.autofill
+                    type: IAutoFillManagerClient
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onSaveRequest
           transaction_code_offset: 3
           params:
             - name: request
               type:
                 name: SaveRequest
+                binding:
+                    canonical: android.service.autofill.SaveRequest
+                    package: android.service.autofill
+                    type: SaveRequest
               direction: in
             - name: callback
               type:
                 name: ISaveCallback
+                binding:
+                    canonical: android.service.autofill.ISaveCallback
+                    package: android.service.autofill
+                    type: ISaveCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onSavedPasswordCountRequest
           transaction_code_offset: 4
           params:
             - name: receiver
               type:
                 name: IResultReceiver
+                binding:
+                    canonical: com.android.internal.os.IResultReceiver
+                    package: com.android.internal.os
+                    type: IResultReceiver
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onConvertCredentialRequest
           transaction_code_offset: 5
           params:
             - name: convertCredentialRequest
               type:
                 name: ConvertCredentialRequest
+                binding:
+                    canonical: android.service.autofill.ConvertCredentialRequest
+                    package: android.service.autofill
+                    type: ConvertCredentialRequest
               direction: in
             - name: convertCredentialCallback
               type:
                 name: IConvertCredentialCallback
+                binding:
+                    canonical: android.service.autofill.IConvertCredentialCallback
+                    package: android.service.autofill
+                    type: IConvertCredentialCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IAutofillFieldClassificationService
       descriptor: android.service.autofill.IAutofillFieldClassificationService
       oneway: true
@@ -90,41 +144,67 @@ interfaces:
             - name: callback
               type:
                 name: RemoteCallback
+                binding:
+                    canonical: android.os.RemoteCallback
+                    package: android.os
+                    type: RemoteCallback
               direction: in
             - name: actualValues
               type:
                 name: List
+                binding:
+                    canonical: List
                 type_args:
                     - name: AutofillValue
+                      binding:
+                        canonical: android.view.autofill.AutofillValue
+                        package: android.view.autofill
+                        type: AutofillValue
               direction: in
             - name: userDataValues
               type:
                 name: String
+                binding:
+                    canonical: String
                 is_array: true
               direction: in
             - name: categoryIds
               type:
                 name: String
+                binding:
+                    canonical: String
                 is_array: true
               direction: in
             - name: defaultAlgorithm
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: defaultArgs
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
             - name: algorithms
               type:
                 name: Map
+                binding:
+                    canonical: Map
               direction: in
             - name: args
               type:
                 name: Map
+                binding:
+                    canonical: Map
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IConvertCredentialCallback
       descriptor: android.service.autofill.IConvertCredentialCallback
       oneway: true
@@ -135,17 +215,27 @@ interfaces:
             - name: convertCredentialResponse
               type:
                 name: ConvertCredentialResponse
+                binding:
+                    canonical: android.service.autofill.ConvertCredentialResponse
+                    package: android.service.autofill
+                    type: ConvertCredentialResponse
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onFailure
           transaction_code_offset: 1
           params:
             - name: message
               type:
                 name: CharSequence
+                binding:
+                    canonical: CharSequence
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IFillCallback
       descriptor: android.service.autofill.IFillCallback
       oneway: true
@@ -156,29 +246,47 @@ interfaces:
             - name: cancellation
               type:
                 name: ICancellationSignal
+                binding:
+                    canonical: android.os.ICancellationSignal
+                    package: android.os
+                    type: ICancellationSignal
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onSuccess
           transaction_code_offset: 1
           params:
             - name: response
               type:
                 name: FillResponse
+                binding:
+                    canonical: android.service.autofill.FillResponse
+                    package: android.service.autofill
+                    type: FillResponse
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onFailure
           transaction_code_offset: 2
           params:
             - name: requestId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: message
               type:
                 name: CharSequence
+                binding:
+                    canonical: CharSequence
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IInlineSuggestionRenderService
       descriptor: android.service.autofill.IInlineSuggestionRenderService
       oneway: true
@@ -189,52 +297,86 @@ interfaces:
             - name: callback
               type:
                 name: IInlineSuggestionUiCallback
+                binding:
+                    canonical: android.service.autofill.IInlineSuggestionUiCallback
+                    package: android.service.autofill
+                    type: IInlineSuggestionUiCallback
               direction: in
             - name: presentation
               type:
                 name: InlinePresentation
+                binding:
+                    canonical: android.service.autofill.InlinePresentation
+                    package: android.service.autofill
+                    type: InlinePresentation
               direction: in
             - name: width
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: height
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: hostInputToken
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
               direction: in
             - name: displayId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: sessionId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getInlineSuggestionsRendererInfo
           transaction_code_offset: 1
           params:
             - name: callback
               type:
                 name: RemoteCallback
+                binding:
+                    canonical: android.os.RemoteCallback
+                    package: android.os
+                    type: RemoteCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: destroySuggestionViews
           transaction_code_offset: 2
           params:
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: sessionId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IInlineSuggestionUi
       descriptor: android.service.autofill.IInlineSuggestionUi
       oneway: true
@@ -245,12 +387,20 @@ interfaces:
             - name: callback
               type:
                 name: ISurfacePackageResultCallback
+                binding:
+                    canonical: android.service.autofill.ISurfacePackageResultCallback
+                    package: android.service.autofill
+                    type: ISurfacePackageResultCallback
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: releaseSurfaceControlViewHost
           transaction_code_offset: 1
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IInlineSuggestionUiCallback
       descriptor: android.service.autofill.IInlineSuggestionUiCallback
       oneway: true
@@ -259,54 +409,86 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onLongClick
           transaction_code_offset: 1
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onContent
           transaction_code_offset: 2
           params:
             - name: content
               type:
                 name: IInlineSuggestionUi
+                binding:
+                    canonical: android.service.autofill.IInlineSuggestionUi
+                    package: android.service.autofill
+                    type: IInlineSuggestionUi
               direction: in
             - name: surface
               type:
                 name: SurfaceControlViewHost.SurfacePackage
+                binding:
+                    canonical: android.view.SurfaceControlViewHost.SurfacePackage
+                    package: android.view
+                    type: SurfaceControlViewHost.SurfacePackage
               direction: in
             - name: width
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: height
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onError
           transaction_code_offset: 3
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onTransferTouchFocusToImeWindow
           transaction_code_offset: 4
           params:
             - name: sourceInputToken
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
               direction: in
             - name: displayId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onStartIntentSender
           transaction_code_offset: 5
           params:
             - name: intentSender
               type:
                 name: IntentSender
+                binding:
+                    canonical: android.content.IntentSender
+                    package: android.content
+                    type: IntentSender
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: ISaveCallback
       descriptor: android.service.autofill.ISaveCallback
       methods:
@@ -316,17 +498,27 @@ interfaces:
             - name: intentSender
               type:
                 name: IntentSender
+                binding:
+                    canonical: android.content.IntentSender
+                    package: android.content
+                    type: IntentSender
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onFailure
           transaction_code_offset: 1
           params:
             - name: message
               type:
                 name: CharSequence
+                binding:
+                    canonical: CharSequence
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: ISurfacePackageResultCallback
       descriptor: android.service.autofill.ISurfacePackageResultCallback
       oneway: true
@@ -337,9 +529,15 @@ interfaces:
             - name: result
               type:
                 name: SurfaceControlViewHost.SurfacePackage
+                binding:
+                    canonical: android.view.SurfaceControlViewHost.SurfacePackage
+                    package: android.view
+                    type: SurfaceControlViewHost.SurfacePackage
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
 parcelables:
     - name: ConvertCredentialRequest
       java_wire_format:

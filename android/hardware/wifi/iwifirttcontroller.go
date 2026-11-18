@@ -128,12 +128,12 @@ func (p *WifiRttControllerProxy) EnableResponder(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(cmdId)
 		_data.WriteInt32(1)
-		if _err := channelHint.MarshalParcel(_data); _err != nil {
+		if _err := channelHint.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(maxDurationInSeconds)
 		_data.WriteInt32(1)
-		if _err := info.MarshalParcel(_data); _err != nil {
+		if _err := info.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -144,14 +144,14 @@ func (p *WifiRttControllerProxy) EnableResponder(
 				_data.WriteInt32(cmdId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := channelHint.MarshalParcel(_data); _err != nil {
+				if _err := channelHint.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
 				_data.WriteInt32(maxDurationInSeconds)
 			case 3:
 				_data.WriteInt32(1)
-				if _err := info.MarshalParcel(_data); _err != nil {
+				if _err := info.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -181,6 +181,10 @@ func (p *WifiRttControllerProxy) GetBoundIface(
 ) (IWifiStaIface, error) {
 	var _result IWifiStaIface
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWifiRttController)
 
@@ -194,16 +198,24 @@ func (p *WifiRttControllerProxy) GetBoundIface(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
 
-	_handle, _err := _reply.ReadStrongBinder()
+	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
 		return _result, _err
 	}
-	_result = NewWifiStaIfaceProxy(binder.NewProxyBinder(p.Remote.Transport(), p.Remote.Identity(), _handle))
+	if _binder != nil {
+		_result = NewWifiStaIfaceProxy(_binder)
+	}
+
 	return _result, nil
 }
 
@@ -239,6 +251,7 @@ func (p *WifiRttControllerProxy) GetCapabilities(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -274,6 +287,7 @@ func (p *WifiRttControllerProxy) GetResponderInfo(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -298,7 +312,7 @@ func (p *WifiRttControllerProxy) RangeCancel(
 			_data.WriteInt32(int32(len(addrs)))
 			for _, _item := range addrs {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -316,7 +330,7 @@ func (p *WifiRttControllerProxy) RangeCancel(
 					_data.WriteInt32(int32(len(addrs)))
 					for _, _item := range addrs {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -364,7 +378,7 @@ func (p *WifiRttControllerProxy) RangeRequest(
 			_data.WriteInt32(int32(len(rttConfigs)))
 			for _, _item := range rttConfigs {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -382,7 +396,7 @@ func (p *WifiRttControllerProxy) RangeRequest(
 					_data.WriteInt32(int32(len(rttConfigs)))
 					for _, _item := range rttConfigs {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -414,6 +428,10 @@ func (p *WifiRttControllerProxy) RegisterEventCallback(
 	callback IWifiRttControllerEventCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWifiRttController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWifiRttController, MethodIWifiRttControllerRegisterEventCallback)
@@ -421,13 +439,17 @@ func (p *WifiRttControllerProxy) RegisterEventCallback(
 		"Landroid/hardware/wifi/IWifiRttControllerEventCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -442,6 +464,11 @@ func (p *WifiRttControllerProxy) RegisterEventCallback(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -466,7 +493,7 @@ func (p *WifiRttControllerProxy) SetLci(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(cmdId)
 		_data.WriteInt32(1)
-		if _err := lci.MarshalParcel(_data); _err != nil {
+		if _err := lci.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -477,7 +504,7 @@ func (p *WifiRttControllerProxy) SetLci(
 				_data.WriteInt32(cmdId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := lci.MarshalParcel(_data); _err != nil {
+				if _err := lci.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -518,7 +545,7 @@ func (p *WifiRttControllerProxy) SetLcr(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(cmdId)
 		_data.WriteInt32(1)
-		if _err := lcr.MarshalParcel(_data); _err != nil {
+		if _err := lcr.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -529,7 +556,7 @@ func (p *WifiRttControllerProxy) SetLcr(
 				_data.WriteInt32(cmdId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := lcr.MarshalParcel(_data); _err != nil {
+				if _err := lcr.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -634,12 +661,25 @@ func (s *WifiRttControllerStub) OnTransaction(
 	case TransactionIWifiRttControllerGetBoundIface:
 		_result, _err := s.Impl.GetBoundIface(ctx)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		binder.WriteBinderToParcel(ctx, _reply, _result.AsBinder(), s.Transport)
+		if _err := binder.WriteBinderToParcel(ctx, _reply, binder.InterfaceBinder(_result), s.Transport); _err != nil {
+			return nil, _err
+		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIWifiRttControllerGetCapabilities:
 		_result, _err := s.Impl.GetCapabilities(ctx)
@@ -650,7 +690,7 @@ func (s *WifiRttControllerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -663,7 +703,7 @@ func (s *WifiRttControllerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -738,19 +778,32 @@ func (s *WifiRttControllerStub) OnTransaction(
 	case TransactionIWifiRttControllerRegisterEventCallback:
 		var _arg_callback IWifiRttControllerEventCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewWifiRttControllerEventCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewWifiRttControllerEventCallbackProxy(_callbackBinder)
+			}
 		}
 		_err := s.Impl.RegisterEventCallback(ctx, _arg_callback)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIWifiRttControllerSetLci:
 		_arg_cmdId, _err := _data.ReadInt32()

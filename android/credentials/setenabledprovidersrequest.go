@@ -1,6 +1,7 @@
 package credentials
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -13,6 +14,7 @@ type SetEnabledProvidersRequest struct {
 var _ parcel.Parcelable = (*SetEnabledProvidersRequest)(nil)
 
 func (s *SetEnabledProvidersRequest) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteStringList(s.Providers)

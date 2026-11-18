@@ -1,6 +1,7 @@
 package app
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -17,6 +18,7 @@ type Vr2dDisplayProperties struct {
 var _ parcel.Parcelable = (*Vr2dDisplayProperties)(nil)
 
 func (s *Vr2dDisplayProperties) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.Width)

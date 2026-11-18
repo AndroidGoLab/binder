@@ -121,6 +121,7 @@ func (p *TunerFilterProxy) GetId(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -151,6 +152,7 @@ func (p *TunerFilterProxy) GetId64Bit(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -186,6 +188,7 @@ func (p *TunerFilterProxy) GetQueueDesc(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -202,7 +205,7 @@ func (p *TunerFilterProxy) Configure(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := settings.MarshalParcel(_data); _err != nil {
+		if _err := settings.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -211,7 +214,7 @@ func (p *TunerFilterProxy) Configure(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := settings.MarshalParcel(_data); _err != nil {
+				if _err := settings.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -331,7 +334,7 @@ func (p *TunerFilterProxy) ConfigureAvStreamType(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := avStreamType.MarshalParcel(_data); _err != nil {
+		if _err := avStreamType.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -340,7 +343,7 @@ func (p *TunerFilterProxy) ConfigureAvStreamType(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := avStreamType.MarshalParcel(_data); _err != nil {
+				if _err := avStreamType.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -388,6 +391,11 @@ func (p *TunerFilterProxy) GetAvSharedHandle(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+
+	_result, _err = _reply.ReadInt64()
+	if _err != nil {
+		return _result, _err
+	}
 	{
 		_nullInd, _err := _reply.ReadInt32()
 		if _err != nil {
@@ -400,10 +408,6 @@ func (p *TunerFilterProxy) GetAvSharedHandle(
 		}
 	}
 
-	_result, _err = _reply.ReadInt64()
-	if _err != nil {
-		return _result, _err
-	}
 	return _result, nil
 }
 
@@ -422,7 +426,7 @@ func (p *TunerFilterProxy) ReleaseAvHandle(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := handle.MarshalParcel(_data); _err != nil {
+		if _err := handle.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt64(avDataId)
@@ -432,7 +436,7 @@ func (p *TunerFilterProxy) ReleaseAvHandle(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := handle.MarshalParcel(_data); _err != nil {
+				if _err := handle.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -464,6 +468,10 @@ func (p *TunerFilterProxy) SetDataSource(
 	filter ITunerFilter,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITunerFilter)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITunerFilter, MethodITunerFilterSetDataSource)
@@ -471,13 +479,17 @@ func (p *TunerFilterProxy) SetDataSource(
 		"Landroid/media/tv/tuner/ITunerFilter;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, filter.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(filter), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, filter.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(filter), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -492,6 +504,11 @@ func (p *TunerFilterProxy) SetDataSource(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -627,6 +644,7 @@ func (p *TunerFilterProxy) AcquireSharedFilterToken(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -703,6 +721,7 @@ func (p *TunerFilterProxy) GetFilterType(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -719,7 +738,7 @@ func (p *TunerFilterProxy) SetDelayHint(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := hint.MarshalParcel(_data); _err != nil {
+		if _err := hint.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -728,7 +747,7 @@ func (p *TunerFilterProxy) SetDelayHint(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := hint.MarshalParcel(_data); _err != nil {
+				if _err := hint.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -805,7 +824,7 @@ func (s *TunerFilterStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -888,7 +907,7 @@ func (s *TunerFilterStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt64(_result)
 		_reply.WriteInt32(1)
-		if _err := _arg_avMemory.MarshalParcel(_reply); _err != nil {
+		if _err := _arg_avMemory.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -920,19 +939,32 @@ func (s *TunerFilterStub) OnTransaction(
 	case TransactionITunerFilterSetDataSource:
 		var _arg_filter ITunerFilter
 		{
-			_filterHandle, _err := _data.ReadStrongBinder()
+			_filterBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_filter = NewTunerFilterProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _filterHandle))
+			if _filterBinder != nil {
+				_arg_filter = NewTunerFilterProxy(_filterBinder)
+			}
 		}
 		_err := s.Impl.SetDataSource(ctx, _arg_filter)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionITunerFilterStart:
 		_err := s.Impl.Start(ctx)
@@ -1002,7 +1034,7 @@ func (s *TunerFilterStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil

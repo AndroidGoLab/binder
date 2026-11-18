@@ -1,6 +1,7 @@
 package common
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type PointerProperties struct {
 var _ parcel.Parcelable = (*PointerProperties)(nil)
 
 func (s *PointerProperties) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

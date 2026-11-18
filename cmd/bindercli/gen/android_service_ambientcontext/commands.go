@@ -17,6 +17,7 @@ import (
 	"github.com/AndroidGoLab/binder/cmd/bindercli/output"
 	"github.com/spf13/cobra"
 
+	ambientcontext2 "github.com/AndroidGoLab/binder/android/app/ambientcontext"
 	os2 "github.com/AndroidGoLab/binder/android/os"
 	"github.com/AndroidGoLab/binder/android/service/ambientcontext"
 )
@@ -32,8 +33,65 @@ func newCmdAndroidServiceAmbientcontextIAmbientContextDetectionService() *cobra.
 		Short: "android.service.ambientcontext.IAmbientContextDetectionService methods",
 	}
 
+	cmd.AddCommand(newCmdAndroidServiceAmbientcontextIAmbientContextDetectionService_StartDetection())
 	cmd.AddCommand(newCmdAndroidServiceAmbientcontextIAmbientContextDetectionService_StopDetection())
 	cmd.AddCommand(newCmdAndroidServiceAmbientcontextIAmbientContextDetectionService_QueryServiceStatus())
+
+	return cmd
+}
+
+func newCmdAndroidServiceAmbientcontextIAmbientContextDetectionService_StartDetection() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "start-detection",
+		Short: "Call StartDetection(request AmbientContextEventRequest, packageName string, detectionResultCallback RemoteCallback, statusCallback RemoteCallback)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.service.ambientcontext.IAmbientContextDetectionService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := ambientcontext.NewAmbientContextDetectionServiceProxy(svc)
+
+			var flagRequest ambientcontext2.AmbientContextEventRequest
+
+			flagPackageName, err := cmd.Flags().GetString("packageName")
+			if err != nil {
+				return fmt.Errorf("reading flag packageName: %w", err)
+			}
+
+			var flagDetectionResultCallback os2.RemoteCallback
+
+			var flagStatusCallback os2.RemoteCallback
+
+			err = svcProxy.StartDetection(ctx, flagRequest, flagPackageName, flagDetectionResultCallback, flagStatusCallback)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("packageName", "", "packageName (string)")
+	_ = cmd.MarkFlagRequired("packageName")
 
 	return cmd
 }

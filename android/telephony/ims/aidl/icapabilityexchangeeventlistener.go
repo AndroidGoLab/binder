@@ -3,7 +3,7 @@ package aidl
 import (
 	"context"
 	"fmt"
-	net "github.com/AndroidGoLab/binder/android/net"
+	types "github.com/AndroidGoLab/binder/android/net/types"
 	ims "github.com/AndroidGoLab/binder/android/telephony/ims"
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/parcel"
@@ -32,7 +32,7 @@ type ICapabilityExchangeEventListener interface {
 	OnRequestPublishCapabilities(ctx context.Context, publishTriggerType int32) error
 	OnUnpublish(ctx context.Context) error
 	OnPublishUpdated(ctx context.Context, details ims.SipDetails) error
-	OnRemoteCapabilityRequest(ctx context.Context, contactUri net.Uri, remoteCapabilities []string, cb IOptionsRequestCallback) error
+	OnRemoteCapabilityRequest(ctx context.Context, contactUri types.Uri, remoteCapabilities []string, cb IOptionsRequestCallback) error
 }
 
 type CapabilityExchangeEventListenerProxy struct {
@@ -112,7 +112,7 @@ func (p *CapabilityExchangeEventListenerProxy) OnPublishUpdated(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := details.MarshalParcel(_data); _err != nil {
+		if _err := details.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -121,7 +121,7 @@ func (p *CapabilityExchangeEventListenerProxy) OnPublishUpdated(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := details.MarshalParcel(_data); _err != nil {
+				if _err := details.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -139,11 +139,15 @@ func (p *CapabilityExchangeEventListenerProxy) OnPublishUpdated(
 
 func (p *CapabilityExchangeEventListenerProxy) OnRemoteCapabilityRequest(
 	ctx context.Context,
-	contactUri net.Uri,
+	contactUri types.Uri,
 	remoteCapabilities []string,
 	cb IOptionsRequestCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorICapabilityExchangeEventListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICapabilityExchangeEventListener, MethodICapabilityExchangeEventListenerOnRemoteCapabilityRequest)
@@ -154,7 +158,7 @@ func (p *CapabilityExchangeEventListenerProxy) OnRemoteCapabilityRequest(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := contactUri.MarshalParcel(_data); _err != nil {
+		if _err := contactUri.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		if remoteCapabilities == nil {
@@ -165,14 +169,16 @@ func (p *CapabilityExchangeEventListenerProxy) OnRemoteCapabilityRequest(
 				_data.WriteString16(_item)
 			}
 		}
-		binder.WriteBinderToParcel(ctx, _data, cb.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(cb), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := contactUri.MarshalParcel(_data); _err != nil {
+				if _err := contactUri.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -185,7 +191,9 @@ func (p *CapabilityExchangeEventListenerProxy) OnRemoteCapabilityRequest(
 					}
 				}
 			case 2:
-				binder.WriteBinderToParcel(ctx, _data, cb.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(cb), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -248,7 +256,7 @@ func (s *CapabilityExchangeEventListenerStub) OnTransaction(
 		_err := s.Impl.OnPublishUpdated(ctx, _arg_details)
 		return nil, _err
 	case TransactionICapabilityExchangeEventListenerOnRemoteCapabilityRequest:
-		var _arg_contactUri net.Uri
+		var _arg_contactUri types.Uri
 		{
 			_nullInd, _err := _data.ReadInt32()
 			if _err != nil {
@@ -281,11 +289,13 @@ func (s *CapabilityExchangeEventListenerStub) OnTransaction(
 		}
 		var _arg_cb IOptionsRequestCallback
 		{
-			_cbHandle, _err := _data.ReadStrongBinder()
+			_cbBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_cb = NewOptionsRequestCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _cbHandle))
+			if _cbBinder != nil {
+				_arg_cb = NewOptionsRequestCallbackProxy(_cbBinder)
+			}
 		}
 		_err := s.Impl.OnRemoteCapabilityRequest(ctx, _arg_contactUri, _arg_remoteCapabilities, _arg_cb)
 		return nil, _err
@@ -301,7 +311,7 @@ type ICapabilityExchangeEventListenerServer interface {
 	OnRequestPublishCapabilities(ctx context.Context, publishTriggerType int32) error
 	OnUnpublish(ctx context.Context) error
 	OnPublishUpdated(ctx context.Context, details ims.SipDetails) error
-	OnRemoteCapabilityRequest(ctx context.Context, contactUri net.Uri, remoteCapabilities []string, cb IOptionsRequestCallback) error
+	OnRemoteCapabilityRequest(ctx context.Context, contactUri types.Uri, remoteCapabilities []string, cb IOptionsRequestCallback) error
 }
 
 type capabilityExchangeEventListenerStubWrapper struct {
@@ -335,7 +345,7 @@ func (w *capabilityExchangeEventListenerStubWrapper) OnPublishUpdated(
 
 func (w *capabilityExchangeEventListenerStubWrapper) OnRemoteCapabilityRequest(
 	ctx context.Context,
-	contactUri net.Uri,
+	contactUri types.Uri,
 	remoteCapabilities []string,
 	cb IOptionsRequestCallback,
 ) error {

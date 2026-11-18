@@ -55,6 +55,10 @@ func (p *ControlsSubscriberProxy) OnSubscribe(
 	cs IControlsSubscription,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIControlsSubscriber)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIControlsSubscriber, MethodIControlsSubscriberOnSubscribe)
@@ -63,16 +67,24 @@ func (p *ControlsSubscriberProxy) OnSubscribe(
 		"Landroid/service/controls/IControlsSubscription;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
-		binder.WriteBinderToParcel(ctx, _data, cs.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+			return _err
+		}
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(cs), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, cs.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(cs), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -92,6 +104,10 @@ func (p *ControlsSubscriberProxy) OnNext(
 	c Control,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIControlsSubscriber)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIControlsSubscriber, MethodIControlsSubscriberOnNext)
@@ -100,9 +116,11 @@ func (p *ControlsSubscriberProxy) OnNext(
 		"Landroid/service/controls/Control;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(1)
-		if _err := c.MarshalParcel(_data); _err != nil {
+		if _err := c.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -110,10 +128,12 @@ func (p *ControlsSubscriberProxy) OnNext(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := c.MarshalParcel(_data); _err != nil {
+				if _err := c.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -135,6 +155,10 @@ func (p *ControlsSubscriberProxy) OnError(
 	s_ string,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIControlsSubscriber)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIControlsSubscriber, MethodIControlsSubscriberOnError)
@@ -143,14 +167,18 @@ func (p *ControlsSubscriberProxy) OnError(
 		"Ljava/lang/String;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteString16(s_)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteString16(s_)
 			}
@@ -171,6 +199,10 @@ func (p *ControlsSubscriberProxy) OnComplete(
 	token binder.IBinder,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIControlsSubscriber)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIControlsSubscriber, MethodIControlsSubscriberOnComplete)
@@ -178,13 +210,17 @@ func (p *ControlsSubscriberProxy) OnComplete(
 		"Landroid/os/IBinder;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -224,30 +260,32 @@ func (s *ControlsSubscriberStub) OnTransaction(
 	case TransactionIControlsSubscriberOnSubscribe:
 		var _arg_token binder.IBinder
 		{
-			_tokenHandle, _err := _data.ReadStrongBinder()
+			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_token = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _tokenHandle)
+			_arg_token = _tokenBinder
 		}
 		var _arg_cs IControlsSubscription
 		{
-			_csHandle, _err := _data.ReadStrongBinder()
+			_csBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_cs = NewControlsSubscriptionProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _csHandle))
+			if _csBinder != nil {
+				_arg_cs = NewControlsSubscriptionProxy(_csBinder)
+			}
 		}
 		_err := s.Impl.OnSubscribe(ctx, _arg_token, _arg_cs)
 		return nil, _err
 	case TransactionIControlsSubscriberOnNext:
 		var _arg_token binder.IBinder
 		{
-			_tokenHandle, _err := _data.ReadStrongBinder()
+			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_token = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _tokenHandle)
+			_arg_token = _tokenBinder
 		}
 		var _arg_c Control
 		{
@@ -266,11 +304,11 @@ func (s *ControlsSubscriberStub) OnTransaction(
 	case TransactionIControlsSubscriberOnError:
 		var _arg_token binder.IBinder
 		{
-			_tokenHandle, _err := _data.ReadStrongBinder()
+			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_token = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _tokenHandle)
+			_arg_token = _tokenBinder
 		}
 		_arg_s_, _err := _data.ReadString16()
 		if _err != nil {
@@ -281,11 +319,11 @@ func (s *ControlsSubscriberStub) OnTransaction(
 	case TransactionIControlsSubscriberOnComplete:
 		var _arg_token binder.IBinder
 		{
-			_tokenHandle, _err := _data.ReadStrongBinder()
+			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_token = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _tokenHandle)
+			_arg_token = _tokenBinder
 		}
 		_err := s.Impl.OnComplete(ctx, _arg_token)
 		return nil, _err

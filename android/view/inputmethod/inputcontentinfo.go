@@ -1,6 +1,7 @@
 package inputmethod
 
 import (
+	"context"
 	contentTypes "github.com/AndroidGoLab/binder/android/content/types"
 	types "github.com/AndroidGoLab/binder/android/net/types"
 	"github.com/AndroidGoLab/binder/parcel"
@@ -18,19 +19,22 @@ type InputContentInfo struct {
 var _ parcel.Parcelable = (*InputContentInfo)(nil)
 
 func (s *InputContentInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
-	if _err := s.Uri.MarshalParcel(p); _err != nil {
+	if _err := s.Uri.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(s.ContentUriOwnerUserId)
-	if _err := s.Description.MarshalParcel(p); _err != nil {
+	if _err := s.Description.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
-	if _err := s.Uri2.MarshalParcel(p); _err != nil {
+	if _err := s.Uri2.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
-	p.WriteNullStrongBinder() // null AsBinder()
+	if _err := p.WriteBinderReference(ctx, parcel.BinderReference{}); _err != nil {
+		return _err
+	}
 	return nil
 }
 
@@ -51,7 +55,7 @@ func (s *InputContentInfo) UnmarshalParcel(
 	if _err := s.Uri2.UnmarshalParcel(p); _err != nil {
 		return _err
 	}
-	if _, _, _binderErr := p.ReadNullableStrongBinder(); _binderErr != nil {
+	if _, _binderErr := p.ReadBinderReference(); _binderErr != nil {
 		return _binderErr
 	}
 	return nil

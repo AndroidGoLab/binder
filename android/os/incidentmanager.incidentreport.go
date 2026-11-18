@@ -1,6 +1,7 @@
 package os
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -12,6 +13,7 @@ type IncidentManagerIncidentReport struct {
 var _ parcel.Parcelable = (*IncidentManagerIncidentReport)(nil)
 
 func (s *IncidentManagerIncidentReport) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

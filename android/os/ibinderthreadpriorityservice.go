@@ -76,6 +76,7 @@ func (p *BinderThreadPriorityServiceProxy) GetThreadPriority(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -106,6 +107,7 @@ func (p *BinderThreadPriorityServiceProxy) GetThreadSchedulerGroup(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -114,6 +116,10 @@ func (p *BinderThreadPriorityServiceProxy) CallBack(
 	recurse IBinderThreadPriorityService,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIBinderThreadPriorityService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBinderThreadPriorityService, MethodIBinderThreadPriorityServiceCallBack)
@@ -121,13 +127,17 @@ func (p *BinderThreadPriorityServiceProxy) CallBack(
 		"Landroid/os/IBinderThreadPriorityService;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, recurse.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(recurse), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, recurse.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(recurse), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -142,6 +152,11 @@ func (p *BinderThreadPriorityServiceProxy) CallBack(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -156,6 +171,10 @@ func (p *BinderThreadPriorityServiceProxy) SetPriorityAndCallBack(
 	recurse IBinderThreadPriorityService,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIBinderThreadPriorityService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBinderThreadPriorityService, MethodIBinderThreadPriorityServiceSetPriorityAndCallBack)
@@ -165,7 +184,9 @@ func (p *BinderThreadPriorityServiceProxy) SetPriorityAndCallBack(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(priority)
-		binder.WriteBinderToParcel(ctx, _data, recurse.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(recurse), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -173,7 +194,9 @@ func (p *BinderThreadPriorityServiceProxy) SetPriorityAndCallBack(
 			case 0:
 				_data.WriteInt32(priority)
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, recurse.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(recurse), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -188,6 +211,11 @@ func (p *BinderThreadPriorityServiceProxy) SetPriorityAndCallBack(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -242,19 +270,32 @@ func (s *BinderThreadPriorityServiceStub) OnTransaction(
 	case TransactionIBinderThreadPriorityServiceCallBack:
 		var _arg_recurse IBinderThreadPriorityService
 		{
-			_recurseHandle, _err := _data.ReadStrongBinder()
+			_recurseBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_recurse = NewBinderThreadPriorityServiceProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _recurseHandle))
+			if _recurseBinder != nil {
+				_arg_recurse = NewBinderThreadPriorityServiceProxy(_recurseBinder)
+			}
 		}
 		_err := s.Impl.CallBack(ctx, _arg_recurse)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIBinderThreadPriorityServiceSetPriorityAndCallBack:
 		_arg_priority, _err := _data.ReadInt32()
@@ -263,19 +304,32 @@ func (s *BinderThreadPriorityServiceStub) OnTransaction(
 		}
 		var _arg_recurse IBinderThreadPriorityService
 		{
-			_recurseHandle, _err := _data.ReadStrongBinder()
+			_recurseBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_recurse = NewBinderThreadPriorityServiceProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _recurseHandle))
+			if _recurseBinder != nil {
+				_arg_recurse = NewBinderThreadPriorityServiceProxy(_recurseBinder)
+			}
 		}
 		_err = s.Impl.SetPriorityAndCallBack(ctx, _arg_priority, _arg_recurse)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

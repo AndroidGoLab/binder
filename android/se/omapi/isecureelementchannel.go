@@ -107,6 +107,7 @@ func (p *SecureElementChannelProxy) IsClosed(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -137,6 +138,7 @@ func (p *SecureElementChannelProxy) IsBasicChannel(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -167,6 +169,7 @@ func (p *SecureElementChannelProxy) GetSelectResponse(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -213,6 +216,7 @@ func (p *SecureElementChannelProxy) Transmit(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -243,6 +247,7 @@ func (p *SecureElementChannelProxy) SelectNext(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 

@@ -99,7 +99,7 @@ func (p *ResourceManagerServiceProxy) Config(
 			_data.WriteInt32(int32(len(policies)))
 			for _, _item := range policies {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -115,7 +115,7 @@ func (p *ResourceManagerServiceProxy) Config(
 					_data.WriteInt32(int32(len(policies)))
 					for _, _item := range policies {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -149,6 +149,10 @@ func (p *ResourceManagerServiceProxy) AddResource(
 	resources []MediaResourceParcel,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIResourceManagerService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIResourceManagerService, MethodIResourceManagerServiceAddResource)
@@ -159,17 +163,19 @@ func (p *ResourceManagerServiceProxy) AddResource(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := clientInfo.MarshalParcel(_data); _err != nil {
+		if _err := clientInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		binder.WriteBinderToParcel(ctx, _data, client.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		if resources == nil {
 			_data.WriteInt32(-1)
 		} else {
 			_data.WriteInt32(int32(len(resources)))
 			for _, _item := range resources {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -180,11 +186,13 @@ func (p *ResourceManagerServiceProxy) AddResource(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := clientInfo.MarshalParcel(_data); _err != nil {
+				if _err := clientInfo.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, client.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 2:
 				if resources == nil {
 					_data.WriteInt32(-1)
@@ -192,7 +200,7 @@ func (p *ResourceManagerServiceProxy) AddResource(
 					_data.WriteInt32(int32(len(resources)))
 					for _, _item := range resources {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -211,6 +219,11 @@ func (p *ResourceManagerServiceProxy) AddResource(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -234,7 +247,7 @@ func (p *ResourceManagerServiceProxy) RemoveResource(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := clientInfo.MarshalParcel(_data); _err != nil {
+		if _err := clientInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		if resources == nil {
@@ -243,7 +256,7 @@ func (p *ResourceManagerServiceProxy) RemoveResource(
 			_data.WriteInt32(int32(len(resources)))
 			for _, _item := range resources {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -254,7 +267,7 @@ func (p *ResourceManagerServiceProxy) RemoveResource(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := clientInfo.MarshalParcel(_data); _err != nil {
+				if _err := clientInfo.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -264,7 +277,7 @@ func (p *ResourceManagerServiceProxy) RemoveResource(
 					_data.WriteInt32(int32(len(resources)))
 					for _, _item := range resources {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -304,7 +317,7 @@ func (p *ResourceManagerServiceProxy) RemoveClient(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := clientInfo.MarshalParcel(_data); _err != nil {
+		if _err := clientInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -313,7 +326,7 @@ func (p *ResourceManagerServiceProxy) RemoveClient(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := clientInfo.MarshalParcel(_data); _err != nil {
+				if _err := clientInfo.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -354,7 +367,7 @@ func (p *ResourceManagerServiceProxy) ReclaimResource(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := clientInfo.MarshalParcel(_data); _err != nil {
+		if _err := clientInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		if resources == nil {
@@ -363,7 +376,7 @@ func (p *ResourceManagerServiceProxy) ReclaimResource(
 			_data.WriteInt32(int32(len(resources)))
 			for _, _item := range resources {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -374,7 +387,7 @@ func (p *ResourceManagerServiceProxy) ReclaimResource(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := clientInfo.MarshalParcel(_data); _err != nil {
+				if _err := clientInfo.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -384,7 +397,7 @@ func (p *ResourceManagerServiceProxy) ReclaimResource(
 					_data.WriteInt32(int32(len(resources)))
 					for _, _item := range resources {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _result, _err
 						}
 					}
@@ -412,6 +425,7 @@ func (p *ResourceManagerServiceProxy) ReclaimResource(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -469,6 +483,10 @@ func (p *ResourceManagerServiceProxy) OverrideProcessInfo(
 	oomScore int32,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIResourceManagerService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIResourceManagerService, MethodIResourceManagerServiceOverrideProcessInfo)
@@ -479,7 +497,9 @@ func (p *ResourceManagerServiceProxy) OverrideProcessInfo(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, client.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(pid)
 		_data.WriteInt32(procState)
 		_data.WriteInt32(oomScore)
@@ -488,7 +508,9 @@ func (p *ResourceManagerServiceProxy) OverrideProcessInfo(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, client.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(pid)
 			case 2:
@@ -509,6 +531,11 @@ func (p *ResourceManagerServiceProxy) OverrideProcessInfo(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -530,7 +557,7 @@ func (p *ResourceManagerServiceProxy) MarkClientForPendingRemoval(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := clientInfo.MarshalParcel(_data); _err != nil {
+		if _err := clientInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -539,7 +566,7 @@ func (p *ResourceManagerServiceProxy) MarkClientForPendingRemoval(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := clientInfo.MarshalParcel(_data); _err != nil {
+				if _err := clientInfo.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -618,7 +645,7 @@ func (p *ResourceManagerServiceProxy) NotifyClientCreated(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := clientInfo.MarshalParcel(_data); _err != nil {
+		if _err := clientInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -627,7 +654,7 @@ func (p *ResourceManagerServiceProxy) NotifyClientCreated(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := clientInfo.MarshalParcel(_data); _err != nil {
+				if _err := clientInfo.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -665,7 +692,7 @@ func (p *ResourceManagerServiceProxy) NotifyClientStarted(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := clientConfig.MarshalParcel(_data); _err != nil {
+		if _err := clientConfig.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -674,7 +701,7 @@ func (p *ResourceManagerServiceProxy) NotifyClientStarted(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := clientConfig.MarshalParcel(_data); _err != nil {
+				if _err := clientConfig.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -712,7 +739,7 @@ func (p *ResourceManagerServiceProxy) NotifyClientStopped(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := clientConfig.MarshalParcel(_data); _err != nil {
+		if _err := clientConfig.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -721,7 +748,7 @@ func (p *ResourceManagerServiceProxy) NotifyClientStopped(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := clientConfig.MarshalParcel(_data); _err != nil {
+				if _err := clientConfig.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -759,7 +786,7 @@ func (p *ResourceManagerServiceProxy) NotifyClientConfigChanged(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := clientConfig.MarshalParcel(_data); _err != nil {
+		if _err := clientConfig.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -768,7 +795,7 @@ func (p *ResourceManagerServiceProxy) NotifyClientConfigChanged(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := clientConfig.MarshalParcel(_data); _err != nil {
+				if _err := clientConfig.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -861,11 +888,13 @@ func (s *ResourceManagerServiceStub) OnTransaction(
 		}
 		var _arg_client IResourceManagerClient
 		{
-			_clientHandle, _err := _data.ReadStrongBinder()
+			_clientBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_client = NewResourceManagerClientProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _clientHandle))
+			if _clientBinder != nil {
+				_arg_client = NewResourceManagerClientProxy(_clientBinder)
+			}
 		}
 		var _arg_resources []MediaResourceParcel
 		{
@@ -890,11 +919,22 @@ func (s *ResourceManagerServiceStub) OnTransaction(
 		}
 		_err := s.Impl.AddResource(ctx, _arg_clientInfo, _arg_client, _arg_resources)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIResourceManagerServiceRemoveResource:
 		var _arg_clientInfo ClientInfoParcel
@@ -1022,11 +1062,13 @@ func (s *ResourceManagerServiceStub) OnTransaction(
 	case TransactionIResourceManagerServiceOverrideProcessInfo:
 		var _arg_client IResourceManagerClient
 		{
-			_clientHandle, _err := _data.ReadStrongBinder()
+			_clientBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_client = NewResourceManagerClientProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _clientHandle))
+			if _clientBinder != nil {
+				_arg_client = NewResourceManagerClientProxy(_clientBinder)
+			}
 		}
 		_arg_pid, _err := _data.ReadInt32()
 		if _err != nil {
@@ -1042,11 +1084,22 @@ func (s *ResourceManagerServiceStub) OnTransaction(
 		}
 		_err = s.Impl.OverrideProcessInfo(ctx, _arg_client, _arg_pid, _arg_procState, _arg_oomScore)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIResourceManagerServiceMarkClientForPendingRemoval:
 		var _arg_clientInfo ClientInfoParcel

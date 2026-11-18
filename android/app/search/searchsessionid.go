@@ -1,6 +1,7 @@
 package search
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type SearchSessionId struct {
 var _ parcel.Parcelable = (*SearchSessionId)(nil)
 
 func (s *SearchSessionId) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteString16(s.Id)

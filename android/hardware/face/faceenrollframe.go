@@ -1,6 +1,7 @@
 package face
 
 import (
+	"context"
 	biometricsFace "github.com/AndroidGoLab/binder/android/hardware/biometrics/face"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -15,11 +16,12 @@ type FaceEnrollFrame struct {
 var _ parcel.Parcelable = (*FaceEnrollFrame)(nil)
 
 func (s *FaceEnrollFrame) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	if s.Cell != nil {
 		p.WriteInt32(1)
-		if _err := s.Cell.MarshalParcel(p); _err != nil {
+		if _err := s.Cell.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {

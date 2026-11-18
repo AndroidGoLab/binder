@@ -1,6 +1,7 @@
 package audio
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -18,6 +19,7 @@ type AptxSinkBuffering struct {
 var _ parcel.Parcelable = (*AptxSinkBuffering)(nil)
 
 func (s *AptxSinkBuffering) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

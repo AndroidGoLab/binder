@@ -12,13 +12,19 @@ interfaces:
             - name: channelNumber
               type:
                 name: byte
+                binding:
+                    canonical: byte
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getAtr
           transaction_code_offset: 1
           return_type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: init
           transaction_code_offset: 2
@@ -26,27 +32,41 @@ interfaces:
             - name: clientCallback
               type:
                 name: ISecureElementCallback
+                binding:
+                    canonical: android.hardware.secure_element.ISecureElementCallback
+                    package: android.hardware.secure_element
+                    type: ISecureElementCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: isCardPresent
           transaction_code_offset: 3
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: openBasicChannel
           transaction_code_offset: 4
           params:
             - name: aid
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: p2
               type:
                 name: byte
+                binding:
+                    canonical: byte
               direction: in
           return_type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: openLogicalChannel
           transaction_code_offset: 5
@@ -54,28 +74,42 @@ interfaces:
             - name: aid
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: p2
               type:
                 name: byte
+                binding:
+                    canonical: byte
               direction: in
           return_type:
             name: LogicalChannelResponse
+            binding:
+                canonical: android.hardware.secure_element.LogicalChannelResponse
+                package: android.hardware.secure_element
+                type: LogicalChannelResponse
         - name: reset
           transaction_code_offset: 6
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: transmit
           transaction_code_offset: 7
           params:
             - name: data
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
       constants:
         - name: FAILED
@@ -104,13 +138,19 @@ interfaces:
             - name: connected
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
             - name: debugReason
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
 parcelables:
@@ -119,9 +159,13 @@ parcelables:
         - name: channelNumber
           type:
             name: byte
+            binding:
+                canonical: byte
         - name: selectResponse
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
       annotations:
         - VintfStability

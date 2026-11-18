@@ -60,6 +60,10 @@ func (p *WallpaperConnectionProxy) AttachEngine(
 	displayId int32,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWallpaperConnection)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWallpaperConnection, MethodIWallpaperConnectionAttachEngine)
@@ -68,14 +72,18 @@ func (p *WallpaperConnectionProxy) AttachEngine(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, engine.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(engine), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(displayId)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, engine.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(engine), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(displayId)
 			}
@@ -92,6 +100,11 @@ func (p *WallpaperConnectionProxy) AttachEngine(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -105,6 +118,10 @@ func (p *WallpaperConnectionProxy) EngineShown(
 	engine IWallpaperEngine,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWallpaperConnection)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWallpaperConnection, MethodIWallpaperConnectionEngineShown)
@@ -112,13 +129,17 @@ func (p *WallpaperConnectionProxy) EngineShown(
 		"Landroid/service/wallpaper/IWallpaperEngine;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, engine.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(engine), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, engine.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(engine), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -133,6 +154,11 @@ func (p *WallpaperConnectionProxy) EngineShown(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -184,6 +210,7 @@ func (p *WallpaperConnectionProxy) SetWallpaper(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -202,7 +229,7 @@ func (p *WallpaperConnectionProxy) OnWallpaperColorsChanged(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := colors.MarshalParcel(_data); _err != nil {
+		if _err := colors.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(displayId)
@@ -212,7 +239,7 @@ func (p *WallpaperConnectionProxy) OnWallpaperColorsChanged(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := colors.MarshalParcel(_data); _err != nil {
+				if _err := colors.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -256,11 +283,11 @@ func (p *WallpaperConnectionProxy) OnLocalWallpaperColorsChanged(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := area.MarshalParcel(_data); _err != nil {
+		if _err := area.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := colors.MarshalParcel(_data); _err != nil {
+		if _err := colors.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(displayId)
@@ -270,12 +297,12 @@ func (p *WallpaperConnectionProxy) OnLocalWallpaperColorsChanged(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := area.MarshalParcel(_data); _err != nil {
+				if _err := area.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := colors.MarshalParcel(_data); _err != nil {
+				if _err := colors.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
@@ -328,11 +355,13 @@ func (s *WallpaperConnectionStub) OnTransaction(
 	case TransactionIWallpaperConnectionAttachEngine:
 		var _arg_engine IWallpaperEngine
 		{
-			_engineHandle, _err := _data.ReadStrongBinder()
+			_engineBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_engine = NewWallpaperEngineProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _engineHandle))
+			if _engineBinder != nil {
+				_arg_engine = NewWallpaperEngineProxy(_engineBinder)
+			}
 		}
 		_arg_displayId, _err := _data.ReadInt32()
 		if _err != nil {
@@ -340,28 +369,52 @@ func (s *WallpaperConnectionStub) OnTransaction(
 		}
 		_err = s.Impl.AttachEngine(ctx, _arg_engine, _arg_displayId)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIWallpaperConnectionEngineShown:
 		var _arg_engine IWallpaperEngine
 		{
-			_engineHandle, _err := _data.ReadStrongBinder()
+			_engineBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_engine = NewWallpaperEngineProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _engineHandle))
+			if _engineBinder != nil {
+				_arg_engine = NewWallpaperEngineProxy(_engineBinder)
+			}
 		}
 		_err := s.Impl.EngineShown(ctx, _arg_engine)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIWallpaperConnectionSetWallpaper:
 		_arg_name, _err := _data.ReadString16()

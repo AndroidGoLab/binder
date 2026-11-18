@@ -53,11 +53,11 @@ func (p *PooledGraphicBufferAllocatorProxy) Allocate(
 	_data.WriteInterfaceToken(DescriptorIPooledGraphicBufferAllocator)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPooledGraphicBufferAllocator, MethodIPooledGraphicBufferAllocatorAllocate)
 	_compiledDescs := []string{
-		"Landroid/hardware/media/c2/IGraphicBufferAllocator/Description;",
+		"Landroid/hardware/media/c2/IPooledGraphicBufferAllocator$Description;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := desc.MarshalParcel(_data); _err != nil {
+		if _err := desc.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -66,7 +66,7 @@ func (p *PooledGraphicBufferAllocatorProxy) Allocate(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := desc.MarshalParcel(_data); _err != nil {
+				if _err := desc.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -97,6 +97,7 @@ func (p *PooledGraphicBufferAllocatorProxy) Allocate(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -143,6 +144,7 @@ func (p *PooledGraphicBufferAllocatorProxy) Deallocate(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -190,7 +192,7 @@ func (s *PooledGraphicBufferAllocatorStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil

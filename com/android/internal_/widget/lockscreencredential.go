@@ -1,6 +1,7 @@
 package widget
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type LockscreenCredential struct {
 var _ parcel.Parcelable = (*LockscreenCredential)(nil)
 
 func (s *LockscreenCredential) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.Type)

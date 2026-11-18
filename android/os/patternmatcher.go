@@ -1,6 +1,7 @@
 package os
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type PatternMatcher struct {
 var _ parcel.Parcelable = (*PatternMatcher)(nil)
 
 func (s *PatternMatcher) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteString16(s.Pattern)

@@ -12,31 +12,51 @@ interfaces:
             - name: outChannel
               type:
                 name: BitTube
+                binding:
+                    canonical: android.gui.BitTube
+                    package: android.gui
+                    type: BitTube
               direction: out
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setVsyncRate
           transaction_code_offset: 1
           params:
             - name: count
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: requestNextVsync
           transaction_code_offset: 2
           oneway: true
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getLatestVsyncEventData
           transaction_code_offset: 3
           return_type:
             name: ParcelableVsyncEventData
+            binding:
+                canonical: android.gui.ParcelableVsyncEventData
+                package: android.gui
+                type: ParcelableVsyncEventData
         - name: getSchedulingPolicy
           transaction_code_offset: 4
           return_type:
             name: SchedulingPolicy
+            binding:
+                canonical: android.gui.SchedulingPolicy
+                package: android.gui
+                type: SchedulingPolicy
     - name: IFpsListener
       descriptor: android.gui.IFpsListener
       oneway: true
@@ -47,8 +67,12 @@ interfaces:
             - name: fps
               type:
                 name: float
+                binding:
+                    canonical: float
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IHdrConversionConstants
       descriptor: android.gui.IHdrConversionConstants
       constants:
@@ -71,20 +95,32 @@ interfaces:
             - name: numberOfHdrLayers
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: maxW
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: maxH
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: flags
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: maxDesiredHdrSdrRatio
               type:
                 name: float
+                binding:
+                    canonical: float
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IRegionSamplingListener
       descriptor: android.gui.IRegionSamplingListener
       oneway: true
@@ -95,8 +131,12 @@ interfaces:
             - name: medianLuma
               type:
                 name: float
+                binding:
+                    canonical: float
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IScreenCaptureListener
       descriptor: android.gui.IScreenCaptureListener
       oneway: true
@@ -107,9 +147,15 @@ interfaces:
             - name: captureResults
               type:
                 name: ScreenCaptureResults
+                binding:
+                    canonical: android.gui.ScreenCaptureResults
+                    package: android.gui
+                    type: ScreenCaptureResults
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: ISurfaceComposer
       descriptor: android.gui.ISurfaceComposer
       methods:
@@ -117,28 +163,48 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: createDisplayEventConnection
           transaction_code_offset: 1
           params:
             - name: vsyncSource
               type:
                 name: VsyncSource
+                binding:
+                    canonical: android.gui.ISurfaceComposer.VsyncSource
+                    package: android.gui
+                    type: ISurfaceComposer.VsyncSource
             - name: eventRegistration
               type:
                 name: EventRegistration
+                binding:
+                    canonical: android.gui.ISurfaceComposer.EventRegistration
+                    package: android.gui
+                    type: ISurfaceComposer.EventRegistration
             - name: layerHandle
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
               annotations:
                 - nullable
           return_type:
             name: IDisplayEventConnection
+            binding:
+                canonical: android.gui.IDisplayEventConnection
+                package: android.gui
+                type: IDisplayEventConnection
           annotations:
             - nullable
         - name: createConnection
           transaction_code_offset: 2
           return_type:
             name: ISurfaceComposerClient
+            binding:
+                canonical: android.gui.ISurfaceComposerClient
+                package: android.gui
+                type: ISurfaceComposerClient
           annotations:
             - nullable
         - name: createDisplay
@@ -147,16 +213,24 @@ interfaces:
             - name: displayName
               type:
                 name: String
+                binding:
+                    canonical: String
               annotations:
                 - utf8InCpp
             - name: secure
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: requestedRefreshRate
               type:
                 name: float
+                binding:
+                    canonical: float
           return_type:
             name: IBinder
+            binding:
+                canonical: IBinder
           annotations:
             - nullable
         - name: destroyDisplay
@@ -165,12 +239,18 @@ interfaces:
             - name: display
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getPhysicalDisplayIds
           transaction_code_offset: 5
           return_type:
             name: long
+            binding:
+                canonical: long
             is_array: true
         - name: getPhysicalDisplayToken
           transaction_code_offset: 6
@@ -178,14 +258,22 @@ interfaces:
             - name: displayId
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: IBinder
+            binding:
+                canonical: IBinder
           annotations:
             - nullable
         - name: getSupportedFrameTimestamps
           transaction_code_offset: 7
           return_type:
             name: FrameEvent
+            binding:
+                canonical: android.gui.FrameEvent
+                package: android.gui
+                type: FrameEvent
             is_array: true
         - name: setPowerMode
           transaction_code_offset: 8
@@ -193,136 +281,222 @@ interfaces:
             - name: display
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
             - name: mode
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getDisplayStats
           transaction_code_offset: 9
           params:
             - name: display
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
               annotations:
                 - nullable
           return_type:
             name: DisplayStatInfo
+            binding:
+                canonical: android.gui.DisplayStatInfo
+                package: android.gui
+                type: DisplayStatInfo
         - name: getDisplayState
           transaction_code_offset: 10
           params:
             - name: display
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
           return_type:
             name: DisplayState
+            binding:
+                canonical: android.gui.DisplayState
+                package: android.gui
+                type: DisplayState
         - name: getStaticDisplayInfo
           transaction_code_offset: 11
           params:
             - name: displayId
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: StaticDisplayInfo
+            binding:
+                canonical: android.gui.StaticDisplayInfo
+                package: android.gui
+                type: StaticDisplayInfo
         - name: getDynamicDisplayInfoFromId
           transaction_code_offset: 12
           params:
             - name: displayId
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: DynamicDisplayInfo
+            binding:
+                canonical: android.gui.DynamicDisplayInfo
+                package: android.gui
+                type: DynamicDisplayInfo
         - name: getDynamicDisplayInfoFromToken
           transaction_code_offset: 13
           params:
             - name: display
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
           return_type:
             name: DynamicDisplayInfo
+            binding:
+                canonical: android.gui.DynamicDisplayInfo
+                package: android.gui
+                type: DynamicDisplayInfo
         - name: getDisplayNativePrimaries
           transaction_code_offset: 14
           params:
             - name: display
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
           return_type:
             name: DisplayPrimaries
+            binding:
+                canonical: android.gui.DisplayPrimaries
+                package: android.gui
+                type: DisplayPrimaries
         - name: setActiveColorMode
           transaction_code_offset: 15
           params:
             - name: display
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
             - name: colorMode
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setBootDisplayMode
           transaction_code_offset: 16
           params:
             - name: display
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
             - name: displayModeId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: clearBootDisplayMode
           transaction_code_offset: 17
           params:
             - name: display
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getBootDisplayModeSupport
           transaction_code_offset: 18
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: getHdrConversionCapabilities
           transaction_code_offset: 19
           return_type:
             name: List
+            binding:
+                canonical: List
             type_args:
                 - name: HdrConversionCapability
+                  binding:
+                    canonical: android.gui.HdrConversionCapability
+                    package: android.gui
+                    type: HdrConversionCapability
         - name: setHdrConversionStrategy
           transaction_code_offset: 20
           params:
             - name: hdrConversionStrategy
               type:
                 name: HdrConversionStrategy
+                binding:
+                    canonical: android.gui.HdrConversionStrategy
+                    package: android.gui
+                    type: HdrConversionStrategy
               direction: in
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: getHdrOutputConversionSupport
           transaction_code_offset: 21
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: setAutoLowLatencyMode
           transaction_code_offset: 22
           params:
             - name: display
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
             - name: "on"
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setGameContentType
           transaction_code_offset: 23
           params:
             - name: display
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
             - name: "on"
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: captureDisplay
           transaction_code_offset: 24
           oneway: true
@@ -330,12 +504,22 @@ interfaces:
             - name: args
               type:
                 name: DisplayCaptureArgs
+                binding:
+                    canonical: android.gui.DisplayCaptureArgs
+                    package: android.gui
+                    type: DisplayCaptureArgs
               direction: in
             - name: listener
               type:
                 name: IScreenCaptureListener
+                binding:
+                    canonical: android.gui.IScreenCaptureListener
+                    package: android.gui
+                    type: IScreenCaptureListener
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: captureDisplayById
           transaction_code_offset: 25
           oneway: true
@@ -343,24 +527,44 @@ interfaces:
             - name: displayId
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: args
               type:
                 name: CaptureArgs
+                binding:
+                    canonical: android.gui.CaptureArgs
+                    package: android.gui
+                    type: CaptureArgs
               direction: in
             - name: listener
               type:
                 name: IScreenCaptureListener
+                binding:
+                    canonical: android.gui.IScreenCaptureListener
+                    package: android.gui
+                    type: IScreenCaptureListener
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: captureLayersSync
           transaction_code_offset: 26
           params:
             - name: args
               type:
                 name: LayerCaptureArgs
+                binding:
+                    canonical: android.gui.LayerCaptureArgs
+                    package: android.gui
+                    type: LayerCaptureArgs
               direction: in
           return_type:
             name: ScreenCaptureResults
+            binding:
+                canonical: android.gui.ScreenCaptureResults
+                package: android.gui
+                type: ScreenCaptureResults
         - name: captureLayers
           transaction_code_offset: 27
           oneway: true
@@ -368,224 +572,380 @@ interfaces:
             - name: args
               type:
                 name: LayerCaptureArgs
+                binding:
+                    canonical: android.gui.LayerCaptureArgs
+                    package: android.gui
+                    type: LayerCaptureArgs
               direction: in
             - name: listener
               type:
                 name: IScreenCaptureListener
+                binding:
+                    canonical: android.gui.IScreenCaptureListener
+                    package: android.gui
+                    type: IScreenCaptureListener
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: clearAnimationFrameStats
           transaction_code_offset: 28
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getAnimationFrameStats
           transaction_code_offset: 29
           return_type:
             name: FrameStats
+            binding:
+                canonical: android.gui.FrameStats
+                package: android.gui
+                type: FrameStats
         - name: overrideHdrTypes
           transaction_code_offset: 30
           params:
             - name: display
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
             - name: hdrTypes
               type:
                 name: int
+                binding:
+                    canonical: int
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onPullAtom
           transaction_code_offset: 31
           params:
             - name: atomId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: PullAtomData
+            binding:
+                canonical: android.gui.PullAtomData
+                package: android.gui
+                type: PullAtomData
         - name: getLayerDebugInfo
           transaction_code_offset: 32
           return_type:
             name: List
+            binding:
+                canonical: List
             type_args:
                 - name: LayerDebugInfo
+                  binding:
+                    canonical: android.gui.LayerDebugInfo
+                    package: android.gui
+                    type: LayerDebugInfo
         - name: getCompositionPreference
           transaction_code_offset: 33
           return_type:
             name: CompositionPreference
+            binding:
+                canonical: android.gui.CompositionPreference
+                package: android.gui
+                type: CompositionPreference
         - name: getDisplayedContentSamplingAttributes
           transaction_code_offset: 34
           params:
             - name: display
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
           return_type:
             name: ContentSamplingAttributes
+            binding:
+                canonical: android.gui.ContentSamplingAttributes
+                package: android.gui
+                type: ContentSamplingAttributes
         - name: setDisplayContentSamplingEnabled
           transaction_code_offset: 35
           params:
             - name: display
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
             - name: enable
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: componentMask
               type:
                 name: byte
+                binding:
+                    canonical: byte
             - name: maxFrames
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getDisplayedContentSample
           transaction_code_offset: 36
           params:
             - name: display
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
             - name: maxFrames
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: timestamp
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: DisplayedFrameStats
+            binding:
+                canonical: android.gui.DisplayedFrameStats
+                package: android.gui
+                type: DisplayedFrameStats
         - name: getProtectedContentSupport
           transaction_code_offset: 37
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: isWideColorDisplay
           transaction_code_offset: 38
           params:
             - name: token
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: addRegionSamplingListener
           transaction_code_offset: 39
           params:
             - name: samplingArea
               type:
                 name: ARect
+                binding:
+                    canonical: android.gui.ARect
+                    package: android.gui
+                    type: ARect
               direction: in
             - name: stopLayerHandle
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
               annotations:
                 - nullable
             - name: listener
               type:
                 name: IRegionSamplingListener
+                binding:
+                    canonical: android.gui.IRegionSamplingListener
+                    package: android.gui
+                    type: IRegionSamplingListener
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: removeRegionSamplingListener
           transaction_code_offset: 40
           params:
             - name: listener
               type:
                 name: IRegionSamplingListener
+                binding:
+                    canonical: android.gui.IRegionSamplingListener
+                    package: android.gui
+                    type: IRegionSamplingListener
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: addFpsListener
           transaction_code_offset: 41
           params:
             - name: taskId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: listener
               type:
                 name: IFpsListener
+                binding:
+                    canonical: android.gui.IFpsListener
+                    package: android.gui
+                    type: IFpsListener
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: removeFpsListener
           transaction_code_offset: 42
           params:
             - name: listener
               type:
                 name: IFpsListener
+                binding:
+                    canonical: android.gui.IFpsListener
+                    package: android.gui
+                    type: IFpsListener
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: addTunnelModeEnabledListener
           transaction_code_offset: 43
           params:
             - name: listener
               type:
                 name: ITunnelModeEnabledListener
+                binding:
+                    canonical: android.gui.ITunnelModeEnabledListener
+                    package: android.gui
+                    type: ITunnelModeEnabledListener
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: removeTunnelModeEnabledListener
           transaction_code_offset: 44
           params:
             - name: listener
               type:
                 name: ITunnelModeEnabledListener
+                binding:
+                    canonical: android.gui.ITunnelModeEnabledListener
+                    package: android.gui
+                    type: ITunnelModeEnabledListener
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setDesiredDisplayModeSpecs
           transaction_code_offset: 45
           params:
             - name: displayToken
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
             - name: specs
               type:
                 name: DisplayModeSpecs
+                binding:
+                    canonical: android.gui.DisplayModeSpecs
+                    package: android.gui
+                    type: DisplayModeSpecs
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getDesiredDisplayModeSpecs
           transaction_code_offset: 46
           params:
             - name: displayToken
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
           return_type:
             name: DisplayModeSpecs
+            binding:
+                canonical: android.gui.DisplayModeSpecs
+                package: android.gui
+                type: DisplayModeSpecs
         - name: getDisplayBrightnessSupport
           transaction_code_offset: 47
           params:
             - name: displayToken
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: setDisplayBrightness
           transaction_code_offset: 48
           params:
             - name: displayToken
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
             - name: brightness
               type:
                 name: DisplayBrightness
+                binding:
+                    canonical: android.gui.DisplayBrightness
+                    package: android.gui
+                    type: DisplayBrightness
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: addHdrLayerInfoListener
           transaction_code_offset: 49
           params:
             - name: displayToken
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
             - name: listener
               type:
                 name: IHdrLayerInfoListener
+                binding:
+                    canonical: android.gui.IHdrLayerInfoListener
+                    package: android.gui
+                    type: IHdrLayerInfoListener
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: removeHdrLayerInfoListener
           transaction_code_offset: 50
           params:
             - name: displayToken
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
             - name: listener
               type:
                 name: IHdrLayerInfoListener
+                binding:
+                    canonical: android.gui.IHdrLayerInfoListener
+                    package: android.gui
+                    type: IHdrLayerInfoListener
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: notifyPowerBoost
           transaction_code_offset: 51
           oneway: true
@@ -593,8 +953,12 @@ interfaces:
             - name: boostId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setGlobalShadowSettings
           transaction_code_offset: 52
           oneway: true
@@ -602,30 +966,52 @@ interfaces:
             - name: ambientColor
               type:
                 name: Color
+                binding:
+                    canonical: android.gui.Color
+                    package: android.gui
+                    type: Color
               direction: in
             - name: spotColor
               type:
                 name: Color
+                binding:
+                    canonical: android.gui.Color
+                    package: android.gui
+                    type: Color
               direction: in
             - name: lightPosY
               type:
                 name: float
+                binding:
+                    canonical: float
             - name: lightPosZ
               type:
                 name: float
+                binding:
+                    canonical: float
             - name: lightRadius
               type:
                 name: float
+                binding:
+                    canonical: float
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getDisplayDecorationSupport
           transaction_code_offset: 53
           params:
             - name: displayToken
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
           return_type:
             name: DisplayDecorationSupport
+            binding:
+                canonical: android.gui.DisplayDecorationSupport
+                package: android.gui
+                type: DisplayDecorationSupport
           annotations:
             - nullable
         - name: setGameModeFrameRateOverride
@@ -634,22 +1020,34 @@ interfaces:
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: frameRate
               type:
                 name: float
+                binding:
+                    canonical: float
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setGameDefaultFrameRateOverride
           transaction_code_offset: 55
           params:
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: frameRate
               type:
                 name: float
+                binding:
+                    canonical: float
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: updateSmallAreaDetection
           transaction_code_offset: 56
           oneway: true
@@ -657,15 +1055,21 @@ interfaces:
             - name: appIds
               type:
                 name: int
+                binding:
+                    canonical: int
                 is_array: true
               direction: in
             - name: thresholds
               type:
                 name: float
+                binding:
+                    canonical: float
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setSmallAreaDetectionThreshold
           transaction_code_offset: 57
           oneway: true
@@ -673,85 +1077,139 @@ interfaces:
             - name: appId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: threshold
               type:
                 name: float
+                binding:
+                    canonical: float
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: enableRefreshRateOverlay
           transaction_code_offset: 58
           params:
             - name: active
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setDebugFlash
           transaction_code_offset: 59
           params:
             - name: delay
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: scheduleComposite
           transaction_code_offset: 60
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: scheduleCommit
           transaction_code_offset: 61
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: forceClientComposition
           transaction_code_offset: 62
           params:
             - name: enabled
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getGpuContextPriority
           transaction_code_offset: 63
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: getMaxAcquiredBufferCount
           transaction_code_offset: 64
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: addWindowInfosListener
           transaction_code_offset: 65
           params:
             - name: windowInfosListener
               type:
                 name: IWindowInfosListener
+                binding:
+                    canonical: android.gui.IWindowInfosListener
+                    package: android.gui
+                    type: IWindowInfosListener
           return_type:
             name: WindowInfosListenerInfo
+            binding:
+                canonical: android.gui.WindowInfosListenerInfo
+                package: android.gui
+                type: WindowInfosListenerInfo
         - name: removeWindowInfosListener
           transaction_code_offset: 66
           params:
             - name: windowInfosListener
               type:
                 name: IWindowInfosListener
+                binding:
+                    canonical: android.gui.IWindowInfosListener
+                    package: android.gui
+                    type: IWindowInfosListener
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getOverlaySupport
           transaction_code_offset: 67
           return_type:
             name: OverlayProperties
+            binding:
+                canonical: android.gui.OverlayProperties
+                package: android.gui
+                type: OverlayProperties
         - name: getStalledTransactionInfo
           transaction_code_offset: 68
           params:
             - name: pid
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: StalledTransactionInfo
+            binding:
+                canonical: android.gui.StalledTransactionInfo
+                package: android.gui
+                type: StalledTransactionInfo
           annotations:
             - nullable
         - name: getSchedulingPolicy
           transaction_code_offset: 69
           return_type:
             name: SchedulingPolicy
+            binding:
+                canonical: android.gui.SchedulingPolicy
+                package: android.gui
+                type: SchedulingPolicy
       nested_types:
         - ISurfaceComposer.VsyncSource
         - ISurfaceComposer.EventRegistration
@@ -764,58 +1222,98 @@ interfaces:
             - name: name
               type:
                 name: String
+                binding:
+                    canonical: String
               annotations:
                 - utf8InCpp
             - name: flags
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: parent
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
               annotations:
                 - nullable
             - name: metadata
               type:
                 name: LayerMetadata
+                binding:
+                    canonical: android.gui.LayerMetadata
+                    package: android.gui
+                    type: LayerMetadata
               direction: in
           return_type:
             name: CreateSurfaceResult
+            binding:
+                canonical: android.gui.CreateSurfaceResult
+                package: android.gui
+                type: CreateSurfaceResult
         - name: clearLayerFrameStats
           transaction_code_offset: 1
           params:
             - name: handle
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getLayerFrameStats
           transaction_code_offset: 2
           params:
             - name: handle
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
           return_type:
             name: FrameStats
+            binding:
+                canonical: android.gui.FrameStats
+                package: android.gui
+                type: FrameStats
         - name: mirrorSurface
           transaction_code_offset: 3
           params:
             - name: mirrorFromHandle
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
           return_type:
             name: CreateSurfaceResult
+            binding:
+                canonical: android.gui.CreateSurfaceResult
+                package: android.gui
+                type: CreateSurfaceResult
         - name: mirrorDisplay
           transaction_code_offset: 4
           params:
             - name: displayId
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: CreateSurfaceResult
+            binding:
+                canonical: android.gui.CreateSurfaceResult
+                package: android.gui
+                type: CreateSurfaceResult
         - name: getSchedulingPolicy
           transaction_code_offset: 5
           return_type:
             name: SchedulingPolicy
+            binding:
+                canonical: android.gui.SchedulingPolicy
+                package: android.gui
+                type: SchedulingPolicy
       constants:
         - name: eHidden
           type: int
@@ -872,8 +1370,12 @@ interfaces:
             - name: enabled
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IWindowInfosListener
       descriptor: android.gui.IWindowInfosListener
       oneway: true
@@ -884,9 +1386,15 @@ interfaces:
             - name: update
               type:
                 name: WindowInfosUpdate
+                binding:
+                    canonical: android.gui.WindowInfosUpdate
+                    package: android.gui
+                    type: WindowInfosUpdate
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IWindowInfosPublisher
       descriptor: android.gui.IWindowInfosPublisher
       oneway: true
@@ -897,11 +1405,17 @@ interfaces:
             - name: vsyncId
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: listenerId
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IWindowInfosReportedListener
       descriptor: android.gui.IWindowInfosReportedListener
       oneway: true
@@ -910,21 +1424,31 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: void
+            binding:
+                canonical: void
 parcelables:
     - name: ARect
       fields:
         - name: left
           type:
             name: int
+            binding:
+                canonical: int
         - name: top
           type:
             name: int
+            binding:
+                canonical: int
         - name: right
           type:
             name: int
+            binding:
+                canonical: int
         - name: bottom
           type:
             name: int
+            binding:
+                canonical: int
     - name: BitTube
     - name: CaptureArgs
       native_parcelable: true
@@ -933,76 +1457,118 @@ parcelables:
         - name: r
           type:
             name: float
+            binding:
+                canonical: float
         - name: g
           type:
             name: float
+            binding:
+                canonical: float
         - name: b
           type:
             name: float
+            binding:
+                canonical: float
         - name: a
           type:
             name: float
+            binding:
+                canonical: float
     - name: CompositionPreference
       fields:
         - name: defaultDataspace
           type:
             name: int
+            binding:
+                canonical: int
         - name: defaultPixelFormat
           type:
             name: int
+            binding:
+                canonical: int
         - name: wideColorGamutDataspace
           type:
             name: int
+            binding:
+                canonical: int
         - name: wideColorGamutPixelFormat
           type:
             name: int
+            binding:
+                canonical: int
     - name: ContentSamplingAttributes
       fields:
         - name: format
           type:
             name: int
+            binding:
+                canonical: int
         - name: dataspace
           type:
             name: int
+            binding:
+                canonical: int
         - name: componentMask
           type:
             name: byte
+            binding:
+                canonical: byte
     - name: CreateSurfaceResult
       fields:
         - name: handle
           type:
             name: IBinder
+            binding:
+                canonical: IBinder
         - name: layerId
           type:
             name: int
+            binding:
+                canonical: int
         - name: layerName
           type:
             name: String
+            binding:
+                canonical: String
         - name: transformHint
           type:
             name: int
+            binding:
+                canonical: int
     - name: DeviceProductInfo
       fields:
         - name: name
           type:
             name: String
+            binding:
+                canonical: String
           annotations:
             - utf8InCpp
         - name: manufacturerPnpId
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: productId
           type:
             name: String
+            binding:
+                canonical: String
           annotations:
             - utf8InCpp
         - name: manufactureOrModelDate
           type:
             name: ManufactureOrModelDate
+            binding:
+                canonical: android.gui.DeviceProductInfo.ManufactureOrModelDate
+                package: android.gui
+                type: DeviceProductInfo.ManufactureOrModelDate
         - name: relativeAddress
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
       nested_types:
         - DeviceProductInfo.ModelYear
@@ -1014,36 +1580,56 @@ parcelables:
         - name: manufactureYear
           type:
             name: ManufactureYear
+            binding:
+                canonical: android.gui.DeviceProductInfo.ManufactureYear
+                package: android.gui
+                type: DeviceProductInfo.ManufactureYear
         - name: week
           type:
             name: int
+            binding:
+                canonical: int
     - name: DeviceProductInfo.ManufactureYear
       fields:
         - name: modelYear
           type:
             name: ModelYear
+            binding:
+                canonical: android.gui.DeviceProductInfo.ModelYear
+                package: android.gui
+                type: DeviceProductInfo.ModelYear
     - name: DeviceProductInfo.ModelYear
       fields:
         - name: year
           type:
             name: int
+            binding:
+                canonical: int
     - name: DisplayBrightness
       fields:
         - name: sdrWhitePoint
           type:
             name: float
+            binding:
+                canonical: float
           default_value: 0f
         - name: sdrWhitePointNits
           type:
             name: float
+            binding:
+                canonical: float
           default_value: -1f
         - name: displayBrightness
           type:
             name: float
+            binding:
+                canonical: float
           default_value: 0f
         - name: displayBrightnessNits
           type:
             name: float
+            binding:
+                canonical: float
           default_value: -1f
     - name: DisplayCaptureArgs
     - name: DisplayDecorationSupport
@@ -1051,68 +1637,108 @@ parcelables:
         - name: format
           type:
             name: int
+            binding:
+                canonical: int
         - name: alphaInterpretation
           type:
             name: int
+            binding:
+                canonical: int
     - name: DisplayInfo
     - name: DisplayMode
       fields:
         - name: id
           type:
             name: int
+            binding:
+                canonical: int
         - name: resolution
           type:
             name: Size
+            binding:
+                canonical: android.gui.Size
+                package: android.gui
+                type: Size
         - name: xDpi
           type:
             name: float
+            binding:
+                canonical: float
           default_value: 0.0f
         - name: yDpi
           type:
             name: float
+            binding:
+                canonical: float
           default_value: 0.0f
         - name: supportedHdrTypes
           type:
             name: int
+            binding:
+                canonical: int
             is_array: true
         - name: peakRefreshRate
           type:
             name: float
+            binding:
+                canonical: float
           default_value: 0.0f
         - name: vsyncRate
           type:
             name: float
+            binding:
+                canonical: float
           default_value: 0.0f
         - name: appVsyncOffset
           type:
             name: long
+            binding:
+                canonical: long
           default_value: "0"
         - name: sfVsyncOffset
           type:
             name: long
+            binding:
+                canonical: long
           default_value: "0"
         - name: presentationDeadline
           type:
             name: long
+            binding:
+                canonical: long
           default_value: "0"
         - name: group
           type:
             name: int
+            binding:
+                canonical: int
           default_value: "-1"
     - name: DisplayModeSpecs
       fields:
         - name: defaultMode
           type:
             name: int
+            binding:
+                canonical: int
         - name: allowGroupSwitching
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: primaryRanges
           type:
             name: RefreshRateRanges
+            binding:
+                canonical: android.gui.DisplayModeSpecs.RefreshRateRanges
+                package: android.gui
+                type: DisplayModeSpecs.RefreshRateRanges
         - name: appRequestRanges
           type:
             name: RefreshRateRanges
+            binding:
+                canonical: android.gui.DisplayModeSpecs.RefreshRateRanges
+                package: android.gui
+                type: DisplayModeSpecs.RefreshRateRanges
       nested_types:
         - DisplayModeSpecs.RefreshRateRanges
     - name: DisplayModeSpecs.RefreshRateRanges
@@ -1120,9 +1746,17 @@ parcelables:
         - name: physical
           type:
             name: RefreshRateRange
+            binding:
+                canonical: android.gui.DisplayModeSpecs.RefreshRateRanges.RefreshRateRange
+                package: android.gui
+                type: DisplayModeSpecs.RefreshRateRanges.RefreshRateRange
         - name: render
           type:
             name: RefreshRateRange
+            binding:
+                canonical: android.gui.DisplayModeSpecs.RefreshRateRanges.RefreshRateRange
+                package: android.gui
+                type: DisplayModeSpecs.RefreshRateRanges.RefreshRateRange
       nested_types:
         - DisplayModeSpecs.RefreshRateRanges.RefreshRateRange
     - name: DisplayModeSpecs.RefreshRateRanges.RefreshRateRange
@@ -1130,23 +1764,43 @@ parcelables:
         - name: min
           type:
             name: float
+            binding:
+                canonical: float
         - name: max
           type:
             name: float
+            binding:
+                canonical: float
     - name: DisplayPrimaries
       fields:
         - name: red
           type:
             name: CieXyz
+            binding:
+                canonical: android.gui.DisplayPrimaries.CieXyz
+                package: android.gui
+                type: DisplayPrimaries.CieXyz
         - name: green
           type:
             name: CieXyz
+            binding:
+                canonical: android.gui.DisplayPrimaries.CieXyz
+                package: android.gui
+                type: DisplayPrimaries.CieXyz
         - name: blue
           type:
             name: CieXyz
+            binding:
+                canonical: android.gui.DisplayPrimaries.CieXyz
+                package: android.gui
+                type: DisplayPrimaries.CieXyz
         - name: white
           type:
             name: CieXyz
+            binding:
+                canonical: android.gui.DisplayPrimaries.CieXyz
+                package: android.gui
+                type: DisplayPrimaries.CieXyz
       nested_types:
         - DisplayPrimaries.CieXyz
     - name: DisplayPrimaries.CieXyz
@@ -1154,146 +1808,228 @@ parcelables:
         - name: X
           type:
             name: float
+            binding:
+                canonical: float
         - name: "Y"
           type:
             name: float
+            binding:
+                canonical: float
         - name: Z
           type:
             name: float
+            binding:
+                canonical: float
     - name: DisplayStatInfo
       fields:
         - name: vsyncTime
           type:
             name: long
+            binding:
+                canonical: long
         - name: vsyncPeriod
           type:
             name: long
+            binding:
+                canonical: long
     - name: DisplayState
       fields:
         - name: layerStack
           type:
             name: int
+            binding:
+                canonical: int
         - name: orientation
           type:
             name: Rotation
+            binding:
+                canonical: android.gui.Rotation
+                package: android.gui
+                type: Rotation
           default_value: Rotation.Rotation0
         - name: layerStackSpaceRect
           type:
             name: Size
+            binding:
+                canonical: android.gui.Size
+                package: android.gui
+                type: Size
     - name: DisplayedFrameStats
       fields:
         - name: numFrames
           type:
             name: long
+            binding:
+                canonical: long
           default_value: "0"
         - name: component_0_sample
           type:
             name: long
+            binding:
+                canonical: long
             is_array: true
         - name: component_1_sample
           type:
             name: long
+            binding:
+                canonical: long
             is_array: true
         - name: component_2_sample
           type:
             name: long
+            binding:
+                canonical: long
             is_array: true
         - name: component_3_sample
           type:
             name: long
+            binding:
+                canonical: long
             is_array: true
     - name: DynamicDisplayInfo
       fields:
         - name: supportedDisplayModes
           type:
             name: List
+            binding:
+                canonical: List
             type_args:
                 - name: DisplayMode
+                  binding:
+                    canonical: android.gui.DisplayMode
+                    package: android.gui
+                    type: DisplayMode
         - name: activeDisplayModeId
           type:
             name: int
+            binding:
+                canonical: int
         - name: renderFrameRate
           type:
             name: float
+            binding:
+                canonical: float
         - name: supportedColorModes
           type:
             name: int
+            binding:
+                canonical: int
             is_array: true
         - name: activeColorMode
           type:
             name: int
+            binding:
+                canonical: int
         - name: hdrCapabilities
           type:
             name: HdrCapabilities
+            binding:
+                canonical: android.gui.HdrCapabilities
+                package: android.gui
+                type: HdrCapabilities
         - name: autoLowLatencyModeSupported
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: gameContentTypeSupported
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: preferredBootDisplayMode
           type:
             name: int
+            binding:
+                canonical: int
     - name: FocusRequest
       fields:
         - name: token
           type:
             name: IBinder
+            binding:
+                canonical: IBinder
           annotations:
             - nullable
         - name: windowName
           type:
             name: String
+            binding:
+                canonical: String
           annotations:
             - utf8InCpp
         - name: timestamp
           type:
             name: long
+            binding:
+                canonical: long
         - name: displayId
           type:
             name: int
+            binding:
+                canonical: int
     - name: FrameStats
       fields:
         - name: refreshPeriodNano
           type:
             name: long
+            binding:
+                canonical: long
         - name: desiredPresentTimesNano
           type:
             name: long
+            binding:
+                canonical: long
             is_array: true
         - name: actualPresentTimesNano
           type:
             name: long
+            binding:
+                canonical: long
             is_array: true
         - name: frameReadyTimesNano
           type:
             name: long
+            binding:
+                canonical: long
             is_array: true
     - name: FrameTimelineInfo
       fields:
         - name: vsyncId
           type:
             name: long
+            binding:
+                canonical: long
           default_value: INVALID_VSYNC_ID
         - name: inputEventId
           type:
             name: int
+            binding:
+                canonical: int
           default_value: "0"
         - name: startTimeNanos
           type:
             name: long
+            binding:
+                canonical: long
           default_value: "0"
         - name: useForRefreshRateSelection
           type:
             name: boolean
+            binding:
+                canonical: boolean
           default_value: "false"
         - name: skippedFrameVsyncId
           type:
             name: long
+            binding:
+                canonical: long
           default_value: INVALID_VSYNC_ID
         - name: skippedFrameStartTimeNanos
           type:
             name: long
+            binding:
+                canonical: long
           default_value: "0"
       constants:
         - name: INVALID_VSYNC_ID
@@ -1304,42 +2040,62 @@ parcelables:
         - name: supportedHdrTypes
           type:
             name: int
+            binding:
+                canonical: int
             is_array: true
         - name: maxLuminance
           type:
             name: float
+            binding:
+                canonical: float
         - name: maxAverageLuminance
           type:
             name: float
+            binding:
+                canonical: float
         - name: minLuminance
           type:
             name: float
+            binding:
+                canonical: float
     - name: HdrConversionCapability
       fields:
         - name: sourceType
           type:
             name: int
+            binding:
+                canonical: int
         - name: outputType
           type:
             name: int
+            binding:
+                canonical: int
         - name: addsLatency
           type:
             name: boolean
+            binding:
+                canonical: boolean
     - name: InputApplicationInfo
       fields:
         - name: token
           type:
             name: IBinder
+            binding:
+                canonical: IBinder
           annotations:
             - nullable
         - name: name
           type:
             name: String
+            binding:
+                canonical: String
           annotations:
             - utf8InCpp
         - name: dispatchingTimeoutMillis
           type:
             name: long
+            binding:
+                canonical: long
     - name: LayerCaptureArgs
       native_parcelable: true
     - name: LayerDebugInfo
@@ -1349,10 +2105,16 @@ parcelables:
         - name: combinations
           type:
             name: SupportedBufferCombinations
+            binding:
+                canonical: android.gui.OverlayProperties.SupportedBufferCombinations
+                package: android.gui
+                type: OverlayProperties.SupportedBufferCombinations
             is_array: true
         - name: supportMixedColorSpaces
           type:
             name: boolean
+            binding:
+                canonical: boolean
       nested_types:
         - OverlayProperties.SupportedBufferCombinations
     - name: OverlayProperties.SupportedBufferCombinations
@@ -1360,18 +2122,26 @@ parcelables:
         - name: pixelFormats
           type:
             name: int
+            binding:
+                canonical: int
             is_array: true
         - name: standards
           type:
             name: int
+            binding:
+                canonical: int
             is_array: true
         - name: transfers
           type:
             name: int
+            binding:
+                canonical: int
             is_array: true
         - name: ranges
           type:
             name: int
+            binding:
+                canonical: int
             is_array: true
     - name: ParcelableVsyncEventData
     - name: PullAtomData
@@ -1379,18 +2149,26 @@ parcelables:
         - name: data
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: success
           type:
             name: boolean
+            binding:
+                canonical: boolean
     - name: SchedulingPolicy
       fields:
         - name: policy
           type:
             name: int
+            binding:
+                canonical: int
         - name: priority
           type:
             name: int
+            binding:
+                canonical: int
     - name: ScreenCaptureResults
       native_parcelable: true
     - name: Size
@@ -1398,56 +2176,88 @@ parcelables:
         - name: width
           type:
             name: int
+            binding:
+                canonical: int
           default_value: "-1"
         - name: height
           type:
             name: int
+            binding:
+                canonical: int
           default_value: "-1"
     - name: StalledTransactionInfo
       fields:
         - name: layerName
           type:
             name: String
+            binding:
+                canonical: String
         - name: bufferId
           type:
             name: long
+            binding:
+                canonical: long
         - name: frameNumber
           type:
             name: long
+            binding:
+                canonical: long
     - name: StaticDisplayInfo
       fields:
         - name: connectionType
           type:
             name: DisplayConnectionType
+            binding:
+                canonical: android.gui.DisplayConnectionType
+                package: android.gui
+                type: DisplayConnectionType
           default_value: DisplayConnectionType.Internal
         - name: density
           type:
             name: float
+            binding:
+                canonical: float
         - name: secure
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: deviceProductInfo
           type:
             name: DeviceProductInfo
+            binding:
+                canonical: android.gui.DeviceProductInfo
+                package: android.gui
+                type: DeviceProductInfo
           annotations:
             - nullable
         - name: installOrientation
           type:
             name: Rotation
+            binding:
+                canonical: android.gui.Rotation
+                package: android.gui
+                type: Rotation
           default_value: Rotation.Rotation0
     - name: TrustedPresentationThresholds
       fields:
         - name: minAlpha
           type:
             name: float
+            binding:
+                canonical: float
           default_value: -1.0f
         - name: minFractionRendered
           type:
             name: float
+            binding:
+                canonical: float
           default_value: -1.0f
         - name: stabilityRequirementMs
           type:
             name: int
+            binding:
+                canonical: int
           default_value: "0"
     - name: WindowInfo
     - name: WindowInfosListenerInfo
@@ -1455,9 +2265,15 @@ parcelables:
         - name: listenerId
           type:
             name: long
+            binding:
+                canonical: long
         - name: windowInfosPublisher
           type:
             name: IWindowInfosPublisher
+            binding:
+                canonical: android.gui.IWindowInfosPublisher
+                package: android.gui
+                type: IWindowInfosPublisher
     - name: WindowInfosUpdate
 enums:
     - name: CachingHint
@@ -1469,6 +2285,15 @@ enums:
           value: "1"
       annotations:
         - Backing
+    - name: DeviceProductInfo.ManufactureOrModelDate.Tag
+      backing_type: int
+      values:
+        - name: modelYear
+          value: ""
+        - name: manufactureYear
+          value: ""
+        - name: manufactureWeekAndYear
+          value: ""
     - name: DisplayConnectionType
       backing_type: int
       values:
@@ -1516,6 +2341,15 @@ enums:
           value: "10"
       annotations:
         - Backing
+    - name: HdrConversionStrategy.Tag
+      backing_type: int
+      values:
+        - name: passthrough
+          value: ""
+        - name: autoAllowedHdrTypes
+          value: ""
+        - name: forceHdrConversion
+          value: ""
     - name: ISurfaceComposer.EventRegistration
       backing_type: ""
       values:
@@ -1562,22 +2396,44 @@ unions:
         - name: modelYear
           type:
             name: ModelYear
+            binding:
+                canonical: android.gui.DeviceProductInfo.ModelYear
+                package: android.gui
+                type: DeviceProductInfo.ModelYear
         - name: manufactureYear
           type:
             name: ManufactureYear
+            binding:
+                canonical: android.gui.DeviceProductInfo.ManufactureYear
+                package: android.gui
+                type: DeviceProductInfo.ManufactureYear
         - name: manufactureWeekAndYear
           type:
             name: ManufactureWeekAndYear
+            binding:
+                canonical: android.gui.DeviceProductInfo.ManufactureWeekAndYear
+                package: android.gui
+                type: DeviceProductInfo.ManufactureWeekAndYear
+      nested_types:
+        - DeviceProductInfo.ManufactureOrModelDate.Tag
     - name: HdrConversionStrategy
       fields:
         - name: passthrough
           type:
             name: boolean
+            binding:
+                canonical: boolean
           default_value: "true"
         - name: autoAllowedHdrTypes
           type:
             name: int
+            binding:
+                canonical: int
             is_array: true
         - name: forceHdrConversion
           type:
             name: int
+            binding:
+                canonical: int
+      nested_types:
+        - HdrConversionStrategy.Tag

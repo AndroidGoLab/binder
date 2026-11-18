@@ -13,57 +13,97 @@ interfaces:
             - name: debug
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: verbose
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onDisconnected
           transaction_code_offset: 1
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onFillRequest
           transaction_code_offset: 2
           params:
             - name: sessionId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: autofillManagerClient
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
               direction: in
             - name: taskId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: activityComponent
               type:
                 name: ComponentName
+                binding:
+                    canonical: android.content.ComponentName
+                    package: android.content
+                    type: ComponentName
               direction: in
             - name: focusedId
               type:
                 name: AutofillId
+                binding:
+                    canonical: android.view.autofill.AutofillId
+                    package: android.view.autofill
+                    type: AutofillId
               direction: in
             - name: focusedValue
               type:
                 name: AutofillValue
+                binding:
+                    canonical: android.view.autofill.AutofillValue
+                    package: android.view.autofill
+                    type: AutofillValue
               direction: in
             - name: requestTime
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: inlineSuggestionsRequest
               type:
                 name: InlineSuggestionsRequest
+                binding:
+                    canonical: android.view.inputmethod.InlineSuggestionsRequest
+                    package: android.view.inputmethod
+                    type: InlineSuggestionsRequest
               direction: in
             - name: callback
               type:
                 name: IFillCallback
+                binding:
+                    canonical: android.service.autofill.augmented.IFillCallback
+                    package: android.service.autofill.augmented
+                    type: IFillCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onDestroyAllFillWindowsRequest
           transaction_code_offset: 3
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IFillCallback
       descriptor: android.service.autofill.augmented.IFillCallback
       methods:
@@ -73,34 +113,58 @@ interfaces:
             - name: cancellation
               type:
                 name: ICancellationSignal
+                binding:
+                    canonical: android.os.ICancellationSignal
+                    package: android.os
+                    type: ICancellationSignal
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onSuccess
           transaction_code_offset: 1
           params:
             - name: inlineSuggestionsData
               type:
                 name: List
+                binding:
+                    canonical: List
                 is_nullable: true
                 type_args:
                     - name: Dataset
+                      binding:
+                        canonical: android.service.autofill.Dataset
+                        package: android.service.autofill
+                        type: Dataset
               direction: in
             - name: clientState
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
                 is_nullable: true
               direction: in
             - name: showingFillWindow
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: isCompleted
           transaction_code_offset: 2
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: cancel
           transaction_code_offset: 3
           return_type:
             name: void
+            binding:
+                canonical: void

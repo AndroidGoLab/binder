@@ -10,3 +10,5 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: void
+            binding:
+                canonical: void

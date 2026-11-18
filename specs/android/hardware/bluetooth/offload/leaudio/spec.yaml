@@ -12,9 +12,15 @@ interfaces:
             - name: callbacks
               type:
                 name: IHciProxyCallbacks
+                binding:
+                    canonical: android.hardware.bluetooth.offload.leaudio.IHciProxyCallbacks
+                    package: android.hardware.bluetooth.offload.leaudio
+                    type: IHciProxyCallbacks
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: sendPacket
           transaction_code_offset: 1
           oneway: true
@@ -22,18 +28,26 @@ interfaces:
             - name: handle
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: sequence_number
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: data
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IHciProxyCallbacks
       descriptor: android.hardware.bluetooth.offload.leaudio.IHciProxyCallbacks
       methods:
@@ -44,13 +58,21 @@ interfaces:
             - name: handle
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: configuration
               type:
                 name: StreamConfiguration
+                binding:
+                    canonical: android.hardware.bluetooth.offload.leaudio.StreamConfiguration
+                    package: android.hardware.bluetooth.offload.leaudio
+                    type: StreamConfiguration
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: stopStream
           transaction_code_offset: 1
           oneway: true
@@ -58,9 +80,13 @@ interfaces:
             - name: handle
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: linkFeedback
           transaction_code_offset: 2
           oneway: true
@@ -68,36 +94,56 @@ interfaces:
             - name: handle
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: sequence_number
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: anchor_point_delay
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: sdu_input_status
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
 parcelables:
     - name: StreamConfiguration
       fields:
         - name: isoIntervalUs
           type:
             name: int
+            binding:
+                canonical: int
         - name: sduIntervalUs
           type:
             name: int
+            binding:
+                canonical: int
         - name: maxSduSize
           type:
             name: int
+            binding:
+                canonical: int
         - name: flushTimeout
           type:
             name: int
+            binding:
+                canonical: int
         - name: linkFeedbackSupported
           type:
             name: boolean
+            binding:
+                canonical: boolean

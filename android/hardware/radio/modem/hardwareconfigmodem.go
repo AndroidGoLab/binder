@@ -1,6 +1,7 @@
 package modem
 
 import (
+	"context"
 	radio "github.com/AndroidGoLab/binder/android/hardware/radio"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -18,6 +19,7 @@ type HardwareConfigModem struct {
 var _ parcel.Parcelable = (*HardwareConfigModem)(nil)
 
 func (s *HardwareConfigModem) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

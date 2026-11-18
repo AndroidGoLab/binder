@@ -1,6 +1,7 @@
 package location
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,6 +16,7 @@ type GnssSignalType struct {
 var _ parcel.Parcelable = (*GnssSignalType)(nil)
 
 func (s *GnssSignalType) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.ConstellationType)

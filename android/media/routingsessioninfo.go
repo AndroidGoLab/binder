@@ -1,6 +1,7 @@
 package media
 
 import (
+	"context"
 	types "github.com/AndroidGoLab/binder/android/os/types"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -28,6 +29,7 @@ type RoutingSessionInfo struct {
 var _ parcel.Parcelable = (*RoutingSessionInfo)(nil)
 
 func (s *RoutingSessionInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteString16(s.Id)
@@ -45,7 +47,7 @@ func (s *RoutingSessionInfo) MarshalParcel(
 	p.WriteInt32(-1) // null ControlHints
 	p.WriteBool(s.IsSystemSession)
 	p.WriteInt32(s.TransferReason)
-	if _err := s.UserHandle.MarshalParcel(p); _err != nil {
+	if _err := s.UserHandle.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteString16(s.TransferInitiatorPackageName)

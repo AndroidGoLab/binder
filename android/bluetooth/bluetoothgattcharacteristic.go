@@ -1,6 +1,7 @@
 package bluetooth
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -17,6 +18,7 @@ type BluetoothGattCharacteristic struct {
 var _ parcel.Parcelable = (*BluetoothGattCharacteristic)(nil)
 
 func (s *BluetoothGattCharacteristic) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(-1) // null (newParcelUuid(mUuid))

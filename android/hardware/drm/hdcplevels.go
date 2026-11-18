@@ -1,6 +1,7 @@
 package drm
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type HdcpLevels struct {
 var _ parcel.Parcelable = (*HdcpLevels)(nil)
 
 func (s *HdcpLevels) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

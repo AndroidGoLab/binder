@@ -57,11 +57,11 @@ func (p *InlineSuggestionsResponseCallbackProxy) OnInlineSuggestionsResponse(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := fieldId.MarshalParcel(_data); _err != nil {
+		if _err := fieldId.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := response.MarshalParcel(_data); _err != nil {
+		if _err := response.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -70,12 +70,12 @@ func (p *InlineSuggestionsResponseCallbackProxy) OnInlineSuggestionsResponse(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := fieldId.MarshalParcel(_data); _err != nil {
+				if _err := fieldId.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := response.MarshalParcel(_data); _err != nil {
+				if _err := response.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}

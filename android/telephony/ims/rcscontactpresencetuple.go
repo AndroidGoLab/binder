@@ -1,6 +1,7 @@
 package ims
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -16,6 +17,7 @@ type RcsContactPresenceTuple struct {
 var _ parcel.Parcelable = (*RcsContactPresenceTuple)(nil)
 
 func (s *RcsContactPresenceTuple) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(0)     // null ContactUri

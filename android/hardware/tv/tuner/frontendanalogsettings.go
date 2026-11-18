@@ -1,6 +1,7 @@
 package tuner
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -18,6 +19,7 @@ type FrontendAnalogSettings struct {
 var _ parcel.Parcelable = (*FrontendAnalogSettings)(nil)
 
 func (s *FrontendAnalogSettings) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

@@ -1,6 +1,7 @@
 package timedetector
 
 import (
+	"context"
 	time "github.com/AndroidGoLab/binder/android/app/time"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -15,12 +16,13 @@ type TelephonyTimeSuggestion struct {
 var _ parcel.Parcelable = (*TelephonyTimeSuggestion)(nil)
 
 func (s *TelephonyTimeSuggestion) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.SlotIndex)
 	if s.UnixEpochTime != nil {
 		p.WriteInt32(1)
-		if _err := s.UnixEpochTime.MarshalParcel(p); _err != nil {
+		if _err := s.UnixEpochTime.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {

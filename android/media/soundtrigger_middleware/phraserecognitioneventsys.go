@@ -1,6 +1,7 @@
 package soundtrigger_middleware
 
 import (
+	"context"
 	soundtrigger "github.com/AndroidGoLab/binder/android/media/soundtrigger"
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/parcel"
@@ -17,18 +18,17 @@ type PhraseRecognitionEventSys struct {
 var _ parcel.Parcelable = (*PhraseRecognitionEventSys)(nil)
 
 func (s *PhraseRecognitionEventSys) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.PhraseRecognitionEvent.MarshalParcel(p); _err != nil {
+	if _err := s.PhraseRecognitionEvent.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt64(s.HalEventReceivedMillis)
-	if s.Token == nil {
-		p.WriteNullStrongBinder()
-	} else {
-		p.WriteStrongBinder(s.Token.Handle())
+	if _err := binder.WriteBinderToParcel(ctx, p, s.Token, nil); _err != nil {
+		return _err
 	}
 
 	parcel.WriteParcelableFooter(p, _headerPos)
@@ -70,13 +70,11 @@ func (s *PhraseRecognitionEventSys) UnmarshalParcel(
 		return nil
 	}
 
-	_tokenHandle, _err := p.ReadStrongBinder()
+	_tokenBinder, _err := binder.ReadBinderFromParcel(p, nil, binder.CallerIdentity{})
 	if _err != nil {
 		return _err
 	}
-	if _tokenHandle != 0 {
-		s.Token = binder.NewProxyBinder(nil, binder.CallerIdentity{}, _tokenHandle)
-	}
+	s.Token = _tokenBinder
 
 	parcel.SkipToParcelableEnd(p, _endPos)
 	return nil

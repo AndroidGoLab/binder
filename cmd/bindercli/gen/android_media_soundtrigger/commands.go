@@ -15,6 +15,7 @@ import (
 	"github.com/AndroidGoLab/binder/cmd/bindercli/output"
 	"github.com/spf13/cobra"
 
+	soundtrigger2 "github.com/AndroidGoLab/binder/android/hardware/soundtrigger"
 	"github.com/AndroidGoLab/binder/android/media/soundtrigger"
 	os2 "github.com/AndroidGoLab/binder/android/os"
 )
@@ -33,6 +34,7 @@ func newCmdAndroidMediaSoundtriggerISoundTriggerDetectionService() *cobra.Comman
 
 	cmd.AddCommand(newCmdAndroidMediaSoundtriggerISoundTriggerDetectionService_SetClient())
 	cmd.AddCommand(newCmdAndroidMediaSoundtriggerISoundTriggerDetectionService_RemoveClient())
+	cmd.AddCommand(newCmdAndroidMediaSoundtriggerISoundTriggerDetectionService_OnGenericRecognitionEvent())
 	cmd.AddCommand(newCmdAndroidMediaSoundtriggerISoundTriggerDetectionService_OnError())
 	cmd.AddCommand(newCmdAndroidMediaSoundtriggerISoundTriggerDetectionService_OnStopOperation())
 
@@ -139,6 +141,60 @@ func newCmdAndroidMediaSoundtriggerISoundTriggerDetectionService_RemoveClient() 
 	}
 
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidMediaSoundtriggerISoundTriggerDetectionService_OnGenericRecognitionEvent() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-generic-recognition-event",
+		Short: "Call OnGenericRecognitionEvent(uuid ParcelUuid, opId int32, event SoundTriggerGenericRecognitionEvent)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.media.soundtrigger.ISoundTriggerDetectionService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := soundtrigger.NewSoundTriggerDetectionServiceProxy(svc)
+
+			var flagUuid os2.ParcelUuid
+
+			flagOpId, err := cmd.Flags().GetInt32("opId")
+			if err != nil {
+				return fmt.Errorf("reading flag opId: %w", err)
+			}
+
+			var flagEvent soundtrigger2.SoundTriggerGenericRecognitionEvent
+
+			err = svcProxy.OnGenericRecognitionEvent(ctx, flagUuid, flagOpId, flagEvent)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("opId", 0, "opId (int32)")
+	_ = cmd.MarkFlagRequired("opId")
 
 	return cmd
 }

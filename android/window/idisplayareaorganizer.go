@@ -53,6 +53,10 @@ func (p *DisplayAreaOrganizerProxy) OnDisplayAreaAppeared(
 	leash types.SurfaceControl,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIDisplayAreaOrganizer)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDisplayAreaOrganizer, MethodIDisplayAreaOrganizerOnDisplayAreaAppeared)
@@ -62,11 +66,11 @@ func (p *DisplayAreaOrganizerProxy) OnDisplayAreaAppeared(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := displayAreaInfo.MarshalParcel(_data); _err != nil {
+		if _err := displayAreaInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := leash.MarshalParcel(_data); _err != nil {
+		if _err := leash.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -75,12 +79,12 @@ func (p *DisplayAreaOrganizerProxy) OnDisplayAreaAppeared(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := displayAreaInfo.MarshalParcel(_data); _err != nil {
+				if _err := displayAreaInfo.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := leash.MarshalParcel(_data); _err != nil {
+				if _err := leash.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -101,6 +105,10 @@ func (p *DisplayAreaOrganizerProxy) OnDisplayAreaVanished(
 	displayAreaInfo DisplayAreaInfo,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIDisplayAreaOrganizer)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDisplayAreaOrganizer, MethodIDisplayAreaOrganizerOnDisplayAreaVanished)
@@ -109,7 +117,7 @@ func (p *DisplayAreaOrganizerProxy) OnDisplayAreaVanished(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := displayAreaInfo.MarshalParcel(_data); _err != nil {
+		if _err := displayAreaInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -118,7 +126,7 @@ func (p *DisplayAreaOrganizerProxy) OnDisplayAreaVanished(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := displayAreaInfo.MarshalParcel(_data); _err != nil {
+				if _err := displayAreaInfo.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -139,6 +147,10 @@ func (p *DisplayAreaOrganizerProxy) OnDisplayAreaInfoChanged(
 	displayAreaInfo DisplayAreaInfo,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIDisplayAreaOrganizer)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDisplayAreaOrganizer, MethodIDisplayAreaOrganizerOnDisplayAreaInfoChanged)
@@ -147,7 +159,7 @@ func (p *DisplayAreaOrganizerProxy) OnDisplayAreaInfoChanged(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := displayAreaInfo.MarshalParcel(_data); _err != nil {
+		if _err := displayAreaInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -156,7 +168,7 @@ func (p *DisplayAreaOrganizerProxy) OnDisplayAreaInfoChanged(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := displayAreaInfo.MarshalParcel(_data); _err != nil {
+				if _err := displayAreaInfo.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}

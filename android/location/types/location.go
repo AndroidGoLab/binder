@@ -1,6 +1,7 @@
 package types
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -28,6 +29,7 @@ type Location struct {
 var _ parcel.Parcelable = (*Location)(nil)
 
 func (s *Location) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteString(s.Provider)

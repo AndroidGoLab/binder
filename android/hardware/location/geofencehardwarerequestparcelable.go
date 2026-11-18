@@ -1,6 +1,7 @@
 package location
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -12,6 +13,7 @@ type GeofenceHardwareRequestParcelable struct {
 var _ parcel.Parcelable = (*GeofenceHardwareRequestParcelable)(nil)
 
 func (s *GeofenceHardwareRequestParcelable) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(0)   // placeholder GetType()

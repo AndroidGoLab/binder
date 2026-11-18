@@ -1,6 +1,7 @@
 package bufferpool2
 
 import (
+	"context"
 	fmq "github.com/AndroidGoLab/binder/android/hardware/common/fmq"
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/parcel"
@@ -19,22 +20,21 @@ type IAccessorConnectionInfo struct {
 var _ parcel.Parcelable = (*IAccessorConnectionInfo)(nil)
 
 func (s *IAccessorConnectionInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
-	if s.Connection == nil {
-		p.WriteNullStrongBinder()
-	} else {
-		p.WriteStrongBinder(s.Connection.AsBinder().Handle())
+	if _err := binder.WriteBinderToParcel(ctx, p, binder.InterfaceBinder(s.Connection), nil); _err != nil {
+		return _err
 	}
 	p.WriteInt64(s.ConnectionId)
 	p.WriteInt32(s.MsgId)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.ToFmqDesc.MarshalParcel(p); _err != nil {
+	if _err := s.ToFmqDesc.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.FromFmqDesc.MarshalParcel(p); _err != nil {
+	if _err := s.FromFmqDesc.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 
@@ -55,11 +55,14 @@ func (s *IAccessorConnectionInfo) UnmarshalParcel(
 		return nil
 	}
 
-	_connectionHandle, _err := p.ReadStrongBinder()
+	_connectionBinder, _err := binder.ReadBinderFromParcel(p, nil, binder.CallerIdentity{})
 	if _err != nil {
 		return _err
 	}
-	s.Connection = NewConnectionProxy(binder.NewProxyBinder(nil, binder.CallerIdentity{}, _connectionHandle))
+	s.Connection = nil
+	if _connectionBinder != nil {
+		s.Connection = NewConnectionProxy(_connectionBinder)
+	}
 
 	if p.Position() >= _endPos {
 		parcel.SkipToParcelableEnd(p, _endPos)

@@ -1,6 +1,7 @@
 package net
 
 import (
+	"context"
 	types "github.com/AndroidGoLab/binder/android/content/types"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -18,14 +19,15 @@ type NetworkScorerAppData struct {
 var _ parcel.Parcelable = (*NetworkScorerAppData)(nil)
 
 func (s *NetworkScorerAppData) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.PackageUid)
-	if _err := s.ComponentName.MarshalParcel(p); _err != nil {
+	if _err := s.ComponentName.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteString16(s.RecommendationServiceLabel)
-	if _err := s.ComponentName2.MarshalParcel(p); _err != nil {
+	if _err := s.ComponentName2.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteString16(s.NetworkAvailableNotificationChannelId)

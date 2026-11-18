@@ -102,7 +102,7 @@ func (p *ScannerCallbackProxy) OnScanResult(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := scanResult.MarshalParcel(_data); _err != nil {
+		if _err := scanResult.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -111,7 +111,7 @@ func (p *ScannerCallbackProxy) OnScanResult(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := scanResult.MarshalParcel(_data); _err != nil {
+				if _err := scanResult.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -145,7 +145,7 @@ func (p *ScannerCallbackProxy) OnBatchScanResults(
 			_data.WriteInt32(int32(len(batchResults)))
 			for _, _item := range batchResults {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -161,7 +161,7 @@ func (p *ScannerCallbackProxy) OnBatchScanResults(
 					_data.WriteInt32(int32(len(batchResults)))
 					for _, _item := range batchResults {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -195,7 +195,7 @@ func (p *ScannerCallbackProxy) OnFoundOrLost(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(onFound)
 		_data.WriteInt32(1)
-		if _err := scanResult.MarshalParcel(_data); _err != nil {
+		if _err := scanResult.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -206,7 +206,7 @@ func (p *ScannerCallbackProxy) OnFoundOrLost(
 				_data.WriteBool(onFound)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := scanResult.MarshalParcel(_data); _err != nil {
+				if _err := scanResult.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}

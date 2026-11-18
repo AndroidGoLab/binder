@@ -6,6 +6,7 @@ import (
 	net "github.com/AndroidGoLab/binder/android/net"
 	os "github.com/AndroidGoLab/binder/android/os"
 	androidTelecom "github.com/AndroidGoLab/binder/android/telecom"
+	Logging "github.com/AndroidGoLab/binder/android/telecom/Logging"
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -104,47 +105,47 @@ const (
 
 type IConnectionServiceAdapter interface {
 	AsBinder() binder.IBinder
-	HandleCreateConnectionComplete(ctx context.Context, callId string, request androidTelecom.ConnectionRequest, connection androidTelecom.ParcelableConnection, sessionInfo any) error
-	HandleCreateConferenceComplete(ctx context.Context, callId string, request androidTelecom.ConnectionRequest, connection androidTelecom.ParcelableConference, sessionInfo any) error
-	SetActive(ctx context.Context, callId string, sessionInfo any) error
-	SetRinging(ctx context.Context, callId string, sessionInfo any) error
-	SetDialing(ctx context.Context, callId string, sessionInfo any) error
-	SetPulling(ctx context.Context, callId string, sessionInfo any) error
-	SetDisconnected(ctx context.Context, callId string, disconnectCause androidTelecom.DisconnectCause, sessionInfo any) error
-	SetOnHold(ctx context.Context, callId string, sessionInfo any) error
-	SetRingbackRequested(ctx context.Context, callId string, ringing bool, sessionInfo any) error
-	SetConnectionCapabilities(ctx context.Context, callId string, connectionCapabilities int32, sessionInfo any) error
-	SetConnectionProperties(ctx context.Context, callId string, connectionProperties int32, sessionInfo any) error
-	SetIsConferenced(ctx context.Context, callId string, conferenceCallId string, sessionInfo any) error
-	SetConferenceMergeFailed(ctx context.Context, callId string, sessionInfo any) error
-	AddConferenceCall(ctx context.Context, callId string, conference androidTelecom.ParcelableConference, sessionInfo any) error
-	RemoveCall(ctx context.Context, callId string, sessionInfo any) error
-	OnPostDialWait(ctx context.Context, callId string, remaining string, sessionInfo any) error
-	OnPostDialChar(ctx context.Context, callId string, nextChar uint16, sessionInfo any) error
-	QueryRemoteConnectionServices(ctx context.Context, callback RemoteServiceCallback, sessionInfo any) error
-	SetVideoProvider(ctx context.Context, callId string, videoProvider IVideoProvider, sessionInfo any) error
-	SetVideoState(ctx context.Context, callId string, videoState int32, sessionInfo any) error
-	SetIsVoipAudioMode(ctx context.Context, callId string, isVoip bool, sessionInfo any) error
-	SetStatusHints(ctx context.Context, callId string, statusHints androidTelecom.StatusHints, sessionInfo any) error
-	SetAddress(ctx context.Context, callId string, address net.Uri, presentation int32, sessionInfo any) error
-	SetCallerDisplayName(ctx context.Context, callId string, callerDisplayName string, presentation int32, sessionInfo any) error
-	SetConferenceableConnections(ctx context.Context, callId string, conferenceableCallIds []string, sessionInfo any) error
-	AddExistingConnection(ctx context.Context, callId string, connection androidTelecom.ParcelableConnection, sessionInfo any) error
-	PutExtras(ctx context.Context, callId string, extras os.Bundle, sessionInfo any) error
-	RemoveExtras(ctx context.Context, callId string, keys []string, sessionInfo any) error
-	SetAudioRoute(ctx context.Context, callId string, audioRoute int32, bluetoothAddress string, sessionInfo any) error
-	RequestCallEndpointChange(ctx context.Context, callId string, endpoint androidTelecom.CallEndpoint, callback os.ResultReceiver, sessionInfo any) error
-	OnConnectionEvent(ctx context.Context, callId string, event string, extras os.Bundle, sessionInfo any) error
-	OnRttInitiationSuccess(ctx context.Context, callId string, sessionInfo any) error
-	OnRttInitiationFailure(ctx context.Context, callId string, reason int32, sessionInfo any) error
-	OnRttSessionRemotelyTerminated(ctx context.Context, callId string, sessionInfo any) error
-	OnRemoteRttRequest(ctx context.Context, callId string, sessionInfo any) error
-	OnPhoneAccountChanged(ctx context.Context, callId string, pHandle androidTelecom.PhoneAccountHandle, sessionInfo any) error
-	OnConnectionServiceFocusReleased(ctx context.Context, sessionInfo any) error
-	ResetConnectionTime(ctx context.Context, callIdi string, sessionInfo any) error
-	SetConferenceState(ctx context.Context, callId string, isConference bool, sessionInfo any) error
-	SetCallDirection(ctx context.Context, callId string, direction int32, sessionInfo any) error
-	QueryLocation(ctx context.Context, callId string, timeoutMillis int64, provider string, callback os.ResultReceiver, sessionInfo any) error
+	HandleCreateConnectionComplete(ctx context.Context, callId string, request androidTelecom.ConnectionRequest, connection androidTelecom.ParcelableConnection, sessionInfo Logging.SessionInfo) error
+	HandleCreateConferenceComplete(ctx context.Context, callId string, request androidTelecom.ConnectionRequest, connection androidTelecom.ParcelableConference, sessionInfo Logging.SessionInfo) error
+	SetActive(ctx context.Context, callId string, sessionInfo Logging.SessionInfo) error
+	SetRinging(ctx context.Context, callId string, sessionInfo Logging.SessionInfo) error
+	SetDialing(ctx context.Context, callId string, sessionInfo Logging.SessionInfo) error
+	SetPulling(ctx context.Context, callId string, sessionInfo Logging.SessionInfo) error
+	SetDisconnected(ctx context.Context, callId string, disconnectCause androidTelecom.DisconnectCause, sessionInfo Logging.SessionInfo) error
+	SetOnHold(ctx context.Context, callId string, sessionInfo Logging.SessionInfo) error
+	SetRingbackRequested(ctx context.Context, callId string, ringing bool, sessionInfo Logging.SessionInfo) error
+	SetConnectionCapabilities(ctx context.Context, callId string, connectionCapabilities int32, sessionInfo Logging.SessionInfo) error
+	SetConnectionProperties(ctx context.Context, callId string, connectionProperties int32, sessionInfo Logging.SessionInfo) error
+	SetIsConferenced(ctx context.Context, callId string, conferenceCallId string, sessionInfo Logging.SessionInfo) error
+	SetConferenceMergeFailed(ctx context.Context, callId string, sessionInfo Logging.SessionInfo) error
+	AddConferenceCall(ctx context.Context, callId string, conference androidTelecom.ParcelableConference, sessionInfo Logging.SessionInfo) error
+	RemoveCall(ctx context.Context, callId string, sessionInfo Logging.SessionInfo) error
+	OnPostDialWait(ctx context.Context, callId string, remaining string, sessionInfo Logging.SessionInfo) error
+	OnPostDialChar(ctx context.Context, callId string, nextChar uint16, sessionInfo Logging.SessionInfo) error
+	QueryRemoteConnectionServices(ctx context.Context, callback RemoteServiceCallback, sessionInfo Logging.SessionInfo) error
+	SetVideoProvider(ctx context.Context, callId string, videoProvider IVideoProvider, sessionInfo Logging.SessionInfo) error
+	SetVideoState(ctx context.Context, callId string, videoState int32, sessionInfo Logging.SessionInfo) error
+	SetIsVoipAudioMode(ctx context.Context, callId string, isVoip bool, sessionInfo Logging.SessionInfo) error
+	SetStatusHints(ctx context.Context, callId string, statusHints androidTelecom.StatusHints, sessionInfo Logging.SessionInfo) error
+	SetAddress(ctx context.Context, callId string, address net.Uri, presentation int32, sessionInfo Logging.SessionInfo) error
+	SetCallerDisplayName(ctx context.Context, callId string, callerDisplayName string, presentation int32, sessionInfo Logging.SessionInfo) error
+	SetConferenceableConnections(ctx context.Context, callId string, conferenceableCallIds []string, sessionInfo Logging.SessionInfo) error
+	AddExistingConnection(ctx context.Context, callId string, connection androidTelecom.ParcelableConnection, sessionInfo Logging.SessionInfo) error
+	PutExtras(ctx context.Context, callId string, extras os.Bundle, sessionInfo Logging.SessionInfo) error
+	RemoveExtras(ctx context.Context, callId string, keys []string, sessionInfo Logging.SessionInfo) error
+	SetAudioRoute(ctx context.Context, callId string, audioRoute int32, bluetoothAddress string, sessionInfo Logging.SessionInfo) error
+	RequestCallEndpointChange(ctx context.Context, callId string, endpoint androidTelecom.CallEndpoint, callback os.ResultReceiver, sessionInfo Logging.SessionInfo) error
+	OnConnectionEvent(ctx context.Context, callId string, event string, extras os.Bundle, sessionInfo Logging.SessionInfo) error
+	OnRttInitiationSuccess(ctx context.Context, callId string, sessionInfo Logging.SessionInfo) error
+	OnRttInitiationFailure(ctx context.Context, callId string, reason int32, sessionInfo Logging.SessionInfo) error
+	OnRttSessionRemotelyTerminated(ctx context.Context, callId string, sessionInfo Logging.SessionInfo) error
+	OnRemoteRttRequest(ctx context.Context, callId string, sessionInfo Logging.SessionInfo) error
+	OnPhoneAccountChanged(ctx context.Context, callId string, pHandle androidTelecom.PhoneAccountHandle, sessionInfo Logging.SessionInfo) error
+	OnConnectionServiceFocusReleased(ctx context.Context, sessionInfo Logging.SessionInfo) error
+	ResetConnectionTime(ctx context.Context, callIdi string, sessionInfo Logging.SessionInfo) error
+	SetConferenceState(ctx context.Context, callId string, isConference bool, sessionInfo Logging.SessionInfo) error
+	SetCallDirection(ctx context.Context, callId string, direction int32, sessionInfo Logging.SessionInfo) error
+	QueryLocation(ctx context.Context, callId string, timeoutMillis int64, provider string, callback os.ResultReceiver, sessionInfo Logging.SessionInfo) error
 }
 
 type ConnectionServiceAdapterProxy struct {
@@ -168,9 +169,13 @@ func (p *ConnectionServiceAdapterProxy) HandleCreateConnectionComplete(
 	callId string,
 	request androidTelecom.ConnectionRequest,
 	connection androidTelecom.ParcelableConnection,
-	sessionInfo any,
+	sessionInfo Logging.SessionInfo,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIConnectionServiceAdapter)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIConnectionServiceAdapter, MethodIConnectionServiceAdapterHandleCreateConnectionComplete)
@@ -178,19 +183,22 @@ func (p *ConnectionServiceAdapterProxy) HandleCreateConnectionComplete(
 		"Ljava/lang/String;",
 		"Landroid/telecom/ConnectionRequest;",
 		"Landroid/telecom/ParcelableConnection;",
-		"LSession/Info;",
+		"Landroid/telecom/Logging/Session$Info;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callId)
 		_data.WriteInt32(1)
-		if _err := request.MarshalParcel(_data); _err != nil {
+		if _err := request.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := connection.MarshalParcel(_data); _err != nil {
+		if _err := connection.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		// WARNING: param sessionInfo (type any) cannot be serialized — type not resolved
+		_data.WriteInt32(1)
+		if _err := sessionInfo.MarshalParcel(ctx, _data); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -199,16 +207,19 @@ func (p *ConnectionServiceAdapterProxy) HandleCreateConnectionComplete(
 				_data.WriteString16(callId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := request.MarshalParcel(_data); _err != nil {
+				if _err := request.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
 				_data.WriteInt32(1)
-				if _err := connection.MarshalParcel(_data); _err != nil {
+				if _err := connection.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 3:
-				// WARNING: param sessionInfo (type any) cannot be serialized — type not resolved
+				_data.WriteInt32(1)
+				if _err := sessionInfo.MarshalParcel(ctx, _data); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -227,9 +238,13 @@ func (p *ConnectionServiceAdapterProxy) HandleCreateConferenceComplete(
 	callId string,
 	request androidTelecom.ConnectionRequest,
 	connection androidTelecom.ParcelableConference,
-	sessionInfo any,
+	sessionInfo Logging.SessionInfo,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIConnectionServiceAdapter)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIConnectionServiceAdapter, MethodIConnectionServiceAdapterHandleCreateConferenceComplete)
@@ -237,19 +252,22 @@ func (p *ConnectionServiceAdapterProxy) HandleCreateConferenceComplete(
 		"Ljava/lang/String;",
 		"Landroid/telecom/ConnectionRequest;",
 		"Landroid/telecom/ParcelableConference;",
-		"LSession/Info;",
+		"Landroid/telecom/Logging/Session$Info;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callId)
 		_data.WriteInt32(1)
-		if _err := request.MarshalParcel(_data); _err != nil {
+		if _err := request.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := connection.MarshalParcel(_data); _err != nil {
+		if _err := connection.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		// WARNING: param sessionInfo (type any) cannot be serialized — type not resolved
+		_data.WriteInt32(1)
+		if _err := sessionInfo.MarshalParcel(ctx, _data); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -258,16 +276,19 @@ func (p *ConnectionServiceAdapterProxy) HandleCreateConferenceComplete(
 				_data.WriteString16(callId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := request.MarshalParcel(_data); _err != nil {
+				if _err := request.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
 				_data.WriteInt32(1)
-				if _err := connection.MarshalParcel(_data); _err != nil {
+				if _err := connection.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 3:
-				// WARNING: param sessionInfo (type any) cannot be serialized — type not resolved
+				_data.WriteInt32(1)
+				if _err := sessionInfo.MarshalParcel(ctx, _data); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -284,7 +305,7 @@ func (p *ConnectionServiceAdapterProxy) HandleCreateConferenceComplete(
 func (p *ConnectionServiceAdapterProxy) SetActive(
 	ctx context.Context,
 	callId string,
-	sessionInfo any,
+	sessionInfo Logging.SessionInfo,
 ) error {
 	_data := parcel.New()
 	defer _data.Recycle()
@@ -292,11 +313,14 @@ func (p *ConnectionServiceAdapterProxy) SetActive(
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIConnectionServiceAdapter, MethodIConnectionServiceAdapterSetActive)
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
-		"LSession/Info;",
+		"Landroid/telecom/Logging/Session$Info;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callId)
-		// WARNING: param sessionInfo (type any) cannot be serialized — type not resolved
+		_data.WriteInt32(1)
+		if _err := sessionInfo.MarshalParcel(ctx, _data); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -304,7 +328,10 @@ func (p *ConnectionServiceAdapterProxy) SetActive(
 			case 0:
 				_data.WriteString16(callId)
 			case 1:
-				// WARNING: param sessionInfo (type any) cannot be serialized — type not resolved
+				_data.WriteInt32(1)
+				if _err := sessionInfo.MarshalParcel(ctx, _data); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -321,7 +348,7 @@ func (p *ConnectionServiceAdapterProxy) SetActive(
 func (p *ConnectionServiceAdapterProxy) SetRinging(
 	ctx context.Context,
 	callId string,
-	sessionInfo any,
+	sessionInfo Logging.SessionInfo,
 ) error {
 	_data := parcel.New()
 	defer _data.Recycle()
@@ -329,11 +356,14 @@ func (p *ConnectionServiceAdapterProxy) SetRinging(
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIConnectionServiceAdapter, MethodIConnectionServiceAdapterSetRinging)
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
-		"LSession/Info;",
+		"Landroid/telecom/Logging/Session$Info;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callId)
-		// WARNING: param sessionInfo (type any) cannot be serialized — type not resolved
+		_data.WriteInt32(1)
+		if _err := sessionInfo.MarshalParcel(ctx, _data); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -341,7 +371,10 @@ func (p *ConnectionServiceAdapterProxy) SetRinging(
 			case 0:
 				_data.WriteString16(callId)
 			case 1:
-				// WARNING: param sessionInfo (type any) cannot be serialized — type not resolved
+				_data.WriteInt32(1)
+				if _err := sessionInfo.MarshalParcel(ctx, _data); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -358,7 +391,7 @@ func (p *ConnectionServiceAdapterProxy) SetRinging(
 func (p *ConnectionServiceAdapterProxy) SetDialing(
 	ctx context.Context,
 	callId string,
-	sessionInfo any,
+	sessionInfo Logging.SessionInfo,
 ) error {
 	_data := parcel.New()
 	defer _data.Recycle()
@@ -366,11 +399,14 @@ func (p *ConnectionServiceAdapterProxy) SetDialing(
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIConnectionServiceAdapter, MethodIConnectionServiceAdapterSetDialing)
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
-		"LSession/Info;",
+		"Landroid/telecom/Logging/Session$Info;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callId)
-		// WARNING: param sessionInfo (type any) cannot be serialized — type not resolved
+		_data.WriteInt32(1)
+		if _err := sessionInfo.MarshalParcel(ctx, _data); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -378,7 +414,10 @@ func (p *ConnectionServiceAdapterProxy) SetDialing(
 			case 0:
 				_data.WriteString16(callId)
 			case 1:
-				// WARNING: param sessionInfo (type any) cannot be serialized — type not resolved
+				_data.WriteInt32(1)
+				if _err := sessionInfo.MarshalParcel(ctx, _data); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -395,7 +434,7 @@ func (p *ConnectionServiceAdapterProxy) SetDialing(
 func (p *ConnectionServiceAdapterProxy) SetPulling(
 	ctx context.Context,
 	callId string,
-	sessionInfo any,
+	sessionInfo Logging.SessionInfo,
 ) error {
 	_data := parcel.New()
 	defer _data.Recycle()
@@ -403,11 +442,14 @@ func (p *ConnectionServiceAdapterProxy) SetPulling(
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIConnectionServiceAdapter, MethodIConnectionServiceAdapterSetPulling)
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
-		"LSession/Info;",
+		"Landroid/telecom/Logging/Session$Info;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callId)
-		// WARNING: param sessionInfo (type any) cannot be serialized — type not resolved
+		_data.WriteInt32(1)
+		if _err := sessionInfo.MarshalParcel(ctx, _data); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -415,7 +457,10 @@ func (p *ConnectionServiceAdapterProxy) SetPulling(
 			case 0:
 				_data.WriteString16(callId)
 			case 1:
-				// WARNING: param sessionInfo (type any) cannot be serialized — type not resolved
+				_data.WriteInt32(1)
+				if _err := sessionInfo.MarshalParcel(ctx, _data); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -433,24 +478,31 @@ func (p *ConnectionServiceAdapterProxy) SetDisconnected(
 	ctx context.Context,
 	callId string,
 	disconnectCause androidTelecom.DisconnectCause,
-	sessionInfo any,
+	sessionInfo Logging.SessionInfo,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIConnectionServiceAdapter)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIConnectionServiceAdapter, MethodIConnectionServiceAdapterSetDisconnected)
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 		"Landroid/telecom/DisconnectCause;",
-		"LSession/Info;",
+		"Landroid/telecom/Logging/Session$Info;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callId)
 		_data.WriteInt32(1)
-		if _err := disconnectCause.MarshalParcel(_data); _err != nil {
+		if _err := disconnectCause.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		// WARNING: param sessionInfo (type any) cannot be serialized — type not resolved
+		_data.WriteInt32(1)
+		if _err := sessionInfo.MarshalParcel(ctx, _data); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -459,11 +511,14 @@ func (p *ConnectionServiceAdapterProxy) SetDisconnected(
 				_data.WriteString16(callId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := disconnectCause.MarshalParcel(_data); _err != nil {
+				if _err := disconnectCause.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
-				// WARNING: param sessionInfo (type any) cannot be serialized — type not resolved
+				_data.WriteInt32(1)
+				if _err := sessionInfo.MarshalParcel(ctx, _data); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -480,7 +535,7 @@ func (p *ConnectionServiceAdapterProxy) SetDisconnected(
 func (p *ConnectionServiceAdapterProxy) SetOnHold(
 	ctx context.Context,
 	callId string,
-	sessionInfo any,
+	sessionInfo Logging.SessionInfo,
 ) error {
 	_data := parcel.New()
 	defer _data.Recycle()
@@ -488,11 +543,14 @@ func (p *ConnectionServiceAdapterProxy) SetOnHold(
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIConnectionServiceAdapter, MethodIConnectionServiceAdapterSetOnHold)
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
-		"LSession/Info;",
+		"Landroid/telecom/Logging/Session$Info;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callId)
-		// WARNING: param sessionInfo (type any) cannot be serialized — type not resolved
+		_data.WriteInt32(1)
+		if _err := sessionInfo.MarshalParcel(ctx, _data); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -500,7 +558,10 @@ func (p *ConnectionServiceAdapterProxy) SetOnHold(
 			case 0:
 				_data.WriteString16(callId)
 			case 1:
-				// WARNING: param sessionInfo (type any) cannot be serialized — type not resolved
+				_data.WriteInt32(1)
+				if _err := sessionInfo.MarshalParcel(ctx, _data); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -518,7 +579,7 @@ func (p *ConnectionServiceAdapterProxy) SetRingbackRequested(
 	ctx context.Context,
 	callId string,
 	ringing bool,
-	sessionInfo any,
+	sessionInfo Logging.SessionInfo,
 ) error {
 	_data := parcel.New()
 	defer _data.Recycle()
@@ -527,12 +588,15 @@ func (p *ConnectionServiceAdapterProxy) SetRingbackRequested(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 		"Z",
-		"LSession/Info;",
+		"Landroid/telecom/Logging/Session$Info;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callId)
 		_data.WriteBool(ringing)
-		// WARNING: param sessionInfo (type any) cannot be serialized — type not resolved
+		_data.WriteInt32(1)
+		if _err := sessionInfo.MarshalParcel(ctx, _data); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -542,7 +606,10 @@ func (p *ConnectionServiceAdapterProxy) SetRingbackRequested(
 			case 1:
 				_data.WriteBool(ringing)
 			case 2:
-				// WARNING: param sessionInfo (type any) cannot be serialized — type not resolved
+				_data.WriteInt32(1)
+				if _err := sessionInfo.MarshalParcel(ctx, _data); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -560,7 +627,7 @@ func (p *ConnectionServiceAdapterProxy) SetConnectionCapabilities(
 	ctx context.Context,
 	callId string,
 	connectionCapabilities int32,
-	sessionInfo any,
+	sessionInfo Logging.SessionInfo,
 ) error {
 	_data := parcel.New()
 	defer _data.Recycle()
@@ -569,12 +636,15 @@ func (p *ConnectionServiceAdapterProxy) SetConnectionCapabilities(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 		"I",
-		"LSession/Info;",
+		"Landroid/telecom/Logging/Session$Info;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callId)
 		_data.WriteInt32(connectionCapabilities)
-		// WARNING: param sessionInfo (type any) cannot be serialized — type not resolved
+		_data.WriteInt32(1)
+		if _err := sessionInfo.MarshalParcel(ctx, _data); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -584,7 +654,10 @@ func (p *ConnectionServiceAdapterProxy) SetConnectionCapabilities(
 			case 1:
 				_data.WriteInt32(connectionCapabilities)
 			case 2:
-				// WARNING: param sessionInfo (type any) cannot be serialized — type not resolved
+				_data.WriteInt32(1)
+				if _err := sessionInfo.MarshalParcel(ctx, _data); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -602,7 +675,7 @@ func (p *ConnectionServiceAdapterProxy) SetConnectionProperties(
 	ctx context.Context,
 	callId string,
 	connectionProperties int32,
-	sessionInfo any,
+	sessionInfo Logging.SessionInfo,
 ) error {
 	_data := parcel.New()
 	defer _data.Recycle()
@@ -611,12 +684,15 @@ func (p *ConnectionServiceAdapterProxy) SetConnectionProperties(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 		"I",
-		"LSession/Info;",
+		"Landroid/telecom/Logging/Session$Info;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callId)
 		_data.WriteInt32(connectionProperties)
-		// WARNING: param sessionInfo (type any) cannot be serialized — type not resolved
+		_data.WriteInt32(1)
+		if _err := sessionInfo.MarshalParcel(ctx, _data); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -626,7 +702,10 @@ func (p *ConnectionServiceAdapterProxy) SetConnectionProperties(
 			case 1:
 				_data.WriteInt32(connectionProperties)
 			case 2:
-				// WARNING: param sessionInfo (type any) cannot be serialized — type not resolved
+				_data.WriteInt32(1)
+				if _err := sessionInfo.MarshalParcel(ctx, _data); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -644,7 +723,7 @@ func (p *ConnectionServiceAdapterProxy) SetIsConferenced(
 	ctx context.Context,
 	callId string,
 	conferenceCallId string,
-	sessionInfo any,
+	sessionInfo Logging.SessionInfo,
 ) error {
 	_data := parcel.New()
 	defer _data.Recycle()
@@ -653,12 +732,15 @@ func (p *ConnectionServiceAdapterProxy) SetIsConferenced(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 		"Ljava/lang/String;",
-		"LSession/Info;",
+		"Landroid/telecom/Logging/Session$Info;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callId)
 		_data.WriteString16(conferenceCallId)
-		// WARNING: param sessionInfo (type any) cannot be serialized — type not resolved
+		_data.WriteInt32(1)
+		if _err := sessionInfo.MarshalParcel(ctx, _data); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -668,7 +750,10 @@ func (p *ConnectionServiceAdapterProxy) SetIsConferenced(
 			case 1:
 				_data.WriteString16(conferenceCallId)
 			case 2:
-				// WARNING: param sessionInfo (type any) cannot be serialized — type not resolved
+				_data.WriteInt32(1)
+				if _err := sessionInfo.MarshalParcel(ctx, _data); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -685,7 +770,7 @@ func (p *ConnectionServiceAdapterProxy) SetIsConferenced(
 func (p *ConnectionServiceAdapterProxy) SetConferenceMergeFailed(
 	ctx context.Context,
 	callId string,
-	sessionInfo any,
+	sessionInfo Logging.SessionInfo,
 ) error {
 	_data := parcel.New()
 	defer _data.Recycle()
@@ -693,11 +778,14 @@ func (p *ConnectionServiceAdapterProxy) SetConferenceMergeFailed(
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIConnectionServiceAdapter, MethodIConnectionServiceAdapterSetConferenceMergeFailed)
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
-		"LSession/Info;",
+		"Landroid/telecom/Logging/Session$Info;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callId)
-		// WARNING: param sessionInfo (type any) cannot be serialized — type not resolved
+		_data.WriteInt32(1)
+		if _err := sessionInfo.MarshalParcel(ctx, _data); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -705,7 +793,10 @@ func (p *ConnectionServiceAdapterProxy) SetConferenceMergeFailed(
 			case 0:
 				_data.WriteString16(callId)
 			case 1:
-				// WARNING: param sessionInfo (type any) cannot be serialized — type not resolved
+				_data.WriteInt32(1)
+				if _err := sessionInfo.MarshalParcel(ctx, _data); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -723,24 +814,31 @@ func (p *ConnectionServiceAdapterProxy) AddConferenceCall(
 	ctx context.Context,
 	callId string,
 	conference androidTelecom.ParcelableConference,
-	sessionInfo any,
+	sessionInfo Logging.SessionInfo,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIConnectionServiceAdapter)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIConnectionServiceAdapter, MethodIConnectionServiceAdapterAddConferenceCall)
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 		"Landroid/telecom/ParcelableConference;",
-		"LSession/Info;",
+		"Landroid/telecom/Logging/Session$Info;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callId)
 		_data.WriteInt32(1)
-		if _err := conference.MarshalParcel(_data); _err != nil {
+		if _err := conference.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		// WARNING: param sessionInfo (type any) cannot be serialized — type not resolved
+		_data.WriteInt32(1)
+		if _err := sessionInfo.MarshalParcel(ctx, _data); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -749,11 +847,14 @@ func (p *ConnectionServiceAdapterProxy) AddConferenceCall(
 				_data.WriteString16(callId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := conference.MarshalParcel(_data); _err != nil {
+				if _err := conference.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
-				// WARNING: param sessionInfo (type any) cannot be serialized — type not resolved
+				_data.WriteInt32(1)
+				if _err := sessionInfo.MarshalParcel(ctx, _data); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -770,7 +871,7 @@ func (p *ConnectionServiceAdapterProxy) AddConferenceCall(
 func (p *ConnectionServiceAdapterProxy) RemoveCall(
 	ctx context.Context,
 	callId string,
-	sessionInfo any,
+	sessionInfo Logging.SessionInfo,
 ) error {
 	_data := parcel.New()
 	defer _data.Recycle()
@@ -778,11 +879,14 @@ func (p *ConnectionServiceAdapterProxy) RemoveCall(
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIConnectionServiceAdapter, MethodIConnectionServiceAdapterRemoveCall)
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
-		"LSession/Info;",
+		"Landroid/telecom/Logging/Session$Info;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callId)
-		// WARNING: param sessionInfo (type any) cannot be serialized — type not resolved
+		_data.WriteInt32(1)
+		if _err := sessionInfo.MarshalParcel(ctx, _data); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -790,7 +894,10 @@ func (p *ConnectionServiceAdapterProxy) RemoveCall(
 			case 0:
 				_data.WriteString16(callId)
 			case 1:
-				// WARNING: param sessionInfo (type any) cannot be serialized — type not resolved
+				_data.WriteInt32(1)
+				if _err := sessionInfo.MarshalParcel(ctx, _data); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -808,7 +915,7 @@ func (p *ConnectionServiceAdapterProxy) OnPostDialWait(
 	ctx context.Context,
 	callId string,
 	remaining string,
-	sessionInfo any,
+	sessionInfo Logging.SessionInfo,
 ) error {
 	_data := parcel.New()
 	defer _data.Recycle()
@@ -817,12 +924,15 @@ func (p *ConnectionServiceAdapterProxy) OnPostDialWait(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 		"Ljava/lang/String;",
-		"LSession/Info;",
+		"Landroid/telecom/Logging/Session$Info;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callId)
 		_data.WriteString16(remaining)
-		// WARNING: param sessionInfo (type any) cannot be serialized — type not resolved
+		_data.WriteInt32(1)
+		if _err := sessionInfo.MarshalParcel(ctx, _data); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -832,7 +942,10 @@ func (p *ConnectionServiceAdapterProxy) OnPostDialWait(
 			case 1:
 				_data.WriteString16(remaining)
 			case 2:
-				// WARNING: param sessionInfo (type any) cannot be serialized — type not resolved
+				_data.WriteInt32(1)
+				if _err := sessionInfo.MarshalParcel(ctx, _data); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -850,7 +963,7 @@ func (p *ConnectionServiceAdapterProxy) OnPostDialChar(
 	ctx context.Context,
 	callId string,
 	nextChar uint16,
-	sessionInfo any,
+	sessionInfo Logging.SessionInfo,
 ) error {
 	_data := parcel.New()
 	defer _data.Recycle()
@@ -859,12 +972,15 @@ func (p *ConnectionServiceAdapterProxy) OnPostDialChar(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 		"C",
-		"LSession/Info;",
+		"Landroid/telecom/Logging/Session$Info;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callId)
 		_data.WriteInt32(int32(nextChar))
-		// WARNING: param sessionInfo (type any) cannot be serialized — type not resolved
+		_data.WriteInt32(1)
+		if _err := sessionInfo.MarshalParcel(ctx, _data); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -874,7 +990,10 @@ func (p *ConnectionServiceAdapterProxy) OnPostDialChar(
 			case 1:
 				_data.WriteInt32(int32(nextChar))
 			case 2:
-				// WARNING: param sessionInfo (type any) cannot be serialized — type not resolved
+				_data.WriteInt32(1)
+				if _err := sessionInfo.MarshalParcel(ctx, _data); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -891,32 +1010,46 @@ func (p *ConnectionServiceAdapterProxy) OnPostDialChar(
 func (p *ConnectionServiceAdapterProxy) QueryRemoteConnectionServices(
 	ctx context.Context,
 	callback RemoteServiceCallback,
-	sessionInfo any,
+	sessionInfo Logging.SessionInfo,
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIConnectionServiceAdapter)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIConnectionServiceAdapter, MethodIConnectionServiceAdapterQueryRemoteConnectionServices)
 	_compiledDescs := []string{
 		"Lcom/android/internal/telecom/RemoteServiceCallback;",
 		"Ljava/lang/String;",
-		"LSession/Info;",
+		"Landroid/telecom/Logging/Session$Info;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteString16(_identity.PackageName)
-		// WARNING: param sessionInfo (type any) cannot be serialized — type not resolved
+		_data.WriteInt32(1)
+		if _err := sessionInfo.MarshalParcel(ctx, _data); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteString16(_identity.PackageName)
 			case 2:
-				// WARNING: param sessionInfo (type any) cannot be serialized — type not resolved
+				_data.WriteInt32(1)
+				if _err := sessionInfo.MarshalParcel(ctx, _data); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -934,21 +1067,30 @@ func (p *ConnectionServiceAdapterProxy) SetVideoProvider(
 	ctx context.Context,
 	callId string,
 	videoProvider IVideoProvider,
-	sessionInfo any,
+	sessionInfo Logging.SessionInfo,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIConnectionServiceAdapter)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIConnectionServiceAdapter, MethodIConnectionServiceAdapterSetVideoProvider)
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 		"Lcom/android/internal/telecom/IVideoProvider;",
-		"LSession/Info;",
+		"Landroid/telecom/Logging/Session$Info;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callId)
-		binder.WriteBinderToParcel(ctx, _data, videoProvider.AsBinder(), p.Remote.Transport())
-		// WARNING: param sessionInfo (type any) cannot be serialized — type not resolved
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(videoProvider), p.Remote.Transport()); _err != nil {
+			return _err
+		}
+		_data.WriteInt32(1)
+		if _err := sessionInfo.MarshalParcel(ctx, _data); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -956,9 +1098,14 @@ func (p *ConnectionServiceAdapterProxy) SetVideoProvider(
 			case 0:
 				_data.WriteString16(callId)
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, videoProvider.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(videoProvider), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 2:
-				// WARNING: param sessionInfo (type any) cannot be serialized — type not resolved
+				_data.WriteInt32(1)
+				if _err := sessionInfo.MarshalParcel(ctx, _data); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -976,7 +1123,7 @@ func (p *ConnectionServiceAdapterProxy) SetVideoState(
 	ctx context.Context,
 	callId string,
 	videoState int32,
-	sessionInfo any,
+	sessionInfo Logging.SessionInfo,
 ) error {
 	_data := parcel.New()
 	defer _data.Recycle()
@@ -985,12 +1132,15 @@ func (p *ConnectionServiceAdapterProxy) SetVideoState(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 		"I",
-		"LSession/Info;",
+		"Landroid/telecom/Logging/Session$Info;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callId)
 		_data.WriteInt32(videoState)
-		// WARNING: param sessionInfo (type any) cannot be serialized — type not resolved
+		_data.WriteInt32(1)
+		if _err := sessionInfo.MarshalParcel(ctx, _data); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -1000,7 +1150,10 @@ func (p *ConnectionServiceAdapterProxy) SetVideoState(
 			case 1:
 				_data.WriteInt32(videoState)
 			case 2:
-				// WARNING: param sessionInfo (type any) cannot be serialized — type not resolved
+				_data.WriteInt32(1)
+				if _err := sessionInfo.MarshalParcel(ctx, _data); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -1018,7 +1171,7 @@ func (p *ConnectionServiceAdapterProxy) SetIsVoipAudioMode(
 	ctx context.Context,
 	callId string,
 	isVoip bool,
-	sessionInfo any,
+	sessionInfo Logging.SessionInfo,
 ) error {
 	_data := parcel.New()
 	defer _data.Recycle()
@@ -1027,12 +1180,15 @@ func (p *ConnectionServiceAdapterProxy) SetIsVoipAudioMode(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 		"Z",
-		"LSession/Info;",
+		"Landroid/telecom/Logging/Session$Info;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callId)
 		_data.WriteBool(isVoip)
-		// WARNING: param sessionInfo (type any) cannot be serialized — type not resolved
+		_data.WriteInt32(1)
+		if _err := sessionInfo.MarshalParcel(ctx, _data); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -1042,7 +1198,10 @@ func (p *ConnectionServiceAdapterProxy) SetIsVoipAudioMode(
 			case 1:
 				_data.WriteBool(isVoip)
 			case 2:
-				// WARNING: param sessionInfo (type any) cannot be serialized — type not resolved
+				_data.WriteInt32(1)
+				if _err := sessionInfo.MarshalParcel(ctx, _data); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -1060,7 +1219,7 @@ func (p *ConnectionServiceAdapterProxy) SetStatusHints(
 	ctx context.Context,
 	callId string,
 	statusHints androidTelecom.StatusHints,
-	sessionInfo any,
+	sessionInfo Logging.SessionInfo,
 ) error {
 	_data := parcel.New()
 	defer _data.Recycle()
@@ -1069,15 +1228,18 @@ func (p *ConnectionServiceAdapterProxy) SetStatusHints(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 		"Landroid/telecom/StatusHints;",
-		"LSession/Info;",
+		"Landroid/telecom/Logging/Session$Info;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callId)
 		_data.WriteInt32(1)
-		if _err := statusHints.MarshalParcel(_data); _err != nil {
+		if _err := statusHints.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		// WARNING: param sessionInfo (type any) cannot be serialized — type not resolved
+		_data.WriteInt32(1)
+		if _err := sessionInfo.MarshalParcel(ctx, _data); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -1086,11 +1248,14 @@ func (p *ConnectionServiceAdapterProxy) SetStatusHints(
 				_data.WriteString16(callId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := statusHints.MarshalParcel(_data); _err != nil {
+				if _err := statusHints.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
-				// WARNING: param sessionInfo (type any) cannot be serialized — type not resolved
+				_data.WriteInt32(1)
+				if _err := sessionInfo.MarshalParcel(ctx, _data); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -1109,7 +1274,7 @@ func (p *ConnectionServiceAdapterProxy) SetAddress(
 	callId string,
 	address net.Uri,
 	presentation int32,
-	sessionInfo any,
+	sessionInfo Logging.SessionInfo,
 ) error {
 	_data := parcel.New()
 	defer _data.Recycle()
@@ -1119,16 +1284,19 @@ func (p *ConnectionServiceAdapterProxy) SetAddress(
 		"Ljava/lang/String;",
 		"Landroid/net/Uri;",
 		"I",
-		"LSession/Info;",
+		"Landroid/telecom/Logging/Session$Info;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callId)
 		_data.WriteInt32(1)
-		if _err := address.MarshalParcel(_data); _err != nil {
+		if _err := address.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(presentation)
-		// WARNING: param sessionInfo (type any) cannot be serialized — type not resolved
+		_data.WriteInt32(1)
+		if _err := sessionInfo.MarshalParcel(ctx, _data); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -1137,13 +1305,16 @@ func (p *ConnectionServiceAdapterProxy) SetAddress(
 				_data.WriteString16(callId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := address.MarshalParcel(_data); _err != nil {
+				if _err := address.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
 				_data.WriteInt32(presentation)
 			case 3:
-				// WARNING: param sessionInfo (type any) cannot be serialized — type not resolved
+				_data.WriteInt32(1)
+				if _err := sessionInfo.MarshalParcel(ctx, _data); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -1162,7 +1333,7 @@ func (p *ConnectionServiceAdapterProxy) SetCallerDisplayName(
 	callId string,
 	callerDisplayName string,
 	presentation int32,
-	sessionInfo any,
+	sessionInfo Logging.SessionInfo,
 ) error {
 	_data := parcel.New()
 	defer _data.Recycle()
@@ -1172,13 +1343,16 @@ func (p *ConnectionServiceAdapterProxy) SetCallerDisplayName(
 		"Ljava/lang/String;",
 		"Ljava/lang/String;",
 		"I",
-		"LSession/Info;",
+		"Landroid/telecom/Logging/Session$Info;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callId)
 		_data.WriteString16(callerDisplayName)
 		_data.WriteInt32(presentation)
-		// WARNING: param sessionInfo (type any) cannot be serialized — type not resolved
+		_data.WriteInt32(1)
+		if _err := sessionInfo.MarshalParcel(ctx, _data); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -1190,7 +1364,10 @@ func (p *ConnectionServiceAdapterProxy) SetCallerDisplayName(
 			case 2:
 				_data.WriteInt32(presentation)
 			case 3:
-				// WARNING: param sessionInfo (type any) cannot be serialized — type not resolved
+				_data.WriteInt32(1)
+				if _err := sessionInfo.MarshalParcel(ctx, _data); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -1208,7 +1385,7 @@ func (p *ConnectionServiceAdapterProxy) SetConferenceableConnections(
 	ctx context.Context,
 	callId string,
 	conferenceableCallIds []string,
-	sessionInfo any,
+	sessionInfo Logging.SessionInfo,
 ) error {
 	_data := parcel.New()
 	defer _data.Recycle()
@@ -1217,7 +1394,7 @@ func (p *ConnectionServiceAdapterProxy) SetConferenceableConnections(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 		"Ljava/util/List;",
-		"LSession/Info;",
+		"Landroid/telecom/Logging/Session$Info;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callId)
@@ -1229,7 +1406,10 @@ func (p *ConnectionServiceAdapterProxy) SetConferenceableConnections(
 				_data.WriteString16(_item)
 			}
 		}
-		// WARNING: param sessionInfo (type any) cannot be serialized — type not resolved
+		_data.WriteInt32(1)
+		if _err := sessionInfo.MarshalParcel(ctx, _data); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -1246,7 +1426,10 @@ func (p *ConnectionServiceAdapterProxy) SetConferenceableConnections(
 					}
 				}
 			case 2:
-				// WARNING: param sessionInfo (type any) cannot be serialized — type not resolved
+				_data.WriteInt32(1)
+				if _err := sessionInfo.MarshalParcel(ctx, _data); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -1264,24 +1447,31 @@ func (p *ConnectionServiceAdapterProxy) AddExistingConnection(
 	ctx context.Context,
 	callId string,
 	connection androidTelecom.ParcelableConnection,
-	sessionInfo any,
+	sessionInfo Logging.SessionInfo,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIConnectionServiceAdapter)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIConnectionServiceAdapter, MethodIConnectionServiceAdapterAddExistingConnection)
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 		"Landroid/telecom/ParcelableConnection;",
-		"LSession/Info;",
+		"Landroid/telecom/Logging/Session$Info;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callId)
 		_data.WriteInt32(1)
-		if _err := connection.MarshalParcel(_data); _err != nil {
+		if _err := connection.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		// WARNING: param sessionInfo (type any) cannot be serialized — type not resolved
+		_data.WriteInt32(1)
+		if _err := sessionInfo.MarshalParcel(ctx, _data); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -1290,11 +1480,14 @@ func (p *ConnectionServiceAdapterProxy) AddExistingConnection(
 				_data.WriteString16(callId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := connection.MarshalParcel(_data); _err != nil {
+				if _err := connection.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
-				// WARNING: param sessionInfo (type any) cannot be serialized — type not resolved
+				_data.WriteInt32(1)
+				if _err := sessionInfo.MarshalParcel(ctx, _data); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -1312,7 +1505,7 @@ func (p *ConnectionServiceAdapterProxy) PutExtras(
 	ctx context.Context,
 	callId string,
 	extras os.Bundle,
-	sessionInfo any,
+	sessionInfo Logging.SessionInfo,
 ) error {
 	_data := parcel.New()
 	defer _data.Recycle()
@@ -1321,15 +1514,18 @@ func (p *ConnectionServiceAdapterProxy) PutExtras(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 		"Landroid/os/Bundle;",
-		"LSession/Info;",
+		"Landroid/telecom/Logging/Session$Info;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callId)
 		_data.WriteInt32(1)
-		if _err := extras.MarshalParcel(_data); _err != nil {
+		if _err := extras.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		// WARNING: param sessionInfo (type any) cannot be serialized — type not resolved
+		_data.WriteInt32(1)
+		if _err := sessionInfo.MarshalParcel(ctx, _data); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -1338,11 +1534,14 @@ func (p *ConnectionServiceAdapterProxy) PutExtras(
 				_data.WriteString16(callId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := extras.MarshalParcel(_data); _err != nil {
+				if _err := extras.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
-				// WARNING: param sessionInfo (type any) cannot be serialized — type not resolved
+				_data.WriteInt32(1)
+				if _err := sessionInfo.MarshalParcel(ctx, _data); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -1360,7 +1559,7 @@ func (p *ConnectionServiceAdapterProxy) RemoveExtras(
 	ctx context.Context,
 	callId string,
 	keys []string,
-	sessionInfo any,
+	sessionInfo Logging.SessionInfo,
 ) error {
 	_data := parcel.New()
 	defer _data.Recycle()
@@ -1369,7 +1568,7 @@ func (p *ConnectionServiceAdapterProxy) RemoveExtras(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 		"Ljava/util/List;",
-		"LSession/Info;",
+		"Landroid/telecom/Logging/Session$Info;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callId)
@@ -1381,7 +1580,10 @@ func (p *ConnectionServiceAdapterProxy) RemoveExtras(
 				_data.WriteString16(_item)
 			}
 		}
-		// WARNING: param sessionInfo (type any) cannot be serialized — type not resolved
+		_data.WriteInt32(1)
+		if _err := sessionInfo.MarshalParcel(ctx, _data); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -1398,7 +1600,10 @@ func (p *ConnectionServiceAdapterProxy) RemoveExtras(
 					}
 				}
 			case 2:
-				// WARNING: param sessionInfo (type any) cannot be serialized — type not resolved
+				_data.WriteInt32(1)
+				if _err := sessionInfo.MarshalParcel(ctx, _data); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -1417,7 +1622,7 @@ func (p *ConnectionServiceAdapterProxy) SetAudioRoute(
 	callId string,
 	audioRoute int32,
 	bluetoothAddress string,
-	sessionInfo any,
+	sessionInfo Logging.SessionInfo,
 ) error {
 	_data := parcel.New()
 	defer _data.Recycle()
@@ -1427,13 +1632,16 @@ func (p *ConnectionServiceAdapterProxy) SetAudioRoute(
 		"Ljava/lang/String;",
 		"I",
 		"Ljava/lang/String;",
-		"LSession/Info;",
+		"Landroid/telecom/Logging/Session$Info;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callId)
 		_data.WriteInt32(audioRoute)
 		_data.WriteString16(bluetoothAddress)
-		// WARNING: param sessionInfo (type any) cannot be serialized — type not resolved
+		_data.WriteInt32(1)
+		if _err := sessionInfo.MarshalParcel(ctx, _data); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -1445,7 +1653,10 @@ func (p *ConnectionServiceAdapterProxy) SetAudioRoute(
 			case 2:
 				_data.WriteString16(bluetoothAddress)
 			case 3:
-				// WARNING: param sessionInfo (type any) cannot be serialized — type not resolved
+				_data.WriteInt32(1)
+				if _err := sessionInfo.MarshalParcel(ctx, _data); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -1464,9 +1675,13 @@ func (p *ConnectionServiceAdapterProxy) RequestCallEndpointChange(
 	callId string,
 	endpoint androidTelecom.CallEndpoint,
 	callback os.ResultReceiver,
-	sessionInfo any,
+	sessionInfo Logging.SessionInfo,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIConnectionServiceAdapter)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIConnectionServiceAdapter, MethodIConnectionServiceAdapterRequestCallEndpointChange)
@@ -1474,19 +1689,22 @@ func (p *ConnectionServiceAdapterProxy) RequestCallEndpointChange(
 		"Ljava/lang/String;",
 		"Landroid/telecom/CallEndpoint;",
 		"Landroid/os/ResultReceiver;",
-		"LSession/Info;",
+		"Landroid/telecom/Logging/Session$Info;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callId)
 		_data.WriteInt32(1)
-		if _err := endpoint.MarshalParcel(_data); _err != nil {
+		if _err := endpoint.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := callback.MarshalParcel(_data); _err != nil {
+		if _err := callback.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		// WARNING: param sessionInfo (type any) cannot be serialized — type not resolved
+		_data.WriteInt32(1)
+		if _err := sessionInfo.MarshalParcel(ctx, _data); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -1495,16 +1713,19 @@ func (p *ConnectionServiceAdapterProxy) RequestCallEndpointChange(
 				_data.WriteString16(callId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := endpoint.MarshalParcel(_data); _err != nil {
+				if _err := endpoint.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
 				_data.WriteInt32(1)
-				if _err := callback.MarshalParcel(_data); _err != nil {
+				if _err := callback.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 3:
-				// WARNING: param sessionInfo (type any) cannot be serialized — type not resolved
+				_data.WriteInt32(1)
+				if _err := sessionInfo.MarshalParcel(ctx, _data); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -1523,7 +1744,7 @@ func (p *ConnectionServiceAdapterProxy) OnConnectionEvent(
 	callId string,
 	event string,
 	extras os.Bundle,
-	sessionInfo any,
+	sessionInfo Logging.SessionInfo,
 ) error {
 	_data := parcel.New()
 	defer _data.Recycle()
@@ -1533,16 +1754,19 @@ func (p *ConnectionServiceAdapterProxy) OnConnectionEvent(
 		"Ljava/lang/String;",
 		"Ljava/lang/String;",
 		"Landroid/os/Bundle;",
-		"LSession/Info;",
+		"Landroid/telecom/Logging/Session$Info;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callId)
 		_data.WriteString16(event)
 		_data.WriteInt32(1)
-		if _err := extras.MarshalParcel(_data); _err != nil {
+		if _err := extras.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		// WARNING: param sessionInfo (type any) cannot be serialized — type not resolved
+		_data.WriteInt32(1)
+		if _err := sessionInfo.MarshalParcel(ctx, _data); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -1553,11 +1777,14 @@ func (p *ConnectionServiceAdapterProxy) OnConnectionEvent(
 				_data.WriteString16(event)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := extras.MarshalParcel(_data); _err != nil {
+				if _err := extras.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 3:
-				// WARNING: param sessionInfo (type any) cannot be serialized — type not resolved
+				_data.WriteInt32(1)
+				if _err := sessionInfo.MarshalParcel(ctx, _data); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -1574,7 +1801,7 @@ func (p *ConnectionServiceAdapterProxy) OnConnectionEvent(
 func (p *ConnectionServiceAdapterProxy) OnRttInitiationSuccess(
 	ctx context.Context,
 	callId string,
-	sessionInfo any,
+	sessionInfo Logging.SessionInfo,
 ) error {
 	_data := parcel.New()
 	defer _data.Recycle()
@@ -1582,11 +1809,14 @@ func (p *ConnectionServiceAdapterProxy) OnRttInitiationSuccess(
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIConnectionServiceAdapter, MethodIConnectionServiceAdapterOnRttInitiationSuccess)
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
-		"LSession/Info;",
+		"Landroid/telecom/Logging/Session$Info;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callId)
-		// WARNING: param sessionInfo (type any) cannot be serialized — type not resolved
+		_data.WriteInt32(1)
+		if _err := sessionInfo.MarshalParcel(ctx, _data); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -1594,7 +1824,10 @@ func (p *ConnectionServiceAdapterProxy) OnRttInitiationSuccess(
 			case 0:
 				_data.WriteString16(callId)
 			case 1:
-				// WARNING: param sessionInfo (type any) cannot be serialized — type not resolved
+				_data.WriteInt32(1)
+				if _err := sessionInfo.MarshalParcel(ctx, _data); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -1612,7 +1845,7 @@ func (p *ConnectionServiceAdapterProxy) OnRttInitiationFailure(
 	ctx context.Context,
 	callId string,
 	reason int32,
-	sessionInfo any,
+	sessionInfo Logging.SessionInfo,
 ) error {
 	_data := parcel.New()
 	defer _data.Recycle()
@@ -1621,12 +1854,15 @@ func (p *ConnectionServiceAdapterProxy) OnRttInitiationFailure(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 		"I",
-		"LSession/Info;",
+		"Landroid/telecom/Logging/Session$Info;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callId)
 		_data.WriteInt32(reason)
-		// WARNING: param sessionInfo (type any) cannot be serialized — type not resolved
+		_data.WriteInt32(1)
+		if _err := sessionInfo.MarshalParcel(ctx, _data); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -1636,7 +1872,10 @@ func (p *ConnectionServiceAdapterProxy) OnRttInitiationFailure(
 			case 1:
 				_data.WriteInt32(reason)
 			case 2:
-				// WARNING: param sessionInfo (type any) cannot be serialized — type not resolved
+				_data.WriteInt32(1)
+				if _err := sessionInfo.MarshalParcel(ctx, _data); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -1653,7 +1892,7 @@ func (p *ConnectionServiceAdapterProxy) OnRttInitiationFailure(
 func (p *ConnectionServiceAdapterProxy) OnRttSessionRemotelyTerminated(
 	ctx context.Context,
 	callId string,
-	sessionInfo any,
+	sessionInfo Logging.SessionInfo,
 ) error {
 	_data := parcel.New()
 	defer _data.Recycle()
@@ -1661,11 +1900,14 @@ func (p *ConnectionServiceAdapterProxy) OnRttSessionRemotelyTerminated(
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIConnectionServiceAdapter, MethodIConnectionServiceAdapterOnRttSessionRemotelyTerminated)
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
-		"LSession/Info;",
+		"Landroid/telecom/Logging/Session$Info;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callId)
-		// WARNING: param sessionInfo (type any) cannot be serialized — type not resolved
+		_data.WriteInt32(1)
+		if _err := sessionInfo.MarshalParcel(ctx, _data); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -1673,7 +1915,10 @@ func (p *ConnectionServiceAdapterProxy) OnRttSessionRemotelyTerminated(
 			case 0:
 				_data.WriteString16(callId)
 			case 1:
-				// WARNING: param sessionInfo (type any) cannot be serialized — type not resolved
+				_data.WriteInt32(1)
+				if _err := sessionInfo.MarshalParcel(ctx, _data); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -1690,7 +1935,7 @@ func (p *ConnectionServiceAdapterProxy) OnRttSessionRemotelyTerminated(
 func (p *ConnectionServiceAdapterProxy) OnRemoteRttRequest(
 	ctx context.Context,
 	callId string,
-	sessionInfo any,
+	sessionInfo Logging.SessionInfo,
 ) error {
 	_data := parcel.New()
 	defer _data.Recycle()
@@ -1698,11 +1943,14 @@ func (p *ConnectionServiceAdapterProxy) OnRemoteRttRequest(
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIConnectionServiceAdapter, MethodIConnectionServiceAdapterOnRemoteRttRequest)
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
-		"LSession/Info;",
+		"Landroid/telecom/Logging/Session$Info;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callId)
-		// WARNING: param sessionInfo (type any) cannot be serialized — type not resolved
+		_data.WriteInt32(1)
+		if _err := sessionInfo.MarshalParcel(ctx, _data); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -1710,7 +1958,10 @@ func (p *ConnectionServiceAdapterProxy) OnRemoteRttRequest(
 			case 0:
 				_data.WriteString16(callId)
 			case 1:
-				// WARNING: param sessionInfo (type any) cannot be serialized — type not resolved
+				_data.WriteInt32(1)
+				if _err := sessionInfo.MarshalParcel(ctx, _data); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -1728,7 +1979,7 @@ func (p *ConnectionServiceAdapterProxy) OnPhoneAccountChanged(
 	ctx context.Context,
 	callId string,
 	pHandle androidTelecom.PhoneAccountHandle,
-	sessionInfo any,
+	sessionInfo Logging.SessionInfo,
 ) error {
 	_data := parcel.New()
 	defer _data.Recycle()
@@ -1737,15 +1988,18 @@ func (p *ConnectionServiceAdapterProxy) OnPhoneAccountChanged(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 		"Landroid/telecom/PhoneAccountHandle;",
-		"LSession/Info;",
+		"Landroid/telecom/Logging/Session$Info;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callId)
 		_data.WriteInt32(1)
-		if _err := pHandle.MarshalParcel(_data); _err != nil {
+		if _err := pHandle.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		// WARNING: param sessionInfo (type any) cannot be serialized — type not resolved
+		_data.WriteInt32(1)
+		if _err := sessionInfo.MarshalParcel(ctx, _data); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -1754,11 +2008,14 @@ func (p *ConnectionServiceAdapterProxy) OnPhoneAccountChanged(
 				_data.WriteString16(callId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := pHandle.MarshalParcel(_data); _err != nil {
+				if _err := pHandle.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
-				// WARNING: param sessionInfo (type any) cannot be serialized — type not resolved
+				_data.WriteInt32(1)
+				if _err := sessionInfo.MarshalParcel(ctx, _data); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -1774,23 +2031,29 @@ func (p *ConnectionServiceAdapterProxy) OnPhoneAccountChanged(
 
 func (p *ConnectionServiceAdapterProxy) OnConnectionServiceFocusReleased(
 	ctx context.Context,
-	sessionInfo any,
+	sessionInfo Logging.SessionInfo,
 ) error {
 	_data := parcel.New()
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIConnectionServiceAdapter)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIConnectionServiceAdapter, MethodIConnectionServiceAdapterOnConnectionServiceFocusReleased)
 	_compiledDescs := []string{
-		"LSession/Info;",
+		"Landroid/telecom/Logging/Session$Info;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		// WARNING: param sessionInfo (type any) cannot be serialized — type not resolved
+		_data.WriteInt32(1)
+		if _err := sessionInfo.MarshalParcel(ctx, _data); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				// WARNING: param sessionInfo (type any) cannot be serialized — type not resolved
+				_data.WriteInt32(1)
+				if _err := sessionInfo.MarshalParcel(ctx, _data); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -1807,7 +2070,7 @@ func (p *ConnectionServiceAdapterProxy) OnConnectionServiceFocusReleased(
 func (p *ConnectionServiceAdapterProxy) ResetConnectionTime(
 	ctx context.Context,
 	callIdi string,
-	sessionInfo any,
+	sessionInfo Logging.SessionInfo,
 ) error {
 	_data := parcel.New()
 	defer _data.Recycle()
@@ -1815,11 +2078,14 @@ func (p *ConnectionServiceAdapterProxy) ResetConnectionTime(
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIConnectionServiceAdapter, MethodIConnectionServiceAdapterResetConnectionTime)
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
-		"LSession/Info;",
+		"Landroid/telecom/Logging/Session$Info;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callIdi)
-		// WARNING: param sessionInfo (type any) cannot be serialized — type not resolved
+		_data.WriteInt32(1)
+		if _err := sessionInfo.MarshalParcel(ctx, _data); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -1827,7 +2093,10 @@ func (p *ConnectionServiceAdapterProxy) ResetConnectionTime(
 			case 0:
 				_data.WriteString16(callIdi)
 			case 1:
-				// WARNING: param sessionInfo (type any) cannot be serialized — type not resolved
+				_data.WriteInt32(1)
+				if _err := sessionInfo.MarshalParcel(ctx, _data); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -1845,7 +2114,7 @@ func (p *ConnectionServiceAdapterProxy) SetConferenceState(
 	ctx context.Context,
 	callId string,
 	isConference bool,
-	sessionInfo any,
+	sessionInfo Logging.SessionInfo,
 ) error {
 	_data := parcel.New()
 	defer _data.Recycle()
@@ -1854,12 +2123,15 @@ func (p *ConnectionServiceAdapterProxy) SetConferenceState(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 		"Z",
-		"LSession/Info;",
+		"Landroid/telecom/Logging/Session$Info;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callId)
 		_data.WriteBool(isConference)
-		// WARNING: param sessionInfo (type any) cannot be serialized — type not resolved
+		_data.WriteInt32(1)
+		if _err := sessionInfo.MarshalParcel(ctx, _data); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -1869,7 +2141,10 @@ func (p *ConnectionServiceAdapterProxy) SetConferenceState(
 			case 1:
 				_data.WriteBool(isConference)
 			case 2:
-				// WARNING: param sessionInfo (type any) cannot be serialized — type not resolved
+				_data.WriteInt32(1)
+				if _err := sessionInfo.MarshalParcel(ctx, _data); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -1887,7 +2162,7 @@ func (p *ConnectionServiceAdapterProxy) SetCallDirection(
 	ctx context.Context,
 	callId string,
 	direction int32,
-	sessionInfo any,
+	sessionInfo Logging.SessionInfo,
 ) error {
 	_data := parcel.New()
 	defer _data.Recycle()
@@ -1896,12 +2171,15 @@ func (p *ConnectionServiceAdapterProxy) SetCallDirection(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 		"I",
-		"LSession/Info;",
+		"Landroid/telecom/Logging/Session$Info;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callId)
 		_data.WriteInt32(direction)
-		// WARNING: param sessionInfo (type any) cannot be serialized — type not resolved
+		_data.WriteInt32(1)
+		if _err := sessionInfo.MarshalParcel(ctx, _data); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -1911,7 +2189,10 @@ func (p *ConnectionServiceAdapterProxy) SetCallDirection(
 			case 1:
 				_data.WriteInt32(direction)
 			case 2:
-				// WARNING: param sessionInfo (type any) cannot be serialized — type not resolved
+				_data.WriteInt32(1)
+				if _err := sessionInfo.MarshalParcel(ctx, _data); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -1931,9 +2212,13 @@ func (p *ConnectionServiceAdapterProxy) QueryLocation(
 	timeoutMillis int64,
 	provider string,
 	callback os.ResultReceiver,
-	sessionInfo any,
+	sessionInfo Logging.SessionInfo,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIConnectionServiceAdapter)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIConnectionServiceAdapter, MethodIConnectionServiceAdapterQueryLocation)
@@ -1942,17 +2227,20 @@ func (p *ConnectionServiceAdapterProxy) QueryLocation(
 		"J",
 		"Ljava/lang/String;",
 		"Landroid/os/ResultReceiver;",
-		"LSession/Info;",
+		"Landroid/telecom/Logging/Session$Info;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callId)
 		_data.WriteInt64(timeoutMillis)
 		_data.WriteString16(provider)
 		_data.WriteInt32(1)
-		if _err := callback.MarshalParcel(_data); _err != nil {
+		if _err := callback.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		// WARNING: param sessionInfo (type any) cannot be serialized — type not resolved
+		_data.WriteInt32(1)
+		if _err := sessionInfo.MarshalParcel(ctx, _data); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -1965,11 +2253,14 @@ func (p *ConnectionServiceAdapterProxy) QueryLocation(
 				_data.WriteString16(provider)
 			case 3:
 				_data.WriteInt32(1)
-				if _err := callback.MarshalParcel(_data); _err != nil {
+				if _err := callback.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 4:
-				// WARNING: param sessionInfo (type any) cannot be serialized — type not resolved
+				_data.WriteInt32(1)
+				if _err := sessionInfo.MarshalParcel(ctx, _data); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -2035,7 +2326,18 @@ func (s *ConnectionServiceAdapterStub) OnTransaction(
 				}
 			}
 		}
-		var _arg_sessionInfo any
+		var _arg_sessionInfo Logging.SessionInfo
+		{
+			_nullInd, _err := _data.ReadInt32()
+			if _err != nil {
+				return nil, _err
+			}
+			if _nullInd != 0 {
+				if _err = _arg_sessionInfo.UnmarshalParcel(_data); _err != nil {
+					return nil, _err
+				}
+			}
+		}
 		_err = s.Impl.HandleCreateConnectionComplete(ctx, _arg_callId, _arg_request, _arg_connection, _arg_sessionInfo)
 		return nil, _err
 	case TransactionIConnectionServiceAdapterHandleCreateConferenceComplete:
@@ -2067,7 +2369,18 @@ func (s *ConnectionServiceAdapterStub) OnTransaction(
 				}
 			}
 		}
-		var _arg_sessionInfo any
+		var _arg_sessionInfo Logging.SessionInfo
+		{
+			_nullInd, _err := _data.ReadInt32()
+			if _err != nil {
+				return nil, _err
+			}
+			if _nullInd != 0 {
+				if _err = _arg_sessionInfo.UnmarshalParcel(_data); _err != nil {
+					return nil, _err
+				}
+			}
+		}
 		_err = s.Impl.HandleCreateConferenceComplete(ctx, _arg_callId, _arg_request, _arg_connection, _arg_sessionInfo)
 		return nil, _err
 	case TransactionIConnectionServiceAdapterSetActive:
@@ -2075,7 +2388,18 @@ func (s *ConnectionServiceAdapterStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		var _arg_sessionInfo any
+		var _arg_sessionInfo Logging.SessionInfo
+		{
+			_nullInd, _err := _data.ReadInt32()
+			if _err != nil {
+				return nil, _err
+			}
+			if _nullInd != 0 {
+				if _err = _arg_sessionInfo.UnmarshalParcel(_data); _err != nil {
+					return nil, _err
+				}
+			}
+		}
 		_err = s.Impl.SetActive(ctx, _arg_callId, _arg_sessionInfo)
 		return nil, _err
 	case TransactionIConnectionServiceAdapterSetRinging:
@@ -2083,7 +2407,18 @@ func (s *ConnectionServiceAdapterStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		var _arg_sessionInfo any
+		var _arg_sessionInfo Logging.SessionInfo
+		{
+			_nullInd, _err := _data.ReadInt32()
+			if _err != nil {
+				return nil, _err
+			}
+			if _nullInd != 0 {
+				if _err = _arg_sessionInfo.UnmarshalParcel(_data); _err != nil {
+					return nil, _err
+				}
+			}
+		}
 		_err = s.Impl.SetRinging(ctx, _arg_callId, _arg_sessionInfo)
 		return nil, _err
 	case TransactionIConnectionServiceAdapterSetDialing:
@@ -2091,7 +2426,18 @@ func (s *ConnectionServiceAdapterStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		var _arg_sessionInfo any
+		var _arg_sessionInfo Logging.SessionInfo
+		{
+			_nullInd, _err := _data.ReadInt32()
+			if _err != nil {
+				return nil, _err
+			}
+			if _nullInd != 0 {
+				if _err = _arg_sessionInfo.UnmarshalParcel(_data); _err != nil {
+					return nil, _err
+				}
+			}
+		}
 		_err = s.Impl.SetDialing(ctx, _arg_callId, _arg_sessionInfo)
 		return nil, _err
 	case TransactionIConnectionServiceAdapterSetPulling:
@@ -2099,7 +2445,18 @@ func (s *ConnectionServiceAdapterStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		var _arg_sessionInfo any
+		var _arg_sessionInfo Logging.SessionInfo
+		{
+			_nullInd, _err := _data.ReadInt32()
+			if _err != nil {
+				return nil, _err
+			}
+			if _nullInd != 0 {
+				if _err = _arg_sessionInfo.UnmarshalParcel(_data); _err != nil {
+					return nil, _err
+				}
+			}
+		}
 		_err = s.Impl.SetPulling(ctx, _arg_callId, _arg_sessionInfo)
 		return nil, _err
 	case TransactionIConnectionServiceAdapterSetDisconnected:
@@ -2119,7 +2476,18 @@ func (s *ConnectionServiceAdapterStub) OnTransaction(
 				}
 			}
 		}
-		var _arg_sessionInfo any
+		var _arg_sessionInfo Logging.SessionInfo
+		{
+			_nullInd, _err := _data.ReadInt32()
+			if _err != nil {
+				return nil, _err
+			}
+			if _nullInd != 0 {
+				if _err = _arg_sessionInfo.UnmarshalParcel(_data); _err != nil {
+					return nil, _err
+				}
+			}
+		}
 		_err = s.Impl.SetDisconnected(ctx, _arg_callId, _arg_disconnectCause, _arg_sessionInfo)
 		return nil, _err
 	case TransactionIConnectionServiceAdapterSetOnHold:
@@ -2127,7 +2495,18 @@ func (s *ConnectionServiceAdapterStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		var _arg_sessionInfo any
+		var _arg_sessionInfo Logging.SessionInfo
+		{
+			_nullInd, _err := _data.ReadInt32()
+			if _err != nil {
+				return nil, _err
+			}
+			if _nullInd != 0 {
+				if _err = _arg_sessionInfo.UnmarshalParcel(_data); _err != nil {
+					return nil, _err
+				}
+			}
+		}
 		_err = s.Impl.SetOnHold(ctx, _arg_callId, _arg_sessionInfo)
 		return nil, _err
 	case TransactionIConnectionServiceAdapterSetRingbackRequested:
@@ -2139,7 +2518,18 @@ func (s *ConnectionServiceAdapterStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		var _arg_sessionInfo any
+		var _arg_sessionInfo Logging.SessionInfo
+		{
+			_nullInd, _err := _data.ReadInt32()
+			if _err != nil {
+				return nil, _err
+			}
+			if _nullInd != 0 {
+				if _err = _arg_sessionInfo.UnmarshalParcel(_data); _err != nil {
+					return nil, _err
+				}
+			}
+		}
 		_err = s.Impl.SetRingbackRequested(ctx, _arg_callId, _arg_ringing, _arg_sessionInfo)
 		return nil, _err
 	case TransactionIConnectionServiceAdapterSetConnectionCapabilities:
@@ -2151,7 +2541,18 @@ func (s *ConnectionServiceAdapterStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		var _arg_sessionInfo any
+		var _arg_sessionInfo Logging.SessionInfo
+		{
+			_nullInd, _err := _data.ReadInt32()
+			if _err != nil {
+				return nil, _err
+			}
+			if _nullInd != 0 {
+				if _err = _arg_sessionInfo.UnmarshalParcel(_data); _err != nil {
+					return nil, _err
+				}
+			}
+		}
 		_err = s.Impl.SetConnectionCapabilities(ctx, _arg_callId, _arg_connectionCapabilities, _arg_sessionInfo)
 		return nil, _err
 	case TransactionIConnectionServiceAdapterSetConnectionProperties:
@@ -2163,7 +2564,18 @@ func (s *ConnectionServiceAdapterStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		var _arg_sessionInfo any
+		var _arg_sessionInfo Logging.SessionInfo
+		{
+			_nullInd, _err := _data.ReadInt32()
+			if _err != nil {
+				return nil, _err
+			}
+			if _nullInd != 0 {
+				if _err = _arg_sessionInfo.UnmarshalParcel(_data); _err != nil {
+					return nil, _err
+				}
+			}
+		}
 		_err = s.Impl.SetConnectionProperties(ctx, _arg_callId, _arg_connectionProperties, _arg_sessionInfo)
 		return nil, _err
 	case TransactionIConnectionServiceAdapterSetIsConferenced:
@@ -2175,7 +2587,18 @@ func (s *ConnectionServiceAdapterStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		var _arg_sessionInfo any
+		var _arg_sessionInfo Logging.SessionInfo
+		{
+			_nullInd, _err := _data.ReadInt32()
+			if _err != nil {
+				return nil, _err
+			}
+			if _nullInd != 0 {
+				if _err = _arg_sessionInfo.UnmarshalParcel(_data); _err != nil {
+					return nil, _err
+				}
+			}
+		}
 		_err = s.Impl.SetIsConferenced(ctx, _arg_callId, _arg_conferenceCallId, _arg_sessionInfo)
 		return nil, _err
 	case TransactionIConnectionServiceAdapterSetConferenceMergeFailed:
@@ -2183,7 +2606,18 @@ func (s *ConnectionServiceAdapterStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		var _arg_sessionInfo any
+		var _arg_sessionInfo Logging.SessionInfo
+		{
+			_nullInd, _err := _data.ReadInt32()
+			if _err != nil {
+				return nil, _err
+			}
+			if _nullInd != 0 {
+				if _err = _arg_sessionInfo.UnmarshalParcel(_data); _err != nil {
+					return nil, _err
+				}
+			}
+		}
 		_err = s.Impl.SetConferenceMergeFailed(ctx, _arg_callId, _arg_sessionInfo)
 		return nil, _err
 	case TransactionIConnectionServiceAdapterAddConferenceCall:
@@ -2203,7 +2637,18 @@ func (s *ConnectionServiceAdapterStub) OnTransaction(
 				}
 			}
 		}
-		var _arg_sessionInfo any
+		var _arg_sessionInfo Logging.SessionInfo
+		{
+			_nullInd, _err := _data.ReadInt32()
+			if _err != nil {
+				return nil, _err
+			}
+			if _nullInd != 0 {
+				if _err = _arg_sessionInfo.UnmarshalParcel(_data); _err != nil {
+					return nil, _err
+				}
+			}
+		}
 		_err = s.Impl.AddConferenceCall(ctx, _arg_callId, _arg_conference, _arg_sessionInfo)
 		return nil, _err
 	case TransactionIConnectionServiceAdapterRemoveCall:
@@ -2211,7 +2656,18 @@ func (s *ConnectionServiceAdapterStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		var _arg_sessionInfo any
+		var _arg_sessionInfo Logging.SessionInfo
+		{
+			_nullInd, _err := _data.ReadInt32()
+			if _err != nil {
+				return nil, _err
+			}
+			if _nullInd != 0 {
+				if _err = _arg_sessionInfo.UnmarshalParcel(_data); _err != nil {
+					return nil, _err
+				}
+			}
+		}
 		_err = s.Impl.RemoveCall(ctx, _arg_callId, _arg_sessionInfo)
 		return nil, _err
 	case TransactionIConnectionServiceAdapterOnPostDialWait:
@@ -2223,7 +2679,18 @@ func (s *ConnectionServiceAdapterStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		var _arg_sessionInfo any
+		var _arg_sessionInfo Logging.SessionInfo
+		{
+			_nullInd, _err := _data.ReadInt32()
+			if _err != nil {
+				return nil, _err
+			}
+			if _nullInd != 0 {
+				if _err = _arg_sessionInfo.UnmarshalParcel(_data); _err != nil {
+					return nil, _err
+				}
+			}
+		}
 		_err = s.Impl.OnPostDialWait(ctx, _arg_callId, _arg_remaining, _arg_sessionInfo)
 		return nil, _err
 	case TransactionIConnectionServiceAdapterOnPostDialChar:
@@ -2236,22 +2703,46 @@ func (s *ConnectionServiceAdapterStub) OnTransaction(
 			return nil, _err
 		}
 		_arg_nextChar := uint16(_raw_nextChar)
-		var _arg_sessionInfo any
+		var _arg_sessionInfo Logging.SessionInfo
+		{
+			_nullInd, _err := _data.ReadInt32()
+			if _err != nil {
+				return nil, _err
+			}
+			if _nullInd != 0 {
+				if _err = _arg_sessionInfo.UnmarshalParcel(_data); _err != nil {
+					return nil, _err
+				}
+			}
+		}
 		_err = s.Impl.OnPostDialChar(ctx, _arg_callId, _arg_nextChar, _arg_sessionInfo)
 		return nil, _err
 	case TransactionIConnectionServiceAdapterQueryRemoteConnectionServices:
 		var _arg_callback RemoteServiceCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewRemoteServiceCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewRemoteServiceCallbackProxy(_callbackBinder)
+			}
 		}
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		var _arg_sessionInfo any
+		var _arg_sessionInfo Logging.SessionInfo
+		{
+			_nullInd, _err := _data.ReadInt32()
+			if _err != nil {
+				return nil, _err
+			}
+			if _nullInd != 0 {
+				if _err = _arg_sessionInfo.UnmarshalParcel(_data); _err != nil {
+					return nil, _err
+				}
+			}
+		}
 		_err := s.Impl.QueryRemoteConnectionServices(ctx, _arg_callback, _arg_sessionInfo)
 		return nil, _err
 	case TransactionIConnectionServiceAdapterSetVideoProvider:
@@ -2261,13 +2752,26 @@ func (s *ConnectionServiceAdapterStub) OnTransaction(
 		}
 		var _arg_videoProvider IVideoProvider
 		{
-			_videoProviderHandle, _err := _data.ReadStrongBinder()
+			_videoProviderBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_videoProvider = NewVideoProviderProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _videoProviderHandle))
+			if _videoProviderBinder != nil {
+				_arg_videoProvider = NewVideoProviderProxy(_videoProviderBinder)
+			}
 		}
-		var _arg_sessionInfo any
+		var _arg_sessionInfo Logging.SessionInfo
+		{
+			_nullInd, _err := _data.ReadInt32()
+			if _err != nil {
+				return nil, _err
+			}
+			if _nullInd != 0 {
+				if _err = _arg_sessionInfo.UnmarshalParcel(_data); _err != nil {
+					return nil, _err
+				}
+			}
+		}
 		_err = s.Impl.SetVideoProvider(ctx, _arg_callId, _arg_videoProvider, _arg_sessionInfo)
 		return nil, _err
 	case TransactionIConnectionServiceAdapterSetVideoState:
@@ -2279,7 +2783,18 @@ func (s *ConnectionServiceAdapterStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		var _arg_sessionInfo any
+		var _arg_sessionInfo Logging.SessionInfo
+		{
+			_nullInd, _err := _data.ReadInt32()
+			if _err != nil {
+				return nil, _err
+			}
+			if _nullInd != 0 {
+				if _err = _arg_sessionInfo.UnmarshalParcel(_data); _err != nil {
+					return nil, _err
+				}
+			}
+		}
 		_err = s.Impl.SetVideoState(ctx, _arg_callId, _arg_videoState, _arg_sessionInfo)
 		return nil, _err
 	case TransactionIConnectionServiceAdapterSetIsVoipAudioMode:
@@ -2291,7 +2806,18 @@ func (s *ConnectionServiceAdapterStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		var _arg_sessionInfo any
+		var _arg_sessionInfo Logging.SessionInfo
+		{
+			_nullInd, _err := _data.ReadInt32()
+			if _err != nil {
+				return nil, _err
+			}
+			if _nullInd != 0 {
+				if _err = _arg_sessionInfo.UnmarshalParcel(_data); _err != nil {
+					return nil, _err
+				}
+			}
+		}
 		_err = s.Impl.SetIsVoipAudioMode(ctx, _arg_callId, _arg_isVoip, _arg_sessionInfo)
 		return nil, _err
 	case TransactionIConnectionServiceAdapterSetStatusHints:
@@ -2311,7 +2837,18 @@ func (s *ConnectionServiceAdapterStub) OnTransaction(
 				}
 			}
 		}
-		var _arg_sessionInfo any
+		var _arg_sessionInfo Logging.SessionInfo
+		{
+			_nullInd, _err := _data.ReadInt32()
+			if _err != nil {
+				return nil, _err
+			}
+			if _nullInd != 0 {
+				if _err = _arg_sessionInfo.UnmarshalParcel(_data); _err != nil {
+					return nil, _err
+				}
+			}
+		}
 		_err = s.Impl.SetStatusHints(ctx, _arg_callId, _arg_statusHints, _arg_sessionInfo)
 		return nil, _err
 	case TransactionIConnectionServiceAdapterSetAddress:
@@ -2335,7 +2872,18 @@ func (s *ConnectionServiceAdapterStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		var _arg_sessionInfo any
+		var _arg_sessionInfo Logging.SessionInfo
+		{
+			_nullInd, _err := _data.ReadInt32()
+			if _err != nil {
+				return nil, _err
+			}
+			if _nullInd != 0 {
+				if _err = _arg_sessionInfo.UnmarshalParcel(_data); _err != nil {
+					return nil, _err
+				}
+			}
+		}
 		_err = s.Impl.SetAddress(ctx, _arg_callId, _arg_address, _arg_presentation, _arg_sessionInfo)
 		return nil, _err
 	case TransactionIConnectionServiceAdapterSetCallerDisplayName:
@@ -2351,7 +2899,18 @@ func (s *ConnectionServiceAdapterStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		var _arg_sessionInfo any
+		var _arg_sessionInfo Logging.SessionInfo
+		{
+			_nullInd, _err := _data.ReadInt32()
+			if _err != nil {
+				return nil, _err
+			}
+			if _nullInd != 0 {
+				if _err = _arg_sessionInfo.UnmarshalParcel(_data); _err != nil {
+					return nil, _err
+				}
+			}
+		}
 		_err = s.Impl.SetCallerDisplayName(ctx, _arg_callId, _arg_callerDisplayName, _arg_presentation, _arg_sessionInfo)
 		return nil, _err
 	case TransactionIConnectionServiceAdapterSetConferenceableConnections:
@@ -2378,7 +2937,18 @@ func (s *ConnectionServiceAdapterStub) OnTransaction(
 				}
 			}
 		}
-		var _arg_sessionInfo any
+		var _arg_sessionInfo Logging.SessionInfo
+		{
+			_nullInd, _err := _data.ReadInt32()
+			if _err != nil {
+				return nil, _err
+			}
+			if _nullInd != 0 {
+				if _err = _arg_sessionInfo.UnmarshalParcel(_data); _err != nil {
+					return nil, _err
+				}
+			}
+		}
 		_err = s.Impl.SetConferenceableConnections(ctx, _arg_callId, _arg_conferenceableCallIds, _arg_sessionInfo)
 		return nil, _err
 	case TransactionIConnectionServiceAdapterAddExistingConnection:
@@ -2398,7 +2968,18 @@ func (s *ConnectionServiceAdapterStub) OnTransaction(
 				}
 			}
 		}
-		var _arg_sessionInfo any
+		var _arg_sessionInfo Logging.SessionInfo
+		{
+			_nullInd, _err := _data.ReadInt32()
+			if _err != nil {
+				return nil, _err
+			}
+			if _nullInd != 0 {
+				if _err = _arg_sessionInfo.UnmarshalParcel(_data); _err != nil {
+					return nil, _err
+				}
+			}
+		}
 		_err = s.Impl.AddExistingConnection(ctx, _arg_callId, _arg_connection, _arg_sessionInfo)
 		return nil, _err
 	case TransactionIConnectionServiceAdapterPutExtras:
@@ -2418,7 +2999,18 @@ func (s *ConnectionServiceAdapterStub) OnTransaction(
 				}
 			}
 		}
-		var _arg_sessionInfo any
+		var _arg_sessionInfo Logging.SessionInfo
+		{
+			_nullInd, _err := _data.ReadInt32()
+			if _err != nil {
+				return nil, _err
+			}
+			if _nullInd != 0 {
+				if _err = _arg_sessionInfo.UnmarshalParcel(_data); _err != nil {
+					return nil, _err
+				}
+			}
+		}
 		_err = s.Impl.PutExtras(ctx, _arg_callId, _arg_extras, _arg_sessionInfo)
 		return nil, _err
 	case TransactionIConnectionServiceAdapterRemoveExtras:
@@ -2445,7 +3037,18 @@ func (s *ConnectionServiceAdapterStub) OnTransaction(
 				}
 			}
 		}
-		var _arg_sessionInfo any
+		var _arg_sessionInfo Logging.SessionInfo
+		{
+			_nullInd, _err := _data.ReadInt32()
+			if _err != nil {
+				return nil, _err
+			}
+			if _nullInd != 0 {
+				if _err = _arg_sessionInfo.UnmarshalParcel(_data); _err != nil {
+					return nil, _err
+				}
+			}
+		}
 		_err = s.Impl.RemoveExtras(ctx, _arg_callId, _arg_keys, _arg_sessionInfo)
 		return nil, _err
 	case TransactionIConnectionServiceAdapterSetAudioRoute:
@@ -2461,7 +3064,18 @@ func (s *ConnectionServiceAdapterStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		var _arg_sessionInfo any
+		var _arg_sessionInfo Logging.SessionInfo
+		{
+			_nullInd, _err := _data.ReadInt32()
+			if _err != nil {
+				return nil, _err
+			}
+			if _nullInd != 0 {
+				if _err = _arg_sessionInfo.UnmarshalParcel(_data); _err != nil {
+					return nil, _err
+				}
+			}
+		}
 		_err = s.Impl.SetAudioRoute(ctx, _arg_callId, _arg_audioRoute, _arg_bluetoothAddress, _arg_sessionInfo)
 		return nil, _err
 	case TransactionIConnectionServiceAdapterRequestCallEndpointChange:
@@ -2493,7 +3107,18 @@ func (s *ConnectionServiceAdapterStub) OnTransaction(
 				}
 			}
 		}
-		var _arg_sessionInfo any
+		var _arg_sessionInfo Logging.SessionInfo
+		{
+			_nullInd, _err := _data.ReadInt32()
+			if _err != nil {
+				return nil, _err
+			}
+			if _nullInd != 0 {
+				if _err = _arg_sessionInfo.UnmarshalParcel(_data); _err != nil {
+					return nil, _err
+				}
+			}
+		}
 		_err = s.Impl.RequestCallEndpointChange(ctx, _arg_callId, _arg_endpoint, _arg_callback, _arg_sessionInfo)
 		return nil, _err
 	case TransactionIConnectionServiceAdapterOnConnectionEvent:
@@ -2517,7 +3142,18 @@ func (s *ConnectionServiceAdapterStub) OnTransaction(
 				}
 			}
 		}
-		var _arg_sessionInfo any
+		var _arg_sessionInfo Logging.SessionInfo
+		{
+			_nullInd, _err := _data.ReadInt32()
+			if _err != nil {
+				return nil, _err
+			}
+			if _nullInd != 0 {
+				if _err = _arg_sessionInfo.UnmarshalParcel(_data); _err != nil {
+					return nil, _err
+				}
+			}
+		}
 		_err = s.Impl.OnConnectionEvent(ctx, _arg_callId, _arg_event, _arg_extras, _arg_sessionInfo)
 		return nil, _err
 	case TransactionIConnectionServiceAdapterOnRttInitiationSuccess:
@@ -2525,7 +3161,18 @@ func (s *ConnectionServiceAdapterStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		var _arg_sessionInfo any
+		var _arg_sessionInfo Logging.SessionInfo
+		{
+			_nullInd, _err := _data.ReadInt32()
+			if _err != nil {
+				return nil, _err
+			}
+			if _nullInd != 0 {
+				if _err = _arg_sessionInfo.UnmarshalParcel(_data); _err != nil {
+					return nil, _err
+				}
+			}
+		}
 		_err = s.Impl.OnRttInitiationSuccess(ctx, _arg_callId, _arg_sessionInfo)
 		return nil, _err
 	case TransactionIConnectionServiceAdapterOnRttInitiationFailure:
@@ -2537,7 +3184,18 @@ func (s *ConnectionServiceAdapterStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		var _arg_sessionInfo any
+		var _arg_sessionInfo Logging.SessionInfo
+		{
+			_nullInd, _err := _data.ReadInt32()
+			if _err != nil {
+				return nil, _err
+			}
+			if _nullInd != 0 {
+				if _err = _arg_sessionInfo.UnmarshalParcel(_data); _err != nil {
+					return nil, _err
+				}
+			}
+		}
 		_err = s.Impl.OnRttInitiationFailure(ctx, _arg_callId, _arg_reason, _arg_sessionInfo)
 		return nil, _err
 	case TransactionIConnectionServiceAdapterOnRttSessionRemotelyTerminated:
@@ -2545,7 +3203,18 @@ func (s *ConnectionServiceAdapterStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		var _arg_sessionInfo any
+		var _arg_sessionInfo Logging.SessionInfo
+		{
+			_nullInd, _err := _data.ReadInt32()
+			if _err != nil {
+				return nil, _err
+			}
+			if _nullInd != 0 {
+				if _err = _arg_sessionInfo.UnmarshalParcel(_data); _err != nil {
+					return nil, _err
+				}
+			}
+		}
 		_err = s.Impl.OnRttSessionRemotelyTerminated(ctx, _arg_callId, _arg_sessionInfo)
 		return nil, _err
 	case TransactionIConnectionServiceAdapterOnRemoteRttRequest:
@@ -2553,7 +3222,18 @@ func (s *ConnectionServiceAdapterStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		var _arg_sessionInfo any
+		var _arg_sessionInfo Logging.SessionInfo
+		{
+			_nullInd, _err := _data.ReadInt32()
+			if _err != nil {
+				return nil, _err
+			}
+			if _nullInd != 0 {
+				if _err = _arg_sessionInfo.UnmarshalParcel(_data); _err != nil {
+					return nil, _err
+				}
+			}
+		}
 		_err = s.Impl.OnRemoteRttRequest(ctx, _arg_callId, _arg_sessionInfo)
 		return nil, _err
 	case TransactionIConnectionServiceAdapterOnPhoneAccountChanged:
@@ -2573,11 +3253,33 @@ func (s *ConnectionServiceAdapterStub) OnTransaction(
 				}
 			}
 		}
-		var _arg_sessionInfo any
+		var _arg_sessionInfo Logging.SessionInfo
+		{
+			_nullInd, _err := _data.ReadInt32()
+			if _err != nil {
+				return nil, _err
+			}
+			if _nullInd != 0 {
+				if _err = _arg_sessionInfo.UnmarshalParcel(_data); _err != nil {
+					return nil, _err
+				}
+			}
+		}
 		_err = s.Impl.OnPhoneAccountChanged(ctx, _arg_callId, _arg_pHandle, _arg_sessionInfo)
 		return nil, _err
 	case TransactionIConnectionServiceAdapterOnConnectionServiceFocusReleased:
-		var _arg_sessionInfo any
+		var _arg_sessionInfo Logging.SessionInfo
+		{
+			_nullInd, _err := _data.ReadInt32()
+			if _err != nil {
+				return nil, _err
+			}
+			if _nullInd != 0 {
+				if _err = _arg_sessionInfo.UnmarshalParcel(_data); _err != nil {
+					return nil, _err
+				}
+			}
+		}
 		_err := s.Impl.OnConnectionServiceFocusReleased(ctx, _arg_sessionInfo)
 		return nil, _err
 	case TransactionIConnectionServiceAdapterResetConnectionTime:
@@ -2585,7 +3287,18 @@ func (s *ConnectionServiceAdapterStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		var _arg_sessionInfo any
+		var _arg_sessionInfo Logging.SessionInfo
+		{
+			_nullInd, _err := _data.ReadInt32()
+			if _err != nil {
+				return nil, _err
+			}
+			if _nullInd != 0 {
+				if _err = _arg_sessionInfo.UnmarshalParcel(_data); _err != nil {
+					return nil, _err
+				}
+			}
+		}
 		_err = s.Impl.ResetConnectionTime(ctx, _arg_callIdi, _arg_sessionInfo)
 		return nil, _err
 	case TransactionIConnectionServiceAdapterSetConferenceState:
@@ -2597,7 +3310,18 @@ func (s *ConnectionServiceAdapterStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		var _arg_sessionInfo any
+		var _arg_sessionInfo Logging.SessionInfo
+		{
+			_nullInd, _err := _data.ReadInt32()
+			if _err != nil {
+				return nil, _err
+			}
+			if _nullInd != 0 {
+				if _err = _arg_sessionInfo.UnmarshalParcel(_data); _err != nil {
+					return nil, _err
+				}
+			}
+		}
 		_err = s.Impl.SetConferenceState(ctx, _arg_callId, _arg_isConference, _arg_sessionInfo)
 		return nil, _err
 	case TransactionIConnectionServiceAdapterSetCallDirection:
@@ -2609,7 +3333,18 @@ func (s *ConnectionServiceAdapterStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		var _arg_sessionInfo any
+		var _arg_sessionInfo Logging.SessionInfo
+		{
+			_nullInd, _err := _data.ReadInt32()
+			if _err != nil {
+				return nil, _err
+			}
+			if _nullInd != 0 {
+				if _err = _arg_sessionInfo.UnmarshalParcel(_data); _err != nil {
+					return nil, _err
+				}
+			}
+		}
 		_err = s.Impl.SetCallDirection(ctx, _arg_callId, _arg_direction, _arg_sessionInfo)
 		return nil, _err
 	case TransactionIConnectionServiceAdapterQueryLocation:
@@ -2637,7 +3372,18 @@ func (s *ConnectionServiceAdapterStub) OnTransaction(
 				}
 			}
 		}
-		var _arg_sessionInfo any
+		var _arg_sessionInfo Logging.SessionInfo
+		{
+			_nullInd, _err := _data.ReadInt32()
+			if _err != nil {
+				return nil, _err
+			}
+			if _nullInd != 0 {
+				if _err = _arg_sessionInfo.UnmarshalParcel(_data); _err != nil {
+					return nil, _err
+				}
+			}
+		}
 		_err = s.Impl.QueryLocation(ctx, _arg_callId, _arg_timeoutMillis, _arg_provider, _arg_callback, _arg_sessionInfo)
 		return nil, _err
 	default:
@@ -2649,47 +3395,47 @@ func (s *ConnectionServiceAdapterStub) OnTransaction(
 // provide to NewConnectionServiceAdapterStub. It contains only the business methods,
 // without AsBinder (which is provided by the stub itself).
 type IConnectionServiceAdapterServer interface {
-	HandleCreateConnectionComplete(ctx context.Context, callId string, request androidTelecom.ConnectionRequest, connection androidTelecom.ParcelableConnection, sessionInfo any) error
-	HandleCreateConferenceComplete(ctx context.Context, callId string, request androidTelecom.ConnectionRequest, connection androidTelecom.ParcelableConference, sessionInfo any) error
-	SetActive(ctx context.Context, callId string, sessionInfo any) error
-	SetRinging(ctx context.Context, callId string, sessionInfo any) error
-	SetDialing(ctx context.Context, callId string, sessionInfo any) error
-	SetPulling(ctx context.Context, callId string, sessionInfo any) error
-	SetDisconnected(ctx context.Context, callId string, disconnectCause androidTelecom.DisconnectCause, sessionInfo any) error
-	SetOnHold(ctx context.Context, callId string, sessionInfo any) error
-	SetRingbackRequested(ctx context.Context, callId string, ringing bool, sessionInfo any) error
-	SetConnectionCapabilities(ctx context.Context, callId string, connectionCapabilities int32, sessionInfo any) error
-	SetConnectionProperties(ctx context.Context, callId string, connectionProperties int32, sessionInfo any) error
-	SetIsConferenced(ctx context.Context, callId string, conferenceCallId string, sessionInfo any) error
-	SetConferenceMergeFailed(ctx context.Context, callId string, sessionInfo any) error
-	AddConferenceCall(ctx context.Context, callId string, conference androidTelecom.ParcelableConference, sessionInfo any) error
-	RemoveCall(ctx context.Context, callId string, sessionInfo any) error
-	OnPostDialWait(ctx context.Context, callId string, remaining string, sessionInfo any) error
-	OnPostDialChar(ctx context.Context, callId string, nextChar uint16, sessionInfo any) error
-	QueryRemoteConnectionServices(ctx context.Context, callback RemoteServiceCallback, sessionInfo any) error
-	SetVideoProvider(ctx context.Context, callId string, videoProvider IVideoProvider, sessionInfo any) error
-	SetVideoState(ctx context.Context, callId string, videoState int32, sessionInfo any) error
-	SetIsVoipAudioMode(ctx context.Context, callId string, isVoip bool, sessionInfo any) error
-	SetStatusHints(ctx context.Context, callId string, statusHints androidTelecom.StatusHints, sessionInfo any) error
-	SetAddress(ctx context.Context, callId string, address net.Uri, presentation int32, sessionInfo any) error
-	SetCallerDisplayName(ctx context.Context, callId string, callerDisplayName string, presentation int32, sessionInfo any) error
-	SetConferenceableConnections(ctx context.Context, callId string, conferenceableCallIds []string, sessionInfo any) error
-	AddExistingConnection(ctx context.Context, callId string, connection androidTelecom.ParcelableConnection, sessionInfo any) error
-	PutExtras(ctx context.Context, callId string, extras os.Bundle, sessionInfo any) error
-	RemoveExtras(ctx context.Context, callId string, keys []string, sessionInfo any) error
-	SetAudioRoute(ctx context.Context, callId string, audioRoute int32, bluetoothAddress string, sessionInfo any) error
-	RequestCallEndpointChange(ctx context.Context, callId string, endpoint androidTelecom.CallEndpoint, callback os.ResultReceiver, sessionInfo any) error
-	OnConnectionEvent(ctx context.Context, callId string, event string, extras os.Bundle, sessionInfo any) error
-	OnRttInitiationSuccess(ctx context.Context, callId string, sessionInfo any) error
-	OnRttInitiationFailure(ctx context.Context, callId string, reason int32, sessionInfo any) error
-	OnRttSessionRemotelyTerminated(ctx context.Context, callId string, sessionInfo any) error
-	OnRemoteRttRequest(ctx context.Context, callId string, sessionInfo any) error
-	OnPhoneAccountChanged(ctx context.Context, callId string, pHandle androidTelecom.PhoneAccountHandle, sessionInfo any) error
-	OnConnectionServiceFocusReleased(ctx context.Context, sessionInfo any) error
-	ResetConnectionTime(ctx context.Context, callIdi string, sessionInfo any) error
-	SetConferenceState(ctx context.Context, callId string, isConference bool, sessionInfo any) error
-	SetCallDirection(ctx context.Context, callId string, direction int32, sessionInfo any) error
-	QueryLocation(ctx context.Context, callId string, timeoutMillis int64, provider string, callback os.ResultReceiver, sessionInfo any) error
+	HandleCreateConnectionComplete(ctx context.Context, callId string, request androidTelecom.ConnectionRequest, connection androidTelecom.ParcelableConnection, sessionInfo Logging.SessionInfo) error
+	HandleCreateConferenceComplete(ctx context.Context, callId string, request androidTelecom.ConnectionRequest, connection androidTelecom.ParcelableConference, sessionInfo Logging.SessionInfo) error
+	SetActive(ctx context.Context, callId string, sessionInfo Logging.SessionInfo) error
+	SetRinging(ctx context.Context, callId string, sessionInfo Logging.SessionInfo) error
+	SetDialing(ctx context.Context, callId string, sessionInfo Logging.SessionInfo) error
+	SetPulling(ctx context.Context, callId string, sessionInfo Logging.SessionInfo) error
+	SetDisconnected(ctx context.Context, callId string, disconnectCause androidTelecom.DisconnectCause, sessionInfo Logging.SessionInfo) error
+	SetOnHold(ctx context.Context, callId string, sessionInfo Logging.SessionInfo) error
+	SetRingbackRequested(ctx context.Context, callId string, ringing bool, sessionInfo Logging.SessionInfo) error
+	SetConnectionCapabilities(ctx context.Context, callId string, connectionCapabilities int32, sessionInfo Logging.SessionInfo) error
+	SetConnectionProperties(ctx context.Context, callId string, connectionProperties int32, sessionInfo Logging.SessionInfo) error
+	SetIsConferenced(ctx context.Context, callId string, conferenceCallId string, sessionInfo Logging.SessionInfo) error
+	SetConferenceMergeFailed(ctx context.Context, callId string, sessionInfo Logging.SessionInfo) error
+	AddConferenceCall(ctx context.Context, callId string, conference androidTelecom.ParcelableConference, sessionInfo Logging.SessionInfo) error
+	RemoveCall(ctx context.Context, callId string, sessionInfo Logging.SessionInfo) error
+	OnPostDialWait(ctx context.Context, callId string, remaining string, sessionInfo Logging.SessionInfo) error
+	OnPostDialChar(ctx context.Context, callId string, nextChar uint16, sessionInfo Logging.SessionInfo) error
+	QueryRemoteConnectionServices(ctx context.Context, callback RemoteServiceCallback, sessionInfo Logging.SessionInfo) error
+	SetVideoProvider(ctx context.Context, callId string, videoProvider IVideoProvider, sessionInfo Logging.SessionInfo) error
+	SetVideoState(ctx context.Context, callId string, videoState int32, sessionInfo Logging.SessionInfo) error
+	SetIsVoipAudioMode(ctx context.Context, callId string, isVoip bool, sessionInfo Logging.SessionInfo) error
+	SetStatusHints(ctx context.Context, callId string, statusHints androidTelecom.StatusHints, sessionInfo Logging.SessionInfo) error
+	SetAddress(ctx context.Context, callId string, address net.Uri, presentation int32, sessionInfo Logging.SessionInfo) error
+	SetCallerDisplayName(ctx context.Context, callId string, callerDisplayName string, presentation int32, sessionInfo Logging.SessionInfo) error
+	SetConferenceableConnections(ctx context.Context, callId string, conferenceableCallIds []string, sessionInfo Logging.SessionInfo) error
+	AddExistingConnection(ctx context.Context, callId string, connection androidTelecom.ParcelableConnection, sessionInfo Logging.SessionInfo) error
+	PutExtras(ctx context.Context, callId string, extras os.Bundle, sessionInfo Logging.SessionInfo) error
+	RemoveExtras(ctx context.Context, callId string, keys []string, sessionInfo Logging.SessionInfo) error
+	SetAudioRoute(ctx context.Context, callId string, audioRoute int32, bluetoothAddress string, sessionInfo Logging.SessionInfo) error
+	RequestCallEndpointChange(ctx context.Context, callId string, endpoint androidTelecom.CallEndpoint, callback os.ResultReceiver, sessionInfo Logging.SessionInfo) error
+	OnConnectionEvent(ctx context.Context, callId string, event string, extras os.Bundle, sessionInfo Logging.SessionInfo) error
+	OnRttInitiationSuccess(ctx context.Context, callId string, sessionInfo Logging.SessionInfo) error
+	OnRttInitiationFailure(ctx context.Context, callId string, reason int32, sessionInfo Logging.SessionInfo) error
+	OnRttSessionRemotelyTerminated(ctx context.Context, callId string, sessionInfo Logging.SessionInfo) error
+	OnRemoteRttRequest(ctx context.Context, callId string, sessionInfo Logging.SessionInfo) error
+	OnPhoneAccountChanged(ctx context.Context, callId string, pHandle androidTelecom.PhoneAccountHandle, sessionInfo Logging.SessionInfo) error
+	OnConnectionServiceFocusReleased(ctx context.Context, sessionInfo Logging.SessionInfo) error
+	ResetConnectionTime(ctx context.Context, callIdi string, sessionInfo Logging.SessionInfo) error
+	SetConferenceState(ctx context.Context, callId string, isConference bool, sessionInfo Logging.SessionInfo) error
+	SetCallDirection(ctx context.Context, callId string, direction int32, sessionInfo Logging.SessionInfo) error
+	QueryLocation(ctx context.Context, callId string, timeoutMillis int64, provider string, callback os.ResultReceiver, sessionInfo Logging.SessionInfo) error
 }
 
 type connectionServiceAdapterStubWrapper struct {
@@ -2706,7 +3452,7 @@ func (w *connectionServiceAdapterStubWrapper) HandleCreateConnectionComplete(
 	callId string,
 	request androidTelecom.ConnectionRequest,
 	connection androidTelecom.ParcelableConnection,
-	sessionInfo any,
+	sessionInfo Logging.SessionInfo,
 ) error {
 	return w.impl.HandleCreateConnectionComplete(ctx, callId, request, connection, sessionInfo)
 }
@@ -2716,7 +3462,7 @@ func (w *connectionServiceAdapterStubWrapper) HandleCreateConferenceComplete(
 	callId string,
 	request androidTelecom.ConnectionRequest,
 	connection androidTelecom.ParcelableConference,
-	sessionInfo any,
+	sessionInfo Logging.SessionInfo,
 ) error {
 	return w.impl.HandleCreateConferenceComplete(ctx, callId, request, connection, sessionInfo)
 }
@@ -2724,7 +3470,7 @@ func (w *connectionServiceAdapterStubWrapper) HandleCreateConferenceComplete(
 func (w *connectionServiceAdapterStubWrapper) SetActive(
 	ctx context.Context,
 	callId string,
-	sessionInfo any,
+	sessionInfo Logging.SessionInfo,
 ) error {
 	return w.impl.SetActive(ctx, callId, sessionInfo)
 }
@@ -2732,7 +3478,7 @@ func (w *connectionServiceAdapterStubWrapper) SetActive(
 func (w *connectionServiceAdapterStubWrapper) SetRinging(
 	ctx context.Context,
 	callId string,
-	sessionInfo any,
+	sessionInfo Logging.SessionInfo,
 ) error {
 	return w.impl.SetRinging(ctx, callId, sessionInfo)
 }
@@ -2740,7 +3486,7 @@ func (w *connectionServiceAdapterStubWrapper) SetRinging(
 func (w *connectionServiceAdapterStubWrapper) SetDialing(
 	ctx context.Context,
 	callId string,
-	sessionInfo any,
+	sessionInfo Logging.SessionInfo,
 ) error {
 	return w.impl.SetDialing(ctx, callId, sessionInfo)
 }
@@ -2748,7 +3494,7 @@ func (w *connectionServiceAdapterStubWrapper) SetDialing(
 func (w *connectionServiceAdapterStubWrapper) SetPulling(
 	ctx context.Context,
 	callId string,
-	sessionInfo any,
+	sessionInfo Logging.SessionInfo,
 ) error {
 	return w.impl.SetPulling(ctx, callId, sessionInfo)
 }
@@ -2757,7 +3503,7 @@ func (w *connectionServiceAdapterStubWrapper) SetDisconnected(
 	ctx context.Context,
 	callId string,
 	disconnectCause androidTelecom.DisconnectCause,
-	sessionInfo any,
+	sessionInfo Logging.SessionInfo,
 ) error {
 	return w.impl.SetDisconnected(ctx, callId, disconnectCause, sessionInfo)
 }
@@ -2765,7 +3511,7 @@ func (w *connectionServiceAdapterStubWrapper) SetDisconnected(
 func (w *connectionServiceAdapterStubWrapper) SetOnHold(
 	ctx context.Context,
 	callId string,
-	sessionInfo any,
+	sessionInfo Logging.SessionInfo,
 ) error {
 	return w.impl.SetOnHold(ctx, callId, sessionInfo)
 }
@@ -2774,7 +3520,7 @@ func (w *connectionServiceAdapterStubWrapper) SetRingbackRequested(
 	ctx context.Context,
 	callId string,
 	ringing bool,
-	sessionInfo any,
+	sessionInfo Logging.SessionInfo,
 ) error {
 	return w.impl.SetRingbackRequested(ctx, callId, ringing, sessionInfo)
 }
@@ -2783,7 +3529,7 @@ func (w *connectionServiceAdapterStubWrapper) SetConnectionCapabilities(
 	ctx context.Context,
 	callId string,
 	connectionCapabilities int32,
-	sessionInfo any,
+	sessionInfo Logging.SessionInfo,
 ) error {
 	return w.impl.SetConnectionCapabilities(ctx, callId, connectionCapabilities, sessionInfo)
 }
@@ -2792,7 +3538,7 @@ func (w *connectionServiceAdapterStubWrapper) SetConnectionProperties(
 	ctx context.Context,
 	callId string,
 	connectionProperties int32,
-	sessionInfo any,
+	sessionInfo Logging.SessionInfo,
 ) error {
 	return w.impl.SetConnectionProperties(ctx, callId, connectionProperties, sessionInfo)
 }
@@ -2801,7 +3547,7 @@ func (w *connectionServiceAdapterStubWrapper) SetIsConferenced(
 	ctx context.Context,
 	callId string,
 	conferenceCallId string,
-	sessionInfo any,
+	sessionInfo Logging.SessionInfo,
 ) error {
 	return w.impl.SetIsConferenced(ctx, callId, conferenceCallId, sessionInfo)
 }
@@ -2809,7 +3555,7 @@ func (w *connectionServiceAdapterStubWrapper) SetIsConferenced(
 func (w *connectionServiceAdapterStubWrapper) SetConferenceMergeFailed(
 	ctx context.Context,
 	callId string,
-	sessionInfo any,
+	sessionInfo Logging.SessionInfo,
 ) error {
 	return w.impl.SetConferenceMergeFailed(ctx, callId, sessionInfo)
 }
@@ -2818,7 +3564,7 @@ func (w *connectionServiceAdapterStubWrapper) AddConferenceCall(
 	ctx context.Context,
 	callId string,
 	conference androidTelecom.ParcelableConference,
-	sessionInfo any,
+	sessionInfo Logging.SessionInfo,
 ) error {
 	return w.impl.AddConferenceCall(ctx, callId, conference, sessionInfo)
 }
@@ -2826,7 +3572,7 @@ func (w *connectionServiceAdapterStubWrapper) AddConferenceCall(
 func (w *connectionServiceAdapterStubWrapper) RemoveCall(
 	ctx context.Context,
 	callId string,
-	sessionInfo any,
+	sessionInfo Logging.SessionInfo,
 ) error {
 	return w.impl.RemoveCall(ctx, callId, sessionInfo)
 }
@@ -2835,7 +3581,7 @@ func (w *connectionServiceAdapterStubWrapper) OnPostDialWait(
 	ctx context.Context,
 	callId string,
 	remaining string,
-	sessionInfo any,
+	sessionInfo Logging.SessionInfo,
 ) error {
 	return w.impl.OnPostDialWait(ctx, callId, remaining, sessionInfo)
 }
@@ -2844,7 +3590,7 @@ func (w *connectionServiceAdapterStubWrapper) OnPostDialChar(
 	ctx context.Context,
 	callId string,
 	nextChar uint16,
-	sessionInfo any,
+	sessionInfo Logging.SessionInfo,
 ) error {
 	return w.impl.OnPostDialChar(ctx, callId, nextChar, sessionInfo)
 }
@@ -2852,7 +3598,7 @@ func (w *connectionServiceAdapterStubWrapper) OnPostDialChar(
 func (w *connectionServiceAdapterStubWrapper) QueryRemoteConnectionServices(
 	ctx context.Context,
 	callback RemoteServiceCallback,
-	sessionInfo any,
+	sessionInfo Logging.SessionInfo,
 ) error {
 	return w.impl.QueryRemoteConnectionServices(ctx, callback, sessionInfo)
 }
@@ -2861,7 +3607,7 @@ func (w *connectionServiceAdapterStubWrapper) SetVideoProvider(
 	ctx context.Context,
 	callId string,
 	videoProvider IVideoProvider,
-	sessionInfo any,
+	sessionInfo Logging.SessionInfo,
 ) error {
 	return w.impl.SetVideoProvider(ctx, callId, videoProvider, sessionInfo)
 }
@@ -2870,7 +3616,7 @@ func (w *connectionServiceAdapterStubWrapper) SetVideoState(
 	ctx context.Context,
 	callId string,
 	videoState int32,
-	sessionInfo any,
+	sessionInfo Logging.SessionInfo,
 ) error {
 	return w.impl.SetVideoState(ctx, callId, videoState, sessionInfo)
 }
@@ -2879,7 +3625,7 @@ func (w *connectionServiceAdapterStubWrapper) SetIsVoipAudioMode(
 	ctx context.Context,
 	callId string,
 	isVoip bool,
-	sessionInfo any,
+	sessionInfo Logging.SessionInfo,
 ) error {
 	return w.impl.SetIsVoipAudioMode(ctx, callId, isVoip, sessionInfo)
 }
@@ -2888,7 +3634,7 @@ func (w *connectionServiceAdapterStubWrapper) SetStatusHints(
 	ctx context.Context,
 	callId string,
 	statusHints androidTelecom.StatusHints,
-	sessionInfo any,
+	sessionInfo Logging.SessionInfo,
 ) error {
 	return w.impl.SetStatusHints(ctx, callId, statusHints, sessionInfo)
 }
@@ -2898,7 +3644,7 @@ func (w *connectionServiceAdapterStubWrapper) SetAddress(
 	callId string,
 	address net.Uri,
 	presentation int32,
-	sessionInfo any,
+	sessionInfo Logging.SessionInfo,
 ) error {
 	return w.impl.SetAddress(ctx, callId, address, presentation, sessionInfo)
 }
@@ -2908,7 +3654,7 @@ func (w *connectionServiceAdapterStubWrapper) SetCallerDisplayName(
 	callId string,
 	callerDisplayName string,
 	presentation int32,
-	sessionInfo any,
+	sessionInfo Logging.SessionInfo,
 ) error {
 	return w.impl.SetCallerDisplayName(ctx, callId, callerDisplayName, presentation, sessionInfo)
 }
@@ -2917,7 +3663,7 @@ func (w *connectionServiceAdapterStubWrapper) SetConferenceableConnections(
 	ctx context.Context,
 	callId string,
 	conferenceableCallIds []string,
-	sessionInfo any,
+	sessionInfo Logging.SessionInfo,
 ) error {
 	return w.impl.SetConferenceableConnections(ctx, callId, conferenceableCallIds, sessionInfo)
 }
@@ -2926,7 +3672,7 @@ func (w *connectionServiceAdapterStubWrapper) AddExistingConnection(
 	ctx context.Context,
 	callId string,
 	connection androidTelecom.ParcelableConnection,
-	sessionInfo any,
+	sessionInfo Logging.SessionInfo,
 ) error {
 	return w.impl.AddExistingConnection(ctx, callId, connection, sessionInfo)
 }
@@ -2935,7 +3681,7 @@ func (w *connectionServiceAdapterStubWrapper) PutExtras(
 	ctx context.Context,
 	callId string,
 	extras os.Bundle,
-	sessionInfo any,
+	sessionInfo Logging.SessionInfo,
 ) error {
 	return w.impl.PutExtras(ctx, callId, extras, sessionInfo)
 }
@@ -2944,7 +3690,7 @@ func (w *connectionServiceAdapterStubWrapper) RemoveExtras(
 	ctx context.Context,
 	callId string,
 	keys []string,
-	sessionInfo any,
+	sessionInfo Logging.SessionInfo,
 ) error {
 	return w.impl.RemoveExtras(ctx, callId, keys, sessionInfo)
 }
@@ -2954,7 +3700,7 @@ func (w *connectionServiceAdapterStubWrapper) SetAudioRoute(
 	callId string,
 	audioRoute int32,
 	bluetoothAddress string,
-	sessionInfo any,
+	sessionInfo Logging.SessionInfo,
 ) error {
 	return w.impl.SetAudioRoute(ctx, callId, audioRoute, bluetoothAddress, sessionInfo)
 }
@@ -2964,7 +3710,7 @@ func (w *connectionServiceAdapterStubWrapper) RequestCallEndpointChange(
 	callId string,
 	endpoint androidTelecom.CallEndpoint,
 	callback os.ResultReceiver,
-	sessionInfo any,
+	sessionInfo Logging.SessionInfo,
 ) error {
 	return w.impl.RequestCallEndpointChange(ctx, callId, endpoint, callback, sessionInfo)
 }
@@ -2974,7 +3720,7 @@ func (w *connectionServiceAdapterStubWrapper) OnConnectionEvent(
 	callId string,
 	event string,
 	extras os.Bundle,
-	sessionInfo any,
+	sessionInfo Logging.SessionInfo,
 ) error {
 	return w.impl.OnConnectionEvent(ctx, callId, event, extras, sessionInfo)
 }
@@ -2982,7 +3728,7 @@ func (w *connectionServiceAdapterStubWrapper) OnConnectionEvent(
 func (w *connectionServiceAdapterStubWrapper) OnRttInitiationSuccess(
 	ctx context.Context,
 	callId string,
-	sessionInfo any,
+	sessionInfo Logging.SessionInfo,
 ) error {
 	return w.impl.OnRttInitiationSuccess(ctx, callId, sessionInfo)
 }
@@ -2991,7 +3737,7 @@ func (w *connectionServiceAdapterStubWrapper) OnRttInitiationFailure(
 	ctx context.Context,
 	callId string,
 	reason int32,
-	sessionInfo any,
+	sessionInfo Logging.SessionInfo,
 ) error {
 	return w.impl.OnRttInitiationFailure(ctx, callId, reason, sessionInfo)
 }
@@ -2999,7 +3745,7 @@ func (w *connectionServiceAdapterStubWrapper) OnRttInitiationFailure(
 func (w *connectionServiceAdapterStubWrapper) OnRttSessionRemotelyTerminated(
 	ctx context.Context,
 	callId string,
-	sessionInfo any,
+	sessionInfo Logging.SessionInfo,
 ) error {
 	return w.impl.OnRttSessionRemotelyTerminated(ctx, callId, sessionInfo)
 }
@@ -3007,7 +3753,7 @@ func (w *connectionServiceAdapterStubWrapper) OnRttSessionRemotelyTerminated(
 func (w *connectionServiceAdapterStubWrapper) OnRemoteRttRequest(
 	ctx context.Context,
 	callId string,
-	sessionInfo any,
+	sessionInfo Logging.SessionInfo,
 ) error {
 	return w.impl.OnRemoteRttRequest(ctx, callId, sessionInfo)
 }
@@ -3016,14 +3762,14 @@ func (w *connectionServiceAdapterStubWrapper) OnPhoneAccountChanged(
 	ctx context.Context,
 	callId string,
 	pHandle androidTelecom.PhoneAccountHandle,
-	sessionInfo any,
+	sessionInfo Logging.SessionInfo,
 ) error {
 	return w.impl.OnPhoneAccountChanged(ctx, callId, pHandle, sessionInfo)
 }
 
 func (w *connectionServiceAdapterStubWrapper) OnConnectionServiceFocusReleased(
 	ctx context.Context,
-	sessionInfo any,
+	sessionInfo Logging.SessionInfo,
 ) error {
 	return w.impl.OnConnectionServiceFocusReleased(ctx, sessionInfo)
 }
@@ -3031,7 +3777,7 @@ func (w *connectionServiceAdapterStubWrapper) OnConnectionServiceFocusReleased(
 func (w *connectionServiceAdapterStubWrapper) ResetConnectionTime(
 	ctx context.Context,
 	callIdi string,
-	sessionInfo any,
+	sessionInfo Logging.SessionInfo,
 ) error {
 	return w.impl.ResetConnectionTime(ctx, callIdi, sessionInfo)
 }
@@ -3040,7 +3786,7 @@ func (w *connectionServiceAdapterStubWrapper) SetConferenceState(
 	ctx context.Context,
 	callId string,
 	isConference bool,
-	sessionInfo any,
+	sessionInfo Logging.SessionInfo,
 ) error {
 	return w.impl.SetConferenceState(ctx, callId, isConference, sessionInfo)
 }
@@ -3049,7 +3795,7 @@ func (w *connectionServiceAdapterStubWrapper) SetCallDirection(
 	ctx context.Context,
 	callId string,
 	direction int32,
-	sessionInfo any,
+	sessionInfo Logging.SessionInfo,
 ) error {
 	return w.impl.SetCallDirection(ctx, callId, direction, sessionInfo)
 }
@@ -3060,7 +3806,7 @@ func (w *connectionServiceAdapterStubWrapper) QueryLocation(
 	timeoutMillis int64,
 	provider string,
 	callback os.ResultReceiver,
-	sessionInfo any,
+	sessionInfo Logging.SessionInfo,
 ) error {
 	return w.impl.QueryLocation(ctx, callId, timeoutMillis, provider, callback, sessionInfo)
 }

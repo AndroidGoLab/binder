@@ -10,22 +10,32 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: stopWatchlistLogging
           transaction_code_offset: 1
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: reloadWatchlist
           transaction_code_offset: 2
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: reportWatchlistIfNecessary
           transaction_code_offset: 3
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getWatchlistConfigHash
           transaction_code_offset: 4
           return_type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
     - name: IOemNetd
       descriptor: com.android.internal.net.IOemNetd
@@ -34,14 +44,22 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: registerOemUnsolicitedEventListener
           transaction_code_offset: 1
           params:
             - name: listener
               type:
                 name: IOemNetdUnsolicitedEventListener
+                binding:
+                    canonical: com.android.internal.net.IOemNetdUnsolicitedEventListener
+                    package: com.android.internal.net
+                    type: IOemNetdUnsolicitedEventListener
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IOemNetdUnsolicitedEventListener
       descriptor: com.android.internal.net.IOemNetdUnsolicitedEventListener
       oneway: true
@@ -50,6 +68,8 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: void
+            binding:
+                canonical: void
 parcelables:
     - name: LegacyVpnInfo
       java_wire_format:

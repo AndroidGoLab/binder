@@ -8,12 +8,18 @@ parcelables:
         - name: fdIndex
           type:
             name: int
+            binding:
+                canonical: int
         - name: offset
           type:
             name: int
+            binding:
+                canonical: int
         - name: extent
           type:
             name: long
+            binding:
+                canonical: long
       annotations:
         - VintfStability
     - name: MQDescriptor
@@ -21,16 +27,28 @@ parcelables:
         - name: grantors
           type:
             name: GrantorDescriptor
+            binding:
+                canonical: android.hardware.common.fmq.GrantorDescriptor
+                package: android.hardware.common.fmq
+                type: GrantorDescriptor
             is_array: true
         - name: handle
           type:
             name: NativeHandle
+            binding:
+                canonical: android.hardware.common.NativeHandle
+                package: android.hardware.common
+                type: NativeHandle
         - name: quantum
           type:
             name: int
+            binding:
+                canonical: int
         - name: flags
           type:
             name: int
+            binding:
+                canonical: int
       annotations:
         - VintfStability
 enums:

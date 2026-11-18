@@ -49,6 +49,10 @@ func (p *PackageDeleteObserver2Proxy) OnUserActionRequired(
 	intent content.Intent,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPackageDeleteObserver2)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPackageDeleteObserver2, MethodIPackageDeleteObserver2OnUserActionRequired)
@@ -57,7 +61,7 @@ func (p *PackageDeleteObserver2Proxy) OnUserActionRequired(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := intent.MarshalParcel(_data); _err != nil {
+		if _err := intent.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -66,7 +70,7 @@ func (p *PackageDeleteObserver2Proxy) OnUserActionRequired(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := intent.MarshalParcel(_data); _err != nil {
+				if _err := intent.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}

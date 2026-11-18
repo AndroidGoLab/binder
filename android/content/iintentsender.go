@@ -52,6 +52,10 @@ func (p *IntentSenderProxy) Send(
 	options os.Bundle,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIIntentSender)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIntentSender, MethodIIntentSenderSend)
@@ -67,15 +71,19 @@ func (p *IntentSenderProxy) Send(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(code)
 		_data.WriteInt32(1)
-		if _err := intent.MarshalParcel(_data); _err != nil {
+		if _err := intent.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(resolvedType)
-		binder.WriteBinderToParcel(ctx, _data, whitelistToken, p.Remote.Transport())
-		binder.WriteBinderToParcel(ctx, _data, finishedReceiver.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, whitelistToken, p.Remote.Transport()); _err != nil {
+			return _err
+		}
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(finishedReceiver), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteString16(requiredPermission)
 		_data.WriteInt32(1)
-		if _err := options.MarshalParcel(_data); _err != nil {
+		if _err := options.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -86,20 +94,24 @@ func (p *IntentSenderProxy) Send(
 				_data.WriteInt32(code)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := intent.MarshalParcel(_data); _err != nil {
+				if _err := intent.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
 				_data.WriteString16(resolvedType)
 			case 3:
-				binder.WriteBinderToParcel(ctx, _data, whitelistToken, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, whitelistToken, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 4:
-				binder.WriteBinderToParcel(ctx, _data, finishedReceiver.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(finishedReceiver), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 5:
 				_data.WriteString16(requiredPermission)
 			case 6:
 				_data.WriteInt32(1)
-				if _err := options.MarshalParcel(_data); _err != nil {
+				if _err := options.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -161,19 +173,21 @@ func (s *IntentSenderStub) OnTransaction(
 		}
 		var _arg_whitelistToken binder.IBinder
 		{
-			_whitelistTokenHandle, _err := _data.ReadStrongBinder()
+			_whitelistTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_whitelistToken = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _whitelistTokenHandle)
+			_arg_whitelistToken = _whitelistTokenBinder
 		}
 		var _arg_finishedReceiver IIntentReceiver
 		{
-			_finishedReceiverHandle, _err := _data.ReadStrongBinder()
+			_finishedReceiverBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_finishedReceiver = NewIntentReceiverProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _finishedReceiverHandle))
+			if _finishedReceiverBinder != nil {
+				_arg_finishedReceiver = NewIntentReceiverProxy(_finishedReceiverBinder)
+			}
 		}
 		_arg_requiredPermission, _err := _data.ReadString16()
 		if _err != nil {

@@ -16,6 +16,7 @@ import (
 	"github.com/AndroidGoLab/binder/cmd/bindercli/output"
 	"github.com/spf13/cobra"
 
+	"github.com/AndroidGoLab/binder/android/app/types"
 	"github.com/AndroidGoLab/binder/android/content"
 	"github.com/AndroidGoLab/binder/android/credentials"
 )
@@ -149,8 +150,54 @@ func newCmdAndroidCredentialsICreateCredentialCallback() *cobra.Command {
 		Short: "android.credentials.ICreateCredentialCallback methods",
 	}
 
+	cmd.AddCommand(newCmdAndroidCredentialsICreateCredentialCallback_OnPendingIntent())
 	cmd.AddCommand(newCmdAndroidCredentialsICreateCredentialCallback_OnResponse())
 	cmd.AddCommand(newCmdAndroidCredentialsICreateCredentialCallback_OnError())
+
+	return cmd
+}
+
+func newCmdAndroidCredentialsICreateCredentialCallback_OnPendingIntent() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-pending-intent",
+		Short: "Call OnPendingIntent(pendingIntent PendingIntent)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.credentials.ICreateCredentialCallback")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := credentials.NewCreateCredentialCallbackProxy(svc)
+
+			var flagPendingIntent types.PendingIntent
+
+			err = svcProxy.OnPendingIntent(ctx, flagPendingIntent)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 
 	return cmd
 }
@@ -1062,8 +1109,54 @@ func newCmdAndroidCredentialsIGetCredentialCallback() *cobra.Command {
 		Short: "android.credentials.IGetCredentialCallback methods",
 	}
 
+	cmd.AddCommand(newCmdAndroidCredentialsIGetCredentialCallback_OnPendingIntent())
 	cmd.AddCommand(newCmdAndroidCredentialsIGetCredentialCallback_OnResponse())
 	cmd.AddCommand(newCmdAndroidCredentialsIGetCredentialCallback_OnError())
+
+	return cmd
+}
+
+func newCmdAndroidCredentialsIGetCredentialCallback_OnPendingIntent() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-pending-intent",
+		Short: "Call OnPendingIntent(pendingIntent PendingIntent)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.credentials.IGetCredentialCallback")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := credentials.NewGetCredentialCallbackProxy(svc)
+
+			var flagPendingIntent types.PendingIntent
+
+			err = svcProxy.OnPendingIntent(ctx, flagPendingIntent)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 
 	return cmd
 }

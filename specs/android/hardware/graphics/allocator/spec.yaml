@@ -12,40 +12,66 @@ interfaces:
             - name: descriptor
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: count
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: AllocationResult
+            binding:
+                canonical: android.hardware.graphics.allocator.AllocationResult
+                package: android.hardware.graphics.allocator
+                type: AllocationResult
         - name: allocate2
           transaction_code_offset: 1
           params:
             - name: descriptor
               type:
                 name: BufferDescriptorInfo
+                binding:
+                    canonical: android.hardware.graphics.allocator.BufferDescriptorInfo
+                    package: android.hardware.graphics.allocator
+                    type: BufferDescriptorInfo
               direction: in
             - name: count
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: AllocationResult
+            binding:
+                canonical: android.hardware.graphics.allocator.AllocationResult
+                package: android.hardware.graphics.allocator
+                type: AllocationResult
         - name: isSupported
           transaction_code_offset: 2
           params:
             - name: descriptor
               type:
                 name: BufferDescriptorInfo
+                binding:
+                    canonical: android.hardware.graphics.allocator.BufferDescriptorInfo
+                    package: android.hardware.graphics.allocator
+                    type: BufferDescriptorInfo
               direction: in
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: getIMapperLibrarySuffix
           transaction_code_offset: 3
           return_type:
             name: String
+            binding:
+                canonical: String
       annotations:
         - VintfStability
 parcelables:
@@ -54,9 +80,15 @@ parcelables:
         - name: stride
           type:
             name: int
+            binding:
+                canonical: int
         - name: buffers
           type:
             name: NativeHandle
+            binding:
+                canonical: android.hardware.common.NativeHandle
+                package: android.hardware.common
+                type: NativeHandle
             is_array: true
       annotations:
         - VintfStability
@@ -65,31 +97,53 @@ parcelables:
         - name: name
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
             fixed_size: "128"
         - name: width
           type:
             name: int
+            binding:
+                canonical: int
         - name: height
           type:
             name: int
+            binding:
+                canonical: int
         - name: layerCount
           type:
             name: int
+            binding:
+                canonical: int
         - name: format
           type:
             name: PixelFormat
+            binding:
+                canonical: android.hardware.graphics.common.PixelFormat
+                package: android.hardware.graphics.common
+                type: PixelFormat
           default_value: PixelFormat.UNSPECIFIED
         - name: usage
           type:
             name: BufferUsage
+            binding:
+                canonical: android.hardware.graphics.common.BufferUsage
+                package: android.hardware.graphics.common
+                type: BufferUsage
           default_value: BufferUsage.CPU_READ_NEVER
         - name: reservedSize
           type:
             name: long
+            binding:
+                canonical: long
         - name: additionalOptions
           type:
             name: ExtendableType
+            binding:
+                canonical: android.hardware.graphics.common.ExtendableType
+                package: android.hardware.graphics.common
+                type: ExtendableType
             is_array: true
       annotations:
         - VintfStability

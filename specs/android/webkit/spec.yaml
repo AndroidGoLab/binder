@@ -10,24 +10,38 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: waitForAndGetProvider
           transaction_code_offset: 1
           return_type:
             name: WebViewProviderResponse
+            binding:
+                canonical: android.webkit.WebViewProviderResponse
+                package: android.webkit
+                type: WebViewProviderResponse
         - name: changeProviderAndSetting
           transaction_code_offset: 2
           params:
             - name: newProvider
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: String
+            binding:
+                canonical: String
           annotations:
             - JavaPassthrough
         - name: getValidWebViewPackages
           transaction_code_offset: 3
           return_type:
             name: WebViewProviderInfo
+            binding:
+                canonical: android.webkit.WebViewProviderInfo
+                package: android.webkit
+                type: WebViewProviderInfo
             is_array: true
           annotations:
             - UnsupportedAppUsage
@@ -35,33 +49,53 @@ interfaces:
           transaction_code_offset: 4
           return_type:
             name: WebViewProviderInfo
+            binding:
+                canonical: android.webkit.WebViewProviderInfo
+                package: android.webkit
+                type: WebViewProviderInfo
             is_array: true
         - name: getCurrentWebViewPackageName
           transaction_code_offset: 5
           return_type:
             name: String
+            binding:
+                canonical: String
           annotations:
             - UnsupportedAppUsage
         - name: getCurrentWebViewPackage
           transaction_code_offset: 6
           return_type:
             name: PackageInfo
+            binding:
+                canonical: android.content.pm.PackageInfo
+                package: android.content.pm
+                type: PackageInfo
         - name: isMultiProcessEnabled
           transaction_code_offset: 7
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: enableMultiProcess
           transaction_code_offset: 8
           params:
             - name: enable
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getDefaultWebViewPackage
           transaction_code_offset: 9
           return_type:
             name: WebViewProviderInfo
+            binding:
+                canonical: android.webkit.WebViewProviderInfo
+                package: android.webkit
+                type: WebViewProviderInfo
 parcelables:
     - name: WebViewProviderInfo
       java_wire_format:

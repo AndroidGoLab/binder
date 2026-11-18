@@ -1,6 +1,7 @@
 package media
 
 import (
+	"context"
 	common "github.com/AndroidGoLab/binder/android/media/audio/common"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -10,13 +11,14 @@ import (
 type AudioVolumeGroup struct {
 	GroupId         int32
 	Name            string
-	AudioAttributes []AudioAttributes
+	AudioAttributes []common.AudioAttributes
 	Streams         []common.AudioStreamType
 }
 
 var _ parcel.Parcelable = (*AudioVolumeGroup)(nil)
 
 func (s *AudioVolumeGroup) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -28,7 +30,7 @@ func (s *AudioVolumeGroup) MarshalParcel(
 		p.WriteInt32(int32(len(s.AudioAttributes)))
 		for _, _item := range s.AudioAttributes {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}
@@ -85,7 +87,7 @@ func (s *AudioVolumeGroup) UnmarshalParcel(
 		return _err
 	}
 	if _count0 >= 0 {
-		s.AudioAttributes = make([]AudioAttributes, _count0)
+		s.AudioAttributes = make([]common.AudioAttributes, _count0)
 		for _i := int32(0); _i < _count0; _i++ {
 			if _, _err = p.ReadInt32(); _err != nil {
 				return _err

@@ -13,11 +13,19 @@ interfaces:
             - name: sessions
               type:
                 name: List
+                binding:
+                    canonical: List
                 type_args:
                     - name: MediaSession.Token
+                      binding:
+                        canonical: android.media.session.MediaSession.Token
+                        package: android.media.session
+                        type: MediaSession.Token
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IOnMediaKeyEventDispatchedListener
       descriptor: android.media.session.IOnMediaKeyEventDispatchedListener
       oneway: true
@@ -28,17 +36,29 @@ interfaces:
             - name: event
               type:
                 name: KeyEvent
+                binding:
+                    canonical: android.view.KeyEvent
+                    package: android.view
+                    type: KeyEvent
               direction: in
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: sessionToken
               type:
                 name: MediaSession.Token
+                binding:
+                    canonical: android.media.session.MediaSession.Token
+                    package: android.media.session
+                    type: MediaSession.Token
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IOnMediaKeyEventSessionChangedListener
       descriptor: android.media.session.IOnMediaKeyEventSessionChangedListener
       oneway: true
@@ -49,13 +69,21 @@ interfaces:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: mediaKeyEventSessionToken
               type:
                 name: MediaSession.Token
+                binding:
+                    canonical: android.media.session.MediaSession.Token
+                    package: android.media.session
+                    type: MediaSession.Token
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IOnMediaKeyListener
       descriptor: android.media.session.IOnMediaKeyListener
       oneway: true
@@ -66,13 +94,23 @@ interfaces:
             - name: event
               type:
                 name: KeyEvent
+                binding:
+                    canonical: android.view.KeyEvent
+                    package: android.view
+                    type: KeyEvent
               direction: in
             - name: result
               type:
                 name: ResultReceiver
+                binding:
+                    canonical: android.os.ResultReceiver
+                    package: android.os
+                    type: ResultReceiver
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IOnVolumeKeyLongPressListener
       descriptor: android.media.session.IOnVolumeKeyLongPressListener
       oneway: true
@@ -83,9 +121,15 @@ interfaces:
             - name: event
               type:
                 name: KeyEvent
+                binding:
+                    canonical: android.view.KeyEvent
+                    package: android.view
+                    type: KeyEvent
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: ISession
       descriptor: android.media.session.ISession
       methods:
@@ -95,153 +139,245 @@ interfaces:
             - name: event
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: data
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getController
           transaction_code_offset: 1
           return_type:
             name: ISessionController
+            binding:
+                canonical: android.media.session.ISessionController
+                package: android.media.session
+                type: ISessionController
         - name: setFlags
           transaction_code_offset: 2
           params:
             - name: flags
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setActive
           transaction_code_offset: 3
           params:
             - name: active
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setMediaButtonReceiver
           transaction_code_offset: 4
           params:
             - name: mbr
               type:
                 name: PendingIntent
+                binding:
+                    canonical: android.app.PendingIntent
+                    package: android.app
+                    type: PendingIntent
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setMediaButtonBroadcastReceiver
           transaction_code_offset: 5
           params:
             - name: broadcastReceiver
               type:
                 name: ComponentName
+                binding:
+                    canonical: android.content.ComponentName
+                    package: android.content
+                    type: ComponentName
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setLaunchPendingIntent
           transaction_code_offset: 6
           params:
             - name: pi
               type:
                 name: PendingIntent
+                binding:
+                    canonical: android.app.PendingIntent
+                    package: android.app
+                    type: PendingIntent
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: destroySession
           transaction_code_offset: 7
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setMetadata
           transaction_code_offset: 8
           params:
             - name: metadata
               type:
                 name: MediaMetadata
+                binding:
+                    canonical: android.media.MediaMetadata
+                    package: android.media
+                    type: MediaMetadata
               direction: in
             - name: duration
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: metadataDescription
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setPlaybackState
           transaction_code_offset: 9
           params:
             - name: state
               type:
                 name: PlaybackState
+                binding:
+                    canonical: android.media.session.PlaybackState
+                    package: android.media.session
+                    type: PlaybackState
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: resetQueue
           transaction_code_offset: 10
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getBinderForSetQueue
           transaction_code_offset: 11
           return_type:
             name: IBinder
+            binding:
+                canonical: IBinder
         - name: setQueueTitle
           transaction_code_offset: 12
           params:
             - name: title
               type:
                 name: CharSequence
+                binding:
+                    canonical: CharSequence
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setExtras
           transaction_code_offset: 13
           params:
             - name: extras
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setRatingType
           transaction_code_offset: 14
           params:
             - name: type
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setPlaybackToLocal
           transaction_code_offset: 15
           params:
             - name: attributes
               type:
                 name: AudioAttributes
+                binding:
+                    canonical: android.media.AudioAttributes
+                    package: android.media
+                    type: AudioAttributes
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setPlaybackToRemote
           transaction_code_offset: 16
           params:
             - name: control
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: max
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: controlId
               type:
                 name: String
+                binding:
+                    canonical: String
               annotations:
                 - nullable
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setCurrentVolume
           transaction_code_offset: 17
           params:
             - name: currentVolume
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: ISession2TokensListener
       descriptor: android.media.session.ISession2TokensListener
       oneway: true
@@ -252,11 +388,19 @@ interfaces:
             - name: tokens
               type:
                 name: List
+                binding:
+                    canonical: List
                 type_args:
                     - name: Session2Token
+                      binding:
+                        canonical: android.media.Session2Token
+                        package: android.media
+                        type: Session2Token
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: ISessionCallback
       descriptor: android.media.session.ISessionCallback
       oneway: true
@@ -267,432 +411,708 @@ interfaces:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: pid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: command
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: args
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
             - name: cb
               type:
                 name: ResultReceiver
+                binding:
+                    canonical: android.os.ResultReceiver
+                    package: android.os
+                    type: ResultReceiver
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onMediaButton
           transaction_code_offset: 1
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: pid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: mediaButtonIntent
               type:
                 name: Intent
+                binding:
+                    canonical: android.content.Intent
+                    package: android.content
+                    type: Intent
               direction: in
             - name: sequenceNumber
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: cb
               type:
                 name: ResultReceiver
+                binding:
+                    canonical: android.os.ResultReceiver
+                    package: android.os
+                    type: ResultReceiver
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onMediaButtonFromController
           transaction_code_offset: 2
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: pid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: mediaButtonIntent
               type:
                 name: Intent
+                binding:
+                    canonical: android.content.Intent
+                    package: android.content
+                    type: Intent
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onPrepare
           transaction_code_offset: 3
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: pid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onPrepareFromMediaId
           transaction_code_offset: 4
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: pid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: mediaId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: extras
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onPrepareFromSearch
           transaction_code_offset: 5
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: pid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: query
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: extras
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onPrepareFromUri
           transaction_code_offset: 6
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: pid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: uri
               type:
                 name: Uri
+                binding:
+                    canonical: android.net.Uri
+                    package: android.net
+                    type: Uri
               direction: in
             - name: extras
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onPlay
           transaction_code_offset: 7
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: pid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onPlayFromMediaId
           transaction_code_offset: 8
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: pid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: mediaId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: extras
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onPlayFromSearch
           transaction_code_offset: 9
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: pid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: query
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: extras
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onPlayFromUri
           transaction_code_offset: 10
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: pid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: uri
               type:
                 name: Uri
+                binding:
+                    canonical: android.net.Uri
+                    package: android.net
+                    type: Uri
               direction: in
             - name: extras
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onSkipToTrack
           transaction_code_offset: 11
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: pid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: id
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onPause
           transaction_code_offset: 12
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: pid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onStop
           transaction_code_offset: 13
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: pid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onNext
           transaction_code_offset: 14
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: pid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onPrevious
           transaction_code_offset: 15
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: pid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onFastForward
           transaction_code_offset: 16
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: pid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onRewind
           transaction_code_offset: 17
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: pid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onSeekTo
           transaction_code_offset: 18
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: pid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: pos
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onRate
           transaction_code_offset: 19
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: pid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: rating
               type:
                 name: Rating
+                binding:
+                    canonical: android.media.Rating
+                    package: android.media
+                    type: Rating
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onSetPlaybackSpeed
           transaction_code_offset: 20
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: pid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: speed
               type:
                 name: float
+                binding:
+                    canonical: float
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onCustomAction
           transaction_code_offset: 21
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: pid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: action
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: args
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onAdjustVolume
           transaction_code_offset: 22
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: pid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: direction
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onSetVolumeTo
           transaction_code_offset: 23
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: pid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: value
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: ISessionController
       descriptor: android.media.session.ISessionController
       methods:
@@ -702,350 +1122,576 @@ interfaces:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: command
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: args
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
             - name: cb
               type:
                 name: ResultReceiver
+                binding:
+                    canonical: android.os.ResultReceiver
+                    package: android.os
+                    type: ResultReceiver
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: sendMediaButton
           transaction_code_offset: 1
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: mediaButton
               type:
                 name: KeyEvent
+                binding:
+                    canonical: android.view.KeyEvent
+                    package: android.view
+                    type: KeyEvent
               direction: in
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: registerCallback
           transaction_code_offset: 2
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: cb
               type:
                 name: ISessionControllerCallback
+                binding:
+                    canonical: android.media.session.ISessionControllerCallback
+                    package: android.media.session
+                    type: ISessionControllerCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: unregisterCallback
           transaction_code_offset: 3
           params:
             - name: cb
               type:
                 name: ISessionControllerCallback
+                binding:
+                    canonical: android.media.session.ISessionControllerCallback
+                    package: android.media.session
+                    type: ISessionControllerCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getPackageName
           transaction_code_offset: 4
           return_type:
             name: String
+            binding:
+                canonical: String
         - name: getTag
           transaction_code_offset: 5
           return_type:
             name: String
+            binding:
+                canonical: String
         - name: getSessionInfo
           transaction_code_offset: 6
           return_type:
             name: Bundle
+            binding:
+                canonical: android.os.Bundle
+                package: android.os
+                type: Bundle
         - name: getLaunchPendingIntent
           transaction_code_offset: 7
           return_type:
             name: PendingIntent
+            binding:
+                canonical: android.app.PendingIntent
+                package: android.app
+                type: PendingIntent
         - name: getFlags
           transaction_code_offset: 8
           return_type:
             name: long
+            binding:
+                canonical: long
         - name: getVolumeAttributes
           transaction_code_offset: 9
           return_type:
             name: MediaController.PlaybackInfo
+            binding:
+                canonical: android.media.session.MediaController.PlaybackInfo
+                package: android.media.session
+                type: MediaController.PlaybackInfo
         - name: adjustVolume
           transaction_code_offset: 10
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: opPackageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: direction
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: flags
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setVolumeTo
           transaction_code_offset: 11
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: opPackageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: value
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: flags
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: prepare
           transaction_code_offset: 12
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: prepareFromMediaId
           transaction_code_offset: 13
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: mediaId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: extras
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: prepareFromSearch
           transaction_code_offset: 14
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: string
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: extras
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: prepareFromUri
           transaction_code_offset: 15
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: uri
               type:
                 name: Uri
+                binding:
+                    canonical: android.net.Uri
+                    package: android.net
+                    type: Uri
               direction: in
             - name: extras
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: play
           transaction_code_offset: 16
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: playFromMediaId
           transaction_code_offset: 17
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: mediaId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: extras
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: playFromSearch
           transaction_code_offset: 18
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: string
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: extras
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: playFromUri
           transaction_code_offset: 19
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: uri
               type:
                 name: Uri
+                binding:
+                    canonical: android.net.Uri
+                    package: android.net
+                    type: Uri
               direction: in
             - name: extras
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: skipToQueueItem
           transaction_code_offset: 20
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: id
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: pause
           transaction_code_offset: 21
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: stop
           transaction_code_offset: 22
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: next
           transaction_code_offset: 23
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: previous
           transaction_code_offset: 24
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: fastForward
           transaction_code_offset: 25
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: rewind
           transaction_code_offset: 26
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: seekTo
           transaction_code_offset: 27
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: pos
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: rate
           transaction_code_offset: 28
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: rating
               type:
                 name: Rating
+                binding:
+                    canonical: android.media.Rating
+                    package: android.media
+                    type: Rating
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setPlaybackSpeed
           transaction_code_offset: 29
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: speed
               type:
                 name: float
+                binding:
+                    canonical: float
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: sendCustomAction
           transaction_code_offset: 30
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: action
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: args
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getMetadata
           transaction_code_offset: 31
           return_type:
             name: MediaMetadata
+            binding:
+                canonical: android.media.MediaMetadata
+                package: android.media
+                type: MediaMetadata
         - name: getPlaybackState
           transaction_code_offset: 32
           return_type:
             name: PlaybackState
+            binding:
+                canonical: android.media.session.PlaybackState
+                package: android.media.session
+                type: PlaybackState
         - name: getQueue
           transaction_code_offset: 33
           return_type:
             name: ParceledListSlice
+            binding:
+                canonical: android.content.pm.ParceledListSlice
+                package: android.content.pm
+                type: ParceledListSlice
         - name: getQueueTitle
           transaction_code_offset: 34
           return_type:
             name: CharSequence
+            binding:
+                canonical: CharSequence
         - name: getExtras
           transaction_code_offset: 35
           return_type:
             name: Bundle
+            binding:
+                canonical: android.os.Bundle
+                package: android.os
+                type: Bundle
         - name: getRatingType
           transaction_code_offset: 36
           return_type:
             name: int
+            binding:
+                canonical: int
     - name: ISessionControllerCallback
       descriptor: android.media.session.ISessionControllerCallback
       oneway: true
@@ -1056,69 +1702,113 @@ interfaces:
             - name: event
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: extras
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onSessionDestroyed
           transaction_code_offset: 1
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onPlaybackStateChanged
           transaction_code_offset: 2
           params:
             - name: state
               type:
                 name: PlaybackState
+                binding:
+                    canonical: android.media.session.PlaybackState
+                    package: android.media.session
+                    type: PlaybackState
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onMetadataChanged
           transaction_code_offset: 3
           params:
             - name: metadata
               type:
                 name: MediaMetadata
+                binding:
+                    canonical: android.media.MediaMetadata
+                    package: android.media
+                    type: MediaMetadata
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onQueueChanged
           transaction_code_offset: 4
           params:
             - name: queue
               type:
                 name: ParceledListSlice
+                binding:
+                    canonical: android.content.pm.ParceledListSlice
+                    package: android.content.pm
+                    type: ParceledListSlice
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onQueueTitleChanged
           transaction_code_offset: 5
           params:
             - name: title
               type:
                 name: CharSequence
+                binding:
+                    canonical: CharSequence
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onExtrasChanged
           transaction_code_offset: 6
           params:
             - name: extras
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onVolumeInfoChanged
           transaction_code_offset: 7
           params:
             - name: info
               type:
                 name: MediaController.PlaybackInfo
+                binding:
+                    canonical: android.media.session.MediaController.PlaybackInfo
+                    package: android.media.session
+                    type: MediaController.PlaybackInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: ISessionManager
       descriptor: android.media.session.ISessionManager
       methods:
@@ -1128,341 +1818,569 @@ interfaces:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: sessionCb
               type:
                 name: ISessionCallback
+                binding:
+                    canonical: android.media.session.ISessionCallback
+                    package: android.media.session
+                    type: ISessionCallback
               direction: in
             - name: tag
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: sessionInfo
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: ISession
+            binding:
+                canonical: android.media.session.ISession
+                package: android.media.session
+                type: ISession
         - name: getSessions
           transaction_code_offset: 1
           params:
             - name: compName
               type:
                 name: ComponentName
+                binding:
+                    canonical: android.content.ComponentName
+                    package: android.content
+                    type: ComponentName
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: List
+            binding:
+                canonical: List
             type_args:
                 - name: MediaSession.Token
+                  binding:
+                    canonical: android.media.session.MediaSession.Token
+                    package: android.media.session
+                    type: MediaSession.Token
         - name: getMediaKeyEventSession
           transaction_code_offset: 2
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: MediaSession.Token
+            binding:
+                canonical: android.media.session.MediaSession.Token
+                package: android.media.session
+                type: MediaSession.Token
         - name: getMediaKeyEventSessionPackageName
           transaction_code_offset: 3
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: String
+            binding:
+                canonical: String
         - name: dispatchMediaKeyEvent
           transaction_code_offset: 4
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: asSystemService
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: keyEvent
               type:
                 name: KeyEvent
+                binding:
+                    canonical: android.view.KeyEvent
+                    package: android.view
+                    type: KeyEvent
               direction: in
             - name: needWakeLock
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: dispatchMediaKeyEventToSessionAsSystemService
           transaction_code_offset: 5
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: keyEvent
               type:
                 name: KeyEvent
+                binding:
+                    canonical: android.view.KeyEvent
+                    package: android.view
+                    type: KeyEvent
               direction: in
             - name: sessionToken
               type:
                 name: MediaSession.Token
+                binding:
+                    canonical: android.media.session.MediaSession.Token
+                    package: android.media.session
+                    type: MediaSession.Token
               direction: in
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: dispatchVolumeKeyEvent
           transaction_code_offset: 6
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: opPackageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: asSystemService
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: keyEvent
               type:
                 name: KeyEvent
+                binding:
+                    canonical: android.view.KeyEvent
+                    package: android.view
+                    type: KeyEvent
               direction: in
             - name: stream
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: musicOnly
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: dispatchVolumeKeyEventToSessionAsSystemService
           transaction_code_offset: 7
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: opPackageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: keyEvent
               type:
                 name: KeyEvent
+                binding:
+                    canonical: android.view.KeyEvent
+                    package: android.view
+                    type: KeyEvent
               direction: in
             - name: sessionToken
               type:
                 name: MediaSession.Token
+                binding:
+                    canonical: android.media.session.MediaSession.Token
+                    package: android.media.session
+                    type: MediaSession.Token
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: dispatchAdjustVolume
           transaction_code_offset: 8
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: opPackageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: suggestedStream
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: delta
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: flags
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: addSessionsListener
           transaction_code_offset: 9
           params:
             - name: listener
               type:
                 name: IActiveSessionsListener
+                binding:
+                    canonical: android.media.session.IActiveSessionsListener
+                    package: android.media.session
+                    type: IActiveSessionsListener
               direction: in
             - name: compName
               type:
                 name: ComponentName
+                binding:
+                    canonical: android.content.ComponentName
+                    package: android.content
+                    type: ComponentName
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: removeSessionsListener
           transaction_code_offset: 10
           params:
             - name: listener
               type:
                 name: IActiveSessionsListener
+                binding:
+                    canonical: android.media.session.IActiveSessionsListener
+                    package: android.media.session
+                    type: IActiveSessionsListener
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: addSession2TokensListener
           transaction_code_offset: 11
           params:
             - name: listener
               type:
                 name: ISession2TokensListener
+                binding:
+                    canonical: android.media.session.ISession2TokensListener
+                    package: android.media.session
+                    type: ISession2TokensListener
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: removeSession2TokensListener
           transaction_code_offset: 12
           params:
             - name: listener
               type:
                 name: ISession2TokensListener
+                binding:
+                    canonical: android.media.session.ISession2TokensListener
+                    package: android.media.session
+                    type: ISession2TokensListener
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: registerRemoteSessionCallback
           transaction_code_offset: 13
           params:
             - name: rvc
               type:
                 name: IRemoteSessionCallback
+                binding:
+                    canonical: android.media.IRemoteSessionCallback
+                    package: android.media
+                    type: IRemoteSessionCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: unregisterRemoteSessionCallback
           transaction_code_offset: 14
           params:
             - name: rvc
               type:
                 name: IRemoteSessionCallback
+                binding:
+                    canonical: android.media.IRemoteSessionCallback
+                    package: android.media
+                    type: IRemoteSessionCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: isGlobalPriorityActive
           transaction_code_offset: 15
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: addOnMediaKeyEventDispatchedListener
           transaction_code_offset: 16
           params:
             - name: listener
               type:
                 name: IOnMediaKeyEventDispatchedListener
+                binding:
+                    canonical: android.media.session.IOnMediaKeyEventDispatchedListener
+                    package: android.media.session
+                    type: IOnMediaKeyEventDispatchedListener
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: removeOnMediaKeyEventDispatchedListener
           transaction_code_offset: 17
           params:
             - name: listener
               type:
                 name: IOnMediaKeyEventDispatchedListener
+                binding:
+                    canonical: android.media.session.IOnMediaKeyEventDispatchedListener
+                    package: android.media.session
+                    type: IOnMediaKeyEventDispatchedListener
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: addOnMediaKeyEventSessionChangedListener
           transaction_code_offset: 18
           params:
             - name: listener
               type:
                 name: IOnMediaKeyEventSessionChangedListener
+                binding:
+                    canonical: android.media.session.IOnMediaKeyEventSessionChangedListener
+                    package: android.media.session
+                    type: IOnMediaKeyEventSessionChangedListener
               direction: in
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: removeOnMediaKeyEventSessionChangedListener
           transaction_code_offset: 19
           params:
             - name: listener
               type:
                 name: IOnMediaKeyEventSessionChangedListener
+                binding:
+                    canonical: android.media.session.IOnMediaKeyEventSessionChangedListener
+                    package: android.media.session
+                    type: IOnMediaKeyEventSessionChangedListener
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setOnVolumeKeyLongPressListener
           transaction_code_offset: 20
           params:
             - name: listener
               type:
                 name: IOnVolumeKeyLongPressListener
+                binding:
+                    canonical: android.media.session.IOnVolumeKeyLongPressListener
+                    package: android.media.session
+                    type: IOnVolumeKeyLongPressListener
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setOnMediaKeyListener
           transaction_code_offset: 21
           params:
             - name: listener
               type:
                 name: IOnMediaKeyListener
+                binding:
+                    canonical: android.media.session.IOnMediaKeyListener
+                    package: android.media.session
+                    type: IOnMediaKeyListener
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: isTrusted
           transaction_code_offset: 22
           params:
             - name: controllerPackageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: controllerPid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: controllerUid
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: setCustomMediaKeyDispatcher
           transaction_code_offset: 23
           params:
             - name: name
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setCustomMediaSessionPolicyProvider
           transaction_code_offset: 24
           params:
             - name: name
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: hasCustomMediaKeyDispatcher
           transaction_code_offset: 25
           params:
             - name: componentName
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: hasCustomMediaSessionPolicyProvider
           transaction_code_offset: 26
           params:
             - name: componentName
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: getSessionPolicies
           transaction_code_offset: 27
           params:
             - name: token
               type:
                 name: MediaSession.Token
+                binding:
+                    canonical: android.media.session.MediaSession.Token
+                    package: android.media.session
+                    type: MediaSession.Token
               direction: in
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: setSessionPolicies
           transaction_code_offset: 28
           params:
             - name: token
               type:
                 name: MediaSession.Token
+                binding:
+                    canonical: android.media.session.MediaSession.Token
+                    package: android.media.session
+                    type: MediaSession.Token
               direction: in
             - name: policies
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
 parcelables:
     - name: MediaController.PlaybackInfo
     - name: MediaSession.QueueItem

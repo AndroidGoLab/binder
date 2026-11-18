@@ -1,6 +1,7 @@
 package face
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -12,6 +13,7 @@ type Face struct {
 var _ parcel.Parcelable = (*Face)(nil)
 
 func (s *Face) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteString16("") // placeholder ToString()

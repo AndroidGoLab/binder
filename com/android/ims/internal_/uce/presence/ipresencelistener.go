@@ -119,7 +119,7 @@ func (p *PresenceListenerProxy) ServiceAvailable(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := statusCode.MarshalParcel(_data); _err != nil {
+		if _err := statusCode.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -128,7 +128,7 @@ func (p *PresenceListenerProxy) ServiceAvailable(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := statusCode.MarshalParcel(_data); _err != nil {
+				if _err := statusCode.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -166,7 +166,7 @@ func (p *PresenceListenerProxy) ServiceUnAvailable(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := statusCode.MarshalParcel(_data); _err != nil {
+		if _err := statusCode.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -175,7 +175,7 @@ func (p *PresenceListenerProxy) ServiceUnAvailable(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := statusCode.MarshalParcel(_data); _err != nil {
+				if _err := statusCode.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -213,7 +213,7 @@ func (p *PresenceListenerProxy) PublishTriggering(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := publishTrigger.MarshalParcel(_data); _err != nil {
+		if _err := publishTrigger.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -222,7 +222,7 @@ func (p *PresenceListenerProxy) PublishTriggering(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := publishTrigger.MarshalParcel(_data); _err != nil {
+				if _err := publishTrigger.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -260,7 +260,7 @@ func (p *PresenceListenerProxy) CmdStatus(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := cmdStatus.MarshalParcel(_data); _err != nil {
+		if _err := cmdStatus.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -269,7 +269,7 @@ func (p *PresenceListenerProxy) CmdStatus(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := cmdStatus.MarshalParcel(_data); _err != nil {
+				if _err := cmdStatus.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -307,7 +307,7 @@ func (p *PresenceListenerProxy) SipResponseReceived(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := sipResponse.MarshalParcel(_data); _err != nil {
+		if _err := sipResponse.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -316,7 +316,7 @@ func (p *PresenceListenerProxy) SipResponseReceived(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := sipResponse.MarshalParcel(_data); _err != nil {
+				if _err := sipResponse.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -362,7 +362,7 @@ func (p *PresenceListenerProxy) CapInfoReceived(
 			_data.WriteInt32(int32(len(tupleInfo)))
 			for _, _item := range tupleInfo {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -380,7 +380,7 @@ func (p *PresenceListenerProxy) CapInfoReceived(
 					_data.WriteInt32(int32(len(tupleInfo)))
 					for _, _item := range tupleInfo {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -422,7 +422,7 @@ func (p *PresenceListenerProxy) ListCapInfoReceived(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := rlmiInfo.MarshalParcel(_data); _err != nil {
+		if _err := rlmiInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		if resInfo == nil {
@@ -431,7 +431,7 @@ func (p *PresenceListenerProxy) ListCapInfoReceived(
 			_data.WriteInt32(int32(len(resInfo)))
 			for _, _item := range resInfo {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -442,7 +442,7 @@ func (p *PresenceListenerProxy) ListCapInfoReceived(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := rlmiInfo.MarshalParcel(_data); _err != nil {
+				if _err := rlmiInfo.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -452,7 +452,7 @@ func (p *PresenceListenerProxy) ListCapInfoReceived(
 					_data.WriteInt32(int32(len(resInfo)))
 					for _, _item := range resInfo {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}

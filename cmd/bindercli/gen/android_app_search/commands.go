@@ -100,7 +100,7 @@ func newCmdAndroidAppSearchISearchUiManager() *cobra.Command {
 func newCmdAndroidAppSearchISearchUiManager_CreateSearchSession() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "create-search-session",
-		Short: "Call CreateSearchSession(context SearchContext, sessionId SearchSessionId, token binder.IBinder)",
+		Short: "Call CreateSearchSession(context_ SearchContext, sessionId SearchSessionId, token binder.IBinder)",
 		RunE: func(cmd *cobra.Command, args []string) error {
 			ctx := context.Background()
 
@@ -123,7 +123,7 @@ func newCmdAndroidAppSearchISearchUiManager_CreateSearchSession() *cobra.Command
 
 			svcProxy := search.NewSearchUiManagerProxy(svc)
 
-			var flagContext search.SearchContext
+			var flagContext_ search.SearchContext
 
 			var flagSessionId search.SearchSessionId
 
@@ -136,7 +136,7 @@ func newCmdAndroidAppSearchISearchUiManager_CreateSearchSession() *cobra.Command
 				return fmt.Errorf("resolving binder %q: %w", flagTokenName, err)
 			}
 
-			err = svcProxy.CreateSearchSession(ctx, flagContext, flagSessionId, flagToken)
+			err = svcProxy.CreateSearchSession(ctx, flagContext_, flagSessionId, flagToken)
 			if err != nil {
 				return err
 			}

@@ -148,6 +148,10 @@ func (p *AppWidgetServiceProxy) StartListening(
 	var _result pm.ParceledListSlice
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAppWidgetService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAppWidgetService, MethodIAppWidgetServiceStartListening)
@@ -158,7 +162,9 @@ func (p *AppWidgetServiceProxy) StartListening(
 		"[I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, host.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(host), p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteInt32(hostId)
 		if appWidgetIds == nil {
@@ -174,7 +180,9 @@ func (p *AppWidgetServiceProxy) StartListening(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, host.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(host), p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			case 1:
 				_data.WriteString16(_identity.PackageName)
 			case 2:
@@ -202,6 +210,11 @@ func (p *AppWidgetServiceProxy) StartListening(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -216,6 +229,7 @@ func (p *AppWidgetServiceProxy) StartListening(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -313,6 +327,7 @@ func (p *AppWidgetServiceProxy) AllocateAppWidgetId(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -486,6 +501,7 @@ func (p *AppWidgetServiceProxy) GetAppWidgetViews(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -550,6 +566,7 @@ func (p *AppWidgetServiceProxy) GetAppWidgetIdsForHost(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -607,6 +624,10 @@ func (p *AppWidgetServiceProxy) CreateAppWidgetConfigIntentSender(
 	var _result content.IntentSender
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAppWidgetService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAppWidgetService, MethodIAppWidgetServiceCreateAppWidgetConfigIntentSender)
@@ -643,6 +664,11 @@ func (p *AppWidgetServiceProxy) CreateAppWidgetConfigIntentSender(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -657,6 +683,7 @@ func (p *AppWidgetServiceProxy) CreateAppWidgetConfigIntentSender(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -686,7 +713,7 @@ func (p *AppWidgetServiceProxy) UpdateAppWidgetIds(
 			}
 		}
 		_data.WriteInt32(1)
-		if _err := views.MarshalParcel(_data); _err != nil {
+		if _err := views.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -706,7 +733,7 @@ func (p *AppWidgetServiceProxy) UpdateAppWidgetIds(
 				}
 			case 2:
 				_data.WriteInt32(1)
-				if _err := views.MarshalParcel(_data); _err != nil {
+				if _err := views.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -750,7 +777,7 @@ func (p *AppWidgetServiceProxy) UpdateAppWidgetOptions(
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteInt32(appWidgetId)
 		_data.WriteInt32(1)
-		if _err := extras.MarshalParcel(_data); _err != nil {
+		if _err := extras.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -763,7 +790,7 @@ func (p *AppWidgetServiceProxy) UpdateAppWidgetOptions(
 				_data.WriteInt32(appWidgetId)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := extras.MarshalParcel(_data); _err != nil {
+				if _err := extras.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -841,6 +868,7 @@ func (p *AppWidgetServiceProxy) GetAppWidgetOptions(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -870,7 +898,7 @@ func (p *AppWidgetServiceProxy) PartiallyUpdateAppWidgetIds(
 			}
 		}
 		_data.WriteInt32(1)
-		if _err := views.MarshalParcel(_data); _err != nil {
+		if _err := views.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -890,7 +918,7 @@ func (p *AppWidgetServiceProxy) PartiallyUpdateAppWidgetIds(
 				}
 			case 2:
 				_data.WriteInt32(1)
-				if _err := views.MarshalParcel(_data); _err != nil {
+				if _err := views.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -930,11 +958,11 @@ func (p *AppWidgetServiceProxy) UpdateAppWidgetProvider(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := provider.MarshalParcel(_data); _err != nil {
+		if _err := provider.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := views.MarshalParcel(_data); _err != nil {
+		if _err := views.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -943,12 +971,12 @@ func (p *AppWidgetServiceProxy) UpdateAppWidgetProvider(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := provider.MarshalParcel(_data); _err != nil {
+				if _err := provider.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := views.MarshalParcel(_data); _err != nil {
+				if _err := views.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -988,7 +1016,7 @@ func (p *AppWidgetServiceProxy) UpdateAppWidgetProviderInfo(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := provider.MarshalParcel(_data); _err != nil {
+		if _err := provider.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(metadataKey)
@@ -998,7 +1026,7 @@ func (p *AppWidgetServiceProxy) UpdateAppWidgetProviderInfo(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := provider.MarshalParcel(_data); _err != nil {
+				if _err := provider.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -1148,6 +1176,7 @@ func (p *AppWidgetServiceProxy) GetInstalledProvidersForProfile(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1204,6 +1233,7 @@ func (p *AppWidgetServiceProxy) GetAppWidgetInfo(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1255,6 +1285,7 @@ func (p *AppWidgetServiceProxy) HasBindAppWidgetPermission(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1334,11 +1365,11 @@ func (p *AppWidgetServiceProxy) BindAppWidgetId(
 		_data.WriteInt32(appWidgetId)
 		_data.WriteInt32(providerProfileId)
 		_data.WriteInt32(1)
-		if _err := providerComponent.MarshalParcel(_data); _err != nil {
+		if _err := providerComponent.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(1)
-		if _err := options.MarshalParcel(_data); _err != nil {
+		if _err := options.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -1353,12 +1384,12 @@ func (p *AppWidgetServiceProxy) BindAppWidgetId(
 				_data.WriteInt32(providerProfileId)
 			case 3:
 				_data.WriteInt32(1)
-				if _err := providerComponent.MarshalParcel(_data); _err != nil {
+				if _err := providerComponent.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 4:
 				_data.WriteInt32(1)
-				if _err := options.MarshalParcel(_data); _err != nil {
+				if _err := options.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -1384,6 +1415,7 @@ func (p *AppWidgetServiceProxy) BindAppWidgetId(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1399,6 +1431,10 @@ func (p *AppWidgetServiceProxy) BindRemoteViewsService(
 	var _result bool
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAppWidgetService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAppWidgetService, MethodIAppWidgetServiceBindRemoteViewsService)
@@ -1415,12 +1451,18 @@ func (p *AppWidgetServiceProxy) BindRemoteViewsService(
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteInt32(appWidgetId)
 		_data.WriteInt32(1)
-		if _err := intent.MarshalParcel(_data); _err != nil {
+		if _err := intent.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
-		binder.WriteBinderToParcel(ctx, _data, caller.AsBinder(), p.Remote.Transport())
-		binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
-		binder.WriteBinderToParcel(ctx, _data, connection.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(caller), p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
+		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(connection), p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 		_data.WriteInt64(flags)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
@@ -1432,15 +1474,21 @@ func (p *AppWidgetServiceProxy) BindRemoteViewsService(
 				_data.WriteInt32(appWidgetId)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := intent.MarshalParcel(_data); _err != nil {
+				if _err := intent.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 3:
-				binder.WriteBinderToParcel(ctx, _data, caller.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(caller), p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			case 4:
-				binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			case 5:
-				binder.WriteBinderToParcel(ctx, _data, connection.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(connection), p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			case 6:
 				_data.WriteInt64(flags)
 			}
@@ -1457,6 +1505,11 @@ func (p *AppWidgetServiceProxy) BindRemoteViewsService(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1466,6 +1519,7 @@ func (p *AppWidgetServiceProxy) BindRemoteViewsService(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1487,7 +1541,7 @@ func (p *AppWidgetServiceProxy) NotifyProviderInheritance(
 			_data.WriteInt32(int32(len(componentNames)))
 			for _, _item := range componentNames {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1503,7 +1557,7 @@ func (p *AppWidgetServiceProxy) NotifyProviderInheritance(
 					_data.WriteInt32(int32(len(componentNames)))
 					for _, _item := range componentNames {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -1544,7 +1598,7 @@ func (p *AppWidgetServiceProxy) GetAppWidgetIds(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := providerComponent.MarshalParcel(_data); _err != nil {
+		if _err := providerComponent.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -1553,7 +1607,7 @@ func (p *AppWidgetServiceProxy) GetAppWidgetIds(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := providerComponent.MarshalParcel(_data); _err != nil {
+				if _err := providerComponent.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -1592,6 +1646,7 @@ func (p *AppWidgetServiceProxy) GetAppWidgetIds(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1643,6 +1698,7 @@ func (p *AppWidgetServiceProxy) IsBoundWidgetPackage(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1655,6 +1711,10 @@ func (p *AppWidgetServiceProxy) RequestPinAppWidget(
 ) (bool, error) {
 	var _result bool
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAppWidgetService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAppWidgetService, MethodIAppWidgetServiceRequestPinAppWidget)
@@ -1667,15 +1727,15 @@ func (p *AppWidgetServiceProxy) RequestPinAppWidget(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(1)
-		if _err := providerComponent.MarshalParcel(_data); _err != nil {
+		if _err := providerComponent.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(1)
-		if _err := extras.MarshalParcel(_data); _err != nil {
+		if _err := extras.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(1)
-		if _err := resultIntent.MarshalParcel(_data); _err != nil {
+		if _err := resultIntent.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -1686,17 +1746,17 @@ func (p *AppWidgetServiceProxy) RequestPinAppWidget(
 				_data.WriteString16(packageName)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := providerComponent.MarshalParcel(_data); _err != nil {
+				if _err := providerComponent.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 2:
 				_data.WriteInt32(1)
-				if _err := extras.MarshalParcel(_data); _err != nil {
+				if _err := extras.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 3:
 				_data.WriteInt32(1)
-				if _err := resultIntent.MarshalParcel(_data); _err != nil {
+				if _err := resultIntent.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -1713,6 +1773,11 @@ func (p *AppWidgetServiceProxy) RequestPinAppWidget(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1722,6 +1787,7 @@ func (p *AppWidgetServiceProxy) RequestPinAppWidget(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1752,6 +1818,7 @@ func (p *AppWidgetServiceProxy) IsRequestPinAppWidgetSupported(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1809,12 +1876,12 @@ func (p *AppWidgetServiceProxy) SetWidgetPreview(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := providerComponent.MarshalParcel(_data); _err != nil {
+		if _err := providerComponent.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(widgetCategories)
 		_data.WriteInt32(1)
-		if _err := preview.MarshalParcel(_data); _err != nil {
+		if _err := preview.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -1823,14 +1890,14 @@ func (p *AppWidgetServiceProxy) SetWidgetPreview(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := providerComponent.MarshalParcel(_data); _err != nil {
+				if _err := providerComponent.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteInt32(widgetCategories)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := preview.MarshalParcel(_data); _err != nil {
+				if _err := preview.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1876,7 +1943,7 @@ func (p *AppWidgetServiceProxy) GetWidgetPreview(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteInt32(1)
-		if _err := providerComponent.MarshalParcel(_data); _err != nil {
+		if _err := providerComponent.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(profileId)
@@ -1889,7 +1956,7 @@ func (p *AppWidgetServiceProxy) GetWidgetPreview(
 				_data.WriteString16(_identity.PackageName)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := providerComponent.MarshalParcel(_data); _err != nil {
+				if _err := providerComponent.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 2:
@@ -1924,6 +1991,7 @@ func (p *AppWidgetServiceProxy) GetWidgetPreview(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1942,7 +2010,7 @@ func (p *AppWidgetServiceProxy) RemoveWidgetPreview(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := providerComponent.MarshalParcel(_data); _err != nil {
+		if _err := providerComponent.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(widgetCategories)
@@ -1952,7 +2020,7 @@ func (p *AppWidgetServiceProxy) RemoveWidgetPreview(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := providerComponent.MarshalParcel(_data); _err != nil {
+				if _err := providerComponent.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -2005,11 +2073,13 @@ func (s *AppWidgetServiceStub) OnTransaction(
 	case TransactionIAppWidgetServiceStartListening:
 		var _arg_host IAppWidgetHost
 		{
-			_hostHandle, _err := _data.ReadStrongBinder()
+			_hostBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_host = NewAppWidgetHostProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _hostHandle))
+			if _hostBinder != nil {
+				_arg_host = NewAppWidgetHostProxy(_hostBinder)
+			}
 		}
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
@@ -2039,15 +2109,26 @@ func (s *AppWidgetServiceStub) OnTransaction(
 		}
 		_result, _err := s.Impl.StartListening(ctx, _arg_host, _arg_hostId, _arg_appWidgetIds)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIAppWidgetServiceStopListening:
 		if _, _err := _data.ReadString16(); _err != nil {
@@ -2140,7 +2221,7 @@ func (s *AppWidgetServiceStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -2198,15 +2279,26 @@ func (s *AppWidgetServiceStub) OnTransaction(
 		}
 		_result, _err := s.Impl.CreateAppWidgetConfigIntentSender(ctx, _arg_appWidgetId, _arg_intentFlags)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIAppWidgetServiceUpdateAppWidgetIds:
 		if _, _err := _data.ReadString16(); _err != nil {
@@ -2295,7 +2387,7 @@ func (s *AppWidgetServiceStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -2457,7 +2549,7 @@ func (s *AppWidgetServiceStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -2477,7 +2569,7 @@ func (s *AppWidgetServiceStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -2585,27 +2677,31 @@ func (s *AppWidgetServiceStub) OnTransaction(
 		}
 		var _arg_caller app.IApplicationThread
 		{
-			_callerHandle, _err := _data.ReadStrongBinder()
+			_callerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_caller = app.NewApplicationThreadProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callerHandle))
+			if _callerBinder != nil {
+				_arg_caller = app.NewApplicationThreadProxy(_callerBinder)
+			}
 		}
 		var _arg_token binder.IBinder
 		{
-			_tokenHandle, _err := _data.ReadStrongBinder()
+			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_token = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _tokenHandle)
+			_arg_token = _tokenBinder
 		}
 		var _arg_connection app.IServiceConnection
 		{
-			_connectionHandle, _err := _data.ReadStrongBinder()
+			_connectionBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_connection = app.NewServiceConnectionProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _connectionHandle))
+			if _connectionBinder != nil {
+				_arg_connection = app.NewServiceConnectionProxy(_connectionBinder)
+			}
 		}
 		_arg_flags, _err := _data.ReadInt64()
 		if _err != nil {
@@ -2613,12 +2709,23 @@ func (s *AppWidgetServiceStub) OnTransaction(
 		}
 		_result, _err := s.Impl.BindRemoteViewsService(ctx, _arg_appWidgetId, _arg_intent, _arg_caller, _arg_token, _arg_connection, _arg_flags)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteBool(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIAppWidgetServiceNotifyProviderInheritance:
 		var _arg_componentNames []content.ComponentName
@@ -2739,12 +2846,23 @@ func (s *AppWidgetServiceStub) OnTransaction(
 		}
 		_result, _err := s.Impl.RequestPinAppWidget(ctx, _arg_packageName, _arg_providerComponent, _arg_extras, _arg_resultIntent)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteBool(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIAppWidgetServiceIsRequestPinAppWidgetSupported:
 		_result, _err := s.Impl.IsRequestPinAppWidgetSupported(ctx)
@@ -2835,7 +2953,7 @@ func (s *AppWidgetServiceStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil

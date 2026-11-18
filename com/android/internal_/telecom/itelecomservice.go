@@ -371,6 +371,7 @@ func (p *TelecomServiceProxy) GetDefaultOutgoingPhoneAccount(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -422,6 +423,7 @@ func (p *TelecomServiceProxy) GetUserSelectedOutgoingPhoneAccount(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -438,7 +440,7 @@ func (p *TelecomServiceProxy) SetUserSelectedOutgoingPhoneAccount(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := account.MarshalParcel(_data); _err != nil {
+		if _err := account.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -447,7 +449,7 @@ func (p *TelecomServiceProxy) SetUserSelectedOutgoingPhoneAccount(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := account.MarshalParcel(_data); _err != nil {
+				if _err := account.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -534,6 +536,7 @@ func (p *TelecomServiceProxy) GetCallCapablePhoneAccounts(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -589,6 +592,7 @@ func (p *TelecomServiceProxy) GetSelfManagedPhoneAccounts(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -644,6 +648,7 @@ func (p *TelecomServiceProxy) GetOwnSelfManagedPhoneAccounts(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -700,6 +705,7 @@ func (p *TelecomServiceProxy) GetPhoneAccountsSupportingScheme(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -751,6 +757,7 @@ func (p *TelecomServiceProxy) GetPhoneAccountsForPackage(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -770,7 +777,7 @@ func (p *TelecomServiceProxy) GetPhoneAccount(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := account.MarshalParcel(_data); _err != nil {
+		if _err := account.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(_identity.PackageName)
@@ -780,7 +787,7 @@ func (p *TelecomServiceProxy) GetPhoneAccount(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := account.MarshalParcel(_data); _err != nil {
+				if _err := account.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -813,6 +820,7 @@ func (p *TelecomServiceProxy) GetPhoneAccount(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -868,6 +876,7 @@ func (p *TelecomServiceProxy) GetRegisteredPhoneAccounts(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -898,6 +907,7 @@ func (p *TelecomServiceProxy) GetAllPhoneAccountsCount(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -933,6 +943,7 @@ func (p *TelecomServiceProxy) GetAllPhoneAccounts(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -968,6 +979,7 @@ func (p *TelecomServiceProxy) GetAllPhoneAccountHandles(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1024,6 +1036,7 @@ func (p *TelecomServiceProxy) GetSimCallManager(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1079,6 +1092,7 @@ func (p *TelecomServiceProxy) GetSimCallManagerForUser(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1097,7 +1111,7 @@ func (p *TelecomServiceProxy) RegisterPhoneAccount(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := metadata.MarshalParcel(_data); _err != nil {
+		if _err := metadata.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(_identity.PackageName)
@@ -1107,7 +1121,7 @@ func (p *TelecomServiceProxy) RegisterPhoneAccount(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := metadata.MarshalParcel(_data); _err != nil {
+				if _err := metadata.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -1149,7 +1163,7 @@ func (p *TelecomServiceProxy) UnregisterPhoneAccount(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := account.MarshalParcel(_data); _err != nil {
+		if _err := account.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(_identity.PackageName)
@@ -1159,7 +1173,7 @@ func (p *TelecomServiceProxy) UnregisterPhoneAccount(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := account.MarshalParcel(_data); _err != nil {
+				if _err := account.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -1246,7 +1260,7 @@ func (p *TelecomServiceProxy) IsVoiceMailNumber(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := accountHandle.MarshalParcel(_data); _err != nil {
+		if _err := accountHandle.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(number)
@@ -1258,7 +1272,7 @@ func (p *TelecomServiceProxy) IsVoiceMailNumber(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := accountHandle.MarshalParcel(_data); _err != nil {
+				if _err := accountHandle.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -1290,6 +1304,7 @@ func (p *TelecomServiceProxy) IsVoiceMailNumber(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1310,7 +1325,7 @@ func (p *TelecomServiceProxy) GetVoiceMailNumber(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := accountHandle.MarshalParcel(_data); _err != nil {
+		if _err := accountHandle.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(_identity.PackageName)
@@ -1321,7 +1336,7 @@ func (p *TelecomServiceProxy) GetVoiceMailNumber(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := accountHandle.MarshalParcel(_data); _err != nil {
+				if _err := accountHandle.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -1351,6 +1366,7 @@ func (p *TelecomServiceProxy) GetVoiceMailNumber(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1371,7 +1387,7 @@ func (p *TelecomServiceProxy) GetLine1Number(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := accountHandle.MarshalParcel(_data); _err != nil {
+		if _err := accountHandle.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(_identity.PackageName)
@@ -1382,7 +1398,7 @@ func (p *TelecomServiceProxy) GetLine1Number(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := accountHandle.MarshalParcel(_data); _err != nil {
+				if _err := accountHandle.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -1412,6 +1428,7 @@ func (p *TelecomServiceProxy) GetLine1Number(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1447,6 +1464,7 @@ func (p *TelecomServiceProxy) GetDefaultPhoneApp(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1493,6 +1511,7 @@ func (p *TelecomServiceProxy) GetDefaultDialerPackage(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1539,6 +1558,7 @@ func (p *TelecomServiceProxy) GetDefaultDialerPackageForUser(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1585,6 +1605,7 @@ func (p *TelecomServiceProxy) GetSystemDialerPackage(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1620,6 +1641,7 @@ func (p *TelecomServiceProxy) DumpCallAnalytics(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1711,6 +1733,7 @@ func (p *TelecomServiceProxy) IsInCall(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1757,6 +1780,7 @@ func (p *TelecomServiceProxy) HasManageOngoingCallsPermission(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1807,6 +1831,7 @@ func (p *TelecomServiceProxy) IsInManagedCall(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1853,6 +1878,7 @@ func (p *TelecomServiceProxy) IsRinging(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1883,6 +1909,7 @@ func (p *TelecomServiceProxy) GetCallState(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1933,6 +1960,7 @@ func (p *TelecomServiceProxy) GetCallStateUsingPackage(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1979,6 +2007,7 @@ func (p *TelecomServiceProxy) EndCall(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2158,6 +2187,7 @@ func (p *TelecomServiceProxy) HandlePinMmi(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2179,7 +2209,7 @@ func (p *TelecomServiceProxy) HandlePinMmiForPhoneAccount(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := accountHandle.MarshalParcel(_data); _err != nil {
+		if _err := accountHandle.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(dialString)
@@ -2190,7 +2220,7 @@ func (p *TelecomServiceProxy) HandlePinMmiForPhoneAccount(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := accountHandle.MarshalParcel(_data); _err != nil {
+				if _err := accountHandle.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -2220,6 +2250,7 @@ func (p *TelecomServiceProxy) HandlePinMmiForPhoneAccount(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2239,7 +2270,7 @@ func (p *TelecomServiceProxy) GetAdnUriForPhoneAccount(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := accountHandle.MarshalParcel(_data); _err != nil {
+		if _err := accountHandle.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(_identity.PackageName)
@@ -2249,7 +2280,7 @@ func (p *TelecomServiceProxy) GetAdnUriForPhoneAccount(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := accountHandle.MarshalParcel(_data); _err != nil {
+				if _err := accountHandle.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -2282,6 +2313,7 @@ func (p *TelecomServiceProxy) GetAdnUriForPhoneAccount(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -2332,6 +2364,7 @@ func (p *TelecomServiceProxy) IsTtySupported(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2382,6 +2415,7 @@ func (p *TelecomServiceProxy) GetCurrentTtyMode(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2402,11 +2436,11 @@ func (p *TelecomServiceProxy) AddNewIncomingCall(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := phoneAccount.MarshalParcel(_data); _err != nil {
+		if _err := phoneAccount.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := extras.MarshalParcel(_data); _err != nil {
+		if _err := extras.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(_identity.PackageName)
@@ -2416,12 +2450,12 @@ func (p *TelecomServiceProxy) AddNewIncomingCall(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := phoneAccount.MarshalParcel(_data); _err != nil {
+				if _err := phoneAccount.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := extras.MarshalParcel(_data); _err != nil {
+				if _err := extras.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
@@ -2465,11 +2499,11 @@ func (p *TelecomServiceProxy) AddNewIncomingConference(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := phoneAccount.MarshalParcel(_data); _err != nil {
+		if _err := phoneAccount.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := extras.MarshalParcel(_data); _err != nil {
+		if _err := extras.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(_identity.PackageName)
@@ -2479,12 +2513,12 @@ func (p *TelecomServiceProxy) AddNewIncomingConference(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := phoneAccount.MarshalParcel(_data); _err != nil {
+				if _err := phoneAccount.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := extras.MarshalParcel(_data); _err != nil {
+				if _err := extras.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
@@ -2526,11 +2560,11 @@ func (p *TelecomServiceProxy) AddNewUnknownCall(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := phoneAccount.MarshalParcel(_data); _err != nil {
+		if _err := phoneAccount.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := extras.MarshalParcel(_data); _err != nil {
+		if _err := extras.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -2539,12 +2573,12 @@ func (p *TelecomServiceProxy) AddNewUnknownCall(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := phoneAccount.MarshalParcel(_data); _err != nil {
+				if _err := phoneAccount.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := extras.MarshalParcel(_data); _err != nil {
+				if _err := extras.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -2591,13 +2625,13 @@ func (p *TelecomServiceProxy) StartConference(
 			_data.WriteInt32(int32(len(participants)))
 			for _, _item := range participants {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
 		}
 		_data.WriteInt32(1)
-		if _err := extras.MarshalParcel(_data); _err != nil {
+		if _err := extras.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(_identity.PackageName)
@@ -2612,14 +2646,14 @@ func (p *TelecomServiceProxy) StartConference(
 					_data.WriteInt32(int32(len(participants)))
 					for _, _item := range participants {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := extras.MarshalParcel(_data); _err != nil {
+				if _err := extras.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
@@ -2664,11 +2698,11 @@ func (p *TelecomServiceProxy) PlaceCall(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := handle.MarshalParcel(_data); _err != nil {
+		if _err := handle.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := extras.MarshalParcel(_data); _err != nil {
+		if _err := extras.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(_identity.PackageName)
@@ -2679,12 +2713,12 @@ func (p *TelecomServiceProxy) PlaceCall(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := handle.MarshalParcel(_data); _err != nil {
+				if _err := handle.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := extras.MarshalParcel(_data); _err != nil {
+				if _err := extras.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
@@ -2729,7 +2763,7 @@ func (p *TelecomServiceProxy) EnablePhoneAccount(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := accountHandle.MarshalParcel(_data); _err != nil {
+		if _err := accountHandle.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteBool(isEnabled)
@@ -2739,7 +2773,7 @@ func (p *TelecomServiceProxy) EnablePhoneAccount(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := accountHandle.MarshalParcel(_data); _err != nil {
+				if _err := accountHandle.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -2767,6 +2801,7 @@ func (p *TelecomServiceProxy) EnablePhoneAccount(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2813,6 +2848,7 @@ func (p *TelecomServiceProxy) SetDefaultDialer(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2847,6 +2883,10 @@ func (p *TelecomServiceProxy) CreateManageBlockedNumbersIntent(
 	var _result content.Intent
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITelecomService, MethodITelecomServiceCreateManageBlockedNumbersIntent)
@@ -2875,6 +2915,11 @@ func (p *TelecomServiceProxy) CreateManageBlockedNumbersIntent(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -2889,6 +2934,7 @@ func (p *TelecomServiceProxy) CreateManageBlockedNumbersIntent(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -2898,6 +2944,10 @@ func (p *TelecomServiceProxy) CreateLaunchEmergencyDialerIntent(
 ) (content.Intent, error) {
 	var _result content.Intent
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITelecomService, MethodITelecomServiceCreateLaunchEmergencyDialerIntent)
@@ -2926,6 +2976,11 @@ func (p *TelecomServiceProxy) CreateLaunchEmergencyDialerIntent(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -2940,6 +2995,7 @@ func (p *TelecomServiceProxy) CreateLaunchEmergencyDialerIntent(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -2959,7 +3015,7 @@ func (p *TelecomServiceProxy) IsIncomingCallPermitted(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := phoneAccountHandle.MarshalParcel(_data); _err != nil {
+		if _err := phoneAccountHandle.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(_identity.PackageName)
@@ -2969,7 +3025,7 @@ func (p *TelecomServiceProxy) IsIncomingCallPermitted(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := phoneAccountHandle.MarshalParcel(_data); _err != nil {
+				if _err := phoneAccountHandle.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -2997,6 +3053,7 @@ func (p *TelecomServiceProxy) IsIncomingCallPermitted(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -3016,7 +3073,7 @@ func (p *TelecomServiceProxy) IsOutgoingCallPermitted(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := phoneAccountHandle.MarshalParcel(_data); _err != nil {
+		if _err := phoneAccountHandle.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(_identity.PackageName)
@@ -3026,7 +3083,7 @@ func (p *TelecomServiceProxy) IsOutgoingCallPermitted(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := phoneAccountHandle.MarshalParcel(_data); _err != nil {
+				if _err := phoneAccountHandle.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -3054,6 +3111,7 @@ func (p *TelecomServiceProxy) IsOutgoingCallPermitted(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -3101,12 +3159,12 @@ func (p *TelecomServiceProxy) AcceptHandover(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := srcAddr.MarshalParcel(_data); _err != nil {
+		if _err := srcAddr.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(videoState)
 		_data.WriteInt32(1)
-		if _err := destAcct.MarshalParcel(_data); _err != nil {
+		if _err := destAcct.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(_identity.PackageName)
@@ -3116,14 +3174,14 @@ func (p *TelecomServiceProxy) AcceptHandover(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := srcAddr.MarshalParcel(_data); _err != nil {
+				if _err := srcAddr.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteInt32(videoState)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := destAcct.MarshalParcel(_data); _err != nil {
+				if _err := destAcct.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 3:
@@ -3218,6 +3276,7 @@ func (p *TelecomServiceProxy) IsInEmergencyCall(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -3227,6 +3286,10 @@ func (p *TelecomServiceProxy) HandleCallIntent(
 	callingPackageProxy string,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITelecomService, MethodITelecomServiceHandleCallIntent)
@@ -3236,7 +3299,7 @@ func (p *TelecomServiceProxy) HandleCallIntent(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := intent.MarshalParcel(_data); _err != nil {
+		if _err := intent.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(callingPackageProxy)
@@ -3246,7 +3309,7 @@ func (p *TelecomServiceProxy) HandleCallIntent(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := intent.MarshalParcel(_data); _err != nil {
+				if _err := intent.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -3265,6 +3328,11 @@ func (p *TelecomServiceProxy) HandleCallIntent(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -3325,6 +3393,7 @@ func (p *TelecomServiceProxy) CleanupOrphanPhoneAccounts(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -3371,6 +3440,7 @@ func (p *TelecomServiceProxy) IsNonUiInCallServiceBound(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -3622,7 +3692,7 @@ func (p *TelecomServiceProxy) SetSystemDialer(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := testComponentName.MarshalParcel(_data); _err != nil {
+		if _err := testComponentName.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -3631,7 +3701,7 @@ func (p *TelecomServiceProxy) SetSystemDialer(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := testComponentName.MarshalParcel(_data); _err != nil {
+				if _err := testComponentName.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -3759,7 +3829,7 @@ func (p *TelecomServiceProxy) IsInSelfManagedCall(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(1)
-		if _err := userHandle.MarshalParcel(_data); _err != nil {
+		if _err := userHandle.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(_identity.PackageName)
@@ -3772,7 +3842,7 @@ func (p *TelecomServiceProxy) IsInSelfManagedCall(
 				_data.WriteString16(packageName)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := userHandle.MarshalParcel(_data); _err != nil {
+				if _err := userHandle.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 2:
@@ -3802,6 +3872,7 @@ func (p *TelecomServiceProxy) IsInSelfManagedCall(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -3813,6 +3884,10 @@ func (p *TelecomServiceProxy) AddCall(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITelecomService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITelecomService, MethodITelecomServiceAddCall)
@@ -3824,10 +3899,12 @@ func (p *TelecomServiceProxy) AddCall(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := callAttributes.MarshalParcel(_data); _err != nil {
+		if _err := callAttributes.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteString16(callId)
 		_data.WriteString16(_identity.PackageName)
 	} else {
@@ -3836,11 +3913,13 @@ func (p *TelecomServiceProxy) AddCall(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := callAttributes.MarshalParcel(_data); _err != nil {
+				if _err := callAttributes.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 2:
 				_data.WriteString16(callId)
 			case 3:
@@ -3859,6 +3938,11 @@ func (p *TelecomServiceProxy) AddCall(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -3928,7 +4012,7 @@ func (s *TelecomServiceStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -3944,7 +4028,7 @@ func (s *TelecomServiceStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -3992,7 +4076,7 @@ func (s *TelecomServiceStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -4011,7 +4095,7 @@ func (s *TelecomServiceStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -4030,7 +4114,7 @@ func (s *TelecomServiceStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -4050,7 +4134,7 @@ func (s *TelecomServiceStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -4067,7 +4151,7 @@ func (s *TelecomServiceStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -4095,7 +4179,7 @@ func (s *TelecomServiceStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -4114,7 +4198,7 @@ func (s *TelecomServiceStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -4137,7 +4221,7 @@ func (s *TelecomServiceStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -4150,7 +4234,7 @@ func (s *TelecomServiceStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -4170,7 +4254,7 @@ func (s *TelecomServiceStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -4189,7 +4273,7 @@ func (s *TelecomServiceStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -4351,7 +4435,7 @@ func (s *TelecomServiceStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -4403,7 +4487,7 @@ func (s *TelecomServiceStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -4626,7 +4710,7 @@ func (s *TelecomServiceStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -4906,15 +4990,26 @@ func (s *TelecomServiceStub) OnTransaction(
 		}
 		_result, _err := s.Impl.CreateManageBlockedNumbersIntent(ctx)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionITelecomServiceCreateLaunchEmergencyDialerIntent:
 		_arg_number, _err := _data.ReadString16()
@@ -4923,15 +5018,26 @@ func (s *TelecomServiceStub) OnTransaction(
 		}
 		_result, _err := s.Impl.CreateLaunchEmergencyDialerIntent(ctx, _arg_number)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionITelecomServiceIsIncomingCallPermitted:
 		var _arg_phoneAccountHandle androidTelecom.PhoneAccountHandle
@@ -5074,11 +5180,22 @@ func (s *TelecomServiceStub) OnTransaction(
 		}
 		_err = s.Impl.HandleCallIntent(ctx, _arg_intent, _arg_callingPackageProxy)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionITelecomServiceCleanupStuckCalls:
 		_err := s.Impl.CleanupStuckCalls(ctx)
@@ -5286,11 +5403,13 @@ func (s *TelecomServiceStub) OnTransaction(
 		}
 		var _arg_callback ICallEventCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewCallEventCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewCallEventCallbackProxy(_callbackBinder)
+			}
 		}
 		_arg_callId, _err := _data.ReadString16()
 		if _err != nil {
@@ -5301,11 +5420,22 @@ func (s *TelecomServiceStub) OnTransaction(
 		}
 		_err = s.Impl.AddCall(ctx, _arg_callAttributes, _arg_callback, _arg_callId)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

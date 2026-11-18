@@ -69,11 +69,11 @@ func (p *ImsTrafficSessionCallbackProxy) OnError(
 	_data.WriteInterfaceToken(DescriptorIImsTrafficSessionCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsTrafficSessionCallback, MethodIImsTrafficSessionCallbackOnError)
 	_compiledDescs := []string{
-		"Landroid/hardware/radio/ims/ConnectionFailureInfo;",
+		"Landroid/telephony/ims/feature/ConnectionFailureInfo;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := info.MarshalParcel(_data); _err != nil {
+		if _err := info.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -82,7 +82,7 @@ func (p *ImsTrafficSessionCallbackProxy) OnError(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := info.MarshalParcel(_data); _err != nil {
+				if _err := info.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}

@@ -94,6 +94,10 @@ func (p *ServiceManagerProxy) GetService(
 ) (binder.IBinder, error) {
 	var _result binder.IBinder
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIServiceManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIServiceManager, MethodIServiceManagerGetService)
@@ -122,16 +126,22 @@ func (p *ServiceManagerProxy) GetService(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
 
-	_handle, _err := _reply.ReadStrongBinder()
+	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
 		return _result, _err
 	}
-	_result = binder.NewProxyBinder(p.Remote.Transport(), p.Remote.Identity(), _handle)
+	_result = _binder
+
 	return _result, nil
 }
 
@@ -141,6 +151,10 @@ func (p *ServiceManagerProxy) CheckService(
 ) (binder.IBinder, error) {
 	var _result binder.IBinder
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIServiceManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIServiceManager, MethodIServiceManagerCheckService)
@@ -169,16 +183,22 @@ func (p *ServiceManagerProxy) CheckService(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
 
-	_handle, _err := _reply.ReadStrongBinder()
+	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
 		return _result, _err
 	}
-	_result = binder.NewProxyBinder(p.Remote.Transport(), p.Remote.Identity(), _handle)
+	_result = _binder
+
 	return _result, nil
 }
 
@@ -190,6 +210,10 @@ func (p *ServiceManagerProxy) AddService(
 	dumpPriority int32,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIServiceManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIServiceManager, MethodIServiceManagerAddService)
@@ -201,7 +225,9 @@ func (p *ServiceManagerProxy) AddService(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(name)
-		binder.WriteBinderToParcel(ctx, _data, service, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, service, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteBool(allowIsolated)
 		_data.WriteInt32(dumpPriority)
 	} else {
@@ -211,7 +237,9 @@ func (p *ServiceManagerProxy) AddService(
 			case 0:
 				_data.WriteString16(name)
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, service, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, service, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 2:
 				_data.WriteBool(allowIsolated)
 			case 3:
@@ -230,6 +258,11 @@ func (p *ServiceManagerProxy) AddService(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -294,6 +327,7 @@ func (p *ServiceManagerProxy) ListServices(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -303,6 +337,10 @@ func (p *ServiceManagerProxy) RegisterForNotifications(
 	callback IServiceCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIServiceManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIServiceManager, MethodIServiceManagerRegisterForNotifications)
@@ -312,7 +350,9 @@ func (p *ServiceManagerProxy) RegisterForNotifications(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(name)
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -320,7 +360,9 @@ func (p *ServiceManagerProxy) RegisterForNotifications(
 			case 0:
 				_data.WriteString16(name)
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -335,6 +377,11 @@ func (p *ServiceManagerProxy) RegisterForNotifications(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -349,6 +396,10 @@ func (p *ServiceManagerProxy) UnregisterForNotifications(
 	callback IServiceCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIServiceManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIServiceManager, MethodIServiceManagerUnregisterForNotifications)
@@ -358,7 +409,9 @@ func (p *ServiceManagerProxy) UnregisterForNotifications(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(name)
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -366,7 +419,9 @@ func (p *ServiceManagerProxy) UnregisterForNotifications(
 			case 0:
 				_data.WriteString16(name)
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -381,6 +436,11 @@ func (p *ServiceManagerProxy) UnregisterForNotifications(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -432,6 +492,7 @@ func (p *ServiceManagerProxy) IsDeclared(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -491,6 +552,7 @@ func (p *ServiceManagerProxy) GetDeclaredInstances(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -537,6 +599,7 @@ func (p *ServiceManagerProxy) UpdatableViaApex(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -596,6 +659,7 @@ func (p *ServiceManagerProxy) GetUpdatableNames(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -647,6 +711,7 @@ func (p *ServiceManagerProxy) GetConnectionInfo(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -657,6 +722,10 @@ func (p *ServiceManagerProxy) RegisterClientCallback(
 	callback IClientCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIServiceManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIServiceManager, MethodIServiceManagerRegisterClientCallback)
@@ -667,8 +736,12 @@ func (p *ServiceManagerProxy) RegisterClientCallback(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(name)
-		binder.WriteBinderToParcel(ctx, _data, service, p.Remote.Transport())
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, service, p.Remote.Transport()); _err != nil {
+			return _err
+		}
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -676,9 +749,13 @@ func (p *ServiceManagerProxy) RegisterClientCallback(
 			case 0:
 				_data.WriteString16(name)
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, service, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, service, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 2:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -693,6 +770,11 @@ func (p *ServiceManagerProxy) RegisterClientCallback(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -707,6 +789,10 @@ func (p *ServiceManagerProxy) TryUnregisterService(
 	service binder.IBinder,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIServiceManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIServiceManager, MethodIServiceManagerTryUnregisterService)
@@ -716,7 +802,9 @@ func (p *ServiceManagerProxy) TryUnregisterService(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(name)
-		binder.WriteBinderToParcel(ctx, _data, service, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, service, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -724,7 +812,9 @@ func (p *ServiceManagerProxy) TryUnregisterService(
 			case 0:
 				_data.WriteString16(name)
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, service, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, service, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -739,6 +829,11 @@ func (p *ServiceManagerProxy) TryUnregisterService(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -792,6 +887,7 @@ func (p *ServiceManagerProxy) GetServiceDebugInfo(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -825,12 +921,25 @@ func (s *ServiceManagerStub) OnTransaction(
 		}
 		_result, _err := s.Impl.GetService(ctx, _arg_name)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		binder.WriteBinderToParcel(ctx, _reply, _result, s.Transport)
+		if _err := binder.WriteBinderToParcel(ctx, _reply, _result, s.Transport); _err != nil {
+			return nil, _err
+		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIServiceManagerCheckService:
 		_arg_name, _err := _data.ReadString16()
@@ -839,12 +948,25 @@ func (s *ServiceManagerStub) OnTransaction(
 		}
 		_result, _err := s.Impl.CheckService(ctx, _arg_name)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		binder.WriteBinderToParcel(ctx, _reply, _result, s.Transport)
+		if _err := binder.WriteBinderToParcel(ctx, _reply, _result, s.Transport); _err != nil {
+			return nil, _err
+		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIServiceManagerAddService:
 		_arg_name, _err := _data.ReadString16()
@@ -853,11 +975,11 @@ func (s *ServiceManagerStub) OnTransaction(
 		}
 		var _arg_service binder.IBinder
 		{
-			_serviceHandle, _err := _data.ReadStrongBinder()
+			_serviceBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_service = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _serviceHandle)
+			_arg_service = _serviceBinder
 		}
 		_arg_allowIsolated, _err := _data.ReadBool()
 		if _err != nil {
@@ -869,11 +991,22 @@ func (s *ServiceManagerStub) OnTransaction(
 		}
 		_err = s.Impl.AddService(ctx, _arg_name, _arg_service, _arg_allowIsolated, _arg_dumpPriority)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIServiceManagerListServices:
 		_arg_dumpPriority, _err := _data.ReadInt32()
@@ -903,19 +1036,32 @@ func (s *ServiceManagerStub) OnTransaction(
 		}
 		var _arg_callback IServiceCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewServiceCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewServiceCallbackProxy(_callbackBinder)
+			}
 		}
 		_err = s.Impl.RegisterForNotifications(ctx, _arg_name, _arg_callback)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIServiceManagerUnregisterForNotifications:
 		_arg_name, _err := _data.ReadString16()
@@ -924,19 +1070,32 @@ func (s *ServiceManagerStub) OnTransaction(
 		}
 		var _arg_callback IServiceCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewServiceCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewServiceCallbackProxy(_callbackBinder)
+			}
 		}
 		_err = s.Impl.UnregisterForNotifications(ctx, _arg_name, _arg_callback)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIServiceManagerIsDeclared:
 		_arg_name, _err := _data.ReadString16()
@@ -1021,7 +1180,7 @@ func (s *ServiceManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -1032,27 +1191,40 @@ func (s *ServiceManagerStub) OnTransaction(
 		}
 		var _arg_service binder.IBinder
 		{
-			_serviceHandle, _err := _data.ReadStrongBinder()
+			_serviceBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_service = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _serviceHandle)
+			_arg_service = _serviceBinder
 		}
 		var _arg_callback IClientCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewClientCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewClientCallbackProxy(_callbackBinder)
+			}
 		}
 		_err = s.Impl.RegisterClientCallback(ctx, _arg_name, _arg_service, _arg_callback)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIServiceManagerTryUnregisterService:
 		_arg_name, _err := _data.ReadString16()
@@ -1061,19 +1233,30 @@ func (s *ServiceManagerStub) OnTransaction(
 		}
 		var _arg_service binder.IBinder
 		{
-			_serviceHandle, _err := _data.ReadStrongBinder()
+			_serviceBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_service = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _serviceHandle)
+			_arg_service = _serviceBinder
 		}
 		_err = s.Impl.TryUnregisterService(ctx, _arg_name, _arg_service)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIServiceManagerGetServiceDebugInfo:
 		_result, _err := s.Impl.GetServiceDebugInfo(ctx)
@@ -1089,7 +1272,7 @@ func (s *ServiceManagerStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}

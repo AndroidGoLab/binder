@@ -13,69 +13,119 @@ interfaces:
             - name: uuid
               type:
                 name: ParcelUuid
+                binding:
+                    canonical: android.os.ParcelUuid
+                    package: android.os
+                    type: ParcelUuid
               direction: in
             - name: params
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
             - name: client
               type:
                 name: ISoundTriggerDetectionServiceClient
+                binding:
+                    canonical: android.media.soundtrigger.ISoundTriggerDetectionServiceClient
+                    package: android.media.soundtrigger
+                    type: ISoundTriggerDetectionServiceClient
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: removeClient
           transaction_code_offset: 1
           params:
             - name: uuid
               type:
                 name: ParcelUuid
+                binding:
+                    canonical: android.os.ParcelUuid
+                    package: android.os
+                    type: ParcelUuid
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onGenericRecognitionEvent
           transaction_code_offset: 2
           params:
             - name: uuid
               type:
                 name: ParcelUuid
+                binding:
+                    canonical: android.os.ParcelUuid
+                    package: android.os
+                    type: ParcelUuid
               direction: in
             - name: opId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: event
               type:
                 name: SoundTrigger.GenericRecognitionEvent
+                binding:
+                    canonical: android.hardware.soundtrigger.SoundTrigger.GenericRecognitionEvent
+                    package: android.hardware.soundtrigger
+                    type: SoundTrigger.GenericRecognitionEvent
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onError
           transaction_code_offset: 3
           params:
             - name: uuid
               type:
                 name: ParcelUuid
+                binding:
+                    canonical: android.os.ParcelUuid
+                    package: android.os
+                    type: ParcelUuid
               direction: in
             - name: opId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: status
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onStopOperation
           transaction_code_offset: 4
           params:
             - name: uuid
               type:
                 name: ParcelUuid
+                binding:
+                    canonical: android.os.ParcelUuid
+                    package: android.os
+                    type: ParcelUuid
               direction: in
             - name: opId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: ISoundTriggerDetectionServiceClient
       descriptor: android.media.soundtrigger.ISoundTriggerDetectionServiceClient
       oneway: true
@@ -86,17 +136,25 @@ interfaces:
             - name: opId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
 parcelables:
     - name: ConfidenceLevel
       fields:
         - name: userId
           type:
             name: int
+            binding:
+                canonical: int
         - name: levelPercent
           type:
             name: int
+            binding:
+                canonical: int
       annotations:
         - JavaDerive
         - VintfStability
@@ -105,9 +163,13 @@ parcelables:
         - name: minInclusive
           type:
             name: int
+            binding:
+                canonical: int
         - name: maxInclusive
           type:
             name: int
+            binding:
+                canonical: int
       annotations:
         - JavaDerive
         - VintfStability
@@ -116,19 +178,29 @@ parcelables:
         - name: id
           type:
             name: int
+            binding:
+                canonical: int
         - name: recognitionModes
           type:
             name: int
+            binding:
+                canonical: int
         - name: users
           type:
             name: int
+            binding:
+                canonical: int
             is_array: true
         - name: locale
           type:
             name: String
+            binding:
+                canonical: String
         - name: text
           type:
             name: String
+            binding:
+                canonical: String
       annotations:
         - JavaDerive
         - VintfStability
@@ -137,9 +209,17 @@ parcelables:
         - name: common
           type:
             name: RecognitionEvent
+            binding:
+                canonical: android.media.soundtrigger.RecognitionEvent
+                package: android.media.soundtrigger
+                type: RecognitionEvent
         - name: phraseExtras
           type:
             name: PhraseRecognitionExtra
+            binding:
+                canonical: android.media.soundtrigger.PhraseRecognitionExtra
+                package: android.media.soundtrigger
+                type: PhraseRecognitionExtra
             is_array: true
       annotations:
         - JavaDerive
@@ -149,15 +229,25 @@ parcelables:
         - name: id
           type:
             name: int
+            binding:
+                canonical: int
         - name: recognitionModes
           type:
             name: int
+            binding:
+                canonical: int
         - name: confidenceLevel
           type:
             name: int
+            binding:
+                canonical: int
         - name: levels
           type:
             name: ConfidenceLevel
+            binding:
+                canonical: android.media.soundtrigger.ConfidenceLevel
+                package: android.media.soundtrigger
+                type: ConfidenceLevel
             is_array: true
       annotations:
         - JavaDerive
@@ -167,9 +257,17 @@ parcelables:
         - name: common
           type:
             name: SoundModel
+            binding:
+                canonical: android.media.soundtrigger.SoundModel
+                package: android.media.soundtrigger
+                type: SoundModel
         - name: phrases
           type:
             name: Phrase
+            binding:
+                canonical: android.media.soundtrigger.Phrase
+                package: android.media.soundtrigger
+                type: Phrase
             is_array: true
       annotations:
         - JavaDerive
@@ -179,48 +277,78 @@ parcelables:
         - name: implementor
           type:
             name: String
+            binding:
+                canonical: String
         - name: description
           type:
             name: String
+            binding:
+                canonical: String
         - name: version
           type:
             name: int
+            binding:
+                canonical: int
         - name: uuid
           type:
             name: String
+            binding:
+                canonical: String
         - name: supportedModelArch
           type:
             name: String
+            binding:
+                canonical: String
         - name: maxSoundModels
           type:
             name: int
+            binding:
+                canonical: int
         - name: maxKeyPhrases
           type:
             name: int
+            binding:
+                canonical: int
         - name: maxUsers
           type:
             name: int
+            binding:
+                canonical: int
         - name: recognitionModes
           type:
             name: int
+            binding:
+                canonical: int
         - name: captureTransition
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: maxBufferMs
           type:
             name: int
+            binding:
+                canonical: int
         - name: concurrentCapture
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: triggerInEvent
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: powerConsumptionMw
           type:
             name: int
+            binding:
+                canonical: int
         - name: audioCapabilities
           type:
             name: int
+            binding:
+                canonical: int
       annotations:
         - JavaDerive
         - VintfStability
@@ -229,16 +357,26 @@ parcelables:
         - name: captureRequested
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: phraseRecognitionExtras
           type:
             name: PhraseRecognitionExtra
+            binding:
+                canonical: android.media.soundtrigger.PhraseRecognitionExtra
+                package: android.media.soundtrigger
+                type: PhraseRecognitionExtra
             is_array: true
         - name: audioCapabilities
           type:
             name: int
+            binding:
+                canonical: int
         - name: data
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
       annotations:
         - JavaDerive
@@ -248,35 +386,59 @@ parcelables:
         - name: status
           type:
             name: RecognitionStatus
+            binding:
+                canonical: android.media.soundtrigger.RecognitionStatus
+                package: android.media.soundtrigger
+                type: RecognitionStatus
           default_value: RecognitionStatus.INVALID
         - name: type
           type:
             name: SoundModelType
+            binding:
+                canonical: android.media.soundtrigger.SoundModelType
+                package: android.media.soundtrigger
+                type: SoundModelType
           default_value: SoundModelType.INVALID
         - name: captureAvailable
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: captureDelayMs
           type:
             name: int
+            binding:
+                canonical: int
         - name: capturePreambleMs
           type:
             name: int
+            binding:
+                canonical: int
         - name: triggerInData
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: audioConfig
           type:
             name: AudioConfig
+            binding:
+                canonical: android.media.audio.common.AudioConfig
+                package: android.media.audio.common
+                type: AudioConfig
           annotations:
             - nullable
         - name: data
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: recognitionStillActive
           type:
             name: boolean
+            binding:
+                canonical: boolean
       annotations:
         - JavaDerive
         - VintfStability
@@ -285,21 +447,33 @@ parcelables:
         - name: type
           type:
             name: SoundModelType
+            binding:
+                canonical: android.media.soundtrigger.SoundModelType
+                package: android.media.soundtrigger
+                type: SoundModelType
           default_value: SoundModelType.INVALID
         - name: uuid
           type:
             name: String
+            binding:
+                canonical: String
         - name: vendorUuid
           type:
             name: String
+            binding:
+                canonical: String
         - name: data
           type:
             name: ParcelFileDescriptor
+            binding:
+                canonical: ParcelFileDescriptor
           annotations:
             - nullable
         - name: dataSize
           type:
             name: int
+            binding:
+                canonical: int
       annotations:
         - JavaDerive
         - VintfStability

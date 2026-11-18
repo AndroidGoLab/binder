@@ -1,6 +1,7 @@
 package audio
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -22,6 +23,7 @@ type IBluetoothAudioProviderLeAudioBroadcastConfigurationSetting struct {
 var _ parcel.Parcelable = (*IBluetoothAudioProviderLeAudioBroadcastConfigurationSetting)(nil)
 
 func (s *IBluetoothAudioProviderLeAudioBroadcastConfigurationSetting) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -44,7 +46,7 @@ func (s *IBluetoothAudioProviderLeAudioBroadcastConfigurationSetting) MarshalPar
 		p.WriteInt32(0)
 	} else {
 		p.WriteInt32(1)
-		if _err := s.DataPathConfiguration.MarshalParcel(p); _err != nil {
+		if _err := s.DataPathConfiguration.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	}
@@ -54,7 +56,7 @@ func (s *IBluetoothAudioProviderLeAudioBroadcastConfigurationSetting) MarshalPar
 		p.WriteInt32(int32(len(s.SubgroupsConfigurations)))
 		for _, _item := range s.SubgroupsConfigurations {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}

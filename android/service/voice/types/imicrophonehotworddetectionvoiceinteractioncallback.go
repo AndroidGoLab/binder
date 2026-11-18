@@ -9,3 +9,18 @@ import (
 type IMicrophoneHotwordDetectionVoiceInteractionCallback interface {
 	AsBinder() binder.IBinder
 }
+type MicrophoneHotwordDetectionVoiceInteractionCallbackProxy struct {
+	Remote binder.IBinder
+}
+
+func NewMicrophoneHotwordDetectionVoiceInteractionCallbackProxy(
+	remote binder.IBinder,
+) *MicrophoneHotwordDetectionVoiceInteractionCallbackProxy {
+	return &MicrophoneHotwordDetectionVoiceInteractionCallbackProxy{Remote: remote}
+}
+
+func (p *MicrophoneHotwordDetectionVoiceInteractionCallbackProxy) AsBinder() binder.IBinder {
+	return p.Remote
+}
+
+var _ IMicrophoneHotwordDetectionVoiceInteractionCallback = (*MicrophoneHotwordDetectionVoiceInteractionCallbackProxy)(nil)

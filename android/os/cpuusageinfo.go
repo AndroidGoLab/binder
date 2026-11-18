@@ -1,6 +1,7 @@
 package os
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type CpuUsageInfo struct {
 var _ parcel.Parcelable = (*CpuUsageInfo)(nil)
 
 func (s *CpuUsageInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt64(s.Active)

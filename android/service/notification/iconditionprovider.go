@@ -76,7 +76,7 @@ func (p *ConditionProviderProxy) OnSubscribe(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := conditionId.MarshalParcel(_data); _err != nil {
+		if _err := conditionId.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -85,7 +85,7 @@ func (p *ConditionProviderProxy) OnSubscribe(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := conditionId.MarshalParcel(_data); _err != nil {
+				if _err := conditionId.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -114,7 +114,7 @@ func (p *ConditionProviderProxy) OnUnsubscribe(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := conditionId.MarshalParcel(_data); _err != nil {
+		if _err := conditionId.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -123,7 +123,7 @@ func (p *ConditionProviderProxy) OnUnsubscribe(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := conditionId.MarshalParcel(_data); _err != nil {
+				if _err := conditionId.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}

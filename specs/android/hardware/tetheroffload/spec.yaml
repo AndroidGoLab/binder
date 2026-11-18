@@ -12,105 +12,157 @@ interfaces:
             - name: fd1
               type:
                 name: ParcelFileDescriptor
+                binding:
+                    canonical: ParcelFileDescriptor
               direction: in
             - name: fd2
               type:
                 name: ParcelFileDescriptor
+                binding:
+                    canonical: ParcelFileDescriptor
               direction: in
             - name: cb
               type:
                 name: ITetheringOffloadCallback
+                binding:
+                    canonical: android.hardware.tetheroffload.ITetheringOffloadCallback
+                    package: android.hardware.tetheroffload
+                    type: ITetheringOffloadCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: stopOffload
           transaction_code_offset: 1
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setLocalPrefixes
           transaction_code_offset: 2
           params:
             - name: prefixes
               type:
                 name: String
+                binding:
+                    canonical: String
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getForwardedStats
           transaction_code_offset: 3
           params:
             - name: upstream
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: ForwardedStats
+            binding:
+                canonical: android.hardware.tetheroffload.ForwardedStats
+                package: android.hardware.tetheroffload
+                type: ForwardedStats
         - name: setDataWarningAndLimit
           transaction_code_offset: 4
           params:
             - name: upstream
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: warningBytes
               type:
                 name: long
+                binding:
+                    canonical: long
               direction: in
             - name: limitBytes
               type:
                 name: long
+                binding:
+                    canonical: long
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setUpstreamParameters
           transaction_code_offset: 5
           params:
             - name: iface
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: v4Addr
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: v4Gw
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: v6Gws
               type:
                 name: String
+                binding:
+                    canonical: String
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: addDownstream
           transaction_code_offset: 6
           params:
             - name: iface
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: prefix
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: removeDownstream
           transaction_code_offset: 7
           params:
             - name: iface
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: prefix
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       constants:
         - name: ERROR_CODE_UNUSED
           type: int
@@ -127,18 +179,30 @@ interfaces:
             - name: event
               type:
                 name: OffloadCallbackEvent
+                binding:
+                    canonical: android.hardware.tetheroffload.OffloadCallbackEvent
+                    package: android.hardware.tetheroffload
+                    type: OffloadCallbackEvent
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: updateTimeout
           transaction_code_offset: 1
           params:
             - name: params
               type:
                 name: NatTimeoutUpdate
+                binding:
+                    canonical: android.hardware.tetheroffload.NatTimeoutUpdate
+                    package: android.hardware.tetheroffload
+                    type: NatTimeoutUpdate
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
 parcelables:
@@ -147,9 +211,13 @@ parcelables:
         - name: rxBytes
           type:
             name: long
+            binding:
+                canonical: long
         - name: txBytes
           type:
             name: long
+            binding:
+                canonical: long
       annotations:
         - VintfStability
     - name: IPv4AddrPortPair
@@ -157,9 +225,13 @@ parcelables:
         - name: addr
           type:
             name: String
+            binding:
+                canonical: String
         - name: port
           type:
             name: int
+            binding:
+                canonical: int
       annotations:
         - VintfStability
     - name: NatTimeoutUpdate
@@ -167,12 +239,24 @@ parcelables:
         - name: src
           type:
             name: IPv4AddrPortPair
+            binding:
+                canonical: android.hardware.tetheroffload.IPv4AddrPortPair
+                package: android.hardware.tetheroffload
+                type: IPv4AddrPortPair
         - name: dst
           type:
             name: IPv4AddrPortPair
+            binding:
+                canonical: android.hardware.tetheroffload.IPv4AddrPortPair
+                package: android.hardware.tetheroffload
+                type: IPv4AddrPortPair
         - name: proto
           type:
             name: NetworkProtocol
+            binding:
+                canonical: android.hardware.tetheroffload.NetworkProtocol
+                package: android.hardware.tetheroffload
+                type: NetworkProtocol
       annotations:
         - VintfStability
 enums:

@@ -1,6 +1,7 @@
 package broadcastradio
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,11 +16,12 @@ type Announcement struct {
 var _ parcel.Parcelable = (*Announcement)(nil)
 
 func (s *Announcement) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.Selector.MarshalParcel(p); _err != nil {
+	if _err := s.Selector.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WritePaddedByte(byte(s.Type))
@@ -29,7 +31,7 @@ func (s *Announcement) MarshalParcel(
 		p.WriteInt32(int32(len(s.VendorInfo)))
 		for _, _item := range s.VendorInfo {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}

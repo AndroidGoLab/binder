@@ -1,6 +1,7 @@
 package textclassifier
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -12,6 +13,7 @@ type TextLinksRequest struct {
 var _ parcel.Parcelable = (*TextLinksRequest)(nil)
 
 func (s *TextLinksRequest) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

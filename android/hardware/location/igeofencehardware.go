@@ -3,7 +3,7 @@ package location
 import (
 	"context"
 	"fmt"
-	types "github.com/AndroidGoLab/binder/android/location/types"
+	androidLocation "github.com/AndroidGoLab/binder/android/location"
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -40,8 +40,8 @@ const (
 
 type IGeofenceHardware interface {
 	AsBinder() binder.IBinder
-	SetGpsGeofenceHardware(ctx context.Context, service types.IGpsGeofenceHardware) error
-	SetFusedGeofenceHardware(ctx context.Context, service types.IFusedGeofenceHardware) error
+	SetGpsGeofenceHardware(ctx context.Context, service androidLocation.IGpsGeofenceHardware) error
+	SetFusedGeofenceHardware(ctx context.Context, service androidLocation.IFusedGeofenceHardware) error
 	GetMonitoringTypes(ctx context.Context) ([]int32, error)
 	GetStatusOfMonitoringType(ctx context.Context, monitoringType int32) (int32, error)
 	AddCircularFence(ctx context.Context, monitoringType int32, request GeofenceHardwareRequestParcelable, callback IGeofenceHardwareCallback) (bool, error)
@@ -70,9 +70,13 @@ var _ IGeofenceHardware = (*GeofenceHardwareProxy)(nil)
 
 func (p *GeofenceHardwareProxy) SetGpsGeofenceHardware(
 	ctx context.Context,
-	service types.IGpsGeofenceHardware,
+	service androidLocation.IGpsGeofenceHardware,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIGeofenceHardware)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGeofenceHardware, MethodIGeofenceHardwareSetGpsGeofenceHardware)
@@ -80,13 +84,17 @@ func (p *GeofenceHardwareProxy) SetGpsGeofenceHardware(
 		"Landroid/location/IGpsGeofenceHardware;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		// WARNING: param service (type types.IGpsGeofenceHardware) cannot be serialized — type not resolved
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(service), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				// WARNING: param service (type types.IGpsGeofenceHardware) cannot be serialized — type not resolved
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(service), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -101,6 +109,11 @@ func (p *GeofenceHardwareProxy) SetGpsGeofenceHardware(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -111,9 +124,13 @@ func (p *GeofenceHardwareProxy) SetGpsGeofenceHardware(
 
 func (p *GeofenceHardwareProxy) SetFusedGeofenceHardware(
 	ctx context.Context,
-	service types.IFusedGeofenceHardware,
+	service androidLocation.IFusedGeofenceHardware,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIGeofenceHardware)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGeofenceHardware, MethodIGeofenceHardwareSetFusedGeofenceHardware)
@@ -121,13 +138,17 @@ func (p *GeofenceHardwareProxy) SetFusedGeofenceHardware(
 		"Landroid/location/IFusedGeofenceHardware;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		// WARNING: param service (type types.IFusedGeofenceHardware) cannot be serialized — type not resolved
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(service), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				// WARNING: param service (type types.IFusedGeofenceHardware) cannot be serialized — type not resolved
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(service), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -142,6 +163,11 @@ func (p *GeofenceHardwareProxy) SetFusedGeofenceHardware(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -190,6 +216,7 @@ func (p *GeofenceHardwareProxy) GetMonitoringTypes(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -236,6 +263,7 @@ func (p *GeofenceHardwareProxy) GetStatusOfMonitoringType(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -247,6 +275,10 @@ func (p *GeofenceHardwareProxy) AddCircularFence(
 ) (bool, error) {
 	var _result bool
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIGeofenceHardware)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGeofenceHardware, MethodIGeofenceHardwareAddCircularFence)
@@ -258,10 +290,12 @@ func (p *GeofenceHardwareProxy) AddCircularFence(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(monitoringType)
 		_data.WriteInt32(1)
-		if _err := request.MarshalParcel(_data); _err != nil {
+		if _err := request.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -270,11 +304,13 @@ func (p *GeofenceHardwareProxy) AddCircularFence(
 				_data.WriteInt32(monitoringType)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := request.MarshalParcel(_data); _err != nil {
+				if _err := request.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 2:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -289,6 +325,11 @@ func (p *GeofenceHardwareProxy) AddCircularFence(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -298,6 +339,7 @@ func (p *GeofenceHardwareProxy) AddCircularFence(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -349,6 +391,7 @@ func (p *GeofenceHardwareProxy) RemoveGeofence(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -400,6 +443,7 @@ func (p *GeofenceHardwareProxy) PauseGeofence(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -456,6 +500,7 @@ func (p *GeofenceHardwareProxy) ResumeGeofence(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -466,6 +511,10 @@ func (p *GeofenceHardwareProxy) RegisterForMonitorStateChangeCallback(
 ) (bool, error) {
 	var _result bool
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIGeofenceHardware)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGeofenceHardware, MethodIGeofenceHardwareRegisterForMonitorStateChangeCallback)
@@ -475,7 +524,9 @@ func (p *GeofenceHardwareProxy) RegisterForMonitorStateChangeCallback(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(monitoringType)
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -483,7 +534,9 @@ func (p *GeofenceHardwareProxy) RegisterForMonitorStateChangeCallback(
 			case 0:
 				_data.WriteInt32(monitoringType)
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -498,6 +551,11 @@ func (p *GeofenceHardwareProxy) RegisterForMonitorStateChangeCallback(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -507,6 +565,7 @@ func (p *GeofenceHardwareProxy) RegisterForMonitorStateChangeCallback(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -517,6 +576,10 @@ func (p *GeofenceHardwareProxy) UnregisterForMonitorStateChangeCallback(
 ) (bool, error) {
 	var _result bool
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIGeofenceHardware)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGeofenceHardware, MethodIGeofenceHardwareUnregisterForMonitorStateChangeCallback)
@@ -526,7 +589,9 @@ func (p *GeofenceHardwareProxy) UnregisterForMonitorStateChangeCallback(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(monitoringType)
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -534,7 +599,9 @@ func (p *GeofenceHardwareProxy) UnregisterForMonitorStateChangeCallback(
 			case 0:
 				_data.WriteInt32(monitoringType)
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -549,6 +616,11 @@ func (p *GeofenceHardwareProxy) UnregisterForMonitorStateChangeCallback(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -558,6 +630,7 @@ func (p *GeofenceHardwareProxy) UnregisterForMonitorStateChangeCallback(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -585,24 +658,64 @@ func (s *GeofenceHardwareStub) OnTransaction(
 
 	switch code {
 	case TransactionIGeofenceHardwareSetGpsGeofenceHardware:
-		var _arg_service types.IGpsGeofenceHardware
+		var _arg_service androidLocation.IGpsGeofenceHardware
+		{
+			_serviceBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
+			if _err != nil {
+				return nil, _err
+			}
+			if _serviceBinder != nil {
+				_arg_service = androidLocation.NewGpsGeofenceHardwareProxy(_serviceBinder)
+			}
+		}
 		_err := s.Impl.SetGpsGeofenceHardware(ctx, _arg_service)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIGeofenceHardwareSetFusedGeofenceHardware:
-		var _arg_service types.IFusedGeofenceHardware
+		var _arg_service androidLocation.IFusedGeofenceHardware
+		{
+			_serviceBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
+			if _err != nil {
+				return nil, _err
+			}
+			if _serviceBinder != nil {
+				_arg_service = androidLocation.NewFusedGeofenceHardwareProxy(_serviceBinder)
+			}
+		}
 		_err := s.Impl.SetFusedGeofenceHardware(ctx, _arg_service)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIGeofenceHardwareGetMonitoringTypes:
 		_result, _err := s.Impl.GetMonitoringTypes(ctx)
@@ -654,20 +767,33 @@ func (s *GeofenceHardwareStub) OnTransaction(
 		}
 		var _arg_callback IGeofenceHardwareCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewGeofenceHardwareCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewGeofenceHardwareCallbackProxy(_callbackBinder)
+			}
 		}
 		_result, _err := s.Impl.AddCircularFence(ctx, _arg_monitoringType, _arg_request, _arg_callback)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteBool(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIGeofenceHardwareRemoveGeofence:
 		_arg_id, _err := _data.ReadInt32()
@@ -734,20 +860,33 @@ func (s *GeofenceHardwareStub) OnTransaction(
 		}
 		var _arg_callback IGeofenceHardwareMonitorCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewGeofenceHardwareMonitorCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewGeofenceHardwareMonitorCallbackProxy(_callbackBinder)
+			}
 		}
 		_result, _err := s.Impl.RegisterForMonitorStateChangeCallback(ctx, _arg_monitoringType, _arg_callback)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteBool(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIGeofenceHardwareUnregisterForMonitorStateChangeCallback:
 		_arg_monitoringType, _err := _data.ReadInt32()
@@ -756,20 +895,33 @@ func (s *GeofenceHardwareStub) OnTransaction(
 		}
 		var _arg_callback IGeofenceHardwareMonitorCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewGeofenceHardwareMonitorCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewGeofenceHardwareMonitorCallbackProxy(_callbackBinder)
+			}
 		}
 		_result, _err := s.Impl.UnregisterForMonitorStateChangeCallback(ctx, _arg_monitoringType, _arg_callback)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteBool(_result)
+		_replyOwned = false
 		return _reply, nil
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)
@@ -780,8 +932,8 @@ func (s *GeofenceHardwareStub) OnTransaction(
 // provide to NewGeofenceHardwareStub. It contains only the business methods,
 // without AsBinder (which is provided by the stub itself).
 type IGeofenceHardwareServer interface {
-	SetGpsGeofenceHardware(ctx context.Context, service types.IGpsGeofenceHardware) error
-	SetFusedGeofenceHardware(ctx context.Context, service types.IFusedGeofenceHardware) error
+	SetGpsGeofenceHardware(ctx context.Context, service androidLocation.IGpsGeofenceHardware) error
+	SetFusedGeofenceHardware(ctx context.Context, service androidLocation.IFusedGeofenceHardware) error
 	GetMonitoringTypes(ctx context.Context) ([]int32, error)
 	GetStatusOfMonitoringType(ctx context.Context, monitoringType int32) (int32, error)
 	AddCircularFence(ctx context.Context, monitoringType int32, request GeofenceHardwareRequestParcelable, callback IGeofenceHardwareCallback) (bool, error)
@@ -803,14 +955,14 @@ func (w *geofenceHardwareStubWrapper) AsBinder() binder.IBinder {
 
 func (w *geofenceHardwareStubWrapper) SetGpsGeofenceHardware(
 	ctx context.Context,
-	service types.IGpsGeofenceHardware,
+	service androidLocation.IGpsGeofenceHardware,
 ) error {
 	return w.impl.SetGpsGeofenceHardware(ctx, service)
 }
 
 func (w *geofenceHardwareStubWrapper) SetFusedGeofenceHardware(
 	ctx context.Context,
-	service types.IFusedGeofenceHardware,
+	service androidLocation.IFusedGeofenceHardware,
 ) error {
 	return w.impl.SetFusedGeofenceHardware(ctx, service)
 }

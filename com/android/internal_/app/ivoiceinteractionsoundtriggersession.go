@@ -91,6 +91,7 @@ func (p *VoiceInteractionSoundTriggerSessionProxy) GetDspModuleProperties(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -104,6 +105,10 @@ func (p *VoiceInteractionSoundTriggerSessionProxy) StartRecognition(
 ) (int32, error) {
 	var _result int32
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractionSoundTriggerSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVoiceInteractionSoundTriggerSession, MethodIVoiceInteractionSoundTriggerSessionStartRecognition)
@@ -111,15 +116,17 @@ func (p *VoiceInteractionSoundTriggerSessionProxy) StartRecognition(
 		"I",
 		"Ljava/lang/String;",
 		"Lcom/android/internal/app/IHotwordRecognitionStatusCallback;",
-		"LSoundTrigger/RecognitionConfig;",
+		"Landroid/hardware/soundtrigger/SoundTrigger$RecognitionConfig;",
 		"Z",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(keyphraseId)
 		_data.WriteString16(bcp47Locale)
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 		_data.WriteInt32(1)
-		if _err := recognitionConfig.MarshalParcel(_data); _err != nil {
+		if _err := recognitionConfig.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteBool(runInBatterySaver)
@@ -132,10 +139,12 @@ func (p *VoiceInteractionSoundTriggerSessionProxy) StartRecognition(
 			case 1:
 				_data.WriteString16(bcp47Locale)
 			case 2:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			case 3:
 				_data.WriteInt32(1)
-				if _err := recognitionConfig.MarshalParcel(_data); _err != nil {
+				if _err := recognitionConfig.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 4:
@@ -154,6 +163,11 @@ func (p *VoiceInteractionSoundTriggerSessionProxy) StartRecognition(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -163,6 +177,7 @@ func (p *VoiceInteractionSoundTriggerSessionProxy) StartRecognition(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -173,6 +188,10 @@ func (p *VoiceInteractionSoundTriggerSessionProxy) StopRecognition(
 ) (int32, error) {
 	var _result int32
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractionSoundTriggerSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVoiceInteractionSoundTriggerSession, MethodIVoiceInteractionSoundTriggerSessionStopRecognition)
@@ -182,7 +201,9 @@ func (p *VoiceInteractionSoundTriggerSessionProxy) StopRecognition(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(keyphraseId)
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -190,7 +211,9 @@ func (p *VoiceInteractionSoundTriggerSessionProxy) StopRecognition(
 			case 0:
 				_data.WriteInt32(keyphraseId)
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -205,6 +228,11 @@ func (p *VoiceInteractionSoundTriggerSessionProxy) StopRecognition(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -214,6 +242,7 @@ func (p *VoiceInteractionSoundTriggerSessionProxy) StopRecognition(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -270,6 +299,7 @@ func (p *VoiceInteractionSoundTriggerSessionProxy) SetParameter(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -321,6 +351,7 @@ func (p *VoiceInteractionSoundTriggerSessionProxy) GetParameter(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -377,6 +408,7 @@ func (p *VoiceInteractionSoundTriggerSessionProxy) QueryParameter(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -437,7 +469,7 @@ func (s *VoiceInteractionSoundTriggerSessionStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -452,11 +484,13 @@ func (s *VoiceInteractionSoundTriggerSessionStub) OnTransaction(
 		}
 		var _arg_callback IHotwordRecognitionStatusCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewHotwordRecognitionStatusCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewHotwordRecognitionStatusCallbackProxy(_callbackBinder)
+			}
 		}
 		var _arg_recognitionConfig soundtrigger.SoundTriggerRecognitionConfig
 		{
@@ -476,12 +510,23 @@ func (s *VoiceInteractionSoundTriggerSessionStub) OnTransaction(
 		}
 		_result, _err := s.Impl.StartRecognition(ctx, _arg_keyphraseId, _arg_bcp47Locale, _arg_callback, _arg_recognitionConfig, _arg_runInBatterySaver)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIVoiceInteractionSoundTriggerSessionStopRecognition:
 		_arg_keyphraseId, _err := _data.ReadInt32()
@@ -490,20 +535,33 @@ func (s *VoiceInteractionSoundTriggerSessionStub) OnTransaction(
 		}
 		var _arg_callback IHotwordRecognitionStatusCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewHotwordRecognitionStatusCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewHotwordRecognitionStatusCallbackProxy(_callbackBinder)
+			}
 		}
 		_result, _err := s.Impl.StopRecognition(ctx, _arg_keyphraseId, _arg_callback)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIVoiceInteractionSoundTriggerSessionSetParameter:
 		_arg_keyphraseId, _err := _data.ReadInt32()
@@ -565,7 +623,7 @@ func (s *VoiceInteractionSoundTriggerSessionStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil

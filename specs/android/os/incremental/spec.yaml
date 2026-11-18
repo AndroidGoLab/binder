@@ -12,282 +12,422 @@ interfaces:
             - name: path
               type:
                 name: String
+                binding:
+                    canonical: String
                 annotations:
                     - utf8InCpp
               direction: in
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: createStorage
           transaction_code_offset: 1
           params:
             - name: path
               type:
                 name: String
+                binding:
+                    canonical: String
                 annotations:
                     - utf8InCpp
               direction: in
             - name: params
               type:
                 name: DataLoaderParamsParcel
+                binding:
+                    canonical: android.content.pm.DataLoaderParamsParcel
+                    package: android.content.pm
+                    type: DataLoaderParamsParcel
               direction: in
             - name: createMode
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: createLinkedStorage
           transaction_code_offset: 2
           params:
             - name: path
               type:
                 name: String
+                binding:
+                    canonical: String
                 annotations:
                     - utf8InCpp
               direction: in
             - name: otherStorageId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: createMode
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: startLoading
           transaction_code_offset: 3
           params:
             - name: storageId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: params
               type:
                 name: DataLoaderParamsParcel
+                binding:
+                    canonical: android.content.pm.DataLoaderParamsParcel
+                    package: android.content.pm
+                    type: DataLoaderParamsParcel
               direction: in
             - name: statusListener
               type:
                 name: IDataLoaderStatusListener
+                binding:
+                    canonical: android.content.pm.IDataLoaderStatusListener
+                    package: android.content.pm
+                    type: IDataLoaderStatusListener
               direction: in
             - name: healthCheckParams
               type:
                 name: StorageHealthCheckParams
+                binding:
+                    canonical: android.os.incremental.StorageHealthCheckParams
+                    package: android.os.incremental
+                    type: StorageHealthCheckParams
               direction: in
             - name: healthListener
               type:
                 name: IStorageHealthListener
+                binding:
+                    canonical: android.os.incremental.IStorageHealthListener
+                    package: android.os.incremental
+                    type: IStorageHealthListener
               direction: in
             - name: perUidReadTimeouts
               type:
                 name: PerUidReadTimeouts
+                binding:
+                    canonical: android.os.incremental.PerUidReadTimeouts
+                    package: android.os.incremental
+                    type: PerUidReadTimeouts
                 is_array: true
               direction: in
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: onInstallationComplete
           transaction_code_offset: 4
           params:
             - name: storageId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: makeBindMount
           transaction_code_offset: 5
           params:
             - name: storageId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: sourcePath
               type:
                 name: String
+                binding:
+                    canonical: String
                 annotations:
                     - utf8InCpp
               direction: in
             - name: targetFullPath
               type:
                 name: String
+                binding:
+                    canonical: String
                 annotations:
                     - utf8InCpp
               direction: in
             - name: bindType
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: deleteBindMount
           transaction_code_offset: 6
           params:
             - name: storageId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: targetFullPath
               type:
                 name: String
+                binding:
+                    canonical: String
                 annotations:
                     - utf8InCpp
               direction: in
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: makeDirectory
           transaction_code_offset: 7
           params:
             - name: storageId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: path
               type:
                 name: String
+                binding:
+                    canonical: String
                 annotations:
                     - utf8InCpp
               direction: in
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: makeDirectories
           transaction_code_offset: 8
           params:
             - name: storageId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: path
               type:
                 name: String
+                binding:
+                    canonical: String
                 annotations:
                     - utf8InCpp
               direction: in
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: makeFile
           transaction_code_offset: 9
           params:
             - name: storageId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: path
               type:
                 name: String
+                binding:
+                    canonical: String
                 annotations:
                     - utf8InCpp
               direction: in
             - name: mode
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: params
               type:
                 name: IncrementalNewFileParams
+                binding:
+                    canonical: android.os.incremental.IncrementalNewFileParams
+                    package: android.os.incremental
+                    type: IncrementalNewFileParams
               direction: in
             - name: content
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
                 is_nullable: true
               direction: in
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: makeFileFromRange
           transaction_code_offset: 10
           params:
             - name: storageId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: targetPath
               type:
                 name: String
+                binding:
+                    canonical: String
                 annotations:
                     - utf8InCpp
               direction: in
             - name: sourcePath
               type:
                 name: String
+                binding:
+                    canonical: String
                 annotations:
                     - utf8InCpp
               direction: in
             - name: start
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: end
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: makeLink
           transaction_code_offset: 11
           params:
             - name: sourceStorageId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: sourcePath
               type:
                 name: String
+                binding:
+                    canonical: String
                 annotations:
                     - utf8InCpp
               direction: in
             - name: destStorageId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: destPath
               type:
                 name: String
+                binding:
+                    canonical: String
                 annotations:
                     - utf8InCpp
               direction: in
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: unlink
           transaction_code_offset: 12
           params:
             - name: storageId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: path
               type:
                 name: String
+                binding:
+                    canonical: String
                 annotations:
                     - utf8InCpp
               direction: in
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: isFileFullyLoaded
           transaction_code_offset: 13
           params:
             - name: storageId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: path
               type:
                 name: String
+                binding:
+                    canonical: String
                 annotations:
                     - utf8InCpp
               direction: in
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: isFullyLoaded
           transaction_code_offset: 14
           params:
             - name: storageId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: getLoadingProgress
           transaction_code_offset: 15
           params:
             - name: storageId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: float
+            binding:
+                canonical: float
         - name: getMetadataByPath
           transaction_code_offset: 16
           params:
             - name: storageId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: path
               type:
                 name: String
+                binding:
+                    canonical: String
                 annotations:
                     - utf8InCpp
               direction: in
           return_type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: getMetadataById
           transaction_code_offset: 17
@@ -295,13 +435,19 @@ interfaces:
             - name: storageId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: fileId
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: deleteStorage
           transaction_code_offset: 18
@@ -309,80 +455,122 @@ interfaces:
             - name: storageId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: disallowReadLogs
           transaction_code_offset: 19
           params:
             - name: storageId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: configureNativeBinaries
           transaction_code_offset: 20
           params:
             - name: storageId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: apkFullPath
               type:
                 name: String
+                binding:
+                    canonical: String
                 annotations:
                     - utf8InCpp
               direction: in
             - name: libDirRelativePath
               type:
                 name: String
+                binding:
+                    canonical: String
                 annotations:
                     - utf8InCpp
               direction: in
             - name: abi
               type:
                 name: String
+                binding:
+                    canonical: String
                 annotations:
                     - utf8InCpp
               direction: in
             - name: extractNativeLibs
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: waitForNativeBinariesExtraction
           transaction_code_offset: 21
           params:
             - name: storageId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: registerLoadingProgressListener
           transaction_code_offset: 22
           params:
             - name: storageId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: listener
               type:
                 name: IStorageLoadingProgressListener
+                binding:
+                    canonical: android.os.incremental.IStorageLoadingProgressListener
+                    package: android.os.incremental
+                    type: IStorageLoadingProgressListener
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: unregisterLoadingProgressListener
           transaction_code_offset: 23
           params:
             - name: storageId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: getMetrics
           transaction_code_offset: 24
           params:
             - name: storageId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: PersistableBundle
+            binding:
+                canonical: android.os.PersistableBundle
+                package: android.os
+                type: PersistableBundle
       constants:
         - name: CREATE_MODE_TEMPORARY_BIND
           type: int
@@ -447,8 +635,12 @@ interfaces:
             - name: enableReadLogs
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: int
+            binding:
+                canonical: int
     - name: IStorageHealthListener
       descriptor: android.os.incremental.IStorageHealthListener
       oneway: true
@@ -459,13 +651,19 @@ interfaces:
             - name: storageId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: status
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       constants:
         - name: HEALTH_STATUS_OK
           type: int
@@ -489,26 +687,40 @@ interfaces:
             - name: storageId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: progress
               type:
                 name: float
+                binding:
+                    canonical: float
           return_type:
             name: void
+            binding:
+                canonical: void
 parcelables:
     - name: IncrementalFileSystemControlParcel
       fields:
         - name: cmd
           type:
             name: ParcelFileDescriptor
+            binding:
+                canonical: ParcelFileDescriptor
         - name: pendingReads
           type:
             name: ParcelFileDescriptor
+            binding:
+                canonical: ParcelFileDescriptor
         - name: log
           type:
             name: ParcelFileDescriptor
+            binding:
+                canonical: ParcelFileDescriptor
         - name: blocksWritten
           type:
             name: ParcelFileDescriptor
+            binding:
+                canonical: ParcelFileDescriptor
           annotations:
             - nullable
     - name: IncrementalNewFileParams
@@ -516,17 +728,25 @@ parcelables:
         - name: size
           type:
             name: long
+            binding:
+                canonical: long
         - name: fileId
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: metadata
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: signature
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
           annotations:
             - nullable
@@ -535,23 +755,37 @@ parcelables:
         - name: uid
           type:
             name: int
+            binding:
+                canonical: int
         - name: minTimeUs
           type:
             name: long
+            binding:
+                canonical: long
         - name: minPendingTimeUs
           type:
             name: long
+            binding:
+                canonical: long
         - name: maxPendingTimeUs
           type:
             name: long
+            binding:
+                canonical: long
     - name: StorageHealthCheckParams
       fields:
         - name: blockedTimeoutMs
           type:
             name: int
+            binding:
+                canonical: int
         - name: unhealthyTimeoutMs
           type:
             name: int
+            binding:
+                canonical: int
         - name: unhealthyMonitoringMs
           type:
             name: int
+            binding:
+                canonical: int

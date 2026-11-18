@@ -1,6 +1,7 @@
 package broadcastradio
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -16,6 +17,7 @@ type ProgramListChunk struct {
 var _ parcel.Parcelable = (*ProgramListChunk)(nil)
 
 func (s *ProgramListChunk) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -27,7 +29,7 @@ func (s *ProgramListChunk) MarshalParcel(
 		p.WriteInt32(int32(len(s.Modified)))
 		for _, _item := range s.Modified {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}
@@ -38,7 +40,7 @@ func (s *ProgramListChunk) MarshalParcel(
 		p.WriteInt32(int32(len(s.Removed)))
 		for _, _item := range s.Removed {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}

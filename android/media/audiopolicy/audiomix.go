@@ -1,6 +1,7 @@
 package audiopolicy
 
 import (
+	"context"
 	integrityTypes "github.com/AndroidGoLab/binder/android/content/integrity/types"
 	types "github.com/AndroidGoLab/binder/android/media/types"
 	"github.com/AndroidGoLab/binder/parcel"
@@ -20,19 +21,22 @@ type AudioMix struct {
 var _ parcel.Parcelable = (*AudioMix)(nil)
 
 func (s *AudioMix) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.RouteFlags)
 	p.WriteInt32(s.CallbackFlags)
 	p.WriteInt32(s.DeviceSystemType)
 	p.WriteString(s.DeviceAddress)
-	if _err := s.Format.MarshalParcel(p); _err != nil {
+	if _err := s.Format.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
-	if _err := s.Rule.MarshalParcel(p); _err != nil {
+	if _err := s.Rule.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
-	p.WriteNullStrongBinder() // null Token
+	if _err := p.WriteBinderReference(ctx, parcel.BinderReference{}); _err != nil {
+		return _err
+	}
 	return nil
 }
 
@@ -62,7 +66,7 @@ func (s *AudioMix) UnmarshalParcel(
 	if _err := s.Rule.UnmarshalParcel(p); _err != nil {
 		return _err
 	}
-	if _, _, _binderErr := p.ReadNullableStrongBinder(); _binderErr != nil {
+	if _, _binderErr := p.ReadBinderReference(); _binderErr != nil {
 		return _binderErr
 	}
 	return nil

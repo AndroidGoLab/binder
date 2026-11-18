@@ -19,6 +19,7 @@ import (
 	"github.com/spf13/cobra"
 
 	"github.com/AndroidGoLab/binder/android/app"
+	appwidget2 "github.com/AndroidGoLab/binder/android/appwidget"
 	"github.com/AndroidGoLab/binder/android/content"
 	os2 "github.com/AndroidGoLab/binder/android/os"
 	"github.com/AndroidGoLab/binder/android/widget"
@@ -38,6 +39,7 @@ func newCmdComAndroidInternalAppwidgetIAppWidgetHost() *cobra.Command {
 	}
 
 	cmd.AddCommand(newCmdComAndroidInternalAppwidgetIAppWidgetHost_UpdateAppWidget())
+	cmd.AddCommand(newCmdComAndroidInternalAppwidgetIAppWidgetHost_ProviderChanged())
 	cmd.AddCommand(newCmdComAndroidInternalAppwidgetIAppWidgetHost_ProvidersChanged())
 	cmd.AddCommand(newCmdComAndroidInternalAppwidgetIAppWidgetHost_ViewDataChanged())
 	cmd.AddCommand(newCmdComAndroidInternalAppwidgetIAppWidgetHost_AppWidgetRemoved())
@@ -79,6 +81,58 @@ func newCmdComAndroidInternalAppwidgetIAppWidgetHost_UpdateAppWidget() *cobra.Co
 			var flagViews widget.RemoteViews
 
 			err = svcProxy.UpdateAppWidget(ctx, flagAppWidgetId, flagViews)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("appWidgetId", 0, "appWidgetId (int32)")
+	_ = cmd.MarkFlagRequired("appWidgetId")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalAppwidgetIAppWidgetHost_ProviderChanged() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "provider-changed",
+		Short: "Call ProviderChanged(appWidgetId int32, info AppWidgetProviderInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.appwidget.IAppWidgetHost")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := appwidget.NewAppWidgetHostProxy(svc)
+
+			flagAppWidgetId, err := cmd.Flags().GetInt32("appWidgetId")
+			if err != nil {
+				return fmt.Errorf("reading flag appWidgetId: %w", err)
+			}
+
+			var flagInfo appwidget2.AppWidgetProviderInfo
+
+			err = svcProxy.ProviderChanged(ctx, flagAppWidgetId, flagInfo)
 			if err != nil {
 				return err
 			}

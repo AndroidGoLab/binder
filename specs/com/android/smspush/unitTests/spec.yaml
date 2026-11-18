@@ -12,11 +12,17 @@ interfaces:
             - name: pdu
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: resetData
           transaction_code_offset: 1
           return_type:
             name: void
+            binding:
+                canonical: void

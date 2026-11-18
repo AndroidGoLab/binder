@@ -13,13 +13,23 @@ interfaces:
             - name: request
               type:
                 name: GetWalletCardsRequest
+                binding:
+                    canonical: android.service.quickaccesswallet.GetWalletCardsRequest
+                    package: android.service.quickaccesswallet
+                    type: GetWalletCardsRequest
               direction: in
             - name: callback
               type:
                 name: IQuickAccessWalletServiceCallbacks
+                binding:
+                    canonical: android.service.quickaccesswallet.IQuickAccessWalletServiceCallbacks
+                    package: android.service.quickaccesswallet
+                    type: IQuickAccessWalletServiceCallbacks
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onWalletCardSelected
           transaction_code_offset: 1
           oneway: true
@@ -27,14 +37,22 @@ interfaces:
             - name: request
               type:
                 name: SelectWalletCardRequest
+                binding:
+                    canonical: android.service.quickaccesswallet.SelectWalletCardRequest
+                    package: android.service.quickaccesswallet
+                    type: SelectWalletCardRequest
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onWalletDismissed
           transaction_code_offset: 2
           oneway: true
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: registerWalletServiceEventListener
           transaction_code_offset: 3
           oneway: true
@@ -42,13 +60,23 @@ interfaces:
             - name: request
               type:
                 name: WalletServiceEventListenerRequest
+                binding:
+                    canonical: android.service.quickaccesswallet.WalletServiceEventListenerRequest
+                    package: android.service.quickaccesswallet
+                    type: WalletServiceEventListenerRequest
               direction: in
             - name: callback
               type:
                 name: IQuickAccessWalletServiceCallbacks
+                binding:
+                    canonical: android.service.quickaccesswallet.IQuickAccessWalletServiceCallbacks
+                    package: android.service.quickaccesswallet
+                    type: IQuickAccessWalletServiceCallbacks
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: unregisterWalletServiceEventListener
           transaction_code_offset: 4
           oneway: true
@@ -56,9 +84,15 @@ interfaces:
             - name: request
               type:
                 name: WalletServiceEventListenerRequest
+                binding:
+                    canonical: android.service.quickaccesswallet.WalletServiceEventListenerRequest
+                    package: android.service.quickaccesswallet
+                    type: WalletServiceEventListenerRequest
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onTargetActivityIntentRequested
           transaction_code_offset: 5
           oneway: true
@@ -66,9 +100,15 @@ interfaces:
             - name: callbacks
               type:
                 name: IQuickAccessWalletServiceCallbacks
+                binding:
+                    canonical: android.service.quickaccesswallet.IQuickAccessWalletServiceCallbacks
+                    package: android.service.quickaccesswallet
+                    type: IQuickAccessWalletServiceCallbacks
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IQuickAccessWalletServiceCallbacks
       descriptor: android.service.quickaccesswallet.IQuickAccessWalletServiceCallbacks
       methods:
@@ -79,9 +119,15 @@ interfaces:
             - name: response
               type:
                 name: GetWalletCardsResponse
+                binding:
+                    canonical: android.service.quickaccesswallet.GetWalletCardsResponse
+                    package: android.service.quickaccesswallet
+                    type: GetWalletCardsResponse
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onGetWalletCardsFailure
           transaction_code_offset: 1
           oneway: true
@@ -89,9 +135,15 @@ interfaces:
             - name: error
               type:
                 name: GetWalletCardsError
+                binding:
+                    canonical: android.service.quickaccesswallet.GetWalletCardsError
+                    package: android.service.quickaccesswallet
+                    type: GetWalletCardsError
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onWalletServiceEvent
           transaction_code_offset: 2
           oneway: true
@@ -99,9 +151,15 @@ interfaces:
             - name: event
               type:
                 name: WalletServiceEvent
+                binding:
+                    canonical: android.service.quickaccesswallet.WalletServiceEvent
+                    package: android.service.quickaccesswallet
+                    type: WalletServiceEvent
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onTargetActivityPendingIntentReceived
           transaction_code_offset: 3
           oneway: true
@@ -109,9 +167,15 @@ interfaces:
             - name: pendingIntent
               type:
                 name: PendingIntent
+                binding:
+                    canonical: android.app.PendingIntent
+                    package: android.app
+                    type: PendingIntent
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
 parcelables:
     - name: GetWalletCardsError
       java_wire_format:

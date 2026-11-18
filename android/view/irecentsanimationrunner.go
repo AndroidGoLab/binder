@@ -4,7 +4,8 @@ import (
 	"context"
 	"fmt"
 	graphics "github.com/AndroidGoLab/binder/android/graphics"
-	os "github.com/AndroidGoLab/binder/android/os"
+	types "github.com/AndroidGoLab/binder/android/os/types"
+	window "github.com/AndroidGoLab/binder/android/window"
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -27,8 +28,8 @@ const (
 
 type IRecentsAnimationRunner interface {
 	AsBinder() binder.IBinder
-	OnAnimationCanceled(ctx context.Context, taskIds []int32, taskSnapshots []WindowManagerTaskSnapshot) error
-	OnAnimationStart(ctx context.Context, controller IRecentsAnimationController, apps []RemoteAnimationTarget, wallpapers []RemoteAnimationTarget, homeContentInsets graphics.Rect, minimizedHomeBounds graphics.Rect, extras os.Bundle) error
+	OnAnimationCanceled(ctx context.Context, taskIds []int32, taskSnapshots []window.TaskSnapshot) error
+	OnAnimationStart(ctx context.Context, controller IRecentsAnimationController, apps []RemoteAnimationTarget, wallpapers []RemoteAnimationTarget, homeContentInsets graphics.Rect, minimizedHomeBounds graphics.Rect, extras types.Bundle) error
 	OnTasksAppeared(ctx context.Context, app []RemoteAnimationTarget) error
 }
 
@@ -51,7 +52,7 @@ var _ IRecentsAnimationRunner = (*RecentsAnimationRunnerProxy)(nil)
 func (p *RecentsAnimationRunnerProxy) OnAnimationCanceled(
 	ctx context.Context,
 	taskIds []int32,
-	taskSnapshots []WindowManagerTaskSnapshot,
+	taskSnapshots []window.TaskSnapshot,
 ) error {
 	_data := parcel.New()
 	defer _data.Recycle()
@@ -76,7 +77,7 @@ func (p *RecentsAnimationRunnerProxy) OnAnimationCanceled(
 			_data.WriteInt32(int32(len(taskSnapshots)))
 			for _, _item := range taskSnapshots {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -101,7 +102,7 @@ func (p *RecentsAnimationRunnerProxy) OnAnimationCanceled(
 					_data.WriteInt32(int32(len(taskSnapshots)))
 					for _, _item := range taskSnapshots {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -126,9 +127,13 @@ func (p *RecentsAnimationRunnerProxy) OnAnimationStart(
 	wallpapers []RemoteAnimationTarget,
 	homeContentInsets graphics.Rect,
 	minimizedHomeBounds graphics.Rect,
-	extras os.Bundle,
+	extras types.Bundle,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIRecentsAnimationRunner)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRecentsAnimationRunner, MethodIRecentsAnimationRunnerOnAnimationStart)
@@ -141,14 +146,16 @@ func (p *RecentsAnimationRunnerProxy) OnAnimationStart(
 		"Landroid/os/Bundle;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, controller.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(controller), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		if apps == nil {
 			_data.WriteInt32(-1)
 		} else {
 			_data.WriteInt32(int32(len(apps)))
 			for _, _item := range apps {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -159,21 +166,21 @@ func (p *RecentsAnimationRunnerProxy) OnAnimationStart(
 			_data.WriteInt32(int32(len(wallpapers)))
 			for _, _item := range wallpapers {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
 		}
 		_data.WriteInt32(1)
-		if _err := homeContentInsets.MarshalParcel(_data); _err != nil {
+		if _err := homeContentInsets.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := minimizedHomeBounds.MarshalParcel(_data); _err != nil {
+		if _err := minimizedHomeBounds.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := extras.MarshalParcel(_data); _err != nil {
+		if _err := extras.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -181,7 +188,9 @@ func (p *RecentsAnimationRunnerProxy) OnAnimationStart(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, controller.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(controller), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				if apps == nil {
 					_data.WriteInt32(-1)
@@ -189,7 +198,7 @@ func (p *RecentsAnimationRunnerProxy) OnAnimationStart(
 					_data.WriteInt32(int32(len(apps)))
 					for _, _item := range apps {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -201,24 +210,24 @@ func (p *RecentsAnimationRunnerProxy) OnAnimationStart(
 					_data.WriteInt32(int32(len(wallpapers)))
 					for _, _item := range wallpapers {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
 				}
 			case 3:
 				_data.WriteInt32(1)
-				if _err := homeContentInsets.MarshalParcel(_data); _err != nil {
+				if _err := homeContentInsets.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 4:
 				_data.WriteInt32(1)
-				if _err := minimizedHomeBounds.MarshalParcel(_data); _err != nil {
+				if _err := minimizedHomeBounds.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 5:
 				_data.WriteInt32(1)
-				if _err := extras.MarshalParcel(_data); _err != nil {
+				if _err := extras.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -252,7 +261,7 @@ func (p *RecentsAnimationRunnerProxy) OnTasksAppeared(
 			_data.WriteInt32(int32(len(app)))
 			for _, _item := range app {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -268,7 +277,7 @@ func (p *RecentsAnimationRunnerProxy) OnTasksAppeared(
 					_data.WriteInt32(int32(len(app)))
 					for _, _item := range app {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -329,7 +338,7 @@ func (s *RecentsAnimationRunnerStub) OnTransaction(
 				}
 			}
 		}
-		var _arg_taskSnapshots []WindowManagerTaskSnapshot
+		var _arg_taskSnapshots []window.TaskSnapshot
 		{
 			_count, _err := _data.ReadInt32()
 			if _err != nil {
@@ -339,7 +348,7 @@ func (s *RecentsAnimationRunnerStub) OnTransaction(
 				return nil, fmt.Errorf("array count too large: %d", _count)
 			}
 			if _count >= 0 {
-				_arg_taskSnapshots = make([]WindowManagerTaskSnapshot, _count)
+				_arg_taskSnapshots = make([]window.TaskSnapshot, _count)
 				for _i := int32(0); _i < _count; _i++ {
 					if _, _err = _data.ReadInt32(); _err != nil {
 						return nil, _err
@@ -355,11 +364,13 @@ func (s *RecentsAnimationRunnerStub) OnTransaction(
 	case TransactionIRecentsAnimationRunnerOnAnimationStart:
 		var _arg_controller IRecentsAnimationController
 		{
-			_controllerHandle, _err := _data.ReadStrongBinder()
+			_controllerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_controller = NewRecentsAnimationControllerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _controllerHandle))
+			if _controllerBinder != nil {
+				_arg_controller = NewRecentsAnimationControllerProxy(_controllerBinder)
+			}
 		}
 		var _arg_apps []RemoteAnimationTarget
 		{
@@ -427,7 +438,7 @@ func (s *RecentsAnimationRunnerStub) OnTransaction(
 				}
 			}
 		}
-		var _arg_extras os.Bundle
+		var _arg_extras types.Bundle
 		{
 			_nullInd, _err := _data.ReadInt32()
 			if _err != nil {
@@ -474,8 +485,8 @@ func (s *RecentsAnimationRunnerStub) OnTransaction(
 // provide to NewRecentsAnimationRunnerStub. It contains only the business methods,
 // without AsBinder (which is provided by the stub itself).
 type IRecentsAnimationRunnerServer interface {
-	OnAnimationCanceled(ctx context.Context, taskIds []int32, taskSnapshots []WindowManagerTaskSnapshot) error
-	OnAnimationStart(ctx context.Context, controller IRecentsAnimationController, apps []RemoteAnimationTarget, wallpapers []RemoteAnimationTarget, homeContentInsets graphics.Rect, minimizedHomeBounds graphics.Rect, extras os.Bundle) error
+	OnAnimationCanceled(ctx context.Context, taskIds []int32, taskSnapshots []window.TaskSnapshot) error
+	OnAnimationStart(ctx context.Context, controller IRecentsAnimationController, apps []RemoteAnimationTarget, wallpapers []RemoteAnimationTarget, homeContentInsets graphics.Rect, minimizedHomeBounds graphics.Rect, extras types.Bundle) error
 	OnTasksAppeared(ctx context.Context, app []RemoteAnimationTarget) error
 }
 
@@ -491,7 +502,7 @@ func (w *recentsAnimationRunnerStubWrapper) AsBinder() binder.IBinder {
 func (w *recentsAnimationRunnerStubWrapper) OnAnimationCanceled(
 	ctx context.Context,
 	taskIds []int32,
-	taskSnapshots []WindowManagerTaskSnapshot,
+	taskSnapshots []window.TaskSnapshot,
 ) error {
 	return w.impl.OnAnimationCanceled(ctx, taskIds, taskSnapshots)
 }
@@ -503,7 +514,7 @@ func (w *recentsAnimationRunnerStubWrapper) OnAnimationStart(
 	wallpapers []RemoteAnimationTarget,
 	homeContentInsets graphics.Rect,
 	minimizedHomeBounds graphics.Rect,
-	extras os.Bundle,
+	extras types.Bundle,
 ) error {
 	return w.impl.OnAnimationStart(ctx, controller, apps, wallpapers, homeContentInsets, minimizedHomeBounds, extras)
 }

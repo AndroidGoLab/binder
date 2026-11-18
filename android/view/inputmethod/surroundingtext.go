@@ -1,6 +1,7 @@
 package inputmethod
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -16,6 +17,7 @@ type SurroundingText struct {
 var _ parcel.Parcelable = (*SurroundingText)(nil)
 
 func (s *SurroundingText) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	parcel.WritePlainCharSequence(p, s.Text)

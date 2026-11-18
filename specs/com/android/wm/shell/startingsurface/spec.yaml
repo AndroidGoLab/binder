@@ -13,8 +13,14 @@ interfaces:
             - name: listener
               type:
                 name: IStartingWindowListener
+                binding:
+                    canonical: com.android.wm.shell.startingsurface.IStartingWindowListener
+                    package: com.android.wm.shell.startingsurface
+                    type: IStartingWindowListener
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IStartingWindowListener
       descriptor: com.android.wm.shell.startingsurface.IStartingWindowListener
       methods:
@@ -25,11 +31,19 @@ interfaces:
             - name: taskId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: supportedType
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: splashScreenBackgroundColor
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void

@@ -1,6 +1,7 @@
 package window
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -13,6 +14,7 @@ type SizeConfigurationBuckets struct {
 var _ parcel.Parcelable = (*SizeConfigurationBuckets)(nil)
 
 func (s *SizeConfigurationBuckets) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.Flg)

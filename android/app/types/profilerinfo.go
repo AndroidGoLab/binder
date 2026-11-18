@@ -1,6 +1,7 @@
 package types
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -19,6 +20,7 @@ type ProfilerInfo struct {
 var _ parcel.Parcelable = (*ProfilerInfo)(nil)
 
 func (s *ProfilerInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteString16(s.ProfileFile)

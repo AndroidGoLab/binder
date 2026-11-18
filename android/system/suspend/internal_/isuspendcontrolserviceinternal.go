@@ -58,6 +58,10 @@ func (p *SuspendControlServiceInternalProxy) EnableAutosuspend(
 ) (bool, error) {
 	var _result bool
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISuspendControlServiceInternal)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISuspendControlServiceInternal, MethodISuspendControlServiceInternalEnableAutosuspend)
@@ -65,13 +69,17 @@ func (p *SuspendControlServiceInternalProxy) EnableAutosuspend(
 		"Landroid/os/IBinder;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -86,6 +94,11 @@ func (p *SuspendControlServiceInternalProxy) EnableAutosuspend(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -95,6 +108,7 @@ func (p *SuspendControlServiceInternalProxy) EnableAutosuspend(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -125,6 +139,7 @@ func (p *SuspendControlServiceInternalProxy) ForceSuspend(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -173,6 +188,7 @@ func (p *SuspendControlServiceInternalProxy) GetWakeLockStats(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -221,6 +237,7 @@ func (p *SuspendControlServiceInternalProxy) GetWakeupStats(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -256,6 +273,7 @@ func (p *SuspendControlServiceInternalProxy) GetSuspendStats(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -285,20 +303,31 @@ func (s *SuspendControlServiceInternalStub) OnTransaction(
 	case TransactionISuspendControlServiceInternalEnableAutosuspend:
 		var _arg_token binder.IBinder
 		{
-			_tokenHandle, _err := _data.ReadStrongBinder()
+			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_token = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _tokenHandle)
+			_arg_token = _tokenBinder
 		}
 		_result, _err := s.Impl.EnableAutosuspend(ctx, _arg_token)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteBool(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionISuspendControlServiceInternalForceSuspend:
 		_result, _err := s.Impl.ForceSuspend(ctx)
@@ -324,7 +353,7 @@ func (s *SuspendControlServiceInternalStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -344,7 +373,7 @@ func (s *SuspendControlServiceInternalStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -359,7 +388,7 @@ func (s *SuspendControlServiceInternalStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil

@@ -1,6 +1,7 @@
 package tunerresourcemanager
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type TunerDemuxInfo struct {
 var _ parcel.Parcelable = (*TunerDemuxInfo)(nil)
 
 func (s *TunerDemuxInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

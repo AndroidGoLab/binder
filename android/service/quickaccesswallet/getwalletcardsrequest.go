@@ -1,6 +1,7 @@
 package quickaccesswallet
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -16,6 +17,7 @@ type GetWalletCardsRequest struct {
 var _ parcel.Parcelable = (*GetWalletCardsRequest)(nil)
 
 func (s *GetWalletCardsRequest) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.CardWidthPx)

@@ -1,6 +1,7 @@
 package media
 
 import (
+	"context"
 	common "github.com/AndroidGoLab/binder/android/media/audio/common"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -17,6 +18,7 @@ type AudioHwModule struct {
 var _ parcel.Parcelable = (*AudioHwModule)(nil)
 
 func (s *AudioHwModule) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -28,7 +30,7 @@ func (s *AudioHwModule) MarshalParcel(
 		p.WriteInt32(int32(len(s.Ports)))
 		for _, _item := range s.Ports {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}
@@ -39,7 +41,7 @@ func (s *AudioHwModule) MarshalParcel(
 		p.WriteInt32(int32(len(s.Routes)))
 		for _, _item := range s.Routes {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}

@@ -118,6 +118,10 @@ func (p *BluetoothHapClientProxy) GetConnectedDevices(
 ) ([]BluetoothDevice, error) {
 	var _result []BluetoothDevice
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIBluetoothHapClient)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothHapClient, MethodIBluetoothHapClientGetConnectedDevices)
@@ -126,7 +130,7 @@ func (p *BluetoothHapClientProxy) GetConnectedDevices(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := attributionSource.MarshalParcel(_data); _err != nil {
+		if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -135,7 +139,7 @@ func (p *BluetoothHapClientProxy) GetConnectedDevices(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := attributionSource.MarshalParcel(_data); _err != nil {
+				if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -152,6 +156,11 @@ func (p *BluetoothHapClientProxy) GetConnectedDevices(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -179,6 +188,7 @@ func (p *BluetoothHapClientProxy) GetConnectedDevices(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -189,6 +199,10 @@ func (p *BluetoothHapClientProxy) GetDevicesMatchingConnectionStates(
 ) ([]BluetoothDevice, error) {
 	var _result []BluetoothDevice
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIBluetoothHapClient)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothHapClient, MethodIBluetoothHapClientGetDevicesMatchingConnectionStates)
@@ -206,7 +220,7 @@ func (p *BluetoothHapClientProxy) GetDevicesMatchingConnectionStates(
 			}
 		}
 		_data.WriteInt32(1)
-		if _err := attributionSource.MarshalParcel(_data); _err != nil {
+		if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -224,7 +238,7 @@ func (p *BluetoothHapClientProxy) GetDevicesMatchingConnectionStates(
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := attributionSource.MarshalParcel(_data); _err != nil {
+				if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -241,6 +255,11 @@ func (p *BluetoothHapClientProxy) GetDevicesMatchingConnectionStates(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -268,6 +287,7 @@ func (p *BluetoothHapClientProxy) GetDevicesMatchingConnectionStates(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -278,6 +298,10 @@ func (p *BluetoothHapClientProxy) GetConnectionState(
 ) (int32, error) {
 	var _result int32
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIBluetoothHapClient)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothHapClient, MethodIBluetoothHapClientGetConnectionState)
@@ -287,11 +311,11 @@ func (p *BluetoothHapClientProxy) GetConnectionState(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := device.MarshalParcel(_data); _err != nil {
+		if _err := device.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(1)
-		if _err := attributionSource.MarshalParcel(_data); _err != nil {
+		if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -300,12 +324,12 @@ func (p *BluetoothHapClientProxy) GetConnectionState(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := device.MarshalParcel(_data); _err != nil {
+				if _err := device.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := attributionSource.MarshalParcel(_data); _err != nil {
+				if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -322,6 +346,11 @@ func (p *BluetoothHapClientProxy) GetConnectionState(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -331,6 +360,7 @@ func (p *BluetoothHapClientProxy) GetConnectionState(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -342,6 +372,10 @@ func (p *BluetoothHapClientProxy) SetConnectionPolicy(
 ) (bool, error) {
 	var _result bool
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIBluetoothHapClient)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothHapClient, MethodIBluetoothHapClientSetConnectionPolicy)
@@ -352,12 +386,12 @@ func (p *BluetoothHapClientProxy) SetConnectionPolicy(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := device.MarshalParcel(_data); _err != nil {
+		if _err := device.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(connectionPolicy)
 		_data.WriteInt32(1)
-		if _err := attributionSource.MarshalParcel(_data); _err != nil {
+		if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -366,14 +400,14 @@ func (p *BluetoothHapClientProxy) SetConnectionPolicy(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := device.MarshalParcel(_data); _err != nil {
+				if _err := device.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
 				_data.WriteInt32(connectionPolicy)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := attributionSource.MarshalParcel(_data); _err != nil {
+				if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -390,6 +424,11 @@ func (p *BluetoothHapClientProxy) SetConnectionPolicy(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -399,6 +438,7 @@ func (p *BluetoothHapClientProxy) SetConnectionPolicy(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -409,6 +449,10 @@ func (p *BluetoothHapClientProxy) GetConnectionPolicy(
 ) (int32, error) {
 	var _result int32
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIBluetoothHapClient)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothHapClient, MethodIBluetoothHapClientGetConnectionPolicy)
@@ -418,11 +462,11 @@ func (p *BluetoothHapClientProxy) GetConnectionPolicy(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := device.MarshalParcel(_data); _err != nil {
+		if _err := device.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(1)
-		if _err := attributionSource.MarshalParcel(_data); _err != nil {
+		if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -431,12 +475,12 @@ func (p *BluetoothHapClientProxy) GetConnectionPolicy(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := device.MarshalParcel(_data); _err != nil {
+				if _err := device.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := attributionSource.MarshalParcel(_data); _err != nil {
+				if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -453,6 +497,11 @@ func (p *BluetoothHapClientProxy) GetConnectionPolicy(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -462,6 +511,7 @@ func (p *BluetoothHapClientProxy) GetConnectionPolicy(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -472,6 +522,10 @@ func (p *BluetoothHapClientProxy) GetHapGroup(
 ) (int32, error) {
 	var _result int32
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIBluetoothHapClient)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothHapClient, MethodIBluetoothHapClientGetHapGroup)
@@ -481,11 +535,11 @@ func (p *BluetoothHapClientProxy) GetHapGroup(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := device.MarshalParcel(_data); _err != nil {
+		if _err := device.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(1)
-		if _err := attributionSource.MarshalParcel(_data); _err != nil {
+		if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -494,12 +548,12 @@ func (p *BluetoothHapClientProxy) GetHapGroup(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := device.MarshalParcel(_data); _err != nil {
+				if _err := device.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := attributionSource.MarshalParcel(_data); _err != nil {
+				if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -516,6 +570,11 @@ func (p *BluetoothHapClientProxy) GetHapGroup(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -525,6 +584,7 @@ func (p *BluetoothHapClientProxy) GetHapGroup(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -535,6 +595,10 @@ func (p *BluetoothHapClientProxy) GetActivePresetIndex(
 ) (int32, error) {
 	var _result int32
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIBluetoothHapClient)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothHapClient, MethodIBluetoothHapClientGetActivePresetIndex)
@@ -544,11 +608,11 @@ func (p *BluetoothHapClientProxy) GetActivePresetIndex(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := device.MarshalParcel(_data); _err != nil {
+		if _err := device.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(1)
-		if _err := attributionSource.MarshalParcel(_data); _err != nil {
+		if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -557,12 +621,12 @@ func (p *BluetoothHapClientProxy) GetActivePresetIndex(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := device.MarshalParcel(_data); _err != nil {
+				if _err := device.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := attributionSource.MarshalParcel(_data); _err != nil {
+				if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -579,6 +643,11 @@ func (p *BluetoothHapClientProxy) GetActivePresetIndex(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -588,6 +657,7 @@ func (p *BluetoothHapClientProxy) GetActivePresetIndex(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -598,6 +668,10 @@ func (p *BluetoothHapClientProxy) GetActivePresetInfo(
 ) (BluetoothHapPresetInfo, error) {
 	var _result BluetoothHapPresetInfo
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIBluetoothHapClient)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothHapClient, MethodIBluetoothHapClientGetActivePresetInfo)
@@ -607,11 +681,11 @@ func (p *BluetoothHapClientProxy) GetActivePresetInfo(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := device.MarshalParcel(_data); _err != nil {
+		if _err := device.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(1)
-		if _err := attributionSource.MarshalParcel(_data); _err != nil {
+		if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -620,12 +694,12 @@ func (p *BluetoothHapClientProxy) GetActivePresetInfo(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := device.MarshalParcel(_data); _err != nil {
+				if _err := device.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := attributionSource.MarshalParcel(_data); _err != nil {
+				if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -642,6 +716,11 @@ func (p *BluetoothHapClientProxy) GetActivePresetInfo(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -656,6 +735,7 @@ func (p *BluetoothHapClientProxy) GetActivePresetInfo(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -666,6 +746,10 @@ func (p *BluetoothHapClientProxy) SelectPreset(
 	attributionSource content.AttributionSource,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIBluetoothHapClient)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothHapClient, MethodIBluetoothHapClientSelectPreset)
@@ -676,12 +760,12 @@ func (p *BluetoothHapClientProxy) SelectPreset(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := device.MarshalParcel(_data); _err != nil {
+		if _err := device.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(presetIndex)
 		_data.WriteInt32(1)
-		if _err := attributionSource.MarshalParcel(_data); _err != nil {
+		if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -690,14 +774,14 @@ func (p *BluetoothHapClientProxy) SelectPreset(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := device.MarshalParcel(_data); _err != nil {
+				if _err := device.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteInt32(presetIndex)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := attributionSource.MarshalParcel(_data); _err != nil {
+				if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -720,6 +804,10 @@ func (p *BluetoothHapClientProxy) SelectPresetForGroup(
 	attributionSource content.AttributionSource,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIBluetoothHapClient)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothHapClient, MethodIBluetoothHapClientSelectPresetForGroup)
@@ -732,7 +820,7 @@ func (p *BluetoothHapClientProxy) SelectPresetForGroup(
 		_data.WriteInt32(groupId)
 		_data.WriteInt32(presetIndex)
 		_data.WriteInt32(1)
-		if _err := attributionSource.MarshalParcel(_data); _err != nil {
+		if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -745,7 +833,7 @@ func (p *BluetoothHapClientProxy) SelectPresetForGroup(
 				_data.WriteInt32(presetIndex)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := attributionSource.MarshalParcel(_data); _err != nil {
+				if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -767,6 +855,10 @@ func (p *BluetoothHapClientProxy) SwitchToNextPreset(
 	attributionSource content.AttributionSource,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIBluetoothHapClient)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothHapClient, MethodIBluetoothHapClientSwitchToNextPreset)
@@ -776,11 +868,11 @@ func (p *BluetoothHapClientProxy) SwitchToNextPreset(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := device.MarshalParcel(_data); _err != nil {
+		if _err := device.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := attributionSource.MarshalParcel(_data); _err != nil {
+		if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -789,12 +881,12 @@ func (p *BluetoothHapClientProxy) SwitchToNextPreset(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := device.MarshalParcel(_data); _err != nil {
+				if _err := device.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := attributionSource.MarshalParcel(_data); _err != nil {
+				if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -816,6 +908,10 @@ func (p *BluetoothHapClientProxy) SwitchToNextPresetForGroup(
 	attributionSource content.AttributionSource,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIBluetoothHapClient)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothHapClient, MethodIBluetoothHapClientSwitchToNextPresetForGroup)
@@ -826,7 +922,7 @@ func (p *BluetoothHapClientProxy) SwitchToNextPresetForGroup(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(groupId)
 		_data.WriteInt32(1)
-		if _err := attributionSource.MarshalParcel(_data); _err != nil {
+		if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -837,7 +933,7 @@ func (p *BluetoothHapClientProxy) SwitchToNextPresetForGroup(
 				_data.WriteInt32(groupId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := attributionSource.MarshalParcel(_data); _err != nil {
+				if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -859,6 +955,10 @@ func (p *BluetoothHapClientProxy) SwitchToPreviousPreset(
 	attributionSource content.AttributionSource,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIBluetoothHapClient)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothHapClient, MethodIBluetoothHapClientSwitchToPreviousPreset)
@@ -868,11 +968,11 @@ func (p *BluetoothHapClientProxy) SwitchToPreviousPreset(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := device.MarshalParcel(_data); _err != nil {
+		if _err := device.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := attributionSource.MarshalParcel(_data); _err != nil {
+		if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -881,12 +981,12 @@ func (p *BluetoothHapClientProxy) SwitchToPreviousPreset(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := device.MarshalParcel(_data); _err != nil {
+				if _err := device.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := attributionSource.MarshalParcel(_data); _err != nil {
+				if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -908,6 +1008,10 @@ func (p *BluetoothHapClientProxy) SwitchToPreviousPresetForGroup(
 	attributionSource content.AttributionSource,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIBluetoothHapClient)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothHapClient, MethodIBluetoothHapClientSwitchToPreviousPresetForGroup)
@@ -918,7 +1022,7 @@ func (p *BluetoothHapClientProxy) SwitchToPreviousPresetForGroup(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(groupId)
 		_data.WriteInt32(1)
-		if _err := attributionSource.MarshalParcel(_data); _err != nil {
+		if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -929,7 +1033,7 @@ func (p *BluetoothHapClientProxy) SwitchToPreviousPresetForGroup(
 				_data.WriteInt32(groupId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := attributionSource.MarshalParcel(_data); _err != nil {
+				if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -953,6 +1057,10 @@ func (p *BluetoothHapClientProxy) GetPresetInfo(
 ) (BluetoothHapPresetInfo, error) {
 	var _result BluetoothHapPresetInfo
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIBluetoothHapClient)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothHapClient, MethodIBluetoothHapClientGetPresetInfo)
@@ -963,12 +1071,12 @@ func (p *BluetoothHapClientProxy) GetPresetInfo(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := device.MarshalParcel(_data); _err != nil {
+		if _err := device.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(presetIndex)
 		_data.WriteInt32(1)
-		if _err := attributionSource.MarshalParcel(_data); _err != nil {
+		if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -977,14 +1085,14 @@ func (p *BluetoothHapClientProxy) GetPresetInfo(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := device.MarshalParcel(_data); _err != nil {
+				if _err := device.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
 				_data.WriteInt32(presetIndex)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := attributionSource.MarshalParcel(_data); _err != nil {
+				if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -1001,6 +1109,11 @@ func (p *BluetoothHapClientProxy) GetPresetInfo(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1015,6 +1128,7 @@ func (p *BluetoothHapClientProxy) GetPresetInfo(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1025,6 +1139,10 @@ func (p *BluetoothHapClientProxy) GetAllPresetInfo(
 ) ([]BluetoothHapPresetInfo, error) {
 	var _result []BluetoothHapPresetInfo
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIBluetoothHapClient)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothHapClient, MethodIBluetoothHapClientGetAllPresetInfo)
@@ -1034,11 +1152,11 @@ func (p *BluetoothHapClientProxy) GetAllPresetInfo(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := device.MarshalParcel(_data); _err != nil {
+		if _err := device.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(1)
-		if _err := attributionSource.MarshalParcel(_data); _err != nil {
+		if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -1047,12 +1165,12 @@ func (p *BluetoothHapClientProxy) GetAllPresetInfo(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := device.MarshalParcel(_data); _err != nil {
+				if _err := device.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := attributionSource.MarshalParcel(_data); _err != nil {
+				if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -1069,6 +1187,11 @@ func (p *BluetoothHapClientProxy) GetAllPresetInfo(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1096,6 +1219,7 @@ func (p *BluetoothHapClientProxy) GetAllPresetInfo(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1106,6 +1230,10 @@ func (p *BluetoothHapClientProxy) GetFeatures(
 ) (int32, error) {
 	var _result int32
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIBluetoothHapClient)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothHapClient, MethodIBluetoothHapClientGetFeatures)
@@ -1115,11 +1243,11 @@ func (p *BluetoothHapClientProxy) GetFeatures(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := device.MarshalParcel(_data); _err != nil {
+		if _err := device.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(1)
-		if _err := attributionSource.MarshalParcel(_data); _err != nil {
+		if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -1128,12 +1256,12 @@ func (p *BluetoothHapClientProxy) GetFeatures(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := device.MarshalParcel(_data); _err != nil {
+				if _err := device.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := attributionSource.MarshalParcel(_data); _err != nil {
+				if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -1150,6 +1278,11 @@ func (p *BluetoothHapClientProxy) GetFeatures(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1159,6 +1292,7 @@ func (p *BluetoothHapClientProxy) GetFeatures(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1170,6 +1304,10 @@ func (p *BluetoothHapClientProxy) SetPresetName(
 	attributionSource content.AttributionSource,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIBluetoothHapClient)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothHapClient, MethodIBluetoothHapClientSetPresetName)
@@ -1181,13 +1319,13 @@ func (p *BluetoothHapClientProxy) SetPresetName(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := device.MarshalParcel(_data); _err != nil {
+		if _err := device.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(presetIndex)
 		_data.WriteString16(name)
 		_data.WriteInt32(1)
-		if _err := attributionSource.MarshalParcel(_data); _err != nil {
+		if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -1196,7 +1334,7 @@ func (p *BluetoothHapClientProxy) SetPresetName(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := device.MarshalParcel(_data); _err != nil {
+				if _err := device.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -1205,7 +1343,7 @@ func (p *BluetoothHapClientProxy) SetPresetName(
 				_data.WriteString16(name)
 			case 3:
 				_data.WriteInt32(1)
-				if _err := attributionSource.MarshalParcel(_data); _err != nil {
+				if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1229,6 +1367,10 @@ func (p *BluetoothHapClientProxy) SetPresetNameForGroup(
 	attributionSource content.AttributionSource,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIBluetoothHapClient)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothHapClient, MethodIBluetoothHapClientSetPresetNameForGroup)
@@ -1243,7 +1385,7 @@ func (p *BluetoothHapClientProxy) SetPresetNameForGroup(
 		_data.WriteInt32(presetIndex)
 		_data.WriteString16(name)
 		_data.WriteInt32(1)
-		if _err := attributionSource.MarshalParcel(_data); _err != nil {
+		if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -1258,7 +1400,7 @@ func (p *BluetoothHapClientProxy) SetPresetNameForGroup(
 				_data.WriteString16(name)
 			case 3:
 				_data.WriteInt32(1)
-				if _err := attributionSource.MarshalParcel(_data); _err != nil {
+				if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1280,6 +1422,10 @@ func (p *BluetoothHapClientProxy) RegisterCallback(
 	attributionSource content.AttributionSource,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIBluetoothHapClient)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothHapClient, MethodIBluetoothHapClientRegisterCallback)
@@ -1288,9 +1434,11 @@ func (p *BluetoothHapClientProxy) RegisterCallback(
 		"Landroid/content/AttributionSource;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(1)
-		if _err := attributionSource.MarshalParcel(_data); _err != nil {
+		if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -1298,10 +1446,12 @@ func (p *BluetoothHapClientProxy) RegisterCallback(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := attributionSource.MarshalParcel(_data); _err != nil {
+				if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1318,6 +1468,11 @@ func (p *BluetoothHapClientProxy) RegisterCallback(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1332,6 +1487,10 @@ func (p *BluetoothHapClientProxy) UnregisterCallback(
 	attributionSource content.AttributionSource,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIBluetoothHapClient)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothHapClient, MethodIBluetoothHapClientUnregisterCallback)
@@ -1340,9 +1499,11 @@ func (p *BluetoothHapClientProxy) UnregisterCallback(
 		"Landroid/content/AttributionSource;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(1)
-		if _err := attributionSource.MarshalParcel(_data); _err != nil {
+		if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -1350,10 +1511,12 @@ func (p *BluetoothHapClientProxy) UnregisterCallback(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := attributionSource.MarshalParcel(_data); _err != nil {
+				if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1370,6 +1533,11 @@ func (p *BluetoothHapClientProxy) UnregisterCallback(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1416,8 +1584,18 @@ func (s *BluetoothHapClientStub) OnTransaction(
 		}
 		_result, _err := s.Impl.GetConnectedDevices(ctx, _arg_attributionSource)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
@@ -1427,11 +1605,12 @@ func (s *BluetoothHapClientStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIBluetoothHapClientGetDevicesMatchingConnectionStates:
 		var _arg_states []int32
@@ -1467,8 +1646,18 @@ func (s *BluetoothHapClientStub) OnTransaction(
 		}
 		_result, _err := s.Impl.GetDevicesMatchingConnectionStates(ctx, _arg_states, _arg_attributionSource)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
@@ -1478,11 +1667,12 @@ func (s *BluetoothHapClientStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIBluetoothHapClientGetConnectionState:
 		var _arg_device BluetoothDevice
@@ -1511,12 +1701,23 @@ func (s *BluetoothHapClientStub) OnTransaction(
 		}
 		_result, _err := s.Impl.GetConnectionState(ctx, _arg_device, _arg_attributionSource)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIBluetoothHapClientSetConnectionPolicy:
 		var _arg_device BluetoothDevice
@@ -1549,12 +1750,23 @@ func (s *BluetoothHapClientStub) OnTransaction(
 		}
 		_result, _err := s.Impl.SetConnectionPolicy(ctx, _arg_device, _arg_connectionPolicy, _arg_attributionSource)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteBool(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIBluetoothHapClientGetConnectionPolicy:
 		var _arg_device BluetoothDevice
@@ -1583,12 +1795,23 @@ func (s *BluetoothHapClientStub) OnTransaction(
 		}
 		_result, _err := s.Impl.GetConnectionPolicy(ctx, _arg_device, _arg_attributionSource)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIBluetoothHapClientGetHapGroup:
 		var _arg_device BluetoothDevice
@@ -1617,12 +1840,23 @@ func (s *BluetoothHapClientStub) OnTransaction(
 		}
 		_result, _err := s.Impl.GetHapGroup(ctx, _arg_device, _arg_attributionSource)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIBluetoothHapClientGetActivePresetIndex:
 		var _arg_device BluetoothDevice
@@ -1651,12 +1885,23 @@ func (s *BluetoothHapClientStub) OnTransaction(
 		}
 		_result, _err := s.Impl.GetActivePresetIndex(ctx, _arg_device, _arg_attributionSource)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIBluetoothHapClientGetActivePresetInfo:
 		var _arg_device BluetoothDevice
@@ -1685,15 +1930,26 @@ func (s *BluetoothHapClientStub) OnTransaction(
 		}
 		_result, _err := s.Impl.GetActivePresetInfo(ctx, _arg_device, _arg_attributionSource)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIBluetoothHapClientSelectPreset:
 		var _arg_device BluetoothDevice
@@ -1872,15 +2128,26 @@ func (s *BluetoothHapClientStub) OnTransaction(
 		}
 		_result, _err := s.Impl.GetPresetInfo(ctx, _arg_device, _arg_presetIndex, _arg_attributionSource)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIBluetoothHapClientGetAllPresetInfo:
 		var _arg_device BluetoothDevice
@@ -1909,8 +2176,18 @@ func (s *BluetoothHapClientStub) OnTransaction(
 		}
 		_result, _err := s.Impl.GetAllPresetInfo(ctx, _arg_device, _arg_attributionSource)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
@@ -1920,11 +2197,12 @@ func (s *BluetoothHapClientStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIBluetoothHapClientGetFeatures:
 		var _arg_device BluetoothDevice
@@ -1953,12 +2231,23 @@ func (s *BluetoothHapClientStub) OnTransaction(
 		}
 		_result, _err := s.Impl.GetFeatures(ctx, _arg_device, _arg_attributionSource)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIBluetoothHapClientSetPresetName:
 		var _arg_device BluetoothDevice
@@ -2025,11 +2314,13 @@ func (s *BluetoothHapClientStub) OnTransaction(
 	case TransactionIBluetoothHapClientRegisterCallback:
 		var _arg_callback IBluetoothHapClientCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewBluetoothHapClientCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewBluetoothHapClientCallbackProxy(_callbackBinder)
+			}
 		}
 		var _arg_attributionSource content.AttributionSource
 		{
@@ -2045,20 +2336,33 @@ func (s *BluetoothHapClientStub) OnTransaction(
 		}
 		_err := s.Impl.RegisterCallback(ctx, _arg_callback, _arg_attributionSource)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIBluetoothHapClientUnregisterCallback:
 		var _arg_callback IBluetoothHapClientCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewBluetoothHapClientCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewBluetoothHapClientCallbackProxy(_callbackBinder)
+			}
 		}
 		var _arg_attributionSource content.AttributionSource
 		{
@@ -2074,11 +2378,22 @@ func (s *BluetoothHapClientStub) OnTransaction(
 		}
 		_err := s.Impl.UnregisterCallback(ctx, _arg_callback, _arg_attributionSource)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

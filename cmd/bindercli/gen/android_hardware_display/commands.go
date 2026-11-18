@@ -17,10 +17,11 @@ import (
 	"github.com/AndroidGoLab/binder/cmd/bindercli/output"
 	"github.com/spf13/cobra"
 
+	"errors"
 	"github.com/AndroidGoLab/binder/android/hardware/display"
-	"github.com/AndroidGoLab/binder/android/hardware/drm"
 	"github.com/AndroidGoLab/binder/android/media/projection"
 	"github.com/AndroidGoLab/binder/android/view"
+	"github.com/AndroidGoLab/binder/parcel"
 )
 
 // Register adds all generated commands for this AIDL package to root.
@@ -3396,7 +3397,7 @@ func newCmdAndroidHardwareDisplayIDisplayManager_GetPreferredWideGamutColorSpace
 func newCmdAndroidHardwareDisplayIDisplayManager_SetUserPreferredDisplayMode() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "set-user-preferred-display-mode",
-		Short: "Call SetUserPreferredDisplayMode(displayId int32, mode Mode)",
+		Short: "Call SetUserPreferredDisplayMode(displayId int32, mode *DisplayMode)",
 		RunE: func(cmd *cobra.Command, args []string) error {
 			ctx := context.Background()
 
@@ -3424,12 +3425,7 @@ func newCmdAndroidHardwareDisplayIDisplayManager_SetUserPreferredDisplayMode() *
 				return fmt.Errorf("reading flag displayId: %w", err)
 			}
 
-			flagModeRaw, err := cmd.Flags().GetInt32("mode")
-			if err != nil {
-				return fmt.Errorf("reading flag mode: %w", err)
-			}
-			flagMode := drm.Mode(flagModeRaw)
-
+			var flagMode *view.DisplayMode
 			err = svcProxy.SetUserPreferredDisplayMode(ctx, flagDisplayId, flagMode)
 			if err != nil {
 				return err
@@ -3445,8 +3441,6 @@ func newCmdAndroidHardwareDisplayIDisplayManager_SetUserPreferredDisplayMode() *
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 	cmd.Flags().Int32("displayId", 0, "displayId (int32)")
 	_ = cmd.MarkFlagRequired("displayId")
-	cmd.Flags().Int32("mode", 0, "mode (Mode enum)")
-	_ = cmd.MarkFlagRequired("mode")
 
 	return cmd
 }
@@ -3454,7 +3448,7 @@ func newCmdAndroidHardwareDisplayIDisplayManager_SetUserPreferredDisplayMode() *
 func newCmdAndroidHardwareDisplayIDisplayManager_GetUserPreferredDisplayMode() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "get-user-preferred-display-mode",
-		Short: "Call GetUserPreferredDisplayMode(displayId int32) -> Mode",
+		Short: "Call GetUserPreferredDisplayMode(displayId int32) -> *DisplayMode",
 		RunE: func(cmd *cobra.Command, args []string) error {
 			ctx := context.Background()
 
@@ -3482,14 +3476,15 @@ func newCmdAndroidHardwareDisplayIDisplayManager_GetUserPreferredDisplayMode() *
 				return fmt.Errorf("reading flag displayId: %w", err)
 			}
 
-			result, err := svcProxy.GetUserPreferredDisplayMode(ctx, flagDisplayId)
-			if err != nil {
+			_, err = svcProxy.GetUserPreferredDisplayMode(ctx, flagDisplayId)
+			present := errors.Is(err, parcel.ErrIncompleteResult)
+			if err != nil && !present {
 				return err
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
 			f := output.NewFormatter(mode, os.Stdout)
-			f.Value("result", result)
+			f.Value("present", present)
 			return nil
 		},
 	}
@@ -3504,7 +3499,7 @@ func newCmdAndroidHardwareDisplayIDisplayManager_GetUserPreferredDisplayMode() *
 func newCmdAndroidHardwareDisplayIDisplayManager_GetSystemPreferredDisplayMode() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "get-system-preferred-display-mode",
-		Short: "Call GetSystemPreferredDisplayMode(displayId int32) -> Mode",
+		Short: "Call GetSystemPreferredDisplayMode(displayId int32) -> *DisplayMode",
 		RunE: func(cmd *cobra.Command, args []string) error {
 			ctx := context.Background()
 
@@ -3532,14 +3527,15 @@ func newCmdAndroidHardwareDisplayIDisplayManager_GetSystemPreferredDisplayMode()
 				return fmt.Errorf("reading flag displayId: %w", err)
 			}
 
-			result, err := svcProxy.GetSystemPreferredDisplayMode(ctx, flagDisplayId)
-			if err != nil {
+			_, err = svcProxy.GetSystemPreferredDisplayMode(ctx, flagDisplayId)
+			present := errors.Is(err, parcel.ErrIncompleteResult)
+			if err != nil && !present {
 				return err
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
 			f := output.NewFormatter(mode, os.Stdout)
-			f.Value("result", result)
+			f.Value("present", present)
 			return nil
 		},
 	}

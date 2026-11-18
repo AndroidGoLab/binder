@@ -96,6 +96,7 @@ func (p *DirProxy) ReadNextFilenames(
 			}
 		}
 	}
+
 	return _result, nil
 }
 

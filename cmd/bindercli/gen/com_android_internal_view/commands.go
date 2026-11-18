@@ -7,6 +7,7 @@ package com_android_internal_view
 import (
 	"context"
 	"encoding/hex"
+	"encoding/json"
 	"fmt"
 	"os"
 	"strconv"
@@ -18,6 +19,10 @@ import (
 	"github.com/AndroidGoLab/binder/cmd/bindercli/output"
 	"github.com/spf13/cobra"
 
+	os2 "github.com/AndroidGoLab/binder/android/os"
+	inputmethod2 "github.com/AndroidGoLab/binder/android/view/inputmethod"
+	"github.com/AndroidGoLab/binder/android/window"
+	"github.com/AndroidGoLab/binder/com/android/internal_/inputmethod"
 	"github.com/AndroidGoLab/binder/com/android/internal_/view"
 )
 
@@ -186,16 +191,24 @@ func newCmdComAndroidInternalViewIInputMethodManager() *cobra.Command {
 		Short: "com.android.internal.view.IInputMethodManager methods",
 	}
 
+	cmd.AddCommand(newCmdComAndroidInternalViewIInputMethodManager_AddClient())
 	cmd.AddCommand(newCmdComAndroidInternalViewIInputMethodManager_GetCurrentInputMethodInfoAsUser())
 	cmd.AddCommand(newCmdComAndroidInternalViewIInputMethodManager_GetInputMethodList())
 	cmd.AddCommand(newCmdComAndroidInternalViewIInputMethodManager_GetEnabledInputMethodList())
 	cmd.AddCommand(newCmdComAndroidInternalViewIInputMethodManager_GetEnabledInputMethodSubtypeList())
 	cmd.AddCommand(newCmdComAndroidInternalViewIInputMethodManager_GetLastInputMethodSubtype())
+	cmd.AddCommand(newCmdComAndroidInternalViewIInputMethodManager_ShowSoftInput())
+	cmd.AddCommand(newCmdComAndroidInternalViewIInputMethodManager_HideSoftInput())
 	cmd.AddCommand(newCmdComAndroidInternalViewIInputMethodManager_HideSoftInputFromServerForTest())
+	cmd.AddCommand(newCmdComAndroidInternalViewIInputMethodManager_StartInputOrWindowGainedFocus())
+	cmd.AddCommand(newCmdComAndroidInternalViewIInputMethodManager_StartInputOrWindowGainedFocusAsync())
+	cmd.AddCommand(newCmdComAndroidInternalViewIInputMethodManager_ShowInputMethodPickerFromClient())
 	cmd.AddCommand(newCmdComAndroidInternalViewIInputMethodManager_ShowInputMethodPickerFromSystem())
 	cmd.AddCommand(newCmdComAndroidInternalViewIInputMethodManager_IsInputMethodPickerShownForTest())
 	cmd.AddCommand(newCmdComAndroidInternalViewIInputMethodManager_GetCurrentInputMethodSubtype())
+	cmd.AddCommand(newCmdComAndroidInternalViewIInputMethodManager_SetAdditionalInputMethodSubtypes())
 	cmd.AddCommand(newCmdComAndroidInternalViewIInputMethodManager_SetExplicitlyEnabledInputMethodSubtypes())
+	cmd.AddCommand(newCmdComAndroidInternalViewIInputMethodManager_GetInputMethodWindowVisibleHeight())
 	cmd.AddCommand(newCmdComAndroidInternalViewIInputMethodManager_ReportPerceptibleAsync())
 	cmd.AddCommand(newCmdComAndroidInternalViewIInputMethodManager_RemoveImeSurface())
 	cmd.AddCommand(newCmdComAndroidInternalViewIInputMethodManager_RemoveImeSurfaceFromWindowAsync())
@@ -203,8 +216,89 @@ func newCmdComAndroidInternalViewIInputMethodManager() *cobra.Command {
 	cmd.AddCommand(newCmdComAndroidInternalViewIInputMethodManager_IsImeTraceEnabled())
 	cmd.AddCommand(newCmdComAndroidInternalViewIInputMethodManager_StartImeTrace())
 	cmd.AddCommand(newCmdComAndroidInternalViewIInputMethodManager_StopImeTrace())
+	cmd.AddCommand(newCmdComAndroidInternalViewIInputMethodManager_StartStylusHandwriting())
+	cmd.AddCommand(newCmdComAndroidInternalViewIInputMethodManager_StartConnectionlessStylusHandwriting())
+	cmd.AddCommand(newCmdComAndroidInternalViewIInputMethodManager_PrepareStylusHandwritingDelegation())
+	cmd.AddCommand(newCmdComAndroidInternalViewIInputMethodManager_AcceptStylusHandwritingDelegation())
+	cmd.AddCommand(newCmdComAndroidInternalViewIInputMethodManager_AcceptStylusHandwritingDelegationAsync())
 	cmd.AddCommand(newCmdComAndroidInternalViewIInputMethodManager_IsStylusHandwritingAvailableAsUser())
+	cmd.AddCommand(newCmdComAndroidInternalViewIInputMethodManager_AddVirtualStylusIdForTestSession())
+	cmd.AddCommand(newCmdComAndroidInternalViewIInputMethodManager_SetStylusWindowIdleTimeoutForTest())
 	cmd.AddCommand(newCmdComAndroidInternalViewIInputMethodManager_GetImeTrackerService())
+
+	return cmd
+}
+
+func newCmdComAndroidInternalViewIInputMethodManager_AddClient() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "add-client",
+		Short: "Call AddClient(client IInputMethodClient, inputmethod IRemoteInputConnection, untrustedDisplayId int32)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.view.IInputMethodManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := view.NewInputMethodManagerProxy(svc)
+
+			flagClientName, err := cmd.Flags().GetString("client")
+			if err != nil {
+				return fmt.Errorf("reading flag client: %w", err)
+			}
+			flagClientBinder, err := conn.GetService(ctx, flagClientName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for client: %w", flagClientName, err)
+			}
+			var flagClient inputmethod.IInputMethodClient = inputmethod.NewInputMethodClientProxy(flagClientBinder)
+
+			flagInputmethodName, err := cmd.Flags().GetString("inputmethod")
+			if err != nil {
+				return fmt.Errorf("reading flag inputmethod: %w", err)
+			}
+			flagInputmethodBinder, err := conn.GetService(ctx, flagInputmethodName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for inputmethod: %w", flagInputmethodName, err)
+			}
+			var flagInputmethod inputmethod.IRemoteInputConnection = inputmethod.NewRemoteInputConnectionProxy(flagInputmethodBinder)
+
+			flagUntrustedDisplayId, err := cmd.Flags().GetInt32("untrustedDisplayId")
+			if err != nil {
+				return fmt.Errorf("reading flag untrustedDisplayId: %w", err)
+			}
+
+			err = svcProxy.AddClient(ctx, flagClient, flagInputmethod, flagUntrustedDisplayId)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("client", "", "client (service name for IInputMethodClient)")
+	_ = cmd.MarkFlagRequired("client")
+	cmd.Flags().String("inputmethod", "", "inputmethod (service name for IRemoteInputConnection)")
+	_ = cmd.MarkFlagRequired("inputmethod")
+	cmd.Flags().Int32("untrustedDisplayId", 0, "untrustedDisplayId (int32)")
+	_ = cmd.MarkFlagRequired("untrustedDisplayId")
 
 	return cmd
 }
@@ -445,6 +539,183 @@ func newCmdComAndroidInternalViewIInputMethodManager_GetLastInputMethodSubtype()
 	return cmd
 }
 
+func newCmdComAndroidInternalViewIInputMethodManager_ShowSoftInput() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "show-soft-input",
+		Short: "Call ShowSoftInput(client IInputMethodClient, windowToken binder.IBinder, statsToken ImeTrackerToken, flags int32, lastClickToolType int32, resultReceiver *ResultReceiver, reason int32) -> bool",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.view.IInputMethodManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := view.NewInputMethodManagerProxy(svc)
+
+			flagClientName, err := cmd.Flags().GetString("client")
+			if err != nil {
+				return fmt.Errorf("reading flag client: %w", err)
+			}
+			flagClientBinder, err := conn.GetService(ctx, flagClientName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for client: %w", flagClientName, err)
+			}
+			var flagClient inputmethod.IInputMethodClient = inputmethod.NewInputMethodClientProxy(flagClientBinder)
+
+			flagWindowTokenName, err := cmd.Flags().GetString("windowToken")
+			if err != nil {
+				return fmt.Errorf("reading flag windowToken: %w", err)
+			}
+			flagWindowToken, err := conn.GetService(ctx, flagWindowTokenName)
+			if err != nil {
+				return fmt.Errorf("resolving binder %q: %w", flagWindowTokenName, err)
+			}
+
+			var flagStatsToken inputmethod2.ImeTrackerToken
+
+			flagFlags, err := cmd.Flags().GetInt32("flags")
+			if err != nil {
+				return fmt.Errorf("reading flag flags: %w", err)
+			}
+
+			flagLastClickToolType, err := cmd.Flags().GetInt32("lastClickToolType")
+			if err != nil {
+				return fmt.Errorf("reading flag lastClickToolType: %w", err)
+			}
+
+			var flagResultReceiverVal os2.ResultReceiver
+			flagResultReceiver := &flagResultReceiverVal
+
+			flagReason, err := cmd.Flags().GetInt32("reason")
+			if err != nil {
+				return fmt.Errorf("reading flag reason: %w", err)
+			}
+
+			result, err := svcProxy.ShowSoftInput(ctx, flagClient, flagWindowToken, flagStatsToken, flagFlags, flagLastClickToolType, flagResultReceiver, flagReason)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("client", "", "client (service name for IInputMethodClient)")
+	_ = cmd.MarkFlagRequired("client")
+	cmd.Flags().String("windowToken", "", "windowToken (service name)")
+	_ = cmd.MarkFlagRequired("windowToken")
+	cmd.Flags().Int32("flags", 0, "flags (int32)")
+	_ = cmd.MarkFlagRequired("flags")
+	cmd.Flags().Int32("lastClickToolType", 0, "lastClickToolType (int32)")
+	_ = cmd.MarkFlagRequired("lastClickToolType")
+	cmd.Flags().Int32("reason", 0, "reason (int32)")
+	_ = cmd.MarkFlagRequired("reason")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalViewIInputMethodManager_HideSoftInput() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "hide-soft-input",
+		Short: "Call HideSoftInput(client IInputMethodClient, windowToken binder.IBinder, statsToken ImeTrackerToken, flags int32, resultReceiver *ResultReceiver, reason int32) -> bool",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.view.IInputMethodManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := view.NewInputMethodManagerProxy(svc)
+
+			flagClientName, err := cmd.Flags().GetString("client")
+			if err != nil {
+				return fmt.Errorf("reading flag client: %w", err)
+			}
+			flagClientBinder, err := conn.GetService(ctx, flagClientName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for client: %w", flagClientName, err)
+			}
+			var flagClient inputmethod.IInputMethodClient = inputmethod.NewInputMethodClientProxy(flagClientBinder)
+
+			flagWindowTokenName, err := cmd.Flags().GetString("windowToken")
+			if err != nil {
+				return fmt.Errorf("reading flag windowToken: %w", err)
+			}
+			flagWindowToken, err := conn.GetService(ctx, flagWindowTokenName)
+			if err != nil {
+				return fmt.Errorf("resolving binder %q: %w", flagWindowTokenName, err)
+			}
+
+			var flagStatsToken inputmethod2.ImeTrackerToken
+
+			flagFlags, err := cmd.Flags().GetInt32("flags")
+			if err != nil {
+				return fmt.Errorf("reading flag flags: %w", err)
+			}
+
+			var flagResultReceiverVal os2.ResultReceiver
+			flagResultReceiver := &flagResultReceiverVal
+
+			flagReason, err := cmd.Flags().GetInt32("reason")
+			if err != nil {
+				return fmt.Errorf("reading flag reason: %w", err)
+			}
+
+			result, err := svcProxy.HideSoftInput(ctx, flagClient, flagWindowToken, flagStatsToken, flagFlags, flagResultReceiver, flagReason)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("client", "", "client (service name for IInputMethodClient)")
+	_ = cmd.MarkFlagRequired("client")
+	cmd.Flags().String("windowToken", "", "windowToken (service name)")
+	_ = cmd.MarkFlagRequired("windowToken")
+	cmd.Flags().Int32("flags", 0, "flags (int32)")
+	_ = cmd.MarkFlagRequired("flags")
+	cmd.Flags().Int32("reason", 0, "reason (int32)")
+	_ = cmd.MarkFlagRequired("reason")
+
+	return cmd
+}
+
 func newCmdComAndroidInternalViewIInputMethodManager_HideSoftInputFromServerForTest() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "hide-soft-input-from-server-for-test",
@@ -484,6 +755,335 @@ func newCmdComAndroidInternalViewIInputMethodManager_HideSoftInputFromServerForT
 	}
 
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalViewIInputMethodManager_StartInputOrWindowGainedFocus() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "start-input-or-window-gained-focus",
+		Short: "Call StartInputOrWindowGainedFocus(startInputReason int32, client IInputMethodClient, windowToken binder.IBinder, startInputFlags int32, softInputMode int32, windowFlags int32, editorInfo *EditorInfo, inputConnection *IRemoteInputConnection, remoteAccessibilityInputConnection *IRemoteAccessibilityInputConnection, unverifiedTargetSdkVersion int32, imeDispatcher ImeOnBackInvokedDispatcher) -> InputBindResult",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.view.IInputMethodManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := view.NewInputMethodManagerProxy(svc)
+
+			flagStartInputReason, err := cmd.Flags().GetInt32("startInputReason")
+			if err != nil {
+				return fmt.Errorf("reading flag startInputReason: %w", err)
+			}
+
+			flagClientName, err := cmd.Flags().GetString("client")
+			if err != nil {
+				return fmt.Errorf("reading flag client: %w", err)
+			}
+			flagClientBinder, err := conn.GetService(ctx, flagClientName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for client: %w", flagClientName, err)
+			}
+			var flagClient inputmethod.IInputMethodClient = inputmethod.NewInputMethodClientProxy(flagClientBinder)
+
+			flagWindowTokenName, err := cmd.Flags().GetString("windowToken")
+			if err != nil {
+				return fmt.Errorf("reading flag windowToken: %w", err)
+			}
+			flagWindowToken, err := conn.GetService(ctx, flagWindowTokenName)
+			if err != nil {
+				return fmt.Errorf("resolving binder %q: %w", flagWindowTokenName, err)
+			}
+
+			flagStartInputFlags, err := cmd.Flags().GetInt32("startInputFlags")
+			if err != nil {
+				return fmt.Errorf("reading flag startInputFlags: %w", err)
+			}
+
+			flagSoftInputMode, err := cmd.Flags().GetInt32("softInputMode")
+			if err != nil {
+				return fmt.Errorf("reading flag softInputMode: %w", err)
+			}
+
+			flagWindowFlags, err := cmd.Flags().GetInt32("windowFlags")
+			if err != nil {
+				return fmt.Errorf("reading flag windowFlags: %w", err)
+			}
+
+			var flagEditorInfoVal inputmethod2.EditorInfo
+			flagEditorInfo := &flagEditorInfoVal
+
+			flagInputConnectionName, err := cmd.Flags().GetString("inputConnection")
+			if err != nil {
+				return fmt.Errorf("reading flag inputConnection: %w", err)
+			}
+			flagInputConnectionBinder, err := conn.GetService(ctx, flagInputConnectionName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for inputConnection: %w", flagInputConnectionName, err)
+			}
+			var flagInputConnection inputmethod.IRemoteInputConnection = inputmethod.NewRemoteInputConnectionProxy(flagInputConnectionBinder)
+
+			flagRemoteAccessibilityInputConnectionName, err := cmd.Flags().GetString("remoteAccessibilityInputConnection")
+			if err != nil {
+				return fmt.Errorf("reading flag remoteAccessibilityInputConnection: %w", err)
+			}
+			flagRemoteAccessibilityInputConnectionBinder, err := conn.GetService(ctx, flagRemoteAccessibilityInputConnectionName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for remoteAccessibilityInputConnection: %w", flagRemoteAccessibilityInputConnectionName, err)
+			}
+			var flagRemoteAccessibilityInputConnection inputmethod.IRemoteAccessibilityInputConnection = inputmethod.NewRemoteAccessibilityInputConnectionProxy(flagRemoteAccessibilityInputConnectionBinder)
+
+			flagUnverifiedTargetSdkVersion, err := cmd.Flags().GetInt32("unverifiedTargetSdkVersion")
+			if err != nil {
+				return fmt.Errorf("reading flag unverifiedTargetSdkVersion: %w", err)
+			}
+
+			var flagImeDispatcher window.ImeOnBackInvokedDispatcher
+
+			result, err := svcProxy.StartInputOrWindowGainedFocus(ctx, flagStartInputReason, flagClient, flagWindowToken, flagStartInputFlags, flagSoftInputMode, flagWindowFlags, flagEditorInfo, flagInputConnection, flagRemoteAccessibilityInputConnection, flagUnverifiedTargetSdkVersion, flagImeDispatcher)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("startInputReason", 0, "startInputReason (int32)")
+	_ = cmd.MarkFlagRequired("startInputReason")
+	cmd.Flags().String("client", "", "client (service name for IInputMethodClient)")
+	_ = cmd.MarkFlagRequired("client")
+	cmd.Flags().String("windowToken", "", "windowToken (service name)")
+	_ = cmd.MarkFlagRequired("windowToken")
+	cmd.Flags().Int32("startInputFlags", 0, "startInputFlags (int32)")
+	_ = cmd.MarkFlagRequired("startInputFlags")
+	cmd.Flags().Int32("softInputMode", 0, "softInputMode (int32)")
+	_ = cmd.MarkFlagRequired("softInputMode")
+	cmd.Flags().Int32("windowFlags", 0, "windowFlags (int32)")
+	_ = cmd.MarkFlagRequired("windowFlags")
+	cmd.Flags().String("inputConnection", "", "inputConnection (service name for *IRemoteInputConnection)")
+	_ = cmd.MarkFlagRequired("inputConnection")
+	cmd.Flags().String("remoteAccessibilityInputConnection", "", "remoteAccessibilityInputConnection (service name for *IRemoteAccessibilityInputConnection)")
+	_ = cmd.MarkFlagRequired("remoteAccessibilityInputConnection")
+	cmd.Flags().Int32("unverifiedTargetSdkVersion", 0, "unverifiedTargetSdkVersion (int32)")
+	_ = cmd.MarkFlagRequired("unverifiedTargetSdkVersion")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalViewIInputMethodManager_StartInputOrWindowGainedFocusAsync() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "start-input-or-window-gained-focus-async",
+		Short: "Call StartInputOrWindowGainedFocusAsync(startInputReason int32, client IInputMethodClient, windowToken binder.IBinder, startInputFlags int32, softInputMode int32, windowFlags int32, editorInfo *EditorInfo, inputConnection *IRemoteInputConnection, remoteAccessibilityInputConnection *IRemoteAccessibilityInputConnection, unverifiedTargetSdkVersion int32, imeDispatcher ImeOnBackInvokedDispatcher, startInputSeq int32)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.view.IInputMethodManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := view.NewInputMethodManagerProxy(svc)
+
+			flagStartInputReason, err := cmd.Flags().GetInt32("startInputReason")
+			if err != nil {
+				return fmt.Errorf("reading flag startInputReason: %w", err)
+			}
+
+			flagClientName, err := cmd.Flags().GetString("client")
+			if err != nil {
+				return fmt.Errorf("reading flag client: %w", err)
+			}
+			flagClientBinder, err := conn.GetService(ctx, flagClientName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for client: %w", flagClientName, err)
+			}
+			var flagClient inputmethod.IInputMethodClient = inputmethod.NewInputMethodClientProxy(flagClientBinder)
+
+			flagWindowTokenName, err := cmd.Flags().GetString("windowToken")
+			if err != nil {
+				return fmt.Errorf("reading flag windowToken: %w", err)
+			}
+			flagWindowToken, err := conn.GetService(ctx, flagWindowTokenName)
+			if err != nil {
+				return fmt.Errorf("resolving binder %q: %w", flagWindowTokenName, err)
+			}
+
+			flagStartInputFlags, err := cmd.Flags().GetInt32("startInputFlags")
+			if err != nil {
+				return fmt.Errorf("reading flag startInputFlags: %w", err)
+			}
+
+			flagSoftInputMode, err := cmd.Flags().GetInt32("softInputMode")
+			if err != nil {
+				return fmt.Errorf("reading flag softInputMode: %w", err)
+			}
+
+			flagWindowFlags, err := cmd.Flags().GetInt32("windowFlags")
+			if err != nil {
+				return fmt.Errorf("reading flag windowFlags: %w", err)
+			}
+
+			var flagEditorInfoVal inputmethod2.EditorInfo
+			flagEditorInfo := &flagEditorInfoVal
+
+			flagInputConnectionName, err := cmd.Flags().GetString("inputConnection")
+			if err != nil {
+				return fmt.Errorf("reading flag inputConnection: %w", err)
+			}
+			flagInputConnectionBinder, err := conn.GetService(ctx, flagInputConnectionName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for inputConnection: %w", flagInputConnectionName, err)
+			}
+			var flagInputConnection inputmethod.IRemoteInputConnection = inputmethod.NewRemoteInputConnectionProxy(flagInputConnectionBinder)
+
+			flagRemoteAccessibilityInputConnectionName, err := cmd.Flags().GetString("remoteAccessibilityInputConnection")
+			if err != nil {
+				return fmt.Errorf("reading flag remoteAccessibilityInputConnection: %w", err)
+			}
+			flagRemoteAccessibilityInputConnectionBinder, err := conn.GetService(ctx, flagRemoteAccessibilityInputConnectionName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for remoteAccessibilityInputConnection: %w", flagRemoteAccessibilityInputConnectionName, err)
+			}
+			var flagRemoteAccessibilityInputConnection inputmethod.IRemoteAccessibilityInputConnection = inputmethod.NewRemoteAccessibilityInputConnectionProxy(flagRemoteAccessibilityInputConnectionBinder)
+
+			flagUnverifiedTargetSdkVersion, err := cmd.Flags().GetInt32("unverifiedTargetSdkVersion")
+			if err != nil {
+				return fmt.Errorf("reading flag unverifiedTargetSdkVersion: %w", err)
+			}
+
+			var flagImeDispatcher window.ImeOnBackInvokedDispatcher
+
+			flagStartInputSeq, err := cmd.Flags().GetInt32("startInputSeq")
+			if err != nil {
+				return fmt.Errorf("reading flag startInputSeq: %w", err)
+			}
+
+			err = svcProxy.StartInputOrWindowGainedFocusAsync(ctx, flagStartInputReason, flagClient, flagWindowToken, flagStartInputFlags, flagSoftInputMode, flagWindowFlags, flagEditorInfo, flagInputConnection, flagRemoteAccessibilityInputConnection, flagUnverifiedTargetSdkVersion, flagImeDispatcher, flagStartInputSeq)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("startInputReason", 0, "startInputReason (int32)")
+	_ = cmd.MarkFlagRequired("startInputReason")
+	cmd.Flags().String("client", "", "client (service name for IInputMethodClient)")
+	_ = cmd.MarkFlagRequired("client")
+	cmd.Flags().String("windowToken", "", "windowToken (service name)")
+	_ = cmd.MarkFlagRequired("windowToken")
+	cmd.Flags().Int32("startInputFlags", 0, "startInputFlags (int32)")
+	_ = cmd.MarkFlagRequired("startInputFlags")
+	cmd.Flags().Int32("softInputMode", 0, "softInputMode (int32)")
+	_ = cmd.MarkFlagRequired("softInputMode")
+	cmd.Flags().Int32("windowFlags", 0, "windowFlags (int32)")
+	_ = cmd.MarkFlagRequired("windowFlags")
+	cmd.Flags().String("inputConnection", "", "inputConnection (service name for *IRemoteInputConnection)")
+	_ = cmd.MarkFlagRequired("inputConnection")
+	cmd.Flags().String("remoteAccessibilityInputConnection", "", "remoteAccessibilityInputConnection (service name for *IRemoteAccessibilityInputConnection)")
+	_ = cmd.MarkFlagRequired("remoteAccessibilityInputConnection")
+	cmd.Flags().Int32("unverifiedTargetSdkVersion", 0, "unverifiedTargetSdkVersion (int32)")
+	_ = cmd.MarkFlagRequired("unverifiedTargetSdkVersion")
+	cmd.Flags().Int32("startInputSeq", 0, "startInputSeq (int32)")
+	_ = cmd.MarkFlagRequired("startInputSeq")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalViewIInputMethodManager_ShowInputMethodPickerFromClient() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "show-input-method-picker-from-client",
+		Short: "Call ShowInputMethodPickerFromClient(client IInputMethodClient, auxiliarySubtypeMode int32)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.view.IInputMethodManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := view.NewInputMethodManagerProxy(svc)
+
+			flagClientName, err := cmd.Flags().GetString("client")
+			if err != nil {
+				return fmt.Errorf("reading flag client: %w", err)
+			}
+			flagClientBinder, err := conn.GetService(ctx, flagClientName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for client: %w", flagClientName, err)
+			}
+			var flagClient inputmethod.IInputMethodClient = inputmethod.NewInputMethodClientProxy(flagClientBinder)
+
+			flagAuxiliarySubtypeMode, err := cmd.Flags().GetInt32("auxiliarySubtypeMode")
+			if err != nil {
+				return fmt.Errorf("reading flag auxiliarySubtypeMode: %w", err)
+			}
+
+			err = svcProxy.ShowInputMethodPickerFromClient(ctx, flagClient, flagAuxiliarySubtypeMode)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("client", "", "client (service name for IInputMethodClient)")
+	_ = cmd.MarkFlagRequired("client")
+	cmd.Flags().Int32("auxiliarySubtypeMode", 0, "auxiliarySubtypeMode (int32)")
+	_ = cmd.MarkFlagRequired("auxiliarySubtypeMode")
 
 	return cmd
 }
@@ -631,6 +1231,69 @@ func newCmdComAndroidInternalViewIInputMethodManager_GetCurrentInputMethodSubtyp
 	return cmd
 }
 
+func newCmdComAndroidInternalViewIInputMethodManager_SetAdditionalInputMethodSubtypes() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-additional-input-method-subtypes",
+		Short: "Call SetAdditionalInputMethodSubtypes(id string, subtypes []InputMethodSubtype)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.view.IInputMethodManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := view.NewInputMethodManagerProxy(svc)
+
+			flagId, err := cmd.Flags().GetString("id")
+			if err != nil {
+				return fmt.Errorf("reading flag id: %w", err)
+			}
+
+			flagSubtypesJSON, err := cmd.Flags().GetString("subtypes")
+			if err != nil {
+				return fmt.Errorf("reading flag subtypes: %w", err)
+			}
+			var flagSubtypes []inputmethod2.InputMethodSubtype
+			if flagSubtypesJSON != "" {
+				if err := json.Unmarshal([]byte(flagSubtypesJSON), &flagSubtypes); err != nil {
+					return fmt.Errorf("invalid JSON for subtypes: %w", err)
+				}
+			}
+
+			err = svcProxy.SetAdditionalInputMethodSubtypes(ctx, flagId, flagSubtypes)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("id", "", "id (string)")
+	_ = cmd.MarkFlagRequired("id")
+	cmd.Flags().String("subtypes", "", "subtypes (JSON []InputMethodSubtype)")
+	_ = cmd.MarkFlagRequired("subtypes")
+
+	return cmd
+}
+
 func newCmdComAndroidInternalViewIInputMethodManager_SetExplicitlyEnabledInputMethodSubtypes() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "set-explicitly-enabled-input-method-subtypes",
@@ -694,6 +1357,61 @@ func newCmdComAndroidInternalViewIInputMethodManager_SetExplicitlyEnabledInputMe
 	_ = cmd.MarkFlagRequired("imeId")
 	cmd.Flags().String("subtypeHashCodes", "", "subtypeHashCodes (comma-separated int32)")
 	_ = cmd.MarkFlagRequired("subtypeHashCodes")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalViewIInputMethodManager_GetInputMethodWindowVisibleHeight() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "get-input-method-window-visible-height",
+		Short: "Call GetInputMethodWindowVisibleHeight(client IInputMethodClient) -> int32",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.view.IInputMethodManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := view.NewInputMethodManagerProxy(svc)
+
+			flagClientName, err := cmd.Flags().GetString("client")
+			if err != nil {
+				return fmt.Errorf("reading flag client: %w", err)
+			}
+			flagClientBinder, err := conn.GetService(ctx, flagClientName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for client: %w", flagClientName, err)
+			}
+			var flagClient inputmethod.IInputMethodClient = inputmethod.NewInputMethodClientProxy(flagClientBinder)
+
+			result, err := svcProxy.GetInputMethodWindowVisibleHeight(ctx, flagClient)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("client", "", "client (service name for IInputMethodClient)")
+	_ = cmd.MarkFlagRequired("client")
 
 	return cmd
 }
@@ -1053,6 +1771,377 @@ func newCmdComAndroidInternalViewIInputMethodManager_StopImeTrace() *cobra.Comma
 	return cmd
 }
 
+func newCmdComAndroidInternalViewIInputMethodManager_StartStylusHandwriting() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "start-stylus-handwriting",
+		Short: "Call StartStylusHandwriting(client IInputMethodClient)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.view.IInputMethodManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := view.NewInputMethodManagerProxy(svc)
+
+			flagClientName, err := cmd.Flags().GetString("client")
+			if err != nil {
+				return fmt.Errorf("reading flag client: %w", err)
+			}
+			flagClientBinder, err := conn.GetService(ctx, flagClientName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for client: %w", flagClientName, err)
+			}
+			var flagClient inputmethod.IInputMethodClient = inputmethod.NewInputMethodClientProxy(flagClientBinder)
+
+			err = svcProxy.StartStylusHandwriting(ctx, flagClient)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("client", "", "client (service name for IInputMethodClient)")
+	_ = cmd.MarkFlagRequired("client")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalViewIInputMethodManager_StartConnectionlessStylusHandwriting() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "start-connectionless-stylus-handwriting",
+		Short: "Call StartConnectionlessStylusHandwriting(client IInputMethodClient, cursorAnchorInfo CursorAnchorInfo, delegatePackageName string, delegatorPackageName string, callback IConnectionlessHandwritingCallback)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.view.IInputMethodManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := view.NewInputMethodManagerProxy(svc)
+
+			flagClientName, err := cmd.Flags().GetString("client")
+			if err != nil {
+				return fmt.Errorf("reading flag client: %w", err)
+			}
+			flagClientBinder, err := conn.GetService(ctx, flagClientName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for client: %w", flagClientName, err)
+			}
+			var flagClient inputmethod.IInputMethodClient = inputmethod.NewInputMethodClientProxy(flagClientBinder)
+
+			var flagCursorAnchorInfo inputmethod2.CursorAnchorInfo
+
+			flagDelegatePackageName, err := cmd.Flags().GetString("delegatePackageName")
+			if err != nil {
+				return fmt.Errorf("reading flag delegatePackageName: %w", err)
+			}
+
+			flagDelegatorPackageName, err := cmd.Flags().GetString("delegatorPackageName")
+			if err != nil {
+				return fmt.Errorf("reading flag delegatorPackageName: %w", err)
+			}
+
+			flagCallbackName, err := cmd.Flags().GetString("callback")
+			if err != nil {
+				return fmt.Errorf("reading flag callback: %w", err)
+			}
+			flagCallbackBinder, err := conn.GetService(ctx, flagCallbackName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for callback: %w", flagCallbackName, err)
+			}
+			var flagCallback inputmethod.IConnectionlessHandwritingCallback = inputmethod.NewConnectionlessHandwritingCallbackProxy(flagCallbackBinder)
+
+			err = svcProxy.StartConnectionlessStylusHandwriting(ctx, flagClient, flagCursorAnchorInfo, flagDelegatePackageName, flagDelegatorPackageName, flagCallback)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("client", "", "client (service name for IInputMethodClient)")
+	_ = cmd.MarkFlagRequired("client")
+	cmd.Flags().String("delegatePackageName", "", "delegatePackageName (string)")
+	_ = cmd.MarkFlagRequired("delegatePackageName")
+	cmd.Flags().String("delegatorPackageName", "", "delegatorPackageName (string)")
+	_ = cmd.MarkFlagRequired("delegatorPackageName")
+	cmd.Flags().String("callback", "", "callback (service name for IConnectionlessHandwritingCallback)")
+	_ = cmd.MarkFlagRequired("callback")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalViewIInputMethodManager_PrepareStylusHandwritingDelegation() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "prepare-stylus-handwriting-delegation",
+		Short: "Call PrepareStylusHandwritingDelegation(client IInputMethodClient, delegatePackageName string, delegatorPackageName string)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.view.IInputMethodManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := view.NewInputMethodManagerProxy(svc)
+
+			flagClientName, err := cmd.Flags().GetString("client")
+			if err != nil {
+				return fmt.Errorf("reading flag client: %w", err)
+			}
+			flagClientBinder, err := conn.GetService(ctx, flagClientName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for client: %w", flagClientName, err)
+			}
+			var flagClient inputmethod.IInputMethodClient = inputmethod.NewInputMethodClientProxy(flagClientBinder)
+
+			flagDelegatePackageName, err := cmd.Flags().GetString("delegatePackageName")
+			if err != nil {
+				return fmt.Errorf("reading flag delegatePackageName: %w", err)
+			}
+
+			flagDelegatorPackageName, err := cmd.Flags().GetString("delegatorPackageName")
+			if err != nil {
+				return fmt.Errorf("reading flag delegatorPackageName: %w", err)
+			}
+
+			err = svcProxy.PrepareStylusHandwritingDelegation(ctx, flagClient, flagDelegatePackageName, flagDelegatorPackageName)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("client", "", "client (service name for IInputMethodClient)")
+	_ = cmd.MarkFlagRequired("client")
+	cmd.Flags().String("delegatePackageName", "", "delegatePackageName (string)")
+	_ = cmd.MarkFlagRequired("delegatePackageName")
+	cmd.Flags().String("delegatorPackageName", "", "delegatorPackageName (string)")
+	_ = cmd.MarkFlagRequired("delegatorPackageName")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalViewIInputMethodManager_AcceptStylusHandwritingDelegation() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "accept-stylus-handwriting-delegation",
+		Short: "Call AcceptStylusHandwritingDelegation(client IInputMethodClient, delegatePackageName string, delegatorPackageName string, flags int32) -> bool",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.view.IInputMethodManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := view.NewInputMethodManagerProxy(svc)
+
+			flagClientName, err := cmd.Flags().GetString("client")
+			if err != nil {
+				return fmt.Errorf("reading flag client: %w", err)
+			}
+			flagClientBinder, err := conn.GetService(ctx, flagClientName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for client: %w", flagClientName, err)
+			}
+			var flagClient inputmethod.IInputMethodClient = inputmethod.NewInputMethodClientProxy(flagClientBinder)
+
+			flagDelegatePackageName, err := cmd.Flags().GetString("delegatePackageName")
+			if err != nil {
+				return fmt.Errorf("reading flag delegatePackageName: %w", err)
+			}
+
+			flagDelegatorPackageName, err := cmd.Flags().GetString("delegatorPackageName")
+			if err != nil {
+				return fmt.Errorf("reading flag delegatorPackageName: %w", err)
+			}
+
+			flagFlags, err := cmd.Flags().GetInt32("flags")
+			if err != nil {
+				return fmt.Errorf("reading flag flags: %w", err)
+			}
+
+			result, err := svcProxy.AcceptStylusHandwritingDelegation(ctx, flagClient, flagDelegatePackageName, flagDelegatorPackageName, flagFlags)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("client", "", "client (service name for IInputMethodClient)")
+	_ = cmd.MarkFlagRequired("client")
+	cmd.Flags().String("delegatePackageName", "", "delegatePackageName (string)")
+	_ = cmd.MarkFlagRequired("delegatePackageName")
+	cmd.Flags().String("delegatorPackageName", "", "delegatorPackageName (string)")
+	_ = cmd.MarkFlagRequired("delegatorPackageName")
+	cmd.Flags().Int32("flags", 0, "flags (int32)")
+	_ = cmd.MarkFlagRequired("flags")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalViewIInputMethodManager_AcceptStylusHandwritingDelegationAsync() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "accept-stylus-handwriting-delegation-async",
+		Short: "Call AcceptStylusHandwritingDelegationAsync(client IInputMethodClient, delegatePackageName string, delegatorPackageName string, flags int32, callback IBooleanListener)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.view.IInputMethodManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := view.NewInputMethodManagerProxy(svc)
+
+			flagClientName, err := cmd.Flags().GetString("client")
+			if err != nil {
+				return fmt.Errorf("reading flag client: %w", err)
+			}
+			flagClientBinder, err := conn.GetService(ctx, flagClientName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for client: %w", flagClientName, err)
+			}
+			var flagClient inputmethod.IInputMethodClient = inputmethod.NewInputMethodClientProxy(flagClientBinder)
+
+			flagDelegatePackageName, err := cmd.Flags().GetString("delegatePackageName")
+			if err != nil {
+				return fmt.Errorf("reading flag delegatePackageName: %w", err)
+			}
+
+			flagDelegatorPackageName, err := cmd.Flags().GetString("delegatorPackageName")
+			if err != nil {
+				return fmt.Errorf("reading flag delegatorPackageName: %w", err)
+			}
+
+			flagFlags, err := cmd.Flags().GetInt32("flags")
+			if err != nil {
+				return fmt.Errorf("reading flag flags: %w", err)
+			}
+
+			flagCallbackName, err := cmd.Flags().GetString("callback")
+			if err != nil {
+				return fmt.Errorf("reading flag callback: %w", err)
+			}
+			flagCallbackBinder, err := conn.GetService(ctx, flagCallbackName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for callback: %w", flagCallbackName, err)
+			}
+			var flagCallback inputmethod.IBooleanListener = inputmethod.NewBooleanListenerProxy(flagCallbackBinder)
+
+			err = svcProxy.AcceptStylusHandwritingDelegationAsync(ctx, flagClient, flagDelegatePackageName, flagDelegatorPackageName, flagFlags, flagCallback)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("client", "", "client (service name for IInputMethodClient)")
+	_ = cmd.MarkFlagRequired("client")
+	cmd.Flags().String("delegatePackageName", "", "delegatePackageName (string)")
+	_ = cmd.MarkFlagRequired("delegatePackageName")
+	cmd.Flags().String("delegatorPackageName", "", "delegatorPackageName (string)")
+	_ = cmd.MarkFlagRequired("delegatorPackageName")
+	cmd.Flags().Int32("flags", 0, "flags (int32)")
+	_ = cmd.MarkFlagRequired("flags")
+	cmd.Flags().String("callback", "", "callback (service name for IBooleanListener)")
+	_ = cmd.MarkFlagRequired("callback")
+
+	return cmd
+}
+
 func newCmdComAndroidInternalViewIInputMethodManager_IsStylusHandwritingAvailableAsUser() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "is-stylus-handwriting-available-as-user",
@@ -1099,6 +2188,123 @@ func newCmdComAndroidInternalViewIInputMethodManager_IsStylusHandwritingAvailabl
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 	cmd.Flags().Bool("connectionless", false, "connectionless (bool)")
 	_ = cmd.MarkFlagRequired("connectionless")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalViewIInputMethodManager_AddVirtualStylusIdForTestSession() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "add-virtual-stylus-id-for-test-session",
+		Short: "Call AddVirtualStylusIdForTestSession(client IInputMethodClient)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.view.IInputMethodManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := view.NewInputMethodManagerProxy(svc)
+
+			flagClientName, err := cmd.Flags().GetString("client")
+			if err != nil {
+				return fmt.Errorf("reading flag client: %w", err)
+			}
+			flagClientBinder, err := conn.GetService(ctx, flagClientName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for client: %w", flagClientName, err)
+			}
+			var flagClient inputmethod.IInputMethodClient = inputmethod.NewInputMethodClientProxy(flagClientBinder)
+
+			err = svcProxy.AddVirtualStylusIdForTestSession(ctx, flagClient)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("client", "", "client (service name for IInputMethodClient)")
+	_ = cmd.MarkFlagRequired("client")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalViewIInputMethodManager_SetStylusWindowIdleTimeoutForTest() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-stylus-window-idle-timeout-for-test",
+		Short: "Call SetStylusWindowIdleTimeoutForTest(client IInputMethodClient, timeout int64)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.view.IInputMethodManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := view.NewInputMethodManagerProxy(svc)
+
+			flagClientName, err := cmd.Flags().GetString("client")
+			if err != nil {
+				return fmt.Errorf("reading flag client: %w", err)
+			}
+			flagClientBinder, err := conn.GetService(ctx, flagClientName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for client: %w", flagClientName, err)
+			}
+			var flagClient inputmethod.IInputMethodClient = inputmethod.NewInputMethodClientProxy(flagClientBinder)
+
+			flagTimeout, err := cmd.Flags().GetInt64("timeout")
+			if err != nil {
+				return fmt.Errorf("reading flag timeout: %w", err)
+			}
+
+			err = svcProxy.SetStylusWindowIdleTimeoutForTest(ctx, flagClient, flagTimeout)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("client", "", "client (service name for IInputMethodClient)")
+	_ = cmd.MarkFlagRequired("client")
+	cmd.Flags().Int64("timeout", 0, "timeout (int64)")
+	_ = cmd.MarkFlagRequired("timeout")
 
 	return cmd
 }

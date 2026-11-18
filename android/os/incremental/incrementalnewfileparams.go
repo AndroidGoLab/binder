@@ -1,6 +1,7 @@
 package incremental
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -16,6 +17,7 @@ type IncrementalNewFileParams struct {
 var _ parcel.Parcelable = (*IncrementalNewFileParams)(nil)
 
 func (s *IncrementalNewFileParams) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

@@ -10,11 +10,17 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: String
+            binding:
+                canonical: String
         - name: echo
           transaction_code_offset: 1
           params:
             - name: message
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: String
+            binding:
+                canonical: String

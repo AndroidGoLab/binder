@@ -10,177 +10,259 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: setSaturationLevel
           transaction_code_offset: 1
           params:
             - name: saturationLevel
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: setAppSaturationLevel
           transaction_code_offset: 2
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: saturationLevel
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
           annotations:
             - EnforcePermission
         - name: isSaturationActivated
           transaction_code_offset: 3
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
           annotations:
             - EnforcePermission
         - name: getTransformCapabilities
           transaction_code_offset: 4
           return_type:
             name: int
+            binding:
+                canonical: int
           annotations:
             - EnforcePermission
         - name: isNightDisplayActivated
           transaction_code_offset: 5
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: setNightDisplayActivated
           transaction_code_offset: 6
           params:
             - name: activated
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
           annotations:
             - EnforcePermission
         - name: getNightDisplayColorTemperature
           transaction_code_offset: 7
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: setNightDisplayColorTemperature
           transaction_code_offset: 8
           params:
             - name: temperature
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
           annotations:
             - EnforcePermission
         - name: getNightDisplayAutoMode
           transaction_code_offset: 9
           return_type:
             name: int
+            binding:
+                canonical: int
           annotations:
             - EnforcePermission
         - name: getNightDisplayAutoModeRaw
           transaction_code_offset: 10
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: setNightDisplayAutoMode
           transaction_code_offset: 11
           params:
             - name: autoMode
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
           annotations:
             - EnforcePermission
         - name: getNightDisplayCustomStartTime
           transaction_code_offset: 12
           return_type:
             name: Time
+            binding:
+                canonical: android.hardware.display.Time
+                package: android.hardware.display
+                type: Time
         - name: setNightDisplayCustomStartTime
           transaction_code_offset: 13
           params:
             - name: time
               type:
                 name: Time
+                binding:
+                    canonical: android.hardware.display.Time
+                    package: android.hardware.display
+                    type: Time
               direction: in
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
           annotations:
             - EnforcePermission
         - name: getNightDisplayCustomEndTime
           transaction_code_offset: 14
           return_type:
             name: Time
+            binding:
+                canonical: android.hardware.display.Time
+                package: android.hardware.display
+                type: Time
         - name: setNightDisplayCustomEndTime
           transaction_code_offset: 15
           params:
             - name: time
               type:
                 name: Time
+                binding:
+                    canonical: android.hardware.display.Time
+                    package: android.hardware.display
+                    type: Time
               direction: in
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
           annotations:
             - EnforcePermission
         - name: getColorMode
           transaction_code_offset: 16
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: setColorMode
           transaction_code_offset: 17
           params:
             - name: colorMode
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: isDisplayWhiteBalanceEnabled
           transaction_code_offset: 18
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: setDisplayWhiteBalanceEnabled
           transaction_code_offset: 19
           params:
             - name: enabled
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
           annotations:
             - EnforcePermission
         - name: isReduceBrightColorsActivated
           transaction_code_offset: 20
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: setReduceBrightColorsActivated
           transaction_code_offset: 21
           params:
             - name: activated
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
           annotations:
             - EnforcePermission
         - name: getReduceBrightColorsStrength
           transaction_code_offset: 22
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: setReduceBrightColorsStrength
           transaction_code_offset: 23
           params:
             - name: strength
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
           annotations:
             - EnforcePermission
         - name: getReduceBrightColorsOffsetFactor
           transaction_code_offset: 24
           return_type:
             name: float
+            binding:
+                canonical: float
     - name: IDeviceProductInfoConstants
       descriptor: android.hardware.display.IDeviceProductInfoConstants
       constants:
@@ -205,8 +287,14 @@ interfaces:
             - name: displayId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: DisplayInfo
+            binding:
+                canonical: android.view.DisplayInfo
+                package: android.view
+                type: DisplayInfo
           annotations:
             - UnsupportedAppUsage
         - name: getDisplayIds
@@ -215,8 +303,12 @@ interfaces:
             - name: includeDisabled
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: int
+            binding:
+                canonical: int
             is_array: true
         - name: isUidPresentOnDisplay
           transaction_code_offset: 2
@@ -224,42 +316,66 @@ interfaces:
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: displayId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: registerCallback
           transaction_code_offset: 3
           params:
             - name: callback
               type:
                 name: IDisplayManagerCallback
+                binding:
+                    canonical: android.hardware.display.IDisplayManagerCallback
+                    package: android.hardware.display
+                    type: IDisplayManagerCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: registerCallbackWithEventMask
           transaction_code_offset: 4
           params:
             - name: callback
               type:
                 name: IDisplayManagerCallback
+                binding:
+                    canonical: android.hardware.display.IDisplayManagerCallback
+                    package: android.hardware.display
+                    type: IDisplayManagerCallback
               direction: in
             - name: eventsMask
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: startWifiDisplayScan
           transaction_code_offset: 5
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: stopWifiDisplayScan
           transaction_code_offset: 6
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: connectWifiDisplay
@@ -268,57 +384,85 @@ interfaces:
             - name: address
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: disconnectWifiDisplay
           transaction_code_offset: 8
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: renameWifiDisplay
           transaction_code_offset: 9
           params:
             - name: address
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: alias
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: forgetWifiDisplay
           transaction_code_offset: 10
           params:
             - name: address
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: pauseWifiDisplay
           transaction_code_offset: 11
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: resumeWifiDisplay
           transaction_code_offset: 12
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: getWifiDisplayStatus
           transaction_code_offset: 13
           return_type:
             name: WifiDisplayStatus
+            binding:
+                canonical: android.hardware.display.WifiDisplayStatus
+                package: android.hardware.display
+                type: WifiDisplayStatus
         - name: setUserDisabledHdrTypes
           transaction_code_offset: 14
           params:
             - name: userDisabledTypes
               type:
                 name: int
+                binding:
+                    canonical: int
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: setAreUserDisabledHdrTypesAllowed
@@ -327,18 +471,26 @@ interfaces:
             - name: areUserDisabledHdrTypesAllowed
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: areUserDisabledHdrTypesAllowed
           transaction_code_offset: 16
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: getUserDisabledHdrTypes
           transaction_code_offset: 17
           return_type:
             name: int
+            binding:
+                canonical: int
             is_array: true
         - name: overrideHdrTypes
           transaction_code_offset: 18
@@ -346,24 +498,36 @@ interfaces:
             - name: displayId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: modes
               type:
                 name: int
+                binding:
+                    canonical: int
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: requestColorMode
           transaction_code_offset: 19
           params:
             - name: displayId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: colorMode
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: createVirtualDisplay
@@ -372,90 +536,156 @@ interfaces:
             - name: virtualDisplayConfig
               type:
                 name: VirtualDisplayConfig
+                binding:
+                    canonical: android.hardware.display.VirtualDisplayConfig
+                    package: android.hardware.display
+                    type: VirtualDisplayConfig
               direction: in
             - name: callback
               type:
                 name: IVirtualDisplayCallback
+                binding:
+                    canonical: android.hardware.display.IVirtualDisplayCallback
+                    package: android.hardware.display
+                    type: IVirtualDisplayCallback
               direction: in
             - name: projectionToken
               type:
                 name: IMediaProjection
+                binding:
+                    canonical: android.media.projection.IMediaProjection
+                    package: android.media.projection
+                    type: IMediaProjection
               direction: in
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: resizeVirtualDisplay
           transaction_code_offset: 21
           params:
             - name: token
               type:
                 name: IVirtualDisplayCallback
+                binding:
+                    canonical: android.hardware.display.IVirtualDisplayCallback
+                    package: android.hardware.display
+                    type: IVirtualDisplayCallback
               direction: in
             - name: width
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: height
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: densityDpi
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setVirtualDisplaySurface
           transaction_code_offset: 22
           params:
             - name: token
               type:
                 name: IVirtualDisplayCallback
+                binding:
+                    canonical: android.hardware.display.IVirtualDisplayCallback
+                    package: android.hardware.display
+                    type: IVirtualDisplayCallback
               direction: in
             - name: surface
               type:
                 name: Surface
+                binding:
+                    canonical: android.view.Surface
+                    package: android.view
+                    type: Surface
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: releaseVirtualDisplay
           transaction_code_offset: 23
           params:
             - name: token
               type:
                 name: IVirtualDisplayCallback
+                binding:
+                    canonical: android.hardware.display.IVirtualDisplayCallback
+                    package: android.hardware.display
+                    type: IVirtualDisplayCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setVirtualDisplayState
           transaction_code_offset: 24
           params:
             - name: token
               type:
                 name: IVirtualDisplayCallback
+                binding:
+                    canonical: android.hardware.display.IVirtualDisplayCallback
+                    package: android.hardware.display
+                    type: IVirtualDisplayCallback
               direction: in
             - name: isOn
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getStableDisplaySize
           transaction_code_offset: 25
           return_type:
             name: Point
+            binding:
+                canonical: android.graphics.Point
+                package: android.graphics
+                type: Point
         - name: getBrightnessEvents
           transaction_code_offset: 26
           params:
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: ParceledListSlice
+            binding:
+                canonical: android.content.pm.ParceledListSlice
+                package: android.content.pm
+                type: ParceledListSlice
           annotations:
             - EnforcePermission
         - name: getAmbientBrightnessStats
           transaction_code_offset: 27
           return_type:
             name: ParceledListSlice
+            binding:
+                canonical: android.content.pm.ParceledListSlice
+                package: android.content.pm
+                type: ParceledListSlice
           annotations:
             - EnforcePermission
         - name: setBrightnessConfigurationForUser
@@ -464,15 +694,25 @@ interfaces:
             - name: c
               type:
                 name: BrightnessConfiguration
+                binding:
+                    canonical: android.hardware.display.BrightnessConfiguration
+                    package: android.hardware.display
+                    type: BrightnessConfiguration
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: setBrightnessConfigurationForDisplay
@@ -481,18 +721,30 @@ interfaces:
             - name: c
               type:
                 name: BrightnessConfiguration
+                binding:
+                    canonical: android.hardware.display.BrightnessConfiguration
+                    package: android.hardware.display
+                    type: BrightnessConfiguration
               direction: in
             - name: uniqueDisplayId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: getBrightnessConfigurationForDisplay
@@ -501,11 +753,19 @@ interfaces:
             - name: uniqueDisplayId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: BrightnessConfiguration
+            binding:
+                canonical: android.hardware.display.BrightnessConfiguration
+                package: android.hardware.display
+                type: BrightnessConfiguration
           annotations:
             - EnforcePermission
         - name: getBrightnessConfigurationForUser
@@ -514,12 +774,22 @@ interfaces:
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: BrightnessConfiguration
+            binding:
+                canonical: android.hardware.display.BrightnessConfiguration
+                package: android.hardware.display
+                type: BrightnessConfiguration
         - name: getDefaultBrightnessConfiguration
           transaction_code_offset: 32
           return_type:
             name: BrightnessConfiguration
+            binding:
+                canonical: android.hardware.display.BrightnessConfiguration
+                package: android.hardware.display
+                type: BrightnessConfiguration
           annotations:
             - EnforcePermission
         - name: isMinimalPostProcessingRequested
@@ -528,19 +798,29 @@ interfaces:
             - name: displayId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: setTemporaryBrightness
           transaction_code_offset: 34
           params:
             - name: displayId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: brightness
               type:
                 name: float
+                binding:
+                    canonical: float
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: setBrightness
@@ -549,11 +829,17 @@ interfaces:
             - name: displayId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: brightness
               type:
                 name: float
+                binding:
+                    canonical: float
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: getBrightness
@@ -562,48 +848,76 @@ interfaces:
             - name: displayId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: float
+            binding:
+                canonical: float
         - name: setTemporaryAutoBrightnessAdjustment
           transaction_code_offset: 37
           params:
             - name: adjustment
               type:
                 name: float
+                binding:
+                    canonical: float
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: getMinimumBrightnessCurve
           transaction_code_offset: 38
           return_type:
             name: Curve
+            binding:
+                canonical: android.hardware.display.Curve
+                package: android.hardware.display
+                type: Curve
         - name: getBrightnessInfo
           transaction_code_offset: 39
           params:
             - name: displayId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: BrightnessInfo
+            binding:
+                canonical: android.hardware.display.BrightnessInfo
+                package: android.hardware.display
+                type: BrightnessInfo
           annotations:
             - EnforcePermission
         - name: getPreferredWideGamutColorSpaceId
           transaction_code_offset: 40
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: setUserPreferredDisplayMode
           transaction_code_offset: 41
           params:
             - name: displayId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: mode
               type:
                 name: Mode
+                binding:
+                    canonical: android.view.Display.Mode
+                    package: android.view
+                    type: Display.Mode
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: getUserPreferredDisplayMode
@@ -612,39 +926,67 @@ interfaces:
             - name: displayId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: Mode
+            binding:
+                canonical: android.view.Display.Mode
+                package: android.view
+                type: Display.Mode
         - name: getSystemPreferredDisplayMode
           transaction_code_offset: 43
           params:
             - name: displayId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: Mode
+            binding:
+                canonical: android.view.Display.Mode
+                package: android.view
+                type: Display.Mode
         - name: setHdrConversionMode
           transaction_code_offset: 44
           params:
             - name: hdrConversionMode
               type:
                 name: HdrConversionMode
+                binding:
+                    canonical: android.hardware.display.HdrConversionMode
+                    package: android.hardware.display
+                    type: HdrConversionMode
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - JavaPassthrough
         - name: getHdrConversionModeSetting
           transaction_code_offset: 45
           return_type:
             name: HdrConversionMode
+            binding:
+                canonical: android.hardware.display.HdrConversionMode
+                package: android.hardware.display
+                type: HdrConversionMode
         - name: getHdrConversionMode
           transaction_code_offset: 46
           return_type:
             name: HdrConversionMode
+            binding:
+                canonical: android.hardware.display.HdrConversionMode
+                package: android.hardware.display
+                type: HdrConversionMode
         - name: getSupportedHdrOutputTypes
           transaction_code_offset: 47
           return_type:
             name: int
+            binding:
+                canonical: int
             is_array: true
         - name: setShouldAlwaysRespectAppRequestedMode
           transaction_code_offset: 48
@@ -652,14 +994,20 @@ interfaces:
             - name: enabled
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: shouldAlwaysRespectAppRequestedMode
           transaction_code_offset: 49
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
           annotations:
             - EnforcePermission
         - name: setRefreshRateSwitchingType
@@ -668,46 +1016,72 @@ interfaces:
             - name: newValue
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: getRefreshRateSwitchingType
           transaction_code_offset: 51
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: getDisplayDecorationSupport
           transaction_code_offset: 52
           params:
             - name: displayId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: DisplayDecorationSupport
+            binding:
+                canonical: android.hardware.graphics.common.DisplayDecorationSupport
+                package: android.hardware.graphics.common
+                type: DisplayDecorationSupport
         - name: setDisplayIdToMirror
           transaction_code_offset: 53
           params:
             - name: token
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
               direction: in
             - name: displayId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getOverlaySupport
           transaction_code_offset: 54
           return_type:
             name: OverlayProperties
+            binding:
+                canonical: android.hardware.OverlayProperties
+                package: android.hardware
+                type: OverlayProperties
         - name: enableConnectedDisplay
           transaction_code_offset: 55
           params:
             - name: displayId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: disableConnectedDisplay
@@ -716,8 +1090,12 @@ interfaces:
             - name: displayId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
     - name: IDisplayManagerCallback
@@ -730,11 +1108,17 @@ interfaces:
             - name: displayId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: event
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IVirtualDisplayCallback
       descriptor: android.hardware.display.IVirtualDisplayCallback
       oneway: true
@@ -743,14 +1127,20 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onResumed
           transaction_code_offset: 1
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onStopped
           transaction_code_offset: 2
           return_type:
             name: void
+            binding:
+                canonical: void
 parcelables:
     - name: AmbientBrightnessDayStats
       java_wire_format:

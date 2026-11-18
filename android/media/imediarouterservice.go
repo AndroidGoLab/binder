@@ -159,6 +159,10 @@ func (p *MediaRouterServiceProxy) RegisterClientAsUser(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMediaRouterService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceRegisterClientAsUser)
@@ -168,7 +172,9 @@ func (p *MediaRouterServiceProxy) RegisterClientAsUser(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, client.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteString16(packageName)
 		_data.WriteInt32(_identity.UserID)
 	} else {
@@ -176,7 +182,9 @@ func (p *MediaRouterServiceProxy) RegisterClientAsUser(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, client.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteString16(packageName)
 			case 2:
@@ -195,6 +203,11 @@ func (p *MediaRouterServiceProxy) RegisterClientAsUser(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -208,6 +221,10 @@ func (p *MediaRouterServiceProxy) UnregisterClient(
 	client IMediaRouterClient,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMediaRouterService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceUnregisterClient)
@@ -215,13 +232,17 @@ func (p *MediaRouterServiceProxy) UnregisterClient(
 		"Landroid/media/IMediaRouterClient;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, client.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, client.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -236,6 +257,11 @@ func (p *MediaRouterServiceProxy) UnregisterClient(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -250,6 +276,10 @@ func (p *MediaRouterServiceProxy) RegisterClientGroupId(
 	groupId string,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMediaRouterService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceRegisterClientGroupId)
@@ -258,14 +288,18 @@ func (p *MediaRouterServiceProxy) RegisterClientGroupId(
 		"Ljava/lang/String;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, client.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteString16(groupId)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, client.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteString16(groupId)
 			}
@@ -282,6 +316,11 @@ func (p *MediaRouterServiceProxy) RegisterClientGroupId(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -296,6 +335,10 @@ func (p *MediaRouterServiceProxy) GetState(
 ) (MediaRouterClientState, error) {
 	var _result MediaRouterClientState
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMediaRouterService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceGetState)
@@ -303,13 +346,17 @@ func (p *MediaRouterServiceProxy) GetState(
 		"Landroid/media/IMediaRouterClient;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, client.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, client.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -324,6 +371,11 @@ func (p *MediaRouterServiceProxy) GetState(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -338,6 +390,7 @@ func (p *MediaRouterServiceProxy) GetState(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -347,6 +400,10 @@ func (p *MediaRouterServiceProxy) IsPlaybackActive(
 ) (bool, error) {
 	var _result bool
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMediaRouterService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceIsPlaybackActive)
@@ -354,13 +411,17 @@ func (p *MediaRouterServiceProxy) IsPlaybackActive(
 		"Landroid/media/IMediaRouterClient;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, client.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, client.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -375,6 +436,11 @@ func (p *MediaRouterServiceProxy) IsPlaybackActive(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -384,6 +450,7 @@ func (p *MediaRouterServiceProxy) IsPlaybackActive(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -393,6 +460,10 @@ func (p *MediaRouterServiceProxy) SetBluetoothA2dpOn(
 	on bool,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMediaRouterService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceSetBluetoothA2dpOn)
@@ -401,14 +472,18 @@ func (p *MediaRouterServiceProxy) SetBluetoothA2dpOn(
 		"Z",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, client.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteBool(on)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, client.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteBool(on)
 			}
@@ -425,6 +500,11 @@ func (p *MediaRouterServiceProxy) SetBluetoothA2dpOn(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -440,6 +520,10 @@ func (p *MediaRouterServiceProxy) SetDiscoveryRequest(
 	activeScan bool,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMediaRouterService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceSetDiscoveryRequest)
@@ -449,7 +533,9 @@ func (p *MediaRouterServiceProxy) SetDiscoveryRequest(
 		"Z",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, client.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(routeTypes)
 		_data.WriteBool(activeScan)
 	} else {
@@ -457,7 +543,9 @@ func (p *MediaRouterServiceProxy) SetDiscoveryRequest(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, client.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(routeTypes)
 			case 2:
@@ -476,6 +564,11 @@ func (p *MediaRouterServiceProxy) SetDiscoveryRequest(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -491,6 +584,10 @@ func (p *MediaRouterServiceProxy) SetSelectedRoute(
 	explicit bool,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMediaRouterService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceSetSelectedRoute)
@@ -500,7 +597,9 @@ func (p *MediaRouterServiceProxy) SetSelectedRoute(
 		"Z",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, client.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteString16(routeId)
 		_data.WriteBool(explicit)
 	} else {
@@ -508,7 +607,9 @@ func (p *MediaRouterServiceProxy) SetSelectedRoute(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, client.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteString16(routeId)
 			case 2:
@@ -527,6 +628,11 @@ func (p *MediaRouterServiceProxy) SetSelectedRoute(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -542,6 +648,10 @@ func (p *MediaRouterServiceProxy) RequestSetVolume(
 	volume int32,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMediaRouterService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceRequestSetVolume)
@@ -551,7 +661,9 @@ func (p *MediaRouterServiceProxy) RequestSetVolume(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, client.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteString16(routeId)
 		_data.WriteInt32(volume)
 	} else {
@@ -559,7 +671,9 @@ func (p *MediaRouterServiceProxy) RequestSetVolume(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, client.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteString16(routeId)
 			case 2:
@@ -578,6 +692,11 @@ func (p *MediaRouterServiceProxy) RequestSetVolume(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -593,6 +712,10 @@ func (p *MediaRouterServiceProxy) RequestUpdateVolume(
 	direction int32,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMediaRouterService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceRequestUpdateVolume)
@@ -602,7 +725,9 @@ func (p *MediaRouterServiceProxy) RequestUpdateVolume(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, client.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteString16(routeId)
 		_data.WriteInt32(direction)
 	} else {
@@ -610,7 +735,9 @@ func (p *MediaRouterServiceProxy) RequestUpdateVolume(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, client.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteString16(routeId)
 			case 2:
@@ -629,6 +756,11 @@ func (p *MediaRouterServiceProxy) RequestUpdateVolume(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -642,6 +774,10 @@ func (p *MediaRouterServiceProxy) GetSystemRoutes(
 ) ([]MediaRoute2Info, error) {
 	var _result []MediaRoute2Info
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMediaRouterService)
 
@@ -655,6 +791,11 @@ func (p *MediaRouterServiceProxy) GetSystemRoutes(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -682,6 +823,7 @@ func (p *MediaRouterServiceProxy) GetSystemRoutes(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -717,6 +859,7 @@ func (p *MediaRouterServiceProxy) GetSystemSessionInfo(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -726,6 +869,10 @@ func (p *MediaRouterServiceProxy) RegisterRouter2(
 	packageName string,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMediaRouterService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceRegisterRouter2)
@@ -734,14 +881,18 @@ func (p *MediaRouterServiceProxy) RegisterRouter2(
 		"Ljava/lang/String;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, router.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(router), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteString16(packageName)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, router.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(router), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteString16(packageName)
 			}
@@ -758,6 +909,11 @@ func (p *MediaRouterServiceProxy) RegisterRouter2(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -771,6 +927,10 @@ func (p *MediaRouterServiceProxy) UnregisterRouter2(
 	router IMediaRouter2,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMediaRouterService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceUnregisterRouter2)
@@ -778,13 +938,17 @@ func (p *MediaRouterServiceProxy) UnregisterRouter2(
 		"Landroid/media/IMediaRouter2;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, router.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(router), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, router.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(router), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -799,6 +963,11 @@ func (p *MediaRouterServiceProxy) UnregisterRouter2(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -813,6 +982,10 @@ func (p *MediaRouterServiceProxy) UpdateScanningStateWithRouter2(
 	scanningState int32,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMediaRouterService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceUpdateScanningStateWithRouter2)
@@ -821,14 +994,18 @@ func (p *MediaRouterServiceProxy) UpdateScanningStateWithRouter2(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, router.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(router), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(scanningState)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, router.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(router), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(scanningState)
 			}
@@ -845,6 +1022,11 @@ func (p *MediaRouterServiceProxy) UpdateScanningStateWithRouter2(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -859,6 +1041,10 @@ func (p *MediaRouterServiceProxy) SetDiscoveryRequestWithRouter2(
 	preference RouteDiscoveryPreference,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMediaRouterService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceSetDiscoveryRequestWithRouter2)
@@ -867,9 +1053,11 @@ func (p *MediaRouterServiceProxy) SetDiscoveryRequestWithRouter2(
 		"Landroid/media/RouteDiscoveryPreference;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, router.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(router), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(1)
-		if _err := preference.MarshalParcel(_data); _err != nil {
+		if _err := preference.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -877,10 +1065,12 @@ func (p *MediaRouterServiceProxy) SetDiscoveryRequestWithRouter2(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, router.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(router), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := preference.MarshalParcel(_data); _err != nil {
+				if _err := preference.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -897,6 +1087,11 @@ func (p *MediaRouterServiceProxy) SetDiscoveryRequestWithRouter2(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -911,6 +1106,10 @@ func (p *MediaRouterServiceProxy) SetRouteListingPreference(
 	routeListingPreference *RouteListingPreference,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMediaRouterService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceSetRouteListingPreference)
@@ -919,10 +1118,12 @@ func (p *MediaRouterServiceProxy) SetRouteListingPreference(
 		"Landroid/media/RouteListingPreference;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, router.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(router), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		if routeListingPreference != nil {
 			_data.WriteInt32(1)
-			if _err := (*routeListingPreference).MarshalParcel(_data); _err != nil {
+			if _err := (*routeListingPreference).MarshalParcel(ctx, _data); _err != nil {
 				return _err
 			}
 		} else {
@@ -933,11 +1134,13 @@ func (p *MediaRouterServiceProxy) SetRouteListingPreference(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, router.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(router), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				if routeListingPreference != nil {
 					_data.WriteInt32(1)
-					if _err := (*routeListingPreference).MarshalParcel(_data); _err != nil {
+					if _err := (*routeListingPreference).MarshalParcel(ctx, _data); _err != nil {
 						return _err
 					}
 				} else {
@@ -957,6 +1160,11 @@ func (p *MediaRouterServiceProxy) SetRouteListingPreference(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -972,6 +1180,10 @@ func (p *MediaRouterServiceProxy) SetRouteVolumeWithRouter2(
 	volume int32,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMediaRouterService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceSetRouteVolumeWithRouter2)
@@ -981,9 +1193,11 @@ func (p *MediaRouterServiceProxy) SetRouteVolumeWithRouter2(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, router.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(router), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(1)
-		if _err := route.MarshalParcel(_data); _err != nil {
+		if _err := route.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(volume)
@@ -992,10 +1206,12 @@ func (p *MediaRouterServiceProxy) SetRouteVolumeWithRouter2(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, router.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(router), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := route.MarshalParcel(_data); _err != nil {
+				if _err := route.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
@@ -1014,6 +1230,11 @@ func (p *MediaRouterServiceProxy) SetRouteVolumeWithRouter2(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1034,6 +1255,10 @@ func (p *MediaRouterServiceProxy) RequestCreateSessionWithRouter2(
 	transferInitiatorPackageName string,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMediaRouterService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceRequestCreateSessionWithRouter2)
@@ -1048,27 +1273,29 @@ func (p *MediaRouterServiceProxy) RequestCreateSessionWithRouter2(
 		"Ljava/lang/String;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, router.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(router), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(requestId)
 		_data.WriteInt64(managerRequestId)
 		_data.WriteInt32(1)
-		if _err := oldSession.MarshalParcel(_data); _err != nil {
+		if _err := oldSession.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := route.MarshalParcel(_data); _err != nil {
+		if _err := route.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		if sessionHints != nil {
 			_data.WriteInt32(1)
-			if _err := (*sessionHints).MarshalParcel(_data); _err != nil {
+			if _err := (*sessionHints).MarshalParcel(ctx, _data); _err != nil {
 				return _err
 			}
 		} else {
 			_data.WriteInt32(-1)
 		}
 		_data.WriteInt32(1)
-		if _err := transferInitiatorUserHandle.MarshalParcel(_data); _err != nil {
+		if _err := transferInitiatorUserHandle.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(transferInitiatorPackageName)
@@ -1077,25 +1304,27 @@ func (p *MediaRouterServiceProxy) RequestCreateSessionWithRouter2(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, router.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(router), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(requestId)
 			case 2:
 				_data.WriteInt64(managerRequestId)
 			case 3:
 				_data.WriteInt32(1)
-				if _err := oldSession.MarshalParcel(_data); _err != nil {
+				if _err := oldSession.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 4:
 				_data.WriteInt32(1)
-				if _err := route.MarshalParcel(_data); _err != nil {
+				if _err := route.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 5:
 				if sessionHints != nil {
 					_data.WriteInt32(1)
-					if _err := (*sessionHints).MarshalParcel(_data); _err != nil {
+					if _err := (*sessionHints).MarshalParcel(ctx, _data); _err != nil {
 						return _err
 					}
 				} else {
@@ -1103,7 +1332,7 @@ func (p *MediaRouterServiceProxy) RequestCreateSessionWithRouter2(
 				}
 			case 6:
 				_data.WriteInt32(1)
-				if _err := transferInitiatorUserHandle.MarshalParcel(_data); _err != nil {
+				if _err := transferInitiatorUserHandle.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 7:
@@ -1122,6 +1351,11 @@ func (p *MediaRouterServiceProxy) RequestCreateSessionWithRouter2(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1137,6 +1371,10 @@ func (p *MediaRouterServiceProxy) SelectRouteWithRouter2(
 	route MediaRoute2Info,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMediaRouterService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceSelectRouteWithRouter2)
@@ -1146,10 +1384,12 @@ func (p *MediaRouterServiceProxy) SelectRouteWithRouter2(
 		"Landroid/media/MediaRoute2Info;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, router.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(router), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteString16(sessionId)
 		_data.WriteInt32(1)
-		if _err := route.MarshalParcel(_data); _err != nil {
+		if _err := route.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -1157,12 +1397,14 @@ func (p *MediaRouterServiceProxy) SelectRouteWithRouter2(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, router.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(router), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteString16(sessionId)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := route.MarshalParcel(_data); _err != nil {
+				if _err := route.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1179,6 +1421,11 @@ func (p *MediaRouterServiceProxy) SelectRouteWithRouter2(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1194,6 +1441,10 @@ func (p *MediaRouterServiceProxy) DeselectRouteWithRouter2(
 	route MediaRoute2Info,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMediaRouterService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceDeselectRouteWithRouter2)
@@ -1203,10 +1454,12 @@ func (p *MediaRouterServiceProxy) DeselectRouteWithRouter2(
 		"Landroid/media/MediaRoute2Info;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, router.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(router), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteString16(sessionId)
 		_data.WriteInt32(1)
-		if _err := route.MarshalParcel(_data); _err != nil {
+		if _err := route.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -1214,12 +1467,14 @@ func (p *MediaRouterServiceProxy) DeselectRouteWithRouter2(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, router.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(router), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteString16(sessionId)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := route.MarshalParcel(_data); _err != nil {
+				if _err := route.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1236,6 +1491,11 @@ func (p *MediaRouterServiceProxy) DeselectRouteWithRouter2(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1251,6 +1511,10 @@ func (p *MediaRouterServiceProxy) TransferToRouteWithRouter2(
 	route MediaRoute2Info,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMediaRouterService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceTransferToRouteWithRouter2)
@@ -1260,10 +1524,12 @@ func (p *MediaRouterServiceProxy) TransferToRouteWithRouter2(
 		"Landroid/media/MediaRoute2Info;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, router.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(router), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteString16(sessionId)
 		_data.WriteInt32(1)
-		if _err := route.MarshalParcel(_data); _err != nil {
+		if _err := route.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -1271,12 +1537,14 @@ func (p *MediaRouterServiceProxy) TransferToRouteWithRouter2(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, router.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(router), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteString16(sessionId)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := route.MarshalParcel(_data); _err != nil {
+				if _err := route.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1293,6 +1561,11 @@ func (p *MediaRouterServiceProxy) TransferToRouteWithRouter2(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1308,6 +1581,10 @@ func (p *MediaRouterServiceProxy) SetSessionVolumeWithRouter2(
 	volume int32,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMediaRouterService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceSetSessionVolumeWithRouter2)
@@ -1317,7 +1594,9 @@ func (p *MediaRouterServiceProxy) SetSessionVolumeWithRouter2(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, router.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(router), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteString16(sessionId)
 		_data.WriteInt32(volume)
 	} else {
@@ -1325,7 +1604,9 @@ func (p *MediaRouterServiceProxy) SetSessionVolumeWithRouter2(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, router.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(router), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteString16(sessionId)
 			case 2:
@@ -1344,6 +1625,11 @@ func (p *MediaRouterServiceProxy) SetSessionVolumeWithRouter2(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1358,6 +1644,10 @@ func (p *MediaRouterServiceProxy) ReleaseSessionWithRouter2(
 	sessionId string,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMediaRouterService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceReleaseSessionWithRouter2)
@@ -1366,14 +1656,18 @@ func (p *MediaRouterServiceProxy) ReleaseSessionWithRouter2(
 		"Ljava/lang/String;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, router.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(router), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteString16(sessionId)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, router.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(router), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteString16(sessionId)
 			}
@@ -1390,6 +1684,11 @@ func (p *MediaRouterServiceProxy) ReleaseSessionWithRouter2(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1404,6 +1703,10 @@ func (p *MediaRouterServiceProxy) GetRemoteSessions(
 ) ([]RoutingSessionInfo, error) {
 	var _result []RoutingSessionInfo
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMediaRouterService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceGetRemoteSessions)
@@ -1411,13 +1714,17 @@ func (p *MediaRouterServiceProxy) GetRemoteSessions(
 		"Landroid/media/IMediaRouter2Manager;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, manager.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(manager), p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, manager.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(manager), p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -1432,6 +1739,11 @@ func (p *MediaRouterServiceProxy) GetRemoteSessions(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1459,6 +1771,7 @@ func (p *MediaRouterServiceProxy) GetRemoteSessions(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1510,6 +1823,7 @@ func (p *MediaRouterServiceProxy) GetSystemSessionInfoForPackage(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1519,6 +1833,10 @@ func (p *MediaRouterServiceProxy) RegisterManager(
 	packageName string,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMediaRouterService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceRegisterManager)
@@ -1527,14 +1845,18 @@ func (p *MediaRouterServiceProxy) RegisterManager(
 		"Ljava/lang/String;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, manager.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(manager), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteString16(packageName)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, manager.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(manager), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteString16(packageName)
 			}
@@ -1551,6 +1873,11 @@ func (p *MediaRouterServiceProxy) RegisterManager(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1567,6 +1894,10 @@ func (p *MediaRouterServiceProxy) RegisterProxyRouter(
 	targetUser os.UserHandle,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMediaRouterService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceRegisterProxyRouter)
@@ -1577,11 +1908,13 @@ func (p *MediaRouterServiceProxy) RegisterProxyRouter(
 		"Landroid/os/UserHandle;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, manager.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(manager), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteString16(callingPackageName)
 		_data.WriteString16(targetPackageName)
 		_data.WriteInt32(1)
-		if _err := targetUser.MarshalParcel(_data); _err != nil {
+		if _err := targetUser.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -1589,14 +1922,16 @@ func (p *MediaRouterServiceProxy) RegisterProxyRouter(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, manager.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(manager), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteString16(callingPackageName)
 			case 2:
 				_data.WriteString16(targetPackageName)
 			case 3:
 				_data.WriteInt32(1)
-				if _err := targetUser.MarshalParcel(_data); _err != nil {
+				if _err := targetUser.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1613,6 +1948,11 @@ func (p *MediaRouterServiceProxy) RegisterProxyRouter(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1626,6 +1966,10 @@ func (p *MediaRouterServiceProxy) UnregisterManager(
 	manager IMediaRouter2Manager,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMediaRouterService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceUnregisterManager)
@@ -1633,13 +1977,17 @@ func (p *MediaRouterServiceProxy) UnregisterManager(
 		"Landroid/media/IMediaRouter2Manager;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, manager.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(manager), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, manager.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(manager), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -1654,6 +2002,11 @@ func (p *MediaRouterServiceProxy) UnregisterManager(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1670,6 +2023,10 @@ func (p *MediaRouterServiceProxy) SetRouteVolumeWithManager(
 	volume int32,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMediaRouterService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceSetRouteVolumeWithManager)
@@ -1680,10 +2037,12 @@ func (p *MediaRouterServiceProxy) SetRouteVolumeWithManager(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, manager.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(manager), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(requestId)
 		_data.WriteInt32(1)
-		if _err := route.MarshalParcel(_data); _err != nil {
+		if _err := route.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(volume)
@@ -1692,12 +2051,14 @@ func (p *MediaRouterServiceProxy) SetRouteVolumeWithManager(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, manager.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(manager), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(requestId)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := route.MarshalParcel(_data); _err != nil {
+				if _err := route.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 3:
@@ -1716,6 +2077,11 @@ func (p *MediaRouterServiceProxy) SetRouteVolumeWithManager(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1730,6 +2096,10 @@ func (p *MediaRouterServiceProxy) UpdateScanningState(
 	scanningState int32,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMediaRouterService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceUpdateScanningState)
@@ -1738,14 +2108,18 @@ func (p *MediaRouterServiceProxy) UpdateScanningState(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, manager.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(manager), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(scanningState)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, manager.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(manager), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(scanningState)
 			}
@@ -1762,6 +2136,11 @@ func (p *MediaRouterServiceProxy) UpdateScanningState(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1780,6 +2159,10 @@ func (p *MediaRouterServiceProxy) RequestCreateSessionWithManager(
 	transferInitiatorPackageName string,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMediaRouterService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceRequestCreateSessionWithManager)
@@ -1792,22 +2175,24 @@ func (p *MediaRouterServiceProxy) RequestCreateSessionWithManager(
 		"Ljava/lang/String;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, manager.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(manager), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(requestId)
 		_data.WriteInt32(1)
-		if _err := oldSession.MarshalParcel(_data); _err != nil {
+		if _err := oldSession.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		if route != nil {
 			_data.WriteInt32(1)
-			if _err := (*route).MarshalParcel(_data); _err != nil {
+			if _err := (*route).MarshalParcel(ctx, _data); _err != nil {
 				return _err
 			}
 		} else {
 			_data.WriteInt32(-1)
 		}
 		_data.WriteInt32(1)
-		if _err := transferInitiatorUserHandle.MarshalParcel(_data); _err != nil {
+		if _err := transferInitiatorUserHandle.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(transferInitiatorPackageName)
@@ -1816,18 +2201,20 @@ func (p *MediaRouterServiceProxy) RequestCreateSessionWithManager(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, manager.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(manager), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(requestId)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := oldSession.MarshalParcel(_data); _err != nil {
+				if _err := oldSession.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 3:
 				if route != nil {
 					_data.WriteInt32(1)
-					if _err := (*route).MarshalParcel(_data); _err != nil {
+					if _err := (*route).MarshalParcel(ctx, _data); _err != nil {
 						return _err
 					}
 				} else {
@@ -1835,7 +2222,7 @@ func (p *MediaRouterServiceProxy) RequestCreateSessionWithManager(
 				}
 			case 4:
 				_data.WriteInt32(1)
-				if _err := transferInitiatorUserHandle.MarshalParcel(_data); _err != nil {
+				if _err := transferInitiatorUserHandle.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 5:
@@ -1854,6 +2241,11 @@ func (p *MediaRouterServiceProxy) RequestCreateSessionWithManager(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1870,6 +2262,10 @@ func (p *MediaRouterServiceProxy) SelectRouteWithManager(
 	route MediaRoute2Info,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMediaRouterService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceSelectRouteWithManager)
@@ -1880,11 +2276,13 @@ func (p *MediaRouterServiceProxy) SelectRouteWithManager(
 		"Landroid/media/MediaRoute2Info;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, manager.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(manager), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(requestId)
 		_data.WriteString16(sessionId)
 		_data.WriteInt32(1)
-		if _err := route.MarshalParcel(_data); _err != nil {
+		if _err := route.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -1892,14 +2290,16 @@ func (p *MediaRouterServiceProxy) SelectRouteWithManager(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, manager.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(manager), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(requestId)
 			case 2:
 				_data.WriteString16(sessionId)
 			case 3:
 				_data.WriteInt32(1)
-				if _err := route.MarshalParcel(_data); _err != nil {
+				if _err := route.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1916,6 +2316,11 @@ func (p *MediaRouterServiceProxy) SelectRouteWithManager(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1932,6 +2337,10 @@ func (p *MediaRouterServiceProxy) DeselectRouteWithManager(
 	route MediaRoute2Info,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMediaRouterService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceDeselectRouteWithManager)
@@ -1942,11 +2351,13 @@ func (p *MediaRouterServiceProxy) DeselectRouteWithManager(
 		"Landroid/media/MediaRoute2Info;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, manager.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(manager), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(requestId)
 		_data.WriteString16(sessionId)
 		_data.WriteInt32(1)
-		if _err := route.MarshalParcel(_data); _err != nil {
+		if _err := route.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -1954,14 +2365,16 @@ func (p *MediaRouterServiceProxy) DeselectRouteWithManager(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, manager.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(manager), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(requestId)
 			case 2:
 				_data.WriteString16(sessionId)
 			case 3:
 				_data.WriteInt32(1)
-				if _err := route.MarshalParcel(_data); _err != nil {
+				if _err := route.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1978,6 +2391,11 @@ func (p *MediaRouterServiceProxy) DeselectRouteWithManager(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1996,6 +2414,10 @@ func (p *MediaRouterServiceProxy) TransferToRouteWithManager(
 	transferInitiatorPackageName string,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMediaRouterService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceTransferToRouteWithManager)
@@ -2008,15 +2430,17 @@ func (p *MediaRouterServiceProxy) TransferToRouteWithManager(
 		"Ljava/lang/String;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, manager.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(manager), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(requestId)
 		_data.WriteString16(sessionId)
 		_data.WriteInt32(1)
-		if _err := route.MarshalParcel(_data); _err != nil {
+		if _err := route.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := transferInitiatorUserHandle.MarshalParcel(_data); _err != nil {
+		if _err := transferInitiatorUserHandle.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(transferInitiatorPackageName)
@@ -2025,19 +2449,21 @@ func (p *MediaRouterServiceProxy) TransferToRouteWithManager(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, manager.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(manager), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(requestId)
 			case 2:
 				_data.WriteString16(sessionId)
 			case 3:
 				_data.WriteInt32(1)
-				if _err := route.MarshalParcel(_data); _err != nil {
+				if _err := route.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 4:
 				_data.WriteInt32(1)
-				if _err := transferInitiatorUserHandle.MarshalParcel(_data); _err != nil {
+				if _err := transferInitiatorUserHandle.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 5:
@@ -2056,6 +2482,11 @@ func (p *MediaRouterServiceProxy) TransferToRouteWithManager(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -2072,6 +2503,10 @@ func (p *MediaRouterServiceProxy) SetSessionVolumeWithManager(
 	volume int32,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMediaRouterService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceSetSessionVolumeWithManager)
@@ -2082,7 +2517,9 @@ func (p *MediaRouterServiceProxy) SetSessionVolumeWithManager(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, manager.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(manager), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(requestId)
 		_data.WriteString16(sessionId)
 		_data.WriteInt32(volume)
@@ -2091,7 +2528,9 @@ func (p *MediaRouterServiceProxy) SetSessionVolumeWithManager(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, manager.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(manager), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(requestId)
 			case 2:
@@ -2112,6 +2551,11 @@ func (p *MediaRouterServiceProxy) SetSessionVolumeWithManager(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -2127,6 +2571,10 @@ func (p *MediaRouterServiceProxy) ReleaseSessionWithManager(
 	sessionId string,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMediaRouterService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaRouterService, MethodIMediaRouterServiceReleaseSessionWithManager)
@@ -2136,7 +2584,9 @@ func (p *MediaRouterServiceProxy) ReleaseSessionWithManager(
 		"Ljava/lang/String;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, manager.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(manager), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(requestId)
 		_data.WriteString16(sessionId)
 	} else {
@@ -2144,7 +2594,9 @@ func (p *MediaRouterServiceProxy) ReleaseSessionWithManager(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, manager.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(manager), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(requestId)
 			case 2:
@@ -2163,6 +2615,11 @@ func (p *MediaRouterServiceProxy) ReleaseSessionWithManager(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -2214,6 +2671,7 @@ func (p *MediaRouterServiceProxy) ShowMediaOutputSwitcher(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2243,11 +2701,13 @@ func (s *MediaRouterServiceStub) OnTransaction(
 	case TransactionIMediaRouterServiceRegisterClientAsUser:
 		var _arg_client IMediaRouterClient
 		{
-			_clientHandle, _err := _data.ReadStrongBinder()
+			_clientBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_client = NewMediaRouterClientProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _clientHandle))
+			if _clientBinder != nil {
+				_arg_client = NewMediaRouterClientProxy(_clientBinder)
+			}
 		}
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
@@ -2258,37 +2718,63 @@ func (s *MediaRouterServiceStub) OnTransaction(
 		}
 		_err = s.Impl.RegisterClientAsUser(ctx, _arg_client, _arg_packageName)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIMediaRouterServiceUnregisterClient:
 		var _arg_client IMediaRouterClient
 		{
-			_clientHandle, _err := _data.ReadStrongBinder()
+			_clientBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_client = NewMediaRouterClientProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _clientHandle))
+			if _clientBinder != nil {
+				_arg_client = NewMediaRouterClientProxy(_clientBinder)
+			}
 		}
 		_err := s.Impl.UnregisterClient(ctx, _arg_client)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIMediaRouterServiceRegisterClientGroupId:
 		var _arg_client IMediaRouterClient
 		{
-			_clientHandle, _err := _data.ReadStrongBinder()
+			_clientBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_client = NewMediaRouterClientProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _clientHandle))
+			if _clientBinder != nil {
+				_arg_client = NewMediaRouterClientProxy(_clientBinder)
+			}
 		}
 		_arg_groupId, _err := _data.ReadString16()
 		if _err != nil {
@@ -2296,59 +2782,98 @@ func (s *MediaRouterServiceStub) OnTransaction(
 		}
 		_err = s.Impl.RegisterClientGroupId(ctx, _arg_client, _arg_groupId)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIMediaRouterServiceGetState:
 		var _arg_client IMediaRouterClient
 		{
-			_clientHandle, _err := _data.ReadStrongBinder()
+			_clientBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_client = NewMediaRouterClientProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _clientHandle))
+			if _clientBinder != nil {
+				_arg_client = NewMediaRouterClientProxy(_clientBinder)
+			}
 		}
 		_result, _err := s.Impl.GetState(ctx, _arg_client)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIMediaRouterServiceIsPlaybackActive:
 		var _arg_client IMediaRouterClient
 		{
-			_clientHandle, _err := _data.ReadStrongBinder()
+			_clientBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_client = NewMediaRouterClientProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _clientHandle))
+			if _clientBinder != nil {
+				_arg_client = NewMediaRouterClientProxy(_clientBinder)
+			}
 		}
 		_result, _err := s.Impl.IsPlaybackActive(ctx, _arg_client)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteBool(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIMediaRouterServiceSetBluetoothA2dpOn:
 		var _arg_client IMediaRouterClient
 		{
-			_clientHandle, _err := _data.ReadStrongBinder()
+			_clientBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_client = NewMediaRouterClientProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _clientHandle))
+			if _clientBinder != nil {
+				_arg_client = NewMediaRouterClientProxy(_clientBinder)
+			}
 		}
 		_arg_on, _err := _data.ReadBool()
 		if _err != nil {
@@ -2356,20 +2881,33 @@ func (s *MediaRouterServiceStub) OnTransaction(
 		}
 		_err = s.Impl.SetBluetoothA2dpOn(ctx, _arg_client, _arg_on)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIMediaRouterServiceSetDiscoveryRequest:
 		var _arg_client IMediaRouterClient
 		{
-			_clientHandle, _err := _data.ReadStrongBinder()
+			_clientBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_client = NewMediaRouterClientProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _clientHandle))
+			if _clientBinder != nil {
+				_arg_client = NewMediaRouterClientProxy(_clientBinder)
+			}
 		}
 		_arg_routeTypes, _err := _data.ReadInt32()
 		if _err != nil {
@@ -2381,20 +2919,33 @@ func (s *MediaRouterServiceStub) OnTransaction(
 		}
 		_err = s.Impl.SetDiscoveryRequest(ctx, _arg_client, _arg_routeTypes, _arg_activeScan)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIMediaRouterServiceSetSelectedRoute:
 		var _arg_client IMediaRouterClient
 		{
-			_clientHandle, _err := _data.ReadStrongBinder()
+			_clientBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_client = NewMediaRouterClientProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _clientHandle))
+			if _clientBinder != nil {
+				_arg_client = NewMediaRouterClientProxy(_clientBinder)
+			}
 		}
 		_arg_routeId, _err := _data.ReadString16()
 		if _err != nil {
@@ -2406,20 +2957,33 @@ func (s *MediaRouterServiceStub) OnTransaction(
 		}
 		_err = s.Impl.SetSelectedRoute(ctx, _arg_client, _arg_routeId, _arg_explicit)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIMediaRouterServiceRequestSetVolume:
 		var _arg_client IMediaRouterClient
 		{
-			_clientHandle, _err := _data.ReadStrongBinder()
+			_clientBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_client = NewMediaRouterClientProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _clientHandle))
+			if _clientBinder != nil {
+				_arg_client = NewMediaRouterClientProxy(_clientBinder)
+			}
 		}
 		_arg_routeId, _err := _data.ReadString16()
 		if _err != nil {
@@ -2431,20 +2995,33 @@ func (s *MediaRouterServiceStub) OnTransaction(
 		}
 		_err = s.Impl.RequestSetVolume(ctx, _arg_client, _arg_routeId, _arg_volume)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIMediaRouterServiceRequestUpdateVolume:
 		var _arg_client IMediaRouterClient
 		{
-			_clientHandle, _err := _data.ReadStrongBinder()
+			_clientBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_client = NewMediaRouterClientProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _clientHandle))
+			if _clientBinder != nil {
+				_arg_client = NewMediaRouterClientProxy(_clientBinder)
+			}
 		}
 		_arg_routeId, _err := _data.ReadString16()
 		if _err != nil {
@@ -2456,17 +3033,38 @@ func (s *MediaRouterServiceStub) OnTransaction(
 		}
 		_err = s.Impl.RequestUpdateVolume(ctx, _arg_client, _arg_routeId, _arg_direction)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIMediaRouterServiceGetSystemRoutes:
 		_result, _err := s.Impl.GetSystemRoutes(ctx)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
@@ -2476,11 +3074,12 @@ func (s *MediaRouterServiceStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIMediaRouterServiceGetSystemSessionInfo:
 		_result, _err := s.Impl.GetSystemSessionInfo(ctx)
@@ -2491,18 +3090,20 @@ func (s *MediaRouterServiceStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
 	case TransactionIMediaRouterServiceRegisterRouter2:
 		var _arg_router IMediaRouter2
 		{
-			_routerHandle, _err := _data.ReadStrongBinder()
+			_routerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_router = NewMediaRouter2Proxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _routerHandle))
+			if _routerBinder != nil {
+				_arg_router = NewMediaRouter2Proxy(_routerBinder)
+			}
 		}
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
@@ -2510,37 +3111,63 @@ func (s *MediaRouterServiceStub) OnTransaction(
 		}
 		_err = s.Impl.RegisterRouter2(ctx, _arg_router, _arg_packageName)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIMediaRouterServiceUnregisterRouter2:
 		var _arg_router IMediaRouter2
 		{
-			_routerHandle, _err := _data.ReadStrongBinder()
+			_routerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_router = NewMediaRouter2Proxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _routerHandle))
+			if _routerBinder != nil {
+				_arg_router = NewMediaRouter2Proxy(_routerBinder)
+			}
 		}
 		_err := s.Impl.UnregisterRouter2(ctx, _arg_router)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIMediaRouterServiceUpdateScanningStateWithRouter2:
 		var _arg_router IMediaRouter2
 		{
-			_routerHandle, _err := _data.ReadStrongBinder()
+			_routerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_router = NewMediaRouter2Proxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _routerHandle))
+			if _routerBinder != nil {
+				_arg_router = NewMediaRouter2Proxy(_routerBinder)
+			}
 		}
 		_arg_scanningState, _err := _data.ReadInt32()
 		if _err != nil {
@@ -2548,20 +3175,33 @@ func (s *MediaRouterServiceStub) OnTransaction(
 		}
 		_err = s.Impl.UpdateScanningStateWithRouter2(ctx, _arg_router, _arg_scanningState)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIMediaRouterServiceSetDiscoveryRequestWithRouter2:
 		var _arg_router IMediaRouter2
 		{
-			_routerHandle, _err := _data.ReadStrongBinder()
+			_routerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_router = NewMediaRouter2Proxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _routerHandle))
+			if _routerBinder != nil {
+				_arg_router = NewMediaRouter2Proxy(_routerBinder)
+			}
 		}
 		var _arg_preference RouteDiscoveryPreference
 		{
@@ -2577,20 +3217,33 @@ func (s *MediaRouterServiceStub) OnTransaction(
 		}
 		_err := s.Impl.SetDiscoveryRequestWithRouter2(ctx, _arg_router, _arg_preference)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIMediaRouterServiceSetRouteListingPreference:
 		var _arg_router IMediaRouter2
 		{
-			_routerHandle, _err := _data.ReadStrongBinder()
+			_routerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_router = NewMediaRouter2Proxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _routerHandle))
+			if _routerBinder != nil {
+				_arg_router = NewMediaRouter2Proxy(_routerBinder)
+			}
 		}
 		var _arg_routeListingPreference *RouteListingPreference
 		{
@@ -2607,20 +3260,33 @@ func (s *MediaRouterServiceStub) OnTransaction(
 		}
 		_err := s.Impl.SetRouteListingPreference(ctx, _arg_router, _arg_routeListingPreference)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIMediaRouterServiceSetRouteVolumeWithRouter2:
 		var _arg_router IMediaRouter2
 		{
-			_routerHandle, _err := _data.ReadStrongBinder()
+			_routerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_router = NewMediaRouter2Proxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _routerHandle))
+			if _routerBinder != nil {
+				_arg_router = NewMediaRouter2Proxy(_routerBinder)
+			}
 		}
 		var _arg_route MediaRoute2Info
 		{
@@ -2640,20 +3306,33 @@ func (s *MediaRouterServiceStub) OnTransaction(
 		}
 		_err = s.Impl.SetRouteVolumeWithRouter2(ctx, _arg_router, _arg_route, _arg_volume)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIMediaRouterServiceRequestCreateSessionWithRouter2:
 		var _arg_router IMediaRouter2
 		{
-			_routerHandle, _err := _data.ReadStrongBinder()
+			_routerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_router = NewMediaRouter2Proxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _routerHandle))
+			if _routerBinder != nil {
+				_arg_router = NewMediaRouter2Proxy(_routerBinder)
+			}
 		}
 		_arg_requestId, _err := _data.ReadInt32()
 		if _err != nil {
@@ -2718,20 +3397,33 @@ func (s *MediaRouterServiceStub) OnTransaction(
 		}
 		_err = s.Impl.RequestCreateSessionWithRouter2(ctx, _arg_router, _arg_requestId, _arg_managerRequestId, _arg_oldSession, _arg_route, _arg_sessionHints, _arg_transferInitiatorUserHandle, _arg_transferInitiatorPackageName)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIMediaRouterServiceSelectRouteWithRouter2:
 		var _arg_router IMediaRouter2
 		{
-			_routerHandle, _err := _data.ReadStrongBinder()
+			_routerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_router = NewMediaRouter2Proxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _routerHandle))
+			if _routerBinder != nil {
+				_arg_router = NewMediaRouter2Proxy(_routerBinder)
+			}
 		}
 		_arg_sessionId, _err := _data.ReadString16()
 		if _err != nil {
@@ -2751,20 +3443,33 @@ func (s *MediaRouterServiceStub) OnTransaction(
 		}
 		_err = s.Impl.SelectRouteWithRouter2(ctx, _arg_router, _arg_sessionId, _arg_route)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIMediaRouterServiceDeselectRouteWithRouter2:
 		var _arg_router IMediaRouter2
 		{
-			_routerHandle, _err := _data.ReadStrongBinder()
+			_routerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_router = NewMediaRouter2Proxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _routerHandle))
+			if _routerBinder != nil {
+				_arg_router = NewMediaRouter2Proxy(_routerBinder)
+			}
 		}
 		_arg_sessionId, _err := _data.ReadString16()
 		if _err != nil {
@@ -2784,20 +3489,33 @@ func (s *MediaRouterServiceStub) OnTransaction(
 		}
 		_err = s.Impl.DeselectRouteWithRouter2(ctx, _arg_router, _arg_sessionId, _arg_route)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIMediaRouterServiceTransferToRouteWithRouter2:
 		var _arg_router IMediaRouter2
 		{
-			_routerHandle, _err := _data.ReadStrongBinder()
+			_routerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_router = NewMediaRouter2Proxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _routerHandle))
+			if _routerBinder != nil {
+				_arg_router = NewMediaRouter2Proxy(_routerBinder)
+			}
 		}
 		_arg_sessionId, _err := _data.ReadString16()
 		if _err != nil {
@@ -2817,20 +3535,33 @@ func (s *MediaRouterServiceStub) OnTransaction(
 		}
 		_err = s.Impl.TransferToRouteWithRouter2(ctx, _arg_router, _arg_sessionId, _arg_route)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIMediaRouterServiceSetSessionVolumeWithRouter2:
 		var _arg_router IMediaRouter2
 		{
-			_routerHandle, _err := _data.ReadStrongBinder()
+			_routerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_router = NewMediaRouter2Proxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _routerHandle))
+			if _routerBinder != nil {
+				_arg_router = NewMediaRouter2Proxy(_routerBinder)
+			}
 		}
 		_arg_sessionId, _err := _data.ReadString16()
 		if _err != nil {
@@ -2842,20 +3573,33 @@ func (s *MediaRouterServiceStub) OnTransaction(
 		}
 		_err = s.Impl.SetSessionVolumeWithRouter2(ctx, _arg_router, _arg_sessionId, _arg_volume)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIMediaRouterServiceReleaseSessionWithRouter2:
 		var _arg_router IMediaRouter2
 		{
-			_routerHandle, _err := _data.ReadStrongBinder()
+			_routerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_router = NewMediaRouter2Proxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _routerHandle))
+			if _routerBinder != nil {
+				_arg_router = NewMediaRouter2Proxy(_routerBinder)
+			}
 		}
 		_arg_sessionId, _err := _data.ReadString16()
 		if _err != nil {
@@ -2863,25 +3607,48 @@ func (s *MediaRouterServiceStub) OnTransaction(
 		}
 		_err = s.Impl.ReleaseSessionWithRouter2(ctx, _arg_router, _arg_sessionId)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIMediaRouterServiceGetRemoteSessions:
 		var _arg_manager IMediaRouter2Manager
 		{
-			_managerHandle, _err := _data.ReadStrongBinder()
+			_managerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_manager = NewMediaRouter2ManagerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _managerHandle))
+			if _managerBinder != nil {
+				_arg_manager = NewMediaRouter2ManagerProxy(_managerBinder)
+			}
 		}
 		_result, _err := s.Impl.GetRemoteSessions(ctx, _arg_manager)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
@@ -2891,11 +3658,12 @@ func (s *MediaRouterServiceStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIMediaRouterServiceGetSystemSessionInfoForPackage:
 		_arg_packageName, _err := _data.ReadString16()
@@ -2910,18 +3678,20 @@ func (s *MediaRouterServiceStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
 	case TransactionIMediaRouterServiceRegisterManager:
 		var _arg_manager IMediaRouter2Manager
 		{
-			_managerHandle, _err := _data.ReadStrongBinder()
+			_managerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_manager = NewMediaRouter2ManagerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _managerHandle))
+			if _managerBinder != nil {
+				_arg_manager = NewMediaRouter2ManagerProxy(_managerBinder)
+			}
 		}
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
@@ -2929,20 +3699,33 @@ func (s *MediaRouterServiceStub) OnTransaction(
 		}
 		_err = s.Impl.RegisterManager(ctx, _arg_manager, _arg_packageName)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIMediaRouterServiceRegisterProxyRouter:
 		var _arg_manager IMediaRouter2Manager
 		{
-			_managerHandle, _err := _data.ReadStrongBinder()
+			_managerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_manager = NewMediaRouter2ManagerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _managerHandle))
+			if _managerBinder != nil {
+				_arg_manager = NewMediaRouter2ManagerProxy(_managerBinder)
+			}
 		}
 		_arg_callingPackageName, _err := _data.ReadString16()
 		if _err != nil {
@@ -2966,37 +3749,63 @@ func (s *MediaRouterServiceStub) OnTransaction(
 		}
 		_err = s.Impl.RegisterProxyRouter(ctx, _arg_manager, _arg_callingPackageName, _arg_targetPackageName, _arg_targetUser)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIMediaRouterServiceUnregisterManager:
 		var _arg_manager IMediaRouter2Manager
 		{
-			_managerHandle, _err := _data.ReadStrongBinder()
+			_managerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_manager = NewMediaRouter2ManagerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _managerHandle))
+			if _managerBinder != nil {
+				_arg_manager = NewMediaRouter2ManagerProxy(_managerBinder)
+			}
 		}
 		_err := s.Impl.UnregisterManager(ctx, _arg_manager)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIMediaRouterServiceSetRouteVolumeWithManager:
 		var _arg_manager IMediaRouter2Manager
 		{
-			_managerHandle, _err := _data.ReadStrongBinder()
+			_managerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_manager = NewMediaRouter2ManagerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _managerHandle))
+			if _managerBinder != nil {
+				_arg_manager = NewMediaRouter2ManagerProxy(_managerBinder)
+			}
 		}
 		_arg_requestId, _err := _data.ReadInt32()
 		if _err != nil {
@@ -3020,20 +3829,33 @@ func (s *MediaRouterServiceStub) OnTransaction(
 		}
 		_err = s.Impl.SetRouteVolumeWithManager(ctx, _arg_manager, _arg_requestId, _arg_route, _arg_volume)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIMediaRouterServiceUpdateScanningState:
 		var _arg_manager IMediaRouter2Manager
 		{
-			_managerHandle, _err := _data.ReadStrongBinder()
+			_managerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_manager = NewMediaRouter2ManagerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _managerHandle))
+			if _managerBinder != nil {
+				_arg_manager = NewMediaRouter2ManagerProxy(_managerBinder)
+			}
 		}
 		_arg_scanningState, _err := _data.ReadInt32()
 		if _err != nil {
@@ -3041,20 +3863,33 @@ func (s *MediaRouterServiceStub) OnTransaction(
 		}
 		_err = s.Impl.UpdateScanningState(ctx, _arg_manager, _arg_scanningState)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIMediaRouterServiceRequestCreateSessionWithManager:
 		var _arg_manager IMediaRouter2Manager
 		{
-			_managerHandle, _err := _data.ReadStrongBinder()
+			_managerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_manager = NewMediaRouter2ManagerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _managerHandle))
+			if _managerBinder != nil {
+				_arg_manager = NewMediaRouter2ManagerProxy(_managerBinder)
+			}
 		}
 		_arg_requestId, _err := _data.ReadInt32()
 		if _err != nil {
@@ -3103,20 +3938,33 @@ func (s *MediaRouterServiceStub) OnTransaction(
 		}
 		_err = s.Impl.RequestCreateSessionWithManager(ctx, _arg_manager, _arg_requestId, _arg_oldSession, _arg_route, _arg_transferInitiatorUserHandle, _arg_transferInitiatorPackageName)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIMediaRouterServiceSelectRouteWithManager:
 		var _arg_manager IMediaRouter2Manager
 		{
-			_managerHandle, _err := _data.ReadStrongBinder()
+			_managerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_manager = NewMediaRouter2ManagerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _managerHandle))
+			if _managerBinder != nil {
+				_arg_manager = NewMediaRouter2ManagerProxy(_managerBinder)
+			}
 		}
 		_arg_requestId, _err := _data.ReadInt32()
 		if _err != nil {
@@ -3140,20 +3988,33 @@ func (s *MediaRouterServiceStub) OnTransaction(
 		}
 		_err = s.Impl.SelectRouteWithManager(ctx, _arg_manager, _arg_requestId, _arg_sessionId, _arg_route)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIMediaRouterServiceDeselectRouteWithManager:
 		var _arg_manager IMediaRouter2Manager
 		{
-			_managerHandle, _err := _data.ReadStrongBinder()
+			_managerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_manager = NewMediaRouter2ManagerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _managerHandle))
+			if _managerBinder != nil {
+				_arg_manager = NewMediaRouter2ManagerProxy(_managerBinder)
+			}
 		}
 		_arg_requestId, _err := _data.ReadInt32()
 		if _err != nil {
@@ -3177,20 +4038,33 @@ func (s *MediaRouterServiceStub) OnTransaction(
 		}
 		_err = s.Impl.DeselectRouteWithManager(ctx, _arg_manager, _arg_requestId, _arg_sessionId, _arg_route)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIMediaRouterServiceTransferToRouteWithManager:
 		var _arg_manager IMediaRouter2Manager
 		{
-			_managerHandle, _err := _data.ReadStrongBinder()
+			_managerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_manager = NewMediaRouter2ManagerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _managerHandle))
+			if _managerBinder != nil {
+				_arg_manager = NewMediaRouter2ManagerProxy(_managerBinder)
+			}
 		}
 		_arg_requestId, _err := _data.ReadInt32()
 		if _err != nil {
@@ -3230,20 +4104,33 @@ func (s *MediaRouterServiceStub) OnTransaction(
 		}
 		_err = s.Impl.TransferToRouteWithManager(ctx, _arg_manager, _arg_requestId, _arg_sessionId, _arg_route, _arg_transferInitiatorUserHandle, _arg_transferInitiatorPackageName)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIMediaRouterServiceSetSessionVolumeWithManager:
 		var _arg_manager IMediaRouter2Manager
 		{
-			_managerHandle, _err := _data.ReadStrongBinder()
+			_managerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_manager = NewMediaRouter2ManagerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _managerHandle))
+			if _managerBinder != nil {
+				_arg_manager = NewMediaRouter2ManagerProxy(_managerBinder)
+			}
 		}
 		_arg_requestId, _err := _data.ReadInt32()
 		if _err != nil {
@@ -3259,20 +4146,33 @@ func (s *MediaRouterServiceStub) OnTransaction(
 		}
 		_err = s.Impl.SetSessionVolumeWithManager(ctx, _arg_manager, _arg_requestId, _arg_sessionId, _arg_volume)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIMediaRouterServiceReleaseSessionWithManager:
 		var _arg_manager IMediaRouter2Manager
 		{
-			_managerHandle, _err := _data.ReadStrongBinder()
+			_managerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_manager = NewMediaRouter2ManagerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _managerHandle))
+			if _managerBinder != nil {
+				_arg_manager = NewMediaRouter2ManagerProxy(_managerBinder)
+			}
 		}
 		_arg_requestId, _err := _data.ReadInt32()
 		if _err != nil {
@@ -3284,11 +4184,22 @@ func (s *MediaRouterServiceStub) OnTransaction(
 		}
 		_err = s.Impl.ReleaseSessionWithManager(ctx, _arg_manager, _arg_requestId, _arg_sessionId)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIMediaRouterServiceShowMediaOutputSwitcher:
 		_arg_packageName, _err := _data.ReadString16()

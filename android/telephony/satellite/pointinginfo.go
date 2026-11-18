@@ -1,6 +1,7 @@
 package satellite
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type PointingInfo struct {
 var _ parcel.Parcelable = (*PointingInfo)(nil)
 
 func (s *PointingInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteFloat32(s.SatelliteAzimuthDegrees)

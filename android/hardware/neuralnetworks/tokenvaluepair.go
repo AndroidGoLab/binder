@@ -1,6 +1,7 @@
 package neuralnetworks
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type TokenValuePair struct {
 var _ parcel.Parcelable = (*TokenValuePair)(nil)
 
 func (s *TokenValuePair) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

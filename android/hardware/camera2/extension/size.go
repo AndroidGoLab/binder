@@ -1,6 +1,7 @@
 package extension
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type Size struct {
 var _ parcel.Parcelable = (*Size)(nil)
 
 func (s *Size) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

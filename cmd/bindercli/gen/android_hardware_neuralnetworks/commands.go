@@ -73,6 +73,8 @@ func newCmdAndroidHardwareNeuralnetworksIBuffer_CopyFrom() *cobra.Command {
 			svcProxy := neuralnetworks.NewBufferProxy(svc)
 
 			var flagSrc neuralnetworks.Memory
+			_src_tag, _ := cmd.Flags().GetInt32("src-tag")
+			flagSrc.Tag = neuralnetworks.MemoryTag(_src_tag)
 			flagSrc.Ashmem.Fd, _ = cmd.Flags().GetInt32("src-ashmem-fd")
 			flagSrc.Ashmem.Size, _ = cmd.Flags().GetInt64("src-ashmem-size")
 			flagSrc.MappableFile.Length, _ = cmd.Flags().GetInt64("src-mappable-file-length")
@@ -134,6 +136,7 @@ func newCmdAndroidHardwareNeuralnetworksIBuffer_CopyFrom() *cobra.Command {
 	}
 
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("src-tag", 0, "src.Tag (enum)")
 	cmd.Flags().Int32("src-ashmem-fd", 0, "src-ashmem.Fd (int32)")
 	cmd.Flags().Int64("src-ashmem-size", 0, "src-ashmem.Size (int64)")
 	cmd.Flags().Int64("src-mappable-file-length", 0, "src-mappable-file.Length (int64)")
@@ -181,6 +184,8 @@ func newCmdAndroidHardwareNeuralnetworksIBuffer_CopyTo() *cobra.Command {
 			svcProxy := neuralnetworks.NewBufferProxy(svc)
 
 			var flagDst neuralnetworks.Memory
+			_dst_tag, _ := cmd.Flags().GetInt32("dst-tag")
+			flagDst.Tag = neuralnetworks.MemoryTag(_dst_tag)
 			flagDst.Ashmem.Fd, _ = cmd.Flags().GetInt32("dst-ashmem-fd")
 			flagDst.Ashmem.Size, _ = cmd.Flags().GetInt64("dst-ashmem-size")
 			flagDst.MappableFile.Length, _ = cmd.Flags().GetInt64("dst-mappable-file-length")
@@ -227,6 +232,7 @@ func newCmdAndroidHardwareNeuralnetworksIBuffer_CopyTo() *cobra.Command {
 	}
 
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("dst-tag", 0, "dst.Tag (enum)")
 	cmd.Flags().Int32("dst-ashmem-fd", 0, "dst-ashmem.Fd (int32)")
 	cmd.Flags().Int64("dst-ashmem-size", 0, "dst-ashmem.Size (int64)")
 	cmd.Flags().Int64("dst-mappable-file-length", 0, "dst-mappable-file.Length (int64)")

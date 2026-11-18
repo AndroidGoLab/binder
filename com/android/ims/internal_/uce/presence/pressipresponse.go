@@ -1,6 +1,7 @@
 package presence
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -17,6 +18,7 @@ type PresSipResponse struct {
 var _ parcel.Parcelable = (*PresSipResponse)(nil)
 
 func (s *PresSipResponse) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.RequestId)

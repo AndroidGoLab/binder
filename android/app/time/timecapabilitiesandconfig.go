@@ -1,6 +1,7 @@
 package time
 
 import (
+	"context"
 	res "github.com/AndroidGoLab/binder/android/content/res"
 	neuralnetworks "github.com/AndroidGoLab/binder/android/hardware/neuralnetworks"
 	"github.com/AndroidGoLab/binder/parcel"
@@ -16,11 +17,12 @@ type TimeCapabilitiesAndConfig struct {
 var _ parcel.Parcelable = (*TimeCapabilitiesAndConfig)(nil)
 
 func (s *TimeCapabilitiesAndConfig) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	if s.Capabilities != nil {
 		p.WriteInt32(1)
-		if _err := s.Capabilities.MarshalParcel(p); _err != nil {
+		if _err := s.Capabilities.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {
@@ -28,7 +30,7 @@ func (s *TimeCapabilitiesAndConfig) MarshalParcel(
 	}
 	if s.Configuration != nil {
 		p.WriteInt32(1)
-		if _err := s.Configuration.MarshalParcel(p); _err != nil {
+		if _err := s.Configuration.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {

@@ -1,6 +1,7 @@
 package ranging
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -21,6 +22,7 @@ type ChannelSoundingSingleSideData struct {
 var _ parcel.Parcelable = (*ChannelSoundingSingleSideData)(nil)
 
 func (s *ChannelSoundingSingleSideData) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -30,7 +32,7 @@ func (s *ChannelSoundingSingleSideData) MarshalParcel(
 		p.WriteInt32(int32(len(s.StepTonePcts)))
 		for _, _item := range s.StepTonePcts {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}
@@ -59,7 +61,7 @@ func (s *ChannelSoundingSingleSideData) MarshalParcel(
 		p.WriteInt32(int32(len(s.PacketPct1)))
 		for _, _item := range s.PacketPct1 {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}
@@ -70,7 +72,7 @@ func (s *ChannelSoundingSingleSideData) MarshalParcel(
 		p.WriteInt32(int32(len(s.PacketPct2)))
 		for _, _item := range s.PacketPct2 {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}

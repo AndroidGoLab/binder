@@ -1,6 +1,7 @@
 package projection
 
 import (
+	"context"
 	types "github.com/AndroidGoLab/binder/android/os/types"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -15,10 +16,11 @@ type MediaProjectionInfo struct {
 var _ parcel.Parcelable = (*MediaProjectionInfo)(nil)
 
 func (s *MediaProjectionInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteString16(s.PackageName)
-	if _err := s.UserHandle.MarshalParcel(p); _err != nil {
+	if _err := s.UserHandle.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(-1) // null LaunchCookie

@@ -13,102 +13,154 @@ interfaces:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: type
               type:
                 name: SapApduType
+                binding:
+                    canonical: android.hardware.radio.sap.SapApduType
+                    package: android.hardware.radio.sap
+                    type: SapApduType
               direction: in
             - name: command
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: connectReq
           transaction_code_offset: 1
           params:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: maxMsgSizeBytes
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: disconnectReq
           transaction_code_offset: 2
           params:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: powerReq
           transaction_code_offset: 3
           params:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: powerOn
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: resetSimReq
           transaction_code_offset: 4
           params:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setCallback
           transaction_code_offset: 5
           params:
             - name: sapCallback
               type:
                 name: ISapCallback
+                binding:
+                    canonical: android.hardware.radio.sap.ISapCallback
+                    package: android.hardware.radio.sap
+                    type: ISapCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setTransferProtocolReq
           transaction_code_offset: 6
           params:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: transferProtocol
               type:
                 name: SapTransferProtocol
+                binding:
+                    canonical: android.hardware.radio.sap.SapTransferProtocol
+                    package: android.hardware.radio.sap
+                    type: SapTransferProtocol
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: transferAtrReq
           transaction_code_offset: 7
           params:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: transferCardReaderStatusReq
           transaction_code_offset: 8
           params:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
     - name: ISapCallback
@@ -121,153 +173,241 @@ interfaces:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: resultCode
               type:
                 name: SapResultCode
+                binding:
+                    canonical: android.hardware.radio.sap.SapResultCode
+                    package: android.hardware.radio.sap
+                    type: SapResultCode
               direction: in
             - name: apduRsp
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: connectResponse
           transaction_code_offset: 1
           params:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: sapConnectRsp
               type:
                 name: SapConnectRsp
+                binding:
+                    canonical: android.hardware.radio.sap.SapConnectRsp
+                    package: android.hardware.radio.sap
+                    type: SapConnectRsp
               direction: in
             - name: maxMsgSizeBytes
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: disconnectIndication
           transaction_code_offset: 2
           params:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: disconnectType
               type:
                 name: SapDisconnectType
+                binding:
+                    canonical: android.hardware.radio.sap.SapDisconnectType
+                    package: android.hardware.radio.sap
+                    type: SapDisconnectType
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: disconnectResponse
           transaction_code_offset: 3
           params:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: errorResponse
           transaction_code_offset: 4
           params:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: powerResponse
           transaction_code_offset: 5
           params:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: resultCode
               type:
                 name: SapResultCode
+                binding:
+                    canonical: android.hardware.radio.sap.SapResultCode
+                    package: android.hardware.radio.sap
+                    type: SapResultCode
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: resetSimResponse
           transaction_code_offset: 6
           params:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: resultCode
               type:
                 name: SapResultCode
+                binding:
+                    canonical: android.hardware.radio.sap.SapResultCode
+                    package: android.hardware.radio.sap
+                    type: SapResultCode
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: statusIndication
           transaction_code_offset: 7
           params:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: status
               type:
                 name: SapStatus
+                binding:
+                    canonical: android.hardware.radio.sap.SapStatus
+                    package: android.hardware.radio.sap
+                    type: SapStatus
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: transferAtrResponse
           transaction_code_offset: 8
           params:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: resultCode
               type:
                 name: SapResultCode
+                binding:
+                    canonical: android.hardware.radio.sap.SapResultCode
+                    package: android.hardware.radio.sap
+                    type: SapResultCode
               direction: in
             - name: atr
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: transferCardReaderStatusResponse
           transaction_code_offset: 9
           params:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: resultCode
               type:
                 name: SapResultCode
+                binding:
+                    canonical: android.hardware.radio.sap.SapResultCode
+                    package: android.hardware.radio.sap
+                    type: SapResultCode
               direction: in
             - name: cardReaderStatus
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: transferProtocolResponse
           transaction_code_offset: 10
           params:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: resultCode
               type:
                 name: SapResultCode
+                binding:
+                    canonical: android.hardware.radio.sap.SapResultCode
+                    package: android.hardware.radio.sap
+                    type: SapResultCode
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
 enums:

@@ -10,150 +10,232 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: List
+            binding:
+                canonical: List
             type_args:
                 - name: ContextHubInfo
+                  binding:
+                    canonical: android.hardware.contexthub.ContextHubInfo
+                    package: android.hardware.contexthub
+                    type: ContextHubInfo
         - name: loadNanoapp
           transaction_code_offset: 1
           params:
             - name: contextHubId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: appBinary
               type:
                 name: NanoappBinary
+                binding:
+                    canonical: android.hardware.contexthub.NanoappBinary
+                    package: android.hardware.contexthub
+                    type: NanoappBinary
               direction: in
             - name: transactionId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: unloadNanoapp
           transaction_code_offset: 2
           params:
             - name: contextHubId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: appId
               type:
                 name: long
+                binding:
+                    canonical: long
               direction: in
             - name: transactionId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: disableNanoapp
           transaction_code_offset: 3
           params:
             - name: contextHubId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: appId
               type:
                 name: long
+                binding:
+                    canonical: long
               direction: in
             - name: transactionId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: enableNanoapp
           transaction_code_offset: 4
           params:
             - name: contextHubId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: appId
               type:
                 name: long
+                binding:
+                    canonical: long
               direction: in
             - name: transactionId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onSettingChanged
           transaction_code_offset: 5
           params:
             - name: setting
               type:
                 name: Setting
+                binding:
+                    canonical: android.hardware.contexthub.Setting
+                    package: android.hardware.contexthub
+                    type: Setting
               direction: in
             - name: enabled
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: queryNanoapps
           transaction_code_offset: 6
           params:
             - name: contextHubId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: registerCallback
           transaction_code_offset: 7
           params:
             - name: contextHubId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: cb
               type:
                 name: IContextHubCallback
+                binding:
+                    canonical: android.hardware.contexthub.IContextHubCallback
+                    package: android.hardware.contexthub
+                    type: IContextHubCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: sendMessageToHub
           transaction_code_offset: 8
           params:
             - name: contextHubId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: message
               type:
                 name: ContextHubMessage
+                binding:
+                    canonical: android.hardware.contexthub.ContextHubMessage
+                    package: android.hardware.contexthub
+                    type: ContextHubMessage
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onHostEndpointConnected
           transaction_code_offset: 9
           params:
             - name: hostEndpointInfo
               type:
                 name: HostEndpointInfo
+                binding:
+                    canonical: android.hardware.contexthub.HostEndpointInfo
+                    package: android.hardware.contexthub
+                    type: HostEndpointInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onHostEndpointDisconnected
           transaction_code_offset: 10
           params:
             - name: hostEndpointId
               type:
                 name: char
+                binding:
+                    canonical: char
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getPreloadedNanoappIds
           transaction_code_offset: 11
           params:
             - name: contextHubId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: long
+            binding:
+                canonical: long
             is_array: true
         - name: onNanSessionStateChanged
           transaction_code_offset: 12
@@ -161,31 +243,49 @@ interfaces:
             - name: update
               type:
                 name: NanSessionStateUpdate
+                binding:
+                    canonical: android.hardware.contexthub.NanSessionStateUpdate
+                    package: android.hardware.contexthub
+                    type: NanSessionStateUpdate
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setTestMode
           transaction_code_offset: 13
           params:
             - name: enable
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: sendMessageDeliveryStatusToHub
           transaction_code_offset: 14
           params:
             - name: contextHubId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: messageDeliveryStatus
               type:
                 name: MessageDeliveryStatus
+                binding:
+                    canonical: android.hardware.contexthub.MessageDeliveryStatus
+                    package: android.hardware.contexthub
+                    type: MessageDeliveryStatus
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       constants:
         - name: EX_CONTEXT_HUB_UNSPECIFIED
           type: int
@@ -201,78 +301,122 @@ interfaces:
             - name: appInfo
               type:
                 name: NanoappInfo
+                binding:
+                    canonical: android.hardware.contexthub.NanoappInfo
+                    package: android.hardware.contexthub
+                    type: NanoappInfo
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: handleContextHubMessage
           transaction_code_offset: 1
           params:
             - name: msg
               type:
                 name: ContextHubMessage
+                binding:
+                    canonical: android.hardware.contexthub.ContextHubMessage
+                    package: android.hardware.contexthub
+                    type: ContextHubMessage
               direction: in
             - name: msgContentPerms
               type:
                 name: String
+                binding:
+                    canonical: String
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: handleContextHubAsyncEvent
           transaction_code_offset: 2
           params:
             - name: evt
               type:
                 name: AsyncEventType
+                binding:
+                    canonical: android.hardware.contexthub.AsyncEventType
+                    package: android.hardware.contexthub
+                    type: AsyncEventType
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: handleTransactionResult
           transaction_code_offset: 3
           params:
             - name: transactionId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: success
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: handleNanSessionRequest
           transaction_code_offset: 4
           params:
             - name: request
               type:
                 name: NanSessionRequest
+                binding:
+                    canonical: android.hardware.contexthub.NanSessionRequest
+                    package: android.hardware.contexthub
+                    type: NanSessionRequest
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: handleMessageDeliveryStatus
           transaction_code_offset: 5
           params:
             - name: hostEndpointId
               type:
                 name: char
+                binding:
+                    canonical: char
               direction: in
             - name: messageDeliveryStatus
               type:
                 name: MessageDeliveryStatus
+                binding:
+                    canonical: android.hardware.contexthub.MessageDeliveryStatus
+                    package: android.hardware.contexthub
+                    type: MessageDeliveryStatus
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getUuid
           transaction_code_offset: 6
           return_type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
             fixed_size: "16"
         - name: getName
           transaction_code_offset: 7
           return_type:
             name: String
+            binding:
+                canonical: String
       constants:
         - name: CONTEXTHUB_NAN_TRANSACTION_TIMEOUT_MS
           type: int
@@ -285,40 +429,64 @@ parcelables:
         - name: name
           type:
             name: String
+            binding:
+                canonical: String
         - name: vendor
           type:
             name: String
+            binding:
+                canonical: String
         - name: toolchain
           type:
             name: String
+            binding:
+                canonical: String
         - name: id
           type:
             name: int
+            binding:
+                canonical: int
         - name: peakMips
           type:
             name: float
+            binding:
+                canonical: float
         - name: maxSupportedMessageLengthBytes
           type:
             name: int
+            binding:
+                canonical: int
         - name: chrePlatformId
           type:
             name: long
+            binding:
+                canonical: long
         - name: chreApiMajorVersion
           type:
             name: byte
+            binding:
+                canonical: byte
         - name: chreApiMinorVersion
           type:
             name: byte
+            binding:
+                canonical: byte
         - name: chrePatchVersion
           type:
             name: char
+            binding:
+                canonical: char
         - name: supportedPermissions
           type:
             name: String
+            binding:
+                canonical: String
             is_array: true
         - name: supportsReliableMessages
           type:
             name: boolean
+            binding:
+                canonical: boolean
       annotations:
         - VintfStability
     - name: ContextHubMessage
@@ -326,26 +494,40 @@ parcelables:
         - name: nanoappId
           type:
             name: long
+            binding:
+                canonical: long
         - name: hostEndPoint
           type:
             name: char
+            binding:
+                canonical: char
         - name: messageType
           type:
             name: int
+            binding:
+                canonical: int
         - name: messageBody
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: permissions
           type:
             name: String
+            binding:
+                canonical: String
             is_array: true
         - name: isReliable
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: messageSequenceNumber
           type:
             name: int
+            binding:
+                canonical: int
       annotations:
         - VintfStability
     - name: HostEndpointInfo
@@ -353,17 +535,27 @@ parcelables:
         - name: hostEndpointId
           type:
             name: char
+            binding:
+                canonical: char
         - name: type
           type:
             name: Type
+            binding:
+                canonical: android.hardware.contexthub.HostEndpointInfo.Type
+                package: android.hardware.contexthub
+                type: HostEndpointInfo.Type
         - name: packageName
           type:
             name: String
+            binding:
+                canonical: String
           annotations:
             - nullable
         - name: attributionTag
           type:
             name: String
+            binding:
+                canonical: String
           annotations:
             - nullable
       nested_types:
@@ -375,9 +567,15 @@ parcelables:
         - name: messageSequenceNumber
           type:
             name: int
+            binding:
+                canonical: int
         - name: errorCode
           type:
             name: ErrorCode
+            binding:
+                canonical: android.hardware.contexthub.ErrorCode
+                package: android.hardware.contexthub
+                type: ErrorCode
       annotations:
         - VintfStability
     - name: NanSessionRequest
@@ -385,6 +583,8 @@ parcelables:
         - name: enable
           type:
             name: boolean
+            binding:
+                canonical: boolean
       annotations:
         - VintfStability
     - name: NanSessionStateUpdate
@@ -392,6 +592,8 @@ parcelables:
         - name: state
           type:
             name: boolean
+            binding:
+                canonical: boolean
       annotations:
         - VintfStability
     - name: NanoappBinary
@@ -399,21 +601,33 @@ parcelables:
         - name: nanoappId
           type:
             name: long
+            binding:
+                canonical: long
         - name: nanoappVersion
           type:
             name: int
+            binding:
+                canonical: int
         - name: flags
           type:
             name: int
+            binding:
+                canonical: int
         - name: targetChreApiMajorVersion
           type:
             name: byte
+            binding:
+                canonical: byte
         - name: targetChreApiMinorVersion
           type:
             name: byte
+            binding:
+                canonical: byte
         - name: customBinary
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
       constants:
         - name: FLAG_SIGNED
@@ -432,19 +646,31 @@ parcelables:
         - name: nanoappId
           type:
             name: long
+            binding:
+                canonical: long
         - name: nanoappVersion
           type:
             name: int
+            binding:
+                canonical: int
         - name: enabled
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: permissions
           type:
             name: String
+            binding:
+                canonical: String
             is_array: true
         - name: rpcServices
           type:
             name: NanoappRpcService
+            binding:
+                canonical: android.hardware.contexthub.NanoappRpcService
+                package: android.hardware.contexthub
+                type: NanoappRpcService
             is_array: true
       annotations:
         - VintfStability
@@ -453,9 +679,13 @@ parcelables:
         - name: id
           type:
             name: long
+            binding:
+                canonical: long
         - name: version
           type:
             name: int
+            binding:
+                canonical: int
       annotations:
         - VintfStability
 enums:

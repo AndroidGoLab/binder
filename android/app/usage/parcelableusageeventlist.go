@@ -1,6 +1,7 @@
 package usage
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -13,11 +14,14 @@ type ParcelableUsageEventList struct {
 var _ parcel.Parcelable = (*ParcelableUsageEventList)(nil)
 
 func (s *ParcelableUsageEventList) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.N)
 	p.WriteInt32(0)
-	p.WriteNullStrongBinder() // null Retriever
+	if _err := p.WriteBinderReference(ctx, parcel.BinderReference{}); _err != nil {
+		return _err
+	}
 	return nil
 }
 
@@ -32,7 +36,7 @@ func (s *ParcelableUsageEventList) UnmarshalParcel(
 	if _, _err = p.ReadInt32(); _err != nil {
 		return _err
 	}
-	if _, _, _binderErr := p.ReadNullableStrongBinder(); _binderErr != nil {
+	if _, _binderErr := p.ReadBinderReference(); _binderErr != nil {
 		return _binderErr
 	}
 	return nil

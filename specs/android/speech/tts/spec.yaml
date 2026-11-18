@@ -13,85 +13,131 @@ interfaces:
             - name: utteranceId
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onSuccess
           transaction_code_offset: 1
           params:
             - name: utteranceId
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onStop
           transaction_code_offset: 2
           params:
             - name: utteranceId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: isStarted
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onError
           transaction_code_offset: 3
           params:
             - name: utteranceId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: errorCode
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onBeginSynthesis
           transaction_code_offset: 4
           params:
             - name: utteranceId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: sampleRateInHz
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: audioFormat
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: channelCount
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onAudioAvailable
           transaction_code_offset: 5
           params:
             - name: utteranceId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: audio
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onRangeStart
           transaction_code_offset: 6
           params:
             - name: utteranceId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: start
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: end
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: frame
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: ITextToSpeechManager
       descriptor: android.speech.tts.ITextToSpeechManager
       oneway: true
@@ -102,13 +148,21 @@ interfaces:
             - name: engine
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: managerCallback
               type:
                 name: ITextToSpeechSessionCallback
+                binding:
+                    canonical: android.speech.tts.ITextToSpeechSessionCallback
+                    package: android.speech.tts
+                    type: ITextToSpeechSessionCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: ITextToSpeechService
       descriptor: android.speech.tts.ITextToSpeechService
       methods:
@@ -118,115 +172,179 @@ interfaces:
             - name: callingInstance
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
               direction: in
             - name: text
               type:
                 name: CharSequence
+                binding:
+                    canonical: CharSequence
               direction: in
             - name: queueMode
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: params
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
             - name: utteranceId
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: synthesizeToFileDescriptor
           transaction_code_offset: 1
           params:
             - name: callingInstance
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
               direction: in
             - name: text
               type:
                 name: CharSequence
+                binding:
+                    canonical: CharSequence
               direction: in
             - name: fileDescriptor
               type:
                 name: ParcelFileDescriptor
+                binding:
+                    canonical: ParcelFileDescriptor
               direction: in
             - name: params
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
             - name: utteranceId
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: playAudio
           transaction_code_offset: 2
           params:
             - name: callingInstance
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
               direction: in
             - name: audioUri
               type:
                 name: Uri
+                binding:
+                    canonical: android.net.Uri
+                    package: android.net
+                    type: Uri
               direction: in
             - name: queueMode
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: params
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
             - name: utteranceId
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: playSilence
           transaction_code_offset: 3
           params:
             - name: callingInstance
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
               direction: in
             - name: duration
               type:
                 name: long
+                binding:
+                    canonical: long
               direction: in
             - name: queueMode
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: utteranceId
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: isSpeaking
           transaction_code_offset: 4
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: stop
           transaction_code_offset: 5
           params:
             - name: callingInstance
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
               direction: in
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: getLanguage
           transaction_code_offset: 6
           return_type:
             name: String
+            binding:
+                canonical: String
             is_array: true
         - name: getClientDefaultLanguage
           transaction_code_offset: 7
           return_type:
             name: String
+            binding:
+                canonical: String
             is_array: true
         - name: isLanguageAvailable
           transaction_code_offset: 8
@@ -234,34 +352,50 @@ interfaces:
             - name: lang
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: country
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: variant
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: getFeaturesForLanguage
           transaction_code_offset: 9
           params:
             - name: lang
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: country
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: variant
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: String
+            binding:
+                canonical: String
             is_array: true
         - name: loadLanguage
           transaction_code_offset: 10
@@ -269,69 +403,107 @@ interfaces:
             - name: caller
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
               direction: in
             - name: lang
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: country
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: variant
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: setCallback
           transaction_code_offset: 11
           params:
             - name: caller
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
               direction: in
             - name: cb
               type:
                 name: ITextToSpeechCallback
+                binding:
+                    canonical: android.speech.tts.ITextToSpeechCallback
+                    package: android.speech.tts
+                    type: ITextToSpeechCallback
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getVoices
           transaction_code_offset: 12
           return_type:
             name: List
+            binding:
+                canonical: List
             type_args:
                 - name: Voice
+                  binding:
+                    canonical: android.speech.tts.Voice
+                    package: android.speech.tts
+                    type: Voice
         - name: loadVoice
           transaction_code_offset: 13
           params:
             - name: caller
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
               direction: in
             - name: voiceName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: getDefaultVoiceNameFor
           transaction_code_offset: 14
           params:
             - name: lang
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: country
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: variant
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: String
+            binding:
+                canonical: String
     - name: ITextToSpeechSession
       descriptor: android.speech.tts.ITextToSpeechSession
       oneway: true
@@ -340,6 +512,8 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: ITextToSpeechSessionCallback
       descriptor: android.speech.tts.ITextToSpeechSessionCallback
       oneway: true
@@ -350,26 +524,40 @@ interfaces:
             - name: session
               type:
                 name: ITextToSpeechSession
+                binding:
+                    canonical: android.speech.tts.ITextToSpeechSession
+                    package: android.speech.tts
+                    type: ITextToSpeechSession
               direction: in
             - name: serviceBinder
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onDisconnected
           transaction_code_offset: 1
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onError
           transaction_code_offset: 2
           params:
             - name: errorInfo
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
 parcelables:
     - name: Voice
       java_wire_format:

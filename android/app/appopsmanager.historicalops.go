@@ -1,6 +1,7 @@
 package app
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -12,6 +13,7 @@ type AppOpsManagerHistoricalOps struct {
 var _ parcel.Parcelable = (*AppOpsManagerHistoricalOps)(nil)
 
 func (s *AppOpsManagerHistoricalOps) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

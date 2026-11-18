@@ -1,6 +1,7 @@
 package types
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -12,6 +13,7 @@ type GetCredentialResponse struct {
 var _ parcel.Parcelable = (*GetCredentialResponse)(nil)
 
 func (s *GetCredentialResponse) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(0) // null Credential

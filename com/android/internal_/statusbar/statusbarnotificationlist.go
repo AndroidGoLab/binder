@@ -1,6 +1,7 @@
 package statusbar
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -12,6 +13,7 @@ type StatusBarNotificationList struct {
 var _ parcel.Parcelable = (*StatusBarNotificationList)(nil)
 
 func (s *StatusBarNotificationList) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

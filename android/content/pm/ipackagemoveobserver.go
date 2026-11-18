@@ -60,7 +60,7 @@ func (p *PackageMoveObserverProxy) OnCreated(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(moveId)
 		_data.WriteInt32(1)
-		if _err := extras.MarshalParcel(_data); _err != nil {
+		if _err := extras.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -71,7 +71,7 @@ func (p *PackageMoveObserverProxy) OnCreated(
 				_data.WriteInt32(moveId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := extras.MarshalParcel(_data); _err != nil {
+				if _err := extras.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}

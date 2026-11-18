@@ -1,6 +1,7 @@
 package view
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -16,6 +17,7 @@ type InsetsSourceControl struct {
 var _ parcel.Parcelable = (*InsetsSourceControl)(nil)
 
 func (s *InsetsSourceControl) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.Id)

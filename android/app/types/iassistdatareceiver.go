@@ -9,3 +9,18 @@ import (
 type IAssistDataReceiver interface {
 	AsBinder() binder.IBinder
 }
+type AssistDataReceiverProxy struct {
+	Remote binder.IBinder
+}
+
+func NewAssistDataReceiverProxy(
+	remote binder.IBinder,
+) *AssistDataReceiverProxy {
+	return &AssistDataReceiverProxy{Remote: remote}
+}
+
+func (p *AssistDataReceiverProxy) AsBinder() binder.IBinder {
+	return p.Remote
+}
+
+var _ IAssistDataReceiver = (*AssistDataReceiverProxy)(nil)

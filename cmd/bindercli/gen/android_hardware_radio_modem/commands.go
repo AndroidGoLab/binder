@@ -1399,11 +1399,8 @@ func newCmdAndroidHardwareRadioModemIRadioModemIndication_OnImeiMappingChanged()
 			flagType_ := radio.RadioIndicationType(flagType_Raw)
 
 			var flagImeiInfo modem.ImeiInfo
-			if _imeiInfo_type, _ := cmd.Flags().GetString("imeiInfo-type"); _imeiInfo_type != "" {
-				if _err := json.Unmarshal([]byte(_imeiInfo_type), &flagImeiInfo.Type); _err != nil {
-					return fmt.Errorf("invalid JSON for imeiInfo-type: %w", _err)
-				}
-			}
+			_imeiInfo_type, _ := cmd.Flags().GetInt32("imeiInfo-type")
+			flagImeiInfo.Type = modem.ImeiInfoImeiType(_imeiInfo_type)
 			flagImeiInfo.Imei, _ = cmd.Flags().GetString("imeiInfo-imei")
 			flagImeiInfo.Svn, _ = cmd.Flags().GetString("imeiInfo-svn")
 
@@ -1422,7 +1419,7 @@ func newCmdAndroidHardwareRadioModemIRadioModemIndication_OnImeiMappingChanged()
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 	cmd.Flags().Int32("type_", 0, "type_ (RadioIndicationType enum)")
 	_ = cmd.MarkFlagRequired("type_")
-	cmd.Flags().String("imeiInfo-type", "", "imeiInfo.Type (JSON)")
+	cmd.Flags().Int32("imeiInfo-type", 0, "imeiInfo.Type (enum)")
 	cmd.Flags().String("imeiInfo-imei", "", "imeiInfo.Imei (string)")
 	cmd.Flags().String("imeiInfo-svn", "", "imeiInfo.Svn (string)")
 
@@ -2433,11 +2430,8 @@ func newCmdAndroidHardwareRadioModemIRadioModemResponse_GetImeiResponse() *cobra
 			flagResponseInfo.Error = radio.RadioError(_responseInfo_error)
 
 			var flagImeiInfoVal modem.ImeiInfo
-			if _imeiInfo_type, _ := cmd.Flags().GetString("imeiInfo-type"); _imeiInfo_type != "" {
-				if _err := json.Unmarshal([]byte(_imeiInfo_type), &flagImeiInfoVal.Type); _err != nil {
-					return fmt.Errorf("invalid JSON for imeiInfo-type: %w", _err)
-				}
-			}
+			_imeiInfo_type, _ := cmd.Flags().GetInt32("imeiInfo-type")
+			flagImeiInfoVal.Type = modem.ImeiInfoImeiType(_imeiInfo_type)
 			flagImeiInfoVal.Imei, _ = cmd.Flags().GetString("imeiInfo-imei")
 			flagImeiInfoVal.Svn, _ = cmd.Flags().GetString("imeiInfo-svn")
 			flagImeiInfo := &flagImeiInfoVal
@@ -2458,7 +2452,7 @@ func newCmdAndroidHardwareRadioModemIRadioModemResponse_GetImeiResponse() *cobra
 	cmd.Flags().Int32("responseInfo-type", 0, "responseInfo.Type (enum)")
 	cmd.Flags().Int32("responseInfo-serial", 0, "responseInfo.Serial (int32)")
 	cmd.Flags().Int32("responseInfo-error", 0, "responseInfo.Error (enum)")
-	cmd.Flags().String("imeiInfo-type", "", "imeiInfo.Type (JSON)")
+	cmd.Flags().Int32("imeiInfo-type", 0, "imeiInfo.Type (enum)")
 	cmd.Flags().String("imeiInfo-imei", "", "imeiInfo.Imei (string)")
 	cmd.Flags().String("imeiInfo-svn", "", "imeiInfo.Svn (string)")
 

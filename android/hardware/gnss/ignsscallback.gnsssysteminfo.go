@@ -1,6 +1,7 @@
 package gnss
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type IGnssCallbackGnssSystemInfo struct {
 var _ parcel.Parcelable = (*IGnssCallbackGnssSystemInfo)(nil)
 
 func (s *IGnssCallbackGnssSystemInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

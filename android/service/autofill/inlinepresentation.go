@@ -1,6 +1,7 @@
 package autofill
 
 import (
+	"context"
 	types "github.com/AndroidGoLab/binder/android/app/slice/types"
 	inline "github.com/AndroidGoLab/binder/android/widget/inline"
 	"github.com/AndroidGoLab/binder/parcel"
@@ -17,12 +18,13 @@ type InlinePresentation struct {
 var _ parcel.Parcelable = (*InlinePresentation)(nil)
 
 func (s *InlinePresentation) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.Flg)
 	if s.Slice != nil {
 		p.WriteInt32(1)
-		if _err := s.Slice.MarshalParcel(p); _err != nil {
+		if _err := s.Slice.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {
@@ -30,7 +32,7 @@ func (s *InlinePresentation) MarshalParcel(
 	}
 	if s.InlinePresentationSpec != nil {
 		p.WriteInt32(1)
-		if _err := s.InlinePresentationSpec.MarshalParcel(p); _err != nil {
+		if _err := s.InlinePresentationSpec.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {

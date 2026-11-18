@@ -1,6 +1,7 @@
 package contentcapture
 
 import (
+	"context"
 	types "github.com/AndroidGoLab/binder/android/content/types"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -15,11 +16,12 @@ type ContentCaptureCondition struct {
 var _ parcel.Parcelable = (*ContentCaptureCondition)(nil)
 
 func (s *ContentCaptureCondition) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	if s.LocusId != nil {
 		p.WriteInt32(1)
-		if _err := s.LocusId.MarshalParcel(p); _err != nil {
+		if _err := s.LocusId.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {

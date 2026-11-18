@@ -1,6 +1,7 @@
 package network
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -22,6 +23,7 @@ const (
 var _ parcel.Parcelable = (*Cdma2000RegistrationInfo)(nil)
 
 func (s *Cdma2000RegistrationInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

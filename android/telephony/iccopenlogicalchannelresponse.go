@@ -1,6 +1,7 @@
 package telephony
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type IccOpenLogicalChannelResponse struct {
 var _ parcel.Parcelable = (*IccOpenLogicalChannelResponse)(nil)
 
 func (s *IccOpenLogicalChannelResponse) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.Channel)

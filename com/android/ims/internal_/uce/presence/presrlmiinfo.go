@@ -1,6 +1,7 @@
 package presence
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -20,6 +21,7 @@ type PresRlmiInfo struct {
 var _ parcel.Parcelable = (*PresRlmiInfo)(nil)
 
 func (s *PresRlmiInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteString16(s.Uri)
@@ -29,7 +31,7 @@ func (s *PresRlmiInfo) MarshalParcel(
 	p.WriteInt32(s.RequestId)
 	if s.PresSubscriptionState != nil {
 		p.WriteInt32(1)
-		if _err := s.PresSubscriptionState.MarshalParcel(p); _err != nil {
+		if _err := s.PresSubscriptionState.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {

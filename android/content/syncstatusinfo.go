@@ -1,6 +1,7 @@
 package content
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -33,6 +34,7 @@ type SyncStatusInfo struct {
 var _ parcel.Parcelable = (*SyncStatusInfo)(nil)
 
 func (s *SyncStatusInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.VERSION)

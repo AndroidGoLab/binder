@@ -12,14 +12,22 @@ interfaces:
             - name: scope
               type:
                 name: ParameterScope
+                binding:
+                    canonical: android.media.audio.IHalAdapterVendorExtension.ParameterScope
+                    package: android.media.audio
+                    type: IHalAdapterVendorExtension.ParameterScope
             - name: rawKeys
               type:
                 name: String
+                binding:
+                    canonical: String
                 annotations:
                     - utf8InCpp
               direction: in
           return_type:
             name: String
+            binding:
+                canonical: String
             is_array: true
           annotations:
             - utf8InCpp
@@ -29,35 +37,57 @@ interfaces:
             - name: scope
               type:
                 name: ParameterScope
+                binding:
+                    canonical: android.media.audio.IHalAdapterVendorExtension.ParameterScope
+                    package: android.media.audio
+                    type: IHalAdapterVendorExtension.ParameterScope
             - name: rawKeysAndValues
               type:
                 name: String
+                binding:
+                    canonical: String
                 annotations:
                     - utf8InCpp
               direction: in
             - name: syncParameters
               type:
                 name: VendorParameter
+                binding:
+                    canonical: android.hardware.audio.core.VendorParameter
+                    package: android.hardware.audio.core
+                    type: VendorParameter
                 is_array: true
               direction: out
             - name: asyncParameters
               type:
                 name: VendorParameter
+                binding:
+                    canonical: android.hardware.audio.core.VendorParameter
+                    package: android.hardware.audio.core
+                    type: VendorParameter
                 is_array: true
               direction: out
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: parseBluetoothA2dpReconfigureOffload
           transaction_code_offset: 2
           params:
             - name: rawValue
               type:
                 name: String
+                binding:
+                    canonical: String
                 annotations:
                     - utf8InCpp
               direction: in
           return_type:
             name: VendorParameter
+            binding:
+                canonical: android.hardware.audio.core.VendorParameter
+                package: android.hardware.audio.core
+                type: VendorParameter
             is_array: true
         - name: parseBluetoothLeReconfigureOffload
           transaction_code_offset: 3
@@ -65,11 +95,17 @@ interfaces:
             - name: rawValue
               type:
                 name: String
+                binding:
+                    canonical: String
                 annotations:
                     - utf8InCpp
               direction: in
           return_type:
             name: VendorParameter
+            binding:
+                canonical: android.hardware.audio.core.VendorParameter
+                package: android.hardware.audio.core
+                type: VendorParameter
             is_array: true
         - name: processVendorParameters
           transaction_code_offset: 4
@@ -77,13 +113,23 @@ interfaces:
             - name: scope
               type:
                 name: ParameterScope
+                binding:
+                    canonical: android.media.audio.IHalAdapterVendorExtension.ParameterScope
+                    package: android.media.audio
+                    type: IHalAdapterVendorExtension.ParameterScope
             - name: parameters
               type:
                 name: VendorParameter
+                binding:
+                    canonical: android.hardware.audio.core.VendorParameter
+                    package: android.hardware.audio.core
+                    type: VendorParameter
                 is_array: true
               direction: in
           return_type:
             name: String
+            binding:
+                canonical: String
           annotations:
             - utf8InCpp
       nested_types:

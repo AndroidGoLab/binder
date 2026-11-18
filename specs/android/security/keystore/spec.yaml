@@ -12,8 +12,14 @@ interfaces:
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: KeyAttestationApplicationId
+            binding:
+                canonical: android.security.keystore.KeyAttestationApplicationId
+                package: android.security.keystore
+                type: KeyAttestationApplicationId
       constants:
         - name: ERROR_GET_ATTESTATION_APPLICATION_ID_FAILED
           type: int
@@ -24,18 +30,30 @@ parcelables:
         - name: packageInfos
           type:
             name: KeyAttestationPackageInfo
+            binding:
+                canonical: android.security.keystore.KeyAttestationPackageInfo
+                package: android.security.keystore
+                type: KeyAttestationPackageInfo
             is_array: true
     - name: KeyAttestationPackageInfo
       fields:
         - name: packageName
           type:
             name: String
+            binding:
+                canonical: String
         - name: versionCode
           type:
             name: long
+            binding:
+                canonical: long
         - name: signatures
           type:
             name: Signature
+            binding:
+                canonical: android.security.keystore.Signature
+                package: android.security.keystore
+                type: Signature
             is_array: true
     - name: ParcelableKeyGenParameterSpec
       java_wire_format:
@@ -111,4 +129,6 @@ parcelables:
         - name: data
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true

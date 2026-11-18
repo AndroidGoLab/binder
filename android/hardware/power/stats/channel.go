@@ -1,6 +1,7 @@
 package stats
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,6 +16,7 @@ type Channel struct {
 var _ parcel.Parcelable = (*Channel)(nil)
 
 func (s *Channel) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

@@ -1,6 +1,7 @@
 package notification
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -12,6 +13,7 @@ type SnoozeCriterion struct {
 var _ parcel.Parcelable = (*SnoozeCriterion)(nil)
 
 func (s *SnoozeCriterion) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(0)  // placeholder (byte)1

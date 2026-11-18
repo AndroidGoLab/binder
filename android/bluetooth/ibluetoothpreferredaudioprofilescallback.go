@@ -58,11 +58,11 @@ func (p *BluetoothPreferredAudioProfilesCallbackProxy) OnPreferredAudioProfilesC
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := device.MarshalParcel(_data); _err != nil {
+		if _err := device.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := preferredAudioProfiles.MarshalParcel(_data); _err != nil {
+		if _err := preferredAudioProfiles.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(status)
@@ -72,12 +72,12 @@ func (p *BluetoothPreferredAudioProfilesCallbackProxy) OnPreferredAudioProfilesC
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := device.MarshalParcel(_data); _err != nil {
+				if _err := device.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := preferredAudioProfiles.MarshalParcel(_data); _err != nil {
+				if _err := preferredAudioProfiles.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:

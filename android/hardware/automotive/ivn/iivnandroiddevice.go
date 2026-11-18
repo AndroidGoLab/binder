@@ -82,6 +82,7 @@ func (p *IvnAndroidDeviceProxy) GetMyDeviceId(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -125,6 +126,7 @@ func (p *IvnAndroidDeviceProxy) GetOtherDeviceIds(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -171,6 +173,7 @@ func (p *IvnAndroidDeviceProxy) GetDeviceIdForOccupantZone(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -235,6 +238,7 @@ func (p *IvnAndroidDeviceProxy) GetOccupantZonesForDevice(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -270,6 +274,7 @@ func (p *IvnAndroidDeviceProxy) GetMyEndpointInfo(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -321,6 +326,7 @@ func (p *IvnAndroidDeviceProxy) GetEndpointInfoForDevice(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -406,7 +412,7 @@ func (s *IvnAndroidDeviceStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -421,7 +427,7 @@ func (s *IvnAndroidDeviceStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -438,7 +444,7 @@ func (s *IvnAndroidDeviceStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil

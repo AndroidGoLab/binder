@@ -1,6 +1,7 @@
 package device
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,13 +16,14 @@ type PhysicalCameraSetting struct {
 var _ parcel.Parcelable = (*PhysicalCameraSetting)(nil)
 
 func (s *PhysicalCameraSetting) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt64(s.FmqSettingsSize)
 	p.WriteString16(s.PhysicalCameraId)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.Settings.MarshalParcel(p); _err != nil {
+	if _err := s.Settings.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 

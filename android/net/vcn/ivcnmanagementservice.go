@@ -3,6 +3,7 @@ package vcn
 import (
 	"context"
 	"fmt"
+	net "github.com/AndroidGoLab/binder/android/net"
 	os "github.com/AndroidGoLab/binder/android/os"
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/parcel"
@@ -41,7 +42,7 @@ type IVcnManagementService interface {
 	GetConfiguredSubscriptionGroups(ctx context.Context, opPkgName string) ([]os.ParcelUuid, error)
 	AddVcnUnderlyingNetworkPolicyListener(ctx context.Context, listener IVcnUnderlyingNetworkPolicyListener) error
 	RemoveVcnUnderlyingNetworkPolicyListener(ctx context.Context, listener IVcnUnderlyingNetworkPolicyListener) error
-	GetUnderlyingNetworkPolicy(ctx context.Context, nc any, lp any) (VcnUnderlyingNetworkPolicy, error)
+	GetUnderlyingNetworkPolicy(ctx context.Context, nc *net.NetworkCapabilities, lp *net.LinkProperties) (VcnUnderlyingNetworkPolicy, error)
 	RegisterVcnStatusCallback(ctx context.Context, subscriptionGroup os.ParcelUuid, callback IVcnStatusCallback, opPkgName string) error
 	UnregisterVcnStatusCallback(ctx context.Context, callback IVcnStatusCallback) error
 }
@@ -79,11 +80,11 @@ func (p *VcnManagementServiceProxy) SetVcnConfig(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := subscriptionGroup.MarshalParcel(_data); _err != nil {
+		if _err := subscriptionGroup.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := config.MarshalParcel(_data); _err != nil {
+		if _err := config.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(opPkgName)
@@ -93,12 +94,12 @@ func (p *VcnManagementServiceProxy) SetVcnConfig(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := subscriptionGroup.MarshalParcel(_data); _err != nil {
+				if _err := subscriptionGroup.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := config.MarshalParcel(_data); _err != nil {
+				if _err := config.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
@@ -140,7 +141,7 @@ func (p *VcnManagementServiceProxy) ClearVcnConfig(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := subscriptionGroup.MarshalParcel(_data); _err != nil {
+		if _err := subscriptionGroup.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(opPkgName)
@@ -150,7 +151,7 @@ func (p *VcnManagementServiceProxy) ClearVcnConfig(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := subscriptionGroup.MarshalParcel(_data); _err != nil {
+				if _err := subscriptionGroup.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -238,6 +239,7 @@ func (p *VcnManagementServiceProxy) GetConfiguredSubscriptionGroups(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -246,6 +248,10 @@ func (p *VcnManagementServiceProxy) AddVcnUnderlyingNetworkPolicyListener(
 	listener IVcnUnderlyingNetworkPolicyListener,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIVcnManagementService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVcnManagementService, MethodIVcnManagementServiceAddVcnUnderlyingNetworkPolicyListener)
@@ -253,13 +259,17 @@ func (p *VcnManagementServiceProxy) AddVcnUnderlyingNetworkPolicyListener(
 		"Landroid/net/vcn/IVcnUnderlyingNetworkPolicyListener;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -274,6 +284,11 @@ func (p *VcnManagementServiceProxy) AddVcnUnderlyingNetworkPolicyListener(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -287,6 +302,10 @@ func (p *VcnManagementServiceProxy) RemoveVcnUnderlyingNetworkPolicyListener(
 	listener IVcnUnderlyingNetworkPolicyListener,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIVcnManagementService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVcnManagementService, MethodIVcnManagementServiceRemoveVcnUnderlyingNetworkPolicyListener)
@@ -294,13 +313,17 @@ func (p *VcnManagementServiceProxy) RemoveVcnUnderlyingNetworkPolicyListener(
 		"Landroid/net/vcn/IVcnUnderlyingNetworkPolicyListener;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -315,6 +338,11 @@ func (p *VcnManagementServiceProxy) RemoveVcnUnderlyingNetworkPolicyListener(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -325,15 +353,38 @@ func (p *VcnManagementServiceProxy) RemoveVcnUnderlyingNetworkPolicyListener(
 
 func (p *VcnManagementServiceProxy) GetUnderlyingNetworkPolicy(
 	ctx context.Context,
-	nc any,
-	lp any,
+	nc *net.NetworkCapabilities,
+	lp *net.LinkProperties,
 ) (VcnUnderlyingNetworkPolicy, error) {
 	var _result VcnUnderlyingNetworkPolicy
+	if nc != nil {
+		return _result, fmt.Errorf("android.net.NetworkCapabilities nc: %w", parcel.ErrIncompleteCodec)
+	}
+	if lp != nil {
+		return _result, fmt.Errorf("android.net.LinkProperties lp: %w", parcel.ErrIncompleteCodec)
+	}
 	_data := parcel.New()
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIVcnManagementService)
-	// WARNING: param nc (type any) cannot be serialized — type not resolved
-	// WARNING: param lp (type any) cannot be serialized — type not resolved
+	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVcnManagementService, MethodIVcnManagementServiceGetUnderlyingNetworkPolicy)
+	_compiledDescs := []string{
+		"Landroid/net/NetworkCapabilities;",
+		"Landroid/net/LinkProperties;",
+	}
+	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+		_data.WriteInt32(0)
+		_data.WriteInt32(0)
+	} else {
+		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _, _pi := range _paramMap {
+			switch _pi {
+			case 0:
+				_data.WriteInt32(0)
+			case 1:
+				_data.WriteInt32(0)
+			}
+		}
+	}
 
 	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVcnManagementService, MethodIVcnManagementServiceGetUnderlyingNetworkPolicy)
 	if _err != nil {
@@ -359,6 +410,7 @@ func (p *VcnManagementServiceProxy) GetUnderlyingNetworkPolicy(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -369,6 +421,10 @@ func (p *VcnManagementServiceProxy) RegisterVcnStatusCallback(
 	opPkgName string,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIVcnManagementService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVcnManagementService, MethodIVcnManagementServiceRegisterVcnStatusCallback)
@@ -379,10 +435,12 @@ func (p *VcnManagementServiceProxy) RegisterVcnStatusCallback(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := subscriptionGroup.MarshalParcel(_data); _err != nil {
+		if _err := subscriptionGroup.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteString16(opPkgName)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
@@ -390,11 +448,13 @@ func (p *VcnManagementServiceProxy) RegisterVcnStatusCallback(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := subscriptionGroup.MarshalParcel(_data); _err != nil {
+				if _err := subscriptionGroup.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 2:
 				_data.WriteString16(opPkgName)
 			}
@@ -411,6 +471,11 @@ func (p *VcnManagementServiceProxy) RegisterVcnStatusCallback(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -424,6 +489,10 @@ func (p *VcnManagementServiceProxy) UnregisterVcnStatusCallback(
 	callback IVcnStatusCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIVcnManagementService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVcnManagementService, MethodIVcnManagementServiceUnregisterVcnStatusCallback)
@@ -431,13 +500,17 @@ func (p *VcnManagementServiceProxy) UnregisterVcnStatusCallback(
 		"Landroid/net/vcn/IVcnStatusCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -452,6 +525,11 @@ func (p *VcnManagementServiceProxy) UnregisterVcnStatusCallback(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -563,7 +641,7 @@ func (s *VcnManagementServiceStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -572,40 +650,84 @@ func (s *VcnManagementServiceStub) OnTransaction(
 	case TransactionIVcnManagementServiceAddVcnUnderlyingNetworkPolicyListener:
 		var _arg_listener IVcnUnderlyingNetworkPolicyListener
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = NewVcnUnderlyingNetworkPolicyListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = NewVcnUnderlyingNetworkPolicyListenerProxy(_listenerBinder)
+			}
 		}
 		_err := s.Impl.AddVcnUnderlyingNetworkPolicyListener(ctx, _arg_listener)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIVcnManagementServiceRemoveVcnUnderlyingNetworkPolicyListener:
 		var _arg_listener IVcnUnderlyingNetworkPolicyListener
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = NewVcnUnderlyingNetworkPolicyListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = NewVcnUnderlyingNetworkPolicyListenerProxy(_listenerBinder)
+			}
 		}
 		_err := s.Impl.RemoveVcnUnderlyingNetworkPolicyListener(ctx, _arg_listener)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIVcnManagementServiceGetUnderlyingNetworkPolicy:
-		var _arg_nc any
-		var _arg_lp any
+		var _arg_nc *net.NetworkCapabilities
+		{
+			_marker, _err := _data.ReadInt32()
+			if _err != nil {
+				return nil, _err
+			}
+			if _marker != 0 {
+				return nil, fmt.Errorf("android.net.NetworkCapabilities _arg_nc: %w", parcel.ErrIncompleteCodec)
+			}
+		}
+		var _arg_lp *net.LinkProperties
+		{
+			_marker, _err := _data.ReadInt32()
+			if _err != nil {
+				return nil, _err
+			}
+			if _marker != 0 {
+				return nil, fmt.Errorf("android.net.LinkProperties _arg_lp: %w", parcel.ErrIncompleteCodec)
+			}
+		}
 		_result, _err := s.Impl.GetUnderlyingNetworkPolicy(ctx, _arg_nc, _arg_lp)
 		_reply := parcel.New()
 		if _err != nil {
@@ -614,7 +736,7 @@ func (s *VcnManagementServiceStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -633,11 +755,13 @@ func (s *VcnManagementServiceStub) OnTransaction(
 		}
 		var _arg_callback IVcnStatusCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewVcnStatusCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewVcnStatusCallbackProxy(_callbackBinder)
+			}
 		}
 		_arg_opPkgName, _err := _data.ReadString16()
 		if _err != nil {
@@ -645,28 +769,52 @@ func (s *VcnManagementServiceStub) OnTransaction(
 		}
 		_err = s.Impl.RegisterVcnStatusCallback(ctx, _arg_subscriptionGroup, _arg_callback, _arg_opPkgName)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIVcnManagementServiceUnregisterVcnStatusCallback:
 		var _arg_callback IVcnStatusCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewVcnStatusCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewVcnStatusCallbackProxy(_callbackBinder)
+			}
 		}
 		_err := s.Impl.UnregisterVcnStatusCallback(ctx, _arg_callback)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)
@@ -682,7 +830,7 @@ type IVcnManagementServiceServer interface {
 	GetConfiguredSubscriptionGroups(ctx context.Context, opPkgName string) ([]os.ParcelUuid, error)
 	AddVcnUnderlyingNetworkPolicyListener(ctx context.Context, listener IVcnUnderlyingNetworkPolicyListener) error
 	RemoveVcnUnderlyingNetworkPolicyListener(ctx context.Context, listener IVcnUnderlyingNetworkPolicyListener) error
-	GetUnderlyingNetworkPolicy(ctx context.Context, nc any, lp any) (VcnUnderlyingNetworkPolicy, error)
+	GetUnderlyingNetworkPolicy(ctx context.Context, nc *net.NetworkCapabilities, lp *net.LinkProperties) (VcnUnderlyingNetworkPolicy, error)
 	RegisterVcnStatusCallback(ctx context.Context, subscriptionGroup os.ParcelUuid, callback IVcnStatusCallback, opPkgName string) error
 	UnregisterVcnStatusCallback(ctx context.Context, callback IVcnStatusCallback) error
 }
@@ -736,8 +884,8 @@ func (w *vcnManagementServiceStubWrapper) RemoveVcnUnderlyingNetworkPolicyListen
 
 func (w *vcnManagementServiceStubWrapper) GetUnderlyingNetworkPolicy(
 	ctx context.Context,
-	nc any,
-	lp any,
+	nc *net.NetworkCapabilities,
+	lp *net.LinkProperties,
 ) (VcnUnderlyingNetworkPolicy, error) {
 	return w.impl.GetUnderlyingNetworkPolicy(ctx, nc, lp)
 }

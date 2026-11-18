@@ -1,6 +1,7 @@
 package keystore2
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -16,6 +17,7 @@ type KeyDescriptor struct {
 var _ parcel.Parcelable = (*KeyDescriptor)(nil)
 
 func (s *KeyDescriptor) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

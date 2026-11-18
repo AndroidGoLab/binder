@@ -718,7 +718,7 @@ See the full [bindercli reference](#bindercli) for all subcommands and more exam
 
 <!-- BEGIN GENERATED PACKAGES -->
 
-385 packages: 1513 interfaces, 2370 parcelables, 957 enums, 133 unions.
+391 packages: 1552 interfaces, 2428 parcelables, 1090 enums, 133 unions.
 
 <details>
 <summary><strong>aaudio</strong> (1 packages)</summary>
@@ -913,12 +913,12 @@ See the full [bindercli reference](#bindercli) for all subcommands and more exam
 | [`android/frameworks/automotive/powerpolicy/internal_`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/frameworks/automotive/powerpolicy/internal_) | 1 | 1 | 0 | 0 | `github.com/AndroidGoLab/binder/android/frameworks/automotive/powerpolicy/internal_` |
 | [`android/frameworks/automotive/telemetry`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/frameworks/automotive/telemetry) | 2 | 2 | 0 | 0 | `github.com/AndroidGoLab/binder/android/frameworks/automotive/telemetry` |
 | [`android/frameworks/cameraservice/common`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/frameworks/cameraservice/common) | 0 | 3 | 3 | 0 | `github.com/AndroidGoLab/binder/android/frameworks/cameraservice/common` |
-| [`android/frameworks/cameraservice/device`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/frameworks/cameraservice/device) | 2 | 9 | 5 | 1 | `github.com/AndroidGoLab/binder/android/frameworks/cameraservice/device` |
+| [`android/frameworks/cameraservice/device`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/frameworks/cameraservice/device) | 2 | 9 | 6 | 1 | `github.com/AndroidGoLab/binder/android/frameworks/cameraservice/device` |
 | [`android/frameworks/cameraservice/service`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/frameworks/cameraservice/service) | 2 | 1 | 1 | 0 | `github.com/AndroidGoLab/binder/android/frameworks/cameraservice/service` |
 | [`android/frameworks/location/altitude`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/frameworks/location/altitude) | 1 | 4 | 0 | 0 | `github.com/AndroidGoLab/binder/android/frameworks/location/altitude` |
 | [`android/frameworks/sensorservice`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/frameworks/sensorservice) | 4 | 0 | 0 | 0 | `github.com/AndroidGoLab/binder/android/frameworks/sensorservice` |
-| [`android/frameworks/stats`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/frameworks/stats) | 1 | 3 | 2 | 2 | `github.com/AndroidGoLab/binder/android/frameworks/stats` |
-| [`android/frameworks/vibrator`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/frameworks/vibrator) | 2 | 1 | 0 | 1 | `github.com/AndroidGoLab/binder/android/frameworks/vibrator` |
+| [`android/frameworks/stats`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/frameworks/stats) | 1 | 3 | 4 | 2 | `github.com/AndroidGoLab/binder/android/frameworks/stats` |
+| [`android/frameworks/vibrator`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/frameworks/vibrator) | 2 | 1 | 1 | 1 | `github.com/AndroidGoLab/binder/android/frameworks/vibrator` |
 
 </details>
 
@@ -928,9 +928,18 @@ See the full [bindercli reference](#bindercli) for all subcommands and more exam
 | Package | Interfaces | Parcelables | Enums | Unions | Import Path |
 |---|---|---|---|---|---|
 | [`android/graphics`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/graphics) | 0 | 8 | 0 | 0 | `github.com/AndroidGoLab/binder/android/graphics` |
-| [`android/graphics/bufferstreams`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/graphics/bufferstreams) | 3 | 4 | 0 | 1 | `github.com/AndroidGoLab/binder/android/graphics/bufferstreams` |
+| [`android/graphics/bufferstreams`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/graphics/bufferstreams) | 3 | 4 | 1 | 1 | `github.com/AndroidGoLab/binder/android/graphics/bufferstreams` |
 | [`android/graphics/drawable`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/graphics/drawable) | 0 | 1 | 0 | 0 | `github.com/AndroidGoLab/binder/android/graphics/drawable` |
 | [`android/graphics/fonts`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/graphics/fonts) | 0 | 1 | 0 | 0 | `github.com/AndroidGoLab/binder/android/graphics/fonts` |
+
+</details>
+
+<details>
+<summary><strong>android/gsi</strong> (1 packages)</summary>
+
+| Package | Interfaces | Parcelables | Enums | Unions | Import Path |
+|---|---|---|---|---|---|
+| [`android/gsi`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/gsi) | 4 | 3 | 0 | 0 | `github.com/AndroidGoLab/binder/android/gsi` |
 
 </details>
 
@@ -939,7 +948,7 @@ See the full [bindercli reference](#bindercli) for all subcommands and more exam
 
 | Package | Interfaces | Parcelables | Enums | Unions | Import Path |
 |---|---|---|---|---|---|
-| [`android/gui`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/gui) | 12 | 47 | 8 | 2 | `github.com/AndroidGoLab/binder/android/gui` |
+| [`android/gui`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/gui) | 12 | 47 | 10 | 2 | `github.com/AndroidGoLab/binder/android/gui` |
 
 </details>
 
@@ -950,32 +959,32 @@ See the full [bindercli reference](#bindercli) for all subcommands and more exam
 |---|---|---|---|---|---|
 | [`android/hardware`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware) | 9 | 9 | 1 | 0 | `github.com/AndroidGoLab/binder/android/hardware` |
 | [`android/hardware/audio/common`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/audio/common) | 0 | 5 | 0 | 0 | `github.com/AndroidGoLab/binder/android/hardware/audio/common` |
-| [`android/hardware/audio/core`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/audio/core) | 11 | 18 | 6 | 2 | `github.com/AndroidGoLab/binder/android/hardware/audio/core` |
+| [`android/hardware/audio/core`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/audio/core) | 11 | 18 | 8 | 2 | `github.com/AndroidGoLab/binder/android/hardware/audio/core` |
 | [`android/hardware/audio/core/sounddose`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/audio/core/sounddose) | 2 | 1 | 0 | 0 | `github.com/AndroidGoLab/binder/android/hardware/audio/core/sounddose` |
-| [`android/hardware/audio/effect`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/audio/effect) | 2 | 44 | 15 | 37 | `github.com/AndroidGoLab/binder/android/hardware/audio/effect` |
+| [`android/hardware/audio/effect`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/audio/effect) | 2 | 44 | 52 | 37 | `github.com/AndroidGoLab/binder/android/hardware/audio/effect` |
 | [`android/hardware/audio/sounddose`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/audio/sounddose) | 1 | 0 | 0 | 0 | `github.com/AndroidGoLab/binder/android/hardware/audio/sounddose` |
 | [`android/hardware/authsecret`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/authsecret) | 1 | 0 | 0 | 0 | `github.com/AndroidGoLab/binder/android/hardware/authsecret` |
 | [`android/hardware/automotive/audiocontrol`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/automotive/audiocontrol) | 4 | 3 | 2 | 0 | `github.com/AndroidGoLab/binder/android/hardware/automotive/audiocontrol` |
-| [`android/hardware/automotive/can`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/automotive/can) | 1 | 5 | 2 | 3 | `github.com/AndroidGoLab/binder/android/hardware/automotive/can` |
+| [`android/hardware/automotive/can`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/automotive/can) | 1 | 5 | 5 | 3 | `github.com/AndroidGoLab/binder/android/hardware/automotive/can` |
 | [`android/hardware/automotive/evs`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/automotive/evs) | 7 | 19 | 9 | 0 | `github.com/AndroidGoLab/binder/android/hardware/automotive/evs` |
 | [`android/hardware/automotive/ivn`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/automotive/ivn) | 1 | 3 | 2 | 0 | `github.com/AndroidGoLab/binder/android/hardware/automotive/ivn` |
 | [`android/hardware/automotive/occupant_awareness`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/automotive/occupant_awareness) | 2 | 5 | 4 | 0 | `github.com/AndroidGoLab/binder/android/hardware/automotive/occupant_awareness` |
 | [`android/hardware/automotive/remoteaccess`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/automotive/remoteaccess) | 2 | 2 | 1 | 0 | `github.com/AndroidGoLab/binder/android/hardware/automotive/remoteaccess` |
 | [`android/hardware/automotive/vehicle`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/automotive/vehicle) | 2 | 31 | 107 | 0 | `github.com/AndroidGoLab/binder/android/hardware/automotive/vehicle` |
 | [`android/hardware/biometrics`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/biometrics) | 14 | 5 | 1 | 0 | `github.com/AndroidGoLab/binder/android/hardware/biometrics` |
-| [`android/hardware/biometrics/common`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/biometrics/common) | 1 | 6 | 7 | 2 | `github.com/AndroidGoLab/binder/android/hardware/biometrics/common` |
+| [`android/hardware/biometrics/common`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/biometrics/common) | 1 | 6 | 9 | 2 | `github.com/AndroidGoLab/binder/android/hardware/biometrics/common` |
 | [`android/hardware/biometrics/face`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/biometrics/face) | 3 | 7 | 6 | 0 | `github.com/AndroidGoLab/binder/android/hardware/biometrics/face` |
 | [`android/hardware/biometrics/fingerprint`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/biometrics/fingerprint) | 3 | 4 | 4 | 0 | `github.com/AndroidGoLab/binder/android/hardware/biometrics/fingerprint` |
 | [`android/hardware/bluetooth`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/bluetooth) | 2 | 0 | 1 | 0 | `github.com/AndroidGoLab/binder/android/hardware/bluetooth` |
-| [`android/hardware/bluetooth/audio`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/bluetooth/audio) | 3 | 83 | 26 | 12 | `github.com/AndroidGoLab/binder/android/hardware/bluetooth/audio` |
+| [`android/hardware/bluetooth/audio`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/bluetooth/audio) | 3 | 83 | 38 | 12 | `github.com/AndroidGoLab/binder/android/hardware/bluetooth/audio` |
 | [`android/hardware/bluetooth/finder`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/bluetooth/finder) | 1 | 1 | 0 | 0 | `github.com/AndroidGoLab/binder/android/hardware/bluetooth/finder` |
 | [`android/hardware/bluetooth/lmp_event`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/bluetooth/lmp_event) | 2 | 1 | 3 | 0 | `github.com/AndroidGoLab/binder/android/hardware/bluetooth/lmp_event` |
 | [`android/hardware/bluetooth/offload/leaudio`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/bluetooth/offload/leaudio) | 2 | 1 | 0 | 0 | `github.com/AndroidGoLab/binder/android/hardware/bluetooth/offload/leaudio` |
 | [`android/hardware/bluetooth/ranging`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/bluetooth/ranging) | 3 | 9 | 12 | 0 | `github.com/AndroidGoLab/binder/android/hardware/bluetooth/ranging` |
 | [`android/hardware/boot`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/boot) | 1 | 0 | 1 | 0 | `github.com/AndroidGoLab/binder/android/hardware/boot` |
-| [`android/hardware/broadcastradio`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/broadcastradio) | 4 | 11 | 5 | 1 | `github.com/AndroidGoLab/binder/android/hardware/broadcastradio` |
+| [`android/hardware/broadcastradio`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/broadcastradio) | 4 | 11 | 6 | 1 | `github.com/AndroidGoLab/binder/android/hardware/broadcastradio` |
 | [`android/hardware/camera/common`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/camera/common) | 0 | 3 | 5 | 0 | `github.com/AndroidGoLab/binder/android/hardware/camera/common` |
-| [`android/hardware/camera/device`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/camera/device) | 5 | 19 | 9 | 2 | `github.com/AndroidGoLab/binder/android/hardware/camera/device` |
+| [`android/hardware/camera/device`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/camera/device) | 5 | 19 | 11 | 2 | `github.com/AndroidGoLab/binder/android/hardware/camera/device` |
 | [`android/hardware/camera/metadata`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/camera/metadata) | 0 | 0 | 97 | 0 | `github.com/AndroidGoLab/binder/android/hardware/camera/metadata` |
 | [`android/hardware/camera/provider`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/camera/provider) | 2 | 2 | 0 | 0 | `github.com/AndroidGoLab/binder/android/hardware/camera/provider` |
 | [`android/hardware/camera2`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/camera2) | 5 | 1 | 0 | 0 | `github.com/AndroidGoLab/binder/android/hardware/camera2` |
@@ -983,14 +992,14 @@ See the full [bindercli reference](#bindercli) for all subcommands and more exam
 | [`android/hardware/camera2/impl`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/camera2/impl) | 0 | 3 | 0 | 0 | `github.com/AndroidGoLab/binder/android/hardware/camera2/impl` |
 | [`android/hardware/camera2/params`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/camera2/params) | 0 | 4 | 0 | 0 | `github.com/AndroidGoLab/binder/android/hardware/camera2/params` |
 | [`android/hardware/camera2/utils`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/camera2/utils) | 0 | 3 | 0 | 0 | `github.com/AndroidGoLab/binder/android/hardware/camera2/utils` |
-| [`android/hardware/cas`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/cas) | 4 | 4 | 4 | 1 | `github.com/AndroidGoLab/binder/android/hardware/cas` |
+| [`android/hardware/cas`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/cas) | 4 | 4 | 5 | 1 | `github.com/AndroidGoLab/binder/android/hardware/cas` |
 | [`android/hardware/common`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/common) | 0 | 3 | 0 | 0 | `github.com/AndroidGoLab/binder/android/hardware/common` |
 | [`android/hardware/common/fmq`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/common/fmq) | 0 | 2 | 2 | 0 | `github.com/AndroidGoLab/binder/android/hardware/common/fmq` |
 | [`android/hardware/confirmationui`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/confirmationui) | 2 | 0 | 2 | 0 | `github.com/AndroidGoLab/binder/android/hardware/confirmationui` |
 | [`android/hardware/contexthub`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/contexthub) | 2 | 9 | 4 | 0 | `github.com/AndroidGoLab/binder/android/hardware/contexthub` |
 | [`android/hardware/devicestate`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/devicestate) | 2 | 1 | 0 | 0 | `github.com/AndroidGoLab/binder/android/hardware/devicestate` |
 | [`android/hardware/display`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/display) | 5 | 11 | 0 | 0 | `github.com/AndroidGoLab/binder/android/hardware/display` |
-| [`android/hardware/drm`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/drm) | 4 | 22 | 10 | 2 | `github.com/AndroidGoLab/binder/android/hardware/drm` |
+| [`android/hardware/drm`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/drm) | 4 | 22 | 12 | 2 | `github.com/AndroidGoLab/binder/android/hardware/drm` |
 | [`android/hardware/dumpstate`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/dumpstate) | 1 | 0 | 1 | 0 | `github.com/AndroidGoLab/binder/android/hardware/dumpstate` |
 | [`android/hardware/face`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/face) | 3 | 7 | 0 | 0 | `github.com/AndroidGoLab/binder/android/hardware/face` |
 | [`android/hardware/fastboot`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/fastboot) | 1 | 0 | 1 | 0 | `github.com/AndroidGoLab/binder/android/hardware/fastboot` |
@@ -1000,8 +1009,8 @@ See the full [bindercli reference](#bindercli) for all subcommands and more exam
 | [`android/hardware/gnss/measurement_corrections`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/gnss/measurement_corrections) | 2 | 4 | 0 | 0 | `github.com/AndroidGoLab/binder/android/hardware/gnss/measurement_corrections` |
 | [`android/hardware/gnss/visibility_control`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/gnss/visibility_control) | 2 | 1 | 3 | 0 | `github.com/AndroidGoLab/binder/android/hardware/gnss/visibility_control` |
 | [`android/hardware/graphics/allocator`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/graphics/allocator) | 1 | 2 | 1 | 0 | `github.com/AndroidGoLab/binder/android/hardware/graphics/allocator` |
-| [`android/hardware/graphics/common`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/graphics/common) | 0 | 13 | 14 | 1 | `github.com/AndroidGoLab/binder/android/hardware/graphics/common` |
-| [`android/hardware/graphics/composer3`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/graphics/composer3) | 3 | 43 | 14 | 1 | `github.com/AndroidGoLab/binder/android/hardware/graphics/composer3` |
+| [`android/hardware/graphics/common`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/graphics/common) | 0 | 13 | 15 | 1 | `github.com/AndroidGoLab/binder/android/hardware/graphics/common` |
+| [`android/hardware/graphics/composer3`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/graphics/composer3) | 3 | 43 | 15 | 1 | `github.com/AndroidGoLab/binder/android/hardware/graphics/composer3` |
 | [`android/hardware/hdmi`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/hdmi) | 12 | 3 | 0 | 0 | `github.com/AndroidGoLab/binder/android/hardware/hdmi` |
 | [`android/hardware/health`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/health) | 2 | 4 | 6 | 0 | `github.com/AndroidGoLab/binder/android/hardware/health` |
 | [`android/hardware/health/storage`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/health/storage) | 2 | 0 | 1 | 0 | `github.com/AndroidGoLab/binder/android/hardware/health/storage` |
@@ -1016,35 +1025,35 @@ See the full [bindercli reference](#bindercli) for all subcommands and more exam
 | [`android/hardware/lights`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/lights) | 1 | 2 | 0 | 0 | `github.com/AndroidGoLab/binder/android/hardware/lights` |
 | [`android/hardware/location`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/location) | 12 | 12 | 0 | 0 | `github.com/AndroidGoLab/binder/android/hardware/location` |
 | [`android/hardware/macsec`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/macsec) | 1 | 0 | 0 | 0 | `github.com/AndroidGoLab/binder/android/hardware/macsec` |
-| [`android/hardware/media/bufferpool2`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/media/bufferpool2) | 4 | 7 | 1 | 1 | `github.com/AndroidGoLab/binder/android/hardware/media/bufferpool2` |
-| [`android/hardware/media/c2`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/media/c2) | 10 | 35 | 5 | 2 | `github.com/AndroidGoLab/binder/android/hardware/media/c2` |
+| [`android/hardware/media/bufferpool2`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/media/bufferpool2) | 4 | 7 | 2 | 1 | `github.com/AndroidGoLab/binder/android/hardware/media/bufferpool2` |
+| [`android/hardware/media/c2`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/media/c2) | 10 | 35 | 7 | 2 | `github.com/AndroidGoLab/binder/android/hardware/media/c2` |
 | [`android/hardware/memtrack`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/memtrack) | 1 | 2 | 1 | 0 | `github.com/AndroidGoLab/binder/android/hardware/memtrack` |
 | [`android/hardware/net/nlinterceptor`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/net/nlinterceptor) | 1 | 1 | 0 | 0 | `github.com/AndroidGoLab/binder/android/hardware/net/nlinterceptor` |
-| [`android/hardware/neuralnetworks`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/neuralnetworks) | 7 | 26 | 8 | 3 | `github.com/AndroidGoLab/binder/android/hardware/neuralnetworks` |
+| [`android/hardware/neuralnetworks`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/neuralnetworks) | 7 | 26 | 11 | 3 | `github.com/AndroidGoLab/binder/android/hardware/neuralnetworks` |
 | [`android/hardware/nfc`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/nfc) | 2 | 2 | 4 | 0 | `github.com/AndroidGoLab/binder/android/hardware/nfc` |
 | [`android/hardware/oemlock`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/oemlock) | 1 | 0 | 1 | 0 | `github.com/AndroidGoLab/binder/android/hardware/oemlock` |
-| [`android/hardware/power`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/power) | 2 | 6 | 5 | 1 | `github.com/AndroidGoLab/binder/android/hardware/power` |
+| [`android/hardware/power`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/power) | 2 | 6 | 6 | 1 | `github.com/AndroidGoLab/binder/android/hardware/power` |
 | [`android/hardware/power/stats`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/power/stats) | 1 | 9 | 1 | 0 | `github.com/AndroidGoLab/binder/android/hardware/power/stats` |
 | [`android/hardware/radio`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/radio) | 5 | 13 | 7 | 0 | `github.com/AndroidGoLab/binder/android/hardware/radio` |
 | [`android/hardware/radio/config`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/radio/config) | 3 | 4 | 1 | 0 | `github.com/AndroidGoLab/binder/android/hardware/radio/config` |
-| [`android/hardware/radio/data`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/radio/data) | 3 | 18 | 6 | 4 | `github.com/AndroidGoLab/binder/android/hardware/radio/data` |
+| [`android/hardware/radio/data`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/radio/data) | 3 | 18 | 10 | 4 | `github.com/AndroidGoLab/binder/android/hardware/radio/data` |
 | [`android/hardware/radio/ims`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/radio/ims) | 3 | 4 | 14 | 0 | `github.com/AndroidGoLab/binder/android/hardware/radio/ims` |
-| [`android/hardware/radio/ims/media`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/radio/ims/media) | 4 | 15 | 7 | 2 | `github.com/AndroidGoLab/binder/android/hardware/radio/ims/media` |
+| [`android/hardware/radio/ims/media`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/radio/ims/media) | 4 | 15 | 9 | 2 | `github.com/AndroidGoLab/binder/android/hardware/radio/ims/media` |
 | [`android/hardware/radio/messaging`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/radio/messaging) | 3 | 11 | 1 | 0 | `github.com/AndroidGoLab/binder/android/hardware/radio/messaging` |
 | [`android/hardware/radio/modem`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/radio/modem) | 3 | 8 | 5 | 0 | `github.com/AndroidGoLab/binder/android/hardware/radio/modem` |
-| [`android/hardware/radio/network`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/radio/network) | 3 | 43 | 21 | 5 | `github.com/AndroidGoLab/binder/android/hardware/radio/network` |
+| [`android/hardware/radio/network`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/radio/network) | 3 | 43 | 26 | 5 | `github.com/AndroidGoLab/binder/android/hardware/radio/network` |
 | [`android/hardware/radio/sap`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/radio/sap) | 2 | 0 | 6 | 0 | `github.com/AndroidGoLab/binder/android/hardware/radio/sap` |
 | [`android/hardware/radio/sim`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/radio/sim) | 3 | 15 | 7 | 0 | `github.com/AndroidGoLab/binder/android/hardware/radio/sim` |
 | [`android/hardware/radio/voice`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/radio/voice) | 3 | 18 | 9 | 0 | `github.com/AndroidGoLab/binder/android/hardware/radio/voice` |
 | [`android/hardware/rebootescrow`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/rebootescrow) | 1 | 0 | 0 | 0 | `github.com/AndroidGoLab/binder/android/hardware/rebootescrow` |
 | [`android/hardware/secure_element`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/secure_element) | 2 | 1 | 0 | 0 | `github.com/AndroidGoLab/binder/android/hardware/secure_element` |
-| [`android/hardware/security/authgraph`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/security/authgraph) | 1 | 9 | 1 | 1 | `github.com/AndroidGoLab/binder/android/hardware/security/authgraph` |
-| [`android/hardware/security/keymint`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/security/keymint) | 3 | 12 | 13 | 1 | `github.com/AndroidGoLab/binder/android/hardware/security/keymint` |
+| [`android/hardware/security/authgraph`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/security/authgraph) | 1 | 9 | 2 | 1 | `github.com/AndroidGoLab/binder/android/hardware/security/authgraph` |
+| [`android/hardware/security/keymint`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/security/keymint) | 3 | 12 | 14 | 1 | `github.com/AndroidGoLab/binder/android/hardware/security/keymint` |
 | [`android/hardware/security/secretkeeper`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/security/secretkeeper) | 1 | 1 | 0 | 0 | `github.com/AndroidGoLab/binder/android/hardware/security/secretkeeper` |
 | [`android/hardware/security/secureclock`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/security/secureclock) | 1 | 2 | 0 | 0 | `github.com/AndroidGoLab/binder/android/hardware/security/secureclock` |
 | [`android/hardware/security/see/storage`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/security/see/storage) | 4 | 4 | 6 | 0 | `github.com/AndroidGoLab/binder/android/hardware/security/see/storage` |
 | [`android/hardware/security/sharedsecret`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/security/sharedsecret) | 1 | 1 | 0 | 0 | `github.com/AndroidGoLab/binder/android/hardware/security/sharedsecret` |
-| [`android/hardware/sensors`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/sensors) | 2 | 19 | 8 | 2 | `github.com/AndroidGoLab/binder/android/hardware/sensors` |
+| [`android/hardware/sensors`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/sensors) | 2 | 19 | 10 | 2 | `github.com/AndroidGoLab/binder/android/hardware/sensors` |
 | [`android/hardware/soundtrigger`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/soundtrigger) | 1 | 12 | 1 | 0 | `github.com/AndroidGoLab/binder/android/hardware/soundtrigger` |
 | [`android/hardware/soundtrigger3`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/soundtrigger3) | 3 | 0 | 0 | 0 | `github.com/AndroidGoLab/binder/android/hardware/soundtrigger3` |
 | [`android/hardware/tests/extension/vibrator`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/tests/extension/vibrator) | 1 | 0 | 2 | 0 | `github.com/AndroidGoLab/binder/android/hardware/tests/extension/vibrator` |
@@ -1055,12 +1064,12 @@ See the full [bindercli reference](#bindercli) for all subcommands and more exam
 | [`android/hardware/tv/hdmi/connection`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/tv/hdmi/connection) | 2 | 1 | 3 | 0 | `github.com/AndroidGoLab/binder/android/hardware/tv/hdmi/connection` |
 | [`android/hardware/tv/hdmi/earc`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/tv/hdmi/earc) | 2 | 0 | 2 | 0 | `github.com/AndroidGoLab/binder/android/hardware/tv/hdmi/earc` |
 | [`android/hardware/tv/input`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/tv/input) | 2 | 5 | 4 | 0 | `github.com/AndroidGoLab/binder/android/hardware/tv/input` |
-| [`android/hardware/tv/tuner`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/tv/tuner) | 12 | 60 | 92 | 28 | `github.com/AndroidGoLab/binder/android/hardware/tv/tuner` |
-| [`android/hardware/usb`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/usb) | 6 | 9 | 14 | 2 | `github.com/AndroidGoLab/binder/android/hardware/usb` |
+| [`android/hardware/tv/tuner`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/tv/tuner) | 12 | 60 | 120 | 28 | `github.com/AndroidGoLab/binder/android/hardware/tv/tuner` |
+| [`android/hardware/usb`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/usb) | 6 | 9 | 16 | 2 | `github.com/AndroidGoLab/binder/android/hardware/usb` |
 | [`android/hardware/usb/gadget`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/usb/gadget) | 2 | 1 | 2 | 0 | `github.com/AndroidGoLab/binder/android/hardware/usb/gadget` |
 | [`android/hardware/uwb`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/uwb) | 3 | 0 | 2 | 0 | `github.com/AndroidGoLab/binder/android/hardware/uwb` |
 | [`android/hardware/uwb/fira_android`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/uwb/fira_android) | 0 | 0 | 12 | 0 | `github.com/AndroidGoLab/binder/android/hardware/uwb/fira_android` |
-| [`android/hardware/vibrator`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/vibrator) | 3 | 3 | 4 | 1 | `github.com/AndroidGoLab/binder/android/hardware/vibrator` |
+| [`android/hardware/vibrator`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/vibrator) | 3 | 3 | 5 | 1 | `github.com/AndroidGoLab/binder/android/hardware/vibrator` |
 | [`android/hardware/weaver`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/weaver) | 1 | 2 | 1 | 0 | `github.com/AndroidGoLab/binder/android/hardware/weaver` |
 | [`android/hardware/wifi`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/wifi) | 12 | 92 | 55 | 0 | `github.com/AndroidGoLab/binder/android/hardware/wifi` |
 | [`android/hardware/wifi/common`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/hardware/wifi/common) | 0 | 1 | 0 | 0 | `github.com/AndroidGoLab/binder/android/hardware/wifi/common` |
@@ -1084,9 +1093,9 @@ See the full [bindercli reference](#bindercli) for all subcommands and more exam
 
 | Package | Interfaces | Parcelables | Enums | Unions | Import Path |
 |---|---|---|---|---|---|
-| [`android/media`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/media) | 66 | 97 | 29 | 2 | `github.com/AndroidGoLab/binder/android/media` |
+| [`android/media`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/media) | 71 | 101 | 31 | 2 | `github.com/AndroidGoLab/binder/android/media` |
 | [`android/media/audio`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/media/audio) | 1 | 0 | 1 | 0 | `github.com/AndroidGoLab/binder/android/media/audio` |
-| [`android/media/audio/common`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/media/audio/common) | 0 | 41 | 31 | 6 | `github.com/AndroidGoLab/binder/android/media/audio/common` |
+| [`android/media/audio/common`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/media/audio/common) | 0 | 41 | 37 | 6 | `github.com/AndroidGoLab/binder/android/media/audio/common` |
 | [`android/media/audiopolicy`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/media/audiopolicy) | 1 | 5 | 0 | 0 | `github.com/AndroidGoLab/binder/android/media/audiopolicy` |
 | [`android/media/browse`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/media/browse) | 0 | 1 | 0 | 0 | `github.com/AndroidGoLab/binder/android/media/browse` |
 | [`android/media/metrics`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/media/metrics) | 1 | 6 | 0 | 0 | `github.com/AndroidGoLab/binder/android/media/metrics` |
@@ -1106,11 +1115,15 @@ See the full [bindercli reference](#bindercli) for all subcommands and more exam
 </details>
 
 <details>
-<summary><strong>android/net</strong> (5 packages)</summary>
+<summary><strong>android/net</strong> (9 packages)</summary>
 
 | Package | Interfaces | Parcelables | Enums | Unions | Import Path |
 |---|---|---|---|---|---|
-| [`android/net`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/net) | 11 | 13 | 0 | 0 | `github.com/AndroidGoLab/binder/android/net` |
+| [`android/net`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/net) | 30 | 59 | 0 | 0 | `github.com/AndroidGoLab/binder/android/net` |
+| [`android/net/apf`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/net/apf) | 0 | 1 | 0 | 0 | `github.com/AndroidGoLab/binder/android/net/apf` |
+| [`android/net/netstats`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/net/netstats) | 1 | 0 | 0 | 0 | `github.com/AndroidGoLab/binder/android/net/netstats` |
+| [`android/net/netstats/provider`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/net/netstats/provider) | 2 | 0 | 0 | 0 | `github.com/AndroidGoLab/binder/android/net/netstats/provider` |
+| [`android/net/nsd`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/net/nsd) | 4 | 4 | 0 | 0 | `github.com/AndroidGoLab/binder/android/net/nsd` |
 | [`android/net/vcn`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/net/vcn) | 3 | 3 | 0 | 0 | `github.com/AndroidGoLab/binder/android/net/vcn` |
 | [`android/net/wifi/nl80211`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/net/wifi/nl80211) | 10 | 6 | 0 | 0 | `github.com/AndroidGoLab/binder/android/net/wifi/nl80211` |
 | [`android/net/wifi/sharedconnectivity/app`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/net/wifi/sharedconnectivity/app) | 0 | 6 | 0 | 0 | `github.com/AndroidGoLab/binder/android/net/wifi/sharedconnectivity/app` |
@@ -1133,7 +1146,7 @@ See the full [bindercli reference](#bindercli) for all subcommands and more exam
 
 | Package | Interfaces | Parcelables | Enums | Unions | Import Path |
 |---|---|---|---|---|---|
-| [`android/os`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/os) | 53 | 54 | 5 | 1 | `github.com/AndroidGoLab/binder/android/os` |
+| [`android/os`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/os) | 57 | 54 | 6 | 1 | `github.com/AndroidGoLab/binder/android/os` |
 | [`android/os/connectivity`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/os/connectivity) | 0 | 4 | 0 | 0 | `github.com/AndroidGoLab/binder/android/os/connectivity` |
 | [`android/os/health`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/os/health) | 0 | 1 | 0 | 0 | `github.com/AndroidGoLab/binder/android/os/health` |
 | [`android/os/image`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/os/image) | 1 | 0 | 0 | 0 | `github.com/AndroidGoLab/binder/android/os/image` |
@@ -1268,11 +1281,12 @@ See the full [bindercli reference](#bindercli) for all subcommands and more exam
 </details>
 
 <details>
-<summary><strong>android/telecom</strong> (1 packages)</summary>
+<summary><strong>android/telecom</strong> (2 packages)</summary>
 
 | Package | Interfaces | Parcelables | Enums | Unions | Import Path |
 |---|---|---|---|---|---|
-| [`android/telecom`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/telecom) | 0 | 28 | 0 | 0 | `github.com/AndroidGoLab/binder/android/telecom` |
+| [`android/telecom`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/telecom) | 0 | 27 | 0 | 0 | `github.com/AndroidGoLab/binder/android/telecom` |
+| [`android/telecom/Logging`](https://pkg.go.dev/github.com/AndroidGoLab/binder/android/telecom/Logging) | 0 | 1 | 0 | 0 | `github.com/AndroidGoLab/binder/android/telecom/Logging` |
 
 </details>
 
@@ -2087,7 +2101,7 @@ go run ./tools/cmd/aidl2spec -3rdparty tools/pkg/3rdparty -output specs/ -type-b
 go run ./tools/cmd/spec2go -specs specs/ -output . -smoke-tests
 ```
 
-This discovers all AIDL files across `frameworks-base`, `frameworks-native`, `hardware-interfaces`, and `system-hardware-interfaces`, infers search roots from package declarations, and generates Go proxies for all AOSP services. The current AOSP snapshot produces **5,178 Go files** across **407 packages**.
+This discovers all AIDL files across `frameworks-base`, `frameworks-native`, `hardware-interfaces`, and `system-hardware-interfaces`, infers search roots from package declarations, and generates Go proxies for all AOSP services. The current AOSP snapshot produces **5,418 Go files** across **416 packages**.
 
 Generated specs preserve the spelling of each AIDL type reference and record its
 resolved identity separately. The binding also retains a known package/type
@@ -2157,7 +2171,7 @@ Tests that code generation succeeds for the entire AOSP AIDL surface (requires `
 go test -tags aosp_codegen -v -run TestCodegenAllAOSP ./tools/pkg/codegen/
 ```
 
-Walks all ~11,000 AIDL files, parses each, generates Go code, and verifies the output parses as valid Go. Reports per-file success/failure statistics.
+Walks all ~12,000 AIDL files, parses each, generates Go code, and verifies the output parses as valid Go. Reports per-file success/failure statistics.
 
 ### 3. Generated Smoke Tests
 
@@ -2349,18 +2363,6 @@ defer sess.Close(ctx)
 // binder calls are routed through the remote transport.
 ```
 
-`binder.ProtocolCapabilitiesFromBinder` reports the target API, DisplayInfo
-layout, and selected SurfaceComposer capture contract as a connection-owned
-snapshot. Zero values mean unknown, not unsupported. The Android 14 r35
-capture contract can be recognized from the target library or explicitly
-selected; API level alone does not establish it. The kernel Binder ioctl
-protocol version is separate from the Android target API.
-
-Remote sessions negotiate capabilities with the device daemon before sending
-transactions. A new client fails explicitly when connected to an older daemon;
-older clients can still use a new daemon without negotiation. The TCP proxy
-does not transport Binder callbacks or file descriptors.
-
 </details>
 
 <details>
@@ -2420,11 +2422,11 @@ See the example app at [`examples/gomobile/`](examples/gomobile/).
 │   └── driver.go             Open, mmap, ioctl BINDER_WRITE_READ
 ├── servicemanager/           ServiceManager client
 ├── errors/                   AIDL exception types (ExceptionCode, StatusError)
-├── android/                  Pre-generated AOSP service proxies (5,178 files)
+├── android/                  Pre-generated AOSP service proxies (5,418 files)
 │   ├── app/                  ActivityManager, AlarmManager, ...
 │   ├── os/                   ServiceManager, PowerManager, ...
 │   ├── hardware/             HAL interfaces
-│   └── ...                   407 packages total
+│   └── ...                   416 packages total
 ├── com/                      AOSP com.android.* service proxies
 ├── interop/                  Interoperability helpers
 │   ├── gadb/                 Pure-Go ADB integration

@@ -1,6 +1,7 @@
 package credentials
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -13,6 +14,7 @@ type CredentialDescription struct {
 var _ parcel.Parcelable = (*CredentialDescription)(nil)
 
 func (s *CredentialDescription) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteString(s.Type)

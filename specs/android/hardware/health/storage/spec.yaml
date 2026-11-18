@@ -13,9 +13,15 @@ interfaces:
             - name: result
               type:
                 name: Result
+                binding:
+                    canonical: android.hardware.health.storage.Result
+                    package: android.hardware.health.storage
+                    type: Result
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
     - name: IStorage
@@ -28,13 +34,21 @@ interfaces:
             - name: timeoutSeconds
               type:
                 name: long
+                binding:
+                    canonical: long
               direction: in
             - name: callback
               type:
                 name: IGarbageCollectCallback
+                binding:
+                    canonical: android.hardware.health.storage.IGarbageCollectCallback
+                    package: android.hardware.health.storage
+                    type: IGarbageCollectCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
 enums:

@@ -1,6 +1,7 @@
 package media
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -13,6 +14,7 @@ type AudioPortMixExtSys struct {
 var _ parcel.Parcelable = (*AudioPortMixExtSys)(nil)
 
 func (s *AudioPortMixExtSys) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

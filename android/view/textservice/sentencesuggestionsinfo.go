@@ -1,6 +1,7 @@
 package textservice
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -13,6 +14,7 @@ type SentenceSuggestionsInfo struct {
 var _ parcel.Parcelable = (*SentenceSuggestionsInfo)(nil)
 
 func (s *SentenceSuggestionsInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.InfoSize)

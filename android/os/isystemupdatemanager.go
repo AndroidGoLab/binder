@@ -75,6 +75,7 @@ func (p *SystemUpdateManagerProxy) RetrieveSystemUpdateInfo(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -91,7 +92,7 @@ func (p *SystemUpdateManagerProxy) UpdateSystemUpdateInfo(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := data.MarshalParcel(_data); _err != nil {
+		if _err := data.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -100,7 +101,7 @@ func (p *SystemUpdateManagerProxy) UpdateSystemUpdateInfo(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := data.MarshalParcel(_data); _err != nil {
+				if _err := data.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -157,7 +158,7 @@ func (s *SystemUpdateManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil

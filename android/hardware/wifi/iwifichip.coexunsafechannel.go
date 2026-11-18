@@ -1,6 +1,7 @@
 package wifi
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,6 +16,7 @@ type IWifiChipCoexUnsafeChannel struct {
 var _ parcel.Parcelable = (*IWifiChipCoexUnsafeChannel)(nil)
 
 func (s *IWifiChipCoexUnsafeChannel) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

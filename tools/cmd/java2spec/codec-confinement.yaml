@@ -1,0 +1,290 @@
+corpus_version: current
+records:
+  - canonical: android.media.BufferingParams
+    source: packages-modules-media/apex/framework/java/android/media/BufferingParams.java
+    source_sha256: b278eeb9eece9f1ff7df1121c123ab6fb4a94e30dcec58bbcb4bd69fa2a52510
+    layout_sha256: 408ca680c461bb13083fbddb4ca352db66f60ff2af4149cd0c2c59b366272756
+  - canonical: android.media.Controller2Link
+    source: packages-modules-media/apex/framework/java/android/media/Controller2Link.java
+    source_sha256: d178376dcdc5f2747231e38bc91468979f542e50d2ab91a0b725f1f1313e3c2b
+    layout_sha256: df37e61b8b65094ef3dc8e0b40950fdf95069ea61ce2a388c47cb315bf6ced31
+  - canonical: android.media.Session2Command
+    source: packages-modules-media/apex/framework/java/android/media/Session2Command.java
+    source_sha256: 7df872c6fecef78ef28d94fa0d2f11adc21c33d089cf9577d3e454ef19b7c1c7
+    layout_sha256: 65a1ecc7ef34b358d5a15b25666d6ee1515e436f2a79deae64154af29f81f0cb
+  - canonical: android.media.Session2Token
+    source: packages-modules-media/apex/framework/java/android/media/Session2Token.java
+    source_sha256: 9f1dcfdb2d1e68ff252301b4ffe8e55624aeacd7d8f263aee60988e7b721bbc9
+    layout_sha256: 8c59be32c42fa49fe1cf5e34ecad496f08f7bae549191127e53a6a3d9a087e43
+  - canonical: android.net.CaptivePortalData
+    source: packages-modules-connectivity/framework/src/android/net/CaptivePortalData.java
+    source_sha256: d838967bee5cad82581f4ddb8e7dfd4c37c4555daa7c2199ee85d0cedd009d62
+    layout_sha256: 3ad2f21d558e575f9a484e6f96588269087f355aecf9d647d25b3844d3f38200
+  - canonical: android.net.ConnectionInfo
+    source: packages-modules-connectivity/framework/src/android/net/ConnectionInfo.java
+    source_sha256: 3c1fff92bd19b4c79f6e6730462d3fa6c359988c60cad6a48a47fe46ba4500db
+    layout_sha256: 710058d0487c67f334a084c95e9e39d8a06c3ba07a9fd3c29cc38b360e55747d
+  - canonical: android.net.DataUsageRequest
+    source: packages-modules-connectivity/framework-t/src/android/net/DataUsageRequest.java
+    source_sha256: 143e919c073cba48e20b17341e539c38d93ef52a9764b3c9974d03d7b8dc40c8
+    layout_sha256: 02b3ad6ca18432cfd420043b1f70c0758f667d3f540e19d8308709f10e10a2d8
+  - canonical: android.net.DhcpInfo
+    source: packages-modules-connectivity/framework/src/android/net/DhcpInfo.java
+    source_sha256: 50fa9af1e3be628df2cbbc8acb8514b8c7b2f31161f6a14d581f51a09dc91398
+    layout_sha256: 27c8b0c9c890d641656b680cf4e485670d00e44b7a27c4d0f0e1ca6060730539
+  - canonical: android.net.DhcpOption
+    source: packages-modules-connectivity/framework/src/android/net/DhcpOption.java
+    source_sha256: 419782f96b8fd8c64826a0d7b3a8a25b86e7b2a5c4e21253a5aa41874001b8e1
+    layout_sha256: 9e7b29594590942d21566fe308464c826bc32e615b85a68e7971fe9ee9cd042e
+  - canonical: android.net.DscpPolicy
+    source: packages-modules-connectivity/framework/src/android/net/DscpPolicy.java
+    source_sha256: fb4d3459a2c8f4998dfe0853851a78e9caede81b45f48153a54e33a6d72cc328
+    layout_sha256: 652e45c3aae3c53a881511f001e607879937da1746d711623b82974d1b88d6b0
+  - canonical: android.net.EthernetNetworkManagementException
+    source: packages-modules-connectivity/framework-t/src/android/net/EthernetNetworkManagementException.java
+    source_sha256: 59ef6a76cf69f329e2ab4dc07334b3d0969bc8f24c9376e82a717bb2476ad232
+    layout_sha256: 6f41f8ca18b0a97f07240ade29af65c8cd80cfb9bc488d5f54ebf0faa9f66d51
+  - canonical: android.net.EthernetNetworkUpdateRequest
+    source: packages-modules-connectivity/framework-t/src/android/net/EthernetNetworkUpdateRequest.java
+    source_sha256: 025fe4feccd563bc7751f000b5ec3bbf672839443e078d243d72ffbb3379e67c
+    layout_sha256: 5e21927c812f0709dbb47fc2a3c581c9d64a02a40fd8707fbecc5422839a04b5
+  - canonical: android.net.IpConfiguration
+    source: packages-modules-connectivity/framework/src/android/net/IpConfiguration.java
+    source_sha256: c62c01325eeb329b41b74944c31edfb8b0a756fffb24b045bda7e8e07ce28a16
+    layout_sha256: cfd06115dad2ff2b2ef0ec09018bcd4dd42349526da0cd6563e6c70265639dc3
+  - canonical: android.net.IpPrefix
+    source: packages-modules-connectivity/framework/src/android/net/IpPrefix.java
+    source_sha256: b5c1c0cc391f1410514689f96e23a1f8c9818b16170469d4824bd0926d304ae7
+    layout_sha256: 8c934f025bdebba9b24b6db57d15173be136cffda4b970a7d8e92b4e9a1696cc
+  - canonical: android.net.IpSecConfig
+    source: packages-modules-connectivity/framework-t/src/android/net/IpSecConfig.java
+    source_sha256: 06775f475b5d76fdb8ecdc913183d84b83322e97174ec1b4398837377f792d15
+    layout_sha256: 40235fc06c59ed8bea827993d082fb1a5e629e594e5690bc6ad0e717ec2bccd0
+  - canonical: android.net.IpSecSpiResponse
+    source: packages-modules-connectivity/framework-t/src/android/net/IpSecSpiResponse.java
+    source_sha256: 0144b3b1eee28be282f464d1fed58934d5c822b2e5d54d12caa22beb4127278a
+    layout_sha256: 48ff788e50bfd46709f07674ab6c79088b2c57279585909f7ce2a0525cab65c6
+  - canonical: android.net.IpSecTransformResponse
+    source: packages-modules-connectivity/framework-t/src/android/net/IpSecTransformResponse.java
+    source_sha256: 71088acc846d0d758d10a125c9404c70ce7579ef46c57381fb9a6d5c252697eb
+    layout_sha256: 686603d9c27a13f89ec51bf29fa7f2591e64eb042e7ecf95ae5f35152a64a526
+  - canonical: android.net.IpSecTransformState
+    source: packages-modules-connectivity/framework-t/src/android/net/IpSecTransformState.java
+    source_sha256: 70ff72c2cb0919f441db2277f27f9987164a17cff9af075b513605ab10427de0
+    layout_sha256: bc63c0c8ba918edeeb1549820b293d2ce4f61d2e8d77be2036ef6610d9a3fb71
+  - canonical: android.net.IpSecTunnelInterfaceResponse
+    source: packages-modules-connectivity/framework-t/src/android/net/IpSecTunnelInterfaceResponse.java
+    source_sha256: 28a33d6e3c0b3e1cbc92000174c80c898561f8b04eb54c90c73204d7a527e24c
+    layout_sha256: 9e036985ed245aaf553df38d019a42448b9c358409994df4024436c776b09fb2
+  - canonical: android.net.IpSecUdpEncapResponse
+    source: packages-modules-connectivity/framework-t/src/android/net/IpSecUdpEncapResponse.java
+    source_sha256: 0ccddd9e45f15cd9edaccffe5c2031e9fc390996d9ba3d40d4eb288d8830f92f
+    layout_sha256: 5584a06657767d4f7c25c765378632706fa4d8eea37f2d98fc44165466323011
+  - canonical: android.net.LinkAddress
+    source: packages-modules-connectivity/framework/src/android/net/LinkAddress.java
+    source_sha256: 8ae317e7bf3fd9e4f194a6b1c7a91106ba6b7198e4745893e61b222fa3c72007
+    layout_sha256: 88fd91873f23d38b4a81a868bd34b91badc9b6f7adeddd593457701e273d3ac3
+  - canonical: android.net.LinkProperties
+    source: packages-modules-connectivity/framework/src/android/net/LinkProperties.java
+    source_sha256: cc5aaa979101d3d4c014bf0059e1ac3689c837f1e89e0b39c08c6b08715e8cb2
+    layout_sha256: f56acb4bea4dfe7987af7b001895493f58d410bd2c12aeb4b78b34f56740f85e
+  - canonical: android.net.LocalNetworkConfig
+    source: packages-modules-connectivity/framework/src/android/net/LocalNetworkConfig.java
+    source_sha256: 9097908c2fd1f0bdce0f77a3044b609c58dd3dd8ebcdaf76cc68eec27be0542a
+    layout_sha256: 3960e97447599871b131639a1719f907a376b60d7911eaf7e0fe7db2a6466b03
+  - canonical: android.net.LocalNetworkInfo
+    source: packages-modules-connectivity/framework/src/android/net/LocalNetworkInfo.java
+    source_sha256: c4a48eb3777415b2ba34bfc685dd5a131bdace31d2e340ac11fd49fdcc723a0a
+    layout_sha256: d6a5e80c39663b1549370b356766ea93ac67fcf738c7851aef2a8cf654a2e67d
+  - canonical: android.net.MacAddress
+    source: packages-modules-connectivity/framework/src/android/net/MacAddress.java
+    source_sha256: 03985501545223e3641065512efb48656bf1dd5d5b55bedaf5feb8685912eac8
+    layout_sha256: e4dcd49595113c42a6c8dd7ed8c76c9b96f765a8e2d8276881ec3a4e55c73954
+  - canonical: android.net.NattKeepalivePacketData
+    source: packages-modules-connectivity/framework/src/android/net/NattKeepalivePacketData.java
+    source_sha256: d26e29ef18e61ed1ce4fd0e785ae0c32b395e3cc437a2626575a96c94d0c47d0
+    layout_sha256: 002fe939d06d63553e311851750597a75056f500bc28de0cd1af63da8c118a3f
+  - canonical: android.net.Network
+    source: packages-modules-connectivity/framework/src/android/net/Network.java
+    source_sha256: 3f6201ad0c05a40f165989eb0918985e3c333f1ad6226a76dd8056a1373cc556
+    layout_sha256: 336806676170e123adb60af7da79693223074d889dd4f370a544ec60951ec2e2
+  - canonical: android.net.NetworkAgentConfig
+    source: packages-modules-connectivity/framework/src/android/net/NetworkAgentConfig.java
+    source_sha256: 91a58c9a6a93231746f3484d8b07711d5e21e86f6af2f5d7c382a553c6809bee
+    layout_sha256: 19899c87d299eef58adeac9410c9acf2955a2d629b3fe436b55f46ea4b489224
+  - canonical: android.net.NetworkCapabilities
+    source: packages-modules-connectivity/framework/src/android/net/NetworkCapabilities.java
+    source_sha256: cadfb3eb0683cb646c8ed1772c58ab2f4ff8f313e4bf867b4b94e159f4fa60a6
+    layout_sha256: eb9cbabb600eee138d0c01db0c6c44e39cb82430fdda845f7d66b90bdde81d9f
+  - canonical: android.net.NetworkInfo
+    source: packages-modules-connectivity/framework/src/android/net/NetworkInfo.java
+    source_sha256: ed0722a4d857f4e0bbff48774ce8400fcbd4f0f470fdb83069ae85e599beecb9
+    layout_sha256: b4435a98a3527449e38771555e52467328e624f2b413362500091da95b69bc09
+  - canonical: android.net.NetworkRequest
+    source: packages-modules-connectivity/framework/src/android/net/NetworkRequest.java
+    source_sha256: 11f68a315e464fa1fd18ce4b660c4f304ca01b32db05dc01f9c26fcff910f432
+    layout_sha256: c0f29d8de2dca7a820417948368c9fefbd94c1e197137644baf4eff7ebc50f24
+  - canonical: android.net.NetworkScore
+    source: packages-modules-connectivity/framework/src/android/net/NetworkScore.java
+    source_sha256: ae7f0a7b4275fbfe76b7e40b339504ed69d39eaa047a3bc31a1a211561beef07
+    layout_sha256: 9c5087d337e1267dedb3f92c9f1b14b076e38a513d736887f8a078eaa1604ee9
+  - canonical: android.net.NetworkState
+    source: packages-modules-connectivity/framework/src/android/net/NetworkState.java
+    source_sha256: 2b686bcc3d875cedf1efcba854eb21815f24ca873fa44d60f2fac3bc42630d57
+    layout_sha256: 55ba4b5bd436936c570ca044ab2427b2151d126d5c3405b44cc8b3a644428303
+  - canonical: android.net.NetworkStateSnapshot
+    source: packages-modules-connectivity/framework-t/src/android/net/NetworkStateSnapshot.java
+    source_sha256: a548ae4a6bebe60048ba5f5ad4b0c227d967ec2877df84251234f822c2d0fc38
+    layout_sha256: 59ab7ff9dc91e8523e06eedb367ff4da44d492252d7605e62e8b5ca86c6db808
+  - canonical: android.net.NetworkStats
+    source: packages-modules-connectivity/framework-t/src/android/net/NetworkStats.java
+    source_sha256: cffde2bce1d53f0621bf4b48beda125fcce22262c86698e37ac5cefae150f42a
+    layout_sha256: 122fbac47e901c0198009d55bb90f94514a97c2be492dae88d3d93c7447f41ac
+  - canonical: android.net.NetworkStatsHistory
+    source: packages-modules-connectivity/framework-t/src/android/net/NetworkStatsHistory.java
+    source_sha256: 6eeec7068afd248a7f0d0cbdcf62eee0dcb5dc75e633f61613cc861bc2c83fad
+    layout_sha256: 2a461cfc8ada45d594b2370e032348d12e60ec464766149ad8e39b079b5f77bb
+  - canonical: android.net.NetworkTemplate
+    source: packages-modules-connectivity/framework-t/src/android/net/NetworkTemplate.java
+    source_sha256: e98c568bd2c066facf03bfb21d0d33ae62905570e022f645b4bd6d677f79e01e
+    layout_sha256: e998f1a1b0ccffa0b5b7fae5f61a4e35b8b6a183ea122c327885dd74bdf36f55
+  - canonical: android.net.OemNetworkPreferences
+    source: packages-modules-connectivity/framework/src/android/net/OemNetworkPreferences.java
+    source_sha256: 13aa7ae6a984aa5194b0799bd6391e83a3e3c93bdb98f249c62002112b2007f4
+    layout_sha256: b446c8986aa8ca61278dcb861b96b0a6beb29193a30ceaf1cd12440492a8dc59
+  - canonical: android.net.ProfileNetworkPreference
+    source: packages-modules-connectivity/framework/src/android/net/ProfileNetworkPreference.java
+    source_sha256: 57c811762e636460bfb832406290082b51dcc07b37511382240e6dc0bd661e98
+    layout_sha256: 4999590e73106bbe2aae526d9d7f38e591894ee03375e9a3fa9c8bc8c916572e
+  - canonical: android.net.ProxyInfo
+    source: packages-modules-connectivity/framework/src/android/net/ProxyInfo.java
+    source_sha256: de39c824d3e6393f325ea3dd80a8c27484558e1effeb36c6da5bc41574aad095
+    layout_sha256: a30e89a2483a17bd28f67c4051be5f60aa983f8ddda7521f24ad43caac57f7ab
+  - canonical: android.net.QosFilterParcelable
+    source: packages-modules-connectivity/framework/src/android/net/QosFilterParcelable.java
+    source_sha256: de0a83f0869667fd38254cf6424881632469b9a6a5f78bba65575524165a6ffd
+    layout_sha256: c87b965ccaa1ceac824b7b418434f038520b984277be8373cbb5a7cf0f60646f
+  - canonical: android.net.QosSession
+    source: packages-modules-connectivity/framework/src/android/net/QosSession.java
+    source_sha256: 1adbf5d70c4bb440c861e3f327f8907762e3aa0ff14b8ccb61ec615ba4a2a3cf
+    layout_sha256: 38c515887cf82364d4198333c8da5828ba067f5a96024b701d46f7f875279dca
+  - canonical: android.net.RouteInfo
+    source: packages-modules-connectivity/framework/src/android/net/RouteInfo.java
+    source_sha256: b0af1a0789e86101376475616ebe1dae241e1c703d06a22f0ebe2be255992356
+    layout_sha256: eb190ca7417be55f4877a93344391dad4c478173f7babda941ecdabfd4e6c0b2
+  - canonical: android.net.StaticIpConfiguration
+    source: packages-modules-connectivity/framework/src/android/net/StaticIpConfiguration.java
+    source_sha256: 324661e57fcb0300d942a621ac30289281f95f10619e46998d017c4f42586187
+    layout_sha256: 41956f944bd4493477792bf0f3570e417a2c436fd84227e47ea39da1f3e5b8a3
+  - canonical: android.net.TcpKeepalivePacketData
+    source: packages-modules-connectivity/framework/src/android/net/TcpKeepalivePacketData.java
+    source_sha256: c6e3f708c497ade17ba99632b4c5d323ebce96a0ae66e694fe0859469921d776
+    layout_sha256: 6c7118a203a0a41656aff8724ead4488c9b1b4aad7b0ea77c49549332cc8e523
+  - canonical: android.net.TestNetworkInterface
+    source: packages-modules-connectivity/framework/src/android/net/TestNetworkInterface.java
+    source_sha256: ab26c2542370a5cde8c88fba0ec190665356481ce224ab4a0b1a0453ccfd6c5f
+    layout_sha256: fb1c3fb638e68b597e517f7e31e14b2123d384ea7906105beb000b44b39fd326
+  - canonical: android.net.UidRange
+    source: packages-modules-connectivity/framework/src/android/net/UidRange.java
+    source_sha256: e5d3ef8a9dcef4b8ab0d20a1f1a024cc70dc84252caae1ce8976972b74cac470
+    layout_sha256: 4363e270f298446d0feb76f76fa8165d384ce2ceaad00f024295a23de288215f
+  - canonical: android.net.UnderlyingNetworkInfo
+    source: packages-modules-connectivity/framework-t/src/android/net/UnderlyingNetworkInfo.java
+    source_sha256: 277728f6c1418367b91f7372390e7f49450b6a3a3bc0a4d9646698a14858d67d
+    layout_sha256: 8003db66e80a935692938d625d1398ad39420ce7ed1fdd1f6a5db06bfc166f43
+  - canonical: android.net.apf.ApfCapabilities
+    source: packages-modules-connectivity/framework/src/android/net/apf/ApfCapabilities.java
+    source_sha256: d69618ad09e59b8735a790a96c65d3c5434508b96b81cc005f348be881a37c41
+    layout_sha256: f19ca9cbddc679e3a2ed314b4d56355816b1b77a6a7c5598073d22b4a093e40d
+  - canonical: android.net.nsd.AdvertisingRequest
+    source: packages-modules-connectivity/framework-t/src/android/net/nsd/AdvertisingRequest.java
+    source_sha256: 09f72c0f1fc7de7f02cc40045b7b360d212ea012c7d8296454d81b5ee5bb0b0b
+    layout_sha256: b674b2d393552fa3ece8a1628a2b59bb7938a9160abbf28a7982ddab1cedeee5
+  - canonical: android.net.nsd.DiscoveryRequest
+    source: packages-modules-connectivity/framework-t/src/android/net/nsd/DiscoveryRequest.java
+    source_sha256: 8a606762f001dfb9e2244eeea4a59b8de791ae98e376b774c703963ffeafacc7
+    layout_sha256: 743003fd9137ec4adde6888e5669b1d68993b16eb542e452a4712dd70962c12e
+  - canonical: android.net.nsd.NsdServiceInfo
+    source: packages-modules-connectivity/framework-t/src/android/net/nsd/NsdServiceInfo.java
+    source_sha256: 10756b45a16da2b39fc8fa8f2833197c853610b21d9cd851628a0d5ec467e625
+    layout_sha256: 440249b270b2d7b481062adc4da5487d0a05359fd3136f9d798b3fe13687473a
+  - canonical: android.net.nsd.OffloadServiceInfo
+    source: packages-modules-connectivity/framework-t/src/android/net/nsd/OffloadServiceInfo.java
+    source_sha256: 32c40720489973c7b888c0d1d7c0bebcf8425d509fd4edfc9b1135d4a1cf538f
+    layout_sha256: 2daa9d86eca3e3622e005f41a240f2040b57c683e449af3c484ce2cadda3a0d7
+  - canonical: android.net.wifi.nl80211.DeviceWiphyCapabilities
+    source: frameworks-base/wifi/java/src/android/net/wifi/nl80211/DeviceWiphyCapabilities.java
+    source_sha256: 2ac564373dbd8e628bda15a79f948b2150b06d4ed80f8c6a5edd6a71eea8eb84
+    layout_sha256: 25543a1061eeb531d8820c4f1d5690ff0fab5d779cf4b03f96ce58b67680cc38
+  - canonical: android.net.wifi.nl80211.NativeScanResult
+    source: frameworks-base/wifi/java/src/android/net/wifi/nl80211/NativeScanResult.java
+    source_sha256: 49fa04ec94c60d705e59aa097f8f2f3b51cb934a1e02f8f16e1302b050d479d4
+    layout_sha256: 8344a8b2e55c445e90fdeb268833cdbf7684dec6c0aad3b94b7e5cac3b2442d1
+  - canonical: android.net.wifi.nl80211.NativeWifiClient
+    source: frameworks-base/wifi/java/src/android/net/wifi/nl80211/NativeWifiClient.java
+    source_sha256: 7107ce335d301d449e3d4c607c3deca17aaa69b06f7762d0619320cc0cc2a225
+    layout_sha256: b2ddb08fc509924ea57ff986e022dc9e407c4c63b21c47fe1678dcda2e4b6b0a
+  - canonical: android.net.wifi.nl80211.PnoNetwork
+    source: frameworks-base/wifi/java/src/android/net/wifi/nl80211/PnoNetwork.java
+    source_sha256: f81ddb763b668d028290a6100b7afbc6dee7110a359578e972c76a3f0c648a48
+    layout_sha256: ec3ff6d4d483d8d92fef053671e97091c2d5fcb3973ac26c51f83e4548ac8a8f
+  - canonical: android.net.wifi.nl80211.PnoSettings
+    source: frameworks-base/wifi/java/src/android/net/wifi/nl80211/PnoSettings.java
+    source_sha256: d43eaa8c7e2782d88ec0c10b88235258ff67a02e9dea47eb4b8d1353d11d707f
+    layout_sha256: 39ee3f95707f0fef67622f8b3ad79bf8d6ef1df71f9554f1fcf43e125fc47ee6
+  - canonical: android.net.wifi.nl80211.SingleScanSettings
+    source: frameworks-base/wifi/java/src/android/net/wifi/nl80211/SingleScanSettings.java
+    source_sha256: f86f8e92ecc47dc6bb354510e79a3fb17ff4a2e8ce4d5d41369961a7077f869a
+    layout_sha256: 6c8026c7bdce62ec3205648a64e23f942c2742472cf5b1f59fb91b2a6b8209ec
+  - canonical: android.net.wifi.sharedconnectivity.app.HotspotNetwork
+    source: frameworks-base/wifi/java/src/android/net/wifi/sharedconnectivity/app/HotspotNetwork.java
+    source_sha256: 85451c9cc53b884ec8f2cda2ceea5665a053c8aec492ec78e2a5639a8e0bf786
+    layout_sha256: 6dc30b56975fed46f6c3ff5af2b135e6f390d35ce5894f170445c12f29ebe048
+  - canonical: android.net.wifi.sharedconnectivity.app.HotspotNetworkConnectionStatus
+    source: frameworks-base/wifi/java/src/android/net/wifi/sharedconnectivity/app/HotspotNetworkConnectionStatus.java
+    source_sha256: 4dfa473b1f77baf72ec3580028de9c74e2b05bb21522f0f3c6385ceb58d13998
+    layout_sha256: 873bdf2d7f6d87c3340a0eeca8ffc8595bb39f0762aaf38967da4e3b2a13039f
+  - canonical: android.net.wifi.sharedconnectivity.app.KnownNetwork
+    source: frameworks-base/wifi/java/src/android/net/wifi/sharedconnectivity/app/KnownNetwork.java
+    source_sha256: 1c8d897f2598d4c189bfce2a7d5a90bb83caedb651a43e2da54680b4b8f9ae31
+    layout_sha256: 80c21062de5cbd823cee6ebd3351ef9dc4e7abd86e95f412c43f3b6a06946a9a
+  - canonical: android.net.wifi.sharedconnectivity.app.KnownNetworkConnectionStatus
+    source: frameworks-base/wifi/java/src/android/net/wifi/sharedconnectivity/app/KnownNetworkConnectionStatus.java
+    source_sha256: 3950a05eb6893291d4e5c7205cd2258165a28acb7bff923523cf0b9048d1ede7
+    layout_sha256: cd93846327800eaa0417cc98dc92630be67c1daa9153a4f04532505c2f9aeba0
+  - canonical: android.net.wifi.sharedconnectivity.app.NetworkProviderInfo
+    source: frameworks-base/wifi/java/src/android/net/wifi/sharedconnectivity/app/NetworkProviderInfo.java
+    source_sha256: 663a13e4ffe938b16339b1468016981646848b1e94763cddd76451043e0bc10f
+    layout_sha256: 458ca6db82a5e21158e651bc42e9bfb314e1b72ea472ca4908d5d9e2d5697e0e
+  - canonical: android.net.wifi.sharedconnectivity.app.SharedConnectivitySettingsState
+    source: frameworks-base/wifi/java/src/android/net/wifi/sharedconnectivity/app/SharedConnectivitySettingsState.java
+    source_sha256: de7124558705d80bfcd60dfc70d3dd47f87ecce76910c00ce93f015af9793336
+    layout_sha256: 0a442bef0b9e89f6e766aa95aae0e642ab497cf40444c4053d2a0b1fe00e27e9
+  - canonical: android.telecom.Logging.Session.Info
+    source: frameworks-base/telecomm/java/android/telecom/Logging/Session.java
+    source_sha256: 07ebaee8f8e88d6f0995924888c52cc77a88f5e3b9885918e28ab59503c7f786
+    layout_sha256: bb3b3b25029593d5d095dca618c96a541bd152b21f78f0a6f10db446936c21e2
+  - canonical: android.view.Display.Mode
+    source: frameworks-base/core/java/android/view/Display.java
+    source_sha256: f8922344b0a821981069b9ee1b65eb4893e3254fb8ccaffbe3a7ec15c2d89dc0
+    layout_sha256: 331e457c76adb9fbc41f7cec29efbfcacfc4a531938ea270648d31b8136f7ac1
+  - canonical: com.android.codegentest.HierrarchicalDataClassBase
+    source: frameworks-base/tests/Codegen/src/com/android/codegentest/HierrarchicalDataClassBase.java
+    source_sha256: 909b239f54e9e69b16a16a7572ccab892f806c6280cda255222af4c817fdf9d4
+    layout_sha256: 5d1a3152db6acae4850efe44e912a62e642fd7e08029214fbc9a2cc08dbab8dd
+  - canonical: com.android.codegentest.HierrarchicalDataClassChild
+    source: frameworks-base/tests/Codegen/src/com/android/codegentest/HierrarchicalDataClassChild.java
+    source_sha256: 06c86f2f3150a20cac09b73217d023ccd9f70a6741c21bc1022d120090140b53
+    layout_sha256: 9512ab58c7b54b556836b936afda18229f885450cd98278a8a4e1a64709c2890
+  - canonical: com.android.codegentest.SampleDataClass
+    source: frameworks-base/tests/Codegen/src/com/android/codegentest/SampleDataClass.java
+    source_sha256: 384bce2cd4870e52b34a1ee8a80e44ba5a45bc53ac0a1da0e204faa7195d80cc
+    layout_sha256: d6a54db9b9bece7d415f96ff991487576887d2b01b6f0bdb44b5831ea626dc38
+  - canonical: com.android.systemui.screenshot.appclips.ScreenshotHardwareBufferInternal
+    source: frameworks-base/packages/SystemUI/src/com/android/systemui/screenshot/appclips/ScreenshotHardwareBufferInternal.java
+    source_sha256: d8d08acd41d24eff57c3d0f7ef1380bcf44434b7f9438c88c849ed3f24d8b489
+    layout_sha256: ed6991237a26f17b9614e90929bcec3afbb3d530403fcacfb424e65e68c0e45d
+  - canonical: com.android.wm.shell.util.GroupedRecentTaskInfo
+    source: frameworks-base/libs/WindowManager/Shell/src/com/android/wm/shell/util/GroupedRecentTaskInfo.java
+    source_sha256: ea6798fb5365c064c45024ea77bfec353f5dd3881f8b8b5e7007f5f3461bb939
+    layout_sha256: 3bce8b3a69424c12cdaab1e027f7d2e761cd577b4189ab70f73070694caf12fa

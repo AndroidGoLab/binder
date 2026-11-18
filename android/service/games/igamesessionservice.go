@@ -49,6 +49,10 @@ func (p *GameSessionServiceProxy) Create(
 	createGameSessionResultFuture infra.AndroidFuture,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIGameSessionService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGameSessionService, MethodIGameSessionServiceCreate)
@@ -59,17 +63,19 @@ func (p *GameSessionServiceProxy) Create(
 		"Lcom/android/internal/infra/AndroidFuture;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, gameSessionController.AsBinder(), p.Remote.Transport())
-		_data.WriteInt32(1)
-		if _err := createGameSessionRequest.MarshalParcel(_data); _err != nil {
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(gameSessionController), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := gameSessionViewHostConfiguration.MarshalParcel(_data); _err != nil {
+		if _err := createGameSessionRequest.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := createGameSessionResultFuture.MarshalParcel(_data); _err != nil {
+		if _err := gameSessionViewHostConfiguration.MarshalParcel(ctx, _data); _err != nil {
+			return _err
+		}
+		_data.WriteInt32(1)
+		if _err := createGameSessionResultFuture.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -77,20 +83,22 @@ func (p *GameSessionServiceProxy) Create(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, gameSessionController.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(gameSessionController), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := createGameSessionRequest.MarshalParcel(_data); _err != nil {
+				if _err := createGameSessionRequest.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
 				_data.WriteInt32(1)
-				if _err := gameSessionViewHostConfiguration.MarshalParcel(_data); _err != nil {
+				if _err := gameSessionViewHostConfiguration.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 3:
 				_data.WriteInt32(1)
-				if _err := createGameSessionResultFuture.MarshalParcel(_data); _err != nil {
+				if _err := createGameSessionResultFuture.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -132,11 +140,13 @@ func (s *GameSessionServiceStub) OnTransaction(
 	case TransactionIGameSessionServiceCreate:
 		var _arg_gameSessionController IGameSessionController
 		{
-			_gameSessionControllerHandle, _err := _data.ReadStrongBinder()
+			_gameSessionControllerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_gameSessionController = NewGameSessionControllerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _gameSessionControllerHandle))
+			if _gameSessionControllerBinder != nil {
+				_arg_gameSessionController = NewGameSessionControllerProxy(_gameSessionControllerBinder)
+			}
 		}
 		var _arg_createGameSessionRequest CreateGameSessionRequest
 		{

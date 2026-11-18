@@ -1,6 +1,7 @@
 package gui
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type SchedulingPolicy struct {
 var _ parcel.Parcelable = (*SchedulingPolicy)(nil)
 
 func (s *SchedulingPolicy) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

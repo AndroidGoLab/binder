@@ -53,16 +53,19 @@ func TestCycleExpansionRejectsAmbiguousNames(t *testing.T) {
 	assert.Equal(t, "local.Item", resolveTypeQN("local.Item", "local", reg))
 }
 
-// TestNormalizeParcelableHolder reports unsupported builtin semantics.
+// TestNormalizeParcelableHolder allows only a scalar builtin holder field.
 //
-// Example: a vendor-defined ParcelableHolder remains a user type.
+// Example: a vendor-defined ParcelableHolder remains an ordinary user type.
 func TestNormalizeParcelableHolder(t *testing.T) {
 	t.Parallel()
 	reg := resolver.NewTypeRegistry()
 	reg.RegisterInPackage("vendor.ParcelableHolder", "vendor", &parser.ParcelableDecl{ParcName: "ParcelableHolder"})
 	field := &parser.TypeSpecifier{Name: "ParcelableHolder", Binding: &parser.TypeBinding{Canonical: "ParcelableHolder"}}
 	reg.RegisterInPackage("client.Container", "client", &parser.ParcelableDecl{ParcName: "Container", Fields: []*parser.FieldDecl{{FieldName: "holder", Type: field}}})
-	assert.ErrorContains(t, NormalizeTypeBindings(reg), "unsupported ParcelableHolder")
+	assert.NoError(t, NormalizeTypeBindings(reg))
+	field.IsArray = true
+	assert.ErrorContains(t, NormalizeTypeBindings(reg), "requires a scalar parcelable field")
+	field.IsArray = false
 	field.Binding = &parser.TypeBinding{Canonical: "vendor.ParcelableHolder", Package: "vendor", Type: "ParcelableHolder"}
 	assert.NoError(t, NormalizeTypeBindings(reg))
 }
@@ -109,7 +112,7 @@ func TestNormalizeTypeBindingsRequiresWireBoundary(t *testing.T) {
 	reg.Register("client.Service", &parser.InterfaceDecl{IntfName: "Service", Methods: []*parser.MethodDecl{{
 		MethodName: "send",
 		ReturnType: &parser.TypeSpecifier{Name: "void"},
-		Params: []*parser.ParamDecl{{Type: param, Direction: parser.DirectionIn}},
+		Params:     []*parser.ParamDecl{{Type: param, Direction: parser.DirectionIn}},
 	}}})
 	assert.ErrorContains(t, NormalizeTypeBindings(reg), "package/type boundary")
 	param.Binding.Package = "vendor"

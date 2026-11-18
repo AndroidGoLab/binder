@@ -1,6 +1,7 @@
 package wifi
 
 import (
+	"context"
 	common "github.com/AndroidGoLab/binder/android/hardware/wifi/common"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -45,6 +46,7 @@ type RttResult struct {
 var _ parcel.Parcelable = (*RttResult)(nil)
 
 func (s *RttResult) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -59,11 +61,11 @@ func (s *RttResult) MarshalParcel(
 	p.WriteInt32(s.Rssi)
 	p.WriteInt32(s.RssiSpread)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.TxRate.MarshalParcel(p); _err != nil {
+	if _err := s.TxRate.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.RxRate.MarshalParcel(p); _err != nil {
+	if _err := s.RxRate.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt64(s.Rtt)
@@ -76,11 +78,11 @@ func (s *RttResult) MarshalParcel(
 	p.WriteInt32(s.BurstDurationInMs)
 	p.WriteInt32(s.NegotiatedBurstNum)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.Lci.MarshalParcel(p); _err != nil {
+	if _err := s.Lci.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.Lcr.MarshalParcel(p); _err != nil {
+	if _err := s.Lcr.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(s.ChannelFreqMHz)
@@ -97,7 +99,7 @@ func (s *RttResult) MarshalParcel(
 		p.WriteInt32(int32(len(s.VendorData)))
 		for _, _item := range s.VendorData {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}

@@ -13,206 +13,314 @@ interfaces:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: "on"
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getBasebandVersion
           transaction_code_offset: 1
           params:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getDeviceIdentity
           transaction_code_offset: 2
           params:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getHardwareConfig
           transaction_code_offset: 3
           params:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getModemActivityInfo
           transaction_code_offset: 4
           params:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getModemStackStatus
           transaction_code_offset: 5
           params:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getRadioCapability
           transaction_code_offset: 6
           params:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: nvReadItem
           transaction_code_offset: 7
           params:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: itemId
               type:
                 name: NvItem
+                binding:
+                    canonical: android.hardware.radio.modem.NvItem
+                    package: android.hardware.radio.modem
+                    type: NvItem
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: nvResetConfig
           transaction_code_offset: 8
           params:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: resetType
               type:
                 name: ResetNvType
+                binding:
+                    canonical: android.hardware.radio.modem.ResetNvType
+                    package: android.hardware.radio.modem
+                    type: ResetNvType
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: nvWriteCdmaPrl
           transaction_code_offset: 9
           params:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: prl
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: nvWriteItem
           transaction_code_offset: 10
           params:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: item
               type:
                 name: NvWriteItem
+                binding:
+                    canonical: android.hardware.radio.modem.NvWriteItem
+                    package: android.hardware.radio.modem
+                    type: NvWriteItem
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: requestShutdown
           transaction_code_offset: 11
           params:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: responseAcknowledgement
           transaction_code_offset: 12
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: sendDeviceState
           transaction_code_offset: 13
           params:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: deviceStateType
               type:
                 name: DeviceStateType
+                binding:
+                    canonical: android.hardware.radio.modem.DeviceStateType
+                    package: android.hardware.radio.modem
+                    type: DeviceStateType
               direction: in
             - name: state
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setRadioCapability
           transaction_code_offset: 14
           params:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: rc
               type:
                 name: RadioCapability
+                binding:
+                    canonical: android.hardware.radio.modem.RadioCapability
+                    package: android.hardware.radio.modem
+                    type: RadioCapability
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setRadioPower
           transaction_code_offset: 15
           params:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: powerOn
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
             - name: forEmergencyCall
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
             - name: preferredForEmergencyCall
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setResponseFunctions
           transaction_code_offset: 16
           params:
             - name: radioModemResponse
               type:
                 name: IRadioModemResponse
+                binding:
+                    canonical: android.hardware.radio.modem.IRadioModemResponse
+                    package: android.hardware.radio.modem
+                    type: IRadioModemResponse
               direction: in
             - name: radioModemIndication
               type:
                 name: IRadioModemIndication
+                binding:
+                    canonical: android.hardware.radio.modem.IRadioModemIndication
+                    package: android.hardware.radio.modem
+                    type: IRadioModemIndication
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getImei
           transaction_code_offset: 17
           params:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
     - name: IRadioModemIndication
@@ -225,75 +333,129 @@ interfaces:
             - name: type
               type:
                 name: RadioIndicationType
+                binding:
+                    canonical: android.hardware.radio.RadioIndicationType
+                    package: android.hardware.radio
+                    type: RadioIndicationType
               direction: in
             - name: configs
               type:
                 name: HardwareConfig
+                binding:
+                    canonical: android.hardware.radio.modem.HardwareConfig
+                    package: android.hardware.radio.modem
+                    type: HardwareConfig
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: modemReset
           transaction_code_offset: 1
           params:
             - name: type
               type:
                 name: RadioIndicationType
+                binding:
+                    canonical: android.hardware.radio.RadioIndicationType
+                    package: android.hardware.radio
+                    type: RadioIndicationType
               direction: in
             - name: reason
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: radioCapabilityIndication
           transaction_code_offset: 2
           params:
             - name: type
               type:
                 name: RadioIndicationType
+                binding:
+                    canonical: android.hardware.radio.RadioIndicationType
+                    package: android.hardware.radio
+                    type: RadioIndicationType
               direction: in
             - name: rc
               type:
                 name: RadioCapability
+                binding:
+                    canonical: android.hardware.radio.modem.RadioCapability
+                    package: android.hardware.radio.modem
+                    type: RadioCapability
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: radioStateChanged
           transaction_code_offset: 3
           params:
             - name: type
               type:
                 name: RadioIndicationType
+                binding:
+                    canonical: android.hardware.radio.RadioIndicationType
+                    package: android.hardware.radio
+                    type: RadioIndicationType
               direction: in
             - name: radioState
               type:
                 name: RadioState
+                binding:
+                    canonical: android.hardware.radio.modem.RadioState
+                    package: android.hardware.radio.modem
+                    type: RadioState
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: rilConnected
           transaction_code_offset: 4
           params:
             - name: type
               type:
                 name: RadioIndicationType
+                binding:
+                    canonical: android.hardware.radio.RadioIndicationType
+                    package: android.hardware.radio
+                    type: RadioIndicationType
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onImeiMappingChanged
           transaction_code_offset: 5
           params:
             - name: type
               type:
                 name: RadioIndicationType
+                binding:
+                    canonical: android.hardware.radio.RadioIndicationType
+                    package: android.hardware.radio
+                    type: RadioIndicationType
               direction: in
             - name: imeiInfo
               type:
                 name: ImeiInfo
+                binding:
+                    canonical: android.hardware.radio.modem.ImeiInfo
+                    package: android.hardware.radio.modem
+                    type: ImeiInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
     - name: IRadioModemResponse
@@ -306,203 +468,337 @@ interfaces:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: enableModemResponse
           transaction_code_offset: 1
           params:
             - name: info
               type:
                 name: RadioResponseInfo
+                binding:
+                    canonical: android.hardware.radio.RadioResponseInfo
+                    package: android.hardware.radio
+                    type: RadioResponseInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getBasebandVersionResponse
           transaction_code_offset: 2
           params:
             - name: info
               type:
                 name: RadioResponseInfo
+                binding:
+                    canonical: android.hardware.radio.RadioResponseInfo
+                    package: android.hardware.radio
+                    type: RadioResponseInfo
               direction: in
             - name: version
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getDeviceIdentityResponse
           transaction_code_offset: 3
           params:
             - name: info
               type:
                 name: RadioResponseInfo
+                binding:
+                    canonical: android.hardware.radio.RadioResponseInfo
+                    package: android.hardware.radio
+                    type: RadioResponseInfo
               direction: in
             - name: imei
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: imeisv
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: esn
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: meid
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getHardwareConfigResponse
           transaction_code_offset: 4
           params:
             - name: info
               type:
                 name: RadioResponseInfo
+                binding:
+                    canonical: android.hardware.radio.RadioResponseInfo
+                    package: android.hardware.radio
+                    type: RadioResponseInfo
               direction: in
             - name: config
               type:
                 name: HardwareConfig
+                binding:
+                    canonical: android.hardware.radio.modem.HardwareConfig
+                    package: android.hardware.radio.modem
+                    type: HardwareConfig
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getModemActivityInfoResponse
           transaction_code_offset: 5
           params:
             - name: info
               type:
                 name: RadioResponseInfo
+                binding:
+                    canonical: android.hardware.radio.RadioResponseInfo
+                    package: android.hardware.radio
+                    type: RadioResponseInfo
               direction: in
             - name: activityInfo
               type:
                 name: ActivityStatsInfo
+                binding:
+                    canonical: android.hardware.radio.modem.ActivityStatsInfo
+                    package: android.hardware.radio.modem
+                    type: ActivityStatsInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getModemStackStatusResponse
           transaction_code_offset: 6
           params:
             - name: info
               type:
                 name: RadioResponseInfo
+                binding:
+                    canonical: android.hardware.radio.RadioResponseInfo
+                    package: android.hardware.radio
+                    type: RadioResponseInfo
               direction: in
             - name: isEnabled
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getRadioCapabilityResponse
           transaction_code_offset: 7
           params:
             - name: info
               type:
                 name: RadioResponseInfo
+                binding:
+                    canonical: android.hardware.radio.RadioResponseInfo
+                    package: android.hardware.radio
+                    type: RadioResponseInfo
               direction: in
             - name: rc
               type:
                 name: RadioCapability
+                binding:
+                    canonical: android.hardware.radio.modem.RadioCapability
+                    package: android.hardware.radio.modem
+                    type: RadioCapability
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: nvReadItemResponse
           transaction_code_offset: 8
           params:
             - name: info
               type:
                 name: RadioResponseInfo
+                binding:
+                    canonical: android.hardware.radio.RadioResponseInfo
+                    package: android.hardware.radio
+                    type: RadioResponseInfo
               direction: in
             - name: result
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: nvResetConfigResponse
           transaction_code_offset: 9
           params:
             - name: info
               type:
                 name: RadioResponseInfo
+                binding:
+                    canonical: android.hardware.radio.RadioResponseInfo
+                    package: android.hardware.radio
+                    type: RadioResponseInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: nvWriteCdmaPrlResponse
           transaction_code_offset: 10
           params:
             - name: info
               type:
                 name: RadioResponseInfo
+                binding:
+                    canonical: android.hardware.radio.RadioResponseInfo
+                    package: android.hardware.radio
+                    type: RadioResponseInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: nvWriteItemResponse
           transaction_code_offset: 11
           params:
             - name: info
               type:
                 name: RadioResponseInfo
+                binding:
+                    canonical: android.hardware.radio.RadioResponseInfo
+                    package: android.hardware.radio
+                    type: RadioResponseInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: requestShutdownResponse
           transaction_code_offset: 12
           params:
             - name: info
               type:
                 name: RadioResponseInfo
+                binding:
+                    canonical: android.hardware.radio.RadioResponseInfo
+                    package: android.hardware.radio
+                    type: RadioResponseInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: sendDeviceStateResponse
           transaction_code_offset: 13
           params:
             - name: info
               type:
                 name: RadioResponseInfo
+                binding:
+                    canonical: android.hardware.radio.RadioResponseInfo
+                    package: android.hardware.radio
+                    type: RadioResponseInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setRadioCapabilityResponse
           transaction_code_offset: 14
           params:
             - name: info
               type:
                 name: RadioResponseInfo
+                binding:
+                    canonical: android.hardware.radio.RadioResponseInfo
+                    package: android.hardware.radio
+                    type: RadioResponseInfo
               direction: in
             - name: rc
               type:
                 name: RadioCapability
+                binding:
+                    canonical: android.hardware.radio.modem.RadioCapability
+                    package: android.hardware.radio.modem
+                    type: RadioCapability
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setRadioPowerResponse
           transaction_code_offset: 15
           params:
             - name: info
               type:
                 name: RadioResponseInfo
+                binding:
+                    canonical: android.hardware.radio.RadioResponseInfo
+                    package: android.hardware.radio
+                    type: RadioResponseInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getImeiResponse
           transaction_code_offset: 16
           params:
             - name: responseInfo
               type:
                 name: RadioResponseInfo
+                binding:
+                    canonical: android.hardware.radio.RadioResponseInfo
+                    package: android.hardware.radio
+                    type: RadioResponseInfo
               direction: in
             - name: imeiInfo
               type:
                 name: ImeiInfo
+                binding:
+                    canonical: android.hardware.radio.modem.ImeiInfo
+                    package: android.hardware.radio.modem
+                    type: ImeiInfo
                 is_nullable: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
 parcelables:
@@ -511,12 +807,20 @@ parcelables:
         - name: sleepModeTimeMs
           type:
             name: int
+            binding:
+                canonical: int
         - name: idleModeTimeMs
           type:
             name: int
+            binding:
+                canonical: int
         - name: techSpecificInfo
           type:
             name: ActivityStatsTechSpecificInfo
+            binding:
+                canonical: android.hardware.radio.modem.ActivityStatsTechSpecificInfo
+                package: android.hardware.radio.modem
+                type: ActivityStatsTechSpecificInfo
             is_array: true
       annotations:
         - VintfStability
@@ -526,16 +830,26 @@ parcelables:
         - name: rat
           type:
             name: AccessNetwork
+            binding:
+                canonical: android.hardware.radio.AccessNetwork
+                package: android.hardware.radio
+                type: AccessNetwork
         - name: frequencyRange
           type:
             name: int
+            binding:
+                canonical: int
         - name: txmModetimeMs
           type:
             name: int
+            binding:
+                canonical: int
             is_array: true
         - name: rxModeTimeMs
           type:
             name: int
+            binding:
+                canonical: int
       constants:
         - name: FREQUENCY_RANGE_UNKNOWN
           type: int
@@ -560,19 +874,33 @@ parcelables:
         - name: type
           type:
             name: int
+            binding:
+                canonical: int
         - name: uuid
           type:
             name: String
+            binding:
+                canonical: String
         - name: state
           type:
             name: int
+            binding:
+                canonical: int
         - name: modem
           type:
             name: HardwareConfigModem
+            binding:
+                canonical: android.hardware.radio.modem.HardwareConfigModem
+                package: android.hardware.radio.modem
+                type: HardwareConfigModem
             is_array: true
         - name: sim
           type:
             name: HardwareConfigSim
+            binding:
+                canonical: android.hardware.radio.modem.HardwareConfigSim
+                package: android.hardware.radio.modem
+                type: HardwareConfigSim
             is_array: true
       constants:
         - name: STATE_ENABLED
@@ -598,18 +926,30 @@ parcelables:
         - name: rilModel
           type:
             name: int
+            binding:
+                canonical: int
         - name: rat
           type:
             name: RadioTechnology
+            binding:
+                canonical: android.hardware.radio.RadioTechnology
+                package: android.hardware.radio
+                type: RadioTechnology
         - name: maxVoiceCalls
           type:
             name: int
+            binding:
+                canonical: int
         - name: maxDataCalls
           type:
             name: int
+            binding:
+                canonical: int
         - name: maxStandby
           type:
             name: int
+            binding:
+                canonical: int
       annotations:
         - VintfStability
         - JavaDerive
@@ -618,6 +958,8 @@ parcelables:
         - name: modemUuid
           type:
             name: String
+            binding:
+                canonical: String
       annotations:
         - VintfStability
         - JavaDerive
@@ -626,12 +968,20 @@ parcelables:
         - name: type
           type:
             name: ImeiType
+            binding:
+                canonical: android.hardware.radio.modem.ImeiInfo.ImeiType
+                package: android.hardware.radio.modem
+                type: ImeiInfo.ImeiType
         - name: imei
           type:
             name: String
+            binding:
+                canonical: String
         - name: svn
           type:
             name: String
+            binding:
+                canonical: String
       nested_types:
         - ImeiInfo.ImeiType
       annotations:
@@ -642,9 +992,15 @@ parcelables:
         - name: itemId
           type:
             name: NvItem
+            binding:
+                canonical: android.hardware.radio.modem.NvItem
+                package: android.hardware.radio.modem
+                type: NvItem
         - name: value
           type:
             name: String
+            binding:
+                canonical: String
       annotations:
         - VintfStability
         - JavaDerive
@@ -653,18 +1009,28 @@ parcelables:
         - name: session
           type:
             name: int
+            binding:
+                canonical: int
         - name: phase
           type:
             name: int
+            binding:
+                canonical: int
         - name: raf
           type:
             name: int
+            binding:
+                canonical: int
         - name: logicalModemUuid
           type:
             name: String
+            binding:
+                canonical: String
         - name: status
           type:
             name: int
+            binding:
+                canonical: int
       constants:
         - name: PHASE_CONFIGURED
           type: int

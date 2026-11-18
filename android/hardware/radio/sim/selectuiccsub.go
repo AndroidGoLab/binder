@@ -1,6 +1,7 @@
 package sim
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -24,6 +25,7 @@ const (
 var _ parcel.Parcelable = (*SelectUiccSub)(nil)
 
 func (s *SelectUiccSub) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

@@ -6,6 +6,7 @@ package com_android_internal_textservice
 
 import (
 	"context"
+	"encoding/json"
 	"fmt"
 	"os"
 
@@ -16,6 +17,7 @@ import (
 	"github.com/spf13/cobra"
 
 	os2 "github.com/AndroidGoLab/binder/android/os"
+	textservice2 "github.com/AndroidGoLab/binder/android/view/textservice"
 	"github.com/AndroidGoLab/binder/com/android/internal_/textservice"
 )
 
@@ -24,6 +26,7 @@ func Register(root *cobra.Command) {
 	root.AddCommand(newCmdComAndroidInternalTextserviceISpellCheckerService())
 	root.AddCommand(newCmdComAndroidInternalTextserviceISpellCheckerServiceCallback())
 	root.AddCommand(newCmdComAndroidInternalTextserviceISpellCheckerSession())
+	root.AddCommand(newCmdComAndroidInternalTextserviceISpellCheckerSessionListener())
 	root.AddCommand(newCmdComAndroidInternalTextserviceITextServicesManager())
 	root.AddCommand(newCmdComAndroidInternalTextserviceITextServicesSessionListener())
 }
@@ -194,8 +197,143 @@ func newCmdComAndroidInternalTextserviceISpellCheckerSession() *cobra.Command {
 		Short: "com.android.internal.textservice.ISpellCheckerSession methods",
 	}
 
+	cmd.AddCommand(newCmdComAndroidInternalTextserviceISpellCheckerSession_OnGetSuggestionsMultiple())
+	cmd.AddCommand(newCmdComAndroidInternalTextserviceISpellCheckerSession_OnGetSentenceSuggestionsMultiple())
 	cmd.AddCommand(newCmdComAndroidInternalTextserviceISpellCheckerSession_OnCancel())
 	cmd.AddCommand(newCmdComAndroidInternalTextserviceISpellCheckerSession_OnClose())
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTextserviceISpellCheckerSession_OnGetSuggestionsMultiple() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-get-suggestions-multiple",
+		Short: "Call OnGetSuggestionsMultiple(textInfos []TextInfo, suggestionsLimit int32, multipleWords bool)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.textservice.ISpellCheckerSession")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := textservice.NewSpellCheckerSessionProxy(svc)
+
+			flagTextInfosJSON, err := cmd.Flags().GetString("textInfos")
+			if err != nil {
+				return fmt.Errorf("reading flag textInfos: %w", err)
+			}
+			var flagTextInfos []textservice2.TextInfo
+			if flagTextInfosJSON != "" {
+				if err := json.Unmarshal([]byte(flagTextInfosJSON), &flagTextInfos); err != nil {
+					return fmt.Errorf("invalid JSON for textInfos: %w", err)
+				}
+			}
+
+			flagSuggestionsLimit, err := cmd.Flags().GetInt32("suggestionsLimit")
+			if err != nil {
+				return fmt.Errorf("reading flag suggestionsLimit: %w", err)
+			}
+
+			flagMultipleWords, err := cmd.Flags().GetBool("multipleWords")
+			if err != nil {
+				return fmt.Errorf("reading flag multipleWords: %w", err)
+			}
+
+			err = svcProxy.OnGetSuggestionsMultiple(ctx, flagTextInfos, flagSuggestionsLimit, flagMultipleWords)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("textInfos", "", "textInfos (JSON []TextInfo)")
+	_ = cmd.MarkFlagRequired("textInfos")
+	cmd.Flags().Int32("suggestionsLimit", 0, "suggestionsLimit (int32)")
+	_ = cmd.MarkFlagRequired("suggestionsLimit")
+	cmd.Flags().Bool("multipleWords", false, "multipleWords (bool)")
+	_ = cmd.MarkFlagRequired("multipleWords")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTextserviceISpellCheckerSession_OnGetSentenceSuggestionsMultiple() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-get-sentence-suggestions-multiple",
+		Short: "Call OnGetSentenceSuggestionsMultiple(textInfos []TextInfo, suggestionsLimit int32)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.textservice.ISpellCheckerSession")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := textservice.NewSpellCheckerSessionProxy(svc)
+
+			flagTextInfosJSON, err := cmd.Flags().GetString("textInfos")
+			if err != nil {
+				return fmt.Errorf("reading flag textInfos: %w", err)
+			}
+			var flagTextInfos []textservice2.TextInfo
+			if flagTextInfosJSON != "" {
+				if err := json.Unmarshal([]byte(flagTextInfosJSON), &flagTextInfos); err != nil {
+					return fmt.Errorf("invalid JSON for textInfos: %w", err)
+				}
+			}
+
+			flagSuggestionsLimit, err := cmd.Flags().GetInt32("suggestionsLimit")
+			if err != nil {
+				return fmt.Errorf("reading flag suggestionsLimit: %w", err)
+			}
+
+			err = svcProxy.OnGetSentenceSuggestionsMultiple(ctx, flagTextInfos, flagSuggestionsLimit)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("textInfos", "", "textInfos (JSON []TextInfo)")
+	_ = cmd.MarkFlagRequired("textInfos")
+	cmd.Flags().Int32("suggestionsLimit", 0, "suggestionsLimit (int32)")
+	_ = cmd.MarkFlagRequired("suggestionsLimit")
 
 	return cmd
 }
@@ -282,6 +420,130 @@ func newCmdComAndroidInternalTextserviceISpellCheckerSession_OnClose() *cobra.Co
 	}
 
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTextserviceISpellCheckerSessionListener() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "com.android.internal.textservice.ISpellCheckerSessionListener",
+		Short: "com.android.internal.textservice.ISpellCheckerSessionListener methods",
+	}
+
+	cmd.AddCommand(newCmdComAndroidInternalTextserviceISpellCheckerSessionListener_OnGetSuggestions())
+	cmd.AddCommand(newCmdComAndroidInternalTextserviceISpellCheckerSessionListener_OnGetSentenceSuggestions())
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTextserviceISpellCheckerSessionListener_OnGetSuggestions() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-get-suggestions",
+		Short: "Call OnGetSuggestions(results []SuggestionsInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.textservice.ISpellCheckerSessionListener")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := textservice.NewSpellCheckerSessionListenerProxy(svc)
+
+			flagResultsJSON, err := cmd.Flags().GetString("results")
+			if err != nil {
+				return fmt.Errorf("reading flag results: %w", err)
+			}
+			var flagResults []textservice2.SuggestionsInfo
+			if flagResultsJSON != "" {
+				if err := json.Unmarshal([]byte(flagResultsJSON), &flagResults); err != nil {
+					return fmt.Errorf("invalid JSON for results: %w", err)
+				}
+			}
+
+			err = svcProxy.OnGetSuggestions(ctx, flagResults)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("results", "", "results (JSON []SuggestionsInfo)")
+	_ = cmd.MarkFlagRequired("results")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTextserviceISpellCheckerSessionListener_OnGetSentenceSuggestions() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-get-sentence-suggestions",
+		Short: "Call OnGetSentenceSuggestions(result []SentenceSuggestionsInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.textservice.ISpellCheckerSessionListener")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := textservice.NewSpellCheckerSessionListenerProxy(svc)
+
+			flagResultJSON, err := cmd.Flags().GetString("result")
+			if err != nil {
+				return fmt.Errorf("reading flag result: %w", err)
+			}
+			var flagResult []textservice2.SentenceSuggestionsInfo
+			if flagResultJSON != "" {
+				if err := json.Unmarshal([]byte(flagResultJSON), &flagResult); err != nil {
+					return fmt.Errorf("invalid JSON for result: %w", err)
+				}
+			}
+
+			err = svcProxy.OnGetSentenceSuggestions(ctx, flagResult)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("result", "", "result (JSON []SentenceSuggestionsInfo)")
+	_ = cmd.MarkFlagRequired("result")
 
 	return cmd
 }

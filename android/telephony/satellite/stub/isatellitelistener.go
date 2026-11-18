@@ -108,7 +108,7 @@ func (p *SatelliteListenerProxy) OnSatelliteDatagramReceived(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := datagram.MarshalParcel(_data); _err != nil {
+		if _err := datagram.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(pendingCount)
@@ -118,7 +118,7 @@ func (p *SatelliteListenerProxy) OnSatelliteDatagramReceived(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := datagram.MarshalParcel(_data); _err != nil {
+				if _err := datagram.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -165,7 +165,7 @@ func (p *SatelliteListenerProxy) OnSatellitePositionChanged(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := pointingInfo.MarshalParcel(_data); _err != nil {
+		if _err := pointingInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -174,7 +174,7 @@ func (p *SatelliteListenerProxy) OnSatellitePositionChanged(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := pointingInfo.MarshalParcel(_data); _err != nil {
+				if _err := pointingInfo.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -235,7 +235,7 @@ func (p *SatelliteListenerProxy) OnNtnSignalStrengthChanged(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := ntnSignalStrength.MarshalParcel(_data); _err != nil {
+		if _err := ntnSignalStrength.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -244,7 +244,7 @@ func (p *SatelliteListenerProxy) OnNtnSignalStrengthChanged(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := ntnSignalStrength.MarshalParcel(_data); _err != nil {
+				if _err := ntnSignalStrength.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -273,7 +273,7 @@ func (p *SatelliteListenerProxy) OnSatelliteCapabilitiesChanged(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := capabilities.MarshalParcel(_data); _err != nil {
+		if _err := capabilities.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -282,7 +282,7 @@ func (p *SatelliteListenerProxy) OnSatelliteCapabilitiesChanged(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := capabilities.MarshalParcel(_data); _err != nil {
+				if _err := capabilities.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}

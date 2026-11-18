@@ -52,6 +52,10 @@ func (p *AssociationRequestCallbackProxy) OnAssociationPending(
 	pendingIntent app.PendingIntent,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAssociationRequestCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAssociationRequestCallback, MethodIAssociationRequestCallbackOnAssociationPending)
@@ -60,7 +64,7 @@ func (p *AssociationRequestCallbackProxy) OnAssociationPending(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := pendingIntent.MarshalParcel(_data); _err != nil {
+		if _err := pendingIntent.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -69,7 +73,7 @@ func (p *AssociationRequestCallbackProxy) OnAssociationPending(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := pendingIntent.MarshalParcel(_data); _err != nil {
+				if _err := pendingIntent.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -98,7 +102,7 @@ func (p *AssociationRequestCallbackProxy) OnAssociationCreated(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := associationInfo.MarshalParcel(_data); _err != nil {
+		if _err := associationInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -107,7 +111,7 @@ func (p *AssociationRequestCallbackProxy) OnAssociationCreated(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := associationInfo.MarshalParcel(_data); _err != nil {
+				if _err := associationInfo.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -128,6 +132,10 @@ func (p *AssociationRequestCallbackProxy) OnFailure(
 	error_ string,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAssociationRequestCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAssociationRequestCallback, MethodIAssociationRequestCallbackOnFailure)

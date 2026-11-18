@@ -74,7 +74,7 @@ func (p *AudioPolicyCallbackProxy) NotifyAudioFocusGrant(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := afi.MarshalParcel(_data); _err != nil {
+		if _err := afi.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(requestResult)
@@ -84,7 +84,7 @@ func (p *AudioPolicyCallbackProxy) NotifyAudioFocusGrant(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := afi.MarshalParcel(_data); _err != nil {
+				if _err := afi.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -117,7 +117,7 @@ func (p *AudioPolicyCallbackProxy) NotifyAudioFocusLoss(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := afi.MarshalParcel(_data); _err != nil {
+		if _err := afi.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteBool(wasNotified)
@@ -127,7 +127,7 @@ func (p *AudioPolicyCallbackProxy) NotifyAudioFocusLoss(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := afi.MarshalParcel(_data); _err != nil {
+				if _err := afi.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -160,7 +160,7 @@ func (p *AudioPolicyCallbackProxy) NotifyAudioFocusRequest(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := afi.MarshalParcel(_data); _err != nil {
+		if _err := afi.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(requestResult)
@@ -170,7 +170,7 @@ func (p *AudioPolicyCallbackProxy) NotifyAudioFocusRequest(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := afi.MarshalParcel(_data); _err != nil {
+				if _err := afi.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -201,7 +201,7 @@ func (p *AudioPolicyCallbackProxy) NotifyAudioFocusAbandon(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := afi.MarshalParcel(_data); _err != nil {
+		if _err := afi.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -210,7 +210,7 @@ func (p *AudioPolicyCallbackProxy) NotifyAudioFocusAbandon(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := afi.MarshalParcel(_data); _err != nil {
+				if _err := afi.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}

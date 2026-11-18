@@ -1,6 +1,7 @@
 package speech
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,6 +16,7 @@ type AlternativeSpan struct {
 var _ parcel.Parcelable = (*AlternativeSpan)(nil)
 
 func (s *AlternativeSpan) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.StartPosition)

@@ -192,6 +192,10 @@ func (p *TrustListenerProxy) OnTrustError(
 	message string,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITrustListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITrustListener, MethodITrustListenerOnTrustError)

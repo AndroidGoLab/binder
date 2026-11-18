@@ -1,6 +1,7 @@
 package print
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -23,13 +24,14 @@ type PrintJobInfo struct {
 var _ parcel.Parcelable = (*PrintJobInfo)(nil)
 
 func (s *PrintJobInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(0) // null Id
 	p.WriteString16(s.Label)
 	if s.PrinterId != nil {
 		p.WriteInt32(1)
-		if _err := s.PrinterId.MarshalParcel(p); _err != nil {
+		if _err := s.PrinterId.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {

@@ -1,6 +1,7 @@
 package composer3
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type PerFrameMetadata struct {
 var _ parcel.Parcelable = (*PerFrameMetadata)(nil)
 
 func (s *PerFrameMetadata) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

@@ -1,6 +1,7 @@
 package os
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -13,6 +14,7 @@ type BluetoothBatteryStats struct {
 var _ parcel.Parcelable = (*BluetoothBatteryStats)(nil)
 
 func (s *BluetoothBatteryStats) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.Size)

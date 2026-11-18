@@ -10,16 +10,26 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: SharedSecretParameters
+            binding:
+                canonical: android.hardware.security.sharedsecret.SharedSecretParameters
+                package: android.hardware.security.sharedsecret
+                type: SharedSecretParameters
         - name: computeSharedSecret
           transaction_code_offset: 1
           params:
             - name: params
               type:
                 name: SharedSecretParameters
+                binding:
+                    canonical: android.hardware.security.sharedsecret.SharedSecretParameters
+                    package: android.hardware.security.sharedsecret
+                    type: SharedSecretParameters
                 is_array: true
               direction: in
           return_type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
       constants:
         - name: KEY_AGREEMENT_LABEL
@@ -36,10 +46,14 @@ parcelables:
         - name: seed
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: nonce
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
       annotations:
         - VintfStability

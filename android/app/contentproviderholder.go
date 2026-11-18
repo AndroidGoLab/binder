@@ -1,6 +1,7 @@
 package app
 
 import (
+	"context"
 	types "github.com/AndroidGoLab/binder/android/content/pm/types"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -16,13 +17,18 @@ type ContentProviderHolder struct {
 var _ parcel.Parcelable = (*ContentProviderHolder)(nil)
 
 func (s *ContentProviderHolder) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
-	if _err := s.Info.MarshalParcel(p); _err != nil {
+	if _err := s.Info.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
-	p.WriteNullStrongBinder() // null AsBinder()
-	p.WriteNullStrongBinder() // null Connection
+	if _err := p.WriteBinderReference(ctx, parcel.BinderReference{}); _err != nil {
+		return _err
+	}
+	if _err := p.WriteBinderReference(ctx, parcel.BinderReference{}); _err != nil {
+		return _err
+	}
 	p.WriteBool(s.NoReleaseNeeded)
 	p.WriteBool(s.Local)
 	return nil
@@ -35,10 +41,10 @@ func (s *ContentProviderHolder) UnmarshalParcel(
 	if _err := s.Info.UnmarshalParcel(p); _err != nil {
 		return _err
 	}
-	if _, _, _binderErr := p.ReadNullableStrongBinder(); _binderErr != nil {
+	if _, _binderErr := p.ReadBinderReference(); _binderErr != nil {
 		return _binderErr
 	}
-	if _, _, _binderErr := p.ReadNullableStrongBinder(); _binderErr != nil {
+	if _, _binderErr := p.ReadBinderReference(); _binderErr != nil {
 		return _binderErr
 	}
 	s.NoReleaseNeeded, _err = p.ReadBool()

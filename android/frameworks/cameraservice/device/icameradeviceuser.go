@@ -135,6 +135,7 @@ func (p *CameraDeviceUserProxy) CancelRepeatingRequest(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -186,6 +187,7 @@ func (p *CameraDeviceUserProxy) CreateDefaultRequest(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -203,7 +205,7 @@ func (p *CameraDeviceUserProxy) CreateStream(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := outputConfiguration.MarshalParcel(_data); _err != nil {
+		if _err := outputConfiguration.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -212,7 +214,7 @@ func (p *CameraDeviceUserProxy) CreateStream(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := outputConfiguration.MarshalParcel(_data); _err != nil {
+				if _err := outputConfiguration.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -238,6 +240,7 @@ func (p *CameraDeviceUserProxy) CreateStream(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -325,7 +328,7 @@ func (p *CameraDeviceUserProxy) EndConfigure(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(operatingMode))
 		_data.WriteInt32(1)
-		if _err := sessionParams.MarshalParcel(_data); _err != nil {
+		if _err := sessionParams.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt64(startTimeNs)
@@ -337,7 +340,7 @@ func (p *CameraDeviceUserProxy) EndConfigure(
 				_data.WriteInt32(int32(operatingMode))
 			case 1:
 				_data.WriteInt32(1)
-				if _err := sessionParams.MarshalParcel(_data); _err != nil {
+				if _err := sessionParams.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
@@ -391,6 +394,7 @@ func (p *CameraDeviceUserProxy) Flush(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -426,6 +430,7 @@ func (p *CameraDeviceUserProxy) GetCaptureRequestMetadataQueue(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -461,6 +466,7 @@ func (p *CameraDeviceUserProxy) GetCaptureResultMetadataQueue(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -478,7 +484,7 @@ func (p *CameraDeviceUserProxy) IsSessionConfigurationSupported(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := sessionConfiguration.MarshalParcel(_data); _err != nil {
+		if _err := sessionConfiguration.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -487,7 +493,7 @@ func (p *CameraDeviceUserProxy) IsSessionConfigurationSupported(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := sessionConfiguration.MarshalParcel(_data); _err != nil {
+				if _err := sessionConfiguration.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -513,6 +519,7 @@ func (p *CameraDeviceUserProxy) IsSessionConfigurationSupported(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -578,7 +585,7 @@ func (p *CameraDeviceUserProxy) SubmitRequestList(
 			_data.WriteInt32(int32(len(requestList)))
 			for _, _item := range requestList {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -595,7 +602,7 @@ func (p *CameraDeviceUserProxy) SubmitRequestList(
 					_data.WriteInt32(int32(len(requestList)))
 					for _, _item := range requestList {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _result, _err
 						}
 					}
@@ -630,6 +637,7 @@ func (p *CameraDeviceUserProxy) SubmitRequestList(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -649,7 +657,7 @@ func (p *CameraDeviceUserProxy) UpdateOutputConfiguration(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(streamId)
 		_data.WriteInt32(1)
-		if _err := outputConfiguration.MarshalParcel(_data); _err != nil {
+		if _err := outputConfiguration.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -660,7 +668,7 @@ func (p *CameraDeviceUserProxy) UpdateOutputConfiguration(
 				_data.WriteInt32(streamId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := outputConfiguration.MarshalParcel(_data); _err != nil {
+				if _err := outputConfiguration.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -766,7 +774,7 @@ func (s *CameraDeviceUserStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -863,7 +871,7 @@ func (s *CameraDeviceUserStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -876,7 +884,7 @@ func (s *CameraDeviceUserStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -949,7 +957,7 @@ func (s *CameraDeviceUserStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil

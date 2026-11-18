@@ -12,9 +12,13 @@ interfaces:
             - name: version
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - UnsupportedAppUsage
         - name: serviceAvailable
@@ -23,9 +27,15 @@ interfaces:
             - name: statusCode
               type:
                 name: StatusCode
+                binding:
+                    canonical: com.android.ims.internal.uce.common.StatusCode
+                    package: com.android.ims.internal.uce.common
+                    type: StatusCode
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - UnsupportedAppUsage
         - name: serviceUnavailable
@@ -34,9 +44,15 @@ interfaces:
             - name: statusCode
               type:
                 name: StatusCode
+                binding:
+                    canonical: com.android.ims.internal.uce.common.StatusCode
+                    package: com.android.ims.internal.uce.common
+                    type: StatusCode
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - UnsupportedAppUsage
         - name: sipResponseReceived
@@ -45,16 +61,28 @@ interfaces:
             - name: uri
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: sipResponse
               type:
                 name: OptionsSipResponse
+                binding:
+                    canonical: com.android.ims.internal.uce.options.OptionsSipResponse
+                    package: com.android.ims.internal.uce.options
+                    type: OptionsSipResponse
               direction: in
             - name: capInfo
               type:
                 name: OptionsCapInfo
+                binding:
+                    canonical: com.android.ims.internal.uce.options.OptionsCapInfo
+                    package: com.android.ims.internal.uce.options
+                    type: OptionsCapInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - UnsupportedAppUsage
         - name: cmdStatus
@@ -63,9 +91,15 @@ interfaces:
             - name: cmdStatus
               type:
                 name: OptionsCmdStatus
+                binding:
+                    canonical: com.android.ims.internal.uce.options.OptionsCmdStatus
+                    package: com.android.ims.internal.uce.options
+                    type: OptionsCmdStatus
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - UnsupportedAppUsage
         - name: incomingOptions
@@ -74,16 +108,26 @@ interfaces:
             - name: uri
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: capInfo
               type:
                 name: OptionsCapInfo
+                binding:
+                    canonical: com.android.ims.internal.uce.options.OptionsCapInfo
+                    package: com.android.ims.internal.uce.options
+                    type: OptionsCapInfo
               direction: in
             - name: tID
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - UnsupportedAppUsage
     - name: IOptionsService
@@ -95,8 +139,14 @@ interfaces:
             - name: optionsServiceHandle
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: StatusCode
+            binding:
+                canonical: com.android.ims.internal.uce.common.StatusCode
+                package: com.android.ims.internal.uce.common
+                type: StatusCode
           annotations:
             - UnsupportedAppUsage
         - name: addListener
@@ -105,15 +155,29 @@ interfaces:
             - name: optionsServiceHandle
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: optionsListener
               type:
                 name: IOptionsListener
+                binding:
+                    canonical: com.android.ims.internal.uce.options.IOptionsListener
+                    package: com.android.ims.internal.uce.options
+                    type: IOptionsListener
             - name: optionsServiceListenerHdl
               type:
                 name: UceLong
+                binding:
+                    canonical: com.android.ims.internal.uce.common.UceLong
+                    package: com.android.ims.internal.uce.common
+                    type: UceLong
               direction: inout
           return_type:
             name: StatusCode
+            binding:
+                canonical: com.android.ims.internal.uce.common.StatusCode
+                package: com.android.ims.internal.uce.common
+                type: StatusCode
           annotations:
             - UnsupportedAppUsage
         - name: removeListener
@@ -122,12 +186,22 @@ interfaces:
             - name: optionsServiceHandle
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: optionsServiceListenerHdl
               type:
                 name: UceLong
+                binding:
+                    canonical: com.android.ims.internal.uce.common.UceLong
+                    package: com.android.ims.internal.uce.common
+                    type: UceLong
               direction: in
           return_type:
             name: StatusCode
+            binding:
+                canonical: com.android.ims.internal.uce.common.StatusCode
+                package: com.android.ims.internal.uce.common
+                type: StatusCode
           annotations:
             - UnsupportedAppUsage
         - name: setMyInfo
@@ -136,15 +210,27 @@ interfaces:
             - name: optionsServiceHandle
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: capInfo
               type:
                 name: CapInfo
+                binding:
+                    canonical: com.android.ims.internal.uce.common.CapInfo
+                    package: com.android.ims.internal.uce.common
+                    type: CapInfo
               direction: in
             - name: reqUserData
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: StatusCode
+            binding:
+                canonical: com.android.ims.internal.uce.common.StatusCode
+                package: com.android.ims.internal.uce.common
+                type: StatusCode
           annotations:
             - UnsupportedAppUsage
         - name: getMyInfo
@@ -153,11 +239,19 @@ interfaces:
             - name: optionsServiceHandle
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: reqUserdata
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: StatusCode
+            binding:
+                canonical: com.android.ims.internal.uce.common.StatusCode
+                package: com.android.ims.internal.uce.common
+                type: StatusCode
           annotations:
             - UnsupportedAppUsage
         - name: getContactCap
@@ -166,14 +260,24 @@ interfaces:
             - name: optionsServiceHandle
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: remoteURI
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: reqUserData
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: StatusCode
+            binding:
+                canonical: com.android.ims.internal.uce.common.StatusCode
+                package: com.android.ims.internal.uce.common
+                type: StatusCode
           annotations:
             - UnsupportedAppUsage
         - name: getContactListCap
@@ -182,16 +286,26 @@ interfaces:
             - name: optionsServiceHandle
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: remoteURIList
               type:
                 name: String
+                binding:
+                    canonical: String
                 is_array: true
               direction: in
             - name: reqUserData
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: StatusCode
+            binding:
+                canonical: com.android.ims.internal.uce.common.StatusCode
+                package: com.android.ims.internal.uce.common
+                type: StatusCode
           annotations:
             - UnsupportedAppUsage
         - name: responseIncomingOptions
@@ -200,25 +314,43 @@ interfaces:
             - name: optionsServiceHandle
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: tId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: sipResponseCode
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: reasonPhrase
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: capInfo
               type:
                 name: OptionsCapInfo
+                binding:
+                    canonical: com.android.ims.internal.uce.options.OptionsCapInfo
+                    package: com.android.ims.internal.uce.options
+                    type: OptionsCapInfo
               direction: in
             - name: bContactInBL
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
           return_type:
             name: StatusCode
+            binding:
+                canonical: com.android.ims.internal.uce.common.StatusCode
+                package: com.android.ims.internal.uce.common
+                type: StatusCode
           annotations:
             - UnsupportedAppUsage
 parcelables:

@@ -13,8 +13,12 @@ interfaces:
             - name: callback
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IProxyPortListener
       descriptor: com.android.net.IProxyPortListener
       methods:
@@ -25,8 +29,12 @@ interfaces:
             - name: port
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IProxyService
       descriptor: com.android.net.IProxyService
       methods:
@@ -36,11 +44,17 @@ interfaces:
             - name: host
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: url
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: String
+            binding:
+                canonical: String
         - name: setPacFile
           transaction_code_offset: 1
           oneway: true
@@ -48,5 +62,9 @@ interfaces:
             - name: scriptContents
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void

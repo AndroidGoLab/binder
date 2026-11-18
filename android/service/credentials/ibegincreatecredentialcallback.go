@@ -60,7 +60,7 @@ func (p *BeginCreateCredentialCallbackProxy) OnSuccess(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := request.MarshalParcel(_data); _err != nil {
+		if _err := request.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -69,7 +69,7 @@ func (p *BeginCreateCredentialCallbackProxy) OnSuccess(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := request.MarshalParcel(_data); _err != nil {
+				if _err := request.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -91,6 +91,10 @@ func (p *BeginCreateCredentialCallbackProxy) OnFailure(
 	message string,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIBeginCreateCredentialCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBeginCreateCredentialCallback, MethodIBeginCreateCredentialCallbackOnFailure)
@@ -127,20 +131,28 @@ func (p *BeginCreateCredentialCallbackProxy) OnCancellable(
 	cancellation os.ICancellationSignal,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIBeginCreateCredentialCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBeginCreateCredentialCallback, MethodIBeginCreateCredentialCallbackOnCancellable)
 	_compiledDescs := []string{
-		"Landroid/hardware/biometrics/common/ICancellationSignal;",
+		"Landroid/os/ICancellationSignal;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, cancellation.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(cancellation), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, cancellation.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(cancellation), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -206,11 +218,13 @@ func (s *BeginCreateCredentialCallbackStub) OnTransaction(
 	case TransactionIBeginCreateCredentialCallbackOnCancellable:
 		var _arg_cancellation os.ICancellationSignal
 		{
-			_cancellationHandle, _err := _data.ReadStrongBinder()
+			_cancellationBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_cancellation = os.NewCancellationSignalProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _cancellationHandle))
+			if _cancellationBinder != nil {
+				_arg_cancellation = os.NewCancellationSignalProxy(_cancellationBinder)
+			}
 		}
 		_err := s.Impl.OnCancellable(ctx, _arg_cancellation)
 		return nil, _err

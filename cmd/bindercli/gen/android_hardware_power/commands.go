@@ -33,6 +33,7 @@ func newCmdAndroidHardwarePowerIPower() *cobra.Command {
 		Short: "android.hardware.power.IPower methods",
 	}
 
+	cmd.AddCommand(newCmdAndroidHardwarePowerIPower_SetMode())
 	cmd.AddCommand(newCmdAndroidHardwarePowerIPower_IsModeSupported())
 	cmd.AddCommand(newCmdAndroidHardwarePowerIPower_SetBoost())
 	cmd.AddCommand(newCmdAndroidHardwarePowerIPower_IsBoostSupported())
@@ -41,6 +42,64 @@ func newCmdAndroidHardwarePowerIPower() *cobra.Command {
 	cmd.AddCommand(newCmdAndroidHardwarePowerIPower_CreateHintSessionWithConfig())
 	cmd.AddCommand(newCmdAndroidHardwarePowerIPower_GetSessionChannel())
 	cmd.AddCommand(newCmdAndroidHardwarePowerIPower_CloseSessionChannel())
+
+	return cmd
+}
+
+func newCmdAndroidHardwarePowerIPower_SetMode() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-mode",
+		Short: "Call SetMode(type_ Mode, enabled bool)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.hardware.power.IPower")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := power.NewPowerProxy(svc)
+
+			flagType_Raw, err := cmd.Flags().GetInt32("type_")
+			if err != nil {
+				return fmt.Errorf("reading flag type_: %w", err)
+			}
+			flagType_ := power.Mode(flagType_Raw)
+
+			flagEnabled, err := cmd.Flags().GetBool("enabled")
+			if err != nil {
+				return fmt.Errorf("reading flag enabled: %w", err)
+			}
+
+			err = svcProxy.SetMode(ctx, flagType_, flagEnabled)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("type_", 0, "type_ (Mode enum)")
+	_ = cmd.MarkFlagRequired("type_")
+	cmd.Flags().Bool("enabled", false, "enabled (bool)")
+	_ = cmd.MarkFlagRequired("enabled")
 
 	return cmd
 }

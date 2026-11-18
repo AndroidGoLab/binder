@@ -1,6 +1,7 @@
 package app
 
 import (
+	"context"
 	types "github.com/AndroidGoLab/binder/android/content/types"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -17,6 +18,7 @@ type ServiceStartArgs struct {
 var _ parcel.Parcelable = (*ServiceStartArgs)(nil)
 
 func (s *ServiceStartArgs) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteBool(s.TaskRemoved)
@@ -24,7 +26,7 @@ func (s *ServiceStartArgs) MarshalParcel(
 	p.WriteInt32(s.Flags)
 	if s.Args != nil {
 		p.WriteInt32(1)
-		if _err := s.Args.MarshalParcel(p); _err != nil {
+		if _err := s.Args.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {

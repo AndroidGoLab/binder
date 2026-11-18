@@ -52,6 +52,10 @@ func (p *ArtManagerProxy) SnapshotRuntimeProfile(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIArtManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIArtManager, MethodIArtManagerSnapshotRuntimeProfile)
@@ -66,7 +70,9 @@ func (p *ArtManagerProxy) SnapshotRuntimeProfile(
 		_data.WriteInt32(profileType)
 		_data.WriteString16(packageName)
 		_data.WriteString16(codePath)
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteString16(_identity.PackageName)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
@@ -79,7 +85,9 @@ func (p *ArtManagerProxy) SnapshotRuntimeProfile(
 			case 2:
 				_data.WriteString16(codePath)
 			case 3:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 4:
 				_data.WriteString16(_identity.PackageName)
 			}
@@ -96,6 +104,11 @@ func (p *ArtManagerProxy) SnapshotRuntimeProfile(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -152,6 +165,7 @@ func (p *ArtManagerProxy) IsRuntimeProfilingEnabled(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -193,22 +207,35 @@ func (s *ArtManagerStub) OnTransaction(
 		}
 		var _arg_callback ISnapshotRuntimeProfileCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewSnapshotRuntimeProfileCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewSnapshotRuntimeProfileCallbackProxy(_callbackBinder)
+			}
 		}
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
 		_err = s.Impl.SnapshotRuntimeProfile(ctx, _arg_profileType, _arg_packageName, _arg_codePath, _arg_callback)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIArtManagerIsRuntimeProfilingEnabled:
 		_arg_profileType, _err := _data.ReadInt32()

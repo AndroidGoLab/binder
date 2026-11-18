@@ -1,6 +1,7 @@
 package tv
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type DvbDeviceInfo struct {
 var _ parcel.Parcelable = (*DvbDeviceInfo)(nil)
 
 func (s *DvbDeviceInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.AdapterId)

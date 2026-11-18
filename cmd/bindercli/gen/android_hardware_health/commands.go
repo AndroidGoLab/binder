@@ -771,16 +771,10 @@ func newCmdAndroidHardwareHealthIHealthInfoCallback_HealthInfoChanged() *cobra.C
 			flagInfo.ChargerDockOnline, _ = cmd.Flags().GetBool("info-charger-dock-online")
 			flagInfo.MaxChargingCurrentMicroamps, _ = cmd.Flags().GetInt32("info-max-charging-current-microamps")
 			flagInfo.MaxChargingVoltageMicrovolts, _ = cmd.Flags().GetInt32("info-max-charging-voltage-microvolts")
-			if _info_battery_status, _ := cmd.Flags().GetString("info-battery-status"); _info_battery_status != "" {
-				if _err := json.Unmarshal([]byte(_info_battery_status), &flagInfo.BatteryStatus); _err != nil {
-					return fmt.Errorf("invalid JSON for info-battery-status: %w", _err)
-				}
-			}
-			if _info_battery_health, _ := cmd.Flags().GetString("info-battery-health"); _info_battery_health != "" {
-				if _err := json.Unmarshal([]byte(_info_battery_health), &flagInfo.BatteryHealth); _err != nil {
-					return fmt.Errorf("invalid JSON for info-battery-health: %w", _err)
-				}
-			}
+			_info_battery_status, _ := cmd.Flags().GetInt32("info-battery-status")
+			flagInfo.BatteryStatus = health.BatteryStatus(_info_battery_status)
+			_info_battery_health, _ := cmd.Flags().GetInt32("info-battery-health")
+			flagInfo.BatteryHealth = health.BatteryHealth(_info_battery_health)
 			flagInfo.BatteryPresent, _ = cmd.Flags().GetBool("info-battery-present")
 			flagInfo.BatteryLevel, _ = cmd.Flags().GetInt32("info-battery-level")
 			flagInfo.BatteryVoltageMillivolts, _ = cmd.Flags().GetInt32("info-battery-voltage-millivolts")
@@ -835,8 +829,8 @@ func newCmdAndroidHardwareHealthIHealthInfoCallback_HealthInfoChanged() *cobra.C
 	cmd.Flags().Bool("info-charger-dock-online", false, "info.ChargerDockOnline (bool)")
 	cmd.Flags().Int32("info-max-charging-current-microamps", 0, "info.MaxChargingCurrentMicroamps (int32)")
 	cmd.Flags().Int32("info-max-charging-voltage-microvolts", 0, "info.MaxChargingVoltageMicrovolts (int32)")
-	cmd.Flags().String("info-battery-status", "", "info.BatteryStatus (JSON)")
-	cmd.Flags().String("info-battery-health", "", "info.BatteryHealth (JSON)")
+	cmd.Flags().Int32("info-battery-status", 0, "info.BatteryStatus (enum)")
+	cmd.Flags().Int32("info-battery-health", 0, "info.BatteryHealth (enum)")
 	cmd.Flags().Bool("info-battery-present", false, "info.BatteryPresent (bool)")
 	cmd.Flags().Int32("info-battery-level", 0, "info.BatteryLevel (int32)")
 	cmd.Flags().Int32("info-battery-voltage-millivolts", 0, "info.BatteryVoltageMillivolts (int32)")

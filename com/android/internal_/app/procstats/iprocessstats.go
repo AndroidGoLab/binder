@@ -78,6 +78,11 @@ func (p *ProcessStatsProxy) GetCurrentStats(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+
+	_result, _err = _reply.ReadByteArray()
+	if _err != nil {
+		return _result, _err
+	}
 	_outCount0, _err := _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
@@ -95,10 +100,6 @@ func (p *ProcessStatsProxy) GetCurrentStats(
 		}
 	}
 
-	_result, _err = _reply.ReadByteArray()
-	if _err != nil {
-		return _result, _err
-	}
 	return _result, nil
 }
 
@@ -145,6 +146,7 @@ func (p *ProcessStatsProxy) GetStatsOverTime(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -175,6 +177,7 @@ func (p *ProcessStatsProxy) GetCurrentMemoryState(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -227,6 +230,11 @@ func (p *ProcessStatsProxy) GetCommittedStats(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+
+	_result, _err = _reply.ReadInt64()
+	if _err != nil {
+		return _result, _err
+	}
 	_outCount0, _err := _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
@@ -244,10 +252,6 @@ func (p *ProcessStatsProxy) GetCommittedStats(
 		}
 	}
 
-	_result, _err = _reply.ReadInt64()
-	if _err != nil {
-		return _result, _err
-	}
 	return _result, nil
 }
 
@@ -301,6 +305,11 @@ func (p *ProcessStatsProxy) GetCommittedStatsMerged(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+
+	_result, _err = _reply.ReadInt64()
+	if _err != nil {
+		return _result, _err
+	}
 	_outCount0, _err := _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
@@ -329,10 +338,6 @@ func (p *ProcessStatsProxy) GetCommittedStatsMerged(
 		}
 	}
 
-	_result, _err = _reply.ReadInt64()
-	if _err != nil {
-		return _result, _err
-	}
 	return _result, nil
 }
 
@@ -363,6 +368,7 @@ func (p *ProcessStatsProxy) GetMinAssociationDumpDuration(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -495,7 +501,7 @@ func (s *ProcessStatsStub) OnTransaction(
 			}
 		}
 		_reply.WriteInt32(1)
-		if _err := _arg_mergedStats.MarshalParcel(_reply); _err != nil {
+		if _err := _arg_mergedStats.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil

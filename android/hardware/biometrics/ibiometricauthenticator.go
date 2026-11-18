@@ -80,6 +80,10 @@ func (p *BiometricAuthenticatorProxy) CreateTestSession(
 	var _result ITestSession
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIBiometricAuthenticator)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBiometricAuthenticator, MethodIBiometricAuthenticatorCreateTestSession)
@@ -88,14 +92,18 @@ func (p *BiometricAuthenticatorProxy) CreateTestSession(
 		"Ljava/lang/String;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 		_data.WriteString16(_identity.PackageName)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			case 1:
 				_data.WriteString16(_identity.PackageName)
 			}
@@ -112,16 +120,24 @@ func (p *BiometricAuthenticatorProxy) CreateTestSession(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
 
-	_handle, _err := _reply.ReadStrongBinder()
+	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
 		return _result, _err
 	}
-	_result = NewTestSessionProxy(binder.NewProxyBinder(p.Remote.Transport(), p.Remote.Identity(), _handle))
+	if _binder != nil {
+		_result = NewTestSessionProxy(_binder)
+	}
+
 	return _result, nil
 }
 
@@ -173,6 +189,7 @@ func (p *BiometricAuthenticatorProxy) GetSensorProperties(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -219,6 +236,7 @@ func (p *BiometricAuthenticatorProxy) DumpSensorServiceStateProto(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -235,6 +253,10 @@ func (p *BiometricAuthenticatorProxy) PrepareForAuthentication(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIBiometricAuthenticator)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBiometricAuthenticator, MethodIBiometricAuthenticatorPrepareForAuthentication)
@@ -252,10 +274,14 @@ func (p *BiometricAuthenticatorProxy) PrepareForAuthentication(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(requireConfirmation)
-		binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt64(operationId)
 		_data.WriteInt32(_identity.UserID)
-		binder.WriteBinderToParcel(ctx, _data, sensorReceiver.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(sensorReceiver), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteInt64(requestId)
 		_data.WriteInt32(cookie)
@@ -268,13 +294,17 @@ func (p *BiometricAuthenticatorProxy) PrepareForAuthentication(
 			case 0:
 				_data.WriteBool(requireConfirmation)
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 2:
 				_data.WriteInt64(operationId)
 			case 3:
 				_data.WriteInt32(_identity.UserID)
 			case 4:
-				binder.WriteBinderToParcel(ctx, _data, sensorReceiver.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(sensorReceiver), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 5:
 				_data.WriteString16(_identity.PackageName)
 			case 6:
@@ -299,6 +329,11 @@ func (p *BiometricAuthenticatorProxy) PrepareForAuthentication(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -355,6 +390,10 @@ func (p *BiometricAuthenticatorProxy) CancelAuthenticationFromService(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIBiometricAuthenticator)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBiometricAuthenticator, MethodIBiometricAuthenticatorCancelAuthenticationFromService)
@@ -364,7 +403,9 @@ func (p *BiometricAuthenticatorProxy) CancelAuthenticationFromService(
 		"J",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteInt64(requestId)
 	} else {
@@ -372,7 +413,9 @@ func (p *BiometricAuthenticatorProxy) CancelAuthenticationFromService(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteString16(_identity.PackageName)
 			case 2:
@@ -391,6 +434,11 @@ func (p *BiometricAuthenticatorProxy) CancelAuthenticationFromService(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -442,6 +490,7 @@ func (p *BiometricAuthenticatorProxy) IsHardwareDetected(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -492,6 +541,7 @@ func (p *BiometricAuthenticatorProxy) HasEnrolledTemplates(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -538,6 +588,7 @@ func (p *BiometricAuthenticatorProxy) GetLockoutModeForUser(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -547,6 +598,10 @@ func (p *BiometricAuthenticatorProxy) InvalidateAuthenticatorId(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIBiometricAuthenticator)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBiometricAuthenticator, MethodIBiometricAuthenticatorInvalidateAuthenticatorId)
@@ -556,7 +611,9 @@ func (p *BiometricAuthenticatorProxy) InvalidateAuthenticatorId(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -564,7 +621,9 @@ func (p *BiometricAuthenticatorProxy) InvalidateAuthenticatorId(
 			case 0:
 				_data.WriteInt32(_identity.UserID)
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -579,6 +638,11 @@ func (p *BiometricAuthenticatorProxy) InvalidateAuthenticatorId(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -630,6 +694,7 @@ func (p *BiometricAuthenticatorProxy) GetAuthenticatorId(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -640,6 +705,10 @@ func (p *BiometricAuthenticatorProxy) ResetLockout(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIBiometricAuthenticator)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBiometricAuthenticator, MethodIBiometricAuthenticatorResetLockout)
@@ -650,7 +719,9 @@ func (p *BiometricAuthenticatorProxy) ResetLockout(
 		"[B",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteByteArray(hardwareAuthToken)
@@ -659,7 +730,9 @@ func (p *BiometricAuthenticatorProxy) ResetLockout(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteString16(_identity.PackageName)
 			case 2:
@@ -680,6 +753,11 @@ func (p *BiometricAuthenticatorProxy) ResetLockout(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -714,23 +792,38 @@ func (s *BiometricAuthenticatorStub) OnTransaction(
 	case TransactionIBiometricAuthenticatorCreateTestSession:
 		var _arg_callback ITestSessionCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewTestSessionCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewTestSessionCallbackProxy(_callbackBinder)
+			}
 		}
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
 		_result, _err := s.Impl.CreateTestSession(ctx, _arg_callback)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		binder.WriteBinderToParcel(ctx, _reply, _result.AsBinder(), s.Transport)
+		if _err := binder.WriteBinderToParcel(ctx, _reply, binder.InterfaceBinder(_result), s.Transport); _err != nil {
+			return nil, _err
+		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIBiometricAuthenticatorGetSensorProperties:
 		if _, _err := _data.ReadString16(); _err != nil {
@@ -744,7 +837,7 @@ func (s *BiometricAuthenticatorStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -769,11 +862,11 @@ func (s *BiometricAuthenticatorStub) OnTransaction(
 		}
 		var _arg_token binder.IBinder
 		{
-			_tokenHandle, _err := _data.ReadStrongBinder()
+			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_token = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _tokenHandle)
+			_arg_token = _tokenBinder
 		}
 		_arg_operationId, _err := _data.ReadInt64()
 		if _err != nil {
@@ -784,11 +877,13 @@ func (s *BiometricAuthenticatorStub) OnTransaction(
 		}
 		var _arg_sensorReceiver IBiometricSensorReceiver
 		{
-			_sensorReceiverHandle, _err := _data.ReadStrongBinder()
+			_sensorReceiverBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_sensorReceiver = NewBiometricSensorReceiverProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _sensorReceiverHandle))
+			if _sensorReceiverBinder != nil {
+				_arg_sensorReceiver = NewBiometricSensorReceiverProxy(_sensorReceiverBinder)
+			}
 		}
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
@@ -811,11 +906,22 @@ func (s *BiometricAuthenticatorStub) OnTransaction(
 		}
 		_err = s.Impl.PrepareForAuthentication(ctx, _arg_requireConfirmation, _arg_token, _arg_operationId, _arg_sensorReceiver, _arg_requestId, _arg_cookie, _arg_allowBackgroundAuthentication, _arg_isForLegacyFingerprintManager)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIBiometricAuthenticatorStartPreparedClient:
 		_arg_cookie, _err := _data.ReadInt32()
@@ -833,11 +939,11 @@ func (s *BiometricAuthenticatorStub) OnTransaction(
 	case TransactionIBiometricAuthenticatorCancelAuthenticationFromService:
 		var _arg_token binder.IBinder
 		{
-			_tokenHandle, _err := _data.ReadStrongBinder()
+			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_token = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _tokenHandle)
+			_arg_token = _tokenBinder
 		}
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
@@ -848,11 +954,22 @@ func (s *BiometricAuthenticatorStub) OnTransaction(
 		}
 		_err = s.Impl.CancelAuthenticationFromService(ctx, _arg_token, _arg_requestId)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIBiometricAuthenticatorIsHardwareDetected:
 		if _, _err := _data.ReadString16(); _err != nil {
@@ -902,19 +1019,32 @@ func (s *BiometricAuthenticatorStub) OnTransaction(
 		}
 		var _arg_callback IInvalidationCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewInvalidationCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewInvalidationCallbackProxy(_callbackBinder)
+			}
 		}
 		_err := s.Impl.InvalidateAuthenticatorId(ctx, _arg_callback)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIBiometricAuthenticatorGetAuthenticatorId:
 		if _, _err := _data.ReadInt32(); _err != nil {
@@ -932,11 +1062,11 @@ func (s *BiometricAuthenticatorStub) OnTransaction(
 	case TransactionIBiometricAuthenticatorResetLockout:
 		var _arg_token binder.IBinder
 		{
-			_tokenHandle, _err := _data.ReadStrongBinder()
+			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_token = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _tokenHandle)
+			_arg_token = _tokenBinder
 		}
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
@@ -954,11 +1084,22 @@ func (s *BiometricAuthenticatorStub) OnTransaction(
 		}
 		_err := s.Impl.ResetLockout(ctx, _arg_token, _arg_hardwareAuthToken)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

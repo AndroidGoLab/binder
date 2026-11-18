@@ -1,6 +1,7 @@
 package bluetooth
 
 import (
+	"context"
 	content "github.com/AndroidGoLab/binder/android/content"
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/parcel"
@@ -17,17 +18,16 @@ type SystemServiceMessageDisable struct {
 var _ parcel.Parcelable = (*SystemServiceMessageDisable)(nil)
 
 func (s *SystemServiceMessageDisable) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.AttributionSource.MarshalParcel(p); _err != nil {
+	if _err := s.AttributionSource.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
-	if s.BleToken == nil {
-		p.WriteNullStrongBinder()
-	} else {
-		p.WriteStrongBinder(s.BleToken.Handle())
+	if _err := binder.WriteBinderToParcel(ctx, p, s.BleToken, nil); _err != nil {
+		return _err
 	}
 	p.WriteBool(s.Persist)
 
@@ -60,13 +60,11 @@ func (s *SystemServiceMessageDisable) UnmarshalParcel(
 		return nil
 	}
 
-	_bleTokenHandle, _err := p.ReadStrongBinder()
+	_bleTokenBinder, _err := binder.ReadBinderFromParcel(p, nil, binder.CallerIdentity{})
 	if _err != nil {
 		return _err
 	}
-	if _bleTokenHandle != 0 {
-		s.BleToken = binder.NewProxyBinder(nil, binder.CallerIdentity{}, _bleTokenHandle)
-	}
+	s.BleToken = _bleTokenBinder
 
 	if p.Position() >= _endPos {
 		parcel.SkipToParcelableEnd(p, _endPos)

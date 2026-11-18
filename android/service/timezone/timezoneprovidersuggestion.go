@@ -1,6 +1,7 @@
 package timezone
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -13,6 +14,7 @@ type TimeZoneProviderSuggestion struct {
 var _ parcel.Parcelable = (*TimeZoneProviderSuggestion)(nil)
 
 func (s *TimeZoneProviderSuggestion) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(-1) // null TimeZoneIds

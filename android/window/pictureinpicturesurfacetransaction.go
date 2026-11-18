@@ -1,6 +1,7 @@
 package window
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -17,6 +18,7 @@ type PictureInPictureSurfaceTransaction struct {
 var _ parcel.Parcelable = (*PictureInPictureSurfaceTransaction)(nil)
 
 func (s *PictureInPictureSurfaceTransaction) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteFloat32(s.Alpha)

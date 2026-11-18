@@ -1,6 +1,7 @@
 package finder
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -13,6 +14,7 @@ type Eid struct {
 var _ parcel.Parcelable = (*Eid)(nil)
 
 func (s *Eid) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

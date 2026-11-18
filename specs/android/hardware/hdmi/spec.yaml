@@ -13,9 +13,13 @@ interfaces:
             - name: setting
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IHdmiCecVolumeControlFeatureListener
       descriptor: android.hardware.hdmi.IHdmiCecVolumeControlFeatureListener
       oneway: true
@@ -26,8 +30,12 @@ interfaces:
             - name: hdmiCecVolumeControl
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IHdmiControlCallback
       descriptor: android.hardware.hdmi.IHdmiControlCallback
       oneway: true
@@ -38,8 +46,12 @@ interfaces:
             - name: result
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IHdmiControlService
       descriptor: android.hardware.hdmi.IHdmiControlService
       methods:
@@ -47,490 +59,796 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: int
+            binding:
+                canonical: int
             is_array: true
         - name: getActiveSource
           transaction_code_offset: 1
           return_type:
             name: HdmiDeviceInfo
+            binding:
+                canonical: android.hardware.hdmi.HdmiDeviceInfo
+                package: android.hardware.hdmi
+                type: HdmiDeviceInfo
         - name: oneTouchPlay
           transaction_code_offset: 2
           params:
             - name: callback
               type:
                 name: IHdmiControlCallback
+                binding:
+                    canonical: android.hardware.hdmi.IHdmiControlCallback
+                    package: android.hardware.hdmi
+                    type: IHdmiControlCallback
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: toggleAndFollowTvPower
           transaction_code_offset: 3
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: shouldHandleTvPowerKey
           transaction_code_offset: 4
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: queryDisplayStatus
           transaction_code_offset: 5
           params:
             - name: callback
               type:
                 name: IHdmiControlCallback
+                binding:
+                    canonical: android.hardware.hdmi.IHdmiControlCallback
+                    package: android.hardware.hdmi
+                    type: IHdmiControlCallback
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: addHdmiControlStatusChangeListener
           transaction_code_offset: 6
           params:
             - name: listener
               type:
                 name: IHdmiControlStatusChangeListener
+                binding:
+                    canonical: android.hardware.hdmi.IHdmiControlStatusChangeListener
+                    package: android.hardware.hdmi
+                    type: IHdmiControlStatusChangeListener
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: removeHdmiControlStatusChangeListener
           transaction_code_offset: 7
           params:
             - name: listener
               type:
                 name: IHdmiControlStatusChangeListener
+                binding:
+                    canonical: android.hardware.hdmi.IHdmiControlStatusChangeListener
+                    package: android.hardware.hdmi
+                    type: IHdmiControlStatusChangeListener
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: addHdmiCecVolumeControlFeatureListener
           transaction_code_offset: 8
           params:
             - name: listener
               type:
                 name: IHdmiCecVolumeControlFeatureListener
+                binding:
+                    canonical: android.hardware.hdmi.IHdmiCecVolumeControlFeatureListener
+                    package: android.hardware.hdmi
+                    type: IHdmiCecVolumeControlFeatureListener
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: removeHdmiCecVolumeControlFeatureListener
           transaction_code_offset: 9
           params:
             - name: listener
               type:
                 name: IHdmiCecVolumeControlFeatureListener
+                binding:
+                    canonical: android.hardware.hdmi.IHdmiCecVolumeControlFeatureListener
+                    package: android.hardware.hdmi
+                    type: IHdmiCecVolumeControlFeatureListener
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: addHotplugEventListener
           transaction_code_offset: 10
           params:
             - name: listener
               type:
                 name: IHdmiHotplugEventListener
+                binding:
+                    canonical: android.hardware.hdmi.IHdmiHotplugEventListener
+                    package: android.hardware.hdmi
+                    type: IHdmiHotplugEventListener
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: removeHotplugEventListener
           transaction_code_offset: 11
           params:
             - name: listener
               type:
                 name: IHdmiHotplugEventListener
+                binding:
+                    canonical: android.hardware.hdmi.IHdmiHotplugEventListener
+                    package: android.hardware.hdmi
+                    type: IHdmiHotplugEventListener
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: addDeviceEventListener
           transaction_code_offset: 12
           params:
             - name: listener
               type:
                 name: IHdmiDeviceEventListener
+                binding:
+                    canonical: android.hardware.hdmi.IHdmiDeviceEventListener
+                    package: android.hardware.hdmi
+                    type: IHdmiDeviceEventListener
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: deviceSelect
           transaction_code_offset: 13
           params:
             - name: deviceId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: callback
               type:
                 name: IHdmiControlCallback
+                binding:
+                    canonical: android.hardware.hdmi.IHdmiControlCallback
+                    package: android.hardware.hdmi
+                    type: IHdmiControlCallback
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: portSelect
           transaction_code_offset: 14
           params:
             - name: portId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: callback
               type:
                 name: IHdmiControlCallback
+                binding:
+                    canonical: android.hardware.hdmi.IHdmiControlCallback
+                    package: android.hardware.hdmi
+                    type: IHdmiControlCallback
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: sendKeyEvent
           transaction_code_offset: 15
           params:
             - name: deviceType
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: keyCode
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: isPressed
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: sendVolumeKeyEvent
           transaction_code_offset: 16
           params:
             - name: deviceType
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: keyCode
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: isPressed
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getPortInfo
           transaction_code_offset: 17
           return_type:
             name: List
+            binding:
+                canonical: List
             type_args:
                 - name: HdmiPortInfo
+                  binding:
+                    canonical: android.hardware.hdmi.HdmiPortInfo
+                    package: android.hardware.hdmi
+                    type: HdmiPortInfo
         - name: canChangeSystemAudioMode
           transaction_code_offset: 18
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: getSystemAudioMode
           transaction_code_offset: 19
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: getPhysicalAddress
           transaction_code_offset: 20
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: setSystemAudioMode
           transaction_code_offset: 21
           params:
             - name: enabled
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: callback
               type:
                 name: IHdmiControlCallback
+                binding:
+                    canonical: android.hardware.hdmi.IHdmiControlCallback
+                    package: android.hardware.hdmi
+                    type: IHdmiControlCallback
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: addSystemAudioModeChangeListener
           transaction_code_offset: 22
           params:
             - name: listener
               type:
                 name: IHdmiSystemAudioModeChangeListener
+                binding:
+                    canonical: android.hardware.hdmi.IHdmiSystemAudioModeChangeListener
+                    package: android.hardware.hdmi
+                    type: IHdmiSystemAudioModeChangeListener
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: removeSystemAudioModeChangeListener
           transaction_code_offset: 23
           params:
             - name: listener
               type:
                 name: IHdmiSystemAudioModeChangeListener
+                binding:
+                    canonical: android.hardware.hdmi.IHdmiSystemAudioModeChangeListener
+                    package: android.hardware.hdmi
+                    type: IHdmiSystemAudioModeChangeListener
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setArcMode
           transaction_code_offset: 24
           params:
             - name: enabled
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setProhibitMode
           transaction_code_offset: 25
           params:
             - name: enabled
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setSystemAudioVolume
           transaction_code_offset: 26
           params:
             - name: oldIndex
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: newIndex
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: maxIndex
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setSystemAudioMute
           transaction_code_offset: 27
           params:
             - name: mute
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setInputChangeListener
           transaction_code_offset: 28
           params:
             - name: listener
               type:
                 name: IHdmiInputChangeListener
+                binding:
+                    canonical: android.hardware.hdmi.IHdmiInputChangeListener
+                    package: android.hardware.hdmi
+                    type: IHdmiInputChangeListener
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getInputDevices
           transaction_code_offset: 29
           return_type:
             name: List
+            binding:
+                canonical: List
             type_args:
                 - name: HdmiDeviceInfo
+                  binding:
+                    canonical: android.hardware.hdmi.HdmiDeviceInfo
+                    package: android.hardware.hdmi
+                    type: HdmiDeviceInfo
         - name: getDeviceList
           transaction_code_offset: 30
           return_type:
             name: List
+            binding:
+                canonical: List
             type_args:
                 - name: HdmiDeviceInfo
+                  binding:
+                    canonical: android.hardware.hdmi.HdmiDeviceInfo
+                    package: android.hardware.hdmi
+                    type: HdmiDeviceInfo
         - name: powerOffRemoteDevice
           transaction_code_offset: 31
           params:
             - name: logicalAddress
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: powerStatus
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: powerOnRemoteDevice
           transaction_code_offset: 32
           params:
             - name: logicalAddress
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: powerStatus
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: askRemoteDeviceToBecomeActiveSource
           transaction_code_offset: 33
           params:
             - name: physicalAddress
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: sendVendorCommand
           transaction_code_offset: 34
           params:
             - name: deviceType
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: targetAddress
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: params
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: hasVendorId
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: addVendorCommandListener
           transaction_code_offset: 35
           params:
             - name: listener
               type:
                 name: IHdmiVendorCommandListener
+                binding:
+                    canonical: android.hardware.hdmi.IHdmiVendorCommandListener
+                    package: android.hardware.hdmi
+                    type: IHdmiVendorCommandListener
             - name: vendorId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: sendStandby
           transaction_code_offset: 36
           params:
             - name: deviceType
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: deviceId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setHdmiRecordListener
           transaction_code_offset: 37
           params:
             - name: callback
               type:
                 name: IHdmiRecordListener
+                binding:
+                    canonical: android.hardware.hdmi.IHdmiRecordListener
+                    package: android.hardware.hdmi
+                    type: IHdmiRecordListener
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: startOneTouchRecord
           transaction_code_offset: 38
           params:
             - name: recorderAddress
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: recordSource
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: stopOneTouchRecord
           transaction_code_offset: 39
           params:
             - name: recorderAddress
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: startTimerRecording
           transaction_code_offset: 40
           params:
             - name: recorderAddress
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: sourceType
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: recordSource
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: clearTimerRecording
           transaction_code_offset: 41
           params:
             - name: recorderAddress
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: sourceType
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: recordSource
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: sendMhlVendorCommand
           transaction_code_offset: 42
           params:
             - name: portId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: offset
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: length
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: data
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: addHdmiMhlVendorCommandListener
           transaction_code_offset: 43
           params:
             - name: listener
               type:
                 name: IHdmiMhlVendorCommandListener
+                binding:
+                    canonical: android.hardware.hdmi.IHdmiMhlVendorCommandListener
+                    package: android.hardware.hdmi
+                    type: IHdmiMhlVendorCommandListener
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setStandbyMode
           transaction_code_offset: 44
           params:
             - name: isStandbyModeOn
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: reportAudioStatus
           transaction_code_offset: 45
           params:
             - name: deviceType
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: volume
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: maxVolume
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: isMute
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setSystemAudioModeOnForAudioOnlySource
           transaction_code_offset: 46
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setMessageHistorySize
           transaction_code_offset: 47
           params:
             - name: newSize
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: getMessageHistorySize
           transaction_code_offset: 48
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: addCecSettingChangeListener
           transaction_code_offset: 49
           params:
             - name: name
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: listener
               type:
                 name: IHdmiCecSettingChangeListener
+                binding:
+                    canonical: android.hardware.hdmi.IHdmiCecSettingChangeListener
+                    package: android.hardware.hdmi
+                    type: IHdmiCecSettingChangeListener
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: removeCecSettingChangeListener
           transaction_code_offset: 50
           params:
             - name: name
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: listener
               type:
                 name: IHdmiCecSettingChangeListener
+                binding:
+                    canonical: android.hardware.hdmi.IHdmiCecSettingChangeListener
+                    package: android.hardware.hdmi
+                    type: IHdmiCecSettingChangeListener
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getUserCecSettings
           transaction_code_offset: 51
           return_type:
             name: List
+            binding:
+                canonical: List
             type_args:
                 - name: String
+                  binding:
+                    canonical: String
         - name: getAllowedCecSettingStringValues
           transaction_code_offset: 52
           params:
             - name: name
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: List
+            binding:
+                canonical: List
             type_args:
                 - name: String
+                  binding:
+                    canonical: String
         - name: getAllowedCecSettingIntValues
           transaction_code_offset: 53
           params:
             - name: name
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: int
+            binding:
+                canonical: int
             is_array: true
         - name: getCecSettingStringValue
           transaction_code_offset: 54
@@ -538,38 +856,58 @@ interfaces:
             - name: name
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: String
+            binding:
+                canonical: String
         - name: setCecSettingStringValue
           transaction_code_offset: 55
           params:
             - name: name
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: value
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getCecSettingIntValue
           transaction_code_offset: 56
           params:
             - name: name
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: setCecSettingIntValue
           transaction_code_offset: 57
           params:
             - name: name
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: value
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IHdmiControlStatusChangeListener
       descriptor: android.hardware.hdmi.IHdmiControlStatusChangeListener
       oneway: true
@@ -580,11 +918,17 @@ interfaces:
             - name: isCecEnabled
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: isCecAvailable
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IHdmiDeviceEventListener
       descriptor: android.hardware.hdmi.IHdmiDeviceEventListener
       oneway: true
@@ -595,13 +939,21 @@ interfaces:
             - name: deviceInfo
               type:
                 name: HdmiDeviceInfo
+                binding:
+                    canonical: android.hardware.hdmi.HdmiDeviceInfo
+                    package: android.hardware.hdmi
+                    type: HdmiDeviceInfo
               direction: in
             - name: status
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IHdmiHotplugEventListener
       descriptor: android.hardware.hdmi.IHdmiHotplugEventListener
       oneway: true
@@ -612,9 +964,15 @@ interfaces:
             - name: event
               type:
                 name: HdmiHotplugEvent
+                binding:
+                    canonical: android.hardware.hdmi.HdmiHotplugEvent
+                    package: android.hardware.hdmi
+                    type: HdmiHotplugEvent
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IHdmiInputChangeListener
       descriptor: android.hardware.hdmi.IHdmiInputChangeListener
       oneway: true
@@ -625,9 +983,15 @@ interfaces:
             - name: device
               type:
                 name: HdmiDeviceInfo
+                binding:
+                    canonical: android.hardware.hdmi.HdmiDeviceInfo
+                    package: android.hardware.hdmi
+                    type: HdmiDeviceInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IHdmiMhlVendorCommandListener
       descriptor: android.hardware.hdmi.IHdmiMhlVendorCommandListener
       oneway: true
@@ -638,19 +1002,29 @@ interfaces:
             - name: portId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: offset
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: length
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: data
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IHdmiRecordListener
       descriptor: android.hardware.hdmi.IHdmiRecordListener
       methods:
@@ -660,8 +1034,12 @@ interfaces:
             - name: recorderAddress
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: onOneTouchRecordResult
           transaction_code_offset: 1
@@ -669,33 +1047,51 @@ interfaces:
             - name: recorderAddress
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: result
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onTimerRecordingResult
           transaction_code_offset: 2
           params:
             - name: recorderAddress
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: result
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onClearTimerRecordingResult
           transaction_code_offset: 3
           params:
             - name: recorderAddress
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: result
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IHdmiSystemAudioModeChangeListener
       descriptor: android.hardware.hdmi.IHdmiSystemAudioModeChangeListener
       oneway: true
@@ -706,9 +1102,13 @@ interfaces:
             - name: enabled
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IHdmiVendorCommandListener
       descriptor: android.hardware.hdmi.IHdmiVendorCommandListener
       oneway: true
@@ -719,30 +1119,46 @@ interfaces:
             - name: logicalAddress
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: destAddress
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: operands
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: hasVendorId
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onControlStateChanged
           transaction_code_offset: 1
           params:
             - name: enabled
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: reason
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
 parcelables:
     - name: HdmiDeviceInfo
       java_wire_format:

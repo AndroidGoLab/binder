@@ -1,6 +1,7 @@
 package sim
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type SessionInfo struct {
 var _ parcel.Parcelable = (*SessionInfo)(nil)
 
 func (s *SessionInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

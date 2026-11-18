@@ -1,6 +1,7 @@
 package authgraph
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type Key struct {
 var _ parcel.Parcelable = (*Key)(nil)
 
 func (s *Key) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -21,7 +23,7 @@ func (s *Key) MarshalParcel(
 		p.WriteInt32(0)
 	} else {
 		p.WriteInt32(1)
-		if _err := s.PubKey.MarshalParcel(p); _err != nil {
+		if _err := s.PubKey.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	}
@@ -29,7 +31,7 @@ func (s *Key) MarshalParcel(
 		p.WriteInt32(0)
 	} else {
 		p.WriteInt32(1)
-		if _err := s.ArcFromPBK.MarshalParcel(p); _err != nil {
+		if _err := s.ArcFromPBK.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	}

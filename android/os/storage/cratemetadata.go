@@ -1,6 +1,7 @@
 package storage
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,6 +16,7 @@ type CrateMetadata struct {
 var _ parcel.Parcelable = (*CrateMetadata)(nil)
 
 func (s *CrateMetadata) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

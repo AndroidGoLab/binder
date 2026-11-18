@@ -1,6 +1,7 @@
 package wifi
 
 import (
+	"context"
 	common "github.com/AndroidGoLab/binder/android/hardware/wifi/common"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -31,6 +32,7 @@ type NanMatchInd struct {
 var _ parcel.Parcelable = (*NanMatchInd)(nil)
 
 func (s *NanMatchInd) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -50,11 +52,11 @@ func (s *NanMatchInd) MarshalParcel(
 	p.WriteInt32(s.RangingIndicationType)
 	p.WriteByteArray(s.Scid)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.PeerPairingConfig.MarshalParcel(p); _err != nil {
+	if _err := s.PeerPairingConfig.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.PeerNira.MarshalParcel(p); _err != nil {
+	if _err := s.PeerNira.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	if s.VendorData == nil {
@@ -63,7 +65,7 @@ func (s *NanMatchInd) MarshalParcel(
 		p.WriteInt32(int32(len(s.VendorData)))
 		for _, _item := range s.VendorData {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}

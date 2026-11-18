@@ -1,6 +1,7 @@
 package voice
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type LastCallFailCauseInfo struct {
 var _ parcel.Parcelable = (*LastCallFailCauseInfo)(nil)
 
 func (s *LastCallFailCauseInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

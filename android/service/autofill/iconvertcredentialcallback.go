@@ -56,7 +56,7 @@ func (p *ConvertCredentialCallbackProxy) OnSuccess(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := convertCredentialResponse.MarshalParcel(_data); _err != nil {
+		if _err := convertCredentialResponse.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -65,7 +65,7 @@ func (p *ConvertCredentialCallbackProxy) OnSuccess(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := convertCredentialResponse.MarshalParcel(_data); _err != nil {
+				if _err := convertCredentialResponse.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -86,6 +86,10 @@ func (p *ConvertCredentialCallbackProxy) OnFailure(
 	message string,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIConvertCredentialCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIConvertCredentialCallback, MethodIConvertCredentialCallbackOnFailure)

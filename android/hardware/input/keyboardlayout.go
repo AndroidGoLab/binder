@@ -1,6 +1,7 @@
 package input
 
 import (
+	"context"
 	types "github.com/AndroidGoLab/binder/android/os/types"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -20,13 +21,14 @@ type KeyboardLayout struct {
 var _ parcel.Parcelable = (*KeyboardLayout)(nil)
 
 func (s *KeyboardLayout) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteString16(s.Descriptor)
 	p.WriteString16(s.Label)
 	p.WriteString16(s.Collection)
 	p.WriteInt32(s.Priority)
-	if _err := s.Locales.MarshalParcel(p); _err != nil {
+	if _err := s.Locales.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(0) // placeholder GetValue()

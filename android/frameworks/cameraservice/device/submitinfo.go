@@ -1,6 +1,7 @@
 package device
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type SubmitInfo struct {
 var _ parcel.Parcelable = (*SubmitInfo)(nil)
 
 func (s *SubmitInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

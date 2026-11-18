@@ -1,6 +1,7 @@
 package device
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type BufferCache struct {
 var _ parcel.Parcelable = (*BufferCache)(nil)
 
 func (s *BufferCache) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

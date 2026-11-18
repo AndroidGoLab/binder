@@ -4,7 +4,7 @@ import (
 	"context"
 	"fmt"
 	types "github.com/AndroidGoLab/binder/android/content/pm/types"
-	os "github.com/AndroidGoLab/binder/android/os"
+	osTypes "github.com/AndroidGoLab/binder/android/os/types"
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -95,7 +95,7 @@ type IIncrementalService interface {
 	WaitForNativeBinariesExtraction(ctx context.Context, storageId int32) (bool, error)
 	RegisterLoadingProgressListener(ctx context.Context, storageId int32, listener IStorageLoadingProgressListener) (bool, error)
 	UnregisterLoadingProgressListener(ctx context.Context, storageId int32) (bool, error)
-	GetMetrics(ctx context.Context, storageId int32) (os.PersistableBundle, error)
+	GetMetrics(ctx context.Context, storageId int32) (osTypes.PersistableBundle, error)
 }
 
 const (
@@ -178,6 +178,7 @@ func (p *IncrementalServiceProxy) OpenStorage(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -200,7 +201,7 @@ func (p *IncrementalServiceProxy) CreateStorage(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(path)
 		_data.WriteInt32(1)
-		if _err := params.MarshalParcel(_data); _err != nil {
+		if _err := params.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(createMode)
@@ -212,7 +213,7 @@ func (p *IncrementalServiceProxy) CreateStorage(
 				_data.WriteString16(path)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := params.MarshalParcel(_data); _err != nil {
+				if _err := params.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 2:
@@ -240,6 +241,7 @@ func (p *IncrementalServiceProxy) CreateStorage(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -296,6 +298,7 @@ func (p *IncrementalServiceProxy) CreateLinkedStorage(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -310,6 +313,10 @@ func (p *IncrementalServiceProxy) StartLoading(
 ) (bool, error) {
 	var _result bool
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIIncrementalService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIncrementalService, MethodIIncrementalServiceStartLoading)
@@ -324,22 +331,26 @@ func (p *IncrementalServiceProxy) StartLoading(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(storageId)
 		_data.WriteInt32(1)
-		if _err := params.MarshalParcel(_data); _err != nil {
+		if _err := params.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
-		// WARNING: param statusListener (type types.IDataLoaderStatusListener) cannot be serialized — type not resolved
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(statusListener), p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 		_data.WriteInt32(1)
-		if _err := healthCheckParams.MarshalParcel(_data); _err != nil {
+		if _err := healthCheckParams.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
-		binder.WriteBinderToParcel(ctx, _data, healthListener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(healthListener), p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 		if perUidReadTimeouts == nil {
 			_data.WriteInt32(-1)
 		} else {
 			_data.WriteInt32(int32(len(perUidReadTimeouts)))
 			for _, _item := range perUidReadTimeouts {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -352,18 +363,22 @@ func (p *IncrementalServiceProxy) StartLoading(
 				_data.WriteInt32(storageId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := params.MarshalParcel(_data); _err != nil {
+				if _err := params.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 2:
-				// WARNING: param statusListener (type types.IDataLoaderStatusListener) cannot be serialized — type not resolved
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(statusListener), p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			case 3:
 				_data.WriteInt32(1)
-				if _err := healthCheckParams.MarshalParcel(_data); _err != nil {
+				if _err := healthCheckParams.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 4:
-				binder.WriteBinderToParcel(ctx, _data, healthListener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(healthListener), p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			case 5:
 				if perUidReadTimeouts == nil {
 					_data.WriteInt32(-1)
@@ -371,7 +386,7 @@ func (p *IncrementalServiceProxy) StartLoading(
 					_data.WriteInt32(int32(len(perUidReadTimeouts)))
 					for _, _item := range perUidReadTimeouts {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _result, _err
 						}
 					}
@@ -390,6 +405,11 @@ func (p *IncrementalServiceProxy) StartLoading(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -399,6 +419,7 @@ func (p *IncrementalServiceProxy) StartLoading(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -501,6 +522,7 @@ func (p *IncrementalServiceProxy) MakeBindMount(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -552,6 +574,7 @@ func (p *IncrementalServiceProxy) DeleteBindMount(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -603,6 +626,7 @@ func (p *IncrementalServiceProxy) MakeDirectory(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -654,6 +678,7 @@ func (p *IncrementalServiceProxy) MakeDirectories(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -682,7 +707,7 @@ func (p *IncrementalServiceProxy) MakeFile(
 		_data.WriteString16(path)
 		_data.WriteInt32(mode)
 		_data.WriteInt32(1)
-		if _err := params.MarshalParcel(_data); _err != nil {
+		if _err := params.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteByteArray(content)
@@ -698,7 +723,7 @@ func (p *IncrementalServiceProxy) MakeFile(
 				_data.WriteInt32(mode)
 			case 3:
 				_data.WriteInt32(1)
-				if _err := params.MarshalParcel(_data); _err != nil {
+				if _err := params.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 4:
@@ -726,6 +751,7 @@ func (p *IncrementalServiceProxy) MakeFile(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -792,6 +818,7 @@ func (p *IncrementalServiceProxy) MakeFileFromRange(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -853,6 +880,7 @@ func (p *IncrementalServiceProxy) MakeLink(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -904,6 +932,7 @@ func (p *IncrementalServiceProxy) Unlink(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -955,6 +984,7 @@ func (p *IncrementalServiceProxy) IsFileFullyLoaded(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1001,6 +1031,7 @@ func (p *IncrementalServiceProxy) IsFullyLoaded(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1047,6 +1078,7 @@ func (p *IncrementalServiceProxy) GetLoadingProgress(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1098,6 +1130,7 @@ func (p *IncrementalServiceProxy) GetMetadataByPath(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1149,6 +1182,7 @@ func (p *IncrementalServiceProxy) GetMetadataById(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1297,6 +1331,7 @@ func (p *IncrementalServiceProxy) ConfigureNativeBinaries(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1343,6 +1378,7 @@ func (p *IncrementalServiceProxy) WaitForNativeBinariesExtraction(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1353,6 +1389,10 @@ func (p *IncrementalServiceProxy) RegisterLoadingProgressListener(
 ) (bool, error) {
 	var _result bool
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIIncrementalService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIncrementalService, MethodIIncrementalServiceRegisterLoadingProgressListener)
@@ -1362,7 +1402,9 @@ func (p *IncrementalServiceProxy) RegisterLoadingProgressListener(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(storageId)
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -1370,7 +1412,9 @@ func (p *IncrementalServiceProxy) RegisterLoadingProgressListener(
 			case 0:
 				_data.WriteInt32(storageId)
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -1385,6 +1429,11 @@ func (p *IncrementalServiceProxy) RegisterLoadingProgressListener(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1394,6 +1443,7 @@ func (p *IncrementalServiceProxy) RegisterLoadingProgressListener(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1440,14 +1490,15 @@ func (p *IncrementalServiceProxy) UnregisterLoadingProgressListener(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
 func (p *IncrementalServiceProxy) GetMetrics(
 	ctx context.Context,
 	storageId int32,
-) (os.PersistableBundle, error) {
-	var _result os.PersistableBundle
+) (osTypes.PersistableBundle, error) {
+	var _result osTypes.PersistableBundle
 	_data := parcel.New()
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIIncrementalService)
@@ -1491,6 +1542,7 @@ func (p *IncrementalServiceProxy) GetMetrics(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1601,6 +1653,15 @@ func (s *IncrementalServiceStub) OnTransaction(
 			}
 		}
 		var _arg_statusListener types.IDataLoaderStatusListener
+		{
+			_statusListenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
+			if _err != nil {
+				return nil, _err
+			}
+			if _statusListenerBinder != nil {
+				_arg_statusListener = types.NewDataLoaderStatusListenerProxy(_statusListenerBinder)
+			}
+		}
 		var _arg_healthCheckParams StorageHealthCheckParams
 		{
 			_nullInd, _err := _data.ReadInt32()
@@ -1615,11 +1676,13 @@ func (s *IncrementalServiceStub) OnTransaction(
 		}
 		var _arg_healthListener IStorageHealthListener
 		{
-			_healthListenerHandle, _err := _data.ReadStrongBinder()
+			_healthListenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_healthListener = NewStorageHealthListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _healthListenerHandle))
+			if _healthListenerBinder != nil {
+				_arg_healthListener = NewStorageHealthListenerProxy(_healthListenerBinder)
+			}
 		}
 		var _arg_perUidReadTimeouts []PerUidReadTimeouts
 		{
@@ -1644,12 +1707,23 @@ func (s *IncrementalServiceStub) OnTransaction(
 		}
 		_result, _err := s.Impl.StartLoading(ctx, _arg_storageId, _arg_params, _arg_statusListener, _arg_healthCheckParams, _arg_healthListener, _arg_perUidReadTimeouts)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteBool(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIIncrementalServiceOnInstallationComplete:
 		_arg_storageId, _err := _data.ReadInt32()
@@ -2023,20 +2097,33 @@ func (s *IncrementalServiceStub) OnTransaction(
 		}
 		var _arg_listener IStorageLoadingProgressListener
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = NewStorageLoadingProgressListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = NewStorageLoadingProgressListenerProxy(_listenerBinder)
+			}
 		}
 		_result, _err := s.Impl.RegisterLoadingProgressListener(ctx, _arg_storageId, _arg_listener)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteBool(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIIncrementalServiceUnregisterLoadingProgressListener:
 		_arg_storageId, _err := _data.ReadInt32()
@@ -2065,7 +2152,7 @@ func (s *IncrementalServiceStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -2102,7 +2189,7 @@ type IIncrementalServiceServer interface {
 	WaitForNativeBinariesExtraction(ctx context.Context, storageId int32) (bool, error)
 	RegisterLoadingProgressListener(ctx context.Context, storageId int32, listener IStorageLoadingProgressListener) (bool, error)
 	UnregisterLoadingProgressListener(ctx context.Context, storageId int32) (bool, error)
-	GetMetrics(ctx context.Context, storageId int32) (os.PersistableBundle, error)
+	GetMetrics(ctx context.Context, storageId int32) (osTypes.PersistableBundle, error)
 }
 
 type incrementalServiceStubWrapper struct {
@@ -2320,7 +2407,7 @@ func (w *incrementalServiceStubWrapper) UnregisterLoadingProgressListener(
 func (w *incrementalServiceStubWrapper) GetMetrics(
 	ctx context.Context,
 	storageId int32,
-) (os.PersistableBundle, error) {
+) (osTypes.PersistableBundle, error) {
 	return w.impl.GetMetrics(ctx, storageId)
 }
 

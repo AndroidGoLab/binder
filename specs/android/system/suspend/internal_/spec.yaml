@@ -12,109 +12,177 @@ interfaces:
             - name: token
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: forceSuspend
           transaction_code_offset: 1
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: getWakeLockStats
           transaction_code_offset: 2
           return_type:
             name: WakeLockInfo
+            binding:
+                canonical: android.system.suspend.internal.WakeLockInfo
+                package: android.system.suspend.internal
+                type: WakeLockInfo
             is_array: true
         - name: getWakeupStats
           transaction_code_offset: 3
           return_type:
             name: WakeupInfo
+            binding:
+                canonical: android.system.suspend.internal.WakeupInfo
+                package: android.system.suspend.internal
+                type: WakeupInfo
             is_array: true
         - name: getSuspendStats
           transaction_code_offset: 4
           return_type:
             name: SuspendInfo
+            binding:
+                canonical: android.system.suspend.internal.SuspendInfo
+                package: android.system.suspend.internal
+                type: SuspendInfo
 parcelables:
     - name: SuspendInfo
       fields:
         - name: suspendAttemptCount
           type:
             name: long
+            binding:
+                canonical: long
         - name: failedSuspendCount
           type:
             name: long
+            binding:
+                canonical: long
         - name: shortSuspendCount
           type:
             name: long
+            binding:
+                canonical: long
         - name: suspendTimeMillis
           type:
             name: long
+            binding:
+                canonical: long
         - name: shortSuspendTimeMillis
           type:
             name: long
+            binding:
+                canonical: long
         - name: suspendOverheadTimeMillis
           type:
             name: long
+            binding:
+                canonical: long
         - name: failedSuspendOverheadTimeMillis
           type:
             name: long
+            binding:
+                canonical: long
         - name: newBackoffCount
           type:
             name: long
+            binding:
+                canonical: long
         - name: backoffContinueCount
           type:
             name: long
+            binding:
+                canonical: long
         - name: sleepTimeMillis
           type:
             name: long
+            binding:
+                canonical: long
     - name: WakeLockInfo
       fields:
         - name: name
           type:
             name: String
+            binding:
+                canonical: String
           annotations:
             - utf8InCpp
         - name: activeCount
           type:
             name: long
+            binding:
+                canonical: long
         - name: lastChange
           type:
             name: long
+            binding:
+                canonical: long
         - name: maxTime
           type:
             name: long
+            binding:
+                canonical: long
         - name: totalTime
           type:
             name: long
+            binding:
+                canonical: long
         - name: isActive
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: activeTime
           type:
             name: long
+            binding:
+                canonical: long
         - name: isKernelWakelock
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: pid
           type:
             name: int
+            binding:
+                canonical: int
         - name: eventCount
           type:
             name: long
+            binding:
+                canonical: long
         - name: expireCount
           type:
             name: long
+            binding:
+                canonical: long
         - name: preventSuspendTime
           type:
             name: long
+            binding:
+                canonical: long
         - name: wakeupCount
           type:
             name: long
+            binding:
+                canonical: long
     - name: WakeupInfo
       fields:
         - name: name
           type:
             name: String
+            binding:
+                canonical: String
           annotations:
             - utf8InCpp
         - name: count
           type:
             name: long
+            binding:
+                canonical: long

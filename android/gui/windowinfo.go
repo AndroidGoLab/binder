@@ -1,6 +1,7 @@
 package gui
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -12,6 +13,7 @@ type WindowInfo struct {
 var _ parcel.Parcelable = (*WindowInfo)(nil)
 
 func (s *WindowInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

@@ -13,9 +13,15 @@ interfaces:
             - name: translationResponse
               type:
                 name: TranslationResponse
+                binding:
+                    canonical: android.view.translation.TranslationResponse
+                    package: android.view.translation
+                    type: TranslationResponse
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: ITranslationService
       descriptor: android.service.translation.ITranslationService
       oneway: true
@@ -26,41 +32,69 @@ interfaces:
             - name: callback
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onDisconnected
           transaction_code_offset: 1
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onCreateTranslationSession
           transaction_code_offset: 2
           params:
             - name: translationContext
               type:
                 name: TranslationContext
+                binding:
+                    canonical: android.view.translation.TranslationContext
+                    package: android.view.translation
+                    type: TranslationContext
               direction: in
             - name: sessionId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: receiver
               type:
                 name: IResultReceiver
+                binding:
+                    canonical: com.android.internal.os.IResultReceiver
+                    package: com.android.internal.os
+                    type: IResultReceiver
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onTranslationCapabilitiesRequest
           transaction_code_offset: 3
           params:
             - name: sourceFormat
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: targetFormat
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: receiver
               type:
                 name: ResultReceiver
+                binding:
+                    canonical: android.os.ResultReceiver
+                    package: android.os
+                    type: ResultReceiver
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void

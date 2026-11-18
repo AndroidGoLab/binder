@@ -12,10 +12,25 @@ interfaces:
             - name: displayId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: ScreenshotHardwareBufferInternal
+            binding:
+                canonical: com.android.systemui.screenshot.appclips.ScreenshotHardwareBufferInternal
+                package: com.android.systemui.screenshot.appclips
+                type: ScreenshotHardwareBufferInternal
           annotations:
             - nullable
 parcelables:
     - name: ScreenshotHardwareBufferInternal
+      java_wire_format:
+        - name: HardwareBuffer
+          write_method: typed_object
+        - name: ParcelableColorSpace
+          write_method: typed_object
+      confined_java_codec: true
+      java_wire_notes:
+        - uncertain dest.writeParcelable(mHardwareBuffer,flags)
+        - uncertain dest.writeParcelable(mParcelableColorSpace,flags)

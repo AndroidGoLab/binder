@@ -13,19 +13,29 @@ interfaces:
             - name: result
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: timestamp
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onFailure
           transaction_code_offset: 1
           params:
             - name: error
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IAttentionService
       descriptor: android.service.attention.IAttentionService
       oneway: true
@@ -36,28 +46,48 @@ interfaces:
             - name: callback
               type:
                 name: IAttentionCallback
+                binding:
+                    canonical: android.service.attention.IAttentionCallback
+                    package: android.service.attention
+                    type: IAttentionCallback
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: cancelAttentionCheck
           transaction_code_offset: 1
           params:
             - name: callback
               type:
                 name: IAttentionCallback
+                binding:
+                    canonical: android.service.attention.IAttentionCallback
+                    package: android.service.attention
+                    type: IAttentionCallback
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onStartProximityUpdates
           transaction_code_offset: 2
           params:
             - name: callback
               type:
                 name: IProximityUpdateCallback
+                binding:
+                    canonical: android.service.attention.IProximityUpdateCallback
+                    package: android.service.attention
+                    type: IProximityUpdateCallback
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onStopProximityUpdates
           transaction_code_offset: 3
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IProximityUpdateCallback
       descriptor: android.service.attention.IProximityUpdateCallback
       oneway: true
@@ -68,5 +98,9 @@ interfaces:
             - name: distance
               type:
                 name: double
+                binding:
+                    canonical: double
           return_type:
             name: void
+            binding:
+                canonical: void

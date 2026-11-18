@@ -1,6 +1,7 @@
 package voice
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -17,6 +18,7 @@ const (
 var _ parcel.Parcelable = (*CfData)(nil)
 
 func (s *CfData) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -26,7 +28,7 @@ func (s *CfData) MarshalParcel(
 		p.WriteInt32(int32(len(s.CfInfo)))
 		for _, _item := range s.CfInfo {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}

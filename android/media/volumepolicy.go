@@ -1,6 +1,7 @@
 package media
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -16,6 +17,7 @@ type VolumePolicy struct {
 var _ parcel.Parcelable = (*VolumePolicy)(nil)
 
 func (s *VolumePolicy) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteBool(s.VolumeDownToEnterSilent)

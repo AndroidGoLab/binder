@@ -48,6 +48,10 @@ func (p *PrepareGetCredentialCallbackProxy) OnResponse(
 	response PrepareGetCredentialResponseInternal,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPrepareGetCredentialCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPrepareGetCredentialCallback, MethodIPrepareGetCredentialCallbackOnResponse)
@@ -56,7 +60,7 @@ func (p *PrepareGetCredentialCallbackProxy) OnResponse(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := response.MarshalParcel(_data); _err != nil {
+		if _err := response.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -65,7 +69,7 @@ func (p *PrepareGetCredentialCallbackProxy) OnResponse(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := response.MarshalParcel(_data); _err != nil {
+				if _err := response.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}

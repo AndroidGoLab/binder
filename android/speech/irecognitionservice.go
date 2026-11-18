@@ -60,6 +60,10 @@ func (p *RecognitionServiceProxy) StartListening(
 	attributionSource content.AttributionSource,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIRecognitionService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRecognitionService, MethodIRecognitionServiceStartListening)
@@ -70,12 +74,14 @@ func (p *RecognitionServiceProxy) StartListening(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := recognizerIntent.MarshalParcel(_data); _err != nil {
+		if _err := recognizerIntent.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(1)
-		if _err := attributionSource.MarshalParcel(_data); _err != nil {
+		if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -84,14 +90,16 @@ func (p *RecognitionServiceProxy) StartListening(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := recognizerIntent.MarshalParcel(_data); _err != nil {
+				if _err := recognizerIntent.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 2:
 				_data.WriteInt32(1)
-				if _err := attributionSource.MarshalParcel(_data); _err != nil {
+				if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -112,6 +120,10 @@ func (p *RecognitionServiceProxy) StopListening(
 	listener IRecognitionListener,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIRecognitionService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRecognitionService, MethodIRecognitionServiceStopListening)
@@ -119,13 +131,17 @@ func (p *RecognitionServiceProxy) StopListening(
 		"Landroid/speech/IRecognitionListener;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -145,6 +161,10 @@ func (p *RecognitionServiceProxy) Cancel(
 	isShutdown bool,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIRecognitionService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRecognitionService, MethodIRecognitionServiceCancel)
@@ -153,14 +173,18 @@ func (p *RecognitionServiceProxy) Cancel(
 		"Z",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteBool(isShutdown)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteBool(isShutdown)
 			}
@@ -183,6 +207,10 @@ func (p *RecognitionServiceProxy) CheckRecognitionSupport(
 	listener IRecognitionSupportCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIRecognitionService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRecognitionService, MethodIRecognitionServiceCheckRecognitionSupport)
@@ -193,30 +221,34 @@ func (p *RecognitionServiceProxy) CheckRecognitionSupport(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := recognizerIntent.MarshalParcel(_data); _err != nil {
+		if _err := recognizerIntent.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := attributionSource.MarshalParcel(_data); _err != nil {
+		if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := recognizerIntent.MarshalParcel(_data); _err != nil {
+				if _err := recognizerIntent.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := attributionSource.MarshalParcel(_data); _err != nil {
+				if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -237,6 +269,10 @@ func (p *RecognitionServiceProxy) TriggerModelDownload(
 	listener IModelDownloadListener,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIRecognitionService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRecognitionService, MethodIRecognitionServiceTriggerModelDownload)
@@ -247,30 +283,34 @@ func (p *RecognitionServiceProxy) TriggerModelDownload(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := recognizerIntent.MarshalParcel(_data); _err != nil {
+		if _err := recognizerIntent.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := attributionSource.MarshalParcel(_data); _err != nil {
+		if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := recognizerIntent.MarshalParcel(_data); _err != nil {
+				if _err := recognizerIntent.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := attributionSource.MarshalParcel(_data); _err != nil {
+				if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -322,11 +362,13 @@ func (s *RecognitionServiceStub) OnTransaction(
 		}
 		var _arg_listener IRecognitionListener
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = NewRecognitionListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = NewRecognitionListenerProxy(_listenerBinder)
+			}
 		}
 		var _arg_attributionSource content.AttributionSource
 		{
@@ -345,22 +387,26 @@ func (s *RecognitionServiceStub) OnTransaction(
 	case TransactionIRecognitionServiceStopListening:
 		var _arg_listener IRecognitionListener
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = NewRecognitionListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = NewRecognitionListenerProxy(_listenerBinder)
+			}
 		}
 		_err := s.Impl.StopListening(ctx, _arg_listener)
 		return nil, _err
 	case TransactionIRecognitionServiceCancel:
 		var _arg_listener IRecognitionListener
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = NewRecognitionListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = NewRecognitionListenerProxy(_listenerBinder)
+			}
 		}
 		_arg_isShutdown, _err := _data.ReadBool()
 		if _err != nil {
@@ -395,11 +441,13 @@ func (s *RecognitionServiceStub) OnTransaction(
 		}
 		var _arg_listener IRecognitionSupportCallback
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = NewRecognitionSupportCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = NewRecognitionSupportCallbackProxy(_listenerBinder)
+			}
 		}
 		_err := s.Impl.CheckRecognitionSupport(ctx, _arg_recognizerIntent, _arg_attributionSource, _arg_listener)
 		return nil, _err
@@ -430,11 +478,13 @@ func (s *RecognitionServiceStub) OnTransaction(
 		}
 		var _arg_listener IModelDownloadListener
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = NewModelDownloadListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = NewModelDownloadListenerProxy(_listenerBinder)
+			}
 		}
 		_err := s.Impl.TriggerModelDownload(ctx, _arg_recognizerIntent, _arg_attributionSource, _arg_listener)
 		return nil, _err

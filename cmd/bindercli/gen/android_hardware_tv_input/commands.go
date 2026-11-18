@@ -445,6 +445,8 @@ func newCmdAndroidHardwareTvInputITvInputCallback_Notify() *cobra.Command {
 			_event_device_info_audio_device_type_type, _ := cmd.Flags().GetInt32("event-device-info-audio-device-type-type")
 			flagEvent.DeviceInfo.AudioDevice.Type.Type = common.AudioDeviceType(_event_device_info_audio_device_type_type)
 			flagEvent.DeviceInfo.AudioDevice.Type.Connection, _ = cmd.Flags().GetString("event-device-info-audio-device-type-connection")
+			_event_device_info_audio_device_address_tag, _ := cmd.Flags().GetInt32("event-device-info-audio-device-address-tag")
+			flagEvent.DeviceInfo.AudioDevice.Address.Tag = common.AudioDeviceAddressTag(_event_device_info_audio_device_address_tag)
 			flagEvent.DeviceInfo.AudioDevice.Address.Id, _ = cmd.Flags().GetString("event-device-info-audio-device-address-id")
 			if _event_device_info_audio_device_address_mac, _ := cmd.Flags().GetString("event-device-info-audio-device-address-mac"); _event_device_info_audio_device_address_mac != "" {
 				_decoded, _err := hex.DecodeString(_event_device_info_audio_device_address_mac)
@@ -499,6 +501,7 @@ func newCmdAndroidHardwareTvInputITvInputCallback_Notify() *cobra.Command {
 	cmd.Flags().Int32("event-device-info-cable-connection-status", 0, "event-device-info.CableConnectionStatus (enum)")
 	cmd.Flags().Int32("event-device-info-audio-device-type-type", 0, "event-device-info-audio-device-type.Type (enum)")
 	cmd.Flags().String("event-device-info-audio-device-type-connection", "", "event-device-info-audio-device-type.Connection (string)")
+	cmd.Flags().Int32("event-device-info-audio-device-address-tag", 0, "event-device-info-audio-device-address.Tag (enum)")
 	cmd.Flags().String("event-device-info-audio-device-address-id", "", "event-device-info-audio-device-address.Id (string)")
 	cmd.Flags().String("event-device-info-audio-device-address-mac", "", "event-device-info-audio-device-address.Mac (hex bytes)")
 	cmd.Flags().String("event-device-info-audio-device-address-ipv4", "", "event-device-info-audio-device-address.Ipv4 (hex bytes)")

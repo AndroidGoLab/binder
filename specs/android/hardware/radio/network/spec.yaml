@@ -13,405 +13,609 @@ interfaces:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getAvailableBandModes
           transaction_code_offset: 1
           params:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getAvailableNetworks
           transaction_code_offset: 2
           params:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getBarringInfo
           transaction_code_offset: 3
           params:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getCdmaRoamingPreference
           transaction_code_offset: 4
           params:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getCellInfoList
           transaction_code_offset: 5
           params:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getDataRegistrationState
           transaction_code_offset: 6
           params:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getImsRegistrationState
           transaction_code_offset: 7
           params:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getNetworkSelectionMode
           transaction_code_offset: 8
           params:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getOperator
           transaction_code_offset: 9
           params:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getSignalStrength
           transaction_code_offset: 10
           params:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getSystemSelectionChannels
           transaction_code_offset: 11
           params:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getVoiceRadioTechnology
           transaction_code_offset: 12
           params:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getVoiceRegistrationState
           transaction_code_offset: 13
           params:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: isNrDualConnectivityEnabled
           transaction_code_offset: 14
           params:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: responseAcknowledgement
           transaction_code_offset: 15
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setAllowedNetworkTypesBitmap
           transaction_code_offset: 16
           params:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: networkTypeBitmap
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setBandMode
           transaction_code_offset: 17
           params:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: mode
               type:
                 name: RadioBandMode
+                binding:
+                    canonical: android.hardware.radio.network.RadioBandMode
+                    package: android.hardware.radio.network
+                    type: RadioBandMode
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setBarringPassword
           transaction_code_offset: 18
           params:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: facility
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: oldPassword
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: newPassword
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setCdmaRoamingPreference
           transaction_code_offset: 19
           params:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: type
               type:
                 name: CdmaRoamingType
+                binding:
+                    canonical: android.hardware.radio.network.CdmaRoamingType
+                    package: android.hardware.radio.network
+                    type: CdmaRoamingType
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setCellInfoListRate
           transaction_code_offset: 20
           params:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: rate
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setIndicationFilter
           transaction_code_offset: 21
           params:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: indicationFilter
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setLinkCapacityReportingCriteria
           transaction_code_offset: 22
           params:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: hysteresisMs
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: hysteresisDlKbps
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: hysteresisUlKbps
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: thresholdsDownlinkKbps
               type:
                 name: int
+                binding:
+                    canonical: int
                 is_array: true
               direction: in
             - name: thresholdsUplinkKbps
               type:
                 name: int
+                binding:
+                    canonical: int
                 is_array: true
               direction: in
             - name: accessNetwork
               type:
                 name: AccessNetwork
+                binding:
+                    canonical: android.hardware.radio.AccessNetwork
+                    package: android.hardware.radio
+                    type: AccessNetwork
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setLocationUpdates
           transaction_code_offset: 23
           params:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: enable
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setNetworkSelectionModeAutomatic
           transaction_code_offset: 24
           params:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setNetworkSelectionModeManual
           transaction_code_offset: 25
           params:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: operatorNumeric
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: ran
               type:
                 name: AccessNetwork
+                binding:
+                    canonical: android.hardware.radio.AccessNetwork
+                    package: android.hardware.radio
+                    type: AccessNetwork
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setNrDualConnectivityState
           transaction_code_offset: 26
           params:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: nrDualConnectivityState
               type:
                 name: NrDualConnectivityState
+                binding:
+                    canonical: android.hardware.radio.network.NrDualConnectivityState
+                    package: android.hardware.radio.network
+                    type: NrDualConnectivityState
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setResponseFunctions
           transaction_code_offset: 27
           params:
             - name: radioNetworkResponse
               type:
                 name: IRadioNetworkResponse
+                binding:
+                    canonical: android.hardware.radio.network.IRadioNetworkResponse
+                    package: android.hardware.radio.network
+                    type: IRadioNetworkResponse
               direction: in
             - name: radioNetworkIndication
               type:
                 name: IRadioNetworkIndication
+                binding:
+                    canonical: android.hardware.radio.network.IRadioNetworkIndication
+                    package: android.hardware.radio.network
+                    type: IRadioNetworkIndication
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setSignalStrengthReportingCriteria
           transaction_code_offset: 28
           params:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: signalThresholdInfos
               type:
                 name: SignalThresholdInfo
+                binding:
+                    canonical: android.hardware.radio.network.SignalThresholdInfo
+                    package: android.hardware.radio.network
+                    type: SignalThresholdInfo
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setSuppServiceNotifications
           transaction_code_offset: 29
           params:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: enable
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setSystemSelectionChannels
           transaction_code_offset: 30
           params:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: specifyChannels
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
             - name: specifiers
               type:
                 name: RadioAccessSpecifier
+                binding:
+                    canonical: android.hardware.radio.network.RadioAccessSpecifier
+                    package: android.hardware.radio.network
+                    type: RadioAccessSpecifier
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: startNetworkScan
           transaction_code_offset: 31
           params:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: request
               type:
                 name: NetworkScanRequest
+                binding:
+                    canonical: android.hardware.radio.network.NetworkScanRequest
+                    package: android.hardware.radio.network
+                    type: NetworkScanRequest
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: stopNetworkScan
           transaction_code_offset: 32
           params:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: supplyNetworkDepersonalization
           transaction_code_offset: 33
           params:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: netPin
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setUsageSetting
           transaction_code_offset: 34
           oneway: true
@@ -419,13 +623,21 @@ interfaces:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: usageSetting
               type:
                 name: UsageSetting
+                binding:
+                    canonical: android.hardware.radio.network.UsageSetting
+                    package: android.hardware.radio.network
+                    type: UsageSetting
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getUsageSetting
           transaction_code_offset: 35
           oneway: true
@@ -433,139 +645,209 @@ interfaces:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setEmergencyMode
           transaction_code_offset: 36
           params:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: emcModeType
               type:
                 name: EmergencyMode
+                binding:
+                    canonical: android.hardware.radio.network.EmergencyMode
+                    package: android.hardware.radio.network
+                    type: EmergencyMode
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: triggerEmergencyNetworkScan
           transaction_code_offset: 37
           params:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: request
               type:
                 name: EmergencyNetworkScanTrigger
+                binding:
+                    canonical: android.hardware.radio.network.EmergencyNetworkScanTrigger
+                    package: android.hardware.radio.network
+                    type: EmergencyNetworkScanTrigger
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: cancelEmergencyNetworkScan
           transaction_code_offset: 38
           params:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: resetScan
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: exitEmergencyMode
           transaction_code_offset: 39
           params:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setNullCipherAndIntegrityEnabled
           transaction_code_offset: 40
           params:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: enabled
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: isNullCipherAndIntegrityEnabled
           transaction_code_offset: 41
           params:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: isN1ModeEnabled
           transaction_code_offset: 42
           params:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setN1ModeEnabled
           transaction_code_offset: 43
           params:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: enable
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: isCellularIdentifierTransparencyEnabled
           transaction_code_offset: 44
           params:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setCellularIdentifierTransparencyEnabled
           transaction_code_offset: 45
           params:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: enabled
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setSecurityAlgorithmsUpdatedEnabled
           transaction_code_offset: 46
           params:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: enable
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: isSecurityAlgorithmsUpdatedEnabled
           transaction_code_offset: 47
           params:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
     - name: IRadioNetworkIndication
@@ -578,244 +860,418 @@ interfaces:
             - name: type
               type:
                 name: RadioIndicationType
+                binding:
+                    canonical: android.hardware.radio.RadioIndicationType
+                    package: android.hardware.radio
+                    type: RadioIndicationType
               direction: in
             - name: cellIdentity
               type:
                 name: CellIdentity
+                binding:
+                    canonical: android.hardware.radio.network.CellIdentity
+                    package: android.hardware.radio.network
+                    type: CellIdentity
               direction: in
             - name: barringInfos
               type:
                 name: BarringInfo
+                binding:
+                    canonical: android.hardware.radio.network.BarringInfo
+                    package: android.hardware.radio.network
+                    type: BarringInfo
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: cdmaPrlChanged
           transaction_code_offset: 1
           params:
             - name: type
               type:
                 name: RadioIndicationType
+                binding:
+                    canonical: android.hardware.radio.RadioIndicationType
+                    package: android.hardware.radio
+                    type: RadioIndicationType
               direction: in
             - name: version
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: cellInfoList
           transaction_code_offset: 2
           params:
             - name: type
               type:
                 name: RadioIndicationType
+                binding:
+                    canonical: android.hardware.radio.RadioIndicationType
+                    package: android.hardware.radio
+                    type: RadioIndicationType
               direction: in
             - name: records
               type:
                 name: CellInfo
+                binding:
+                    canonical: android.hardware.radio.network.CellInfo
+                    package: android.hardware.radio.network
+                    type: CellInfo
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: currentLinkCapacityEstimate
           transaction_code_offset: 3
           params:
             - name: type
               type:
                 name: RadioIndicationType
+                binding:
+                    canonical: android.hardware.radio.RadioIndicationType
+                    package: android.hardware.radio
+                    type: RadioIndicationType
               direction: in
             - name: lce
               type:
                 name: LinkCapacityEstimate
+                binding:
+                    canonical: android.hardware.radio.network.LinkCapacityEstimate
+                    package: android.hardware.radio.network
+                    type: LinkCapacityEstimate
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: currentPhysicalChannelConfigs
           transaction_code_offset: 4
           params:
             - name: type
               type:
                 name: RadioIndicationType
+                binding:
+                    canonical: android.hardware.radio.RadioIndicationType
+                    package: android.hardware.radio
+                    type: RadioIndicationType
               direction: in
             - name: configs
               type:
                 name: PhysicalChannelConfig
+                binding:
+                    canonical: android.hardware.radio.network.PhysicalChannelConfig
+                    package: android.hardware.radio.network
+                    type: PhysicalChannelConfig
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: currentSignalStrength
           transaction_code_offset: 5
           params:
             - name: type
               type:
                 name: RadioIndicationType
+                binding:
+                    canonical: android.hardware.radio.RadioIndicationType
+                    package: android.hardware.radio
+                    type: RadioIndicationType
               direction: in
             - name: signalStrength
               type:
                 name: SignalStrength
+                binding:
+                    canonical: android.hardware.radio.network.SignalStrength
+                    package: android.hardware.radio.network
+                    type: SignalStrength
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: imsNetworkStateChanged
           transaction_code_offset: 6
           params:
             - name: type
               type:
                 name: RadioIndicationType
+                binding:
+                    canonical: android.hardware.radio.RadioIndicationType
+                    package: android.hardware.radio
+                    type: RadioIndicationType
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: networkScanResult
           transaction_code_offset: 7
           params:
             - name: type
               type:
                 name: RadioIndicationType
+                binding:
+                    canonical: android.hardware.radio.RadioIndicationType
+                    package: android.hardware.radio
+                    type: RadioIndicationType
               direction: in
             - name: result
               type:
                 name: NetworkScanResult
+                binding:
+                    canonical: android.hardware.radio.network.NetworkScanResult
+                    package: android.hardware.radio.network
+                    type: NetworkScanResult
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: networkStateChanged
           transaction_code_offset: 8
           params:
             - name: type
               type:
                 name: RadioIndicationType
+                binding:
+                    canonical: android.hardware.radio.RadioIndicationType
+                    package: android.hardware.radio
+                    type: RadioIndicationType
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: nitzTimeReceived
           transaction_code_offset: 9
           params:
             - name: type
               type:
                 name: RadioIndicationType
+                binding:
+                    canonical: android.hardware.radio.RadioIndicationType
+                    package: android.hardware.radio
+                    type: RadioIndicationType
               direction: in
             - name: nitzTime
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: receivedTimeMs
               type:
                 name: long
+                binding:
+                    canonical: long
               direction: in
             - name: ageMs
               type:
                 name: long
+                binding:
+                    canonical: long
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: registrationFailed
           transaction_code_offset: 10
           params:
             - name: type
               type:
                 name: RadioIndicationType
+                binding:
+                    canonical: android.hardware.radio.RadioIndicationType
+                    package: android.hardware.radio
+                    type: RadioIndicationType
               direction: in
             - name: cellIdentity
               type:
                 name: CellIdentity
+                binding:
+                    canonical: android.hardware.radio.network.CellIdentity
+                    package: android.hardware.radio.network
+                    type: CellIdentity
               direction: in
             - name: chosenPlmn
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: domain
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: causeCode
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: additionalCauseCode
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: restrictedStateChanged
           transaction_code_offset: 11
           params:
             - name: type
               type:
                 name: RadioIndicationType
+                binding:
+                    canonical: android.hardware.radio.RadioIndicationType
+                    package: android.hardware.radio
+                    type: RadioIndicationType
               direction: in
             - name: state
               type:
                 name: PhoneRestrictedState
+                binding:
+                    canonical: android.hardware.radio.network.PhoneRestrictedState
+                    package: android.hardware.radio.network
+                    type: PhoneRestrictedState
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: suppSvcNotify
           transaction_code_offset: 12
           params:
             - name: type
               type:
                 name: RadioIndicationType
+                binding:
+                    canonical: android.hardware.radio.RadioIndicationType
+                    package: android.hardware.radio
+                    type: RadioIndicationType
               direction: in
             - name: suppSvc
               type:
                 name: SuppSvcNotification
+                binding:
+                    canonical: android.hardware.radio.network.SuppSvcNotification
+                    package: android.hardware.radio.network
+                    type: SuppSvcNotification
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: voiceRadioTechChanged
           transaction_code_offset: 13
           params:
             - name: type
               type:
                 name: RadioIndicationType
+                binding:
+                    canonical: android.hardware.radio.RadioIndicationType
+                    package: android.hardware.radio
+                    type: RadioIndicationType
               direction: in
             - name: rat
               type:
                 name: RadioTechnology
+                binding:
+                    canonical: android.hardware.radio.RadioTechnology
+                    package: android.hardware.radio
+                    type: RadioTechnology
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: emergencyNetworkScanResult
           transaction_code_offset: 14
           params:
             - name: type
               type:
                 name: RadioIndicationType
+                binding:
+                    canonical: android.hardware.radio.RadioIndicationType
+                    package: android.hardware.radio
+                    type: RadioIndicationType
               direction: in
             - name: result
               type:
                 name: EmergencyRegResult
+                binding:
+                    canonical: android.hardware.radio.network.EmergencyRegResult
+                    package: android.hardware.radio.network
+                    type: EmergencyRegResult
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: cellularIdentifierDisclosed
           transaction_code_offset: 15
           params:
             - name: type
               type:
                 name: RadioIndicationType
+                binding:
+                    canonical: android.hardware.radio.RadioIndicationType
+                    package: android.hardware.radio
+                    type: RadioIndicationType
               direction: in
             - name: disclosure
               type:
                 name: CellularIdentifierDisclosure
+                binding:
+                    canonical: android.hardware.radio.network.CellularIdentifierDisclosure
+                    package: android.hardware.radio.network
+                    type: CellularIdentifierDisclosure
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: securityAlgorithmsUpdated
           transaction_code_offset: 16
           params:
             - name: type
               type:
                 name: RadioIndicationType
+                binding:
+                    canonical: android.hardware.radio.RadioIndicationType
+                    package: android.hardware.radio
+                    type: RadioIndicationType
               direction: in
             - name: securityAlgorithmUpdate
               type:
                 name: SecurityAlgorithmUpdate
+                binding:
+                    canonical: android.hardware.radio.network.SecurityAlgorithmUpdate
+                    package: android.hardware.radio.network
+                    type: SecurityAlgorithmUpdate
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
     - name: IRadioNetworkResponse
@@ -828,382 +1284,642 @@ interfaces:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getAllowedNetworkTypesBitmapResponse
           transaction_code_offset: 1
           params:
             - name: info
               type:
                 name: RadioResponseInfo
+                binding:
+                    canonical: android.hardware.radio.RadioResponseInfo
+                    package: android.hardware.radio
+                    type: RadioResponseInfo
               direction: in
             - name: networkTypeBitmap
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getAvailableBandModesResponse
           transaction_code_offset: 2
           params:
             - name: info
               type:
                 name: RadioResponseInfo
+                binding:
+                    canonical: android.hardware.radio.RadioResponseInfo
+                    package: android.hardware.radio
+                    type: RadioResponseInfo
               direction: in
             - name: bandModes
               type:
                 name: RadioBandMode
+                binding:
+                    canonical: android.hardware.radio.network.RadioBandMode
+                    package: android.hardware.radio.network
+                    type: RadioBandMode
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getAvailableNetworksResponse
           transaction_code_offset: 3
           params:
             - name: info
               type:
                 name: RadioResponseInfo
+                binding:
+                    canonical: android.hardware.radio.RadioResponseInfo
+                    package: android.hardware.radio
+                    type: RadioResponseInfo
               direction: in
             - name: networkInfos
               type:
                 name: OperatorInfo
+                binding:
+                    canonical: android.hardware.radio.network.OperatorInfo
+                    package: android.hardware.radio.network
+                    type: OperatorInfo
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getBarringInfoResponse
           transaction_code_offset: 4
           params:
             - name: info
               type:
                 name: RadioResponseInfo
+                binding:
+                    canonical: android.hardware.radio.RadioResponseInfo
+                    package: android.hardware.radio
+                    type: RadioResponseInfo
               direction: in
             - name: cellIdentity
               type:
                 name: CellIdentity
+                binding:
+                    canonical: android.hardware.radio.network.CellIdentity
+                    package: android.hardware.radio.network
+                    type: CellIdentity
               direction: in
             - name: barringInfos
               type:
                 name: BarringInfo
+                binding:
+                    canonical: android.hardware.radio.network.BarringInfo
+                    package: android.hardware.radio.network
+                    type: BarringInfo
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getCdmaRoamingPreferenceResponse
           transaction_code_offset: 5
           params:
             - name: info
               type:
                 name: RadioResponseInfo
+                binding:
+                    canonical: android.hardware.radio.RadioResponseInfo
+                    package: android.hardware.radio
+                    type: RadioResponseInfo
               direction: in
             - name: type
               type:
                 name: CdmaRoamingType
+                binding:
+                    canonical: android.hardware.radio.network.CdmaRoamingType
+                    package: android.hardware.radio.network
+                    type: CdmaRoamingType
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getCellInfoListResponse
           transaction_code_offset: 6
           params:
             - name: info
               type:
                 name: RadioResponseInfo
+                binding:
+                    canonical: android.hardware.radio.RadioResponseInfo
+                    package: android.hardware.radio
+                    type: RadioResponseInfo
               direction: in
             - name: cellInfo
               type:
                 name: CellInfo
+                binding:
+                    canonical: android.hardware.radio.network.CellInfo
+                    package: android.hardware.radio.network
+                    type: CellInfo
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getDataRegistrationStateResponse
           transaction_code_offset: 7
           params:
             - name: info
               type:
                 name: RadioResponseInfo
+                binding:
+                    canonical: android.hardware.radio.RadioResponseInfo
+                    package: android.hardware.radio
+                    type: RadioResponseInfo
               direction: in
             - name: dataRegResponse
               type:
                 name: RegStateResult
+                binding:
+                    canonical: android.hardware.radio.network.RegStateResult
+                    package: android.hardware.radio.network
+                    type: RegStateResult
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getImsRegistrationStateResponse
           transaction_code_offset: 8
           params:
             - name: info
               type:
                 name: RadioResponseInfo
+                binding:
+                    canonical: android.hardware.radio.RadioResponseInfo
+                    package: android.hardware.radio
+                    type: RadioResponseInfo
               direction: in
             - name: isRegistered
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
             - name: ratFamily
               type:
                 name: RadioTechnologyFamily
+                binding:
+                    canonical: android.hardware.radio.RadioTechnologyFamily
+                    package: android.hardware.radio
+                    type: RadioTechnologyFamily
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getNetworkSelectionModeResponse
           transaction_code_offset: 9
           params:
             - name: info
               type:
                 name: RadioResponseInfo
+                binding:
+                    canonical: android.hardware.radio.RadioResponseInfo
+                    package: android.hardware.radio
+                    type: RadioResponseInfo
               direction: in
             - name: manual
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getOperatorResponse
           transaction_code_offset: 10
           params:
             - name: info
               type:
                 name: RadioResponseInfo
+                binding:
+                    canonical: android.hardware.radio.RadioResponseInfo
+                    package: android.hardware.radio
+                    type: RadioResponseInfo
               direction: in
             - name: longName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: shortName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: numeric
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getSignalStrengthResponse
           transaction_code_offset: 11
           params:
             - name: info
               type:
                 name: RadioResponseInfo
+                binding:
+                    canonical: android.hardware.radio.RadioResponseInfo
+                    package: android.hardware.radio
+                    type: RadioResponseInfo
               direction: in
             - name: signalStrength
               type:
                 name: SignalStrength
+                binding:
+                    canonical: android.hardware.radio.network.SignalStrength
+                    package: android.hardware.radio.network
+                    type: SignalStrength
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getSystemSelectionChannelsResponse
           transaction_code_offset: 12
           params:
             - name: info
               type:
                 name: RadioResponseInfo
+                binding:
+                    canonical: android.hardware.radio.RadioResponseInfo
+                    package: android.hardware.radio
+                    type: RadioResponseInfo
               direction: in
             - name: specifiers
               type:
                 name: RadioAccessSpecifier
+                binding:
+                    canonical: android.hardware.radio.network.RadioAccessSpecifier
+                    package: android.hardware.radio.network
+                    type: RadioAccessSpecifier
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getVoiceRadioTechnologyResponse
           transaction_code_offset: 13
           params:
             - name: info
               type:
                 name: RadioResponseInfo
+                binding:
+                    canonical: android.hardware.radio.RadioResponseInfo
+                    package: android.hardware.radio
+                    type: RadioResponseInfo
               direction: in
             - name: rat
               type:
                 name: RadioTechnology
+                binding:
+                    canonical: android.hardware.radio.RadioTechnology
+                    package: android.hardware.radio
+                    type: RadioTechnology
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getVoiceRegistrationStateResponse
           transaction_code_offset: 14
           params:
             - name: info
               type:
                 name: RadioResponseInfo
+                binding:
+                    canonical: android.hardware.radio.RadioResponseInfo
+                    package: android.hardware.radio
+                    type: RadioResponseInfo
               direction: in
             - name: voiceRegResponse
               type:
                 name: RegStateResult
+                binding:
+                    canonical: android.hardware.radio.network.RegStateResult
+                    package: android.hardware.radio.network
+                    type: RegStateResult
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: isNrDualConnectivityEnabledResponse
           transaction_code_offset: 15
           params:
             - name: info
               type:
                 name: RadioResponseInfo
+                binding:
+                    canonical: android.hardware.radio.RadioResponseInfo
+                    package: android.hardware.radio
+                    type: RadioResponseInfo
               direction: in
             - name: isEnabled
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setAllowedNetworkTypesBitmapResponse
           transaction_code_offset: 16
           params:
             - name: info
               type:
                 name: RadioResponseInfo
+                binding:
+                    canonical: android.hardware.radio.RadioResponseInfo
+                    package: android.hardware.radio
+                    type: RadioResponseInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setBandModeResponse
           transaction_code_offset: 17
           params:
             - name: info
               type:
                 name: RadioResponseInfo
+                binding:
+                    canonical: android.hardware.radio.RadioResponseInfo
+                    package: android.hardware.radio
+                    type: RadioResponseInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setBarringPasswordResponse
           transaction_code_offset: 18
           params:
             - name: info
               type:
                 name: RadioResponseInfo
+                binding:
+                    canonical: android.hardware.radio.RadioResponseInfo
+                    package: android.hardware.radio
+                    type: RadioResponseInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setCdmaRoamingPreferenceResponse
           transaction_code_offset: 19
           params:
             - name: info
               type:
                 name: RadioResponseInfo
+                binding:
+                    canonical: android.hardware.radio.RadioResponseInfo
+                    package: android.hardware.radio
+                    type: RadioResponseInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setCellInfoListRateResponse
           transaction_code_offset: 20
           params:
             - name: info
               type:
                 name: RadioResponseInfo
+                binding:
+                    canonical: android.hardware.radio.RadioResponseInfo
+                    package: android.hardware.radio
+                    type: RadioResponseInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setIndicationFilterResponse
           transaction_code_offset: 21
           params:
             - name: info
               type:
                 name: RadioResponseInfo
+                binding:
+                    canonical: android.hardware.radio.RadioResponseInfo
+                    package: android.hardware.radio
+                    type: RadioResponseInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setLinkCapacityReportingCriteriaResponse
           transaction_code_offset: 22
           params:
             - name: info
               type:
                 name: RadioResponseInfo
+                binding:
+                    canonical: android.hardware.radio.RadioResponseInfo
+                    package: android.hardware.radio
+                    type: RadioResponseInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setLocationUpdatesResponse
           transaction_code_offset: 23
           params:
             - name: info
               type:
                 name: RadioResponseInfo
+                binding:
+                    canonical: android.hardware.radio.RadioResponseInfo
+                    package: android.hardware.radio
+                    type: RadioResponseInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setNetworkSelectionModeAutomaticResponse
           transaction_code_offset: 24
           params:
             - name: info
               type:
                 name: RadioResponseInfo
+                binding:
+                    canonical: android.hardware.radio.RadioResponseInfo
+                    package: android.hardware.radio
+                    type: RadioResponseInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setNetworkSelectionModeManualResponse
           transaction_code_offset: 25
           params:
             - name: info
               type:
                 name: RadioResponseInfo
+                binding:
+                    canonical: android.hardware.radio.RadioResponseInfo
+                    package: android.hardware.radio
+                    type: RadioResponseInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setNrDualConnectivityStateResponse
           transaction_code_offset: 26
           params:
             - name: info
               type:
                 name: RadioResponseInfo
+                binding:
+                    canonical: android.hardware.radio.RadioResponseInfo
+                    package: android.hardware.radio
+                    type: RadioResponseInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setSignalStrengthReportingCriteriaResponse
           transaction_code_offset: 27
           params:
             - name: info
               type:
                 name: RadioResponseInfo
+                binding:
+                    canonical: android.hardware.radio.RadioResponseInfo
+                    package: android.hardware.radio
+                    type: RadioResponseInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setSuppServiceNotificationsResponse
           transaction_code_offset: 28
           params:
             - name: info
               type:
                 name: RadioResponseInfo
+                binding:
+                    canonical: android.hardware.radio.RadioResponseInfo
+                    package: android.hardware.radio
+                    type: RadioResponseInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setSystemSelectionChannelsResponse
           transaction_code_offset: 29
           params:
             - name: info
               type:
                 name: RadioResponseInfo
+                binding:
+                    canonical: android.hardware.radio.RadioResponseInfo
+                    package: android.hardware.radio
+                    type: RadioResponseInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: startNetworkScanResponse
           transaction_code_offset: 30
           params:
             - name: info
               type:
                 name: RadioResponseInfo
+                binding:
+                    canonical: android.hardware.radio.RadioResponseInfo
+                    package: android.hardware.radio
+                    type: RadioResponseInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: stopNetworkScanResponse
           transaction_code_offset: 31
           params:
             - name: info
               type:
                 name: RadioResponseInfo
+                binding:
+                    canonical: android.hardware.radio.RadioResponseInfo
+                    package: android.hardware.radio
+                    type: RadioResponseInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: supplyNetworkDepersonalizationResponse
           transaction_code_offset: 32
           params:
             - name: info
               type:
                 name: RadioResponseInfo
+                binding:
+                    canonical: android.hardware.radio.RadioResponseInfo
+                    package: android.hardware.radio
+                    type: RadioResponseInfo
               direction: in
             - name: remainingRetries
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setUsageSettingResponse
           transaction_code_offset: 33
           oneway: true
@@ -1211,9 +1927,15 @@ interfaces:
             - name: info
               type:
                 name: RadioResponseInfo
+                binding:
+                    canonical: android.hardware.radio.RadioResponseInfo
+                    package: android.hardware.radio
+                    type: RadioResponseInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getUsageSettingResponse
           transaction_code_offset: 34
           oneway: true
@@ -1221,139 +1943,233 @@ interfaces:
             - name: info
               type:
                 name: RadioResponseInfo
+                binding:
+                    canonical: android.hardware.radio.RadioResponseInfo
+                    package: android.hardware.radio
+                    type: RadioResponseInfo
               direction: in
             - name: usageSetting
               type:
                 name: UsageSetting
+                binding:
+                    canonical: android.hardware.radio.network.UsageSetting
+                    package: android.hardware.radio.network
+                    type: UsageSetting
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setEmergencyModeResponse
           transaction_code_offset: 35
           params:
             - name: info
               type:
                 name: RadioResponseInfo
+                binding:
+                    canonical: android.hardware.radio.RadioResponseInfo
+                    package: android.hardware.radio
+                    type: RadioResponseInfo
               direction: in
             - name: regState
               type:
                 name: EmergencyRegResult
+                binding:
+                    canonical: android.hardware.radio.network.EmergencyRegResult
+                    package: android.hardware.radio.network
+                    type: EmergencyRegResult
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: triggerEmergencyNetworkScanResponse
           transaction_code_offset: 36
           params:
             - name: info
               type:
                 name: RadioResponseInfo
+                binding:
+                    canonical: android.hardware.radio.RadioResponseInfo
+                    package: android.hardware.radio
+                    type: RadioResponseInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: exitEmergencyModeResponse
           transaction_code_offset: 37
           params:
             - name: info
               type:
                 name: RadioResponseInfo
+                binding:
+                    canonical: android.hardware.radio.RadioResponseInfo
+                    package: android.hardware.radio
+                    type: RadioResponseInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: cancelEmergencyNetworkScanResponse
           transaction_code_offset: 38
           params:
             - name: info
               type:
                 name: RadioResponseInfo
+                binding:
+                    canonical: android.hardware.radio.RadioResponseInfo
+                    package: android.hardware.radio
+                    type: RadioResponseInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setNullCipherAndIntegrityEnabledResponse
           transaction_code_offset: 39
           params:
             - name: info
               type:
                 name: RadioResponseInfo
+                binding:
+                    canonical: android.hardware.radio.RadioResponseInfo
+                    package: android.hardware.radio
+                    type: RadioResponseInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: isNullCipherAndIntegrityEnabledResponse
           transaction_code_offset: 40
           params:
             - name: info
               type:
                 name: RadioResponseInfo
+                binding:
+                    canonical: android.hardware.radio.RadioResponseInfo
+                    package: android.hardware.radio
+                    type: RadioResponseInfo
               direction: in
             - name: isEnabled
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: isN1ModeEnabledResponse
           transaction_code_offset: 41
           params:
             - name: info
               type:
                 name: RadioResponseInfo
+                binding:
+                    canonical: android.hardware.radio.RadioResponseInfo
+                    package: android.hardware.radio
+                    type: RadioResponseInfo
               direction: in
             - name: isEnabled
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setN1ModeEnabledResponse
           transaction_code_offset: 42
           params:
             - name: info
               type:
                 name: RadioResponseInfo
+                binding:
+                    canonical: android.hardware.radio.RadioResponseInfo
+                    package: android.hardware.radio
+                    type: RadioResponseInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: isCellularIdentifierTransparencyEnabledResponse
           transaction_code_offset: 43
           params:
             - name: info
               type:
                 name: RadioResponseInfo
+                binding:
+                    canonical: android.hardware.radio.RadioResponseInfo
+                    package: android.hardware.radio
+                    type: RadioResponseInfo
               direction: in
             - name: isEnabled
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setCellularIdentifierTransparencyEnabledResponse
           transaction_code_offset: 44
           params:
             - name: info
               type:
                 name: RadioResponseInfo
+                binding:
+                    canonical: android.hardware.radio.RadioResponseInfo
+                    package: android.hardware.radio
+                    type: RadioResponseInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setSecurityAlgorithmsUpdatedEnabledResponse
           transaction_code_offset: 45
           params:
             - name: info
               type:
                 name: RadioResponseInfo
+                binding:
+                    canonical: android.hardware.radio.RadioResponseInfo
+                    package: android.hardware.radio
+                    type: RadioResponseInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: isSecurityAlgorithmsUpdatedEnabledResponse
           transaction_code_offset: 46
           params:
             - name: info
               type:
                 name: RadioResponseInfo
+                binding:
+                    canonical: android.hardware.radio.RadioResponseInfo
+                    package: android.hardware.radio
+                    type: RadioResponseInfo
               direction: in
             - name: isEnabled
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
 parcelables:
@@ -1362,12 +2178,20 @@ parcelables:
         - name: serviceType
           type:
             name: int
+            binding:
+                canonical: int
         - name: barringType
           type:
             name: int
+            binding:
+                canonical: int
         - name: barringTypeSpecificInfo
           type:
             name: BarringTypeSpecificInfo
+            binding:
+                canonical: android.hardware.radio.network.BarringTypeSpecificInfo
+                package: android.hardware.radio.network
+                type: BarringTypeSpecificInfo
           annotations:
             - nullable
       constants:
@@ -1514,12 +2338,18 @@ parcelables:
         - name: factor
           type:
             name: int
+            binding:
+                canonical: int
         - name: timeSeconds
           type:
             name: int
+            binding:
+                canonical: int
         - name: isBarred
           type:
             name: boolean
+            binding:
+                canonical: boolean
       annotations:
         - VintfStability
         - JavaDerive
@@ -1528,15 +2358,23 @@ parcelables:
         - name: cssSupported
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: roamingIndicator
           type:
             name: int
+            binding:
+                canonical: int
         - name: systemIsInPrl
           type:
             name: int
+            binding:
+                canonical: int
         - name: defaultRoamingIndicator
           type:
             name: int
+            binding:
+                canonical: int
       constants:
         - name: PRL_INDICATOR_NOT_REGISTERED
           type: int
@@ -1555,9 +2393,13 @@ parcelables:
         - name: dbm
           type:
             name: int
+            binding:
+                canonical: int
         - name: ecio
           type:
             name: int
+            binding:
+                canonical: int
       annotations:
         - VintfStability
         - JavaDerive
@@ -1566,21 +2408,35 @@ parcelables:
         - name: networkId
           type:
             name: int
+            binding:
+                canonical: int
         - name: systemId
           type:
             name: int
+            binding:
+                canonical: int
         - name: baseStationId
           type:
             name: int
+            binding:
+                canonical: int
         - name: longitude
           type:
             name: int
+            binding:
+                canonical: int
         - name: latitude
           type:
             name: int
+            binding:
+                canonical: int
         - name: operatorNames
           type:
             name: OperatorInfo
+            binding:
+                canonical: android.hardware.radio.network.OperatorInfo
+                package: android.hardware.radio.network
+                type: OperatorInfo
       annotations:
         - VintfStability
         - JavaDerive
@@ -1589,27 +2445,45 @@ parcelables:
         - name: mcc
           type:
             name: String
+            binding:
+                canonical: String
         - name: mnc
           type:
             name: String
+            binding:
+                canonical: String
         - name: lac
           type:
             name: int
+            binding:
+                canonical: int
         - name: cid
           type:
             name: int
+            binding:
+                canonical: int
         - name: arfcn
           type:
             name: int
+            binding:
+                canonical: int
         - name: bsic
           type:
             name: byte
+            binding:
+                canonical: byte
         - name: operatorNames
           type:
             name: OperatorInfo
+            binding:
+                canonical: android.hardware.radio.network.OperatorInfo
+                package: android.hardware.radio.network
+                type: OperatorInfo
         - name: additionalPlmns
           type:
             name: String
+            binding:
+                canonical: String
             is_array: true
       annotations:
         - VintfStability
@@ -1619,39 +2493,67 @@ parcelables:
         - name: mcc
           type:
             name: String
+            binding:
+                canonical: String
         - name: mnc
           type:
             name: String
+            binding:
+                canonical: String
         - name: ci
           type:
             name: int
+            binding:
+                canonical: int
         - name: pci
           type:
             name: int
+            binding:
+                canonical: int
         - name: tac
           type:
             name: int
+            binding:
+                canonical: int
         - name: earfcn
           type:
             name: int
+            binding:
+                canonical: int
         - name: operatorNames
           type:
             name: OperatorInfo
+            binding:
+                canonical: android.hardware.radio.network.OperatorInfo
+                package: android.hardware.radio.network
+                type: OperatorInfo
         - name: bandwidth
           type:
             name: int
+            binding:
+                canonical: int
         - name: additionalPlmns
           type:
             name: String
+            binding:
+                canonical: String
             is_array: true
         - name: csgInfo
           type:
             name: ClosedSubscriberGroupInfo
+            binding:
+                canonical: android.hardware.radio.network.ClosedSubscriberGroupInfo
+                package: android.hardware.radio.network
+                type: ClosedSubscriberGroupInfo
           annotations:
             - nullable
         - name: bands
           type:
             name: EutranBands
+            binding:
+                canonical: android.hardware.radio.network.EutranBands
+                package: android.hardware.radio.network
+                type: EutranBands
             is_array: true
       annotations:
         - VintfStability
@@ -1661,31 +2563,53 @@ parcelables:
         - name: mcc
           type:
             name: String
+            binding:
+                canonical: String
         - name: mnc
           type:
             name: String
+            binding:
+                canonical: String
         - name: nci
           type:
             name: long
+            binding:
+                canonical: long
         - name: pci
           type:
             name: int
+            binding:
+                canonical: int
         - name: tac
           type:
             name: int
+            binding:
+                canonical: int
         - name: nrarfcn
           type:
             name: int
+            binding:
+                canonical: int
         - name: operatorNames
           type:
             name: OperatorInfo
+            binding:
+                canonical: android.hardware.radio.network.OperatorInfo
+                package: android.hardware.radio.network
+                type: OperatorInfo
         - name: additionalPlmns
           type:
             name: String
+            binding:
+                canonical: String
             is_array: true
         - name: bands
           type:
             name: NgranBands
+            binding:
+                canonical: android.hardware.radio.network.NgranBands
+                package: android.hardware.radio.network
+                type: NgranBands
             is_array: true
       annotations:
         - VintfStability
@@ -1695,31 +2619,53 @@ parcelables:
         - name: mcc
           type:
             name: String
+            binding:
+                canonical: String
         - name: mnc
           type:
             name: String
+            binding:
+                canonical: String
         - name: lac
           type:
             name: int
+            binding:
+                canonical: int
         - name: cid
           type:
             name: int
+            binding:
+                canonical: int
         - name: cpid
           type:
             name: int
+            binding:
+                canonical: int
         - name: uarfcn
           type:
             name: int
+            binding:
+                canonical: int
         - name: operatorNames
           type:
             name: OperatorInfo
+            binding:
+                canonical: android.hardware.radio.network.OperatorInfo
+                package: android.hardware.radio.network
+                type: OperatorInfo
         - name: additionalPlmns
           type:
             name: String
+            binding:
+                canonical: String
             is_array: true
         - name: csgInfo
           type:
             name: ClosedSubscriberGroupInfo
+            binding:
+                canonical: android.hardware.radio.network.ClosedSubscriberGroupInfo
+                package: android.hardware.radio.network
+                type: ClosedSubscriberGroupInfo
           annotations:
             - nullable
       annotations:
@@ -1730,31 +2676,53 @@ parcelables:
         - name: mcc
           type:
             name: String
+            binding:
+                canonical: String
         - name: mnc
           type:
             name: String
+            binding:
+                canonical: String
         - name: lac
           type:
             name: int
+            binding:
+                canonical: int
         - name: cid
           type:
             name: int
+            binding:
+                canonical: int
         - name: psc
           type:
             name: int
+            binding:
+                canonical: int
         - name: uarfcn
           type:
             name: int
+            binding:
+                canonical: int
         - name: operatorNames
           type:
             name: OperatorInfo
+            binding:
+                canonical: android.hardware.radio.network.OperatorInfo
+                package: android.hardware.radio.network
+                type: OperatorInfo
         - name: additionalPlmns
           type:
             name: String
+            binding:
+                canonical: String
             is_array: true
         - name: csgInfo
           type:
             name: ClosedSubscriberGroupInfo
+            binding:
+                canonical: android.hardware.radio.network.ClosedSubscriberGroupInfo
+                package: android.hardware.radio.network
+                type: ClosedSubscriberGroupInfo
           annotations:
             - nullable
       annotations:
@@ -1765,12 +2733,22 @@ parcelables:
         - name: registered
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: connectionStatus
           type:
             name: CellConnectionStatus
+            binding:
+                canonical: android.hardware.radio.network.CellConnectionStatus
+                package: android.hardware.radio.network
+                type: CellConnectionStatus
         - name: ratSpecificInfo
           type:
             name: CellInfoRatSpecificInfo
+            binding:
+                canonical: android.hardware.radio.network.CellInfoRatSpecificInfo
+                package: android.hardware.radio.network
+                type: CellInfoRatSpecificInfo
       annotations:
         - VintfStability
         - JavaDerive
@@ -1779,12 +2757,24 @@ parcelables:
         - name: cellIdentityCdma
           type:
             name: CellIdentityCdma
+            binding:
+                canonical: android.hardware.radio.network.CellIdentityCdma
+                package: android.hardware.radio.network
+                type: CellIdentityCdma
         - name: signalStrengthCdma
           type:
             name: CdmaSignalStrength
+            binding:
+                canonical: android.hardware.radio.network.CdmaSignalStrength
+                package: android.hardware.radio.network
+                type: CdmaSignalStrength
         - name: signalStrengthEvdo
           type:
             name: EvdoSignalStrength
+            binding:
+                canonical: android.hardware.radio.network.EvdoSignalStrength
+                package: android.hardware.radio.network
+                type: EvdoSignalStrength
       annotations:
         - VintfStability
         - JavaDerive
@@ -1793,9 +2783,17 @@ parcelables:
         - name: cellIdentityGsm
           type:
             name: CellIdentityGsm
+            binding:
+                canonical: android.hardware.radio.network.CellIdentityGsm
+                package: android.hardware.radio.network
+                type: CellIdentityGsm
         - name: signalStrengthGsm
           type:
             name: GsmSignalStrength
+            binding:
+                canonical: android.hardware.radio.network.GsmSignalStrength
+                package: android.hardware.radio.network
+                type: GsmSignalStrength
       annotations:
         - VintfStability
         - JavaDerive
@@ -1804,9 +2802,17 @@ parcelables:
         - name: cellIdentityLte
           type:
             name: CellIdentityLte
+            binding:
+                canonical: android.hardware.radio.network.CellIdentityLte
+                package: android.hardware.radio.network
+                type: CellIdentityLte
         - name: signalStrengthLte
           type:
             name: LteSignalStrength
+            binding:
+                canonical: android.hardware.radio.network.LteSignalStrength
+                package: android.hardware.radio.network
+                type: LteSignalStrength
       annotations:
         - VintfStability
         - JavaDerive
@@ -1815,9 +2821,17 @@ parcelables:
         - name: cellIdentityNr
           type:
             name: CellIdentityNr
+            binding:
+                canonical: android.hardware.radio.network.CellIdentityNr
+                package: android.hardware.radio.network
+                type: CellIdentityNr
         - name: signalStrengthNr
           type:
             name: NrSignalStrength
+            binding:
+                canonical: android.hardware.radio.network.NrSignalStrength
+                package: android.hardware.radio.network
+                type: NrSignalStrength
       annotations:
         - VintfStability
         - JavaDerive
@@ -1826,9 +2840,17 @@ parcelables:
         - name: cellIdentityTdscdma
           type:
             name: CellIdentityTdscdma
+            binding:
+                canonical: android.hardware.radio.network.CellIdentityTdscdma
+                package: android.hardware.radio.network
+                type: CellIdentityTdscdma
         - name: signalStrengthTdscdma
           type:
             name: TdscdmaSignalStrength
+            binding:
+                canonical: android.hardware.radio.network.TdscdmaSignalStrength
+                package: android.hardware.radio.network
+                type: TdscdmaSignalStrength
       annotations:
         - VintfStability
         - JavaDerive
@@ -1837,9 +2859,17 @@ parcelables:
         - name: cellIdentityWcdma
           type:
             name: CellIdentityWcdma
+            binding:
+                canonical: android.hardware.radio.network.CellIdentityWcdma
+                package: android.hardware.radio.network
+                type: CellIdentityWcdma
         - name: signalStrengthWcdma
           type:
             name: WcdmaSignalStrength
+            binding:
+                canonical: android.hardware.radio.network.WcdmaSignalStrength
+                package: android.hardware.radio.network
+                type: WcdmaSignalStrength
       annotations:
         - VintfStability
         - JavaDerive
@@ -1848,15 +2878,27 @@ parcelables:
         - name: plmn
           type:
             name: String
+            binding:
+                canonical: String
         - name: identifier
           type:
             name: CellularIdentifier
+            binding:
+                canonical: android.hardware.radio.network.CellularIdentifier
+                package: android.hardware.radio.network
+                type: CellularIdentifier
         - name: protocolMessage
           type:
             name: NasProtocolMessage
+            binding:
+                canonical: android.hardware.radio.network.NasProtocolMessage
+                package: android.hardware.radio.network
+                type: NasProtocolMessage
         - name: isEmergency
           type:
             name: boolean
+            binding:
+                canonical: boolean
       annotations:
         - JavaDerive
         - VintfStability
@@ -1865,12 +2907,18 @@ parcelables:
         - name: csgIndication
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: homeNodebName
           type:
             name: String
+            binding:
+                canonical: String
         - name: csgIdentity
           type:
             name: int
+            binding:
+                canonical: int
       annotations:
         - VintfStability
         - JavaDerive
@@ -1879,10 +2927,18 @@ parcelables:
         - name: accessNetwork
           type:
             name: AccessNetwork
+            binding:
+                canonical: android.hardware.radio.AccessNetwork
+                package: android.hardware.radio
+                type: AccessNetwork
             is_array: true
         - name: scanType
           type:
             name: EmergencyScanType
+            binding:
+                canonical: android.hardware.radio.network.EmergencyScanType
+                package: android.hardware.radio.network
+                type: EmergencyScanType
       annotations:
         - VintfStability
         - JavaDerive
@@ -1891,31 +2947,55 @@ parcelables:
         - name: accessNetwork
           type:
             name: AccessNetwork
+            binding:
+                canonical: android.hardware.radio.AccessNetwork
+                package: android.hardware.radio
+                type: AccessNetwork
         - name: regState
           type:
             name: RegState
+            binding:
+                canonical: android.hardware.radio.network.RegState
+                package: android.hardware.radio.network
+                type: RegState
         - name: emcDomain
           type:
             name: Domain
+            binding:
+                canonical: android.hardware.radio.network.Domain
+                package: android.hardware.radio.network
+                type: Domain
         - name: isVopsSupported
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: isEmcBearerSupported
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: nwProvidedEmc
           type:
             name: byte
+            binding:
+                canonical: byte
         - name: nwProvidedEmf
           type:
             name: byte
+            binding:
+                canonical: byte
         - name: mcc
           type:
             name: String
+            binding:
+                canonical: String
           default_value: '""'
         - name: mnc
           type:
             name: String
+            binding:
+                canonical: String
           default_value: '""'
       annotations:
         - VintfStability
@@ -1925,15 +3005,29 @@ parcelables:
         - name: lteVopsInfo
           type:
             name: LteVopsInfo
+            binding:
+                canonical: android.hardware.radio.network.LteVopsInfo
+                package: android.hardware.radio.network
+                type: LteVopsInfo
         - name: nrIndicators
           type:
             name: NrIndicators
+            binding:
+                canonical: android.hardware.radio.network.NrIndicators
+                package: android.hardware.radio.network
+                type: NrIndicators
         - name: lteAttachResultType
           type:
             name: AttachResultType
+            binding:
+                canonical: android.hardware.radio.network.EutranRegistrationInfo.AttachResultType
+                package: android.hardware.radio.network
+                type: EutranRegistrationInfo.AttachResultType
         - name: extraInfo
           type:
             name: int
+            binding:
+                canonical: int
       constants:
         - name: EXTRA_CSFB_NOT_PREFERRED
           type: int
@@ -1951,12 +3045,18 @@ parcelables:
         - name: dbm
           type:
             name: int
+            binding:
+                canonical: int
         - name: ecio
           type:
             name: int
+            binding:
+                canonical: int
         - name: signalNoiseRatio
           type:
             name: int
+            binding:
+                canonical: int
       annotations:
         - VintfStability
         - JavaDerive
@@ -1965,12 +3065,18 @@ parcelables:
         - name: signalStrength
           type:
             name: int
+            binding:
+                canonical: int
         - name: bitErrorRate
           type:
             name: int
+            binding:
+                canonical: int
         - name: timingAdvance
           type:
             name: int
+            binding:
+                canonical: int
       annotations:
         - VintfStability
         - JavaDerive
@@ -1979,12 +3085,18 @@ parcelables:
         - name: lastHopCapacityKbps
           type:
             name: int
+            binding:
+                canonical: int
         - name: confidenceLevel
           type:
             name: byte
+            binding:
+                canonical: byte
         - name: lceSuspended
           type:
             name: boolean
+            binding:
+                canonical: boolean
       annotations:
         - VintfStability
         - JavaDerive
@@ -1993,15 +3105,23 @@ parcelables:
         - name: downlinkCapacityKbps
           type:
             name: int
+            binding:
+                canonical: int
         - name: uplinkCapacityKbps
           type:
             name: int
+            binding:
+                canonical: int
         - name: secondaryDownlinkCapacityKbps
           type:
             name: int
+            binding:
+                canonical: int
         - name: secondaryUplinkCapacityKbps
           type:
             name: int
+            binding:
+                canonical: int
       annotations:
         - VintfStability
         - JavaDerive
@@ -2010,24 +3130,38 @@ parcelables:
         - name: signalStrength
           type:
             name: int
+            binding:
+                canonical: int
         - name: rsrp
           type:
             name: int
+            binding:
+                canonical: int
         - name: rsrq
           type:
             name: int
+            binding:
+                canonical: int
         - name: rssnr
           type:
             name: int
+            binding:
+                canonical: int
         - name: cqi
           type:
             name: int
+            binding:
+                canonical: int
         - name: timingAdvance
           type:
             name: int
+            binding:
+                canonical: int
         - name: cqiTableIndex
           type:
             name: int
+            binding:
+                canonical: int
       annotations:
         - VintfStability
         - JavaDerive
@@ -2036,9 +3170,13 @@ parcelables:
         - name: isVopsSupported
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: isEmcBearerSupported
           type:
             name: boolean
+            binding:
+                canonical: boolean
       annotations:
         - VintfStability
         - JavaDerive
@@ -2047,25 +3185,41 @@ parcelables:
         - name: type
           type:
             name: int
+            binding:
+                canonical: int
         - name: interval
           type:
             name: int
+            binding:
+                canonical: int
         - name: specifiers
           type:
             name: RadioAccessSpecifier
+            binding:
+                canonical: android.hardware.radio.network.RadioAccessSpecifier
+                package: android.hardware.radio.network
+                type: RadioAccessSpecifier
             is_array: true
         - name: maxSearchTime
           type:
             name: int
+            binding:
+                canonical: int
         - name: incrementalResults
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: incrementalResultsPeriodicity
           type:
             name: int
+            binding:
+                canonical: int
         - name: mccMncs
           type:
             name: String
+            binding:
+                canonical: String
             is_array: true
       constants:
         - name: RADIO_ACCESS_SPECIFIER_MAX_SIZE
@@ -2103,12 +3257,22 @@ parcelables:
         - name: status
           type:
             name: int
+            binding:
+                canonical: int
         - name: error
           type:
             name: RadioError
+            binding:
+                canonical: android.hardware.radio.RadioError
+                package: android.hardware.radio
+                type: RadioError
         - name: networkInfos
           type:
             name: CellInfo
+            binding:
+                canonical: android.hardware.radio.network.CellInfo
+                package: android.hardware.radio.network
+                type: CellInfo
             is_array: true
       constants:
         - name: SCAN_STATUS_PARTIAL
@@ -2125,12 +3289,18 @@ parcelables:
         - name: isEndcAvailable
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: isDcNrRestricted
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: isNrAvailable
           type:
             name: boolean
+            binding:
+                canonical: boolean
       annotations:
         - VintfStability
         - JavaDerive
@@ -2139,31 +3309,49 @@ parcelables:
         - name: ssRsrp
           type:
             name: int
+            binding:
+                canonical: int
         - name: ssRsrq
           type:
             name: int
+            binding:
+                canonical: int
         - name: ssSinr
           type:
             name: int
+            binding:
+                canonical: int
         - name: csiRsrp
           type:
             name: int
+            binding:
+                canonical: int
         - name: csiRsrq
           type:
             name: int
+            binding:
+                canonical: int
         - name: csiSinr
           type:
             name: int
+            binding:
+                canonical: int
         - name: csiCqiTableIndex
           type:
             name: int
+            binding:
+                canonical: int
         - name: csiCqiReport
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: timingAdvance
           type:
             name: int
+            binding:
+                canonical: int
           default_value: "0x7FFFFFFF"
       annotations:
         - VintfStability
@@ -2173,12 +3361,18 @@ parcelables:
         - name: vopsSupported
           type:
             name: byte
+            binding:
+                canonical: byte
         - name: emcSupported
           type:
             name: byte
+            binding:
+                canonical: byte
         - name: emfSupported
           type:
             name: byte
+            binding:
+                canonical: byte
       constants:
         - name: EMC_INDICATOR_NOT_SUPPORTED
           type: byte
@@ -2221,15 +3415,23 @@ parcelables:
         - name: alphaLong
           type:
             name: String
+            binding:
+                canonical: String
         - name: alphaShort
           type:
             name: String
+            binding:
+                canonical: String
         - name: operatorNumeric
           type:
             name: String
+            binding:
+                canonical: String
         - name: status
           type:
             name: int
+            binding:
+                canonical: int
       constants:
         - name: STATUS_UNKNOWN
           type: int
@@ -2251,31 +3453,55 @@ parcelables:
         - name: status
           type:
             name: CellConnectionStatus
+            binding:
+                canonical: android.hardware.radio.network.CellConnectionStatus
+                package: android.hardware.radio.network
+                type: CellConnectionStatus
         - name: rat
           type:
             name: RadioTechnology
+            binding:
+                canonical: android.hardware.radio.RadioTechnology
+                package: android.hardware.radio
+                type: RadioTechnology
         - name: downlinkChannelNumber
           type:
             name: int
+            binding:
+                canonical: int
         - name: uplinkChannelNumber
           type:
             name: int
+            binding:
+                canonical: int
         - name: cellBandwidthDownlinkKhz
           type:
             name: int
+            binding:
+                canonical: int
         - name: cellBandwidthUplinkKhz
           type:
             name: int
+            binding:
+                canonical: int
         - name: contextIds
           type:
             name: int
+            binding:
+                canonical: int
             is_array: true
         - name: physicalCellId
           type:
             name: int
+            binding:
+                canonical: int
         - name: band
           type:
             name: PhysicalChannelConfigBand
+            binding:
+                canonical: android.hardware.radio.network.PhysicalChannelConfigBand
+                package: android.hardware.radio.network
+                type: PhysicalChannelConfigBand
       annotations:
         - VintfStability
         - JavaDerive
@@ -2284,12 +3510,22 @@ parcelables:
         - name: accessNetwork
           type:
             name: AccessNetwork
+            binding:
+                canonical: android.hardware.radio.AccessNetwork
+                package: android.hardware.radio
+                type: AccessNetwork
         - name: bands
           type:
             name: RadioAccessSpecifierBands
+            binding:
+                canonical: android.hardware.radio.network.RadioAccessSpecifierBands
+                package: android.hardware.radio.network
+                type: RadioAccessSpecifierBands
         - name: channels
           type:
             name: int
+            binding:
+                canonical: int
             is_array: true
       annotations:
         - VintfStability
@@ -2299,21 +3535,43 @@ parcelables:
         - name: regState
           type:
             name: RegState
+            binding:
+                canonical: android.hardware.radio.network.RegState
+                package: android.hardware.radio.network
+                type: RegState
         - name: rat
           type:
             name: RadioTechnology
+            binding:
+                canonical: android.hardware.radio.RadioTechnology
+                package: android.hardware.radio
+                type: RadioTechnology
         - name: reasonForDenial
           type:
             name: RegistrationFailCause
+            binding:
+                canonical: android.hardware.radio.network.RegistrationFailCause
+                package: android.hardware.radio.network
+                type: RegistrationFailCause
         - name: cellIdentity
           type:
             name: CellIdentity
+            binding:
+                canonical: android.hardware.radio.network.CellIdentity
+                package: android.hardware.radio.network
+                type: CellIdentity
         - name: registeredPlmn
           type:
             name: String
+            binding:
+                canonical: String
         - name: accessTechnologySpecificInfo
           type:
             name: AccessTechnologySpecificInfo
+            binding:
+                canonical: android.hardware.radio.network.AccessTechnologySpecificInfo
+                package: android.hardware.radio.network
+                type: AccessTechnologySpecificInfo
       annotations:
         - VintfStability
         - JavaDerive
@@ -2322,15 +3580,29 @@ parcelables:
         - name: connectionEvent
           type:
             name: ConnectionEvent
+            binding:
+                canonical: android.hardware.radio.network.ConnectionEvent
+                package: android.hardware.radio.network
+                type: ConnectionEvent
         - name: encryption
           type:
             name: SecurityAlgorithm
+            binding:
+                canonical: android.hardware.radio.network.SecurityAlgorithm
+                package: android.hardware.radio.network
+                type: SecurityAlgorithm
         - name: integrity
           type:
             name: SecurityAlgorithm
+            binding:
+                canonical: android.hardware.radio.network.SecurityAlgorithm
+                package: android.hardware.radio.network
+                type: SecurityAlgorithm
         - name: isUnprotectedEmergency
           type:
             name: boolean
+            binding:
+                canonical: boolean
       annotations:
         - JavaDerive
         - VintfStability
@@ -2339,24 +3611,52 @@ parcelables:
         - name: gsm
           type:
             name: GsmSignalStrength
+            binding:
+                canonical: android.hardware.radio.network.GsmSignalStrength
+                package: android.hardware.radio.network
+                type: GsmSignalStrength
         - name: cdma
           type:
             name: CdmaSignalStrength
+            binding:
+                canonical: android.hardware.radio.network.CdmaSignalStrength
+                package: android.hardware.radio.network
+                type: CdmaSignalStrength
         - name: evdo
           type:
             name: EvdoSignalStrength
+            binding:
+                canonical: android.hardware.radio.network.EvdoSignalStrength
+                package: android.hardware.radio.network
+                type: EvdoSignalStrength
         - name: lte
           type:
             name: LteSignalStrength
+            binding:
+                canonical: android.hardware.radio.network.LteSignalStrength
+                package: android.hardware.radio.network
+                type: LteSignalStrength
         - name: tdscdma
           type:
             name: TdscdmaSignalStrength
+            binding:
+                canonical: android.hardware.radio.network.TdscdmaSignalStrength
+                package: android.hardware.radio.network
+                type: TdscdmaSignalStrength
         - name: wcdma
           type:
             name: WcdmaSignalStrength
+            binding:
+                canonical: android.hardware.radio.network.WcdmaSignalStrength
+                package: android.hardware.radio.network
+                type: WcdmaSignalStrength
         - name: nr
           type:
             name: NrSignalStrength
+            binding:
+                canonical: android.hardware.radio.network.NrSignalStrength
+                package: android.hardware.radio.network
+                type: NrSignalStrength
       annotations:
         - VintfStability
         - JavaDerive
@@ -2365,22 +3665,36 @@ parcelables:
         - name: signalMeasurement
           type:
             name: int
+            binding:
+                canonical: int
         - name: hysteresisMs
           type:
             name: int
+            binding:
+                canonical: int
         - name: hysteresisDb
           type:
             name: int
+            binding:
+                canonical: int
         - name: thresholds
           type:
             name: int
+            binding:
+                canonical: int
             is_array: true
         - name: isEnabled
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: ran
           type:
             name: AccessNetwork
+            binding:
+                canonical: android.hardware.radio.AccessNetwork
+                package: android.hardware.radio
+                type: AccessNetwork
       constants:
         - name: SIGNAL_MEASUREMENT_TYPE_RSSI
           type: int
@@ -2417,18 +3731,28 @@ parcelables:
         - name: isMT
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: code
           type:
             name: int
+            binding:
+                canonical: int
         - name: index
           type:
             name: int
+            binding:
+                canonical: int
         - name: type
           type:
             name: int
+            binding:
+                canonical: int
         - name: number
           type:
             name: String
+            binding:
+                canonical: String
       annotations:
         - VintfStability
         - JavaDerive
@@ -2437,12 +3761,18 @@ parcelables:
         - name: signalStrength
           type:
             name: int
+            binding:
+                canonical: int
         - name: bitErrorRate
           type:
             name: int
+            binding:
+                canonical: int
         - name: rscp
           type:
             name: int
+            binding:
+                canonical: int
       annotations:
         - VintfStability
         - JavaDerive
@@ -2451,19 +3781,40 @@ parcelables:
         - name: signalStrength
           type:
             name: int
+            binding:
+                canonical: int
         - name: bitErrorRate
           type:
             name: int
+            binding:
+                canonical: int
         - name: rscp
           type:
             name: int
+            binding:
+                canonical: int
         - name: ecno
           type:
             name: int
+            binding:
+                canonical: int
       annotations:
         - VintfStability
         - JavaDerive
 enums:
+    - name: AccessTechnologySpecificInfo.Tag
+      backing_type: int
+      values:
+        - name: noinit
+          value: ""
+        - name: cdmaInfo
+          value: ""
+        - name: eutranInfo
+          value: ""
+        - name: ngranNrVopsInfo
+          value: ""
+        - name: geranDtmSupported
+          value: ""
     - name: CdmaRoamingType
       backing_type: int
       values:
@@ -2490,6 +3841,38 @@ enums:
         - VintfStability
         - Backing
         - JavaDerive
+    - name: CellIdentity.Tag
+      backing_type: int
+      values:
+        - name: noinit
+          value: ""
+        - name: gsm
+          value: ""
+        - name: wcdma
+          value: ""
+        - name: tdscdma
+          value: ""
+        - name: cdma
+          value: ""
+        - name: lte
+          value: ""
+        - name: nr
+          value: ""
+    - name: CellInfoRatSpecificInfo.Tag
+      backing_type: int
+      values:
+        - name: gsm
+          value: ""
+        - name: wcdma
+          value: ""
+        - name: tdscdma
+          value: ""
+        - name: lte
+          value: ""
+        - name: nr
+          value: ""
+        - name: cdma
+          value: ""
     - name: CellularIdentifier
       backing_type: int
       values:
@@ -2951,6 +4334,32 @@ enums:
         - VintfStability
         - Backing
         - JavaDerive
+    - name: PhysicalChannelConfigBand.Tag
+      backing_type: int
+      values:
+        - name: noinit
+          value: ""
+        - name: geranBand
+          value: ""
+        - name: utranBand
+          value: ""
+        - name: eutranBand
+          value: ""
+        - name: ngranBand
+          value: ""
+    - name: RadioAccessSpecifierBands.Tag
+      backing_type: int
+      values:
+        - name: noinit
+          value: ""
+        - name: geranBands
+          value: ""
+        - name: utranBands
+          value: ""
+        - name: eutranBands
+          value: ""
+        - name: ngranBands
+          value: ""
     - name: RadioBandMode
       backing_type: int
       values:
@@ -3307,18 +4716,36 @@ unions:
         - name: noinit
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: cdmaInfo
           type:
             name: Cdma2000RegistrationInfo
+            binding:
+                canonical: android.hardware.radio.network.Cdma2000RegistrationInfo
+                package: android.hardware.radio.network
+                type: Cdma2000RegistrationInfo
         - name: eutranInfo
           type:
             name: EutranRegistrationInfo
+            binding:
+                canonical: android.hardware.radio.network.EutranRegistrationInfo
+                package: android.hardware.radio.network
+                type: EutranRegistrationInfo
         - name: ngranNrVopsInfo
           type:
             name: NrVopsInfo
+            binding:
+                canonical: android.hardware.radio.network.NrVopsInfo
+                package: android.hardware.radio.network
+                type: NrVopsInfo
         - name: geranDtmSupported
           type:
             name: boolean
+            binding:
+                canonical: boolean
+      nested_types:
+        - AccessTechnologySpecificInfo.Tag
       annotations:
         - VintfStability
         - JavaDerive
@@ -3327,24 +4754,52 @@ unions:
         - name: noinit
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: gsm
           type:
             name: CellIdentityGsm
+            binding:
+                canonical: android.hardware.radio.network.CellIdentityGsm
+                package: android.hardware.radio.network
+                type: CellIdentityGsm
         - name: wcdma
           type:
             name: CellIdentityWcdma
+            binding:
+                canonical: android.hardware.radio.network.CellIdentityWcdma
+                package: android.hardware.radio.network
+                type: CellIdentityWcdma
         - name: tdscdma
           type:
             name: CellIdentityTdscdma
+            binding:
+                canonical: android.hardware.radio.network.CellIdentityTdscdma
+                package: android.hardware.radio.network
+                type: CellIdentityTdscdma
         - name: cdma
           type:
             name: CellIdentityCdma
+            binding:
+                canonical: android.hardware.radio.network.CellIdentityCdma
+                package: android.hardware.radio.network
+                type: CellIdentityCdma
         - name: lte
           type:
             name: CellIdentityLte
+            binding:
+                canonical: android.hardware.radio.network.CellIdentityLte
+                package: android.hardware.radio.network
+                type: CellIdentityLte
         - name: nr
           type:
             name: CellIdentityNr
+            binding:
+                canonical: android.hardware.radio.network.CellIdentityNr
+                package: android.hardware.radio.network
+                type: CellIdentityNr
+      nested_types:
+        - CellIdentity.Tag
       annotations:
         - VintfStability
         - JavaDerive
@@ -3353,21 +4808,47 @@ unions:
         - name: gsm
           type:
             name: CellInfoGsm
+            binding:
+                canonical: android.hardware.radio.network.CellInfoGsm
+                package: android.hardware.radio.network
+                type: CellInfoGsm
         - name: wcdma
           type:
             name: CellInfoWcdma
+            binding:
+                canonical: android.hardware.radio.network.CellInfoWcdma
+                package: android.hardware.radio.network
+                type: CellInfoWcdma
         - name: tdscdma
           type:
             name: CellInfoTdscdma
+            binding:
+                canonical: android.hardware.radio.network.CellInfoTdscdma
+                package: android.hardware.radio.network
+                type: CellInfoTdscdma
         - name: lte
           type:
             name: CellInfoLte
+            binding:
+                canonical: android.hardware.radio.network.CellInfoLte
+                package: android.hardware.radio.network
+                type: CellInfoLte
         - name: nr
           type:
             name: CellInfoNr
+            binding:
+                canonical: android.hardware.radio.network.CellInfoNr
+                package: android.hardware.radio.network
+                type: CellInfoNr
         - name: cdma
           type:
             name: CellInfoCdma
+            binding:
+                canonical: android.hardware.radio.network.CellInfoCdma
+                package: android.hardware.radio.network
+                type: CellInfoCdma
+      nested_types:
+        - CellInfoRatSpecificInfo.Tag
       annotations:
         - VintfStability
         - JavaDerive
@@ -3376,18 +4857,38 @@ unions:
         - name: noinit
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: geranBand
           type:
             name: GeranBands
+            binding:
+                canonical: android.hardware.radio.network.GeranBands
+                package: android.hardware.radio.network
+                type: GeranBands
         - name: utranBand
           type:
             name: UtranBands
+            binding:
+                canonical: android.hardware.radio.network.UtranBands
+                package: android.hardware.radio.network
+                type: UtranBands
         - name: eutranBand
           type:
             name: EutranBands
+            binding:
+                canonical: android.hardware.radio.network.EutranBands
+                package: android.hardware.radio.network
+                type: EutranBands
         - name: ngranBand
           type:
             name: NgranBands
+            binding:
+                canonical: android.hardware.radio.network.NgranBands
+                package: android.hardware.radio.network
+                type: NgranBands
+      nested_types:
+        - PhysicalChannelConfigBand.Tag
       annotations:
         - VintfStability
         - JavaDerive
@@ -3396,22 +4897,42 @@ unions:
         - name: noinit
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: geranBands
           type:
             name: GeranBands
+            binding:
+                canonical: android.hardware.radio.network.GeranBands
+                package: android.hardware.radio.network
+                type: GeranBands
             is_array: true
         - name: utranBands
           type:
             name: UtranBands
+            binding:
+                canonical: android.hardware.radio.network.UtranBands
+                package: android.hardware.radio.network
+                type: UtranBands
             is_array: true
         - name: eutranBands
           type:
             name: EutranBands
+            binding:
+                canonical: android.hardware.radio.network.EutranBands
+                package: android.hardware.radio.network
+                type: EutranBands
             is_array: true
         - name: ngranBands
           type:
             name: NgranBands
+            binding:
+                canonical: android.hardware.radio.network.NgranBands
+                package: android.hardware.radio.network
+                type: NgranBands
             is_array: true
+      nested_types:
+        - RadioAccessSpecifierBands.Tag
       annotations:
         - VintfStability
         - JavaDerive

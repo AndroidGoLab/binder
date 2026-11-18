@@ -71,7 +71,7 @@ func (p *TunerCallbackProxy) OnTuneFailed(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(result))
 		_data.WriteInt32(1)
-		if _err := selector.MarshalParcel(_data); _err != nil {
+		if _err := selector.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -82,7 +82,7 @@ func (p *TunerCallbackProxy) OnTuneFailed(
 				_data.WriteInt32(int32(result))
 			case 1:
 				_data.WriteInt32(1)
-				if _err := selector.MarshalParcel(_data); _err != nil {
+				if _err := selector.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -111,7 +111,7 @@ func (p *TunerCallbackProxy) OnCurrentProgramInfoChanged(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := info.MarshalParcel(_data); _err != nil {
+		if _err := info.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -120,7 +120,7 @@ func (p *TunerCallbackProxy) OnCurrentProgramInfoChanged(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := info.MarshalParcel(_data); _err != nil {
+				if _err := info.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -149,7 +149,7 @@ func (p *TunerCallbackProxy) OnProgramListUpdated(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := chunk.MarshalParcel(_data); _err != nil {
+		if _err := chunk.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -158,7 +158,7 @@ func (p *TunerCallbackProxy) OnProgramListUpdated(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := chunk.MarshalParcel(_data); _err != nil {
+				if _err := chunk.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -261,7 +261,7 @@ func (p *TunerCallbackProxy) OnParametersUpdated(
 			_data.WriteInt32(int32(len(parameters)))
 			for _, _item := range parameters {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -277,7 +277,7 @@ func (p *TunerCallbackProxy) OnParametersUpdated(
 					_data.WriteInt32(int32(len(parameters)))
 					for _, _item := range parameters {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}

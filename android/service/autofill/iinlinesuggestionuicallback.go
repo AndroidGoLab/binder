@@ -97,19 +97,25 @@ func (p *InlineSuggestionUiCallbackProxy) OnContent(
 	height int32,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInlineSuggestionUiCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInlineSuggestionUiCallback, MethodIInlineSuggestionUiCallbackOnContent)
 	_compiledDescs := []string{
 		"Landroid/service/autofill/IInlineSuggestionUi;",
-		"LSurfaceControlViewHost/SurfacePackage;",
+		"Landroid/view/SurfaceControlViewHost$SurfacePackage;",
 		"I",
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, content.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(content), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(1)
-		if _err := surface.MarshalParcel(_data); _err != nil {
+		if _err := surface.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(width)
@@ -119,10 +125,12 @@ func (p *InlineSuggestionUiCallbackProxy) OnContent(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, content.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(content), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := surface.MarshalParcel(_data); _err != nil {
+				if _err := surface.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
@@ -164,6 +172,10 @@ func (p *InlineSuggestionUiCallbackProxy) OnTransferTouchFocusToImeWindow(
 	displayId int32,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInlineSuggestionUiCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInlineSuggestionUiCallback, MethodIInlineSuggestionUiCallbackOnTransferTouchFocusToImeWindow)
@@ -172,14 +184,18 @@ func (p *InlineSuggestionUiCallbackProxy) OnTransferTouchFocusToImeWindow(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, sourceInputToken, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, sourceInputToken, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(displayId)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, sourceInputToken, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, sourceInputToken, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(displayId)
 			}
@@ -200,6 +216,10 @@ func (p *InlineSuggestionUiCallbackProxy) OnStartIntentSender(
 	intentSender androidContent.IntentSender,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInlineSuggestionUiCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInlineSuggestionUiCallback, MethodIInlineSuggestionUiCallbackOnStartIntentSender)
@@ -208,7 +228,7 @@ func (p *InlineSuggestionUiCallbackProxy) OnStartIntentSender(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := intentSender.MarshalParcel(_data); _err != nil {
+		if _err := intentSender.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -217,7 +237,7 @@ func (p *InlineSuggestionUiCallbackProxy) OnStartIntentSender(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := intentSender.MarshalParcel(_data); _err != nil {
+				if _err := intentSender.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -265,11 +285,13 @@ func (s *InlineSuggestionUiCallbackStub) OnTransaction(
 	case TransactionIInlineSuggestionUiCallbackOnContent:
 		var _arg_content IInlineSuggestionUi
 		{
-			_contentHandle, _err := _data.ReadStrongBinder()
+			_contentBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_content = NewInlineSuggestionUiProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _contentHandle))
+			if _contentBinder != nil {
+				_arg_content = NewInlineSuggestionUiProxy(_contentBinder)
+			}
 		}
 		var _arg_surface view.SurfaceControlViewHostSurfacePackage
 		{
@@ -299,11 +321,11 @@ func (s *InlineSuggestionUiCallbackStub) OnTransaction(
 	case TransactionIInlineSuggestionUiCallbackOnTransferTouchFocusToImeWindow:
 		var _arg_sourceInputToken binder.IBinder
 		{
-			_sourceInputTokenHandle, _err := _data.ReadStrongBinder()
+			_sourceInputTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_sourceInputToken = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _sourceInputTokenHandle)
+			_arg_sourceInputToken = _sourceInputTokenBinder
 		}
 		_arg_displayId, _err := _data.ReadInt32()
 		if _err != nil {

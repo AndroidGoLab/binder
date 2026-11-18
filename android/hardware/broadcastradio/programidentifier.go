@@ -1,6 +1,7 @@
 package broadcastradio
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type ProgramIdentifier struct {
 var _ parcel.Parcelable = (*ProgramIdentifier)(nil)
 
 func (s *ProgramIdentifier) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

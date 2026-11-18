@@ -6,8 +6,10 @@ package android_service_autofill
 
 import (
 	"context"
+	"encoding/json"
 	"fmt"
 	"os"
+	"strings"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -19,12 +21,15 @@ import (
 	os3 "github.com/AndroidGoLab/binder/android/os"
 	"github.com/AndroidGoLab/binder/android/service/autofill"
 	"github.com/AndroidGoLab/binder/android/view"
+	autofill2 "github.com/AndroidGoLab/binder/android/view/autofill"
+	"github.com/AndroidGoLab/binder/android/view/autofill/types"
 	os2 "github.com/AndroidGoLab/binder/com/android/internal_/os"
 )
 
 // Register adds all generated commands for this AIDL package to root.
 func Register(root *cobra.Command) {
 	root.AddCommand(newCmdAndroidServiceAutofillIAutoFillService())
+	root.AddCommand(newCmdAndroidServiceAutofillIAutofillFieldClassificationService())
 	root.AddCommand(newCmdAndroidServiceAutofillIConvertCredentialCallback())
 	root.AddCommand(newCmdAndroidServiceAutofillIFillCallback())
 	root.AddCommand(newCmdAndroidServiceAutofillIInlineSuggestionRenderService())
@@ -42,6 +47,7 @@ func newCmdAndroidServiceAutofillIAutoFillService() *cobra.Command {
 
 	cmd.AddCommand(newCmdAndroidServiceAutofillIAutoFillService_OnConnectedStateChanged())
 	cmd.AddCommand(newCmdAndroidServiceAutofillIAutoFillService_OnFillRequest())
+	cmd.AddCommand(newCmdAndroidServiceAutofillIAutoFillService_OnFillCredentialRequest())
 	cmd.AddCommand(newCmdAndroidServiceAutofillIAutoFillService_OnSaveRequest())
 	cmd.AddCommand(newCmdAndroidServiceAutofillIAutoFillService_OnSavedPasswordCountRequest())
 	cmd.AddCommand(newCmdAndroidServiceAutofillIAutoFillService_OnConvertCredentialRequest())
@@ -152,6 +158,75 @@ func newCmdAndroidServiceAutofillIAutoFillService_OnFillRequest() *cobra.Command
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 	cmd.Flags().String("callback", "", "callback (service name for IFillCallback)")
 	_ = cmd.MarkFlagRequired("callback")
+
+	return cmd
+}
+
+func newCmdAndroidServiceAutofillIAutoFillService_OnFillCredentialRequest() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-fill-credential-request",
+		Short: "Call OnFillCredentialRequest(request FillRequest, callback IFillCallback, client IAutoFillManagerClient)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.service.autofill.IAutoFillService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := autofill.NewAutoFillServiceProxy(svc)
+
+			var flagRequest autofill.FillRequest
+
+			flagCallbackName, err := cmd.Flags().GetString("callback")
+			if err != nil {
+				return fmt.Errorf("reading flag callback: %w", err)
+			}
+			flagCallbackBinder, err := conn.GetService(ctx, flagCallbackName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for callback: %w", flagCallbackName, err)
+			}
+			var flagCallback autofill.IFillCallback = autofill.NewFillCallbackProxy(flagCallbackBinder)
+
+			flagClientName, err := cmd.Flags().GetString("client")
+			if err != nil {
+				return fmt.Errorf("reading flag client: %w", err)
+			}
+			flagClientBinder, err := conn.GetService(ctx, flagClientName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for client: %w", flagClientName, err)
+			}
+			var flagClient types.IAutoFillManagerClient = autofill2.NewAutoFillManagerClientProxy(flagClientBinder)
+
+			err = svcProxy.OnFillCredentialRequest(ctx, flagRequest, flagCallback, flagClient)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callback", "", "callback (service name for IFillCallback)")
+	_ = cmd.MarkFlagRequired("callback")
+	cmd.Flags().String("client", "", "client (service name for IAutoFillManagerClient)")
+	_ = cmd.MarkFlagRequired("client")
 
 	return cmd
 }
@@ -325,13 +400,185 @@ func newCmdAndroidServiceAutofillIAutoFillService_OnConvertCredentialRequest() *
 	return cmd
 }
 
+func newCmdAndroidServiceAutofillIAutofillFieldClassificationService() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "android.service.autofill.IAutofillFieldClassificationService",
+		Short: "android.service.autofill.IAutofillFieldClassificationService methods",
+	}
+
+	cmd.AddCommand(newCmdAndroidServiceAutofillIAutofillFieldClassificationService_CalculateScores())
+
+	return cmd
+}
+
+func newCmdAndroidServiceAutofillIAutofillFieldClassificationService_CalculateScores() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "calculate-scores",
+		Short: "Call CalculateScores(callback RemoteCallback, actualValues []AutofillValue, userDataValues []string, categoryIds []string, defaultAlgorithm string, defaultArgs Bundle, algorithms map[any]any, args map[any]any)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.service.autofill.IAutofillFieldClassificationService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := autofill.NewAutofillFieldClassificationServiceProxy(svc)
+
+			var flagCallback os3.RemoteCallback
+
+			flagActualValuesJSON, err := cmd.Flags().GetString("actualValues")
+			if err != nil {
+				return fmt.Errorf("reading flag actualValues: %w", err)
+			}
+			var flagActualValues []types.AutofillValue
+			if flagActualValuesJSON != "" {
+				if err := json.Unmarshal([]byte(flagActualValuesJSON), &flagActualValues); err != nil {
+					return fmt.Errorf("invalid JSON for actualValues: %w", err)
+				}
+			}
+
+			flagUserDataValuesStr, err := cmd.Flags().GetString("userDataValues")
+			if err != nil {
+				return fmt.Errorf("reading flag userDataValues: %w", err)
+			}
+			var flagUserDataValues []string
+			if flagUserDataValuesStr != "" {
+				flagUserDataValues = strings.Split(flagUserDataValuesStr, ",")
+			}
+
+			flagCategoryIdsStr, err := cmd.Flags().GetString("categoryIds")
+			if err != nil {
+				return fmt.Errorf("reading flag categoryIds: %w", err)
+			}
+			var flagCategoryIds []string
+			if flagCategoryIdsStr != "" {
+				flagCategoryIds = strings.Split(flagCategoryIdsStr, ",")
+			}
+
+			flagDefaultAlgorithm, err := cmd.Flags().GetString("defaultAlgorithm")
+			if err != nil {
+				return fmt.Errorf("reading flag defaultAlgorithm: %w", err)
+			}
+
+			var flagDefaultArgs os3.Bundle
+
+			flagAlgorithmsJSON, err := cmd.Flags().GetString("algorithms")
+			if err != nil {
+				return fmt.Errorf("reading flag algorithms: %w", err)
+			}
+			var flagAlgorithms map[any]any
+			if flagAlgorithmsJSON != "" {
+				if err := json.Unmarshal([]byte(flagAlgorithmsJSON), &flagAlgorithms); err != nil {
+					return fmt.Errorf("invalid JSON for algorithms: %w", err)
+				}
+			}
+
+			flagArgsJSON, err := cmd.Flags().GetString("args")
+			if err != nil {
+				return fmt.Errorf("reading flag args: %w", err)
+			}
+			var flagArgs map[any]any
+			if flagArgsJSON != "" {
+				if err := json.Unmarshal([]byte(flagArgsJSON), &flagArgs); err != nil {
+					return fmt.Errorf("invalid JSON for args: %w", err)
+				}
+			}
+
+			err = svcProxy.CalculateScores(ctx, flagCallback, flagActualValues, flagUserDataValues, flagCategoryIds, flagDefaultAlgorithm, flagDefaultArgs, flagAlgorithms, flagArgs)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("actualValues", "", "actualValues (JSON []AutofillValue)")
+	_ = cmd.MarkFlagRequired("actualValues")
+	cmd.Flags().String("userDataValues", "", "userDataValues (comma-separated)")
+	_ = cmd.MarkFlagRequired("userDataValues")
+	cmd.Flags().String("categoryIds", "", "categoryIds (comma-separated)")
+	_ = cmd.MarkFlagRequired("categoryIds")
+	cmd.Flags().String("defaultAlgorithm", "", "defaultAlgorithm (string)")
+	_ = cmd.MarkFlagRequired("defaultAlgorithm")
+	cmd.Flags().String("algorithms", "", "algorithms (JSON map[any]any)")
+	_ = cmd.MarkFlagRequired("algorithms")
+	cmd.Flags().String("args", "", "args (JSON map[any]any)")
+	_ = cmd.MarkFlagRequired("args")
+
+	return cmd
+}
+
 func newCmdAndroidServiceAutofillIConvertCredentialCallback() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "android.service.autofill.IConvertCredentialCallback",
 		Short: "android.service.autofill.IConvertCredentialCallback methods",
 	}
 
+	cmd.AddCommand(newCmdAndroidServiceAutofillIConvertCredentialCallback_OnSuccess())
 	cmd.AddCommand(newCmdAndroidServiceAutofillIConvertCredentialCallback_OnFailure())
+
+	return cmd
+}
+
+func newCmdAndroidServiceAutofillIConvertCredentialCallback_OnSuccess() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-success",
+		Short: "Call OnSuccess(convertCredentialResponse ConvertCredentialResponse)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.service.autofill.IConvertCredentialCallback")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := autofill.NewConvertCredentialCallbackProxy(svc)
+
+			var flagConvertCredentialResponse autofill.ConvertCredentialResponse
+
+			err = svcProxy.OnSuccess(ctx, flagConvertCredentialResponse)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 
 	return cmd
 }
@@ -393,6 +640,7 @@ func newCmdAndroidServiceAutofillIFillCallback() *cobra.Command {
 	}
 
 	cmd.AddCommand(newCmdAndroidServiceAutofillIFillCallback_OnCancellable())
+	cmd.AddCommand(newCmdAndroidServiceAutofillIFillCallback_OnSuccess())
 	cmd.AddCommand(newCmdAndroidServiceAutofillIFillCallback_OnFailure())
 
 	return cmd
@@ -449,6 +697,51 @@ func newCmdAndroidServiceAutofillIFillCallback_OnCancellable() *cobra.Command {
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 	cmd.Flags().String("cancellation", "", "cancellation (service name for ICancellationSignal)")
 	_ = cmd.MarkFlagRequired("cancellation")
+
+	return cmd
+}
+
+func newCmdAndroidServiceAutofillIFillCallback_OnSuccess() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-success",
+		Short: "Call OnSuccess(response FillResponse)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.service.autofill.IFillCallback")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := autofill.NewFillCallbackProxy(svc)
+
+			var flagResponse autofill.FillResponse
+
+			err = svcProxy.OnSuccess(ctx, flagResponse)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 
 	return cmd
 }
@@ -835,6 +1128,7 @@ func newCmdAndroidServiceAutofillIInlineSuggestionUiCallback() *cobra.Command {
 	cmd.AddCommand(newCmdAndroidServiceAutofillIInlineSuggestionUiCallback_OnContent())
 	cmd.AddCommand(newCmdAndroidServiceAutofillIInlineSuggestionUiCallback_OnError())
 	cmd.AddCommand(newCmdAndroidServiceAutofillIInlineSuggestionUiCallback_OnTransferTouchFocusToImeWindow())
+	cmd.AddCommand(newCmdAndroidServiceAutofillIInlineSuggestionUiCallback_OnStartIntentSender())
 
 	return cmd
 }
@@ -1096,6 +1390,51 @@ func newCmdAndroidServiceAutofillIInlineSuggestionUiCallback_OnTransferTouchFocu
 	_ = cmd.MarkFlagRequired("sourceInputToken")
 	cmd.Flags().Int32("displayId", 0, "displayId (int32)")
 	_ = cmd.MarkFlagRequired("displayId")
+
+	return cmd
+}
+
+func newCmdAndroidServiceAutofillIInlineSuggestionUiCallback_OnStartIntentSender() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-start-intent-sender",
+		Short: "Call OnStartIntentSender(intentSender IntentSender)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.service.autofill.IInlineSuggestionUiCallback")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := autofill.NewInlineSuggestionUiCallbackProxy(svc)
+
+			var flagIntentSender content.IntentSender
+
+			err = svcProxy.OnStartIntentSender(ctx, flagIntentSender)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 
 	return cmd
 }

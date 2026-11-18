@@ -13,11 +13,19 @@ interfaces:
             - name: sensors
               type:
                 name: List
+                binding:
+                    canonical: List
                 type_args:
                     - name: FaceSensorPropertiesInternal
+                      binding:
+                        canonical: android.hardware.face.FaceSensorPropertiesInternal
+                        package: android.hardware.face
+                        type: FaceSensorPropertiesInternal
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IFaceService
       descriptor: android.hardware.face.IFaceService
       methods:
@@ -27,14 +35,26 @@ interfaces:
             - name: sensorId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: callback
               type:
                 name: ITestSessionCallback
+                binding:
+                    canonical: android.hardware.biometrics.ITestSessionCallback
+                    package: android.hardware.biometrics
+                    type: ITestSessionCallback
             - name: opPackageName
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: ITestSession
+            binding:
+                canonical: android.hardware.biometrics.ITestSession
+                package: android.hardware.biometrics
+                type: ITestSession
           annotations:
             - EnforcePermission
         - name: dumpSensorServiceStateProto
@@ -43,11 +63,17 @@ interfaces:
             - name: sensorId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: clearSchedulerBuffer
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
           annotations:
             - EnforcePermission
@@ -57,10 +83,18 @@ interfaces:
             - name: opPackageName
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: List
+            binding:
+                canonical: List
             type_args:
                 - name: FaceSensorPropertiesInternal
+                  binding:
+                    canonical: android.hardware.face.FaceSensorPropertiesInternal
+                    package: android.hardware.face
+                    type: FaceSensorPropertiesInternal
           annotations:
             - EnforcePermission
         - name: getSensorProperties
@@ -69,11 +103,19 @@ interfaces:
             - name: sensorId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: opPackageName
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: FaceSensorPropertiesInternal
+            binding:
+                canonical: android.hardware.face.FaceSensorPropertiesInternal
+                package: android.hardware.face
+                type: FaceSensorPropertiesInternal
           annotations:
             - EnforcePermission
         - name: authenticate
@@ -82,18 +124,32 @@ interfaces:
             - name: token
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
             - name: operationId
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: receiver
               type:
                 name: IFaceServiceReceiver
+                binding:
+                    canonical: android.hardware.face.IFaceServiceReceiver
+                    package: android.hardware.face
+                    type: IFaceServiceReceiver
             - name: options
               type:
                 name: FaceAuthenticateOptions
+                binding:
+                    canonical: android.hardware.face.FaceAuthenticateOptions
+                    package: android.hardware.face
+                    type: FaceAuthenticateOptions
               direction: in
           return_type:
             name: long
+            binding:
+                canonical: long
           annotations:
             - EnforcePermission
         - name: detectFace
@@ -102,15 +158,27 @@ interfaces:
             - name: token
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
             - name: receiver
               type:
                 name: IFaceServiceReceiver
+                binding:
+                    canonical: android.hardware.face.IFaceServiceReceiver
+                    package: android.hardware.face
+                    type: IFaceServiceReceiver
             - name: options
               type:
                 name: FaceAuthenticateOptions
+                binding:
+                    canonical: android.hardware.face.FaceAuthenticateOptions
+                    package: android.hardware.face
+                    type: FaceAuthenticateOptions
               direction: in
           return_type:
             name: long
+            binding:
+                canonical: long
           annotations:
             - EnforcePermission
         - name: prepareForAuthentication
@@ -119,30 +187,52 @@ interfaces:
             - name: requireConfirmation
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: token
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
             - name: operationId
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: sensorReceiver
               type:
                 name: IBiometricSensorReceiver
+                binding:
+                    canonical: android.hardware.biometrics.IBiometricSensorReceiver
+                    package: android.hardware.biometrics
+                    type: IBiometricSensorReceiver
             - name: options
               type:
                 name: FaceAuthenticateOptions
+                binding:
+                    canonical: android.hardware.face.FaceAuthenticateOptions
+                    package: android.hardware.face
+                    type: FaceAuthenticateOptions
               direction: in
             - name: requestId
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: cookie
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: allowBackgroundAuthentication
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: startPreparedClient
@@ -151,11 +241,17 @@ interfaces:
             - name: sensorId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: cookie
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: cancelAuthentication
@@ -164,14 +260,22 @@ interfaces:
             - name: token
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
             - name: opPackageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: requestId
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: cancelFaceDetect
@@ -180,14 +284,22 @@ interfaces:
             - name: token
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
             - name: opPackageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: requestId
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: cancelAuthenticationFromService
@@ -196,17 +308,27 @@ interfaces:
             - name: sensorId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: token
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
             - name: opPackageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: requestId
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: enroll
@@ -215,38 +337,64 @@ interfaces:
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: token
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
             - name: hardwareAuthToken
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: receiver
               type:
                 name: IFaceServiceReceiver
+                binding:
+                    canonical: android.hardware.face.IFaceServiceReceiver
+                    package: android.hardware.face
+                    type: IFaceServiceReceiver
             - name: opPackageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: disabledFeatures
               type:
                 name: int
+                binding:
+                    canonical: int
                 is_array: true
               direction: in
             - name: previewSurface
               type:
                 name: Surface
+                binding:
+                    canonical: android.view.Surface
+                    package: android.view
+                    type: Surface
               direction: in
             - name: debugConsent
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: options
               type:
                 name: FaceEnrollOptions
+                binding:
+                    canonical: android.hardware.face.FaceEnrollOptions
+                    package: android.hardware.face
+                    type: FaceEnrollOptions
               direction: in
           return_type:
             name: long
+            binding:
+                canonical: long
           annotations:
             - EnforcePermission
         - name: enrollRemotely
@@ -255,27 +403,43 @@ interfaces:
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: token
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
             - name: hardwareAuthToken
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: receiver
               type:
                 name: IFaceServiceReceiver
+                binding:
+                    canonical: android.hardware.face.IFaceServiceReceiver
+                    package: android.hardware.face
+                    type: IFaceServiceReceiver
             - name: opPackageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: disabledFeatures
               type:
                 name: int
+                binding:
+                    canonical: int
                 is_array: true
               direction: in
           return_type:
             name: long
+            binding:
+                canonical: long
           annotations:
             - EnforcePermission
         - name: cancelEnrollment
@@ -284,11 +448,17 @@ interfaces:
             - name: token
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
             - name: requestId
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: remove
@@ -297,20 +467,34 @@ interfaces:
             - name: token
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
             - name: faceId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: receiver
               type:
                 name: IFaceServiceReceiver
+                binding:
+                    canonical: android.hardware.face.IFaceServiceReceiver
+                    package: android.hardware.face
+                    type: IFaceServiceReceiver
             - name: opPackageName
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: removeAll
@@ -319,17 +503,29 @@ interfaces:
             - name: token
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: receiver
               type:
                 name: IFaceServiceReceiver
+                binding:
+                    canonical: android.hardware.face.IFaceServiceReceiver
+                    package: android.hardware.face
+                    type: IFaceServiceReceiver
             - name: opPackageName
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: getEnrolledFaces
@@ -338,16 +534,28 @@ interfaces:
             - name: sensorId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: opPackageName
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: List
+            binding:
+                canonical: List
             type_args:
                 - name: Face
+                  binding:
+                    canonical: android.hardware.face.Face
+                    package: android.hardware.face
+                    type: Face
           annotations:
             - EnforcePermission
         - name: isHardwareDetected
@@ -356,11 +564,17 @@ interfaces:
             - name: sensorId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: opPackageName
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
           annotations:
             - EnforcePermission
         - name: generateChallenge
@@ -369,20 +583,34 @@ interfaces:
             - name: token
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
             - name: sensorId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: receiver
               type:
                 name: IFaceServiceReceiver
+                binding:
+                    canonical: android.hardware.face.IFaceServiceReceiver
+                    package: android.hardware.face
+                    type: IFaceServiceReceiver
             - name: opPackageName
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: revokeChallenge
@@ -391,20 +619,32 @@ interfaces:
             - name: token
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
             - name: sensorId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: opPackageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: challenge
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: hasEnrolledFaces
@@ -413,14 +653,22 @@ interfaces:
             - name: sensorId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: opPackageName
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
           annotations:
             - EnforcePermission
         - name: getLockoutModeForUser
@@ -429,11 +677,17 @@ interfaces:
             - name: sensorId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: int
+            binding:
+                canonical: int
           annotations:
             - EnforcePermission
         - name: invalidateAuthenticatorId
@@ -442,14 +696,24 @@ interfaces:
             - name: sensorId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: callback
               type:
                 name: IInvalidationCallback
+                binding:
+                    canonical: android.hardware.biometrics.IInvalidationCallback
+                    package: android.hardware.biometrics
+                    type: IInvalidationCallback
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: getAuthenticatorId
@@ -458,11 +722,17 @@ interfaces:
             - name: sensorId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: callingUserId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: long
+            binding:
+                canonical: long
           annotations:
             - EnforcePermission
         - name: resetLockout
@@ -471,22 +741,34 @@ interfaces:
             - name: token
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
             - name: sensorId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: hardwareAuthToken
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: opPackageName
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: addLockoutResetCallback
@@ -495,11 +777,19 @@ interfaces:
             - name: callback
               type:
                 name: IBiometricServiceLockoutResetCallback
+                binding:
+                    canonical: android.hardware.biometrics.IBiometricServiceLockoutResetCallback
+                    package: android.hardware.biometrics
+                    type: IBiometricServiceLockoutResetCallback
             - name: opPackageName
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: setFeature
@@ -508,28 +798,46 @@ interfaces:
             - name: token
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: feature
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: enabled
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: hardwareAuthToken
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: receiver
               type:
                 name: IFaceServiceReceiver
+                binding:
+                    canonical: android.hardware.face.IFaceServiceReceiver
+                    package: android.hardware.face
+                    type: IFaceServiceReceiver
             - name: opPackageName
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: getFeature
@@ -538,20 +846,34 @@ interfaces:
             - name: token
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: feature
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: receiver
               type:
                 name: IFaceServiceReceiver
+                binding:
+                    canonical: android.hardware.face.IFaceServiceReceiver
+                    package: android.hardware.face
+                    type: IFaceServiceReceiver
             - name: opPackageName
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: registerAuthenticators
@@ -560,11 +882,19 @@ interfaces:
             - name: hidlSensors
               type:
                 name: List
+                binding:
+                    canonical: List
                 type_args:
                     - name: FaceSensorPropertiesInternal
+                      binding:
+                        canonical: android.hardware.face.FaceSensorPropertiesInternal
+                        package: android.hardware.face
+                        type: FaceSensorPropertiesInternal
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: registerAuthenticatorsLegacy
@@ -573,9 +903,15 @@ interfaces:
             - name: faceSensorConfigurations
               type:
                 name: FaceSensorConfigurations
+                binding:
+                    canonical: android.hardware.face.FaceSensorConfigurations
+                    package: android.hardware.face
+                    type: FaceSensorConfigurations
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: addAuthenticatorsRegisteredCallback
@@ -584,16 +920,28 @@ interfaces:
             - name: callback
               type:
                 name: IFaceAuthenticatorsRegisteredCallback
+                binding:
+                    canonical: android.hardware.face.IFaceAuthenticatorsRegisteredCallback
+                    package: android.hardware.face
+                    type: IFaceAuthenticatorsRegisteredCallback
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: registerAuthenticationStateListener
           transaction_code_offset: 31
           params:
             - name: listener
               type:
                 name: AuthenticationStateListener
+                binding:
+                    canonical: android.hardware.biometrics.AuthenticationStateListener
+                    package: android.hardware.biometrics
+                    type: AuthenticationStateListener
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: unregisterAuthenticationStateListener
@@ -602,8 +950,14 @@ interfaces:
             - name: listener
               type:
                 name: AuthenticationStateListener
+                binding:
+                    canonical: android.hardware.biometrics.AuthenticationStateListener
+                    package: android.hardware.biometrics
+                    type: AuthenticationStateListener
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: registerBiometricStateListener
@@ -612,13 +966,21 @@ interfaces:
             - name: listener
               type:
                 name: IBiometricStateListener
+                binding:
+                    canonical: android.hardware.biometrics.IBiometricStateListener
+                    package: android.hardware.biometrics
+                    type: IBiometricStateListener
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: scheduleWatchdog
           transaction_code_offset: 34
           oneway: true
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
     - name: IFaceServiceReceiver
@@ -631,140 +993,222 @@ interfaces:
             - name: face
               type:
                 name: Face
+                binding:
+                    canonical: android.hardware.face.Face
+                    package: android.hardware.face
+                    type: Face
               direction: in
             - name: remaining
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onAcquired
           transaction_code_offset: 1
           params:
             - name: acquiredInfo
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: vendorCode
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onAuthenticationSucceeded
           transaction_code_offset: 2
           params:
             - name: face
               type:
                 name: Face
+                binding:
+                    canonical: android.hardware.face.Face
+                    package: android.hardware.face
+                    type: Face
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: isStrongBiometric
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onFaceDetected
           transaction_code_offset: 3
           params:
             - name: sensorId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: isStrongBiometric
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onAuthenticationFailed
           transaction_code_offset: 4
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onError
           transaction_code_offset: 5
           params:
             - name: error
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: vendorCode
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onRemoved
           transaction_code_offset: 6
           params:
             - name: face
               type:
                 name: Face
+                binding:
+                    canonical: android.hardware.face.Face
+                    package: android.hardware.face
+                    type: Face
               direction: in
             - name: remaining
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onFeatureSet
           transaction_code_offset: 7
           params:
             - name: success
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: feature
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onFeatureGet
           transaction_code_offset: 8
           params:
             - name: success
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: features
               type:
                 name: int
+                binding:
+                    canonical: int
                 is_array: true
               direction: in
             - name: featureState
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onChallengeGenerated
           transaction_code_offset: 9
           params:
             - name: sensorId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: challenge
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onAuthenticationFrame
           transaction_code_offset: 10
           params:
             - name: frame
               type:
                 name: FaceAuthenticationFrame
+                binding:
+                    canonical: android.hardware.face.FaceAuthenticationFrame
+                    package: android.hardware.face
+                    type: FaceAuthenticationFrame
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onEnrollmentFrame
           transaction_code_offset: 11
           params:
             - name: frame
               type:
                 name: FaceEnrollFrame
+                binding:
+                    canonical: android.hardware.face.FaceEnrollFrame
+                    package: android.hardware.face
+                    type: FaceEnrollFrame
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
 parcelables:
     - name: Face
       java_wire_format:

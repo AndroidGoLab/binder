@@ -169,6 +169,10 @@ func newCmdAndroidHardwareBiometricsFaceISession() *cobra.Command {
 	cmd.AddCommand(newCmdAndroidHardwareBiometricsFaceISession_InvalidateAuthenticatorId())
 	cmd.AddCommand(newCmdAndroidHardwareBiometricsFaceISession_ResetLockout())
 	cmd.AddCommand(newCmdAndroidHardwareBiometricsFaceISession_Close())
+	cmd.AddCommand(newCmdAndroidHardwareBiometricsFaceISession_AuthenticateWithContext())
+	cmd.AddCommand(newCmdAndroidHardwareBiometricsFaceISession_EnrollWithContext())
+	cmd.AddCommand(newCmdAndroidHardwareBiometricsFaceISession_DetectInteractionWithContext())
+	cmd.AddCommand(newCmdAndroidHardwareBiometricsFaceISession_OnContextChanged())
 	cmd.AddCommand(newCmdAndroidHardwareBiometricsFaceISession_EnrollWithOptions())
 
 	return cmd
@@ -937,6 +941,458 @@ func newCmdAndroidHardwareBiometricsFaceISession_Close() *cobra.Command {
 	return cmd
 }
 
+func newCmdAndroidHardwareBiometricsFaceISession_AuthenticateWithContext() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "authenticate-with-context",
+		Short: "Call AuthenticateWithContext(operationId int64, context_ OperationContext) -> ICancellationSignal",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.hardware.biometrics.face.ISession")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := face.NewSessionProxy(svc)
+
+			flagOperationId, err := cmd.Flags().GetInt64("operationId")
+			if err != nil {
+				return fmt.Errorf("reading flag operationId: %w", err)
+			}
+
+			var flagContext_ common2.OperationContext
+			flagContext_.Id, _ = cmd.Flags().GetInt32("context_-id")
+			_context__reason, _ := cmd.Flags().GetInt32("context_-reason")
+			flagContext_.Reason = common2.OperationReason(_context__reason)
+			flagContext_.IsAod, _ = cmd.Flags().GetBool("context_-is-aod")
+			flagContext_.IsCrypto, _ = cmd.Flags().GetBool("context_-is-crypto")
+			_context__wake_reason, _ := cmd.Flags().GetInt32("context_-wake-reason")
+			flagContext_.WakeReason = common2.WakeReason(_context__wake_reason)
+			_context__display_state, _ := cmd.Flags().GetInt32("context_-display-state")
+			flagContext_.DisplayState = common2.DisplayState(_context__display_state)
+			_context__authenticate_reason_tag, _ := cmd.Flags().GetInt32("context_-authenticate-reason-tag")
+			flagContext_.AuthenticateReason.Tag = common2.AuthenticateReasonTag(_context__authenticate_reason_tag)
+			if _context__authenticate_reason_vendor_authenticate_reason_extension, _ := cmd.Flags().GetString("context_-authenticate-reason-vendor-authenticate-reason-extension"); _context__authenticate_reason_vendor_authenticate_reason_extension != "" {
+				if _err := json.Unmarshal([]byte(_context__authenticate_reason_vendor_authenticate_reason_extension), &flagContext_.AuthenticateReason.VendorAuthenticateReason.Extension); _err != nil {
+					return fmt.Errorf("invalid JSON for context_-authenticate-reason-vendor-authenticate-reason-extension: %w", _err)
+				}
+			}
+			_context__authenticate_reason_face_authenticate_reason, _ := cmd.Flags().GetInt32("context_-authenticate-reason-face-authenticate-reason")
+			flagContext_.AuthenticateReason.FaceAuthenticateReason = common2.AuthenticateReasonFace(_context__authenticate_reason_face_authenticate_reason)
+			_context__authenticate_reason_fingerprint_authenticate_reason, _ := cmd.Flags().GetInt32("context_-authenticate-reason-fingerprint-authenticate-reason")
+			flagContext_.AuthenticateReason.FingerprintAuthenticateReason = common2.AuthenticateReasonFingerprint(_context__authenticate_reason_fingerprint_authenticate_reason)
+			_context__fold_state, _ := cmd.Flags().GetInt32("context_-fold-state")
+			flagContext_.FoldState = common2.FoldState(_context__fold_state)
+			_context__operation_state_tag, _ := cmd.Flags().GetInt32("context_-operation-state-tag")
+			flagContext_.OperationState.Tag = common2.OperationStateTag(_context__operation_state_tag)
+			if _context__operation_state_fingerprint_operation_state_extension, _ := cmd.Flags().GetString("context_-operation-state-fingerprint-operation-state-extension"); _context__operation_state_fingerprint_operation_state_extension != "" {
+				if _err := json.Unmarshal([]byte(_context__operation_state_fingerprint_operation_state_extension), &flagContext_.OperationState.FingerprintOperationState.Extension); _err != nil {
+					return fmt.Errorf("invalid JSON for context_-operation-state-fingerprint-operation-state-extension: %w", _err)
+				}
+			}
+			flagContext_.OperationState.FingerprintOperationState.IsHardwareIgnoringTouches, _ = cmd.Flags().GetBool("context_-operation-state-fingerprint-operation-state-is-hardware-ignoring-touches")
+			if _context__operation_state_face_operation_state_extension, _ := cmd.Flags().GetString("context_-operation-state-face-operation-state-extension"); _context__operation_state_face_operation_state_extension != "" {
+				if _err := json.Unmarshal([]byte(_context__operation_state_face_operation_state_extension), &flagContext_.OperationState.FaceOperationState.Extension); _err != nil {
+					return fmt.Errorf("invalid JSON for context_-operation-state-face-operation-state-extension: %w", _err)
+				}
+			}
+
+			result, err := svcProxy.AuthenticateWithContext(ctx, flagOperationId, flagContext_)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int64("operationId", 0, "operationId (int64)")
+	_ = cmd.MarkFlagRequired("operationId")
+	cmd.Flags().Int32("context_-id", 0, "context_.Id (int32)")
+	cmd.Flags().Int32("context_-reason", 0, "context_.Reason (enum)")
+	cmd.Flags().Bool("context_-is-aod", false, "context_.IsAod (bool)")
+	cmd.Flags().Bool("context_-is-crypto", false, "context_.IsCrypto (bool)")
+	cmd.Flags().Int32("context_-wake-reason", 0, "context_.WakeReason (enum)")
+	cmd.Flags().Int32("context_-display-state", 0, "context_.DisplayState (enum)")
+	cmd.Flags().Int32("context_-authenticate-reason-tag", 0, "context_-authenticate-reason.Tag (enum)")
+	cmd.Flags().String("context_-authenticate-reason-vendor-authenticate-reason-extension", "", "context_-authenticate-reason-vendor-authenticate-reason.Extension (JSON)")
+	cmd.Flags().Int32("context_-authenticate-reason-face-authenticate-reason", 0, "context_-authenticate-reason.FaceAuthenticateReason (enum)")
+	cmd.Flags().Int32("context_-authenticate-reason-fingerprint-authenticate-reason", 0, "context_-authenticate-reason.FingerprintAuthenticateReason (enum)")
+	cmd.Flags().Int32("context_-fold-state", 0, "context_.FoldState (enum)")
+	cmd.Flags().Int32("context_-operation-state-tag", 0, "context_-operation-state.Tag (enum)")
+	cmd.Flags().String("context_-operation-state-fingerprint-operation-state-extension", "", "context_-operation-state-fingerprint-operation-state.Extension (JSON)")
+	cmd.Flags().Bool("context_-operation-state-fingerprint-operation-state-is-hardware-ignoring-touches", false, "context_-operation-state-fingerprint-operation-state.IsHardwareIgnoringTouches (bool)")
+	cmd.Flags().String("context_-operation-state-face-operation-state-extension", "", "context_-operation-state-face-operation-state.Extension (JSON)")
+
+	return cmd
+}
+
+func newCmdAndroidHardwareBiometricsFaceISession_EnrollWithContext() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "enroll-with-context",
+		Short: "Call EnrollWithContext(hat HardwareAuthToken, type_ EnrollmentType, features []Feature, previewSurface *NativeHandle, context_ OperationContext) -> ICancellationSignal",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.hardware.biometrics.face.ISession")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := face.NewSessionProxy(svc)
+
+			var flagHat keymaster.HardwareAuthToken
+			flagHat.Challenge, _ = cmd.Flags().GetInt64("hat-challenge")
+			flagHat.UserId, _ = cmd.Flags().GetInt64("hat-user-id")
+			flagHat.AuthenticatorId, _ = cmd.Flags().GetInt64("hat-authenticator-id")
+			_hat_authenticator_type, _ := cmd.Flags().GetInt32("hat-authenticator-type")
+			flagHat.AuthenticatorType = keymaster.HardwareAuthenticatorType(_hat_authenticator_type)
+			flagHat.Timestamp.MilliSeconds, _ = cmd.Flags().GetInt64("hat-timestamp-milli-seconds")
+			if _hat_mac, _ := cmd.Flags().GetString("hat-mac"); _hat_mac != "" {
+				_decoded, _err := hex.DecodeString(_hat_mac)
+				if _err != nil {
+					return fmt.Errorf("invalid hex for hat-mac: %w", _err)
+				}
+				flagHat.Mac = _decoded
+			}
+
+			flagType_Raw, err := cmd.Flags().GetInt32("type_")
+			if err != nil {
+				return fmt.Errorf("reading flag type_: %w", err)
+			}
+			flagType_ := face.EnrollmentType(flagType_Raw)
+
+			flagFeaturesJSON, err := cmd.Flags().GetString("features")
+			if err != nil {
+				return fmt.Errorf("reading flag features: %w", err)
+			}
+			var flagFeatures []face.Feature
+			if flagFeaturesJSON != "" {
+				if err := json.Unmarshal([]byte(flagFeaturesJSON), &flagFeatures); err != nil {
+					return fmt.Errorf("invalid JSON for features: %w", err)
+				}
+			}
+
+			var flagPreviewSurfaceVal common.NativeHandle
+			if _previewSurface_fds, _ := cmd.Flags().GetString("previewSurface-fds"); _previewSurface_fds != "" {
+				for _, _s := range strings.Split(_previewSurface_fds, ",") {
+					_v, _err := strconv.ParseInt(strings.TrimSpace(_s), 0, 32)
+					if _err != nil {
+						return fmt.Errorf("invalid int32 in previewSurface-fds: %w", _err)
+					}
+					flagPreviewSurfaceVal.Fds = append(flagPreviewSurfaceVal.Fds, int32(_v))
+				}
+			}
+			if _previewSurface_ints, _ := cmd.Flags().GetString("previewSurface-ints"); _previewSurface_ints != "" {
+				for _, _s := range strings.Split(_previewSurface_ints, ",") {
+					_v, _err := strconv.ParseInt(strings.TrimSpace(_s), 0, 32)
+					if _err != nil {
+						return fmt.Errorf("invalid int32 in previewSurface-ints: %w", _err)
+					}
+					flagPreviewSurfaceVal.Ints = append(flagPreviewSurfaceVal.Ints, int32(_v))
+				}
+			}
+			flagPreviewSurface := &flagPreviewSurfaceVal
+
+			var flagContext_ common2.OperationContext
+			flagContext_.Id, _ = cmd.Flags().GetInt32("context_-id")
+			_context__reason, _ := cmd.Flags().GetInt32("context_-reason")
+			flagContext_.Reason = common2.OperationReason(_context__reason)
+			flagContext_.IsAod, _ = cmd.Flags().GetBool("context_-is-aod")
+			flagContext_.IsCrypto, _ = cmd.Flags().GetBool("context_-is-crypto")
+			_context__wake_reason, _ := cmd.Flags().GetInt32("context_-wake-reason")
+			flagContext_.WakeReason = common2.WakeReason(_context__wake_reason)
+			_context__display_state, _ := cmd.Flags().GetInt32("context_-display-state")
+			flagContext_.DisplayState = common2.DisplayState(_context__display_state)
+			_context__authenticate_reason_tag, _ := cmd.Flags().GetInt32("context_-authenticate-reason-tag")
+			flagContext_.AuthenticateReason.Tag = common2.AuthenticateReasonTag(_context__authenticate_reason_tag)
+			if _context__authenticate_reason_vendor_authenticate_reason_extension, _ := cmd.Flags().GetString("context_-authenticate-reason-vendor-authenticate-reason-extension"); _context__authenticate_reason_vendor_authenticate_reason_extension != "" {
+				if _err := json.Unmarshal([]byte(_context__authenticate_reason_vendor_authenticate_reason_extension), &flagContext_.AuthenticateReason.VendorAuthenticateReason.Extension); _err != nil {
+					return fmt.Errorf("invalid JSON for context_-authenticate-reason-vendor-authenticate-reason-extension: %w", _err)
+				}
+			}
+			_context__authenticate_reason_face_authenticate_reason, _ := cmd.Flags().GetInt32("context_-authenticate-reason-face-authenticate-reason")
+			flagContext_.AuthenticateReason.FaceAuthenticateReason = common2.AuthenticateReasonFace(_context__authenticate_reason_face_authenticate_reason)
+			_context__authenticate_reason_fingerprint_authenticate_reason, _ := cmd.Flags().GetInt32("context_-authenticate-reason-fingerprint-authenticate-reason")
+			flagContext_.AuthenticateReason.FingerprintAuthenticateReason = common2.AuthenticateReasonFingerprint(_context__authenticate_reason_fingerprint_authenticate_reason)
+			_context__fold_state, _ := cmd.Flags().GetInt32("context_-fold-state")
+			flagContext_.FoldState = common2.FoldState(_context__fold_state)
+			_context__operation_state_tag, _ := cmd.Flags().GetInt32("context_-operation-state-tag")
+			flagContext_.OperationState.Tag = common2.OperationStateTag(_context__operation_state_tag)
+			if _context__operation_state_fingerprint_operation_state_extension, _ := cmd.Flags().GetString("context_-operation-state-fingerprint-operation-state-extension"); _context__operation_state_fingerprint_operation_state_extension != "" {
+				if _err := json.Unmarshal([]byte(_context__operation_state_fingerprint_operation_state_extension), &flagContext_.OperationState.FingerprintOperationState.Extension); _err != nil {
+					return fmt.Errorf("invalid JSON for context_-operation-state-fingerprint-operation-state-extension: %w", _err)
+				}
+			}
+			flagContext_.OperationState.FingerprintOperationState.IsHardwareIgnoringTouches, _ = cmd.Flags().GetBool("context_-operation-state-fingerprint-operation-state-is-hardware-ignoring-touches")
+			if _context__operation_state_face_operation_state_extension, _ := cmd.Flags().GetString("context_-operation-state-face-operation-state-extension"); _context__operation_state_face_operation_state_extension != "" {
+				if _err := json.Unmarshal([]byte(_context__operation_state_face_operation_state_extension), &flagContext_.OperationState.FaceOperationState.Extension); _err != nil {
+					return fmt.Errorf("invalid JSON for context_-operation-state-face-operation-state-extension: %w", _err)
+				}
+			}
+
+			result, err := svcProxy.EnrollWithContext(ctx, flagHat, flagType_, flagFeatures, flagPreviewSurface, flagContext_)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int64("hat-challenge", 0, "hat.Challenge (int64)")
+	cmd.Flags().Int64("hat-user-id", 0, "hat.UserId (int64)")
+	cmd.Flags().Int64("hat-authenticator-id", 0, "hat.AuthenticatorId (int64)")
+	cmd.Flags().Int32("hat-authenticator-type", 0, "hat.AuthenticatorType (enum)")
+	cmd.Flags().Int64("hat-timestamp-milli-seconds", 0, "hat-timestamp.MilliSeconds (int64)")
+	cmd.Flags().String("hat-mac", "", "hat.Mac (hex bytes)")
+	cmd.Flags().Int32("type_", 0, "type_ (EnrollmentType enum)")
+	_ = cmd.MarkFlagRequired("type_")
+	cmd.Flags().String("features", "", "features (JSON []Feature)")
+	_ = cmd.MarkFlagRequired("features")
+	cmd.Flags().String("previewSurface-fds", "", "previewSurface.Fds (comma-separated int32)")
+	cmd.Flags().String("previewSurface-ints", "", "previewSurface.Ints (comma-separated int32)")
+	cmd.Flags().Int32("context_-id", 0, "context_.Id (int32)")
+	cmd.Flags().Int32("context_-reason", 0, "context_.Reason (enum)")
+	cmd.Flags().Bool("context_-is-aod", false, "context_.IsAod (bool)")
+	cmd.Flags().Bool("context_-is-crypto", false, "context_.IsCrypto (bool)")
+	cmd.Flags().Int32("context_-wake-reason", 0, "context_.WakeReason (enum)")
+	cmd.Flags().Int32("context_-display-state", 0, "context_.DisplayState (enum)")
+	cmd.Flags().Int32("context_-authenticate-reason-tag", 0, "context_-authenticate-reason.Tag (enum)")
+	cmd.Flags().String("context_-authenticate-reason-vendor-authenticate-reason-extension", "", "context_-authenticate-reason-vendor-authenticate-reason.Extension (JSON)")
+	cmd.Flags().Int32("context_-authenticate-reason-face-authenticate-reason", 0, "context_-authenticate-reason.FaceAuthenticateReason (enum)")
+	cmd.Flags().Int32("context_-authenticate-reason-fingerprint-authenticate-reason", 0, "context_-authenticate-reason.FingerprintAuthenticateReason (enum)")
+	cmd.Flags().Int32("context_-fold-state", 0, "context_.FoldState (enum)")
+	cmd.Flags().Int32("context_-operation-state-tag", 0, "context_-operation-state.Tag (enum)")
+	cmd.Flags().String("context_-operation-state-fingerprint-operation-state-extension", "", "context_-operation-state-fingerprint-operation-state.Extension (JSON)")
+	cmd.Flags().Bool("context_-operation-state-fingerprint-operation-state-is-hardware-ignoring-touches", false, "context_-operation-state-fingerprint-operation-state.IsHardwareIgnoringTouches (bool)")
+	cmd.Flags().String("context_-operation-state-face-operation-state-extension", "", "context_-operation-state-face-operation-state.Extension (JSON)")
+
+	return cmd
+}
+
+func newCmdAndroidHardwareBiometricsFaceISession_DetectInteractionWithContext() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "detect-interaction-with-context",
+		Short: "Call DetectInteractionWithContext(context_ OperationContext) -> ICancellationSignal",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.hardware.biometrics.face.ISession")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := face.NewSessionProxy(svc)
+
+			var flagContext_ common2.OperationContext
+			flagContext_.Id, _ = cmd.Flags().GetInt32("context_-id")
+			_context__reason, _ := cmd.Flags().GetInt32("context_-reason")
+			flagContext_.Reason = common2.OperationReason(_context__reason)
+			flagContext_.IsAod, _ = cmd.Flags().GetBool("context_-is-aod")
+			flagContext_.IsCrypto, _ = cmd.Flags().GetBool("context_-is-crypto")
+			_context__wake_reason, _ := cmd.Flags().GetInt32("context_-wake-reason")
+			flagContext_.WakeReason = common2.WakeReason(_context__wake_reason)
+			_context__display_state, _ := cmd.Flags().GetInt32("context_-display-state")
+			flagContext_.DisplayState = common2.DisplayState(_context__display_state)
+			_context__authenticate_reason_tag, _ := cmd.Flags().GetInt32("context_-authenticate-reason-tag")
+			flagContext_.AuthenticateReason.Tag = common2.AuthenticateReasonTag(_context__authenticate_reason_tag)
+			if _context__authenticate_reason_vendor_authenticate_reason_extension, _ := cmd.Flags().GetString("context_-authenticate-reason-vendor-authenticate-reason-extension"); _context__authenticate_reason_vendor_authenticate_reason_extension != "" {
+				if _err := json.Unmarshal([]byte(_context__authenticate_reason_vendor_authenticate_reason_extension), &flagContext_.AuthenticateReason.VendorAuthenticateReason.Extension); _err != nil {
+					return fmt.Errorf("invalid JSON for context_-authenticate-reason-vendor-authenticate-reason-extension: %w", _err)
+				}
+			}
+			_context__authenticate_reason_face_authenticate_reason, _ := cmd.Flags().GetInt32("context_-authenticate-reason-face-authenticate-reason")
+			flagContext_.AuthenticateReason.FaceAuthenticateReason = common2.AuthenticateReasonFace(_context__authenticate_reason_face_authenticate_reason)
+			_context__authenticate_reason_fingerprint_authenticate_reason, _ := cmd.Flags().GetInt32("context_-authenticate-reason-fingerprint-authenticate-reason")
+			flagContext_.AuthenticateReason.FingerprintAuthenticateReason = common2.AuthenticateReasonFingerprint(_context__authenticate_reason_fingerprint_authenticate_reason)
+			_context__fold_state, _ := cmd.Flags().GetInt32("context_-fold-state")
+			flagContext_.FoldState = common2.FoldState(_context__fold_state)
+			_context__operation_state_tag, _ := cmd.Flags().GetInt32("context_-operation-state-tag")
+			flagContext_.OperationState.Tag = common2.OperationStateTag(_context__operation_state_tag)
+			if _context__operation_state_fingerprint_operation_state_extension, _ := cmd.Flags().GetString("context_-operation-state-fingerprint-operation-state-extension"); _context__operation_state_fingerprint_operation_state_extension != "" {
+				if _err := json.Unmarshal([]byte(_context__operation_state_fingerprint_operation_state_extension), &flagContext_.OperationState.FingerprintOperationState.Extension); _err != nil {
+					return fmt.Errorf("invalid JSON for context_-operation-state-fingerprint-operation-state-extension: %w", _err)
+				}
+			}
+			flagContext_.OperationState.FingerprintOperationState.IsHardwareIgnoringTouches, _ = cmd.Flags().GetBool("context_-operation-state-fingerprint-operation-state-is-hardware-ignoring-touches")
+			if _context__operation_state_face_operation_state_extension, _ := cmd.Flags().GetString("context_-operation-state-face-operation-state-extension"); _context__operation_state_face_operation_state_extension != "" {
+				if _err := json.Unmarshal([]byte(_context__operation_state_face_operation_state_extension), &flagContext_.OperationState.FaceOperationState.Extension); _err != nil {
+					return fmt.Errorf("invalid JSON for context_-operation-state-face-operation-state-extension: %w", _err)
+				}
+			}
+
+			result, err := svcProxy.DetectInteractionWithContext(ctx, flagContext_)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("context_-id", 0, "context_.Id (int32)")
+	cmd.Flags().Int32("context_-reason", 0, "context_.Reason (enum)")
+	cmd.Flags().Bool("context_-is-aod", false, "context_.IsAod (bool)")
+	cmd.Flags().Bool("context_-is-crypto", false, "context_.IsCrypto (bool)")
+	cmd.Flags().Int32("context_-wake-reason", 0, "context_.WakeReason (enum)")
+	cmd.Flags().Int32("context_-display-state", 0, "context_.DisplayState (enum)")
+	cmd.Flags().Int32("context_-authenticate-reason-tag", 0, "context_-authenticate-reason.Tag (enum)")
+	cmd.Flags().String("context_-authenticate-reason-vendor-authenticate-reason-extension", "", "context_-authenticate-reason-vendor-authenticate-reason.Extension (JSON)")
+	cmd.Flags().Int32("context_-authenticate-reason-face-authenticate-reason", 0, "context_-authenticate-reason.FaceAuthenticateReason (enum)")
+	cmd.Flags().Int32("context_-authenticate-reason-fingerprint-authenticate-reason", 0, "context_-authenticate-reason.FingerprintAuthenticateReason (enum)")
+	cmd.Flags().Int32("context_-fold-state", 0, "context_.FoldState (enum)")
+	cmd.Flags().Int32("context_-operation-state-tag", 0, "context_-operation-state.Tag (enum)")
+	cmd.Flags().String("context_-operation-state-fingerprint-operation-state-extension", "", "context_-operation-state-fingerprint-operation-state.Extension (JSON)")
+	cmd.Flags().Bool("context_-operation-state-fingerprint-operation-state-is-hardware-ignoring-touches", false, "context_-operation-state-fingerprint-operation-state.IsHardwareIgnoringTouches (bool)")
+	cmd.Flags().String("context_-operation-state-face-operation-state-extension", "", "context_-operation-state-face-operation-state.Extension (JSON)")
+
+	return cmd
+}
+
+func newCmdAndroidHardwareBiometricsFaceISession_OnContextChanged() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-context-changed",
+		Short: "Call OnContextChanged(context_ OperationContext)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.hardware.biometrics.face.ISession")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := face.NewSessionProxy(svc)
+
+			var flagContext_ common2.OperationContext
+			flagContext_.Id, _ = cmd.Flags().GetInt32("context_-id")
+			_context__reason, _ := cmd.Flags().GetInt32("context_-reason")
+			flagContext_.Reason = common2.OperationReason(_context__reason)
+			flagContext_.IsAod, _ = cmd.Flags().GetBool("context_-is-aod")
+			flagContext_.IsCrypto, _ = cmd.Flags().GetBool("context_-is-crypto")
+			_context__wake_reason, _ := cmd.Flags().GetInt32("context_-wake-reason")
+			flagContext_.WakeReason = common2.WakeReason(_context__wake_reason)
+			_context__display_state, _ := cmd.Flags().GetInt32("context_-display-state")
+			flagContext_.DisplayState = common2.DisplayState(_context__display_state)
+			_context__authenticate_reason_tag, _ := cmd.Flags().GetInt32("context_-authenticate-reason-tag")
+			flagContext_.AuthenticateReason.Tag = common2.AuthenticateReasonTag(_context__authenticate_reason_tag)
+			if _context__authenticate_reason_vendor_authenticate_reason_extension, _ := cmd.Flags().GetString("context_-authenticate-reason-vendor-authenticate-reason-extension"); _context__authenticate_reason_vendor_authenticate_reason_extension != "" {
+				if _err := json.Unmarshal([]byte(_context__authenticate_reason_vendor_authenticate_reason_extension), &flagContext_.AuthenticateReason.VendorAuthenticateReason.Extension); _err != nil {
+					return fmt.Errorf("invalid JSON for context_-authenticate-reason-vendor-authenticate-reason-extension: %w", _err)
+				}
+			}
+			_context__authenticate_reason_face_authenticate_reason, _ := cmd.Flags().GetInt32("context_-authenticate-reason-face-authenticate-reason")
+			flagContext_.AuthenticateReason.FaceAuthenticateReason = common2.AuthenticateReasonFace(_context__authenticate_reason_face_authenticate_reason)
+			_context__authenticate_reason_fingerprint_authenticate_reason, _ := cmd.Flags().GetInt32("context_-authenticate-reason-fingerprint-authenticate-reason")
+			flagContext_.AuthenticateReason.FingerprintAuthenticateReason = common2.AuthenticateReasonFingerprint(_context__authenticate_reason_fingerprint_authenticate_reason)
+			_context__fold_state, _ := cmd.Flags().GetInt32("context_-fold-state")
+			flagContext_.FoldState = common2.FoldState(_context__fold_state)
+			_context__operation_state_tag, _ := cmd.Flags().GetInt32("context_-operation-state-tag")
+			flagContext_.OperationState.Tag = common2.OperationStateTag(_context__operation_state_tag)
+			if _context__operation_state_fingerprint_operation_state_extension, _ := cmd.Flags().GetString("context_-operation-state-fingerprint-operation-state-extension"); _context__operation_state_fingerprint_operation_state_extension != "" {
+				if _err := json.Unmarshal([]byte(_context__operation_state_fingerprint_operation_state_extension), &flagContext_.OperationState.FingerprintOperationState.Extension); _err != nil {
+					return fmt.Errorf("invalid JSON for context_-operation-state-fingerprint-operation-state-extension: %w", _err)
+				}
+			}
+			flagContext_.OperationState.FingerprintOperationState.IsHardwareIgnoringTouches, _ = cmd.Flags().GetBool("context_-operation-state-fingerprint-operation-state-is-hardware-ignoring-touches")
+			if _context__operation_state_face_operation_state_extension, _ := cmd.Flags().GetString("context_-operation-state-face-operation-state-extension"); _context__operation_state_face_operation_state_extension != "" {
+				if _err := json.Unmarshal([]byte(_context__operation_state_face_operation_state_extension), &flagContext_.OperationState.FaceOperationState.Extension); _err != nil {
+					return fmt.Errorf("invalid JSON for context_-operation-state-face-operation-state-extension: %w", _err)
+				}
+			}
+
+			err = svcProxy.OnContextChanged(ctx, flagContext_)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("context_-id", 0, "context_.Id (int32)")
+	cmd.Flags().Int32("context_-reason", 0, "context_.Reason (enum)")
+	cmd.Flags().Bool("context_-is-aod", false, "context_.IsAod (bool)")
+	cmd.Flags().Bool("context_-is-crypto", false, "context_.IsCrypto (bool)")
+	cmd.Flags().Int32("context_-wake-reason", 0, "context_.WakeReason (enum)")
+	cmd.Flags().Int32("context_-display-state", 0, "context_.DisplayState (enum)")
+	cmd.Flags().Int32("context_-authenticate-reason-tag", 0, "context_-authenticate-reason.Tag (enum)")
+	cmd.Flags().String("context_-authenticate-reason-vendor-authenticate-reason-extension", "", "context_-authenticate-reason-vendor-authenticate-reason.Extension (JSON)")
+	cmd.Flags().Int32("context_-authenticate-reason-face-authenticate-reason", 0, "context_-authenticate-reason.FaceAuthenticateReason (enum)")
+	cmd.Flags().Int32("context_-authenticate-reason-fingerprint-authenticate-reason", 0, "context_-authenticate-reason.FingerprintAuthenticateReason (enum)")
+	cmd.Flags().Int32("context_-fold-state", 0, "context_.FoldState (enum)")
+	cmd.Flags().Int32("context_-operation-state-tag", 0, "context_-operation-state.Tag (enum)")
+	cmd.Flags().String("context_-operation-state-fingerprint-operation-state-extension", "", "context_-operation-state-fingerprint-operation-state.Extension (JSON)")
+	cmd.Flags().Bool("context_-operation-state-fingerprint-operation-state-is-hardware-ignoring-touches", false, "context_-operation-state-fingerprint-operation-state.IsHardwareIgnoringTouches (bool)")
+	cmd.Flags().String("context_-operation-state-face-operation-state-extension", "", "context_-operation-state-face-operation-state.Extension (JSON)")
+
+	return cmd
+}
+
 func newCmdAndroidHardwareBiometricsFaceISession_EnrollWithOptions() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "enroll-with-options",
@@ -1011,6 +1467,8 @@ func newCmdAndroidHardwareBiometricsFaceISession_EnrollWithOptions() *cobra.Comm
 			flagOptions.Context.WakeReason = common2.WakeReason(_options_context_wake_reason)
 			_options_context_display_state, _ := cmd.Flags().GetInt32("options-context-display-state")
 			flagOptions.Context.DisplayState = common2.DisplayState(_options_context_display_state)
+			_options_context_authenticate_reason_tag, _ := cmd.Flags().GetInt32("options-context-authenticate-reason-tag")
+			flagOptions.Context.AuthenticateReason.Tag = common2.AuthenticateReasonTag(_options_context_authenticate_reason_tag)
 			if _options_context_authenticate_reason_vendor_authenticate_reason_extension, _ := cmd.Flags().GetString("options-context-authenticate-reason-vendor-authenticate-reason-extension"); _options_context_authenticate_reason_vendor_authenticate_reason_extension != "" {
 				if _err := json.Unmarshal([]byte(_options_context_authenticate_reason_vendor_authenticate_reason_extension), &flagOptions.Context.AuthenticateReason.VendorAuthenticateReason.Extension); _err != nil {
 					return fmt.Errorf("invalid JSON for options-context-authenticate-reason-vendor-authenticate-reason-extension: %w", _err)
@@ -1022,6 +1480,8 @@ func newCmdAndroidHardwareBiometricsFaceISession_EnrollWithOptions() *cobra.Comm
 			flagOptions.Context.AuthenticateReason.FingerprintAuthenticateReason = common2.AuthenticateReasonFingerprint(_options_context_authenticate_reason_fingerprint_authenticate_reason)
 			_options_context_fold_state, _ := cmd.Flags().GetInt32("options-context-fold-state")
 			flagOptions.Context.FoldState = common2.FoldState(_options_context_fold_state)
+			_options_context_operation_state_tag, _ := cmd.Flags().GetInt32("options-context-operation-state-tag")
+			flagOptions.Context.OperationState.Tag = common2.OperationStateTag(_options_context_operation_state_tag)
 			if _options_context_operation_state_fingerprint_operation_state_extension, _ := cmd.Flags().GetString("options-context-operation-state-fingerprint-operation-state-extension"); _options_context_operation_state_fingerprint_operation_state_extension != "" {
 				if _err := json.Unmarshal([]byte(_options_context_operation_state_fingerprint_operation_state_extension), &flagOptions.Context.OperationState.FingerprintOperationState.Extension); _err != nil {
 					return fmt.Errorf("invalid JSON for options-context-operation-state-fingerprint-operation-state-extension: %w", _err)
@@ -1063,10 +1523,12 @@ func newCmdAndroidHardwareBiometricsFaceISession_EnrollWithOptions() *cobra.Comm
 	cmd.Flags().Bool("options-context-is-crypto", false, "options-context.IsCrypto (bool)")
 	cmd.Flags().Int32("options-context-wake-reason", 0, "options-context.WakeReason (enum)")
 	cmd.Flags().Int32("options-context-display-state", 0, "options-context.DisplayState (enum)")
+	cmd.Flags().Int32("options-context-authenticate-reason-tag", 0, "options-context-authenticate-reason.Tag (enum)")
 	cmd.Flags().String("options-context-authenticate-reason-vendor-authenticate-reason-extension", "", "options-context-authenticate-reason-vendor-authenticate-reason.Extension (JSON)")
 	cmd.Flags().Int32("options-context-authenticate-reason-face-authenticate-reason", 0, "options-context-authenticate-reason.FaceAuthenticateReason (enum)")
 	cmd.Flags().Int32("options-context-authenticate-reason-fingerprint-authenticate-reason", 0, "options-context-authenticate-reason.FingerprintAuthenticateReason (enum)")
 	cmd.Flags().Int32("options-context-fold-state", 0, "options-context.FoldState (enum)")
+	cmd.Flags().Int32("options-context-operation-state-tag", 0, "options-context-operation-state.Tag (enum)")
 	cmd.Flags().String("options-context-operation-state-fingerprint-operation-state-extension", "", "options-context-operation-state-fingerprint-operation-state.Extension (JSON)")
 	cmd.Flags().Bool("options-context-operation-state-fingerprint-operation-state-is-hardware-ignoring-touches", false, "options-context-operation-state-fingerprint-operation-state.IsHardwareIgnoringTouches (bool)")
 	cmd.Flags().String("options-context-operation-state-face-operation-state-extension", "", "options-context-operation-state-face-operation-state.Extension (JSON)")

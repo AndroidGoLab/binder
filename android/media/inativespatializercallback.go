@@ -53,7 +53,7 @@ func (p *NativeSpatializerCallbackProxy) OnLevelChanged(
 	_data.WriteInterfaceToken(DescriptorINativeSpatializerCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINativeSpatializerCallback, MethodINativeSpatializerCallbackOnLevelChanged)
 	_compiledDescs := []string{
-		"LSpatialization/Level;",
+		"B",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WritePaddedByte(byte(level))

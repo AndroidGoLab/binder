@@ -80,7 +80,7 @@ func (p *OnAppsChangedListenerProxy) OnPackageRemoved(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := user.MarshalParcel(_data); _err != nil {
+		if _err := user.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(packageName)
@@ -90,7 +90,7 @@ func (p *OnAppsChangedListenerProxy) OnPackageRemoved(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := user.MarshalParcel(_data); _err != nil {
+				if _err := user.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -123,7 +123,7 @@ func (p *OnAppsChangedListenerProxy) OnPackageAdded(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := user.MarshalParcel(_data); _err != nil {
+		if _err := user.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(packageName)
@@ -133,7 +133,7 @@ func (p *OnAppsChangedListenerProxy) OnPackageAdded(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := user.MarshalParcel(_data); _err != nil {
+				if _err := user.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -166,7 +166,7 @@ func (p *OnAppsChangedListenerProxy) OnPackageChanged(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := user.MarshalParcel(_data); _err != nil {
+		if _err := user.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(packageName)
@@ -176,7 +176,7 @@ func (p *OnAppsChangedListenerProxy) OnPackageChanged(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := user.MarshalParcel(_data); _err != nil {
+				if _err := user.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -211,7 +211,7 @@ func (p *OnAppsChangedListenerProxy) OnPackagesAvailable(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := user.MarshalParcel(_data); _err != nil {
+		if _err := user.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		if packageNames == nil {
@@ -229,7 +229,7 @@ func (p *OnAppsChangedListenerProxy) OnPackagesAvailable(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := user.MarshalParcel(_data); _err != nil {
+				if _err := user.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -273,7 +273,7 @@ func (p *OnAppsChangedListenerProxy) OnPackagesUnavailable(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := user.MarshalParcel(_data); _err != nil {
+		if _err := user.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		if packageNames == nil {
@@ -291,7 +291,7 @@ func (p *OnAppsChangedListenerProxy) OnPackagesUnavailable(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := user.MarshalParcel(_data); _err != nil {
+				if _err := user.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -335,7 +335,7 @@ func (p *OnAppsChangedListenerProxy) OnPackagesSuspended(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := user.MarshalParcel(_data); _err != nil {
+		if _err := user.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		if packageNames == nil {
@@ -347,7 +347,7 @@ func (p *OnAppsChangedListenerProxy) OnPackagesSuspended(
 			}
 		}
 		_data.WriteInt32(1)
-		if _err := launcherExtras.MarshalParcel(_data); _err != nil {
+		if _err := launcherExtras.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -356,7 +356,7 @@ func (p *OnAppsChangedListenerProxy) OnPackagesSuspended(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := user.MarshalParcel(_data); _err != nil {
+				if _err := user.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -370,7 +370,7 @@ func (p *OnAppsChangedListenerProxy) OnPackagesSuspended(
 				}
 			case 2:
 				_data.WriteInt32(1)
-				if _err := launcherExtras.MarshalParcel(_data); _err != nil {
+				if _err := launcherExtras.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -401,7 +401,7 @@ func (p *OnAppsChangedListenerProxy) OnPackagesUnsuspended(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := user.MarshalParcel(_data); _err != nil {
+		if _err := user.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		if packageNames == nil {
@@ -418,7 +418,7 @@ func (p *OnAppsChangedListenerProxy) OnPackagesUnsuspended(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := user.MarshalParcel(_data); _err != nil {
+				if _err := user.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -460,12 +460,12 @@ func (p *OnAppsChangedListenerProxy) OnShortcutChanged(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := user.MarshalParcel(_data); _err != nil {
+		if _err := user.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(packageName)
 		_data.WriteInt32(1)
-		if _err := shortcuts.MarshalParcel(_data); _err != nil {
+		if _err := shortcuts.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -474,14 +474,14 @@ func (p *OnAppsChangedListenerProxy) OnShortcutChanged(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := user.MarshalParcel(_data); _err != nil {
+				if _err := user.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteString16(packageName)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := shortcuts.MarshalParcel(_data); _err != nil {
+				if _err := shortcuts.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -514,7 +514,7 @@ func (p *OnAppsChangedListenerProxy) OnPackageLoadingProgressChanged(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := user.MarshalParcel(_data); _err != nil {
+		if _err := user.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(packageName)
@@ -525,7 +525,7 @@ func (p *OnAppsChangedListenerProxy) OnPackageLoadingProgressChanged(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := user.MarshalParcel(_data); _err != nil {
+				if _err := user.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:

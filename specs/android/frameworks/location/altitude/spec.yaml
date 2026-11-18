@@ -12,18 +12,34 @@ interfaces:
             - name: request
               type:
                 name: AddMslAltitudeToLocationRequest
+                binding:
+                    canonical: android.frameworks.location.altitude.AddMslAltitudeToLocationRequest
+                    package: android.frameworks.location.altitude
+                    type: AddMslAltitudeToLocationRequest
               direction: in
           return_type:
             name: AddMslAltitudeToLocationResponse
+            binding:
+                canonical: android.frameworks.location.altitude.AddMslAltitudeToLocationResponse
+                package: android.frameworks.location.altitude
+                type: AddMslAltitudeToLocationResponse
         - name: getGeoidHeight
           transaction_code_offset: 1
           params:
             - name: request
               type:
                 name: GetGeoidHeightRequest
+                binding:
+                    canonical: android.frameworks.location.altitude.GetGeoidHeightRequest
+                    package: android.frameworks.location.altitude
+                    type: GetGeoidHeightRequest
               direction: in
           return_type:
             name: GetGeoidHeightResponse
+            binding:
+                canonical: android.frameworks.location.altitude.GetGeoidHeightResponse
+                package: android.frameworks.location.altitude
+                type: GetGeoidHeightResponse
       annotations:
         - VintfStability
 parcelables:
@@ -32,15 +48,23 @@ parcelables:
         - name: latitudeDegrees
           type:
             name: double
+            binding:
+                canonical: double
         - name: longitudeDegrees
           type:
             name: double
+            binding:
+                canonical: double
         - name: altitudeMeters
           type:
             name: double
+            binding:
+                canonical: double
         - name: verticalAccuracyMeters
           type:
             name: float
+            binding:
+                canonical: float
       annotations:
         - VintfStability
     - name: AddMslAltitudeToLocationResponse
@@ -48,12 +72,18 @@ parcelables:
         - name: mslAltitudeMeters
           type:
             name: double
+            binding:
+                canonical: double
         - name: mslAltitudeAccuracyMeters
           type:
             name: float
+            binding:
+                canonical: float
         - name: success
           type:
             name: boolean
+            binding:
+                canonical: boolean
       annotations:
         - VintfStability
     - name: GetGeoidHeightRequest
@@ -61,9 +91,13 @@ parcelables:
         - name: latitudeDegrees
           type:
             name: double
+            binding:
+                canonical: double
         - name: longitudeDegrees
           type:
             name: double
+            binding:
+                canonical: double
       annotations:
         - VintfStability
     - name: GetGeoidHeightResponse
@@ -71,17 +105,27 @@ parcelables:
         - name: geoidHeightMeters
           type:
             name: double
+            binding:
+                canonical: double
         - name: geoidHeightErrorMeters
           type:
             name: float
+            binding:
+                canonical: float
         - name: expirationDistanceMeters
           type:
             name: double
+            binding:
+                canonical: double
         - name: additionalGeoidHeightErrorMeters
           type:
             name: float
+            binding:
+                canonical: float
         - name: success
           type:
             name: boolean
+            binding:
+                canonical: boolean
       annotations:
         - VintfStability

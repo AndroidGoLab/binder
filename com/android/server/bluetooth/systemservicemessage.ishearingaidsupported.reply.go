@@ -1,6 +1,7 @@
 package bluetooth
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -13,6 +14,7 @@ type SystemServiceMessageIsHearingAidSupportedReply struct {
 var _ parcel.Parcelable = (*SystemServiceMessageIsHearingAidSupportedReply)(nil)
 
 func (s *SystemServiceMessageIsHearingAidSupportedReply) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

@@ -1,6 +1,7 @@
 package media
 
 import (
+	"context"
 	content "github.com/AndroidGoLab/binder/android/content"
 	common "github.com/AndroidGoLab/binder/android/media/audio/common"
 	"github.com/AndroidGoLab/binder/binder"
@@ -24,27 +25,26 @@ type CreateEffectRequest struct {
 var _ parcel.Parcelable = (*CreateEffectRequest)(nil)
 
 func (s *CreateEffectRequest) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.Desc.MarshalParcel(p); _err != nil {
+	if _err := s.Desc.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
-	if s.Client == nil {
-		p.WriteNullStrongBinder()
-	} else {
-		p.WriteStrongBinder(s.Client.AsBinder().Handle())
+	if _err := binder.WriteBinderToParcel(ctx, p, binder.InterfaceBinder(s.Client), nil); _err != nil {
+		return _err
 	}
 	p.WriteInt32(s.Priority)
 	p.WriteInt32(s.Output)
 	p.WriteInt32(s.SessionId)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.Device.MarshalParcel(p); _err != nil {
+	if _err := s.Device.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.AttributionSource.MarshalParcel(p); _err != nil {
+	if _err := s.AttributionSource.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteBool(s.Probe)
@@ -79,11 +79,14 @@ func (s *CreateEffectRequest) UnmarshalParcel(
 		return nil
 	}
 
-	_clientHandle, _err := p.ReadStrongBinder()
+	_clientBinder, _err := binder.ReadBinderFromParcel(p, nil, binder.CallerIdentity{})
 	if _err != nil {
 		return _err
 	}
-	s.Client = NewEffectClientProxy(binder.NewProxyBinder(nil, binder.CallerIdentity{}, _clientHandle))
+	s.Client = nil
+	if _clientBinder != nil {
+		s.Client = NewEffectClientProxy(_clientBinder)
+	}
 
 	if p.Position() >= _endPos {
 		parcel.SkipToParcelableEnd(p, _endPos)

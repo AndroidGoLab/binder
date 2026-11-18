@@ -266,6 +266,10 @@ func (p *AudioFlingerServiceProxy) CreateTrack(
 ) (CreateTrackResponse, error) {
 	var _result CreateTrackResponse
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAudioFlingerService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceCreateTrack)
@@ -274,7 +278,7 @@ func (p *AudioFlingerServiceProxy) CreateTrack(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := request.MarshalParcel(_data); _err != nil {
+		if _err := request.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -283,7 +287,7 @@ func (p *AudioFlingerServiceProxy) CreateTrack(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := request.MarshalParcel(_data); _err != nil {
+				if _err := request.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -300,6 +304,11 @@ func (p *AudioFlingerServiceProxy) CreateTrack(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -314,6 +323,7 @@ func (p *AudioFlingerServiceProxy) CreateTrack(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -323,6 +333,10 @@ func (p *AudioFlingerServiceProxy) CreateRecord(
 ) (CreateRecordResponse, error) {
 	var _result CreateRecordResponse
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAudioFlingerService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceCreateRecord)
@@ -331,7 +345,7 @@ func (p *AudioFlingerServiceProxy) CreateRecord(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := request.MarshalParcel(_data); _err != nil {
+		if _err := request.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -340,7 +354,7 @@ func (p *AudioFlingerServiceProxy) CreateRecord(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := request.MarshalParcel(_data); _err != nil {
+				if _err := request.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -357,6 +371,11 @@ func (p *AudioFlingerServiceProxy) CreateRecord(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -371,6 +390,7 @@ func (p *AudioFlingerServiceProxy) CreateRecord(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -417,6 +437,7 @@ func (p *AudioFlingerServiceProxy) SampleRate(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -468,6 +489,7 @@ func (p *AudioFlingerServiceProxy) Format(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -514,6 +536,7 @@ func (p *AudioFlingerServiceProxy) FrameCount(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -560,6 +583,7 @@ func (p *AudioFlingerServiceProxy) Latency(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -672,6 +696,7 @@ func (p *AudioFlingerServiceProxy) MasterVolume(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -702,6 +727,7 @@ func (p *AudioFlingerServiceProxy) MasterMute(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -773,6 +799,7 @@ func (p *AudioFlingerServiceProxy) GetMasterBalance(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -921,6 +948,7 @@ func (p *AudioFlingerServiceProxy) StreamVolume(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -967,6 +995,7 @@ func (p *AudioFlingerServiceProxy) StreamMute(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1079,6 +1108,7 @@ func (p *AudioFlingerServiceProxy) GetMicMute(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1222,6 +1252,7 @@ func (p *AudioFlingerServiceProxy) GetParameters(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1230,6 +1261,10 @@ func (p *AudioFlingerServiceProxy) RegisterClient(
 	client IAudioFlingerClient,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAudioFlingerService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceRegisterClient)
@@ -1237,13 +1272,17 @@ func (p *AudioFlingerServiceProxy) RegisterClient(
 		"Landroid/media/IAudioFlingerClient;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, client.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, client.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -1258,6 +1297,11 @@ func (p *AudioFlingerServiceProxy) RegisterClient(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1285,11 +1329,11 @@ func (p *AudioFlingerServiceProxy) GetInputBufferSize(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(sampleRate)
 		_data.WriteInt32(1)
-		if _err := format.MarshalParcel(_data); _err != nil {
+		if _err := format.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(1)
-		if _err := channelMask.MarshalParcel(_data); _err != nil {
+		if _err := channelMask.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -1300,12 +1344,12 @@ func (p *AudioFlingerServiceProxy) GetInputBufferSize(
 				_data.WriteInt32(sampleRate)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := format.MarshalParcel(_data); _err != nil {
+				if _err := format.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 2:
 				_data.WriteInt32(1)
-				if _err := channelMask.MarshalParcel(_data); _err != nil {
+				if _err := channelMask.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -1331,6 +1375,7 @@ func (p *AudioFlingerServiceProxy) GetInputBufferSize(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1348,7 +1393,7 @@ func (p *AudioFlingerServiceProxy) OpenOutput(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := request.MarshalParcel(_data); _err != nil {
+		if _err := request.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -1357,7 +1402,7 @@ func (p *AudioFlingerServiceProxy) OpenOutput(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := request.MarshalParcel(_data); _err != nil {
+				if _err := request.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -1388,6 +1433,7 @@ func (p *AudioFlingerServiceProxy) OpenOutput(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1439,6 +1485,7 @@ func (p *AudioFlingerServiceProxy) OpenDuplicateOutput(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1579,7 +1626,7 @@ func (p *AudioFlingerServiceProxy) OpenInput(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := request.MarshalParcel(_data); _err != nil {
+		if _err := request.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -1588,7 +1635,7 @@ func (p *AudioFlingerServiceProxy) OpenInput(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := request.MarshalParcel(_data); _err != nil {
+				if _err := request.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -1619,6 +1666,7 @@ func (p *AudioFlingerServiceProxy) OpenInput(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1752,6 +1800,7 @@ func (p *AudioFlingerServiceProxy) GetRenderPosition(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1798,6 +1847,7 @@ func (p *AudioFlingerServiceProxy) GetInputFramesLost(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1844,6 +1894,7 @@ func (p *AudioFlingerServiceProxy) NewAudioUniqueId(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1971,6 +2022,7 @@ func (p *AudioFlingerServiceProxy) QueryNumberEffects(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2022,6 +2074,7 @@ func (p *AudioFlingerServiceProxy) QueryEffect(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -2043,11 +2096,11 @@ func (p *AudioFlingerServiceProxy) GetEffectDescriptor(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := effectUUID.MarshalParcel(_data); _err != nil {
+		if _err := effectUUID.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(1)
-		if _err := typeUUID.MarshalParcel(_data); _err != nil {
+		if _err := typeUUID.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(preferredTypeFlag)
@@ -2057,12 +2110,12 @@ func (p *AudioFlingerServiceProxy) GetEffectDescriptor(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := effectUUID.MarshalParcel(_data); _err != nil {
+				if _err := effectUUID.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := typeUUID.MarshalParcel(_data); _err != nil {
+				if _err := typeUUID.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 2:
@@ -2095,6 +2148,7 @@ func (p *AudioFlingerServiceProxy) GetEffectDescriptor(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -2104,6 +2158,10 @@ func (p *AudioFlingerServiceProxy) CreateEffect(
 ) (CreateEffectResponse, error) {
 	var _result CreateEffectResponse
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAudioFlingerService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceCreateEffect)
@@ -2112,7 +2170,7 @@ func (p *AudioFlingerServiceProxy) CreateEffect(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := request.MarshalParcel(_data); _err != nil {
+		if _err := request.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -2121,7 +2179,7 @@ func (p *AudioFlingerServiceProxy) CreateEffect(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := request.MarshalParcel(_data); _err != nil {
+				if _err := request.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -2138,6 +2196,11 @@ func (p *AudioFlingerServiceProxy) CreateEffect(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -2152,6 +2215,7 @@ func (p *AudioFlingerServiceProxy) CreateEffect(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -2300,6 +2364,7 @@ func (p *AudioFlingerServiceProxy) LoadHwModule(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2330,6 +2395,7 @@ func (p *AudioFlingerServiceProxy) GetPrimaryOutputSamplingRate(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2360,6 +2426,7 @@ func (p *AudioFlingerServiceProxy) GetPrimaryOutputFrameCount(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2423,7 +2490,7 @@ func (p *AudioFlingerServiceProxy) GetAudioPort(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := port.MarshalParcel(_data); _err != nil {
+		if _err := port.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -2432,7 +2499,7 @@ func (p *AudioFlingerServiceProxy) GetAudioPort(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := port.MarshalParcel(_data); _err != nil {
+				if _err := port.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -2463,6 +2530,7 @@ func (p *AudioFlingerServiceProxy) GetAudioPort(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -2480,7 +2548,7 @@ func (p *AudioFlingerServiceProxy) CreateAudioPatch(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := patch.MarshalParcel(_data); _err != nil {
+		if _err := patch.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -2489,7 +2557,7 @@ func (p *AudioFlingerServiceProxy) CreateAudioPatch(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := patch.MarshalParcel(_data); _err != nil {
+				if _err := patch.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -2515,6 +2583,7 @@ func (p *AudioFlingerServiceProxy) CreateAudioPatch(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2620,6 +2689,7 @@ func (p *AudioFlingerServiceProxy) ListAudioPatches(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -2636,7 +2706,7 @@ func (p *AudioFlingerServiceProxy) SetAudioPortConfig(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := config.MarshalParcel(_data); _err != nil {
+		if _err := config.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -2645,7 +2715,7 @@ func (p *AudioFlingerServiceProxy) SetAudioPortConfig(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := config.MarshalParcel(_data); _err != nil {
+				if _err := config.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -2713,6 +2783,7 @@ func (p *AudioFlingerServiceProxy) GetAudioHwSyncForSession(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2791,6 +2862,7 @@ func (p *AudioFlingerServiceProxy) FrameCountHAL(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2839,6 +2911,7 @@ func (p *AudioFlingerServiceProxy) GetMicrophones(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -2915,7 +2988,7 @@ func (p *AudioFlingerServiceProxy) SetVibratorInfos(
 			_data.WriteInt32(int32(len(vibratorInfos)))
 			for _, _item := range vibratorInfos {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -2931,7 +3004,7 @@ func (p *AudioFlingerServiceProxy) SetVibratorInfos(
 					_data.WriteInt32(int32(len(vibratorInfos)))
 					for _, _item := range vibratorInfos {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -2976,7 +3049,7 @@ func (p *AudioFlingerServiceProxy) UpdateSecondaryOutputs(
 			_data.WriteInt32(int32(len(trackSecondaryOutputInfos)))
 			for _, _item := range trackSecondaryOutputInfos {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -2992,7 +3065,7 @@ func (p *AudioFlingerServiceProxy) UpdateSecondaryOutputs(
 					_data.WriteInt32(int32(len(trackSecondaryOutputInfos)))
 					for _, _item := range trackSecondaryOutputInfos {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -3080,6 +3153,7 @@ func (p *AudioFlingerServiceProxy) GetMmapPolicyInfos(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -3110,6 +3184,7 @@ func (p *AudioFlingerServiceProxy) GetAAudioMixerBurstCount(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -3140,6 +3215,7 @@ func (p *AudioFlingerServiceProxy) GetAAudioHardwareBurstMinUsec(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -3158,7 +3234,7 @@ func (p *AudioFlingerServiceProxy) SetDeviceConnectedState(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := devicePort.MarshalParcel(_data); _err != nil {
+		if _err := devicePort.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(int32(state))
@@ -3168,7 +3244,7 @@ func (p *AudioFlingerServiceProxy) SetDeviceConnectedState(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := devicePort.MarshalParcel(_data); _err != nil {
+				if _err := devicePort.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -3339,6 +3415,7 @@ func (p *AudioFlingerServiceProxy) GetSupportedLatencyModes(
 			_result[_i] = common.AudioLatencyMode(_raw)
 		}
 	}
+
 	return _result, nil
 }
 
@@ -3369,6 +3446,7 @@ func (p *AudioFlingerServiceProxy) SupportsBluetoothVariableLatency(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -3440,6 +3518,7 @@ func (p *AudioFlingerServiceProxy) IsBluetoothVariableLatencyEnabled(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -3449,6 +3528,10 @@ func (p *AudioFlingerServiceProxy) GetSoundDoseInterface(
 ) (ISoundDose, error) {
 	var _result ISoundDose
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAudioFlingerService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioFlingerService, MethodIAudioFlingerServiceGetSoundDoseInterface)
@@ -3456,13 +3539,17 @@ func (p *AudioFlingerServiceProxy) GetSoundDoseInterface(
 		"Landroid/media/ISoundDoseCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -3477,16 +3564,24 @@ func (p *AudioFlingerServiceProxy) GetSoundDoseInterface(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
 
-	_handle, _err := _reply.ReadStrongBinder()
+	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
 		return _result, _err
 	}
-	_result = NewSoundDoseProxy(binder.NewProxyBinder(p.Remote.Transport(), p.Remote.Identity(), _handle))
+	if _binder != nil {
+		_result = NewSoundDoseProxy(_binder)
+	}
+
 	return _result, nil
 }
 
@@ -3577,6 +3672,7 @@ func (p *AudioFlingerServiceProxy) GetAudioPolicyConfig(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -3596,11 +3692,11 @@ func (p *AudioFlingerServiceProxy) GetAudioMixPort(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := devicePort.MarshalParcel(_data); _err != nil {
+		if _err := devicePort.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(1)
-		if _err := mixPort.MarshalParcel(_data); _err != nil {
+		if _err := mixPort.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -3609,12 +3705,12 @@ func (p *AudioFlingerServiceProxy) GetAudioMixPort(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := devicePort.MarshalParcel(_data); _err != nil {
+				if _err := devicePort.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := mixPort.MarshalParcel(_data); _err != nil {
+				if _err := mixPort.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -3645,6 +3741,7 @@ func (p *AudioFlingerServiceProxy) GetAudioMixPort(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -3686,15 +3783,26 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 		}
 		_result, _err := s.Impl.CreateTrack(ctx, _arg_request)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIAudioFlingerServiceCreateRecord:
 		var _arg_request CreateRecordRequest
@@ -3711,15 +3819,26 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 		}
 		_result, _err := s.Impl.CreateRecord(ctx, _arg_request)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIAudioFlingerServiceSampleRate:
 		_arg_ioHandle, _err := _data.ReadInt32()
@@ -3748,7 +3867,7 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -4015,19 +4134,32 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 	case TransactionIAudioFlingerServiceRegisterClient:
 		var _arg_client IAudioFlingerClient
 		{
-			_clientHandle, _err := _data.ReadStrongBinder()
+			_clientBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_client = NewAudioFlingerClientProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _clientHandle))
+			if _clientBinder != nil {
+				_arg_client = NewAudioFlingerClientProxy(_clientBinder)
+			}
 		}
 		_err := s.Impl.RegisterClient(ctx, _arg_client)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIAudioFlingerServiceGetInputBufferSize:
 		_arg_sampleRate, _err := _data.ReadInt32()
@@ -4088,7 +4220,7 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -4170,7 +4302,7 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -4213,7 +4345,7 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -4307,7 +4439,7 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -4348,7 +4480,7 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -4367,15 +4499,26 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 		}
 		_result, _err := s.Impl.CreateEffect(ctx, _arg_request)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIAudioFlingerServiceMoveEffects:
 		_arg_session, _err := _data.ReadInt32()
@@ -4491,7 +4634,7 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -4548,7 +4691,7 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -4623,7 +4766,7 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -4736,7 +4879,7 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -4876,20 +5019,35 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 	case TransactionIAudioFlingerServiceGetSoundDoseInterface:
 		var _arg_callback ISoundDoseCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewSoundDoseCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewSoundDoseCallbackProxy(_callbackBinder)
+			}
 		}
 		_result, _err := s.Impl.GetSoundDoseInterface(ctx, _arg_callback)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		binder.WriteBinderToParcel(ctx, _reply, _result.AsBinder(), s.Transport)
+		if _err := binder.WriteBinderToParcel(ctx, _reply, binder.InterfaceBinder(_result), s.Transport); _err != nil {
+			return nil, _err
+		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIAudioFlingerServiceInvalidateTracks:
 		var _arg_portIds []int32
@@ -4928,7 +5086,7 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -4965,7 +5123,7 @@ func (s *AudioFlingerServiceStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil

@@ -1,6 +1,7 @@
 package ivn
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -18,6 +19,7 @@ type HardwareIdentifiers struct {
 var _ parcel.Parcelable = (*HardwareIdentifiers)(nil)
 
 func (s *HardwareIdentifiers) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

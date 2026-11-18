@@ -1,6 +1,7 @@
 package evs
 
 import (
+	"context"
 	common "github.com/AndroidGoLab/binder/android/hardware/graphics/common"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -23,11 +24,12 @@ type BufferDesc struct {
 var _ parcel.Parcelable = (*BufferDesc)(nil)
 
 func (s *BufferDesc) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.Buffer.MarshalParcel(p); _err != nil {
+	if _err := s.Buffer.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(s.PixelSizeBytes)
@@ -41,7 +43,7 @@ func (s *BufferDesc) MarshalParcel(
 		p.WriteInt32(int32(len(s.ExposureSettings)))
 		for _, _item := range s.ExposureSettings {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}
@@ -52,7 +54,7 @@ func (s *BufferDesc) MarshalParcel(
 		p.WriteInt32(int32(len(s.Histograms)))
 		for _, _item := range s.Histograms {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}
@@ -63,7 +65,7 @@ func (s *BufferDesc) MarshalParcel(
 		p.WriteInt32(int32(len(s.Grids)))
 		for _, _item := range s.Grids {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}
@@ -72,7 +74,7 @@ func (s *BufferDesc) MarshalParcel(
 		p.WriteInt32(0)
 	} else {
 		p.WriteInt32(1)
-		if _err := s.EmbeddedData.MarshalParcel(p); _err != nil {
+		if _err := s.EmbeddedData.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	}

@@ -131,7 +131,7 @@ func (p *AudioControlProxy) OnDevicesToDuckChange(
 			_data.WriteInt32(int32(len(duckingInfos)))
 			for _, _item := range duckingInfos {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -147,7 +147,7 @@ func (p *AudioControlProxy) OnDevicesToDuckChange(
 					_data.WriteInt32(int32(len(duckingInfos)))
 					for _, _item := range duckingInfos {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -183,7 +183,7 @@ func (p *AudioControlProxy) OnDevicesToMuteChange(
 			_data.WriteInt32(int32(len(mutingInfos)))
 			for _, _item := range mutingInfos {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -199,7 +199,7 @@ func (p *AudioControlProxy) OnDevicesToMuteChange(
 					_data.WriteInt32(int32(len(mutingInfos)))
 					for _, _item := range mutingInfos {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -222,6 +222,10 @@ func (p *AudioControlProxy) RegisterFocusListener(
 	listener IFocusListener,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAudioControl)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioControl, MethodIAudioControlRegisterFocusListener)
@@ -229,13 +233,17 @@ func (p *AudioControlProxy) RegisterFocusListener(
 		"Landroid/hardware/automotive/audiocontrol/IFocusListener;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -330,7 +338,7 @@ func (p *AudioControlProxy) OnAudioFocusChangeWithMetaData(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := playbackMetaData.MarshalParcel(_data); _err != nil {
+		if _err := playbackMetaData.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(zoneId)
@@ -341,7 +349,7 @@ func (p *AudioControlProxy) OnAudioFocusChangeWithMetaData(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := playbackMetaData.MarshalParcel(_data); _err != nil {
+				if _err := playbackMetaData.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -389,7 +397,7 @@ func (p *AudioControlProxy) SetAudioDeviceGainsChanged(
 			_data.WriteInt32(int32(len(gains)))
 			for _, _item := range gains {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -414,7 +422,7 @@ func (p *AudioControlProxy) SetAudioDeviceGainsChanged(
 					_data.WriteInt32(int32(len(gains)))
 					for _, _item := range gains {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -437,6 +445,10 @@ func (p *AudioControlProxy) RegisterGainCallback(
 	callback IAudioGainCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAudioControl)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioControl, MethodIAudioControlRegisterGainCallback)
@@ -444,13 +456,17 @@ func (p *AudioControlProxy) RegisterGainCallback(
 		"Landroid/hardware/automotive/audiocontrol/IAudioGainCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -469,6 +485,10 @@ func (p *AudioControlProxy) SetModuleChangeCallback(
 	callback IModuleChangeCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAudioControl)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioControl, MethodIAudioControlSetModuleChangeCallback)
@@ -476,13 +496,17 @@ func (p *AudioControlProxy) SetModuleChangeCallback(
 		"Landroid/hardware/automotive/audiocontrol/IModuleChangeCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -497,6 +521,11 @@ func (p *AudioControlProxy) SetModuleChangeCallback(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -620,11 +649,13 @@ func (s *AudioControlStub) OnTransaction(
 	case TransactionIAudioControlRegisterFocusListener:
 		var _arg_listener IFocusListener
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = NewFocusListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = NewFocusListenerProxy(_listenerBinder)
+			}
 		}
 		_err := s.Impl.RegisterFocusListener(ctx, _arg_listener)
 		return nil, _err
@@ -713,30 +744,45 @@ func (s *AudioControlStub) OnTransaction(
 	case TransactionIAudioControlRegisterGainCallback:
 		var _arg_callback IAudioGainCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewAudioGainCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewAudioGainCallbackProxy(_callbackBinder)
+			}
 		}
 		_err := s.Impl.RegisterGainCallback(ctx, _arg_callback)
 		return nil, _err
 	case TransactionIAudioControlSetModuleChangeCallback:
 		var _arg_callback IModuleChangeCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewModuleChangeCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewModuleChangeCallbackProxy(_callbackBinder)
+			}
 		}
 		_err := s.Impl.SetModuleChangeCallback(ctx, _arg_callback)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIAudioControlClearModuleChangeCallback:
 		_err := s.Impl.ClearModuleChangeCallback(ctx)

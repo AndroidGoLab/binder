@@ -70,6 +70,7 @@ func (p *ExternalVibrationControllerProxy) Mute(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -100,6 +101,7 @@ func (p *ExternalVibrationControllerProxy) Unmute(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 

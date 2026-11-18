@@ -16,6 +16,7 @@ import (
 	"github.com/spf13/cobra"
 
 	"github.com/AndroidGoLab/binder/android/graphics"
+	"github.com/AndroidGoLab/binder/android/media/session"
 	os2 "github.com/AndroidGoLab/binder/android/os"
 	"github.com/AndroidGoLab/binder/com/android/onemedia"
 	"github.com/AndroidGoLab/binder/com/android/onemedia/playback"
@@ -23,7 +24,64 @@ import (
 
 // Register adds all generated commands for this AIDL package to root.
 func Register(root *cobra.Command) {
+	root.AddCommand(newCmdComAndroidOnemediaIPlayerCallback())
 	root.AddCommand(newCmdComAndroidOnemediaIPlayerService())
+}
+
+func newCmdComAndroidOnemediaIPlayerCallback() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "com.android.onemedia.IPlayerCallback",
+		Short: "com.android.onemedia.IPlayerCallback methods",
+	}
+
+	cmd.AddCommand(newCmdComAndroidOnemediaIPlayerCallback_OnSessionChanged())
+
+	return cmd
+}
+
+func newCmdComAndroidOnemediaIPlayerCallback_OnSessionChanged() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-session-changed",
+		Short: "Call OnSessionChanged(session MediaSessionToken)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.onemedia.IPlayerCallback")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := onemedia.NewPlayerCallbackProxy(svc)
+
+			var flagSession session.MediaSessionToken
+
+			err = svcProxy.OnSessionChanged(ctx, flagSession)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
 }
 
 func newCmdComAndroidOnemediaIPlayerService() *cobra.Command {

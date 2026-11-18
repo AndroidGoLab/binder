@@ -3,6 +3,7 @@ package image
 import (
 	"context"
 	"fmt"
+	gsi "github.com/AndroidGoLab/binder/android/gsi"
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -55,7 +56,7 @@ type IDynamicSystemService interface {
 	CreatePartition(ctx context.Context, name string, size int64, readOnly bool) (int32, error)
 	ClosePartition(ctx context.Context) (bool, error)
 	FinishInstallation(ctx context.Context) (bool, error)
-	GetInstallationProgress(ctx context.Context) (any, error)
+	GetInstallationProgress(ctx context.Context) (gsi.GsiProgress, error)
 	Abort(ctx context.Context) (bool, error)
 	IsInUse(ctx context.Context) (bool, error)
 	IsInstalled(ctx context.Context) (bool, error)
@@ -64,7 +65,7 @@ type IDynamicSystemService interface {
 	SetEnable(ctx context.Context, enable bool, oneShot bool) (bool, error)
 	SetAshmem(ctx context.Context, fd int32, size int64) (bool, error)
 	SubmitFromAshmem(ctx context.Context, bytes int64) (bool, error)
-	GetAvbPublicKey(ctx context.Context, dst any) (bool, error)
+	GetAvbPublicKey(ctx context.Context, dst gsi.AvbPublicKey) (bool, error)
 	SuggestScratchSize(ctx context.Context) (int64, error)
 	GetActiveDsuSlot(ctx context.Context) (string, error)
 }
@@ -128,6 +129,7 @@ func (p *DynamicSystemServiceProxy) StartInstallation(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -184,6 +186,7 @@ func (p *DynamicSystemServiceProxy) CreatePartition(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -214,6 +217,7 @@ func (p *DynamicSystemServiceProxy) ClosePartition(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -244,13 +248,14 @@ func (p *DynamicSystemServiceProxy) FinishInstallation(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
 func (p *DynamicSystemServiceProxy) GetInstallationProgress(
 	ctx context.Context,
-) (any, error) {
-	var _result any
+) (gsi.GsiProgress, error) {
+	var _result gsi.GsiProgress
 	_data := parcel.New()
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIDynamicSystemService)
@@ -270,17 +275,16 @@ func (p *DynamicSystemServiceProxy) GetInstallationProgress(
 		return _result, _err
 	}
 
-	_nullInd, _err := _reply.ReadInt32()
+	_nullIndicator, _err := _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
-	if _nullInd != 0 {
-		_endPos, _err := parcel.ReadParcelableHeader(_reply)
-		if _err != nil {
+	if _nullIndicator != 0 {
+		if _err = _result.UnmarshalParcel(_reply); _err != nil {
 			return _result, _err
 		}
-		parcel.SkipToParcelableEnd(_reply, _endPos)
 	}
+
 	return _result, nil
 }
 
@@ -311,6 +315,7 @@ func (p *DynamicSystemServiceProxy) Abort(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -341,6 +346,7 @@ func (p *DynamicSystemServiceProxy) IsInUse(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -371,6 +377,7 @@ func (p *DynamicSystemServiceProxy) IsInstalled(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -401,6 +408,7 @@ func (p *DynamicSystemServiceProxy) IsEnabled(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -431,6 +439,7 @@ func (p *DynamicSystemServiceProxy) Remove(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -482,6 +491,7 @@ func (p *DynamicSystemServiceProxy) SetEnable(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -533,6 +543,7 @@ func (p *DynamicSystemServiceProxy) SetAshmem(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -579,12 +590,13 @@ func (p *DynamicSystemServiceProxy) SubmitFromAshmem(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
 func (p *DynamicSystemServiceProxy) GetAvbPublicKey(
 	ctx context.Context,
-	dst any,
+	dst gsi.AvbPublicKey,
 ) (bool, error) {
 	var _result bool
 	_data := parcel.New()
@@ -610,6 +622,18 @@ func (p *DynamicSystemServiceProxy) GetAvbPublicKey(
 	if _err != nil {
 		return _result, _err
 	}
+	{
+		_nullInd, _err := _reply.ReadInt32()
+		if _err != nil {
+			return _result, _err
+		}
+		if _nullInd != 0 {
+			if _err = dst.UnmarshalParcel(_reply); _err != nil {
+				return _result, _err
+			}
+		}
+	}
+
 	return _result, nil
 }
 
@@ -640,6 +664,7 @@ func (p *DynamicSystemServiceProxy) SuggestScratchSize(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -670,6 +695,7 @@ func (p *DynamicSystemServiceProxy) GetActiveDsuSlot(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -760,7 +786,10 @@ func (s *DynamicSystemServiceStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		_ = _result
+		_reply.WriteInt32(1)
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
+			return nil, _err
+		}
 		return _reply, nil
 	case TransactionIDynamicSystemServiceAbort:
 		_result, _err := s.Impl.Abort(ctx)
@@ -863,7 +892,7 @@ func (s *DynamicSystemServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIDynamicSystemServiceGetAvbPublicKey:
-		var _arg_dst any
+		var _arg_dst gsi.AvbPublicKey
 		_result, _err := s.Impl.GetAvbPublicKey(ctx, _arg_dst)
 		_reply := parcel.New()
 		if _err != nil {
@@ -872,6 +901,10 @@ func (s *DynamicSystemServiceStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteBool(_result)
+		_reply.WriteInt32(1)
+		if _err := _arg_dst.MarshalParcel(ctx, _reply); _err != nil {
+			return nil, _err
+		}
 		return _reply, nil
 	case TransactionIDynamicSystemServiceSuggestScratchSize:
 		_result, _err := s.Impl.SuggestScratchSize(ctx)
@@ -906,7 +939,7 @@ type IDynamicSystemServiceServer interface {
 	CreatePartition(ctx context.Context, name string, size int64, readOnly bool) (int32, error)
 	ClosePartition(ctx context.Context) (bool, error)
 	FinishInstallation(ctx context.Context) (bool, error)
-	GetInstallationProgress(ctx context.Context) (any, error)
+	GetInstallationProgress(ctx context.Context) (gsi.GsiProgress, error)
 	Abort(ctx context.Context) (bool, error)
 	IsInUse(ctx context.Context) (bool, error)
 	IsInstalled(ctx context.Context) (bool, error)
@@ -915,7 +948,7 @@ type IDynamicSystemServiceServer interface {
 	SetEnable(ctx context.Context, enable bool, oneShot bool) (bool, error)
 	SetAshmem(ctx context.Context, fd int32, size int64) (bool, error)
 	SubmitFromAshmem(ctx context.Context, bytes int64) (bool, error)
-	GetAvbPublicKey(ctx context.Context, dst any) (bool, error)
+	GetAvbPublicKey(ctx context.Context, dst gsi.AvbPublicKey) (bool, error)
 	SuggestScratchSize(ctx context.Context) (int64, error)
 	GetActiveDsuSlot(ctx context.Context) (string, error)
 }
@@ -959,7 +992,7 @@ func (w *dynamicSystemServiceStubWrapper) FinishInstallation(
 
 func (w *dynamicSystemServiceStubWrapper) GetInstallationProgress(
 	ctx context.Context,
-) (any, error) {
+) (gsi.GsiProgress, error) {
 	return w.impl.GetInstallationProgress(ctx)
 }
 
@@ -1018,7 +1051,7 @@ func (w *dynamicSystemServiceStubWrapper) SubmitFromAshmem(
 
 func (w *dynamicSystemServiceStubWrapper) GetAvbPublicKey(
 	ctx context.Context,
-	dst any,
+	dst gsi.AvbPublicKey,
 ) (bool, error) {
 	return w.impl.GetAvbPublicKey(ctx, dst)
 }

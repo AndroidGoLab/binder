@@ -10,52 +10,80 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: detach
           transaction_code_offset: 0
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: touch
           transaction_code_offset: 1
           params:
             - name: touchpad
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: x
               type:
                 name: float
+                binding:
+                    canonical: float
             - name: "y"
               type:
                 name: float
+                binding:
+                    canonical: float
             - name: pressure
               type:
                 name: float
+                binding:
+                    canonical: float
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: buttonState
           transaction_code_offset: 2
           params:
             - name: touchpad
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: buttons
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: scroll
           transaction_code_offset: 3
           params:
             - name: touchpad
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: x
               type:
                 name: float
+                binding:
+                    canonical: float
             - name: "y"
               type:
                 name: float
+                binding:
+                    canonical: float
           return_type:
             name: void
+            binding:
+                canonical: void
       constants:
         - name: SERVICE_NAME
           type: String

@@ -423,6 +423,38 @@ func TestSmoke_VibratorStateListenerProxy(t *testing.T) {
 		result.Passed, result.Total, result.Panicked, result.Failed)
 }
 
+func TestSmoke_VoldProxy(t *testing.T) {
+	mock := testutil.NewMockBinder()
+	proxy := NewVoldProxy(mock)
+	result := testutil.SmokeTestAllMethods(t, proxy)
+	t.Logf("VoldProxy: %d/%d passed, %d panicked, %d failed",
+		result.Passed, result.Total, result.Panicked, result.Failed)
+}
+
+func TestSmoke_VoldListenerProxy(t *testing.T) {
+	mock := testutil.NewMockBinder()
+	proxy := NewVoldListenerProxy(mock)
+	result := testutil.SmokeTestAllMethods(t, proxy)
+	t.Logf("VoldListenerProxy: %d/%d passed, %d panicked, %d failed",
+		result.Passed, result.Total, result.Panicked, result.Failed)
+}
+
+func TestSmoke_VoldMountCallbackProxy(t *testing.T) {
+	mock := testutil.NewMockBinder()
+	proxy := NewVoldMountCallbackProxy(mock)
+	result := testutil.SmokeTestAllMethods(t, proxy)
+	t.Logf("VoldMountCallbackProxy: %d/%d passed, %d panicked, %d failed",
+		result.Passed, result.Total, result.Panicked, result.Failed)
+}
+
+func TestSmoke_VoldTaskListenerProxy(t *testing.T) {
+	mock := testutil.NewMockBinder()
+	proxy := NewVoldTaskListenerProxy(mock)
+	result := testutil.SmokeTestAllMethods(t, proxy)
+	t.Logf("VoldTaskListenerProxy: %d/%d passed, %d panicked, %d failed",
+		result.Passed, result.Total, result.Panicked, result.Failed)
+}
+
 func TestSmoke_WakeLockCallbackProxy(t *testing.T) {
 	mock := testutil.NewMockBinder()
 	proxy := NewWakeLockCallbackProxy(mock)

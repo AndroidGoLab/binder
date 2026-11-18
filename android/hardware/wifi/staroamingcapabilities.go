@@ -1,6 +1,7 @@
 package wifi
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type StaRoamingCapabilities struct {
 var _ parcel.Parcelable = (*StaRoamingCapabilities)(nil)
 
 func (s *StaRoamingCapabilities) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

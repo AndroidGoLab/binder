@@ -1,6 +1,7 @@
 package datatransfer
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -12,6 +13,7 @@ type PermissionSyncRequest struct {
 var _ parcel.Parcelable = (*PermissionSyncRequest)(nil)
 
 func (s *PermissionSyncRequest) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

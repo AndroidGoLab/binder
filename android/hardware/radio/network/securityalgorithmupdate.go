@@ -1,6 +1,7 @@
 package network
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -16,6 +17,7 @@ type SecurityAlgorithmUpdate struct {
 var _ parcel.Parcelable = (*SecurityAlgorithmUpdate)(nil)
 
 func (s *SecurityAlgorithmUpdate) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

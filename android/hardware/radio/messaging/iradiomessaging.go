@@ -164,7 +164,7 @@ func (p *RadioMessagingProxy) AcknowledgeLastIncomingCdmaSms(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(serial)
 		_data.WriteInt32(1)
-		if _err := smsAck.MarshalParcel(_data); _err != nil {
+		if _err := smsAck.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -175,7 +175,7 @@ func (p *RadioMessagingProxy) AcknowledgeLastIncomingCdmaSms(
 				_data.WriteInt32(serial)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := smsAck.MarshalParcel(_data); _err != nil {
+				if _err := smsAck.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -472,7 +472,7 @@ func (p *RadioMessagingProxy) SendCdmaSms(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(serial)
 		_data.WriteInt32(1)
-		if _err := sms.MarshalParcel(_data); _err != nil {
+		if _err := sms.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -483,7 +483,7 @@ func (p *RadioMessagingProxy) SendCdmaSms(
 				_data.WriteInt32(serial)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := sms.MarshalParcel(_data); _err != nil {
+				if _err := sms.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -515,7 +515,7 @@ func (p *RadioMessagingProxy) SendCdmaSmsExpectMore(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(serial)
 		_data.WriteInt32(1)
-		if _err := sms.MarshalParcel(_data); _err != nil {
+		if _err := sms.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -526,7 +526,7 @@ func (p *RadioMessagingProxy) SendCdmaSmsExpectMore(
 				_data.WriteInt32(serial)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := sms.MarshalParcel(_data); _err != nil {
+				if _err := sms.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -558,7 +558,7 @@ func (p *RadioMessagingProxy) SendImsSms(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(serial)
 		_data.WriteInt32(1)
-		if _err := message.MarshalParcel(_data); _err != nil {
+		if _err := message.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -569,7 +569,7 @@ func (p *RadioMessagingProxy) SendImsSms(
 				_data.WriteInt32(serial)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := message.MarshalParcel(_data); _err != nil {
+				if _err := message.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -601,7 +601,7 @@ func (p *RadioMessagingProxy) SendSms(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(serial)
 		_data.WriteInt32(1)
-		if _err := message.MarshalParcel(_data); _err != nil {
+		if _err := message.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -612,7 +612,7 @@ func (p *RadioMessagingProxy) SendSms(
 				_data.WriteInt32(serial)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := message.MarshalParcel(_data); _err != nil {
+				if _err := message.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -644,7 +644,7 @@ func (p *RadioMessagingProxy) SendSmsExpectMore(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(serial)
 		_data.WriteInt32(1)
-		if _err := message.MarshalParcel(_data); _err != nil {
+		if _err := message.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -655,7 +655,7 @@ func (p *RadioMessagingProxy) SendSmsExpectMore(
 				_data.WriteInt32(serial)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := message.MarshalParcel(_data); _err != nil {
+				if _err := message.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -729,7 +729,7 @@ func (p *RadioMessagingProxy) SetCdmaBroadcastConfig(
 			_data.WriteInt32(int32(len(configInfo)))
 			for _, _item := range configInfo {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -747,7 +747,7 @@ func (p *RadioMessagingProxy) SetCdmaBroadcastConfig(
 					_data.WriteInt32(int32(len(configInfo)))
 					for _, _item := range configInfo {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -823,7 +823,7 @@ func (p *RadioMessagingProxy) SetGsmBroadcastConfig(
 			_data.WriteInt32(int32(len(configInfo)))
 			for _, _item := range configInfo {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -841,7 +841,7 @@ func (p *RadioMessagingProxy) SetGsmBroadcastConfig(
 					_data.WriteInt32(int32(len(configInfo)))
 					for _, _item := range configInfo {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -865,6 +865,10 @@ func (p *RadioMessagingProxy) SetResponseFunctions(
 	radioMessagingIndication IRadioMessagingIndication,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIRadioMessaging)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRadioMessaging, MethodIRadioMessagingSetResponseFunctions)
@@ -873,16 +877,24 @@ func (p *RadioMessagingProxy) SetResponseFunctions(
 		"Landroid/hardware/radio/messaging/IRadioMessagingIndication;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, radioMessagingResponse.AsBinder(), p.Remote.Transport())
-		binder.WriteBinderToParcel(ctx, _data, radioMessagingIndication.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(radioMessagingResponse), p.Remote.Transport()); _err != nil {
+			return _err
+		}
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(radioMessagingIndication), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, radioMessagingResponse.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(radioMessagingResponse), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, radioMessagingIndication.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(radioMessagingIndication), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -949,7 +961,7 @@ func (p *RadioMessagingProxy) WriteSmsToRuim(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(serial)
 		_data.WriteInt32(1)
-		if _err := cdmaSms.MarshalParcel(_data); _err != nil {
+		if _err := cdmaSms.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -960,7 +972,7 @@ func (p *RadioMessagingProxy) WriteSmsToRuim(
 				_data.WriteInt32(serial)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := cdmaSms.MarshalParcel(_data); _err != nil {
+				if _err := cdmaSms.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -992,7 +1004,7 @@ func (p *RadioMessagingProxy) WriteSmsToSim(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(serial)
 		_data.WriteInt32(1)
-		if _err := smsWriteArgs.MarshalParcel(_data); _err != nil {
+		if _err := smsWriteArgs.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -1003,7 +1015,7 @@ func (p *RadioMessagingProxy) WriteSmsToSim(
 				_data.WriteInt32(serial)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := smsWriteArgs.MarshalParcel(_data); _err != nil {
+				if _err := smsWriteArgs.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1325,19 +1337,23 @@ func (s *RadioMessagingStub) OnTransaction(
 	case TransactionIRadioMessagingSetResponseFunctions:
 		var _arg_radioMessagingResponse IRadioMessagingResponse
 		{
-			_radioMessagingResponseHandle, _err := _data.ReadStrongBinder()
+			_radioMessagingResponseBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_radioMessagingResponse = NewRadioMessagingResponseProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _radioMessagingResponseHandle))
+			if _radioMessagingResponseBinder != nil {
+				_arg_radioMessagingResponse = NewRadioMessagingResponseProxy(_radioMessagingResponseBinder)
+			}
 		}
 		var _arg_radioMessagingIndication IRadioMessagingIndication
 		{
-			_radioMessagingIndicationHandle, _err := _data.ReadStrongBinder()
+			_radioMessagingIndicationBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_radioMessagingIndication = NewRadioMessagingIndicationProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _radioMessagingIndicationHandle))
+			if _radioMessagingIndicationBinder != nil {
+				_arg_radioMessagingIndication = NewRadioMessagingIndicationProxy(_radioMessagingIndicationBinder)
+			}
 		}
 		_err := s.Impl.SetResponseFunctions(ctx, _arg_radioMessagingResponse, _arg_radioMessagingIndication)
 		return nil, _err

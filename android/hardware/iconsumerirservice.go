@@ -73,6 +73,7 @@ func (p *ConsumerIrServiceProxy) HasIrEmitter(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -181,6 +182,7 @@ func (p *ConsumerIrServiceProxy) GetCarrierFrequencies(
 			}
 		}
 	}
+
 	return _result, nil
 }
 

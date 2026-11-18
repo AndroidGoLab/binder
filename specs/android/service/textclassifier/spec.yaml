@@ -13,13 +13,21 @@ interfaces:
             - name: result
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onFailure
           transaction_code_offset: 1
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: ITextClassifierService
       descriptor: android.service.textclassifier.ITextClassifierService
       oneway: true
@@ -30,138 +38,248 @@ interfaces:
             - name: sessionId
               type:
                 name: TextClassificationSessionId
+                binding:
+                    canonical: android.view.textclassifier.TextClassificationSessionId
+                    package: android.view.textclassifier
+                    type: TextClassificationSessionId
               direction: in
             - name: request
               type:
                 name: TextSelection.Request
+                binding:
+                    canonical: android.view.textclassifier.TextSelection.Request
+                    package: android.view.textclassifier
+                    type: TextSelection.Request
               direction: in
             - name: callback
               type:
                 name: ITextClassifierCallback
+                binding:
+                    canonical: android.service.textclassifier.ITextClassifierCallback
+                    package: android.service.textclassifier
+                    type: ITextClassifierCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onClassifyText
           transaction_code_offset: 1
           params:
             - name: sessionId
               type:
                 name: TextClassificationSessionId
+                binding:
+                    canonical: android.view.textclassifier.TextClassificationSessionId
+                    package: android.view.textclassifier
+                    type: TextClassificationSessionId
               direction: in
             - name: request
               type:
                 name: TextClassification.Request
+                binding:
+                    canonical: android.view.textclassifier.TextClassification.Request
+                    package: android.view.textclassifier
+                    type: TextClassification.Request
               direction: in
             - name: callback
               type:
                 name: ITextClassifierCallback
+                binding:
+                    canonical: android.service.textclassifier.ITextClassifierCallback
+                    package: android.service.textclassifier
+                    type: ITextClassifierCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onGenerateLinks
           transaction_code_offset: 2
           params:
             - name: sessionId
               type:
                 name: TextClassificationSessionId
+                binding:
+                    canonical: android.view.textclassifier.TextClassificationSessionId
+                    package: android.view.textclassifier
+                    type: TextClassificationSessionId
               direction: in
             - name: request
               type:
                 name: TextLinks.Request
+                binding:
+                    canonical: android.view.textclassifier.TextLinks.Request
+                    package: android.view.textclassifier
+                    type: TextLinks.Request
               direction: in
             - name: callback
               type:
                 name: ITextClassifierCallback
+                binding:
+                    canonical: android.service.textclassifier.ITextClassifierCallback
+                    package: android.service.textclassifier
+                    type: ITextClassifierCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onSelectionEvent
           transaction_code_offset: 3
           params:
             - name: sessionId
               type:
                 name: TextClassificationSessionId
+                binding:
+                    canonical: android.view.textclassifier.TextClassificationSessionId
+                    package: android.view.textclassifier
+                    type: TextClassificationSessionId
               direction: in
             - name: event
               type:
                 name: SelectionEvent
+                binding:
+                    canonical: android.view.textclassifier.SelectionEvent
+                    package: android.view.textclassifier
+                    type: SelectionEvent
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onTextClassifierEvent
           transaction_code_offset: 4
           params:
             - name: sessionId
               type:
                 name: TextClassificationSessionId
+                binding:
+                    canonical: android.view.textclassifier.TextClassificationSessionId
+                    package: android.view.textclassifier
+                    type: TextClassificationSessionId
               direction: in
             - name: event
               type:
                 name: TextClassifierEvent
+                binding:
+                    canonical: android.view.textclassifier.TextClassifierEvent
+                    package: android.view.textclassifier
+                    type: TextClassifierEvent
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onCreateTextClassificationSession
           transaction_code_offset: 5
           params:
             - name: context
               type:
                 name: TextClassificationContext
+                binding:
+                    canonical: android.view.textclassifier.TextClassificationContext
+                    package: android.view.textclassifier
+                    type: TextClassificationContext
               direction: in
             - name: sessionId
               type:
                 name: TextClassificationSessionId
+                binding:
+                    canonical: android.view.textclassifier.TextClassificationSessionId
+                    package: android.view.textclassifier
+                    type: TextClassificationSessionId
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onDestroyTextClassificationSession
           transaction_code_offset: 6
           params:
             - name: sessionId
               type:
                 name: TextClassificationSessionId
+                binding:
+                    canonical: android.view.textclassifier.TextClassificationSessionId
+                    package: android.view.textclassifier
+                    type: TextClassificationSessionId
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onDetectLanguage
           transaction_code_offset: 7
           params:
             - name: sessionId
               type:
                 name: TextClassificationSessionId
+                binding:
+                    canonical: android.view.textclassifier.TextClassificationSessionId
+                    package: android.view.textclassifier
+                    type: TextClassificationSessionId
               direction: in
             - name: request
               type:
                 name: TextLanguage.Request
+                binding:
+                    canonical: android.view.textclassifier.TextLanguage.Request
+                    package: android.view.textclassifier
+                    type: TextLanguage.Request
               direction: in
             - name: callback
               type:
                 name: ITextClassifierCallback
+                binding:
+                    canonical: android.service.textclassifier.ITextClassifierCallback
+                    package: android.service.textclassifier
+                    type: ITextClassifierCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onSuggestConversationActions
           transaction_code_offset: 8
           params:
             - name: sessionId
               type:
                 name: TextClassificationSessionId
+                binding:
+                    canonical: android.view.textclassifier.TextClassificationSessionId
+                    package: android.view.textclassifier
+                    type: TextClassificationSessionId
               direction: in
             - name: request
               type:
                 name: ConversationActions.Request
+                binding:
+                    canonical: android.view.textclassifier.ConversationActions.Request
+                    package: android.view.textclassifier
+                    type: ConversationActions.Request
               direction: in
             - name: callback
               type:
                 name: ITextClassifierCallback
+                binding:
+                    canonical: android.service.textclassifier.ITextClassifierCallback
+                    package: android.service.textclassifier
+                    type: ITextClassifierCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onConnectedStateChanged
           transaction_code_offset: 9
           params:
             - name: connected
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void

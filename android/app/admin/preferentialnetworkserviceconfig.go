@@ -1,6 +1,7 @@
 package admin
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -16,6 +17,7 @@ type PreferentialNetworkServiceConfig struct {
 var _ parcel.Parcelable = (*PreferentialNetworkServiceConfig)(nil)
 
 func (s *PreferentialNetworkServiceConfig) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteBool(s.IsEnabled)

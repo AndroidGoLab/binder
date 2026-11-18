@@ -1,6 +1,7 @@
 package telecom
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type QueryLocationException struct {
 var _ parcel.Parcelable = (*QueryLocationException)(nil)
 
 func (s *QueryLocationException) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteString(s.Message)

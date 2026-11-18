@@ -1,6 +1,7 @@
 package media
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -18,18 +19,17 @@ type CreateEffectResponse struct {
 var _ parcel.Parcelable = (*CreateEffectResponse)(nil)
 
 func (s *CreateEffectResponse) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(s.Id)
 	p.WriteBool(s.Enabled)
-	if s.Effect == nil {
-		p.WriteNullStrongBinder()
-	} else {
-		p.WriteStrongBinder(s.Effect.AsBinder().Handle())
+	if _err := binder.WriteBinderToParcel(ctx, p, binder.InterfaceBinder(s.Effect), nil); _err != nil {
+		return _err
 	}
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.Desc.MarshalParcel(p); _err != nil {
+	if _err := s.Desc.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteBool(s.AlreadyExists)
@@ -71,11 +71,14 @@ func (s *CreateEffectResponse) UnmarshalParcel(
 		return nil
 	}
 
-	_effectHandle, _err := p.ReadStrongBinder()
+	_effectBinder, _err := binder.ReadBinderFromParcel(p, nil, binder.CallerIdentity{})
 	if _err != nil {
 		return _err
 	}
-	s.Effect = NewEffectProxy(binder.NewProxyBinder(nil, binder.CallerIdentity{}, _effectHandle))
+	s.Effect = nil
+	if _effectBinder != nil {
+		s.Effect = NewEffectProxy(_effectBinder)
+	}
 
 	if p.Position() >= _endPos {
 		parcel.SkipToParcelableEnd(p, _endPos)

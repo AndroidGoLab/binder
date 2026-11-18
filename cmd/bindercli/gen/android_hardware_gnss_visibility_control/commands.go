@@ -152,7 +152,72 @@ func newCmdAndroidHardwareGnssVisibility_controlIGnssVisibilityControlCallback()
 		Short: "android.hardware.gnss.visibility_control.IGnssVisibilityControlCallback methods",
 	}
 
+	cmd.AddCommand(newCmdAndroidHardwareGnssVisibility_controlIGnssVisibilityControlCallback_NfwNotifyCb())
 	cmd.AddCommand(newCmdAndroidHardwareGnssVisibility_controlIGnssVisibilityControlCallback_IsInEmergencySession())
+
+	return cmd
+}
+
+func newCmdAndroidHardwareGnssVisibility_controlIGnssVisibilityControlCallback_NfwNotifyCb() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "nfw-notify-cb",
+		Short: "Call NfwNotifyCb(notification IGnssVisibilityControlCallbackNfwNotification)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.hardware.gnss.visibility_control.IGnssVisibilityControlCallback")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := visibility_control.NewGnssVisibilityControlCallbackProxy(svc)
+
+			var flagNotification visibility_control.IGnssVisibilityControlCallbackNfwNotification
+			flagNotification.ProxyAppPackageName, _ = cmd.Flags().GetString("notification-proxy-app-package-name")
+			_notification_protocol_stack, _ := cmd.Flags().GetInt32("notification-protocol-stack")
+			flagNotification.ProtocolStack = visibility_control.IGnssVisibilityControlCallbackNfwProtocolStack(_notification_protocol_stack)
+			flagNotification.OtherProtocolStackName, _ = cmd.Flags().GetString("notification-other-protocol-stack-name")
+			_notification_requestor, _ := cmd.Flags().GetInt32("notification-requestor")
+			flagNotification.Requestor = visibility_control.IGnssVisibilityControlCallbackNfwRequestor(_notification_requestor)
+			flagNotification.RequestorId, _ = cmd.Flags().GetString("notification-requestor-id")
+			_notification_response_type, _ := cmd.Flags().GetInt32("notification-response-type")
+			flagNotification.ResponseType = visibility_control.IGnssVisibilityControlCallbackNfwResponseType(_notification_response_type)
+			flagNotification.InEmergencyMode, _ = cmd.Flags().GetBool("notification-in-emergency-mode")
+			flagNotification.IsCachedLocation, _ = cmd.Flags().GetBool("notification-is-cached-location")
+
+			err = svcProxy.NfwNotifyCb(ctx, flagNotification)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("notification-proxy-app-package-name", "", "notification.ProxyAppPackageName (string)")
+	cmd.Flags().Int32("notification-protocol-stack", 0, "notification.ProtocolStack (enum)")
+	cmd.Flags().String("notification-other-protocol-stack-name", "", "notification.OtherProtocolStackName (string)")
+	cmd.Flags().Int32("notification-requestor", 0, "notification.Requestor (enum)")
+	cmd.Flags().String("notification-requestor-id", "", "notification.RequestorId (string)")
+	cmd.Flags().Int32("notification-response-type", 0, "notification.ResponseType (enum)")
+	cmd.Flags().Bool("notification-in-emergency-mode", false, "notification.InEmergencyMode (bool)")
+	cmd.Flags().Bool("notification-is-cached-location", false, "notification.IsCachedLocation (bool)")
 
 	return cmd
 }

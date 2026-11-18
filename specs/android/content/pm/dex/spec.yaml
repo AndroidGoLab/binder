@@ -12,34 +12,54 @@ interfaces:
             - name: profileType
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: codePath
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: callback
               type:
                 name: ISnapshotRuntimeProfileCallback
+                binding:
+                    canonical: android.content.pm.dex.ISnapshotRuntimeProfileCallback
+                    package: android.content.pm.dex
+                    type: ISnapshotRuntimeProfileCallback
               direction: in
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: isRuntimeProfilingEnabled
           transaction_code_offset: 1
           params:
             - name: profileType
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
     - name: ISnapshotRuntimeProfileCallback
       descriptor: android.content.pm.dex.ISnapshotRuntimeProfileCallback
       oneway: true
@@ -50,14 +70,22 @@ interfaces:
             - name: profileReadFd
               type:
                 name: ParcelFileDescriptor
+                binding:
+                    canonical: ParcelFileDescriptor
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onError
           transaction_code_offset: 1
           params:
             - name: errCode
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void

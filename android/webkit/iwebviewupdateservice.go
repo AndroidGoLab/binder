@@ -125,6 +125,7 @@ func (p *WebViewUpdateServiceProxy) WaitForAndGetProvider(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -171,6 +172,7 @@ func (p *WebViewUpdateServiceProxy) ChangeProviderAndSetting(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -219,6 +221,7 @@ func (p *WebViewUpdateServiceProxy) GetValidWebViewPackages(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -267,6 +270,7 @@ func (p *WebViewUpdateServiceProxy) GetAllWebViewPackages(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -297,6 +301,7 @@ func (p *WebViewUpdateServiceProxy) GetCurrentWebViewPackageName(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -332,6 +337,7 @@ func (p *WebViewUpdateServiceProxy) GetCurrentWebViewPackage(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -362,6 +368,7 @@ func (p *WebViewUpdateServiceProxy) IsMultiProcessEnabled(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -438,6 +445,7 @@ func (p *WebViewUpdateServiceProxy) GetDefaultWebViewPackage(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -482,7 +490,7 @@ func (s *WebViewUpdateServiceStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -514,7 +522,7 @@ func (s *WebViewUpdateServiceStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -534,7 +542,7 @@ func (s *WebViewUpdateServiceStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -559,7 +567,7 @@ func (s *WebViewUpdateServiceStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -595,7 +603,7 @@ func (s *WebViewUpdateServiceStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil

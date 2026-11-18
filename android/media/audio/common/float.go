@@ -1,6 +1,7 @@
 package common
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -13,6 +14,7 @@ type Float struct {
 var _ parcel.Parcelable = (*Float)(nil)
 
 func (s *Float) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

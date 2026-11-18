@@ -1,6 +1,7 @@
 package textclassifier
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -13,10 +14,13 @@ type TextClassificationSessionId struct {
 var _ parcel.Parcelable = (*TextClassificationSessionId)(nil)
 
 func (s *TextClassificationSessionId) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteString16(s.Value)
-	p.WriteNullStrongBinder() // null Token
+	if _err := p.WriteBinderReference(ctx, parcel.BinderReference{}); _err != nil {
+		return _err
+	}
 	return nil
 }
 
@@ -28,7 +32,7 @@ func (s *TextClassificationSessionId) UnmarshalParcel(
 	if _err != nil {
 		return _err
 	}
-	if _, _, _binderErr := p.ReadNullableStrongBinder(); _binderErr != nil {
+	if _, _binderErr := p.ReadBinderReference(); _binderErr != nil {
 		return _binderErr
 	}
 	return nil

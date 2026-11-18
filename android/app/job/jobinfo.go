@@ -1,7 +1,10 @@
 package job
 
 import (
+	"context"
+	"fmt"
 	content "github.com/AndroidGoLab/binder/android/content"
+	net "github.com/AndroidGoLab/binder/android/net"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -31,11 +34,13 @@ type JobInfo struct {
 	NumDebugTags              int32
 	TraceTag                  string
 	ClipData                  *content.ClipData
+	NetworkRequest            *net.NetworkRequest
 }
 
 var _ parcel.Parcelable = (*JobInfo)(nil)
 
 func (s *JobInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.JobId)
@@ -43,7 +48,7 @@ func (s *JobInfo) MarshalParcel(
 	p.WriteInt32(-1) // null TransientExtras
 	if s.ClipData != nil {
 		p.WriteInt32(1)
-		if _err := s.ClipData.MarshalParcel(p); _err != nil {
+		if _err := s.ClipData.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {
@@ -55,7 +60,10 @@ func (s *JobInfo) MarshalParcel(
 	p.WriteInt32(-1) // null TriggerContentUris
 	p.WriteInt64(s.TriggerContentUpdateDelay)
 	p.WriteInt64(s.TriggerContentMaxDelay)
-	p.WriteInt32(-1) // null NetworkRequest
+	if s.NetworkRequest != nil {
+		return fmt.Errorf("android.net.NetworkRequest JobInfo.NetworkRequest: %w", parcel.ErrIncompleteCodec)
+	}
+	p.WriteInt32(0)
 	p.WriteInt64(s.NetworkDownloadBytes)
 	p.WriteInt64(s.NetworkUploadBytes)
 	p.WriteInt64(s.MinimumNetworkChunkBytes)
@@ -154,5 +162,90 @@ func (s *JobInfo) UnmarshalParcel(
 	if _err != nil {
 		return _err
 	}
-	return nil // opaque NetworkRequest: cannot skip without known wire format
+	{
+		if p.Len()-p.Position() < 4 {
+			return fmt.Errorf("android.net.NetworkRequest JobInfo.NetworkRequest: missing marker: %w", parcel.ErrIncompleteCodec)
+		}
+		_present, _err := p.ReadInt32()
+		if _err != nil {
+			return _err
+		}
+		if _present != 0 {
+			return fmt.Errorf("android.net.NetworkRequest JobInfo.NetworkRequest: %w", parcel.ErrIncompleteCodec)
+		}
+	}
+	s.NetworkRequest = nil
+	s.NetworkDownloadBytes, _err = p.ReadInt64()
+	if _err != nil {
+		return _err
+	}
+	s.NetworkUploadBytes, _err = p.ReadInt64()
+	if _err != nil {
+		return _err
+	}
+	s.MinimumNetworkChunkBytes, _err = p.ReadInt64()
+	if _err != nil {
+		return _err
+	}
+	s.MinLatencyMillis, _err = p.ReadInt64()
+	if _err != nil {
+		return _err
+	}
+	s.MaxExecutionDelayMillis, _err = p.ReadInt64()
+	if _err != nil {
+		return _err
+	}
+	s.IsPeriodic, _err = p.ReadBool()
+	if _err != nil {
+		return _err
+	}
+	s.IsPersisted, _err = p.ReadBool()
+	if _err != nil {
+		return _err
+	}
+	s.IntervalMillis, _err = p.ReadInt64()
+	if _err != nil {
+		return _err
+	}
+	s.FlexMillis, _err = p.ReadInt64()
+	if _err != nil {
+		return _err
+	}
+	s.InitialBackoffMillis, _err = p.ReadInt64()
+	if _err != nil {
+		return _err
+	}
+	s.BackoffPolicy, _err = p.ReadInt32()
+	if _err != nil {
+		return _err
+	}
+	s.HasEarlyConstraint, _err = p.ReadBool()
+	if _err != nil {
+		return _err
+	}
+	s.HasLateConstraint, _err = p.ReadBool()
+	if _err != nil {
+		return _err
+	}
+	s.Bias, _err = p.ReadInt32()
+	if _err != nil {
+		return _err
+	}
+	s.Priority, _err = p.ReadInt32()
+	if _err != nil {
+		return _err
+	}
+	s.Flags, _err = p.ReadInt32()
+	if _err != nil {
+		return _err
+	}
+	s.NumDebugTags, _err = p.ReadInt32()
+	if _err != nil {
+		return _err
+	}
+	s.TraceTag, _err = p.ReadString16()
+	if _err != nil {
+		return _err
+	}
+	return nil
 }

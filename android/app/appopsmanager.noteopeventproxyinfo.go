@@ -1,6 +1,7 @@
 package app
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -12,6 +13,7 @@ type AppOpsManagerNoteOpEventProxyInfo struct {
 var _ parcel.Parcelable = (*AppOpsManagerNoteOpEventProxyInfo)(nil)
 
 func (s *AppOpsManagerNoteOpEventProxyInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

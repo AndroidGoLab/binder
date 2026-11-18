@@ -1,6 +1,7 @@
 package face
 
 import (
+	"context"
 	common "github.com/AndroidGoLab/binder/android/hardware/biometrics/common"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -23,11 +24,12 @@ type SensorProps struct {
 var _ parcel.Parcelable = (*SensorProps)(nil)
 
 func (s *SensorProps) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.CommonProps.MarshalParcel(p); _err != nil {
+	if _err := s.CommonProps.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WritePaddedByte(byte(s.SensorType))

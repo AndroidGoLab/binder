@@ -1,6 +1,7 @@
 package compat
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,6 +16,7 @@ type OverrideAllowedState struct {
 var _ parcel.Parcelable = (*OverrideAllowedState)(nil)
 
 func (s *OverrideAllowedState) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.State)

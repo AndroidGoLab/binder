@@ -1,6 +1,7 @@
 package webkit
 
 import (
+	"context"
 	pm "github.com/AndroidGoLab/binder/android/content/pm"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -15,11 +16,12 @@ type WebViewProviderResponse struct {
 var _ parcel.Parcelable = (*WebViewProviderResponse)(nil)
 
 func (s *WebViewProviderResponse) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	if s.PackageInfo != nil {
 		p.WriteInt32(1)
-		if _err := s.PackageInfo.MarshalParcel(p); _err != nil {
+		if _err := s.PackageInfo.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {

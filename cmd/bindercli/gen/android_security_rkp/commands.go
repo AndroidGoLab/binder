@@ -36,6 +36,7 @@ func newCmdAndroidSecurityRkpIGetKeyCallback() *cobra.Command {
 
 	cmd.AddCommand(newCmdAndroidSecurityRkpIGetKeyCallback_OnSuccess())
 	cmd.AddCommand(newCmdAndroidSecurityRkpIGetKeyCallback_OnCancel())
+	cmd.AddCommand(newCmdAndroidSecurityRkpIGetKeyCallback_OnError())
 
 	return cmd
 }
@@ -144,6 +145,64 @@ func newCmdAndroidSecurityRkpIGetKeyCallback_OnCancel() *cobra.Command {
 	return cmd
 }
 
+func newCmdAndroidSecurityRkpIGetKeyCallback_OnError() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-error",
+		Short: "Call OnError(error_ IGetKeyCallbackErrorCode, description string)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.security.rkp.IGetKeyCallback")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := rkp.NewGetKeyCallbackProxy(svc)
+
+			flagError_Raw, err := cmd.Flags().GetInt32("error_")
+			if err != nil {
+				return fmt.Errorf("reading flag error_: %w", err)
+			}
+			flagError_ := rkp.IGetKeyCallbackErrorCode(flagError_Raw)
+
+			flagDescription, err := cmd.Flags().GetString("description")
+			if err != nil {
+				return fmt.Errorf("reading flag description: %w", err)
+			}
+
+			err = svcProxy.OnError(ctx, flagError_, flagDescription)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("error_", 0, "error_ (IGetKeyCallbackErrorCode enum)")
+	_ = cmd.MarkFlagRequired("error_")
+	cmd.Flags().String("description", "", "description (string)")
+	_ = cmd.MarkFlagRequired("description")
+
+	return cmd
+}
+
 func newCmdAndroidSecurityRkpIGetRegistrationCallback() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "android.security.rkp.IGetRegistrationCallback",
@@ -152,6 +211,7 @@ func newCmdAndroidSecurityRkpIGetRegistrationCallback() *cobra.Command {
 
 	cmd.AddCommand(newCmdAndroidSecurityRkpIGetRegistrationCallback_OnSuccess())
 	cmd.AddCommand(newCmdAndroidSecurityRkpIGetRegistrationCallback_OnCancel())
+	cmd.AddCommand(newCmdAndroidSecurityRkpIGetRegistrationCallback_OnError())
 
 	return cmd
 }
@@ -250,6 +310,56 @@ func newCmdAndroidSecurityRkpIGetRegistrationCallback_OnCancel() *cobra.Command 
 	}
 
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidSecurityRkpIGetRegistrationCallback_OnError() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-error",
+		Short: "Call OnError(error_ string)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.security.rkp.IGetRegistrationCallback")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := rkp.NewGetRegistrationCallbackProxy(svc)
+
+			flagError_, err := cmd.Flags().GetString("error_")
+			if err != nil {
+				return fmt.Errorf("reading flag error_: %w", err)
+			}
+
+			err = svcProxy.OnError(ctx, flagError_)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("error_", "", "error_ (string)")
+	_ = cmd.MarkFlagRequired("error_")
 
 	return cmd
 }
@@ -541,6 +651,7 @@ func newCmdAndroidSecurityRkpIStoreUpgradedKeyCallback() *cobra.Command {
 	}
 
 	cmd.AddCommand(newCmdAndroidSecurityRkpIStoreUpgradedKeyCallback_OnSuccess())
+	cmd.AddCommand(newCmdAndroidSecurityRkpIStoreUpgradedKeyCallback_OnError())
 
 	return cmd
 }
@@ -584,6 +695,56 @@ func newCmdAndroidSecurityRkpIStoreUpgradedKeyCallback_OnSuccess() *cobra.Comman
 	}
 
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidSecurityRkpIStoreUpgradedKeyCallback_OnError() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-error",
+		Short: "Call OnError(error_ string)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.security.rkp.IStoreUpgradedKeyCallback")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := rkp.NewStoreUpgradedKeyCallbackProxy(svc)
+
+			flagError_, err := cmd.Flags().GetString("error_")
+			if err != nil {
+				return fmt.Errorf("reading flag error_: %w", err)
+			}
+
+			err = svcProxy.OnError(ctx, flagError_)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("error_", "", "error_ (string)")
+	_ = cmd.MarkFlagRequired("error_")
 
 	return cmd
 }

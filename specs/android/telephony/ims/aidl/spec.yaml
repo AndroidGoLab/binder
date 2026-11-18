@@ -13,39 +13,65 @@ interfaces:
             - name: publishTriggerType
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onUnpublish
           transaction_code_offset: 1
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onPublishUpdated
           transaction_code_offset: 2
           params:
             - name: details
               type:
                 name: SipDetails
+                binding:
+                    canonical: android.telephony.ims.SipDetails
+                    package: android.telephony.ims
+                    type: SipDetails
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onRemoteCapabilityRequest
           transaction_code_offset: 3
           params:
             - name: contactUri
               type:
                 name: Uri
+                binding:
+                    canonical: android.net.Uri
+                    package: android.net
+                    type: Uri
               direction: in
             - name: remoteCapabilities
               type:
                 name: List
+                binding:
+                    canonical: List
                 type_args:
                     - name: String
+                      binding:
+                        canonical: String
               direction: in
             - name: cb
               type:
                 name: IOptionsRequestCallback
+                binding:
+                    canonical: android.telephony.ims.aidl.IOptionsRequestCallback
+                    package: android.telephony.ims.aidl
+                    type: IOptionsRequestCallback
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IFeatureProvisioningCallback
       descriptor: android.telephony.ims.aidl.IFeatureProvisioningCallback
       oneway: true
@@ -56,28 +82,44 @@ interfaces:
             - name: capability
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: tech
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: isProvisioned
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onRcsFeatureProvisioningChanged
           transaction_code_offset: 1
           params:
             - name: capability
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: tech
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: isProvisioned
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IImsCallSessionListener
       descriptor: android.telephony.ims.aidl.IImsCallSessionListener
       oneway: true
@@ -88,399 +130,659 @@ interfaces:
             - name: profile
               type:
                 name: ImsCallProfile
+                binding:
+                    canonical: android.telephony.ims.ImsCallProfile
+                    package: android.telephony.ims
+                    type: ImsCallProfile
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: callSessionInitiatingFailed
           transaction_code_offset: 1
           params:
             - name: reasonInfo
               type:
                 name: ImsReasonInfo
+                binding:
+                    canonical: android.telephony.ims.ImsReasonInfo
+                    package: android.telephony.ims
+                    type: ImsReasonInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: callSessionProgressing
           transaction_code_offset: 2
           params:
             - name: profile
               type:
                 name: ImsStreamMediaProfile
+                binding:
+                    canonical: android.telephony.ims.ImsStreamMediaProfile
+                    package: android.telephony.ims
+                    type: ImsStreamMediaProfile
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: callSessionInitiated
           transaction_code_offset: 3
           params:
             - name: profile
               type:
                 name: ImsCallProfile
+                binding:
+                    canonical: android.telephony.ims.ImsCallProfile
+                    package: android.telephony.ims
+                    type: ImsCallProfile
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: callSessionInitiatedFailed
           transaction_code_offset: 4
           params:
             - name: reasonInfo
               type:
                 name: ImsReasonInfo
+                binding:
+                    canonical: android.telephony.ims.ImsReasonInfo
+                    package: android.telephony.ims
+                    type: ImsReasonInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: callSessionTerminated
           transaction_code_offset: 5
           params:
             - name: reasonInfo
               type:
                 name: ImsReasonInfo
+                binding:
+                    canonical: android.telephony.ims.ImsReasonInfo
+                    package: android.telephony.ims
+                    type: ImsReasonInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: callSessionHeld
           transaction_code_offset: 6
           params:
             - name: profile
               type:
                 name: ImsCallProfile
+                binding:
+                    canonical: android.telephony.ims.ImsCallProfile
+                    package: android.telephony.ims
+                    type: ImsCallProfile
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: callSessionHoldFailed
           transaction_code_offset: 7
           params:
             - name: reasonInfo
               type:
                 name: ImsReasonInfo
+                binding:
+                    canonical: android.telephony.ims.ImsReasonInfo
+                    package: android.telephony.ims
+                    type: ImsReasonInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: callSessionHoldReceived
           transaction_code_offset: 8
           params:
             - name: profile
               type:
                 name: ImsCallProfile
+                binding:
+                    canonical: android.telephony.ims.ImsCallProfile
+                    package: android.telephony.ims
+                    type: ImsCallProfile
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: callSessionResumed
           transaction_code_offset: 9
           params:
             - name: profile
               type:
                 name: ImsCallProfile
+                binding:
+                    canonical: android.telephony.ims.ImsCallProfile
+                    package: android.telephony.ims
+                    type: ImsCallProfile
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: callSessionResumeFailed
           transaction_code_offset: 10
           params:
             - name: reasonInfo
               type:
                 name: ImsReasonInfo
+                binding:
+                    canonical: android.telephony.ims.ImsReasonInfo
+                    package: android.telephony.ims
+                    type: ImsReasonInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: callSessionResumeReceived
           transaction_code_offset: 11
           params:
             - name: profile
               type:
                 name: ImsCallProfile
+                binding:
+                    canonical: android.telephony.ims.ImsCallProfile
+                    package: android.telephony.ims
+                    type: ImsCallProfile
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: callSessionMergeStarted
           transaction_code_offset: 12
           params:
             - name: newSession
               type:
                 name: IImsCallSession
+                binding:
+                    canonical: com.android.ims.internal.IImsCallSession
+                    package: com.android.ims.internal
+                    type: IImsCallSession
             - name: profile
               type:
                 name: ImsCallProfile
+                binding:
+                    canonical: android.telephony.ims.ImsCallProfile
+                    package: android.telephony.ims
+                    type: ImsCallProfile
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: callSessionMergeComplete
           transaction_code_offset: 13
           params:
             - name: session
               type:
                 name: IImsCallSession
+                binding:
+                    canonical: com.android.ims.internal.IImsCallSession
+                    package: com.android.ims.internal
+                    type: IImsCallSession
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: callSessionMergeFailed
           transaction_code_offset: 14
           params:
             - name: reasonInfo
               type:
                 name: ImsReasonInfo
+                binding:
+                    canonical: android.telephony.ims.ImsReasonInfo
+                    package: android.telephony.ims
+                    type: ImsReasonInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: callSessionUpdated
           transaction_code_offset: 15
           params:
             - name: profile
               type:
                 name: ImsCallProfile
+                binding:
+                    canonical: android.telephony.ims.ImsCallProfile
+                    package: android.telephony.ims
+                    type: ImsCallProfile
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: callSessionUpdateFailed
           transaction_code_offset: 16
           params:
             - name: reasonInfo
               type:
                 name: ImsReasonInfo
+                binding:
+                    canonical: android.telephony.ims.ImsReasonInfo
+                    package: android.telephony.ims
+                    type: ImsReasonInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: callSessionUpdateReceived
           transaction_code_offset: 17
           params:
             - name: profile
               type:
                 name: ImsCallProfile
+                binding:
+                    canonical: android.telephony.ims.ImsCallProfile
+                    package: android.telephony.ims
+                    type: ImsCallProfile
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: callSessionConferenceExtended
           transaction_code_offset: 18
           params:
             - name: newSession
               type:
                 name: IImsCallSession
+                binding:
+                    canonical: com.android.ims.internal.IImsCallSession
+                    package: com.android.ims.internal
+                    type: IImsCallSession
             - name: profile
               type:
                 name: ImsCallProfile
+                binding:
+                    canonical: android.telephony.ims.ImsCallProfile
+                    package: android.telephony.ims
+                    type: ImsCallProfile
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: callSessionConferenceExtendFailed
           transaction_code_offset: 19
           params:
             - name: reasonInfo
               type:
                 name: ImsReasonInfo
+                binding:
+                    canonical: android.telephony.ims.ImsReasonInfo
+                    package: android.telephony.ims
+                    type: ImsReasonInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: callSessionConferenceExtendReceived
           transaction_code_offset: 20
           params:
             - name: newSession
               type:
                 name: IImsCallSession
+                binding:
+                    canonical: com.android.ims.internal.IImsCallSession
+                    package: com.android.ims.internal
+                    type: IImsCallSession
             - name: profile
               type:
                 name: ImsCallProfile
+                binding:
+                    canonical: android.telephony.ims.ImsCallProfile
+                    package: android.telephony.ims
+                    type: ImsCallProfile
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: callSessionInviteParticipantsRequestDelivered
           transaction_code_offset: 21
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: callSessionInviteParticipantsRequestFailed
           transaction_code_offset: 22
           params:
             - name: reasonInfo
               type:
                 name: ImsReasonInfo
+                binding:
+                    canonical: android.telephony.ims.ImsReasonInfo
+                    package: android.telephony.ims
+                    type: ImsReasonInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: callSessionRemoveParticipantsRequestDelivered
           transaction_code_offset: 23
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: callSessionRemoveParticipantsRequestFailed
           transaction_code_offset: 24
           params:
             - name: reasonInfo
               type:
                 name: ImsReasonInfo
+                binding:
+                    canonical: android.telephony.ims.ImsReasonInfo
+                    package: android.telephony.ims
+                    type: ImsReasonInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: callSessionConferenceStateUpdated
           transaction_code_offset: 25
           params:
             - name: state
               type:
                 name: ImsConferenceState
+                binding:
+                    canonical: android.telephony.ims.ImsConferenceState
+                    package: android.telephony.ims
+                    type: ImsConferenceState
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: callSessionUssdMessageReceived
           transaction_code_offset: 26
           params:
             - name: mode
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: ussdMessage
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: callSessionHandover
           transaction_code_offset: 27
           params:
             - name: srcNetworkType
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: targetNetworkType
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: reasonInfo
               type:
                 name: ImsReasonInfo
+                binding:
+                    canonical: android.telephony.ims.ImsReasonInfo
+                    package: android.telephony.ims
+                    type: ImsReasonInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: callSessionHandoverFailed
           transaction_code_offset: 28
           params:
             - name: srcNetworkType
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: targetNetworkType
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: reasonInfo
               type:
                 name: ImsReasonInfo
+                binding:
+                    canonical: android.telephony.ims.ImsReasonInfo
+                    package: android.telephony.ims
+                    type: ImsReasonInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: callSessionMayHandover
           transaction_code_offset: 29
           params:
             - name: srcNetworkType
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: targetNetworkType
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: callSessionTtyModeReceived
           transaction_code_offset: 30
           params:
             - name: mode
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: callSessionMultipartyStateChanged
           transaction_code_offset: 31
           params:
             - name: isMultiParty
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: callSessionSuppServiceReceived
           transaction_code_offset: 32
           params:
             - name: suppSrvNotification
               type:
                 name: ImsSuppServiceNotification
+                binding:
+                    canonical: android.telephony.ims.ImsSuppServiceNotification
+                    package: android.telephony.ims
+                    type: ImsSuppServiceNotification
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: callSessionRttModifyRequestReceived
           transaction_code_offset: 33
           params:
             - name: callProfile
               type:
                 name: ImsCallProfile
+                binding:
+                    canonical: android.telephony.ims.ImsCallProfile
+                    package: android.telephony.ims
+                    type: ImsCallProfile
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: callSessionRttModifyResponseReceived
           transaction_code_offset: 34
           params:
             - name: status
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: callSessionRttMessageReceived
           transaction_code_offset: 35
           params:
             - name: rttMessage
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: callSessionRttAudioIndicatorChanged
           transaction_code_offset: 36
           params:
             - name: profile
               type:
                 name: ImsStreamMediaProfile
+                binding:
+                    canonical: android.telephony.ims.ImsStreamMediaProfile
+                    package: android.telephony.ims
+                    type: ImsStreamMediaProfile
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: callSessionTransferred
           transaction_code_offset: 37
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: callSessionTransferFailed
           transaction_code_offset: 38
           params:
             - name: reasonInfo
               type:
                 name: ImsReasonInfo
+                binding:
+                    canonical: android.telephony.ims.ImsReasonInfo
+                    package: android.telephony.ims
+                    type: ImsReasonInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: callSessionDtmfReceived
           transaction_code_offset: 39
           params:
             - name: dtmf
               type:
                 name: char
+                binding:
+                    canonical: char
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: callQualityChanged
           transaction_code_offset: 40
           params:
             - name: callQuality
               type:
                 name: CallQuality
+                binding:
+                    canonical: android.telephony.CallQuality
+                    package: android.telephony
+                    type: CallQuality
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: callSessionRtpHeaderExtensionsReceived
           transaction_code_offset: 41
           params:
             - name: extensions
               type:
                 name: List
+                binding:
+                    canonical: List
                 type_args:
                     - name: RtpHeaderExtension
+                      binding:
+                        canonical: android.telephony.ims.RtpHeaderExtension
+                        package: android.telephony.ims
+                        type: RtpHeaderExtension
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: callSessionSendAnbrQuery
           transaction_code_offset: 42
           params:
             - name: mediaType
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: direction
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: bitsPerSecond
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IImsCapabilityCallback
       descriptor: android.telephony.ims.aidl.IImsCapabilityCallback
       oneway: true
@@ -491,36 +793,56 @@ interfaces:
             - name: capability
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: radioTech
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: enabled
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onChangeCapabilityConfigurationError
           transaction_code_offset: 1
           params:
             - name: capability
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: radioTech
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: reason
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onCapabilitiesStatusChanged
           transaction_code_offset: 2
           params:
             - name: config
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IImsConfig
       descriptor: android.telephony.ims.aidl.IImsConfig
       methods:
@@ -530,131 +852,209 @@ interfaces:
             - name: c
               type:
                 name: IImsConfigCallback
+                binding:
+                    canonical: android.telephony.ims.aidl.IImsConfigCallback
+                    package: android.telephony.ims.aidl
+                    type: IImsConfigCallback
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: removeImsConfigCallback
           transaction_code_offset: 1
           params:
             - name: c
               type:
                 name: IImsConfigCallback
+                binding:
+                    canonical: android.telephony.ims.aidl.IImsConfigCallback
+                    package: android.telephony.ims.aidl
+                    type: IImsConfigCallback
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getConfigInt
           transaction_code_offset: 2
           params:
             - name: item
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: getConfigString
           transaction_code_offset: 3
           params:
             - name: item
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: String
+            binding:
+                canonical: String
         - name: setConfigInt
           transaction_code_offset: 4
           params:
             - name: item
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: value
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: setConfigString
           transaction_code_offset: 5
           params:
             - name: item
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: value
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: updateImsCarrierConfigs
           transaction_code_offset: 6
           params:
             - name: bundle
               type:
                 name: PersistableBundle
+                binding:
+                    canonical: android.os.PersistableBundle
+                    package: android.os
+                    type: PersistableBundle
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: notifyRcsAutoConfigurationReceived
           transaction_code_offset: 7
           params:
             - name: config
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: isCompressed
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: notifyRcsAutoConfigurationRemoved
           transaction_code_offset: 8
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: addRcsConfigCallback
           transaction_code_offset: 9
           params:
             - name: c
               type:
                 name: IRcsConfigCallback
+                binding:
+                    canonical: android.telephony.ims.aidl.IRcsConfigCallback
+                    package: android.telephony.ims.aidl
+                    type: IRcsConfigCallback
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: removeRcsConfigCallback
           transaction_code_offset: 10
           params:
             - name: c
               type:
                 name: IRcsConfigCallback
+                binding:
+                    canonical: android.telephony.ims.aidl.IRcsConfigCallback
+                    package: android.telephony.ims.aidl
+                    type: IRcsConfigCallback
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: triggerRcsReconfiguration
           transaction_code_offset: 11
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setRcsClientConfiguration
           transaction_code_offset: 12
           params:
             - name: rcc
               type:
                 name: RcsClientConfiguration
+                binding:
+                    canonical: android.telephony.ims.RcsClientConfiguration
+                    package: android.telephony.ims
+                    type: RcsClientConfiguration
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: notifyIntImsConfigChanged
           transaction_code_offset: 13
           params:
             - name: item
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: value
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: notifyStringImsConfigChanged
           transaction_code_offset: 14
           params:
             - name: item
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: value
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IImsConfigCallback
       descriptor: android.telephony.ims.aidl.IImsConfigCallback
       oneway: true
@@ -665,22 +1065,34 @@ interfaces:
             - name: item
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: value
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onStringConfigChanged
           transaction_code_offset: 1
           params:
             - name: item
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: value
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IImsMmTelFeature
       descriptor: android.telephony.ims.aidl.IImsMmTelFeature
       methods:
@@ -690,89 +1102,151 @@ interfaces:
             - name: l
               type:
                 name: IImsMmTelListener
+                binding:
+                    canonical: android.telephony.ims.aidl.IImsMmTelListener
+                    package: android.telephony.ims.aidl
+                    type: IImsMmTelListener
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getFeatureState
           transaction_code_offset: 1
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: createCallProfile
           transaction_code_offset: 2
           params:
             - name: callSessionType
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: callType
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: ImsCallProfile
+            binding:
+                canonical: android.telephony.ims.ImsCallProfile
+                package: android.telephony.ims
+                type: ImsCallProfile
         - name: changeOfferedRtpHeaderExtensionTypes
           transaction_code_offset: 3
           params:
             - name: types
               type:
                 name: List
+                binding:
+                    canonical: List
                 type_args:
                     - name: RtpHeaderExtensionType
+                      binding:
+                        canonical: android.telephony.ims.RtpHeaderExtensionType
+                        package: android.telephony.ims
+                        type: RtpHeaderExtensionType
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: createCallSession
           transaction_code_offset: 4
           params:
             - name: profile
               type:
                 name: ImsCallProfile
+                binding:
+                    canonical: android.telephony.ims.ImsCallProfile
+                    package: android.telephony.ims
+                    type: ImsCallProfile
               direction: in
           return_type:
             name: IImsCallSession
+            binding:
+                canonical: com.android.ims.internal.IImsCallSession
+                package: com.android.ims.internal
+                type: IImsCallSession
         - name: shouldProcessCall
           transaction_code_offset: 5
           params:
             - name: uris
               type:
                 name: String
+                binding:
+                    canonical: String
                 is_array: true
               direction: in
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: getUtInterface
           transaction_code_offset: 6
           return_type:
             name: IImsUt
+            binding:
+                canonical: com.android.ims.internal.IImsUt
+                package: com.android.ims.internal
+                type: IImsUt
         - name: getEcbmInterface
           transaction_code_offset: 7
           return_type:
             name: IImsEcbm
+            binding:
+                canonical: com.android.ims.internal.IImsEcbm
+                package: com.android.ims.internal
+                type: IImsEcbm
         - name: setUiTtyMode
           transaction_code_offset: 8
           params:
             - name: uiTtyMode
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: onCompleteMessage
               type:
                 name: Message
+                binding:
+                    canonical: android.os.Message
+                    package: android.os
+                    type: Message
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getMultiEndpointInterface
           transaction_code_offset: 9
           return_type:
             name: IImsMultiEndpoint
+            binding:
+                canonical: com.android.ims.internal.IImsMultiEndpoint
+                package: com.android.ims.internal
+                type: IImsMultiEndpoint
         - name: queryCapabilityStatus
           transaction_code_offset: 10
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: setTerminalBasedCallWaitingStatus
           transaction_code_offset: 11
           params:
             - name: enabled
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: addCapabilityCallback
           transaction_code_offset: 12
           oneway: true
@@ -780,8 +1254,14 @@ interfaces:
             - name: c
               type:
                 name: IImsCapabilityCallback
+                binding:
+                    canonical: android.telephony.ims.aidl.IImsCapabilityCallback
+                    package: android.telephony.ims.aidl
+                    type: IImsCapabilityCallback
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: removeCapabilityCallback
           transaction_code_offset: 13
           oneway: true
@@ -789,8 +1269,14 @@ interfaces:
             - name: c
               type:
                 name: IImsCapabilityCallback
+                binding:
+                    canonical: android.telephony.ims.aidl.IImsCapabilityCallback
+                    package: android.telephony.ims.aidl
+                    type: IImsCapabilityCallback
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: changeCapabilitiesConfiguration
           transaction_code_offset: 14
           oneway: true
@@ -798,12 +1284,22 @@ interfaces:
             - name: request
               type:
                 name: CapabilityChangeRequest
+                binding:
+                    canonical: android.telephony.ims.feature.CapabilityChangeRequest
+                    package: android.telephony.ims.feature
+                    type: CapabilityChangeRequest
               direction: in
             - name: c
               type:
                 name: IImsCapabilityCallback
+                binding:
+                    canonical: android.telephony.ims.aidl.IImsCapabilityCallback
+                    package: android.telephony.ims.aidl
+                    type: IImsCapabilityCallback
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: queryCapabilityConfiguration
           transaction_code_offset: 15
           oneway: true
@@ -811,14 +1307,24 @@ interfaces:
             - name: capability
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: radioTech
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: c
               type:
                 name: IImsCapabilityCallback
+                binding:
+                    canonical: android.telephony.ims.aidl.IImsCapabilityCallback
+                    package: android.telephony.ims.aidl
+                    type: IImsCapabilityCallback
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: notifySrvccStarted
           transaction_code_offset: 16
           oneway: true
@@ -826,24 +1332,36 @@ interfaces:
             - name: cb
               type:
                 name: ISrvccStartedCallback
+                binding:
+                    canonical: android.telephony.ims.aidl.ISrvccStartedCallback
+                    package: android.telephony.ims.aidl
+                    type: ISrvccStartedCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: notifySrvccCompleted
           transaction_code_offset: 17
           oneway: true
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: notifySrvccFailed
           transaction_code_offset: 18
           oneway: true
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: notifySrvccCanceled
           transaction_code_offset: 19
           oneway: true
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setMediaQualityThreshold
           transaction_code_offset: 20
           oneway: true
@@ -851,28 +1369,48 @@ interfaces:
             - name: mediaSessionType
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: threshold
               type:
                 name: MediaThreshold
+                binding:
+                    canonical: android.telephony.ims.MediaThreshold
+                    package: android.telephony.ims
+                    type: MediaThreshold
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: queryMediaQualityStatus
           transaction_code_offset: 21
           params:
             - name: mediaSessionType
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: MediaQualityStatus
+            binding:
+                canonical: android.telephony.ims.MediaQualityStatus
+                package: android.telephony.ims
+                type: MediaQualityStatus
         - name: setSmsListener
           transaction_code_offset: 22
           params:
             - name: l
               type:
                 name: IImsSmsListener
+                binding:
+                    canonical: android.telephony.ims.aidl.IImsSmsListener
+                    package: android.telephony.ims.aidl
+                    type: IImsSmsListener
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: sendSms
           transaction_code_offset: 23
           oneway: true
@@ -880,26 +1418,40 @@ interfaces:
             - name: token
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: messageRef
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: format
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: smsc
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: retry
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: pdu
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onMemoryAvailable
           transaction_code_offset: 24
           oneway: true
@@ -907,8 +1459,12 @@ interfaces:
             - name: token
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: acknowledgeSms
           transaction_code_offset: 25
           oneway: true
@@ -916,14 +1472,22 @@ interfaces:
             - name: token
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: messageRef
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: result
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: acknowledgeSmsWithPdu
           transaction_code_offset: 26
           oneway: true
@@ -931,19 +1495,29 @@ interfaces:
             - name: token
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: messageRef
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: result
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: pdu
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: acknowledgeSmsReport
           transaction_code_offset: 27
           oneway: true
@@ -951,23 +1525,35 @@ interfaces:
             - name: token
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: messageRef
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: result
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getSmsFormat
           transaction_code_offset: 28
           return_type:
             name: String
+            binding:
+                canonical: String
         - name: onSmsReady
           transaction_code_offset: 29
           oneway: true
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IImsMmTelListener
       descriptor: android.telephony.ims.aidl.IImsMmTelListener
       methods:
@@ -977,30 +1563,54 @@ interfaces:
             - name: c
               type:
                 name: IImsCallSession
+                binding:
+                    canonical: com.android.ims.internal.IImsCallSession
+                    package: com.android.ims.internal
+                    type: IImsCallSession
               direction: in
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: extras
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
           return_type:
             name: IImsCallSessionListener
+            binding:
+                canonical: android.telephony.ims.aidl.IImsCallSessionListener
+                package: android.telephony.ims.aidl
+                type: IImsCallSessionListener
         - name: onRejectedCall
           transaction_code_offset: 1
           params:
             - name: callProfile
               type:
                 name: ImsCallProfile
+                binding:
+                    canonical: android.telephony.ims.ImsCallProfile
+                    package: android.telephony.ims
+                    type: ImsCallProfile
               direction: in
             - name: reason
               type:
                 name: ImsReasonInfo
+                binding:
+                    canonical: android.telephony.ims.ImsReasonInfo
+                    package: android.telephony.ims
+                    type: ImsReasonInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onVoiceMessageCountUpdate
           transaction_code_offset: 2
           oneway: true
@@ -1008,8 +1618,12 @@ interfaces:
             - name: count
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onAudioModeIsVoipChanged
           transaction_code_offset: 3
           oneway: true
@@ -1017,8 +1631,12 @@ interfaces:
             - name: imsAudioHandler
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onTriggerEpsFallback
           transaction_code_offset: 4
           oneway: true
@@ -1026,8 +1644,12 @@ interfaces:
             - name: reason
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onStartImsTrafficSession
           transaction_code_offset: 5
           oneway: true
@@ -1035,21 +1657,35 @@ interfaces:
             - name: token
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: trafficType
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: accessNetworkType
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: trafficDirection
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: callback
               type:
                 name: IImsTrafficSessionCallback
+                binding:
+                    canonical: android.telephony.ims.aidl.IImsTrafficSessionCallback
+                    package: android.telephony.ims.aidl
+                    type: IImsTrafficSessionCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onModifyImsTrafficSession
           transaction_code_offset: 6
           oneway: true
@@ -1057,11 +1693,17 @@ interfaces:
             - name: token
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: accessNetworkType
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onStopImsTrafficSession
           transaction_code_offset: 7
           oneway: true
@@ -1069,8 +1711,12 @@ interfaces:
             - name: token
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onMediaQualityStatusChanged
           transaction_code_offset: 8
           oneway: true
@@ -1078,9 +1724,15 @@ interfaces:
             - name: status
               type:
                 name: MediaQualityStatus
+                binding:
+                    canonical: android.telephony.ims.MediaQualityStatus
+                    package: android.telephony.ims
+                    type: MediaQualityStatus
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IImsRcsController
       descriptor: android.telephony.ims.aidl.IImsRcsController
       methods:
@@ -1090,265 +1742,449 @@ interfaces:
             - name: subId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: c
               type:
                 name: IImsRegistrationCallback
+                binding:
+                    canonical: android.telephony.ims.aidl.IImsRegistrationCallback
+                    package: android.telephony.ims.aidl
+                    type: IImsRegistrationCallback
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: unregisterImsRegistrationCallback
           transaction_code_offset: 1
           params:
             - name: subId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: c
               type:
                 name: IImsRegistrationCallback
+                binding:
+                    canonical: android.telephony.ims.aidl.IImsRegistrationCallback
+                    package: android.telephony.ims.aidl
+                    type: IImsRegistrationCallback
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getImsRcsRegistrationState
           transaction_code_offset: 2
           params:
             - name: subId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: consumer
               type:
                 name: IIntegerConsumer
+                binding:
+                    canonical: com.android.internal.telephony.IIntegerConsumer
+                    package: com.android.internal.telephony
+                    type: IIntegerConsumer
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getImsRcsRegistrationTransportType
           transaction_code_offset: 3
           params:
             - name: subId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: consumer
               type:
                 name: IIntegerConsumer
+                binding:
+                    canonical: com.android.internal.telephony.IIntegerConsumer
+                    package: com.android.internal.telephony
+                    type: IIntegerConsumer
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: registerRcsAvailabilityCallback
           transaction_code_offset: 4
           params:
             - name: subId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: c
               type:
                 name: IImsCapabilityCallback
+                binding:
+                    canonical: android.telephony.ims.aidl.IImsCapabilityCallback
+                    package: android.telephony.ims.aidl
+                    type: IImsCapabilityCallback
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: unregisterRcsAvailabilityCallback
           transaction_code_offset: 5
           params:
             - name: subId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: c
               type:
                 name: IImsCapabilityCallback
+                binding:
+                    canonical: android.telephony.ims.aidl.IImsCapabilityCallback
+                    package: android.telephony.ims.aidl
+                    type: IImsCapabilityCallback
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: isCapable
           transaction_code_offset: 6
           params:
             - name: subId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: capability
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: radioTech
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: isAvailable
           transaction_code_offset: 7
           params:
             - name: subId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: capability
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: radioTech
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: requestCapabilities
           transaction_code_offset: 8
           params:
             - name: subId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: callingFeatureId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: contactNumbers
               type:
                 name: List
+                binding:
+                    canonical: List
                 type_args:
                     - name: Uri
+                      binding:
+                        canonical: android.net.Uri
+                        package: android.net
+                        type: Uri
               direction: in
             - name: c
               type:
                 name: IRcsUceControllerCallback
+                binding:
+                    canonical: android.telephony.ims.aidl.IRcsUceControllerCallback
+                    package: android.telephony.ims.aidl
+                    type: IRcsUceControllerCallback
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: requestAvailability
           transaction_code_offset: 9
           params:
             - name: subId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: callingFeatureId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: contactNumber
               type:
                 name: Uri
+                binding:
+                    canonical: android.net.Uri
+                    package: android.net
+                    type: Uri
               direction: in
             - name: c
               type:
                 name: IRcsUceControllerCallback
+                binding:
+                    canonical: android.telephony.ims.aidl.IRcsUceControllerCallback
+                    package: android.telephony.ims.aidl
+                    type: IRcsUceControllerCallback
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getUcePublishState
           transaction_code_offset: 10
           params:
             - name: subId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: isUceSettingEnabled
           transaction_code_offset: 11
           params:
             - name: subId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: callingFeatureId
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: setUceSettingEnabled
           transaction_code_offset: 12
           params:
             - name: subId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: isEnabled
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: registerUcePublishStateCallback
           transaction_code_offset: 13
           params:
             - name: subId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: c
               type:
                 name: IRcsUcePublishStateCallback
+                binding:
+                    canonical: android.telephony.ims.aidl.IRcsUcePublishStateCallback
+                    package: android.telephony.ims.aidl
+                    type: IRcsUcePublishStateCallback
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: unregisterUcePublishStateCallback
           transaction_code_offset: 14
           params:
             - name: subId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: c
               type:
                 name: IRcsUcePublishStateCallback
+                binding:
+                    canonical: android.telephony.ims.aidl.IRcsUcePublishStateCallback
+                    package: android.telephony.ims.aidl
+                    type: IRcsUcePublishStateCallback
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: isSipDelegateSupported
           transaction_code_offset: 15
           params:
             - name: subId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: createSipDelegate
           transaction_code_offset: 16
           params:
             - name: subId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: request
               type:
                 name: DelegateRequest
+                binding:
+                    canonical: android.telephony.ims.DelegateRequest
+                    package: android.telephony.ims
+                    type: DelegateRequest
               direction: in
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: delegateState
               type:
                 name: ISipDelegateConnectionStateCallback
+                binding:
+                    canonical: android.telephony.ims.aidl.ISipDelegateConnectionStateCallback
+                    package: android.telephony.ims.aidl
+                    type: ISipDelegateConnectionStateCallback
             - name: delegateMessage
               type:
                 name: ISipDelegateMessageCallback
+                binding:
+                    canonical: android.telephony.ims.aidl.ISipDelegateMessageCallback
+                    package: android.telephony.ims.aidl
+                    type: ISipDelegateMessageCallback
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: destroySipDelegate
           transaction_code_offset: 17
           params:
             - name: subId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: connection
               type:
                 name: ISipDelegate
+                binding:
+                    canonical: android.telephony.ims.aidl.ISipDelegate
+                    package: android.telephony.ims.aidl
+                    type: ISipDelegate
             - name: reason
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: triggerNetworkRegistration
           transaction_code_offset: 18
           params:
             - name: subId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: connection
               type:
                 name: ISipDelegate
+                binding:
+                    canonical: android.telephony.ims.aidl.ISipDelegate
+                    package: android.telephony.ims.aidl
+                    type: ISipDelegate
             - name: sipCode
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: sipReason
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: registerSipDialogStateCallback
           transaction_code_offset: 19
           params:
             - name: subId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: cb
               type:
                 name: ISipDialogStateCallback
+                binding:
+                    canonical: com.android.internal.telephony.ISipDialogStateCallback
+                    package: com.android.internal.telephony
+                    type: ISipDialogStateCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - JavaPassthrough
         - name: unregisterSipDialogStateCallback
@@ -1357,12 +2193,20 @@ interfaces:
             - name: subId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: cb
               type:
                 name: ISipDialogStateCallback
+                binding:
+                    canonical: com.android.internal.telephony.ISipDialogStateCallback
+                    package: com.android.internal.telephony
+                    type: ISipDialogStateCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - JavaPassthrough
         - name: registerRcsFeatureCallback
@@ -1371,21 +2215,35 @@ interfaces:
             - name: slotId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: callback
               type:
                 name: IImsServiceFeatureCallback
+                binding:
+                    canonical: com.android.ims.internal.IImsServiceFeatureCallback
+                    package: com.android.ims.internal
+                    type: IImsServiceFeatureCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: unregisterImsFeatureCallback
           transaction_code_offset: 22
           params:
             - name: callback
               type:
                 name: IImsServiceFeatureCallback
+                binding:
+                    canonical: com.android.ims.internal.IImsServiceFeatureCallback
+                    package: com.android.ims.internal
+                    type: IImsServiceFeatureCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IImsRcsFeature
       descriptor: android.telephony.ims.aidl.IImsRcsFeature
       methods:
@@ -1393,10 +2251,14 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: getFeatureState
           transaction_code_offset: 1
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: addCapabilityCallback
           transaction_code_offset: 2
           oneway: true
@@ -1404,8 +2266,14 @@ interfaces:
             - name: c
               type:
                 name: IImsCapabilityCallback
+                binding:
+                    canonical: android.telephony.ims.aidl.IImsCapabilityCallback
+                    package: android.telephony.ims.aidl
+                    type: IImsCapabilityCallback
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: removeCapabilityCallback
           transaction_code_offset: 3
           oneway: true
@@ -1413,8 +2281,14 @@ interfaces:
             - name: c
               type:
                 name: IImsCapabilityCallback
+                binding:
+                    canonical: android.telephony.ims.aidl.IImsCapabilityCallback
+                    package: android.telephony.ims.aidl
+                    type: IImsCapabilityCallback
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: changeCapabilitiesConfiguration
           transaction_code_offset: 4
           oneway: true
@@ -1422,12 +2296,22 @@ interfaces:
             - name: r
               type:
                 name: CapabilityChangeRequest
+                binding:
+                    canonical: android.telephony.ims.feature.CapabilityChangeRequest
+                    package: android.telephony.ims.feature
+                    type: CapabilityChangeRequest
               direction: in
             - name: c
               type:
                 name: IImsCapabilityCallback
+                binding:
+                    canonical: android.telephony.ims.aidl.IImsCapabilityCallback
+                    package: android.telephony.ims.aidl
+                    type: IImsCapabilityCallback
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: queryCapabilityConfiguration
           transaction_code_offset: 5
           oneway: true
@@ -1435,14 +2319,24 @@ interfaces:
             - name: capability
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: radioTech
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: c
               type:
                 name: IImsCapabilityCallback
+                binding:
+                    canonical: android.telephony.ims.aidl.IImsCapabilityCallback
+                    package: android.telephony.ims.aidl
+                    type: IImsCapabilityCallback
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setCapabilityExchangeEventListener
           transaction_code_offset: 6
           oneway: true
@@ -1450,8 +2344,14 @@ interfaces:
             - name: listener
               type:
                 name: ICapabilityExchangeEventListener
+                binding:
+                    canonical: android.telephony.ims.aidl.ICapabilityExchangeEventListener
+                    package: android.telephony.ims.aidl
+                    type: ICapabilityExchangeEventListener
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: publishCapabilities
           transaction_code_offset: 7
           oneway: true
@@ -1459,12 +2359,20 @@ interfaces:
             - name: pidfXml
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: cb
               type:
                 name: IPublishResponseCallback
+                binding:
+                    canonical: android.telephony.ims.aidl.IPublishResponseCallback
+                    package: android.telephony.ims.aidl
+                    type: IPublishResponseCallback
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: subscribeForCapabilities
           transaction_code_offset: 8
           oneway: true
@@ -1472,14 +2380,26 @@ interfaces:
             - name: uris
               type:
                 name: List
+                binding:
+                    canonical: List
                 type_args:
                     - name: Uri
+                      binding:
+                        canonical: android.net.Uri
+                        package: android.net
+                        type: Uri
               direction: in
             - name: cb
               type:
                 name: ISubscribeResponseCallback
+                binding:
+                    canonical: android.telephony.ims.aidl.ISubscribeResponseCallback
+                    package: android.telephony.ims.aidl
+                    type: ISubscribeResponseCallback
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: sendOptionsCapabilityRequest
           transaction_code_offset: 9
           oneway: true
@@ -1487,18 +2407,32 @@ interfaces:
             - name: contactUri
               type:
                 name: Uri
+                binding:
+                    canonical: android.net.Uri
+                    package: android.net
+                    type: Uri
               direction: in
             - name: myCapabilities
               type:
                 name: List
+                binding:
+                    canonical: List
                 type_args:
                     - name: String
+                      binding:
+                        canonical: String
               direction: in
             - name: cb
               type:
                 name: IOptionsResponseCallback
+                binding:
+                    canonical: android.telephony.ims.aidl.IOptionsResponseCallback
+                    package: android.telephony.ims.aidl
+                    type: IOptionsResponseCallback
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IImsRegistration
       descriptor: android.telephony.ims.aidl.IImsRegistration
       methods:
@@ -1506,6 +2440,8 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: addRegistrationCallback
           transaction_code_offset: 1
           oneway: true
@@ -1513,8 +2449,14 @@ interfaces:
             - name: c
               type:
                 name: IImsRegistrationCallback
+                binding:
+                    canonical: android.telephony.ims.aidl.IImsRegistrationCallback
+                    package: android.telephony.ims.aidl
+                    type: IImsRegistrationCallback
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: removeRegistrationCallback
           transaction_code_offset: 2
           oneway: true
@@ -1522,8 +2464,14 @@ interfaces:
             - name: c
               type:
                 name: IImsRegistrationCallback
+                binding:
+                    canonical: android.telephony.ims.aidl.IImsRegistrationCallback
+                    package: android.telephony.ims.aidl
+                    type: IImsRegistrationCallback
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: addEmergencyRegistrationCallback
           transaction_code_offset: 3
           oneway: true
@@ -1531,8 +2479,14 @@ interfaces:
             - name: c
               type:
                 name: IImsRegistrationCallback
+                binding:
+                    canonical: android.telephony.ims.aidl.IImsRegistrationCallback
+                    package: android.telephony.ims.aidl
+                    type: IImsRegistrationCallback
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: removeEmergencyRegistrationCallback
           transaction_code_offset: 4
           oneway: true
@@ -1540,8 +2494,14 @@ interfaces:
             - name: c
               type:
                 name: IImsRegistrationCallback
+                binding:
+                    canonical: android.telephony.ims.aidl.IImsRegistrationCallback
+                    package: android.telephony.ims.aidl
+                    type: IImsRegistrationCallback
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: triggerFullNetworkRegistration
           transaction_code_offset: 5
           oneway: true
@@ -1549,21 +2509,31 @@ interfaces:
             - name: sipCode
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: sipReason
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: triggerUpdateSipDelegateRegistration
           transaction_code_offset: 6
           oneway: true
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: triggerSipDelegateDeregistration
           transaction_code_offset: 7
           oneway: true
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: triggerDeregistration
           transaction_code_offset: 8
           oneway: true
@@ -1571,8 +2541,12 @@ interfaces:
             - name: reason
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IImsRegistrationCallback
       descriptor: android.telephony.ims.aidl.IImsRegistrationCallback
       oneway: true
@@ -1583,74 +2557,124 @@ interfaces:
             - name: attr
               type:
                 name: ImsRegistrationAttributes
+                binding:
+                    canonical: android.telephony.ims.ImsRegistrationAttributes
+                    package: android.telephony.ims
+                    type: ImsRegistrationAttributes
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onRegistering
           transaction_code_offset: 1
           params:
             - name: attr
               type:
                 name: ImsRegistrationAttributes
+                binding:
+                    canonical: android.telephony.ims.ImsRegistrationAttributes
+                    package: android.telephony.ims
+                    type: ImsRegistrationAttributes
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onDeregistered
           transaction_code_offset: 2
           params:
             - name: info
               type:
                 name: ImsReasonInfo
+                binding:
+                    canonical: android.telephony.ims.ImsReasonInfo
+                    package: android.telephony.ims
+                    type: ImsReasonInfo
               direction: in
             - name: suggestedAction
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: imsRadioTech
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onDeregisteredWithDetails
           transaction_code_offset: 3
           params:
             - name: info
               type:
                 name: ImsReasonInfo
+                binding:
+                    canonical: android.telephony.ims.ImsReasonInfo
+                    package: android.telephony.ims
+                    type: ImsReasonInfo
               direction: in
             - name: suggestedAction
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: imsRadioTech
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: detail
               type:
                 name: SipDetails
+                binding:
+                    canonical: android.telephony.ims.SipDetails
+                    package: android.telephony.ims
+                    type: SipDetails
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onTechnologyChangeFailed
           transaction_code_offset: 4
           params:
             - name: imsRadioTech
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: info
               type:
                 name: ImsReasonInfo
+                binding:
+                    canonical: android.telephony.ims.ImsReasonInfo
+                    package: android.telephony.ims
+                    type: ImsReasonInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onSubscriberAssociatedUriChanged
           transaction_code_offset: 5
           params:
             - name: uris
               type:
                 name: Uri
+                binding:
+                    canonical: android.net.Uri
+                    package: android.net
+                    type: Uri
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IImsServiceController
       descriptor: android.telephony.ims.aidl.IImsServiceController
       methods:
@@ -1660,124 +2684,210 @@ interfaces:
             - name: l
               type:
                 name: IImsServiceControllerListener
+                binding:
+                    canonical: android.telephony.ims.aidl.IImsServiceControllerListener
+                    package: android.telephony.ims.aidl
+                    type: IImsServiceControllerListener
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: createMmTelFeature
           transaction_code_offset: 1
           params:
             - name: slotId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: subId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: IImsMmTelFeature
+            binding:
+                canonical: android.telephony.ims.aidl.IImsMmTelFeature
+                package: android.telephony.ims.aidl
+                type: IImsMmTelFeature
         - name: createEmergencyOnlyMmTelFeature
           transaction_code_offset: 2
           params:
             - name: slotId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: IImsMmTelFeature
+            binding:
+                canonical: android.telephony.ims.aidl.IImsMmTelFeature
+                package: android.telephony.ims.aidl
+                type: IImsMmTelFeature
         - name: createRcsFeature
           transaction_code_offset: 3
           params:
             - name: slotId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: subId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: IImsRcsFeature
+            binding:
+                canonical: android.telephony.ims.aidl.IImsRcsFeature
+                package: android.telephony.ims.aidl
+                type: IImsRcsFeature
         - name: querySupportedImsFeatures
           transaction_code_offset: 4
           return_type:
             name: ImsFeatureConfiguration
+            binding:
+                canonical: android.telephony.ims.stub.ImsFeatureConfiguration
+                package: android.telephony.ims.stub
+                type: ImsFeatureConfiguration
         - name: getImsServiceCapabilities
           transaction_code_offset: 5
           return_type:
             name: long
+            binding:
+                canonical: long
         - name: addFeatureStatusCallback
           transaction_code_offset: 6
           params:
             - name: slotId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: featureType
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: c
               type:
                 name: IImsFeatureStatusCallback
+                binding:
+                    canonical: com.android.ims.internal.IImsFeatureStatusCallback
+                    package: com.android.ims.internal
+                    type: IImsFeatureStatusCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: removeFeatureStatusCallback
           transaction_code_offset: 7
           params:
             - name: slotId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: featureType
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: c
               type:
                 name: IImsFeatureStatusCallback
+                binding:
+                    canonical: com.android.ims.internal.IImsFeatureStatusCallback
+                    package: com.android.ims.internal
+                    type: IImsFeatureStatusCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: notifyImsServiceReadyForFeatureCreation
           transaction_code_offset: 8
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: removeImsFeature
           transaction_code_offset: 9
           params:
             - name: slotId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: featureType
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: changeSubId
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getConfig
           transaction_code_offset: 10
           params:
             - name: slotId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: subId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: IImsConfig
+            binding:
+                canonical: android.telephony.ims.aidl.IImsConfig
+                package: android.telephony.ims.aidl
+                type: IImsConfig
         - name: getRegistration
           transaction_code_offset: 11
           params:
             - name: slotId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: subId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: IImsRegistration
+            binding:
+                canonical: android.telephony.ims.aidl.IImsRegistration
+                package: android.telephony.ims.aidl
+                type: IImsRegistration
         - name: getSipTransport
           transaction_code_offset: 12
           params:
             - name: slotId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: ISipTransport
+            binding:
+                canonical: android.telephony.ims.aidl.ISipTransport
+                package: android.telephony.ims.aidl
+                type: ISipTransport
         - name: enableIms
           transaction_code_offset: 13
           oneway: true
@@ -1785,11 +2895,17 @@ interfaces:
             - name: slotId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: subId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: disableIms
           transaction_code_offset: 14
           oneway: true
@@ -1797,11 +2913,17 @@ interfaces:
             - name: slotId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: subId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: resetIms
           transaction_code_offset: 15
           oneway: true
@@ -1809,11 +2931,17 @@ interfaces:
             - name: slotId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: subId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IImsServiceControllerListener
       descriptor: android.telephony.ims.aidl.IImsServiceControllerListener
       oneway: true
@@ -1824,9 +2952,15 @@ interfaces:
             - name: c
               type:
                 name: ImsFeatureConfiguration
+                binding:
+                    canonical: android.telephony.ims.stub.ImsFeatureConfiguration
+                    package: android.telephony.ims.stub
+                    type: ImsFeatureConfiguration
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IImsSmsListener
       descriptor: android.telephony.ims.aidl.IImsSmsListener
       oneway: true
@@ -1837,68 +2971,104 @@ interfaces:
             - name: token
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: messageRef
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: status
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: reason
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: networkErrorCode
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onSmsStatusReportReceived
           transaction_code_offset: 1
           params:
             - name: token
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: format
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: pdu
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onSmsReceived
           transaction_code_offset: 2
           params:
             - name: token
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: format
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: pdu
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onMemoryAvailableResult
           transaction_code_offset: 3
           params:
             - name: token
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: status
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: networkErrorCode
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IImsTrafficSessionCallback
       descriptor: android.telephony.ims.aidl.IImsTrafficSessionCallback
       oneway: true
@@ -1907,15 +3077,23 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onError
           transaction_code_offset: 1
           params:
             - name: info
               type:
                 name: ConnectionFailureInfo
+                binding:
+                    canonical: android.telephony.ims.feature.ConnectionFailureInfo
+                    package: android.telephony.ims.feature
+                    type: ConnectionFailureInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IOptionsRequestCallback
       descriptor: android.telephony.ims.aidl.IOptionsRequestCallback
       oneway: true
@@ -1926,23 +3104,37 @@ interfaces:
             - name: ownCapabilities
               type:
                 name: RcsContactUceCapability
+                binding:
+                    canonical: android.telephony.ims.RcsContactUceCapability
+                    package: android.telephony.ims
+                    type: RcsContactUceCapability
               direction: in
             - name: isBlocked
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: respondToCapabilityRequestWithError
           transaction_code_offset: 1
           params:
             - name: code
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: reason
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IOptionsResponseCallback
       descriptor: android.telephony.ims.aidl.IOptionsResponseCallback
       oneway: true
@@ -1953,25 +3145,39 @@ interfaces:
             - name: code
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onNetworkResponse
           transaction_code_offset: 1
           params:
             - name: code
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: reason
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: theirCaps
               type:
                 name: List
+                binding:
+                    canonical: List
                 type_args:
                     - name: String
+                      binding:
+                        canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IPublishResponseCallback
       descriptor: android.telephony.ims.aidl.IPublishResponseCallback
       oneway: true
@@ -1982,17 +3188,27 @@ interfaces:
             - name: code
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onNetworkResponse
           transaction_code_offset: 1
           params:
             - name: details
               type:
                 name: SipDetails
+                binding:
+                    canonical: android.telephony.ims.SipDetails
+                    package: android.telephony.ims
+                    type: SipDetails
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IRcsConfigCallback
       descriptor: android.telephony.ims.aidl.IRcsConfigCallback
       oneway: true
@@ -2003,39 +3219,57 @@ interfaces:
             - name: config
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onAutoConfigurationErrorReceived
           transaction_code_offset: 1
           params:
             - name: errorCode
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: errorString
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onConfigurationReset
           transaction_code_offset: 2
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onRemoved
           transaction_code_offset: 3
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onPreProvisioningReceived
           transaction_code_offset: 4
           params:
             - name: config
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IRcsUceControllerCallback
       descriptor: android.telephony.ims.aidl.IRcsUceControllerCallback
       oneway: true
@@ -2046,35 +3280,59 @@ interfaces:
             - name: contactCapabilities
               type:
                 name: List
+                binding:
+                    canonical: List
                 type_args:
                     - name: RcsContactUceCapability
+                      binding:
+                        canonical: android.telephony.ims.RcsContactUceCapability
+                        package: android.telephony.ims
+                        type: RcsContactUceCapability
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onComplete
           transaction_code_offset: 1
           params:
             - name: details
               type:
                 name: SipDetails
+                binding:
+                    canonical: android.telephony.ims.SipDetails
+                    package: android.telephony.ims
+                    type: SipDetails
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onError
           transaction_code_offset: 2
           params:
             - name: errorCode
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: retryAfterMilliseconds
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: details
               type:
                 name: SipDetails
+                binding:
+                    canonical: android.telephony.ims.SipDetails
+                    package: android.telephony.ims
+                    type: SipDetails
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IRcsUcePublishStateCallback
       descriptor: android.telephony.ims.aidl.IRcsUcePublishStateCallback
       oneway: true
@@ -2085,9 +3343,15 @@ interfaces:
             - name: attributes
               type:
                 name: PublishAttributes
+                binding:
+                    canonical: android.telephony.ims.PublishAttributes
+                    package: android.telephony.ims
+                    type: PublishAttributes
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: ISipDelegate
       descriptor: android.telephony.ims.aidl.ISipDelegate
       oneway: true
@@ -2098,42 +3362,64 @@ interfaces:
             - name: sipMessage
               type:
                 name: SipMessage
+                binding:
+                    canonical: android.telephony.ims.SipMessage
+                    package: android.telephony.ims
+                    type: SipMessage
               direction: in
             - name: configVersion
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: notifyMessageReceived
           transaction_code_offset: 1
           params:
             - name: viaTransactionId
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: notifyMessageReceiveError
           transaction_code_offset: 2
           params:
             - name: viaTransactionId
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: reason
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: cleanupSession
           transaction_code_offset: 3
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: ISipDelegateConnectionStateCallback
       descriptor: android.telephony.ims.aidl.ISipDelegateConnectionStateCallback
       oneway: true
@@ -2144,49 +3430,83 @@ interfaces:
             - name: c
               type:
                 name: ISipDelegate
+                binding:
+                    canonical: android.telephony.ims.aidl.ISipDelegate
+                    package: android.telephony.ims.aidl
+                    type: ISipDelegate
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onFeatureTagStatusChanged
           transaction_code_offset: 1
           params:
             - name: registrationState
               type:
                 name: DelegateRegistrationState
+                binding:
+                    canonical: android.telephony.ims.DelegateRegistrationState
+                    package: android.telephony.ims
+                    type: DelegateRegistrationState
               direction: in
             - name: deniedFeatureTags
               type:
                 name: List
+                binding:
+                    canonical: List
                 type_args:
                     - name: FeatureTagState
+                      binding:
+                        canonical: android.telephony.ims.FeatureTagState
+                        package: android.telephony.ims
+                        type: FeatureTagState
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onImsConfigurationChanged
           transaction_code_offset: 2
           params:
             - name: registeredSipConfig
               type:
                 name: SipDelegateImsConfiguration
+                binding:
+                    canonical: android.telephony.ims.SipDelegateImsConfiguration
+                    package: android.telephony.ims
+                    type: SipDelegateImsConfiguration
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onConfigurationChanged
           transaction_code_offset: 3
           params:
             - name: registeredSipConfig
               type:
                 name: SipDelegateConfiguration
+                binding:
+                    canonical: android.telephony.ims.SipDelegateConfiguration
+                    package: android.telephony.ims
+                    type: SipDelegateConfiguration
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onDestroyed
           transaction_code_offset: 4
           params:
             - name: reason
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: ISipDelegateMessageCallback
       descriptor: android.telephony.ims.aidl.ISipDelegateMessageCallback
       oneway: true
@@ -2197,30 +3517,46 @@ interfaces:
             - name: message
               type:
                 name: SipMessage
+                binding:
+                    canonical: android.telephony.ims.SipMessage
+                    package: android.telephony.ims
+                    type: SipMessage
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onMessageSent
           transaction_code_offset: 1
           params:
             - name: viaTransactionId
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onMessageSendFailure
           transaction_code_offset: 2
           params:
             - name: viaTransactionId
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: reason
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: ISipDelegateStateCallback
       descriptor: android.telephony.ims.aidl.ISipDelegateStateCallback
       oneway: true
@@ -2231,49 +3567,83 @@ interfaces:
             - name: c
               type:
                 name: ISipDelegate
+                binding:
+                    canonical: android.telephony.ims.aidl.ISipDelegate
+                    package: android.telephony.ims.aidl
+                    type: ISipDelegate
             - name: deniedFeatureTags
               type:
                 name: List
+                binding:
+                    canonical: List
                 type_args:
                     - name: FeatureTagState
+                      binding:
+                        canonical: android.telephony.ims.FeatureTagState
+                        package: android.telephony.ims
+                        type: FeatureTagState
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onFeatureTagRegistrationChanged
           transaction_code_offset: 1
           params:
             - name: registrationState
               type:
                 name: DelegateRegistrationState
+                binding:
+                    canonical: android.telephony.ims.DelegateRegistrationState
+                    package: android.telephony.ims
+                    type: DelegateRegistrationState
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onImsConfigurationChanged
           transaction_code_offset: 2
           params:
             - name: registeredSipConfig
               type:
                 name: SipDelegateImsConfiguration
+                binding:
+                    canonical: android.telephony.ims.SipDelegateImsConfiguration
+                    package: android.telephony.ims
+                    type: SipDelegateImsConfiguration
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onConfigurationChanged
           transaction_code_offset: 3
           params:
             - name: registeredSipConfig
               type:
                 name: SipDelegateConfiguration
+                binding:
+                    canonical: android.telephony.ims.SipDelegateConfiguration
+                    package: android.telephony.ims
+                    type: SipDelegateConfiguration
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onDestroyed
           transaction_code_offset: 4
           params:
             - name: reason
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: ISipTransport
       descriptor: android.telephony.ims.aidl.ISipTransport
       oneway: true
@@ -2284,29 +3654,53 @@ interfaces:
             - name: subId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: request
               type:
                 name: DelegateRequest
+                binding:
+                    canonical: android.telephony.ims.DelegateRequest
+                    package: android.telephony.ims
+                    type: DelegateRequest
               direction: in
             - name: dc
               type:
                 name: ISipDelegateStateCallback
+                binding:
+                    canonical: android.telephony.ims.aidl.ISipDelegateStateCallback
+                    package: android.telephony.ims.aidl
+                    type: ISipDelegateStateCallback
             - name: mc
               type:
                 name: ISipDelegateMessageCallback
+                binding:
+                    canonical: android.telephony.ims.aidl.ISipDelegateMessageCallback
+                    package: android.telephony.ims.aidl
+                    type: ISipDelegateMessageCallback
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: destroySipDelegate
           transaction_code_offset: 1
           params:
             - name: delegate
               type:
                 name: ISipDelegate
+                binding:
+                    canonical: android.telephony.ims.aidl.ISipDelegate
+                    package: android.telephony.ims.aidl
+                    type: ISipDelegate
             - name: reason
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: ISrvccStartedCallback
       descriptor: android.telephony.ims.aidl.ISrvccStartedCallback
       oneway: true
@@ -2317,11 +3711,19 @@ interfaces:
             - name: profiles
               type:
                 name: List
+                binding:
+                    canonical: List
                 type_args:
                     - name: SrvccCall
+                      binding:
+                        canonical: android.telephony.ims.SrvccCall
+                        package: android.telephony.ims
+                        type: SrvccCall
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: ISubscribeResponseCallback
       descriptor: android.telephony.ims.aidl.ISubscribeResponseCallback
       oneway: true
@@ -2332,48 +3734,78 @@ interfaces:
             - name: code
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onNetworkResponse
           transaction_code_offset: 1
           params:
             - name: detail
               type:
                 name: SipDetails
+                binding:
+                    canonical: android.telephony.ims.SipDetails
+                    package: android.telephony.ims
+                    type: SipDetails
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onNotifyCapabilitiesUpdate
           transaction_code_offset: 2
           params:
             - name: pidfXmls
               type:
                 name: List
+                binding:
+                    canonical: List
                 type_args:
                     - name: String
+                      binding:
+                        canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onResourceTerminated
           transaction_code_offset: 3
           params:
             - name: uriTerminatedReason
               type:
                 name: List
+                binding:
+                    canonical: List
                 type_args:
                     - name: RcsContactTerminatedReason
+                      binding:
+                        canonical: android.telephony.ims.RcsContactTerminatedReason
+                        package: android.telephony.ims
+                        type: RcsContactTerminatedReason
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onTerminated
           transaction_code_offset: 4
           params:
             - name: reason
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: retryAfterMilliseconds
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: void
+            binding:
+                canonical: void

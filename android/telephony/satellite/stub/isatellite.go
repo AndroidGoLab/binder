@@ -112,6 +112,10 @@ func (p *SatelliteProxy) SetSatelliteListener(
 	listener ISatelliteListener,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISatellite)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISatellite, MethodISatelliteSetSatelliteListener)
@@ -119,13 +123,17 @@ func (p *SatelliteProxy) SetSatelliteListener(
 		"Landroid/telephony/satellite/stub/ISatelliteListener;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -146,6 +154,10 @@ func (p *SatelliteProxy) RequestSatelliteListeningEnabled(
 	resultCallback telephony.IIntegerConsumer,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISatellite)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISatellite, MethodISatelliteRequestSatelliteListeningEnabled)
@@ -157,7 +169,9 @@ func (p *SatelliteProxy) RequestSatelliteListeningEnabled(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(enable)
 		_data.WriteInt32(timeout)
-		binder.WriteBinderToParcel(ctx, _data, resultCallback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(resultCallback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -167,7 +181,9 @@ func (p *SatelliteProxy) RequestSatelliteListeningEnabled(
 			case 1:
 				_data.WriteInt32(timeout)
 			case 2:
-				binder.WriteBinderToParcel(ctx, _data, resultCallback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(resultCallback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -187,6 +203,10 @@ func (p *SatelliteProxy) EnableCellularModemWhileSatelliteModeIsOn(
 	errorCallback telephony.IIntegerConsumer,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISatellite)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISatellite, MethodISatelliteEnableCellularModemWhileSatelliteModeIsOn)
@@ -196,7 +216,9 @@ func (p *SatelliteProxy) EnableCellularModemWhileSatelliteModeIsOn(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(enabled)
-		binder.WriteBinderToParcel(ctx, _data, errorCallback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(errorCallback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -204,7 +226,9 @@ func (p *SatelliteProxy) EnableCellularModemWhileSatelliteModeIsOn(
 			case 0:
 				_data.WriteBool(enabled)
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, errorCallback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(errorCallback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -226,6 +250,10 @@ func (p *SatelliteProxy) RequestSatelliteEnabled(
 	resultCallback telephony.IIntegerConsumer,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISatellite)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISatellite, MethodISatelliteRequestSatelliteEnabled)
@@ -239,7 +267,9 @@ func (p *SatelliteProxy) RequestSatelliteEnabled(
 		_data.WriteBool(enableSatellite)
 		_data.WriteBool(enableDemoMode)
 		_data.WriteBool(isEmergency)
-		binder.WriteBinderToParcel(ctx, _data, resultCallback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(resultCallback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -251,7 +281,9 @@ func (p *SatelliteProxy) RequestSatelliteEnabled(
 			case 2:
 				_data.WriteBool(isEmergency)
 			case 3:
-				binder.WriteBinderToParcel(ctx, _data, resultCallback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(resultCallback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -271,6 +303,10 @@ func (p *SatelliteProxy) RequestIsSatelliteEnabled(
 	callback telephony.IBooleanConsumer,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISatellite)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISatellite, MethodISatelliteRequestIsSatelliteEnabled)
@@ -279,16 +315,24 @@ func (p *SatelliteProxy) RequestIsSatelliteEnabled(
 		"Landroid/telephony/IBooleanConsumer;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, resultCallback.AsBinder(), p.Remote.Transport())
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(resultCallback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, resultCallback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(resultCallback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -308,6 +352,10 @@ func (p *SatelliteProxy) RequestIsSatelliteSupported(
 	callback telephony.IBooleanConsumer,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISatellite)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISatellite, MethodISatelliteRequestIsSatelliteSupported)
@@ -316,16 +364,24 @@ func (p *SatelliteProxy) RequestIsSatelliteSupported(
 		"Landroid/telephony/IBooleanConsumer;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, resultCallback.AsBinder(), p.Remote.Transport())
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(resultCallback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, resultCallback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(resultCallback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -345,6 +401,10 @@ func (p *SatelliteProxy) RequestSatelliteCapabilities(
 	callback ISatelliteCapabilitiesConsumer,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISatellite)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISatellite, MethodISatelliteRequestSatelliteCapabilities)
@@ -353,16 +413,24 @@ func (p *SatelliteProxy) RequestSatelliteCapabilities(
 		"Landroid/telephony/satellite/stub/ISatelliteCapabilitiesConsumer;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, resultCallback.AsBinder(), p.Remote.Transport())
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(resultCallback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, resultCallback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(resultCallback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -381,6 +449,10 @@ func (p *SatelliteProxy) StartSendingSatellitePointingInfo(
 	resultCallback telephony.IIntegerConsumer,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISatellite)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISatellite, MethodISatelliteStartSendingSatellitePointingInfo)
@@ -388,13 +460,17 @@ func (p *SatelliteProxy) StartSendingSatellitePointingInfo(
 		"Landroid/telephony/IIntegerConsumer;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, resultCallback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(resultCallback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, resultCallback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(resultCallback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -413,6 +489,10 @@ func (p *SatelliteProxy) StopSendingSatellitePointingInfo(
 	resultCallback telephony.IIntegerConsumer,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISatellite)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISatellite, MethodISatelliteStopSendingSatellitePointingInfo)
@@ -420,13 +500,17 @@ func (p *SatelliteProxy) StopSendingSatellitePointingInfo(
 		"Landroid/telephony/IIntegerConsumer;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, resultCallback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(resultCallback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, resultCallback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(resultCallback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -447,6 +531,10 @@ func (p *SatelliteProxy) ProvisionSatelliteService(
 	resultCallback telephony.IIntegerConsumer,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISatellite)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISatellite, MethodISatelliteProvisionSatelliteService)
@@ -458,7 +546,9 @@ func (p *SatelliteProxy) ProvisionSatelliteService(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(token)
 		_data.WriteByteArray(provisionData)
-		binder.WriteBinderToParcel(ctx, _data, resultCallback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(resultCallback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -468,7 +558,9 @@ func (p *SatelliteProxy) ProvisionSatelliteService(
 			case 1:
 				_data.WriteByteArray(provisionData)
 			case 2:
-				binder.WriteBinderToParcel(ctx, _data, resultCallback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(resultCallback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -488,6 +580,10 @@ func (p *SatelliteProxy) DeprovisionSatelliteService(
 	resultCallback telephony.IIntegerConsumer,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISatellite)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISatellite, MethodISatelliteDeprovisionSatelliteService)
@@ -497,7 +593,9 @@ func (p *SatelliteProxy) DeprovisionSatelliteService(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(token)
-		binder.WriteBinderToParcel(ctx, _data, resultCallback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(resultCallback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -505,7 +603,9 @@ func (p *SatelliteProxy) DeprovisionSatelliteService(
 			case 0:
 				_data.WriteString16(token)
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, resultCallback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(resultCallback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -525,6 +625,10 @@ func (p *SatelliteProxy) RequestIsSatelliteProvisioned(
 	callback telephony.IBooleanConsumer,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISatellite)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISatellite, MethodISatelliteRequestIsSatelliteProvisioned)
@@ -533,16 +637,24 @@ func (p *SatelliteProxy) RequestIsSatelliteProvisioned(
 		"Landroid/telephony/IBooleanConsumer;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, resultCallback.AsBinder(), p.Remote.Transport())
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(resultCallback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, resultCallback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(resultCallback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -561,6 +673,10 @@ func (p *SatelliteProxy) PollPendingSatelliteDatagrams(
 	resultCallback telephony.IIntegerConsumer,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISatellite)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISatellite, MethodISatellitePollPendingSatelliteDatagrams)
@@ -568,13 +684,17 @@ func (p *SatelliteProxy) PollPendingSatelliteDatagrams(
 		"Landroid/telephony/IIntegerConsumer;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, resultCallback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(resultCallback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, resultCallback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(resultCallback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -595,6 +715,10 @@ func (p *SatelliteProxy) SendSatelliteDatagram(
 	resultCallback telephony.IIntegerConsumer,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISatellite)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISatellite, MethodISatelliteSendSatelliteDatagram)
@@ -605,24 +729,28 @@ func (p *SatelliteProxy) SendSatelliteDatagram(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := datagram.MarshalParcel(_data); _err != nil {
+		if _err := datagram.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteBool(isEmergency)
-		binder.WriteBinderToParcel(ctx, _data, resultCallback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(resultCallback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := datagram.MarshalParcel(_data); _err != nil {
+				if _err := datagram.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteBool(isEmergency)
 			case 2:
-				binder.WriteBinderToParcel(ctx, _data, resultCallback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(resultCallback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -642,6 +770,10 @@ func (p *SatelliteProxy) RequestSatelliteModemState(
 	callback telephony.IIntegerConsumer,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISatellite)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISatellite, MethodISatelliteRequestSatelliteModemState)
@@ -650,16 +782,24 @@ func (p *SatelliteProxy) RequestSatelliteModemState(
 		"Landroid/telephony/IIntegerConsumer;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, resultCallback.AsBinder(), p.Remote.Transport())
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(resultCallback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, resultCallback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(resultCallback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -679,6 +819,10 @@ func (p *SatelliteProxy) RequestTimeForNextSatelliteVisibility(
 	callback telephony.IIntegerConsumer,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISatellite)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISatellite, MethodISatelliteRequestTimeForNextSatelliteVisibility)
@@ -687,16 +831,24 @@ func (p *SatelliteProxy) RequestTimeForNextSatelliteVisibility(
 		"Landroid/telephony/IIntegerConsumer;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, resultCallback.AsBinder(), p.Remote.Transport())
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(resultCallback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, resultCallback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(resultCallback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -718,6 +870,10 @@ func (p *SatelliteProxy) SetSatellitePlmn(
 	resultCallback telephony.IIntegerConsumer,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISatellite)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISatellite, MethodISatelliteSetSatellitePlmn)
@@ -745,7 +901,9 @@ func (p *SatelliteProxy) SetSatellitePlmn(
 				_data.WriteString16(_item)
 			}
 		}
-		binder.WriteBinderToParcel(ctx, _data, resultCallback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(resultCallback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -771,7 +929,9 @@ func (p *SatelliteProxy) SetSatellitePlmn(
 					}
 				}
 			case 3:
-				binder.WriteBinderToParcel(ctx, _data, resultCallback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(resultCallback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -792,6 +952,10 @@ func (p *SatelliteProxy) SetSatelliteEnabledForCarrier(
 	callback telephony.IIntegerConsumer,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISatellite)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISatellite, MethodISatelliteSetSatelliteEnabledForCarrier)
@@ -803,7 +967,9 @@ func (p *SatelliteProxy) SetSatelliteEnabledForCarrier(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(simSlot)
 		_data.WriteBool(satelliteEnabled)
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -813,7 +979,9 @@ func (p *SatelliteProxy) SetSatelliteEnabledForCarrier(
 			case 1:
 				_data.WriteBool(satelliteEnabled)
 			case 2:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -834,6 +1002,10 @@ func (p *SatelliteProxy) RequestIsSatelliteEnabledForCarrier(
 	callback telephony.IBooleanConsumer,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISatellite)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISatellite, MethodISatelliteRequestIsSatelliteEnabledForCarrier)
@@ -844,8 +1016,12 @@ func (p *SatelliteProxy) RequestIsSatelliteEnabledForCarrier(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(simSlot)
-		binder.WriteBinderToParcel(ctx, _data, resultCallback.AsBinder(), p.Remote.Transport())
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(resultCallback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -853,9 +1029,13 @@ func (p *SatelliteProxy) RequestIsSatelliteEnabledForCarrier(
 			case 0:
 				_data.WriteInt32(simSlot)
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, resultCallback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(resultCallback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 2:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -875,6 +1055,10 @@ func (p *SatelliteProxy) RequestSignalStrength(
 	callback INtnSignalStrengthConsumer,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISatellite)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISatellite, MethodISatelliteRequestSignalStrength)
@@ -883,16 +1067,24 @@ func (p *SatelliteProxy) RequestSignalStrength(
 		"Landroid/telephony/satellite/stub/INtnSignalStrengthConsumer;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, resultCallback.AsBinder(), p.Remote.Transport())
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(resultCallback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, resultCallback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(resultCallback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -911,6 +1103,10 @@ func (p *SatelliteProxy) StartSendingNtnSignalStrength(
 	resultCallback telephony.IIntegerConsumer,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISatellite)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISatellite, MethodISatelliteStartSendingNtnSignalStrength)
@@ -918,13 +1114,17 @@ func (p *SatelliteProxy) StartSendingNtnSignalStrength(
 		"Landroid/telephony/IIntegerConsumer;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, resultCallback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(resultCallback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, resultCallback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(resultCallback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -943,6 +1143,10 @@ func (p *SatelliteProxy) StopSendingNtnSignalStrength(
 	resultCallback telephony.IIntegerConsumer,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISatellite)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISatellite, MethodISatelliteStopSendingNtnSignalStrength)
@@ -950,13 +1154,17 @@ func (p *SatelliteProxy) StopSendingNtnSignalStrength(
 		"Landroid/telephony/IIntegerConsumer;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, resultCallback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(resultCallback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, resultCallback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(resultCallback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -975,6 +1183,10 @@ func (p *SatelliteProxy) AbortSendingSatelliteDatagrams(
 	resultCallback telephony.IIntegerConsumer,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISatellite)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISatellite, MethodISatelliteAbortSendingSatelliteDatagrams)
@@ -982,13 +1194,17 @@ func (p *SatelliteProxy) AbortSendingSatelliteDatagrams(
 		"Landroid/telephony/IIntegerConsumer;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, resultCallback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(resultCallback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, resultCallback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(resultCallback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -1028,11 +1244,13 @@ func (s *SatelliteStub) OnTransaction(
 	case TransactionISatelliteSetSatelliteListener:
 		var _arg_listener ISatelliteListener
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = NewSatelliteListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = NewSatelliteListenerProxy(_listenerBinder)
+			}
 		}
 		_err := s.Impl.SetSatelliteListener(ctx, _arg_listener)
 		return nil, _err
@@ -1047,11 +1265,13 @@ func (s *SatelliteStub) OnTransaction(
 		}
 		var _arg_resultCallback telephony.IIntegerConsumer
 		{
-			_resultCallbackHandle, _err := _data.ReadStrongBinder()
+			_resultCallbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_resultCallback = telephony.NewIntegerConsumerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _resultCallbackHandle))
+			if _resultCallbackBinder != nil {
+				_arg_resultCallback = telephony.NewIntegerConsumerProxy(_resultCallbackBinder)
+			}
 		}
 		_err = s.Impl.RequestSatelliteListeningEnabled(ctx, _arg_enable, _arg_timeout, _arg_resultCallback)
 		return nil, _err
@@ -1062,11 +1282,13 @@ func (s *SatelliteStub) OnTransaction(
 		}
 		var _arg_errorCallback telephony.IIntegerConsumer
 		{
-			_errorCallbackHandle, _err := _data.ReadStrongBinder()
+			_errorCallbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_errorCallback = telephony.NewIntegerConsumerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _errorCallbackHandle))
+			if _errorCallbackBinder != nil {
+				_arg_errorCallback = telephony.NewIntegerConsumerProxy(_errorCallbackBinder)
+			}
 		}
 		_err = s.Impl.EnableCellularModemWhileSatelliteModeIsOn(ctx, _arg_enabled, _arg_errorCallback)
 		return nil, _err
@@ -1085,90 +1307,108 @@ func (s *SatelliteStub) OnTransaction(
 		}
 		var _arg_resultCallback telephony.IIntegerConsumer
 		{
-			_resultCallbackHandle, _err := _data.ReadStrongBinder()
+			_resultCallbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_resultCallback = telephony.NewIntegerConsumerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _resultCallbackHandle))
+			if _resultCallbackBinder != nil {
+				_arg_resultCallback = telephony.NewIntegerConsumerProxy(_resultCallbackBinder)
+			}
 		}
 		_err = s.Impl.RequestSatelliteEnabled(ctx, _arg_enableSatellite, _arg_enableDemoMode, _arg_isEmergency, _arg_resultCallback)
 		return nil, _err
 	case TransactionISatelliteRequestIsSatelliteEnabled:
 		var _arg_resultCallback telephony.IIntegerConsumer
 		{
-			_resultCallbackHandle, _err := _data.ReadStrongBinder()
+			_resultCallbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_resultCallback = telephony.NewIntegerConsumerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _resultCallbackHandle))
+			if _resultCallbackBinder != nil {
+				_arg_resultCallback = telephony.NewIntegerConsumerProxy(_resultCallbackBinder)
+			}
 		}
 		var _arg_callback telephony.IBooleanConsumer
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = telephony.NewBooleanConsumerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = telephony.NewBooleanConsumerProxy(_callbackBinder)
+			}
 		}
 		_err := s.Impl.RequestIsSatelliteEnabled(ctx, _arg_resultCallback, _arg_callback)
 		return nil, _err
 	case TransactionISatelliteRequestIsSatelliteSupported:
 		var _arg_resultCallback telephony.IIntegerConsumer
 		{
-			_resultCallbackHandle, _err := _data.ReadStrongBinder()
+			_resultCallbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_resultCallback = telephony.NewIntegerConsumerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _resultCallbackHandle))
+			if _resultCallbackBinder != nil {
+				_arg_resultCallback = telephony.NewIntegerConsumerProxy(_resultCallbackBinder)
+			}
 		}
 		var _arg_callback telephony.IBooleanConsumer
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = telephony.NewBooleanConsumerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = telephony.NewBooleanConsumerProxy(_callbackBinder)
+			}
 		}
 		_err := s.Impl.RequestIsSatelliteSupported(ctx, _arg_resultCallback, _arg_callback)
 		return nil, _err
 	case TransactionISatelliteRequestSatelliteCapabilities:
 		var _arg_resultCallback telephony.IIntegerConsumer
 		{
-			_resultCallbackHandle, _err := _data.ReadStrongBinder()
+			_resultCallbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_resultCallback = telephony.NewIntegerConsumerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _resultCallbackHandle))
+			if _resultCallbackBinder != nil {
+				_arg_resultCallback = telephony.NewIntegerConsumerProxy(_resultCallbackBinder)
+			}
 		}
 		var _arg_callback ISatelliteCapabilitiesConsumer
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewSatelliteCapabilitiesConsumerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewSatelliteCapabilitiesConsumerProxy(_callbackBinder)
+			}
 		}
 		_err := s.Impl.RequestSatelliteCapabilities(ctx, _arg_resultCallback, _arg_callback)
 		return nil, _err
 	case TransactionISatelliteStartSendingSatellitePointingInfo:
 		var _arg_resultCallback telephony.IIntegerConsumer
 		{
-			_resultCallbackHandle, _err := _data.ReadStrongBinder()
+			_resultCallbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_resultCallback = telephony.NewIntegerConsumerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _resultCallbackHandle))
+			if _resultCallbackBinder != nil {
+				_arg_resultCallback = telephony.NewIntegerConsumerProxy(_resultCallbackBinder)
+			}
 		}
 		_err := s.Impl.StartSendingSatellitePointingInfo(ctx, _arg_resultCallback)
 		return nil, _err
 	case TransactionISatelliteStopSendingSatellitePointingInfo:
 		var _arg_resultCallback telephony.IIntegerConsumer
 		{
-			_resultCallbackHandle, _err := _data.ReadStrongBinder()
+			_resultCallbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_resultCallback = telephony.NewIntegerConsumerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _resultCallbackHandle))
+			if _resultCallbackBinder != nil {
+				_arg_resultCallback = telephony.NewIntegerConsumerProxy(_resultCallbackBinder)
+			}
 		}
 		_err := s.Impl.StopSendingSatellitePointingInfo(ctx, _arg_resultCallback)
 		return nil, _err
@@ -1187,11 +1427,13 @@ func (s *SatelliteStub) OnTransaction(
 		}
 		var _arg_resultCallback telephony.IIntegerConsumer
 		{
-			_resultCallbackHandle, _err := _data.ReadStrongBinder()
+			_resultCallbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_resultCallback = telephony.NewIntegerConsumerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _resultCallbackHandle))
+			if _resultCallbackBinder != nil {
+				_arg_resultCallback = telephony.NewIntegerConsumerProxy(_resultCallbackBinder)
+			}
 		}
 		_err = s.Impl.ProvisionSatelliteService(ctx, _arg_token, _arg_provisionData, _arg_resultCallback)
 		return nil, _err
@@ -1202,41 +1444,49 @@ func (s *SatelliteStub) OnTransaction(
 		}
 		var _arg_resultCallback telephony.IIntegerConsumer
 		{
-			_resultCallbackHandle, _err := _data.ReadStrongBinder()
+			_resultCallbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_resultCallback = telephony.NewIntegerConsumerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _resultCallbackHandle))
+			if _resultCallbackBinder != nil {
+				_arg_resultCallback = telephony.NewIntegerConsumerProxy(_resultCallbackBinder)
+			}
 		}
 		_err = s.Impl.DeprovisionSatelliteService(ctx, _arg_token, _arg_resultCallback)
 		return nil, _err
 	case TransactionISatelliteRequestIsSatelliteProvisioned:
 		var _arg_resultCallback telephony.IIntegerConsumer
 		{
-			_resultCallbackHandle, _err := _data.ReadStrongBinder()
+			_resultCallbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_resultCallback = telephony.NewIntegerConsumerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _resultCallbackHandle))
+			if _resultCallbackBinder != nil {
+				_arg_resultCallback = telephony.NewIntegerConsumerProxy(_resultCallbackBinder)
+			}
 		}
 		var _arg_callback telephony.IBooleanConsumer
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = telephony.NewBooleanConsumerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = telephony.NewBooleanConsumerProxy(_callbackBinder)
+			}
 		}
 		_err := s.Impl.RequestIsSatelliteProvisioned(ctx, _arg_resultCallback, _arg_callback)
 		return nil, _err
 	case TransactionISatellitePollPendingSatelliteDatagrams:
 		var _arg_resultCallback telephony.IIntegerConsumer
 		{
-			_resultCallbackHandle, _err := _data.ReadStrongBinder()
+			_resultCallbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_resultCallback = telephony.NewIntegerConsumerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _resultCallbackHandle))
+			if _resultCallbackBinder != nil {
+				_arg_resultCallback = telephony.NewIntegerConsumerProxy(_resultCallbackBinder)
+			}
 		}
 		_err := s.Impl.PollPendingSatelliteDatagrams(ctx, _arg_resultCallback)
 		return nil, _err
@@ -1259,49 +1509,59 @@ func (s *SatelliteStub) OnTransaction(
 		}
 		var _arg_resultCallback telephony.IIntegerConsumer
 		{
-			_resultCallbackHandle, _err := _data.ReadStrongBinder()
+			_resultCallbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_resultCallback = telephony.NewIntegerConsumerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _resultCallbackHandle))
+			if _resultCallbackBinder != nil {
+				_arg_resultCallback = telephony.NewIntegerConsumerProxy(_resultCallbackBinder)
+			}
 		}
 		_err = s.Impl.SendSatelliteDatagram(ctx, _arg_datagram, _arg_isEmergency, _arg_resultCallback)
 		return nil, _err
 	case TransactionISatelliteRequestSatelliteModemState:
 		var _arg_resultCallback telephony.IIntegerConsumer
 		{
-			_resultCallbackHandle, _err := _data.ReadStrongBinder()
+			_resultCallbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_resultCallback = telephony.NewIntegerConsumerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _resultCallbackHandle))
+			if _resultCallbackBinder != nil {
+				_arg_resultCallback = telephony.NewIntegerConsumerProxy(_resultCallbackBinder)
+			}
 		}
 		var _arg_callback telephony.IIntegerConsumer
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = telephony.NewIntegerConsumerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = telephony.NewIntegerConsumerProxy(_callbackBinder)
+			}
 		}
 		_err := s.Impl.RequestSatelliteModemState(ctx, _arg_resultCallback, _arg_callback)
 		return nil, _err
 	case TransactionISatelliteRequestTimeForNextSatelliteVisibility:
 		var _arg_resultCallback telephony.IIntegerConsumer
 		{
-			_resultCallbackHandle, _err := _data.ReadStrongBinder()
+			_resultCallbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_resultCallback = telephony.NewIntegerConsumerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _resultCallbackHandle))
+			if _resultCallbackBinder != nil {
+				_arg_resultCallback = telephony.NewIntegerConsumerProxy(_resultCallbackBinder)
+			}
 		}
 		var _arg_callback telephony.IIntegerConsumer
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = telephony.NewIntegerConsumerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = telephony.NewIntegerConsumerProxy(_callbackBinder)
+			}
 		}
 		_err := s.Impl.RequestTimeForNextSatelliteVisibility(ctx, _arg_resultCallback, _arg_callback)
 		return nil, _err
@@ -1350,11 +1610,13 @@ func (s *SatelliteStub) OnTransaction(
 		}
 		var _arg_resultCallback telephony.IIntegerConsumer
 		{
-			_resultCallbackHandle, _err := _data.ReadStrongBinder()
+			_resultCallbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_resultCallback = telephony.NewIntegerConsumerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _resultCallbackHandle))
+			if _resultCallbackBinder != nil {
+				_arg_resultCallback = telephony.NewIntegerConsumerProxy(_resultCallbackBinder)
+			}
 		}
 		_err = s.Impl.SetSatellitePlmn(ctx, _arg_simSlot, _arg_carrierPlmnList, _arg_allSatellitePlmnList, _arg_resultCallback)
 		return nil, _err
@@ -1369,11 +1631,13 @@ func (s *SatelliteStub) OnTransaction(
 		}
 		var _arg_callback telephony.IIntegerConsumer
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = telephony.NewIntegerConsumerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = telephony.NewIntegerConsumerProxy(_callbackBinder)
+			}
 		}
 		_err = s.Impl.SetSatelliteEnabledForCarrier(ctx, _arg_simSlot, _arg_satelliteEnabled, _arg_callback)
 		return nil, _err
@@ -1384,71 +1648,85 @@ func (s *SatelliteStub) OnTransaction(
 		}
 		var _arg_resultCallback telephony.IIntegerConsumer
 		{
-			_resultCallbackHandle, _err := _data.ReadStrongBinder()
+			_resultCallbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_resultCallback = telephony.NewIntegerConsumerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _resultCallbackHandle))
+			if _resultCallbackBinder != nil {
+				_arg_resultCallback = telephony.NewIntegerConsumerProxy(_resultCallbackBinder)
+			}
 		}
 		var _arg_callback telephony.IBooleanConsumer
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = telephony.NewBooleanConsumerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = telephony.NewBooleanConsumerProxy(_callbackBinder)
+			}
 		}
 		_err = s.Impl.RequestIsSatelliteEnabledForCarrier(ctx, _arg_simSlot, _arg_resultCallback, _arg_callback)
 		return nil, _err
 	case TransactionISatelliteRequestSignalStrength:
 		var _arg_resultCallback telephony.IIntegerConsumer
 		{
-			_resultCallbackHandle, _err := _data.ReadStrongBinder()
+			_resultCallbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_resultCallback = telephony.NewIntegerConsumerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _resultCallbackHandle))
+			if _resultCallbackBinder != nil {
+				_arg_resultCallback = telephony.NewIntegerConsumerProxy(_resultCallbackBinder)
+			}
 		}
 		var _arg_callback INtnSignalStrengthConsumer
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewNtnSignalStrengthConsumerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewNtnSignalStrengthConsumerProxy(_callbackBinder)
+			}
 		}
 		_err := s.Impl.RequestSignalStrength(ctx, _arg_resultCallback, _arg_callback)
 		return nil, _err
 	case TransactionISatelliteStartSendingNtnSignalStrength:
 		var _arg_resultCallback telephony.IIntegerConsumer
 		{
-			_resultCallbackHandle, _err := _data.ReadStrongBinder()
+			_resultCallbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_resultCallback = telephony.NewIntegerConsumerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _resultCallbackHandle))
+			if _resultCallbackBinder != nil {
+				_arg_resultCallback = telephony.NewIntegerConsumerProxy(_resultCallbackBinder)
+			}
 		}
 		_err := s.Impl.StartSendingNtnSignalStrength(ctx, _arg_resultCallback)
 		return nil, _err
 	case TransactionISatelliteStopSendingNtnSignalStrength:
 		var _arg_resultCallback telephony.IIntegerConsumer
 		{
-			_resultCallbackHandle, _err := _data.ReadStrongBinder()
+			_resultCallbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_resultCallback = telephony.NewIntegerConsumerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _resultCallbackHandle))
+			if _resultCallbackBinder != nil {
+				_arg_resultCallback = telephony.NewIntegerConsumerProxy(_resultCallbackBinder)
+			}
 		}
 		_err := s.Impl.StopSendingNtnSignalStrength(ctx, _arg_resultCallback)
 		return nil, _err
 	case TransactionISatelliteAbortSendingSatelliteDatagrams:
 		var _arg_resultCallback telephony.IIntegerConsumer
 		{
-			_resultCallbackHandle, _err := _data.ReadStrongBinder()
+			_resultCallbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_resultCallback = telephony.NewIntegerConsumerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _resultCallbackHandle))
+			if _resultCallbackBinder != nil {
+				_arg_resultCallback = telephony.NewIntegerConsumerProxy(_resultCallbackBinder)
+			}
 		}
 		_err := s.Impl.AbortSendingSatelliteDatagrams(ctx, _arg_resultCallback)
 		return nil, _err

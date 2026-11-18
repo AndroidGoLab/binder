@@ -51,6 +51,10 @@ func (p *GameServiceProxy) Connected(
 	gameServiceController IGameServiceController,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIGameService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGameService, MethodIGameServiceConnected)
@@ -58,13 +62,17 @@ func (p *GameServiceProxy) Connected(
 		"Landroid/service/games/IGameServiceController;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, gameServiceController.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(gameServiceController), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, gameServiceController.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(gameServiceController), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -107,7 +115,7 @@ func (p *GameServiceProxy) GameStarted(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := gameStartedEvent.MarshalParcel(_data); _err != nil {
+		if _err := gameStartedEvent.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -116,7 +124,7 @@ func (p *GameServiceProxy) GameStarted(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := gameStartedEvent.MarshalParcel(_data); _err != nil {
+				if _err := gameStartedEvent.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -158,11 +166,13 @@ func (s *GameServiceStub) OnTransaction(
 	case TransactionIGameServiceConnected:
 		var _arg_gameServiceController IGameServiceController
 		{
-			_gameServiceControllerHandle, _err := _data.ReadStrongBinder()
+			_gameServiceControllerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_gameServiceController = NewGameServiceControllerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _gameServiceControllerHandle))
+			if _gameServiceControllerBinder != nil {
+				_arg_gameServiceController = NewGameServiceControllerProxy(_gameServiceControllerBinder)
+			}
 		}
 		_err := s.Impl.Connected(ctx, _arg_gameServiceController)
 		return nil, _err

@@ -1,6 +1,7 @@
 package cas
 
 import (
+	"context"
 	common "github.com/AndroidGoLab/binder/android/hardware/common"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -16,11 +17,12 @@ type SharedBuffer struct {
 var _ parcel.Parcelable = (*SharedBuffer)(nil)
 
 func (s *SharedBuffer) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.HeapBase.MarshalParcel(p); _err != nil {
+	if _err := s.HeapBase.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt64(s.Offset)

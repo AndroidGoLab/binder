@@ -80,6 +80,10 @@ func (p *CrossProfileAppsProxy) StartActivityAsUser(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorICrossProfileApps)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICrossProfileApps, MethodICrossProfileAppsStartActivityAsUser)
@@ -94,18 +98,22 @@ func (p *CrossProfileAppsProxy) StartActivityAsUser(
 		"Landroid/os/Bundle;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, caller.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(caller), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteString16(_identity.AttributionTag)
 		_data.WriteInt32(1)
-		if _err := component.MarshalParcel(_data); _err != nil {
+		if _err := component.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteBool(launchMainActivity)
-		binder.WriteBinderToParcel(ctx, _data, task, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, task, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(1)
-		if _err := options.MarshalParcel(_data); _err != nil {
+		if _err := options.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -113,14 +121,16 @@ func (p *CrossProfileAppsProxy) StartActivityAsUser(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, caller.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(caller), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteString16(_identity.PackageName)
 			case 2:
 				_data.WriteString16(_identity.AttributionTag)
 			case 3:
 				_data.WriteInt32(1)
-				if _err := component.MarshalParcel(_data); _err != nil {
+				if _err := component.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 4:
@@ -128,10 +138,12 @@ func (p *CrossProfileAppsProxy) StartActivityAsUser(
 			case 5:
 				_data.WriteBool(launchMainActivity)
 			case 6:
-				binder.WriteBinderToParcel(ctx, _data, task, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, task, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 7:
 				_data.WriteInt32(1)
-				if _err := options.MarshalParcel(_data); _err != nil {
+				if _err := options.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -148,6 +160,11 @@ func (p *CrossProfileAppsProxy) StartActivityAsUser(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -165,6 +182,10 @@ func (p *CrossProfileAppsProxy) StartActivityAsUserByIntent(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorICrossProfileApps)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICrossProfileApps, MethodICrossProfileAppsStartActivityAsUserByIntent)
@@ -178,17 +199,21 @@ func (p *CrossProfileAppsProxy) StartActivityAsUserByIntent(
 		"Landroid/os/Bundle;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, caller.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(caller), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteString16(_identity.AttributionTag)
 		_data.WriteInt32(1)
-		if _err := intent.MarshalParcel(_data); _err != nil {
+		if _err := intent.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(_identity.UserID)
-		binder.WriteBinderToParcel(ctx, _data, callingActivity, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, callingActivity, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(1)
-		if _err := options.MarshalParcel(_data); _err != nil {
+		if _err := options.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -196,23 +221,27 @@ func (p *CrossProfileAppsProxy) StartActivityAsUserByIntent(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, caller.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(caller), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteString16(_identity.PackageName)
 			case 2:
 				_data.WriteString16(_identity.AttributionTag)
 			case 3:
 				_data.WriteInt32(1)
-				if _err := intent.MarshalParcel(_data); _err != nil {
+				if _err := intent.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 4:
 				_data.WriteInt32(_identity.UserID)
 			case 5:
-				binder.WriteBinderToParcel(ctx, _data, callingActivity, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, callingActivity, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 6:
 				_data.WriteInt32(1)
-				if _err := options.MarshalParcel(_data); _err != nil {
+				if _err := options.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -229,6 +258,11 @@ func (p *CrossProfileAppsProxy) StartActivityAsUserByIntent(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -298,6 +332,7 @@ func (p *CrossProfileAppsProxy) GetTargetUserProfiles(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -344,6 +379,7 @@ func (p *CrossProfileAppsProxy) CanInteractAcrossProfiles(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -390,6 +426,7 @@ func (p *CrossProfileAppsProxy) CanRequestInteractAcrossProfiles(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -492,6 +529,7 @@ func (p *CrossProfileAppsProxy) CanConfigureInteractAcrossProfiles(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -543,6 +581,7 @@ func (p *CrossProfileAppsProxy) CanUserAttemptToConfigureInteractAcrossProfiles(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -673,11 +712,13 @@ func (s *CrossProfileAppsStub) OnTransaction(
 	case TransactionICrossProfileAppsStartActivityAsUser:
 		var _arg_caller app.IApplicationThread
 		{
-			_callerHandle, _err := _data.ReadStrongBinder()
+			_callerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_caller = app.NewApplicationThreadProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callerHandle))
+			if _callerBinder != nil {
+				_arg_caller = app.NewApplicationThreadProxy(_callerBinder)
+			}
 		}
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
@@ -706,11 +747,11 @@ func (s *CrossProfileAppsStub) OnTransaction(
 		}
 		var _arg_task binder.IBinder
 		{
-			_taskHandle, _err := _data.ReadStrongBinder()
+			_taskBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_task = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _taskHandle)
+			_arg_task = _taskBinder
 		}
 		var _arg_options os.Bundle
 		{
@@ -726,20 +767,33 @@ func (s *CrossProfileAppsStub) OnTransaction(
 		}
 		_err = s.Impl.StartActivityAsUser(ctx, _arg_caller, _arg_component, _arg_launchMainActivity, _arg_task, _arg_options)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionICrossProfileAppsStartActivityAsUserByIntent:
 		var _arg_caller app.IApplicationThread
 		{
-			_callerHandle, _err := _data.ReadStrongBinder()
+			_callerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_caller = app.NewApplicationThreadProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callerHandle))
+			if _callerBinder != nil {
+				_arg_caller = app.NewApplicationThreadProxy(_callerBinder)
+			}
 		}
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
@@ -764,11 +818,11 @@ func (s *CrossProfileAppsStub) OnTransaction(
 		}
 		var _arg_callingActivity binder.IBinder
 		{
-			_callingActivityHandle, _err := _data.ReadStrongBinder()
+			_callingActivityBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callingActivity = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callingActivityHandle)
+			_arg_callingActivity = _callingActivityBinder
 		}
 		var _arg_options os.Bundle
 		{
@@ -784,11 +838,22 @@ func (s *CrossProfileAppsStub) OnTransaction(
 		}
 		_err := s.Impl.StartActivityAsUserByIntent(ctx, _arg_caller, _arg_intent, _arg_callingActivity, _arg_options)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionICrossProfileAppsGetTargetUserProfiles:
 		if _, _err := _data.ReadString16(); _err != nil {
@@ -807,7 +872,7 @@ func (s *CrossProfileAppsStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}

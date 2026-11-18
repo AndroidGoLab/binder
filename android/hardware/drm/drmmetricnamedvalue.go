@@ -1,6 +1,7 @@
 package drm
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,12 +15,13 @@ type DrmMetricNamedValue struct {
 var _ parcel.Parcelable = (*DrmMetricNamedValue)(nil)
 
 func (s *DrmMetricNamedValue) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteString16(s.Name)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.Value.MarshalParcel(p); _err != nil {
+	if _err := s.Value.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 

@@ -61,7 +61,7 @@ func (p *NetworkScoreCacheProxy) UpdateScores(
 			_data.WriteInt32(int32(len(networks)))
 			for _, _item := range networks {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -77,7 +77,7 @@ func (p *NetworkScoreCacheProxy) UpdateScores(
 					_data.WriteInt32(int32(len(networks)))
 					for _, _item := range networks {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}

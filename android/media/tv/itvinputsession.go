@@ -211,7 +211,7 @@ func (p *TvInputSessionProxy) SetSurface(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := surface.MarshalParcel(_data); _err != nil {
+		if _err := surface.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -220,7 +220,7 @@ func (p *TvInputSessionProxy) SetSurface(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := surface.MarshalParcel(_data); _err != nil {
+				if _err := surface.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -325,11 +325,11 @@ func (p *TvInputSessionProxy) Tune(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := channelUri.MarshalParcel(_data); _err != nil {
+		if _err := channelUri.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := params.MarshalParcel(_data); _err != nil {
+		if _err := params.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -338,12 +338,12 @@ func (p *TvInputSessionProxy) Tune(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := channelUri.MarshalParcel(_data); _err != nil {
+				if _err := channelUri.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := params.MarshalParcel(_data); _err != nil {
+				if _err := params.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -513,7 +513,7 @@ func (p *TvInputSessionProxy) AppPrivateCommand(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(action)
 		_data.WriteInt32(1)
-		if _err := data.MarshalParcel(_data); _err != nil {
+		if _err := data.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -524,7 +524,7 @@ func (p *TvInputSessionProxy) AppPrivateCommand(
 				_data.WriteString16(action)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := data.MarshalParcel(_data); _err != nil {
+				if _err := data.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -546,6 +546,10 @@ func (p *TvInputSessionProxy) CreateOverlayView(
 	frame graphics.Rect,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInputSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInputSession, MethodITvInputSessionCreateOverlayView)
@@ -554,9 +558,11 @@ func (p *TvInputSessionProxy) CreateOverlayView(
 		"Landroid/graphics/Rect;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, windowToken, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, windowToken, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(1)
-		if _err := frame.MarshalParcel(_data); _err != nil {
+		if _err := frame.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -564,10 +570,12 @@ func (p *TvInputSessionProxy) CreateOverlayView(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, windowToken, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, windowToken, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := frame.MarshalParcel(_data); _err != nil {
+				if _err := frame.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -596,7 +604,7 @@ func (p *TvInputSessionProxy) RelayoutOverlayView(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := frame.MarshalParcel(_data); _err != nil {
+		if _err := frame.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -605,7 +613,7 @@ func (p *TvInputSessionProxy) RelayoutOverlayView(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := frame.MarshalParcel(_data); _err != nil {
+				if _err := frame.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -682,7 +690,7 @@ func (p *TvInputSessionProxy) TimeShiftPlay(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := recordedProgramUri.MarshalParcel(_data); _err != nil {
+		if _err := recordedProgramUri.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -691,7 +699,7 @@ func (p *TvInputSessionProxy) TimeShiftPlay(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := recordedProgramUri.MarshalParcel(_data); _err != nil {
+				if _err := recordedProgramUri.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -784,7 +792,7 @@ func (p *TvInputSessionProxy) TimeShiftSetPlaybackParams(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := params.MarshalParcel(_data); _err != nil {
+		if _err := params.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -793,7 +801,7 @@ func (p *TvInputSessionProxy) TimeShiftSetPlaybackParams(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := params.MarshalParcel(_data); _err != nil {
+				if _err := params.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -936,11 +944,11 @@ func (p *TvInputSessionProxy) StartRecording(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := programUri.MarshalParcel(_data); _err != nil {
+		if _err := programUri.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := params.MarshalParcel(_data); _err != nil {
+		if _err := params.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -949,12 +957,12 @@ func (p *TvInputSessionProxy) StartRecording(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := programUri.MarshalParcel(_data); _err != nil {
+				if _err := programUri.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := params.MarshalParcel(_data); _err != nil {
+				if _err := params.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -999,7 +1007,7 @@ func (p *TvInputSessionProxy) PauseRecording(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := params.MarshalParcel(_data); _err != nil {
+		if _err := params.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -1008,7 +1016,7 @@ func (p *TvInputSessionProxy) PauseRecording(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := params.MarshalParcel(_data); _err != nil {
+				if _err := params.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1037,7 +1045,7 @@ func (p *TvInputSessionProxy) ResumeRecording(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := params.MarshalParcel(_data); _err != nil {
+		if _err := params.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -1046,7 +1054,7 @@ func (p *TvInputSessionProxy) ResumeRecording(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := params.MarshalParcel(_data); _err != nil {
+				if _err := params.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1075,7 +1083,7 @@ func (p *TvInputSessionProxy) RequestBroadcastInfo(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := request.MarshalParcel(_data); _err != nil {
+		if _err := request.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -1084,7 +1092,7 @@ func (p *TvInputSessionProxy) RequestBroadcastInfo(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := request.MarshalParcel(_data); _err != nil {
+				if _err := request.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1145,7 +1153,7 @@ func (p *TvInputSessionProxy) RequestAd(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := request.MarshalParcel(_data); _err != nil {
+		if _err := request.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -1154,7 +1162,7 @@ func (p *TvInputSessionProxy) RequestAd(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := request.MarshalParcel(_data); _err != nil {
+				if _err := request.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1183,7 +1191,7 @@ func (p *TvInputSessionProxy) NotifyAdBufferReady(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := buffer.MarshalParcel(_data); _err != nil {
+		if _err := buffer.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -1192,7 +1200,7 @@ func (p *TvInputSessionProxy) NotifyAdBufferReady(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := buffer.MarshalParcel(_data); _err != nil {
+				if _err := buffer.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1224,7 +1232,7 @@ func (p *TvInputSessionProxy) NotifyTvMessage(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(type_)
 		_data.WriteInt32(1)
-		if _err := data.MarshalParcel(_data); _err != nil {
+		if _err := data.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -1235,7 +1243,7 @@ func (p *TvInputSessionProxy) NotifyTvMessage(
 				_data.WriteInt32(type_)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := data.MarshalParcel(_data); _err != nil {
+				if _err := data.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1336,7 +1344,7 @@ func (p *TvInputSessionProxy) NotifyTvAdSessionData(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(type_)
 		_data.WriteInt32(1)
-		if _err := data.MarshalParcel(_data); _err != nil {
+		if _err := data.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -1347,7 +1355,7 @@ func (p *TvInputSessionProxy) NotifyTvAdSessionData(
 				_data.WriteString16(type_)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := data.MarshalParcel(_data); _err != nil {
+				if _err := data.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1518,11 +1526,11 @@ func (s *TvInputSessionStub) OnTransaction(
 	case TransactionITvInputSessionCreateOverlayView:
 		var _arg_windowToken binder.IBinder
 		{
-			_windowTokenHandle, _err := _data.ReadStrongBinder()
+			_windowTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_windowToken = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _windowTokenHandle)
+			_arg_windowToken = _windowTokenBinder
 		}
 		var _arg_frame graphics.Rect
 		{

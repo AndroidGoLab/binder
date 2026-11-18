@@ -142,6 +142,7 @@ func (p *NfcTagProxy) Connect(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -188,6 +189,7 @@ func (p *NfcTagProxy) Reconnect(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -247,6 +249,7 @@ func (p *NfcTagProxy) GetTechList(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -293,6 +296,7 @@ func (p *NfcTagProxy) IsNdef(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -339,6 +343,7 @@ func (p *NfcTagProxy) IsPresent(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -400,6 +405,7 @@ func (p *NfcTagProxy) Transceive(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -451,6 +457,7 @@ func (p *NfcTagProxy) NdefRead(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -471,7 +478,7 @@ func (p *NfcTagProxy) NdefWrite(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(nativeHandle)
 		_data.WriteInt32(1)
-		if _err := msg.MarshalParcel(_data); _err != nil {
+		if _err := msg.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -482,7 +489,7 @@ func (p *NfcTagProxy) NdefWrite(
 				_data.WriteInt32(nativeHandle)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := msg.MarshalParcel(_data); _err != nil {
+				if _err := msg.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -508,6 +515,7 @@ func (p *NfcTagProxy) NdefWrite(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -554,6 +562,7 @@ func (p *NfcTagProxy) NdefMakeReadOnly(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -600,6 +609,7 @@ func (p *NfcTagProxy) NdefIsWritable(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -651,6 +661,7 @@ func (p *NfcTagProxy) FormatNdef(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -660,6 +671,10 @@ func (p *NfcTagProxy) Rediscover(
 ) (Tag, error) {
 	var _result Tag
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorINfcTag)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINfcTag, MethodINfcTagRediscover)
@@ -688,6 +703,11 @@ func (p *NfcTagProxy) Rediscover(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -702,6 +722,7 @@ func (p *NfcTagProxy) Rediscover(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -753,6 +774,7 @@ func (p *NfcTagProxy) SetTimeout(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -799,6 +821,7 @@ func (p *NfcTagProxy) GetTimeout(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -870,6 +893,7 @@ func (p *NfcTagProxy) CanMakeReadOnly(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -916,6 +940,7 @@ func (p *NfcTagProxy) GetMaxTransceiveLength(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -946,6 +971,7 @@ func (p *NfcTagProxy) GetExtendedLengthApdusSupported(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -992,6 +1018,7 @@ func (p *NfcTagProxy) IsTagUpToDate(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1124,7 +1151,7 @@ func (s *NfcTagStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -1141,7 +1168,7 @@ func (s *NfcTagStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -1228,15 +1255,26 @@ func (s *NfcTagStub) OnTransaction(
 		}
 		_result, _err := s.Impl.Rediscover(ctx, _arg_nativehandle)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionINfcTagSetTimeout:
 		_arg_technology, _err := _data.ReadInt32()

@@ -3,7 +3,7 @@ package view
 import (
 	"context"
 	"fmt"
-	content "github.com/AndroidGoLab/binder/android/content"
+	types "github.com/AndroidGoLab/binder/android/content/types"
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -28,7 +28,7 @@ type IPinnedTaskListener interface {
 	AsBinder() binder.IBinder
 	OnMovementBoundsChanged(ctx context.Context, fromImeAdjustment bool) error
 	OnImeVisibilityChanged(ctx context.Context, imeVisible bool, imeHeight int32) error
-	OnActivityHidden(ctx context.Context, componentName content.ComponentName) error
+	OnActivityHidden(ctx context.Context, componentName types.ComponentName) error
 }
 
 type PinnedTaskListenerProxy struct {
@@ -118,7 +118,7 @@ func (p *PinnedTaskListenerProxy) OnImeVisibilityChanged(
 
 func (p *PinnedTaskListenerProxy) OnActivityHidden(
 	ctx context.Context,
-	componentName content.ComponentName,
+	componentName types.ComponentName,
 ) error {
 	_data := parcel.New()
 	defer _data.Recycle()
@@ -129,7 +129,7 @@ func (p *PinnedTaskListenerProxy) OnActivityHidden(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := componentName.MarshalParcel(_data); _err != nil {
+		if _err := componentName.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -138,7 +138,7 @@ func (p *PinnedTaskListenerProxy) OnActivityHidden(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := componentName.MarshalParcel(_data); _err != nil {
+				if _err := componentName.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -196,7 +196,7 @@ func (s *PinnedTaskListenerStub) OnTransaction(
 		_err = s.Impl.OnImeVisibilityChanged(ctx, _arg_imeVisible, _arg_imeHeight)
 		return nil, _err
 	case TransactionIPinnedTaskListenerOnActivityHidden:
-		var _arg_componentName content.ComponentName
+		var _arg_componentName types.ComponentName
 		{
 			_nullInd, _err := _data.ReadInt32()
 			if _err != nil {
@@ -221,7 +221,7 @@ func (s *PinnedTaskListenerStub) OnTransaction(
 type IPinnedTaskListenerServer interface {
 	OnMovementBoundsChanged(ctx context.Context, fromImeAdjustment bool) error
 	OnImeVisibilityChanged(ctx context.Context, imeVisible bool, imeHeight int32) error
-	OnActivityHidden(ctx context.Context, componentName content.ComponentName) error
+	OnActivityHidden(ctx context.Context, componentName types.ComponentName) error
 }
 
 type pinnedTaskListenerStubWrapper struct {
@@ -250,7 +250,7 @@ func (w *pinnedTaskListenerStubWrapper) OnImeVisibilityChanged(
 
 func (w *pinnedTaskListenerStubWrapper) OnActivityHidden(
 	ctx context.Context,
-	componentName content.ComponentName,
+	componentName types.ComponentName,
 ) error {
 	return w.impl.OnActivityHidden(ctx, componentName)
 }

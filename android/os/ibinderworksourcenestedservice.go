@@ -99,6 +99,7 @@ func (p *BinderWorkSourceNestedServiceProxy) NestedCallWithWorkSourceToSet(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -142,6 +143,7 @@ func (p *BinderWorkSourceNestedServiceProxy) NestedCall(
 			}
 		}
 	}
+
 	return _result, nil
 }
 

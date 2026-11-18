@@ -1,6 +1,7 @@
 package media
 
 import (
+	"context"
 	common "github.com/AndroidGoLab/binder/android/media/audio/common"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -17,6 +18,7 @@ type AudioPolicyConfig struct {
 var _ parcel.Parcelable = (*AudioPolicyConfig)(nil)
 
 func (s *AudioPolicyConfig) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -26,7 +28,7 @@ func (s *AudioPolicyConfig) MarshalParcel(
 		p.WriteInt32(int32(len(s.Modules)))
 		for _, _item := range s.Modules {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}
@@ -40,11 +42,11 @@ func (s *AudioPolicyConfig) MarshalParcel(
 		}
 	}
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.SurroundSoundConfig.MarshalParcel(p); _err != nil {
+	if _err := s.SurroundSoundConfig.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.EngineConfig.MarshalParcel(p); _err != nil {
+	if _err := s.EngineConfig.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 

@@ -133,6 +133,7 @@ func (p *GameManagerServiceProxy) GetGameMode(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -248,6 +249,7 @@ func (p *GameManagerServiceProxy) GetAvailableGameModes(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -299,6 +301,7 @@ func (p *GameManagerServiceProxy) IsAngleEnabled(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -366,7 +369,7 @@ func (p *GameManagerServiceProxy) SetGameState(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(1)
-		if _err := gameState.MarshalParcel(_data); _err != nil {
+		if _err := gameState.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(_identity.UserID)
@@ -378,7 +381,7 @@ func (p *GameManagerServiceProxy) SetGameState(
 				_data.WriteString16(packageName)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := gameState.MarshalParcel(_data); _err != nil {
+				if _err := gameState.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
@@ -458,6 +461,7 @@ func (p *GameManagerServiceProxy) GetGameModeInfo(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -611,6 +615,7 @@ func (p *GameManagerServiceProxy) GetResolutionScalingFactor(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -632,7 +637,7 @@ func (p *GameManagerServiceProxy) UpdateCustomGameModeConfiguration(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(1)
-		if _err := gameModeConfig.MarshalParcel(_data); _err != nil {
+		if _err := gameModeConfig.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(_identity.UserID)
@@ -644,7 +649,7 @@ func (p *GameManagerServiceProxy) UpdateCustomGameModeConfiguration(
 				_data.WriteString16(packageName)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := gameModeConfig.MarshalParcel(_data); _err != nil {
+				if _err := gameModeConfig.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
@@ -676,6 +681,10 @@ func (p *GameManagerServiceProxy) AddGameModeListener(
 	gameModeListener IGameModeListener,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIGameManagerService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGameManagerService, MethodIGameManagerServiceAddGameModeListener)
@@ -683,13 +692,17 @@ func (p *GameManagerServiceProxy) AddGameModeListener(
 		"Landroid/app/IGameModeListener;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, gameModeListener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(gameModeListener), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, gameModeListener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(gameModeListener), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -704,6 +717,11 @@ func (p *GameManagerServiceProxy) AddGameModeListener(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -717,6 +735,10 @@ func (p *GameManagerServiceProxy) RemoveGameModeListener(
 	gameModeListener IGameModeListener,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIGameManagerService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGameManagerService, MethodIGameManagerServiceRemoveGameModeListener)
@@ -724,13 +746,17 @@ func (p *GameManagerServiceProxy) RemoveGameModeListener(
 		"Landroid/app/IGameModeListener;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, gameModeListener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(gameModeListener), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, gameModeListener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(gameModeListener), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -745,6 +771,11 @@ func (p *GameManagerServiceProxy) RemoveGameModeListener(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -758,6 +789,10 @@ func (p *GameManagerServiceProxy) AddGameStateListener(
 	gameStateListener IGameStateListener,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIGameManagerService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGameManagerService, MethodIGameManagerServiceAddGameStateListener)
@@ -765,13 +800,17 @@ func (p *GameManagerServiceProxy) AddGameStateListener(
 		"Landroid/app/IGameStateListener;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, gameStateListener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(gameStateListener), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, gameStateListener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(gameStateListener), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -786,6 +825,11 @@ func (p *GameManagerServiceProxy) AddGameStateListener(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -799,6 +843,10 @@ func (p *GameManagerServiceProxy) RemoveGameStateListener(
 	gameStateListener IGameStateListener,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIGameManagerService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGameManagerService, MethodIGameManagerServiceRemoveGameStateListener)
@@ -806,13 +854,17 @@ func (p *GameManagerServiceProxy) RemoveGameStateListener(
 		"Landroid/app/IGameStateListener;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, gameStateListener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(gameStateListener), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, gameStateListener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(gameStateListener), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -827,6 +879,11 @@ func (p *GameManagerServiceProxy) RemoveGameStateListener(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1037,7 +1094,7 @@ func (s *GameManagerServiceStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -1130,70 +1187,122 @@ func (s *GameManagerServiceStub) OnTransaction(
 	case TransactionIGameManagerServiceAddGameModeListener:
 		var _arg_gameModeListener IGameModeListener
 		{
-			_gameModeListenerHandle, _err := _data.ReadStrongBinder()
+			_gameModeListenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_gameModeListener = NewGameModeListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _gameModeListenerHandle))
+			if _gameModeListenerBinder != nil {
+				_arg_gameModeListener = NewGameModeListenerProxy(_gameModeListenerBinder)
+			}
 		}
 		_err := s.Impl.AddGameModeListener(ctx, _arg_gameModeListener)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIGameManagerServiceRemoveGameModeListener:
 		var _arg_gameModeListener IGameModeListener
 		{
-			_gameModeListenerHandle, _err := _data.ReadStrongBinder()
+			_gameModeListenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_gameModeListener = NewGameModeListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _gameModeListenerHandle))
+			if _gameModeListenerBinder != nil {
+				_arg_gameModeListener = NewGameModeListenerProxy(_gameModeListenerBinder)
+			}
 		}
 		_err := s.Impl.RemoveGameModeListener(ctx, _arg_gameModeListener)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIGameManagerServiceAddGameStateListener:
 		var _arg_gameStateListener IGameStateListener
 		{
-			_gameStateListenerHandle, _err := _data.ReadStrongBinder()
+			_gameStateListenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_gameStateListener = NewGameStateListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _gameStateListenerHandle))
+			if _gameStateListenerBinder != nil {
+				_arg_gameStateListener = NewGameStateListenerProxy(_gameStateListenerBinder)
+			}
 		}
 		_err := s.Impl.AddGameStateListener(ctx, _arg_gameStateListener)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIGameManagerServiceRemoveGameStateListener:
 		var _arg_gameStateListener IGameStateListener
 		{
-			_gameStateListenerHandle, _err := _data.ReadStrongBinder()
+			_gameStateListenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_gameStateListener = NewGameStateListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _gameStateListenerHandle))
+			if _gameStateListenerBinder != nil {
+				_arg_gameStateListener = NewGameStateListenerProxy(_gameStateListenerBinder)
+			}
 		}
 		_err := s.Impl.RemoveGameStateListener(ctx, _arg_gameStateListener)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIGameManagerServiceToggleGameDefaultFrameRate:
 		_arg_isEnabled, _err := _data.ReadBool()

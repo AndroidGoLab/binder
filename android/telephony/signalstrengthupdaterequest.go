@@ -1,6 +1,7 @@
 package telephony
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,12 +15,15 @@ type SignalStrengthUpdateRequest struct {
 var _ parcel.Parcelable = (*SignalStrengthUpdateRequest)(nil)
 
 func (s *SignalStrengthUpdateRequest) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(-1) // null SignalThresholdInfos
 	p.WriteBool(s.IsReportingRequestedWhileIdle)
 	p.WriteBool(s.IsSystemThresholdReportingRequestedWhileIdle)
-	p.WriteNullStrongBinder() // null LiveToken
+	if _err := p.WriteBinderReference(ctx, parcel.BinderReference{}); _err != nil {
+		return _err
+	}
 	return nil
 }
 

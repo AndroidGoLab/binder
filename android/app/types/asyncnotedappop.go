@@ -1,6 +1,7 @@
 package types
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -17,6 +18,7 @@ type AsyncNotedAppOp struct {
 var _ parcel.Parcelable = (*AsyncNotedAppOp)(nil)
 
 func (s *AsyncNotedAppOp) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.Flg)

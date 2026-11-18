@@ -71,6 +71,10 @@ func (p *TaskOrganizerProxy) AddStartingWindow(
 	info StartingWindowInfo,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITaskOrganizer)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITaskOrganizer, MethodITaskOrganizerAddStartingWindow)
@@ -79,7 +83,7 @@ func (p *TaskOrganizerProxy) AddStartingWindow(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := info.MarshalParcel(_data); _err != nil {
+		if _err := info.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -88,7 +92,7 @@ func (p *TaskOrganizerProxy) AddStartingWindow(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := info.MarshalParcel(_data); _err != nil {
+				if _err := info.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -117,7 +121,7 @@ func (p *TaskOrganizerProxy) RemoveStartingWindow(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := removalInfo.MarshalParcel(_data); _err != nil {
+		if _err := removalInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -126,7 +130,7 @@ func (p *TaskOrganizerProxy) RemoveStartingWindow(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := removalInfo.MarshalParcel(_data); _err != nil {
+				if _err := removalInfo.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -216,16 +220,16 @@ func (p *TaskOrganizerProxy) OnTaskAppeared(
 	_data.WriteInterfaceToken(DescriptorITaskOrganizer)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITaskOrganizer, MethodITaskOrganizerOnTaskAppeared)
 	_compiledDescs := []string{
-		"LActivityManager/RunningTaskInfo;",
+		"Landroid/app/ActivityManager$RunningTaskInfo;",
 		"Landroid/view/SurfaceControl;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := taskInfo.MarshalParcel(_data); _err != nil {
+		if _err := taskInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := leash.MarshalParcel(_data); _err != nil {
+		if _err := leash.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -234,12 +238,12 @@ func (p *TaskOrganizerProxy) OnTaskAppeared(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := taskInfo.MarshalParcel(_data); _err != nil {
+				if _err := taskInfo.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := leash.MarshalParcel(_data); _err != nil {
+				if _err := leash.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -264,11 +268,11 @@ func (p *TaskOrganizerProxy) OnTaskVanished(
 	_data.WriteInterfaceToken(DescriptorITaskOrganizer)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITaskOrganizer, MethodITaskOrganizerOnTaskVanished)
 	_compiledDescs := []string{
-		"LActivityManager/RunningTaskInfo;",
+		"Landroid/app/ActivityManager$RunningTaskInfo;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := taskInfo.MarshalParcel(_data); _err != nil {
+		if _err := taskInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -277,7 +281,7 @@ func (p *TaskOrganizerProxy) OnTaskVanished(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := taskInfo.MarshalParcel(_data); _err != nil {
+				if _err := taskInfo.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -302,11 +306,11 @@ func (p *TaskOrganizerProxy) OnTaskInfoChanged(
 	_data.WriteInterfaceToken(DescriptorITaskOrganizer)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITaskOrganizer, MethodITaskOrganizerOnTaskInfoChanged)
 	_compiledDescs := []string{
-		"LActivityManager/RunningTaskInfo;",
+		"Landroid/app/ActivityManager$RunningTaskInfo;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := taskInfo.MarshalParcel(_data); _err != nil {
+		if _err := taskInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -315,7 +319,7 @@ func (p *TaskOrganizerProxy) OnTaskInfoChanged(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := taskInfo.MarshalParcel(_data); _err != nil {
+				if _err := taskInfo.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -340,11 +344,11 @@ func (p *TaskOrganizerProxy) OnBackPressedOnTaskRoot(
 	_data.WriteInterfaceToken(DescriptorITaskOrganizer)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITaskOrganizer, MethodITaskOrganizerOnBackPressedOnTaskRoot)
 	_compiledDescs := []string{
-		"LActivityManager/RunningTaskInfo;",
+		"Landroid/app/ActivityManager$RunningTaskInfo;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := taskInfo.MarshalParcel(_data); _err != nil {
+		if _err := taskInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -353,7 +357,7 @@ func (p *TaskOrganizerProxy) OnBackPressedOnTaskRoot(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := taskInfo.MarshalParcel(_data); _err != nil {
+				if _err := taskInfo.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}

@@ -6,6 +6,7 @@ package android_app_timedetector
 
 import (
 	"context"
+	"fmt"
 	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
@@ -14,6 +15,7 @@ import (
 	"github.com/AndroidGoLab/binder/cmd/bindercli/output"
 	"github.com/spf13/cobra"
 
+	"github.com/AndroidGoLab/binder/android/app/time"
 	"github.com/AndroidGoLab/binder/android/app/timedetector"
 )
 
@@ -29,8 +31,13 @@ func newCmdAndroidAppTimedetectorITimeDetectorService() *cobra.Command {
 	}
 
 	cmd.AddCommand(newCmdAndroidAppTimedetectorITimeDetectorService_GetCapabilitiesAndConfig())
+	cmd.AddCommand(newCmdAndroidAppTimedetectorITimeDetectorService_AddListener())
+	cmd.AddCommand(newCmdAndroidAppTimedetectorITimeDetectorService_RemoveListener())
+	cmd.AddCommand(newCmdAndroidAppTimedetectorITimeDetectorService_UpdateConfiguration())
 	cmd.AddCommand(newCmdAndroidAppTimedetectorITimeDetectorService_GetTimeState())
+	cmd.AddCommand(newCmdAndroidAppTimedetectorITimeDetectorService_ConfirmTime())
 	cmd.AddCommand(newCmdAndroidAppTimedetectorITimeDetectorService_SetManualTime())
+	cmd.AddCommand(newCmdAndroidAppTimedetectorITimeDetectorService_SuggestExternalTime())
 	cmd.AddCommand(newCmdAndroidAppTimedetectorITimeDetectorService_SuggestManualTime())
 	cmd.AddCommand(newCmdAndroidAppTimedetectorITimeDetectorService_SuggestTelephonyTime())
 	cmd.AddCommand(newCmdAndroidAppTimedetectorITimeDetectorService_LatestNetworkTime())
@@ -65,6 +72,161 @@ func newCmdAndroidAppTimedetectorITimeDetectorService_GetCapabilitiesAndConfig()
 			svcProxy := timedetector.NewTimeDetectorServiceProxy(svc)
 
 			result, err := svcProxy.GetCapabilitiesAndConfig(ctx)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidAppTimedetectorITimeDetectorService_AddListener() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "add-listener",
+		Short: "Call AddListener(listener ITimeDetectorListener)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.app.timedetector.ITimeDetectorService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := timedetector.NewTimeDetectorServiceProxy(svc)
+
+			flagListenerName, err := cmd.Flags().GetString("listener")
+			if err != nil {
+				return fmt.Errorf("reading flag listener: %w", err)
+			}
+			flagListenerBinder, err := conn.GetService(ctx, flagListenerName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for listener: %w", flagListenerName, err)
+			}
+			var flagListener time.ITimeDetectorListener = time.NewTimeDetectorListenerProxy(flagListenerBinder)
+
+			err = svcProxy.AddListener(ctx, flagListener)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("listener", "", "listener (service name for ITimeDetectorListener)")
+	_ = cmd.MarkFlagRequired("listener")
+
+	return cmd
+}
+
+func newCmdAndroidAppTimedetectorITimeDetectorService_RemoveListener() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "remove-listener",
+		Short: "Call RemoveListener(listener ITimeDetectorListener)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.app.timedetector.ITimeDetectorService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := timedetector.NewTimeDetectorServiceProxy(svc)
+
+			flagListenerName, err := cmd.Flags().GetString("listener")
+			if err != nil {
+				return fmt.Errorf("reading flag listener: %w", err)
+			}
+			flagListenerBinder, err := conn.GetService(ctx, flagListenerName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for listener: %w", flagListenerName, err)
+			}
+			var flagListener time.ITimeDetectorListener = time.NewTimeDetectorListenerProxy(flagListenerBinder)
+
+			err = svcProxy.RemoveListener(ctx, flagListener)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("listener", "", "listener (service name for ITimeDetectorListener)")
+	_ = cmd.MarkFlagRequired("listener")
+
+	return cmd
+}
+
+func newCmdAndroidAppTimedetectorITimeDetectorService_UpdateConfiguration() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "update-configuration",
+		Short: "Call UpdateConfiguration(timeConfiguration TimeConfiguration) -> bool",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.app.timedetector.ITimeDetectorService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := timedetector.NewTimeDetectorServiceProxy(svc)
+
+			var flagTimeConfiguration time.TimeConfiguration
+
+			result, err := svcProxy.UpdateConfiguration(ctx, flagTimeConfiguration)
 			if err != nil {
 				return err
 			}
@@ -124,6 +286,51 @@ func newCmdAndroidAppTimedetectorITimeDetectorService_GetTimeState() *cobra.Comm
 	return cmd
 }
 
+func newCmdAndroidAppTimedetectorITimeDetectorService_ConfirmTime() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "confirm-time",
+		Short: "Call ConfirmTime(time UnixEpochTime) -> bool",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.app.timedetector.ITimeDetectorService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := timedetector.NewTimeDetectorServiceProxy(svc)
+
+			var flagTime time.UnixEpochTime
+
+			result, err := svcProxy.ConfirmTime(ctx, flagTime)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
 func newCmdAndroidAppTimedetectorITimeDetectorService_SetManualTime() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "set-manual-time",
@@ -160,6 +367,51 @@ func newCmdAndroidAppTimedetectorITimeDetectorService_SetManualTime() *cobra.Com
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
 			f := output.NewFormatter(mode, os.Stdout)
 			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidAppTimedetectorITimeDetectorService_SuggestExternalTime() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "suggest-external-time",
+		Short: "Call SuggestExternalTime(timeSuggestion ExternalTimeSuggestion)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.app.timedetector.ITimeDetectorService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := timedetector.NewTimeDetectorServiceProxy(svc)
+
+			var flagTimeSuggestion time.ExternalTimeSuggestion
+
+			err = svcProxy.SuggestExternalTime(ctx, flagTimeSuggestion)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
 			return nil
 		},
 	}

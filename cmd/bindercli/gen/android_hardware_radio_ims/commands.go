@@ -621,11 +621,8 @@ func newCmdAndroidHardwareRadioImsIRadioImsIndication_OnConnectionSetupFailure()
 			}
 
 			var flagInfo ims.ConnectionFailureInfo
-			if _info_failure_reason, _ := cmd.Flags().GetString("info-failure-reason"); _info_failure_reason != "" {
-				if _err := json.Unmarshal([]byte(_info_failure_reason), &flagInfo.FailureReason); _err != nil {
-					return fmt.Errorf("invalid JSON for info-failure-reason: %w", _err)
-				}
-			}
+			_info_failure_reason, _ := cmd.Flags().GetInt32("info-failure-reason")
+			flagInfo.FailureReason = ims.ConnectionFailureInfoConnectionFailureReason(_info_failure_reason)
 			flagInfo.CauseCode, _ = cmd.Flags().GetInt32("info-cause-code")
 			flagInfo.WaitTimeMillis, _ = cmd.Flags().GetInt32("info-wait-time-millis")
 
@@ -646,7 +643,7 @@ func newCmdAndroidHardwareRadioImsIRadioImsIndication_OnConnectionSetupFailure()
 	_ = cmd.MarkFlagRequired("type_")
 	cmd.Flags().Int32("token", 0, "token (int32)")
 	_ = cmd.MarkFlagRequired("token")
-	cmd.Flags().String("info-failure-reason", "", "info.FailureReason (JSON)")
+	cmd.Flags().Int32("info-failure-reason", 0, "info.FailureReason (enum)")
 	cmd.Flags().Int32("info-cause-code", 0, "info.CauseCode (int32)")
 	cmd.Flags().Int32("info-wait-time-millis", 0, "info.WaitTimeMillis (int32)")
 
@@ -943,11 +940,8 @@ func newCmdAndroidHardwareRadioImsIRadioImsResponse_StartImsTrafficResponse() *c
 			flagInfo.Error = radio.RadioError(_info_error)
 
 			var flagFailureInfoVal ims.ConnectionFailureInfo
-			if _failureInfo_failure_reason, _ := cmd.Flags().GetString("failureInfo-failure-reason"); _failureInfo_failure_reason != "" {
-				if _err := json.Unmarshal([]byte(_failureInfo_failure_reason), &flagFailureInfoVal.FailureReason); _err != nil {
-					return fmt.Errorf("invalid JSON for failureInfo-failure-reason: %w", _err)
-				}
-			}
+			_failureInfo_failure_reason, _ := cmd.Flags().GetInt32("failureInfo-failure-reason")
+			flagFailureInfoVal.FailureReason = ims.ConnectionFailureInfoConnectionFailureReason(_failureInfo_failure_reason)
 			flagFailureInfoVal.CauseCode, _ = cmd.Flags().GetInt32("failureInfo-cause-code")
 			flagFailureInfoVal.WaitTimeMillis, _ = cmd.Flags().GetInt32("failureInfo-wait-time-millis")
 			flagFailureInfo := &flagFailureInfoVal
@@ -968,7 +962,7 @@ func newCmdAndroidHardwareRadioImsIRadioImsResponse_StartImsTrafficResponse() *c
 	cmd.Flags().Int32("info-type", 0, "info.Type (enum)")
 	cmd.Flags().Int32("info-serial", 0, "info.Serial (int32)")
 	cmd.Flags().Int32("info-error", 0, "info.Error (enum)")
-	cmd.Flags().String("failureInfo-failure-reason", "", "failureInfo.FailureReason (JSON)")
+	cmd.Flags().Int32("failureInfo-failure-reason", 0, "failureInfo.FailureReason (enum)")
 	cmd.Flags().Int32("failureInfo-cause-code", 0, "failureInfo.CauseCode (int32)")
 	cmd.Flags().Int32("failureInfo-wait-time-millis", 0, "failureInfo.WaitTimeMillis (int32)")
 

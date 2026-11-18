@@ -1,6 +1,7 @@
 package pm
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -12,6 +13,7 @@ type PackageInstallerSessionParams struct {
 var _ parcel.Parcelable = (*PackageInstallerSessionParams)(nil)
 
 func (s *PackageInstallerSessionParams) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

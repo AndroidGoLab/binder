@@ -1,6 +1,7 @@
 package wifi
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -13,6 +14,7 @@ type IWifiChipChipIfaceCombination struct {
 var _ parcel.Parcelable = (*IWifiChipChipIfaceCombination)(nil)
 
 func (s *IWifiChipChipIfaceCombination) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -22,7 +24,7 @@ func (s *IWifiChipChipIfaceCombination) MarshalParcel(
 		p.WriteInt32(int32(len(s.Limits)))
 		for _, _item := range s.Limits {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}

@@ -1,6 +1,7 @@
 package content
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -20,6 +21,7 @@ type ContentCaptureOptions struct {
 var _ parcel.Parcelable = (*ContentCaptureOptions)(nil)
 
 func (s *ContentCaptureOptions) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteBool(s.Lite)

@@ -1,6 +1,7 @@
 package textclassifier
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -29,6 +30,7 @@ type SelectionEvent struct {
 var _ parcel.Parcelable = (*SelectionEvent)(nil)
 
 func (s *SelectionEvent) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.AbsoluteStart)
@@ -46,7 +48,7 @@ func (s *SelectionEvent) MarshalParcel(
 	p.WriteInt64(s.DurationSincePreviousEvent)
 	p.WriteInt32(s.EventIndex)
 	p.WriteBool(false) // placeholder SessionId!=null
-	if _err := s.SessionId.MarshalParcel(p); _err != nil {
+	if _err := s.SessionId.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(s.Start)

@@ -54,12 +54,12 @@ func (p *RemoteSessionCallbackProxy) OnVolumeChanged(
 	_data.WriteInterfaceToken(DescriptorIRemoteSessionCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRemoteSessionCallback, MethodIRemoteSessionCallbackOnVolumeChanged)
 	_compiledDescs := []string{
-		"LMediaSession/Token;",
+		"Landroid/media/session/MediaSession$Token;",
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := sessionToken.MarshalParcel(_data); _err != nil {
+		if _err := sessionToken.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(flags)
@@ -69,7 +69,7 @@ func (p *RemoteSessionCallbackProxy) OnVolumeChanged(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := sessionToken.MarshalParcel(_data); _err != nil {
+				if _err := sessionToken.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -96,11 +96,11 @@ func (p *RemoteSessionCallbackProxy) OnSessionChanged(
 	_data.WriteInterfaceToken(DescriptorIRemoteSessionCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRemoteSessionCallback, MethodIRemoteSessionCallbackOnSessionChanged)
 	_compiledDescs := []string{
-		"LMediaSession/Token;",
+		"Landroid/media/session/MediaSession$Token;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := sessionToken.MarshalParcel(_data); _err != nil {
+		if _err := sessionToken.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -109,7 +109,7 @@ func (p *RemoteSessionCallbackProxy) OnSessionChanged(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := sessionToken.MarshalParcel(_data); _err != nil {
+				if _err := sessionToken.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}

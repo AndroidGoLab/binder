@@ -1,6 +1,7 @@
 package time
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -12,6 +13,7 @@ type ExternalTimeSuggestion struct {
 var _ parcel.Parcelable = (*ExternalTimeSuggestion)(nil)
 
 func (s *ExternalTimeSuggestion) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

@@ -18,6 +18,7 @@ import (
 	"github.com/AndroidGoLab/binder/android/app"
 	"github.com/AndroidGoLab/binder/android/companion/virtual"
 	"github.com/AndroidGoLab/binder/android/companion/virtual/audio"
+	"github.com/AndroidGoLab/binder/android/companion/virtual/camera"
 	"github.com/AndroidGoLab/binder/android/companion/virtual/sensor"
 	"github.com/AndroidGoLab/binder/android/content"
 	"github.com/AndroidGoLab/binder/android/hardware/display"
@@ -76,6 +77,9 @@ func newCmdAndroidCompanionVirtualIVirtualDevice() *cobra.Command {
 	cmd.AddCommand(newCmdAndroidCompanionVirtualIVirtualDevice_SetDisplayImePolicy())
 	cmd.AddCommand(newCmdAndroidCompanionVirtualIVirtualDevice_RegisterIntentInterceptor())
 	cmd.AddCommand(newCmdAndroidCompanionVirtualIVirtualDevice_UnregisterIntentInterceptor())
+	cmd.AddCommand(newCmdAndroidCompanionVirtualIVirtualDevice_RegisterVirtualCamera())
+	cmd.AddCommand(newCmdAndroidCompanionVirtualIVirtualDevice_UnregisterVirtualCamera())
+	cmd.AddCommand(newCmdAndroidCompanionVirtualIVirtualDevice_GetVirtualCameraId())
 
 	return cmd
 }
@@ -1923,6 +1927,141 @@ func newCmdAndroidCompanionVirtualIVirtualDevice_UnregisterIntentInterceptor() *
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 	cmd.Flags().String("intentInterceptor", "", "intentInterceptor (service name for IVirtualDeviceIntentInterceptor)")
 	_ = cmd.MarkFlagRequired("intentInterceptor")
+
+	return cmd
+}
+
+func newCmdAndroidCompanionVirtualIVirtualDevice_RegisterVirtualCamera() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "register-virtual-camera",
+		Short: "Call RegisterVirtualCamera(camera VirtualCameraConfig)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.companion.virtual.IVirtualDevice")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := virtual.NewVirtualDeviceProxy(svc)
+
+			var flagCamera camera.VirtualCameraConfig
+
+			err = svcProxy.RegisterVirtualCamera(ctx, flagCamera)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidCompanionVirtualIVirtualDevice_UnregisterVirtualCamera() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "unregister-virtual-camera",
+		Short: "Call UnregisterVirtualCamera(camera VirtualCameraConfig)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.companion.virtual.IVirtualDevice")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := virtual.NewVirtualDeviceProxy(svc)
+
+			var flagCamera camera.VirtualCameraConfig
+
+			err = svcProxy.UnregisterVirtualCamera(ctx, flagCamera)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidCompanionVirtualIVirtualDevice_GetVirtualCameraId() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "get-virtual-camera-id",
+		Short: "Call GetVirtualCameraId(camera VirtualCameraConfig) -> int32",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.companion.virtual.IVirtualDevice")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := virtual.NewVirtualDeviceProxy(svc)
+
+			var flagCamera camera.VirtualCameraConfig
+
+			result, err := svcProxy.GetVirtualCameraId(ctx, flagCamera)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 
 	return cmd
 }

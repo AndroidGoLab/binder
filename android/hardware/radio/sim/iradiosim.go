@@ -645,7 +645,7 @@ func (p *RadioSimProxy) IccIoForApp(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(serial)
 		_data.WriteInt32(1)
-		if _err := iccIo.MarshalParcel(_data); _err != nil {
+		if _err := iccIo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -656,7 +656,7 @@ func (p *RadioSimProxy) IccIoForApp(
 				_data.WriteInt32(serial)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := iccIo.MarshalParcel(_data); _err != nil {
+				if _err := iccIo.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -730,7 +730,7 @@ func (p *RadioSimProxy) IccTransmitApduBasicChannel(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(serial)
 		_data.WriteInt32(1)
-		if _err := message.MarshalParcel(_data); _err != nil {
+		if _err := message.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -741,7 +741,7 @@ func (p *RadioSimProxy) IccTransmitApduBasicChannel(
 				_data.WriteInt32(serial)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := message.MarshalParcel(_data); _err != nil {
+				if _err := message.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -773,7 +773,7 @@ func (p *RadioSimProxy) IccTransmitApduLogicalChannel(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(serial)
 		_data.WriteInt32(1)
-		if _err := message.MarshalParcel(_data); _err != nil {
+		if _err := message.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -784,7 +784,7 @@ func (p *RadioSimProxy) IccTransmitApduLogicalChannel(
 				_data.WriteInt32(serial)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := message.MarshalParcel(_data); _err != nil {
+				if _err := message.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1024,7 +1024,7 @@ func (p *RadioSimProxy) SetAllowedCarriers(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(serial)
 		_data.WriteInt32(1)
-		if _err := carriers.MarshalParcel(_data); _err != nil {
+		if _err := carriers.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(int32(multiSimPolicy))
@@ -1036,7 +1036,7 @@ func (p *RadioSimProxy) SetAllowedCarriers(
 				_data.WriteInt32(serial)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := carriers.MarshalParcel(_data); _err != nil {
+				if _err := carriers.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
@@ -1070,7 +1070,7 @@ func (p *RadioSimProxy) SetCarrierInfoForImsiEncryption(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(serial)
 		_data.WriteInt32(1)
-		if _err := imsiEncryptionInfo.MarshalParcel(_data); _err != nil {
+		if _err := imsiEncryptionInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -1081,7 +1081,7 @@ func (p *RadioSimProxy) SetCarrierInfoForImsiEncryption(
 				_data.WriteInt32(serial)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := imsiEncryptionInfo.MarshalParcel(_data); _err != nil {
+				if _err := imsiEncryptionInfo.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1197,6 +1197,10 @@ func (p *RadioSimProxy) SetResponseFunctions(
 	radioSimIndication IRadioSimIndication,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIRadioSim)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRadioSim, MethodIRadioSimSetResponseFunctions)
@@ -1205,16 +1209,24 @@ func (p *RadioSimProxy) SetResponseFunctions(
 		"Landroid/hardware/radio/sim/IRadioSimIndication;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, radioSimResponse.AsBinder(), p.Remote.Transport())
-		binder.WriteBinderToParcel(ctx, _data, radioSimIndication.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(radioSimResponse), p.Remote.Transport()); _err != nil {
+			return _err
+		}
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(radioSimIndication), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, radioSimResponse.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(radioSimResponse), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, radioSimIndication.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(radioSimIndication), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -1281,7 +1293,7 @@ func (p *RadioSimProxy) SetUiccSubscription(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(serial)
 		_data.WriteInt32(1)
-		if _err := uiccSub.MarshalParcel(_data); _err != nil {
+		if _err := uiccSub.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -1292,7 +1304,7 @@ func (p *RadioSimProxy) SetUiccSubscription(
 				_data.WriteInt32(serial)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := uiccSub.MarshalParcel(_data); _err != nil {
+				if _err := uiccSub.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1544,7 +1556,7 @@ func (p *RadioSimProxy) UpdateSimPhonebookRecords(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(serial)
 		_data.WriteInt32(1)
-		if _err := recordInfo.MarshalParcel(_data); _err != nil {
+		if _err := recordInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -1555,7 +1567,7 @@ func (p *RadioSimProxy) UpdateSimPhonebookRecords(
 				_data.WriteInt32(serial)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := recordInfo.MarshalParcel(_data); _err != nil {
+				if _err := recordInfo.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1587,7 +1599,7 @@ func (p *RadioSimProxy) IccCloseLogicalChannelWithSessionInfo(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(serial)
 		_data.WriteInt32(1)
-		if _err := sessionInfo.MarshalParcel(_data); _err != nil {
+		if _err := sessionInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -1598,7 +1610,7 @@ func (p *RadioSimProxy) IccCloseLogicalChannelWithSessionInfo(
 				_data.WriteInt32(serial)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := sessionInfo.MarshalParcel(_data); _err != nil {
+				if _err := sessionInfo.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1999,19 +2011,23 @@ func (s *RadioSimStub) OnTransaction(
 	case TransactionIRadioSimSetResponseFunctions:
 		var _arg_radioSimResponse IRadioSimResponse
 		{
-			_radioSimResponseHandle, _err := _data.ReadStrongBinder()
+			_radioSimResponseBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_radioSimResponse = NewRadioSimResponseProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _radioSimResponseHandle))
+			if _radioSimResponseBinder != nil {
+				_arg_radioSimResponse = NewRadioSimResponseProxy(_radioSimResponseBinder)
+			}
 		}
 		var _arg_radioSimIndication IRadioSimIndication
 		{
-			_radioSimIndicationHandle, _err := _data.ReadStrongBinder()
+			_radioSimIndicationBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_radioSimIndication = NewRadioSimIndicationProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _radioSimIndicationHandle))
+			if _radioSimIndicationBinder != nil {
+				_arg_radioSimIndication = NewRadioSimIndicationProxy(_radioSimIndicationBinder)
+			}
 		}
 		_err := s.Impl.SetResponseFunctions(ctx, _arg_radioSimResponse, _arg_radioSimIndication)
 		return nil, _err

@@ -1,6 +1,7 @@
 package types
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type VisualQueryDetectedResult struct {
 var _ parcel.Parcelable = (*VisualQueryDetectedResult)(nil)
 
 func (s *VisualQueryDetectedResult) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteString16(s.PartialQuery)

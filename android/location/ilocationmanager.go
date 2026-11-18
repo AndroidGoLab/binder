@@ -3,7 +3,7 @@ package location
 import (
 	"context"
 	"fmt"
-	types "github.com/AndroidGoLab/binder/android/app/types"
+	app "github.com/AndroidGoLab/binder/android/app"
 	locationProvider "github.com/AndroidGoLab/binder/android/location/provider"
 	os "github.com/AndroidGoLab/binder/android/os"
 	"github.com/AndroidGoLab/binder/binder"
@@ -150,13 +150,13 @@ type ILocationManager interface {
 	GetCurrentLocation(ctx context.Context, provider string, request LocationRequest, callback ILocationCallback, packageName string, listenerId string) (os.ICancellationSignal, error)
 	RegisterLocationListener(ctx context.Context, provider string, request LocationRequest, listener ILocationListener, packageName string, listenerId string) error
 	UnregisterLocationListener(ctx context.Context, listener ILocationListener) error
-	RegisterLocationPendingIntent(ctx context.Context, provider string, request LocationRequest, pendingIntent types.PendingIntent, packageName string) error
-	UnregisterLocationPendingIntent(ctx context.Context, pendingIntent types.PendingIntent) error
+	RegisterLocationPendingIntent(ctx context.Context, provider string, request LocationRequest, pendingIntent app.PendingIntent, packageName string) error
+	UnregisterLocationPendingIntent(ctx context.Context, pendingIntent app.PendingIntent) error
 	InjectLocation(ctx context.Context, location Location) error
 	RequestListenerFlush(ctx context.Context, provider string, listener ILocationListener, requestCode int32) error
-	RequestPendingIntentFlush(ctx context.Context, provider string, pendingIntent types.PendingIntent, requestCode int32) error
-	RequestGeofence(ctx context.Context, geofence Geofence, intent types.PendingIntent, packageName string) error
-	RemoveGeofence(ctx context.Context, intent types.PendingIntent) error
+	RequestPendingIntentFlush(ctx context.Context, provider string, pendingIntent app.PendingIntent, requestCode int32) error
+	RequestGeofence(ctx context.Context, geofence Geofence, intent app.PendingIntent, packageName string) error
+	RemoveGeofence(ctx context.Context, intent app.PendingIntent) error
 	IsGeocodeAvailable(ctx context.Context) (bool, error)
 	ReverseGeocode(ctx context.Context, request locationProvider.ReverseGeocodeRequest, callback locationProvider.IGeocodeCallback) error
 	ForwardGeocode(ctx context.Context, request locationProvider.ForwardGeocodeRequest, callback locationProvider.IGeocodeCallback) error
@@ -247,7 +247,7 @@ func (p *LocationManagerProxy) GetLastLocation(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(provider)
 		_data.WriteInt32(1)
-		if _err := request.MarshalParcel(_data); _err != nil {
+		if _err := request.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(packageName)
@@ -260,7 +260,7 @@ func (p *LocationManagerProxy) GetLastLocation(
 				_data.WriteString16(provider)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := request.MarshalParcel(_data); _err != nil {
+				if _err := request.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 2:
@@ -295,6 +295,7 @@ func (p *LocationManagerProxy) GetLastLocation(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -309,6 +310,10 @@ func (p *LocationManagerProxy) GetCurrentLocation(
 	var _result os.ICancellationSignal
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILocationManager, MethodILocationManagerGetCurrentLocation)
@@ -323,10 +328,12 @@ func (p *LocationManagerProxy) GetCurrentLocation(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(provider)
 		_data.WriteInt32(1)
-		if _err := request.MarshalParcel(_data); _err != nil {
+		if _err := request.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 		_data.WriteString16(packageName)
 		_data.WriteString16(_identity.AttributionTag)
 		_data.WriteString16(listenerId)
@@ -338,11 +345,13 @@ func (p *LocationManagerProxy) GetCurrentLocation(
 				_data.WriteString16(provider)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := request.MarshalParcel(_data); _err != nil {
+				if _err := request.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 2:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			case 3:
 				_data.WriteString16(packageName)
 			case 4:
@@ -363,16 +372,24 @@ func (p *LocationManagerProxy) GetCurrentLocation(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
 
-	_handle, _err := _reply.ReadStrongBinder()
+	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
 		return _result, _err
 	}
-	_result = os.NewCancellationSignalProxy(binder.NewProxyBinder(p.Remote.Transport(), p.Remote.Identity(), _handle))
+	if _binder != nil {
+		_result = os.NewCancellationSignalProxy(_binder)
+	}
+
 	return _result, nil
 }
 
@@ -386,6 +403,10 @@ func (p *LocationManagerProxy) RegisterLocationListener(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILocationManager, MethodILocationManagerRegisterLocationListener)
@@ -400,10 +421,12 @@ func (p *LocationManagerProxy) RegisterLocationListener(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(provider)
 		_data.WriteInt32(1)
-		if _err := request.MarshalParcel(_data); _err != nil {
+		if _err := request.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteString16(packageName)
 		_data.WriteString16(_identity.AttributionTag)
 		_data.WriteString16(listenerId)
@@ -415,11 +438,13 @@ func (p *LocationManagerProxy) RegisterLocationListener(
 				_data.WriteString16(provider)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := request.MarshalParcel(_data); _err != nil {
+				if _err := request.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 3:
 				_data.WriteString16(packageName)
 			case 4:
@@ -440,6 +465,11 @@ func (p *LocationManagerProxy) RegisterLocationListener(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -453,6 +483,10 @@ func (p *LocationManagerProxy) UnregisterLocationListener(
 	listener ILocationListener,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILocationManager, MethodILocationManagerUnregisterLocationListener)
@@ -460,13 +494,17 @@ func (p *LocationManagerProxy) UnregisterLocationListener(
 		"Landroid/location/ILocationListener;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -481,6 +519,11 @@ func (p *LocationManagerProxy) UnregisterLocationListener(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -493,11 +536,15 @@ func (p *LocationManagerProxy) RegisterLocationPendingIntent(
 	ctx context.Context,
 	provider string,
 	request LocationRequest,
-	pendingIntent types.PendingIntent,
+	pendingIntent app.PendingIntent,
 	packageName string,
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILocationManager, MethodILocationManagerRegisterLocationPendingIntent)
@@ -511,11 +558,11 @@ func (p *LocationManagerProxy) RegisterLocationPendingIntent(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(provider)
 		_data.WriteInt32(1)
-		if _err := request.MarshalParcel(_data); _err != nil {
+		if _err := request.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := pendingIntent.MarshalParcel(_data); _err != nil {
+		if _err := pendingIntent.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(packageName)
@@ -528,12 +575,12 @@ func (p *LocationManagerProxy) RegisterLocationPendingIntent(
 				_data.WriteString16(provider)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := request.MarshalParcel(_data); _err != nil {
+				if _err := request.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
 				_data.WriteInt32(1)
-				if _err := pendingIntent.MarshalParcel(_data); _err != nil {
+				if _err := pendingIntent.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 3:
@@ -554,6 +601,11 @@ func (p *LocationManagerProxy) RegisterLocationPendingIntent(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -564,9 +616,13 @@ func (p *LocationManagerProxy) RegisterLocationPendingIntent(
 
 func (p *LocationManagerProxy) UnregisterLocationPendingIntent(
 	ctx context.Context,
-	pendingIntent types.PendingIntent,
+	pendingIntent app.PendingIntent,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILocationManager, MethodILocationManagerUnregisterLocationPendingIntent)
@@ -575,7 +631,7 @@ func (p *LocationManagerProxy) UnregisterLocationPendingIntent(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := pendingIntent.MarshalParcel(_data); _err != nil {
+		if _err := pendingIntent.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -584,7 +640,7 @@ func (p *LocationManagerProxy) UnregisterLocationPendingIntent(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := pendingIntent.MarshalParcel(_data); _err != nil {
+				if _err := pendingIntent.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -601,6 +657,11 @@ func (p *LocationManagerProxy) UnregisterLocationPendingIntent(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -622,7 +683,7 @@ func (p *LocationManagerProxy) InjectLocation(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := location.MarshalParcel(_data); _err != nil {
+		if _err := location.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -631,7 +692,7 @@ func (p *LocationManagerProxy) InjectLocation(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := location.MarshalParcel(_data); _err != nil {
+				if _err := location.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -663,6 +724,10 @@ func (p *LocationManagerProxy) RequestListenerFlush(
 	requestCode int32,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILocationManager, MethodILocationManagerRequestListenerFlush)
@@ -673,7 +738,9 @@ func (p *LocationManagerProxy) RequestListenerFlush(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(provider)
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(requestCode)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
@@ -682,7 +749,9 @@ func (p *LocationManagerProxy) RequestListenerFlush(
 			case 0:
 				_data.WriteString16(provider)
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 2:
 				_data.WriteInt32(requestCode)
 			}
@@ -699,6 +768,11 @@ func (p *LocationManagerProxy) RequestListenerFlush(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -710,10 +784,14 @@ func (p *LocationManagerProxy) RequestListenerFlush(
 func (p *LocationManagerProxy) RequestPendingIntentFlush(
 	ctx context.Context,
 	provider string,
-	pendingIntent types.PendingIntent,
+	pendingIntent app.PendingIntent,
 	requestCode int32,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILocationManager, MethodILocationManagerRequestPendingIntentFlush)
@@ -725,7 +803,7 @@ func (p *LocationManagerProxy) RequestPendingIntentFlush(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(provider)
 		_data.WriteInt32(1)
-		if _err := pendingIntent.MarshalParcel(_data); _err != nil {
+		if _err := pendingIntent.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(requestCode)
@@ -737,7 +815,7 @@ func (p *LocationManagerProxy) RequestPendingIntentFlush(
 				_data.WriteString16(provider)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := pendingIntent.MarshalParcel(_data); _err != nil {
+				if _err := pendingIntent.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
@@ -756,6 +834,11 @@ func (p *LocationManagerProxy) RequestPendingIntentFlush(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -767,11 +850,15 @@ func (p *LocationManagerProxy) RequestPendingIntentFlush(
 func (p *LocationManagerProxy) RequestGeofence(
 	ctx context.Context,
 	geofence Geofence,
-	intent types.PendingIntent,
+	intent app.PendingIntent,
 	packageName string,
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILocationManager, MethodILocationManagerRequestGeofence)
@@ -783,11 +870,11 @@ func (p *LocationManagerProxy) RequestGeofence(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := geofence.MarshalParcel(_data); _err != nil {
+		if _err := geofence.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := intent.MarshalParcel(_data); _err != nil {
+		if _err := intent.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(packageName)
@@ -798,12 +885,12 @@ func (p *LocationManagerProxy) RequestGeofence(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := geofence.MarshalParcel(_data); _err != nil {
+				if _err := geofence.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := intent.MarshalParcel(_data); _err != nil {
+				if _err := intent.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
@@ -824,6 +911,11 @@ func (p *LocationManagerProxy) RequestGeofence(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -834,9 +926,13 @@ func (p *LocationManagerProxy) RequestGeofence(
 
 func (p *LocationManagerProxy) RemoveGeofence(
 	ctx context.Context,
-	intent types.PendingIntent,
+	intent app.PendingIntent,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILocationManager, MethodILocationManagerRemoveGeofence)
@@ -845,7 +941,7 @@ func (p *LocationManagerProxy) RemoveGeofence(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := intent.MarshalParcel(_data); _err != nil {
+		if _err := intent.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -854,7 +950,7 @@ func (p *LocationManagerProxy) RemoveGeofence(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := intent.MarshalParcel(_data); _err != nil {
+				if _err := intent.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -871,6 +967,11 @@ func (p *LocationManagerProxy) RemoveGeofence(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -906,6 +1007,7 @@ func (p *LocationManagerProxy) IsGeocodeAvailable(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -915,6 +1017,10 @@ func (p *LocationManagerProxy) ReverseGeocode(
 	callback locationProvider.IGeocodeCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILocationManager, MethodILocationManagerReverseGeocode)
@@ -924,21 +1030,25 @@ func (p *LocationManagerProxy) ReverseGeocode(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := request.MarshalParcel(_data); _err != nil {
+		if _err := request.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := request.MarshalParcel(_data); _err != nil {
+				if _err := request.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -953,6 +1063,11 @@ func (p *LocationManagerProxy) ReverseGeocode(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -967,6 +1082,10 @@ func (p *LocationManagerProxy) ForwardGeocode(
 	callback locationProvider.IGeocodeCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILocationManager, MethodILocationManagerForwardGeocode)
@@ -976,21 +1095,25 @@ func (p *LocationManagerProxy) ForwardGeocode(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := request.MarshalParcel(_data); _err != nil {
+		if _err := request.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := request.MarshalParcel(_data); _err != nil {
+				if _err := request.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -1005,6 +1128,11 @@ func (p *LocationManagerProxy) ForwardGeocode(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1045,6 +1173,7 @@ func (p *LocationManagerProxy) GetGnssCapabilities(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1075,6 +1204,7 @@ func (p *LocationManagerProxy) GetGnssYearOfHardware(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1105,6 +1235,7 @@ func (p *LocationManagerProxy) GetGnssHardwareModelName(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1153,6 +1284,7 @@ func (p *LocationManagerProxy) GetGnssAntennaInfos(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1164,6 +1296,10 @@ func (p *LocationManagerProxy) RegisterGnssStatusCallback(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILocationManager, MethodILocationManagerRegisterGnssStatusCallback)
@@ -1174,7 +1310,9 @@ func (p *LocationManagerProxy) RegisterGnssStatusCallback(
 		"Ljava/lang/String;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteString16(packageName)
 		_data.WriteString16(_identity.AttributionTag)
 		_data.WriteString16(listenerId)
@@ -1183,7 +1321,9 @@ func (p *LocationManagerProxy) RegisterGnssStatusCallback(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteString16(packageName)
 			case 2:
@@ -1204,6 +1344,11 @@ func (p *LocationManagerProxy) RegisterGnssStatusCallback(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1217,6 +1362,10 @@ func (p *LocationManagerProxy) UnregisterGnssStatusCallback(
 	callback IGnssStatusListener,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILocationManager, MethodILocationManagerUnregisterGnssStatusCallback)
@@ -1224,13 +1373,17 @@ func (p *LocationManagerProxy) UnregisterGnssStatusCallback(
 		"Landroid/location/IGnssStatusListener;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -1245,6 +1398,11 @@ func (p *LocationManagerProxy) UnregisterGnssStatusCallback(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1261,6 +1419,10 @@ func (p *LocationManagerProxy) RegisterGnssNmeaCallback(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILocationManager, MethodILocationManagerRegisterGnssNmeaCallback)
@@ -1271,7 +1433,9 @@ func (p *LocationManagerProxy) RegisterGnssNmeaCallback(
 		"Ljava/lang/String;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteString16(packageName)
 		_data.WriteString16(_identity.AttributionTag)
 		_data.WriteString16(listenerId)
@@ -1280,7 +1444,9 @@ func (p *LocationManagerProxy) RegisterGnssNmeaCallback(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteString16(packageName)
 			case 2:
@@ -1301,6 +1467,11 @@ func (p *LocationManagerProxy) RegisterGnssNmeaCallback(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1314,6 +1485,10 @@ func (p *LocationManagerProxy) UnregisterGnssNmeaCallback(
 	callback IGnssNmeaListener,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILocationManager, MethodILocationManagerUnregisterGnssNmeaCallback)
@@ -1321,13 +1496,17 @@ func (p *LocationManagerProxy) UnregisterGnssNmeaCallback(
 		"Landroid/location/IGnssNmeaListener;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -1342,6 +1521,11 @@ func (p *LocationManagerProxy) UnregisterGnssNmeaCallback(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1359,6 +1543,10 @@ func (p *LocationManagerProxy) AddGnssMeasurementsListener(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILocationManager, MethodILocationManagerAddGnssMeasurementsListener)
@@ -1371,10 +1559,12 @@ func (p *LocationManagerProxy) AddGnssMeasurementsListener(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := request.MarshalParcel(_data); _err != nil {
+		if _err := request.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteString16(packageName)
 		_data.WriteString16(_identity.AttributionTag)
 		_data.WriteString16(listenerId)
@@ -1384,11 +1574,13 @@ func (p *LocationManagerProxy) AddGnssMeasurementsListener(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := request.MarshalParcel(_data); _err != nil {
+				if _err := request.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 2:
 				_data.WriteString16(packageName)
 			case 3:
@@ -1409,6 +1601,11 @@ func (p *LocationManagerProxy) AddGnssMeasurementsListener(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1422,6 +1619,10 @@ func (p *LocationManagerProxy) RemoveGnssMeasurementsListener(
 	listener IGnssMeasurementsListener,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILocationManager, MethodILocationManagerRemoveGnssMeasurementsListener)
@@ -1429,13 +1630,17 @@ func (p *LocationManagerProxy) RemoveGnssMeasurementsListener(
 		"Landroid/location/IGnssMeasurementsListener;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -1450,6 +1655,11 @@ func (p *LocationManagerProxy) RemoveGnssMeasurementsListener(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1471,7 +1681,7 @@ func (p *LocationManagerProxy) InjectGnssMeasurementCorrections(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := corrections.MarshalParcel(_data); _err != nil {
+		if _err := corrections.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -1480,7 +1690,7 @@ func (p *LocationManagerProxy) InjectGnssMeasurementCorrections(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := corrections.MarshalParcel(_data); _err != nil {
+				if _err := corrections.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1513,6 +1723,10 @@ func (p *LocationManagerProxy) AddGnssNavigationMessageListener(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILocationManager, MethodILocationManagerAddGnssNavigationMessageListener)
@@ -1523,7 +1737,9 @@ func (p *LocationManagerProxy) AddGnssNavigationMessageListener(
 		"Ljava/lang/String;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteString16(packageName)
 		_data.WriteString16(_identity.AttributionTag)
 		_data.WriteString16(listenerId)
@@ -1532,7 +1748,9 @@ func (p *LocationManagerProxy) AddGnssNavigationMessageListener(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteString16(packageName)
 			case 2:
@@ -1553,6 +1771,11 @@ func (p *LocationManagerProxy) AddGnssNavigationMessageListener(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1566,6 +1789,10 @@ func (p *LocationManagerProxy) RemoveGnssNavigationMessageListener(
 	listener IGnssNavigationMessageListener,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILocationManager, MethodILocationManagerRemoveGnssNavigationMessageListener)
@@ -1573,13 +1800,17 @@ func (p *LocationManagerProxy) RemoveGnssNavigationMessageListener(
 		"Landroid/location/IGnssNavigationMessageListener;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -1594,6 +1825,11 @@ func (p *LocationManagerProxy) RemoveGnssNavigationMessageListener(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1610,6 +1846,10 @@ func (p *LocationManagerProxy) AddGnssAntennaInfoListener(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILocationManager, MethodILocationManagerAddGnssAntennaInfoListener)
@@ -1620,7 +1860,9 @@ func (p *LocationManagerProxy) AddGnssAntennaInfoListener(
 		"Ljava/lang/String;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteString16(packageName)
 		_data.WriteString16(_identity.AttributionTag)
 		_data.WriteString16(listenerId)
@@ -1629,7 +1871,9 @@ func (p *LocationManagerProxy) AddGnssAntennaInfoListener(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteString16(packageName)
 			case 2:
@@ -1650,6 +1894,11 @@ func (p *LocationManagerProxy) AddGnssAntennaInfoListener(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1663,6 +1912,10 @@ func (p *LocationManagerProxy) RemoveGnssAntennaInfoListener(
 	listener IGnssAntennaInfoListener,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILocationManager, MethodILocationManagerRemoveGnssAntennaInfoListener)
@@ -1670,13 +1923,17 @@ func (p *LocationManagerProxy) RemoveGnssAntennaInfoListener(
 		"Landroid/location/IGnssAntennaInfoListener;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -1691,6 +1948,11 @@ func (p *LocationManagerProxy) RemoveGnssAntennaInfoListener(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1704,6 +1966,10 @@ func (p *LocationManagerProxy) AddProviderRequestListener(
 	listener locationProvider.IProviderRequestListener,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILocationManager, MethodILocationManagerAddProviderRequestListener)
@@ -1711,13 +1977,17 @@ func (p *LocationManagerProxy) AddProviderRequestListener(
 		"Landroid/location/provider/IProviderRequestListener;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -1732,6 +2002,11 @@ func (p *LocationManagerProxy) AddProviderRequestListener(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1745,6 +2020,10 @@ func (p *LocationManagerProxy) RemoveProviderRequestListener(
 	listener locationProvider.IProviderRequestListener,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILocationManager, MethodILocationManagerRemoveProviderRequestListener)
@@ -1752,13 +2031,17 @@ func (p *LocationManagerProxy) RemoveProviderRequestListener(
 		"Landroid/location/provider/IProviderRequestListener;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -1773,6 +2056,11 @@ func (p *LocationManagerProxy) RemoveProviderRequestListener(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1808,6 +2096,7 @@ func (p *LocationManagerProxy) GetGnssBatchSize(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1820,6 +2109,10 @@ func (p *LocationManagerProxy) StartGnssBatch(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorILocationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILocationManager, MethodILocationManagerStartGnssBatch)
@@ -1832,7 +2125,9 @@ func (p *LocationManagerProxy) StartGnssBatch(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(periodNanos)
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteString16(packageName)
 		_data.WriteString16(_identity.AttributionTag)
 		_data.WriteString16(listenerId)
@@ -1843,7 +2138,9 @@ func (p *LocationManagerProxy) StartGnssBatch(
 			case 0:
 				_data.WriteInt64(periodNanos)
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 2:
 				_data.WriteString16(packageName)
 			case 3:
@@ -1864,6 +2161,11 @@ func (p *LocationManagerProxy) StartGnssBatch(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1965,6 +2267,7 @@ func (p *LocationManagerProxy) HasProvider(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2008,6 +2311,7 @@ func (p *LocationManagerProxy) GetAllProviders(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -2027,7 +2331,7 @@ func (p *LocationManagerProxy) GetProviders(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := criteria.MarshalParcel(_data); _err != nil {
+		if _err := criteria.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteBool(enabledOnly)
@@ -2037,7 +2341,7 @@ func (p *LocationManagerProxy) GetProviders(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := criteria.MarshalParcel(_data); _err != nil {
+				if _err := criteria.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -2078,6 +2382,7 @@ func (p *LocationManagerProxy) GetProviders(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -2097,7 +2402,7 @@ func (p *LocationManagerProxy) GetBestProvider(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := criteria.MarshalParcel(_data); _err != nil {
+		if _err := criteria.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteBool(enabledOnly)
@@ -2107,7 +2412,7 @@ func (p *LocationManagerProxy) GetBestProvider(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := criteria.MarshalParcel(_data); _err != nil {
+				if _err := criteria.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -2135,6 +2440,7 @@ func (p *LocationManagerProxy) GetBestProvider(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2186,6 +2492,7 @@ func (p *LocationManagerProxy) GetProviderProperties(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -2242,6 +2549,7 @@ func (p *LocationManagerProxy) IsProviderPackage(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2301,6 +2609,7 @@ func (p *LocationManagerProxy) GetProviderPackages(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -2372,6 +2681,7 @@ func (p *LocationManagerProxy) GetExtraLocationControllerPackage(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2443,6 +2753,7 @@ func (p *LocationManagerProxy) IsExtraLocationControllerPackageEnabled(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2494,6 +2805,7 @@ func (p *LocationManagerProxy) IsProviderEnabledForUser(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2540,6 +2852,7 @@ func (p *LocationManagerProxy) IsLocationEnabledForUser(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2632,6 +2945,7 @@ func (p *LocationManagerProxy) IsAdasGnssLocationEnabledForUser(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2708,6 +3022,7 @@ func (p *LocationManagerProxy) IsAutomotiveGnssSuspended(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2774,7 +3089,7 @@ func (p *LocationManagerProxy) AddTestProvider(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(name)
 		_data.WriteInt32(1)
-		if _err := properties.MarshalParcel(_data); _err != nil {
+		if _err := properties.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		if locationTags == nil {
@@ -2795,7 +3110,7 @@ func (p *LocationManagerProxy) AddTestProvider(
 				_data.WriteString16(name)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := properties.MarshalParcel(_data); _err != nil {
+				if _err := properties.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
@@ -2904,7 +3219,7 @@ func (p *LocationManagerProxy) SetTestProviderLocation(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(provider)
 		_data.WriteInt32(1)
-		if _err := location.MarshalParcel(_data); _err != nil {
+		if _err := location.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(packageName)
@@ -2917,7 +3232,7 @@ func (p *LocationManagerProxy) SetTestProviderLocation(
 				_data.WriteString16(provider)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := location.MarshalParcel(_data); _err != nil {
+				if _err := location.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
@@ -3034,6 +3349,7 @@ func (p *LocationManagerProxy) GetGnssTimeMillis(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -3056,7 +3372,7 @@ func (p *LocationManagerProxy) SendExtraCommand(
 		_data.WriteString16(provider)
 		_data.WriteString16(command)
 		_data.WriteInt32(1)
-		if _err := extras.MarshalParcel(_data); _err != nil {
+		if _err := extras.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -3069,7 +3385,7 @@ func (p *LocationManagerProxy) SendExtraCommand(
 				_data.WriteString16(command)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := extras.MarshalParcel(_data); _err != nil {
+				if _err := extras.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -3145,6 +3461,7 @@ func (p *LocationManagerProxy) GetBackgroundThrottlingWhitelist(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -3180,6 +3497,7 @@ func (p *LocationManagerProxy) GetIgnoreSettingsAllowlist(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -3215,6 +3533,7 @@ func (p *LocationManagerProxy) GetAdasAllowlist(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -3273,7 +3592,7 @@ func (s *LocationManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -3296,11 +3615,13 @@ func (s *LocationManagerStub) OnTransaction(
 		}
 		var _arg_callback ILocationCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewLocationCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewLocationCallbackProxy(_callbackBinder)
+			}
 		}
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
@@ -3315,12 +3636,25 @@ func (s *LocationManagerStub) OnTransaction(
 		}
 		_result, _err := s.Impl.GetCurrentLocation(ctx, _arg_provider, _arg_request, _arg_callback, _arg_packageName, _arg_listenerId)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		binder.WriteBinderToParcel(ctx, _reply, _result.AsBinder(), s.Transport)
+		if _err := binder.WriteBinderToParcel(ctx, _reply, binder.InterfaceBinder(_result), s.Transport); _err != nil {
+			return nil, _err
+		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionILocationManagerRegisterLocationListener:
 		_arg_provider, _err := _data.ReadString16()
@@ -3341,11 +3675,13 @@ func (s *LocationManagerStub) OnTransaction(
 		}
 		var _arg_listener ILocationListener
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = NewLocationListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = NewLocationListenerProxy(_listenerBinder)
+			}
 		}
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
@@ -3360,28 +3696,52 @@ func (s *LocationManagerStub) OnTransaction(
 		}
 		_err = s.Impl.RegisterLocationListener(ctx, _arg_provider, _arg_request, _arg_listener, _arg_packageName, _arg_listenerId)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionILocationManagerUnregisterLocationListener:
 		var _arg_listener ILocationListener
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = NewLocationListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = NewLocationListenerProxy(_listenerBinder)
+			}
 		}
 		_err := s.Impl.UnregisterLocationListener(ctx, _arg_listener)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionILocationManagerRegisterLocationPendingIntent:
 		_arg_provider, _err := _data.ReadString16()
@@ -3400,7 +3760,7 @@ func (s *LocationManagerStub) OnTransaction(
 				}
 			}
 		}
-		var _arg_pendingIntent types.PendingIntent
+		var _arg_pendingIntent app.PendingIntent
 		{
 			_nullInd, _err := _data.ReadInt32()
 			if _err != nil {
@@ -3421,14 +3781,25 @@ func (s *LocationManagerStub) OnTransaction(
 		}
 		_err = s.Impl.RegisterLocationPendingIntent(ctx, _arg_provider, _arg_request, _arg_pendingIntent, _arg_packageName)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionILocationManagerUnregisterLocationPendingIntent:
-		var _arg_pendingIntent types.PendingIntent
+		var _arg_pendingIntent app.PendingIntent
 		{
 			_nullInd, _err := _data.ReadInt32()
 			if _err != nil {
@@ -3442,11 +3813,22 @@ func (s *LocationManagerStub) OnTransaction(
 		}
 		_err := s.Impl.UnregisterLocationPendingIntent(ctx, _arg_pendingIntent)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionILocationManagerInjectLocation:
 		var _arg_location Location
@@ -3476,11 +3858,13 @@ func (s *LocationManagerStub) OnTransaction(
 		}
 		var _arg_listener ILocationListener
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = NewLocationListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = NewLocationListenerProxy(_listenerBinder)
+			}
 		}
 		_arg_requestCode, _err := _data.ReadInt32()
 		if _err != nil {
@@ -3488,18 +3872,29 @@ func (s *LocationManagerStub) OnTransaction(
 		}
 		_err = s.Impl.RequestListenerFlush(ctx, _arg_provider, _arg_listener, _arg_requestCode)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionILocationManagerRequestPendingIntentFlush:
 		_arg_provider, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
-		var _arg_pendingIntent types.PendingIntent
+		var _arg_pendingIntent app.PendingIntent
 		{
 			_nullInd, _err := _data.ReadInt32()
 			if _err != nil {
@@ -3517,11 +3912,22 @@ func (s *LocationManagerStub) OnTransaction(
 		}
 		_err = s.Impl.RequestPendingIntentFlush(ctx, _arg_provider, _arg_pendingIntent, _arg_requestCode)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionILocationManagerRequestGeofence:
 		var _arg_geofence Geofence
@@ -3536,7 +3942,7 @@ func (s *LocationManagerStub) OnTransaction(
 				}
 			}
 		}
-		var _arg_intent types.PendingIntent
+		var _arg_intent app.PendingIntent
 		{
 			_nullInd, _err := _data.ReadInt32()
 			if _err != nil {
@@ -3557,14 +3963,25 @@ func (s *LocationManagerStub) OnTransaction(
 		}
 		_err = s.Impl.RequestGeofence(ctx, _arg_geofence, _arg_intent, _arg_packageName)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionILocationManagerRemoveGeofence:
-		var _arg_intent types.PendingIntent
+		var _arg_intent app.PendingIntent
 		{
 			_nullInd, _err := _data.ReadInt32()
 			if _err != nil {
@@ -3578,11 +3995,22 @@ func (s *LocationManagerStub) OnTransaction(
 		}
 		_err := s.Impl.RemoveGeofence(ctx, _arg_intent)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionILocationManagerIsGeocodeAvailable:
 		_result, _err := s.Impl.IsGeocodeAvailable(ctx)
@@ -3609,19 +4037,32 @@ func (s *LocationManagerStub) OnTransaction(
 		}
 		var _arg_callback locationProvider.IGeocodeCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = locationProvider.NewGeocodeCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = locationProvider.NewGeocodeCallbackProxy(_callbackBinder)
+			}
 		}
 		_err := s.Impl.ReverseGeocode(ctx, _arg_request, _arg_callback)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionILocationManagerForwardGeocode:
 		var _arg_request locationProvider.ForwardGeocodeRequest
@@ -3638,19 +4079,32 @@ func (s *LocationManagerStub) OnTransaction(
 		}
 		var _arg_callback locationProvider.IGeocodeCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = locationProvider.NewGeocodeCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = locationProvider.NewGeocodeCallbackProxy(_callbackBinder)
+			}
 		}
 		_err := s.Impl.ForwardGeocode(ctx, _arg_request, _arg_callback)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionILocationManagerGetGnssCapabilities:
 		_result, _err := s.Impl.GetGnssCapabilities(ctx)
@@ -3661,7 +4115,7 @@ func (s *LocationManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -3699,7 +4153,7 @@ func (s *LocationManagerStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -3708,11 +4162,13 @@ func (s *LocationManagerStub) OnTransaction(
 	case TransactionILocationManagerRegisterGnssStatusCallback:
 		var _arg_callback IGnssStatusListener
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewGnssStatusListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewGnssStatusListenerProxy(_callbackBinder)
+			}
 		}
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
@@ -3727,37 +4183,63 @@ func (s *LocationManagerStub) OnTransaction(
 		}
 		_err = s.Impl.RegisterGnssStatusCallback(ctx, _arg_callback, _arg_packageName, _arg_listenerId)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionILocationManagerUnregisterGnssStatusCallback:
 		var _arg_callback IGnssStatusListener
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewGnssStatusListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewGnssStatusListenerProxy(_callbackBinder)
+			}
 		}
 		_err := s.Impl.UnregisterGnssStatusCallback(ctx, _arg_callback)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionILocationManagerRegisterGnssNmeaCallback:
 		var _arg_callback IGnssNmeaListener
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewGnssNmeaListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewGnssNmeaListenerProxy(_callbackBinder)
+			}
 		}
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
@@ -3772,28 +4254,52 @@ func (s *LocationManagerStub) OnTransaction(
 		}
 		_err = s.Impl.RegisterGnssNmeaCallback(ctx, _arg_callback, _arg_packageName, _arg_listenerId)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionILocationManagerUnregisterGnssNmeaCallback:
 		var _arg_callback IGnssNmeaListener
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewGnssNmeaListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewGnssNmeaListenerProxy(_callbackBinder)
+			}
 		}
 		_err := s.Impl.UnregisterGnssNmeaCallback(ctx, _arg_callback)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionILocationManagerAddGnssMeasurementsListener:
 		var _arg_request GnssMeasurementRequest
@@ -3810,11 +4316,13 @@ func (s *LocationManagerStub) OnTransaction(
 		}
 		var _arg_listener IGnssMeasurementsListener
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = NewGnssMeasurementsListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = NewGnssMeasurementsListenerProxy(_listenerBinder)
+			}
 		}
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
@@ -3829,28 +4337,52 @@ func (s *LocationManagerStub) OnTransaction(
 		}
 		_err = s.Impl.AddGnssMeasurementsListener(ctx, _arg_request, _arg_listener, _arg_packageName, _arg_listenerId)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionILocationManagerRemoveGnssMeasurementsListener:
 		var _arg_listener IGnssMeasurementsListener
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = NewGnssMeasurementsListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = NewGnssMeasurementsListenerProxy(_listenerBinder)
+			}
 		}
 		_err := s.Impl.RemoveGnssMeasurementsListener(ctx, _arg_listener)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionILocationManagerInjectGnssMeasurementCorrections:
 		var _arg_corrections GnssMeasurementCorrections
@@ -3876,11 +4408,13 @@ func (s *LocationManagerStub) OnTransaction(
 	case TransactionILocationManagerAddGnssNavigationMessageListener:
 		var _arg_listener IGnssNavigationMessageListener
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = NewGnssNavigationMessageListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = NewGnssNavigationMessageListenerProxy(_listenerBinder)
+			}
 		}
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
@@ -3895,37 +4429,63 @@ func (s *LocationManagerStub) OnTransaction(
 		}
 		_err = s.Impl.AddGnssNavigationMessageListener(ctx, _arg_listener, _arg_packageName, _arg_listenerId)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionILocationManagerRemoveGnssNavigationMessageListener:
 		var _arg_listener IGnssNavigationMessageListener
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = NewGnssNavigationMessageListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = NewGnssNavigationMessageListenerProxy(_listenerBinder)
+			}
 		}
 		_err := s.Impl.RemoveGnssNavigationMessageListener(ctx, _arg_listener)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionILocationManagerAddGnssAntennaInfoListener:
 		var _arg_listener IGnssAntennaInfoListener
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = NewGnssAntennaInfoListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = NewGnssAntennaInfoListenerProxy(_listenerBinder)
+			}
 		}
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
@@ -3940,62 +4500,112 @@ func (s *LocationManagerStub) OnTransaction(
 		}
 		_err = s.Impl.AddGnssAntennaInfoListener(ctx, _arg_listener, _arg_packageName, _arg_listenerId)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionILocationManagerRemoveGnssAntennaInfoListener:
 		var _arg_listener IGnssAntennaInfoListener
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = NewGnssAntennaInfoListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = NewGnssAntennaInfoListenerProxy(_listenerBinder)
+			}
 		}
 		_err := s.Impl.RemoveGnssAntennaInfoListener(ctx, _arg_listener)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionILocationManagerAddProviderRequestListener:
 		var _arg_listener locationProvider.IProviderRequestListener
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = locationProvider.NewProviderRequestListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = locationProvider.NewProviderRequestListenerProxy(_listenerBinder)
+			}
 		}
 		_err := s.Impl.AddProviderRequestListener(ctx, _arg_listener)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionILocationManagerRemoveProviderRequestListener:
 		var _arg_listener locationProvider.IProviderRequestListener
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = locationProvider.NewProviderRequestListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = locationProvider.NewProviderRequestListenerProxy(_listenerBinder)
+			}
 		}
 		_err := s.Impl.RemoveProviderRequestListener(ctx, _arg_listener)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionILocationManagerGetGnssBatchSize:
 		_result, _err := s.Impl.GetGnssBatchSize(ctx)
@@ -4014,11 +4624,13 @@ func (s *LocationManagerStub) OnTransaction(
 		}
 		var _arg_listener ILocationListener
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = NewLocationListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = NewLocationListenerProxy(_listenerBinder)
+			}
 		}
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
@@ -4033,11 +4645,22 @@ func (s *LocationManagerStub) OnTransaction(
 		}
 		_err = s.Impl.StartGnssBatch(ctx, _arg_periodNanos, _arg_listener, _arg_packageName, _arg_listenerId)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionILocationManagerFlushGnssBatch:
 		_err := s.Impl.FlushGnssBatch(ctx)
@@ -4160,7 +4783,7 @@ func (s *LocationManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -4486,7 +5109,7 @@ func (s *LocationManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -4519,7 +5142,7 @@ func (s *LocationManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _arg_extras.MarshalParcel(_reply); _err != nil {
+		if _err := _arg_extras.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -4549,7 +5172,7 @@ func (s *LocationManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -4562,7 +5185,7 @@ func (s *LocationManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -4579,13 +5202,13 @@ type ILocationManagerServer interface {
 	GetCurrentLocation(ctx context.Context, provider string, request LocationRequest, callback ILocationCallback, packageName string, listenerId string) (os.ICancellationSignal, error)
 	RegisterLocationListener(ctx context.Context, provider string, request LocationRequest, listener ILocationListener, packageName string, listenerId string) error
 	UnregisterLocationListener(ctx context.Context, listener ILocationListener) error
-	RegisterLocationPendingIntent(ctx context.Context, provider string, request LocationRequest, pendingIntent types.PendingIntent, packageName string) error
-	UnregisterLocationPendingIntent(ctx context.Context, pendingIntent types.PendingIntent) error
+	RegisterLocationPendingIntent(ctx context.Context, provider string, request LocationRequest, pendingIntent app.PendingIntent, packageName string) error
+	UnregisterLocationPendingIntent(ctx context.Context, pendingIntent app.PendingIntent) error
 	InjectLocation(ctx context.Context, location Location) error
 	RequestListenerFlush(ctx context.Context, provider string, listener ILocationListener, requestCode int32) error
-	RequestPendingIntentFlush(ctx context.Context, provider string, pendingIntent types.PendingIntent, requestCode int32) error
-	RequestGeofence(ctx context.Context, geofence Geofence, intent types.PendingIntent, packageName string) error
-	RemoveGeofence(ctx context.Context, intent types.PendingIntent) error
+	RequestPendingIntentFlush(ctx context.Context, provider string, pendingIntent app.PendingIntent, requestCode int32) error
+	RequestGeofence(ctx context.Context, geofence Geofence, intent app.PendingIntent, packageName string) error
+	RemoveGeofence(ctx context.Context, intent app.PendingIntent) error
 	IsGeocodeAvailable(ctx context.Context) (bool, error)
 	ReverseGeocode(ctx context.Context, request locationProvider.ReverseGeocodeRequest, callback locationProvider.IGeocodeCallback) error
 	ForwardGeocode(ctx context.Context, request locationProvider.ForwardGeocodeRequest, callback locationProvider.IGeocodeCallback) error
@@ -4690,7 +5313,7 @@ func (w *locationManagerStubWrapper) RegisterLocationPendingIntent(
 	ctx context.Context,
 	provider string,
 	request LocationRequest,
-	pendingIntent types.PendingIntent,
+	pendingIntent app.PendingIntent,
 	packageName string,
 ) error {
 	return w.impl.RegisterLocationPendingIntent(ctx, provider, request, pendingIntent, packageName)
@@ -4698,7 +5321,7 @@ func (w *locationManagerStubWrapper) RegisterLocationPendingIntent(
 
 func (w *locationManagerStubWrapper) UnregisterLocationPendingIntent(
 	ctx context.Context,
-	pendingIntent types.PendingIntent,
+	pendingIntent app.PendingIntent,
 ) error {
 	return w.impl.UnregisterLocationPendingIntent(ctx, pendingIntent)
 }
@@ -4722,7 +5345,7 @@ func (w *locationManagerStubWrapper) RequestListenerFlush(
 func (w *locationManagerStubWrapper) RequestPendingIntentFlush(
 	ctx context.Context,
 	provider string,
-	pendingIntent types.PendingIntent,
+	pendingIntent app.PendingIntent,
 	requestCode int32,
 ) error {
 	return w.impl.RequestPendingIntentFlush(ctx, provider, pendingIntent, requestCode)
@@ -4731,7 +5354,7 @@ func (w *locationManagerStubWrapper) RequestPendingIntentFlush(
 func (w *locationManagerStubWrapper) RequestGeofence(
 	ctx context.Context,
 	geofence Geofence,
-	intent types.PendingIntent,
+	intent app.PendingIntent,
 	packageName string,
 ) error {
 	return w.impl.RequestGeofence(ctx, geofence, intent, packageName)
@@ -4739,7 +5362,7 @@ func (w *locationManagerStubWrapper) RequestGeofence(
 
 func (w *locationManagerStubWrapper) RemoveGeofence(
 	ctx context.Context,
-	intent types.PendingIntent,
+	intent app.PendingIntent,
 ) error {
 	return w.impl.RemoveGeofence(ctx, intent)
 }

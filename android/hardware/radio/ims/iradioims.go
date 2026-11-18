@@ -83,7 +83,7 @@ func (p *RadioImsProxy) SetSrvccCallInfo(
 			_data.WriteInt32(int32(len(srvccCalls)))
 			for _, _item := range srvccCalls {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -101,7 +101,7 @@ func (p *RadioImsProxy) SetSrvccCallInfo(
 					_data.WriteInt32(int32(len(srvccCalls)))
 					for _, _item := range srvccCalls {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -135,7 +135,7 @@ func (p *RadioImsProxy) UpdateImsRegistrationInfo(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(serial)
 		_data.WriteInt32(1)
-		if _err := imsRegistration.MarshalParcel(_data); _err != nil {
+		if _err := imsRegistration.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -146,7 +146,7 @@ func (p *RadioImsProxy) UpdateImsRegistrationInfo(
 				_data.WriteInt32(serial)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := imsRegistration.MarshalParcel(_data); _err != nil {
+				if _err := imsRegistration.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -179,7 +179,7 @@ func (p *RadioImsProxy) StartImsTraffic(
 		"I",
 		"I",
 		"I",
-		"LImsCall/Direction;",
+		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(serial)
@@ -294,6 +294,10 @@ func (p *RadioImsProxy) SetResponseFunctions(
 	radioImsIndication IRadioImsIndication,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIRadioIms)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRadioIms, MethodIRadioImsSetResponseFunctions)
@@ -302,16 +306,24 @@ func (p *RadioImsProxy) SetResponseFunctions(
 		"Landroid/hardware/radio/ims/IRadioImsIndication;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, radioImsResponse.AsBinder(), p.Remote.Transport())
-		binder.WriteBinderToParcel(ctx, _data, radioImsIndication.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(radioImsResponse), p.Remote.Transport()); _err != nil {
+			return _err
+		}
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(radioImsIndication), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, radioImsResponse.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(radioImsResponse), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, radioImsIndication.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(radioImsIndication), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -393,7 +405,7 @@ func (p *RadioImsProxy) UpdateImsCallStatus(
 			_data.WriteInt32(int32(len(imsCalls)))
 			for _, _item := range imsCalls {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -411,7 +423,7 @@ func (p *RadioImsProxy) UpdateImsCallStatus(
 					_data.WriteInt32(int32(len(imsCalls)))
 					for _, _item := range imsCalls {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -551,19 +563,23 @@ func (s *RadioImsStub) OnTransaction(
 	case TransactionIRadioImsSetResponseFunctions:
 		var _arg_radioImsResponse IRadioImsResponse
 		{
-			_radioImsResponseHandle, _err := _data.ReadStrongBinder()
+			_radioImsResponseBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_radioImsResponse = NewRadioImsResponseProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _radioImsResponseHandle))
+			if _radioImsResponseBinder != nil {
+				_arg_radioImsResponse = NewRadioImsResponseProxy(_radioImsResponseBinder)
+			}
 		}
 		var _arg_radioImsIndication IRadioImsIndication
 		{
-			_radioImsIndicationHandle, _err := _data.ReadStrongBinder()
+			_radioImsIndicationBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_radioImsIndication = NewRadioImsIndicationProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _radioImsIndicationHandle))
+			if _radioImsIndicationBinder != nil {
+				_arg_radioImsIndication = NewRadioImsIndicationProxy(_radioImsIndicationBinder)
+			}
 		}
 		_err := s.Impl.SetResponseFunctions(ctx, _arg_radioImsResponse, _arg_radioImsIndication)
 		return nil, _err

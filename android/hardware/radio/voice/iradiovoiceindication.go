@@ -102,7 +102,7 @@ func (p *RadioVoiceIndicationProxy) CallRing(
 		_data.WriteInt32(int32(type_))
 		_data.WriteBool(isGsm)
 		_data.WriteInt32(1)
-		if _err := record.MarshalParcel(_data); _err != nil {
+		if _err := record.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -115,7 +115,7 @@ func (p *RadioVoiceIndicationProxy) CallRing(
 				_data.WriteBool(isGsm)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := record.MarshalParcel(_data); _err != nil {
+				if _err := record.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -179,7 +179,7 @@ func (p *RadioVoiceIndicationProxy) CdmaCallWaiting(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(type_))
 		_data.WriteInt32(1)
-		if _err := callWaitingRecord.MarshalParcel(_data); _err != nil {
+		if _err := callWaitingRecord.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -190,7 +190,7 @@ func (p *RadioVoiceIndicationProxy) CdmaCallWaiting(
 				_data.WriteInt32(int32(type_))
 			case 1:
 				_data.WriteInt32(1)
-				if _err := callWaitingRecord.MarshalParcel(_data); _err != nil {
+				if _err := callWaitingRecord.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -227,7 +227,7 @@ func (p *RadioVoiceIndicationProxy) CdmaInfoRec(
 			_data.WriteInt32(int32(len(records)))
 			for _, _item := range records {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -245,7 +245,7 @@ func (p *RadioVoiceIndicationProxy) CdmaInfoRec(
 					_data.WriteInt32(int32(len(records)))
 					for _, _item := range records {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -321,7 +321,7 @@ func (p *RadioVoiceIndicationProxy) CurrentEmergencyNumberList(
 			_data.WriteInt32(int32(len(emergencyNumberList)))
 			for _, _item := range emergencyNumberList {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -339,7 +339,7 @@ func (p *RadioVoiceIndicationProxy) CurrentEmergencyNumberList(
 					_data.WriteInt32(int32(len(emergencyNumberList)))
 					for _, _item := range emergencyNumberList {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -474,7 +474,7 @@ func (p *RadioVoiceIndicationProxy) OnSupplementaryServiceIndication(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(type_))
 		_data.WriteInt32(1)
-		if _err := ss.MarshalParcel(_data); _err != nil {
+		if _err := ss.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -485,7 +485,7 @@ func (p *RadioVoiceIndicationProxy) OnSupplementaryServiceIndication(
 				_data.WriteInt32(int32(type_))
 			case 1:
 				_data.WriteInt32(1)
-				if _err := ss.MarshalParcel(_data); _err != nil {
+				if _err := ss.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}

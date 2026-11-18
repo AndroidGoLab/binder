@@ -1,6 +1,7 @@
 package composer3
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -19,6 +20,7 @@ type DisplayConfiguration struct {
 var _ parcel.Parcelable = (*DisplayConfiguration)(nil)
 
 func (s *DisplayConfiguration) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -29,7 +31,7 @@ func (s *DisplayConfiguration) MarshalParcel(
 		p.WriteInt32(0)
 	} else {
 		p.WriteInt32(1)
-		if _err := s.Dpi.MarshalParcel(p); _err != nil {
+		if _err := s.Dpi.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	}
@@ -39,7 +41,7 @@ func (s *DisplayConfiguration) MarshalParcel(
 		p.WriteInt32(0)
 	} else {
 		p.WriteInt32(1)
-		if _err := s.VrrConfig.MarshalParcel(p); _err != nil {
+		if _err := s.VrrConfig.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	}

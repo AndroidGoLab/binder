@@ -50,6 +50,10 @@ func (p *BluetoothProfileServiceConnectionProxy) OnServiceConnected(
 	service binder.IBinder,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIBluetoothProfileServiceConnection)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothProfileServiceConnection, MethodIBluetoothProfileServiceConnectionOnServiceConnected)
@@ -59,21 +63,25 @@ func (p *BluetoothProfileServiceConnectionProxy) OnServiceConnected(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := comp.MarshalParcel(_data); _err != nil {
+		if _err := comp.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		binder.WriteBinderToParcel(ctx, _data, service, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, service, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := comp.MarshalParcel(_data); _err != nil {
+				if _err := comp.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, service, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, service, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -100,7 +108,7 @@ func (p *BluetoothProfileServiceConnectionProxy) OnServiceDisconnected(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := comp.MarshalParcel(_data); _err != nil {
+		if _err := comp.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -109,7 +117,7 @@ func (p *BluetoothProfileServiceConnectionProxy) OnServiceDisconnected(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := comp.MarshalParcel(_data); _err != nil {
+				if _err := comp.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -163,11 +171,11 @@ func (s *BluetoothProfileServiceConnectionStub) OnTransaction(
 		}
 		var _arg_service binder.IBinder
 		{
-			_serviceHandle, _err := _data.ReadStrongBinder()
+			_serviceBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_service = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _serviceHandle)
+			_arg_service = _serviceBinder
 		}
 		_err := s.Impl.OnServiceConnected(ctx, _arg_comp, _arg_service)
 		return nil, _err

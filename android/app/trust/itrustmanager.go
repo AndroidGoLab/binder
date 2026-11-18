@@ -308,6 +308,10 @@ func (p *TrustManagerProxy) RegisterTrustListener(
 	trustListener ITrustListener,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITrustManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITrustManager, MethodITrustManagerRegisterTrustListener)
@@ -315,13 +319,17 @@ func (p *TrustManagerProxy) RegisterTrustListener(
 		"Landroid/app/trust/ITrustListener;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, trustListener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(trustListener), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, trustListener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(trustListener), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -336,6 +344,11 @@ func (p *TrustManagerProxy) RegisterTrustListener(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -349,6 +362,10 @@ func (p *TrustManagerProxy) UnregisterTrustListener(
 	trustListener ITrustListener,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITrustManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITrustManager, MethodITrustManagerUnregisterTrustListener)
@@ -356,13 +373,17 @@ func (p *TrustManagerProxy) UnregisterTrustListener(
 		"Landroid/app/trust/ITrustListener;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, trustListener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(trustListener), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, trustListener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(trustListener), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -377,6 +398,11 @@ func (p *TrustManagerProxy) UnregisterTrustListener(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -504,6 +530,7 @@ func (p *TrustManagerProxy) IsDeviceLocked(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -555,6 +582,7 @@ func (p *TrustManagerProxy) IsDeviceSecure(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -601,6 +629,7 @@ func (p *TrustManagerProxy) IsTrustUsuallyManaged(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -620,7 +649,7 @@ func (p *TrustManagerProxy) UnlockedByBiometricForUser(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt32(1)
-		if _err := source.MarshalParcel(_data); _err != nil {
+		if _err := source.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -631,7 +660,7 @@ func (p *TrustManagerProxy) UnlockedByBiometricForUser(
 				_data.WriteInt32(_identity.UserID)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := source.MarshalParcel(_data); _err != nil {
+				if _err := source.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -671,7 +700,7 @@ func (p *TrustManagerProxy) ClearAllBiometricRecognized(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := target.MarshalParcel(_data); _err != nil {
+		if _err := target.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(unlockedUser)
@@ -681,7 +710,7 @@ func (p *TrustManagerProxy) ClearAllBiometricRecognized(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := target.MarshalParcel(_data); _err != nil {
+				if _err := target.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -751,6 +780,7 @@ func (p *TrustManagerProxy) IsActiveUnlockRunning(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -852,36 +882,62 @@ func (s *TrustManagerStub) OnTransaction(
 	case TransactionITrustManagerRegisterTrustListener:
 		var _arg_trustListener ITrustListener
 		{
-			_trustListenerHandle, _err := _data.ReadStrongBinder()
+			_trustListenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_trustListener = NewTrustListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _trustListenerHandle))
+			if _trustListenerBinder != nil {
+				_arg_trustListener = NewTrustListenerProxy(_trustListenerBinder)
+			}
 		}
 		_err := s.Impl.RegisterTrustListener(ctx, _arg_trustListener)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionITrustManagerUnregisterTrustListener:
 		var _arg_trustListener ITrustListener
 		{
-			_trustListenerHandle, _err := _data.ReadStrongBinder()
+			_trustListenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_trustListener = NewTrustListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _trustListenerHandle))
+			if _trustListenerBinder != nil {
+				_arg_trustListener = NewTrustListenerProxy(_trustListenerBinder)
+			}
 		}
 		_err := s.Impl.UnregisterTrustListener(ctx, _arg_trustListener)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionITrustManagerReportKeyguardShowingChanged:
 		_err := s.Impl.ReportKeyguardShowingChanged(ctx)

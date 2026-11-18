@@ -59,6 +59,10 @@ func (p *AttachEmbeddedWindowProxy) AttachEmbedded(
 	callback IAttachEmbeddedWindowCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAttachEmbeddedWindow)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAttachEmbeddedWindow, MethodIAttachEmbeddedWindowAttachEmbedded)
@@ -69,22 +73,30 @@ func (p *AttachEmbeddedWindowProxy) AttachEmbedded(
 		"Lcom/android/test/viewembed/IAttachEmbeddedWindowCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, hostToken, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, hostToken, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(width)
 		_data.WriteInt32(height)
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, hostToken, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, hostToken, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(width)
 			case 2:
 				_data.WriteInt32(height)
 			case 3:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -99,6 +111,11 @@ func (p *AttachEmbeddedWindowProxy) AttachEmbedded(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -116,11 +133,11 @@ func (p *AttachEmbeddedWindowProxy) Relayout(
 	_data.WriteInterfaceToken(DescriptorIAttachEmbeddedWindow)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAttachEmbeddedWindow, MethodIAttachEmbeddedWindowRelayout)
 	_compiledDescs := []string{
-		"Landroid/view/WindowManager/LayoutParams;",
+		"Landroid/view/WindowManager$LayoutParams;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := lp.MarshalParcel(_data); _err != nil {
+		if _err := lp.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -129,7 +146,7 @@ func (p *AttachEmbeddedWindowProxy) Relayout(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := lp.MarshalParcel(_data); _err != nil {
+				if _err := lp.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -161,6 +178,10 @@ func (p *AttachEmbeddedWindowProxy) AttachEmbeddedSurfaceControl(
 	inputTransferToken window.InputTransferToken,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAttachEmbeddedWindow)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAttachEmbeddedWindow, MethodIAttachEmbeddedWindowAttachEmbeddedSurfaceControl)
@@ -171,12 +192,12 @@ func (p *AttachEmbeddedWindowProxy) AttachEmbeddedSurfaceControl(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := parentSurfaceControl.MarshalParcel(_data); _err != nil {
+		if _err := parentSurfaceControl.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(displayId)
 		_data.WriteInt32(1)
-		if _err := inputTransferToken.MarshalParcel(_data); _err != nil {
+		if _err := inputTransferToken.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -185,14 +206,14 @@ func (p *AttachEmbeddedWindowProxy) AttachEmbeddedSurfaceControl(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := parentSurfaceControl.MarshalParcel(_data); _err != nil {
+				if _err := parentSurfaceControl.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteInt32(displayId)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := inputTransferToken.MarshalParcel(_data); _err != nil {
+				if _err := inputTransferToken.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -250,11 +271,11 @@ func (s *AttachEmbeddedWindowStub) OnTransaction(
 	case TransactionIAttachEmbeddedWindowAttachEmbedded:
 		var _arg_hostToken binder.IBinder
 		{
-			_hostTokenHandle, _err := _data.ReadStrongBinder()
+			_hostTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_hostToken = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _hostTokenHandle)
+			_arg_hostToken = _hostTokenBinder
 		}
 		_arg_width, _err := _data.ReadInt32()
 		if _err != nil {
@@ -266,19 +287,32 @@ func (s *AttachEmbeddedWindowStub) OnTransaction(
 		}
 		var _arg_callback IAttachEmbeddedWindowCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewAttachEmbeddedWindowCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewAttachEmbeddedWindowCallbackProxy(_callbackBinder)
+			}
 		}
 		_err = s.Impl.AttachEmbedded(ctx, _arg_hostToken, _arg_width, _arg_height, _arg_callback)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIAttachEmbeddedWindowRelayout:
 		var _arg_lp view.WindowManagerLayoutParams

@@ -1,6 +1,7 @@
 package tv
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -17,6 +18,7 @@ type SignalingDataInfo struct {
 var _ parcel.Parcelable = (*SignalingDataInfo)(nil)
 
 func (s *SignalingDataInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteString16(s.Table)

@@ -55,6 +55,10 @@ func (p *BrailleDisplayControllerProxy) OnConnected(
 	hidDescriptor []byte,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIBrailleDisplayController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBrailleDisplayController, MethodIBrailleDisplayControllerOnConnected)
@@ -63,14 +67,18 @@ func (p *BrailleDisplayControllerProxy) OnConnected(
 		"[B",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, connection.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(connection), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteByteArray(hidDescriptor)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, connection.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(connection), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteByteArray(hidDescriptor)
 			}
@@ -192,11 +200,13 @@ func (s *BrailleDisplayControllerStub) OnTransaction(
 	case TransactionIBrailleDisplayControllerOnConnected:
 		var _arg_connection IBrailleDisplayConnection
 		{
-			_connectionHandle, _err := _data.ReadStrongBinder()
+			_connectionBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_connection = NewBrailleDisplayConnectionProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _connectionHandle))
+			if _connectionBinder != nil {
+				_arg_connection = NewBrailleDisplayConnectionProxy(_connectionBinder)
+			}
 		}
 		var _arg_hidDescriptor []byte
 		{

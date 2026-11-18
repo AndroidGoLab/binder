@@ -1,6 +1,7 @@
 package graphics
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -16,6 +17,7 @@ type Insets struct {
 var _ parcel.Parcelable = (*Insets)(nil)
 
 func (s *Insets) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.Left)

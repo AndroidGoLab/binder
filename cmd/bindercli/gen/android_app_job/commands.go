@@ -15,6 +15,7 @@ import (
 	"github.com/AndroidGoLab/binder/cmd/bindercli/output"
 	"github.com/spf13/cobra"
 
+	"github.com/AndroidGoLab/binder/android/app"
 	"github.com/AndroidGoLab/binder/android/app/job"
 )
 
@@ -41,6 +42,7 @@ func newCmdAndroidAppJobIJobCallback() *cobra.Command {
 	cmd.AddCommand(newCmdAndroidAppJobIJobCallback_JobFinished())
 	cmd.AddCommand(newCmdAndroidAppJobIJobCallback_UpdateEstimatedNetworkBytes())
 	cmd.AddCommand(newCmdAndroidAppJobIJobCallback_UpdateTransferredNetworkBytes())
+	cmd.AddCommand(newCmdAndroidAppJobIJobCallback_SetNotification())
 
 	return cmd
 }
@@ -579,6 +581,72 @@ func newCmdAndroidAppJobIJobCallback_UpdateTransferredNetworkBytes() *cobra.Comm
 	_ = cmd.MarkFlagRequired("transferredDownloadBytes")
 	cmd.Flags().Int64("transferredUploadBytes", 0, "transferredUploadBytes (int64)")
 	_ = cmd.MarkFlagRequired("transferredUploadBytes")
+
+	return cmd
+}
+
+func newCmdAndroidAppJobIJobCallback_SetNotification() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-notification",
+		Short: "Call SetNotification(jobId int32, notificationId int32, notification Notification, jobEndNotificationPolicy int32)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.app.job.IJobCallback")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := job.NewJobCallbackProxy(svc)
+
+			flagJobId, err := cmd.Flags().GetInt32("jobId")
+			if err != nil {
+				return fmt.Errorf("reading flag jobId: %w", err)
+			}
+
+			flagNotificationId, err := cmd.Flags().GetInt32("notificationId")
+			if err != nil {
+				return fmt.Errorf("reading flag notificationId: %w", err)
+			}
+
+			var flagNotification app.Notification
+
+			flagJobEndNotificationPolicy, err := cmd.Flags().GetInt32("jobEndNotificationPolicy")
+			if err != nil {
+				return fmt.Errorf("reading flag jobEndNotificationPolicy: %w", err)
+			}
+
+			err = svcProxy.SetNotification(ctx, flagJobId, flagNotificationId, flagNotification, flagJobEndNotificationPolicy)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("jobId", 0, "jobId (int32)")
+	_ = cmd.MarkFlagRequired("jobId")
+	cmd.Flags().Int32("notificationId", 0, "notificationId (int32)")
+	_ = cmd.MarkFlagRequired("notificationId")
+	cmd.Flags().Int32("jobEndNotificationPolicy", 0, "jobEndNotificationPolicy (int32)")
+	_ = cmd.MarkFlagRequired("jobEndNotificationPolicy")
 
 	return cmd
 }

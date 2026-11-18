@@ -13,91 +13,151 @@ interfaces:
             - name: callback
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
             - name: verbose
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: debug
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onDisconnected
           transaction_code_offset: 1
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onSessionStarted
           transaction_code_offset: 2
           params:
             - name: context
               type:
                 name: ContentCaptureContext
+                binding:
+                    canonical: android.view.contentcapture.ContentCaptureContext
+                    package: android.view.contentcapture
+                    type: ContentCaptureContext
               direction: in
             - name: sessionId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: clientReceiver
               type:
                 name: IResultReceiver
+                binding:
+                    canonical: com.android.internal.os.IResultReceiver
+                    package: com.android.internal.os
+                    type: IResultReceiver
               direction: in
             - name: initialState
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onSessionFinished
           transaction_code_offset: 3
           params:
             - name: sessionId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onActivitySnapshot
           transaction_code_offset: 4
           params:
             - name: sessionId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: snapshotData
               type:
                 name: SnapshotData
+                binding:
+                    canonical: android.service.contentcapture.SnapshotData
+                    package: android.service.contentcapture
+                    type: SnapshotData
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onDataRemovalRequest
           transaction_code_offset: 5
           params:
             - name: request
               type:
                 name: DataRemovalRequest
+                binding:
+                    canonical: android.view.contentcapture.DataRemovalRequest
+                    package: android.view.contentcapture
+                    type: DataRemovalRequest
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onDataShared
           transaction_code_offset: 6
           params:
             - name: request
               type:
                 name: DataShareRequest
+                binding:
+                    canonical: android.view.contentcapture.DataShareRequest
+                    package: android.view.contentcapture
+                    type: DataShareRequest
               direction: in
             - name: callback
               type:
                 name: IDataShareCallback
+                binding:
+                    canonical: android.service.contentcapture.IDataShareCallback
+                    package: android.service.contentcapture
+                    type: IDataShareCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onActivityEvent
           transaction_code_offset: 7
           params:
             - name: event
               type:
                 name: ActivityEvent
+                binding:
+                    canonical: android.service.contentcapture.ActivityEvent
+                    package: android.service.contentcapture
+                    type: ActivityEvent
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IContentCaptureServiceCallback
       descriptor: android.service.contentcapture.IContentCaptureServiceCallback
       oneway: true
@@ -108,58 +168,100 @@ interfaces:
             - name: packages
               type:
                 name: List
+                binding:
+                    canonical: List
                 type_args:
                     - name: String
+                      binding:
+                        canonical: String
               direction: in
             - name: activities
               type:
                 name: List
+                binding:
+                    canonical: List
                 type_args:
                     - name: ComponentName
+                      binding:
+                        canonical: android.content.ComponentName
+                        package: android.content
+                        type: ComponentName
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setContentCaptureConditions
           transaction_code_offset: 1
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: conditions
               type:
                 name: List
+                binding:
+                    canonical: List
                 type_args:
                     - name: ContentCaptureCondition
+                      binding:
+                        canonical: android.view.contentcapture.ContentCaptureCondition
+                        package: android.view.contentcapture
+                        type: ContentCaptureCondition
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: disableSelf
           transaction_code_offset: 2
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: writeSessionFlush
           transaction_code_offset: 3
           params:
             - name: sessionId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: app
               type:
                 name: ComponentName
+                binding:
+                    canonical: android.content.ComponentName
+                    package: android.content
+                    type: ComponentName
               direction: in
             - name: flushMetrics
               type:
                 name: FlushMetrics
+                binding:
+                    canonical: android.service.contentcapture.FlushMetrics
+                    package: android.service.contentcapture
+                    type: FlushMetrics
               direction: in
             - name: options
               type:
                 name: ContentCaptureOptions
+                binding:
+                    canonical: android.content.ContentCaptureOptions
+                    package: android.content
+                    type: ContentCaptureOptions
               direction: in
             - name: flushReason
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IContentProtectionAllowlistCallback
       descriptor: android.service.contentcapture.IContentProtectionAllowlistCallback
       oneway: true
@@ -170,11 +272,17 @@ interfaces:
             - name: packages
               type:
                 name: List
+                binding:
+                    canonical: List
                 type_args:
                     - name: String
+                      binding:
+                        canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IContentProtectionService
       descriptor: android.service.contentcapture.IContentProtectionService
       oneway: true
@@ -185,18 +293,28 @@ interfaces:
             - name: events
               type:
                 name: ParceledListSlice
+                binding:
+                    canonical: android.content.pm.ParceledListSlice
+                    package: android.content.pm
+                    type: ParceledListSlice
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onUpdateAllowlistRequest
           transaction_code_offset: 1
           params:
             - name: callback
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IDataShareCallback
       descriptor: android.service.contentcapture.IDataShareCallback
       oneway: true
@@ -207,13 +325,21 @@ interfaces:
             - name: adapter
               type:
                 name: IDataShareReadAdapter
+                binding:
+                    canonical: android.service.contentcapture.IDataShareReadAdapter
+                    package: android.service.contentcapture
+                    type: IDataShareReadAdapter
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: reject
           transaction_code_offset: 1
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IDataShareReadAdapter
       descriptor: android.service.contentcapture.IDataShareReadAdapter
       oneway: true
@@ -224,21 +350,31 @@ interfaces:
             - name: fd
               type:
                 name: ParcelFileDescriptor
+                binding:
+                    canonical: ParcelFileDescriptor
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: error
           transaction_code_offset: 1
           params:
             - name: errorCode
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: finish
           transaction_code_offset: 2
           return_type:
             name: void
+            binding:
+                canonical: void
 parcelables:
     - name: ActivityEvent
       java_wire_format:

@@ -1,6 +1,7 @@
 package network
 
 import (
+	"context"
 	radio "github.com/AndroidGoLab/binder/android/hardware/radio"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -31,6 +32,7 @@ const (
 var _ parcel.Parcelable = (*SignalThresholdInfo)(nil)
 
 func (s *SignalThresholdInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

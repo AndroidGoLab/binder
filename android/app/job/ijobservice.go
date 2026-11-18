@@ -57,6 +57,10 @@ func (p *JobServiceProxy) StartJob(
 	jobParams JobParameters,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIJobService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIJobService, MethodIJobServiceStartJob)
@@ -65,7 +69,7 @@ func (p *JobServiceProxy) StartJob(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := jobParams.MarshalParcel(_data); _err != nil {
+		if _err := jobParams.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -74,7 +78,7 @@ func (p *JobServiceProxy) StartJob(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := jobParams.MarshalParcel(_data); _err != nil {
+				if _err := jobParams.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -95,6 +99,10 @@ func (p *JobServiceProxy) StopJob(
 	jobParams JobParameters,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIJobService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIJobService, MethodIJobServiceStopJob)
@@ -103,7 +111,7 @@ func (p *JobServiceProxy) StopJob(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := jobParams.MarshalParcel(_data); _err != nil {
+		if _err := jobParams.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -112,7 +120,7 @@ func (p *JobServiceProxy) StopJob(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := jobParams.MarshalParcel(_data); _err != nil {
+				if _err := jobParams.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -133,6 +141,10 @@ func (p *JobServiceProxy) OnNetworkChanged(
 	jobParams JobParameters,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIJobService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIJobService, MethodIJobServiceOnNetworkChanged)
@@ -141,7 +153,7 @@ func (p *JobServiceProxy) OnNetworkChanged(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := jobParams.MarshalParcel(_data); _err != nil {
+		if _err := jobParams.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -150,7 +162,7 @@ func (p *JobServiceProxy) OnNetworkChanged(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := jobParams.MarshalParcel(_data); _err != nil {
+				if _err := jobParams.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -172,6 +184,10 @@ func (p *JobServiceProxy) GetTransferredDownloadBytes(
 	jobWorkItem JobWorkItem,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIJobService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIJobService, MethodIJobServiceGetTransferredDownloadBytes)
@@ -181,11 +197,11 @@ func (p *JobServiceProxy) GetTransferredDownloadBytes(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := jobParams.MarshalParcel(_data); _err != nil {
+		if _err := jobParams.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := jobWorkItem.MarshalParcel(_data); _err != nil {
+		if _err := jobWorkItem.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -194,12 +210,12 @@ func (p *JobServiceProxy) GetTransferredDownloadBytes(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := jobParams.MarshalParcel(_data); _err != nil {
+				if _err := jobParams.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := jobWorkItem.MarshalParcel(_data); _err != nil {
+				if _err := jobWorkItem.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -221,6 +237,10 @@ func (p *JobServiceProxy) GetTransferredUploadBytes(
 	jobWorkItem JobWorkItem,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIJobService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIJobService, MethodIJobServiceGetTransferredUploadBytes)
@@ -230,11 +250,11 @@ func (p *JobServiceProxy) GetTransferredUploadBytes(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := jobParams.MarshalParcel(_data); _err != nil {
+		if _err := jobParams.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := jobWorkItem.MarshalParcel(_data); _err != nil {
+		if _err := jobWorkItem.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -243,12 +263,12 @@ func (p *JobServiceProxy) GetTransferredUploadBytes(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := jobParams.MarshalParcel(_data); _err != nil {
+				if _err := jobParams.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := jobWorkItem.MarshalParcel(_data); _err != nil {
+				if _err := jobWorkItem.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}

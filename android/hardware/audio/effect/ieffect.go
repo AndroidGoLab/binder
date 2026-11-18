@@ -72,17 +72,17 @@ func (p *EffectProxy) Open(
 	_data.WriteInterfaceToken(DescriptorIEffect)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEffect, MethodIEffectOpen)
 	_compiledDescs := []string{
-		"LParameter/Common;",
-		"LParameter/Specific;",
+		"Landroid/hardware/audio/effect/Parameter$Common;",
+		"Landroid/hardware/audio/effect/Parameter$Specific;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := common.MarshalParcel(_data); _err != nil {
+		if _err := common.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		if specific != nil {
 			_data.WriteInt32(1)
-			if _err := (*specific).MarshalParcel(_data); _err != nil {
+			if _err := (*specific).MarshalParcel(ctx, _data); _err != nil {
 				return _result, _err
 			}
 		} else {
@@ -94,13 +94,13 @@ func (p *EffectProxy) Open(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := common.MarshalParcel(_data); _err != nil {
+				if _err := common.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
 				if specific != nil {
 					_data.WriteInt32(1)
-					if _err := (*specific).MarshalParcel(_data); _err != nil {
+					if _err := (*specific).MarshalParcel(ctx, _data); _err != nil {
 						return _result, _err
 					}
 				} else {
@@ -134,6 +134,7 @@ func (p *EffectProxy) Open(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -194,6 +195,7 @@ func (p *EffectProxy) GetDescriptor(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -266,6 +268,7 @@ func (p *EffectProxy) GetState(
 		return _result, _err
 	}
 	_result = State(_raw)
+
 	return _result, nil
 }
 
@@ -282,7 +285,7 @@ func (p *EffectProxy) SetParameter(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := param.MarshalParcel(_data); _err != nil {
+		if _err := param.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -291,7 +294,7 @@ func (p *EffectProxy) SetParameter(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := param.MarshalParcel(_data); _err != nil {
+				if _err := param.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -326,11 +329,11 @@ func (p *EffectProxy) GetParameter(
 	_data.WriteInterfaceToken(DescriptorIEffect)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEffect, MethodIEffectGetParameter)
 	_compiledDescs := []string{
-		"LParameter/Id;",
+		"Landroid/hardware/audio/effect/Parameter$Id;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := paramId.MarshalParcel(_data); _err != nil {
+		if _err := paramId.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -339,7 +342,7 @@ func (p *EffectProxy) GetParameter(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := paramId.MarshalParcel(_data); _err != nil {
+				if _err := paramId.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -370,6 +373,7 @@ func (p *EffectProxy) GetParameter(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -405,6 +409,7 @@ func (p *EffectProxy) Reopen(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -465,7 +470,7 @@ func (s *EffectStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -487,7 +492,7 @@ func (s *EffectStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -557,7 +562,7 @@ func (s *EffectStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -570,7 +575,7 @@ func (s *EffectStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil

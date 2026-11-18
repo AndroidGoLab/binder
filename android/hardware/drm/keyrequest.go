@@ -1,6 +1,7 @@
 package drm
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,6 +16,7 @@ type KeyRequest struct {
 var _ parcel.Parcelable = (*KeyRequest)(nil)
 
 func (s *KeyRequest) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

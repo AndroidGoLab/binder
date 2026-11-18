@@ -12,14 +12,26 @@ interfaces:
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: Map
+            binding:
+                canonical: Map
             type_args:
                 - name: String
+                  binding:
+                    canonical: String
                 - name: List
+                  binding:
+                    canonical: List
                   type_args:
                     - name: OverlayInfo
+                      binding:
+                        canonical: android.content.om.OverlayInfo
+                        package: android.content.om
+                        type: OverlayInfo
           annotations:
             - UnsupportedAppUsage
         - name: getOverlayInfosForTarget
@@ -28,28 +40,46 @@ interfaces:
             - name: targetPackageName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: List
+            binding:
+                canonical: List
             type_args:
                 - name: OverlayInfo
+                  binding:
+                    canonical: android.content.om.OverlayInfo
+                    package: android.content.om
+                    type: OverlayInfo
         - name: getOverlayInfo
           transaction_code_offset: 2
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: OverlayInfo
+            binding:
+                canonical: android.content.om.OverlayInfo
+                package: android.content.om
+                type: OverlayInfo
           annotations:
             - UnsupportedAppUsage
         - name: getOverlayInfoByIdentifier
@@ -58,107 +88,161 @@ interfaces:
             - name: packageName
               type:
                 name: OverlayIdentifier
+                binding:
+                    canonical: android.content.om.OverlayIdentifier
+                    package: android.content.om
+                    type: OverlayIdentifier
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: OverlayInfo
+            binding:
+                canonical: android.content.om.OverlayInfo
+                package: android.content.om
+                type: OverlayInfo
         - name: setEnabled
           transaction_code_offset: 4
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: enable
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: setEnabledExclusive
           transaction_code_offset: 5
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: enable
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: setEnabledExclusiveInCategory
           transaction_code_offset: 6
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: setPriority
           transaction_code_offset: 7
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: newParentPackageName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: setHighestPriority
           transaction_code_offset: 8
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: setLowestPriority
           transaction_code_offset: 9
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: getDefaultOverlayPackages
           transaction_code_offset: 10
           return_type:
             name: String
+            binding:
+                canonical: String
             is_array: true
         - name: invalidateCachesForOverlay
           transaction_code_offset: 11
@@ -166,30 +250,46 @@ interfaces:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: commit
           transaction_code_offset: 12
           params:
             - name: transaction
               type:
                 name: OverlayManagerTransaction
+                binding:
+                    canonical: android.content.om.OverlayManagerTransaction
+                    package: android.content.om
+                    type: OverlayManagerTransaction
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getPartitionOrder
           transaction_code_offset: 13
           return_type:
             name: String
+            binding:
+                canonical: String
         - name: isDefaultPartitionOrder
           transaction_code_offset: 14
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
 parcelables:
     - name: OverlayIdentifier
       java_wire_format:

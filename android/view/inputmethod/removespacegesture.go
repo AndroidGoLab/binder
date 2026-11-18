@@ -1,6 +1,7 @@
 package inputmethod
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -13,6 +14,7 @@ type RemoveSpaceGesture struct {
 var _ parcel.Parcelable = (*RemoveSpaceGesture)(nil)
 
 func (s *RemoveSpaceGesture) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(0) // null StartPoint

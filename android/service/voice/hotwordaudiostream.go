@@ -1,6 +1,7 @@
 package voice
 
 import (
+	"context"
 	types "github.com/AndroidGoLab/binder/android/media/types"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -15,12 +16,13 @@ type HotwordAudioStream struct {
 var _ parcel.Parcelable = (*HotwordAudioStream)(nil)
 
 func (s *HotwordAudioStream) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.Flg)
 	if s.AudioFormat != nil {
 		p.WriteInt32(1)
-		if _err := s.AudioFormat.MarshalParcel(p); _err != nil {
+		if _err := s.AudioFormat.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {

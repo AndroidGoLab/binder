@@ -1,6 +1,7 @@
 package wifi
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -19,6 +20,7 @@ type NanConfigRequestSupplemental struct {
 var _ parcel.Parcelable = (*NanConfigRequestSupplemental)(nil)
 
 func (s *NanConfigRequestSupplemental) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

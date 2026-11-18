@@ -94,6 +94,7 @@ func (p *SupplicantP2pNetworkProxy) GetBssid(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -142,6 +143,7 @@ func (p *SupplicantP2pNetworkProxy) GetClientList(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -172,6 +174,7 @@ func (p *SupplicantP2pNetworkProxy) GetId(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -202,6 +205,7 @@ func (p *SupplicantP2pNetworkProxy) GetInterfaceName(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -232,6 +236,7 @@ func (p *SupplicantP2pNetworkProxy) GetSsid(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -263,6 +268,7 @@ func (p *SupplicantP2pNetworkProxy) GetType(
 		return _result, _err
 	}
 	_result = IfaceType(_raw)
+
 	return _result, nil
 }
 
@@ -293,6 +299,7 @@ func (p *SupplicantP2pNetworkProxy) IsCurrent(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -323,6 +330,7 @@ func (p *SupplicantP2pNetworkProxy) IsGroupOwner(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -353,6 +361,7 @@ func (p *SupplicantP2pNetworkProxy) IsPersistent(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -374,7 +383,7 @@ func (p *SupplicantP2pNetworkProxy) SetClientList(
 			_data.WriteInt32(int32(len(clients)))
 			for _, _item := range clients {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -390,7 +399,7 @@ func (p *SupplicantP2pNetworkProxy) SetClientList(
 					_data.WriteInt32(int32(len(clients)))
 					for _, _item := range clients {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -464,7 +473,7 @@ func (s *SupplicantP2pNetworkStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}

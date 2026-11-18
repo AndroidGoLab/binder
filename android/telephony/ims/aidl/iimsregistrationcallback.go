@@ -3,7 +3,7 @@ package aidl
 import (
 	"context"
 	"fmt"
-	net "github.com/AndroidGoLab/binder/android/net"
+	types "github.com/AndroidGoLab/binder/android/net/types"
 	ims "github.com/AndroidGoLab/binder/android/telephony/ims"
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/parcel"
@@ -38,7 +38,7 @@ type IImsRegistrationCallback interface {
 	OnDeregistered(ctx context.Context, info ims.ImsReasonInfo, suggestedAction int32, imsRadioTech int32) error
 	OnDeregisteredWithDetails(ctx context.Context, info ims.ImsReasonInfo, suggestedAction int32, imsRadioTech int32, detail ims.SipDetails) error
 	OnTechnologyChangeFailed(ctx context.Context, imsRadioTech int32, info ims.ImsReasonInfo) error
-	OnSubscriberAssociatedUriChanged(ctx context.Context, uris []net.Uri) error
+	OnSubscriberAssociatedUriChanged(ctx context.Context, uris []types.Uri) error
 }
 
 type ImsRegistrationCallbackProxy struct {
@@ -70,7 +70,7 @@ func (p *ImsRegistrationCallbackProxy) OnRegistered(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := attr.MarshalParcel(_data); _err != nil {
+		if _err := attr.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -79,7 +79,7 @@ func (p *ImsRegistrationCallbackProxy) OnRegistered(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := attr.MarshalParcel(_data); _err != nil {
+				if _err := attr.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -108,7 +108,7 @@ func (p *ImsRegistrationCallbackProxy) OnRegistering(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := attr.MarshalParcel(_data); _err != nil {
+		if _err := attr.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -117,7 +117,7 @@ func (p *ImsRegistrationCallbackProxy) OnRegistering(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := attr.MarshalParcel(_data); _err != nil {
+				if _err := attr.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -150,7 +150,7 @@ func (p *ImsRegistrationCallbackProxy) OnDeregistered(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := info.MarshalParcel(_data); _err != nil {
+		if _err := info.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(suggestedAction)
@@ -161,7 +161,7 @@ func (p *ImsRegistrationCallbackProxy) OnDeregistered(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := info.MarshalParcel(_data); _err != nil {
+				if _err := info.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -200,13 +200,13 @@ func (p *ImsRegistrationCallbackProxy) OnDeregisteredWithDetails(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := info.MarshalParcel(_data); _err != nil {
+		if _err := info.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(suggestedAction)
 		_data.WriteInt32(imsRadioTech)
 		_data.WriteInt32(1)
-		if _err := detail.MarshalParcel(_data); _err != nil {
+		if _err := detail.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -215,7 +215,7 @@ func (p *ImsRegistrationCallbackProxy) OnDeregisteredWithDetails(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := info.MarshalParcel(_data); _err != nil {
+				if _err := info.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -224,7 +224,7 @@ func (p *ImsRegistrationCallbackProxy) OnDeregisteredWithDetails(
 				_data.WriteInt32(imsRadioTech)
 			case 3:
 				_data.WriteInt32(1)
-				if _err := detail.MarshalParcel(_data); _err != nil {
+				if _err := detail.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -256,7 +256,7 @@ func (p *ImsRegistrationCallbackProxy) OnTechnologyChangeFailed(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(imsRadioTech)
 		_data.WriteInt32(1)
-		if _err := info.MarshalParcel(_data); _err != nil {
+		if _err := info.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -267,7 +267,7 @@ func (p *ImsRegistrationCallbackProxy) OnTechnologyChangeFailed(
 				_data.WriteInt32(imsRadioTech)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := info.MarshalParcel(_data); _err != nil {
+				if _err := info.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -285,7 +285,7 @@ func (p *ImsRegistrationCallbackProxy) OnTechnologyChangeFailed(
 
 func (p *ImsRegistrationCallbackProxy) OnSubscriberAssociatedUriChanged(
 	ctx context.Context,
-	uris []net.Uri,
+	uris []types.Uri,
 ) error {
 	_data := parcel.New()
 	defer _data.Recycle()
@@ -301,7 +301,7 @@ func (p *ImsRegistrationCallbackProxy) OnSubscriberAssociatedUriChanged(
 			_data.WriteInt32(int32(len(uris)))
 			for _, _item := range uris {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -317,7 +317,7 @@ func (p *ImsRegistrationCallbackProxy) OnSubscriberAssociatedUriChanged(
 					_data.WriteInt32(int32(len(uris)))
 					for _, _item := range uris {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -466,7 +466,7 @@ func (s *ImsRegistrationCallbackStub) OnTransaction(
 		_err = s.Impl.OnTechnologyChangeFailed(ctx, _arg_imsRadioTech, _arg_info)
 		return nil, _err
 	case TransactionIImsRegistrationCallbackOnSubscriberAssociatedUriChanged:
-		var _arg_uris []net.Uri
+		var _arg_uris []types.Uri
 		{
 			_count, _err := _data.ReadInt32()
 			if _err != nil {
@@ -476,7 +476,7 @@ func (s *ImsRegistrationCallbackStub) OnTransaction(
 				return nil, fmt.Errorf("array count too large: %d", _count)
 			}
 			if _count >= 0 {
-				_arg_uris = make([]net.Uri, _count)
+				_arg_uris = make([]types.Uri, _count)
 				for _i := int32(0); _i < _count; _i++ {
 					if _, _err = _data.ReadInt32(); _err != nil {
 						return nil, _err
@@ -503,7 +503,7 @@ type IImsRegistrationCallbackServer interface {
 	OnDeregistered(ctx context.Context, info ims.ImsReasonInfo, suggestedAction int32, imsRadioTech int32) error
 	OnDeregisteredWithDetails(ctx context.Context, info ims.ImsReasonInfo, suggestedAction int32, imsRadioTech int32, detail ims.SipDetails) error
 	OnTechnologyChangeFailed(ctx context.Context, imsRadioTech int32, info ims.ImsReasonInfo) error
-	OnSubscriberAssociatedUriChanged(ctx context.Context, uris []net.Uri) error
+	OnSubscriberAssociatedUriChanged(ctx context.Context, uris []types.Uri) error
 }
 
 type imsRegistrationCallbackStubWrapper struct {
@@ -558,7 +558,7 @@ func (w *imsRegistrationCallbackStubWrapper) OnTechnologyChangeFailed(
 
 func (w *imsRegistrationCallbackStubWrapper) OnSubscriberAssociatedUriChanged(
 	ctx context.Context,
-	uris []net.Uri,
+	uris []types.Uri,
 ) error {
 	return w.impl.OnSubscriberAssociatedUriChanged(ctx, uris)
 }

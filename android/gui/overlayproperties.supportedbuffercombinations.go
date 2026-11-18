@@ -1,6 +1,7 @@
 package gui
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -16,6 +17,7 @@ type OverlayPropertiesSupportedBufferCombinations struct {
 var _ parcel.Parcelable = (*OverlayPropertiesSupportedBufferCombinations)(nil)
 
 func (s *OverlayPropertiesSupportedBufferCombinations) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

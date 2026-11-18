@@ -125,6 +125,7 @@ func (p *KeyMintDeviceProxy) GetHardwareInfo(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -190,14 +191,14 @@ func (p *KeyMintDeviceProxy) GenerateKey(
 			_data.WriteInt32(int32(len(keyParams)))
 			for _, _item := range keyParams {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
 		}
 		if attestationKey != nil {
 			_data.WriteInt32(1)
-			if _err := (*attestationKey).MarshalParcel(_data); _err != nil {
+			if _err := (*attestationKey).MarshalParcel(ctx, _data); _err != nil {
 				return _result, _err
 			}
 		} else {
@@ -214,7 +215,7 @@ func (p *KeyMintDeviceProxy) GenerateKey(
 					_data.WriteInt32(int32(len(keyParams)))
 					for _, _item := range keyParams {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _result, _err
 						}
 					}
@@ -222,7 +223,7 @@ func (p *KeyMintDeviceProxy) GenerateKey(
 			case 1:
 				if attestationKey != nil {
 					_data.WriteInt32(1)
-					if _err := (*attestationKey).MarshalParcel(_data); _err != nil {
+					if _err := (*attestationKey).MarshalParcel(ctx, _data); _err != nil {
 						return _result, _err
 					}
 				} else {
@@ -256,6 +257,7 @@ func (p *KeyMintDeviceProxy) GenerateKey(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -284,7 +286,7 @@ func (p *KeyMintDeviceProxy) ImportKey(
 			_data.WriteInt32(int32(len(keyParams)))
 			for _, _item := range keyParams {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -293,7 +295,7 @@ func (p *KeyMintDeviceProxy) ImportKey(
 		_data.WriteByteArray(keyData)
 		if attestationKey != nil {
 			_data.WriteInt32(1)
-			if _err := (*attestationKey).MarshalParcel(_data); _err != nil {
+			if _err := (*attestationKey).MarshalParcel(ctx, _data); _err != nil {
 				return _result, _err
 			}
 		} else {
@@ -310,7 +312,7 @@ func (p *KeyMintDeviceProxy) ImportKey(
 					_data.WriteInt32(int32(len(keyParams)))
 					for _, _item := range keyParams {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _result, _err
 						}
 					}
@@ -322,7 +324,7 @@ func (p *KeyMintDeviceProxy) ImportKey(
 			case 3:
 				if attestationKey != nil {
 					_data.WriteInt32(1)
-					if _err := (*attestationKey).MarshalParcel(_data); _err != nil {
+					if _err := (*attestationKey).MarshalParcel(ctx, _data); _err != nil {
 						return _result, _err
 					}
 				} else {
@@ -356,6 +358,7 @@ func (p *KeyMintDeviceProxy) ImportKey(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -391,7 +394,7 @@ func (p *KeyMintDeviceProxy) ImportWrappedKey(
 			_data.WriteInt32(int32(len(unwrappingParams)))
 			for _, _item := range unwrappingParams {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -415,7 +418,7 @@ func (p *KeyMintDeviceProxy) ImportWrappedKey(
 					_data.WriteInt32(int32(len(unwrappingParams)))
 					for _, _item := range unwrappingParams {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _result, _err
 						}
 					}
@@ -452,6 +455,7 @@ func (p *KeyMintDeviceProxy) ImportWrappedKey(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -477,7 +481,7 @@ func (p *KeyMintDeviceProxy) UpgradeKey(
 			_data.WriteInt32(int32(len(upgradeParams)))
 			for _, _item := range upgradeParams {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -495,7 +499,7 @@ func (p *KeyMintDeviceProxy) UpgradeKey(
 					_data.WriteInt32(int32(len(upgradeParams)))
 					for _, _item := range upgradeParams {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _result, _err
 						}
 					}
@@ -523,6 +527,7 @@ func (p *KeyMintDeviceProxy) UpgradeKey(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -626,6 +631,10 @@ func (p *KeyMintDeviceProxy) Begin(
 ) (BeginResult, error) {
 	var _result BeginResult
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIKeyMintDevice)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeyMintDevice, MethodIKeyMintDeviceBegin)
@@ -644,14 +653,14 @@ func (p *KeyMintDeviceProxy) Begin(
 			_data.WriteInt32(int32(len(params)))
 			for _, _item := range params {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
 		}
 		if authToken != nil {
 			_data.WriteInt32(1)
-			if _err := (*authToken).MarshalParcel(_data); _err != nil {
+			if _err := (*authToken).MarshalParcel(ctx, _data); _err != nil {
 				return _result, _err
 			}
 		} else {
@@ -672,7 +681,7 @@ func (p *KeyMintDeviceProxy) Begin(
 					_data.WriteInt32(int32(len(params)))
 					for _, _item := range params {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _result, _err
 						}
 					}
@@ -680,7 +689,7 @@ func (p *KeyMintDeviceProxy) Begin(
 			case 3:
 				if authToken != nil {
 					_data.WriteInt32(1)
-					if _err := (*authToken).MarshalParcel(_data); _err != nil {
+					if _err := (*authToken).MarshalParcel(ctx, _data); _err != nil {
 						return _result, _err
 					}
 				} else {
@@ -700,6 +709,11 @@ func (p *KeyMintDeviceProxy) Begin(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -714,6 +728,7 @@ func (p *KeyMintDeviceProxy) Begin(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -734,7 +749,7 @@ func (p *KeyMintDeviceProxy) DeviceLocked(
 		_data.WriteBool(passwordOnly)
 		if timestampToken != nil {
 			_data.WriteInt32(1)
-			if _err := (*timestampToken).MarshalParcel(_data); _err != nil {
+			if _err := (*timestampToken).MarshalParcel(ctx, _data); _err != nil {
 				return _err
 			}
 		} else {
@@ -749,7 +764,7 @@ func (p *KeyMintDeviceProxy) DeviceLocked(
 			case 1:
 				if timestampToken != nil {
 					_data.WriteInt32(1)
-					if _err := (*timestampToken).MarshalParcel(_data); _err != nil {
+					if _err := (*timestampToken).MarshalParcel(ctx, _data); _err != nil {
 						return _err
 					}
 				} else {
@@ -845,6 +860,7 @@ func (p *KeyMintDeviceProxy) ConvertStorageKeyToEphemeral(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -919,6 +935,7 @@ func (p *KeyMintDeviceProxy) GetKeyCharacteristics(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -949,6 +966,7 @@ func (p *KeyMintDeviceProxy) GetRootOfTrustChallenge(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -995,6 +1013,7 @@ func (p *KeyMintDeviceProxy) GetRootOfTrust(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1071,7 +1090,7 @@ func (s *KeyMintDeviceStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -1135,7 +1154,7 @@ func (s *KeyMintDeviceStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -1195,7 +1214,7 @@ func (s *KeyMintDeviceStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -1261,7 +1280,7 @@ func (s *KeyMintDeviceStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -1389,15 +1408,26 @@ func (s *KeyMintDeviceStub) OnTransaction(
 		}
 		_result, _err := s.Impl.Begin(ctx, _arg_purpose, _arg_keyBlob, _arg_params, _arg_authToken)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIKeyMintDeviceDeviceLocked:
 		_arg_passwordOnly, _err := _data.ReadBool()
@@ -1490,7 +1520,7 @@ func (s *KeyMintDeviceStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}

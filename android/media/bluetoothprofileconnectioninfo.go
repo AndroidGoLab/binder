@@ -1,6 +1,7 @@
 package media
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -16,6 +17,7 @@ type BluetoothProfileConnectionInfo struct {
 var _ parcel.Parcelable = (*BluetoothProfileConnectionInfo)(nil)
 
 func (s *BluetoothProfileConnectionInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.Profile)

@@ -10,39 +10,59 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: WeaverConfig
+            binding:
+                canonical: android.hardware.weaver.WeaverConfig
+                package: android.hardware.weaver
+                type: WeaverConfig
         - name: read
           transaction_code_offset: 1
           params:
             - name: slotId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: key
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: WeaverReadResponse
+            binding:
+                canonical: android.hardware.weaver.WeaverReadResponse
+                package: android.hardware.weaver
+                type: WeaverReadResponse
         - name: write
           transaction_code_offset: 2
           params:
             - name: slotId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: key
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: value
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       constants:
         - name: STATUS_FAILED
           type: int
@@ -61,12 +81,18 @@ parcelables:
         - name: slots
           type:
             name: int
+            binding:
+                canonical: int
         - name: keySize
           type:
             name: int
+            binding:
+                canonical: int
         - name: valueSize
           type:
             name: int
+            binding:
+                canonical: int
       annotations:
         - VintfStability
     - name: WeaverReadResponse
@@ -74,13 +100,21 @@ parcelables:
         - name: timeout
           type:
             name: long
+            binding:
+                canonical: long
         - name: value
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: status
           type:
             name: WeaverReadStatus
+            binding:
+                canonical: android.hardware.weaver.WeaverReadStatus
+                package: android.hardware.weaver
+                type: WeaverReadStatus
           default_value: WeaverReadStatus.FAILED
       annotations:
         - VintfStability

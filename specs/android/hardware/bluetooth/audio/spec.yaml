@@ -10,49 +10,79 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: PresentationPosition
+            binding:
+                canonical: android.hardware.bluetooth.audio.PresentationPosition
+                package: android.hardware.bluetooth.audio
+                type: PresentationPosition
         - name: startStream
           transaction_code_offset: 1
           params:
             - name: isLowLatency
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: stopStream
           transaction_code_offset: 2
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: suspendStream
           transaction_code_offset: 3
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: updateSourceMetadata
           transaction_code_offset: 4
           params:
             - name: sourceMetadata
               type:
                 name: SourceMetadata
+                binding:
+                    canonical: android.hardware.audio.common.SourceMetadata
+                    package: android.hardware.audio.common
+                    type: SourceMetadata
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: updateSinkMetadata
           transaction_code_offset: 5
           params:
             - name: sinkMetadata
               type:
                 name: SinkMetadata
+                binding:
+                    canonical: android.hardware.audio.common.SinkMetadata
+                    package: android.hardware.audio.common
+                    type: SinkMetadata
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setLatencyMode
           transaction_code_offset: 6
           params:
             - name: latencyMode
               type:
                 name: LatencyMode
+                binding:
+                    canonical: android.hardware.bluetooth.audio.LatencyMode
+                    package: android.hardware.bluetooth.audio
+                    type: LatencyMode
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
     - name: IBluetoothAudioProvider
@@ -62,95 +92,167 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: startSession
           transaction_code_offset: 1
           params:
             - name: hostIf
               type:
                 name: IBluetoothAudioPort
+                binding:
+                    canonical: android.hardware.bluetooth.audio.IBluetoothAudioPort
+                    package: android.hardware.bluetooth.audio
+                    type: IBluetoothAudioPort
               direction: in
             - name: audioConfig
               type:
                 name: AudioConfiguration
+                binding:
+                    canonical: android.hardware.bluetooth.audio.AudioConfiguration
+                    package: android.hardware.bluetooth.audio
+                    type: AudioConfiguration
               direction: in
             - name: supportedLatencyModes
               type:
                 name: LatencyMode
+                binding:
+                    canonical: android.hardware.bluetooth.audio.LatencyMode
+                    package: android.hardware.bluetooth.audio
+                    type: LatencyMode
                 is_array: true
               direction: in
           return_type:
             name: MQDescriptor
+            binding:
+                canonical: android.hardware.common.fmq.MQDescriptor
+                package: android.hardware.common.fmq
+                type: MQDescriptor
             type_args:
                 - name: byte
+                  binding:
+                    canonical: byte
                 - name: SynchronizedReadWrite
+                  binding:
+                    canonical: android.hardware.common.fmq.SynchronizedReadWrite
+                    package: android.hardware.common.fmq
+                    type: SynchronizedReadWrite
         - name: streamStarted
           transaction_code_offset: 2
           params:
             - name: status
               type:
                 name: BluetoothAudioStatus
+                binding:
+                    canonical: android.hardware.bluetooth.audio.BluetoothAudioStatus
+                    package: android.hardware.bluetooth.audio
+                    type: BluetoothAudioStatus
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: streamSuspended
           transaction_code_offset: 3
           params:
             - name: status
               type:
                 name: BluetoothAudioStatus
+                binding:
+                    canonical: android.hardware.bluetooth.audio.BluetoothAudioStatus
+                    package: android.hardware.bluetooth.audio
+                    type: BluetoothAudioStatus
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: updateAudioConfiguration
           transaction_code_offset: 4
           params:
             - name: audioConfig
               type:
                 name: AudioConfiguration
+                binding:
+                    canonical: android.hardware.bluetooth.audio.AudioConfiguration
+                    package: android.hardware.bluetooth.audio
+                    type: AudioConfiguration
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setLowLatencyModeAllowed
           transaction_code_offset: 5
           params:
             - name: allowed
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: parseA2dpConfiguration
           transaction_code_offset: 6
           params:
             - name: codecId
               type:
                 name: CodecId
+                binding:
+                    canonical: android.hardware.bluetooth.audio.CodecId
+                    package: android.hardware.bluetooth.audio
+                    type: CodecId
               direction: in
             - name: configuration
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: codecParameters
               type:
                 name: CodecParameters
+                binding:
+                    canonical: android.hardware.bluetooth.audio.CodecParameters
+                    package: android.hardware.bluetooth.audio
+                    type: CodecParameters
               direction: out
           return_type:
             name: A2dpStatus
+            binding:
+                canonical: android.hardware.bluetooth.audio.A2dpStatus
+                package: android.hardware.bluetooth.audio
+                type: A2dpStatus
         - name: getA2dpConfiguration
           transaction_code_offset: 7
           params:
             - name: remoteA2dpCapabilities
               type:
                 name: A2dpRemoteCapabilities
+                binding:
+                    canonical: android.hardware.bluetooth.audio.A2dpRemoteCapabilities
+                    package: android.hardware.bluetooth.audio
+                    type: A2dpRemoteCapabilities
                 is_array: true
               direction: in
             - name: hint
               type:
                 name: A2dpConfigurationHint
+                binding:
+                    canonical: android.hardware.bluetooth.audio.A2dpConfigurationHint
+                    package: android.hardware.bluetooth.audio
+                    type: A2dpConfigurationHint
               direction: in
           return_type:
             name: A2dpConfiguration
+            binding:
+                canonical: android.hardware.bluetooth.audio.A2dpConfiguration
+                package: android.hardware.bluetooth.audio
+                type: A2dpConfiguration
           annotations:
             - nullable
         - name: setCodecPriority
@@ -159,34 +261,58 @@ interfaces:
             - name: codecId
               type:
                 name: CodecId
+                binding:
+                    canonical: android.hardware.bluetooth.audio.CodecId
+                    package: android.hardware.bluetooth.audio
+                    type: CodecId
               direction: in
             - name: priority
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getLeAudioAseConfiguration
           transaction_code_offset: 9
           params:
             - name: remoteSinkAudioCapabilities
               type:
                 name: LeAudioDeviceCapabilities
+                binding:
+                    canonical: android.hardware.bluetooth.audio.IBluetoothAudioProvider.LeAudioDeviceCapabilities
+                    package: android.hardware.bluetooth.audio
+                    type: IBluetoothAudioProvider.LeAudioDeviceCapabilities
                 is_array: true
                 is_nullable: true
               direction: in
             - name: remoteSourceAudioCapabilities
               type:
                 name: LeAudioDeviceCapabilities
+                binding:
+                    canonical: android.hardware.bluetooth.audio.IBluetoothAudioProvider.LeAudioDeviceCapabilities
+                    package: android.hardware.bluetooth.audio
+                    type: IBluetoothAudioProvider.LeAudioDeviceCapabilities
                 is_array: true
                 is_nullable: true
               direction: in
             - name: requirements
               type:
                 name: LeAudioConfigurationRequirement
+                binding:
+                    canonical: android.hardware.bluetooth.audio.IBluetoothAudioProvider.LeAudioConfigurationRequirement
+                    package: android.hardware.bluetooth.audio
+                    type: IBluetoothAudioProvider.LeAudioConfigurationRequirement
                 is_array: true
               direction: in
           return_type:
             name: LeAudioAseConfigurationSetting
+            binding:
+                canonical: android.hardware.bluetooth.audio.IBluetoothAudioProvider.LeAudioAseConfigurationSetting
+                package: android.hardware.bluetooth.audio
+                type: IBluetoothAudioProvider.LeAudioAseConfigurationSetting
             is_array: true
         - name: getLeAudioAseQosConfiguration
           transaction_code_offset: 10
@@ -194,95 +320,167 @@ interfaces:
             - name: qosRequirement
               type:
                 name: LeAudioAseQosConfigurationRequirement
+                binding:
+                    canonical: android.hardware.bluetooth.audio.IBluetoothAudioProvider.LeAudioAseQosConfigurationRequirement
+                    package: android.hardware.bluetooth.audio
+                    type: IBluetoothAudioProvider.LeAudioAseQosConfigurationRequirement
               direction: in
           return_type:
             name: LeAudioAseQosConfigurationPair
+            binding:
+                canonical: android.hardware.bluetooth.audio.IBluetoothAudioProvider.LeAudioAseQosConfigurationPair
+                package: android.hardware.bluetooth.audio
+                type: IBluetoothAudioProvider.LeAudioAseQosConfigurationPair
         - name: getLeAudioAseDatapathConfiguration
           transaction_code_offset: 11
           params:
             - name: sinkConfig
               type:
                 name: StreamConfig
+                binding:
+                    canonical: android.hardware.bluetooth.audio.IBluetoothAudioProvider.StreamConfig
+                    package: android.hardware.bluetooth.audio
+                    type: IBluetoothAudioProvider.StreamConfig
                 is_nullable: true
               direction: in
             - name: sourceConfig
               type:
                 name: StreamConfig
+                binding:
+                    canonical: android.hardware.bluetooth.audio.IBluetoothAudioProvider.StreamConfig
+                    package: android.hardware.bluetooth.audio
+                    type: IBluetoothAudioProvider.StreamConfig
                 is_nullable: true
               direction: in
           return_type:
             name: LeAudioDataPathConfigurationPair
+            binding:
+                canonical: android.hardware.bluetooth.audio.IBluetoothAudioProvider.LeAudioDataPathConfigurationPair
+                package: android.hardware.bluetooth.audio
+                type: IBluetoothAudioProvider.LeAudioDataPathConfigurationPair
         - name: onSinkAseMetadataChanged
           transaction_code_offset: 12
           params:
             - name: state
               type:
                 name: AseState
+                binding:
+                    canonical: android.hardware.bluetooth.audio.IBluetoothAudioProvider.AseState
+                    package: android.hardware.bluetooth.audio
+                    type: IBluetoothAudioProvider.AseState
               direction: in
             - name: cigId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: cisId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: metadata
               type:
                 name: MetadataLtv
+                binding:
+                    canonical: android.hardware.bluetooth.audio.MetadataLtv
+                    package: android.hardware.bluetooth.audio
+                    type: MetadataLtv
                 is_array: true
                 is_nullable: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onSourceAseMetadataChanged
           transaction_code_offset: 13
           params:
             - name: state
               type:
                 name: AseState
+                binding:
+                    canonical: android.hardware.bluetooth.audio.IBluetoothAudioProvider.AseState
+                    package: android.hardware.bluetooth.audio
+                    type: IBluetoothAudioProvider.AseState
               direction: in
             - name: cigId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: cisId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: metadata
               type:
                 name: MetadataLtv
+                binding:
+                    canonical: android.hardware.bluetooth.audio.MetadataLtv
+                    package: android.hardware.bluetooth.audio
+                    type: MetadataLtv
                 is_array: true
                 is_nullable: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getLeAudioBroadcastConfiguration
           transaction_code_offset: 14
           params:
             - name: remoteSinkAudioCapabilities
               type:
                 name: LeAudioDeviceCapabilities
+                binding:
+                    canonical: android.hardware.bluetooth.audio.IBluetoothAudioProvider.LeAudioDeviceCapabilities
+                    package: android.hardware.bluetooth.audio
+                    type: IBluetoothAudioProvider.LeAudioDeviceCapabilities
                 is_array: true
                 is_nullable: true
               direction: in
             - name: requirement
               type:
                 name: LeAudioBroadcastConfigurationRequirement
+                binding:
+                    canonical: android.hardware.bluetooth.audio.IBluetoothAudioProvider.LeAudioBroadcastConfigurationRequirement
+                    package: android.hardware.bluetooth.audio
+                    type: IBluetoothAudioProvider.LeAudioBroadcastConfigurationRequirement
               direction: in
           return_type:
             name: LeAudioBroadcastConfigurationSetting
+            binding:
+                canonical: android.hardware.bluetooth.audio.IBluetoothAudioProvider.LeAudioBroadcastConfigurationSetting
+                package: android.hardware.bluetooth.audio
+                type: IBluetoothAudioProvider.LeAudioBroadcastConfigurationSetting
         - name: getLeAudioBroadcastDatapathConfiguration
           transaction_code_offset: 15
           params:
             - name: audioContext
               type:
                 name: AudioContext
+                binding:
+                    canonical: android.hardware.bluetooth.audio.AudioContext
+                    package: android.hardware.bluetooth.audio
+                    type: AudioContext
               direction: in
             - name: streamMap
               type:
                 name: BroadcastStreamMap
+                binding:
+                    canonical: android.hardware.bluetooth.audio.LeAudioBroadcastConfiguration.BroadcastStreamMap
+                    package: android.hardware.bluetooth.audio
+                    type: LeAudioBroadcastConfiguration.BroadcastStreamMap
                 is_array: true
               direction: in
           return_type:
             name: LeAudioDataPathConfiguration
+            binding:
+                canonical: android.hardware.bluetooth.audio.IBluetoothAudioProvider.LeAudioDataPathConfiguration
+                package: android.hardware.bluetooth.audio
+                type: IBluetoothAudioProvider.LeAudioDataPathConfiguration
       constants:
         - name: CODEC_PRIORITY_DISABLED
           type: int
@@ -320,9 +518,17 @@ interfaces:
             - name: sessionType
               type:
                 name: SessionType
+                binding:
+                    canonical: android.hardware.bluetooth.audio.SessionType
+                    package: android.hardware.bluetooth.audio
+                    type: SessionType
               direction: in
           return_type:
             name: AudioCapabilities
+            binding:
+                canonical: android.hardware.bluetooth.audio.AudioCapabilities
+                package: android.hardware.bluetooth.audio
+                type: AudioCapabilities
             is_array: true
         - name: openProvider
           transaction_code_offset: 1
@@ -330,18 +536,34 @@ interfaces:
             - name: sessionType
               type:
                 name: SessionType
+                binding:
+                    canonical: android.hardware.bluetooth.audio.SessionType
+                    package: android.hardware.bluetooth.audio
+                    type: SessionType
               direction: in
           return_type:
             name: IBluetoothAudioProvider
+            binding:
+                canonical: android.hardware.bluetooth.audio.IBluetoothAudioProvider
+                package: android.hardware.bluetooth.audio
+                type: IBluetoothAudioProvider
         - name: getProviderInfo
           transaction_code_offset: 2
           params:
             - name: sessionType
               type:
                 name: SessionType
+                binding:
+                    canonical: android.hardware.bluetooth.audio.SessionType
+                    package: android.hardware.bluetooth.audio
+                    type: SessionType
               direction: in
           return_type:
             name: ProviderInfo
+            binding:
+                canonical: android.hardware.bluetooth.audio.IBluetoothAudioProviderFactory.ProviderInfo
+                package: android.hardware.bluetooth.audio
+                type: IBluetoothAudioProviderFactory.ProviderInfo
           annotations:
             - nullable
       nested_types:
@@ -354,15 +576,27 @@ parcelables:
         - name: remoteSeid
           type:
             name: int
+            binding:
+                canonical: int
         - name: id
           type:
             name: CodecId
+            binding:
+                canonical: android.hardware.bluetooth.audio.CodecId
+                package: android.hardware.bluetooth.audio
+                type: CodecId
         - name: parameters
           type:
             name: CodecParameters
+            binding:
+                canonical: android.hardware.bluetooth.audio.CodecParameters
+                package: android.hardware.bluetooth.audio
+                type: CodecParameters
         - name: configuration
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
       annotations:
         - VintfStability
@@ -371,19 +605,33 @@ parcelables:
         - name: bdAddr
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
             fixed_size: "6"
         - name: audioContext
           type:
             name: AudioContext
+            binding:
+                canonical: android.hardware.bluetooth.audio.AudioContext
+                package: android.hardware.bluetooth.audio
+                type: AudioContext
         - name: codecId
           type:
             name: CodecId
+            binding:
+                canonical: android.hardware.bluetooth.audio.CodecId
+                package: android.hardware.bluetooth.audio
+                type: CodecId
           annotations:
             - nullable
         - name: codecParameters
           type:
             name: CodecParameters
+            binding:
+                canonical: android.hardware.bluetooth.audio.CodecParameters
+                package: android.hardware.bluetooth.audio
+                type: CodecParameters
           annotations:
             - nullable
       annotations:
@@ -393,12 +641,20 @@ parcelables:
         - name: seid
           type:
             name: int
+            binding:
+                canonical: int
         - name: id
           type:
             name: CodecId
+            binding:
+                canonical: android.hardware.bluetooth.audio.CodecId
+                package: android.hardware.bluetooth.audio
+                type: CodecId
         - name: capabilities
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
       annotations:
         - VintfStability
@@ -407,9 +663,13 @@ parcelables:
         - name: peerMtu
           type:
             name: int
+            binding:
+                canonical: int
         - name: cpHeaderScmst
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
             fixed_size: "1"
           annotations:
@@ -417,9 +677,15 @@ parcelables:
         - name: codecId
           type:
             name: CodecId
+            binding:
+                canonical: android.hardware.bluetooth.audio.CodecId
+                package: android.hardware.bluetooth.audio
+                type: CodecId
         - name: configuration
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
       annotations:
         - VintfStability
@@ -428,25 +694,41 @@ parcelables:
         - name: objectType
           type:
             name: AacObjectType
+            binding:
+                canonical: android.hardware.bluetooth.audio.AacObjectType
+                package: android.hardware.bluetooth.audio
+                type: AacObjectType
             is_array: true
         - name: sampleRateHz
           type:
             name: int
+            binding:
+                canonical: int
             is_array: true
         - name: channelMode
           type:
             name: ChannelMode
+            binding:
+                canonical: android.hardware.bluetooth.audio.ChannelMode
+                package: android.hardware.bluetooth.audio
+                type: ChannelMode
             is_array: true
         - name: variableBitRateSupported
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: bitsPerSample
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: adaptiveBitRateSupported
           type:
             name: boolean
+            binding:
+                canonical: boolean
       annotations:
         - VintfStability
     - name: AacConfiguration
@@ -454,21 +736,37 @@ parcelables:
         - name: objectType
           type:
             name: AacObjectType
+            binding:
+                canonical: android.hardware.bluetooth.audio.AacObjectType
+                package: android.hardware.bluetooth.audio
+                type: AacObjectType
         - name: sampleRateHz
           type:
             name: int
+            binding:
+                canonical: int
         - name: channelMode
           type:
             name: ChannelMode
+            binding:
+                canonical: android.hardware.bluetooth.audio.ChannelMode
+                package: android.hardware.bluetooth.audio
+                type: ChannelMode
         - name: variableBitRateEnabled
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: bitsPerSample
           type:
             name: byte
+            binding:
+                canonical: byte
         - name: adaptiveBitRateSupported
           type:
             name: boolean
+            binding:
+                canonical: boolean
       annotations:
         - VintfStability
     - name: AptxAdaptiveCapabilities
@@ -476,34 +774,62 @@ parcelables:
         - name: sampleRateHz
           type:
             name: int
+            binding:
+                canonical: int
             is_array: true
         - name: channelMode
           type:
             name: AptxAdaptiveChannelMode
+            binding:
+                canonical: android.hardware.bluetooth.audio.AptxAdaptiveChannelMode
+                package: android.hardware.bluetooth.audio
+                type: AptxAdaptiveChannelMode
             is_array: true
         - name: bitsPerSample
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: aptxMode
           type:
             name: AptxMode
+            binding:
+                canonical: android.hardware.bluetooth.audio.AptxMode
+                package: android.hardware.bluetooth.audio
+                type: AptxMode
             is_array: true
         - name: sinkBufferingMs
           type:
             name: AptxSinkBuffering
+            binding:
+                canonical: android.hardware.bluetooth.audio.AptxSinkBuffering
+                package: android.hardware.bluetooth.audio
+                type: AptxSinkBuffering
         - name: ttp
           type:
             name: AptxAdaptiveTimeToPlay
+            binding:
+                canonical: android.hardware.bluetooth.audio.AptxAdaptiveTimeToPlay
+                package: android.hardware.bluetooth.audio
+                type: AptxAdaptiveTimeToPlay
         - name: inputMode
           type:
             name: AptxAdaptiveInputMode
+            binding:
+                canonical: android.hardware.bluetooth.audio.AptxAdaptiveInputMode
+                package: android.hardware.bluetooth.audio
+                type: AptxAdaptiveInputMode
         - name: inputFadeDurationMs
           type:
             name: int
+            binding:
+                canonical: int
         - name: aptxAdaptiveConfigStream
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
       annotations:
         - VintfStability
@@ -512,30 +838,58 @@ parcelables:
         - name: sampleRateHz
           type:
             name: int
+            binding:
+                canonical: int
         - name: channelMode
           type:
             name: AptxAdaptiveChannelMode
+            binding:
+                canonical: android.hardware.bluetooth.audio.AptxAdaptiveChannelMode
+                package: android.hardware.bluetooth.audio
+                type: AptxAdaptiveChannelMode
         - name: bitsPerSample
           type:
             name: byte
+            binding:
+                canonical: byte
         - name: aptxMode
           type:
             name: AptxMode
+            binding:
+                canonical: android.hardware.bluetooth.audio.AptxMode
+                package: android.hardware.bluetooth.audio
+                type: AptxMode
         - name: sinkBufferingMs
           type:
             name: AptxSinkBuffering
+            binding:
+                canonical: android.hardware.bluetooth.audio.AptxSinkBuffering
+                package: android.hardware.bluetooth.audio
+                type: AptxSinkBuffering
         - name: ttp
           type:
             name: AptxAdaptiveTimeToPlay
+            binding:
+                canonical: android.hardware.bluetooth.audio.AptxAdaptiveTimeToPlay
+                package: android.hardware.bluetooth.audio
+                type: AptxAdaptiveTimeToPlay
         - name: inputMode
           type:
             name: AptxAdaptiveInputMode
+            binding:
+                canonical: android.hardware.bluetooth.audio.AptxAdaptiveInputMode
+                package: android.hardware.bluetooth.audio
+                type: AptxAdaptiveInputMode
         - name: inputFadeDurationMs
           type:
             name: int
+            binding:
+                canonical: int
         - name: aptxAdaptiveConfigStream
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
       annotations:
         - VintfStability
@@ -544,22 +898,32 @@ parcelables:
         - name: pcmBitDepth
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: samplingFrequencyHz
           type:
             name: int
+            binding:
+                canonical: int
             is_array: true
         - name: frameDurationUs
           type:
             name: int
+            binding:
+                canonical: int
             is_array: true
         - name: octetsPerFrame
           type:
             name: int
+            binding:
+                canonical: int
             is_array: true
         - name: blocksPerSdu
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
       annotations:
         - VintfStability
@@ -568,21 +932,33 @@ parcelables:
         - name: pcmBitDepth
           type:
             name: byte
+            binding:
+                canonical: byte
         - name: samplingFrequencyHz
           type:
             name: int
+            binding:
+                canonical: int
         - name: frameDurationUs
           type:
             name: int
+            binding:
+                canonical: int
         - name: octetsPerFrame
           type:
             name: int
+            binding:
+                canonical: int
         - name: blocksPerSdu
           type:
             name: byte
+            binding:
+                canonical: byte
         - name: codecMode
           type:
             name: int
+            binding:
+                canonical: int
       annotations:
         - VintfStability
     - name: AptxAdaptiveTimeToPlay
@@ -590,21 +966,33 @@ parcelables:
         - name: lowLowLatency
           type:
             name: byte
+            binding:
+                canonical: byte
         - name: highLowLatency
           type:
             name: byte
+            binding:
+                canonical: byte
         - name: lowHighQuality
           type:
             name: byte
+            binding:
+                canonical: byte
         - name: highHighQuality
           type:
             name: byte
+            binding:
+                canonical: byte
         - name: lowTws
           type:
             name: byte
+            binding:
+                canonical: byte
         - name: highTws
           type:
             name: byte
+            binding:
+                canonical: byte
       annotations:
         - VintfStability
     - name: AptxCapabilities
@@ -612,14 +1000,22 @@ parcelables:
         - name: sampleRateHz
           type:
             name: int
+            binding:
+                canonical: int
             is_array: true
         - name: channelMode
           type:
             name: ChannelMode
+            binding:
+                canonical: android.hardware.bluetooth.audio.ChannelMode
+                package: android.hardware.bluetooth.audio
+                type: ChannelMode
             is_array: true
         - name: bitsPerSample
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
       annotations:
         - VintfStability
@@ -628,12 +1024,20 @@ parcelables:
         - name: sampleRateHz
           type:
             name: int
+            binding:
+                canonical: int
         - name: channelMode
           type:
             name: ChannelMode
+            binding:
+                canonical: android.hardware.bluetooth.audio.ChannelMode
+                package: android.hardware.bluetooth.audio
+                type: ChannelMode
         - name: bitsPerSample
           type:
             name: byte
+            binding:
+                canonical: byte
       annotations:
         - VintfStability
     - name: AptxSinkBuffering
@@ -641,21 +1045,33 @@ parcelables:
         - name: minLowLatency
           type:
             name: byte
+            binding:
+                canonical: byte
         - name: maxLowLatency
           type:
             name: byte
+            binding:
+                canonical: byte
         - name: minHighQuality
           type:
             name: byte
+            binding:
+                canonical: byte
         - name: maxHighQuality
           type:
             name: byte
+            binding:
+                canonical: byte
         - name: minTws
           type:
             name: byte
+            binding:
+                canonical: byte
         - name: maxTws
           type:
             name: byte
+            binding:
+                canonical: byte
       annotations:
         - VintfStability
     - name: AudioContext
@@ -663,6 +1079,8 @@ parcelables:
         - name: bitmask
           type:
             name: int
+            binding:
+                canonical: int
       constants:
         - name: UNSPECIFIED
           type: int
@@ -707,15 +1125,29 @@ parcelables:
         - name: codecType
           type:
             name: CodecType
+            binding:
+                canonical: android.hardware.bluetooth.audio.CodecType
+                package: android.hardware.bluetooth.audio
+                type: CodecType
         - name: supportedChannel
           type:
             name: AudioLocation
+            binding:
+                canonical: android.hardware.bluetooth.audio.AudioLocation
+                package: android.hardware.bluetooth.audio
+                type: AudioLocation
         - name: channelCountPerStream
           type:
             name: int
+            binding:
+                canonical: int
         - name: leAudioCodecCapabilities
           type:
             name: LeAudioCodecCapabilities
+            binding:
+                canonical: android.hardware.bluetooth.audio.BroadcastCapability.LeAudioCodecCapabilities
+                package: android.hardware.bluetooth.audio
+                type: BroadcastCapability.LeAudioCodecCapabilities
       nested_types:
         - BroadcastCapability.VendorCapabilities
         - BroadcastCapability.LeAudioCodecCapabilities
@@ -726,6 +1158,8 @@ parcelables:
         - name: extension
           type:
             name: ParcelableHolder
+            binding:
+                canonical: ParcelableHolder
       annotations:
         - VintfStability
     - name: CodecCapabilities
@@ -733,9 +1167,17 @@ parcelables:
         - name: codecType
           type:
             name: CodecType
+            binding:
+                canonical: android.hardware.bluetooth.audio.CodecType
+                package: android.hardware.bluetooth.audio
+                type: CodecType
         - name: capabilities
           type:
             name: Capabilities
+            binding:
+                canonical: android.hardware.bluetooth.audio.CodecCapabilities.Capabilities
+                package: android.hardware.bluetooth.audio
+                type: CodecCapabilities.Capabilities
       nested_types:
         - CodecCapabilities.VendorCapabilities
         - CodecCapabilities.Capabilities
@@ -746,6 +1188,8 @@ parcelables:
         - name: extension
           type:
             name: ParcelableHolder
+            binding:
+                canonical: ParcelableHolder
       annotations:
         - VintfStability
     - name: CodecConfiguration
@@ -753,18 +1197,32 @@ parcelables:
         - name: codecType
           type:
             name: CodecType
+            binding:
+                canonical: android.hardware.bluetooth.audio.CodecType
+                package: android.hardware.bluetooth.audio
+                type: CodecType
         - name: encodedAudioBitrate
           type:
             name: int
+            binding:
+                canonical: int
         - name: peerMtu
           type:
             name: int
+            binding:
+                canonical: int
         - name: isScmstEnabled
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: config
           type:
             name: CodecSpecific
+            binding:
+                canonical: android.hardware.bluetooth.audio.CodecConfiguration.CodecSpecific
+                package: android.hardware.bluetooth.audio
+                type: CodecConfiguration.CodecSpecific
       nested_types:
         - CodecConfiguration.VendorConfiguration
         - CodecConfiguration.CodecSpecific
@@ -775,12 +1233,18 @@ parcelables:
         - name: vendorId
           type:
             name: int
+            binding:
+                canonical: int
         - name: codecId
           type:
             name: char
+            binding:
+                canonical: char
         - name: codecConfig
           type:
             name: ParcelableHolder
+            binding:
+                canonical: ParcelableHolder
       annotations:
         - VintfStability
     - name: CodecId.Vendor
@@ -788,20 +1252,34 @@ parcelables:
         - name: id
           type:
             name: int
+            binding:
+                canonical: int
         - name: codecId
           type:
             name: int
+            binding:
+                canonical: int
     - name: CodecInfo
       fields:
         - name: id
           type:
             name: CodecId
+            binding:
+                canonical: android.hardware.bluetooth.audio.CodecId
+                package: android.hardware.bluetooth.audio
+                type: CodecId
         - name: name
           type:
             name: String
+            binding:
+                canonical: String
         - name: transport
           type:
             name: Transport
+            binding:
+                canonical: android.hardware.bluetooth.audio.CodecInfo.Transport
+                package: android.hardware.bluetooth.audio
+                type: CodecInfo.Transport
       nested_types:
         - CodecInfo.A2dp
         - CodecInfo.Hfp
@@ -814,57 +1292,89 @@ parcelables:
         - name: capabilities
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: channelMode
           type:
             name: ChannelMode
+            binding:
+                canonical: android.hardware.bluetooth.audio.ChannelMode
+                package: android.hardware.bluetooth.audio
+                type: ChannelMode
             is_array: true
         - name: samplingFrequencyHz
           type:
             name: int
+            binding:
+                canonical: int
             is_array: true
         - name: bitdepth
           type:
             name: int
+            binding:
+                canonical: int
             is_array: true
         - name: lossless
           type:
             name: boolean
+            binding:
+                canonical: boolean
     - name: CodecInfo.Hfp
       fields:
         - name: inputDataPath
           type:
             name: int
+            binding:
+                canonical: int
           default_value: "1"
         - name: outputDataPath
           type:
             name: int
+            binding:
+                canonical: int
           default_value: "1"
         - name: useControllerCodec
           type:
             name: boolean
+            binding:
+                canonical: boolean
           default_value: "true"
     - name: CodecInfo.LeAudio
       fields:
         - name: channelMode
           type:
             name: ChannelMode
+            binding:
+                canonical: android.hardware.bluetooth.audio.ChannelMode
+                package: android.hardware.bluetooth.audio
+                type: ChannelMode
             is_array: true
         - name: samplingFrequencyHz
           type:
             name: int
+            binding:
+                canonical: int
             is_array: true
         - name: frameDurationUs
           type:
             name: int
+            binding:
+                canonical: int
             is_array: true
         - name: bitdepth
           type:
             name: int
+            binding:
+                canonical: int
             is_array: true
         - name: flags
           type:
             name: ConfigurationFlags
+            binding:
+                canonical: android.hardware.bluetooth.audio.ConfigurationFlags
+                package: android.hardware.bluetooth.audio
+                type: ConfigurationFlags
           annotations:
             - nullable
     - name: CodecParameters
@@ -872,29 +1382,47 @@ parcelables:
         - name: channelMode
           type:
             name: ChannelMode
+            binding:
+                canonical: android.hardware.bluetooth.audio.ChannelMode
+                package: android.hardware.bluetooth.audio
+                type: ChannelMode
         - name: samplingFrequencyHz
           type:
             name: int
+            binding:
+                canonical: int
         - name: bitdepth
           type:
             name: int
+            binding:
+                canonical: int
         - name: minBitrate
           type:
             name: int
+            binding:
+                canonical: int
         - name: maxBitrate
           type:
             name: int
+            binding:
+                canonical: int
         - name: lowLatency
           type:
             name: boolean
+            binding:
+                canonical: boolean
           default_value: "false"
         - name: lossless
           type:
             name: boolean
+            binding:
+                canonical: boolean
           default_value: "false"
         - name: vendorSpecificParameters
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
       annotations:
         - VintfStability
@@ -903,6 +1431,8 @@ parcelables:
         - name: bitmask
           type:
             name: int
+            binding:
+                canonical: int
       constants:
         - name: ONE
           type: int
@@ -933,6 +1463,8 @@ parcelables:
         - name: bitmask
           type:
             name: int
+            binding:
+                canonical: int
       constants:
         - name: US7500
           type: int
@@ -951,19 +1483,27 @@ parcelables:
         - name: value
           type:
             name: int
+            binding:
+                canonical: int
     - name: CodecSpecificCapabilitiesLtv.SupportedOctetsPerCodecFrame
       fields:
         - name: min
           type:
             name: int
+            binding:
+                canonical: int
         - name: max
           type:
             name: int
+            binding:
+                canonical: int
     - name: CodecSpecificCapabilitiesLtv.SupportedSamplingFrequencies
       fields:
         - name: bitmask
           type:
             name: int
+            binding:
+                canonical: int
       constants:
         - name: HZ8000
           type: int
@@ -1009,6 +1549,8 @@ parcelables:
         - name: bitmask
           type:
             name: int
+            binding:
+                canonical: int
       constants:
         - name: NOT_ALLOWED
           type: int
@@ -1102,16 +1644,22 @@ parcelables:
         - name: value
           type:
             name: int
+            binding:
+                canonical: int
     - name: CodecSpecificConfigurationLtv.OctetsPerCodecFrame
       fields:
         - name: value
           type:
             name: int
+            binding:
+                canonical: int
     - name: ConfigurationFlags
       fields:
         - name: bitmask
           type:
             name: int
+            binding:
+                canonical: int
       constants:
         - name: NONE
           type: int
@@ -1141,15 +1689,25 @@ parcelables:
         - name: codecId
           type:
             name: CodecId
+            binding:
+                canonical: android.hardware.bluetooth.audio.CodecId
+                package: android.hardware.bluetooth.audio
+                type: CodecId
         - name: connectionHandle
           type:
             name: int
+            binding:
+                canonical: int
         - name: nrec
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: controllerCodec
           type:
             name: boolean
+            binding:
+                canonical: boolean
       annotations:
         - VintfStability
     - name: IBluetoothAudioProvider.LeAudioAseConfigurationSetting
@@ -1157,24 +1715,44 @@ parcelables:
         - name: audioContext
           type:
             name: AudioContext
+            binding:
+                canonical: android.hardware.bluetooth.audio.AudioContext
+                package: android.hardware.bluetooth.audio
+                type: AudioContext
         - name: packing
           type:
             name: Packing
+            binding:
+                canonical: android.hardware.bluetooth.audio.IBluetoothAudioProvider.Packing
+                package: android.hardware.bluetooth.audio
+                type: IBluetoothAudioProvider.Packing
         - name: sinkAseConfiguration
           type:
             name: AseDirectionConfiguration
+            binding:
+                canonical: android.hardware.bluetooth.audio.IBluetoothAudioProvider.LeAudioAseConfigurationSetting.AseDirectionConfiguration
+                package: android.hardware.bluetooth.audio
+                type: IBluetoothAudioProvider.LeAudioAseConfigurationSetting.AseDirectionConfiguration
             is_array: true
           annotations:
             - nullable
         - name: sourceAseConfiguration
           type:
             name: AseDirectionConfiguration
+            binding:
+                canonical: android.hardware.bluetooth.audio.IBluetoothAudioProvider.LeAudioAseConfigurationSetting.AseDirectionConfiguration
+                package: android.hardware.bluetooth.audio
+                type: IBluetoothAudioProvider.LeAudioAseConfigurationSetting.AseDirectionConfiguration
             is_array: true
           annotations:
             - nullable
         - name: flags
           type:
             name: ConfigurationFlags
+            binding:
+                canonical: android.hardware.bluetooth.audio.ConfigurationFlags
+                package: android.hardware.bluetooth.audio
+                type: ConfigurationFlags
           annotations:
             - nullable
       nested_types:
@@ -1186,14 +1764,26 @@ parcelables:
         - name: aseConfiguration
           type:
             name: LeAudioAseConfiguration
+            binding:
+                canonical: android.hardware.bluetooth.audio.LeAudioAseConfiguration
+                package: android.hardware.bluetooth.audio
+                type: LeAudioAseConfiguration
         - name: qosConfiguration
           type:
             name: LeAudioAseQosConfiguration
+            binding:
+                canonical: android.hardware.bluetooth.audio.IBluetoothAudioProvider.LeAudioAseQosConfiguration
+                package: android.hardware.bluetooth.audio
+                type: IBluetoothAudioProvider.LeAudioAseQosConfiguration
           annotations:
             - nullable
         - name: dataPathConfiguration
           type:
             name: LeAudioDataPathConfiguration
+            binding:
+                canonical: android.hardware.bluetooth.audio.IBluetoothAudioProvider.LeAudioDataPathConfiguration
+                package: android.hardware.bluetooth.audio
+                type: IBluetoothAudioProvider.LeAudioDataPathConfiguration
           annotations:
             - nullable
       annotations:
@@ -1203,22 +1793,38 @@ parcelables:
         - name: sduIntervalUs
           type:
             name: int
+            binding:
+                canonical: int
         - name: framing
           type:
             name: Framing
+            binding:
+                canonical: android.hardware.bluetooth.audio.IBluetoothAudioProvider.Framing
+                package: android.hardware.bluetooth.audio
+                type: IBluetoothAudioProvider.Framing
         - name: phy
           type:
             name: Phy
+            binding:
+                canonical: android.hardware.bluetooth.audio.Phy
+                package: android.hardware.bluetooth.audio
+                type: Phy
             is_array: true
         - name: maxTransportLatencyMs
           type:
             name: int
+            binding:
+                canonical: int
         - name: maxSdu
           type:
             name: int
+            binding:
+                canonical: int
         - name: retransmissionNum
           type:
             name: int
+            binding:
+                canonical: int
       annotations:
         - VintfStability
     - name: IBluetoothAudioProvider.LeAudioAseQosConfigurationPair
@@ -1226,11 +1832,19 @@ parcelables:
         - name: sinkQosConfiguration
           type:
             name: LeAudioAseQosConfiguration
+            binding:
+                canonical: android.hardware.bluetooth.audio.IBluetoothAudioProvider.LeAudioAseQosConfiguration
+                package: android.hardware.bluetooth.audio
+                type: IBluetoothAudioProvider.LeAudioAseQosConfiguration
           annotations:
             - nullable
         - name: sourceQosConfiguration
           type:
             name: LeAudioAseQosConfiguration
+            binding:
+                canonical: android.hardware.bluetooth.audio.IBluetoothAudioProvider.LeAudioAseQosConfiguration
+                package: android.hardware.bluetooth.audio
+                type: IBluetoothAudioProvider.LeAudioAseQosConfiguration
           annotations:
             - nullable
       annotations:
@@ -1240,19 +1854,35 @@ parcelables:
         - name: audioContext
           type:
             name: AudioContext
+            binding:
+                canonical: android.hardware.bluetooth.audio.AudioContext
+                package: android.hardware.bluetooth.audio
+                type: AudioContext
         - name: sinkAseQosRequirement
           type:
             name: AseQosDirectionRequirement
+            binding:
+                canonical: android.hardware.bluetooth.audio.IBluetoothAudioProvider.LeAudioAseQosConfigurationRequirement.AseQosDirectionRequirement
+                package: android.hardware.bluetooth.audio
+                type: IBluetoothAudioProvider.LeAudioAseQosConfigurationRequirement.AseQosDirectionRequirement
           annotations:
             - nullable
         - name: sourceAseQosRequirement
           type:
             name: AseQosDirectionRequirement
+            binding:
+                canonical: android.hardware.bluetooth.audio.IBluetoothAudioProvider.LeAudioAseQosConfigurationRequirement.AseQosDirectionRequirement
+                package: android.hardware.bluetooth.audio
+                type: IBluetoothAudioProvider.LeAudioAseQosConfigurationRequirement.AseQosDirectionRequirement
           annotations:
             - nullable
         - name: flags
           type:
             name: ConfigurationFlags
+            binding:
+                canonical: android.hardware.bluetooth.audio.ConfigurationFlags
+                package: android.hardware.bluetooth.audio
+                type: ConfigurationFlags
           annotations:
             - nullable
       nested_types:
@@ -1264,31 +1894,55 @@ parcelables:
         - name: framing
           type:
             name: Framing
+            binding:
+                canonical: android.hardware.bluetooth.audio.IBluetoothAudioProvider.Framing
+                package: android.hardware.bluetooth.audio
+                type: IBluetoothAudioProvider.Framing
         - name: preferredPhy
           type:
             name: Phy
+            binding:
+                canonical: android.hardware.bluetooth.audio.Phy
+                package: android.hardware.bluetooth.audio
+                type: Phy
             is_array: true
         - name: preferredRetransmissionNum
           type:
             name: int
+            binding:
+                canonical: int
         - name: maxTransportLatencyMs
           type:
             name: int
+            binding:
+                canonical: int
         - name: presentationDelayMinUs
           type:
             name: int
+            binding:
+                canonical: int
         - name: presentationDelayMaxUs
           type:
             name: int
+            binding:
+                canonical: int
         - name: preferredPresentationDelayMinUs
           type:
             name: int
+            binding:
+                canonical: int
         - name: preferredPresentationDelayMaxUs
           type:
             name: int
+            binding:
+                canonical: int
         - name: aseConfiguration
           type:
             name: LeAudioAseConfiguration
+            binding:
+                canonical: android.hardware.bluetooth.audio.LeAudioAseConfiguration
+                package: android.hardware.bluetooth.audio
+                type: LeAudioAseConfiguration
       annotations:
         - VintfStability
     - name: IBluetoothAudioProvider.LeAudioBroadcastConfigurationRequirement
@@ -1296,6 +1950,10 @@ parcelables:
         - name: subgroupConfigurationRequirements
           type:
             name: LeAudioBroadcastSubgroupConfigurationRequirement
+            binding:
+                canonical: android.hardware.bluetooth.audio.IBluetoothAudioProvider.LeAudioBroadcastSubgroupConfigurationRequirement
+                package: android.hardware.bluetooth.audio
+                type: IBluetoothAudioProvider.LeAudioBroadcastSubgroupConfigurationRequirement
             is_array: true
       annotations:
         - VintfStability
@@ -1304,36 +1962,66 @@ parcelables:
         - name: sduIntervalUs
           type:
             name: int
+            binding:
+                canonical: int
         - name: numBis
           type:
             name: int
+            binding:
+                canonical: int
         - name: maxSduOctets
           type:
             name: int
+            binding:
+                canonical: int
         - name: maxTransportLatencyMs
           type:
             name: int
+            binding:
+                canonical: int
         - name: retransmitionNum
           type:
             name: int
+            binding:
+                canonical: int
         - name: phy
           type:
             name: Phy
+            binding:
+                canonical: android.hardware.bluetooth.audio.Phy
+                package: android.hardware.bluetooth.audio
+                type: Phy
             is_array: true
         - name: packing
           type:
             name: Packing
+            binding:
+                canonical: android.hardware.bluetooth.audio.IBluetoothAudioProvider.Packing
+                package: android.hardware.bluetooth.audio
+                type: IBluetoothAudioProvider.Packing
         - name: framing
           type:
             name: Framing
+            binding:
+                canonical: android.hardware.bluetooth.audio.IBluetoothAudioProvider.Framing
+                package: android.hardware.bluetooth.audio
+                type: IBluetoothAudioProvider.Framing
         - name: dataPathConfiguration
           type:
             name: LeAudioDataPathConfiguration
+            binding:
+                canonical: android.hardware.bluetooth.audio.IBluetoothAudioProvider.LeAudioDataPathConfiguration
+                package: android.hardware.bluetooth.audio
+                type: IBluetoothAudioProvider.LeAudioDataPathConfiguration
           annotations:
             - nullable
         - name: subgroupsConfigurations
           type:
             name: LeAudioBroadcastSubgroupConfiguration
+            binding:
+                canonical: android.hardware.bluetooth.audio.IBluetoothAudioProvider.LeAudioBroadcastSubgroupConfiguration
+                package: android.hardware.bluetooth.audio
+                type: IBluetoothAudioProvider.LeAudioBroadcastSubgroupConfiguration
             is_array: true
       annotations:
         - VintfStability
@@ -1342,10 +2030,16 @@ parcelables:
         - name: bisConfigurations
           type:
             name: LeAudioSubgroupBisConfiguration
+            binding:
+                canonical: android.hardware.bluetooth.audio.IBluetoothAudioProvider.LeAudioSubgroupBisConfiguration
+                package: android.hardware.bluetooth.audio
+                type: IBluetoothAudioProvider.LeAudioSubgroupBisConfiguration
             is_array: true
         - name: vendorCodecConfiguration
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
           annotations:
             - nullable
@@ -1356,12 +2050,22 @@ parcelables:
         - name: audioContext
           type:
             name: AudioContext
+            binding:
+                canonical: android.hardware.bluetooth.audio.AudioContext
+                package: android.hardware.bluetooth.audio
+                type: AudioContext
         - name: quality
           type:
             name: BroadcastQuality
+            binding:
+                canonical: android.hardware.bluetooth.audio.IBluetoothAudioProvider.BroadcastQuality
+                package: android.hardware.bluetooth.audio
+                type: IBluetoothAudioProvider.BroadcastQuality
         - name: bisNumPerSubgroup
           type:
             name: int
+            binding:
+                canonical: int
       annotations:
         - VintfStability
     - name: IBluetoothAudioProvider.LeAudioConfigurationRequirement
@@ -1369,21 +2073,37 @@ parcelables:
         - name: audioContext
           type:
             name: AudioContext
+            binding:
+                canonical: android.hardware.bluetooth.audio.AudioContext
+                package: android.hardware.bluetooth.audio
+                type: AudioContext
         - name: sinkAseRequirement
           type:
             name: AseDirectionRequirement
+            binding:
+                canonical: android.hardware.bluetooth.audio.IBluetoothAudioProvider.LeAudioConfigurationRequirement.AseDirectionRequirement
+                package: android.hardware.bluetooth.audio
+                type: IBluetoothAudioProvider.LeAudioConfigurationRequirement.AseDirectionRequirement
             is_array: true
           annotations:
             - nullable
         - name: sourceAseRequirement
           type:
             name: AseDirectionRequirement
+            binding:
+                canonical: android.hardware.bluetooth.audio.IBluetoothAudioProvider.LeAudioConfigurationRequirement.AseDirectionRequirement
+                package: android.hardware.bluetooth.audio
+                type: IBluetoothAudioProvider.LeAudioConfigurationRequirement.AseDirectionRequirement
             is_array: true
           annotations:
             - nullable
         - name: flags
           type:
             name: ConfigurationFlags
+            binding:
+                canonical: android.hardware.bluetooth.audio.ConfigurationFlags
+                package: android.hardware.bluetooth.audio
+                type: ConfigurationFlags
           annotations:
             - nullable
       nested_types:
@@ -1395,6 +2115,10 @@ parcelables:
         - name: aseConfiguration
           type:
             name: LeAudioAseConfiguration
+            binding:
+                canonical: android.hardware.bluetooth.audio.LeAudioAseConfiguration
+                package: android.hardware.bluetooth.audio
+                type: LeAudioAseConfiguration
       annotations:
         - VintfStability
     - name: IBluetoothAudioProvider.LeAudioDataPathConfiguration
@@ -1402,12 +2126,22 @@ parcelables:
         - name: dataPathId
           type:
             name: int
+            binding:
+                canonical: int
         - name: dataPathConfiguration
           type:
             name: DataPathConfiguration
+            binding:
+                canonical: android.hardware.bluetooth.audio.IBluetoothAudioProvider.LeAudioDataPathConfiguration.DataPathConfiguration
+                package: android.hardware.bluetooth.audio
+                type: IBluetoothAudioProvider.LeAudioDataPathConfiguration.DataPathConfiguration
         - name: isoDataPathConfiguration
           type:
             name: IsoDataPathConfiguration
+            binding:
+                canonical: android.hardware.bluetooth.audio.IBluetoothAudioProvider.LeAudioDataPathConfiguration.IsoDataPathConfiguration
+                package: android.hardware.bluetooth.audio
+                type: IBluetoothAudioProvider.LeAudioDataPathConfiguration.IsoDataPathConfiguration
       nested_types:
         - IBluetoothAudioProvider.LeAudioDataPathConfiguration.IsoDataPathConfiguration
         - IBluetoothAudioProvider.LeAudioDataPathConfiguration.DataPathConfiguration
@@ -1418,6 +2152,8 @@ parcelables:
         - name: configuration
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
           annotations:
             - nullable
@@ -1428,15 +2164,25 @@ parcelables:
         - name: codecId
           type:
             name: CodecId
+            binding:
+                canonical: android.hardware.bluetooth.audio.CodecId
+                package: android.hardware.bluetooth.audio
+                type: CodecId
         - name: isTransparent
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: controllerDelayUs
           type:
             name: int
+            binding:
+                canonical: int
         - name: configuration
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
           annotations:
             - nullable
@@ -1447,11 +2193,19 @@ parcelables:
         - name: inputConfig
           type:
             name: LeAudioDataPathConfiguration
+            binding:
+                canonical: android.hardware.bluetooth.audio.IBluetoothAudioProvider.LeAudioDataPathConfiguration
+                package: android.hardware.bluetooth.audio
+                type: IBluetoothAudioProvider.LeAudioDataPathConfiguration
           annotations:
             - nullable
         - name: outputConfig
           type:
             name: LeAudioDataPathConfiguration
+            binding:
+                canonical: android.hardware.bluetooth.audio.IBluetoothAudioProvider.LeAudioDataPathConfiguration
+                package: android.hardware.bluetooth.audio
+                type: IBluetoothAudioProvider.LeAudioDataPathConfiguration
           annotations:
             - nullable
     - name: IBluetoothAudioProvider.LeAudioDeviceCapabilities
@@ -1459,19 +2213,33 @@ parcelables:
         - name: codecId
           type:
             name: CodecId
+            binding:
+                canonical: android.hardware.bluetooth.audio.CodecId
+                package: android.hardware.bluetooth.audio
+                type: CodecId
         - name: codecSpecificCapabilities
           type:
             name: CodecSpecificCapabilitiesLtv
+            binding:
+                canonical: android.hardware.bluetooth.audio.CodecSpecificCapabilitiesLtv
+                package: android.hardware.bluetooth.audio
+                type: CodecSpecificCapabilitiesLtv
             is_array: true
         - name: vendorCodecSpecificCapabilities
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
           annotations:
             - nullable
         - name: metadata
           type:
             name: MetadataLtv
+            binding:
+                canonical: android.hardware.bluetooth.audio.MetadataLtv
+                package: android.hardware.bluetooth.audio
+                type: MetadataLtv
             is_array: true
           annotations:
             - nullable
@@ -1482,9 +2250,15 @@ parcelables:
         - name: numBis
           type:
             name: int
+            binding:
+                canonical: int
         - name: bisConfiguration
           type:
             name: LeAudioBisConfiguration
+            binding:
+                canonical: android.hardware.bluetooth.audio.LeAudioBisConfiguration
+                package: android.hardware.bluetooth.audio
+                type: LeAudioBisConfiguration
       annotations:
         - VintfStability
     - name: IBluetoothAudioProvider.StreamConfig
@@ -1492,22 +2266,38 @@ parcelables:
         - name: audioContext
           type:
             name: AudioContext
+            binding:
+                canonical: android.hardware.bluetooth.audio.AudioContext
+                package: android.hardware.bluetooth.audio
+                type: AudioContext
         - name: streamMap
           type:
             name: StreamMap
+            binding:
+                canonical: android.hardware.bluetooth.audio.LeAudioConfiguration.StreamMap
+                package: android.hardware.bluetooth.audio
+                type: LeAudioConfiguration.StreamMap
             is_array: true
     - name: IBluetoothAudioProviderFactory.ProviderInfo
       fields:
         - name: name
           type:
             name: String
+            binding:
+                canonical: String
         - name: codecInfos
           type:
             name: CodecInfo
+            binding:
+                canonical: android.hardware.bluetooth.audio.CodecInfo
+                package: android.hardware.bluetooth.audio
+                type: CodecInfo
             is_array: true
         - name: supportsMultidirectionalCapabilities
           type:
             name: boolean
+            binding:
+                canonical: boolean
       annotations:
         - VintfStability
     - name: Lc3Capabilities
@@ -1515,26 +2305,40 @@ parcelables:
         - name: pcmBitDepth
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: samplingFrequencyHz
           type:
             name: int
+            binding:
+                canonical: int
             is_array: true
         - name: frameDurationUs
           type:
             name: int
+            binding:
+                canonical: int
             is_array: true
         - name: octetsPerFrame
           type:
             name: int
+            binding:
+                canonical: int
             is_array: true
         - name: blocksPerSdu
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: channelMode
           type:
             name: ChannelMode
+            binding:
+                canonical: android.hardware.bluetooth.audio.ChannelMode
+                package: android.hardware.bluetooth.audio
+                type: ChannelMode
             is_array: true
       annotations:
         - VintfStability
@@ -1543,21 +2347,35 @@ parcelables:
         - name: pcmBitDepth
           type:
             name: byte
+            binding:
+                canonical: byte
         - name: samplingFrequencyHz
           type:
             name: int
+            binding:
+                canonical: int
         - name: frameDurationUs
           type:
             name: int
+            binding:
+                canonical: int
         - name: octetsPerFrame
           type:
             name: int
+            binding:
+                canonical: int
         - name: blocksPerSdu
           type:
             name: byte
+            binding:
+                canonical: byte
         - name: channelMode
           type:
             name: ChannelMode
+            binding:
+                canonical: android.hardware.bluetooth.audio.ChannelMode
+                package: android.hardware.bluetooth.audio
+                type: ChannelMode
       annotations:
         - VintfStability
     - name: LdacCapabilities
@@ -1565,18 +2383,30 @@ parcelables:
         - name: sampleRateHz
           type:
             name: int
+            binding:
+                canonical: int
             is_array: true
         - name: channelMode
           type:
             name: LdacChannelMode
+            binding:
+                canonical: android.hardware.bluetooth.audio.LdacChannelMode
+                package: android.hardware.bluetooth.audio
+                type: LdacChannelMode
             is_array: true
         - name: qualityIndex
           type:
             name: LdacQualityIndex
+            binding:
+                canonical: android.hardware.bluetooth.audio.LdacQualityIndex
+                package: android.hardware.bluetooth.audio
+                type: LdacQualityIndex
             is_array: true
         - name: bitsPerSample
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
       annotations:
         - VintfStability
@@ -1585,15 +2415,27 @@ parcelables:
         - name: sampleRateHz
           type:
             name: int
+            binding:
+                canonical: int
         - name: channelMode
           type:
             name: LdacChannelMode
+            binding:
+                canonical: android.hardware.bluetooth.audio.LdacChannelMode
+                package: android.hardware.bluetooth.audio
+                type: LdacChannelMode
         - name: qualityIndex
           type:
             name: LdacQualityIndex
+            binding:
+                canonical: android.hardware.bluetooth.audio.LdacQualityIndex
+                package: android.hardware.bluetooth.audio
+                type: LdacQualityIndex
         - name: bitsPerSample
           type:
             name: byte
+            binding:
+                canonical: byte
       annotations:
         - VintfStability
     - name: LeAudioAseConfiguration
@@ -1601,27 +2443,49 @@ parcelables:
         - name: targetLatency
           type:
             name: TargetLatency
+            binding:
+                canonical: android.hardware.bluetooth.audio.LeAudioAseConfiguration.TargetLatency
+                package: android.hardware.bluetooth.audio
+                type: LeAudioAseConfiguration.TargetLatency
         - name: targetPhy
           type:
             name: Phy
+            binding:
+                canonical: android.hardware.bluetooth.audio.Phy
+                package: android.hardware.bluetooth.audio
+                type: Phy
         - name: codecId
           type:
             name: CodecId
+            binding:
+                canonical: android.hardware.bluetooth.audio.CodecId
+                package: android.hardware.bluetooth.audio
+                type: CodecId
           annotations:
             - nullable
         - name: codecConfiguration
           type:
             name: CodecSpecificConfigurationLtv
+            binding:
+                canonical: android.hardware.bluetooth.audio.CodecSpecificConfigurationLtv
+                package: android.hardware.bluetooth.audio
+                type: CodecSpecificConfigurationLtv
             is_array: true
         - name: vendorCodecConfiguration
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
           annotations:
             - nullable
         - name: metadata
           type:
             name: MetadataLtv
+            binding:
+                canonical: android.hardware.bluetooth.audio.MetadataLtv
+                package: android.hardware.bluetooth.audio
+                type: MetadataLtv
             is_array: true
           annotations:
             - nullable
@@ -1634,17 +2498,31 @@ parcelables:
         - name: codecId
           type:
             name: CodecId
+            binding:
+                canonical: android.hardware.bluetooth.audio.CodecId
+                package: android.hardware.bluetooth.audio
+                type: CodecId
         - name: codecConfiguration
           type:
             name: CodecSpecificConfigurationLtv
+            binding:
+                canonical: android.hardware.bluetooth.audio.CodecSpecificConfigurationLtv
+                package: android.hardware.bluetooth.audio
+                type: CodecSpecificConfigurationLtv
             is_array: true
         - name: vendorCodecConfiguration
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: metadata
           type:
             name: MetadataLtv
+            binding:
+                canonical: android.hardware.bluetooth.audio.MetadataLtv
+                package: android.hardware.bluetooth.audio
+                type: MetadataLtv
             is_array: true
           annotations:
             - nullable
@@ -1655,9 +2533,17 @@ parcelables:
         - name: codecType
           type:
             name: CodecType
+            binding:
+                canonical: android.hardware.bluetooth.audio.CodecType
+                package: android.hardware.bluetooth.audio
+                type: CodecType
         - name: streamMap
           type:
             name: BroadcastStreamMap
+            binding:
+                canonical: android.hardware.bluetooth.audio.LeAudioBroadcastConfiguration.BroadcastStreamMap
+                package: android.hardware.bluetooth.audio
+                type: LeAudioBroadcastConfiguration.BroadcastStreamMap
             is_array: true
       nested_types:
         - LeAudioBroadcastConfiguration.BroadcastStreamMap
@@ -1668,23 +2554,41 @@ parcelables:
         - name: streamHandle
           type:
             name: char
+            binding:
+                canonical: char
         - name: audioChannelAllocation
           type:
             name: int
+            binding:
+                canonical: int
         - name: leAudioCodecConfig
           type:
             name: LeAudioCodecConfiguration
+            binding:
+                canonical: android.hardware.bluetooth.audio.LeAudioCodecConfiguration
+                package: android.hardware.bluetooth.audio
+                type: LeAudioCodecConfiguration
         - name: pcmStreamId
           type:
             name: char
+            binding:
+                canonical: char
         - name: bisConfiguration
           type:
             name: LeAudioBisConfiguration
+            binding:
+                canonical: android.hardware.bluetooth.audio.LeAudioBisConfiguration
+                package: android.hardware.bluetooth.audio
+                type: LeAudioBisConfiguration
           annotations:
             - nullable
         - name: flags
           type:
             name: ConfigurationFlags
+            binding:
+                canonical: android.hardware.bluetooth.audio.ConfigurationFlags
+                package: android.hardware.bluetooth.audio
+                type: ConfigurationFlags
           annotations:
             - nullable
       annotations:
@@ -1694,12 +2598,24 @@ parcelables:
         - name: unicastEncodeCapability
           type:
             name: UnicastCapability
+            binding:
+                canonical: android.hardware.bluetooth.audio.UnicastCapability
+                package: android.hardware.bluetooth.audio
+                type: UnicastCapability
         - name: unicastDecodeCapability
           type:
             name: UnicastCapability
+            binding:
+                canonical: android.hardware.bluetooth.audio.UnicastCapability
+                package: android.hardware.bluetooth.audio
+                type: UnicastCapability
         - name: broadcastCapability
           type:
             name: BroadcastCapability
+            binding:
+                canonical: android.hardware.bluetooth.audio.BroadcastCapability
+                package: android.hardware.bluetooth.audio
+                type: BroadcastCapability
       annotations:
         - VintfStability
     - name: LeAudioCodecConfiguration.VendorConfiguration
@@ -1707,6 +2623,8 @@ parcelables:
         - name: extension
           type:
             name: ParcelableHolder
+            binding:
+                canonical: ParcelableHolder
       annotations:
         - VintfStability
     - name: LeAudioConfiguration
@@ -1714,19 +2632,35 @@ parcelables:
         - name: codecType
           type:
             name: CodecType
+            binding:
+                canonical: android.hardware.bluetooth.audio.CodecType
+                package: android.hardware.bluetooth.audio
+                type: CodecType
         - name: streamMap
           type:
             name: StreamMap
+            binding:
+                canonical: android.hardware.bluetooth.audio.LeAudioConfiguration.StreamMap
+                package: android.hardware.bluetooth.audio
+                type: LeAudioConfiguration.StreamMap
             is_array: true
         - name: peerDelayUs
           type:
             name: int
+            binding:
+                canonical: int
         - name: leAudioCodecConfig
           type:
             name: LeAudioCodecConfiguration
+            binding:
+                canonical: android.hardware.bluetooth.audio.LeAudioCodecConfiguration
+                package: android.hardware.bluetooth.audio
+                type: LeAudioCodecConfiguration
         - name: vendorSpecificMetadata
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
           annotations:
             - nullable
@@ -1739,25 +2673,43 @@ parcelables:
         - name: streamHandle
           type:
             name: char
+            binding:
+                canonical: char
         - name: audioChannelAllocation
           type:
             name: int
+            binding:
+                canonical: int
         - name: isStreamActive
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: aseConfiguration
           type:
             name: LeAudioAseConfiguration
+            binding:
+                canonical: android.hardware.bluetooth.audio.LeAudioAseConfiguration
+                package: android.hardware.bluetooth.audio
+                type: LeAudioAseConfiguration
           annotations:
             - nullable
         - name: flags
           type:
             name: ConfigurationFlags
+            binding:
+                canonical: android.hardware.bluetooth.audio.ConfigurationFlags
+                package: android.hardware.bluetooth.audio
+                type: ConfigurationFlags
           annotations:
             - nullable
         - name: bluetoothDeviceAddress
           type:
             name: BluetoothDeviceAddress
+            binding:
+                canonical: android.hardware.bluetooth.audio.LeAudioConfiguration.StreamMap.BluetoothDeviceAddress
+                package: android.hardware.bluetooth.audio
+                type: LeAudioConfiguration.StreamMap.BluetoothDeviceAddress
           annotations:
             - nullable
       nested_types:
@@ -1769,11 +2721,17 @@ parcelables:
         - name: deviceAddress
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
             fixed_size: "6"
         - name: deviceAddressType
           type:
             name: DeviceAddressType
+            binding:
+                canonical: android.hardware.bluetooth.audio.LeAudioConfiguration.StreamMap.BluetoothDeviceAddress.DeviceAddressType
+                package: android.hardware.bluetooth.audio
+                type: LeAudioConfiguration.StreamMap.BluetoothDeviceAddress.DeviceAddressType
       nested_types:
         - LeAudioConfiguration.StreamMap.BluetoothDeviceAddress.DeviceAddressType
     - name: MetadataLtv.PreferredAudioContexts
@@ -1781,45 +2739,71 @@ parcelables:
         - name: values
           type:
             name: AudioContext
+            binding:
+                canonical: android.hardware.bluetooth.audio.AudioContext
+                package: android.hardware.bluetooth.audio
+                type: AudioContext
     - name: MetadataLtv.StreamingAudioContexts
       fields:
         - name: values
           type:
             name: AudioContext
+            binding:
+                canonical: android.hardware.bluetooth.audio.AudioContext
+                package: android.hardware.bluetooth.audio
+                type: AudioContext
     - name: MetadataLtv.VendorSpecific
       fields:
         - name: companyId
           type:
             name: int
+            binding:
+                canonical: int
         - name: opaqueValue
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
     - name: OpusCapabilities
       fields:
         - name: pcmBitDepth
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: samplingFrequencyHz
           type:
             name: int
+            binding:
+                canonical: int
             is_array: true
         - name: frameDurationUs
           type:
             name: int
+            binding:
+                canonical: int
             is_array: true
         - name: octetsPerFrame
           type:
             name: int
+            binding:
+                canonical: int
             is_array: true
         - name: blocksPerSdu
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: channelMode
           type:
             name: ChannelMode
+            binding:
+                canonical: android.hardware.bluetooth.audio.ChannelMode
+                package: android.hardware.bluetooth.audio
+                type: ChannelMode
             is_array: true
       annotations:
         - VintfStability
@@ -1828,21 +2812,35 @@ parcelables:
         - name: pcmBitDepth
           type:
             name: byte
+            binding:
+                canonical: byte
         - name: samplingFrequencyHz
           type:
             name: int
+            binding:
+                canonical: int
         - name: frameDurationUs
           type:
             name: int
+            binding:
+                canonical: int
         - name: octetsPerFrame
           type:
             name: int
+            binding:
+                canonical: int
         - name: blocksPerSdu
           type:
             name: byte
+            binding:
+                canonical: byte
         - name: channelMode
           type:
             name: ChannelMode
+            binding:
+                canonical: android.hardware.bluetooth.audio.ChannelMode
+                package: android.hardware.bluetooth.audio
+                type: ChannelMode
       annotations:
         - VintfStability
     - name: PcmCapabilities
@@ -1850,18 +2848,28 @@ parcelables:
         - name: sampleRateHz
           type:
             name: int
+            binding:
+                canonical: int
             is_array: true
         - name: channelMode
           type:
             name: ChannelMode
+            binding:
+                canonical: android.hardware.bluetooth.audio.ChannelMode
+                package: android.hardware.bluetooth.audio
+                type: ChannelMode
             is_array: true
         - name: bitsPerSample
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: dataIntervalUs
           type:
             name: int
+            binding:
+                canonical: int
             is_array: true
       annotations:
         - VintfStability
@@ -1870,15 +2878,25 @@ parcelables:
         - name: sampleRateHz
           type:
             name: int
+            binding:
+                canonical: int
         - name: channelMode
           type:
             name: ChannelMode
+            binding:
+                canonical: android.hardware.bluetooth.audio.ChannelMode
+                package: android.hardware.bluetooth.audio
+                type: ChannelMode
         - name: bitsPerSample
           type:
             name: byte
+            binding:
+                canonical: byte
         - name: dataIntervalUs
           type:
             name: int
+            binding:
+                canonical: int
       annotations:
         - VintfStability
     - name: PresentationPosition
@@ -1886,12 +2904,20 @@ parcelables:
         - name: remoteDeviceAudioDelayNanos
           type:
             name: long
+            binding:
+                canonical: long
         - name: transmittedOctets
           type:
             name: long
+            binding:
+                canonical: long
         - name: transmittedOctetsTimestamp
           type:
             name: TimeSpec
+            binding:
+                canonical: android.hardware.bluetooth.audio.PresentationPosition.TimeSpec
+                package: android.hardware.bluetooth.audio
+                type: PresentationPosition.TimeSpec
       nested_types:
         - PresentationPosition.TimeSpec
       annotations:
@@ -1901,9 +2927,13 @@ parcelables:
         - name: tvSec
           type:
             name: long
+            binding:
+                canonical: long
         - name: tvNSec
           type:
             name: long
+            binding:
+                canonical: long
       annotations:
         - VintfStability
     - name: SbcCapabilities
@@ -1911,33 +2941,53 @@ parcelables:
         - name: sampleRateHz
           type:
             name: int
+            binding:
+                canonical: int
             is_array: true
         - name: channelMode
           type:
             name: SbcChannelMode
+            binding:
+                canonical: android.hardware.bluetooth.audio.SbcChannelMode
+                package: android.hardware.bluetooth.audio
+                type: SbcChannelMode
             is_array: true
         - name: blockLength
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: numSubbands
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: allocMethod
           type:
             name: SbcAllocMethod
+            binding:
+                canonical: android.hardware.bluetooth.audio.SbcAllocMethod
+                package: android.hardware.bluetooth.audio
+                type: SbcAllocMethod
             is_array: true
         - name: bitsPerSample
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: minBitpool
           type:
             name: int
+            binding:
+                canonical: int
         - name: maxBitpool
           type:
             name: int
+            binding:
+                canonical: int
       annotations:
         - VintfStability
     - name: SbcConfiguration
@@ -1945,27 +2995,47 @@ parcelables:
         - name: sampleRateHz
           type:
             name: int
+            binding:
+                canonical: int
         - name: channelMode
           type:
             name: SbcChannelMode
+            binding:
+                canonical: android.hardware.bluetooth.audio.SbcChannelMode
+                package: android.hardware.bluetooth.audio
+                type: SbcChannelMode
         - name: blockLength
           type:
             name: byte
+            binding:
+                canonical: byte
         - name: numSubbands
           type:
             name: byte
+            binding:
+                canonical: byte
         - name: allocMethod
           type:
             name: SbcAllocMethod
+            binding:
+                canonical: android.hardware.bluetooth.audio.SbcAllocMethod
+                package: android.hardware.bluetooth.audio
+                type: SbcAllocMethod
         - name: bitsPerSample
           type:
             name: byte
+            binding:
+                canonical: byte
         - name: minBitpool
           type:
             name: int
+            binding:
+                canonical: int
         - name: maxBitpool
           type:
             name: int
+            binding:
+                canonical: int
       annotations:
         - VintfStability
     - name: UnicastCapability
@@ -1973,18 +3043,34 @@ parcelables:
         - name: codecType
           type:
             name: CodecType
+            binding:
+                canonical: android.hardware.bluetooth.audio.CodecType
+                package: android.hardware.bluetooth.audio
+                type: CodecType
         - name: supportedChannel
           type:
             name: AudioLocation
+            binding:
+                canonical: android.hardware.bluetooth.audio.AudioLocation
+                package: android.hardware.bluetooth.audio
+                type: AudioLocation
         - name: deviceCount
           type:
             name: int
+            binding:
+                canonical: int
         - name: channelCountPerDevice
           type:
             name: int
+            binding:
+                canonical: int
         - name: leAudioCodecCapabilities
           type:
             name: LeAudioCodecCapabilities
+            binding:
+                canonical: android.hardware.bluetooth.audio.UnicastCapability.LeAudioCodecCapabilities
+                package: android.hardware.bluetooth.audio
+                type: UnicastCapability.LeAudioCodecCapabilities
       nested_types:
         - UnicastCapability.VendorCapabilities
         - UnicastCapability.LeAudioCodecCapabilities
@@ -1995,6 +3081,8 @@ parcelables:
         - name: extension
           type:
             name: ParcelableHolder
+            binding:
+                canonical: ParcelableHolder
       annotations:
         - VintfStability
 enums:
@@ -2114,6 +3202,30 @@ enums:
       annotations:
         - VintfStability
         - Backing
+    - name: AudioCapabilities.Tag
+      backing_type: int
+      values:
+        - name: pcmCapabilities
+          value: ""
+        - name: a2dpCapabilities
+          value: ""
+        - name: leAudioCapabilities
+          value: ""
+    - name: AudioConfiguration.Tag
+      backing_type: int
+      values:
+        - name: pcmConfig
+          value: ""
+        - name: a2dpConfig
+          value: ""
+        - name: leAudioConfig
+          value: ""
+        - name: leAudioBroadcastConfig
+          value: ""
+        - name: hfpConfig
+          value: ""
+        - name: a2dp
+          value: ""
     - name: AudioLocation
       backing_type: int
       values:
@@ -2142,6 +3254,13 @@ enums:
       annotations:
         - VintfStability
         - Backing
+    - name: BroadcastCapability.LeAudioCodecCapabilities.Tag
+      backing_type: int
+      values:
+        - name: lc3Capabilities
+          value: ""
+        - name: vendorCapabillities
+          value: ""
     - name: ChannelMode
       backing_type: byte
       values:
@@ -2156,6 +3275,44 @@ enums:
       annotations:
         - VintfStability
         - Backing
+    - name: CodecCapabilities.Capabilities.Tag
+      backing_type: int
+      values:
+        - name: sbcCapabilities
+          value: ""
+        - name: aacCapabilities
+          value: ""
+        - name: ldacCapabilities
+          value: ""
+        - name: aptxCapabilities
+          value: ""
+        - name: aptxAdaptiveCapabilities
+          value: ""
+        - name: lc3Capabilities
+          value: ""
+        - name: vendorCapabilities
+          value: ""
+        - name: opusCapabilities
+          value: ""
+    - name: CodecConfiguration.CodecSpecific.Tag
+      backing_type: int
+      values:
+        - name: sbcConfig
+          value: ""
+        - name: aacConfig
+          value: ""
+        - name: ldacConfig
+          value: ""
+        - name: aptxConfig
+          value: ""
+        - name: aptxAdaptiveConfig
+          value: ""
+        - name: lc3Config
+          value: ""
+        - name: vendorConfig
+          value: ""
+        - name: opusConfig
+          value: ""
     - name: CodecId.A2dp
       backing_type: ""
       values:
@@ -2172,6 +3329,37 @@ enums:
           value: "5"
         - name: LC3
           value: "6"
+    - name: CodecId.Tag
+      backing_type: int
+      values:
+        - name: a2dp
+          value: ""
+        - name: core
+          value: ""
+        - name: vendor
+          value: ""
+    - name: CodecInfo.Transport.Tag
+      backing_type: int
+      values:
+        - name: leAudio
+          value: ""
+        - name: a2dp
+          value: ""
+        - name: hfp
+          value: ""
+    - name: CodecSpecificCapabilitiesLtv.Tag
+      backing_type: int
+      values:
+        - name: supportedSamplingFrequencies
+          value: ""
+        - name: supportedFrameDurations
+          value: ""
+        - name: supportedAudioChannelCounts
+          value: ""
+        - name: supportedOctetsPerCodecFrame
+          value: ""
+        - name: supportedMaxCodecFramesPerSDU
+          value: ""
     - name: CodecSpecificConfigurationLtv.FrameDuration
       backing_type: byte
       values:
@@ -2212,6 +3400,19 @@ enums:
           value: "0x0D"
       annotations:
         - Backing
+    - name: CodecSpecificConfigurationLtv.Tag
+      backing_type: int
+      values:
+        - name: codecFrameBlocksPerSDU
+          value: ""
+        - name: samplingFrequency
+          value: ""
+        - name: frameDuration
+          value: ""
+        - name: audioChannelAllocation
+          value: ""
+        - name: octetsPerCodecFrame
+          value: ""
     - name: CodecType
       backing_type: int
       values:
@@ -2342,6 +3543,15 @@ enums:
       annotations:
         - VintfStability
         - Backing
+    - name: LeAudioCodecConfiguration.Tag
+      backing_type: int
+      values:
+        - name: lc3Config
+          value: ""
+        - name: vendorConfig
+          value: ""
+        - name: aptxAdaptiveLeConfig
+          value: ""
     - name: LeAudioConfiguration.StreamMap.BluetoothDeviceAddress.DeviceAddressType
       backing_type: ""
       values:
@@ -2349,6 +3559,15 @@ enums:
           value: "0x00"
         - name: BLE_ADDRESS_RANDOM
           value: "0x01"
+    - name: MetadataLtv.Tag
+      backing_type: int
+      values:
+        - name: preferredAudioContexts
+          value: ""
+        - name: streamingAudioContexts
+          value: ""
+        - name: vendorSpecific
+          value: ""
     - name: Phy
       backing_type: byte
       values:
@@ -2425,18 +3644,41 @@ enums:
       annotations:
         - VintfStability
         - Backing
+    - name: UnicastCapability.LeAudioCodecCapabilities.Tag
+      backing_type: int
+      values:
+        - name: lc3Capabilities
+          value: ""
+        - name: vendorCapabillities
+          value: ""
+        - name: aptxAdaptiveLeCapabilities
+          value: ""
 unions:
     - name: AudioCapabilities
       fields:
         - name: pcmCapabilities
           type:
             name: PcmCapabilities
+            binding:
+                canonical: android.hardware.bluetooth.audio.PcmCapabilities
+                package: android.hardware.bluetooth.audio
+                type: PcmCapabilities
         - name: a2dpCapabilities
           type:
             name: CodecCapabilities
+            binding:
+                canonical: android.hardware.bluetooth.audio.CodecCapabilities
+                package: android.hardware.bluetooth.audio
+                type: CodecCapabilities
         - name: leAudioCapabilities
           type:
             name: LeAudioCodecCapabilitiesSetting
+            binding:
+                canonical: android.hardware.bluetooth.audio.LeAudioCodecCapabilitiesSetting
+                package: android.hardware.bluetooth.audio
+                type: LeAudioCodecCapabilitiesSetting
+      nested_types:
+        - AudioCapabilities.Tag
       annotations:
         - VintfStability
     - name: AudioConfiguration
@@ -2444,21 +3686,47 @@ unions:
         - name: pcmConfig
           type:
             name: PcmConfiguration
+            binding:
+                canonical: android.hardware.bluetooth.audio.PcmConfiguration
+                package: android.hardware.bluetooth.audio
+                type: PcmConfiguration
         - name: a2dpConfig
           type:
             name: CodecConfiguration
+            binding:
+                canonical: android.hardware.bluetooth.audio.CodecConfiguration
+                package: android.hardware.bluetooth.audio
+                type: CodecConfiguration
         - name: leAudioConfig
           type:
             name: LeAudioConfiguration
+            binding:
+                canonical: android.hardware.bluetooth.audio.LeAudioConfiguration
+                package: android.hardware.bluetooth.audio
+                type: LeAudioConfiguration
         - name: leAudioBroadcastConfig
           type:
             name: LeAudioBroadcastConfiguration
+            binding:
+                canonical: android.hardware.bluetooth.audio.LeAudioBroadcastConfiguration
+                package: android.hardware.bluetooth.audio
+                type: LeAudioBroadcastConfiguration
         - name: hfpConfig
           type:
             name: HfpConfiguration
+            binding:
+                canonical: android.hardware.bluetooth.audio.HfpConfiguration
+                package: android.hardware.bluetooth.audio
+                type: HfpConfiguration
         - name: a2dp
           type:
             name: A2dpStreamConfiguration
+            binding:
+                canonical: android.hardware.bluetooth.audio.A2dpStreamConfiguration
+                package: android.hardware.bluetooth.audio
+                type: A2dpStreamConfiguration
+      nested_types:
+        - AudioConfiguration.Tag
       annotations:
         - VintfStability
     - name: BroadcastCapability.LeAudioCodecCapabilities
@@ -2466,15 +3734,25 @@ unions:
         - name: lc3Capabilities
           type:
             name: Lc3Capabilities
+            binding:
+                canonical: android.hardware.bluetooth.audio.Lc3Capabilities
+                package: android.hardware.bluetooth.audio
+                type: Lc3Capabilities
             is_array: true
           annotations:
             - nullable
         - name: vendorCapabillities
           type:
             name: VendorCapabilities
+            binding:
+                canonical: android.hardware.bluetooth.audio.BroadcastCapability.VendorCapabilities
+                package: android.hardware.bluetooth.audio
+                type: BroadcastCapability.VendorCapabilities
             is_array: true
           annotations:
             - nullable
+      nested_types:
+        - BroadcastCapability.LeAudioCodecCapabilities.Tag
       annotations:
         - VintfStability
     - name: CodecCapabilities.Capabilities
@@ -2482,29 +3760,63 @@ unions:
         - name: sbcCapabilities
           type:
             name: SbcCapabilities
+            binding:
+                canonical: android.hardware.bluetooth.audio.SbcCapabilities
+                package: android.hardware.bluetooth.audio
+                type: SbcCapabilities
         - name: aacCapabilities
           type:
             name: AacCapabilities
+            binding:
+                canonical: android.hardware.bluetooth.audio.AacCapabilities
+                package: android.hardware.bluetooth.audio
+                type: AacCapabilities
         - name: ldacCapabilities
           type:
             name: LdacCapabilities
+            binding:
+                canonical: android.hardware.bluetooth.audio.LdacCapabilities
+                package: android.hardware.bluetooth.audio
+                type: LdacCapabilities
         - name: aptxCapabilities
           type:
             name: AptxCapabilities
+            binding:
+                canonical: android.hardware.bluetooth.audio.AptxCapabilities
+                package: android.hardware.bluetooth.audio
+                type: AptxCapabilities
         - name: aptxAdaptiveCapabilities
           type:
             name: AptxAdaptiveCapabilities
+            binding:
+                canonical: android.hardware.bluetooth.audio.AptxAdaptiveCapabilities
+                package: android.hardware.bluetooth.audio
+                type: AptxAdaptiveCapabilities
         - name: lc3Capabilities
           type:
             name: Lc3Capabilities
+            binding:
+                canonical: android.hardware.bluetooth.audio.Lc3Capabilities
+                package: android.hardware.bluetooth.audio
+                type: Lc3Capabilities
         - name: vendorCapabilities
           type:
             name: VendorCapabilities
+            binding:
+                canonical: android.hardware.bluetooth.audio.CodecCapabilities.VendorCapabilities
+                package: android.hardware.bluetooth.audio
+                type: CodecCapabilities.VendorCapabilities
         - name: opusCapabilities
           type:
             name: OpusCapabilities
+            binding:
+                canonical: android.hardware.bluetooth.audio.OpusCapabilities
+                package: android.hardware.bluetooth.audio
+                type: OpusCapabilities
           annotations:
             - nullable
+      nested_types:
+        - CodecCapabilities.Capabilities.Tag
       annotations:
         - VintfStability
     - name: CodecConfiguration.CodecSpecific
@@ -2512,29 +3824,63 @@ unions:
         - name: sbcConfig
           type:
             name: SbcConfiguration
+            binding:
+                canonical: android.hardware.bluetooth.audio.SbcConfiguration
+                package: android.hardware.bluetooth.audio
+                type: SbcConfiguration
         - name: aacConfig
           type:
             name: AacConfiguration
+            binding:
+                canonical: android.hardware.bluetooth.audio.AacConfiguration
+                package: android.hardware.bluetooth.audio
+                type: AacConfiguration
         - name: ldacConfig
           type:
             name: LdacConfiguration
+            binding:
+                canonical: android.hardware.bluetooth.audio.LdacConfiguration
+                package: android.hardware.bluetooth.audio
+                type: LdacConfiguration
         - name: aptxConfig
           type:
             name: AptxConfiguration
+            binding:
+                canonical: android.hardware.bluetooth.audio.AptxConfiguration
+                package: android.hardware.bluetooth.audio
+                type: AptxConfiguration
         - name: aptxAdaptiveConfig
           type:
             name: AptxAdaptiveConfiguration
+            binding:
+                canonical: android.hardware.bluetooth.audio.AptxAdaptiveConfiguration
+                package: android.hardware.bluetooth.audio
+                type: AptxAdaptiveConfiguration
         - name: lc3Config
           type:
             name: Lc3Configuration
+            binding:
+                canonical: android.hardware.bluetooth.audio.Lc3Configuration
+                package: android.hardware.bluetooth.audio
+                type: Lc3Configuration
         - name: vendorConfig
           type:
             name: VendorConfiguration
+            binding:
+                canonical: android.hardware.bluetooth.audio.CodecConfiguration.VendorConfiguration
+                package: android.hardware.bluetooth.audio
+                type: CodecConfiguration.VendorConfiguration
         - name: opusConfig
           type:
             name: OpusConfiguration
+            binding:
+                canonical: android.hardware.bluetooth.audio.OpusConfiguration
+                package: android.hardware.bluetooth.audio
+                type: OpusConfiguration
           annotations:
             - nullable
+      nested_types:
+        - CodecConfiguration.CodecSpecific.Tag
       annotations:
         - VintfStability
     - name: CodecId
@@ -2542,17 +3888,30 @@ unions:
         - name: a2dp
           type:
             name: A2dp
+            binding:
+                canonical: android.hardware.bluetooth.audio.CodecId.A2dp
+                package: android.hardware.bluetooth.audio
+                type: CodecId.A2dp
           default_value: A2dp.SBC
         - name: core
           type:
             name: Core
+            binding:
+                canonical: android.hardware.bluetooth.audio.CodecId.Core
+                package: android.hardware.bluetooth.audio
+                type: CodecId.Core
         - name: vendor
           type:
             name: Vendor
+            binding:
+                canonical: android.hardware.bluetooth.audio.CodecId.Vendor
+                package: android.hardware.bluetooth.audio
+                type: CodecId.Vendor
       nested_types:
         - CodecId.A2dp
         - CodecId.Core
         - CodecId.Vendor
+        - CodecId.Tag
       annotations:
         - VintfStability
     - name: CodecInfo.Transport
@@ -2560,35 +3919,70 @@ unions:
         - name: leAudio
           type:
             name: LeAudio
+            binding:
+                canonical: android.hardware.bluetooth.audio.CodecInfo.LeAudio
+                package: android.hardware.bluetooth.audio
+                type: CodecInfo.LeAudio
         - name: a2dp
           type:
             name: A2dp
+            binding:
+                canonical: android.hardware.bluetooth.audio.CodecInfo.A2dp
+                package: android.hardware.bluetooth.audio
+                type: CodecInfo.A2dp
         - name: hfp
           type:
             name: Hfp
+            binding:
+                canonical: android.hardware.bluetooth.audio.CodecInfo.Hfp
+                package: android.hardware.bluetooth.audio
+                type: CodecInfo.Hfp
+      nested_types:
+        - CodecInfo.Transport.Tag
     - name: CodecSpecificCapabilitiesLtv
       fields:
         - name: supportedSamplingFrequencies
           type:
             name: SupportedSamplingFrequencies
+            binding:
+                canonical: android.hardware.bluetooth.audio.CodecSpecificCapabilitiesLtv.SupportedSamplingFrequencies
+                package: android.hardware.bluetooth.audio
+                type: CodecSpecificCapabilitiesLtv.SupportedSamplingFrequencies
         - name: supportedFrameDurations
           type:
             name: SupportedFrameDurations
+            binding:
+                canonical: android.hardware.bluetooth.audio.CodecSpecificCapabilitiesLtv.SupportedFrameDurations
+                package: android.hardware.bluetooth.audio
+                type: CodecSpecificCapabilitiesLtv.SupportedFrameDurations
         - name: supportedAudioChannelCounts
           type:
             name: SupportedAudioChannelCounts
+            binding:
+                canonical: android.hardware.bluetooth.audio.CodecSpecificCapabilitiesLtv.SupportedAudioChannelCounts
+                package: android.hardware.bluetooth.audio
+                type: CodecSpecificCapabilitiesLtv.SupportedAudioChannelCounts
         - name: supportedOctetsPerCodecFrame
           type:
             name: SupportedOctetsPerCodecFrame
+            binding:
+                canonical: android.hardware.bluetooth.audio.CodecSpecificCapabilitiesLtv.SupportedOctetsPerCodecFrame
+                package: android.hardware.bluetooth.audio
+                type: CodecSpecificCapabilitiesLtv.SupportedOctetsPerCodecFrame
         - name: supportedMaxCodecFramesPerSDU
           type:
             name: SupportedMaxCodecFramesPerSDU
+            binding:
+                canonical: android.hardware.bluetooth.audio.CodecSpecificCapabilitiesLtv.SupportedMaxCodecFramesPerSDU
+                package: android.hardware.bluetooth.audio
+                type: CodecSpecificCapabilitiesLtv.SupportedMaxCodecFramesPerSDU
       nested_types:
         - CodecSpecificCapabilitiesLtv.SupportedSamplingFrequencies
         - CodecSpecificCapabilitiesLtv.SupportedFrameDurations
         - CodecSpecificCapabilitiesLtv.SupportedAudioChannelCounts
         - CodecSpecificCapabilitiesLtv.SupportedOctetsPerCodecFrame
         - CodecSpecificCapabilitiesLtv.SupportedMaxCodecFramesPerSDU
+        - CodecSpecificCapabilitiesLtv.Tag
       annotations:
         - VintfStability
     - name: CodecSpecificConfigurationLtv
@@ -2596,24 +3990,45 @@ unions:
         - name: codecFrameBlocksPerSDU
           type:
             name: CodecFrameBlocksPerSDU
+            binding:
+                canonical: android.hardware.bluetooth.audio.CodecSpecificConfigurationLtv.CodecFrameBlocksPerSDU
+                package: android.hardware.bluetooth.audio
+                type: CodecSpecificConfigurationLtv.CodecFrameBlocksPerSDU
         - name: samplingFrequency
           type:
             name: SamplingFrequency
+            binding:
+                canonical: android.hardware.bluetooth.audio.CodecSpecificConfigurationLtv.SamplingFrequency
+                package: android.hardware.bluetooth.audio
+                type: CodecSpecificConfigurationLtv.SamplingFrequency
         - name: frameDuration
           type:
             name: FrameDuration
+            binding:
+                canonical: android.hardware.bluetooth.audio.CodecSpecificConfigurationLtv.FrameDuration
+                package: android.hardware.bluetooth.audio
+                type: CodecSpecificConfigurationLtv.FrameDuration
         - name: audioChannelAllocation
           type:
             name: AudioChannelAllocation
+            binding:
+                canonical: android.hardware.bluetooth.audio.CodecSpecificConfigurationLtv.AudioChannelAllocation
+                package: android.hardware.bluetooth.audio
+                type: CodecSpecificConfigurationLtv.AudioChannelAllocation
         - name: octetsPerCodecFrame
           type:
             name: OctetsPerCodecFrame
+            binding:
+                canonical: android.hardware.bluetooth.audio.CodecSpecificConfigurationLtv.OctetsPerCodecFrame
+                package: android.hardware.bluetooth.audio
+                type: CodecSpecificConfigurationLtv.OctetsPerCodecFrame
       nested_types:
         - CodecSpecificConfigurationLtv.SamplingFrequency
         - CodecSpecificConfigurationLtv.FrameDuration
         - CodecSpecificConfigurationLtv.AudioChannelAllocation
         - CodecSpecificConfigurationLtv.OctetsPerCodecFrame
         - CodecSpecificConfigurationLtv.CodecFrameBlocksPerSDU
+        - CodecSpecificConfigurationLtv.Tag
       annotations:
         - VintfStability
     - name: LeAudioCodecConfiguration
@@ -2621,14 +4036,27 @@ unions:
         - name: lc3Config
           type:
             name: Lc3Configuration
+            binding:
+                canonical: android.hardware.bluetooth.audio.Lc3Configuration
+                package: android.hardware.bluetooth.audio
+                type: Lc3Configuration
         - name: vendorConfig
           type:
             name: VendorConfiguration
+            binding:
+                canonical: android.hardware.bluetooth.audio.LeAudioCodecConfiguration.VendorConfiguration
+                package: android.hardware.bluetooth.audio
+                type: LeAudioCodecConfiguration.VendorConfiguration
         - name: aptxAdaptiveLeConfig
           type:
             name: AptxAdaptiveLeConfiguration
+            binding:
+                canonical: android.hardware.bluetooth.audio.AptxAdaptiveLeConfiguration
+                package: android.hardware.bluetooth.audio
+                type: AptxAdaptiveLeConfiguration
       nested_types:
         - LeAudioCodecConfiguration.VendorConfiguration
+        - LeAudioCodecConfiguration.Tag
       annotations:
         - VintfStability
     - name: MetadataLtv
@@ -2636,16 +4064,29 @@ unions:
         - name: preferredAudioContexts
           type:
             name: PreferredAudioContexts
+            binding:
+                canonical: android.hardware.bluetooth.audio.MetadataLtv.PreferredAudioContexts
+                package: android.hardware.bluetooth.audio
+                type: MetadataLtv.PreferredAudioContexts
         - name: streamingAudioContexts
           type:
             name: StreamingAudioContexts
+            binding:
+                canonical: android.hardware.bluetooth.audio.MetadataLtv.StreamingAudioContexts
+                package: android.hardware.bluetooth.audio
+                type: MetadataLtv.StreamingAudioContexts
         - name: vendorSpecific
           type:
             name: VendorSpecific
+            binding:
+                canonical: android.hardware.bluetooth.audio.MetadataLtv.VendorSpecific
+                package: android.hardware.bluetooth.audio
+                type: MetadataLtv.VendorSpecific
       nested_types:
         - MetadataLtv.PreferredAudioContexts
         - MetadataLtv.StreamingAudioContexts
         - MetadataLtv.VendorSpecific
+        - MetadataLtv.Tag
       annotations:
         - VintfStability
     - name: UnicastCapability.LeAudioCodecCapabilities
@@ -2653,11 +4094,25 @@ unions:
         - name: lc3Capabilities
           type:
             name: Lc3Capabilities
+            binding:
+                canonical: android.hardware.bluetooth.audio.Lc3Capabilities
+                package: android.hardware.bluetooth.audio
+                type: Lc3Capabilities
         - name: vendorCapabillities
           type:
             name: VendorCapabilities
+            binding:
+                canonical: android.hardware.bluetooth.audio.UnicastCapability.VendorCapabilities
+                package: android.hardware.bluetooth.audio
+                type: UnicastCapability.VendorCapabilities
         - name: aptxAdaptiveLeCapabilities
           type:
             name: AptxAdaptiveLeCapabilities
+            binding:
+                canonical: android.hardware.bluetooth.audio.AptxAdaptiveLeCapabilities
+                package: android.hardware.bluetooth.audio
+                type: AptxAdaptiveLeCapabilities
+      nested_types:
+        - UnicastCapability.LeAudioCodecCapabilities.Tag
       annotations:
         - VintfStability

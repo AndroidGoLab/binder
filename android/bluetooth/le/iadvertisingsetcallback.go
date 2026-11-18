@@ -75,6 +75,10 @@ func (p *AdvertisingSetCallbackProxy) OnAdvertisingSetStarted(
 	status int32,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAdvertisingSetCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAdvertisingSetCallback, MethodIAdvertisingSetCallbackOnAdvertisingSetStarted)
@@ -85,7 +89,9 @@ func (p *AdvertisingSetCallbackProxy) OnAdvertisingSetStarted(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, advertiseBinder, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, advertiseBinder, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(advertiserId)
 		_data.WriteInt32(tx_power)
 		_data.WriteInt32(status)
@@ -94,7 +100,9 @@ func (p *AdvertisingSetCallbackProxy) OnAdvertisingSetStarted(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, advertiseBinder, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, advertiseBinder, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(advertiserId)
 			case 2:
@@ -488,11 +496,11 @@ func (s *AdvertisingSetCallbackStub) OnTransaction(
 	case TransactionIAdvertisingSetCallbackOnAdvertisingSetStarted:
 		var _arg_advertiseBinder binder.IBinder
 		{
-			_advertiseBinderHandle, _err := _data.ReadStrongBinder()
+			_advertiseBinderBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_advertiseBinder = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _advertiseBinderHandle)
+			_arg_advertiseBinder = _advertiseBinderBinder
 		}
 		_arg_advertiserId, _err := _data.ReadInt32()
 		if _err != nil {

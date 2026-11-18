@@ -1,6 +1,7 @@
 package wifi
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -28,6 +29,7 @@ type StaLinkLayerLinkStats struct {
 var _ parcel.Parcelable = (*StaLinkLayerLinkStats)(nil)
 
 func (s *StaLinkLayerLinkStats) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -37,36 +39,36 @@ func (s *StaLinkLayerLinkStats) MarshalParcel(
 	p.WriteInt32(s.BeaconRx)
 	p.WriteInt32(s.AvgRssiMgmt)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.WmeBePktStats.MarshalParcel(p); _err != nil {
+	if _err := s.WmeBePktStats.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.WmeBkPktStats.MarshalParcel(p); _err != nil {
+	if _err := s.WmeBkPktStats.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.WmeViPktStats.MarshalParcel(p); _err != nil {
+	if _err := s.WmeViPktStats.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.WmeVoPktStats.MarshalParcel(p); _err != nil {
+	if _err := s.WmeVoPktStats.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WritePaddedByte(s.TimeSliceDutyCycleInPercent)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.WmeBeContentionTimeStats.MarshalParcel(p); _err != nil {
+	if _err := s.WmeBeContentionTimeStats.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.WmeBkContentionTimeStats.MarshalParcel(p); _err != nil {
+	if _err := s.WmeBkContentionTimeStats.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.WmeViContentionTimeStats.MarshalParcel(p); _err != nil {
+	if _err := s.WmeViContentionTimeStats.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.WmeVoContentionTimeStats.MarshalParcel(p); _err != nil {
+	if _err := s.WmeVoContentionTimeStats.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	if s.Peers == nil {
@@ -75,7 +77,7 @@ func (s *StaLinkLayerLinkStats) MarshalParcel(
 		p.WriteInt32(int32(len(s.Peers)))
 		for _, _item := range s.Peers {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}

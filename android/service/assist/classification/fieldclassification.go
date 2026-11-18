@@ -1,6 +1,7 @@
 package classification
 
 import (
+	"context"
 	autofill "github.com/AndroidGoLab/binder/android/view/autofill"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -14,11 +15,12 @@ type FieldClassification struct {
 var _ parcel.Parcelable = (*FieldClassification)(nil)
 
 func (s *FieldClassification) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	if s.AutofillId != nil {
 		p.WriteInt32(1)
-		if _err := s.AutofillId.MarshalParcel(p); _err != nil {
+		if _err := s.AutofillId.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {

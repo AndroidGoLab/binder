@@ -12,52 +12,84 @@ interfaces:
             - name: nlFamily
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: clientNlPid
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: clientName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: InterceptedSocket
+            binding:
+                canonical: android.hardware.net.nlinterceptor.InterceptedSocket
+                package: android.hardware.net.nlinterceptor
+                type: InterceptedSocket
         - name: closeSocket
           transaction_code_offset: 1
           params:
             - name: handle
               type:
                 name: InterceptedSocket
+                binding:
+                    canonical: android.hardware.net.nlinterceptor.InterceptedSocket
+                    package: android.hardware.net.nlinterceptor
+                    type: InterceptedSocket
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: subscribeGroup
           transaction_code_offset: 2
           params:
             - name: handle
               type:
                 name: InterceptedSocket
+                binding:
+                    canonical: android.hardware.net.nlinterceptor.InterceptedSocket
+                    package: android.hardware.net.nlinterceptor
+                    type: InterceptedSocket
               direction: in
             - name: nlGroup
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: unsubscribeGroup
           transaction_code_offset: 3
           params:
             - name: handle
               type:
                 name: InterceptedSocket
+                binding:
+                    canonical: android.hardware.net.nlinterceptor.InterceptedSocket
+                    package: android.hardware.net.nlinterceptor
+                    type: InterceptedSocket
               direction: in
             - name: nlGroup
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
 parcelables:
@@ -66,8 +98,12 @@ parcelables:
         - name: nlFamily
           type:
             name: int
+            binding:
+                canonical: int
         - name: portId
           type:
             name: int
+            binding:
+                canonical: int
       annotations:
         - VintfStability

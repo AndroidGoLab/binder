@@ -1,6 +1,7 @@
 package lights
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type LightState struct {
 var _ parcel.Parcelable = (*LightState)(nil)
 
 func (s *LightState) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.Color)

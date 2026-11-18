@@ -1,6 +1,7 @@
 package sensors
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -16,6 +17,7 @@ type EventEventPayloadVec3 struct {
 var _ parcel.Parcelable = (*EventEventPayloadVec3)(nil)
 
 func (s *EventEventPayloadVec3) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

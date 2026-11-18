@@ -170,6 +170,7 @@ func (p *KeyChainServiceProxy) RequestPrivateKey(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -216,6 +217,7 @@ func (p *KeyChainServiceProxy) GetCertificate(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -262,6 +264,7 @@ func (p *KeyChainServiceProxy) GetCaCertificates(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -308,6 +311,7 @@ func (p *KeyChainServiceProxy) IsUserSelectable(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -374,7 +378,7 @@ func (p *KeyChainServiceProxy) GenerateKeyPair(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(algorithm)
 		_data.WriteInt32(1)
-		if _err := spec.MarshalParcel(_data); _err != nil {
+		if _err := spec.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -385,7 +389,7 @@ func (p *KeyChainServiceProxy) GenerateKeyPair(
 				_data.WriteString16(algorithm)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := spec.MarshalParcel(_data); _err != nil {
+				if _err := spec.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -411,6 +415,7 @@ func (p *KeyChainServiceProxy) GenerateKeyPair(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -467,6 +472,7 @@ func (p *KeyChainServiceProxy) SetKeyPairCertificate(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -513,6 +519,7 @@ func (p *KeyChainServiceProxy) InstallCaCertificate(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -579,6 +586,7 @@ func (p *KeyChainServiceProxy) InstallKeyPair(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -625,6 +633,7 @@ func (p *KeyChainServiceProxy) RemoveKeyPair(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -671,6 +680,7 @@ func (p *KeyChainServiceProxy) ContainsKeyPair(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -730,6 +740,7 @@ func (p *KeyChainServiceProxy) GetGrants(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -776,6 +787,7 @@ func (p *KeyChainServiceProxy) DeleteCaCertificate(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -806,6 +818,7 @@ func (p *KeyChainServiceProxy) Reset(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -841,6 +854,7 @@ func (p *KeyChainServiceProxy) GetUserCaAliases(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -876,6 +890,7 @@ func (p *KeyChainServiceProxy) GetSystemCaAliases(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -922,6 +937,7 @@ func (p *KeyChainServiceProxy) ContainsCaAlias(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -973,6 +989,7 @@ func (p *KeyChainServiceProxy) GetEncodedCaCertificate(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1037,6 +1054,7 @@ func (p *KeyChainServiceProxy) GetCaCertificateChainAliases(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1056,7 +1074,7 @@ func (p *KeyChainServiceProxy) SetCredentialManagementApp(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(1)
-		if _err := policy.MarshalParcel(_data); _err != nil {
+		if _err := policy.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -1067,7 +1085,7 @@ func (p *KeyChainServiceProxy) SetCredentialManagementApp(
 				_data.WriteString16(packageName)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := policy.MarshalParcel(_data); _err != nil {
+				if _err := policy.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1119,6 +1137,7 @@ func (p *KeyChainServiceProxy) HasCredentialManagementApp(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1149,6 +1168,7 @@ func (p *KeyChainServiceProxy) GetCredentialManagementAppPackageName(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1184,6 +1204,7 @@ func (p *KeyChainServiceProxy) GetCredentialManagementAppPolicy(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1204,7 +1225,7 @@ func (p *KeyChainServiceProxy) GetPredefinedAliasForPackageAndUri(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(1)
-		if _err := uri.MarshalParcel(_data); _err != nil {
+		if _err := uri.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -1215,7 +1236,7 @@ func (p *KeyChainServiceProxy) GetPredefinedAliasForPackageAndUri(
 				_data.WriteString16(packageName)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := uri.MarshalParcel(_data); _err != nil {
+				if _err := uri.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -1241,6 +1262,7 @@ func (p *KeyChainServiceProxy) GetPredefinedAliasForPackageAndUri(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1312,6 +1334,7 @@ func (p *KeyChainServiceProxy) IsCredentialManagementApp(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1368,6 +1391,7 @@ func (p *KeyChainServiceProxy) SetGrant(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1419,6 +1443,7 @@ func (p *KeyChainServiceProxy) HasGrant(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1465,6 +1490,7 @@ func (p *KeyChainServiceProxy) GetWifiKeyGrantAsUser(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1762,7 +1788,7 @@ func (s *KeyChainServiceStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -1775,7 +1801,7 @@ func (s *KeyChainServiceStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -1890,7 +1916,7 @@ func (s *KeyChainServiceStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil

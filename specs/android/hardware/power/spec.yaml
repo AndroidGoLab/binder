@@ -13,22 +13,36 @@ interfaces:
             - name: type
               type:
                 name: Mode
+                binding:
+                    canonical: android.hardware.power.Mode
+                    package: android.hardware.power
+                    type: Mode
               direction: in
             - name: enabled
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: isModeSupported
           transaction_code_offset: 1
           params:
             - name: type
               type:
                 name: Mode
+                binding:
+                    canonical: android.hardware.power.Mode
+                    package: android.hardware.power
+                    type: Mode
               direction: in
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: setBoost
           transaction_code_offset: 2
           oneway: true
@@ -36,91 +50,147 @@ interfaces:
             - name: type
               type:
                 name: Boost
+                binding:
+                    canonical: android.hardware.power.Boost
+                    package: android.hardware.power
+                    type: Boost
               direction: in
             - name: durationMs
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: isBoostSupported
           transaction_code_offset: 3
           params:
             - name: type
               type:
                 name: Boost
+                binding:
+                    canonical: android.hardware.power.Boost
+                    package: android.hardware.power
+                    type: Boost
               direction: in
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: createHintSession
           transaction_code_offset: 4
           params:
             - name: tgid
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: threadIds
               type:
                 name: int
+                binding:
+                    canonical: int
                 is_array: true
               direction: in
             - name: durationNanos
               type:
                 name: long
+                binding:
+                    canonical: long
               direction: in
           return_type:
             name: IPowerHintSession
+            binding:
+                canonical: android.hardware.power.IPowerHintSession
+                package: android.hardware.power
+                type: IPowerHintSession
         - name: getHintSessionPreferredRate
           transaction_code_offset: 5
           return_type:
             name: long
+            binding:
+                canonical: long
         - name: createHintSessionWithConfig
           transaction_code_offset: 6
           params:
             - name: tgid
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: threadIds
               type:
                 name: int
+                binding:
+                    canonical: int
                 is_array: true
               direction: in
             - name: durationNanos
               type:
                 name: long
+                binding:
+                    canonical: long
               direction: in
             - name: tag
               type:
                 name: SessionTag
+                binding:
+                    canonical: android.hardware.power.SessionTag
+                    package: android.hardware.power
+                    type: SessionTag
               direction: in
             - name: config
               type:
                 name: SessionConfig
+                binding:
+                    canonical: android.hardware.power.SessionConfig
+                    package: android.hardware.power
+                    type: SessionConfig
               direction: out
           return_type:
             name: IPowerHintSession
+            binding:
+                canonical: android.hardware.power.IPowerHintSession
+                package: android.hardware.power
+                type: IPowerHintSession
         - name: getSessionChannel
           transaction_code_offset: 7
           params:
             - name: tgid
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: ChannelConfig
+            binding:
+                canonical: android.hardware.power.ChannelConfig
+                package: android.hardware.power
+                type: ChannelConfig
         - name: closeSessionChannel
           transaction_code_offset: 8
           oneway: true
@@ -128,13 +198,19 @@ interfaces:
             - name: tgid
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
     - name: IPowerHintSession
@@ -147,8 +223,12 @@ interfaces:
             - name: targetDurationNanos
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: reportActualWorkDuration
           transaction_code_offset: 1
           oneway: true
@@ -156,25 +236,37 @@ interfaces:
             - name: durations
               type:
                 name: WorkDuration
+                binding:
+                    canonical: android.hardware.power.WorkDuration
+                    package: android.hardware.power
+                    type: WorkDuration
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: pause
           transaction_code_offset: 2
           oneway: true
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: resume
           transaction_code_offset: 3
           oneway: true
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: close
           transaction_code_offset: 4
           oneway: true
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: sendHint
           transaction_code_offset: 5
           oneway: true
@@ -182,18 +274,28 @@ interfaces:
             - name: hint
               type:
                 name: SessionHint
+                binding:
+                    canonical: android.hardware.power.SessionHint
+                    package: android.hardware.power
+                    type: SessionHint
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setThreads
           transaction_code_offset: 6
           params:
             - name: threadIds
               type:
                 name: int
+                binding:
+                    canonical: int
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setMode
           transaction_code_offset: 7
           oneway: true
@@ -201,15 +303,27 @@ interfaces:
             - name: type
               type:
                 name: SessionMode
+                binding:
+                    canonical: android.hardware.power.SessionMode
+                    package: android.hardware.power
+                    type: SessionMode
             - name: enabled
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getSessionConfig
           transaction_code_offset: 8
           return_type:
             name: SessionConfig
+            binding:
+                canonical: android.hardware.power.SessionConfig
+                package: android.hardware.power
+                type: SessionConfig
       annotations:
         - VintfStability
 parcelables:
@@ -218,23 +332,49 @@ parcelables:
         - name: channelDescriptor
           type:
             name: MQDescriptor
+            binding:
+                canonical: android.hardware.common.fmq.MQDescriptor
+                package: android.hardware.common.fmq
+                type: MQDescriptor
             type_args:
                 - name: ChannelMessage
+                  binding:
+                    canonical: android.hardware.power.ChannelMessage
+                    package: android.hardware.power
+                    type: ChannelMessage
                 - name: SynchronizedReadWrite
+                  binding:
+                    canonical: android.hardware.common.fmq.SynchronizedReadWrite
+                    package: android.hardware.common.fmq
+                    type: SynchronizedReadWrite
         - name: eventFlagDescriptor
           type:
             name: MQDescriptor
+            binding:
+                canonical: android.hardware.common.fmq.MQDescriptor
+                package: android.hardware.common.fmq
+                type: MQDescriptor
             type_args:
                 - name: byte
+                  binding:
+                    canonical: byte
                 - name: SynchronizedReadWrite
+                  binding:
+                    canonical: android.hardware.common.fmq.SynchronizedReadWrite
+                    package: android.hardware.common.fmq
+                    type: SynchronizedReadWrite
           annotations:
             - nullable
         - name: readFlagBitmask
           type:
             name: int
+            binding:
+                canonical: int
         - name: writeFlagBitmask
           type:
             name: int
+            binding:
+                canonical: int
       annotations:
         - VintfStability
     - name: ChannelMessage
@@ -242,12 +382,20 @@ parcelables:
         - name: sessionID
           type:
             name: int
+            binding:
+                canonical: int
         - name: timeStampNanos
           type:
             name: long
+            binding:
+                canonical: long
         - name: data
           type:
             name: ChannelMessageContents
+            binding:
+                canonical: android.hardware.power.ChannelMessage.ChannelMessageContents
+                package: android.hardware.power
+                type: ChannelMessage.ChannelMessageContents
       nested_types:
         - ChannelMessage.ChannelMessageContents
       annotations:
@@ -258,9 +406,15 @@ parcelables:
         - name: modeInt
           type:
             name: SessionMode
+            binding:
+                canonical: android.hardware.power.SessionMode
+                package: android.hardware.power
+                type: SessionMode
         - name: enabled
           type:
             name: boolean
+            binding:
+                canonical: boolean
       annotations:
         - FixedSize
         - VintfStability
@@ -269,6 +423,8 @@ parcelables:
         - name: id
           type:
             name: long
+            binding:
+                canonical: long
       annotations:
         - VintfStability
     - name: WorkDuration
@@ -276,18 +432,28 @@ parcelables:
         - name: timeStampNanos
           type:
             name: long
+            binding:
+                canonical: long
         - name: durationNanos
           type:
             name: long
+            binding:
+                canonical: long
         - name: workPeriodStartTimestampNanos
           type:
             name: long
+            binding:
+                canonical: long
         - name: cpuDurationNanos
           type:
             name: long
+            binding:
+                canonical: long
         - name: gpuDurationNanos
           type:
             name: long
+            binding:
+                canonical: long
       annotations:
         - VintfStability
     - name: WorkDurationFixedV1
@@ -295,15 +461,23 @@ parcelables:
         - name: durationNanos
           type:
             name: long
+            binding:
+                canonical: long
         - name: workPeriodStartTimestampNanos
           type:
             name: long
+            binding:
+                canonical: long
         - name: cpuDurationNanos
           type:
             name: long
+            binding:
+                canonical: long
         - name: gpuDurationNanos
           type:
             name: long
+            binding:
+                canonical: long
       annotations:
         - FixedSize
         - VintfStability
@@ -326,6 +500,19 @@ enums:
       annotations:
         - VintfStability
         - Backing
+    - name: ChannelMessage.ChannelMessageContents.Tag
+      backing_type: byte
+      values:
+        - name: reserved
+          value: ""
+        - name: targetDuration
+          value: ""
+        - name: hint
+          value: ""
+        - name: mode
+          value: ""
+        - name: workDuration
+          value: ""
     - name: Mode
       backing_type: int
       values:
@@ -422,23 +609,40 @@ unions:
         - name: reserved
           type:
             name: long
+            binding:
+                canonical: long
             is_array: true
             fixed_size: "16"
           default_value: ((((((((((((((0 , 0) , 0) , 0) , 0) , 0) , 0) , 0) , 0) , 0) , 0) , 0) , 0) , 0) , 0) , 0
         - name: targetDuration
           type:
             name: long
+            binding:
+                canonical: long
         - name: hint
           type:
             name: SessionHint
+            binding:
+                canonical: android.hardware.power.SessionHint
+                package: android.hardware.power
+                type: SessionHint
         - name: mode
           type:
             name: SessionModeSetter
+            binding:
+                canonical: android.hardware.power.ChannelMessage.ChannelMessageContents.SessionModeSetter
+                package: android.hardware.power
+                type: ChannelMessage.ChannelMessageContents.SessionModeSetter
         - name: workDuration
           type:
             name: WorkDurationFixedV1
+            binding:
+                canonical: android.hardware.power.WorkDurationFixedV1
+                package: android.hardware.power
+                type: WorkDurationFixedV1
       nested_types:
         - ChannelMessage.ChannelMessageContents.SessionModeSetter
+        - ChannelMessage.ChannelMessageContents.Tag
       annotations:
         - FixedSize
         - VintfStability

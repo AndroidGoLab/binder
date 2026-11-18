@@ -203,6 +203,7 @@ func (p *NetdProxy) CreateOemNetwork(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -515,7 +516,7 @@ func (s *NetdStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil

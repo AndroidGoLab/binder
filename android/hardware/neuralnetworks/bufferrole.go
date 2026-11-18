@@ -1,6 +1,7 @@
 package neuralnetworks
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,6 +16,7 @@ type BufferRole struct {
 var _ parcel.Parcelable = (*BufferRole)(nil)
 
 func (s *BufferRole) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

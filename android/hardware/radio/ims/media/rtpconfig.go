@@ -1,6 +1,7 @@
 package media
 
 import (
+	"context"
 	radio "github.com/AndroidGoLab/binder/android/hardware/radio"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -19,25 +20,26 @@ type RtpConfig struct {
 var _ parcel.Parcelable = (*RtpConfig)(nil)
 
 func (s *RtpConfig) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(s.Direction)
 	p.WriteInt32(int32(s.AccessNetwork))
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.RemoteAddress.MarshalParcel(p); _err != nil {
+	if _err := s.RemoteAddress.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.SessionParams.MarshalParcel(p); _err != nil {
+	if _err := s.SessionParams.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.RtcpConfig.MarshalParcel(p); _err != nil {
+	if _err := s.RtcpConfig.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.AnbrModeParams.MarshalParcel(p); _err != nil {
+	if _err := s.AnbrModeParams.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 

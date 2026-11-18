@@ -76,7 +76,7 @@ func (p *WallpaperManagerCallbackProxy) OnWallpaperColorsChanged(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := colors.MarshalParcel(_data); _err != nil {
+		if _err := colors.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(which)
@@ -87,7 +87,7 @@ func (p *WallpaperManagerCallbackProxy) OnWallpaperColorsChanged(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := colors.MarshalParcel(_data); _err != nil {
+				if _err := colors.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:

@@ -1,7 +1,8 @@
 package telecom
 
 import (
-	location "github.com/AndroidGoLab/binder/android/location"
+	"context"
+	types "github.com/AndroidGoLab/binder/android/location/types"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -12,18 +13,19 @@ type ConnectionRequest struct {
 	TelecomCallId            string
 	ShouldShowIncomingCallUi bool
 	IsAdhocConference        bool
-	Address                  *location.Address
+	Address                  *types.Address
 }
 
 var _ parcel.Parcelable = (*ConnectionRequest)(nil)
 
 func (s *ConnectionRequest) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(0) // null AccountHandle
 	if s.Address != nil {
 		p.WriteInt32(1)
-		if _err := s.Address.MarshalParcel(p); _err != nil {
+		if _err := s.Address.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {
@@ -59,7 +61,7 @@ func (s *ConnectionRequest) UnmarshalParcel(
 			return _err
 		}
 		if _flag != 0 {
-			s.Address = &location.Address{}
+			s.Address = &types.Address{}
 			if _err = s.Address.UnmarshalParcel(p); _err != nil {
 				return _err
 			}

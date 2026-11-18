@@ -12,35 +12,49 @@ interfaces:
             - name: keyId
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: CAK
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: CKN
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: calcIcv
           transaction_code_offset: 1
           params:
             - name: keyId
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: data
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: generateSak
           transaction_code_offset: 2
@@ -48,19 +62,27 @@ interfaces:
             - name: keyId
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: data
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: sakLength
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: wrapSak
           transaction_code_offset: 3
@@ -68,15 +90,21 @@ interfaces:
             - name: keyId
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: sak
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: unwrapSak
           transaction_code_offset: 4
@@ -84,15 +112,21 @@ interfaces:
             - name: keyId
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: sak
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
       annotations:
         - VintfStability

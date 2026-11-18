@@ -81,7 +81,7 @@ func (p *CameraServiceProxyProxy) NotifyCameraState(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := cameraSessionStats.MarshalParcel(_data); _err != nil {
+		if _err := cameraSessionStats.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -90,7 +90,7 @@ func (p *CameraServiceProxyProxy) NotifyCameraState(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := cameraSessionStats.MarshalParcel(_data); _err != nil {
+				if _err := cameraSessionStats.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -159,6 +159,7 @@ func (p *CameraServiceProxyProxy) GetRotateAndCropOverride(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -205,6 +206,7 @@ func (p *CameraServiceProxyProxy) GetAutoframingOverride(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -251,6 +253,7 @@ func (p *CameraServiceProxyProxy) IsCameraDisabled(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 

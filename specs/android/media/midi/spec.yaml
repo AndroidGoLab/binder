@@ -12,9 +12,15 @@ interfaces:
             - name: bluetoothDevice
               type:
                 name: BluetoothDevice
+                binding:
+                    canonical: android.bluetooth.BluetoothDevice
+                    package: android.bluetooth
+                    type: BluetoothDevice
               direction: in
           return_type:
             name: IBinder
+            binding:
+                canonical: IBinder
     - name: IMidiDeviceListener
       descriptor: android.media.midi.IMidiDeviceListener
       oneway: true
@@ -25,27 +31,45 @@ interfaces:
             - name: device
               type:
                 name: MidiDeviceInfo
+                binding:
+                    canonical: android.media.midi.MidiDeviceInfo
+                    package: android.media.midi
+                    type: MidiDeviceInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onDeviceRemoved
           transaction_code_offset: 1
           params:
             - name: device
               type:
                 name: MidiDeviceInfo
+                binding:
+                    canonical: android.media.midi.MidiDeviceInfo
+                    package: android.media.midi
+                    type: MidiDeviceInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onDeviceStatusChanged
           transaction_code_offset: 2
           params:
             - name: status
               type:
                 name: MidiDeviceStatus
+                binding:
+                    canonical: android.media.midi.MidiDeviceStatus
+                    package: android.media.midi
+                    type: MidiDeviceStatus
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IMidiDeviceOpenCallback
       descriptor: android.media.midi.IMidiDeviceOpenCallback
       oneway: true
@@ -56,12 +80,20 @@ interfaces:
             - name: server
               type:
                 name: IMidiDeviceServer
+                binding:
+                    canonical: android.media.midi.IMidiDeviceServer
+                    package: android.media.midi
+                    type: IMidiDeviceServer
               direction: in
             - name: token
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IMidiDeviceServer
       descriptor: android.media.midi.IMidiDeviceServer
       methods:
@@ -71,54 +103,84 @@ interfaces:
             - name: token
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
             - name: portNumber
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: FileDescriptor
+            binding:
+                canonical: FileDescriptor
         - name: openOutputPort
           transaction_code_offset: 1
           params:
             - name: token
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
             - name: portNumber
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: FileDescriptor
+            binding:
+                canonical: FileDescriptor
         - name: closePort
           transaction_code_offset: 2
           params:
             - name: token
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: closeDevice
           transaction_code_offset: 3
           oneway: true
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: connectPorts
           transaction_code_offset: 4
           params:
             - name: token
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
             - name: fd
               type:
                 name: FileDescriptor
+                binding:
+                    canonical: FileDescriptor
               direction: in
             - name: outputPortNumber
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: getDeviceInfo
           transaction_code_offset: 5
           return_type:
             name: MidiDeviceInfo
+            binding:
+                canonical: android.media.midi.MidiDeviceInfo
+                package: android.media.midi
+                type: MidiDeviceInfo
         - name: setDeviceInfo
           transaction_code_offset: 6
           oneway: true
@@ -126,9 +188,15 @@ interfaces:
             - name: deviceInfo
               type:
                 name: MidiDeviceInfo
+                binding:
+                    canonical: android.media.midi.MidiDeviceInfo
+                    package: android.media.midi
+                    type: MidiDeviceInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IMidiManager
       descriptor: android.media.midi.IMidiManager
       methods:
@@ -136,6 +204,10 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: MidiDeviceInfo
+            binding:
+                canonical: android.media.midi.MidiDeviceInfo
+                package: android.media.midi
+                type: MidiDeviceInfo
             is_array: true
         - name: getDevicesForTransport
           transaction_code_offset: 1
@@ -143,8 +215,14 @@ interfaces:
             - name: transport
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: MidiDeviceInfo
+            binding:
+                canonical: android.media.midi.MidiDeviceInfo
+                package: android.media.midi
+                type: MidiDeviceInfo
             is_array: true
         - name: registerListener
           transaction_code_offset: 2
@@ -152,159 +230,271 @@ interfaces:
             - name: clientToken
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
             - name: listener
               type:
                 name: IMidiDeviceListener
+                binding:
+                    canonical: android.media.midi.IMidiDeviceListener
+                    package: android.media.midi
+                    type: IMidiDeviceListener
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: unregisterListener
           transaction_code_offset: 3
           params:
             - name: clientToken
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
             - name: listener
               type:
                 name: IMidiDeviceListener
+                binding:
+                    canonical: android.media.midi.IMidiDeviceListener
+                    package: android.media.midi
+                    type: IMidiDeviceListener
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: openDevice
           transaction_code_offset: 4
           params:
             - name: clientToken
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
             - name: device
               type:
                 name: MidiDeviceInfo
+                binding:
+                    canonical: android.media.midi.MidiDeviceInfo
+                    package: android.media.midi
+                    type: MidiDeviceInfo
               direction: in
             - name: callback
               type:
                 name: IMidiDeviceOpenCallback
+                binding:
+                    canonical: android.media.midi.IMidiDeviceOpenCallback
+                    package: android.media.midi
+                    type: IMidiDeviceOpenCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: openBluetoothDevice
           transaction_code_offset: 5
           params:
             - name: clientToken
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
             - name: bluetoothDevice
               type:
                 name: BluetoothDevice
+                binding:
+                    canonical: android.bluetooth.BluetoothDevice
+                    package: android.bluetooth
+                    type: BluetoothDevice
               direction: in
             - name: callback
               type:
                 name: IMidiDeviceOpenCallback
+                binding:
+                    canonical: android.media.midi.IMidiDeviceOpenCallback
+                    package: android.media.midi
+                    type: IMidiDeviceOpenCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: closeDevice
           transaction_code_offset: 6
           params:
             - name: clientToken
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
             - name: deviceToken
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: registerDeviceServer
           transaction_code_offset: 7
           params:
             - name: server
               type:
                 name: IMidiDeviceServer
+                binding:
+                    canonical: android.media.midi.IMidiDeviceServer
+                    package: android.media.midi
+                    type: IMidiDeviceServer
               direction: in
             - name: numInputPorts
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: numOutputPorts
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: inputPortNames
               type:
                 name: String
+                binding:
+                    canonical: String
                 is_array: true
               direction: in
             - name: outputPortNames
               type:
                 name: String
+                binding:
+                    canonical: String
                 is_array: true
               direction: in
             - name: properties
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
             - name: type
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: defaultProtocol
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: MidiDeviceInfo
+            binding:
+                canonical: android.media.midi.MidiDeviceInfo
+                package: android.media.midi
+                type: MidiDeviceInfo
         - name: unregisterDeviceServer
           transaction_code_offset: 8
           params:
             - name: server
               type:
                 name: IMidiDeviceServer
+                binding:
+                    canonical: android.media.midi.IMidiDeviceServer
+                    package: android.media.midi
+                    type: IMidiDeviceServer
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getServiceDeviceInfo
           transaction_code_offset: 9
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: className
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: MidiDeviceInfo
+            binding:
+                canonical: android.media.midi.MidiDeviceInfo
+                package: android.media.midi
+                type: MidiDeviceInfo
         - name: getDeviceStatus
           transaction_code_offset: 10
           params:
             - name: deviceInfo
               type:
                 name: MidiDeviceInfo
+                binding:
+                    canonical: android.media.midi.MidiDeviceInfo
+                    package: android.media.midi
+                    type: MidiDeviceInfo
               direction: in
           return_type:
             name: MidiDeviceStatus
+            binding:
+                canonical: android.media.midi.MidiDeviceStatus
+                package: android.media.midi
+                type: MidiDeviceStatus
         - name: setDeviceStatus
           transaction_code_offset: 11
           params:
             - name: server
               type:
                 name: IMidiDeviceServer
+                binding:
+                    canonical: android.media.midi.IMidiDeviceServer
+                    package: android.media.midi
+                    type: IMidiDeviceServer
               direction: in
             - name: status
               type:
                 name: MidiDeviceStatus
+                binding:
+                    canonical: android.media.midi.MidiDeviceStatus
+                    package: android.media.midi
+                    type: MidiDeviceStatus
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: updateTotalBytes
           transaction_code_offset: 12
           params:
             - name: server
               type:
                 name: IMidiDeviceServer
+                binding:
+                    canonical: android.media.midi.IMidiDeviceServer
+                    package: android.media.midi
+                    type: IMidiDeviceServer
               direction: in
             - name: inputBytes
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: outputBytes
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
 parcelables:
     - name: MidiDeviceInfo
       java_wire_format:

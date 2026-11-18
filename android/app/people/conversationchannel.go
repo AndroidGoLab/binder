@@ -1,6 +1,7 @@
 package people
 
 import (
+	"context"
 	app "github.com/AndroidGoLab/binder/android/app"
 	pm "github.com/AndroidGoLab/binder/android/content/pm"
 	"github.com/AndroidGoLab/binder/parcel"
@@ -21,11 +22,12 @@ type ConversationChannel struct {
 var _ parcel.Parcelable = (*ConversationChannel)(nil)
 
 func (s *ConversationChannel) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	if s.ShortcutInfo != nil {
 		p.WriteInt32(1)
-		if _err := s.ShortcutInfo.MarshalParcel(p); _err != nil {
+		if _err := s.ShortcutInfo.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {
@@ -34,7 +36,7 @@ func (s *ConversationChannel) MarshalParcel(
 	p.WriteInt32(s.Uid)
 	if s.NotificationChannel != nil {
 		p.WriteInt32(1)
-		if _err := s.NotificationChannel.MarshalParcel(p); _err != nil {
+		if _err := s.NotificationChannel.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {
@@ -42,7 +44,7 @@ func (s *ConversationChannel) MarshalParcel(
 	}
 	if s.NotificationChannelGroup != nil {
 		p.WriteInt32(1)
-		if _err := s.NotificationChannelGroup.MarshalParcel(p); _err != nil {
+		if _err := s.NotificationChannelGroup.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {

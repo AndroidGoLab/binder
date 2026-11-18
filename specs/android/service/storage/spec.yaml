@@ -13,98 +13,156 @@ interfaces:
             - name: sessionId
               type:
                 name: String
+                binding:
+                    canonical: String
               annotations:
                 - utf8InCpp
             - name: type
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: deviceFd
               type:
                 name: ParcelFileDescriptor
+                binding:
+                    canonical: ParcelFileDescriptor
               direction: in
             - name: upperPath
               type:
                 name: String
+                binding:
+                    canonical: String
               annotations:
                 - utf8InCpp
             - name: lowerPath
               type:
                 name: String
+                binding:
+                    canonical: String
               annotations:
                 - utf8InCpp
             - name: callback
               type:
                 name: RemoteCallback
+                binding:
+                    canonical: android.os.RemoteCallback
+                    package: android.os
+                    type: RemoteCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: endSession
           transaction_code_offset: 1
           params:
             - name: sessionId
               type:
                 name: String
+                binding:
+                    canonical: String
               annotations:
                 - utf8InCpp
             - name: callback
               type:
                 name: RemoteCallback
+                binding:
+                    canonical: android.os.RemoteCallback
+                    package: android.os
+                    type: RemoteCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: notifyVolumeStateChanged
           transaction_code_offset: 2
           params:
             - name: sessionId
               type:
                 name: String
+                binding:
+                    canonical: String
               annotations:
                 - utf8InCpp
             - name: vol
               type:
                 name: StorageVolume
+                binding:
+                    canonical: android.os.storage.StorageVolume
+                    package: android.os.storage
+                    type: StorageVolume
               direction: in
             - name: callback
               type:
                 name: RemoteCallback
+                binding:
+                    canonical: android.os.RemoteCallback
+                    package: android.os
+                    type: RemoteCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: freeCache
           transaction_code_offset: 3
           params:
             - name: sessionId
               type:
                 name: String
+                binding:
+                    canonical: String
               annotations:
                 - utf8InCpp
             - name: volumeUuid
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: bytes
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: callback
               type:
                 name: RemoteCallback
+                binding:
+                    canonical: android.os.RemoteCallback
+                    package: android.os
+                    type: RemoteCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: notifyAnrDelayStarted
           transaction_code_offset: 4
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: tid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: reason
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void

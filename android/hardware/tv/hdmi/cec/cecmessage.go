@@ -1,6 +1,7 @@
 package cec
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -19,6 +20,7 @@ const (
 var _ parcel.Parcelable = (*CecMessage)(nil)
 
 func (s *CecMessage) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

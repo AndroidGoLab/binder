@@ -21,7 +21,7 @@ const (
 
 type IAppClipsScreenshotHelperService interface {
 	AsBinder() binder.IBinder
-	TakeScreenshot(ctx context.Context, displayId int32) (ScreenshotHardwareBufferInternal, error)
+	TakeScreenshot(ctx context.Context, displayId int32) (*ScreenshotHardwareBufferInternal, error)
 }
 
 type AppClipsScreenshotHelperServiceProxy struct {
@@ -43,8 +43,8 @@ var _ IAppClipsScreenshotHelperService = (*AppClipsScreenshotHelperServiceProxy)
 func (p *AppClipsScreenshotHelperServiceProxy) TakeScreenshot(
 	ctx context.Context,
 	displayId int32,
-) (ScreenshotHardwareBufferInternal, error) {
-	var _result ScreenshotHardwareBufferInternal
+) (*ScreenshotHardwareBufferInternal, error) {
+	var _result *ScreenshotHardwareBufferInternal
 	_data := parcel.New()
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAppClipsScreenshotHelperService)
@@ -79,15 +79,16 @@ func (p *AppClipsScreenshotHelperServiceProxy) TakeScreenshot(
 		return _result, _err
 	}
 
-	_nullIndicator, _err := _reply.ReadInt32()
-	if _err != nil {
-		return _result, _err
-	}
-	if _nullIndicator != 0 {
-		if _err = _result.UnmarshalParcel(_reply); _err != nil {
+	{
+		_marker, _err := _reply.ReadInt32()
+		if _err != nil {
 			return _result, _err
 		}
+		if _marker != 0 {
+			return _result, fmt.Errorf("com.android.systemui.screenshot.appclips.ScreenshotHardwareBufferInternal _result: %w", parcel.ErrIncompleteResult)
+		}
 	}
+
 	return _result, nil
 }
 
@@ -126,10 +127,10 @@ func (s *AppClipsScreenshotHelperServiceStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
-			return nil, _err
+		if _result != nil {
+			return nil, fmt.Errorf("com.android.systemui.screenshot.appclips.ScreenshotHardwareBufferInternal _result: %w", parcel.ErrIncompleteCodec)
 		}
+		_reply.WriteInt32(0)
 		return _reply, nil
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)
@@ -140,7 +141,7 @@ func (s *AppClipsScreenshotHelperServiceStub) OnTransaction(
 // provide to NewAppClipsScreenshotHelperServiceStub. It contains only the business methods,
 // without AsBinder (which is provided by the stub itself).
 type IAppClipsScreenshotHelperServiceServer interface {
-	TakeScreenshot(ctx context.Context, displayId int32) (ScreenshotHardwareBufferInternal, error)
+	TakeScreenshot(ctx context.Context, displayId int32) (*ScreenshotHardwareBufferInternal, error)
 }
 
 type appClipsScreenshotHelperServiceStubWrapper struct {
@@ -155,7 +156,7 @@ func (w *appClipsScreenshotHelperServiceStubWrapper) AsBinder() binder.IBinder {
 func (w *appClipsScreenshotHelperServiceStubWrapper) TakeScreenshot(
 	ctx context.Context,
 	displayId int32,
-) (ScreenshotHardwareBufferInternal, error) {
+) (*ScreenshotHardwareBufferInternal, error) {
 	return w.impl.TakeScreenshot(ctx, displayId)
 }
 

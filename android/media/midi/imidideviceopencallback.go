@@ -46,6 +46,10 @@ func (p *MidiDeviceOpenCallbackProxy) OnDeviceOpened(
 	token binder.IBinder,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMidiDeviceOpenCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMidiDeviceOpenCallback, MethodIMidiDeviceOpenCallbackOnDeviceOpened)
@@ -54,16 +58,24 @@ func (p *MidiDeviceOpenCallbackProxy) OnDeviceOpened(
 		"Landroid/os/IBinder;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, server.AsBinder(), p.Remote.Transport())
-		binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(server), p.Remote.Transport()); _err != nil {
+			return _err
+		}
+		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, server.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(server), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -103,19 +115,21 @@ func (s *MidiDeviceOpenCallbackStub) OnTransaction(
 	case TransactionIMidiDeviceOpenCallbackOnDeviceOpened:
 		var _arg_server IMidiDeviceServer
 		{
-			_serverHandle, _err := _data.ReadStrongBinder()
+			_serverBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_server = NewMidiDeviceServerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _serverHandle))
+			if _serverBinder != nil {
+				_arg_server = NewMidiDeviceServerProxy(_serverBinder)
+			}
 		}
 		var _arg_token binder.IBinder
 		{
-			_tokenHandle, _err := _data.ReadStrongBinder()
+			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_token = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _tokenHandle)
+			_arg_token = _tokenBinder
 		}
 		_err := s.Impl.OnDeviceOpened(ctx, _arg_server, _arg_token)
 		return nil, _err

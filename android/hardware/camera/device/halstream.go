@@ -1,6 +1,7 @@
 package device
 
 import (
+	"context"
 	common "github.com/AndroidGoLab/binder/android/hardware/graphics/common"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -22,6 +23,7 @@ type HalStream struct {
 var _ parcel.Parcelable = (*HalStream)(nil)
 
 func (s *HalStream) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

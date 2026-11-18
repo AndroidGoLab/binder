@@ -1,6 +1,7 @@
 package input
 
 import (
+	"context"
 	common "github.com/AndroidGoLab/binder/android/media/audio/common"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -18,6 +19,7 @@ type TvInputDeviceInfo struct {
 var _ parcel.Parcelable = (*TvInputDeviceInfo)(nil)
 
 func (s *TvInputDeviceInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -26,7 +28,7 @@ func (s *TvInputDeviceInfo) MarshalParcel(
 	p.WriteInt32(s.PortId)
 	p.WriteInt32(int32(s.CableConnectionStatus))
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.AudioDevice.MarshalParcel(p); _err != nil {
+	if _err := s.AudioDevice.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 

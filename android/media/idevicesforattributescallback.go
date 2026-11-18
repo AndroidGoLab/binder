@@ -57,7 +57,7 @@ func (p *DevicesForAttributesCallbackProxy) OnDevicesForAttributesChanged(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := attributes.MarshalParcel(_data); _err != nil {
+		if _err := attributes.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteBool(forVolume)
@@ -67,7 +67,7 @@ func (p *DevicesForAttributesCallbackProxy) OnDevicesForAttributesChanged(
 			_data.WriteInt32(int32(len(devices)))
 			for _, _item := range devices {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -78,7 +78,7 @@ func (p *DevicesForAttributesCallbackProxy) OnDevicesForAttributesChanged(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := attributes.MarshalParcel(_data); _err != nil {
+				if _err := attributes.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -90,7 +90,7 @@ func (p *DevicesForAttributesCallbackProxy) OnDevicesForAttributesChanged(
 					_data.WriteInt32(int32(len(devices)))
 					for _, _item := range devices {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}

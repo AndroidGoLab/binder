@@ -1,6 +1,7 @@
 package effect
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -23,6 +24,7 @@ type Flags struct {
 var _ parcel.Parcelable = (*Flags)(nil)
 
 func (s *Flags) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

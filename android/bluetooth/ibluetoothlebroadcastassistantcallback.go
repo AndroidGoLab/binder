@@ -253,7 +253,7 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSourceFound(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := source.MarshalParcel(_data); _err != nil {
+		if _err := source.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -262,7 +262,7 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSourceFound(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := source.MarshalParcel(_data); _err != nil {
+				if _err := source.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -304,7 +304,7 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSourceAdded(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := sink.MarshalParcel(_data); _err != nil {
+		if _err := sink.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(sourceId)
@@ -315,7 +315,7 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSourceAdded(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := sink.MarshalParcel(_data); _err != nil {
+				if _err := sink.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -361,11 +361,11 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSourceAddFailed(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := sink.MarshalParcel(_data); _err != nil {
+		if _err := sink.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := source.MarshalParcel(_data); _err != nil {
+		if _err := source.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(reason)
@@ -375,12 +375,12 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSourceAddFailed(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := sink.MarshalParcel(_data); _err != nil {
+				if _err := sink.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := source.MarshalParcel(_data); _err != nil {
+				if _err := source.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
@@ -424,7 +424,7 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSourceModified(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := sink.MarshalParcel(_data); _err != nil {
+		if _err := sink.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(sourceId)
@@ -435,7 +435,7 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSourceModified(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := sink.MarshalParcel(_data); _err != nil {
+				if _err := sink.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -481,7 +481,7 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSourceModifyFailed(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := sink.MarshalParcel(_data); _err != nil {
+		if _err := sink.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(sourceId)
@@ -492,7 +492,7 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSourceModifyFailed(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := sink.MarshalParcel(_data); _err != nil {
+				if _err := sink.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -538,7 +538,7 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSourceRemoved(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := sink.MarshalParcel(_data); _err != nil {
+		if _err := sink.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(sourceId)
@@ -549,7 +549,7 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSourceRemoved(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := sink.MarshalParcel(_data); _err != nil {
+				if _err := sink.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -595,7 +595,7 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSourceRemoveFailed(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := sink.MarshalParcel(_data); _err != nil {
+		if _err := sink.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(sourceId)
@@ -606,7 +606,7 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnSourceRemoveFailed(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := sink.MarshalParcel(_data); _err != nil {
+				if _err := sink.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -652,12 +652,12 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnReceiveStateChanged(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := sink.MarshalParcel(_data); _err != nil {
+		if _err := sink.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(sourceId)
 		_data.WriteInt32(1)
-		if _err := state.MarshalParcel(_data); _err != nil {
+		if _err := state.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -666,14 +666,14 @@ func (p *BluetoothLeBroadcastAssistantCallbackProxy) OnReceiveStateChanged(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := sink.MarshalParcel(_data); _err != nil {
+				if _err := sink.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteInt32(sourceId)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := state.MarshalParcel(_data); _err != nil {
+				if _err := state.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}

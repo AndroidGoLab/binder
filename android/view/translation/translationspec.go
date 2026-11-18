@@ -1,6 +1,7 @@
 package translation
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type TranslationSpec struct {
 var _ parcel.Parcelable = (*TranslationSpec)(nil)
 
 func (s *TranslationSpec) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteString16(s.Language)

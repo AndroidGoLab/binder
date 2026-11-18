@@ -1,6 +1,7 @@
 package inputmethod
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,6 +16,7 @@ type CorrectionInfo struct {
 var _ parcel.Parcelable = (*CorrectionInfo)(nil)
 
 func (s *CorrectionInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.Offset)

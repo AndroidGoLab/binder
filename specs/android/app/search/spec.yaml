@@ -13,9 +13,15 @@ interfaces:
             - name: result
               type:
                 name: ParceledListSlice
+                binding:
+                    canonical: android.content.pm.ParceledListSlice
+                    package: android.content.pm
+                    type: ParceledListSlice
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: ISearchUiManager
       descriptor: android.app.search.ISearchUiManager
       methods:
@@ -25,86 +31,152 @@ interfaces:
             - name: context
               type:
                 name: SearchContext
+                binding:
+                    canonical: android.app.search.SearchContext
+                    package: android.app.search
+                    type: SearchContext
               direction: in
             - name: sessionId
               type:
                 name: SearchSessionId
+                binding:
+                    canonical: android.app.search.SearchSessionId
+                    package: android.app.search
+                    type: SearchSessionId
               direction: in
             - name: token
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: query
           transaction_code_offset: 1
           params:
             - name: sessionId
               type:
                 name: SearchSessionId
+                binding:
+                    canonical: android.app.search.SearchSessionId
+                    package: android.app.search
+                    type: SearchSessionId
               direction: in
             - name: input
               type:
                 name: Query
+                binding:
+                    canonical: android.app.search.Query
+                    package: android.app.search
+                    type: Query
               direction: in
             - name: callback
               type:
                 name: ISearchCallback
+                binding:
+                    canonical: android.app.search.ISearchCallback
+                    package: android.app.search
+                    type: ISearchCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: notifyEvent
           transaction_code_offset: 2
           params:
             - name: sessionId
               type:
                 name: SearchSessionId
+                binding:
+                    canonical: android.app.search.SearchSessionId
+                    package: android.app.search
+                    type: SearchSessionId
               direction: in
             - name: input
               type:
                 name: Query
+                binding:
+                    canonical: android.app.search.Query
+                    package: android.app.search
+                    type: Query
               direction: in
             - name: event
               type:
                 name: SearchTargetEvent
+                binding:
+                    canonical: android.app.search.SearchTargetEvent
+                    package: android.app.search
+                    type: SearchTargetEvent
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: registerEmptyQueryResultUpdateCallback
           transaction_code_offset: 3
           params:
             - name: sessionId
               type:
                 name: SearchSessionId
+                binding:
+                    canonical: android.app.search.SearchSessionId
+                    package: android.app.search
+                    type: SearchSessionId
               direction: in
             - name: callback
               type:
                 name: ISearchCallback
+                binding:
+                    canonical: android.app.search.ISearchCallback
+                    package: android.app.search
+                    type: ISearchCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: unregisterEmptyQueryResultUpdateCallback
           transaction_code_offset: 4
           params:
             - name: sessionId
               type:
                 name: SearchSessionId
+                binding:
+                    canonical: android.app.search.SearchSessionId
+                    package: android.app.search
+                    type: SearchSessionId
               direction: in
             - name: callback
               type:
                 name: ISearchCallback
+                binding:
+                    canonical: android.app.search.ISearchCallback
+                    package: android.app.search
+                    type: ISearchCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: destroySearchSession
           transaction_code_offset: 5
           params:
             - name: sessionId
               type:
                 name: SearchSessionId
+                binding:
+                    canonical: android.app.search.SearchSessionId
+                    package: android.app.search
+                    type: SearchSessionId
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
 parcelables:
     - name: Query
       java_wire_format:

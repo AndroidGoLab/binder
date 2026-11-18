@@ -79,6 +79,10 @@ func (p *SliceManagerProxy) PinSlice(
 	token binder.IBinder,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISliceManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISliceManager, MethodISliceManagerPinSlice)
@@ -91,7 +95,7 @@ func (p *SliceManagerProxy) PinSlice(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(pkg)
 		_data.WriteInt32(1)
-		if _err := uri.MarshalParcel(_data); _err != nil {
+		if _err := uri.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		if specs == nil {
@@ -100,12 +104,14 @@ func (p *SliceManagerProxy) PinSlice(
 			_data.WriteInt32(int32(len(specs)))
 			for _, _item := range specs {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
 		}
-		binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -114,7 +120,7 @@ func (p *SliceManagerProxy) PinSlice(
 				_data.WriteString16(pkg)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := uri.MarshalParcel(_data); _err != nil {
+				if _err := uri.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
@@ -124,13 +130,15 @@ func (p *SliceManagerProxy) PinSlice(
 					_data.WriteInt32(int32(len(specs)))
 					for _, _item := range specs {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
 				}
 			case 3:
-				binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -145,6 +153,11 @@ func (p *SliceManagerProxy) PinSlice(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -160,6 +173,10 @@ func (p *SliceManagerProxy) UnpinSlice(
 	token binder.IBinder,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISliceManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISliceManager, MethodISliceManagerUnpinSlice)
@@ -171,10 +188,12 @@ func (p *SliceManagerProxy) UnpinSlice(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(pkg)
 		_data.WriteInt32(1)
-		if _err := uri.MarshalParcel(_data); _err != nil {
+		if _err := uri.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -183,11 +202,13 @@ func (p *SliceManagerProxy) UnpinSlice(
 				_data.WriteString16(pkg)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := uri.MarshalParcel(_data); _err != nil {
+				if _err := uri.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
-				binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -202,6 +223,11 @@ func (p *SliceManagerProxy) UnpinSlice(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -253,6 +279,7 @@ func (p *SliceManagerProxy) HasSliceAccess(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -272,7 +299,7 @@ func (p *SliceManagerProxy) GetPinnedSpecs(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := uri.MarshalParcel(_data); _err != nil {
+		if _err := uri.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(pkg)
@@ -282,7 +309,7 @@ func (p *SliceManagerProxy) GetPinnedSpecs(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := uri.MarshalParcel(_data); _err != nil {
+				if _err := uri.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -328,6 +355,7 @@ func (p *SliceManagerProxy) GetPinnedSpecs(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -392,6 +420,7 @@ func (p *SliceManagerProxy) GetPinnedSlices(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -438,6 +467,7 @@ func (p *SliceManagerProxy) GetBackupPayload(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -506,7 +536,7 @@ func (p *SliceManagerProxy) GrantSlicePermission(
 		_data.WriteString16(callingPkg)
 		_data.WriteString16(toPkg)
 		_data.WriteInt32(1)
-		if _err := uri.MarshalParcel(_data); _err != nil {
+		if _err := uri.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -519,7 +549,7 @@ func (p *SliceManagerProxy) GrantSlicePermission(
 				_data.WriteString16(toPkg)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := uri.MarshalParcel(_data); _err != nil {
+				if _err := uri.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -563,7 +593,7 @@ func (p *SliceManagerProxy) RevokeSlicePermission(
 		_data.WriteString16(callingPkg)
 		_data.WriteString16(toPkg)
 		_data.WriteInt32(1)
-		if _err := uri.MarshalParcel(_data); _err != nil {
+		if _err := uri.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -576,7 +606,7 @@ func (p *SliceManagerProxy) RevokeSlicePermission(
 				_data.WriteString16(toPkg)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := uri.MarshalParcel(_data); _err != nil {
+				if _err := uri.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -623,7 +653,7 @@ func (p *SliceManagerProxy) CheckSlicePermission(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := uri.MarshalParcel(_data); _err != nil {
+		if _err := uri.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(callingPkg)
@@ -643,7 +673,7 @@ func (p *SliceManagerProxy) CheckSlicePermission(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := uri.MarshalParcel(_data); _err != nil {
+				if _err := uri.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -684,6 +714,7 @@ func (p *SliceManagerProxy) CheckSlicePermission(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -706,7 +737,7 @@ func (p *SliceManagerProxy) GrantPermissionFromUser(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := uri.MarshalParcel(_data); _err != nil {
+		if _err := uri.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(pkg)
@@ -718,7 +749,7 @@ func (p *SliceManagerProxy) GrantPermissionFromUser(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := uri.MarshalParcel(_data); _err != nil {
+				if _err := uri.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -812,19 +843,30 @@ func (s *SliceManagerStub) OnTransaction(
 		}
 		var _arg_token binder.IBinder
 		{
-			_tokenHandle, _err := _data.ReadStrongBinder()
+			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_token = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _tokenHandle)
+			_arg_token = _tokenBinder
 		}
 		_err = s.Impl.PinSlice(ctx, _arg_pkg, _arg_uri, _arg_specs, _arg_token)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionISliceManagerUnpinSlice:
 		_arg_pkg, _err := _data.ReadString16()
@@ -845,19 +887,30 @@ func (s *SliceManagerStub) OnTransaction(
 		}
 		var _arg_token binder.IBinder
 		{
-			_tokenHandle, _err := _data.ReadStrongBinder()
+			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_token = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _tokenHandle)
+			_arg_token = _tokenBinder
 		}
 		_err = s.Impl.UnpinSlice(ctx, _arg_pkg, _arg_uri, _arg_token)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionISliceManagerHasSliceAccess:
 		_arg_pkg, _err := _data.ReadString16()
@@ -903,7 +956,7 @@ func (s *SliceManagerStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -927,7 +980,7 @@ func (s *SliceManagerStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}

@@ -1,6 +1,7 @@
 package telephony
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -16,6 +17,7 @@ type SubscriptionPlan struct {
 var _ parcel.Parcelable = (*SubscriptionPlan)(nil)
 
 func (s *SubscriptionPlan) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(0)  // null CycleRule

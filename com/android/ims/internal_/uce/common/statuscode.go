@@ -1,6 +1,7 @@
 package common
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -13,6 +14,7 @@ type StatusCode struct {
 var _ parcel.Parcelable = (*StatusCode)(nil)
 
 func (s *StatusCode) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.StatusCode)

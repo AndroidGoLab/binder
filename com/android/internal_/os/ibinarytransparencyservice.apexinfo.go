@@ -1,6 +1,7 @@
 package os
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -18,6 +19,7 @@ type IBinaryTransparencyServiceApexInfo struct {
 var _ parcel.Parcelable = (*IBinaryTransparencyServiceApexInfo)(nil)
 
 func (s *IBinaryTransparencyServiceApexInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

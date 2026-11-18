@@ -1,6 +1,7 @@
 package network
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -19,35 +20,36 @@ type SignalStrength struct {
 var _ parcel.Parcelable = (*SignalStrength)(nil)
 
 func (s *SignalStrength) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.Gsm.MarshalParcel(p); _err != nil {
+	if _err := s.Gsm.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.Cdma.MarshalParcel(p); _err != nil {
+	if _err := s.Cdma.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.Evdo.MarshalParcel(p); _err != nil {
+	if _err := s.Evdo.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.Lte.MarshalParcel(p); _err != nil {
+	if _err := s.Lte.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.Tdscdma.MarshalParcel(p); _err != nil {
+	if _err := s.Tdscdma.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.Wcdma.MarshalParcel(p); _err != nil {
+	if _err := s.Wcdma.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.Nr.MarshalParcel(p); _err != nil {
+	if _err := s.Nr.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 

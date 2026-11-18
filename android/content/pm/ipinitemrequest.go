@@ -81,6 +81,7 @@ func (p *PinItemRequestProxy) IsValid(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -98,7 +99,7 @@ func (p *PinItemRequestProxy) Accept(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := options.MarshalParcel(_data); _err != nil {
+		if _err := options.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -107,7 +108,7 @@ func (p *PinItemRequestProxy) Accept(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := options.MarshalParcel(_data); _err != nil {
+				if _err := options.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -133,6 +134,7 @@ func (p *PinItemRequestProxy) Accept(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -168,6 +170,7 @@ func (p *PinItemRequestProxy) GetShortcutInfo(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -203,6 +206,7 @@ func (p *PinItemRequestProxy) GetAppWidgetProviderInfo(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -238,6 +242,7 @@ func (p *PinItemRequestProxy) GetExtras(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -305,7 +310,7 @@ func (s *PinItemRequestStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -318,7 +323,7 @@ func (s *PinItemRequestStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -331,7 +336,7 @@ func (s *PinItemRequestStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil

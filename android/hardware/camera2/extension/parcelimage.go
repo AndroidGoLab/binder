@@ -1,7 +1,9 @@
 package extension
 
 import (
-	common "github.com/AndroidGoLab/binder/android/hardware/graphics/common"
+	"context"
+	graphics "github.com/AndroidGoLab/binder/android/graphics"
+	hardware "github.com/AndroidGoLab/binder/android/hardware"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,14 +17,15 @@ type ParcelImage struct {
 	ScalingMode int32
 	Timestamp   int64
 	PlaneCount  int32
-	Crop        common.Rect
-	Buffer      common.HardwareBuffer
+	Crop        graphics.Rect
+	Buffer      hardware.HardwareBuffer
 	Fence       int32
 }
 
 var _ parcel.Parcelable = (*ParcelImage)(nil)
 
 func (s *ParcelImage) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -34,11 +37,11 @@ func (s *ParcelImage) MarshalParcel(
 	p.WriteInt64(s.Timestamp)
 	p.WriteInt32(s.PlaneCount)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.Crop.MarshalParcel(p); _err != nil {
+	if _err := s.Crop.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.Buffer.MarshalParcel(p); _err != nil {
+	if _err := s.Buffer.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteParcelFileDescriptor(s.Fence)

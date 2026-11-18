@@ -54,6 +54,10 @@ func (p *AutofillFieldClassificationServiceProxy) CalculateScores(
 	args map[any]any,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAutofillFieldClassificationService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAutofillFieldClassificationService, MethodIAutofillFieldClassificationServiceCalculateScores)
@@ -69,7 +73,7 @@ func (p *AutofillFieldClassificationServiceProxy) CalculateScores(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := callback.MarshalParcel(_data); _err != nil {
+		if _err := callback.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		if actualValues == nil {
@@ -78,7 +82,7 @@ func (p *AutofillFieldClassificationServiceProxy) CalculateScores(
 			_data.WriteInt32(int32(len(actualValues)))
 			for _, _item := range actualValues {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -101,7 +105,7 @@ func (p *AutofillFieldClassificationServiceProxy) CalculateScores(
 		}
 		_data.WriteString16(defaultAlgorithm)
 		_data.WriteInt32(1)
-		if _err := defaultArgs.MarshalParcel(_data); _err != nil {
+		if _err := defaultArgs.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		if algorithms == nil {
@@ -128,7 +132,7 @@ func (p *AutofillFieldClassificationServiceProxy) CalculateScores(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := callback.MarshalParcel(_data); _err != nil {
+				if _err := callback.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -138,7 +142,7 @@ func (p *AutofillFieldClassificationServiceProxy) CalculateScores(
 					_data.WriteInt32(int32(len(actualValues)))
 					for _, _item := range actualValues {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -165,7 +169,7 @@ func (p *AutofillFieldClassificationServiceProxy) CalculateScores(
 				_data.WriteString16(defaultAlgorithm)
 			case 5:
 				_data.WriteInt32(1)
-				if _err := defaultArgs.MarshalParcel(_data); _err != nil {
+				if _err := defaultArgs.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 6:

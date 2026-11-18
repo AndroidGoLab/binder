@@ -54,16 +54,16 @@ func (p *OnMediaKeyEventDispatchedListenerProxy) OnMediaKeyEventDispatched(
 	_compiledDescs := []string{
 		"Landroid/view/KeyEvent;",
 		"Ljava/lang/String;",
-		"LMediaSession/Token;",
+		"Landroid/media/session/MediaSession$Token;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := event.MarshalParcel(_data); _err != nil {
+		if _err := event.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(packageName)
 		_data.WriteInt32(1)
-		if _err := sessionToken.MarshalParcel(_data); _err != nil {
+		if _err := sessionToken.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -72,14 +72,14 @@ func (p *OnMediaKeyEventDispatchedListenerProxy) OnMediaKeyEventDispatched(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := event.MarshalParcel(_data); _err != nil {
+				if _err := event.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteString16(packageName)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := sessionToken.MarshalParcel(_data); _err != nil {
+				if _err := sessionToken.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}

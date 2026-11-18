@@ -52,6 +52,10 @@ func (p *CompanionDeviceDiscoveryServiceProxy) StartDiscovery(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorICompanionDeviceDiscoveryService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICompanionDeviceDiscoveryService, MethodICompanionDeviceDiscoveryServiceStartDiscovery)
@@ -63,13 +67,15 @@ func (p *CompanionDeviceDiscoveryServiceProxy) StartDiscovery(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := request.MarshalParcel(_data); _err != nil {
+		if _err := request.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(_identity.PackageName)
-		binder.WriteBinderToParcel(ctx, _data, applicationCallback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(applicationCallback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(1)
-		if _err := serviceCallback.MarshalParcel(_data); _err != nil {
+		if _err := serviceCallback.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -78,16 +84,18 @@ func (p *CompanionDeviceDiscoveryServiceProxy) StartDiscovery(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := request.MarshalParcel(_data); _err != nil {
+				if _err := request.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteString16(_identity.PackageName)
 			case 2:
-				binder.WriteBinderToParcel(ctx, _data, applicationCallback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(applicationCallback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 3:
 				_data.WriteInt32(1)
-				if _err := serviceCallback.MarshalParcel(_data); _err != nil {
+				if _err := serviceCallback.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -160,11 +168,13 @@ func (s *CompanionDeviceDiscoveryServiceStub) OnTransaction(
 		}
 		var _arg_applicationCallback IAssociationRequestCallback
 		{
-			_applicationCallbackHandle, _err := _data.ReadStrongBinder()
+			_applicationCallbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_applicationCallback = NewAssociationRequestCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _applicationCallbackHandle))
+			if _applicationCallbackBinder != nil {
+				_arg_applicationCallback = NewAssociationRequestCallbackProxy(_applicationCallbackBinder)
+			}
 		}
 		var _arg_serviceCallback infra.AndroidFuture
 		{

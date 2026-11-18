@@ -1,6 +1,7 @@
 package view
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -20,6 +21,7 @@ type DisplayShape struct {
 var _ parcel.Parcelable = (*DisplayShape)(nil)
 
 func (s *DisplayShape) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteString(s.DisplayShapeSpec)

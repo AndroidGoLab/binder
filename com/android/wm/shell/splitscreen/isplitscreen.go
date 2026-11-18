@@ -112,6 +112,10 @@ func (p *SplitScreenProxy) RegisterSplitScreenListener(
 	listener ISplitScreenListener,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISplitScreen)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISplitScreen, MethodISplitScreenRegisterSplitScreenListener)
@@ -119,13 +123,17 @@ func (p *SplitScreenProxy) RegisterSplitScreenListener(
 		"Lcom/android/wm/shell/splitscreen/ISplitScreenListener;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -144,6 +152,10 @@ func (p *SplitScreenProxy) UnregisterSplitScreenListener(
 	listener ISplitScreenListener,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISplitScreen)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISplitScreen, MethodISplitScreenUnregisterSplitScreenListener)
@@ -151,13 +163,17 @@ func (p *SplitScreenProxy) UnregisterSplitScreenListener(
 		"Lcom/android/wm/shell/splitscreen/ISplitScreenListener;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -176,6 +192,10 @@ func (p *SplitScreenProxy) RegisterSplitSelectListener(
 	listener ISplitSelectListener,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISplitScreen)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISplitScreen, MethodISplitScreenRegisterSplitSelectListener)
@@ -183,13 +203,17 @@ func (p *SplitScreenProxy) RegisterSplitSelectListener(
 		"Lcom/android/wm/shell/splitscreen/ISplitSelectListener;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -208,6 +232,10 @@ func (p *SplitScreenProxy) UnregisterSplitSelectListener(
 	listener ISplitSelectListener,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISplitScreen)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISplitScreen, MethodISplitScreenUnregisterSplitSelectListener)
@@ -215,13 +243,17 @@ func (p *SplitScreenProxy) UnregisterSplitSelectListener(
 		"Lcom/android/wm/shell/splitscreen/ISplitSelectListener;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -350,7 +382,7 @@ func (p *SplitScreenProxy) StartTask(
 		_data.WriteInt32(taskId)
 		_data.WriteInt32(position)
 		_data.WriteInt32(1)
-		if _err := options.MarshalParcel(_data); _err != nil {
+		if _err := options.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -363,7 +395,7 @@ func (p *SplitScreenProxy) StartTask(
 				_data.WriteInt32(position)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := options.MarshalParcel(_data); _err != nil {
+				if _err := options.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -405,15 +437,15 @@ func (p *SplitScreenProxy) StartShortcut(
 		_data.WriteString16(shortcutId)
 		_data.WriteInt32(position)
 		_data.WriteInt32(1)
-		if _err := options.MarshalParcel(_data); _err != nil {
+		if _err := options.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := user.MarshalParcel(_data); _err != nil {
+		if _err := user.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := instanceId.MarshalParcel(_data); _err != nil {
+		if _err := instanceId.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -428,17 +460,17 @@ func (p *SplitScreenProxy) StartShortcut(
 				_data.WriteInt32(position)
 			case 3:
 				_data.WriteInt32(1)
-				if _err := options.MarshalParcel(_data); _err != nil {
+				if _err := options.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 4:
 				_data.WriteInt32(1)
-				if _err := user.MarshalParcel(_data); _err != nil {
+				if _err := user.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 5:
 				_data.WriteInt32(1)
-				if _err := instanceId.MarshalParcel(_data); _err != nil {
+				if _err := instanceId.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -464,6 +496,10 @@ func (p *SplitScreenProxy) StartIntent(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISplitScreen)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISplitScreen, MethodISplitScreenStartIntent)
@@ -477,21 +513,21 @@ func (p *SplitScreenProxy) StartIntent(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := intent.MarshalParcel(_data); _err != nil {
+		if _err := intent.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt32(1)
-		if _err := fillInIntent.MarshalParcel(_data); _err != nil {
+		if _err := fillInIntent.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(position)
 		_data.WriteInt32(1)
-		if _err := options.MarshalParcel(_data); _err != nil {
+		if _err := options.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := instanceId.MarshalParcel(_data); _err != nil {
+		if _err := instanceId.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -500,26 +536,26 @@ func (p *SplitScreenProxy) StartIntent(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := intent.MarshalParcel(_data); _err != nil {
+				if _err := intent.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteInt32(_identity.UserID)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := fillInIntent.MarshalParcel(_data); _err != nil {
+				if _err := fillInIntent.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 3:
 				_data.WriteInt32(position)
 			case 4:
 				_data.WriteInt32(1)
-				if _err := options.MarshalParcel(_data); _err != nil {
+				if _err := options.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 5:
 				_data.WriteInt32(1)
-				if _err := instanceId.MarshalParcel(_data); _err != nil {
+				if _err := instanceId.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -563,22 +599,22 @@ func (p *SplitScreenProxy) StartTasks(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(taskId1)
 		_data.WriteInt32(1)
-		if _err := options1.MarshalParcel(_data); _err != nil {
+		if _err := options1.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(taskId2)
 		_data.WriteInt32(1)
-		if _err := options2.MarshalParcel(_data); _err != nil {
+		if _err := options2.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(splitPosition)
 		_data.WriteInt32(snapPosition)
 		_data.WriteInt32(1)
-		if _err := remoteTransition.MarshalParcel(_data); _err != nil {
+		if _err := remoteTransition.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := instanceId.MarshalParcel(_data); _err != nil {
+		if _err := instanceId.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -589,14 +625,14 @@ func (p *SplitScreenProxy) StartTasks(
 				_data.WriteInt32(taskId1)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := options1.MarshalParcel(_data); _err != nil {
+				if _err := options1.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
 				_data.WriteInt32(taskId2)
 			case 3:
 				_data.WriteInt32(1)
-				if _err := options2.MarshalParcel(_data); _err != nil {
+				if _err := options2.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 4:
@@ -605,12 +641,12 @@ func (p *SplitScreenProxy) StartTasks(
 				_data.WriteInt32(snapPosition)
 			case 6:
 				_data.WriteInt32(1)
-				if _err := remoteTransition.MarshalParcel(_data); _err != nil {
+				if _err := remoteTransition.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 7:
 				_data.WriteInt32(1)
-				if _err := instanceId.MarshalParcel(_data); _err != nil {
+				if _err := instanceId.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -639,6 +675,10 @@ func (p *SplitScreenProxy) StartIntentAndTask(
 	instanceId logging.InstanceId,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISplitScreen)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISplitScreen, MethodISplitScreenStartIntentAndTask)
@@ -655,27 +695,27 @@ func (p *SplitScreenProxy) StartIntentAndTask(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := pendingIntent.MarshalParcel(_data); _err != nil {
+		if _err := pendingIntent.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(userId1)
 		_data.WriteInt32(1)
-		if _err := options1.MarshalParcel(_data); _err != nil {
+		if _err := options1.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(taskId)
 		_data.WriteInt32(1)
-		if _err := options2.MarshalParcel(_data); _err != nil {
+		if _err := options2.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(sidePosition)
 		_data.WriteInt32(snapPosition)
 		_data.WriteInt32(1)
-		if _err := remoteTransition.MarshalParcel(_data); _err != nil {
+		if _err := remoteTransition.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := instanceId.MarshalParcel(_data); _err != nil {
+		if _err := instanceId.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -684,21 +724,21 @@ func (p *SplitScreenProxy) StartIntentAndTask(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := pendingIntent.MarshalParcel(_data); _err != nil {
+				if _err := pendingIntent.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteInt32(userId1)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := options1.MarshalParcel(_data); _err != nil {
+				if _err := options1.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 3:
 				_data.WriteInt32(taskId)
 			case 4:
 				_data.WriteInt32(1)
-				if _err := options2.MarshalParcel(_data); _err != nil {
+				if _err := options2.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 5:
@@ -707,12 +747,12 @@ func (p *SplitScreenProxy) StartIntentAndTask(
 				_data.WriteInt32(snapPosition)
 			case 7:
 				_data.WriteInt32(1)
-				if _err := remoteTransition.MarshalParcel(_data); _err != nil {
+				if _err := remoteTransition.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 8:
 				_data.WriteInt32(1)
-				if _err := instanceId.MarshalParcel(_data); _err != nil {
+				if _err := instanceId.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -755,26 +795,26 @@ func (p *SplitScreenProxy) StartShortcutAndTask(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := shortcutInfo.MarshalParcel(_data); _err != nil {
+		if _err := shortcutInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := options1.MarshalParcel(_data); _err != nil {
+		if _err := options1.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(taskId)
 		_data.WriteInt32(1)
-		if _err := options2.MarshalParcel(_data); _err != nil {
+		if _err := options2.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(splitPosition)
 		_data.WriteInt32(snapPosition)
 		_data.WriteInt32(1)
-		if _err := remoteTransition.MarshalParcel(_data); _err != nil {
+		if _err := remoteTransition.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := instanceId.MarshalParcel(_data); _err != nil {
+		if _err := instanceId.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -783,19 +823,19 @@ func (p *SplitScreenProxy) StartShortcutAndTask(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := shortcutInfo.MarshalParcel(_data); _err != nil {
+				if _err := shortcutInfo.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := options1.MarshalParcel(_data); _err != nil {
+				if _err := options1.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
 				_data.WriteInt32(taskId)
 			case 3:
 				_data.WriteInt32(1)
-				if _err := options2.MarshalParcel(_data); _err != nil {
+				if _err := options2.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 4:
@@ -804,12 +844,12 @@ func (p *SplitScreenProxy) StartShortcutAndTask(
 				_data.WriteInt32(snapPosition)
 			case 6:
 				_data.WriteInt32(1)
-				if _err := remoteTransition.MarshalParcel(_data); _err != nil {
+				if _err := remoteTransition.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 7:
 				_data.WriteInt32(1)
-				if _err := instanceId.MarshalParcel(_data); _err != nil {
+				if _err := instanceId.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -853,22 +893,22 @@ func (p *SplitScreenProxy) StartTasksWithLegacyTransition(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(taskId1)
 		_data.WriteInt32(1)
-		if _err := options1.MarshalParcel(_data); _err != nil {
+		if _err := options1.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(taskId2)
 		_data.WriteInt32(1)
-		if _err := options2.MarshalParcel(_data); _err != nil {
+		if _err := options2.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(splitPosition)
 		_data.WriteInt32(snapPosition)
 		_data.WriteInt32(1)
-		if _err := adapter.MarshalParcel(_data); _err != nil {
+		if _err := adapter.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := instanceId.MarshalParcel(_data); _err != nil {
+		if _err := instanceId.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -879,14 +919,14 @@ func (p *SplitScreenProxy) StartTasksWithLegacyTransition(
 				_data.WriteInt32(taskId1)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := options1.MarshalParcel(_data); _err != nil {
+				if _err := options1.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
 				_data.WriteInt32(taskId2)
 			case 3:
 				_data.WriteInt32(1)
-				if _err := options2.MarshalParcel(_data); _err != nil {
+				if _err := options2.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 4:
@@ -895,12 +935,12 @@ func (p *SplitScreenProxy) StartTasksWithLegacyTransition(
 				_data.WriteInt32(snapPosition)
 			case 6:
 				_data.WriteInt32(1)
-				if _err := adapter.MarshalParcel(_data); _err != nil {
+				if _err := adapter.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 7:
 				_data.WriteInt32(1)
-				if _err := instanceId.MarshalParcel(_data); _err != nil {
+				if _err := instanceId.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -929,6 +969,10 @@ func (p *SplitScreenProxy) StartIntentAndTaskWithLegacyTransition(
 	instanceId logging.InstanceId,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISplitScreen)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISplitScreen, MethodISplitScreenStartIntentAndTaskWithLegacyTransition)
@@ -945,27 +989,27 @@ func (p *SplitScreenProxy) StartIntentAndTaskWithLegacyTransition(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := pendingIntent.MarshalParcel(_data); _err != nil {
+		if _err := pendingIntent.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(userId1)
 		_data.WriteInt32(1)
-		if _err := options1.MarshalParcel(_data); _err != nil {
+		if _err := options1.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(taskId)
 		_data.WriteInt32(1)
-		if _err := options2.MarshalParcel(_data); _err != nil {
+		if _err := options2.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(splitPosition)
 		_data.WriteInt32(snapPosition)
 		_data.WriteInt32(1)
-		if _err := adapter.MarshalParcel(_data); _err != nil {
+		if _err := adapter.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := instanceId.MarshalParcel(_data); _err != nil {
+		if _err := instanceId.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -974,21 +1018,21 @@ func (p *SplitScreenProxy) StartIntentAndTaskWithLegacyTransition(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := pendingIntent.MarshalParcel(_data); _err != nil {
+				if _err := pendingIntent.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteInt32(userId1)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := options1.MarshalParcel(_data); _err != nil {
+				if _err := options1.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 3:
 				_data.WriteInt32(taskId)
 			case 4:
 				_data.WriteInt32(1)
-				if _err := options2.MarshalParcel(_data); _err != nil {
+				if _err := options2.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 5:
@@ -997,12 +1041,12 @@ func (p *SplitScreenProxy) StartIntentAndTaskWithLegacyTransition(
 				_data.WriteInt32(snapPosition)
 			case 7:
 				_data.WriteInt32(1)
-				if _err := adapter.MarshalParcel(_data); _err != nil {
+				if _err := adapter.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 8:
 				_data.WriteInt32(1)
-				if _err := instanceId.MarshalParcel(_data); _err != nil {
+				if _err := instanceId.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1045,26 +1089,26 @@ func (p *SplitScreenProxy) StartShortcutAndTaskWithLegacyTransition(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := shortcutInfo.MarshalParcel(_data); _err != nil {
+		if _err := shortcutInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := options1.MarshalParcel(_data); _err != nil {
+		if _err := options1.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(taskId)
 		_data.WriteInt32(1)
-		if _err := options2.MarshalParcel(_data); _err != nil {
+		if _err := options2.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(splitPosition)
 		_data.WriteInt32(snapPosition)
 		_data.WriteInt32(1)
-		if _err := adapter.MarshalParcel(_data); _err != nil {
+		if _err := adapter.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := instanceId.MarshalParcel(_data); _err != nil {
+		if _err := instanceId.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -1073,19 +1117,19 @@ func (p *SplitScreenProxy) StartShortcutAndTaskWithLegacyTransition(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := shortcutInfo.MarshalParcel(_data); _err != nil {
+				if _err := shortcutInfo.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := options1.MarshalParcel(_data); _err != nil {
+				if _err := options1.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
 				_data.WriteInt32(taskId)
 			case 3:
 				_data.WriteInt32(1)
-				if _err := options2.MarshalParcel(_data); _err != nil {
+				if _err := options2.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 4:
@@ -1094,12 +1138,12 @@ func (p *SplitScreenProxy) StartShortcutAndTaskWithLegacyTransition(
 				_data.WriteInt32(snapPosition)
 			case 6:
 				_data.WriteInt32(1)
-				if _err := adapter.MarshalParcel(_data); _err != nil {
+				if _err := adapter.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 7:
 				_data.WriteInt32(1)
-				if _err := instanceId.MarshalParcel(_data); _err != nil {
+				if _err := instanceId.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1131,6 +1175,10 @@ func (p *SplitScreenProxy) StartIntentsWithLegacyTransition(
 	instanceId logging.InstanceId,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISplitScreen)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISplitScreen, MethodISplitScreenStartIntentsWithLegacyTransition)
@@ -1150,39 +1198,39 @@ func (p *SplitScreenProxy) StartIntentsWithLegacyTransition(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := pendingIntent1.MarshalParcel(_data); _err != nil {
+		if _err := pendingIntent1.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(userId1)
 		_data.WriteInt32(1)
-		if _err := shortcutInfo1.MarshalParcel(_data); _err != nil {
+		if _err := shortcutInfo1.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := options1.MarshalParcel(_data); _err != nil {
+		if _err := options1.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := pendingIntent2.MarshalParcel(_data); _err != nil {
+		if _err := pendingIntent2.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(userId2)
 		_data.WriteInt32(1)
-		if _err := shortcutInfo2.MarshalParcel(_data); _err != nil {
+		if _err := shortcutInfo2.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := options2.MarshalParcel(_data); _err != nil {
+		if _err := options2.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(splitPosition)
 		_data.WriteInt32(snapPosition)
 		_data.WriteInt32(1)
-		if _err := adapter.MarshalParcel(_data); _err != nil {
+		if _err := adapter.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := instanceId.MarshalParcel(_data); _err != nil {
+		if _err := instanceId.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -1191,36 +1239,36 @@ func (p *SplitScreenProxy) StartIntentsWithLegacyTransition(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := pendingIntent1.MarshalParcel(_data); _err != nil {
+				if _err := pendingIntent1.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteInt32(userId1)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := shortcutInfo1.MarshalParcel(_data); _err != nil {
+				if _err := shortcutInfo1.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 3:
 				_data.WriteInt32(1)
-				if _err := options1.MarshalParcel(_data); _err != nil {
+				if _err := options1.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 4:
 				_data.WriteInt32(1)
-				if _err := pendingIntent2.MarshalParcel(_data); _err != nil {
+				if _err := pendingIntent2.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 5:
 				_data.WriteInt32(userId2)
 			case 6:
 				_data.WriteInt32(1)
-				if _err := shortcutInfo2.MarshalParcel(_data); _err != nil {
+				if _err := shortcutInfo2.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 7:
 				_data.WriteInt32(1)
-				if _err := options2.MarshalParcel(_data); _err != nil {
+				if _err := options2.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 8:
@@ -1229,12 +1277,12 @@ func (p *SplitScreenProxy) StartIntentsWithLegacyTransition(
 				_data.WriteInt32(snapPosition)
 			case 10:
 				_data.WriteInt32(1)
-				if _err := adapter.MarshalParcel(_data); _err != nil {
+				if _err := adapter.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 11:
 				_data.WriteInt32(1)
-				if _err := instanceId.MarshalParcel(_data); _err != nil {
+				if _err := instanceId.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1266,6 +1314,10 @@ func (p *SplitScreenProxy) StartIntents(
 	instanceId logging.InstanceId,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISplitScreen)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISplitScreen, MethodISplitScreenStartIntents)
@@ -1285,39 +1337,39 @@ func (p *SplitScreenProxy) StartIntents(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := pendingIntent1.MarshalParcel(_data); _err != nil {
+		if _err := pendingIntent1.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(userId1)
 		_data.WriteInt32(1)
-		if _err := shortcutInfo1.MarshalParcel(_data); _err != nil {
+		if _err := shortcutInfo1.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := options1.MarshalParcel(_data); _err != nil {
+		if _err := options1.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := pendingIntent2.MarshalParcel(_data); _err != nil {
+		if _err := pendingIntent2.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(userId2)
 		_data.WriteInt32(1)
-		if _err := shortcutInfo2.MarshalParcel(_data); _err != nil {
+		if _err := shortcutInfo2.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := options2.MarshalParcel(_data); _err != nil {
+		if _err := options2.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(splitPosition)
 		_data.WriteInt32(snapPosition)
 		_data.WriteInt32(1)
-		if _err := remoteTransition.MarshalParcel(_data); _err != nil {
+		if _err := remoteTransition.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := instanceId.MarshalParcel(_data); _err != nil {
+		if _err := instanceId.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -1326,36 +1378,36 @@ func (p *SplitScreenProxy) StartIntents(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := pendingIntent1.MarshalParcel(_data); _err != nil {
+				if _err := pendingIntent1.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteInt32(userId1)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := shortcutInfo1.MarshalParcel(_data); _err != nil {
+				if _err := shortcutInfo1.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 3:
 				_data.WriteInt32(1)
-				if _err := options1.MarshalParcel(_data); _err != nil {
+				if _err := options1.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 4:
 				_data.WriteInt32(1)
-				if _err := pendingIntent2.MarshalParcel(_data); _err != nil {
+				if _err := pendingIntent2.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 5:
 				_data.WriteInt32(userId2)
 			case 6:
 				_data.WriteInt32(1)
-				if _err := shortcutInfo2.MarshalParcel(_data); _err != nil {
+				if _err := shortcutInfo2.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 7:
 				_data.WriteInt32(1)
-				if _err := options2.MarshalParcel(_data); _err != nil {
+				if _err := options2.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 8:
@@ -1364,12 +1416,12 @@ func (p *SplitScreenProxy) StartIntents(
 				_data.WriteInt32(snapPosition)
 			case 10:
 				_data.WriteInt32(1)
-				if _err := remoteTransition.MarshalParcel(_data); _err != nil {
+				if _err := remoteTransition.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 11:
 				_data.WriteInt32(1)
-				if _err := instanceId.MarshalParcel(_data); _err != nil {
+				if _err := instanceId.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1404,7 +1456,7 @@ func (p *SplitScreenProxy) OnGoingToRecentsLegacy(
 			_data.WriteInt32(int32(len(appTargets)))
 			for _, _item := range appTargets {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -1420,7 +1472,7 @@ func (p *SplitScreenProxy) OnGoingToRecentsLegacy(
 					_data.WriteInt32(int32(len(appTargets)))
 					for _, _item := range appTargets {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _result, _err
 						}
 					}
@@ -1466,6 +1518,7 @@ func (p *SplitScreenProxy) OnGoingToRecentsLegacy(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1488,7 +1541,7 @@ func (p *SplitScreenProxy) OnStartingSplitLegacy(
 			_data.WriteInt32(int32(len(appTargets)))
 			for _, _item := range appTargets {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -1504,7 +1557,7 @@ func (p *SplitScreenProxy) OnStartingSplitLegacy(
 					_data.WriteInt32(int32(len(appTargets)))
 					for _, _item := range appTargets {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _result, _err
 						}
 					}
@@ -1550,6 +1603,7 @@ func (p *SplitScreenProxy) OnStartingSplitLegacy(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1595,44 +1649,52 @@ func (s *SplitScreenStub) OnTransaction(
 	case TransactionISplitScreenRegisterSplitScreenListener:
 		var _arg_listener ISplitScreenListener
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = NewSplitScreenListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = NewSplitScreenListenerProxy(_listenerBinder)
+			}
 		}
 		_err := s.Impl.RegisterSplitScreenListener(ctx, _arg_listener)
 		return nil, _err
 	case TransactionISplitScreenUnregisterSplitScreenListener:
 		var _arg_listener ISplitScreenListener
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = NewSplitScreenListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = NewSplitScreenListenerProxy(_listenerBinder)
+			}
 		}
 		_err := s.Impl.UnregisterSplitScreenListener(ctx, _arg_listener)
 		return nil, _err
 	case TransactionISplitScreenRegisterSplitSelectListener:
 		var _arg_listener ISplitSelectListener
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = NewSplitSelectListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = NewSplitSelectListenerProxy(_listenerBinder)
+			}
 		}
 		_err := s.Impl.RegisterSplitSelectListener(ctx, _arg_listener)
 		return nil, _err
 	case TransactionISplitScreenUnregisterSplitSelectListener:
 		var _arg_listener ISplitSelectListener
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = NewSplitSelectListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = NewSplitSelectListenerProxy(_listenerBinder)
+			}
 		}
 		_err := s.Impl.UnregisterSplitSelectListener(ctx, _arg_listener)
 		return nil, _err
@@ -2496,7 +2558,7 @@ func (s *SplitScreenStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -2537,7 +2599,7 @@ func (s *SplitScreenStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}

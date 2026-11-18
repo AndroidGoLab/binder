@@ -1,6 +1,7 @@
 package secureclock
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,12 +16,13 @@ type TimeStampToken struct {
 var _ parcel.Parcelable = (*TimeStampToken)(nil)
 
 func (s *TimeStampToken) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt64(s.Challenge)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.Timestamp.MarshalParcel(p); _err != nil {
+	if _err := s.Timestamp.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteByteArray(s.Mac)

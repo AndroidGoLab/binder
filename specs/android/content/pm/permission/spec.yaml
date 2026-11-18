@@ -13,12 +13,20 @@ interfaces:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: callback
               type:
                 name: RemoteCallback
+                binding:
+                    canonical: android.os.RemoteCallback
+                    package: android.os
+                    type: RemoteCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
 parcelables:
     - name: SplitPermissionInfoParcelable
       java_wire_format:

@@ -11,6 +11,8 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IInjectGlobalEvent
       descriptor: android.media.soundtrigger_middleware.IInjectGlobalEvent
       oneway: true
@@ -19,21 +21,33 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setResourceContention
           transaction_code_offset: 1
           params:
             - name: isContended
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: callback
               type:
                 name: IAcknowledgeEvent
+                binding:
+                    canonical: android.media.soundtrigger_middleware.IAcknowledgeEvent
+                    package: android.media.soundtrigger_middleware
+                    type: IAcknowledgeEvent
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: triggerOnResourcesAvailable
           transaction_code_offset: 2
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IInjectModelEvent
       descriptor: android.media.soundtrigger_middleware.IInjectModelEvent
       oneway: true
@@ -42,6 +56,8 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IInjectRecognitionEvent
       descriptor: android.media.soundtrigger_middleware.IInjectRecognitionEvent
       oneway: true
@@ -52,20 +68,30 @@ interfaces:
             - name: data
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: phraseExtras
               type:
                 name: PhraseRecognitionExtra
+                binding:
+                    canonical: android.media.soundtrigger.PhraseRecognitionExtra
+                    package: android.media.soundtrigger
+                    type: PhraseRecognitionExtra
                 is_array: true
                 is_nullable: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: triggerAbortRecognition
           transaction_code_offset: 1
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: ISoundTriggerCallback
       descriptor: android.media.soundtrigger_middleware.ISoundTriggerCallback
       oneway: true
@@ -76,46 +102,74 @@ interfaces:
             - name: modelHandle
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: event
               type:
                 name: RecognitionEventSys
+                binding:
+                    canonical: android.media.soundtrigger_middleware.RecognitionEventSys
+                    package: android.media.soundtrigger_middleware
+                    type: RecognitionEventSys
               direction: in
             - name: captureSession
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onPhraseRecognition
           transaction_code_offset: 1
           params:
             - name: modelHandle
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: event
               type:
                 name: PhraseRecognitionEventSys
+                binding:
+                    canonical: android.media.soundtrigger_middleware.PhraseRecognitionEventSys
+                    package: android.media.soundtrigger_middleware
+                    type: PhraseRecognitionEventSys
               direction: in
             - name: captureSession
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onResourcesAvailable
           transaction_code_offset: 2
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onModelUnloaded
           transaction_code_offset: 3
           params:
             - name: modelHandle
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onModuleDied
           transaction_code_offset: 4
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: ISoundTriggerInjection
       descriptor: android.media.soundtrigger_middleware.ISoundTriggerInjection
       oneway: true
@@ -126,116 +180,204 @@ interfaces:
             - name: globalInjection
               type:
                 name: IInjectGlobalEvent
+                binding:
+                    canonical: android.media.soundtrigger_middleware.IInjectGlobalEvent
+                    package: android.media.soundtrigger_middleware
+                    type: IInjectGlobalEvent
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onRestarted
           transaction_code_offset: 1
           params:
             - name: globalSession
               type:
                 name: IInjectGlobalEvent
+                binding:
+                    canonical: android.media.soundtrigger_middleware.IInjectGlobalEvent
+                    package: android.media.soundtrigger_middleware
+                    type: IInjectGlobalEvent
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onFrameworkDetached
           transaction_code_offset: 2
           params:
             - name: globalSession
               type:
                 name: IInjectGlobalEvent
+                binding:
+                    canonical: android.media.soundtrigger_middleware.IInjectGlobalEvent
+                    package: android.media.soundtrigger_middleware
+                    type: IInjectGlobalEvent
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onClientAttached
           transaction_code_offset: 3
           params:
             - name: token
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
             - name: globalSession
               type:
                 name: IInjectGlobalEvent
+                binding:
+                    canonical: android.media.soundtrigger_middleware.IInjectGlobalEvent
+                    package: android.media.soundtrigger_middleware
+                    type: IInjectGlobalEvent
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onClientDetached
           transaction_code_offset: 4
           params:
             - name: token
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onSoundModelLoaded
           transaction_code_offset: 5
           params:
             - name: model
               type:
                 name: SoundModel
+                binding:
+                    canonical: android.media.soundtrigger.SoundModel
+                    package: android.media.soundtrigger
+                    type: SoundModel
               direction: in
             - name: phrases
               type:
                 name: Phrase
+                binding:
+                    canonical: android.media.soundtrigger.Phrase
+                    package: android.media.soundtrigger
+                    type: Phrase
                 is_array: true
                 is_nullable: true
               direction: in
             - name: modelInjection
               type:
                 name: IInjectModelEvent
+                binding:
+                    canonical: android.media.soundtrigger_middleware.IInjectModelEvent
+                    package: android.media.soundtrigger_middleware
+                    type: IInjectModelEvent
             - name: globalSession
               type:
                 name: IInjectGlobalEvent
+                binding:
+                    canonical: android.media.soundtrigger_middleware.IInjectGlobalEvent
+                    package: android.media.soundtrigger_middleware
+                    type: IInjectGlobalEvent
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onParamSet
           transaction_code_offset: 6
           params:
             - name: modelParam
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: value
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: modelSession
               type:
                 name: IInjectModelEvent
+                binding:
+                    canonical: android.media.soundtrigger_middleware.IInjectModelEvent
+                    package: android.media.soundtrigger_middleware
+                    type: IInjectModelEvent
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onRecognitionStarted
           transaction_code_offset: 7
           params:
             - name: audioSessionToken
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: config
               type:
                 name: RecognitionConfig
+                binding:
+                    canonical: android.media.soundtrigger.RecognitionConfig
+                    package: android.media.soundtrigger
+                    type: RecognitionConfig
               direction: in
             - name: recognitionInjection
               type:
                 name: IInjectRecognitionEvent
+                binding:
+                    canonical: android.media.soundtrigger_middleware.IInjectRecognitionEvent
+                    package: android.media.soundtrigger_middleware
+                    type: IInjectRecognitionEvent
             - name: modelSession
               type:
                 name: IInjectModelEvent
+                binding:
+                    canonical: android.media.soundtrigger_middleware.IInjectModelEvent
+                    package: android.media.soundtrigger_middleware
+                    type: IInjectModelEvent
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onRecognitionStopped
           transaction_code_offset: 8
           params:
             - name: recognitionSession
               type:
                 name: IInjectRecognitionEvent
+                binding:
+                    canonical: android.media.soundtrigger_middleware.IInjectRecognitionEvent
+                    package: android.media.soundtrigger_middleware
+                    type: IInjectRecognitionEvent
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onSoundModelUnloaded
           transaction_code_offset: 9
           params:
             - name: modelSession
               type:
                 name: IInjectModelEvent
+                binding:
+                    canonical: android.media.soundtrigger_middleware.IInjectModelEvent
+                    package: android.media.soundtrigger_middleware
+                    type: IInjectModelEvent
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onPreempted
           transaction_code_offset: 10
           return_type:
             name: void
+            binding:
+                canonical: void
       constants:
         - name: FAKE_HAL_ARCH
           type: String
@@ -249,9 +391,17 @@ interfaces:
             - name: identity
               type:
                 name: Identity
+                binding:
+                    canonical: android.media.permission.Identity
+                    package: android.media.permission
+                    type: Identity
               direction: in
           return_type:
             name: SoundTriggerModuleDescriptor
+            binding:
+                canonical: android.media.soundtrigger_middleware.SoundTriggerModuleDescriptor
+                package: android.media.soundtrigger_middleware
+                type: SoundTriggerModuleDescriptor
             is_array: true
         - name: listModulesAsMiddleman
           transaction_code_offset: 1
@@ -259,13 +409,25 @@ interfaces:
             - name: middlemanIdentity
               type:
                 name: Identity
+                binding:
+                    canonical: android.media.permission.Identity
+                    package: android.media.permission
+                    type: Identity
               direction: in
             - name: originatorIdentity
               type:
                 name: Identity
+                binding:
+                    canonical: android.media.permission.Identity
+                    package: android.media.permission
+                    type: Identity
               direction: in
           return_type:
             name: SoundTriggerModuleDescriptor
+            binding:
+                canonical: android.media.soundtrigger_middleware.SoundTriggerModuleDescriptor
+                package: android.media.soundtrigger_middleware
+                type: SoundTriggerModuleDescriptor
             is_array: true
         - name: attachAsOriginator
           transaction_code_offset: 2
@@ -273,45 +435,85 @@ interfaces:
             - name: handle
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: identity
               type:
                 name: Identity
+                binding:
+                    canonical: android.media.permission.Identity
+                    package: android.media.permission
+                    type: Identity
               direction: in
             - name: callback
               type:
                 name: ISoundTriggerCallback
+                binding:
+                    canonical: android.media.soundtrigger_middleware.ISoundTriggerCallback
+                    package: android.media.soundtrigger_middleware
+                    type: ISoundTriggerCallback
           return_type:
             name: ISoundTriggerModule
+            binding:
+                canonical: android.media.soundtrigger_middleware.ISoundTriggerModule
+                package: android.media.soundtrigger_middleware
+                type: ISoundTriggerModule
         - name: attachAsMiddleman
           transaction_code_offset: 3
           params:
             - name: handle
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: middlemanIdentity
               type:
                 name: Identity
+                binding:
+                    canonical: android.media.permission.Identity
+                    package: android.media.permission
+                    type: Identity
               direction: in
             - name: originatorIdentity
               type:
                 name: Identity
+                binding:
+                    canonical: android.media.permission.Identity
+                    package: android.media.permission
+                    type: Identity
               direction: in
             - name: callback
               type:
                 name: ISoundTriggerCallback
+                binding:
+                    canonical: android.media.soundtrigger_middleware.ISoundTriggerCallback
+                    package: android.media.soundtrigger_middleware
+                    type: ISoundTriggerCallback
             - name: isTrusted
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: ISoundTriggerModule
+            binding:
+                canonical: android.media.soundtrigger_middleware.ISoundTriggerModule
+                package: android.media.soundtrigger_middleware
+                type: ISoundTriggerModule
         - name: attachFakeHalInjection
           transaction_code_offset: 4
           params:
             - name: injection
               type:
                 name: ISoundTriggerInjection
+                binding:
+                    canonical: android.media.soundtrigger_middleware.ISoundTriggerInjection
+                    package: android.media.soundtrigger_middleware
+                    type: ISoundTriggerInjection
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: ISoundTriggerModule
       descriptor: android.media.soundtrigger_middleware.ISoundTriggerModule
       methods:
@@ -321,109 +523,179 @@ interfaces:
             - name: model
               type:
                 name: SoundModel
+                binding:
+                    canonical: android.media.soundtrigger.SoundModel
+                    package: android.media.soundtrigger
+                    type: SoundModel
               direction: in
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: loadPhraseModel
           transaction_code_offset: 1
           params:
             - name: model
               type:
                 name: PhraseSoundModel
+                binding:
+                    canonical: android.media.soundtrigger.PhraseSoundModel
+                    package: android.media.soundtrigger
+                    type: PhraseSoundModel
               direction: in
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: unloadModel
           transaction_code_offset: 2
           params:
             - name: modelHandle
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: startRecognition
           transaction_code_offset: 3
           params:
             - name: modelHandle
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: config
               type:
                 name: RecognitionConfig
+                binding:
+                    canonical: android.media.soundtrigger.RecognitionConfig
+                    package: android.media.soundtrigger
+                    type: RecognitionConfig
               direction: in
           return_type:
             name: IBinder
+            binding:
+                canonical: IBinder
         - name: stopRecognition
           transaction_code_offset: 4
           params:
             - name: modelHandle
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: forceRecognitionEvent
           transaction_code_offset: 5
           params:
             - name: modelHandle
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setModelParameter
           transaction_code_offset: 6
           params:
             - name: modelHandle
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: modelParam
               type:
                 name: ModelParameter
+                binding:
+                    canonical: android.media.soundtrigger.ModelParameter
+                    package: android.media.soundtrigger
+                    type: ModelParameter
             - name: value
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getModelParameter
           transaction_code_offset: 7
           params:
             - name: modelHandle
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: modelParam
               type:
                 name: ModelParameter
+                binding:
+                    canonical: android.media.soundtrigger.ModelParameter
+                    package: android.media.soundtrigger
+                    type: ModelParameter
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: queryModelParameterSupport
           transaction_code_offset: 8
           params:
             - name: modelHandle
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: modelParam
               type:
                 name: ModelParameter
+                binding:
+                    canonical: android.media.soundtrigger.ModelParameter
+                    package: android.media.soundtrigger
+                    type: ModelParameter
           return_type:
             name: ModelParameterRange
+            binding:
+                canonical: android.media.soundtrigger.ModelParameterRange
+                package: android.media.soundtrigger
+                type: ModelParameterRange
           annotations:
             - nullable
         - name: detach
           transaction_code_offset: 9
           return_type:
             name: void
+            binding:
+                canonical: void
 parcelables:
     - name: PhraseRecognitionEventSys
       fields:
         - name: phraseRecognitionEvent
           type:
             name: PhraseRecognitionEvent
+            binding:
+                canonical: android.media.soundtrigger.PhraseRecognitionEvent
+                package: android.media.soundtrigger
+                type: PhraseRecognitionEvent
         - name: halEventReceivedMillis
           type:
             name: long
+            binding:
+                canonical: long
           default_value: "-1"
         - name: token
           type:
             name: IBinder
+            binding:
+                canonical: IBinder
       annotations:
         - JavaDerive
     - name: RecognitionEventSys
@@ -431,13 +703,21 @@ parcelables:
         - name: recognitionEvent
           type:
             name: RecognitionEvent
+            binding:
+                canonical: android.media.soundtrigger.RecognitionEvent
+                package: android.media.soundtrigger
+                type: RecognitionEvent
         - name: halEventReceivedMillis
           type:
             name: long
+            binding:
+                canonical: long
           default_value: "-1"
         - name: token
           type:
             name: IBinder
+            binding:
+                canonical: IBinder
       annotations:
         - JavaDerive
     - name: SoundTriggerModuleDescriptor
@@ -445,8 +725,14 @@ parcelables:
         - name: handle
           type:
             name: int
+            binding:
+                canonical: int
         - name: properties
           type:
             name: Properties
+            binding:
+                canonical: android.media.soundtrigger.Properties
+                package: android.media.soundtrigger
+                type: Properties
       annotations:
         - JavaDerive

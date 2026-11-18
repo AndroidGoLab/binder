@@ -1,6 +1,7 @@
 package supplicant
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -24,6 +25,7 @@ type QosCharacteristics struct {
 var _ parcel.Parcelable = (*QosCharacteristics)(nil)
 
 func (s *QosCharacteristics) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -39,7 +41,7 @@ func (s *QosCharacteristics) MarshalParcel(
 	p.WriteInt32(s.BurstSizeOctets)
 	p.WriteInt32(int32(s.MsduLifetimeMs))
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.MsduDeliveryInfo.MarshalParcel(p); _err != nil {
+	if _err := s.MsduDeliveryInfo.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 

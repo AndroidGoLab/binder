@@ -95,7 +95,7 @@ func (p *MediaMetricsManagerProxy) ReportPlaybackMetrics(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(sessionId)
 		_data.WriteInt32(1)
-		if _err := metrics.MarshalParcel(_data); _err != nil {
+		if _err := metrics.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(_identity.UserID)
@@ -107,7 +107,7 @@ func (p *MediaMetricsManagerProxy) ReportPlaybackMetrics(
 				_data.WriteString16(sessionId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := metrics.MarshalParcel(_data); _err != nil {
+				if _err := metrics.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
@@ -177,6 +177,7 @@ func (p *MediaMetricsManagerProxy) GetPlaybackSessionId(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -223,6 +224,7 @@ func (p *MediaMetricsManagerProxy) GetRecordingSessionId(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -244,7 +246,7 @@ func (p *MediaMetricsManagerProxy) ReportNetworkEvent(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(sessionId)
 		_data.WriteInt32(1)
-		if _err := event.MarshalParcel(_data); _err != nil {
+		if _err := event.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(_identity.UserID)
@@ -256,7 +258,7 @@ func (p *MediaMetricsManagerProxy) ReportNetworkEvent(
 				_data.WriteString16(sessionId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := event.MarshalParcel(_data); _err != nil {
+				if _err := event.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
@@ -301,7 +303,7 @@ func (p *MediaMetricsManagerProxy) ReportPlaybackErrorEvent(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(sessionId)
 		_data.WriteInt32(1)
-		if _err := event.MarshalParcel(_data); _err != nil {
+		if _err := event.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(_identity.UserID)
@@ -313,7 +315,7 @@ func (p *MediaMetricsManagerProxy) ReportPlaybackErrorEvent(
 				_data.WriteString16(sessionId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := event.MarshalParcel(_data); _err != nil {
+				if _err := event.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
@@ -358,7 +360,7 @@ func (p *MediaMetricsManagerProxy) ReportPlaybackStateEvent(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(sessionId)
 		_data.WriteInt32(1)
-		if _err := event.MarshalParcel(_data); _err != nil {
+		if _err := event.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(_identity.UserID)
@@ -370,7 +372,7 @@ func (p *MediaMetricsManagerProxy) ReportPlaybackStateEvent(
 				_data.WriteString16(sessionId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := event.MarshalParcel(_data); _err != nil {
+				if _err := event.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
@@ -415,7 +417,7 @@ func (p *MediaMetricsManagerProxy) ReportTrackChangeEvent(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(sessionId)
 		_data.WriteInt32(1)
-		if _err := event.MarshalParcel(_data); _err != nil {
+		if _err := event.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(_identity.UserID)
@@ -427,7 +429,7 @@ func (p *MediaMetricsManagerProxy) ReportTrackChangeEvent(
 				_data.WriteString16(sessionId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := event.MarshalParcel(_data); _err != nil {
+				if _err := event.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
@@ -472,7 +474,7 @@ func (p *MediaMetricsManagerProxy) ReportEditingEndedEvent(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(sessionId)
 		_data.WriteInt32(1)
-		if _err := event.MarshalParcel(_data); _err != nil {
+		if _err := event.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(_identity.UserID)
@@ -484,7 +486,7 @@ func (p *MediaMetricsManagerProxy) ReportEditingEndedEvent(
 				_data.WriteString16(sessionId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := event.MarshalParcel(_data); _err != nil {
+				if _err := event.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
@@ -554,6 +556,7 @@ func (p *MediaMetricsManagerProxy) GetTranscodingSessionId(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -600,6 +603,7 @@ func (p *MediaMetricsManagerProxy) GetEditingSessionId(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -646,6 +650,7 @@ func (p *MediaMetricsManagerProxy) GetBundleSessionId(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -667,7 +672,7 @@ func (p *MediaMetricsManagerProxy) ReportBundleMetrics(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(sessionId)
 		_data.WriteInt32(1)
-		if _err := metrics.MarshalParcel(_data); _err != nil {
+		if _err := metrics.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(_identity.UserID)
@@ -679,7 +684,7 @@ func (p *MediaMetricsManagerProxy) ReportBundleMetrics(
 				_data.WriteString16(sessionId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := metrics.MarshalParcel(_data); _err != nil {
+				if _err := metrics.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:

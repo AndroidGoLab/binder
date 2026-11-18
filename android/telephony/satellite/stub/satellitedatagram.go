@@ -1,6 +1,7 @@
 package stub
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -13,6 +14,7 @@ type SatelliteDatagram struct {
 var _ parcel.Parcelable = (*SatelliteDatagram)(nil)
 
 func (s *SatelliteDatagram) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

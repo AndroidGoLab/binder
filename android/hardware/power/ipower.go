@@ -144,6 +144,7 @@ func (p *PowerProxy) IsModeSupported(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -227,6 +228,7 @@ func (p *PowerProxy) IsBoostSupported(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -239,6 +241,10 @@ func (p *PowerProxy) CreateHintSession(
 ) (IPowerHintSession, error) {
 	var _result IPowerHintSession
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPower)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPower, MethodIPowerCreateHintSession)
@@ -293,16 +299,24 @@ func (p *PowerProxy) CreateHintSession(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
 
-	_handle, _err := _reply.ReadStrongBinder()
+	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
 		return _result, _err
 	}
-	_result = NewPowerHintSessionProxy(binder.NewProxyBinder(p.Remote.Transport(), p.Remote.Identity(), _handle))
+	if _binder != nil {
+		_result = NewPowerHintSessionProxy(_binder)
+	}
+
 	return _result, nil
 }
 
@@ -333,6 +347,7 @@ func (p *PowerProxy) GetHintSessionPreferredRate(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -347,6 +362,10 @@ func (p *PowerProxy) CreateHintSessionWithConfig(
 ) (IPowerHintSession, error) {
 	var _result IPowerHintSession
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPower)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPower, MethodIPowerCreateHintSessionWithConfig)
@@ -405,9 +424,22 @@ func (p *PowerProxy) CreateHintSessionWithConfig(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
+	}
+
+	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
+	if _err != nil {
+		return _result, _err
+	}
+	if _binder != nil {
+		_result = NewPowerHintSessionProxy(_binder)
 	}
 	{
 		_nullInd, _err := _reply.ReadInt32()
@@ -421,11 +453,6 @@ func (p *PowerProxy) CreateHintSessionWithConfig(
 		}
 	}
 
-	_handle, _err := _reply.ReadStrongBinder()
-	if _err != nil {
-		return _result, _err
-	}
-	_result = NewPowerHintSessionProxy(binder.NewProxyBinder(p.Remote.Transport(), p.Remote.Identity(), _handle))
 	return _result, nil
 }
 
@@ -482,6 +509,7 @@ func (p *PowerProxy) GetSessionChannel(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -633,12 +661,25 @@ func (s *PowerStub) OnTransaction(
 		}
 		_result, _err := s.Impl.CreateHintSession(ctx, _arg_tgid, _arg_uid, _arg_threadIds, _arg_durationNanos)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		binder.WriteBinderToParcel(ctx, _reply, _result.AsBinder(), s.Transport)
+		if _err := binder.WriteBinderToParcel(ctx, _reply, binder.InterfaceBinder(_result), s.Transport); _err != nil {
+			return nil, _err
+		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIPowerGetHintSessionPreferredRate:
 		_result, _err := s.Impl.GetHintSessionPreferredRate(ctx)
@@ -690,16 +731,29 @@ func (s *PowerStub) OnTransaction(
 		var _arg_config SessionConfig
 		_result, _err := s.Impl.CreateHintSessionWithConfig(ctx, _arg_tgid, _arg_uid, _arg_threadIds, _arg_durationNanos, _arg_tag, _arg_config)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		binder.WriteBinderToParcel(ctx, _reply, _result.AsBinder(), s.Transport)
-		_reply.WriteInt32(1)
-		if _err := _arg_config.MarshalParcel(_reply); _err != nil {
+		if _err := binder.WriteBinderToParcel(ctx, _reply, binder.InterfaceBinder(_result), s.Transport); _err != nil {
 			return nil, _err
 		}
+		_reply.WriteInt32(1)
+		if _err := _arg_config.MarshalParcel(ctx, _reply); _err != nil {
+			return nil, _err
+		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIPowerGetSessionChannel:
 		_arg_tgid, _err := _data.ReadInt32()
@@ -718,7 +772,7 @@ func (s *PowerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil

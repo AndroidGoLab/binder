@@ -13,9 +13,15 @@ interfaces:
             - name: result
               type:
                 name: RemoteLockscreenValidationResult
+                binding:
+                    canonical: android.app.RemoteLockscreenValidationResult
+                    package: android.app
+                    type: RemoteLockscreenValidationResult
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onFailure
           transaction_code_offset: 1
           oneway: true
@@ -23,9 +29,13 @@ interfaces:
             - name: message
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IRemoteLockscreenValidationService
       descriptor: android.service.remotelockscreenvalidation.IRemoteLockscreenValidationService
       methods:
@@ -35,11 +45,19 @@ interfaces:
             - name: guess
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: callback
               type:
                 name: IRemoteLockscreenValidationCallback
+                binding:
+                    canonical: android.service.remotelockscreenvalidation.IRemoteLockscreenValidationCallback
+                    package: android.service.remotelockscreenvalidation
+                    type: IRemoteLockscreenValidationCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void

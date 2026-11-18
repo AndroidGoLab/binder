@@ -1,6 +1,7 @@
 package usage
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -18,6 +19,7 @@ type ExternalStorageStats struct {
 var _ parcel.Parcelable = (*ExternalStorageStats)(nil)
 
 func (s *ExternalStorageStats) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt64(s.TotalBytes)

@@ -389,6 +389,7 @@ func (p *UserManagerProxy) GetCredentialOwnerProfile(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -435,6 +436,7 @@ func (p *UserManagerProxy) GetProfileParentId(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -496,6 +498,7 @@ func (p *UserManagerProxy) CreateUserWithThrow(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -547,6 +550,7 @@ func (p *UserManagerProxy) PreCreateUserWithThrow(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -632,6 +636,7 @@ func (p *UserManagerProxy) CreateProfileForUserWithThrow(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -688,6 +693,7 @@ func (p *UserManagerProxy) CreateRestrictedProfileWithThrow(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -747,6 +753,7 @@ func (p *UserManagerProxy) GetPreInstallableSystemPackages(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -957,6 +964,7 @@ func (p *UserManagerProxy) RemoveUser(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1003,6 +1011,7 @@ func (p *UserManagerProxy) RemoveUserEvenWhenDisallowed(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1068,7 +1077,7 @@ func (p *UserManagerProxy) SetUserIcon(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt32(1)
-		if _err := icon.MarshalParcel(_data); _err != nil {
+		if _err := icon.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -1079,7 +1088,7 @@ func (p *UserManagerProxy) SetUserIcon(
 				_data.WriteInt32(_identity.UserID)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := icon.MarshalParcel(_data); _err != nil {
+				if _err := icon.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1147,6 +1156,7 @@ func (p *UserManagerProxy) GetUserIcon(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1182,6 +1192,7 @@ func (p *UserManagerProxy) GetPrimaryUser(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1212,6 +1223,7 @@ func (p *UserManagerProxy) GetMainUserId(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1242,6 +1254,7 @@ func (p *UserManagerProxy) GetCommunalProfileId(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1272,6 +1285,7 @@ func (p *UserManagerProxy) GetPreviousFullUserToEnterForeground(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1346,6 +1360,7 @@ func (p *UserManagerProxy) GetUsers(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1415,6 +1430,7 @@ func (p *UserManagerProxy) GetProfiles(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1479,6 +1495,7 @@ func (p *UserManagerProxy) GetProfileIds(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1525,6 +1542,7 @@ func (p *UserManagerProxy) IsUserTypeEnabled(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1571,6 +1589,7 @@ func (p *UserManagerProxy) CanAddMoreUsersOfType(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1617,6 +1636,7 @@ func (p *UserManagerProxy) GetRemainingCreatableUserCount(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1668,6 +1688,7 @@ func (p *UserManagerProxy) GetRemainingCreatableProfileCount(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1724,6 +1745,7 @@ func (p *UserManagerProxy) CanAddMoreProfilesToUser(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1775,6 +1797,7 @@ func (p *UserManagerProxy) CanAddMoreManagedProfiles(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1826,6 +1849,7 @@ func (p *UserManagerProxy) GetProfileParent(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1877,6 +1901,7 @@ func (p *UserManagerProxy) IsSameProfileGroup(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1907,6 +1932,7 @@ func (p *UserManagerProxy) IsHeadlessSystemUserMode(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1958,6 +1984,7 @@ func (p *UserManagerProxy) IsUserOfType(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2009,6 +2036,7 @@ func (p *UserManagerProxy) GetUserInfo(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -2060,6 +2088,7 @@ func (p *UserManagerProxy) GetUserPropertiesCopy(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -2106,6 +2135,7 @@ func (p *UserManagerProxy) GetUserAccount(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2198,6 +2228,7 @@ func (p *UserManagerProxy) GetUserCreationTime(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2244,6 +2275,7 @@ func (p *UserManagerProxy) GetUserSwitchability(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2295,6 +2327,7 @@ func (p *UserManagerProxy) IsUserSwitcherEnabled(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2341,6 +2374,7 @@ func (p *UserManagerProxy) IsRestricted(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2387,6 +2421,7 @@ func (p *UserManagerProxy) CanHaveRestrictedProfile(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2433,6 +2468,7 @@ func (p *UserManagerProxy) GetUserSerialNumber(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2479,6 +2515,7 @@ func (p *UserManagerProxy) GetUserHandle(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2530,6 +2567,7 @@ func (p *UserManagerProxy) GetUserRestrictionSource(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2599,6 +2637,7 @@ func (p *UserManagerProxy) GetUserRestrictionSources(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -2650,6 +2689,7 @@ func (p *UserManagerProxy) GetUserRestrictions(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -2701,6 +2741,7 @@ func (p *UserManagerProxy) HasBaseUserRestriction(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2752,6 +2793,7 @@ func (p *UserManagerProxy) HasUserRestriction(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2798,6 +2840,7 @@ func (p *UserManagerProxy) HasUserRestrictionOnAnyUser(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2858,6 +2901,7 @@ func (p *UserManagerProxy) IsSettingRestrictedForUser(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2866,6 +2910,10 @@ func (p *UserManagerProxy) AddUserRestrictionsListener(
 	listener IUserRestrictionsListener,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIUserManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUserManager, MethodIUserManagerAddUserRestrictionsListener)
@@ -2873,13 +2921,17 @@ func (p *UserManagerProxy) AddUserRestrictionsListener(
 		"Landroid/os/IUserRestrictionsListener;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -2894,6 +2946,11 @@ func (p *UserManagerProxy) AddUserRestrictionsListener(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -2971,7 +3028,7 @@ func (p *UserManagerProxy) SetApplicationRestrictions(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(1)
-		if _err := restrictions.MarshalParcel(_data); _err != nil {
+		if _err := restrictions.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(_identity.UserID)
@@ -2983,7 +3040,7 @@ func (p *UserManagerProxy) SetApplicationRestrictions(
 				_data.WriteString16(packageName)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := restrictions.MarshalParcel(_data); _err != nil {
+				if _err := restrictions.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
@@ -3058,6 +3115,7 @@ func (p *UserManagerProxy) GetApplicationRestrictions(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -3114,6 +3172,7 @@ func (p *UserManagerProxy) GetApplicationRestrictionsForUser(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -3130,7 +3189,7 @@ func (p *UserManagerProxy) SetDefaultGuestRestrictions(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := restrictions.MarshalParcel(_data); _err != nil {
+		if _err := restrictions.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -3139,7 +3198,7 @@ func (p *UserManagerProxy) SetDefaultGuestRestrictions(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := restrictions.MarshalParcel(_data); _err != nil {
+				if _err := restrictions.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -3196,6 +3255,7 @@ func (p *UserManagerProxy) GetDefaultGuestRestrictions(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -3247,6 +3307,7 @@ func (p *UserManagerProxy) RemoveUserWhenPossible(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -3293,6 +3354,7 @@ func (p *UserManagerProxy) MarkGuestForDeletion(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -3341,6 +3403,7 @@ func (p *UserManagerProxy) GetGuestUsers(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -3387,6 +3450,7 @@ func (p *UserManagerProxy) IsQuietModeEnabled(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -3419,13 +3483,13 @@ func (p *UserManagerProxy) CreateUserWithAttributes(
 		_data.WriteString16(userType)
 		_data.WriteInt32(flags)
 		_data.WriteInt32(1)
-		if _err := userIcon.MarshalParcel(_data); _err != nil {
+		if _err := userIcon.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(accountName)
 		_data.WriteString16(accountType)
 		_data.WriteInt32(1)
-		if _err := accountOptions.MarshalParcel(_data); _err != nil {
+		if _err := accountOptions.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -3440,7 +3504,7 @@ func (p *UserManagerProxy) CreateUserWithAttributes(
 				_data.WriteInt32(flags)
 			case 3:
 				_data.WriteInt32(1)
-				if _err := userIcon.MarshalParcel(_data); _err != nil {
+				if _err := userIcon.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 4:
@@ -3449,7 +3513,7 @@ func (p *UserManagerProxy) CreateUserWithAttributes(
 				_data.WriteString16(accountType)
 			case 6:
 				_data.WriteInt32(1)
-				if _err := accountOptions.MarshalParcel(_data); _err != nil {
+				if _err := accountOptions.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -3480,6 +3544,7 @@ func (p *UserManagerProxy) CreateUserWithAttributes(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -3507,7 +3572,7 @@ func (p *UserManagerProxy) SetSeedAccountData(
 		_data.WriteString16(accountName)
 		_data.WriteString16(accountType)
 		_data.WriteInt32(1)
-		if _err := accountOptions.MarshalParcel(_data); _err != nil {
+		if _err := accountOptions.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteBool(persist)
@@ -3523,7 +3588,7 @@ func (p *UserManagerProxy) SetSeedAccountData(
 				_data.WriteString16(accountType)
 			case 3:
 				_data.WriteInt32(1)
-				if _err := accountOptions.MarshalParcel(_data); _err != nil {
+				if _err := accountOptions.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 4:
@@ -3593,6 +3658,7 @@ func (p *UserManagerProxy) GetSeedAccountName(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -3639,6 +3705,7 @@ func (p *UserManagerProxy) GetSeedAccountType(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -3690,6 +3757,7 @@ func (p *UserManagerProxy) GetSeedAccountOptions(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -3782,6 +3850,7 @@ func (p *UserManagerProxy) SomeUserHasSeedAccount(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -3833,6 +3902,7 @@ func (p *UserManagerProxy) SomeUserHasAccount(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -3879,6 +3949,7 @@ func (p *UserManagerProxy) GetProfileType(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -3925,6 +3996,7 @@ func (p *UserManagerProxy) IsDemoUser(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -3971,6 +4043,7 @@ func (p *UserManagerProxy) IsAdminUser(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -4017,6 +4090,7 @@ func (p *UserManagerProxy) IsPreCreated(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -4102,6 +4176,7 @@ func (p *UserManagerProxy) CreateProfileForUserEvenWhenDisallowedWithThrow(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -4148,6 +4223,7 @@ func (p *UserManagerProxy) IsUserUnlockingOrUnlocked(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -4194,6 +4270,7 @@ func (p *UserManagerProxy) GetUserIconBadgeResId(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -4240,6 +4317,7 @@ func (p *UserManagerProxy) GetUserBadgeResId(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -4286,6 +4364,7 @@ func (p *UserManagerProxy) GetUserBadgeNoBackgroundResId(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -4332,6 +4411,7 @@ func (p *UserManagerProxy) GetUserBadgeLabelResId(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -4378,6 +4458,7 @@ func (p *UserManagerProxy) GetUserBadgeColorResId(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -4424,6 +4505,7 @@ func (p *UserManagerProxy) GetUserBadgeDarkColorResId(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -4470,6 +4552,7 @@ func (p *UserManagerProxy) GetUserStatusBarIconResId(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -4516,6 +4599,7 @@ func (p *UserManagerProxy) HasBadge(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -4562,6 +4646,7 @@ func (p *UserManagerProxy) GetProfileLabelResId(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -4608,6 +4693,7 @@ func (p *UserManagerProxy) IsUserUnlocked(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -4654,6 +4740,7 @@ func (p *UserManagerProxy) IsUserRunning(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -4700,6 +4787,7 @@ func (p *UserManagerProxy) IsUserForeground(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -4746,6 +4834,7 @@ func (p *UserManagerProxy) IsUserVisible(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -4789,6 +4878,7 @@ func (p *UserManagerProxy) GetVisibleUsers(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -4819,6 +4909,7 @@ func (p *UserManagerProxy) GetMainDisplayIdAssignedToUser(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -4849,6 +4940,7 @@ func (p *UserManagerProxy) IsForegroundUserAdmin(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -4895,6 +4987,7 @@ func (p *UserManagerProxy) IsUserNameSet(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -4941,6 +5034,7 @@ func (p *UserManagerProxy) HasRestrictedProfiles(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -4953,6 +5047,10 @@ func (p *UserManagerProxy) RequestQuietModeEnabled(
 	var _result bool
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIUserManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUserManager, MethodIUserManagerRequestQuietModeEnabled)
@@ -4968,7 +5066,7 @@ func (p *UserManagerProxy) RequestQuietModeEnabled(
 		_data.WriteBool(enableQuietMode)
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt32(1)
-		if _err := target.MarshalParcel(_data); _err != nil {
+		if _err := target.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(flags)
@@ -4984,7 +5082,7 @@ func (p *UserManagerProxy) RequestQuietModeEnabled(
 				_data.WriteInt32(_identity.UserID)
 			case 3:
 				_data.WriteInt32(1)
-				if _err := target.MarshalParcel(_data); _err != nil {
+				if _err := target.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 4:
@@ -5003,6 +5101,11 @@ func (p *UserManagerProxy) RequestQuietModeEnabled(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -5012,6 +5115,7 @@ func (p *UserManagerProxy) RequestQuietModeEnabled(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -5042,6 +5146,7 @@ func (p *UserManagerProxy) GetUserName(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -5072,6 +5177,7 @@ func (p *UserManagerProxy) GetUserStartRealtime(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -5102,6 +5208,7 @@ func (p *UserManagerProxy) GetUserUnlockRealtime(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -5153,6 +5260,7 @@ func (p *UserManagerProxy) SetUserEphemeral(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -5224,6 +5332,7 @@ func (p *UserManagerProxy) GetBootUser(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -5288,6 +5397,7 @@ func (p *UserManagerProxy) GetProfileIdsExcludingHidden(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -5361,7 +5471,7 @@ func (s *UserManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -5378,7 +5488,7 @@ func (s *UserManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -5425,7 +5535,7 @@ func (s *UserManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -5446,7 +5556,7 @@ func (s *UserManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -5607,7 +5717,7 @@ func (s *UserManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -5667,7 +5777,7 @@ func (s *UserManagerStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -5694,7 +5804,7 @@ func (s *UserManagerStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -5833,7 +5943,7 @@ func (s *UserManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -5893,7 +6003,7 @@ func (s *UserManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -5909,7 +6019,7 @@ func (s *UserManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -6077,7 +6187,7 @@ func (s *UserManagerStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -6095,7 +6205,7 @@ func (s *UserManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -6174,19 +6284,32 @@ func (s *UserManagerStub) OnTransaction(
 	case TransactionIUserManagerAddUserRestrictionsListener:
 		var _arg_listener IUserRestrictionsListener
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = NewUserRestrictionsListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = NewUserRestrictionsListenerProxy(_listenerBinder)
+			}
 		}
 		_err := s.Impl.AddUserRestrictionsListener(ctx, _arg_listener)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIUserManagerSetUserRestriction:
 		_arg_key, _err := _data.ReadString16()
@@ -6249,7 +6372,7 @@ func (s *UserManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -6269,7 +6392,7 @@ func (s *UserManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -6303,7 +6426,7 @@ func (s *UserManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -6351,7 +6474,7 @@ func (s *UserManagerStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -6423,7 +6546,7 @@ func (s *UserManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -6501,7 +6624,7 @@ func (s *UserManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -6648,7 +6771,7 @@ func (s *UserManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -6926,12 +7049,23 @@ func (s *UserManagerStub) OnTransaction(
 		}
 		_result, _err := s.Impl.RequestQuietModeEnabled(ctx, _arg_enableQuietMode, _arg_target, _arg_flags)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteBool(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIUserManagerGetUserName:
 		_result, _err := s.Impl.GetUserName(ctx)

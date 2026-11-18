@@ -13,11 +13,19 @@ interfaces:
             - name: results
               type:
                 name: List
+                binding:
+                    canonical: List
                 type_args:
                     - name: ResolverTarget
+                      binding:
+                        canonical: android.service.resolver.ResolverTarget
+                        package: android.service.resolver
+                        type: ResolverTarget
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IResolverRankerService
       descriptor: android.service.resolver.IResolverRankerService
       oneway: true
@@ -28,28 +36,50 @@ interfaces:
             - name: targets
               type:
                 name: List
+                binding:
+                    canonical: List
                 type_args:
                     - name: ResolverTarget
+                      binding:
+                        canonical: android.service.resolver.ResolverTarget
+                        package: android.service.resolver
+                        type: ResolverTarget
               direction: in
             - name: result
               type:
                 name: IResolverRankerResult
+                binding:
+                    canonical: android.service.resolver.IResolverRankerResult
+                    package: android.service.resolver
+                    type: IResolverRankerResult
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: train
           transaction_code_offset: 1
           params:
             - name: targets
               type:
                 name: List
+                binding:
+                    canonical: List
                 type_args:
                     - name: ResolverTarget
+                      binding:
+                        canonical: android.service.resolver.ResolverTarget
+                        package: android.service.resolver
+                        type: ResolverTarget
               direction: in
             - name: selectedPosition
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
 parcelables:
     - name: ResolverTarget
       java_wire_format:

@@ -1,6 +1,7 @@
 package data
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -16,6 +17,7 @@ type PcoDataInfo struct {
 var _ parcel.Parcelable = (*PcoDataInfo)(nil)
 
 func (s *PcoDataInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

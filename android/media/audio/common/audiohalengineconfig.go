@@ -1,6 +1,7 @@
 package common
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -16,6 +17,7 @@ type AudioHalEngineConfig struct {
 var _ parcel.Parcelable = (*AudioHalEngineConfig)(nil)
 
 func (s *AudioHalEngineConfig) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -26,7 +28,7 @@ func (s *AudioHalEngineConfig) MarshalParcel(
 		p.WriteInt32(int32(len(s.ProductStrategies)))
 		for _, _item := range s.ProductStrategies {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}
@@ -37,7 +39,7 @@ func (s *AudioHalEngineConfig) MarshalParcel(
 		p.WriteInt32(int32(len(s.VolumeGroups)))
 		for _, _item := range s.VolumeGroups {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}
@@ -46,7 +48,7 @@ func (s *AudioHalEngineConfig) MarshalParcel(
 		p.WriteInt32(0)
 	} else {
 		p.WriteInt32(1)
-		if _err := s.CapSpecificConfig.MarshalParcel(p); _err != nil {
+		if _err := s.CapSpecificConfig.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	}

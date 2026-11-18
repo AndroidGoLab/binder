@@ -3,16 +3,14 @@ package view
 import (
 	"context"
 	"fmt"
-	types "github.com/AndroidGoLab/binder/android/app/types"
-	content "github.com/AndroidGoLab/binder/android/content"
-	pmTypes "github.com/AndroidGoLab/binder/android/content/pm/types"
+	appTypes "github.com/AndroidGoLab/binder/android/app/types"
+	contentTypes "github.com/AndroidGoLab/binder/android/content/types"
 	graphics "github.com/AndroidGoLab/binder/android/graphics"
-	gui "github.com/AndroidGoLab/binder/android/gui"
-	os "github.com/AndroidGoLab/binder/android/os"
+	types "github.com/AndroidGoLab/binder/android/os/types"
 	displayhash "github.com/AndroidGoLab/binder/android/view/displayhash"
 	androidWindow "github.com/AndroidGoLab/binder/android/window"
 	"github.com/AndroidGoLab/binder/binder"
-	internalOs "github.com/AndroidGoLab/binder/com/android/internal_/os"
+	os "github.com/AndroidGoLab/binder/com/android/internal_/os"
 	policy "github.com/AndroidGoLab/binder/com/android/internal_/policy"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -351,12 +349,12 @@ type IWindowManager interface {
 	SetForcedDisplayScalingMode(ctx context.Context, displayId int32, mode int32) error
 	SetEventDispatching(ctx context.Context, enabled bool) error
 	IsWindowToken(ctx context.Context, binder_ binder.IBinder) (bool, error)
-	AddWindowToken(ctx context.Context, token binder.IBinder, type_ int32, displayId int32, options os.Bundle) error
+	AddWindowToken(ctx context.Context, token binder.IBinder, type_ int32, displayId int32, options types.Bundle) error
 	RemoveWindowToken(ctx context.Context, token binder.IBinder, displayId int32) error
 	SetDisplayChangeWindowController(ctx context.Context, controller IDisplayChangeWindowController) error
 	AddShellRoot(ctx context.Context, displayId int32, client IWindow, shellRootLayer int32) (SurfaceControl, error)
 	SetShellRootAccessibilityWindow(ctx context.Context, displayId int32, shellRootLayer int32, target IWindow) error
-	OverridePendingAppTransitionMultiThumbFuture(ctx context.Context, specsFuture IAppTransitionAnimationSpecsFuture, startedCallback os.IRemoteCallback, scaleUp bool, displayId int32) error
+	OverridePendingAppTransitionMultiThumbFuture(ctx context.Context, specsFuture IAppTransitionAnimationSpecsFuture, startedCallback types.IRemoteCallback, scaleUp bool, displayId int32) error
 	OverridePendingAppTransitionRemote(ctx context.Context, remoteAnimationAdapter RemoteAnimationAdapter, displayId int32) error
 	EndProlongedAnimations(ctx context.Context) error
 	StartFreezingScreen(ctx context.Context, exitAnim int32, enterAnim int32) error
@@ -401,22 +399,22 @@ type IWindowManager interface {
 	UnregisterWallpaperVisibilityListener(ctx context.Context, listener IWallpaperVisibilityListener, displayId int32) error
 	RegisterSystemGestureExclusionListener(ctx context.Context, listener ISystemGestureExclusionListener, displayId int32) error
 	UnregisterSystemGestureExclusionListener(ctx context.Context, listener ISystemGestureExclusionListener, displayId int32) error
-	RequestAssistScreenshot(ctx context.Context, receiver types.IAssistDataReceiver) (bool, error)
+	RequestAssistScreenshot(ctx context.Context, receiver appTypes.IAssistDataReceiver) (bool, error)
 	HideTransientBars(ctx context.Context, displayId int32) error
 	SetRecentsVisibility(ctx context.Context, visible bool) error
 	UpdateStaticPrivacyIndicatorBounds(ctx context.Context, displayId int32, staticBounds []graphics.Rect) error
 	SetNavBarVirtualKeyHapticFeedbackEnabled(ctx context.Context, enabled bool) error
 	HasNavigationBar(ctx context.Context, displayId int32) (bool, error)
-	LockNow(ctx context.Context, options os.Bundle) error
+	LockNow(ctx context.Context, options types.Bundle) error
 	IsSafeModeEnabled(ctx context.Context) (bool, error)
 	ClearWindowContentFrameStats(ctx context.Context, token binder.IBinder) (bool, error)
 	GetWindowContentFrameStats(ctx context.Context, token binder.IBinder) (WindowContentFrameStats, error)
 	GetDockedStackSide(ctx context.Context) (int32, error)
 	RegisterPinnedTaskListener(ctx context.Context, displayId int32, listener IPinnedTaskListener) error
-	RequestAppKeyboardShortcuts(ctx context.Context, receiver internalOs.IResultReceiver, deviceId int32) error
-	RequestImeKeyboardShortcuts(ctx context.Context, receiver internalOs.IResultReceiver, deviceId int32) error
+	RequestAppKeyboardShortcuts(ctx context.Context, receiver os.IResultReceiver, deviceId int32) error
+	RequestImeKeyboardShortcuts(ctx context.Context, receiver os.IResultReceiver, deviceId int32) error
 	GetStableInsets(ctx context.Context, displayId int32, outInsets graphics.Rect) error
-	RegisterShortcutKey(ctx context.Context, shortcutCode int64, keySubscriber pmTypes.IShortcutService) error
+	RegisterShortcutKey(ctx context.Context, shortcutCode int64, keySubscriber policy.IShortcutService) error
 	CreateInputConsumer(ctx context.Context, token binder.IBinder, name string, displayId int32, inputChannel InputChannel) error
 	DestroyInputConsumer(ctx context.Context, token binder.IBinder, displayId int32) (bool, error)
 	GetCurrentImeTouchRegion(ctx context.Context) (graphics.Region, error)
@@ -457,9 +455,9 @@ type IWindowManager interface {
 	GetSupportedDisplayHashAlgorithms(ctx context.Context) ([]string, error)
 	VerifyDisplayHash(ctx context.Context, displayHash displayhash.DisplayHash) (displayhash.VerifiedDisplayHash, error)
 	SetDisplayHashThrottlingEnabled(ctx context.Context, enable bool) error
-	AttachWindowContextToDisplayArea(ctx context.Context, appThread types.IApplicationThread, clientToken binder.IBinder, type_ int32, displayId int32, options *os.Bundle) (androidWindow.WindowContextInfo, error)
-	AttachWindowContextToWindowToken(ctx context.Context, appThread types.IApplicationThread, clientToken binder.IBinder, token binder.IBinder) (androidWindow.WindowContextInfo, error)
-	AttachWindowContextToDisplayContent(ctx context.Context, appThread types.IApplicationThread, clientToken binder.IBinder, displayId int32) (androidWindow.WindowContextInfo, error)
+	AttachWindowContextToDisplayArea(ctx context.Context, appThread appTypes.IApplicationThread, clientToken binder.IBinder, type_ int32, displayId int32, options *types.Bundle) (androidWindow.WindowContextInfo, error)
+	AttachWindowContextToWindowToken(ctx context.Context, appThread appTypes.IApplicationThread, clientToken binder.IBinder, token binder.IBinder) (androidWindow.WindowContextInfo, error)
+	AttachWindowContextToDisplayContent(ctx context.Context, appThread appTypes.IApplicationThread, clientToken binder.IBinder, displayId int32) (androidWindow.WindowContextInfo, error)
 	DetachWindowContext(ctx context.Context, clientToken binder.IBinder) error
 	RegisterCrossWindowBlurEnabledListener(ctx context.Context, listener ICrossWindowBlurEnabledListener) (bool, error)
 	UnregisterCrossWindowBlurEnabledListener(ctx context.Context, listener ICrossWindowBlurEnabledListener) error
@@ -478,11 +476,11 @@ type IWindowManager interface {
 	IsGlobalKey(ctx context.Context, keyCode int32) (bool, error)
 	AddToSurfaceSyncGroup(ctx context.Context, syncGroupToken binder.IBinder, parentSyncGroupMerge bool, completedListener androidWindow.ISurfaceSyncGroupCompletedListener, addToSurfaceSyncGroupResult androidWindow.AddToSurfaceSyncGroupResult) (bool, error)
 	MarkSurfaceSyncGroupReady(ctx context.Context, syncGroupToken binder.IBinder) error
-	NotifyScreenshotListeners(ctx context.Context, displayId int32) ([]content.ComponentName, error)
+	NotifyScreenshotListeners(ctx context.Context, displayId int32) ([]contentTypes.ComponentName, error)
 	ReplaceContentOnDisplay(ctx context.Context, displayId int32, sc SurfaceControl) (bool, error)
 	RegisterDecorViewGestureListener(ctx context.Context, listener IDecorViewGestureListener, displayId int32) error
 	UnregisterDecorViewGestureListener(ctx context.Context, listener IDecorViewGestureListener, displayId int32) error
-	RegisterTrustedPresentationListener(ctx context.Context, window binder.IBinder, listener androidWindow.ITrustedPresentationListener, thresholds gui.TrustedPresentationThresholds, id int32) error
+	RegisterTrustedPresentationListener(ctx context.Context, window binder.IBinder, listener androidWindow.ITrustedPresentationListener, thresholds androidWindow.TrustedPresentationThresholds, id int32) error
 	UnregisterTrustedPresentationListener(ctx context.Context, listener androidWindow.ITrustedPresentationListener, id int32) error
 	RegisterScreenRecordingCallback(ctx context.Context, callback androidWindow.IScreenRecordingCallback) (bool, error)
 	UnregisterScreenRecordingCallback(ctx context.Context, callback androidWindow.IScreenRecordingCallback) error
@@ -556,6 +554,7 @@ func (p *WindowManagerProxy) StartViewServer(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -586,6 +585,7 @@ func (p *WindowManagerProxy) StopViewServer(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -616,6 +616,7 @@ func (p *WindowManagerProxy) IsViewServerRunning(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -625,6 +626,10 @@ func (p *WindowManagerProxy) OpenSession(
 ) (IWindowSession, error) {
 	var _result IWindowSession
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWindowManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindowManager, MethodIWindowManagerOpenSession)
@@ -632,13 +637,17 @@ func (p *WindowManagerProxy) OpenSession(
 		"Landroid/view/IWindowSessionCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -653,16 +662,24 @@ func (p *WindowManagerProxy) OpenSession(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
 
-	_handle, _err := _reply.ReadStrongBinder()
+	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
 		return _result, _err
 	}
-	_result = NewWindowSessionProxy(binder.NewProxyBinder(p.Remote.Transport(), p.Remote.Identity(), _handle))
+	if _binder != nil {
+		_result = NewWindowSessionProxy(_binder)
+	}
+
 	return _result, nil
 }
 
@@ -907,6 +924,7 @@ func (p *WindowManagerProxy) GetInitialDisplayDensity(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -953,6 +971,7 @@ func (p *WindowManagerProxy) GetBaseDisplayDensity(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -999,6 +1018,7 @@ func (p *WindowManagerProxy) GetDisplayIdByUniqueId(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1192,6 +1212,10 @@ func (p *WindowManagerProxy) IsWindowToken(
 ) (bool, error) {
 	var _result bool
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWindowManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindowManager, MethodIWindowManagerIsWindowToken)
@@ -1199,13 +1223,17 @@ func (p *WindowManagerProxy) IsWindowToken(
 		"Landroid/os/IBinder;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, binder_, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder_, p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, binder_, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder_, p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -1220,6 +1248,11 @@ func (p *WindowManagerProxy) IsWindowToken(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1229,6 +1262,7 @@ func (p *WindowManagerProxy) IsWindowToken(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1237,9 +1271,13 @@ func (p *WindowManagerProxy) AddWindowToken(
 	token binder.IBinder,
 	type_ int32,
 	displayId int32,
-	options os.Bundle,
+	options types.Bundle,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWindowManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindowManager, MethodIWindowManagerAddWindowToken)
@@ -1250,11 +1288,13 @@ func (p *WindowManagerProxy) AddWindowToken(
 		"Landroid/os/Bundle;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(type_)
 		_data.WriteInt32(displayId)
 		_data.WriteInt32(1)
-		if _err := options.MarshalParcel(_data); _err != nil {
+		if _err := options.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -1262,14 +1302,16 @@ func (p *WindowManagerProxy) AddWindowToken(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(type_)
 			case 2:
 				_data.WriteInt32(displayId)
 			case 3:
 				_data.WriteInt32(1)
-				if _err := options.MarshalParcel(_data); _err != nil {
+				if _err := options.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1286,6 +1328,11 @@ func (p *WindowManagerProxy) AddWindowToken(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1300,6 +1347,10 @@ func (p *WindowManagerProxy) RemoveWindowToken(
 	displayId int32,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWindowManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindowManager, MethodIWindowManagerRemoveWindowToken)
@@ -1308,14 +1359,18 @@ func (p *WindowManagerProxy) RemoveWindowToken(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(displayId)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(displayId)
 			}
@@ -1332,6 +1387,11 @@ func (p *WindowManagerProxy) RemoveWindowToken(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1345,6 +1405,10 @@ func (p *WindowManagerProxy) SetDisplayChangeWindowController(
 	controller IDisplayChangeWindowController,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWindowManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindowManager, MethodIWindowManagerSetDisplayChangeWindowController)
@@ -1352,13 +1416,17 @@ func (p *WindowManagerProxy) SetDisplayChangeWindowController(
 		"Landroid/view/IDisplayChangeWindowController;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, controller.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(controller), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, controller.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(controller), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -1373,6 +1441,11 @@ func (p *WindowManagerProxy) SetDisplayChangeWindowController(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1389,6 +1462,10 @@ func (p *WindowManagerProxy) AddShellRoot(
 ) (SurfaceControl, error) {
 	var _result SurfaceControl
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWindowManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindowManager, MethodIWindowManagerAddShellRoot)
@@ -1399,7 +1476,9 @@ func (p *WindowManagerProxy) AddShellRoot(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(displayId)
-		binder.WriteBinderToParcel(ctx, _data, client.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 		_data.WriteInt32(shellRootLayer)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
@@ -1408,7 +1487,9 @@ func (p *WindowManagerProxy) AddShellRoot(
 			case 0:
 				_data.WriteInt32(displayId)
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, client.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			case 2:
 				_data.WriteInt32(shellRootLayer)
 			}
@@ -1425,6 +1506,11 @@ func (p *WindowManagerProxy) AddShellRoot(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1439,6 +1525,7 @@ func (p *WindowManagerProxy) AddShellRoot(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1449,6 +1536,10 @@ func (p *WindowManagerProxy) SetShellRootAccessibilityWindow(
 	target IWindow,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWindowManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindowManager, MethodIWindowManagerSetShellRootAccessibilityWindow)
@@ -1460,7 +1551,9 @@ func (p *WindowManagerProxy) SetShellRootAccessibilityWindow(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(displayId)
 		_data.WriteInt32(shellRootLayer)
-		binder.WriteBinderToParcel(ctx, _data, target.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(target), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -1470,7 +1563,9 @@ func (p *WindowManagerProxy) SetShellRootAccessibilityWindow(
 			case 1:
 				_data.WriteInt32(shellRootLayer)
 			case 2:
-				binder.WriteBinderToParcel(ctx, _data, target.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(target), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -1485,6 +1580,11 @@ func (p *WindowManagerProxy) SetShellRootAccessibilityWindow(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1496,11 +1596,15 @@ func (p *WindowManagerProxy) SetShellRootAccessibilityWindow(
 func (p *WindowManagerProxy) OverridePendingAppTransitionMultiThumbFuture(
 	ctx context.Context,
 	specsFuture IAppTransitionAnimationSpecsFuture,
-	startedCallback os.IRemoteCallback,
+	startedCallback types.IRemoteCallback,
 	scaleUp bool,
 	displayId int32,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWindowManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindowManager, MethodIWindowManagerOverridePendingAppTransitionMultiThumbFuture)
@@ -1511,8 +1615,12 @@ func (p *WindowManagerProxy) OverridePendingAppTransitionMultiThumbFuture(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, specsFuture.AsBinder(), p.Remote.Transport())
-		binder.WriteBinderToParcel(ctx, _data, startedCallback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(specsFuture), p.Remote.Transport()); _err != nil {
+			return _err
+		}
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(startedCallback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteBool(scaleUp)
 		_data.WriteInt32(displayId)
 	} else {
@@ -1520,9 +1628,13 @@ func (p *WindowManagerProxy) OverridePendingAppTransitionMultiThumbFuture(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, specsFuture.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(specsFuture), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, startedCallback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(startedCallback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 2:
 				_data.WriteBool(scaleUp)
 			case 3:
@@ -1541,6 +1653,11 @@ func (p *WindowManagerProxy) OverridePendingAppTransitionMultiThumbFuture(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1564,7 +1681,7 @@ func (p *WindowManagerProxy) OverridePendingAppTransitionRemote(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := remoteAnimationAdapter.MarshalParcel(_data); _err != nil {
+		if _err := remoteAnimationAdapter.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(displayId)
@@ -1574,7 +1691,7 @@ func (p *WindowManagerProxy) OverridePendingAppTransitionRemote(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := remoteAnimationAdapter.MarshalParcel(_data); _err != nil {
+				if _err := remoteAnimationAdapter.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -1704,6 +1821,10 @@ func (p *WindowManagerProxy) DisableKeyguard(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWindowManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindowManager, MethodIWindowManagerDisableKeyguard)
@@ -1713,7 +1834,9 @@ func (p *WindowManagerProxy) DisableKeyguard(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteString16(tag)
 		_data.WriteInt32(_identity.UserID)
 	} else {
@@ -1721,7 +1844,9 @@ func (p *WindowManagerProxy) DisableKeyguard(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteString16(tag)
 			case 2:
@@ -1740,6 +1865,11 @@ func (p *WindowManagerProxy) DisableKeyguard(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1754,6 +1884,10 @@ func (p *WindowManagerProxy) ReenableKeyguard(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWindowManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindowManager, MethodIWindowManagerReenableKeyguard)
@@ -1762,14 +1896,18 @@ func (p *WindowManagerProxy) ReenableKeyguard(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(_identity.UserID)
 			}
@@ -1786,6 +1924,11 @@ func (p *WindowManagerProxy) ReenableKeyguard(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1799,6 +1942,10 @@ func (p *WindowManagerProxy) ExitKeyguardSecurely(
 	callback IOnKeyguardExitResult,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWindowManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindowManager, MethodIWindowManagerExitKeyguardSecurely)
@@ -1806,13 +1953,17 @@ func (p *WindowManagerProxy) ExitKeyguardSecurely(
 		"Landroid/view/IOnKeyguardExitResult;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -1827,6 +1978,11 @@ func (p *WindowManagerProxy) ExitKeyguardSecurely(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1862,6 +2018,7 @@ func (p *WindowManagerProxy) IsKeyguardLocked(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1908,6 +2065,7 @@ func (p *WindowManagerProxy) IsKeyguardSecure(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1917,6 +2075,10 @@ func (p *WindowManagerProxy) DismissKeyguard(
 	message string,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWindowManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindowManager, MethodIWindowManagerDismissKeyguard)
@@ -1925,14 +2087,18 @@ func (p *WindowManagerProxy) DismissKeyguard(
 		"Ljava/lang/CharSequence;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteString16(message)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteString16(message)
 			}
@@ -1949,6 +2115,11 @@ func (p *WindowManagerProxy) DismissKeyguard(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1962,6 +2133,10 @@ func (p *WindowManagerProxy) AddKeyguardLockedStateListener(
 	listener policy.IKeyguardLockedStateListener,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWindowManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindowManager, MethodIWindowManagerAddKeyguardLockedStateListener)
@@ -1969,13 +2144,17 @@ func (p *WindowManagerProxy) AddKeyguardLockedStateListener(
 		"Lcom/android/internal/policy/IKeyguardLockedStateListener;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -1990,6 +2169,11 @@ func (p *WindowManagerProxy) AddKeyguardLockedStateListener(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -2003,6 +2187,10 @@ func (p *WindowManagerProxy) RemoveKeyguardLockedStateListener(
 	listener policy.IKeyguardLockedStateListener,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWindowManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindowManager, MethodIWindowManagerRemoveKeyguardLockedStateListener)
@@ -2010,13 +2198,17 @@ func (p *WindowManagerProxy) RemoveKeyguardLockedStateListener(
 		"Lcom/android/internal/policy/IKeyguardLockedStateListener;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -2031,6 +2223,11 @@ func (p *WindowManagerProxy) RemoveKeyguardLockedStateListener(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -2164,6 +2361,7 @@ func (p *WindowManagerProxy) GetAnimationScale(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2207,6 +2405,7 @@ func (p *WindowManagerProxy) GetAnimationScales(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -2338,6 +2537,7 @@ func (p *WindowManagerProxy) GetCurrentAnimatorScale(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2471,6 +2671,7 @@ func (p *WindowManagerProxy) IsInTouchMode(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2608,6 +2809,7 @@ func (p *WindowManagerProxy) GetDefaultDisplayRotation(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2618,6 +2820,10 @@ func (p *WindowManagerProxy) WatchRotation(
 ) (int32, error) {
 	var _result int32
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWindowManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindowManager, MethodIWindowManagerWatchRotation)
@@ -2626,14 +2832,18 @@ func (p *WindowManagerProxy) WatchRotation(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, watcher.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(watcher), p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 		_data.WriteInt32(displayId)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, watcher.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(watcher), p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			case 1:
 				_data.WriteInt32(displayId)
 			}
@@ -2650,6 +2860,11 @@ func (p *WindowManagerProxy) WatchRotation(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -2659,6 +2874,7 @@ func (p *WindowManagerProxy) WatchRotation(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2667,6 +2883,10 @@ func (p *WindowManagerProxy) RemoveRotationWatcher(
 	watcher IRotationWatcher,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWindowManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindowManager, MethodIWindowManagerRemoveRotationWatcher)
@@ -2674,13 +2894,17 @@ func (p *WindowManagerProxy) RemoveRotationWatcher(
 		"Landroid/view/IRotationWatcher;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, watcher.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(watcher), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, watcher.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(watcher), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -2695,6 +2919,11 @@ func (p *WindowManagerProxy) RemoveRotationWatcher(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -2710,6 +2939,10 @@ func (p *WindowManagerProxy) RegisterProposedRotationListener(
 ) (int32, error) {
 	var _result int32
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWindowManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindowManager, MethodIWindowManagerRegisterProposedRotationListener)
@@ -2718,16 +2951,24 @@ func (p *WindowManagerProxy) RegisterProposedRotationListener(
 		"Landroid/view/IRotationWatcher;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, contextToken, p.Remote.Transport())
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, contextToken, p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, contextToken, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, contextToken, p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -2742,6 +2983,11 @@ func (p *WindowManagerProxy) RegisterProposedRotationListener(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -2751,6 +2997,7 @@ func (p *WindowManagerProxy) RegisterProposedRotationListener(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2797,6 +3044,7 @@ func (p *WindowManagerProxy) GetPreferredOptionsPanelGravity(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2914,6 +3162,7 @@ func (p *WindowManagerProxy) IsRotationFrozen(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -3057,6 +3306,7 @@ func (p *WindowManagerProxy) IsDisplayRotationFrozen(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -3184,6 +3434,7 @@ func (p *WindowManagerProxy) ScreenshotWallpaper(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -3235,6 +3486,7 @@ func (p *WindowManagerProxy) MirrorWallpaperSurface(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -3245,6 +3497,10 @@ func (p *WindowManagerProxy) RegisterWallpaperVisibilityListener(
 ) (bool, error) {
 	var _result bool
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWindowManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindowManager, MethodIWindowManagerRegisterWallpaperVisibilityListener)
@@ -3253,14 +3509,18 @@ func (p *WindowManagerProxy) RegisterWallpaperVisibilityListener(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 		_data.WriteInt32(displayId)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			case 1:
 				_data.WriteInt32(displayId)
 			}
@@ -3277,6 +3537,11 @@ func (p *WindowManagerProxy) RegisterWallpaperVisibilityListener(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -3286,6 +3551,7 @@ func (p *WindowManagerProxy) RegisterWallpaperVisibilityListener(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -3295,6 +3561,10 @@ func (p *WindowManagerProxy) UnregisterWallpaperVisibilityListener(
 	displayId int32,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWindowManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindowManager, MethodIWindowManagerUnregisterWallpaperVisibilityListener)
@@ -3303,14 +3573,18 @@ func (p *WindowManagerProxy) UnregisterWallpaperVisibilityListener(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(displayId)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(displayId)
 			}
@@ -3327,6 +3601,11 @@ func (p *WindowManagerProxy) UnregisterWallpaperVisibilityListener(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -3341,6 +3620,10 @@ func (p *WindowManagerProxy) RegisterSystemGestureExclusionListener(
 	displayId int32,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWindowManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindowManager, MethodIWindowManagerRegisterSystemGestureExclusionListener)
@@ -3349,14 +3632,18 @@ func (p *WindowManagerProxy) RegisterSystemGestureExclusionListener(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(displayId)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(displayId)
 			}
@@ -3373,6 +3660,11 @@ func (p *WindowManagerProxy) RegisterSystemGestureExclusionListener(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -3387,6 +3679,10 @@ func (p *WindowManagerProxy) UnregisterSystemGestureExclusionListener(
 	displayId int32,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWindowManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindowManager, MethodIWindowManagerUnregisterSystemGestureExclusionListener)
@@ -3395,14 +3691,18 @@ func (p *WindowManagerProxy) UnregisterSystemGestureExclusionListener(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(displayId)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(displayId)
 			}
@@ -3419,6 +3719,11 @@ func (p *WindowManagerProxy) UnregisterSystemGestureExclusionListener(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -3429,10 +3734,14 @@ func (p *WindowManagerProxy) UnregisterSystemGestureExclusionListener(
 
 func (p *WindowManagerProxy) RequestAssistScreenshot(
 	ctx context.Context,
-	receiver types.IAssistDataReceiver,
+	receiver appTypes.IAssistDataReceiver,
 ) (bool, error) {
 	var _result bool
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWindowManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindowManager, MethodIWindowManagerRequestAssistScreenshot)
@@ -3440,13 +3749,17 @@ func (p *WindowManagerProxy) RequestAssistScreenshot(
 		"Landroid/app/IAssistDataReceiver;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		// WARNING: param receiver (type types.IAssistDataReceiver) cannot be serialized — type not resolved
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(receiver), p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				// WARNING: param receiver (type types.IAssistDataReceiver) cannot be serialized — type not resolved
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(receiver), p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -3461,6 +3774,11 @@ func (p *WindowManagerProxy) RequestAssistScreenshot(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -3470,6 +3788,7 @@ func (p *WindowManagerProxy) RequestAssistScreenshot(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -3558,7 +3877,7 @@ func (p *WindowManagerProxy) UpdateStaticPrivacyIndicatorBounds(
 			_data.WriteInt32(int32(len(staticBounds)))
 			for _, _item := range staticBounds {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -3576,7 +3895,7 @@ func (p *WindowManagerProxy) UpdateStaticPrivacyIndicatorBounds(
 					_data.WriteInt32(int32(len(staticBounds)))
 					for _, _item := range staticBounds {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -3678,12 +3997,13 @@ func (p *WindowManagerProxy) HasNavigationBar(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
 func (p *WindowManagerProxy) LockNow(
 	ctx context.Context,
-	options os.Bundle,
+	options types.Bundle,
 ) error {
 	_data := parcel.New()
 	defer _data.Recycle()
@@ -3694,7 +4014,7 @@ func (p *WindowManagerProxy) LockNow(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := options.MarshalParcel(_data); _err != nil {
+		if _err := options.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -3703,7 +4023,7 @@ func (p *WindowManagerProxy) LockNow(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := options.MarshalParcel(_data); _err != nil {
+				if _err := options.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -3755,6 +4075,7 @@ func (p *WindowManagerProxy) IsSafeModeEnabled(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -3764,6 +4085,10 @@ func (p *WindowManagerProxy) ClearWindowContentFrameStats(
 ) (bool, error) {
 	var _result bool
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWindowManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindowManager, MethodIWindowManagerClearWindowContentFrameStats)
@@ -3771,13 +4096,17 @@ func (p *WindowManagerProxy) ClearWindowContentFrameStats(
 		"Landroid/os/IBinder;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -3792,6 +4121,11 @@ func (p *WindowManagerProxy) ClearWindowContentFrameStats(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -3801,6 +4135,7 @@ func (p *WindowManagerProxy) ClearWindowContentFrameStats(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -3810,6 +4145,10 @@ func (p *WindowManagerProxy) GetWindowContentFrameStats(
 ) (WindowContentFrameStats, error) {
 	var _result WindowContentFrameStats
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWindowManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindowManager, MethodIWindowManagerGetWindowContentFrameStats)
@@ -3817,13 +4156,17 @@ func (p *WindowManagerProxy) GetWindowContentFrameStats(
 		"Landroid/os/IBinder;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -3838,6 +4181,11 @@ func (p *WindowManagerProxy) GetWindowContentFrameStats(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -3852,6 +4200,7 @@ func (p *WindowManagerProxy) GetWindowContentFrameStats(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -3882,6 +4231,7 @@ func (p *WindowManagerProxy) GetDockedStackSide(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -3891,6 +4241,10 @@ func (p *WindowManagerProxy) RegisterPinnedTaskListener(
 	listener IPinnedTaskListener,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWindowManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindowManager, MethodIWindowManagerRegisterPinnedTaskListener)
@@ -3900,7 +4254,9 @@ func (p *WindowManagerProxy) RegisterPinnedTaskListener(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(displayId)
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -3908,7 +4264,9 @@ func (p *WindowManagerProxy) RegisterPinnedTaskListener(
 			case 0:
 				_data.WriteInt32(displayId)
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -3923,6 +4281,11 @@ func (p *WindowManagerProxy) RegisterPinnedTaskListener(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -3933,10 +4296,14 @@ func (p *WindowManagerProxy) RegisterPinnedTaskListener(
 
 func (p *WindowManagerProxy) RequestAppKeyboardShortcuts(
 	ctx context.Context,
-	receiver internalOs.IResultReceiver,
+	receiver os.IResultReceiver,
 	deviceId int32,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWindowManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindowManager, MethodIWindowManagerRequestAppKeyboardShortcuts)
@@ -3945,14 +4312,18 @@ func (p *WindowManagerProxy) RequestAppKeyboardShortcuts(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, receiver.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(receiver), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(deviceId)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, receiver.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(receiver), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(deviceId)
 			}
@@ -3969,6 +4340,11 @@ func (p *WindowManagerProxy) RequestAppKeyboardShortcuts(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -3979,10 +4355,14 @@ func (p *WindowManagerProxy) RequestAppKeyboardShortcuts(
 
 func (p *WindowManagerProxy) RequestImeKeyboardShortcuts(
 	ctx context.Context,
-	receiver internalOs.IResultReceiver,
+	receiver os.IResultReceiver,
 	deviceId int32,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWindowManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindowManager, MethodIWindowManagerRequestImeKeyboardShortcuts)
@@ -3991,14 +4371,18 @@ func (p *WindowManagerProxy) RequestImeKeyboardShortcuts(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, receiver.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(receiver), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(deviceId)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, receiver.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(receiver), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(deviceId)
 			}
@@ -4015,6 +4399,11 @@ func (p *WindowManagerProxy) RequestImeKeyboardShortcuts(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -4079,19 +4468,25 @@ func (p *WindowManagerProxy) GetStableInsets(
 func (p *WindowManagerProxy) RegisterShortcutKey(
 	ctx context.Context,
 	shortcutCode int64,
-	keySubscriber pmTypes.IShortcutService,
+	keySubscriber policy.IShortcutService,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWindowManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindowManager, MethodIWindowManagerRegisterShortcutKey)
 	_compiledDescs := []string{
 		"J",
-		"Landroid/content/pm/IShortcutService;",
+		"Lcom/android/internal/policy/IShortcutService;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(shortcutCode)
-		// WARNING: param keySubscriber (type pmTypes.IShortcutService) cannot be serialized — type not resolved
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(keySubscriber), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -4099,7 +4494,9 @@ func (p *WindowManagerProxy) RegisterShortcutKey(
 			case 0:
 				_data.WriteInt64(shortcutCode)
 			case 1:
-				// WARNING: param keySubscriber (type pmTypes.IShortcutService) cannot be serialized — type not resolved
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(keySubscriber), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -4114,6 +4511,11 @@ func (p *WindowManagerProxy) RegisterShortcutKey(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -4130,6 +4532,10 @@ func (p *WindowManagerProxy) CreateInputConsumer(
 	inputChannel InputChannel,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWindowManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindowManager, MethodIWindowManagerCreateInputConsumer)
@@ -4139,7 +4545,9 @@ func (p *WindowManagerProxy) CreateInputConsumer(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteString16(name)
 		_data.WriteInt32(displayId)
 	} else {
@@ -4147,7 +4555,9 @@ func (p *WindowManagerProxy) CreateInputConsumer(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteString16(name)
 			case 2:
@@ -4166,6 +4576,11 @@ func (p *WindowManagerProxy) CreateInputConsumer(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -4192,6 +4607,10 @@ func (p *WindowManagerProxy) DestroyInputConsumer(
 ) (bool, error) {
 	var _result bool
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWindowManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindowManager, MethodIWindowManagerDestroyInputConsumer)
@@ -4200,14 +4619,18 @@ func (p *WindowManagerProxy) DestroyInputConsumer(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 		_data.WriteInt32(displayId)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			case 1:
 				_data.WriteInt32(displayId)
 			}
@@ -4224,6 +4647,11 @@ func (p *WindowManagerProxy) DestroyInputConsumer(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -4233,6 +4661,7 @@ func (p *WindowManagerProxy) DestroyInputConsumer(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -4268,6 +4697,7 @@ func (p *WindowManagerProxy) GetCurrentImeTouchRegion(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -4276,6 +4706,10 @@ func (p *WindowManagerProxy) RegisterDisplayFoldListener(
 	listener IDisplayFoldListener,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWindowManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindowManager, MethodIWindowManagerRegisterDisplayFoldListener)
@@ -4283,13 +4717,17 @@ func (p *WindowManagerProxy) RegisterDisplayFoldListener(
 		"Landroid/view/IDisplayFoldListener;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -4304,6 +4742,11 @@ func (p *WindowManagerProxy) RegisterDisplayFoldListener(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -4317,6 +4760,10 @@ func (p *WindowManagerProxy) UnregisterDisplayFoldListener(
 	listener IDisplayFoldListener,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWindowManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindowManager, MethodIWindowManagerUnregisterDisplayFoldListener)
@@ -4324,13 +4771,17 @@ func (p *WindowManagerProxy) UnregisterDisplayFoldListener(
 		"Landroid/view/IDisplayFoldListener;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -4345,6 +4796,11 @@ func (p *WindowManagerProxy) UnregisterDisplayFoldListener(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -4359,6 +4815,10 @@ func (p *WindowManagerProxy) RegisterDisplayWindowListener(
 ) ([]int32, error) {
 	var _result []int32
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWindowManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindowManager, MethodIWindowManagerRegisterDisplayWindowListener)
@@ -4366,13 +4826,17 @@ func (p *WindowManagerProxy) RegisterDisplayWindowListener(
 		"Landroid/view/IDisplayWindowListener;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -4387,6 +4851,11 @@ func (p *WindowManagerProxy) RegisterDisplayWindowListener(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -4409,6 +4878,7 @@ func (p *WindowManagerProxy) RegisterDisplayWindowListener(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -4417,6 +4887,10 @@ func (p *WindowManagerProxy) UnregisterDisplayWindowListener(
 	listener IDisplayWindowListener,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWindowManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindowManager, MethodIWindowManagerUnregisterDisplayWindowListener)
@@ -4424,13 +4898,17 @@ func (p *WindowManagerProxy) UnregisterDisplayWindowListener(
 		"Landroid/view/IDisplayWindowListener;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -4445,6 +4923,11 @@ func (p *WindowManagerProxy) UnregisterDisplayWindowListener(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -4555,6 +5038,7 @@ func (p *WindowManagerProxy) IsWindowTraceEnabled(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -4635,6 +5119,7 @@ func (p *WindowManagerProxy) IsTransitionTraceEnabled(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -4681,6 +5166,7 @@ func (p *WindowManagerProxy) GetWindowingMode(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -4773,6 +5259,7 @@ func (p *WindowManagerProxy) GetRemoveContentMode(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -4865,6 +5352,7 @@ func (p *WindowManagerProxy) ShouldShowWithInsecureKeyguard(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -4957,6 +5445,7 @@ func (p *WindowManagerProxy) ShouldShowSystemDecors(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -5049,6 +5538,7 @@ func (p *WindowManagerProxy) GetDisplayImePolicy(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -5166,6 +5656,7 @@ func (p *WindowManagerProxy) IsLayerTracing(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -5249,6 +5740,11 @@ func (p *WindowManagerProxy) MirrorDisplay(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+
+	_result, _err = _reply.ReadBool()
+	if _err != nil {
+		return _result, _err
+	}
 	{
 		_nullInd, _err := _reply.ReadInt32()
 		if _err != nil {
@@ -5261,10 +5757,6 @@ func (p *WindowManagerProxy) MirrorDisplay(
 		}
 	}
 
-	_result, _err = _reply.ReadBool()
-	if _err != nil {
-		return _result, _err
-	}
 	return _result, nil
 }
 
@@ -5274,6 +5766,10 @@ func (p *WindowManagerProxy) SetDisplayWindowInsetsController(
 	displayWindowInsetsController IDisplayWindowInsetsController,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWindowManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindowManager, MethodIWindowManagerSetDisplayWindowInsetsController)
@@ -5283,7 +5779,9 @@ func (p *WindowManagerProxy) SetDisplayWindowInsetsController(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(displayId)
-		binder.WriteBinderToParcel(ctx, _data, displayWindowInsetsController.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(displayWindowInsetsController), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -5291,7 +5789,9 @@ func (p *WindowManagerProxy) SetDisplayWindowInsetsController(
 			case 0:
 				_data.WriteInt32(displayId)
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, displayWindowInsetsController.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(displayWindowInsetsController), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -5306,6 +5806,11 @@ func (p *WindowManagerProxy) SetDisplayWindowInsetsController(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -5368,6 +5873,10 @@ func (p *WindowManagerProxy) GetWindowInsets(
 ) (bool, error) {
 	var _result bool
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWindowManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindowManager, MethodIWindowManagerGetWindowInsets)
@@ -5377,7 +5886,9 @@ func (p *WindowManagerProxy) GetWindowInsets(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(displayId)
-		binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -5385,7 +5896,9 @@ func (p *WindowManagerProxy) GetWindowInsets(
 			case 0:
 				_data.WriteInt32(displayId)
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -5400,8 +5913,18 @@ func (p *WindowManagerProxy) GetWindowInsets(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
+		return _result, _err
+	}
+
+	_result, _err = _reply.ReadBool()
+	if _err != nil {
 		return _result, _err
 	}
 	{
@@ -5416,10 +5939,6 @@ func (p *WindowManagerProxy) GetWindowInsets(
 		}
 	}
 
-	_result, _err = _reply.ReadBool()
-	if _err != nil {
-		return _result, _err
-	}
 	return _result, nil
 }
 
@@ -5484,6 +6003,7 @@ func (p *WindowManagerProxy) GetPossibleDisplayInfo(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -5602,6 +6122,10 @@ func (p *WindowManagerProxy) RequestScrollCapture(
 	listener IScrollCaptureResponseListener,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWindowManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindowManager, MethodIWindowManagerRequestScrollCapture)
@@ -5613,9 +6137,13 @@ func (p *WindowManagerProxy) RequestScrollCapture(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(displayId)
-		binder.WriteBinderToParcel(ctx, _data, behindClient, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, behindClient, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(taskId)
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -5623,11 +6151,15 @@ func (p *WindowManagerProxy) RequestScrollCapture(
 			case 0:
 				_data.WriteInt32(displayId)
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, behindClient, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, behindClient, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 2:
 				_data.WriteInt32(taskId)
 			case 3:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -5642,6 +6174,11 @@ func (p *WindowManagerProxy) RequestScrollCapture(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -5656,6 +6193,10 @@ func (p *WindowManagerProxy) HoldLock(
 	durationMs int32,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWindowManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindowManager, MethodIWindowManagerHoldLock)
@@ -5664,14 +6205,18 @@ func (p *WindowManagerProxy) HoldLock(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(durationMs)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(durationMs)
 			}
@@ -5688,6 +6233,11 @@ func (p *WindowManagerProxy) HoldLock(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -5736,6 +6286,7 @@ func (p *WindowManagerProxy) GetSupportedDisplayHashAlgorithms(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -5753,7 +6304,7 @@ func (p *WindowManagerProxy) VerifyDisplayHash(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := displayHash.MarshalParcel(_data); _err != nil {
+		if _err := displayHash.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -5762,7 +6313,7 @@ func (p *WindowManagerProxy) VerifyDisplayHash(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := displayHash.MarshalParcel(_data); _err != nil {
+				if _err := displayHash.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -5793,6 +6344,7 @@ func (p *WindowManagerProxy) VerifyDisplayHash(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -5839,14 +6391,18 @@ func (p *WindowManagerProxy) SetDisplayHashThrottlingEnabled(
 
 func (p *WindowManagerProxy) AttachWindowContextToDisplayArea(
 	ctx context.Context,
-	appThread types.IApplicationThread,
+	appThread appTypes.IApplicationThread,
 	clientToken binder.IBinder,
 	type_ int32,
 	displayId int32,
-	options *os.Bundle,
+	options *types.Bundle,
 ) (androidWindow.WindowContextInfo, error) {
 	var _result androidWindow.WindowContextInfo
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWindowManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindowManager, MethodIWindowManagerAttachWindowContextToDisplayArea)
@@ -5858,13 +6414,17 @@ func (p *WindowManagerProxy) AttachWindowContextToDisplayArea(
 		"Landroid/os/Bundle;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		// WARNING: param appThread (type types.IApplicationThread) cannot be serialized — type not resolved
-		binder.WriteBinderToParcel(ctx, _data, clientToken, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(appThread), p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
+		if _err := binder.WriteBinderToParcel(ctx, _data, clientToken, p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 		_data.WriteInt32(type_)
 		_data.WriteInt32(displayId)
 		if options != nil {
 			_data.WriteInt32(1)
-			if _err := (*options).MarshalParcel(_data); _err != nil {
+			if _err := (*options).MarshalParcel(ctx, _data); _err != nil {
 				return _result, _err
 			}
 		} else {
@@ -5875,9 +6435,13 @@ func (p *WindowManagerProxy) AttachWindowContextToDisplayArea(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				// WARNING: param appThread (type types.IApplicationThread) cannot be serialized — type not resolved
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(appThread), p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, clientToken, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, clientToken, p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			case 2:
 				_data.WriteInt32(type_)
 			case 3:
@@ -5885,7 +6449,7 @@ func (p *WindowManagerProxy) AttachWindowContextToDisplayArea(
 			case 4:
 				if options != nil {
 					_data.WriteInt32(1)
-					if _err := (*options).MarshalParcel(_data); _err != nil {
+					if _err := (*options).MarshalParcel(ctx, _data); _err != nil {
 						return _result, _err
 					}
 				} else {
@@ -5905,6 +6469,11 @@ func (p *WindowManagerProxy) AttachWindowContextToDisplayArea(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -5919,17 +6488,22 @@ func (p *WindowManagerProxy) AttachWindowContextToDisplayArea(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
 func (p *WindowManagerProxy) AttachWindowContextToWindowToken(
 	ctx context.Context,
-	appThread types.IApplicationThread,
+	appThread appTypes.IApplicationThread,
 	clientToken binder.IBinder,
 	token binder.IBinder,
 ) (androidWindow.WindowContextInfo, error) {
 	var _result androidWindow.WindowContextInfo
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWindowManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindowManager, MethodIWindowManagerAttachWindowContextToWindowToken)
@@ -5939,19 +6513,31 @@ func (p *WindowManagerProxy) AttachWindowContextToWindowToken(
 		"Landroid/os/IBinder;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		// WARNING: param appThread (type types.IApplicationThread) cannot be serialized — type not resolved
-		binder.WriteBinderToParcel(ctx, _data, clientToken, p.Remote.Transport())
-		binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(appThread), p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
+		if _err := binder.WriteBinderToParcel(ctx, _data, clientToken, p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
+		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				// WARNING: param appThread (type types.IApplicationThread) cannot be serialized — type not resolved
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(appThread), p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, clientToken, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, clientToken, p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			case 2:
-				binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -5966,6 +6552,11 @@ func (p *WindowManagerProxy) AttachWindowContextToWindowToken(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -5980,17 +6571,22 @@ func (p *WindowManagerProxy) AttachWindowContextToWindowToken(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
 func (p *WindowManagerProxy) AttachWindowContextToDisplayContent(
 	ctx context.Context,
-	appThread types.IApplicationThread,
+	appThread appTypes.IApplicationThread,
 	clientToken binder.IBinder,
 	displayId int32,
 ) (androidWindow.WindowContextInfo, error) {
 	var _result androidWindow.WindowContextInfo
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWindowManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindowManager, MethodIWindowManagerAttachWindowContextToDisplayContent)
@@ -6000,17 +6596,25 @@ func (p *WindowManagerProxy) AttachWindowContextToDisplayContent(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		// WARNING: param appThread (type types.IApplicationThread) cannot be serialized — type not resolved
-		binder.WriteBinderToParcel(ctx, _data, clientToken, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(appThread), p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
+		if _err := binder.WriteBinderToParcel(ctx, _data, clientToken, p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 		_data.WriteInt32(displayId)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				// WARNING: param appThread (type types.IApplicationThread) cannot be serialized — type not resolved
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(appThread), p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, clientToken, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, clientToken, p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			case 2:
 				_data.WriteInt32(displayId)
 			}
@@ -6027,6 +6631,11 @@ func (p *WindowManagerProxy) AttachWindowContextToDisplayContent(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -6041,6 +6650,7 @@ func (p *WindowManagerProxy) AttachWindowContextToDisplayContent(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -6049,6 +6659,10 @@ func (p *WindowManagerProxy) DetachWindowContext(
 	clientToken binder.IBinder,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWindowManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindowManager, MethodIWindowManagerDetachWindowContext)
@@ -6056,13 +6670,17 @@ func (p *WindowManagerProxy) DetachWindowContext(
 		"Landroid/os/IBinder;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, clientToken, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, clientToken, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, clientToken, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, clientToken, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -6077,6 +6695,11 @@ func (p *WindowManagerProxy) DetachWindowContext(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -6091,6 +6714,10 @@ func (p *WindowManagerProxy) RegisterCrossWindowBlurEnabledListener(
 ) (bool, error) {
 	var _result bool
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWindowManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindowManager, MethodIWindowManagerRegisterCrossWindowBlurEnabledListener)
@@ -6098,13 +6725,17 @@ func (p *WindowManagerProxy) RegisterCrossWindowBlurEnabledListener(
 		"Landroid/view/ICrossWindowBlurEnabledListener;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -6119,6 +6750,11 @@ func (p *WindowManagerProxy) RegisterCrossWindowBlurEnabledListener(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -6128,6 +6764,7 @@ func (p *WindowManagerProxy) RegisterCrossWindowBlurEnabledListener(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -6136,6 +6773,10 @@ func (p *WindowManagerProxy) UnregisterCrossWindowBlurEnabledListener(
 	listener ICrossWindowBlurEnabledListener,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWindowManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindowManager, MethodIWindowManagerUnregisterCrossWindowBlurEnabledListener)
@@ -6143,13 +6784,17 @@ func (p *WindowManagerProxy) UnregisterCrossWindowBlurEnabledListener(
 		"Landroid/view/ICrossWindowBlurEnabledListener;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -6164,6 +6809,11 @@ func (p *WindowManagerProxy) UnregisterCrossWindowBlurEnabledListener(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -6199,6 +6849,7 @@ func (p *WindowManagerProxy) IsTaskSnapshotSupported(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -6229,6 +6880,7 @@ func (p *WindowManagerProxy) GetImeDisplayId(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -6286,7 +6938,7 @@ func (p *WindowManagerProxy) SetTaskTransitionSpec(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := spec.MarshalParcel(_data); _err != nil {
+		if _err := spec.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -6295,7 +6947,7 @@ func (p *WindowManagerProxy) SetTaskTransitionSpec(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := spec.MarshalParcel(_data); _err != nil {
+				if _err := spec.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -6351,6 +7003,10 @@ func (p *WindowManagerProxy) RegisterTaskFpsCallback(
 	callback androidWindow.ITaskFpsCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWindowManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindowManager, MethodIWindowManagerRegisterTaskFpsCallback)
@@ -6360,7 +7016,9 @@ func (p *WindowManagerProxy) RegisterTaskFpsCallback(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(taskId)
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -6368,7 +7026,9 @@ func (p *WindowManagerProxy) RegisterTaskFpsCallback(
 			case 0:
 				_data.WriteInt32(taskId)
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -6383,6 +7043,11 @@ func (p *WindowManagerProxy) RegisterTaskFpsCallback(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -6396,6 +7061,10 @@ func (p *WindowManagerProxy) UnregisterTaskFpsCallback(
 	listener androidWindow.ITaskFpsCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWindowManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindowManager, MethodIWindowManagerUnregisterTaskFpsCallback)
@@ -6403,13 +7072,17 @@ func (p *WindowManagerProxy) UnregisterTaskFpsCallback(
 		"Landroid/window/ITaskFpsCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -6424,6 +7097,11 @@ func (p *WindowManagerProxy) UnregisterTaskFpsCallback(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -6480,6 +7158,7 @@ func (p *WindowManagerProxy) SnapshotTaskForRecents(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -6551,6 +7230,7 @@ func (p *WindowManagerProxy) GetLetterboxBackgroundColorInArgb(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -6581,6 +7261,7 @@ func (p *WindowManagerProxy) IsLetterboxBackgroundMultiColored(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -6596,21 +7277,21 @@ func (p *WindowManagerProxy) CaptureDisplay(
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindowManager, MethodIWindowManagerCaptureDisplay)
 	_compiledDescs := []string{
 		"I",
-		"LScreenCapture/CaptureArgs;",
-		"LScreenCapture/ScreenCaptureListener;",
+		"Landroid/window/ScreenCapture$CaptureArgs;",
+		"Landroid/window/ScreenCapture$ScreenCaptureListener;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(displayId)
 		if captureArgs != nil {
 			_data.WriteInt32(1)
-			if _err := (*captureArgs).MarshalParcel(_data); _err != nil {
+			if _err := (*captureArgs).MarshalParcel(ctx, _data); _err != nil {
 				return _err
 			}
 		} else {
 			_data.WriteInt32(-1)
 		}
 		_data.WriteInt32(1)
-		if _err := listener.MarshalParcel(_data); _err != nil {
+		if _err := listener.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -6622,7 +7303,7 @@ func (p *WindowManagerProxy) CaptureDisplay(
 			case 1:
 				if captureArgs != nil {
 					_data.WriteInt32(1)
-					if _err := (*captureArgs).MarshalParcel(_data); _err != nil {
+					if _err := (*captureArgs).MarshalParcel(ctx, _data); _err != nil {
 						return _err
 					}
 				} else {
@@ -6630,7 +7311,7 @@ func (p *WindowManagerProxy) CaptureDisplay(
 				}
 			case 2:
 				_data.WriteInt32(1)
-				if _err := listener.MarshalParcel(_data); _err != nil {
+				if _err := listener.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -6689,6 +7370,7 @@ func (p *WindowManagerProxy) IsGlobalKey(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -6701,6 +7383,10 @@ func (p *WindowManagerProxy) AddToSurfaceSyncGroup(
 ) (bool, error) {
 	var _result bool
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWindowManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindowManager, MethodIWindowManagerAddToSurfaceSyncGroup)
@@ -6710,19 +7396,27 @@ func (p *WindowManagerProxy) AddToSurfaceSyncGroup(
 		"Landroid/window/ISurfaceSyncGroupCompletedListener;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, syncGroupToken, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, syncGroupToken, p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 		_data.WriteBool(parentSyncGroupMerge)
-		binder.WriteBinderToParcel(ctx, _data, completedListener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(completedListener), p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, syncGroupToken, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, syncGroupToken, p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			case 1:
 				_data.WriteBool(parentSyncGroupMerge)
 			case 2:
-				binder.WriteBinderToParcel(ctx, _data, completedListener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(completedListener), p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -6737,8 +7431,18 @@ func (p *WindowManagerProxy) AddToSurfaceSyncGroup(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
+		return _result, _err
+	}
+
+	_result, _err = _reply.ReadBool()
+	if _err != nil {
 		return _result, _err
 	}
 	{
@@ -6753,10 +7457,6 @@ func (p *WindowManagerProxy) AddToSurfaceSyncGroup(
 		}
 	}
 
-	_result, _err = _reply.ReadBool()
-	if _err != nil {
-		return _result, _err
-	}
 	return _result, nil
 }
 
@@ -6765,6 +7465,10 @@ func (p *WindowManagerProxy) MarkSurfaceSyncGroupReady(
 	syncGroupToken binder.IBinder,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWindowManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindowManager, MethodIWindowManagerMarkSurfaceSyncGroupReady)
@@ -6772,13 +7476,17 @@ func (p *WindowManagerProxy) MarkSurfaceSyncGroupReady(
 		"Landroid/os/IBinder;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, syncGroupToken, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, syncGroupToken, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, syncGroupToken, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, syncGroupToken, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -6795,8 +7503,8 @@ func (p *WindowManagerProxy) MarkSurfaceSyncGroupReady(
 func (p *WindowManagerProxy) NotifyScreenshotListeners(
 	ctx context.Context,
 	displayId int32,
-) ([]content.ComponentName, error) {
-	var _result []content.ComponentName
+) ([]contentTypes.ComponentName, error) {
+	var _result []contentTypes.ComponentName
 	_data := parcel.New()
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWindowManager)
@@ -6840,7 +7548,7 @@ func (p *WindowManagerProxy) NotifyScreenshotListeners(
 	}
 
 	if _count >= 0 {
-		_result = make([]content.ComponentName, _count)
+		_result = make([]contentTypes.ComponentName, _count)
 		for _i := int32(0); _i < _count; _i++ {
 			_nonNull, _err := _reply.ReadInt32()
 			if _err != nil {
@@ -6853,6 +7561,7 @@ func (p *WindowManagerProxy) NotifyScreenshotListeners(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -6873,7 +7582,7 @@ func (p *WindowManagerProxy) ReplaceContentOnDisplay(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(displayId)
 		_data.WriteInt32(1)
-		if _err := sc.MarshalParcel(_data); _err != nil {
+		if _err := sc.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -6884,7 +7593,7 @@ func (p *WindowManagerProxy) ReplaceContentOnDisplay(
 				_data.WriteInt32(displayId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := sc.MarshalParcel(_data); _err != nil {
+				if _err := sc.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -6910,6 +7619,7 @@ func (p *WindowManagerProxy) ReplaceContentOnDisplay(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -6919,6 +7629,10 @@ func (p *WindowManagerProxy) RegisterDecorViewGestureListener(
 	displayId int32,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWindowManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindowManager, MethodIWindowManagerRegisterDecorViewGestureListener)
@@ -6927,14 +7641,18 @@ func (p *WindowManagerProxy) RegisterDecorViewGestureListener(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(displayId)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(displayId)
 			}
@@ -6951,6 +7669,11 @@ func (p *WindowManagerProxy) RegisterDecorViewGestureListener(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -6965,6 +7688,10 @@ func (p *WindowManagerProxy) UnregisterDecorViewGestureListener(
 	displayId int32,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWindowManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindowManager, MethodIWindowManagerUnregisterDecorViewGestureListener)
@@ -6973,14 +7700,18 @@ func (p *WindowManagerProxy) UnregisterDecorViewGestureListener(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(displayId)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(displayId)
 			}
@@ -6997,6 +7728,11 @@ func (p *WindowManagerProxy) UnregisterDecorViewGestureListener(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -7009,24 +7745,32 @@ func (p *WindowManagerProxy) RegisterTrustedPresentationListener(
 	ctx context.Context,
 	window binder.IBinder,
 	listener androidWindow.ITrustedPresentationListener,
-	thresholds gui.TrustedPresentationThresholds,
+	thresholds androidWindow.TrustedPresentationThresholds,
 	id int32,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWindowManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindowManager, MethodIWindowManagerRegisterTrustedPresentationListener)
 	_compiledDescs := []string{
 		"Landroid/os/IBinder;",
 		"Landroid/window/ITrustedPresentationListener;",
-		"Landroid/gui/TrustedPresentationThresholds;",
+		"Landroid/window/TrustedPresentationThresholds;",
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, window, p.Remote.Transport())
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, window, p.Remote.Transport()); _err != nil {
+			return _err
+		}
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(1)
-		if _err := thresholds.MarshalParcel(_data); _err != nil {
+		if _err := thresholds.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(id)
@@ -7035,12 +7779,16 @@ func (p *WindowManagerProxy) RegisterTrustedPresentationListener(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, window, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, window, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 2:
 				_data.WriteInt32(1)
-				if _err := thresholds.MarshalParcel(_data); _err != nil {
+				if _err := thresholds.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 3:
@@ -7059,6 +7807,11 @@ func (p *WindowManagerProxy) RegisterTrustedPresentationListener(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -7073,6 +7826,10 @@ func (p *WindowManagerProxy) UnregisterTrustedPresentationListener(
 	id int32,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWindowManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindowManager, MethodIWindowManagerUnregisterTrustedPresentationListener)
@@ -7081,14 +7838,18 @@ func (p *WindowManagerProxy) UnregisterTrustedPresentationListener(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(id)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(id)
 			}
@@ -7105,6 +7866,11 @@ func (p *WindowManagerProxy) UnregisterTrustedPresentationListener(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -7119,6 +7885,10 @@ func (p *WindowManagerProxy) RegisterScreenRecordingCallback(
 ) (bool, error) {
 	var _result bool
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWindowManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindowManager, MethodIWindowManagerRegisterScreenRecordingCallback)
@@ -7126,13 +7896,17 @@ func (p *WindowManagerProxy) RegisterScreenRecordingCallback(
 		"Landroid/window/IScreenRecordingCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -7147,6 +7921,11 @@ func (p *WindowManagerProxy) RegisterScreenRecordingCallback(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -7156,6 +7935,7 @@ func (p *WindowManagerProxy) RegisterScreenRecordingCallback(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -7164,6 +7944,10 @@ func (p *WindowManagerProxy) UnregisterScreenRecordingCallback(
 	callback androidWindow.IScreenRecordingCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWindowManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindowManager, MethodIWindowManagerUnregisterScreenRecordingCallback)
@@ -7171,13 +7955,17 @@ func (p *WindowManagerProxy) UnregisterScreenRecordingCallback(
 		"Landroid/window/IScreenRecordingCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -7192,6 +7980,11 @@ func (p *WindowManagerProxy) UnregisterScreenRecordingCallback(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -7205,6 +7998,10 @@ func (p *WindowManagerProxy) SetGlobalDragListener(
 	listener androidWindow.IGlobalDragListener,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWindowManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindowManager, MethodIWindowManagerSetGlobalDragListener)
@@ -7212,13 +8009,17 @@ func (p *WindowManagerProxy) SetGlobalDragListener(
 		"Landroid/window/IGlobalDragListener;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -7233,6 +8034,11 @@ func (p *WindowManagerProxy) SetGlobalDragListener(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -7248,6 +8054,10 @@ func (p *WindowManagerProxy) TransferTouchGesture(
 ) (bool, error) {
 	var _result bool
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWindowManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindowManager, MethodIWindowManagerTransferTouchGesture)
@@ -7257,11 +8067,11 @@ func (p *WindowManagerProxy) TransferTouchGesture(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := transferFromToken.MarshalParcel(_data); _err != nil {
+		if _err := transferFromToken.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(1)
-		if _err := transferToToken.MarshalParcel(_data); _err != nil {
+		if _err := transferToToken.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -7270,12 +8080,12 @@ func (p *WindowManagerProxy) TransferTouchGesture(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := transferFromToken.MarshalParcel(_data); _err != nil {
+				if _err := transferFromToken.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := transferToToken.MarshalParcel(_data); _err != nil {
+				if _err := transferToToken.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -7292,6 +8102,11 @@ func (p *WindowManagerProxy) TransferTouchGesture(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -7301,6 +8116,7 @@ func (p *WindowManagerProxy) TransferTouchGesture(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -7364,20 +8180,35 @@ func (s *WindowManagerStub) OnTransaction(
 	case TransactionIWindowManagerOpenSession:
 		var _arg_callback IWindowSessionCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewWindowSessionCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewWindowSessionCallbackProxy(_callbackBinder)
+			}
 		}
 		_result, _err := s.Impl.OpenSession(ctx, _arg_callback)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		binder.WriteBinderToParcel(ctx, _reply, _result.AsBinder(), s.Transport)
+		if _err := binder.WriteBinderToParcel(ctx, _reply, binder.InterfaceBinder(_result), s.Transport); _err != nil {
+			return nil, _err
+		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIWindowManagerGetInitialDisplaySize:
 		_arg_displayId, _err := _data.ReadInt32()
@@ -7393,7 +8224,7 @@ func (s *WindowManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _arg_size.MarshalParcel(_reply); _err != nil {
+		if _err := _arg_size.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -7411,7 +8242,7 @@ func (s *WindowManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _arg_size.MarshalParcel(_reply); _err != nil {
+		if _err := _arg_size.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -7560,29 +8391,40 @@ func (s *WindowManagerStub) OnTransaction(
 	case TransactionIWindowManagerIsWindowToken:
 		var _arg_binder_ binder.IBinder
 		{
-			_binderHandle, _err := _data.ReadStrongBinder()
+			_binderBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_binder_ = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _binderHandle)
+			_arg_binder_ = _binderBinder
 		}
 		_result, _err := s.Impl.IsWindowToken(ctx, _arg_binder_)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteBool(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIWindowManagerAddWindowToken:
 		var _arg_token binder.IBinder
 		{
-			_tokenHandle, _err := _data.ReadStrongBinder()
+			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_token = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _tokenHandle)
+			_arg_token = _tokenBinder
 		}
 		_arg_type_, _err := _data.ReadInt32()
 		if _err != nil {
@@ -7592,7 +8434,7 @@ func (s *WindowManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		var _arg_options os.Bundle
+		var _arg_options types.Bundle
 		{
 			_nullInd, _err := _data.ReadInt32()
 			if _err != nil {
@@ -7606,20 +8448,31 @@ func (s *WindowManagerStub) OnTransaction(
 		}
 		_err = s.Impl.AddWindowToken(ctx, _arg_token, _arg_type_, _arg_displayId, _arg_options)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIWindowManagerRemoveWindowToken:
 		var _arg_token binder.IBinder
 		{
-			_tokenHandle, _err := _data.ReadStrongBinder()
+			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_token = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _tokenHandle)
+			_arg_token = _tokenBinder
 		}
 		_arg_displayId, _err := _data.ReadInt32()
 		if _err != nil {
@@ -7627,28 +8480,52 @@ func (s *WindowManagerStub) OnTransaction(
 		}
 		_err = s.Impl.RemoveWindowToken(ctx, _arg_token, _arg_displayId)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIWindowManagerSetDisplayChangeWindowController:
 		var _arg_controller IDisplayChangeWindowController
 		{
-			_controllerHandle, _err := _data.ReadStrongBinder()
+			_controllerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_controller = NewDisplayChangeWindowControllerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _controllerHandle))
+			if _controllerBinder != nil {
+				_arg_controller = NewDisplayChangeWindowControllerProxy(_controllerBinder)
+			}
 		}
 		_err := s.Impl.SetDisplayChangeWindowController(ctx, _arg_controller)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIWindowManagerAddShellRoot:
 		_arg_displayId, _err := _data.ReadInt32()
@@ -7657,11 +8534,13 @@ func (s *WindowManagerStub) OnTransaction(
 		}
 		var _arg_client IWindow
 		{
-			_clientHandle, _err := _data.ReadStrongBinder()
+			_clientBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_client = NewWindowProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _clientHandle))
+			if _clientBinder != nil {
+				_arg_client = NewWindowProxy(_clientBinder)
+			}
 		}
 		_arg_shellRootLayer, _err := _data.ReadInt32()
 		if _err != nil {
@@ -7669,15 +8548,26 @@ func (s *WindowManagerStub) OnTransaction(
 		}
 		_result, _err := s.Impl.AddShellRoot(ctx, _arg_displayId, _arg_client, _arg_shellRootLayer)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIWindowManagerSetShellRootAccessibilityWindow:
 		_arg_displayId, _err := _data.ReadInt32()
@@ -7690,36 +8580,53 @@ func (s *WindowManagerStub) OnTransaction(
 		}
 		var _arg_target IWindow
 		{
-			_targetHandle, _err := _data.ReadStrongBinder()
+			_targetBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_target = NewWindowProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _targetHandle))
+			if _targetBinder != nil {
+				_arg_target = NewWindowProxy(_targetBinder)
+			}
 		}
 		_err = s.Impl.SetShellRootAccessibilityWindow(ctx, _arg_displayId, _arg_shellRootLayer, _arg_target)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIWindowManagerOverridePendingAppTransitionMultiThumbFuture:
 		var _arg_specsFuture IAppTransitionAnimationSpecsFuture
 		{
-			_specsFutureHandle, _err := _data.ReadStrongBinder()
+			_specsFutureBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_specsFuture = NewAppTransitionAnimationSpecsFutureProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _specsFutureHandle))
+			if _specsFutureBinder != nil {
+				_arg_specsFuture = NewAppTransitionAnimationSpecsFutureProxy(_specsFutureBinder)
+			}
 		}
-		var _arg_startedCallback os.IRemoteCallback
+		var _arg_startedCallback types.IRemoteCallback
 		{
-			_startedCallbackHandle, _err := _data.ReadStrongBinder()
+			_startedCallbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_startedCallback = os.NewRemoteCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _startedCallbackHandle))
+			if _startedCallbackBinder != nil {
+				_arg_startedCallback = types.NewRemoteCallbackProxy(_startedCallbackBinder)
+			}
 		}
 		_arg_scaleUp, _err := _data.ReadBool()
 		if _err != nil {
@@ -7731,11 +8638,22 @@ func (s *WindowManagerStub) OnTransaction(
 		}
 		_err = s.Impl.OverridePendingAppTransitionMultiThumbFuture(ctx, _arg_specsFuture, _arg_startedCallback, _arg_scaleUp, _arg_displayId)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIWindowManagerOverridePendingAppTransitionRemote:
 		var _arg_remoteAnimationAdapter RemoteAnimationAdapter
@@ -7800,11 +8718,11 @@ func (s *WindowManagerStub) OnTransaction(
 	case TransactionIWindowManagerDisableKeyguard:
 		var _arg_token binder.IBinder
 		{
-			_tokenHandle, _err := _data.ReadStrongBinder()
+			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_token = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _tokenHandle)
+			_arg_token = _tokenBinder
 		}
 		_arg_tag, _err := _data.ReadString16()
 		if _err != nil {
@@ -7815,48 +8733,83 @@ func (s *WindowManagerStub) OnTransaction(
 		}
 		_err = s.Impl.DisableKeyguard(ctx, _arg_token, _arg_tag)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIWindowManagerReenableKeyguard:
 		var _arg_token binder.IBinder
 		{
-			_tokenHandle, _err := _data.ReadStrongBinder()
+			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_token = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _tokenHandle)
+			_arg_token = _tokenBinder
 		}
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		_err := s.Impl.ReenableKeyguard(ctx, _arg_token)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIWindowManagerExitKeyguardSecurely:
 		var _arg_callback IOnKeyguardExitResult
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewOnKeyguardExitResultProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewOnKeyguardExitResultProxy(_callbackBinder)
+			}
 		}
 		_err := s.Impl.ExitKeyguardSecurely(ctx, _arg_callback)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIWindowManagerIsKeyguardLocked:
 		_result, _err := s.Impl.IsKeyguardLocked(ctx)
@@ -7884,11 +8837,13 @@ func (s *WindowManagerStub) OnTransaction(
 	case TransactionIWindowManagerDismissKeyguard:
 		var _arg_callback policy.IKeyguardDismissCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = policy.NewKeyguardDismissCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = policy.NewKeyguardDismissCallbackProxy(_callbackBinder)
+			}
 		}
 		_arg_message, _err := _data.ReadString16()
 		if _err != nil {
@@ -7896,45 +8851,82 @@ func (s *WindowManagerStub) OnTransaction(
 		}
 		_err = s.Impl.DismissKeyguard(ctx, _arg_callback, _arg_message)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIWindowManagerAddKeyguardLockedStateListener:
 		var _arg_listener policy.IKeyguardLockedStateListener
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = policy.NewKeyguardLockedStateListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = policy.NewKeyguardLockedStateListenerProxy(_listenerBinder)
+			}
 		}
 		_err := s.Impl.AddKeyguardLockedStateListener(ctx, _arg_listener)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIWindowManagerRemoveKeyguardLockedStateListener:
 		var _arg_listener policy.IKeyguardLockedStateListener
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = policy.NewKeyguardLockedStateListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = policy.NewKeyguardLockedStateListenerProxy(_listenerBinder)
+			}
 		}
 		_err := s.Impl.RemoveKeyguardLockedStateListener(ctx, _arg_listener)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIWindowManagerSetSwitchingUser:
 		_arg_switching, _err := _data.ReadBool()
@@ -8140,11 +9132,13 @@ func (s *WindowManagerStub) OnTransaction(
 	case TransactionIWindowManagerWatchRotation:
 		var _arg_watcher IRotationWatcher
 		{
-			_watcherHandle, _err := _data.ReadStrongBinder()
+			_watcherBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_watcher = NewRotationWatcherProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _watcherHandle))
+			if _watcherBinder != nil {
+				_arg_watcher = NewRotationWatcherProxy(_watcherBinder)
+			}
 		}
 		_arg_displayId, _err := _data.ReadInt32()
 		if _err != nil {
@@ -8152,55 +9146,92 @@ func (s *WindowManagerStub) OnTransaction(
 		}
 		_result, _err := s.Impl.WatchRotation(ctx, _arg_watcher, _arg_displayId)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIWindowManagerRemoveRotationWatcher:
 		var _arg_watcher IRotationWatcher
 		{
-			_watcherHandle, _err := _data.ReadStrongBinder()
+			_watcherBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_watcher = NewRotationWatcherProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _watcherHandle))
+			if _watcherBinder != nil {
+				_arg_watcher = NewRotationWatcherProxy(_watcherBinder)
+			}
 		}
 		_err := s.Impl.RemoveRotationWatcher(ctx, _arg_watcher)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIWindowManagerRegisterProposedRotationListener:
 		var _arg_contextToken binder.IBinder
 		{
-			_contextTokenHandle, _err := _data.ReadStrongBinder()
+			_contextTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_contextToken = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _contextTokenHandle)
+			_arg_contextToken = _contextTokenBinder
 		}
 		var _arg_listener IRotationWatcher
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = NewRotationWatcherProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = NewRotationWatcherProxy(_listenerBinder)
+			}
 		}
 		_result, _err := s.Impl.RegisterProposedRotationListener(ctx, _arg_contextToken, _arg_listener)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIWindowManagerGetPreferredOptionsPanelGravity:
 		_arg_displayId, _err := _data.ReadInt32()
@@ -8351,7 +9382,7 @@ func (s *WindowManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -8368,18 +9399,20 @@ func (s *WindowManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
 	case TransactionIWindowManagerRegisterWallpaperVisibilityListener:
 		var _arg_listener IWallpaperVisibilityListener
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = NewWallpaperVisibilityListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = NewWallpaperVisibilityListenerProxy(_listenerBinder)
+			}
 		}
 		_arg_displayId, _err := _data.ReadInt32()
 		if _err != nil {
@@ -8387,21 +9420,34 @@ func (s *WindowManagerStub) OnTransaction(
 		}
 		_result, _err := s.Impl.RegisterWallpaperVisibilityListener(ctx, _arg_listener, _arg_displayId)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteBool(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIWindowManagerUnregisterWallpaperVisibilityListener:
 		var _arg_listener IWallpaperVisibilityListener
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = NewWallpaperVisibilityListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = NewWallpaperVisibilityListenerProxy(_listenerBinder)
+			}
 		}
 		_arg_displayId, _err := _data.ReadInt32()
 		if _err != nil {
@@ -8409,20 +9455,33 @@ func (s *WindowManagerStub) OnTransaction(
 		}
 		_err = s.Impl.UnregisterWallpaperVisibilityListener(ctx, _arg_listener, _arg_displayId)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIWindowManagerRegisterSystemGestureExclusionListener:
 		var _arg_listener ISystemGestureExclusionListener
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = NewSystemGestureExclusionListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = NewSystemGestureExclusionListenerProxy(_listenerBinder)
+			}
 		}
 		_arg_displayId, _err := _data.ReadInt32()
 		if _err != nil {
@@ -8430,20 +9489,33 @@ func (s *WindowManagerStub) OnTransaction(
 		}
 		_err = s.Impl.RegisterSystemGestureExclusionListener(ctx, _arg_listener, _arg_displayId)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIWindowManagerUnregisterSystemGestureExclusionListener:
 		var _arg_listener ISystemGestureExclusionListener
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = NewSystemGestureExclusionListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = NewSystemGestureExclusionListenerProxy(_listenerBinder)
+			}
 		}
 		_arg_displayId, _err := _data.ReadInt32()
 		if _err != nil {
@@ -8451,22 +9523,53 @@ func (s *WindowManagerStub) OnTransaction(
 		}
 		_err = s.Impl.UnregisterSystemGestureExclusionListener(ctx, _arg_listener, _arg_displayId)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIWindowManagerRequestAssistScreenshot:
-		var _arg_receiver types.IAssistDataReceiver
+		var _arg_receiver appTypes.IAssistDataReceiver
+		{
+			_receiverBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
+			if _err != nil {
+				return nil, _err
+			}
+			if _receiverBinder != nil {
+				_arg_receiver = appTypes.NewAssistDataReceiverProxy(_receiverBinder)
+			}
+		}
 		_result, _err := s.Impl.RequestAssistScreenshot(ctx, _arg_receiver)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteBool(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIWindowManagerHideTransientBars:
 		_arg_displayId, _err := _data.ReadInt32()
@@ -8538,7 +9641,7 @@ func (s *WindowManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIWindowManagerLockNow:
-		var _arg_options os.Bundle
+		var _arg_options types.Bundle
 		{
 			_nullInd, _err := _data.ReadInt32()
 			if _err != nil {
@@ -8571,41 +9674,63 @@ func (s *WindowManagerStub) OnTransaction(
 	case TransactionIWindowManagerClearWindowContentFrameStats:
 		var _arg_token binder.IBinder
 		{
-			_tokenHandle, _err := _data.ReadStrongBinder()
+			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_token = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _tokenHandle)
+			_arg_token = _tokenBinder
 		}
 		_result, _err := s.Impl.ClearWindowContentFrameStats(ctx, _arg_token)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteBool(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIWindowManagerGetWindowContentFrameStats:
 		var _arg_token binder.IBinder
 		{
-			_tokenHandle, _err := _data.ReadStrongBinder()
+			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_token = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _tokenHandle)
+			_arg_token = _tokenBinder
 		}
 		_result, _err := s.Impl.GetWindowContentFrameStats(ctx, _arg_token)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIWindowManagerGetDockedStackSide:
 		_result, _err := s.Impl.GetDockedStackSide(ctx)
@@ -8624,28 +9749,43 @@ func (s *WindowManagerStub) OnTransaction(
 		}
 		var _arg_listener IPinnedTaskListener
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = NewPinnedTaskListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = NewPinnedTaskListenerProxy(_listenerBinder)
+			}
 		}
 		_err = s.Impl.RegisterPinnedTaskListener(ctx, _arg_displayId, _arg_listener)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIWindowManagerRequestAppKeyboardShortcuts:
-		var _arg_receiver internalOs.IResultReceiver
+		var _arg_receiver os.IResultReceiver
 		{
-			_receiverHandle, _err := _data.ReadStrongBinder()
+			_receiverBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_receiver = internalOs.NewResultReceiverProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _receiverHandle))
+			if _receiverBinder != nil {
+				_arg_receiver = os.NewResultReceiverProxy(_receiverBinder)
+			}
 		}
 		_arg_deviceId, _err := _data.ReadInt32()
 		if _err != nil {
@@ -8653,20 +9793,33 @@ func (s *WindowManagerStub) OnTransaction(
 		}
 		_err = s.Impl.RequestAppKeyboardShortcuts(ctx, _arg_receiver, _arg_deviceId)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIWindowManagerRequestImeKeyboardShortcuts:
-		var _arg_receiver internalOs.IResultReceiver
+		var _arg_receiver os.IResultReceiver
 		{
-			_receiverHandle, _err := _data.ReadStrongBinder()
+			_receiverBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_receiver = internalOs.NewResultReceiverProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _receiverHandle))
+			if _receiverBinder != nil {
+				_arg_receiver = os.NewResultReceiverProxy(_receiverBinder)
+			}
 		}
 		_arg_deviceId, _err := _data.ReadInt32()
 		if _err != nil {
@@ -8674,11 +9827,22 @@ func (s *WindowManagerStub) OnTransaction(
 		}
 		_err = s.Impl.RequestImeKeyboardShortcuts(ctx, _arg_receiver, _arg_deviceId)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIWindowManagerGetStableInsets:
 		_arg_displayId, _err := _data.ReadInt32()
@@ -8694,7 +9858,7 @@ func (s *WindowManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _arg_outInsets.MarshalParcel(_reply); _err != nil {
+		if _err := _arg_outInsets.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -8703,23 +9867,43 @@ func (s *WindowManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		var _arg_keySubscriber pmTypes.IShortcutService
+		var _arg_keySubscriber policy.IShortcutService
+		{
+			_keySubscriberBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
+			if _err != nil {
+				return nil, _err
+			}
+			if _keySubscriberBinder != nil {
+				_arg_keySubscriber = policy.NewShortcutServiceProxy(_keySubscriberBinder)
+			}
+		}
 		_err = s.Impl.RegisterShortcutKey(ctx, _arg_shortcutCode, _arg_keySubscriber)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIWindowManagerCreateInputConsumer:
 		var _arg_token binder.IBinder
 		{
-			_tokenHandle, _err := _data.ReadStrongBinder()
+			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_token = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _tokenHandle)
+			_arg_token = _tokenBinder
 		}
 		_arg_name, _err := _data.ReadString16()
 		if _err != nil {
@@ -8732,24 +9916,35 @@ func (s *WindowManagerStub) OnTransaction(
 		var _arg_inputChannel InputChannel
 		_err = s.Impl.CreateInputConsumer(ctx, _arg_token, _arg_name, _arg_displayId, _arg_inputChannel)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _arg_inputChannel.MarshalParcel(_reply); _err != nil {
+		if _err := _arg_inputChannel.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIWindowManagerDestroyInputConsumer:
 		var _arg_token binder.IBinder
 		{
-			_tokenHandle, _err := _data.ReadStrongBinder()
+			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_token = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _tokenHandle)
+			_arg_token = _tokenBinder
 		}
 		_arg_displayId, _err := _data.ReadInt32()
 		if _err != nil {
@@ -8757,12 +9952,23 @@ func (s *WindowManagerStub) OnTransaction(
 		}
 		_result, _err := s.Impl.DestroyInputConsumer(ctx, _arg_token, _arg_displayId)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteBool(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIWindowManagerGetCurrentImeTouchRegion:
 		_result, _err := s.Impl.GetCurrentImeTouchRegion(ctx)
@@ -8773,57 +9979,95 @@ func (s *WindowManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
 	case TransactionIWindowManagerRegisterDisplayFoldListener:
 		var _arg_listener IDisplayFoldListener
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = NewDisplayFoldListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = NewDisplayFoldListenerProxy(_listenerBinder)
+			}
 		}
 		_err := s.Impl.RegisterDisplayFoldListener(ctx, _arg_listener)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIWindowManagerUnregisterDisplayFoldListener:
 		var _arg_listener IDisplayFoldListener
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = NewDisplayFoldListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = NewDisplayFoldListenerProxy(_listenerBinder)
+			}
 		}
 		_err := s.Impl.UnregisterDisplayFoldListener(ctx, _arg_listener)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIWindowManagerRegisterDisplayWindowListener:
 		var _arg_listener IDisplayWindowListener
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = NewDisplayWindowListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = NewDisplayWindowListenerProxy(_listenerBinder)
+			}
 		}
 		_result, _err := s.Impl.RegisterDisplayWindowListener(ctx, _arg_listener)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
@@ -8835,23 +10079,37 @@ func (s *WindowManagerStub) OnTransaction(
 				_reply.WriteInt32(_item)
 			}
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIWindowManagerUnregisterDisplayWindowListener:
 		var _arg_listener IDisplayWindowListener
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = NewDisplayWindowListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = NewDisplayWindowListenerProxy(_listenerBinder)
+			}
 		}
 		_err := s.Impl.UnregisterDisplayWindowListener(ctx, _arg_listener)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIWindowManagerStartWindowTrace:
 		_err := s.Impl.StartWindowTrace(ctx)
@@ -9124,7 +10382,7 @@ func (s *WindowManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteBool(_result)
 		_reply.WriteInt32(1)
-		if _err := _arg_outSurfaceControl.MarshalParcel(_reply); _err != nil {
+		if _err := _arg_outSurfaceControl.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -9135,19 +10393,32 @@ func (s *WindowManagerStub) OnTransaction(
 		}
 		var _arg_displayWindowInsetsController IDisplayWindowInsetsController
 		{
-			_displayWindowInsetsControllerHandle, _err := _data.ReadStrongBinder()
+			_displayWindowInsetsControllerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_displayWindowInsetsController = NewDisplayWindowInsetsControllerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _displayWindowInsetsControllerHandle))
+			if _displayWindowInsetsControllerBinder != nil {
+				_arg_displayWindowInsetsController = NewDisplayWindowInsetsControllerProxy(_displayWindowInsetsControllerBinder)
+			}
 		}
 		_err = s.Impl.SetDisplayWindowInsetsController(ctx, _arg_displayId, _arg_displayWindowInsetsController)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIWindowManagerUpdateDisplayWindowRequestedVisibleTypes:
 		_arg_displayId, _err := _data.ReadInt32()
@@ -9173,25 +10444,36 @@ func (s *WindowManagerStub) OnTransaction(
 		}
 		var _arg_token binder.IBinder
 		{
-			_tokenHandle, _err := _data.ReadStrongBinder()
+			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_token = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _tokenHandle)
+			_arg_token = _tokenBinder
 		}
 		var _arg_outInsetsState InsetsState
 		_result, _err := s.Impl.GetWindowInsets(ctx, _arg_displayId, _arg_token, _arg_outInsetsState)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteBool(_result)
 		_reply.WriteInt32(1)
-		if _err := _arg_outInsetsState.MarshalParcel(_reply); _err != nil {
+		if _err := _arg_outInsetsState.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIWindowManagerGetPossibleDisplayInfo:
 		_arg_displayId, _err := _data.ReadInt32()
@@ -9211,7 +10493,7 @@ func (s *WindowManagerStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -9259,11 +10541,11 @@ func (s *WindowManagerStub) OnTransaction(
 		}
 		var _arg_behindClient binder.IBinder
 		{
-			_behindClientHandle, _err := _data.ReadStrongBinder()
+			_behindClientBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_behindClient = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _behindClientHandle)
+			_arg_behindClient = _behindClientBinder
 		}
 		_arg_taskId, _err := _data.ReadInt32()
 		if _err != nil {
@@ -9271,28 +10553,41 @@ func (s *WindowManagerStub) OnTransaction(
 		}
 		var _arg_listener IScrollCaptureResponseListener
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = NewScrollCaptureResponseListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = NewScrollCaptureResponseListenerProxy(_listenerBinder)
+			}
 		}
 		_err = s.Impl.RequestScrollCapture(ctx, _arg_displayId, _arg_behindClient, _arg_taskId, _arg_listener)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIWindowManagerHoldLock:
 		var _arg_token binder.IBinder
 		{
-			_tokenHandle, _err := _data.ReadStrongBinder()
+			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_token = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _tokenHandle)
+			_arg_token = _tokenBinder
 		}
 		_arg_durationMs, _err := _data.ReadInt32()
 		if _err != nil {
@@ -9300,11 +10595,22 @@ func (s *WindowManagerStub) OnTransaction(
 		}
 		_err = s.Impl.HoldLock(ctx, _arg_token, _arg_durationMs)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIWindowManagerGetSupportedDisplayHashAlgorithms:
 		_result, _err := s.Impl.GetSupportedDisplayHashAlgorithms(ctx)
@@ -9344,7 +10650,7 @@ func (s *WindowManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -9362,14 +10668,23 @@ func (s *WindowManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIWindowManagerAttachWindowContextToDisplayArea:
-		var _arg_appThread types.IApplicationThread
-		var _arg_clientToken binder.IBinder
+		var _arg_appThread appTypes.IApplicationThread
 		{
-			_clientTokenHandle, _err := _data.ReadStrongBinder()
+			_appThreadBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_clientToken = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _clientTokenHandle)
+			if _appThreadBinder != nil {
+				_arg_appThread = appTypes.NewApplicationThreadProxy(_appThreadBinder)
+			}
+		}
+		var _arg_clientToken binder.IBinder
+		{
+			_clientTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
+			if _err != nil {
+				return nil, _err
+			}
+			_arg_clientToken = _clientTokenBinder
 		}
 		_arg_type_, _err := _data.ReadInt32()
 		if _err != nil {
@@ -9379,14 +10694,14 @@ func (s *WindowManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		var _arg_options *os.Bundle
+		var _arg_options *types.Bundle
 		{
 			_nullInd, _err := _data.ReadInt32()
 			if _err != nil {
 				return nil, _err
 			}
 			if _nullInd != 0 {
-				_arg_options = new(os.Bundle)
+				_arg_options = new(types.Bundle)
 				if _err = _arg_options.UnmarshalParcel(_data); _err != nil {
 					return nil, _err
 				}
@@ -9394,55 +10709,95 @@ func (s *WindowManagerStub) OnTransaction(
 		}
 		_result, _err := s.Impl.AttachWindowContextToDisplayArea(ctx, _arg_appThread, _arg_clientToken, _arg_type_, _arg_displayId, _arg_options)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIWindowManagerAttachWindowContextToWindowToken:
-		var _arg_appThread types.IApplicationThread
-		var _arg_clientToken binder.IBinder
+		var _arg_appThread appTypes.IApplicationThread
 		{
-			_clientTokenHandle, _err := _data.ReadStrongBinder()
+			_appThreadBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_clientToken = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _clientTokenHandle)
+			if _appThreadBinder != nil {
+				_arg_appThread = appTypes.NewApplicationThreadProxy(_appThreadBinder)
+			}
+		}
+		var _arg_clientToken binder.IBinder
+		{
+			_clientTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
+			if _err != nil {
+				return nil, _err
+			}
+			_arg_clientToken = _clientTokenBinder
 		}
 		var _arg_token binder.IBinder
 		{
-			_tokenHandle, _err := _data.ReadStrongBinder()
+			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_token = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _tokenHandle)
+			_arg_token = _tokenBinder
 		}
 		_result, _err := s.Impl.AttachWindowContextToWindowToken(ctx, _arg_appThread, _arg_clientToken, _arg_token)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIWindowManagerAttachWindowContextToDisplayContent:
-		var _arg_appThread types.IApplicationThread
-		var _arg_clientToken binder.IBinder
+		var _arg_appThread appTypes.IApplicationThread
 		{
-			_clientTokenHandle, _err := _data.ReadStrongBinder()
+			_appThreadBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_clientToken = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _clientTokenHandle)
+			if _appThreadBinder != nil {
+				_arg_appThread = appTypes.NewApplicationThreadProxy(_appThreadBinder)
+			}
+		}
+		var _arg_clientToken binder.IBinder
+		{
+			_clientTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
+			if _err != nil {
+				return nil, _err
+			}
+			_arg_clientToken = _clientTokenBinder
 		}
 		_arg_displayId, _err := _data.ReadInt32()
 		if _err != nil {
@@ -9450,67 +10805,115 @@ func (s *WindowManagerStub) OnTransaction(
 		}
 		_result, _err := s.Impl.AttachWindowContextToDisplayContent(ctx, _arg_appThread, _arg_clientToken, _arg_displayId)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIWindowManagerDetachWindowContext:
 		var _arg_clientToken binder.IBinder
 		{
-			_clientTokenHandle, _err := _data.ReadStrongBinder()
+			_clientTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_clientToken = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _clientTokenHandle)
+			_arg_clientToken = _clientTokenBinder
 		}
 		_err := s.Impl.DetachWindowContext(ctx, _arg_clientToken)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIWindowManagerRegisterCrossWindowBlurEnabledListener:
 		var _arg_listener ICrossWindowBlurEnabledListener
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = NewCrossWindowBlurEnabledListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = NewCrossWindowBlurEnabledListenerProxy(_listenerBinder)
+			}
 		}
 		_result, _err := s.Impl.RegisterCrossWindowBlurEnabledListener(ctx, _arg_listener)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteBool(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIWindowManagerUnregisterCrossWindowBlurEnabledListener:
 		var _arg_listener ICrossWindowBlurEnabledListener
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = NewCrossWindowBlurEnabledListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = NewCrossWindowBlurEnabledListenerProxy(_listenerBinder)
+			}
 		}
 		_err := s.Impl.UnregisterCrossWindowBlurEnabledListener(ctx, _arg_listener)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIWindowManagerIsTaskSnapshotSupported:
 		_result, _err := s.Impl.IsTaskSnapshotSupported(ctx)
@@ -9582,36 +10985,62 @@ func (s *WindowManagerStub) OnTransaction(
 		}
 		var _arg_callback androidWindow.ITaskFpsCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = androidWindow.NewTaskFpsCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = androidWindow.NewTaskFpsCallbackProxy(_callbackBinder)
+			}
 		}
 		_err = s.Impl.RegisterTaskFpsCallback(ctx, _arg_taskId, _arg_callback)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIWindowManagerUnregisterTaskFpsCallback:
 		var _arg_listener androidWindow.ITaskFpsCallback
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = androidWindow.NewTaskFpsCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = androidWindow.NewTaskFpsCallbackProxy(_listenerBinder)
+			}
 		}
 		_err := s.Impl.UnregisterTaskFpsCallback(ctx, _arg_listener)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIWindowManagerSnapshotTaskForRecents:
 		_arg_taskId, _err := _data.ReadInt32()
@@ -9626,7 +11055,7 @@ func (s *WindowManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -9712,11 +11141,11 @@ func (s *WindowManagerStub) OnTransaction(
 	case TransactionIWindowManagerAddToSurfaceSyncGroup:
 		var _arg_syncGroupToken binder.IBinder
 		{
-			_syncGroupTokenHandle, _err := _data.ReadStrongBinder()
+			_syncGroupTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_syncGroupToken = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _syncGroupTokenHandle)
+			_arg_syncGroupToken = _syncGroupTokenBinder
 		}
 		_arg_parentSyncGroupMerge, _err := _data.ReadBool()
 		if _err != nil {
@@ -9724,34 +11153,47 @@ func (s *WindowManagerStub) OnTransaction(
 		}
 		var _arg_completedListener androidWindow.ISurfaceSyncGroupCompletedListener
 		{
-			_completedListenerHandle, _err := _data.ReadStrongBinder()
+			_completedListenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_completedListener = androidWindow.NewSurfaceSyncGroupCompletedListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _completedListenerHandle))
+			if _completedListenerBinder != nil {
+				_arg_completedListener = androidWindow.NewSurfaceSyncGroupCompletedListenerProxy(_completedListenerBinder)
+			}
 		}
 		var _arg_addToSurfaceSyncGroupResult androidWindow.AddToSurfaceSyncGroupResult
 		_result, _err := s.Impl.AddToSurfaceSyncGroup(ctx, _arg_syncGroupToken, _arg_parentSyncGroupMerge, _arg_completedListener, _arg_addToSurfaceSyncGroupResult)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteBool(_result)
 		_reply.WriteInt32(1)
-		if _err := _arg_addToSurfaceSyncGroupResult.MarshalParcel(_reply); _err != nil {
+		if _err := _arg_addToSurfaceSyncGroupResult.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIWindowManagerMarkSurfaceSyncGroupReady:
 		var _arg_syncGroupToken binder.IBinder
 		{
-			_syncGroupTokenHandle, _err := _data.ReadStrongBinder()
+			_syncGroupTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_syncGroupToken = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _syncGroupTokenHandle)
+			_arg_syncGroupToken = _syncGroupTokenBinder
 		}
 		_err := s.Impl.MarkSurfaceSyncGroupReady(ctx, _arg_syncGroupToken)
 		return nil, _err
@@ -9773,7 +11215,7 @@ func (s *WindowManagerStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -9808,11 +11250,13 @@ func (s *WindowManagerStub) OnTransaction(
 	case TransactionIWindowManagerRegisterDecorViewGestureListener:
 		var _arg_listener IDecorViewGestureListener
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = NewDecorViewGestureListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = NewDecorViewGestureListenerProxy(_listenerBinder)
+			}
 		}
 		_arg_displayId, _err := _data.ReadInt32()
 		if _err != nil {
@@ -9820,20 +11264,33 @@ func (s *WindowManagerStub) OnTransaction(
 		}
 		_err = s.Impl.RegisterDecorViewGestureListener(ctx, _arg_listener, _arg_displayId)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIWindowManagerUnregisterDecorViewGestureListener:
 		var _arg_listener IDecorViewGestureListener
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = NewDecorViewGestureListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = NewDecorViewGestureListenerProxy(_listenerBinder)
+			}
 		}
 		_arg_displayId, _err := _data.ReadInt32()
 		if _err != nil {
@@ -9841,30 +11298,43 @@ func (s *WindowManagerStub) OnTransaction(
 		}
 		_err = s.Impl.UnregisterDecorViewGestureListener(ctx, _arg_listener, _arg_displayId)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIWindowManagerRegisterTrustedPresentationListener:
 		var _arg_window binder.IBinder
 		{
-			_windowHandle, _err := _data.ReadStrongBinder()
+			_windowBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_window = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _windowHandle)
+			_arg_window = _windowBinder
 		}
 		var _arg_listener androidWindow.ITrustedPresentationListener
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = androidWindow.NewTrustedPresentationListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = androidWindow.NewTrustedPresentationListenerProxy(_listenerBinder)
+			}
 		}
-		var _arg_thresholds gui.TrustedPresentationThresholds
+		var _arg_thresholds androidWindow.TrustedPresentationThresholds
 		{
 			_nullInd, _err := _data.ReadInt32()
 			if _err != nil {
@@ -9882,20 +11352,33 @@ func (s *WindowManagerStub) OnTransaction(
 		}
 		_err = s.Impl.RegisterTrustedPresentationListener(ctx, _arg_window, _arg_listener, _arg_thresholds, _arg_id)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIWindowManagerUnregisterTrustedPresentationListener:
 		var _arg_listener androidWindow.ITrustedPresentationListener
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = androidWindow.NewTrustedPresentationListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = androidWindow.NewTrustedPresentationListenerProxy(_listenerBinder)
+			}
 		}
 		_arg_id, _err := _data.ReadInt32()
 		if _err != nil {
@@ -9903,63 +11386,113 @@ func (s *WindowManagerStub) OnTransaction(
 		}
 		_err = s.Impl.UnregisterTrustedPresentationListener(ctx, _arg_listener, _arg_id)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIWindowManagerRegisterScreenRecordingCallback:
 		var _arg_callback androidWindow.IScreenRecordingCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = androidWindow.NewScreenRecordingCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = androidWindow.NewScreenRecordingCallbackProxy(_callbackBinder)
+			}
 		}
 		_result, _err := s.Impl.RegisterScreenRecordingCallback(ctx, _arg_callback)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteBool(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIWindowManagerUnregisterScreenRecordingCallback:
 		var _arg_callback androidWindow.IScreenRecordingCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = androidWindow.NewScreenRecordingCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = androidWindow.NewScreenRecordingCallbackProxy(_callbackBinder)
+			}
 		}
 		_err := s.Impl.UnregisterScreenRecordingCallback(ctx, _arg_callback)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIWindowManagerSetGlobalDragListener:
 		var _arg_listener androidWindow.IGlobalDragListener
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = androidWindow.NewGlobalDragListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = androidWindow.NewGlobalDragListenerProxy(_listenerBinder)
+			}
 		}
 		_err := s.Impl.SetGlobalDragListener(ctx, _arg_listener)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIWindowManagerTransferTouchGesture:
 		var _arg_transferFromToken androidWindow.InputTransferToken
@@ -9988,12 +11521,23 @@ func (s *WindowManagerStub) OnTransaction(
 		}
 		_result, _err := s.Impl.TransferTouchGesture(ctx, _arg_transferFromToken, _arg_transferToToken)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteBool(_result)
+		_replyOwned = false
 		return _reply, nil
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)
@@ -10020,12 +11564,12 @@ type IWindowManagerServer interface {
 	SetForcedDisplayScalingMode(ctx context.Context, displayId int32, mode int32) error
 	SetEventDispatching(ctx context.Context, enabled bool) error
 	IsWindowToken(ctx context.Context, binder_ binder.IBinder) (bool, error)
-	AddWindowToken(ctx context.Context, token binder.IBinder, type_ int32, displayId int32, options os.Bundle) error
+	AddWindowToken(ctx context.Context, token binder.IBinder, type_ int32, displayId int32, options types.Bundle) error
 	RemoveWindowToken(ctx context.Context, token binder.IBinder, displayId int32) error
 	SetDisplayChangeWindowController(ctx context.Context, controller IDisplayChangeWindowController) error
 	AddShellRoot(ctx context.Context, displayId int32, client IWindow, shellRootLayer int32) (SurfaceControl, error)
 	SetShellRootAccessibilityWindow(ctx context.Context, displayId int32, shellRootLayer int32, target IWindow) error
-	OverridePendingAppTransitionMultiThumbFuture(ctx context.Context, specsFuture IAppTransitionAnimationSpecsFuture, startedCallback os.IRemoteCallback, scaleUp bool, displayId int32) error
+	OverridePendingAppTransitionMultiThumbFuture(ctx context.Context, specsFuture IAppTransitionAnimationSpecsFuture, startedCallback types.IRemoteCallback, scaleUp bool, displayId int32) error
 	OverridePendingAppTransitionRemote(ctx context.Context, remoteAnimationAdapter RemoteAnimationAdapter, displayId int32) error
 	EndProlongedAnimations(ctx context.Context) error
 	StartFreezingScreen(ctx context.Context, exitAnim int32, enterAnim int32) error
@@ -10070,22 +11614,22 @@ type IWindowManagerServer interface {
 	UnregisterWallpaperVisibilityListener(ctx context.Context, listener IWallpaperVisibilityListener, displayId int32) error
 	RegisterSystemGestureExclusionListener(ctx context.Context, listener ISystemGestureExclusionListener, displayId int32) error
 	UnregisterSystemGestureExclusionListener(ctx context.Context, listener ISystemGestureExclusionListener, displayId int32) error
-	RequestAssistScreenshot(ctx context.Context, receiver types.IAssistDataReceiver) (bool, error)
+	RequestAssistScreenshot(ctx context.Context, receiver appTypes.IAssistDataReceiver) (bool, error)
 	HideTransientBars(ctx context.Context, displayId int32) error
 	SetRecentsVisibility(ctx context.Context, visible bool) error
 	UpdateStaticPrivacyIndicatorBounds(ctx context.Context, displayId int32, staticBounds []graphics.Rect) error
 	SetNavBarVirtualKeyHapticFeedbackEnabled(ctx context.Context, enabled bool) error
 	HasNavigationBar(ctx context.Context, displayId int32) (bool, error)
-	LockNow(ctx context.Context, options os.Bundle) error
+	LockNow(ctx context.Context, options types.Bundle) error
 	IsSafeModeEnabled(ctx context.Context) (bool, error)
 	ClearWindowContentFrameStats(ctx context.Context, token binder.IBinder) (bool, error)
 	GetWindowContentFrameStats(ctx context.Context, token binder.IBinder) (WindowContentFrameStats, error)
 	GetDockedStackSide(ctx context.Context) (int32, error)
 	RegisterPinnedTaskListener(ctx context.Context, displayId int32, listener IPinnedTaskListener) error
-	RequestAppKeyboardShortcuts(ctx context.Context, receiver internalOs.IResultReceiver, deviceId int32) error
-	RequestImeKeyboardShortcuts(ctx context.Context, receiver internalOs.IResultReceiver, deviceId int32) error
+	RequestAppKeyboardShortcuts(ctx context.Context, receiver os.IResultReceiver, deviceId int32) error
+	RequestImeKeyboardShortcuts(ctx context.Context, receiver os.IResultReceiver, deviceId int32) error
 	GetStableInsets(ctx context.Context, displayId int32, outInsets graphics.Rect) error
-	RegisterShortcutKey(ctx context.Context, shortcutCode int64, keySubscriber pmTypes.IShortcutService) error
+	RegisterShortcutKey(ctx context.Context, shortcutCode int64, keySubscriber policy.IShortcutService) error
 	CreateInputConsumer(ctx context.Context, token binder.IBinder, name string, displayId int32, inputChannel InputChannel) error
 	DestroyInputConsumer(ctx context.Context, token binder.IBinder, displayId int32) (bool, error)
 	GetCurrentImeTouchRegion(ctx context.Context) (graphics.Region, error)
@@ -10126,9 +11670,9 @@ type IWindowManagerServer interface {
 	GetSupportedDisplayHashAlgorithms(ctx context.Context) ([]string, error)
 	VerifyDisplayHash(ctx context.Context, displayHash displayhash.DisplayHash) (displayhash.VerifiedDisplayHash, error)
 	SetDisplayHashThrottlingEnabled(ctx context.Context, enable bool) error
-	AttachWindowContextToDisplayArea(ctx context.Context, appThread types.IApplicationThread, clientToken binder.IBinder, type_ int32, displayId int32, options *os.Bundle) (androidWindow.WindowContextInfo, error)
-	AttachWindowContextToWindowToken(ctx context.Context, appThread types.IApplicationThread, clientToken binder.IBinder, token binder.IBinder) (androidWindow.WindowContextInfo, error)
-	AttachWindowContextToDisplayContent(ctx context.Context, appThread types.IApplicationThread, clientToken binder.IBinder, displayId int32) (androidWindow.WindowContextInfo, error)
+	AttachWindowContextToDisplayArea(ctx context.Context, appThread appTypes.IApplicationThread, clientToken binder.IBinder, type_ int32, displayId int32, options *types.Bundle) (androidWindow.WindowContextInfo, error)
+	AttachWindowContextToWindowToken(ctx context.Context, appThread appTypes.IApplicationThread, clientToken binder.IBinder, token binder.IBinder) (androidWindow.WindowContextInfo, error)
+	AttachWindowContextToDisplayContent(ctx context.Context, appThread appTypes.IApplicationThread, clientToken binder.IBinder, displayId int32) (androidWindow.WindowContextInfo, error)
 	DetachWindowContext(ctx context.Context, clientToken binder.IBinder) error
 	RegisterCrossWindowBlurEnabledListener(ctx context.Context, listener ICrossWindowBlurEnabledListener) (bool, error)
 	UnregisterCrossWindowBlurEnabledListener(ctx context.Context, listener ICrossWindowBlurEnabledListener) error
@@ -10147,11 +11691,11 @@ type IWindowManagerServer interface {
 	IsGlobalKey(ctx context.Context, keyCode int32) (bool, error)
 	AddToSurfaceSyncGroup(ctx context.Context, syncGroupToken binder.IBinder, parentSyncGroupMerge bool, completedListener androidWindow.ISurfaceSyncGroupCompletedListener, addToSurfaceSyncGroupResult androidWindow.AddToSurfaceSyncGroupResult) (bool, error)
 	MarkSurfaceSyncGroupReady(ctx context.Context, syncGroupToken binder.IBinder) error
-	NotifyScreenshotListeners(ctx context.Context, displayId int32) ([]content.ComponentName, error)
+	NotifyScreenshotListeners(ctx context.Context, displayId int32) ([]contentTypes.ComponentName, error)
 	ReplaceContentOnDisplay(ctx context.Context, displayId int32, sc SurfaceControl) (bool, error)
 	RegisterDecorViewGestureListener(ctx context.Context, listener IDecorViewGestureListener, displayId int32) error
 	UnregisterDecorViewGestureListener(ctx context.Context, listener IDecorViewGestureListener, displayId int32) error
-	RegisterTrustedPresentationListener(ctx context.Context, window binder.IBinder, listener androidWindow.ITrustedPresentationListener, thresholds gui.TrustedPresentationThresholds, id int32) error
+	RegisterTrustedPresentationListener(ctx context.Context, window binder.IBinder, listener androidWindow.ITrustedPresentationListener, thresholds androidWindow.TrustedPresentationThresholds, id int32) error
 	UnregisterTrustedPresentationListener(ctx context.Context, listener androidWindow.ITrustedPresentationListener, id int32) error
 	RegisterScreenRecordingCallback(ctx context.Context, callback androidWindow.IScreenRecordingCallback) (bool, error)
 	UnregisterScreenRecordingCallback(ctx context.Context, callback androidWindow.IScreenRecordingCallback) error
@@ -10289,7 +11833,7 @@ func (w *windowManagerStubWrapper) AddWindowToken(
 	token binder.IBinder,
 	type_ int32,
 	displayId int32,
-	options os.Bundle,
+	options types.Bundle,
 ) error {
 	return w.impl.AddWindowToken(ctx, token, type_, displayId, options)
 }
@@ -10330,7 +11874,7 @@ func (w *windowManagerStubWrapper) SetShellRootAccessibilityWindow(
 func (w *windowManagerStubWrapper) OverridePendingAppTransitionMultiThumbFuture(
 	ctx context.Context,
 	specsFuture IAppTransitionAnimationSpecsFuture,
-	startedCallback os.IRemoteCallback,
+	startedCallback types.IRemoteCallback,
 	scaleUp bool,
 	displayId int32,
 ) error {
@@ -10655,7 +12199,7 @@ func (w *windowManagerStubWrapper) UnregisterSystemGestureExclusionListener(
 
 func (w *windowManagerStubWrapper) RequestAssistScreenshot(
 	ctx context.Context,
-	receiver types.IAssistDataReceiver,
+	receiver appTypes.IAssistDataReceiver,
 ) (bool, error) {
 	return w.impl.RequestAssistScreenshot(ctx, receiver)
 }
@@ -10698,7 +12242,7 @@ func (w *windowManagerStubWrapper) HasNavigationBar(
 
 func (w *windowManagerStubWrapper) LockNow(
 	ctx context.Context,
-	options os.Bundle,
+	options types.Bundle,
 ) error {
 	return w.impl.LockNow(ctx, options)
 }
@@ -10739,7 +12283,7 @@ func (w *windowManagerStubWrapper) RegisterPinnedTaskListener(
 
 func (w *windowManagerStubWrapper) RequestAppKeyboardShortcuts(
 	ctx context.Context,
-	receiver internalOs.IResultReceiver,
+	receiver os.IResultReceiver,
 	deviceId int32,
 ) error {
 	return w.impl.RequestAppKeyboardShortcuts(ctx, receiver, deviceId)
@@ -10747,7 +12291,7 @@ func (w *windowManagerStubWrapper) RequestAppKeyboardShortcuts(
 
 func (w *windowManagerStubWrapper) RequestImeKeyboardShortcuts(
 	ctx context.Context,
-	receiver internalOs.IResultReceiver,
+	receiver os.IResultReceiver,
 	deviceId int32,
 ) error {
 	return w.impl.RequestImeKeyboardShortcuts(ctx, receiver, deviceId)
@@ -10764,7 +12308,7 @@ func (w *windowManagerStubWrapper) GetStableInsets(
 func (w *windowManagerStubWrapper) RegisterShortcutKey(
 	ctx context.Context,
 	shortcutCode int64,
-	keySubscriber pmTypes.IShortcutService,
+	keySubscriber policy.IShortcutService,
 ) error {
 	return w.impl.RegisterShortcutKey(ctx, shortcutCode, keySubscriber)
 }
@@ -11058,18 +12602,18 @@ func (w *windowManagerStubWrapper) SetDisplayHashThrottlingEnabled(
 
 func (w *windowManagerStubWrapper) AttachWindowContextToDisplayArea(
 	ctx context.Context,
-	appThread types.IApplicationThread,
+	appThread appTypes.IApplicationThread,
 	clientToken binder.IBinder,
 	type_ int32,
 	displayId int32,
-	options *os.Bundle,
+	options *types.Bundle,
 ) (androidWindow.WindowContextInfo, error) {
 	return w.impl.AttachWindowContextToDisplayArea(ctx, appThread, clientToken, type_, displayId, options)
 }
 
 func (w *windowManagerStubWrapper) AttachWindowContextToWindowToken(
 	ctx context.Context,
-	appThread types.IApplicationThread,
+	appThread appTypes.IApplicationThread,
 	clientToken binder.IBinder,
 	token binder.IBinder,
 ) (androidWindow.WindowContextInfo, error) {
@@ -11078,7 +12622,7 @@ func (w *windowManagerStubWrapper) AttachWindowContextToWindowToken(
 
 func (w *windowManagerStubWrapper) AttachWindowContextToDisplayContent(
 	ctx context.Context,
-	appThread types.IApplicationThread,
+	appThread appTypes.IApplicationThread,
 	clientToken binder.IBinder,
 	displayId int32,
 ) (androidWindow.WindowContextInfo, error) {
@@ -11215,7 +12759,7 @@ func (w *windowManagerStubWrapper) MarkSurfaceSyncGroupReady(
 func (w *windowManagerStubWrapper) NotifyScreenshotListeners(
 	ctx context.Context,
 	displayId int32,
-) ([]content.ComponentName, error) {
+) ([]contentTypes.ComponentName, error) {
 	return w.impl.NotifyScreenshotListeners(ctx, displayId)
 }
 
@@ -11247,7 +12791,7 @@ func (w *windowManagerStubWrapper) RegisterTrustedPresentationListener(
 	ctx context.Context,
 	window binder.IBinder,
 	listener androidWindow.ITrustedPresentationListener,
-	thresholds gui.TrustedPresentationThresholds,
+	thresholds androidWindow.TrustedPresentationThresholds,
 	id int32,
 ) error {
 	return w.impl.RegisterTrustedPresentationListener(ctx, window, listener, thresholds, id)

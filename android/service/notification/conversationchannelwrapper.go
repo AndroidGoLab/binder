@@ -1,6 +1,7 @@
 package notification
 
 import (
+	"context"
 	types "github.com/AndroidGoLab/binder/android/app/types"
 	pmTypes "github.com/AndroidGoLab/binder/android/content/pm/types"
 	"github.com/AndroidGoLab/binder/parcel"
@@ -17,11 +18,12 @@ type ConversationChannelWrapper struct {
 var _ parcel.Parcelable = (*ConversationChannelWrapper)(nil)
 
 func (s *ConversationChannelWrapper) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	if s.NotificationChannel != nil {
 		p.WriteInt32(1)
-		if _err := s.NotificationChannel.MarshalParcel(p); _err != nil {
+		if _err := s.NotificationChannel.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {
@@ -31,7 +33,7 @@ func (s *ConversationChannelWrapper) MarshalParcel(
 	p.WriteInt32(-1) // null ParentChannelLabel
 	if s.ShortcutInfo != nil {
 		p.WriteInt32(1)
-		if _err := s.ShortcutInfo.MarshalParcel(p); _err != nil {
+		if _err := s.ShortcutInfo.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {

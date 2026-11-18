@@ -95,6 +95,10 @@ func (p *InCallServiceProxy) SetInCallAdapter(
 	inCallAdapter IInCallAdapter,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInCallService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInCallService, MethodIInCallServiceSetInCallAdapter)
@@ -102,13 +106,17 @@ func (p *InCallServiceProxy) SetInCallAdapter(
 		"Lcom/android/internal/telecom/IInCallAdapter;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, inCallAdapter.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(inCallAdapter), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, inCallAdapter.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(inCallAdapter), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -127,6 +135,10 @@ func (p *InCallServiceProxy) AddCall(
 	call androidTelecom.ParcelableCall,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInCallService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInCallService, MethodIInCallServiceAddCall)
@@ -135,7 +147,7 @@ func (p *InCallServiceProxy) AddCall(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := call.MarshalParcel(_data); _err != nil {
+		if _err := call.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -144,7 +156,7 @@ func (p *InCallServiceProxy) AddCall(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := call.MarshalParcel(_data); _err != nil {
+				if _err := call.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -165,6 +177,10 @@ func (p *InCallServiceProxy) UpdateCall(
 	call androidTelecom.ParcelableCall,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInCallService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInCallService, MethodIInCallServiceUpdateCall)
@@ -173,7 +189,7 @@ func (p *InCallServiceProxy) UpdateCall(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := call.MarshalParcel(_data); _err != nil {
+		if _err := call.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -182,7 +198,7 @@ func (p *InCallServiceProxy) UpdateCall(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := call.MarshalParcel(_data); _err != nil {
+				if _err := call.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -285,7 +301,7 @@ func (p *InCallServiceProxy) OnCallAudioStateChanged(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := callAudioState.MarshalParcel(_data); _err != nil {
+		if _err := callAudioState.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -294,7 +310,7 @@ func (p *InCallServiceProxy) OnCallAudioStateChanged(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := callAudioState.MarshalParcel(_data); _err != nil {
+				if _err := callAudioState.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -323,7 +339,7 @@ func (p *InCallServiceProxy) OnCallEndpointChanged(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := callEndpoint.MarshalParcel(_data); _err != nil {
+		if _err := callEndpoint.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -332,7 +348,7 @@ func (p *InCallServiceProxy) OnCallEndpointChanged(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := callEndpoint.MarshalParcel(_data); _err != nil {
+				if _err := callEndpoint.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -366,7 +382,7 @@ func (p *InCallServiceProxy) OnAvailableCallEndpointsChanged(
 			_data.WriteInt32(int32(len(availableCallEndpoints)))
 			for _, _item := range availableCallEndpoints {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -382,7 +398,7 @@ func (p *InCallServiceProxy) OnAvailableCallEndpointsChanged(
 					_data.WriteInt32(int32(len(availableCallEndpoints)))
 					for _, _item := range availableCallEndpoints {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -531,7 +547,7 @@ func (p *InCallServiceProxy) OnConnectionEvent(
 		_data.WriteString16(callId)
 		_data.WriteString16(event)
 		_data.WriteInt32(1)
-		if _err := extras.MarshalParcel(_data); _err != nil {
+		if _err := extras.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -544,7 +560,7 @@ func (p *InCallServiceProxy) OnConnectionEvent(
 				_data.WriteString16(event)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := extras.MarshalParcel(_data); _err != nil {
+				if _err := extras.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -729,11 +745,13 @@ func (s *InCallServiceStub) OnTransaction(
 	case TransactionIInCallServiceSetInCallAdapter:
 		var _arg_inCallAdapter IInCallAdapter
 		{
-			_inCallAdapterHandle, _err := _data.ReadStrongBinder()
+			_inCallAdapterBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_inCallAdapter = NewInCallAdapterProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _inCallAdapterHandle))
+			if _inCallAdapterBinder != nil {
+				_arg_inCallAdapter = NewInCallAdapterProxy(_inCallAdapterBinder)
+			}
 		}
 		_err := s.Impl.SetInCallAdapter(ctx, _arg_inCallAdapter)
 		return nil, _err

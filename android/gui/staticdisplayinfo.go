@@ -1,6 +1,7 @@
 package gui
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -17,6 +18,7 @@ type StaticDisplayInfo struct {
 var _ parcel.Parcelable = (*StaticDisplayInfo)(nil)
 
 func (s *StaticDisplayInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -27,7 +29,7 @@ func (s *StaticDisplayInfo) MarshalParcel(
 		p.WriteInt32(0)
 	} else {
 		p.WriteInt32(1)
-		if _err := s.DeviceProductInfo.MarshalParcel(p); _err != nil {
+		if _err := s.DeviceProductInfo.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	}

@@ -44,6 +44,7 @@ var _ parcel.Parcelable = (*ScreenCaptureResults)(nil)
 //
 // Example: results are received from SurfaceFlinger, not sent to it.
 func (s *ScreenCaptureResults) MarshalParcel(
+	_ context.Context,
 	p *parcel.Parcel,
 ) error {
 	return fmt.Errorf("ScreenCaptureResults.MarshalParcel: not implemented")

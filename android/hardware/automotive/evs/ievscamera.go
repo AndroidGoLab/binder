@@ -109,7 +109,7 @@ func (p *EvsCameraProxy) DoneWithFrame(
 			_data.WriteInt32(int32(len(buffer)))
 			for _, _item := range buffer {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -125,7 +125,7 @@ func (p *EvsCameraProxy) DoneWithFrame(
 					_data.WriteInt32(int32(len(buffer)))
 					for _, _item := range buffer {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -157,6 +157,10 @@ func (p *EvsCameraProxy) ForcePrimaryClient(
 	display IEvsDisplay,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIEvsCamera)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEvsCamera, MethodIEvsCameraForcePrimaryClient)
@@ -164,13 +168,17 @@ func (p *EvsCameraProxy) ForcePrimaryClient(
 		"Landroid/hardware/automotive/evs/IEvsDisplay;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, display.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(display), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, display.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(display), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -185,6 +193,11 @@ func (p *EvsCameraProxy) ForcePrimaryClient(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -225,6 +238,7 @@ func (p *EvsCameraProxy) GetCameraInfo(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -271,6 +285,7 @@ func (p *EvsCameraProxy) GetExtendedInfo(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -330,6 +345,7 @@ func (p *EvsCameraProxy) GetIntParameter(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -381,6 +397,7 @@ func (p *EvsCameraProxy) GetIntParameterRange(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -425,6 +442,7 @@ func (p *EvsCameraProxy) GetParameterList(
 			_result[_i] = CameraParam(_raw)
 		}
 	}
+
 	return _result, nil
 }
 
@@ -476,6 +494,7 @@ func (p *EvsCameraProxy) GetPhysicalCameraInfo(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -498,7 +517,7 @@ func (p *EvsCameraProxy) ImportExternalBuffers(
 			_data.WriteInt32(int32(len(buffers)))
 			for _, _item := range buffers {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -514,7 +533,7 @@ func (p *EvsCameraProxy) ImportExternalBuffers(
 					_data.WriteInt32(int32(len(buffers)))
 					for _, _item := range buffers {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _result, _err
 						}
 					}
@@ -542,6 +561,7 @@ func (p *EvsCameraProxy) ImportExternalBuffers(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -702,6 +722,7 @@ func (p *EvsCameraProxy) SetIntParameter(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -776,6 +797,10 @@ func (p *EvsCameraProxy) StartVideoStream(
 	receiver IEvsCameraStream,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIEvsCamera)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEvsCamera, MethodIEvsCameraStartVideoStream)
@@ -783,13 +808,17 @@ func (p *EvsCameraProxy) StartVideoStream(
 		"Landroid/hardware/automotive/evs/IEvsCameraStream;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, receiver.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(receiver), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, receiver.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(receiver), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -804,6 +833,11 @@ func (p *EvsCameraProxy) StartVideoStream(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -918,19 +952,32 @@ func (s *EvsCameraStub) OnTransaction(
 	case TransactionIEvsCameraForcePrimaryClient:
 		var _arg_display IEvsDisplay
 		{
-			_displayHandle, _err := _data.ReadStrongBinder()
+			_displayBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_display = NewEvsDisplayProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _displayHandle))
+			if _displayBinder != nil {
+				_arg_display = NewEvsDisplayProxy(_displayBinder)
+			}
 		}
 		_err := s.Impl.ForcePrimaryClient(ctx, _arg_display)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIEvsCameraGetCameraInfo:
 		_result, _err := s.Impl.GetCameraInfo(ctx)
@@ -941,7 +988,7 @@ func (s *EvsCameraStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -995,7 +1042,7 @@ func (s *EvsCameraStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -1029,7 +1076,7 @@ func (s *EvsCameraStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -1154,19 +1201,32 @@ func (s *EvsCameraStub) OnTransaction(
 	case TransactionIEvsCameraStartVideoStream:
 		var _arg_receiver IEvsCameraStream
 		{
-			_receiverHandle, _err := _data.ReadStrongBinder()
+			_receiverBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_receiver = NewEvsCameraStreamProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _receiverHandle))
+			if _receiverBinder != nil {
+				_arg_receiver = NewEvsCameraStreamProxy(_receiverBinder)
+			}
 		}
 		_err := s.Impl.StartVideoStream(ctx, _arg_receiver)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIEvsCameraStopVideoStream:
 		_err := s.Impl.StopVideoStream(ctx)

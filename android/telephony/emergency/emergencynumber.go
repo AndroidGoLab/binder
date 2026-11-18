@@ -1,6 +1,7 @@
 package emergency
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -19,6 +20,7 @@ type EmergencyNumber struct {
 var _ parcel.Parcelable = (*EmergencyNumber)(nil)
 
 func (s *EmergencyNumber) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteString16(s.Number)

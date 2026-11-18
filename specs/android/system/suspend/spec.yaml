@@ -12,15 +12,21 @@ interfaces:
             - name: success
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: wakeupReasons
               type:
                 name: String
+                binding:
+                    canonical: String
                 is_array: true
                 annotations:
                     - utf8InCpp
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: ISuspendControlService
       descriptor: android.system.suspend.ISuspendControlService
       methods:
@@ -30,21 +36,35 @@ interfaces:
             - name: callback
               type:
                 name: ISuspendCallback
+                binding:
+                    canonical: android.system.suspend.ISuspendCallback
+                    package: android.system.suspend
+                    type: ISuspendCallback
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: registerWakelockCallback
           transaction_code_offset: 1
           params:
             - name: callback
               type:
                 name: IWakelockCallback
+                binding:
+                    canonical: android.system.suspend.IWakelockCallback
+                    package: android.system.suspend
+                    type: IWakelockCallback
             - name: name
               type:
                 name: String
+                binding:
+                    canonical: String
               annotations:
                 - utf8InCpp
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
     - name: ISystemSuspend
       descriptor: android.system.suspend.ISystemSuspend
       methods:
@@ -54,13 +74,23 @@ interfaces:
             - name: type
               type:
                 name: WakeLockType
+                binding:
+                    canonical: android.system.suspend.WakeLockType
+                    package: android.system.suspend
+                    type: WakeLockType
             - name: name
               type:
                 name: String
+                binding:
+                    canonical: String
               annotations:
                 - utf8InCpp
           return_type:
             name: IWakeLock
+            binding:
+                canonical: android.system.suspend.IWakeLock
+                package: android.system.suspend
+                type: IWakeLock
       annotations:
         - VintfStability
     - name: IWakeLock
@@ -71,6 +101,8 @@ interfaces:
           oneway: true
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
     - name: IWakelockCallback
@@ -81,10 +113,14 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: notifyReleased
           transaction_code_offset: 1
           return_type:
             name: void
+            binding:
+                canonical: void
 enums:
     - name: WakeLockType
       backing_type: ""

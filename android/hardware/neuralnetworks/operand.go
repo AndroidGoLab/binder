@@ -1,6 +1,7 @@
 package neuralnetworks
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -19,6 +20,7 @@ type Operand struct {
 var _ parcel.Parcelable = (*Operand)(nil)
 
 func (s *Operand) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -35,14 +37,14 @@ func (s *Operand) MarshalParcel(
 	p.WriteInt32(s.ZeroPoint)
 	p.WriteInt32(int32(s.Lifetime))
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.Location.MarshalParcel(p); _err != nil {
+	if _err := s.Location.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	if s.ExtraParams == nil {
 		p.WriteInt32(0)
 	} else {
 		p.WriteInt32(1)
-		if _err := s.ExtraParams.MarshalParcel(p); _err != nil {
+		if _err := s.ExtraParams.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	}

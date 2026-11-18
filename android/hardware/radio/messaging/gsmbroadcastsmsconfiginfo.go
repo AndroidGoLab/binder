@@ -1,6 +1,7 @@
 package messaging
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -17,6 +18,7 @@ type GsmBroadcastSmsConfigInfo struct {
 var _ parcel.Parcelable = (*GsmBroadcastSmsConfigInfo)(nil)
 
 func (s *GsmBroadcastSmsConfigInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

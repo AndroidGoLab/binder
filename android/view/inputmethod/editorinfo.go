@@ -1,6 +1,7 @@
 package inputmethod
 
 import (
+	"context"
 	osTypes "github.com/AndroidGoLab/binder/android/os/types"
 	types "github.com/AndroidGoLab/binder/android/view/autofill/types"
 	"github.com/AndroidGoLab/binder/parcel"
@@ -35,6 +36,7 @@ type EditorInfo struct {
 var _ parcel.Parcelable = (*EditorInfo)(nil)
 
 func (s *EditorInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.InputType)
@@ -52,7 +54,7 @@ func (s *EditorInfo) MarshalParcel(
 	p.WriteString16(s.PackageName)
 	if s.AutofillId != nil {
 		p.WriteInt32(1)
-		if _err := s.AutofillId.MarshalParcel(p); _err != nil {
+		if _err := s.AutofillId.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {
@@ -65,14 +67,14 @@ func (s *EditorInfo) MarshalParcel(
 	p.WriteInt32(s.SupportedHandwritingGesturePreviewTypes)
 	p.WriteInt32(0)    // null IsStylusHandwritingEnabled
 	p.WriteBool(false) // placeholder InitialSurroundingText!=null
-	if _err := s.InitialSurroundingText.MarshalParcel(p); _err != nil {
+	if _err := s.InitialSurroundingText.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
-	if _err := s.HintLocales.MarshalParcel(p); _err != nil {
+	if _err := s.HintLocales.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(-1) // null ContentMimeTypes
-	if _err := s.UserHandle.MarshalParcel(p); _err != nil {
+	if _err := s.UserHandle.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	return nil

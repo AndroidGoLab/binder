@@ -1,6 +1,7 @@
 package biometrics
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -26,6 +27,7 @@ type PromptInfo struct {
 var _ parcel.Parcelable = (*PromptInfo)(nil)
 
 func (s *PromptInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.LogoRes)

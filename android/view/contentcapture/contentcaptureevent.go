@@ -1,6 +1,7 @@
 package contentcapture
 
 import (
+	"context"
 	graphics "github.com/AndroidGoLab/binder/android/graphics"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -17,6 +18,7 @@ type ContentCaptureEvent struct {
 var _ parcel.Parcelable = (*ContentCaptureEvent)(nil)
 
 func (s *ContentCaptureEvent) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.SessionId)
@@ -30,7 +32,7 @@ func (s *ContentCaptureEvent) MarshalParcel(
 	p.WriteInt32(0)  // null ClientContext
 	if s.Insets != nil {
 		p.WriteInt32(1)
-		if _err := s.Insets.MarshalParcel(p); _err != nil {
+		if _err := s.Insets.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {

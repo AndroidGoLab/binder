@@ -1,6 +1,7 @@
 package tuner
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -16,15 +17,16 @@ type DemuxIpAddress struct {
 var _ parcel.Parcelable = (*DemuxIpAddress)(nil)
 
 func (s *DemuxIpAddress) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.SrcIpAddress.MarshalParcel(p); _err != nil {
+	if _err := s.SrcIpAddress.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.DstIpAddress.MarshalParcel(p); _err != nil {
+	if _err := s.DstIpAddress.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(s.SrcPort)

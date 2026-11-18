@@ -12,39 +12,63 @@ interfaces:
             - name: callback
               type:
                 name: IBluetoothLmpEventCallback
+                binding:
+                    canonical: android.hardware.bluetooth.lmp_event.IBluetoothLmpEventCallback
+                    package: android.hardware.bluetooth.lmp_event
+                    type: IBluetoothLmpEventCallback
               direction: in
             - name: addressType
               type:
                 name: AddressType
+                binding:
+                    canonical: android.hardware.bluetooth.lmp_event.AddressType
+                    package: android.hardware.bluetooth.lmp_event
+                    type: AddressType
               direction: in
             - name: address
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
                 fixed_size: "6"
               direction: in
             - name: lmpEventIds
               type:
                 name: LmpEventId
+                binding:
+                    canonical: android.hardware.bluetooth.lmp_event.LmpEventId
+                    package: android.hardware.bluetooth.lmp_event
+                    type: LmpEventId
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: unregisterLmpEvents
           transaction_code_offset: 1
           params:
             - name: addressType
               type:
                 name: AddressType
+                binding:
+                    canonical: android.hardware.bluetooth.lmp_event.AddressType
+                    package: android.hardware.bluetooth.lmp_event
+                    type: AddressType
               direction: in
             - name: address
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
                 fixed_size: "6"
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
     - name: IBluetoothLmpEventCallback
@@ -56,40 +80,66 @@ interfaces:
             - name: timestamp
               type:
                 name: Timestamp
+                binding:
+                    canonical: android.hardware.bluetooth.lmp_event.Timestamp
+                    package: android.hardware.bluetooth.lmp_event
+                    type: Timestamp
               direction: in
             - name: addressType
               type:
                 name: AddressType
+                binding:
+                    canonical: android.hardware.bluetooth.lmp_event.AddressType
+                    package: android.hardware.bluetooth.lmp_event
+                    type: AddressType
               direction: in
             - name: address
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
                 fixed_size: "6"
               direction: in
             - name: direction
               type:
                 name: Direction
+                binding:
+                    canonical: android.hardware.bluetooth.lmp_event.Direction
+                    package: android.hardware.bluetooth.lmp_event
+                    type: Direction
               direction: in
             - name: lmpEventId
               type:
                 name: LmpEventId
+                binding:
+                    canonical: android.hardware.bluetooth.lmp_event.LmpEventId
+                    package: android.hardware.bluetooth.lmp_event
+                    type: LmpEventId
               direction: in
             - name: connEventCounter
               type:
                 name: char
+                binding:
+                    canonical: char
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onRegistered
           transaction_code_offset: 1
           params:
             - name: status
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
 parcelables:
@@ -98,9 +148,13 @@ parcelables:
         - name: systemTimeUs
           type:
             name: long
+            binding:
+                canonical: long
         - name: bluetoothTimeUs
           type:
             name: long
+            binding:
+                canonical: long
       annotations:
         - VintfStability
 enums:

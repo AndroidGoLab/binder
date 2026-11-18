@@ -241,3 +241,24 @@ func TestImportGraph_MarshalInfoForCycleBrokenType(t *testing.T) {
 	require.NotEmpty(t, info.WriteExpr, "cycle-broken parcelable should have WriteExpr (redirected to types sub-package)")
 	require.NotEmpty(t, info.ReadExpr, "cycle-broken parcelable should have ReadExpr (redirected to types sub-package)")
 }
+
+// TestSplitInterfaceWireUsesBinder keeps the wire category across a package redirect.
+//
+// Example: a cancellation proxy reads a Binder, not a parcelable header.
+func TestSplitInterfaceWireUsesBinder(t *testing.T) {
+	t.Parallel()
+	registry := resolver.NewTypeRegistry()
+	registry.Register("pkg.a.IA", &parser.InterfaceDecl{IntfName: "IA", Methods: []*parser.MethodDecl{{ReturnType: &parser.TypeSpecifier{Name: "pkg.b.IB"}}}})
+	registry.Register("pkg.b.IB", &parser.InterfaceDecl{IntfName: "IB", Methods: []*parser.MethodDecl{{ReturnType: &parser.TypeSpecifier{Name: "pkg.a.IA"}}}})
+	graph := BuildImportGraph(registry)
+	source, target := "pkg.a", "pkg.b.IB"
+	if !graph.WouldCauseCycle(source, "pkg.b") {
+		source, target = "pkg.b", "pkg.a.IA"
+	}
+	ref := NewTypeRefResolver(registry, source, NewGoFile("fixture"))
+	ref.ImportGraph = graph
+	require.True(t, ref.IsCycleBroken(target))
+	info := marshalForTypeWithCycleCheck(&parser.TypeSpecifier{Name: target}, GenOptions{Registry: registry}, ref)
+	require.True(t, info.IsInterface)
+	require.NotEmpty(t, info.ReadExpr)
+}

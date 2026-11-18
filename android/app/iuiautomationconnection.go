@@ -107,6 +107,10 @@ func (p *UiAutomationConnectionProxy) Connect(
 	flags int32,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIUiAutomationConnection)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionConnect)
@@ -115,14 +119,18 @@ func (p *UiAutomationConnectionProxy) Connect(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		// WARNING: param client (type types.IAccessibilityServiceClient) cannot be serialized — type not resolved
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(flags)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				// WARNING: param client (type types.IAccessibilityServiceClient) cannot be serialized — type not resolved
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(flags)
 			}
@@ -139,6 +147,11 @@ func (p *UiAutomationConnectionProxy) Connect(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -190,7 +203,7 @@ func (p *UiAutomationConnectionProxy) InjectInputEvent(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := event.MarshalParcel(_data); _err != nil {
+		if _err := event.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteBool(sync)
@@ -201,7 +214,7 @@ func (p *UiAutomationConnectionProxy) InjectInputEvent(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := event.MarshalParcel(_data); _err != nil {
+				if _err := event.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -231,6 +244,7 @@ func (p *UiAutomationConnectionProxy) InjectInputEvent(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -247,7 +261,7 @@ func (p *UiAutomationConnectionProxy) InjectInputEventToInputFilter(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := event.MarshalParcel(_data); _err != nil {
+		if _err := event.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -256,7 +270,7 @@ func (p *UiAutomationConnectionProxy) InjectInputEventToInputFilter(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := event.MarshalParcel(_data); _err != nil {
+				if _err := event.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -365,6 +379,7 @@ func (p *UiAutomationConnectionProxy) SetRotation(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -380,15 +395,15 @@ func (p *UiAutomationConnectionProxy) TakeScreenshot(
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionTakeScreenshot)
 	_compiledDescs := []string{
 		"Landroid/graphics/Rect;",
-		"Landroid/window/ScreenCapture/ScreenCaptureListener;",
+		"Landroid/window/ScreenCapture$ScreenCaptureListener;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := crop.MarshalParcel(_data); _err != nil {
+		if _err := crop.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(1)
-		if _err := listener.MarshalParcel(_data); _err != nil {
+		if _err := listener.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -397,12 +412,12 @@ func (p *UiAutomationConnectionProxy) TakeScreenshot(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := crop.MarshalParcel(_data); _err != nil {
+				if _err := crop.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := listener.MarshalParcel(_data); _err != nil {
+				if _err := listener.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -428,6 +443,7 @@ func (p *UiAutomationConnectionProxy) TakeScreenshot(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -443,15 +459,15 @@ func (p *UiAutomationConnectionProxy) TakeSurfaceControlScreenshot(
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUiAutomationConnection, MethodIUiAutomationConnectionTakeSurfaceControlScreenshot)
 	_compiledDescs := []string{
 		"Landroid/view/SurfaceControl;",
-		"Landroid/window/ScreenCapture/ScreenCaptureListener;",
+		"Landroid/window/ScreenCapture$ScreenCaptureListener;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := surfaceControl.MarshalParcel(_data); _err != nil {
+		if _err := surfaceControl.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(1)
-		if _err := listener.MarshalParcel(_data); _err != nil {
+		if _err := listener.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -460,12 +476,12 @@ func (p *UiAutomationConnectionProxy) TakeSurfaceControlScreenshot(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := surfaceControl.MarshalParcel(_data); _err != nil {
+				if _err := surfaceControl.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := listener.MarshalParcel(_data); _err != nil {
+				if _err := listener.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -491,6 +507,7 @@ func (p *UiAutomationConnectionProxy) TakeSurfaceControlScreenshot(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -537,6 +554,7 @@ func (p *UiAutomationConnectionProxy) ClearWindowContentFrameStats(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -588,6 +606,7 @@ func (p *UiAutomationConnectionProxy) GetWindowContentFrameStats(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -648,6 +667,7 @@ func (p *UiAutomationConnectionProxy) GetWindowAnimationFrameStats(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1001,6 +1021,7 @@ func (p *UiAutomationConnectionProxy) GetAdoptedShellPermissions(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1029,17 +1050,37 @@ func (s *UiAutomationConnectionStub) OnTransaction(
 	switch code {
 	case TransactionIUiAutomationConnectionConnect:
 		var _arg_client types.IAccessibilityServiceClient
+		{
+			_clientBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
+			if _err != nil {
+				return nil, _err
+			}
+			if _clientBinder != nil {
+				_arg_client = types.NewAccessibilityServiceClientProxy(_clientBinder)
+			}
+		}
 		_arg_flags, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
 		_err = s.Impl.Connect(ctx, _arg_client, _arg_flags)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIUiAutomationConnectionDisconnect:
 		_err := s.Impl.Disconnect(ctx)
@@ -1223,7 +1264,7 @@ func (s *UiAutomationConnectionStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -1245,7 +1286,7 @@ func (s *UiAutomationConnectionStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil

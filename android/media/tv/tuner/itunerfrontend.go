@@ -85,6 +85,10 @@ func (p *TunerFrontendProxy) SetCallback(
 	tunerFrontendCallback ITunerFrontendCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITunerFrontend)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITunerFrontend, MethodITunerFrontendSetCallback)
@@ -92,13 +96,17 @@ func (p *TunerFrontendProxy) SetCallback(
 		"Landroid/media/tv/tuner/ITunerFrontendCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, tunerFrontendCallback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(tunerFrontendCallback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, tunerFrontendCallback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(tunerFrontendCallback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -113,6 +121,11 @@ func (p *TunerFrontendProxy) SetCallback(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -134,7 +147,7 @@ func (p *TunerFrontendProxy) Tune(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := settings.MarshalParcel(_data); _err != nil {
+		if _err := settings.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -143,7 +156,7 @@ func (p *TunerFrontendProxy) Tune(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := settings.MarshalParcel(_data); _err != nil {
+				if _err := settings.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -208,7 +221,7 @@ func (p *TunerFrontendProxy) Scan(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := settings.MarshalParcel(_data); _err != nil {
+		if _err := settings.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(int32(frontendScanType))
@@ -218,7 +231,7 @@ func (p *TunerFrontendProxy) Scan(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := settings.MarshalParcel(_data); _err != nil {
+				if _err := settings.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -275,6 +288,10 @@ func (p *TunerFrontendProxy) SetLnb(
 	lnb ITunerLnb,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITunerFrontend)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITunerFrontend, MethodITunerFrontendSetLnb)
@@ -282,13 +299,17 @@ func (p *TunerFrontendProxy) SetLnb(
 		"Landroid/media/tv/tuner/ITunerLnb;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, lnb.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(lnb), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, lnb.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(lnb), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -303,6 +324,11 @@ func (p *TunerFrontendProxy) SetLnb(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -354,6 +380,7 @@ func (p *TunerFrontendProxy) LinkCiCamToFrontend(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -498,6 +525,7 @@ func (p *TunerFrontendProxy) GetStatus(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -528,6 +556,7 @@ func (p *TunerFrontendProxy) GetFrontendId(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -558,6 +587,7 @@ func (p *TunerFrontendProxy) GetHardwareInfo(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -673,6 +703,7 @@ func (p *TunerFrontendProxy) GetFrontendStatusReadiness(
 			_result[_i] = tvTuner.FrontendStatusReadiness(_raw)
 		}
 	}
+
 	return _result, nil
 }
 
@@ -702,19 +733,32 @@ func (s *TunerFrontendStub) OnTransaction(
 	case TransactionITunerFrontendSetCallback:
 		var _arg_tunerFrontendCallback ITunerFrontendCallback
 		{
-			_tunerFrontendCallbackHandle, _err := _data.ReadStrongBinder()
+			_tunerFrontendCallbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_tunerFrontendCallback = NewTunerFrontendCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _tunerFrontendCallbackHandle))
+			if _tunerFrontendCallbackBinder != nil {
+				_arg_tunerFrontendCallback = NewTunerFrontendCallbackProxy(_tunerFrontendCallbackBinder)
+			}
 		}
 		_err := s.Impl.SetCallback(ctx, _arg_tunerFrontendCallback)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionITunerFrontendTune:
 		var _arg_settings tvTuner.FrontendSettings
@@ -784,19 +828,32 @@ func (s *TunerFrontendStub) OnTransaction(
 	case TransactionITunerFrontendSetLnb:
 		var _arg_lnb ITunerLnb
 		{
-			_lnbHandle, _err := _data.ReadStrongBinder()
+			_lnbBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_lnb = NewTunerLnbProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _lnbHandle))
+			if _lnbBinder != nil {
+				_arg_lnb = NewTunerLnbProxy(_lnbBinder)
+			}
 		}
 		_err := s.Impl.SetLnb(ctx, _arg_lnb)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionITunerFrontendLinkCiCamToFrontend:
 		_arg_ciCamId, _err := _data.ReadInt32()
@@ -868,7 +925,7 @@ func (s *TunerFrontendStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}

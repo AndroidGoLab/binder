@@ -12,25 +12,43 @@ interfaces:
             - name: request
               type:
                 name: DownloadRequest
+                binding:
+                    canonical: android.telephony.mbms.DownloadRequest
+                    package: android.telephony.mbms
+                    type: DownloadRequest
               direction: in
             - name: fileInfo
               type:
                 name: FileInfo
+                binding:
+                    canonical: android.telephony.mbms.FileInfo
+                    package: android.telephony.mbms
+                    type: FileInfo
               direction: in
             - name: currentDownloadSize
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: fullDownloadSize
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: currentDecodedSize
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: fullDecodedSize
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IDownloadStatusListener
       descriptor: android.telephony.mbms.IDownloadStatusListener
       methods:
@@ -40,16 +58,28 @@ interfaces:
             - name: request
               type:
                 name: DownloadRequest
+                binding:
+                    canonical: android.telephony.mbms.DownloadRequest
+                    package: android.telephony.mbms
+                    type: DownloadRequest
               direction: in
             - name: fileInfo
               type:
                 name: FileInfo
+                binding:
+                    canonical: android.telephony.mbms.FileInfo
+                    package: android.telephony.mbms
+                    type: FileInfo
               direction: in
             - name: status
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IGroupCallCallback
       descriptor: android.telephony.mbms.IGroupCallCallback
       oneway: true
@@ -60,30 +90,46 @@ interfaces:
             - name: errorCode
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: message
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onGroupCallStateChanged
           transaction_code_offset: 1
           params:
             - name: state
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: reason
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onBroadcastSignalStrengthUpdated
           transaction_code_offset: 2
           params:
             - name: signalStrength
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IMbmsDownloadSessionCallback
       descriptor: android.telephony.mbms.IMbmsDownloadSessionCallback
       oneway: true
@@ -94,26 +140,42 @@ interfaces:
             - name: errorCode
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: message
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onFileServicesUpdated
           transaction_code_offset: 1
           params:
             - name: services
               type:
                 name: List
+                binding:
+                    canonical: List
                 type_args:
                     - name: FileServiceInfo
+                      binding:
+                        canonical: android.telephony.mbms.FileServiceInfo
+                        package: android.telephony.mbms
+                        type: FileServiceInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onMiddlewareReady
           transaction_code_offset: 2
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IMbmsGroupCallSessionCallback
       descriptor: android.telephony.mbms.IMbmsGroupCallSessionCallback
       oneway: true
@@ -124,24 +186,36 @@ interfaces:
             - name: errorCode
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: message
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onAvailableSaisUpdated
           transaction_code_offset: 1
           params:
             - name: currentSai
               type:
                 name: List
+                binding:
+                    canonical: List
               direction: in
             - name: availableSais
               type:
                 name: List
+                binding:
+                    canonical: List
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - SuppressWarnings
         - name: onServiceInterfaceAvailable
@@ -150,15 +224,23 @@ interfaces:
             - name: interfaceName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: index
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onMiddlewareReady
           transaction_code_offset: 3
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IMbmsStreamingSessionCallback
       descriptor: android.telephony.mbms.IMbmsStreamingSessionCallback
       oneway: true
@@ -169,26 +251,42 @@ interfaces:
             - name: errorCode
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: message
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onStreamingServicesUpdated
           transaction_code_offset: 1
           params:
             - name: services
               type:
                 name: List
+                binding:
+                    canonical: List
                 type_args:
                     - name: StreamingServiceInfo
+                      binding:
+                        canonical: android.telephony.mbms.StreamingServiceInfo
+                        package: android.telephony.mbms
+                        type: StreamingServiceInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onMiddlewareReady
           transaction_code_offset: 2
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IStreamingServiceCallback
       descriptor: android.telephony.mbms.IStreamingServiceCallback
       oneway: true
@@ -199,42 +297,64 @@ interfaces:
             - name: errorCode
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: message
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onStreamStateUpdated
           transaction_code_offset: 1
           params:
             - name: state
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: reason
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onMediaDescriptionUpdated
           transaction_code_offset: 2
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onBroadcastSignalStrengthUpdated
           transaction_code_offset: 3
           params:
             - name: signalStrength
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onStreamMethodUpdated
           transaction_code_offset: 4
           params:
             - name: methodType
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
 parcelables:
     - name: DownloadRequest
       java_wire_format:

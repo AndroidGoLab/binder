@@ -155,6 +155,7 @@ func (p *OverlayManagerProxy) GetAllOverlays(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -224,6 +225,7 @@ func (p *OverlayManagerProxy) GetOverlayInfosForTarget(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -280,6 +282,7 @@ func (p *OverlayManagerProxy) GetOverlayInfo(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -299,7 +302,7 @@ func (p *OverlayManagerProxy) GetOverlayInfoByIdentifier(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := packageName.MarshalParcel(_data); _err != nil {
+		if _err := packageName.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(_identity.UserID)
@@ -309,7 +312,7 @@ func (p *OverlayManagerProxy) GetOverlayInfoByIdentifier(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := packageName.MarshalParcel(_data); _err != nil {
+				if _err := packageName.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -342,6 +345,7 @@ func (p *OverlayManagerProxy) GetOverlayInfoByIdentifier(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -398,6 +402,7 @@ func (p *OverlayManagerProxy) SetEnabled(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -454,6 +459,7 @@ func (p *OverlayManagerProxy) SetEnabledExclusive(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -505,6 +511,7 @@ func (p *OverlayManagerProxy) SetEnabledExclusiveInCategory(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -561,6 +568,7 @@ func (p *OverlayManagerProxy) SetPriority(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -612,6 +620,7 @@ func (p *OverlayManagerProxy) SetHighestPriority(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -663,6 +672,7 @@ func (p *OverlayManagerProxy) SetLowestPriority(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -706,6 +716,7 @@ func (p *OverlayManagerProxy) GetDefaultOverlayPackages(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -768,7 +779,7 @@ func (p *OverlayManagerProxy) Commit(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := transaction.MarshalParcel(_data); _err != nil {
+		if _err := transaction.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -777,7 +788,7 @@ func (p *OverlayManagerProxy) Commit(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := transaction.MarshalParcel(_data); _err != nil {
+				if _err := transaction.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -829,6 +840,7 @@ func (p *OverlayManagerProxy) GetPartitionOrder(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -859,6 +871,7 @@ func (p *OverlayManagerProxy) IsDefaultPartitionOrder(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -905,7 +918,7 @@ func (s *OverlayManagerStub) OnTransaction(
 				_reply.WriteInt32(int32(len(_v)))
 				for _, _arrItem := range _v {
 					_reply.WriteInt32(1)
-					if _err := _arrItem.MarshalParcel(_reply); _err != nil {
+					if _err := _arrItem.MarshalParcel(ctx, _reply); _err != nil {
 						return nil, _err
 					}
 				}
@@ -933,7 +946,7 @@ func (s *OverlayManagerStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -955,7 +968,7 @@ func (s *OverlayManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -983,7 +996,7 @@ func (s *OverlayManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil

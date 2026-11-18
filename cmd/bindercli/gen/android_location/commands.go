@@ -18,7 +18,11 @@ import (
 	"github.com/AndroidGoLab/binder/cmd/bindercli/output"
 	"github.com/spf13/cobra"
 
+	"github.com/AndroidGoLab/binder/android/app"
+	location2 "github.com/AndroidGoLab/binder/android/hardware/location"
+	"github.com/AndroidGoLab/binder/android/hardware/location/types"
 	"github.com/AndroidGoLab/binder/android/location"
+	"github.com/AndroidGoLab/binder/android/location/provider"
 	os2 "github.com/AndroidGoLab/binder/android/os"
 )
 
@@ -27,6 +31,7 @@ func Register(root *cobra.Command) {
 	root.AddCommand(newCmdAndroidLocationICountryDetector())
 	root.AddCommand(newCmdAndroidLocationICountryListener())
 	root.AddCommand(newCmdAndroidLocationIFusedGeofenceHardware())
+	root.AddCommand(newCmdAndroidLocationIGeofenceProvider())
 	root.AddCommand(newCmdAndroidLocationIGnssAntennaInfoListener())
 	root.AddCommand(newCmdAndroidLocationIGnssMeasurementsListener())
 	root.AddCommand(newCmdAndroidLocationIGnssNavigationMessageListener())
@@ -268,6 +273,7 @@ func newCmdAndroidLocationIFusedGeofenceHardware() *cobra.Command {
 	}
 
 	cmd.AddCommand(newCmdAndroidLocationIFusedGeofenceHardware_IsSupported())
+	cmd.AddCommand(newCmdAndroidLocationIFusedGeofenceHardware_AddGeofences())
 	cmd.AddCommand(newCmdAndroidLocationIFusedGeofenceHardware_RemoveGeofences())
 	cmd.AddCommand(newCmdAndroidLocationIFusedGeofenceHardware_PauseMonitoringGeofence())
 	cmd.AddCommand(newCmdAndroidLocationIFusedGeofenceHardware_ResumeMonitoringGeofence())
@@ -315,6 +321,62 @@ func newCmdAndroidLocationIFusedGeofenceHardware_IsSupported() *cobra.Command {
 	}
 
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidLocationIFusedGeofenceHardware_AddGeofences() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "add-geofences",
+		Short: "Call AddGeofences(geofenceRequestsArray []GeofenceHardwareRequestParcelable)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.location.IFusedGeofenceHardware")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := location.NewFusedGeofenceHardwareProxy(svc)
+
+			flagGeofenceRequestsArrayJSON, err := cmd.Flags().GetString("geofenceRequestsArray")
+			if err != nil {
+				return fmt.Errorf("reading flag geofenceRequestsArray: %w", err)
+			}
+			var flagGeofenceRequestsArray []types.GeofenceHardwareRequestParcelable
+			if flagGeofenceRequestsArrayJSON != "" {
+				if err := json.Unmarshal([]byte(flagGeofenceRequestsArrayJSON), &flagGeofenceRequestsArray); err != nil {
+					return fmt.Errorf("invalid JSON for geofenceRequestsArray: %w", err)
+				}
+			}
+
+			err = svcProxy.AddGeofences(ctx, flagGeofenceRequestsArray)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("geofenceRequestsArray", "", "geofenceRequestsArray (JSON []GeofenceHardwareRequestParcelable)")
+	_ = cmd.MarkFlagRequired("geofenceRequestsArray")
 
 	return cmd
 }
@@ -567,6 +629,72 @@ func newCmdAndroidLocationIFusedGeofenceHardware_ModifyGeofenceOptions() *cobra.
 	_ = cmd.MarkFlagRequired("unknownTimer")
 	cmd.Flags().Int32("sourcesToUse", 0, "sourcesToUse (int32)")
 	_ = cmd.MarkFlagRequired("sourcesToUse")
+
+	return cmd
+}
+
+func newCmdAndroidLocationIGeofenceProvider() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "android.location.IGeofenceProvider",
+		Short: "android.location.IGeofenceProvider methods",
+	}
+
+	cmd.AddCommand(newCmdAndroidLocationIGeofenceProvider_SetGeofenceHardware())
+
+	return cmd
+}
+
+func newCmdAndroidLocationIGeofenceProvider_SetGeofenceHardware() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-geofence-hardware",
+		Short: "Call SetGeofenceHardware(proxy IGeofenceHardware)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.location.IGeofenceProvider")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := location.NewGeofenceProviderProxy(svc)
+
+			flagProxyName, err := cmd.Flags().GetString("proxy")
+			if err != nil {
+				return fmt.Errorf("reading flag proxy: %w", err)
+			}
+			flagProxyBinder, err := conn.GetService(ctx, flagProxyName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for proxy: %w", flagProxyName, err)
+			}
+			var flagProxy types.IGeofenceHardware = location2.NewGeofenceHardwareProxy(flagProxyBinder)
+
+			err = svcProxy.SetGeofenceHardware(ctx, flagProxy)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("proxy", "", "proxy (service name for IGeofenceHardware)")
+	_ = cmd.MarkFlagRequired("proxy")
 
 	return cmd
 }
@@ -1684,9 +1812,16 @@ func newCmdAndroidLocationILocationManager() *cobra.Command {
 	cmd.AddCommand(newCmdAndroidLocationILocationManager_GetCurrentLocation())
 	cmd.AddCommand(newCmdAndroidLocationILocationManager_RegisterLocationListener())
 	cmd.AddCommand(newCmdAndroidLocationILocationManager_UnregisterLocationListener())
+	cmd.AddCommand(newCmdAndroidLocationILocationManager_RegisterLocationPendingIntent())
+	cmd.AddCommand(newCmdAndroidLocationILocationManager_UnregisterLocationPendingIntent())
 	cmd.AddCommand(newCmdAndroidLocationILocationManager_InjectLocation())
 	cmd.AddCommand(newCmdAndroidLocationILocationManager_RequestListenerFlush())
+	cmd.AddCommand(newCmdAndroidLocationILocationManager_RequestPendingIntentFlush())
+	cmd.AddCommand(newCmdAndroidLocationILocationManager_RequestGeofence())
+	cmd.AddCommand(newCmdAndroidLocationILocationManager_RemoveGeofence())
 	cmd.AddCommand(newCmdAndroidLocationILocationManager_IsGeocodeAvailable())
+	cmd.AddCommand(newCmdAndroidLocationILocationManager_ReverseGeocode())
+	cmd.AddCommand(newCmdAndroidLocationILocationManager_ForwardGeocode())
 	cmd.AddCommand(newCmdAndroidLocationILocationManager_GetGnssCapabilities())
 	cmd.AddCommand(newCmdAndroidLocationILocationManager_GetGnssYearOfHardware())
 	cmd.AddCommand(newCmdAndroidLocationILocationManager_GetGnssHardwareModelName())
@@ -1702,6 +1837,8 @@ func newCmdAndroidLocationILocationManager() *cobra.Command {
 	cmd.AddCommand(newCmdAndroidLocationILocationManager_RemoveGnssNavigationMessageListener())
 	cmd.AddCommand(newCmdAndroidLocationILocationManager_AddGnssAntennaInfoListener())
 	cmd.AddCommand(newCmdAndroidLocationILocationManager_RemoveGnssAntennaInfoListener())
+	cmd.AddCommand(newCmdAndroidLocationILocationManager_AddProviderRequestListener())
+	cmd.AddCommand(newCmdAndroidLocationILocationManager_RemoveProviderRequestListener())
 	cmd.AddCommand(newCmdAndroidLocationILocationManager_GetGnssBatchSize())
 	cmd.AddCommand(newCmdAndroidLocationILocationManager_StartGnssBatch())
 	cmd.AddCommand(newCmdAndroidLocationILocationManager_FlushGnssBatch())
@@ -1724,6 +1861,7 @@ func newCmdAndroidLocationILocationManager() *cobra.Command {
 	cmd.AddCommand(newCmdAndroidLocationILocationManager_SetAdasGnssLocationEnabledForUser())
 	cmd.AddCommand(newCmdAndroidLocationILocationManager_IsAutomotiveGnssSuspended())
 	cmd.AddCommand(newCmdAndroidLocationILocationManager_SetAutomotiveGnssSuspended())
+	cmd.AddCommand(newCmdAndroidLocationILocationManager_AddTestProvider())
 	cmd.AddCommand(newCmdAndroidLocationILocationManager_RemoveTestProvider())
 	cmd.AddCommand(newCmdAndroidLocationILocationManager_SetTestProviderLocation())
 	cmd.AddCommand(newCmdAndroidLocationILocationManager_SetTestProviderEnabled())
@@ -2006,6 +2144,112 @@ func newCmdAndroidLocationILocationManager_UnregisterLocationListener() *cobra.C
 	return cmd
 }
 
+func newCmdAndroidLocationILocationManager_RegisterLocationPendingIntent() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "register-location-pending-intent",
+		Short: "Call RegisterLocationPendingIntent(provider string, request LocationRequest, pendingIntent PendingIntent, packageName string)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.location.ILocationManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := location.NewLocationManagerProxy(svc)
+
+			flagProvider, err := cmd.Flags().GetString("provider")
+			if err != nil {
+				return fmt.Errorf("reading flag provider: %w", err)
+			}
+
+			var flagRequest location.LocationRequest
+
+			var flagPendingIntent app.PendingIntent
+
+			flagPackageName, err := cmd.Flags().GetString("packageName")
+			if err != nil {
+				return fmt.Errorf("reading flag packageName: %w", err)
+			}
+
+			err = svcProxy.RegisterLocationPendingIntent(ctx, flagProvider, flagRequest, flagPendingIntent, flagPackageName)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("provider", "", "provider (string)")
+	_ = cmd.MarkFlagRequired("provider")
+	cmd.Flags().String("packageName", "", "packageName (string)")
+	_ = cmd.MarkFlagRequired("packageName")
+
+	return cmd
+}
+
+func newCmdAndroidLocationILocationManager_UnregisterLocationPendingIntent() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "unregister-location-pending-intent",
+		Short: "Call UnregisterLocationPendingIntent(pendingIntent PendingIntent)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.location.ILocationManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := location.NewLocationManagerProxy(svc)
+
+			var flagPendingIntent app.PendingIntent
+
+			err = svcProxy.UnregisterLocationPendingIntent(ctx, flagPendingIntent)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
 func newCmdAndroidLocationILocationManager_InjectLocation() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "inject-location",
@@ -2120,6 +2364,164 @@ func newCmdAndroidLocationILocationManager_RequestListenerFlush() *cobra.Command
 	return cmd
 }
 
+func newCmdAndroidLocationILocationManager_RequestPendingIntentFlush() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "request-pending-intent-flush",
+		Short: "Call RequestPendingIntentFlush(provider string, pendingIntent PendingIntent, requestCode int32)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.location.ILocationManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := location.NewLocationManagerProxy(svc)
+
+			flagProvider, err := cmd.Flags().GetString("provider")
+			if err != nil {
+				return fmt.Errorf("reading flag provider: %w", err)
+			}
+
+			var flagPendingIntent app.PendingIntent
+
+			flagRequestCode, err := cmd.Flags().GetInt32("requestCode")
+			if err != nil {
+				return fmt.Errorf("reading flag requestCode: %w", err)
+			}
+
+			err = svcProxy.RequestPendingIntentFlush(ctx, flagProvider, flagPendingIntent, flagRequestCode)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("provider", "", "provider (string)")
+	_ = cmd.MarkFlagRequired("provider")
+	cmd.Flags().Int32("requestCode", 0, "requestCode (int32)")
+	_ = cmd.MarkFlagRequired("requestCode")
+
+	return cmd
+}
+
+func newCmdAndroidLocationILocationManager_RequestGeofence() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "request-geofence",
+		Short: "Call RequestGeofence(geofence Geofence, intent PendingIntent, packageName string)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.location.ILocationManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := location.NewLocationManagerProxy(svc)
+
+			var flagGeofence location.Geofence
+
+			var flagIntent app.PendingIntent
+
+			flagPackageName, err := cmd.Flags().GetString("packageName")
+			if err != nil {
+				return fmt.Errorf("reading flag packageName: %w", err)
+			}
+
+			err = svcProxy.RequestGeofence(ctx, flagGeofence, flagIntent, flagPackageName)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("packageName", "", "packageName (string)")
+	_ = cmd.MarkFlagRequired("packageName")
+
+	return cmd
+}
+
+func newCmdAndroidLocationILocationManager_RemoveGeofence() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "remove-geofence",
+		Short: "Call RemoveGeofence(intent PendingIntent)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.location.ILocationManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := location.NewLocationManagerProxy(svc)
+
+			var flagIntent app.PendingIntent
+
+			err = svcProxy.RemoveGeofence(ctx, flagIntent)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
 func newCmdAndroidLocationILocationManager_IsGeocodeAvailable() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "is-geocode-available",
@@ -2159,6 +2561,120 @@ func newCmdAndroidLocationILocationManager_IsGeocodeAvailable() *cobra.Command {
 	}
 
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidLocationILocationManager_ReverseGeocode() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "reverse-geocode",
+		Short: "Call ReverseGeocode(request ReverseGeocodeRequest, callback IGeocodeCallback)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.location.ILocationManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := location.NewLocationManagerProxy(svc)
+
+			var flagRequest provider.ReverseGeocodeRequest
+
+			flagCallbackName, err := cmd.Flags().GetString("callback")
+			if err != nil {
+				return fmt.Errorf("reading flag callback: %w", err)
+			}
+			flagCallbackBinder, err := conn.GetService(ctx, flagCallbackName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for callback: %w", flagCallbackName, err)
+			}
+			var flagCallback provider.IGeocodeCallback = provider.NewGeocodeCallbackProxy(flagCallbackBinder)
+
+			err = svcProxy.ReverseGeocode(ctx, flagRequest, flagCallback)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callback", "", "callback (service name for IGeocodeCallback)")
+	_ = cmd.MarkFlagRequired("callback")
+
+	return cmd
+}
+
+func newCmdAndroidLocationILocationManager_ForwardGeocode() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "forward-geocode",
+		Short: "Call ForwardGeocode(request ForwardGeocodeRequest, callback IGeocodeCallback)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.location.ILocationManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := location.NewLocationManagerProxy(svc)
+
+			var flagRequest provider.ForwardGeocodeRequest
+
+			flagCallbackName, err := cmd.Flags().GetString("callback")
+			if err != nil {
+				return fmt.Errorf("reading flag callback: %w", err)
+			}
+			flagCallbackBinder, err := conn.GetService(ctx, flagCallbackName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for callback: %w", flagCallbackName, err)
+			}
+			var flagCallback provider.IGeocodeCallback = provider.NewGeocodeCallbackProxy(flagCallbackBinder)
+
+			err = svcProxy.ForwardGeocode(ctx, flagRequest, flagCallback)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callback", "", "callback (service name for IGeocodeCallback)")
+	_ = cmd.MarkFlagRequired("callback")
 
 	return cmd
 }
@@ -2997,6 +3513,116 @@ func newCmdAndroidLocationILocationManager_RemoveGnssAntennaInfoListener() *cobr
 
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 	cmd.Flags().String("listener", "", "listener (service name for IGnssAntennaInfoListener)")
+	_ = cmd.MarkFlagRequired("listener")
+
+	return cmd
+}
+
+func newCmdAndroidLocationILocationManager_AddProviderRequestListener() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "add-provider-request-listener",
+		Short: "Call AddProviderRequestListener(listener IProviderRequestListener)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.location.ILocationManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := location.NewLocationManagerProxy(svc)
+
+			flagListenerName, err := cmd.Flags().GetString("listener")
+			if err != nil {
+				return fmt.Errorf("reading flag listener: %w", err)
+			}
+			flagListenerBinder, err := conn.GetService(ctx, flagListenerName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for listener: %w", flagListenerName, err)
+			}
+			var flagListener provider.IProviderRequestListener = provider.NewProviderRequestListenerProxy(flagListenerBinder)
+
+			err = svcProxy.AddProviderRequestListener(ctx, flagListener)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("listener", "", "listener (service name for IProviderRequestListener)")
+	_ = cmd.MarkFlagRequired("listener")
+
+	return cmd
+}
+
+func newCmdAndroidLocationILocationManager_RemoveProviderRequestListener() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "remove-provider-request-listener",
+		Short: "Call RemoveProviderRequestListener(listener IProviderRequestListener)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.location.ILocationManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := location.NewLocationManagerProxy(svc)
+
+			flagListenerName, err := cmd.Flags().GetString("listener")
+			if err != nil {
+				return fmt.Errorf("reading flag listener: %w", err)
+			}
+			flagListenerBinder, err := conn.GetService(ctx, flagListenerName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for listener: %w", flagListenerName, err)
+			}
+			var flagListener provider.IProviderRequestListener = provider.NewProviderRequestListenerProxy(flagListenerBinder)
+
+			err = svcProxy.RemoveProviderRequestListener(ctx, flagListener)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("listener", "", "listener (service name for IProviderRequestListener)")
 	_ = cmd.MarkFlagRequired("listener")
 
 	return cmd
@@ -4072,6 +4698,76 @@ func newCmdAndroidLocationILocationManager_SetAutomotiveGnssSuspended() *cobra.C
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 	cmd.Flags().Bool("suspended", false, "suspended (bool)")
 	_ = cmd.MarkFlagRequired("suspended")
+
+	return cmd
+}
+
+func newCmdAndroidLocationILocationManager_AddTestProvider() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "add-test-provider",
+		Short: "Call AddTestProvider(name string, properties ProviderProperties, locationTags []string, packageName string)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.location.ILocationManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := location.NewLocationManagerProxy(svc)
+
+			flagName, err := cmd.Flags().GetString("name")
+			if err != nil {
+				return fmt.Errorf("reading flag name: %w", err)
+			}
+
+			var flagProperties provider.ProviderProperties
+
+			flagLocationTagsStr, err := cmd.Flags().GetString("locationTags")
+			if err != nil {
+				return fmt.Errorf("reading flag locationTags: %w", err)
+			}
+			var flagLocationTags []string
+			if flagLocationTagsStr != "" {
+				flagLocationTags = strings.Split(flagLocationTagsStr, ",")
+			}
+
+			flagPackageName, err := cmd.Flags().GetString("packageName")
+			if err != nil {
+				return fmt.Errorf("reading flag packageName: %w", err)
+			}
+
+			err = svcProxy.AddTestProvider(ctx, flagName, flagProperties, flagLocationTags, flagPackageName)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("name", "", "name (string)")
+	_ = cmd.MarkFlagRequired("name")
+	cmd.Flags().String("locationTags", "", "locationTags (comma-separated)")
+	_ = cmd.MarkFlagRequired("locationTags")
+	cmd.Flags().String("packageName", "", "packageName (string)")
+	_ = cmd.MarkFlagRequired("packageName")
 
 	return cmd
 }

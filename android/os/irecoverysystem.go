@@ -111,6 +111,7 @@ func (p *RecoverySystemProxy) AllocateSpaceForUpdate(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -121,6 +122,10 @@ func (p *RecoverySystemProxy) Uncrypt(
 ) (bool, error) {
 	var _result bool
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIRecoverySystem)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRecoverySystem, MethodIRecoverySystemUncrypt)
@@ -130,7 +135,9 @@ func (p *RecoverySystemProxy) Uncrypt(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageFile)
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -138,7 +145,9 @@ func (p *RecoverySystemProxy) Uncrypt(
 			case 0:
 				_data.WriteString16(packageFile)
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -153,6 +162,11 @@ func (p *RecoverySystemProxy) Uncrypt(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -162,6 +176,7 @@ func (p *RecoverySystemProxy) Uncrypt(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -208,6 +223,7 @@ func (p *RecoverySystemProxy) SetupBcb(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -238,6 +254,7 @@ func (p *RecoverySystemProxy) ClearBcb(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -289,6 +306,10 @@ func (p *RecoverySystemProxy) RequestLskf(
 ) (bool, error) {
 	var _result bool
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIRecoverySystem)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRecoverySystem, MethodIRecoverySystemRequestLskf)
@@ -299,7 +320,7 @@ func (p *RecoverySystemProxy) RequestLskf(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(1)
-		if _err := sender.MarshalParcel(_data); _err != nil {
+		if _err := sender.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -310,7 +331,7 @@ func (p *RecoverySystemProxy) RequestLskf(
 				_data.WriteString16(packageName)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := sender.MarshalParcel(_data); _err != nil {
+				if _err := sender.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -327,6 +348,11 @@ func (p *RecoverySystemProxy) RequestLskf(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -336,6 +362,7 @@ func (p *RecoverySystemProxy) RequestLskf(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -382,6 +409,7 @@ func (p *RecoverySystemProxy) ClearLskf(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -428,6 +456,7 @@ func (p *RecoverySystemProxy) IsLskfCaptured(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -479,6 +508,7 @@ func (p *RecoverySystemProxy) RebootWithLskfAssumeSlotSwitch(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -535,6 +565,7 @@ func (p *RecoverySystemProxy) RebootWithLskf(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -582,20 +613,33 @@ func (s *RecoverySystemStub) OnTransaction(
 		}
 		var _arg_listener IRecoverySystemProgressListener
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = NewRecoverySystemProgressListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = NewRecoverySystemProgressListenerProxy(_listenerBinder)
+			}
 		}
 		_result, _err := s.Impl.Uncrypt(ctx, _arg_packageFile, _arg_listener)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteBool(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIRecoverySystemSetupBcb:
 		_arg_command, _err := _data.ReadString16()
@@ -653,12 +697,23 @@ func (s *RecoverySystemStub) OnTransaction(
 		}
 		_result, _err := s.Impl.RequestLskf(ctx, _arg_packageName, _arg_sender)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteBool(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIRecoverySystemClearLskf:
 		_arg_packageName, _err := _data.ReadString16()

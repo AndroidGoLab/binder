@@ -1,6 +1,7 @@
 package extension
 
 import (
+	"context"
 	impl "github.com/AndroidGoLab/binder/android/hardware/camera2/impl"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -15,12 +16,13 @@ type CaptureStageImpl struct {
 var _ parcel.Parcelable = (*CaptureStageImpl)(nil)
 
 func (s *CaptureStageImpl) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(s.Id)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.Parameters.MarshalParcel(p); _err != nil {
+	if _err := s.Parameters.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 

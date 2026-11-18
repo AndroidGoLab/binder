@@ -72,6 +72,10 @@ func (p *CallControlProxy) SetActive(
 	callback os.ResultReceiver,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorICallControl)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICallControl, MethodICallControlSetActive)
@@ -82,7 +86,7 @@ func (p *CallControlProxy) SetActive(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callId)
 		_data.WriteInt32(1)
-		if _err := callback.MarshalParcel(_data); _err != nil {
+		if _err := callback.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -93,7 +97,7 @@ func (p *CallControlProxy) SetActive(
 				_data.WriteString16(callId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := callback.MarshalParcel(_data); _err != nil {
+				if _err := callback.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -116,6 +120,10 @@ func (p *CallControlProxy) Answer(
 	callback os.ResultReceiver,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorICallControl)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICallControl, MethodICallControlAnswer)
@@ -128,7 +136,7 @@ func (p *CallControlProxy) Answer(
 		_data.WriteInt32(videoState)
 		_data.WriteString16(callId)
 		_data.WriteInt32(1)
-		if _err := callback.MarshalParcel(_data); _err != nil {
+		if _err := callback.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -141,7 +149,7 @@ func (p *CallControlProxy) Answer(
 				_data.WriteString16(callId)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := callback.MarshalParcel(_data); _err != nil {
+				if _err := callback.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -163,6 +171,10 @@ func (p *CallControlProxy) SetInactive(
 	callback os.ResultReceiver,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorICallControl)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICallControl, MethodICallControlSetInactive)
@@ -173,7 +185,7 @@ func (p *CallControlProxy) SetInactive(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callId)
 		_data.WriteInt32(1)
-		if _err := callback.MarshalParcel(_data); _err != nil {
+		if _err := callback.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -184,7 +196,7 @@ func (p *CallControlProxy) SetInactive(
 				_data.WriteString16(callId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := callback.MarshalParcel(_data); _err != nil {
+				if _err := callback.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -207,6 +219,10 @@ func (p *CallControlProxy) Disconnect(
 	callback os.ResultReceiver,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorICallControl)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICallControl, MethodICallControlDisconnect)
@@ -218,11 +234,11 @@ func (p *CallControlProxy) Disconnect(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callId)
 		_data.WriteInt32(1)
-		if _err := disconnectCause.MarshalParcel(_data); _err != nil {
+		if _err := disconnectCause.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := callback.MarshalParcel(_data); _err != nil {
+		if _err := callback.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -233,12 +249,12 @@ func (p *CallControlProxy) Disconnect(
 				_data.WriteString16(callId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := disconnectCause.MarshalParcel(_data); _err != nil {
+				if _err := disconnectCause.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
 				_data.WriteInt32(1)
-				if _err := callback.MarshalParcel(_data); _err != nil {
+				if _err := callback.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -260,6 +276,10 @@ func (p *CallControlProxy) StartCallStreaming(
 	callback os.ResultReceiver,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorICallControl)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICallControl, MethodICallControlStartCallStreaming)
@@ -270,7 +290,7 @@ func (p *CallControlProxy) StartCallStreaming(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callId)
 		_data.WriteInt32(1)
-		if _err := callback.MarshalParcel(_data); _err != nil {
+		if _err := callback.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -281,7 +301,7 @@ func (p *CallControlProxy) StartCallStreaming(
 				_data.WriteString16(callId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := callback.MarshalParcel(_data); _err != nil {
+				if _err := callback.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -303,6 +323,10 @@ func (p *CallControlProxy) RequestCallEndpointChange(
 	callback os.ResultReceiver,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorICallControl)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICallControl, MethodICallControlRequestCallEndpointChange)
@@ -312,11 +336,11 @@ func (p *CallControlProxy) RequestCallEndpointChange(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := callEndpoint.MarshalParcel(_data); _err != nil {
+		if _err := callEndpoint.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := callback.MarshalParcel(_data); _err != nil {
+		if _err := callback.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -325,12 +349,12 @@ func (p *CallControlProxy) RequestCallEndpointChange(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := callEndpoint.MarshalParcel(_data); _err != nil {
+				if _err := callEndpoint.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := callback.MarshalParcel(_data); _err != nil {
+				if _err := callback.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -352,6 +376,10 @@ func (p *CallControlProxy) SetMuteState(
 	callback os.ResultReceiver,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorICallControl)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICallControl, MethodICallControlSetMuteState)
@@ -362,7 +390,7 @@ func (p *CallControlProxy) SetMuteState(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(isMuted)
 		_data.WriteInt32(1)
-		if _err := callback.MarshalParcel(_data); _err != nil {
+		if _err := callback.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -373,7 +401,7 @@ func (p *CallControlProxy) SetMuteState(
 				_data.WriteBool(isMuted)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := callback.MarshalParcel(_data); _err != nil {
+				if _err := callback.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -408,7 +436,7 @@ func (p *CallControlProxy) SendEvent(
 		_data.WriteString16(callId)
 		_data.WriteString16(event)
 		_data.WriteInt32(1)
-		if _err := extras.MarshalParcel(_data); _err != nil {
+		if _err := extras.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -421,7 +449,7 @@ func (p *CallControlProxy) SendEvent(
 				_data.WriteString16(event)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := extras.MarshalParcel(_data); _err != nil {
+				if _err := extras.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -444,6 +472,10 @@ func (p *CallControlProxy) RequestVideoState(
 	callback os.ResultReceiver,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorICallControl)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICallControl, MethodICallControlRequestVideoState)
@@ -456,7 +488,7 @@ func (p *CallControlProxy) RequestVideoState(
 		_data.WriteInt32(videoState)
 		_data.WriteString16(callId)
 		_data.WriteInt32(1)
-		if _err := callback.MarshalParcel(_data); _err != nil {
+		if _err := callback.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -469,7 +501,7 @@ func (p *CallControlProxy) RequestVideoState(
 				_data.WriteString16(callId)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := callback.MarshalParcel(_data); _err != nil {
+				if _err := callback.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}

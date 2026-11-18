@@ -97,11 +97,11 @@ func (p *CallRedirectionAdapterProxy) RedirectCall(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := handle.MarshalParcel(_data); _err != nil {
+		if _err := handle.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := targetPhoneAccount.MarshalParcel(_data); _err != nil {
+		if _err := targetPhoneAccount.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteBool(confirmFirst)
@@ -111,12 +111,12 @@ func (p *CallRedirectionAdapterProxy) RedirectCall(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := handle.MarshalParcel(_data); _err != nil {
+				if _err := handle.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := targetPhoneAccount.MarshalParcel(_data); _err != nil {
+				if _err := targetPhoneAccount.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:

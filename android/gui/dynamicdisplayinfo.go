@@ -1,6 +1,7 @@
 package gui
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -21,6 +22,7 @@ type DynamicDisplayInfo struct {
 var _ parcel.Parcelable = (*DynamicDisplayInfo)(nil)
 
 func (s *DynamicDisplayInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -30,7 +32,7 @@ func (s *DynamicDisplayInfo) MarshalParcel(
 		p.WriteInt32(int32(len(s.SupportedDisplayModes)))
 		for _, _item := range s.SupportedDisplayModes {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}
@@ -47,7 +49,7 @@ func (s *DynamicDisplayInfo) MarshalParcel(
 	}
 	p.WriteInt32(s.ActiveColorMode)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.HdrCapabilities.MarshalParcel(p); _err != nil {
+	if _err := s.HdrCapabilities.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteBool(s.AutoLowLatencyModeSupported)

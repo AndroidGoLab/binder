@@ -1,6 +1,7 @@
 package audio
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -20,6 +21,7 @@ type SbcCapabilities struct {
 var _ parcel.Parcelable = (*SbcCapabilities)(nil)
 
 func (s *SbcCapabilities) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

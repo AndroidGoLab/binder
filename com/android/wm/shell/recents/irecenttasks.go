@@ -62,6 +62,10 @@ func (p *RecentTasksProxy) RegisterRecentTasksListener(
 	listener IRecentTasksListener,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIRecentTasks)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRecentTasks, MethodIRecentTasksRegisterRecentTasksListener)
@@ -69,13 +73,17 @@ func (p *RecentTasksProxy) RegisterRecentTasksListener(
 		"Lcom/android/wm/shell/recents/IRecentTasksListener;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -94,6 +102,10 @@ func (p *RecentTasksProxy) UnregisterRecentTasksListener(
 	listener IRecentTasksListener,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIRecentTasks)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRecentTasks, MethodIRecentTasksUnregisterRecentTasksListener)
@@ -101,13 +113,17 @@ func (p *RecentTasksProxy) UnregisterRecentTasksListener(
 		"Lcom/android/wm/shell/recents/IRecentTasksListener;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -170,28 +186,19 @@ func (p *RecentTasksProxy) GetRecentTasks(
 		return _result, _err
 	}
 
-	_count, _err := _reply.ReadInt32()
-	if _err != nil {
-		return _result, _err
-	}
-	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
-	}
-
-	if _count >= 0 {
-		_result = make([]util.GroupedRecentTaskInfo, _count)
-		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-					return _result, _err
-				}
-			}
+	{
+		_marker, _err := _reply.ReadInt32()
+		if _err != nil {
+			return _result, _err
+		}
+		if _marker != -1 && _marker != 0 {
+			return _result, fmt.Errorf("com.android.wm.shell.util.GroupedRecentTaskInfo _result: %w", parcel.ErrIncompleteResult)
+		}
+		if _marker == 0 {
+			_result = []util.GroupedRecentTaskInfo{}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -256,6 +263,7 @@ func (p *RecentTasksProxy) GetRunningTasks(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -268,6 +276,10 @@ func (p *RecentTasksProxy) StartRecentsTransition(
 	listener view.IRecentsAnimationRunner,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIRecentTasks)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRecentTasks, MethodIRecentTasksStartRecentsTransition)
@@ -280,42 +292,50 @@ func (p *RecentTasksProxy) StartRecentsTransition(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := intent.MarshalParcel(_data); _err != nil {
+		if _err := intent.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := fillIn.MarshalParcel(_data); _err != nil {
+		if _err := fillIn.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := options.MarshalParcel(_data); _err != nil {
+		if _err := options.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		binder.WriteBinderToParcel(ctx, _data, appThread.AsBinder(), p.Remote.Transport())
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(appThread), p.Remote.Transport()); _err != nil {
+			return _err
+		}
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := intent.MarshalParcel(_data); _err != nil {
+				if _err := intent.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := fillIn.MarshalParcel(_data); _err != nil {
+				if _err := fillIn.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
 				_data.WriteInt32(1)
-				if _err := options.MarshalParcel(_data); _err != nil {
+				if _err := options.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 3:
-				binder.WriteBinderToParcel(ctx, _data, appThread.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(appThread), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 4:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -355,22 +375,26 @@ func (s *RecentTasksStub) OnTransaction(
 	case TransactionIRecentTasksRegisterRecentTasksListener:
 		var _arg_listener IRecentTasksListener
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = NewRecentTasksListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = NewRecentTasksListenerProxy(_listenerBinder)
+			}
 		}
 		_err := s.Impl.RegisterRecentTasksListener(ctx, _arg_listener)
 		return nil, _err
 	case TransactionIRecentTasksUnregisterRecentTasksListener:
 		var _arg_listener IRecentTasksListener
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = NewRecentTasksListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = NewRecentTasksListenerProxy(_listenerBinder)
+			}
 		}
 		_err := s.Impl.UnregisterRecentTasksListener(ctx, _arg_listener)
 		return nil, _err
@@ -393,16 +417,13 @@ func (s *RecentTasksStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		if len(_result) != 0 {
+			return nil, fmt.Errorf("com.android.wm.shell.util.GroupedRecentTaskInfo _result: %w", parcel.ErrIncompleteCodec)
+		}
 		if _result == nil {
 			_reply.WriteInt32(-1)
 		} else {
-			_reply.WriteInt32(int32(len(_result)))
-			for _, _item := range _result {
-				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
-					return nil, _err
-				}
-			}
+			_reply.WriteInt32(0)
 		}
 		return _reply, nil
 	case TransactionIRecentTasksGetRunningTasks:
@@ -423,7 +444,7 @@ func (s *RecentTasksStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -468,19 +489,23 @@ func (s *RecentTasksStub) OnTransaction(
 		}
 		var _arg_appThread app.IApplicationThread
 		{
-			_appThreadHandle, _err := _data.ReadStrongBinder()
+			_appThreadBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_appThread = app.NewApplicationThreadProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _appThreadHandle))
+			if _appThreadBinder != nil {
+				_arg_appThread = app.NewApplicationThreadProxy(_appThreadBinder)
+			}
 		}
 		var _arg_listener view.IRecentsAnimationRunner
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = view.NewRecentsAnimationRunnerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = view.NewRecentsAnimationRunnerProxy(_listenerBinder)
+			}
 		}
 		_err := s.Impl.StartRecentsTransition(ctx, _arg_intent, _arg_fillIn, _arg_options, _arg_appThread, _arg_listener)
 		return nil, _err

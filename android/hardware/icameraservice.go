@@ -3,7 +3,6 @@ package hardware
 import (
 	"context"
 	"fmt"
-	provider "github.com/AndroidGoLab/binder/android/hardware/camera/provider"
 	camera2 "github.com/AndroidGoLab/binder/android/hardware/camera2"
 	impl "github.com/AndroidGoLab/binder/android/hardware/camera2/impl"
 	params "github.com/AndroidGoLab/binder/android/hardware/camera2/params"
@@ -83,7 +82,7 @@ type ICameraService interface {
 	Connect(ctx context.Context, client ICameraClient, cameraId int32, clientUid int32, clientPid int32, targetSdkVersion int32, overrideToPortrait bool, forceSlowJpegMode bool) (ICamera, error)
 	ConnectDevice(ctx context.Context, callbacks camera2.ICameraDeviceCallbacks, cameraId string, featureId string, clientUid int32, oomScoreOffset int32, targetSdkVersion int32, overrideToPortrait bool) (camera2.ICameraDeviceUser, error)
 	AddListener(ctx context.Context, listener ICameraServiceListener) ([]CameraStatus, error)
-	GetConcurrentCameraIds(ctx context.Context) ([]provider.ConcurrentCameraIdCombination, error)
+	GetConcurrentCameraIds(ctx context.Context) ([]utils.ConcurrentCameraIdCombination, error)
 	IsConcurrentSessionConfigurationSupported(ctx context.Context, sessions []utils.CameraIdAndSessionConfiguration, targetSdkVersion int32) (bool, error)
 	RemapCameraIds(ctx context.Context, cameraIdRemapping CameraIdRemapping) error
 	InjectSessionParams(ctx context.Context, cameraId string, sessionParams impl.CameraMetadataNative) error
@@ -194,6 +193,7 @@ func (p *CameraServiceProxy) GetNumberOfCameras(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -250,6 +250,7 @@ func (p *CameraServiceProxy) GetCameraInfo(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -266,6 +267,10 @@ func (p *CameraServiceProxy) Connect(
 	var _result ICamera
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorICameraService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICameraService, MethodICameraServiceConnect)
@@ -280,7 +285,9 @@ func (p *CameraServiceProxy) Connect(
 		"Z",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, client.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 		_data.WriteInt32(cameraId)
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteInt32(clientUid)
@@ -293,7 +300,9 @@ func (p *CameraServiceProxy) Connect(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, client.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			case 1:
 				_data.WriteInt32(cameraId)
 			case 2:
@@ -322,16 +331,24 @@ func (p *CameraServiceProxy) Connect(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
 
-	_handle, _err := _reply.ReadStrongBinder()
+	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
 		return _result, _err
 	}
-	_result = NewCameraProxy(binder.NewProxyBinder(p.Remote.Transport(), p.Remote.Identity(), _handle))
+	if _binder != nil {
+		_result = NewCameraProxy(_binder)
+	}
+
 	return _result, nil
 }
 
@@ -348,6 +365,10 @@ func (p *CameraServiceProxy) ConnectDevice(
 	var _result camera2.ICameraDeviceUser
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorICameraService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICameraService, MethodICameraServiceConnectDevice)
@@ -362,7 +383,9 @@ func (p *CameraServiceProxy) ConnectDevice(
 		"Z",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, callbacks.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callbacks), p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 		_data.WriteString16(cameraId)
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteString16(featureId)
@@ -375,7 +398,9 @@ func (p *CameraServiceProxy) ConnectDevice(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, callbacks.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callbacks), p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			case 1:
 				_data.WriteString16(cameraId)
 			case 2:
@@ -404,16 +429,24 @@ func (p *CameraServiceProxy) ConnectDevice(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
 
-	_handle, _err := _reply.ReadStrongBinder()
+	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
 		return _result, _err
 	}
-	_result = camera2.NewCameraDeviceUserProxy(binder.NewProxyBinder(p.Remote.Transport(), p.Remote.Identity(), _handle))
+	if _binder != nil {
+		_result = camera2.NewCameraDeviceUserProxy(_binder)
+	}
+
 	return _result, nil
 }
 
@@ -423,6 +456,10 @@ func (p *CameraServiceProxy) AddListener(
 ) ([]CameraStatus, error) {
 	var _result []CameraStatus
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorICameraService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICameraService, MethodICameraServiceAddListener)
@@ -430,13 +467,17 @@ func (p *CameraServiceProxy) AddListener(
 		"Landroid/hardware/ICameraServiceListener;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -451,6 +492,11 @@ func (p *CameraServiceProxy) AddListener(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -478,13 +524,14 @@ func (p *CameraServiceProxy) AddListener(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
 func (p *CameraServiceProxy) GetConcurrentCameraIds(
 	ctx context.Context,
-) ([]provider.ConcurrentCameraIdCombination, error) {
-	var _result []provider.ConcurrentCameraIdCombination
+) ([]utils.ConcurrentCameraIdCombination, error) {
+	var _result []utils.ConcurrentCameraIdCombination
 	_data := parcel.New()
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorICameraService)
@@ -513,7 +560,7 @@ func (p *CameraServiceProxy) GetConcurrentCameraIds(
 	}
 
 	if _count >= 0 {
-		_result = make([]provider.ConcurrentCameraIdCombination, _count)
+		_result = make([]utils.ConcurrentCameraIdCombination, _count)
 		for _i := int32(0); _i < _count; _i++ {
 			_nonNull, _err := _reply.ReadInt32()
 			if _err != nil {
@@ -526,6 +573,7 @@ func (p *CameraServiceProxy) GetConcurrentCameraIds(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -550,7 +598,7 @@ func (p *CameraServiceProxy) IsConcurrentSessionConfigurationSupported(
 			_data.WriteInt32(int32(len(sessions)))
 			for _, _item := range sessions {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -567,7 +615,7 @@ func (p *CameraServiceProxy) IsConcurrentSessionConfigurationSupported(
 					_data.WriteInt32(int32(len(sessions)))
 					for _, _item := range sessions {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _result, _err
 						}
 					}
@@ -597,6 +645,7 @@ func (p *CameraServiceProxy) IsConcurrentSessionConfigurationSupported(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -613,7 +662,7 @@ func (p *CameraServiceProxy) RemapCameraIds(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := cameraIdRemapping.MarshalParcel(_data); _err != nil {
+		if _err := cameraIdRemapping.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -622,7 +671,7 @@ func (p *CameraServiceProxy) RemapCameraIds(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := cameraIdRemapping.MarshalParcel(_data); _err != nil {
+				if _err := cameraIdRemapping.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -663,7 +712,7 @@ func (p *CameraServiceProxy) InjectSessionParams(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(cameraId)
 		_data.WriteInt32(1)
-		if _err := sessionParams.MarshalParcel(_data); _err != nil {
+		if _err := sessionParams.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -674,7 +723,7 @@ func (p *CameraServiceProxy) InjectSessionParams(
 				_data.WriteString16(cameraId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := sessionParams.MarshalParcel(_data); _err != nil {
+				if _err := sessionParams.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -704,6 +753,10 @@ func (p *CameraServiceProxy) RemoveListener(
 	listener ICameraServiceListener,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorICameraService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICameraService, MethodICameraServiceRemoveListener)
@@ -711,13 +764,17 @@ func (p *CameraServiceProxy) RemoveListener(
 		"Landroid/hardware/ICameraServiceListener;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -732,6 +789,11 @@ func (p *CameraServiceProxy) RemoveListener(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -798,6 +860,7 @@ func (p *CameraServiceProxy) GetCameraCharacteristics(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -833,6 +896,7 @@ func (p *CameraServiceProxy) GetCameraVendorTagDescriptor(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -868,6 +932,7 @@ func (p *CameraServiceProxy) GetCameraVendorTagCache(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -914,6 +979,7 @@ func (p *CameraServiceProxy) GetLegacyParameters(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -965,6 +1031,7 @@ func (p *CameraServiceProxy) SupportsCameraApi(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1011,6 +1078,7 @@ func (p *CameraServiceProxy) IsHiddenPhysicalCamera(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1023,6 +1091,10 @@ func (p *CameraServiceProxy) InjectCamera(
 ) (camera2.ICameraInjectionSession, error) {
 	var _result camera2.ICameraInjectionSession
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorICameraService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICameraService, MethodICameraServiceInjectCamera)
@@ -1036,7 +1108,9 @@ func (p *CameraServiceProxy) InjectCamera(
 		_data.WriteString16(packageName)
 		_data.WriteString16(internalCamId)
 		_data.WriteString16(externalCamId)
-		binder.WriteBinderToParcel(ctx, _data, CameraInjectionCallback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(CameraInjectionCallback), p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -1048,7 +1122,9 @@ func (p *CameraServiceProxy) InjectCamera(
 			case 2:
 				_data.WriteString16(externalCamId)
 			case 3:
-				binder.WriteBinderToParcel(ctx, _data, CameraInjectionCallback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(CameraInjectionCallback), p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -1063,16 +1139,24 @@ func (p *CameraServiceProxy) InjectCamera(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
 
-	_handle, _err := _reply.ReadStrongBinder()
+	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
 		return _result, _err
 	}
-	_result = camera2.NewCameraInjectionSessionProxy(binder.NewProxyBinder(p.Remote.Transport(), p.Remote.Identity(), _handle))
+	if _binder != nil {
+		_result = camera2.NewCameraInjectionSessionProxy(_binder)
+	}
+
 	return _result, nil
 }
 
@@ -1083,6 +1167,10 @@ func (p *CameraServiceProxy) SetTorchMode(
 	clientBinder binder.IBinder,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorICameraService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICameraService, MethodICameraServiceSetTorchMode)
@@ -1094,7 +1182,9 @@ func (p *CameraServiceProxy) SetTorchMode(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(cameraId)
 		_data.WriteBool(enabled)
-		binder.WriteBinderToParcel(ctx, _data, clientBinder, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, clientBinder, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -1104,7 +1194,9 @@ func (p *CameraServiceProxy) SetTorchMode(
 			case 1:
 				_data.WriteBool(enabled)
 			case 2:
-				binder.WriteBinderToParcel(ctx, _data, clientBinder, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, clientBinder, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -1119,6 +1211,11 @@ func (p *CameraServiceProxy) SetTorchMode(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1134,6 +1231,10 @@ func (p *CameraServiceProxy) TurnOnTorchWithStrengthLevel(
 	clientBinder binder.IBinder,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorICameraService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICameraService, MethodICameraServiceTurnOnTorchWithStrengthLevel)
@@ -1145,7 +1246,9 @@ func (p *CameraServiceProxy) TurnOnTorchWithStrengthLevel(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(cameraId)
 		_data.WriteInt32(strengthLevel)
-		binder.WriteBinderToParcel(ctx, _data, clientBinder, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, clientBinder, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -1155,7 +1258,9 @@ func (p *CameraServiceProxy) TurnOnTorchWithStrengthLevel(
 			case 1:
 				_data.WriteInt32(strengthLevel)
 			case 2:
-				binder.WriteBinderToParcel(ctx, _data, clientBinder, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, clientBinder, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -1170,6 +1275,11 @@ func (p *CameraServiceProxy) TurnOnTorchWithStrengthLevel(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1221,6 +1331,7 @@ func (p *CameraServiceProxy) GetTorchStrengthLevel(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1337,7 +1448,7 @@ func (p *CameraServiceProxy) ReportExtensionSessionStats(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := stats.MarshalParcel(_data); _err != nil {
+		if _err := stats.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -1346,7 +1457,7 @@ func (p *CameraServiceProxy) ReportExtensionSessionStats(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := stats.MarshalParcel(_data); _err != nil {
+				if _err := stats.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -1372,6 +1483,7 @@ func (p *CameraServiceProxy) ReportExtensionSessionStats(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1428,6 +1540,7 @@ func (p *CameraServiceProxy) CreateDefaultRequest(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1443,12 +1556,12 @@ func (p *CameraServiceProxy) IsSessionConfigurationWithParametersSupported(
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICameraService, MethodICameraServiceIsSessionConfigurationWithParametersSupported)
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
-		"Landroid/frameworks/cameraservice/device/SessionConfiguration;",
+		"Landroid/hardware/camera2/params/SessionConfiguration;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(cameraId)
 		_data.WriteInt32(1)
-		if _err := sessionConfiguration.MarshalParcel(_data); _err != nil {
+		if _err := sessionConfiguration.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -1459,7 +1572,7 @@ func (p *CameraServiceProxy) IsSessionConfigurationWithParametersSupported(
 				_data.WriteString16(cameraId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := sessionConfiguration.MarshalParcel(_data); _err != nil {
+				if _err := sessionConfiguration.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -1485,6 +1598,7 @@ func (p *CameraServiceProxy) IsSessionConfigurationWithParametersSupported(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1504,14 +1618,14 @@ func (p *CameraServiceProxy) GetSessionCharacteristics(
 		"Ljava/lang/String;",
 		"I",
 		"Z",
-		"Landroid/frameworks/cameraservice/device/SessionConfiguration;",
+		"Landroid/hardware/camera2/params/SessionConfiguration;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(cameraId)
 		_data.WriteInt32(targetSdkVersion)
 		_data.WriteBool(overrideToPortrait)
 		_data.WriteInt32(1)
-		if _err := sessionConfiguration.MarshalParcel(_data); _err != nil {
+		if _err := sessionConfiguration.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -1526,7 +1640,7 @@ func (p *CameraServiceProxy) GetSessionCharacteristics(
 				_data.WriteBool(overrideToPortrait)
 			case 3:
 				_data.WriteInt32(1)
-				if _err := sessionConfiguration.MarshalParcel(_data); _err != nil {
+				if _err := sessionConfiguration.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -1557,6 +1671,7 @@ func (p *CameraServiceProxy) GetSessionCharacteristics(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1614,18 +1729,20 @@ func (s *CameraServiceStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
 	case TransactionICameraServiceConnect:
 		var _arg_client ICameraClient
 		{
-			_clientHandle, _err := _data.ReadStrongBinder()
+			_clientBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_client = NewCameraClientProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _clientHandle))
+			if _clientBinder != nil {
+				_arg_client = NewCameraClientProxy(_clientBinder)
+			}
 		}
 		_arg_cameraId, _err := _data.ReadInt32()
 		if _err != nil {
@@ -1656,21 +1773,36 @@ func (s *CameraServiceStub) OnTransaction(
 		}
 		_result, _err := s.Impl.Connect(ctx, _arg_client, _arg_cameraId, _arg_clientUid, _arg_clientPid, _arg_targetSdkVersion, _arg_overrideToPortrait, _arg_forceSlowJpegMode)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		binder.WriteBinderToParcel(ctx, _reply, _result.AsBinder(), s.Transport)
+		if _err := binder.WriteBinderToParcel(ctx, _reply, binder.InterfaceBinder(_result), s.Transport); _err != nil {
+			return nil, _err
+		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionICameraServiceConnectDevice:
 		var _arg_callbacks camera2.ICameraDeviceCallbacks
 		{
-			_callbacksHandle, _err := _data.ReadStrongBinder()
+			_callbacksBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callbacks = camera2.NewCameraDeviceCallbacksProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbacksHandle))
+			if _callbacksBinder != nil {
+				_arg_callbacks = camera2.NewCameraDeviceCallbacksProxy(_callbacksBinder)
+			}
 		}
 		_arg_cameraId, _err := _data.ReadString16()
 		if _err != nil {
@@ -1701,26 +1833,51 @@ func (s *CameraServiceStub) OnTransaction(
 		}
 		_result, _err := s.Impl.ConnectDevice(ctx, _arg_callbacks, _arg_cameraId, _arg_featureId, _arg_clientUid, _arg_oomScoreOffset, _arg_targetSdkVersion, _arg_overrideToPortrait)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		binder.WriteBinderToParcel(ctx, _reply, _result.AsBinder(), s.Transport)
+		if _err := binder.WriteBinderToParcel(ctx, _reply, binder.InterfaceBinder(_result), s.Transport); _err != nil {
+			return nil, _err
+		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionICameraServiceAddListener:
 		var _arg_listener ICameraServiceListener
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = NewCameraServiceListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = NewCameraServiceListenerProxy(_listenerBinder)
+			}
 		}
 		_result, _err := s.Impl.AddListener(ctx, _arg_listener)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
@@ -1730,11 +1887,12 @@ func (s *CameraServiceStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionICameraServiceGetConcurrentCameraIds:
 		_result, _err := s.Impl.GetConcurrentCameraIds(ctx)
@@ -1750,7 +1908,7 @@ func (s *CameraServiceStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -1840,19 +1998,32 @@ func (s *CameraServiceStub) OnTransaction(
 	case TransactionICameraServiceRemoveListener:
 		var _arg_listener ICameraServiceListener
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = NewCameraServiceListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = NewCameraServiceListenerProxy(_listenerBinder)
+			}
 		}
 		_err := s.Impl.RemoveListener(ctx, _arg_listener)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionICameraServiceGetCameraCharacteristics:
 		_arg_cameraId, _err := _data.ReadString16()
@@ -1875,7 +2046,7 @@ func (s *CameraServiceStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -1888,7 +2059,7 @@ func (s *CameraServiceStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -1901,7 +2072,7 @@ func (s *CameraServiceStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -1966,20 +2137,35 @@ func (s *CameraServiceStub) OnTransaction(
 		}
 		var _arg_CameraInjectionCallback camera2.ICameraInjectionCallback
 		{
-			_CameraInjectionCallbackHandle, _err := _data.ReadStrongBinder()
+			_CameraInjectionCallbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_CameraInjectionCallback = camera2.NewCameraInjectionCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _CameraInjectionCallbackHandle))
+			if _CameraInjectionCallbackBinder != nil {
+				_arg_CameraInjectionCallback = camera2.NewCameraInjectionCallbackProxy(_CameraInjectionCallbackBinder)
+			}
 		}
 		_result, _err := s.Impl.InjectCamera(ctx, _arg_packageName, _arg_internalCamId, _arg_externalCamId, _arg_CameraInjectionCallback)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		binder.WriteBinderToParcel(ctx, _reply, _result.AsBinder(), s.Transport)
+		if _err := binder.WriteBinderToParcel(ctx, _reply, binder.InterfaceBinder(_result), s.Transport); _err != nil {
+			return nil, _err
+		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionICameraServiceSetTorchMode:
 		_arg_cameraId, _err := _data.ReadString16()
@@ -1992,19 +2178,30 @@ func (s *CameraServiceStub) OnTransaction(
 		}
 		var _arg_clientBinder binder.IBinder
 		{
-			_clientBinderHandle, _err := _data.ReadStrongBinder()
+			_clientBinderBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_clientBinder = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _clientBinderHandle)
+			_arg_clientBinder = _clientBinderBinder
 		}
 		_err = s.Impl.SetTorchMode(ctx, _arg_cameraId, _arg_enabled, _arg_clientBinder)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionICameraServiceTurnOnTorchWithStrengthLevel:
 		_arg_cameraId, _err := _data.ReadString16()
@@ -2017,19 +2214,30 @@ func (s *CameraServiceStub) OnTransaction(
 		}
 		var _arg_clientBinder binder.IBinder
 		{
-			_clientBinderHandle, _err := _data.ReadStrongBinder()
+			_clientBinderBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_clientBinder = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _clientBinderHandle)
+			_arg_clientBinder = _clientBinderBinder
 		}
 		_err = s.Impl.TurnOnTorchWithStrengthLevel(ctx, _arg_cameraId, _arg_strengthLevel, _arg_clientBinder)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionICameraServiceGetTorchStrengthLevel:
 		_arg_cameraId, _err := _data.ReadString16()
@@ -2120,7 +2328,7 @@ func (s *CameraServiceStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -2183,7 +2391,7 @@ func (s *CameraServiceStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -2201,7 +2409,7 @@ type ICameraServiceServer interface {
 	Connect(ctx context.Context, client ICameraClient, cameraId int32, clientUid int32, clientPid int32, targetSdkVersion int32, overrideToPortrait bool, forceSlowJpegMode bool) (ICamera, error)
 	ConnectDevice(ctx context.Context, callbacks camera2.ICameraDeviceCallbacks, cameraId string, featureId string, clientUid int32, oomScoreOffset int32, targetSdkVersion int32, overrideToPortrait bool) (camera2.ICameraDeviceUser, error)
 	AddListener(ctx context.Context, listener ICameraServiceListener) ([]CameraStatus, error)
-	GetConcurrentCameraIds(ctx context.Context) ([]provider.ConcurrentCameraIdCombination, error)
+	GetConcurrentCameraIds(ctx context.Context) ([]utils.ConcurrentCameraIdCombination, error)
 	IsConcurrentSessionConfigurationSupported(ctx context.Context, sessions []utils.CameraIdAndSessionConfiguration, targetSdkVersion int32) (bool, error)
 	RemapCameraIds(ctx context.Context, cameraIdRemapping CameraIdRemapping) error
 	InjectSessionParams(ctx context.Context, cameraId string, sessionParams impl.CameraMetadataNative) error
@@ -2284,7 +2492,7 @@ func (w *cameraServiceStubWrapper) AddListener(
 
 func (w *cameraServiceStubWrapper) GetConcurrentCameraIds(
 	ctx context.Context,
-) ([]provider.ConcurrentCameraIdCombination, error) {
+) ([]utils.ConcurrentCameraIdCombination, error) {
 	return w.impl.GetConcurrentCameraIds(ctx)
 }
 

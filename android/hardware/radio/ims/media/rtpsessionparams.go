@@ -1,6 +1,7 @@
 package media
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -17,6 +18,7 @@ type RtpSessionParams struct {
 var _ parcel.Parcelable = (*RtpSessionParams)(nil)
 
 func (s *RtpSessionParams) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -24,11 +26,11 @@ func (s *RtpSessionParams) MarshalParcel(
 	p.WriteInt32(s.MaxPtimeMillis)
 	p.WritePaddedByte(s.Dscp)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.DtmfParams.MarshalParcel(p); _err != nil {
+	if _err := s.DtmfParams.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.CodecParams.MarshalParcel(p); _err != nil {
+	if _err := s.CodecParams.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 

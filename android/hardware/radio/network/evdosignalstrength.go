@@ -1,6 +1,7 @@
 package network
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,6 +16,7 @@ type EvdoSignalStrength struct {
 var _ parcel.Parcelable = (*EvdoSignalStrength)(nil)
 
 func (s *EvdoSignalStrength) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

@@ -1,6 +1,7 @@
 package neuralnetworks
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type ExtensionNameAndPrefix struct {
 var _ parcel.Parcelable = (*ExtensionNameAndPrefix)(nil)
 
 func (s *ExtensionNameAndPrefix) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

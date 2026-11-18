@@ -1,6 +1,7 @@
 package media
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -24,14 +25,15 @@ type AudioRecordingConfiguration struct {
 var _ parcel.Parcelable = (*AudioRecordingConfiguration)(nil)
 
 func (s *AudioRecordingConfiguration) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.ClientSessionId)
 	p.WriteInt32(s.ClientSource)
-	if _err := s.ClientFormat.MarshalParcel(p); _err != nil {
+	if _err := s.ClientFormat.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
-	if _err := s.DeviceFormat.MarshalParcel(p); _err != nil {
+	if _err := s.DeviceFormat.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(s.PatchHandle)

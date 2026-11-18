@@ -1,6 +1,7 @@
 package face
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -12,6 +13,7 @@ type FaceAuthenticationFrame struct {
 var _ parcel.Parcelable = (*FaceAuthenticationFrame)(nil)
 
 func (s *FaceAuthenticationFrame) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(0) // null Data

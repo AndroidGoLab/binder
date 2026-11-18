@@ -89,6 +89,10 @@ func (p *AccountAuthenticatorProxy) AddAccount(
 	options os.Bundle,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAccountAuthenticator)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountAuthenticator, MethodIAccountAuthenticatorAddAccount)
@@ -100,7 +104,9 @@ func (p *AccountAuthenticatorProxy) AddAccount(
 		"Landroid/os/Bundle;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, response.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteString16(accountType)
 		_data.WriteString16(authTokenType)
 		if requiredFeatures == nil {
@@ -112,7 +118,7 @@ func (p *AccountAuthenticatorProxy) AddAccount(
 			}
 		}
 		_data.WriteInt32(1)
-		if _err := options.MarshalParcel(_data); _err != nil {
+		if _err := options.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -120,7 +126,9 @@ func (p *AccountAuthenticatorProxy) AddAccount(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, response.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteString16(accountType)
 			case 2:
@@ -136,7 +144,7 @@ func (p *AccountAuthenticatorProxy) AddAccount(
 				}
 			case 4:
 				_data.WriteInt32(1)
-				if _err := options.MarshalParcel(_data); _err != nil {
+				if _err := options.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -159,6 +167,10 @@ func (p *AccountAuthenticatorProxy) ConfirmCredentials(
 	options os.Bundle,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAccountAuthenticator)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountAuthenticator, MethodIAccountAuthenticatorConfirmCredentials)
@@ -168,13 +180,15 @@ func (p *AccountAuthenticatorProxy) ConfirmCredentials(
 		"Landroid/os/Bundle;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, response.AsBinder(), p.Remote.Transport())
-		_data.WriteInt32(1)
-		if _err := account.MarshalParcel(_data); _err != nil {
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := options.MarshalParcel(_data); _err != nil {
+		if _err := account.MarshalParcel(ctx, _data); _err != nil {
+			return _err
+		}
+		_data.WriteInt32(1)
+		if _err := options.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -182,15 +196,17 @@ func (p *AccountAuthenticatorProxy) ConfirmCredentials(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, response.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := account.MarshalParcel(_data); _err != nil {
+				if _err := account.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
 				_data.WriteInt32(1)
-				if _err := options.MarshalParcel(_data); _err != nil {
+				if _err := options.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -214,6 +230,10 @@ func (p *AccountAuthenticatorProxy) GetAuthToken(
 	options os.Bundle,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAccountAuthenticator)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountAuthenticator, MethodIAccountAuthenticatorGetAuthToken)
@@ -224,14 +244,16 @@ func (p *AccountAuthenticatorProxy) GetAuthToken(
 		"Landroid/os/Bundle;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, response.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(1)
-		if _err := account.MarshalParcel(_data); _err != nil {
+		if _err := account.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(authTokenType)
 		_data.WriteInt32(1)
-		if _err := options.MarshalParcel(_data); _err != nil {
+		if _err := options.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -239,17 +261,19 @@ func (p *AccountAuthenticatorProxy) GetAuthToken(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, response.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := account.MarshalParcel(_data); _err != nil {
+				if _err := account.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
 				_data.WriteString16(authTokenType)
 			case 3:
 				_data.WriteInt32(1)
-				if _err := options.MarshalParcel(_data); _err != nil {
+				if _err := options.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -271,6 +295,10 @@ func (p *AccountAuthenticatorProxy) GetAuthTokenLabel(
 	authTokenType string,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAccountAuthenticator)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountAuthenticator, MethodIAccountAuthenticatorGetAuthTokenLabel)
@@ -279,14 +307,18 @@ func (p *AccountAuthenticatorProxy) GetAuthTokenLabel(
 		"Ljava/lang/String;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, response.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteString16(authTokenType)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, response.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteString16(authTokenType)
 			}
@@ -310,6 +342,10 @@ func (p *AccountAuthenticatorProxy) UpdateCredentials(
 	options os.Bundle,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAccountAuthenticator)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountAuthenticator, MethodIAccountAuthenticatorUpdateCredentials)
@@ -320,14 +356,16 @@ func (p *AccountAuthenticatorProxy) UpdateCredentials(
 		"Landroid/os/Bundle;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, response.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(1)
-		if _err := account.MarshalParcel(_data); _err != nil {
+		if _err := account.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(authTokenType)
 		_data.WriteInt32(1)
-		if _err := options.MarshalParcel(_data); _err != nil {
+		if _err := options.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -335,17 +373,19 @@ func (p *AccountAuthenticatorProxy) UpdateCredentials(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, response.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := account.MarshalParcel(_data); _err != nil {
+				if _err := account.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
 				_data.WriteString16(authTokenType)
 			case 3:
 				_data.WriteInt32(1)
-				if _err := options.MarshalParcel(_data); _err != nil {
+				if _err := options.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -367,6 +407,10 @@ func (p *AccountAuthenticatorProxy) EditProperties(
 	accountType string,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAccountAuthenticator)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountAuthenticator, MethodIAccountAuthenticatorEditProperties)
@@ -375,14 +419,18 @@ func (p *AccountAuthenticatorProxy) EditProperties(
 		"Ljava/lang/String;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, response.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteString16(accountType)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, response.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteString16(accountType)
 			}
@@ -405,6 +453,10 @@ func (p *AccountAuthenticatorProxy) HasFeatures(
 	features []string,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAccountAuthenticator)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountAuthenticator, MethodIAccountAuthenticatorHasFeatures)
@@ -414,9 +466,11 @@ func (p *AccountAuthenticatorProxy) HasFeatures(
 		"[Ljava/lang/String;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, response.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(1)
-		if _err := account.MarshalParcel(_data); _err != nil {
+		if _err := account.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		if features == nil {
@@ -432,10 +486,12 @@ func (p *AccountAuthenticatorProxy) HasFeatures(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, response.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := account.MarshalParcel(_data); _err != nil {
+				if _err := account.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
@@ -466,6 +522,10 @@ func (p *AccountAuthenticatorProxy) GetAccountRemovalAllowed(
 	account Account,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAccountAuthenticator)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountAuthenticator, MethodIAccountAuthenticatorGetAccountRemovalAllowed)
@@ -474,9 +534,11 @@ func (p *AccountAuthenticatorProxy) GetAccountRemovalAllowed(
 		"Landroid/accounts/Account;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, response.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(1)
-		if _err := account.MarshalParcel(_data); _err != nil {
+		if _err := account.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -484,10 +546,12 @@ func (p *AccountAuthenticatorProxy) GetAccountRemovalAllowed(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, response.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := account.MarshalParcel(_data); _err != nil {
+				if _err := account.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -509,6 +573,10 @@ func (p *AccountAuthenticatorProxy) GetAccountCredentialsForCloning(
 	account Account,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAccountAuthenticator)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountAuthenticator, MethodIAccountAuthenticatorGetAccountCredentialsForCloning)
@@ -517,9 +585,11 @@ func (p *AccountAuthenticatorProxy) GetAccountCredentialsForCloning(
 		"Landroid/accounts/Account;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, response.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(1)
-		if _err := account.MarshalParcel(_data); _err != nil {
+		if _err := account.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -527,10 +597,12 @@ func (p *AccountAuthenticatorProxy) GetAccountCredentialsForCloning(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, response.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := account.MarshalParcel(_data); _err != nil {
+				if _err := account.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -553,6 +625,10 @@ func (p *AccountAuthenticatorProxy) AddAccountFromCredentials(
 	accountCredentials os.Bundle,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAccountAuthenticator)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountAuthenticator, MethodIAccountAuthenticatorAddAccountFromCredentials)
@@ -562,13 +638,15 @@ func (p *AccountAuthenticatorProxy) AddAccountFromCredentials(
 		"Landroid/os/Bundle;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, response.AsBinder(), p.Remote.Transport())
-		_data.WriteInt32(1)
-		if _err := account.MarshalParcel(_data); _err != nil {
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := accountCredentials.MarshalParcel(_data); _err != nil {
+		if _err := account.MarshalParcel(ctx, _data); _err != nil {
+			return _err
+		}
+		_data.WriteInt32(1)
+		if _err := accountCredentials.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -576,15 +654,17 @@ func (p *AccountAuthenticatorProxy) AddAccountFromCredentials(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, response.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := account.MarshalParcel(_data); _err != nil {
+				if _err := account.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
 				_data.WriteInt32(1)
-				if _err := accountCredentials.MarshalParcel(_data); _err != nil {
+				if _err := accountCredentials.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -609,6 +689,10 @@ func (p *AccountAuthenticatorProxy) StartAddAccountSession(
 	options os.Bundle,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAccountAuthenticator)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountAuthenticator, MethodIAccountAuthenticatorStartAddAccountSession)
@@ -620,7 +704,9 @@ func (p *AccountAuthenticatorProxy) StartAddAccountSession(
 		"Landroid/os/Bundle;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, response.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteString16(accountType)
 		_data.WriteString16(authTokenType)
 		if requiredFeatures == nil {
@@ -632,7 +718,7 @@ func (p *AccountAuthenticatorProxy) StartAddAccountSession(
 			}
 		}
 		_data.WriteInt32(1)
-		if _err := options.MarshalParcel(_data); _err != nil {
+		if _err := options.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -640,7 +726,9 @@ func (p *AccountAuthenticatorProxy) StartAddAccountSession(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, response.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteString16(accountType)
 			case 2:
@@ -656,7 +744,7 @@ func (p *AccountAuthenticatorProxy) StartAddAccountSession(
 				}
 			case 4:
 				_data.WriteInt32(1)
-				if _err := options.MarshalParcel(_data); _err != nil {
+				if _err := options.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -680,6 +768,10 @@ func (p *AccountAuthenticatorProxy) StartUpdateCredentialsSession(
 	options os.Bundle,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAccountAuthenticator)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountAuthenticator, MethodIAccountAuthenticatorStartUpdateCredentialsSession)
@@ -690,14 +782,16 @@ func (p *AccountAuthenticatorProxy) StartUpdateCredentialsSession(
 		"Landroid/os/Bundle;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, response.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(1)
-		if _err := account.MarshalParcel(_data); _err != nil {
+		if _err := account.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(authTokenType)
 		_data.WriteInt32(1)
-		if _err := options.MarshalParcel(_data); _err != nil {
+		if _err := options.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -705,17 +799,19 @@ func (p *AccountAuthenticatorProxy) StartUpdateCredentialsSession(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, response.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := account.MarshalParcel(_data); _err != nil {
+				if _err := account.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
 				_data.WriteString16(authTokenType)
 			case 3:
 				_data.WriteInt32(1)
-				if _err := options.MarshalParcel(_data); _err != nil {
+				if _err := options.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -738,6 +834,10 @@ func (p *AccountAuthenticatorProxy) FinishSession(
 	sessionBundle os.Bundle,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAccountAuthenticator)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountAuthenticator, MethodIAccountAuthenticatorFinishSession)
@@ -747,10 +847,12 @@ func (p *AccountAuthenticatorProxy) FinishSession(
 		"Landroid/os/Bundle;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, response.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteString16(accountType)
 		_data.WriteInt32(1)
-		if _err := sessionBundle.MarshalParcel(_data); _err != nil {
+		if _err := sessionBundle.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -758,12 +860,14 @@ func (p *AccountAuthenticatorProxy) FinishSession(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, response.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteString16(accountType)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := sessionBundle.MarshalParcel(_data); _err != nil {
+				if _err := sessionBundle.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -786,6 +890,10 @@ func (p *AccountAuthenticatorProxy) IsCredentialsUpdateSuggested(
 	statusToken string,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAccountAuthenticator)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountAuthenticator, MethodIAccountAuthenticatorIsCredentialsUpdateSuggested)
@@ -795,9 +903,11 @@ func (p *AccountAuthenticatorProxy) IsCredentialsUpdateSuggested(
 		"Ljava/lang/String;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, response.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(1)
-		if _err := account.MarshalParcel(_data); _err != nil {
+		if _err := account.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(statusToken)
@@ -806,10 +916,12 @@ func (p *AccountAuthenticatorProxy) IsCredentialsUpdateSuggested(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, response.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := account.MarshalParcel(_data); _err != nil {
+				if _err := account.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
@@ -853,11 +965,13 @@ func (s *AccountAuthenticatorStub) OnTransaction(
 	case TransactionIAccountAuthenticatorAddAccount:
 		var _arg_response IAccountAuthenticatorResponse
 		{
-			_responseHandle, _err := _data.ReadStrongBinder()
+			_responseBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_response = NewAccountAuthenticatorResponseProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _responseHandle))
+			if _responseBinder != nil {
+				_arg_response = NewAccountAuthenticatorResponseProxy(_responseBinder)
+			}
 		}
 		_arg_accountType, _err := _data.ReadString16()
 		if _err != nil {
@@ -903,11 +1017,13 @@ func (s *AccountAuthenticatorStub) OnTransaction(
 	case TransactionIAccountAuthenticatorConfirmCredentials:
 		var _arg_response IAccountAuthenticatorResponse
 		{
-			_responseHandle, _err := _data.ReadStrongBinder()
+			_responseBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_response = NewAccountAuthenticatorResponseProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _responseHandle))
+			if _responseBinder != nil {
+				_arg_response = NewAccountAuthenticatorResponseProxy(_responseBinder)
+			}
 		}
 		var _arg_account Account
 		{
@@ -938,11 +1054,13 @@ func (s *AccountAuthenticatorStub) OnTransaction(
 	case TransactionIAccountAuthenticatorGetAuthToken:
 		var _arg_response IAccountAuthenticatorResponse
 		{
-			_responseHandle, _err := _data.ReadStrongBinder()
+			_responseBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_response = NewAccountAuthenticatorResponseProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _responseHandle))
+			if _responseBinder != nil {
+				_arg_response = NewAccountAuthenticatorResponseProxy(_responseBinder)
+			}
 		}
 		var _arg_account Account
 		{
@@ -977,11 +1095,13 @@ func (s *AccountAuthenticatorStub) OnTransaction(
 	case TransactionIAccountAuthenticatorGetAuthTokenLabel:
 		var _arg_response IAccountAuthenticatorResponse
 		{
-			_responseHandle, _err := _data.ReadStrongBinder()
+			_responseBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_response = NewAccountAuthenticatorResponseProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _responseHandle))
+			if _responseBinder != nil {
+				_arg_response = NewAccountAuthenticatorResponseProxy(_responseBinder)
+			}
 		}
 		_arg_authTokenType, _err := _data.ReadString16()
 		if _err != nil {
@@ -992,11 +1112,13 @@ func (s *AccountAuthenticatorStub) OnTransaction(
 	case TransactionIAccountAuthenticatorUpdateCredentials:
 		var _arg_response IAccountAuthenticatorResponse
 		{
-			_responseHandle, _err := _data.ReadStrongBinder()
+			_responseBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_response = NewAccountAuthenticatorResponseProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _responseHandle))
+			if _responseBinder != nil {
+				_arg_response = NewAccountAuthenticatorResponseProxy(_responseBinder)
+			}
 		}
 		var _arg_account Account
 		{
@@ -1031,11 +1153,13 @@ func (s *AccountAuthenticatorStub) OnTransaction(
 	case TransactionIAccountAuthenticatorEditProperties:
 		var _arg_response IAccountAuthenticatorResponse
 		{
-			_responseHandle, _err := _data.ReadStrongBinder()
+			_responseBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_response = NewAccountAuthenticatorResponseProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _responseHandle))
+			if _responseBinder != nil {
+				_arg_response = NewAccountAuthenticatorResponseProxy(_responseBinder)
+			}
 		}
 		_arg_accountType, _err := _data.ReadString16()
 		if _err != nil {
@@ -1046,11 +1170,13 @@ func (s *AccountAuthenticatorStub) OnTransaction(
 	case TransactionIAccountAuthenticatorHasFeatures:
 		var _arg_response IAccountAuthenticatorResponse
 		{
-			_responseHandle, _err := _data.ReadStrongBinder()
+			_responseBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_response = NewAccountAuthenticatorResponseProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _responseHandle))
+			if _responseBinder != nil {
+				_arg_response = NewAccountAuthenticatorResponseProxy(_responseBinder)
+			}
 		}
 		var _arg_account Account
 		{
@@ -1088,11 +1214,13 @@ func (s *AccountAuthenticatorStub) OnTransaction(
 	case TransactionIAccountAuthenticatorGetAccountRemovalAllowed:
 		var _arg_response IAccountAuthenticatorResponse
 		{
-			_responseHandle, _err := _data.ReadStrongBinder()
+			_responseBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_response = NewAccountAuthenticatorResponseProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _responseHandle))
+			if _responseBinder != nil {
+				_arg_response = NewAccountAuthenticatorResponseProxy(_responseBinder)
+			}
 		}
 		var _arg_account Account
 		{
@@ -1111,11 +1239,13 @@ func (s *AccountAuthenticatorStub) OnTransaction(
 	case TransactionIAccountAuthenticatorGetAccountCredentialsForCloning:
 		var _arg_response IAccountAuthenticatorResponse
 		{
-			_responseHandle, _err := _data.ReadStrongBinder()
+			_responseBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_response = NewAccountAuthenticatorResponseProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _responseHandle))
+			if _responseBinder != nil {
+				_arg_response = NewAccountAuthenticatorResponseProxy(_responseBinder)
+			}
 		}
 		var _arg_account Account
 		{
@@ -1134,11 +1264,13 @@ func (s *AccountAuthenticatorStub) OnTransaction(
 	case TransactionIAccountAuthenticatorAddAccountFromCredentials:
 		var _arg_response IAccountAuthenticatorResponse
 		{
-			_responseHandle, _err := _data.ReadStrongBinder()
+			_responseBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_response = NewAccountAuthenticatorResponseProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _responseHandle))
+			if _responseBinder != nil {
+				_arg_response = NewAccountAuthenticatorResponseProxy(_responseBinder)
+			}
 		}
 		var _arg_account Account
 		{
@@ -1169,11 +1301,13 @@ func (s *AccountAuthenticatorStub) OnTransaction(
 	case TransactionIAccountAuthenticatorStartAddAccountSession:
 		var _arg_response IAccountAuthenticatorResponse
 		{
-			_responseHandle, _err := _data.ReadStrongBinder()
+			_responseBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_response = NewAccountAuthenticatorResponseProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _responseHandle))
+			if _responseBinder != nil {
+				_arg_response = NewAccountAuthenticatorResponseProxy(_responseBinder)
+			}
 		}
 		_arg_accountType, _err := _data.ReadString16()
 		if _err != nil {
@@ -1219,11 +1353,13 @@ func (s *AccountAuthenticatorStub) OnTransaction(
 	case TransactionIAccountAuthenticatorStartUpdateCredentialsSession:
 		var _arg_response IAccountAuthenticatorResponse
 		{
-			_responseHandle, _err := _data.ReadStrongBinder()
+			_responseBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_response = NewAccountAuthenticatorResponseProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _responseHandle))
+			if _responseBinder != nil {
+				_arg_response = NewAccountAuthenticatorResponseProxy(_responseBinder)
+			}
 		}
 		var _arg_account Account
 		{
@@ -1258,11 +1394,13 @@ func (s *AccountAuthenticatorStub) OnTransaction(
 	case TransactionIAccountAuthenticatorFinishSession:
 		var _arg_response IAccountAuthenticatorResponse
 		{
-			_responseHandle, _err := _data.ReadStrongBinder()
+			_responseBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_response = NewAccountAuthenticatorResponseProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _responseHandle))
+			if _responseBinder != nil {
+				_arg_response = NewAccountAuthenticatorResponseProxy(_responseBinder)
+			}
 		}
 		_arg_accountType, _err := _data.ReadString16()
 		if _err != nil {
@@ -1285,11 +1423,13 @@ func (s *AccountAuthenticatorStub) OnTransaction(
 	case TransactionIAccountAuthenticatorIsCredentialsUpdateSuggested:
 		var _arg_response IAccountAuthenticatorResponse
 		{
-			_responseHandle, _err := _data.ReadStrongBinder()
+			_responseBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_response = NewAccountAuthenticatorResponseProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _responseHandle))
+			if _responseBinder != nil {
+				_arg_response = NewAccountAuthenticatorResponseProxy(_responseBinder)
+			}
 		}
 		var _arg_account Account
 		{

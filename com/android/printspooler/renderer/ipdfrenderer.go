@@ -90,6 +90,7 @@ func (p *PdfRendererProxy) OpenDocument(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -117,7 +118,7 @@ func (p *PdfRendererProxy) RenderPage(
 		_data.WriteInt32(bitmapWidth)
 		_data.WriteInt32(bitmapHeight)
 		_data.WriteInt32(1)
-		if _err := attributes.MarshalParcel(_data); _err != nil {
+		if _err := attributes.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteParcelFileDescriptor(destination)
@@ -133,7 +134,7 @@ func (p *PdfRendererProxy) RenderPage(
 				_data.WriteInt32(bitmapHeight)
 			case 3:
 				_data.WriteInt32(1)
-				if _err := attributes.MarshalParcel(_data); _err != nil {
+				if _err := attributes.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 4:

@@ -1,6 +1,7 @@
 package content
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -21,6 +22,7 @@ type SyncStats struct {
 var _ parcel.Parcelable = (*SyncStats)(nil)
 
 func (s *SyncStats) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt64(s.NumAuthExceptions)

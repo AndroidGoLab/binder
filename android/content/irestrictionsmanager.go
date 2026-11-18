@@ -104,6 +104,7 @@ func (p *RestrictionsManagerProxy) GetApplicationRestrictions(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -173,6 +174,7 @@ func (p *RestrictionsManagerProxy) GetApplicationRestrictionsPerAdminForUser(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -203,6 +205,7 @@ func (p *RestrictionsManagerProxy) HasRestrictionsProvider(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -228,7 +231,7 @@ func (p *RestrictionsManagerProxy) RequestPermission(
 		_data.WriteString16(requestType)
 		_data.WriteString16(requestId)
 		_data.WriteInt32(1)
-		if _err := requestData.MarshalParcel(_data); _err != nil {
+		if _err := requestData.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -243,7 +246,7 @@ func (p *RestrictionsManagerProxy) RequestPermission(
 				_data.WriteString16(requestId)
 			case 3:
 				_data.WriteInt32(1)
-				if _err := requestData.MarshalParcel(_data); _err != nil {
+				if _err := requestData.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -284,7 +287,7 @@ func (p *RestrictionsManagerProxy) NotifyPermissionResponse(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(1)
-		if _err := response.MarshalParcel(_data); _err != nil {
+		if _err := response.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -295,7 +298,7 @@ func (p *RestrictionsManagerProxy) NotifyPermissionResponse(
 				_data.WriteString16(packageName)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := response.MarshalParcel(_data); _err != nil {
+				if _err := response.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -325,6 +328,10 @@ func (p *RestrictionsManagerProxy) CreateLocalApprovalIntent(
 ) (Intent, error) {
 	var _result Intent
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIRestrictionsManager)
 
@@ -338,6 +345,11 @@ func (p *RestrictionsManagerProxy) CreateLocalApprovalIntent(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -352,6 +364,7 @@ func (p *RestrictionsManagerProxy) CreateLocalApprovalIntent(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -391,7 +404,7 @@ func (s *RestrictionsManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -416,7 +429,7 @@ func (s *RestrictionsManagerStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -493,15 +506,26 @@ func (s *RestrictionsManagerStub) OnTransaction(
 	case TransactionIRestrictionsManagerCreateLocalApprovalIntent:
 		_result, _err := s.Impl.CreateLocalApprovalIntent(ctx)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
+		_replyOwned = false
 		return _reply, nil
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

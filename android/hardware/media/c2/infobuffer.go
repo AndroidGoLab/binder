@@ -1,6 +1,7 @@
 package c2
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,12 +15,13 @@ type InfoBuffer struct {
 var _ parcel.Parcelable = (*InfoBuffer)(nil)
 
 func (s *InfoBuffer) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(s.Index)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.Buffer.MarshalParcel(p); _err != nil {
+	if _err := s.Buffer.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 

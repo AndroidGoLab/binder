@@ -1,6 +1,7 @@
 package options
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -17,6 +18,7 @@ type OptionsSipResponse struct {
 var _ parcel.Parcelable = (*OptionsSipResponse)(nil)
 
 func (s *OptionsSipResponse) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.RequestId)

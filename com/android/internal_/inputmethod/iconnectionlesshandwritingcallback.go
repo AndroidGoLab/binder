@@ -48,6 +48,10 @@ func (p *ConnectionlessHandwritingCallbackProxy) OnResult(
 	text string,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIConnectionlessHandwritingCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIConnectionlessHandwritingCallback, MethodIConnectionlessHandwritingCallbackOnResult)

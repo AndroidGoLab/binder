@@ -1,6 +1,7 @@
 package ims
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -12,6 +13,7 @@ type ImsSsData struct {
 var _ parcel.Parcelable = (*ImsSsData)(nil)
 
 func (s *ImsSsData) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(0)  // placeholder GetServiceType()

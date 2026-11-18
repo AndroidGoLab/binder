@@ -1,6 +1,7 @@
 package voice
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type VisualQueryDetectionServiceFailure struct {
 var _ parcel.Parcelable = (*VisualQueryDetectionServiceFailure)(nil)
 
 func (s *VisualQueryDetectionServiceFailure) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.ErrorCode)

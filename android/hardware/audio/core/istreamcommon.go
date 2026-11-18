@@ -225,6 +225,7 @@ func (p *StreamCommonProxy) GetVendorParameters(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -248,7 +249,7 @@ func (p *StreamCommonProxy) SetVendorParameters(
 			_data.WriteInt32(int32(len(parameters)))
 			for _, _item := range parameters {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -265,7 +266,7 @@ func (p *StreamCommonProxy) SetVendorParameters(
 					_data.WriteInt32(int32(len(parameters)))
 					for _, _item := range parameters {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -299,6 +300,10 @@ func (p *StreamCommonProxy) AddEffect(
 	effect audioEffect.IEffect,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIStreamCommon)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStreamCommon, MethodIStreamCommonAddEffect)
@@ -306,13 +311,17 @@ func (p *StreamCommonProxy) AddEffect(
 		"Landroid/hardware/audio/effect/IEffect;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, effect.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(effect), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, effect.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(effect), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -327,6 +336,11 @@ func (p *StreamCommonProxy) AddEffect(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -340,6 +354,10 @@ func (p *StreamCommonProxy) RemoveEffect(
 	effect audioEffect.IEffect,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIStreamCommon)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStreamCommon, MethodIStreamCommonRemoveEffect)
@@ -347,13 +365,17 @@ func (p *StreamCommonProxy) RemoveEffect(
 		"Landroid/hardware/audio/effect/IEffect;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, effect.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(effect), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, effect.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(effect), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -368,6 +390,11 @@ func (p *StreamCommonProxy) RemoveEffect(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -463,7 +490,7 @@ func (s *StreamCommonStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -506,36 +533,62 @@ func (s *StreamCommonStub) OnTransaction(
 	case TransactionIStreamCommonAddEffect:
 		var _arg_effect audioEffect.IEffect
 		{
-			_effectHandle, _err := _data.ReadStrongBinder()
+			_effectBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_effect = audioEffect.NewEffectProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _effectHandle))
+			if _effectBinder != nil {
+				_arg_effect = audioEffect.NewEffectProxy(_effectBinder)
+			}
 		}
 		_err := s.Impl.AddEffect(ctx, _arg_effect)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIStreamCommonRemoveEffect:
 		var _arg_effect audioEffect.IEffect
 		{
-			_effectHandle, _err := _data.ReadStrongBinder()
+			_effectBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_effect = audioEffect.NewEffectProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _effectHandle))
+			if _effectBinder != nil {
+				_arg_effect = audioEffect.NewEffectProxy(_effectBinder)
+			}
 		}
 		_err := s.Impl.RemoveEffect(ctx, _arg_effect)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

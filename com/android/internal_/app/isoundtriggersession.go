@@ -102,7 +102,7 @@ func (p *SoundTriggerSessionProxy) GetSoundModel(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := soundModelId.MarshalParcel(_data); _err != nil {
+		if _err := soundModelId.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -111,7 +111,7 @@ func (p *SoundTriggerSessionProxy) GetSoundModel(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := soundModelId.MarshalParcel(_data); _err != nil {
+				if _err := soundModelId.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -142,6 +142,7 @@ func (p *SoundTriggerSessionProxy) GetSoundModel(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -154,11 +155,11 @@ func (p *SoundTriggerSessionProxy) UpdateSoundModel(
 	_data.WriteInterfaceToken(DescriptorISoundTriggerSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISoundTriggerSession, MethodISoundTriggerSessionUpdateSoundModel)
 	_compiledDescs := []string{
-		"LSoundTrigger/GenericSoundModel;",
+		"Landroid/hardware/soundtrigger/SoundTrigger$GenericSoundModel;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := soundModel.MarshalParcel(_data); _err != nil {
+		if _err := soundModel.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -167,7 +168,7 @@ func (p *SoundTriggerSessionProxy) UpdateSoundModel(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := soundModel.MarshalParcel(_data); _err != nil {
+				if _err := soundModel.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -205,7 +206,7 @@ func (p *SoundTriggerSessionProxy) DeleteSoundModel(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := soundModelId.MarshalParcel(_data); _err != nil {
+		if _err := soundModelId.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -214,7 +215,7 @@ func (p *SoundTriggerSessionProxy) DeleteSoundModel(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := soundModelId.MarshalParcel(_data); _err != nil {
+				if _err := soundModelId.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -248,23 +249,29 @@ func (p *SoundTriggerSessionProxy) StartRecognition(
 ) (int32, error) {
 	var _result int32
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISoundTriggerSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISoundTriggerSession, MethodISoundTriggerSessionStartRecognition)
 	_compiledDescs := []string{
-		"LSoundTrigger/GenericSoundModel;",
+		"Landroid/hardware/soundtrigger/SoundTrigger$GenericSoundModel;",
 		"Landroid/hardware/soundtrigger/IRecognitionStatusCallback;",
-		"LSoundTrigger/RecognitionConfig;",
+		"Landroid/hardware/soundtrigger/SoundTrigger$RecognitionConfig;",
 		"Z",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := soundModel.MarshalParcel(_data); _err != nil {
+		if _err := soundModel.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 		_data.WriteInt32(1)
-		if _err := config.MarshalParcel(_data); _err != nil {
+		if _err := config.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteBool(runInBatterySaver)
@@ -274,14 +281,16 @@ func (p *SoundTriggerSessionProxy) StartRecognition(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := soundModel.MarshalParcel(_data); _err != nil {
+				if _err := soundModel.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			case 2:
 				_data.WriteInt32(1)
-				if _err := config.MarshalParcel(_data); _err != nil {
+				if _err := config.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 3:
@@ -300,6 +309,11 @@ func (p *SoundTriggerSessionProxy) StartRecognition(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -309,6 +323,7 @@ func (p *SoundTriggerSessionProxy) StartRecognition(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -319,6 +334,10 @@ func (p *SoundTriggerSessionProxy) StopRecognition(
 ) (int32, error) {
 	var _result int32
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISoundTriggerSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISoundTriggerSession, MethodISoundTriggerSessionStopRecognition)
@@ -328,21 +347,25 @@ func (p *SoundTriggerSessionProxy) StopRecognition(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := soundModelId.MarshalParcel(_data); _err != nil {
+		if _err := soundModelId.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := soundModelId.MarshalParcel(_data); _err != nil {
+				if _err := soundModelId.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -357,6 +380,11 @@ func (p *SoundTriggerSessionProxy) StopRecognition(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -366,6 +394,7 @@ func (p *SoundTriggerSessionProxy) StopRecognition(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -379,11 +408,11 @@ func (p *SoundTriggerSessionProxy) LoadGenericSoundModel(
 	_data.WriteInterfaceToken(DescriptorISoundTriggerSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISoundTriggerSession, MethodISoundTriggerSessionLoadGenericSoundModel)
 	_compiledDescs := []string{
-		"LSoundTrigger/GenericSoundModel;",
+		"Landroid/hardware/soundtrigger/SoundTrigger$GenericSoundModel;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := soundModel.MarshalParcel(_data); _err != nil {
+		if _err := soundModel.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -392,7 +421,7 @@ func (p *SoundTriggerSessionProxy) LoadGenericSoundModel(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := soundModel.MarshalParcel(_data); _err != nil {
+				if _err := soundModel.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -418,6 +447,7 @@ func (p *SoundTriggerSessionProxy) LoadGenericSoundModel(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -431,11 +461,11 @@ func (p *SoundTriggerSessionProxy) LoadKeyphraseSoundModel(
 	_data.WriteInterfaceToken(DescriptorISoundTriggerSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISoundTriggerSession, MethodISoundTriggerSessionLoadKeyphraseSoundModel)
 	_compiledDescs := []string{
-		"LSoundTrigger/KeyphraseSoundModel;",
+		"Landroid/hardware/soundtrigger/SoundTrigger$KeyphraseSoundModel;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := soundModel.MarshalParcel(_data); _err != nil {
+		if _err := soundModel.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -444,7 +474,7 @@ func (p *SoundTriggerSessionProxy) LoadKeyphraseSoundModel(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := soundModel.MarshalParcel(_data); _err != nil {
+				if _err := soundModel.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -470,6 +500,7 @@ func (p *SoundTriggerSessionProxy) LoadKeyphraseSoundModel(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -489,23 +520,23 @@ func (p *SoundTriggerSessionProxy) StartRecognitionForService(
 		"Landroid/os/ParcelUuid;",
 		"Landroid/os/Bundle;",
 		"Landroid/content/ComponentName;",
-		"LSoundTrigger/RecognitionConfig;",
+		"Landroid/hardware/soundtrigger/SoundTrigger$RecognitionConfig;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := soundModelId.MarshalParcel(_data); _err != nil {
+		if _err := soundModelId.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(1)
-		if _err := params.MarshalParcel(_data); _err != nil {
+		if _err := params.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(1)
-		if _err := callbackIntent.MarshalParcel(_data); _err != nil {
+		if _err := callbackIntent.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(1)
-		if _err := config.MarshalParcel(_data); _err != nil {
+		if _err := config.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -514,22 +545,22 @@ func (p *SoundTriggerSessionProxy) StartRecognitionForService(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := soundModelId.MarshalParcel(_data); _err != nil {
+				if _err := soundModelId.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := params.MarshalParcel(_data); _err != nil {
+				if _err := params.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 2:
 				_data.WriteInt32(1)
-				if _err := callbackIntent.MarshalParcel(_data); _err != nil {
+				if _err := callbackIntent.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 3:
 				_data.WriteInt32(1)
-				if _err := config.MarshalParcel(_data); _err != nil {
+				if _err := config.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -555,6 +586,7 @@ func (p *SoundTriggerSessionProxy) StartRecognitionForService(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -572,7 +604,7 @@ func (p *SoundTriggerSessionProxy) StopRecognitionForService(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := soundModelId.MarshalParcel(_data); _err != nil {
+		if _err := soundModelId.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -581,7 +613,7 @@ func (p *SoundTriggerSessionProxy) StopRecognitionForService(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := soundModelId.MarshalParcel(_data); _err != nil {
+				if _err := soundModelId.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -607,6 +639,7 @@ func (p *SoundTriggerSessionProxy) StopRecognitionForService(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -624,7 +657,7 @@ func (p *SoundTriggerSessionProxy) UnloadSoundModel(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := soundModelId.MarshalParcel(_data); _err != nil {
+		if _err := soundModelId.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -633,7 +666,7 @@ func (p *SoundTriggerSessionProxy) UnloadSoundModel(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := soundModelId.MarshalParcel(_data); _err != nil {
+				if _err := soundModelId.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -659,6 +692,7 @@ func (p *SoundTriggerSessionProxy) UnloadSoundModel(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -676,7 +710,7 @@ func (p *SoundTriggerSessionProxy) IsRecognitionActive(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := parcelUuid.MarshalParcel(_data); _err != nil {
+		if _err := parcelUuid.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -685,7 +719,7 @@ func (p *SoundTriggerSessionProxy) IsRecognitionActive(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := parcelUuid.MarshalParcel(_data); _err != nil {
+				if _err := parcelUuid.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -711,6 +745,7 @@ func (p *SoundTriggerSessionProxy) IsRecognitionActive(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -728,7 +763,7 @@ func (p *SoundTriggerSessionProxy) GetModelState(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := soundModelId.MarshalParcel(_data); _err != nil {
+		if _err := soundModelId.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -737,7 +772,7 @@ func (p *SoundTriggerSessionProxy) GetModelState(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := soundModelId.MarshalParcel(_data); _err != nil {
+				if _err := soundModelId.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -763,6 +798,7 @@ func (p *SoundTriggerSessionProxy) GetModelState(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -798,6 +834,7 @@ func (p *SoundTriggerSessionProxy) GetModuleProperties(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -819,7 +856,7 @@ func (p *SoundTriggerSessionProxy) SetParameter(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := soundModelId.MarshalParcel(_data); _err != nil {
+		if _err := soundModelId.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(int32(modelParam))
@@ -830,7 +867,7 @@ func (p *SoundTriggerSessionProxy) SetParameter(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := soundModelId.MarshalParcel(_data); _err != nil {
+				if _err := soundModelId.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -860,6 +897,7 @@ func (p *SoundTriggerSessionProxy) SetParameter(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -879,7 +917,7 @@ func (p *SoundTriggerSessionProxy) GetParameter(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := soundModelId.MarshalParcel(_data); _err != nil {
+		if _err := soundModelId.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(int32(modelParam))
@@ -889,7 +927,7 @@ func (p *SoundTriggerSessionProxy) GetParameter(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := soundModelId.MarshalParcel(_data); _err != nil {
+				if _err := soundModelId.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -917,6 +955,7 @@ func (p *SoundTriggerSessionProxy) GetParameter(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -936,7 +975,7 @@ func (p *SoundTriggerSessionProxy) QueryParameter(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := soundModelId.MarshalParcel(_data); _err != nil {
+		if _err := soundModelId.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(int32(modelParam))
@@ -946,7 +985,7 @@ func (p *SoundTriggerSessionProxy) QueryParameter(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := soundModelId.MarshalParcel(_data); _err != nil {
+				if _err := soundModelId.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -979,6 +1018,7 @@ func (p *SoundTriggerSessionProxy) QueryParameter(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1026,7 +1066,7 @@ func (s *SoundTriggerSessionStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -1087,11 +1127,13 @@ func (s *SoundTriggerSessionStub) OnTransaction(
 		}
 		var _arg_callback soundtrigger.IRecognitionStatusCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = soundtrigger.NewRecognitionStatusCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = soundtrigger.NewRecognitionStatusCallbackProxy(_callbackBinder)
+			}
 		}
 		var _arg_config soundtrigger.SoundTriggerRecognitionConfig
 		{
@@ -1111,12 +1153,23 @@ func (s *SoundTriggerSessionStub) OnTransaction(
 		}
 		_result, _err := s.Impl.StartRecognition(ctx, _arg_soundModel, _arg_callback, _arg_config, _arg_runInBatterySaver)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionISoundTriggerSessionStopRecognition:
 		var _arg_soundModelId os.ParcelUuid
@@ -1133,20 +1186,33 @@ func (s *SoundTriggerSessionStub) OnTransaction(
 		}
 		var _arg_callback soundtrigger.IRecognitionStatusCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = soundtrigger.NewRecognitionStatusCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = soundtrigger.NewRecognitionStatusCallbackProxy(_callbackBinder)
+			}
 		}
 		_result, _err := s.Impl.StopRecognition(ctx, _arg_soundModelId, _arg_callback)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionISoundTriggerSessionLoadGenericSoundModel:
 		var _arg_soundModel soundtrigger.SoundTriggerGenericSoundModel
@@ -1347,7 +1413,7 @@ func (s *SoundTriggerSessionStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -1435,7 +1501,7 @@ func (s *SoundTriggerSessionStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil

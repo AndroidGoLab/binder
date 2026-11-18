@@ -1,6 +1,7 @@
 package ims
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -21,6 +22,7 @@ type ImsCallProfile struct {
 var _ parcel.Parcelable = (*ImsCallProfile)(nil)
 
 func (s *ImsCallProfile) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.ServiceType)

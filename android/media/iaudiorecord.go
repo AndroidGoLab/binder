@@ -362,7 +362,7 @@ func (s *AudioRecordStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_arg_activeMicrophones)))
 			for _, _item := range _arg_activeMicrophones {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}

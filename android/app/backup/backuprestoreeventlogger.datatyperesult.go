@@ -1,6 +1,7 @@
 package backup
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -12,6 +13,7 @@ type BackupRestoreEventLoggerDataTypeResult struct {
 var _ parcel.Parcelable = (*BackupRestoreEventLoggerDataTypeResult)(nil)
 
 func (s *BackupRestoreEventLoggerDataTypeResult) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

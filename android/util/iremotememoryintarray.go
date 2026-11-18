@@ -96,6 +96,7 @@ func (p *RemoteMemoryIntArrayProxy) PeekInstance(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -167,6 +168,7 @@ func (p *RemoteMemoryIntArrayProxy) IsWritable(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -213,6 +215,7 @@ func (p *RemoteMemoryIntArrayProxy) Get(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -289,6 +292,7 @@ func (p *RemoteMemoryIntArrayProxy) Size(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -344,6 +348,7 @@ func (p *RemoteMemoryIntArrayProxy) IsClosed(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -360,7 +365,7 @@ func (p *RemoteMemoryIntArrayProxy) AccessLastElementInRemoteProcess(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := array.MarshalParcel(_data); _err != nil {
+		if _err := array.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -369,7 +374,7 @@ func (p *RemoteMemoryIntArrayProxy) AccessLastElementInRemoteProcess(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := array.MarshalParcel(_data); _err != nil {
+				if _err := array.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -426,7 +431,7 @@ func (s *RemoteMemoryIntArrayStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil

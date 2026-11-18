@@ -144,7 +144,7 @@ func (p *FocusListenerProxy) AbandonAudioFocusWithMetaData(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := playbackMetaData.MarshalParcel(_data); _err != nil {
+		if _err := playbackMetaData.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(zoneId)
@@ -154,7 +154,7 @@ func (p *FocusListenerProxy) AbandonAudioFocusWithMetaData(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := playbackMetaData.MarshalParcel(_data); _err != nil {
+				if _err := playbackMetaData.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -189,7 +189,7 @@ func (p *FocusListenerProxy) RequestAudioFocusWithMetaData(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := playbackMetaData.MarshalParcel(_data); _err != nil {
+		if _err := playbackMetaData.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(zoneId)
@@ -200,7 +200,7 @@ func (p *FocusListenerProxy) RequestAudioFocusWithMetaData(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := playbackMetaData.MarshalParcel(_data); _err != nil {
+				if _err := playbackMetaData.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:

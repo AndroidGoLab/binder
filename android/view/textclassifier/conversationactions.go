@@ -1,6 +1,7 @@
 package textclassifier
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -13,6 +14,7 @@ type ConversationActions struct {
 var _ parcel.Parcelable = (*ConversationActions)(nil)
 
 func (s *ConversationActions) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(-1) // null ConversationActions

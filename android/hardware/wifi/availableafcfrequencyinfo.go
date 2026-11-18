@@ -1,6 +1,7 @@
 package wifi
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,6 +16,7 @@ type AvailableAfcFrequencyInfo struct {
 var _ parcel.Parcelable = (*AvailableAfcFrequencyInfo)(nil)
 
 func (s *AvailableAfcFrequencyInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

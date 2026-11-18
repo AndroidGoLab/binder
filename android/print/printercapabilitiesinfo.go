@@ -1,6 +1,7 @@
 package print
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type PrinterCapabilitiesInfo struct {
 var _ parcel.Parcelable = (*PrinterCapabilitiesInfo)(nil)
 
 func (s *PrinterCapabilitiesInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.ColorModes)

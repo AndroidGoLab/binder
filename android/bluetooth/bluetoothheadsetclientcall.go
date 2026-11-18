@@ -1,6 +1,7 @@
 package bluetooth
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -18,9 +19,10 @@ type BluetoothHeadsetClientCall struct {
 var _ parcel.Parcelable = (*BluetoothHeadsetClientCall)(nil)
 
 func (s *BluetoothHeadsetClientCall) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
-	if _err := s.Device.MarshalParcel(p); _err != nil {
+	if _err := s.Device.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(s.Id)

@@ -1,6 +1,7 @@
 package audiopolicy
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -12,6 +13,7 @@ type AudioPolicyConfig struct {
 var _ parcel.Parcelable = (*AudioPolicyConfig)(nil)
 
 func (s *AudioPolicyConfig) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(0) // placeholder Size()

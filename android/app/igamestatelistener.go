@@ -58,7 +58,7 @@ func (p *GameStateListenerProxy) OnGameStateChanged(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(1)
-		if _err := state.MarshalParcel(_data); _err != nil {
+		if _err := state.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(_identity.UserID)
@@ -70,7 +70,7 @@ func (p *GameStateListenerProxy) OnGameStateChanged(
 				_data.WriteString16(packageName)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := state.MarshalParcel(_data); _err != nil {
+				if _err := state.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:

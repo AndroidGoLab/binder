@@ -1,6 +1,7 @@
 package neuralnetworks
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -24,6 +25,7 @@ const (
 var _ parcel.Parcelable = (*PrepareModelConfig)(nil)
 
 func (s *PrepareModelConfig) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -53,7 +55,7 @@ func (s *PrepareModelConfig) MarshalParcel(
 		p.WriteInt32(int32(len(s.CompilationHints)))
 		for _, _item := range s.CompilationHints {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}
@@ -64,7 +66,7 @@ func (s *PrepareModelConfig) MarshalParcel(
 		p.WriteInt32(int32(len(s.ExtensionNameToPrefix)))
 		for _, _item := range s.ExtensionNameToPrefix {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}

@@ -62,7 +62,7 @@ func (p *ProgressListenerProxy) OnStarted(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(id)
 		_data.WriteInt32(1)
-		if _err := extras.MarshalParcel(_data); _err != nil {
+		if _err := extras.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -73,7 +73,7 @@ func (p *ProgressListenerProxy) OnStarted(
 				_data.WriteInt32(id)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := extras.MarshalParcel(_data); _err != nil {
+				if _err := extras.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -108,7 +108,7 @@ func (p *ProgressListenerProxy) OnProgress(
 		_data.WriteInt32(id)
 		_data.WriteInt32(progress)
 		_data.WriteInt32(1)
-		if _err := extras.MarshalParcel(_data); _err != nil {
+		if _err := extras.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -121,7 +121,7 @@ func (p *ProgressListenerProxy) OnProgress(
 				_data.WriteInt32(progress)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := extras.MarshalParcel(_data); _err != nil {
+				if _err := extras.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -153,7 +153,7 @@ func (p *ProgressListenerProxy) OnFinished(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(id)
 		_data.WriteInt32(1)
-		if _err := extras.MarshalParcel(_data); _err != nil {
+		if _err := extras.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -164,7 +164,7 @@ func (p *ProgressListenerProxy) OnFinished(
 				_data.WriteInt32(id)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := extras.MarshalParcel(_data); _err != nil {
+				if _err := extras.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}

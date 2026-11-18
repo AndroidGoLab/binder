@@ -74,7 +74,7 @@ func (p *LocaleManagerProxy) SetApplicationLocales(
 		_data.WriteString16(packageName)
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt32(1)
-		if _err := locales.MarshalParcel(_data); _err != nil {
+		if _err := locales.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteBool(fromDelegate)
@@ -88,7 +88,7 @@ func (p *LocaleManagerProxy) SetApplicationLocales(
 				_data.WriteInt32(_identity.UserID)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := locales.MarshalParcel(_data); _err != nil {
+				if _err := locales.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 3:
@@ -168,6 +168,7 @@ func (p *LocaleManagerProxy) GetApplicationLocales(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -203,6 +204,7 @@ func (p *LocaleManagerProxy) GetSystemLocales(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -225,7 +227,7 @@ func (p *LocaleManagerProxy) SetOverrideLocaleConfig(
 		_data.WriteString16(packageName)
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt32(1)
-		if _err := localeConfig.MarshalParcel(_data); _err != nil {
+		if _err := localeConfig.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -238,7 +240,7 @@ func (p *LocaleManagerProxy) SetOverrideLocaleConfig(
 				_data.WriteInt32(_identity.UserID)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := localeConfig.MarshalParcel(_data); _err != nil {
+				if _err := localeConfig.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -316,6 +318,7 @@ func (p *LocaleManagerProxy) GetOverrideLocaleConfig(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -390,7 +393,7 @@ func (s *LocaleManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -403,7 +406,7 @@ func (s *LocaleManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -451,7 +454,7 @@ func (s *LocaleManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil

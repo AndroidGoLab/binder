@@ -80,7 +80,7 @@ func (p *IncidentManagerProxy) ReportIncident(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := args.MarshalParcel(_data); _err != nil {
+		if _err := args.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -89,7 +89,7 @@ func (p *IncidentManagerProxy) ReportIncident(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := args.MarshalParcel(_data); _err != nil {
+				if _err := args.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -112,6 +112,10 @@ func (p *IncidentManagerProxy) ReportIncidentToStream(
 	stream int32,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIIncidentManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIncidentManager, MethodIIncidentManagerReportIncidentToStream)
@@ -122,10 +126,12 @@ func (p *IncidentManagerProxy) ReportIncidentToStream(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := args.MarshalParcel(_data); _err != nil {
+		if _err := args.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteFileDescriptor(stream)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
@@ -133,11 +139,13 @@ func (p *IncidentManagerProxy) ReportIncidentToStream(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := args.MarshalParcel(_data); _err != nil {
+				if _err := args.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 2:
 				_data.WriteFileDescriptor(stream)
 			}
@@ -159,6 +167,10 @@ func (p *IncidentManagerProxy) ReportIncidentToDumpstate(
 	listener IIncidentReportStatusListener,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIIncidentManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIncidentManager, MethodIIncidentManagerReportIncidentToDumpstate)
@@ -168,7 +180,9 @@ func (p *IncidentManagerProxy) ReportIncidentToDumpstate(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteFileDescriptor(stream)
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -176,7 +190,9 @@ func (p *IncidentManagerProxy) ReportIncidentToDumpstate(
 			case 0:
 				_data.WriteFileDescriptor(stream)
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -197,6 +213,10 @@ func (p *IncidentManagerProxy) RegisterSection(
 	callback IIncidentDumpCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIIncidentManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIncidentManager, MethodIIncidentManagerRegisterSection)
@@ -208,7 +228,9 @@ func (p *IncidentManagerProxy) RegisterSection(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(id)
 		_data.WriteString16(name)
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -218,7 +240,9 @@ func (p *IncidentManagerProxy) RegisterSection(
 			case 1:
 				_data.WriteString16(name)
 			case 2:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -341,6 +365,7 @@ func (p *IncidentManagerProxy) GetIncidentReportList(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -402,6 +427,7 @@ func (p *IncidentManagerProxy) GetIncidentReport(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -550,11 +576,13 @@ func (s *IncidentManagerStub) OnTransaction(
 		}
 		var _arg_listener IIncidentReportStatusListener
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = NewIncidentReportStatusListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = NewIncidentReportStatusListenerProxy(_listenerBinder)
+			}
 		}
 		_arg_stream, _err := _data.ReadFileDescriptor()
 		if _err != nil {
@@ -569,11 +597,13 @@ func (s *IncidentManagerStub) OnTransaction(
 		}
 		var _arg_listener IIncidentReportStatusListener
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = NewIncidentReportStatusListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = NewIncidentReportStatusListenerProxy(_listenerBinder)
+			}
 		}
 		_err = s.Impl.ReportIncidentToDumpstate(ctx, _arg_stream, _arg_listener)
 		return nil, _err
@@ -588,11 +618,13 @@ func (s *IncidentManagerStub) OnTransaction(
 		}
 		var _arg_callback IIncidentDumpCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewIncidentDumpCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewIncidentDumpCallbackProxy(_callbackBinder)
+			}
 		}
 		_err = s.Impl.RegisterSection(ctx, _arg_id, _arg_name, _arg_callback)
 		return nil, _err
@@ -652,7 +684,7 @@ func (s *IncidentManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil

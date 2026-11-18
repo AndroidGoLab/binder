@@ -52,6 +52,10 @@ func (p *IntentReceiverProxy) PerformReceive(
 	sendingUser int32,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIIntentReceiver)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIntentReceiver, MethodIIntentReceiverPerformReceive)
@@ -66,13 +70,13 @@ func (p *IntentReceiverProxy) PerformReceive(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := intent.MarshalParcel(_data); _err != nil {
+		if _err := intent.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(resultCode)
 		_data.WriteString16(data)
 		_data.WriteInt32(1)
-		if _err := extras.MarshalParcel(_data); _err != nil {
+		if _err := extras.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteBool(ordered)
@@ -84,7 +88,7 @@ func (p *IntentReceiverProxy) PerformReceive(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := intent.MarshalParcel(_data); _err != nil {
+				if _err := intent.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -93,7 +97,7 @@ func (p *IntentReceiverProxy) PerformReceive(
 				_data.WriteString16(data)
 			case 3:
 				_data.WriteInt32(1)
-				if _err := extras.MarshalParcel(_data); _err != nil {
+				if _err := extras.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 4:

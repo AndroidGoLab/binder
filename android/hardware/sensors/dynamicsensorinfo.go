@@ -1,6 +1,7 @@
 package sensors
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,13 +16,14 @@ type DynamicSensorInfo struct {
 var _ parcel.Parcelable = (*DynamicSensorInfo)(nil)
 
 func (s *DynamicSensorInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteBool(s.Connected)
 	p.WriteInt32(s.SensorHandle)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.Uuid.MarshalParcel(p); _err != nil {
+	if _err := s.Uuid.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 

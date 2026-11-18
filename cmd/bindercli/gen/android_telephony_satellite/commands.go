@@ -16,6 +16,8 @@ import (
 	"github.com/spf13/cobra"
 
 	"github.com/AndroidGoLab/binder/android/telephony/satellite"
+	"github.com/AndroidGoLab/binder/com/android/internal_/telephony"
+	"github.com/AndroidGoLab/binder/com/android/internal_/telephony/types"
 )
 
 // Register adds all generated commands for this AIDL package to root.
@@ -23,6 +25,7 @@ func Register(root *cobra.Command) {
 	root.AddCommand(newCmdAndroidTelephonySatelliteINtnSignalStrengthCallback())
 	root.AddCommand(newCmdAndroidTelephonySatelliteISatelliteCapabilitiesCallback())
 	root.AddCommand(newCmdAndroidTelephonySatelliteISatelliteCommunicationAllowedStateCallback())
+	root.AddCommand(newCmdAndroidTelephonySatelliteISatelliteDatagramCallback())
 	root.AddCommand(newCmdAndroidTelephonySatelliteISatelliteModemStateCallback())
 	root.AddCommand(newCmdAndroidTelephonySatelliteISatelliteProvisionStateCallback())
 	root.AddCommand(newCmdAndroidTelephonySatelliteISatelliteSupportedStateCallback())
@@ -198,6 +201,88 @@ func newCmdAndroidTelephonySatelliteISatelliteCommunicationAllowedStateCallback_
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 	cmd.Flags().Bool("isAllowed", false, "isAllowed (bool)")
 	_ = cmd.MarkFlagRequired("isAllowed")
+
+	return cmd
+}
+
+func newCmdAndroidTelephonySatelliteISatelliteDatagramCallback() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "android.telephony.satellite.ISatelliteDatagramCallback",
+		Short: "android.telephony.satellite.ISatelliteDatagramCallback methods",
+	}
+
+	cmd.AddCommand(newCmdAndroidTelephonySatelliteISatelliteDatagramCallback_OnSatelliteDatagramReceived())
+
+	return cmd
+}
+
+func newCmdAndroidTelephonySatelliteISatelliteDatagramCallback_OnSatelliteDatagramReceived() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-satellite-datagram-received",
+		Short: "Call OnSatelliteDatagramReceived(datagramId int64, datagram SatelliteDatagram, pendingCount int32, callback IVoidConsumer)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.telephony.satellite.ISatelliteDatagramCallback")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := satellite.NewSatelliteDatagramCallbackProxy(svc)
+
+			flagDatagramId, err := cmd.Flags().GetInt64("datagramId")
+			if err != nil {
+				return fmt.Errorf("reading flag datagramId: %w", err)
+			}
+
+			var flagDatagram satellite.SatelliteDatagram
+
+			flagPendingCount, err := cmd.Flags().GetInt32("pendingCount")
+			if err != nil {
+				return fmt.Errorf("reading flag pendingCount: %w", err)
+			}
+
+			flagCallbackName, err := cmd.Flags().GetString("callback")
+			if err != nil {
+				return fmt.Errorf("reading flag callback: %w", err)
+			}
+			flagCallbackBinder, err := conn.GetService(ctx, flagCallbackName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for callback: %w", flagCallbackName, err)
+			}
+			var flagCallback types.IVoidConsumer = telephony.NewVoidConsumerProxy(flagCallbackBinder)
+
+			err = svcProxy.OnSatelliteDatagramReceived(ctx, flagDatagramId, flagDatagram, flagPendingCount, flagCallback)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int64("datagramId", 0, "datagramId (int64)")
+	_ = cmd.MarkFlagRequired("datagramId")
+	cmd.Flags().Int32("pendingCount", 0, "pendingCount (int32)")
+	_ = cmd.MarkFlagRequired("pendingCount")
+	cmd.Flags().String("callback", "", "callback (service name for IVoidConsumer)")
+	_ = cmd.MarkFlagRequired("callback")
 
 	return cmd
 }

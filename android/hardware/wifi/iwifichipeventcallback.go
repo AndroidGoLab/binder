@@ -174,7 +174,7 @@ func (p *WifiChipEventCallbackProxy) OnDebugRingBufferDataAvailable(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := status.MarshalParcel(_data); _err != nil {
+		if _err := status.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteByteArray(data)
@@ -184,7 +184,7 @@ func (p *WifiChipEventCallbackProxy) OnDebugRingBufferDataAvailable(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := status.MarshalParcel(_data); _err != nil {
+				if _err := status.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -285,7 +285,7 @@ func (p *WifiChipEventCallbackProxy) OnRadioModeChange(
 	_data.WriteInterfaceToken(DescriptorIWifiChipEventCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWifiChipEventCallback, MethodIWifiChipEventCallbackOnRadioModeChange)
 	_compiledDescs := []string{
-		"[Landroid/hardware/wifi/IWifiChipEventCallback/RadioModeInfo;",
+		"[Landroid/hardware/wifi/IWifiChipEventCallback$RadioModeInfo;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if radioModeInfos == nil {
@@ -294,7 +294,7 @@ func (p *WifiChipEventCallbackProxy) OnRadioModeChange(
 			_data.WriteInt32(int32(len(radioModeInfos)))
 			for _, _item := range radioModeInfos {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -310,7 +310,7 @@ func (p *WifiChipEventCallbackProxy) OnRadioModeChange(
 					_data.WriteInt32(int32(len(radioModeInfos)))
 					for _, _item := range radioModeInfos {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}

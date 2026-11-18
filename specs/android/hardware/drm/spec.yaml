@@ -12,56 +12,88 @@ interfaces:
             - name: args
               type:
                 name: DecryptArgs
+                binding:
+                    canonical: android.hardware.drm.DecryptArgs
+                    package: android.hardware.drm
+                    type: DecryptArgs
               direction: in
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: getLogMessages
           transaction_code_offset: 1
           return_type:
             name: List
+            binding:
+                canonical: List
             type_args:
                 - name: LogMessage
+                  binding:
+                    canonical: android.hardware.drm.LogMessage
+                    package: android.hardware.drm
+                    type: LogMessage
         - name: notifyResolution
           transaction_code_offset: 2
           params:
             - name: width
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: height
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: requiresSecureDecoderComponent
           transaction_code_offset: 3
           params:
             - name: mime
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: setMediaDrmSession
           transaction_code_offset: 4
           params:
             - name: sessionId
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setSharedBufferBase
           transaction_code_offset: 5
           params:
             - name: base
               type:
                 name: SharedBuffer
+                binding:
+                    canonical: android.hardware.drm.SharedBuffer
+                    package: android.hardware.drm
+                    type: SharedBuffer
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
     - name: IDrmFactory
@@ -73,13 +105,23 @@ interfaces:
             - name: uuid
               type:
                 name: Uuid
+                binding:
+                    canonical: android.hardware.drm.Uuid
+                    package: android.hardware.drm
+                    type: Uuid
               direction: in
             - name: appPackageName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: android.hardware.drm.IDrmPlugin
+            binding:
+                canonical: android.hardware.drm.IDrmPlugin
+                package: android.hardware.drm
+                type: IDrmPlugin
           annotations:
             - nullable
         - name: createCryptoPlugin
@@ -88,20 +130,34 @@ interfaces:
             - name: uuid
               type:
                 name: Uuid
+                binding:
+                    canonical: android.hardware.drm.Uuid
+                    package: android.hardware.drm
+                    type: Uuid
               direction: in
             - name: initData
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: android.hardware.drm.ICryptoPlugin
+            binding:
+                canonical: android.hardware.drm.ICryptoPlugin
+                package: android.hardware.drm
+                type: ICryptoPlugin
           annotations:
             - nullable
         - name: getSupportedCryptoSchemes
           transaction_code_offset: 2
           return_type:
             name: CryptoSchemes
+            binding:
+                canonical: android.hardware.drm.CryptoSchemes
+                package: android.hardware.drm
+                type: CryptoSchemes
       annotations:
         - VintfStability
     - name: IDrmPlugin
@@ -113,35 +169,49 @@ interfaces:
             - name: sessionId
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: decrypt
           transaction_code_offset: 1
           params:
             - name: sessionId
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: keyId
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: input
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: iv
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: encrypt
           transaction_code_offset: 2
@@ -149,98 +219,164 @@ interfaces:
             - name: sessionId
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: keyId
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: input
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: iv
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: getHdcpLevels
           transaction_code_offset: 3
           return_type:
             name: HdcpLevels
+            binding:
+                canonical: android.hardware.drm.HdcpLevels
+                package: android.hardware.drm
+                type: HdcpLevels
         - name: getKeyRequest
           transaction_code_offset: 4
           params:
             - name: scope
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: initData
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: mimeType
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: keyType
               type:
                 name: KeyType
+                binding:
+                    canonical: android.hardware.drm.KeyType
+                    package: android.hardware.drm
+                    type: KeyType
               direction: in
             - name: optionalParameters
               type:
                 name: KeyValue
+                binding:
+                    canonical: android.hardware.drm.KeyValue
+                    package: android.hardware.drm
+                    type: KeyValue
                 is_array: true
               direction: in
           return_type:
             name: KeyRequest
+            binding:
+                canonical: android.hardware.drm.KeyRequest
+                package: android.hardware.drm
+                type: KeyRequest
         - name: getLogMessages
           transaction_code_offset: 5
           return_type:
             name: List
+            binding:
+                canonical: List
             type_args:
                 - name: LogMessage
+                  binding:
+                    canonical: android.hardware.drm.LogMessage
+                    package: android.hardware.drm
+                    type: LogMessage
         - name: getMetrics
           transaction_code_offset: 6
           return_type:
             name: List
+            binding:
+                canonical: List
             type_args:
                 - name: DrmMetricGroup
+                  binding:
+                    canonical: android.hardware.drm.DrmMetricGroup
+                    package: android.hardware.drm
+                    type: DrmMetricGroup
         - name: getNumberOfSessions
           transaction_code_offset: 7
           return_type:
             name: NumberOfSessions
+            binding:
+                canonical: android.hardware.drm.NumberOfSessions
+                package: android.hardware.drm
+                type: NumberOfSessions
         - name: getOfflineLicenseKeySetIds
           transaction_code_offset: 8
           return_type:
             name: List
+            binding:
+                canonical: List
             type_args:
                 - name: KeySetId
+                  binding:
+                    canonical: android.hardware.drm.KeySetId
+                    package: android.hardware.drm
+                    type: KeySetId
         - name: getOfflineLicenseState
           transaction_code_offset: 9
           params:
             - name: keySetId
               type:
                 name: KeySetId
+                binding:
+                    canonical: android.hardware.drm.KeySetId
+                    package: android.hardware.drm
+                    type: KeySetId
               direction: in
           return_type:
             name: OfflineLicenseState
+            binding:
+                canonical: android.hardware.drm.OfflineLicenseState
+                package: android.hardware.drm
+                type: OfflineLicenseState
         - name: getPropertyByteArray
           transaction_code_offset: 10
           params:
             - name: propertyName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: getPropertyString
           transaction_code_offset: 11
@@ -248,62 +384,106 @@ interfaces:
             - name: propertyName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: String
+            binding:
+                canonical: String
         - name: getProvisionRequest
           transaction_code_offset: 12
           params:
             - name: certificateType
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: certificateAuthority
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: ProvisionRequest
+            binding:
+                canonical: android.hardware.drm.ProvisionRequest
+                package: android.hardware.drm
+                type: ProvisionRequest
         - name: getSecureStop
           transaction_code_offset: 13
           params:
             - name: secureStopId
               type:
                 name: SecureStopId
+                binding:
+                    canonical: android.hardware.drm.SecureStopId
+                    package: android.hardware.drm
+                    type: SecureStopId
               direction: in
           return_type:
             name: SecureStop
+            binding:
+                canonical: android.hardware.drm.SecureStop
+                package: android.hardware.drm
+                type: SecureStop
         - name: getSecureStopIds
           transaction_code_offset: 14
           return_type:
             name: List
+            binding:
+                canonical: List
             type_args:
                 - name: SecureStopId
+                  binding:
+                    canonical: android.hardware.drm.SecureStopId
+                    package: android.hardware.drm
+                    type: SecureStopId
         - name: getSecureStops
           transaction_code_offset: 15
           return_type:
             name: List
+            binding:
+                canonical: List
             type_args:
                 - name: SecureStop
+                  binding:
+                    canonical: android.hardware.drm.SecureStop
+                    package: android.hardware.drm
+                    type: SecureStop
         - name: getSecurityLevel
           transaction_code_offset: 16
           params:
             - name: sessionId
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: SecurityLevel
+            binding:
+                canonical: android.hardware.drm.SecurityLevel
+                package: android.hardware.drm
+                type: SecurityLevel
         - name: openSession
           transaction_code_offset: 17
           params:
             - name: securityLevel
               type:
                 name: SecurityLevel
+                binding:
+                    canonical: android.hardware.drm.SecurityLevel
+                    package: android.hardware.drm
+                    type: SecurityLevel
               direction: in
           return_type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: provideKeyResponse
           transaction_code_offset: 18
@@ -311,216 +491,330 @@ interfaces:
             - name: scope
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: response
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: KeySetId
+            binding:
+                canonical: android.hardware.drm.KeySetId
+                package: android.hardware.drm
+                type: KeySetId
         - name: provideProvisionResponse
           transaction_code_offset: 19
           params:
             - name: response
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: ProvideProvisionResponseResult
+            binding:
+                canonical: android.hardware.drm.ProvideProvisionResponseResult
+                package: android.hardware.drm
+                type: ProvideProvisionResponseResult
         - name: queryKeyStatus
           transaction_code_offset: 20
           params:
             - name: sessionId
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: List
+            binding:
+                canonical: List
             type_args:
                 - name: KeyValue
+                  binding:
+                    canonical: android.hardware.drm.KeyValue
+                    package: android.hardware.drm
+                    type: KeyValue
         - name: releaseAllSecureStops
           transaction_code_offset: 21
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: releaseSecureStop
           transaction_code_offset: 22
           params:
             - name: secureStopId
               type:
                 name: SecureStopId
+                binding:
+                    canonical: android.hardware.drm.SecureStopId
+                    package: android.hardware.drm
+                    type: SecureStopId
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: releaseSecureStops
           transaction_code_offset: 23
           params:
             - name: ssRelease
               type:
                 name: OpaqueData
+                binding:
+                    canonical: android.hardware.drm.OpaqueData
+                    package: android.hardware.drm
+                    type: OpaqueData
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: removeAllSecureStops
           transaction_code_offset: 24
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: removeKeys
           transaction_code_offset: 25
           params:
             - name: sessionId
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: removeOfflineLicense
           transaction_code_offset: 26
           params:
             - name: keySetId
               type:
                 name: KeySetId
+                binding:
+                    canonical: android.hardware.drm.KeySetId
+                    package: android.hardware.drm
+                    type: KeySetId
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: removeSecureStop
           transaction_code_offset: 27
           params:
             - name: secureStopId
               type:
                 name: SecureStopId
+                binding:
+                    canonical: android.hardware.drm.SecureStopId
+                    package: android.hardware.drm
+                    type: SecureStopId
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: requiresSecureDecoder
           transaction_code_offset: 28
           params:
             - name: mime
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: level
               type:
                 name: SecurityLevel
+                binding:
+                    canonical: android.hardware.drm.SecurityLevel
+                    package: android.hardware.drm
+                    type: SecurityLevel
               direction: in
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: restoreKeys
           transaction_code_offset: 29
           params:
             - name: sessionId
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: keySetId
               type:
                 name: KeySetId
+                binding:
+                    canonical: android.hardware.drm.KeySetId
+                    package: android.hardware.drm
+                    type: KeySetId
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setCipherAlgorithm
           transaction_code_offset: 30
           params:
             - name: sessionId
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: algorithm
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setListener
           transaction_code_offset: 31
           params:
             - name: listener
               type:
                 name: IDrmPluginListener
+                binding:
+                    canonical: android.hardware.drm.IDrmPluginListener
+                    package: android.hardware.drm
+                    type: IDrmPluginListener
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setMacAlgorithm
           transaction_code_offset: 32
           params:
             - name: sessionId
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: algorithm
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setPlaybackId
           transaction_code_offset: 33
           params:
             - name: sessionId
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: playbackId
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setPropertyByteArray
           transaction_code_offset: 34
           params:
             - name: propertyName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: value
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setPropertyString
           transaction_code_offset: 35
           params:
             - name: propertyName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: value
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: sign
           transaction_code_offset: 36
           params:
             - name: sessionId
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: keyId
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: message
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: signRSA
           transaction_code_offset: 37
@@ -528,24 +822,34 @@ interfaces:
             - name: sessionId
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: algorithm
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: message
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: wrappedkey
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: verify
           transaction_code_offset: 38
@@ -553,25 +857,35 @@ interfaces:
             - name: sessionId
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: keyId
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: message
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: signature
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
       annotations:
         - VintfStability
     - name: IDrmPluginListener
@@ -584,19 +898,29 @@ interfaces:
             - name: eventType
               type:
                 name: EventType
+                binding:
+                    canonical: android.hardware.drm.EventType
+                    package: android.hardware.drm
+                    type: EventType
               direction: in
             - name: sessionId
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: data
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onExpirationUpdate
           transaction_code_offset: 1
           oneway: true
@@ -604,14 +928,20 @@ interfaces:
             - name: sessionId
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: expiryTimeInMS
               type:
                 name: long
+                binding:
+                    canonical: long
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onKeysChange
           transaction_code_offset: 2
           oneway: true
@@ -619,19 +949,29 @@ interfaces:
             - name: sessionId
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: keyStatusList
               type:
                 name: KeyStatus
+                binding:
+                    canonical: android.hardware.drm.KeyStatus
+                    package: android.hardware.drm
+                    type: KeyStatus
                 is_array: true
               direction: in
             - name: hasNewUsableKey
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onSessionLostState
           transaction_code_offset: 3
           oneway: true
@@ -639,10 +979,14 @@ interfaces:
             - name: sessionId
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
 parcelables:
@@ -651,13 +995,25 @@ parcelables:
         - name: uuids
           type:
             name: List
+            binding:
+                canonical: List
             type_args:
                 - name: Uuid
+                  binding:
+                    canonical: android.hardware.drm.Uuid
+                    package: android.hardware.drm
+                    type: Uuid
         - name: mimeTypes
           type:
             name: List
+            binding:
+                canonical: List
             type_args:
                 - name: SupportedContentType
+                  binding:
+                    canonical: android.hardware.drm.SupportedContentType
+                    package: android.hardware.drm
+                    type: SupportedContentType
       annotations:
         - VintfStability
     - name: DecryptArgs
@@ -665,33 +1021,61 @@ parcelables:
         - name: secure
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: keyId
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: iv
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: mode
           type:
             name: Mode
+            binding:
+                canonical: android.hardware.drm.Mode
+                package: android.hardware.drm
+                type: Mode
         - name: pattern
           type:
             name: Pattern
+            binding:
+                canonical: android.hardware.drm.Pattern
+                package: android.hardware.drm
+                type: Pattern
         - name: subSamples
           type:
             name: SubSample
+            binding:
+                canonical: android.hardware.drm.SubSample
+                package: android.hardware.drm
+                type: SubSample
             is_array: true
         - name: source
           type:
             name: SharedBuffer
+            binding:
+                canonical: android.hardware.drm.SharedBuffer
+                package: android.hardware.drm
+                type: SharedBuffer
         - name: offset
           type:
             name: long
+            binding:
+                canonical: long
         - name: destination
           type:
             name: DestinationBuffer
+            binding:
+                canonical: android.hardware.drm.DestinationBuffer
+                package: android.hardware.drm
+                type: DestinationBuffer
       annotations:
         - VintfStability
     - name: DrmMetric
@@ -699,16 +1083,30 @@ parcelables:
         - name: name
           type:
             name: String
+            binding:
+                canonical: String
         - name: attributes
           type:
             name: List
+            binding:
+                canonical: List
             type_args:
                 - name: DrmMetricNamedValue
+                  binding:
+                    canonical: android.hardware.drm.DrmMetricNamedValue
+                    package: android.hardware.drm
+                    type: DrmMetricNamedValue
         - name: values
           type:
             name: List
+            binding:
+                canonical: List
             type_args:
                 - name: DrmMetricNamedValue
+                  binding:
+                    canonical: android.hardware.drm.DrmMetricNamedValue
+                    package: android.hardware.drm
+                    type: DrmMetricNamedValue
       annotations:
         - VintfStability
     - name: DrmMetricGroup
@@ -716,8 +1114,14 @@ parcelables:
         - name: metrics
           type:
             name: List
+            binding:
+                canonical: List
             type_args:
                 - name: DrmMetric
+                  binding:
+                    canonical: android.hardware.drm.DrmMetric
+                    package: android.hardware.drm
+                    type: DrmMetric
       annotations:
         - VintfStability
     - name: DrmMetricNamedValue
@@ -725,9 +1129,15 @@ parcelables:
         - name: name
           type:
             name: String
+            binding:
+                canonical: String
         - name: value
           type:
             name: DrmMetricValue
+            binding:
+                canonical: android.hardware.drm.DrmMetricValue
+                package: android.hardware.drm
+                type: DrmMetricValue
       annotations:
         - VintfStability
     - name: HdcpLevels
@@ -735,9 +1145,17 @@ parcelables:
         - name: connectedLevel
           type:
             name: HdcpLevel
+            binding:
+                canonical: android.hardware.drm.HdcpLevel
+                package: android.hardware.drm
+                type: HdcpLevel
         - name: maxLevel
           type:
             name: HdcpLevel
+            binding:
+                canonical: android.hardware.drm.HdcpLevel
+                package: android.hardware.drm
+                type: HdcpLevel
       annotations:
         - VintfStability
     - name: KeyRequest
@@ -745,13 +1163,21 @@ parcelables:
         - name: request
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: requestType
           type:
             name: KeyRequestType
+            binding:
+                canonical: android.hardware.drm.KeyRequestType
+                package: android.hardware.drm
+                type: KeyRequestType
         - name: defaultUrl
           type:
             name: String
+            binding:
+                canonical: String
       annotations:
         - VintfStability
     - name: KeySetId
@@ -759,6 +1185,8 @@ parcelables:
         - name: keySetId
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
       annotations:
         - VintfStability
@@ -767,10 +1195,16 @@ parcelables:
         - name: keyId
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: type
           type:
             name: KeyStatusType
+            binding:
+                canonical: android.hardware.drm.KeyStatusType
+                package: android.hardware.drm
+                type: KeyStatusType
       annotations:
         - VintfStability
     - name: KeyValue
@@ -778,9 +1212,13 @@ parcelables:
         - name: key
           type:
             name: String
+            binding:
+                canonical: String
         - name: value
           type:
             name: String
+            binding:
+                canonical: String
       annotations:
         - VintfStability
     - name: LogMessage
@@ -788,12 +1226,20 @@ parcelables:
         - name: timeMs
           type:
             name: long
+            binding:
+                canonical: long
         - name: priority
           type:
             name: LogPriority
+            binding:
+                canonical: android.hardware.drm.LogPriority
+                package: android.hardware.drm
+                type: LogPriority
         - name: message
           type:
             name: String
+            binding:
+                canonical: String
       annotations:
         - VintfStability
     - name: NumberOfSessions
@@ -801,9 +1247,13 @@ parcelables:
         - name: currentSessions
           type:
             name: int
+            binding:
+                canonical: int
         - name: maxSessions
           type:
             name: int
+            binding:
+                canonical: int
       annotations:
         - VintfStability
     - name: OpaqueData
@@ -811,6 +1261,8 @@ parcelables:
         - name: opaqueData
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
       annotations:
         - VintfStability
@@ -819,9 +1271,13 @@ parcelables:
         - name: encryptBlocks
           type:
             name: int
+            binding:
+                canonical: int
         - name: skipBlocks
           type:
             name: int
+            binding:
+                canonical: int
       annotations:
         - VintfStability
     - name: ProvideProvisionResponseResult
@@ -829,10 +1285,14 @@ parcelables:
         - name: certificate
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: wrappedKey
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
       annotations:
         - VintfStability
@@ -841,10 +1301,14 @@ parcelables:
         - name: request
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: defaultUrl
           type:
             name: String
+            binding:
+                canonical: String
       annotations:
         - VintfStability
     - name: SecureStop
@@ -852,6 +1316,8 @@ parcelables:
         - name: opaqueData
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
       annotations:
         - VintfStability
@@ -860,6 +1326,8 @@ parcelables:
         - name: secureStopId
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
       annotations:
         - VintfStability
@@ -868,15 +1336,25 @@ parcelables:
         - name: bufferId
           type:
             name: int
+            binding:
+                canonical: int
         - name: offset
           type:
             name: long
+            binding:
+                canonical: long
         - name: size
           type:
             name: long
+            binding:
+                canonical: long
         - name: handle
           type:
             name: NativeHandle
+            binding:
+                canonical: android.hardware.common.NativeHandle
+                package: android.hardware.common
+                type: NativeHandle
       annotations:
         - VintfStability
     - name: SubSample
@@ -884,9 +1362,13 @@ parcelables:
         - name: numBytesOfClearData
           type:
             name: int
+            binding:
+                canonical: int
         - name: numBytesOfEncryptedData
           type:
             name: int
+            binding:
+                canonical: int
       annotations:
         - VintfStability
     - name: SupportedContentType
@@ -894,12 +1376,22 @@ parcelables:
         - name: mime
           type:
             name: String
+            binding:
+                canonical: String
         - name: minLevel
           type:
             name: SecurityLevel
+            binding:
+                canonical: android.hardware.drm.SecurityLevel
+                package: android.hardware.drm
+                type: SecurityLevel
         - name: maxLevel
           type:
             name: SecurityLevel
+            binding:
+                canonical: android.hardware.drm.SecurityLevel
+                package: android.hardware.drm
+                type: SecurityLevel
       annotations:
         - VintfStability
     - name: Uuid
@@ -907,11 +1399,29 @@ parcelables:
         - name: uuid
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
             fixed_size: "16"
       annotations:
         - VintfStability
 enums:
+    - name: DestinationBuffer.Tag
+      backing_type: int
+      values:
+        - name: nonsecureMemory
+          value: ""
+        - name: secureMemory
+          value: ""
+    - name: DrmMetricValue.Tag
+      backing_type: int
+      values:
+        - name: int64Value
+          value: ""
+        - name: doubleValue
+          value: ""
+        - name: stringValue
+          value: ""
     - name: EventType
       backing_type: int
       values:
@@ -1158,9 +1668,19 @@ unions:
         - name: nonsecureMemory
           type:
             name: SharedBuffer
+            binding:
+                canonical: android.hardware.drm.SharedBuffer
+                package: android.hardware.drm
+                type: SharedBuffer
         - name: secureMemory
           type:
             name: NativeHandle
+            binding:
+                canonical: android.hardware.common.NativeHandle
+                package: android.hardware.common
+                type: NativeHandle
+      nested_types:
+        - DestinationBuffer.Tag
       annotations:
         - VintfStability
     - name: DrmMetricValue
@@ -1168,11 +1688,19 @@ unions:
         - name: int64Value
           type:
             name: long
+            binding:
+                canonical: long
         - name: doubleValue
           type:
             name: double
+            binding:
+                canonical: double
         - name: stringValue
           type:
             name: String
+            binding:
+                canonical: String
+      nested_types:
+        - DrmMetricValue.Tag
       annotations:
         - VintfStability

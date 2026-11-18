@@ -1,6 +1,7 @@
 package evs
 
 import (
+	"context"
 	common "github.com/AndroidGoLab/binder/android/hardware/common"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -16,13 +17,14 @@ type EmbeddedData struct {
 var _ parcel.Parcelable = (*EmbeddedData)(nil)
 
 func (s *EmbeddedData) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(s.WidthInBytes)
 	p.WriteInt32(s.HeightInLines)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.Data.MarshalParcel(p); _err != nil {
+	if _err := s.Data.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 

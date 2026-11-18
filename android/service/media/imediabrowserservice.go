@@ -66,6 +66,10 @@ func (p *MediaBrowserServiceProxy) Connect(
 	callbacks IMediaBrowserServiceCallbacks,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMediaBrowserService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaBrowserService, MethodIMediaBrowserServiceConnect)
@@ -77,10 +81,12 @@ func (p *MediaBrowserServiceProxy) Connect(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(pkg)
 		_data.WriteInt32(1)
-		if _err := rootHints.MarshalParcel(_data); _err != nil {
+		if _err := rootHints.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		binder.WriteBinderToParcel(ctx, _data, callbacks.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callbacks), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -89,11 +95,13 @@ func (p *MediaBrowserServiceProxy) Connect(
 				_data.WriteString16(pkg)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := rootHints.MarshalParcel(_data); _err != nil {
+				if _err := rootHints.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
-				binder.WriteBinderToParcel(ctx, _data, callbacks.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callbacks), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -112,6 +120,10 @@ func (p *MediaBrowserServiceProxy) Disconnect(
 	callbacks IMediaBrowserServiceCallbacks,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMediaBrowserService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaBrowserService, MethodIMediaBrowserServiceDisconnect)
@@ -119,13 +131,17 @@ func (p *MediaBrowserServiceProxy) Disconnect(
 		"Landroid/service/media/IMediaBrowserServiceCallbacks;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, callbacks.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callbacks), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, callbacks.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callbacks), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -145,6 +161,10 @@ func (p *MediaBrowserServiceProxy) AddSubscriptionDeprecated(
 	callbacks IMediaBrowserServiceCallbacks,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMediaBrowserService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaBrowserService, MethodIMediaBrowserServiceAddSubscriptionDeprecated)
@@ -154,7 +174,9 @@ func (p *MediaBrowserServiceProxy) AddSubscriptionDeprecated(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(uri)
-		binder.WriteBinderToParcel(ctx, _data, callbacks.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callbacks), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -162,7 +184,9 @@ func (p *MediaBrowserServiceProxy) AddSubscriptionDeprecated(
 			case 0:
 				_data.WriteString16(uri)
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, callbacks.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callbacks), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -182,6 +206,10 @@ func (p *MediaBrowserServiceProxy) RemoveSubscriptionDeprecated(
 	callbacks IMediaBrowserServiceCallbacks,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMediaBrowserService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaBrowserService, MethodIMediaBrowserServiceRemoveSubscriptionDeprecated)
@@ -191,7 +219,9 @@ func (p *MediaBrowserServiceProxy) RemoveSubscriptionDeprecated(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(uri)
-		binder.WriteBinderToParcel(ctx, _data, callbacks.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callbacks), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -199,7 +229,9 @@ func (p *MediaBrowserServiceProxy) RemoveSubscriptionDeprecated(
 			case 0:
 				_data.WriteString16(uri)
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, callbacks.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callbacks), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -220,6 +252,10 @@ func (p *MediaBrowserServiceProxy) GetMediaItem(
 	callbacks IMediaBrowserServiceCallbacks,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMediaBrowserService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaBrowserService, MethodIMediaBrowserServiceGetMediaItem)
@@ -231,10 +267,12 @@ func (p *MediaBrowserServiceProxy) GetMediaItem(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(uri)
 		_data.WriteInt32(1)
-		if _err := cb.MarshalParcel(_data); _err != nil {
+		if _err := cb.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		binder.WriteBinderToParcel(ctx, _data, callbacks.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callbacks), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -243,11 +281,13 @@ func (p *MediaBrowserServiceProxy) GetMediaItem(
 				_data.WriteString16(uri)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := cb.MarshalParcel(_data); _err != nil {
+				if _err := cb.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
-				binder.WriteBinderToParcel(ctx, _data, callbacks.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callbacks), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -269,6 +309,10 @@ func (p *MediaBrowserServiceProxy) AddSubscription(
 	callbacks IMediaBrowserServiceCallbacks,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMediaBrowserService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaBrowserService, MethodIMediaBrowserServiceAddSubscription)
@@ -280,12 +324,16 @@ func (p *MediaBrowserServiceProxy) AddSubscription(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(uri)
-		binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
-		_data.WriteInt32(1)
-		if _err := options.MarshalParcel(_data); _err != nil {
+		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _err
 		}
-		binder.WriteBinderToParcel(ctx, _data, callbacks.AsBinder(), p.Remote.Transport())
+		_data.WriteInt32(1)
+		if _err := options.MarshalParcel(ctx, _data); _err != nil {
+			return _err
+		}
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callbacks), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -293,14 +341,18 @@ func (p *MediaBrowserServiceProxy) AddSubscription(
 			case 0:
 				_data.WriteString16(uri)
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 2:
 				_data.WriteInt32(1)
-				if _err := options.MarshalParcel(_data); _err != nil {
+				if _err := options.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 3:
-				binder.WriteBinderToParcel(ctx, _data, callbacks.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callbacks), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -321,6 +373,10 @@ func (p *MediaBrowserServiceProxy) RemoveSubscription(
 	callbacks IMediaBrowserServiceCallbacks,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMediaBrowserService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaBrowserService, MethodIMediaBrowserServiceRemoveSubscription)
@@ -331,8 +387,12 @@ func (p *MediaBrowserServiceProxy) RemoveSubscription(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(uri)
-		binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
-		binder.WriteBinderToParcel(ctx, _data, callbacks.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+			return _err
+		}
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callbacks), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -340,9 +400,13 @@ func (p *MediaBrowserServiceProxy) RemoveSubscription(
 			case 0:
 				_data.WriteString16(uri)
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 2:
-				binder.WriteBinderToParcel(ctx, _data, callbacks.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callbacks), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -398,22 +462,26 @@ func (s *MediaBrowserServiceStub) OnTransaction(
 		}
 		var _arg_callbacks IMediaBrowserServiceCallbacks
 		{
-			_callbacksHandle, _err := _data.ReadStrongBinder()
+			_callbacksBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callbacks = NewMediaBrowserServiceCallbacksProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbacksHandle))
+			if _callbacksBinder != nil {
+				_arg_callbacks = NewMediaBrowserServiceCallbacksProxy(_callbacksBinder)
+			}
 		}
 		_err = s.Impl.Connect(ctx, _arg_pkg, _arg_rootHints, _arg_callbacks)
 		return nil, _err
 	case TransactionIMediaBrowserServiceDisconnect:
 		var _arg_callbacks IMediaBrowserServiceCallbacks
 		{
-			_callbacksHandle, _err := _data.ReadStrongBinder()
+			_callbacksBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callbacks = NewMediaBrowserServiceCallbacksProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbacksHandle))
+			if _callbacksBinder != nil {
+				_arg_callbacks = NewMediaBrowserServiceCallbacksProxy(_callbacksBinder)
+			}
 		}
 		_err := s.Impl.Disconnect(ctx, _arg_callbacks)
 		return nil, _err
@@ -424,11 +492,13 @@ func (s *MediaBrowserServiceStub) OnTransaction(
 		}
 		var _arg_callbacks IMediaBrowserServiceCallbacks
 		{
-			_callbacksHandle, _err := _data.ReadStrongBinder()
+			_callbacksBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callbacks = NewMediaBrowserServiceCallbacksProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbacksHandle))
+			if _callbacksBinder != nil {
+				_arg_callbacks = NewMediaBrowserServiceCallbacksProxy(_callbacksBinder)
+			}
 		}
 		_err = s.Impl.AddSubscriptionDeprecated(ctx, _arg_uri, _arg_callbacks)
 		return nil, _err
@@ -439,11 +509,13 @@ func (s *MediaBrowserServiceStub) OnTransaction(
 		}
 		var _arg_callbacks IMediaBrowserServiceCallbacks
 		{
-			_callbacksHandle, _err := _data.ReadStrongBinder()
+			_callbacksBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callbacks = NewMediaBrowserServiceCallbacksProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbacksHandle))
+			if _callbacksBinder != nil {
+				_arg_callbacks = NewMediaBrowserServiceCallbacksProxy(_callbacksBinder)
+			}
 		}
 		_err = s.Impl.RemoveSubscriptionDeprecated(ctx, _arg_uri, _arg_callbacks)
 		return nil, _err
@@ -466,11 +538,13 @@ func (s *MediaBrowserServiceStub) OnTransaction(
 		}
 		var _arg_callbacks IMediaBrowserServiceCallbacks
 		{
-			_callbacksHandle, _err := _data.ReadStrongBinder()
+			_callbacksBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callbacks = NewMediaBrowserServiceCallbacksProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbacksHandle))
+			if _callbacksBinder != nil {
+				_arg_callbacks = NewMediaBrowserServiceCallbacksProxy(_callbacksBinder)
+			}
 		}
 		_err = s.Impl.GetMediaItem(ctx, _arg_uri, _arg_cb, _arg_callbacks)
 		return nil, _err
@@ -481,11 +555,11 @@ func (s *MediaBrowserServiceStub) OnTransaction(
 		}
 		var _arg_token binder.IBinder
 		{
-			_tokenHandle, _err := _data.ReadStrongBinder()
+			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_token = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _tokenHandle)
+			_arg_token = _tokenBinder
 		}
 		var _arg_options os.Bundle
 		{
@@ -501,11 +575,13 @@ func (s *MediaBrowserServiceStub) OnTransaction(
 		}
 		var _arg_callbacks IMediaBrowserServiceCallbacks
 		{
-			_callbacksHandle, _err := _data.ReadStrongBinder()
+			_callbacksBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callbacks = NewMediaBrowserServiceCallbacksProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbacksHandle))
+			if _callbacksBinder != nil {
+				_arg_callbacks = NewMediaBrowserServiceCallbacksProxy(_callbacksBinder)
+			}
 		}
 		_err = s.Impl.AddSubscription(ctx, _arg_uri, _arg_token, _arg_options, _arg_callbacks)
 		return nil, _err
@@ -516,19 +592,21 @@ func (s *MediaBrowserServiceStub) OnTransaction(
 		}
 		var _arg_token binder.IBinder
 		{
-			_tokenHandle, _err := _data.ReadStrongBinder()
+			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_token = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _tokenHandle)
+			_arg_token = _tokenBinder
 		}
 		var _arg_callbacks IMediaBrowserServiceCallbacks
 		{
-			_callbacksHandle, _err := _data.ReadStrongBinder()
+			_callbacksBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callbacks = NewMediaBrowserServiceCallbacksProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbacksHandle))
+			if _callbacksBinder != nil {
+				_arg_callbacks = NewMediaBrowserServiceCallbacksProxy(_callbacksBinder)
+			}
 		}
 		_err = s.Impl.RemoveSubscription(ctx, _arg_uri, _arg_token, _arg_callbacks)
 		return nil, _err

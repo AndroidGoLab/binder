@@ -1,6 +1,7 @@
 package wallpapereffectsgeneration
 
 import (
+	"context"
 	graphics "github.com/AndroidGoLab/binder/android/graphics"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -15,10 +16,11 @@ type CinematicEffectRequest struct {
 var _ parcel.Parcelable = (*CinematicEffectRequest)(nil)
 
 func (s *CinematicEffectRequest) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteString16(s.TaskId)
-	if _err := s.Bitmap.MarshalParcel(p); _err != nil {
+	if _err := s.Bitmap.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	return nil

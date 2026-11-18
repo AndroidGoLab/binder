@@ -1,6 +1,7 @@
 package vibrator
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -22,6 +23,7 @@ const (
 var _ parcel.Parcelable = (*ScaleParam)(nil)
 
 func (s *ScaleParam) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

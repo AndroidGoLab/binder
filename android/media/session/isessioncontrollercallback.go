@@ -80,7 +80,7 @@ func (p *SessionControllerCallbackProxy) OnEvent(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(event)
 		_data.WriteInt32(1)
-		if _err := extras.MarshalParcel(_data); _err != nil {
+		if _err := extras.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -91,7 +91,7 @@ func (p *SessionControllerCallbackProxy) OnEvent(
 				_data.WriteString16(event)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := extras.MarshalParcel(_data); _err != nil {
+				if _err := extras.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -128,6 +128,10 @@ func (p *SessionControllerCallbackProxy) OnPlaybackStateChanged(
 	state PlaybackState,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISessionControllerCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISessionControllerCallback, MethodISessionControllerCallbackOnPlaybackStateChanged)
@@ -136,7 +140,7 @@ func (p *SessionControllerCallbackProxy) OnPlaybackStateChanged(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := state.MarshalParcel(_data); _err != nil {
+		if _err := state.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -145,7 +149,7 @@ func (p *SessionControllerCallbackProxy) OnPlaybackStateChanged(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := state.MarshalParcel(_data); _err != nil {
+				if _err := state.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -174,7 +178,7 @@ func (p *SessionControllerCallbackProxy) OnMetadataChanged(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := metadata.MarshalParcel(_data); _err != nil {
+		if _err := metadata.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -183,7 +187,7 @@ func (p *SessionControllerCallbackProxy) OnMetadataChanged(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := metadata.MarshalParcel(_data); _err != nil {
+				if _err := metadata.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -212,7 +216,7 @@ func (p *SessionControllerCallbackProxy) OnQueueChanged(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := queue.MarshalParcel(_data); _err != nil {
+		if _err := queue.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -221,7 +225,7 @@ func (p *SessionControllerCallbackProxy) OnQueueChanged(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := queue.MarshalParcel(_data); _err != nil {
+				if _err := queue.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -242,6 +246,10 @@ func (p *SessionControllerCallbackProxy) OnQueueTitleChanged(
 	title string,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISessionControllerCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISessionControllerCallback, MethodISessionControllerCallbackOnQueueTitleChanged)
@@ -282,7 +290,7 @@ func (p *SessionControllerCallbackProxy) OnExtrasChanged(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := extras.MarshalParcel(_data); _err != nil {
+		if _err := extras.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -291,7 +299,7 @@ func (p *SessionControllerCallbackProxy) OnExtrasChanged(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := extras.MarshalParcel(_data); _err != nil {
+				if _err := extras.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -316,11 +324,11 @@ func (p *SessionControllerCallbackProxy) OnVolumeInfoChanged(
 	_data.WriteInterfaceToken(DescriptorISessionControllerCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISessionControllerCallback, MethodISessionControllerCallbackOnVolumeInfoChanged)
 	_compiledDescs := []string{
-		"LMediaController/PlaybackInfo;",
+		"Landroid/media/session/MediaController$PlaybackInfo;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := info.MarshalParcel(_data); _err != nil {
+		if _err := info.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -329,7 +337,7 @@ func (p *SessionControllerCallbackProxy) OnVolumeInfoChanged(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := info.MarshalParcel(_data); _err != nil {
+				if _err := info.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}

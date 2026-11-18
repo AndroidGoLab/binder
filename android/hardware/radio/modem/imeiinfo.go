@@ -1,6 +1,7 @@
 package modem
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,6 +16,7 @@ type ImeiInfo struct {
 var _ parcel.Parcelable = (*ImeiInfo)(nil)
 
 func (s *ImeiInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

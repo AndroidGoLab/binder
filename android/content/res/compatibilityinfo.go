@@ -1,6 +1,7 @@
 package res
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -18,6 +19,7 @@ type CompatibilityInfo struct {
 var _ parcel.Parcelable = (*CompatibilityInfo)(nil)
 
 func (s *CompatibilityInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.CompatibilityFlags)

@@ -162,7 +162,7 @@ func (p *AutoFillManagerClientProxy) Autofill(
 			_data.WriteInt32(int32(len(ids)))
 			for _, _item := range ids {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -173,7 +173,7 @@ func (p *AutoFillManagerClientProxy) Autofill(
 			_data.WriteInt32(int32(len(values)))
 			for _, _item := range values {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -192,7 +192,7 @@ func (p *AutoFillManagerClientProxy) Autofill(
 					_data.WriteInt32(int32(len(ids)))
 					for _, _item := range ids {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -204,7 +204,7 @@ func (p *AutoFillManagerClientProxy) Autofill(
 					_data.WriteInt32(int32(len(values)))
 					for _, _item := range values {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -242,11 +242,11 @@ func (p *AutoFillManagerClientProxy) OnGetCredentialResponse(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(sessionId)
 		_data.WriteInt32(1)
-		if _err := id.MarshalParcel(_data); _err != nil {
+		if _err := id.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := response.MarshalParcel(_data); _err != nil {
+		if _err := response.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -257,12 +257,12 @@ func (p *AutoFillManagerClientProxy) OnGetCredentialResponse(
 				_data.WriteInt32(sessionId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := id.MarshalParcel(_data); _err != nil {
+				if _err := id.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
 				_data.WriteInt32(1)
-				if _err := response.MarshalParcel(_data); _err != nil {
+				if _err := response.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -298,7 +298,7 @@ func (p *AutoFillManagerClientProxy) OnGetCredentialException(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(sessionId)
 		_data.WriteInt32(1)
-		if _err := id.MarshalParcel(_data); _err != nil {
+		if _err := id.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(errorType)
@@ -311,7 +311,7 @@ func (p *AutoFillManagerClientProxy) OnGetCredentialException(
 				_data.WriteInt32(sessionId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := id.MarshalParcel(_data); _err != nil {
+				if _err := id.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
@@ -338,6 +338,10 @@ func (p *AutoFillManagerClientProxy) AutofillContent(
 	content androidContent.ClipData,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAutoFillManagerClient)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAutoFillManagerClient, MethodIAutoFillManagerClientAutofillContent)
@@ -349,11 +353,11 @@ func (p *AutoFillManagerClientProxy) AutofillContent(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(sessionId)
 		_data.WriteInt32(1)
-		if _err := id.MarshalParcel(_data); _err != nil {
+		if _err := id.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := content.MarshalParcel(_data); _err != nil {
+		if _err := content.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -364,12 +368,12 @@ func (p *AutoFillManagerClientProxy) AutofillContent(
 				_data.WriteInt32(sessionId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := id.MarshalParcel(_data); _err != nil {
+				if _err := id.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
 				_data.WriteInt32(1)
-				if _err := content.MarshalParcel(_data); _err != nil {
+				if _err := content.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -394,6 +398,10 @@ func (p *AutoFillManagerClientProxy) Authenticate(
 	authenticateInline bool,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAutoFillManagerClient)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAutoFillManagerClient, MethodIAutoFillManagerClientAuthenticate)
@@ -408,11 +416,11 @@ func (p *AutoFillManagerClientProxy) Authenticate(
 		_data.WriteInt32(sessionId)
 		_data.WriteInt32(authenticationId)
 		_data.WriteInt32(1)
-		if _err := intent.MarshalParcel(_data); _err != nil {
+		if _err := intent.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := fillInIntent.MarshalParcel(_data); _err != nil {
+		if _err := fillInIntent.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteBool(authenticateInline)
@@ -426,12 +434,12 @@ func (p *AutoFillManagerClientProxy) Authenticate(
 				_data.WriteInt32(authenticationId)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := intent.MarshalParcel(_data); _err != nil {
+				if _err := intent.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 3:
 				_data.WriteInt32(1)
-				if _err := fillInIntent.MarshalParcel(_data); _err != nil {
+				if _err := fillInIntent.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 4:
@@ -478,7 +486,7 @@ func (p *AutoFillManagerClientProxy) SetTrackedViews(
 			_data.WriteInt32(int32(len(savableIds)))
 			for _, _item := range savableIds {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -491,13 +499,13 @@ func (p *AutoFillManagerClientProxy) SetTrackedViews(
 			_data.WriteInt32(int32(len(fillableIds)))
 			for _, _item := range fillableIds {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
 		}
 		_data.WriteInt32(1)
-		if _err := saveTriggerId.MarshalParcel(_data); _err != nil {
+		if _err := saveTriggerId.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -513,7 +521,7 @@ func (p *AutoFillManagerClientProxy) SetTrackedViews(
 					_data.WriteInt32(int32(len(savableIds)))
 					for _, _item := range savableIds {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -529,14 +537,14 @@ func (p *AutoFillManagerClientProxy) SetTrackedViews(
 					_data.WriteInt32(int32(len(fillableIds)))
 					for _, _item := range fillableIds {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
 				}
 			case 5:
 				_data.WriteInt32(1)
-				if _err := saveTriggerId.MarshalParcel(_data); _err != nil {
+				if _err := saveTriggerId.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -562,6 +570,10 @@ func (p *AutoFillManagerClientProxy) RequestShowFillUi(
 	presenter IAutofillWindowPresenter,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAutoFillManagerClient)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAutoFillManagerClient, MethodIAutoFillManagerClientRequestShowFillUi)
@@ -576,16 +588,18 @@ func (p *AutoFillManagerClientProxy) RequestShowFillUi(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(sessionId)
 		_data.WriteInt32(1)
-		if _err := id.MarshalParcel(_data); _err != nil {
+		if _err := id.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(width)
 		_data.WriteInt32(height)
 		_data.WriteInt32(1)
-		if _err := anchorBounds.MarshalParcel(_data); _err != nil {
+		if _err := anchorBounds.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		binder.WriteBinderToParcel(ctx, _data, presenter.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(presenter), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -594,7 +608,7 @@ func (p *AutoFillManagerClientProxy) RequestShowFillUi(
 				_data.WriteInt32(sessionId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := id.MarshalParcel(_data); _err != nil {
+				if _err := id.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
@@ -603,11 +617,13 @@ func (p *AutoFillManagerClientProxy) RequestShowFillUi(
 				_data.WriteInt32(height)
 			case 4:
 				_data.WriteInt32(1)
-				if _err := anchorBounds.MarshalParcel(_data); _err != nil {
+				if _err := anchorBounds.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 5:
-				binder.WriteBinderToParcel(ctx, _data, presenter.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(presenter), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -637,7 +653,7 @@ func (p *AutoFillManagerClientProxy) RequestHideFillUi(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(sessionId)
 		_data.WriteInt32(1)
-		if _err := id.MarshalParcel(_data); _err != nil {
+		if _err := id.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -648,7 +664,7 @@ func (p *AutoFillManagerClientProxy) RequestHideFillUi(
 				_data.WriteInt32(sessionId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := id.MarshalParcel(_data); _err != nil {
+				if _err := id.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -680,7 +696,7 @@ func (p *AutoFillManagerClientProxy) RequestHideFillUiWhenDestroyed(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(sessionId)
 		_data.WriteInt32(1)
-		if _err := id.MarshalParcel(_data); _err != nil {
+		if _err := id.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -691,7 +707,7 @@ func (p *AutoFillManagerClientProxy) RequestHideFillUiWhenDestroyed(
 				_data.WriteInt32(sessionId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := id.MarshalParcel(_data); _err != nil {
+				if _err := id.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -725,7 +741,7 @@ func (p *AutoFillManagerClientProxy) NotifyNoFillUi(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(sessionId)
 		_data.WriteInt32(1)
-		if _err := id.MarshalParcel(_data); _err != nil {
+		if _err := id.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(sessionFinishedState)
@@ -737,7 +753,7 @@ func (p *AutoFillManagerClientProxy) NotifyNoFillUi(
 				_data.WriteInt32(sessionId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := id.MarshalParcel(_data); _err != nil {
+				if _err := id.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
@@ -771,7 +787,7 @@ func (p *AutoFillManagerClientProxy) NotifyFillUiShown(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(sessionId)
 		_data.WriteInt32(1)
-		if _err := id.MarshalParcel(_data); _err != nil {
+		if _err := id.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -782,7 +798,7 @@ func (p *AutoFillManagerClientProxy) NotifyFillUiShown(
 				_data.WriteInt32(sessionId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := id.MarshalParcel(_data); _err != nil {
+				if _err := id.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -814,7 +830,7 @@ func (p *AutoFillManagerClientProxy) NotifyFillUiHidden(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(sessionId)
 		_data.WriteInt32(1)
-		if _err := id.MarshalParcel(_data); _err != nil {
+		if _err := id.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -825,7 +841,7 @@ func (p *AutoFillManagerClientProxy) NotifyFillUiHidden(
 				_data.WriteInt32(sessionId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := id.MarshalParcel(_data); _err != nil {
+				if _err := id.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -859,11 +875,11 @@ func (p *AutoFillManagerClientProxy) DispatchUnhandledKey(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(sessionId)
 		_data.WriteInt32(1)
-		if _err := id.MarshalParcel(_data); _err != nil {
+		if _err := id.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := keyEvent.MarshalParcel(_data); _err != nil {
+		if _err := keyEvent.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -874,12 +890,12 @@ func (p *AutoFillManagerClientProxy) DispatchUnhandledKey(
 				_data.WriteInt32(sessionId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := id.MarshalParcel(_data); _err != nil {
+				if _err := id.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
 				_data.WriteInt32(1)
-				if _err := keyEvent.MarshalParcel(_data); _err != nil {
+				if _err := keyEvent.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -901,6 +917,10 @@ func (p *AutoFillManagerClientProxy) StartIntentSender(
 	intent androidContent.Intent,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAutoFillManagerClient)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAutoFillManagerClient, MethodIAutoFillManagerClientStartIntentSender)
@@ -910,11 +930,11 @@ func (p *AutoFillManagerClientProxy) StartIntentSender(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := intentSender.MarshalParcel(_data); _err != nil {
+		if _err := intentSender.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := intent.MarshalParcel(_data); _err != nil {
+		if _err := intent.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -923,12 +943,12 @@ func (p *AutoFillManagerClientProxy) StartIntentSender(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := intentSender.MarshalParcel(_data); _err != nil {
+				if _err := intentSender.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := intent.MarshalParcel(_data); _err != nil {
+				if _err := intent.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1002,7 +1022,7 @@ func (p *AutoFillManagerClientProxy) SetSessionFinished(
 			_data.WriteInt32(int32(len(autofillableIds)))
 			for _, _item := range autofillableIds {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1020,7 +1040,7 @@ func (p *AutoFillManagerClientProxy) SetSessionFinished(
 					_data.WriteInt32(int32(len(autofillableIds)))
 					for _, _item := range autofillableIds {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -1043,6 +1063,10 @@ func (p *AutoFillManagerClientProxy) GetAugmentedAutofillClient(
 	result os.IResultReceiver,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAutoFillManagerClient)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAutoFillManagerClient, MethodIAutoFillManagerClientGetAugmentedAutofillClient)
@@ -1050,13 +1074,17 @@ func (p *AutoFillManagerClientProxy) GetAugmentedAutofillClient(
 		"Lcom/android/internal/os/IResultReceiver;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, result.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(result), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, result.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(result), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -1086,7 +1114,7 @@ func (p *AutoFillManagerClientProxy) NotifyDisableAutofill(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(disableDuration)
 		_data.WriteInt32(1)
-		if _err := componentName.MarshalParcel(_data); _err != nil {
+		if _err := componentName.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -1097,7 +1125,7 @@ func (p *AutoFillManagerClientProxy) NotifyDisableAutofill(
 				_data.WriteInt64(disableDuration)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := componentName.MarshalParcel(_data); _err != nil {
+				if _err := componentName.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1126,7 +1154,7 @@ func (p *AutoFillManagerClientProxy) RequestShowSoftInput(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := id.MarshalParcel(_data); _err != nil {
+		if _err := id.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -1135,7 +1163,7 @@ func (p *AutoFillManagerClientProxy) RequestShowSoftInput(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := id.MarshalParcel(_data); _err != nil {
+				if _err := id.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1169,7 +1197,7 @@ func (p *AutoFillManagerClientProxy) NotifyFillDialogTriggerIds(
 			_data.WriteInt32(int32(len(ids)))
 			for _, _item := range ids {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1185,7 +1213,7 @@ func (p *AutoFillManagerClientProxy) NotifyFillDialogTriggerIds(
 					_data.WriteInt32(int32(len(ids)))
 					for _, _item := range ids {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -1522,11 +1550,13 @@ func (s *AutoFillManagerClientStub) OnTransaction(
 		}
 		var _arg_presenter IAutofillWindowPresenter
 		{
-			_presenterHandle, _err := _data.ReadStrongBinder()
+			_presenterBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_presenter = NewAutofillWindowPresenterProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _presenterHandle))
+			if _presenterBinder != nil {
+				_arg_presenter = NewAutofillWindowPresenterProxy(_presenterBinder)
+			}
 		}
 		_err = s.Impl.RequestShowFillUi(ctx, _arg_sessionId, _arg_id, _arg_width, _arg_height, _arg_anchorBounds, _arg_presenter)
 		return nil, _err
@@ -1729,11 +1759,13 @@ func (s *AutoFillManagerClientStub) OnTransaction(
 	case TransactionIAutoFillManagerClientGetAugmentedAutofillClient:
 		var _arg_result os.IResultReceiver
 		{
-			_resultHandle, _err := _data.ReadStrongBinder()
+			_resultBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_result = os.NewResultReceiverProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _resultHandle))
+			if _resultBinder != nil {
+				_arg_result = os.NewResultReceiverProxy(_resultBinder)
+			}
 		}
 		_err := s.Impl.GetAugmentedAutofillClient(ctx, _arg_result)
 		return nil, _err

@@ -145,6 +145,7 @@ func (p *MediaProjectionManagerProxy) HasProjectionPermission(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -157,6 +158,10 @@ func (p *MediaProjectionManagerProxy) CreateProjection(
 ) (IMediaProjection, error) {
 	var _result IMediaProjection
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMediaProjectionManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerCreateProjection)
@@ -197,16 +202,24 @@ func (p *MediaProjectionManagerProxy) CreateProjection(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
 
-	_handle, _err := _reply.ReadStrongBinder()
+	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
 		return _result, _err
 	}
-	_result = NewMediaProjectionProxy(binder.NewProxyBinder(p.Remote.Transport(), p.Remote.Identity(), _handle))
+	if _binder != nil {
+		_result = NewMediaProjectionProxy(_binder)
+	}
+
 	return _result, nil
 }
 
@@ -217,6 +230,10 @@ func (p *MediaProjectionManagerProxy) GetProjection(
 ) (IMediaProjection, error) {
 	var _result IMediaProjection
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMediaProjectionManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerGetProjection)
@@ -249,16 +266,24 @@ func (p *MediaProjectionManagerProxy) GetProjection(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
 
-	_handle, _err := _reply.ReadStrongBinder()
+	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
 		return _result, _err
 	}
-	_result = NewMediaProjectionProxy(binder.NewProxyBinder(p.Remote.Transport(), p.Remote.Identity(), _handle))
+	if _binder != nil {
+		_result = NewMediaProjectionProxy(_binder)
+	}
+
 	return _result, nil
 }
 
@@ -268,6 +293,10 @@ func (p *MediaProjectionManagerProxy) IsCurrentProjection(
 ) (bool, error) {
 	var _result bool
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMediaProjectionManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerIsCurrentProjection)
@@ -275,13 +304,17 @@ func (p *MediaProjectionManagerProxy) IsCurrentProjection(
 		"Landroid/media/projection/IMediaProjection;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, projection.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(projection), p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, projection.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(projection), p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -296,6 +329,11 @@ func (p *MediaProjectionManagerProxy) IsCurrentProjection(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -305,6 +343,7 @@ func (p *MediaProjectionManagerProxy) IsCurrentProjection(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -313,6 +352,10 @@ func (p *MediaProjectionManagerProxy) RequestConsentForInvalidProjection(
 	projection IMediaProjection,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMediaProjectionManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerRequestConsentForInvalidProjection)
@@ -320,13 +363,17 @@ func (p *MediaProjectionManagerProxy) RequestConsentForInvalidProjection(
 		"Landroid/media/projection/IMediaProjection;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, projection.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(projection), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, projection.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(projection), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -341,6 +388,11 @@ func (p *MediaProjectionManagerProxy) RequestConsentForInvalidProjection(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -381,6 +433,7 @@ func (p *MediaProjectionManagerProxy) GetActiveProjectionInfo(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -502,6 +555,10 @@ func (p *MediaProjectionManagerProxy) AddCallback(
 ) (MediaProjectionInfo, error) {
 	var _result MediaProjectionInfo
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMediaProjectionManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerAddCallback)
@@ -509,13 +566,17 @@ func (p *MediaProjectionManagerProxy) AddCallback(
 		"Landroid/media/projection/IMediaProjectionWatcherCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -530,6 +591,11 @@ func (p *MediaProjectionManagerProxy) AddCallback(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -544,6 +610,7 @@ func (p *MediaProjectionManagerProxy) AddCallback(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -552,6 +619,10 @@ func (p *MediaProjectionManagerProxy) RemoveCallback(
 	callback IMediaProjectionWatcherCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMediaProjectionManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerRemoveCallback)
@@ -559,13 +630,17 @@ func (p *MediaProjectionManagerProxy) RemoveCallback(
 		"Landroid/media/projection/IMediaProjectionWatcherCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -580,6 +655,11 @@ func (p *MediaProjectionManagerProxy) RemoveCallback(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -595,6 +675,10 @@ func (p *MediaProjectionManagerProxy) SetContentRecordingSession(
 ) (bool, error) {
 	var _result bool
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMediaProjectionManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerSetContentRecordingSession)
@@ -604,21 +688,25 @@ func (p *MediaProjectionManagerProxy) SetContentRecordingSession(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := incomingSession.MarshalParcel(_data); _err != nil {
+		if _err := incomingSession.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
-		binder.WriteBinderToParcel(ctx, _data, projection.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(projection), p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := incomingSession.MarshalParcel(_data); _err != nil {
+				if _err := incomingSession.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, projection.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(projection), p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -633,6 +721,11 @@ func (p *MediaProjectionManagerProxy) SetContentRecordingSession(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -642,6 +735,7 @@ func (p *MediaProjectionManagerProxy) SetContentRecordingSession(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -651,6 +745,10 @@ func (p *MediaProjectionManagerProxy) SetUserReviewGrantedConsentResult(
 	projection IMediaProjection,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMediaProjectionManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaProjectionManager, MethodIMediaProjectionManagerSetUserReviewGrantedConsentResult)
@@ -660,7 +758,9 @@ func (p *MediaProjectionManagerProxy) SetUserReviewGrantedConsentResult(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(consentResult))
-		binder.WriteBinderToParcel(ctx, _data, projection.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(projection), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -668,7 +768,9 @@ func (p *MediaProjectionManagerProxy) SetUserReviewGrantedConsentResult(
 			case 0:
 				_data.WriteInt32(int32(consentResult))
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, projection.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(projection), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -683,6 +785,11 @@ func (p *MediaProjectionManagerProxy) SetUserReviewGrantedConsentResult(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -935,12 +1042,25 @@ func (s *MediaProjectionManagerStub) OnTransaction(
 		}
 		_result, _err := s.Impl.CreateProjection(ctx, _arg_processUid, _arg_packageName, _arg_type_, _arg_permanentGrant)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		binder.WriteBinderToParcel(ctx, _reply, _result.AsBinder(), s.Transport)
+		if _err := binder.WriteBinderToParcel(ctx, _reply, binder.InterfaceBinder(_result), s.Transport); _err != nil {
+			return nil, _err
+		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIMediaProjectionManagerGetProjection:
 		_arg_processUid, _err := _data.ReadInt32()
@@ -953,47 +1073,86 @@ func (s *MediaProjectionManagerStub) OnTransaction(
 		}
 		_result, _err := s.Impl.GetProjection(ctx, _arg_processUid, _arg_packageName)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		binder.WriteBinderToParcel(ctx, _reply, _result.AsBinder(), s.Transport)
+		if _err := binder.WriteBinderToParcel(ctx, _reply, binder.InterfaceBinder(_result), s.Transport); _err != nil {
+			return nil, _err
+		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIMediaProjectionManagerIsCurrentProjection:
 		var _arg_projection IMediaProjection
 		{
-			_projectionHandle, _err := _data.ReadStrongBinder()
+			_projectionBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_projection = NewMediaProjectionProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _projectionHandle))
+			if _projectionBinder != nil {
+				_arg_projection = NewMediaProjectionProxy(_projectionBinder)
+			}
 		}
 		_result, _err := s.Impl.IsCurrentProjection(ctx, _arg_projection)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteBool(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIMediaProjectionManagerRequestConsentForInvalidProjection:
 		var _arg_projection IMediaProjection
 		{
-			_projectionHandle, _err := _data.ReadStrongBinder()
+			_projectionBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_projection = NewMediaProjectionProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _projectionHandle))
+			if _projectionBinder != nil {
+				_arg_projection = NewMediaProjectionProxy(_projectionBinder)
+			}
 		}
 		_err := s.Impl.RequestConsentForInvalidProjection(ctx, _arg_projection)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIMediaProjectionManagerGetActiveProjectionInfo:
 		_result, _err := s.Impl.GetActiveProjectionInfo(ctx)
@@ -1004,7 +1163,7 @@ func (s *MediaProjectionManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -1050,40 +1209,66 @@ func (s *MediaProjectionManagerStub) OnTransaction(
 	case TransactionIMediaProjectionManagerAddCallback:
 		var _arg_callback IMediaProjectionWatcherCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewMediaProjectionWatcherCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewMediaProjectionWatcherCallbackProxy(_callbackBinder)
+			}
 		}
 		_result, _err := s.Impl.AddCallback(ctx, _arg_callback)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIMediaProjectionManagerRemoveCallback:
 		var _arg_callback IMediaProjectionWatcherCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewMediaProjectionWatcherCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewMediaProjectionWatcherCallbackProxy(_callbackBinder)
+			}
 		}
 		_err := s.Impl.RemoveCallback(ctx, _arg_callback)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIMediaProjectionManagerSetContentRecordingSession:
 		var _arg_incomingSession view.ContentRecordingSession
@@ -1100,20 +1285,33 @@ func (s *MediaProjectionManagerStub) OnTransaction(
 		}
 		var _arg_projection IMediaProjection
 		{
-			_projectionHandle, _err := _data.ReadStrongBinder()
+			_projectionBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_projection = NewMediaProjectionProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _projectionHandle))
+			if _projectionBinder != nil {
+				_arg_projection = NewMediaProjectionProxy(_projectionBinder)
+			}
 		}
 		_result, _err := s.Impl.SetContentRecordingSession(ctx, _arg_incomingSession, _arg_projection)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteBool(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIMediaProjectionManagerSetUserReviewGrantedConsentResult:
 		_raw_consentResult, _err := _data.ReadInt32()
@@ -1123,19 +1321,32 @@ func (s *MediaProjectionManagerStub) OnTransaction(
 		_arg_consentResult := ReviewGrantedConsentResult(_raw_consentResult)
 		var _arg_projection IMediaProjection
 		{
-			_projectionHandle, _err := _data.ReadStrongBinder()
+			_projectionBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_projection = NewMediaProjectionProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _projectionHandle))
+			if _projectionBinder != nil {
+				_arg_projection = NewMediaProjectionProxy(_projectionBinder)
+			}
 		}
 		_err = s.Impl.SetUserReviewGrantedConsentResult(ctx, _arg_consentResult, _arg_projection)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIMediaProjectionManagerNotifyPermissionRequestInitiated:
 		_arg_hostProcessUid, _err := _data.ReadInt32()

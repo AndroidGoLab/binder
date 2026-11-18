@@ -13,14 +13,22 @@ interfaces:
             - name: handle
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: opcode
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: value
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IAAudioService
       descriptor: aaudio.IAAudioService
       methods:
@@ -30,230 +38,394 @@ interfaces:
             - name: client
               type:
                 name: IAAudioClient
+                binding:
+                    canonical: aaudio.IAAudioClient
+                    package: aaudio
+                    type: IAAudioClient
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: openStream
           transaction_code_offset: 1
           params:
             - name: request
               type:
                 name: StreamRequest
+                binding:
+                    canonical: aaudio.StreamRequest
+                    package: aaudio
+                    type: StreamRequest
               direction: in
             - name: paramsOut
               type:
                 name: StreamParameters
+                binding:
+                    canonical: aaudio.StreamParameters
+                    package: aaudio
+                    type: StreamParameters
               direction: out
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: closeStream
           transaction_code_offset: 2
           params:
             - name: streamHandle
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: getStreamDescription
           transaction_code_offset: 3
           params:
             - name: streamHandle
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: endpoint
               type:
                 name: Endpoint
+                binding:
+                    canonical: aaudio.Endpoint
+                    package: aaudio
+                    type: Endpoint
               direction: out
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: startStream
           transaction_code_offset: 4
           params:
             - name: streamHandle
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: pauseStream
           transaction_code_offset: 5
           params:
             - name: streamHandle
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: stopStream
           transaction_code_offset: 6
           params:
             - name: streamHandle
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: flushStream
           transaction_code_offset: 7
           params:
             - name: streamHandle
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: registerAudioThread
           transaction_code_offset: 8
           params:
             - name: streamHandle
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: clientThreadId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: periodNanoseconds
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: unregisterAudioThread
           transaction_code_offset: 9
           params:
             - name: streamHandle
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: clientThreadId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: exitStandby
           transaction_code_offset: 10
           params:
             - name: streamHandle
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: endpoint
               type:
                 name: Endpoint
+                binding:
+                    canonical: aaudio.Endpoint
+                    package: aaudio
+                    type: Endpoint
               direction: out
           return_type:
             name: int
+            binding:
+                canonical: int
 parcelables:
     - name: Endpoint
       fields:
         - name: upMessageQueueParcelable
           type:
             name: RingBuffer
+            binding:
+                canonical: aaudio.RingBuffer
+                package: aaudio
+                type: RingBuffer
         - name: downMessageQueueParcelable
           type:
             name: RingBuffer
+            binding:
+                canonical: aaudio.RingBuffer
+                package: aaudio
+                type: RingBuffer
         - name: upDataQueueParcelable
           type:
             name: RingBuffer
+            binding:
+                canonical: aaudio.RingBuffer
+                package: aaudio
+                type: RingBuffer
         - name: downDataQueueParcelable
           type:
             name: RingBuffer
+            binding:
+                canonical: aaudio.RingBuffer
+                package: aaudio
+                type: RingBuffer
         - name: sharedMemories
           type:
             name: SharedFileRegion
+            binding:
+                canonical: android.media.SharedFileRegion
+                package: android.media
+                type: SharedFileRegion
             is_array: true
     - name: RingBuffer
       fields:
         - name: readCounterParcelable
           type:
             name: SharedRegion
+            binding:
+                canonical: aaudio.SharedRegion
+                package: aaudio
+                type: SharedRegion
         - name: writeCounterParcelable
           type:
             name: SharedRegion
+            binding:
+                canonical: aaudio.SharedRegion
+                package: aaudio
+                type: SharedRegion
         - name: dataParcelable
           type:
             name: SharedRegion
+            binding:
+                canonical: aaudio.SharedRegion
+                package: aaudio
+                type: SharedRegion
         - name: bytesPerFrame
           type:
             name: int
+            binding:
+                canonical: int
         - name: framesPerBurst
           type:
             name: int
+            binding:
+                canonical: int
         - name: capacityInFrames
           type:
             name: int
+            binding:
+                canonical: int
         - name: flags
           type:
             name: int
+            binding:
+                canonical: int
     - name: SharedRegion
       fields:
         - name: sharedMemoryIndex
           type:
             name: int
+            binding:
+                canonical: int
         - name: offsetInBytes
           type:
             name: int
+            binding:
+                canonical: int
         - name: sizeInBytes
           type:
             name: int
+            binding:
+                canonical: int
     - name: StreamParameters
       fields:
         - name: channelMask
           type:
             name: int
+            binding:
+                canonical: int
         - name: sampleRate
           type:
             name: int
+            binding:
+                canonical: int
         - name: deviceId
           type:
             name: int
+            binding:
+                canonical: int
         - name: sharingMode
           type:
             name: int
+            binding:
+                canonical: int
         - name: audioFormat
           type:
             name: AudioFormatDescription
+            binding:
+                canonical: android.media.audio.common.AudioFormatDescription
+                package: android.media.audio.common
+                type: AudioFormatDescription
         - name: direction
           type:
             name: int
+            binding:
+                canonical: int
         - name: usage
           type:
             name: int
+            binding:
+                canonical: int
         - name: contentType
           type:
             name: int
+            binding:
+                canonical: int
         - name: spatializationBehavior
           type:
             name: int
+            binding:
+                canonical: int
         - name: isContentSpatialized
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: inputPreset
           type:
             name: int
+            binding:
+                canonical: int
         - name: bufferCapacity
           type:
             name: int
+            binding:
+                canonical: int
         - name: allowedCapturePolicy
           type:
             name: int
+            binding:
+                canonical: int
         - name: sessionId
           type:
             name: int
+            binding:
+                canonical: int
         - name: isPrivacySensitive
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: hardwareSamplesPerFrame
           type:
             name: int
+            binding:
+                canonical: int
         - name: hardwareSampleRate
           type:
             name: int
+            binding:
+                canonical: int
         - name: hardwareAudioFormat
           type:
             name: AudioFormatDescription
+            binding:
+                canonical: android.media.audio.common.AudioFormatDescription
+                package: android.media.audio.common
+                type: AudioFormatDescription
     - name: StreamRequest
       fields:
         - name: params
           type:
             name: StreamParameters
+            binding:
+                canonical: aaudio.StreamParameters
+                package: aaudio
+                type: StreamParameters
         - name: attributionSource
           type:
             name: AttributionSourceState
+            binding:
+                canonical: android.content.AttributionSourceState
+                package: android.content
+                type: AttributionSourceState
         - name: sharingModeMatchRequired
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: inService
           type:
             name: boolean
+            binding:
+                canonical: boolean

@@ -1,6 +1,7 @@
 package domain
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type DomainVerificationUserState struct {
 var _ parcel.Parcelable = (*DomainVerificationUserState)(nil)
 
 func (s *DomainVerificationUserState) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.Flg)

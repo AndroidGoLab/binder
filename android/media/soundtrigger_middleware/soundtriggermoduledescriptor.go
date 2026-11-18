@@ -1,6 +1,7 @@
 package soundtrigger_middleware
 
 import (
+	"context"
 	soundtrigger "github.com/AndroidGoLab/binder/android/media/soundtrigger"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -15,12 +16,13 @@ type SoundTriggerModuleDescriptor struct {
 var _ parcel.Parcelable = (*SoundTriggerModuleDescriptor)(nil)
 
 func (s *SoundTriggerModuleDescriptor) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(s.Handle)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.Properties.MarshalParcel(p); _err != nil {
+	if _err := s.Properties.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 

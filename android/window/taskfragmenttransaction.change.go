@@ -1,6 +1,7 @@
 package window
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -12,6 +13,7 @@ type TaskFragmentTransactionChange struct {
 var _ parcel.Parcelable = (*TaskFragmentTransactionChange)(nil)
 
 func (s *TaskFragmentTransactionChange) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

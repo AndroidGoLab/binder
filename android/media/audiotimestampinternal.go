@@ -1,6 +1,7 @@
 package media
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,6 +16,7 @@ type AudioTimestampInternal struct {
 var _ parcel.Parcelable = (*AudioTimestampInternal)(nil)
 
 func (s *AudioTimestampInternal) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

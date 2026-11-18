@@ -1,6 +1,7 @@
 package core
 
 import (
+	"context"
 	common "github.com/AndroidGoLab/binder/android/media/audio/common"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -21,6 +22,7 @@ const (
 var _ parcel.Parcelable = (*ITelephonyTelecomConfig)(nil)
 
 func (s *ITelephonyTelecomConfig) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -28,7 +30,7 @@ func (s *ITelephonyTelecomConfig) MarshalParcel(
 		p.WriteInt32(0)
 	} else {
 		p.WriteInt32(1)
-		if _err := s.VoiceVolume.MarshalParcel(p); _err != nil {
+		if _err := s.VoiceVolume.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	}
@@ -37,7 +39,7 @@ func (s *ITelephonyTelecomConfig) MarshalParcel(
 		p.WriteInt32(0)
 	} else {
 		p.WriteInt32(1)
-		if _err := s.IsHacEnabled.MarshalParcel(p); _err != nil {
+		if _err := s.IsHacEnabled.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	}

@@ -180,7 +180,7 @@ func (p *GnssCallbackProxy) GnssSvStatusCb(
 	_data.WriteInterfaceToken(DescriptorIGnssCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGnssCallback, MethodIGnssCallbackGnssSvStatusCb)
 	_compiledDescs := []string{
-		"[Landroid/hardware/gnss/IGnssCallback/GnssSvInfo;",
+		"[Landroid/hardware/gnss/IGnssCallback$GnssSvInfo;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if svInfoList == nil {
@@ -189,7 +189,7 @@ func (p *GnssCallbackProxy) GnssSvStatusCb(
 			_data.WriteInt32(int32(len(svInfoList)))
 			for _, _item := range svInfoList {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -205,7 +205,7 @@ func (p *GnssCallbackProxy) GnssSvStatusCb(
 					_data.WriteInt32(int32(len(svInfoList)))
 					for _, _item := range svInfoList {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -245,7 +245,7 @@ func (p *GnssCallbackProxy) GnssLocationCb(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := location.MarshalParcel(_data); _err != nil {
+		if _err := location.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -254,7 +254,7 @@ func (p *GnssCallbackProxy) GnssLocationCb(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := location.MarshalParcel(_data); _err != nil {
+				if _err := location.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -384,11 +384,11 @@ func (p *GnssCallbackProxy) GnssSetSystemInfoCb(
 	_data.WriteInterfaceToken(DescriptorIGnssCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGnssCallback, MethodIGnssCallbackGnssSetSystemInfoCb)
 	_compiledDescs := []string{
-		"Landroid/hardware/gnss/IGnssCallback/GnssSystemInfo;",
+		"Landroid/hardware/gnss/IGnssCallback$GnssSystemInfo;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := info.MarshalParcel(_data); _err != nil {
+		if _err := info.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -397,7 +397,7 @@ func (p *GnssCallbackProxy) GnssSetSystemInfoCb(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := info.MarshalParcel(_data); _err != nil {
+				if _err := info.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -511,7 +511,7 @@ func (p *GnssCallbackProxy) GnssSetSignalTypeCapabilitiesCb(
 			_data.WriteInt32(int32(len(gnssSignalTypes)))
 			for _, _item := range gnssSignalTypes {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -527,7 +527,7 @@ func (p *GnssCallbackProxy) GnssSetSignalTypeCapabilitiesCb(
 					_data.WriteInt32(int32(len(gnssSignalTypes)))
 					for _, _item := range gnssSignalTypes {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}

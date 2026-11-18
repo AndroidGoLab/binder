@@ -1,6 +1,7 @@
 package recovery
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -13,6 +14,7 @@ type WrappedApplicationKey struct {
 var _ parcel.Parcelable = (*WrappedApplicationKey)(nil)
 
 func (s *WrappedApplicationKey) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteString16(s.Alias)

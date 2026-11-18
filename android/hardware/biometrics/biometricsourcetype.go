@@ -1,6 +1,7 @@
 package biometrics
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -12,6 +13,7 @@ type BiometricSourceType struct {
 var _ parcel.Parcelable = (*BiometricSourceType)(nil)
 
 func (s *BiometricSourceType) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

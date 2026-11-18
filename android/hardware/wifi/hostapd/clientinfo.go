@@ -1,6 +1,7 @@
 package hostapd
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -16,6 +17,7 @@ type ClientInfo struct {
 var _ parcel.Parcelable = (*ClientInfo)(nil)
 
 func (s *ClientInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

@@ -1,6 +1,7 @@
 package audiocontrol
 
 import (
+	"context"
 	common "github.com/AndroidGoLab/binder/android/hardware/audio/common"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -18,6 +19,7 @@ type DuckingInfo struct {
 var _ parcel.Parcelable = (*DuckingInfo)(nil)
 
 func (s *DuckingInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -52,7 +54,7 @@ func (s *DuckingInfo) MarshalParcel(
 		p.WriteInt32(int32(len(s.PlaybackMetaDataHoldingFocus)))
 		for _, _item := range s.PlaybackMetaDataHoldingFocus {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}

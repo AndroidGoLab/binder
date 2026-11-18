@@ -1,6 +1,7 @@
 package keymint
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -17,6 +18,7 @@ type KeyMintHardwareInfo struct {
 var _ parcel.Parcelable = (*KeyMintHardwareInfo)(nil)
 
 func (s *KeyMintHardwareInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

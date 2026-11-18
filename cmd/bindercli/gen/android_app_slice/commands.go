@@ -42,7 +42,7 @@ func newCmdAndroidAppSliceISliceListener() *cobra.Command {
 func newCmdAndroidAppSliceISliceListener_OnSliceUpdated() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "on-slice-updated",
-		Short: "Call OnSliceUpdated(s Slice)",
+		Short: "Call OnSliceUpdated(s_ Slice)",
 		RunE: func(cmd *cobra.Command, args []string) error {
 			ctx := context.Background()
 
@@ -65,9 +65,9 @@ func newCmdAndroidAppSliceISliceListener_OnSliceUpdated() *cobra.Command {
 
 			svcProxy := slice.NewSliceListenerProxy(svc)
 
-			var flagS slice.Slice
+			var flagS_ slice.Slice
 
-			err = svcProxy.OnSliceUpdated(ctx, flagS)
+			err = svcProxy.OnSliceUpdated(ctx, flagS_)
 			if err != nil {
 				return err
 			}

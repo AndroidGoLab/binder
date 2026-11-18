@@ -1,6 +1,7 @@
 package media
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -16,6 +17,7 @@ type RouteDiscoveryPreference struct {
 var _ parcel.Parcelable = (*RouteDiscoveryPreference)(nil)
 
 func (s *RouteDiscoveryPreference) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteStringList(s.PreferredFeatures)

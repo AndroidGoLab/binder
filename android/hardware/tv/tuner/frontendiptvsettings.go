@@ -1,6 +1,7 @@
 package tuner
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -18,18 +19,19 @@ type FrontendIptvSettings struct {
 var _ parcel.Parcelable = (*FrontendIptvSettings)(nil)
 
 func (s *FrontendIptvSettings) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(int32(s.Protocol))
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.Fec.MarshalParcel(p); _err != nil {
+	if _err := s.Fec.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(int32(s.Igmp))
 	p.WriteInt64(s.Bitrate)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.IpAddr.MarshalParcel(p); _err != nil {
+	if _err := s.IpAddr.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteString16(s.ContentUrl)

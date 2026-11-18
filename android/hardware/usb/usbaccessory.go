@@ -1,6 +1,7 @@
 package usb
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -17,6 +18,7 @@ type UsbAccessory struct {
 var _ parcel.Parcelable = (*UsbAccessory)(nil)
 
 func (s *UsbAccessory) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteString16(s.Manufacturer)
@@ -24,7 +26,9 @@ func (s *UsbAccessory) MarshalParcel(
 	p.WriteString16(s.Description)
 	p.WriteString16(s.Version)
 	p.WriteString16(s.Uri)
-	p.WriteNullStrongBinder() // null AsBinder()
+	if _err := p.WriteBinderReference(ctx, parcel.BinderReference{}); _err != nil {
+		return _err
+	}
 	return nil
 }
 
@@ -52,7 +56,7 @@ func (s *UsbAccessory) UnmarshalParcel(
 	if _err != nil {
 		return _err
 	}
-	if _, _, _binderErr := p.ReadNullableStrongBinder(); _binderErr != nil {
+	if _, _binderErr := p.ReadBinderReference(); _binderErr != nil {
 		return _binderErr
 	}
 	return nil

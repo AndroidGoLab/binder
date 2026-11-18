@@ -85,6 +85,10 @@ func (p *AccessibilityInteractionConnectionProxy) FindAccessibilityNodeInfoByAcc
 	arguments os.Bundle,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAccessibilityInteractionConnection)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccessibilityInteractionConnection, MethodIAccessibilityInteractionConnectionFindAccessibilityNodeInfoByAccessibilityId)
@@ -103,16 +107,18 @@ func (p *AccessibilityInteractionConnectionProxy) FindAccessibilityNodeInfoByAcc
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(accessibilityNodeId)
 		_data.WriteInt32(1)
-		if _err := bounds.MarshalParcel(_data); _err != nil {
+		if _err := bounds.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(interactionId)
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(flags)
 		_data.WriteInt32(interrogatingPid)
 		_data.WriteInt64(interrogatingTid)
 		_data.WriteInt32(1)
-		if _err := spec.MarshalParcel(_data); _err != nil {
+		if _err := spec.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		if matrixValues == nil {
@@ -124,7 +130,7 @@ func (p *AccessibilityInteractionConnectionProxy) FindAccessibilityNodeInfoByAcc
 			}
 		}
 		_data.WriteInt32(1)
-		if _err := arguments.MarshalParcel(_data); _err != nil {
+		if _err := arguments.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -135,13 +141,15 @@ func (p *AccessibilityInteractionConnectionProxy) FindAccessibilityNodeInfoByAcc
 				_data.WriteInt64(accessibilityNodeId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := bounds.MarshalParcel(_data); _err != nil {
+				if _err := bounds.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
 				_data.WriteInt32(interactionId)
 			case 3:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 4:
 				_data.WriteInt32(flags)
 			case 5:
@@ -150,7 +158,7 @@ func (p *AccessibilityInteractionConnectionProxy) FindAccessibilityNodeInfoByAcc
 				_data.WriteInt64(interrogatingTid)
 			case 7:
 				_data.WriteInt32(1)
-				if _err := spec.MarshalParcel(_data); _err != nil {
+				if _err := spec.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 8:
@@ -164,7 +172,7 @@ func (p *AccessibilityInteractionConnectionProxy) FindAccessibilityNodeInfoByAcc
 				}
 			case 9:
 				_data.WriteInt32(1)
-				if _err := arguments.MarshalParcel(_data); _err != nil {
+				if _err := arguments.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -194,6 +202,10 @@ func (p *AccessibilityInteractionConnectionProxy) FindAccessibilityNodeInfosByVi
 	matrix []float32,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAccessibilityInteractionConnection)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccessibilityInteractionConnection, MethodIAccessibilityInteractionConnectionFindAccessibilityNodeInfosByViewId)
@@ -213,16 +225,18 @@ func (p *AccessibilityInteractionConnectionProxy) FindAccessibilityNodeInfosByVi
 		_data.WriteInt64(accessibilityNodeId)
 		_data.WriteString16(viewId)
 		_data.WriteInt32(1)
-		if _err := bounds.MarshalParcel(_data); _err != nil {
+		if _err := bounds.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(interactionId)
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(flags)
 		_data.WriteInt32(interrogatingPid)
 		_data.WriteInt64(interrogatingTid)
 		_data.WriteInt32(1)
-		if _err := spec.MarshalParcel(_data); _err != nil {
+		if _err := spec.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		if matrix == nil {
@@ -243,13 +257,15 @@ func (p *AccessibilityInteractionConnectionProxy) FindAccessibilityNodeInfosByVi
 				_data.WriteString16(viewId)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := bounds.MarshalParcel(_data); _err != nil {
+				if _err := bounds.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 3:
 				_data.WriteInt32(interactionId)
 			case 4:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 5:
 				_data.WriteInt32(flags)
 			case 6:
@@ -258,7 +274,7 @@ func (p *AccessibilityInteractionConnectionProxy) FindAccessibilityNodeInfosByVi
 				_data.WriteInt64(interrogatingTid)
 			case 8:
 				_data.WriteInt32(1)
-				if _err := spec.MarshalParcel(_data); _err != nil {
+				if _err := spec.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 9:
@@ -297,6 +313,10 @@ func (p *AccessibilityInteractionConnectionProxy) FindAccessibilityNodeInfosByTe
 	matrixValues []float32,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAccessibilityInteractionConnection)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccessibilityInteractionConnection, MethodIAccessibilityInteractionConnectionFindAccessibilityNodeInfosByText)
@@ -316,16 +336,18 @@ func (p *AccessibilityInteractionConnectionProxy) FindAccessibilityNodeInfosByTe
 		_data.WriteInt64(accessibilityNodeId)
 		_data.WriteString16(text)
 		_data.WriteInt32(1)
-		if _err := bounds.MarshalParcel(_data); _err != nil {
+		if _err := bounds.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(interactionId)
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(flags)
 		_data.WriteInt32(interrogatingPid)
 		_data.WriteInt64(interrogatingTid)
 		_data.WriteInt32(1)
-		if _err := spec.MarshalParcel(_data); _err != nil {
+		if _err := spec.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		if matrixValues == nil {
@@ -346,13 +368,15 @@ func (p *AccessibilityInteractionConnectionProxy) FindAccessibilityNodeInfosByTe
 				_data.WriteString16(text)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := bounds.MarshalParcel(_data); _err != nil {
+				if _err := bounds.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 3:
 				_data.WriteInt32(interactionId)
 			case 4:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 5:
 				_data.WriteInt32(flags)
 			case 6:
@@ -361,7 +385,7 @@ func (p *AccessibilityInteractionConnectionProxy) FindAccessibilityNodeInfosByTe
 				_data.WriteInt64(interrogatingTid)
 			case 8:
 				_data.WriteInt32(1)
-				if _err := spec.MarshalParcel(_data); _err != nil {
+				if _err := spec.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 9:
@@ -400,6 +424,10 @@ func (p *AccessibilityInteractionConnectionProxy) FindFocus(
 	matrixValues []float32,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAccessibilityInteractionConnection)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccessibilityInteractionConnection, MethodIAccessibilityInteractionConnectionFindFocus)
@@ -419,16 +447,18 @@ func (p *AccessibilityInteractionConnectionProxy) FindFocus(
 		_data.WriteInt64(accessibilityNodeId)
 		_data.WriteInt32(focusType)
 		_data.WriteInt32(1)
-		if _err := bounds.MarshalParcel(_data); _err != nil {
+		if _err := bounds.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(interactionId)
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(flags)
 		_data.WriteInt32(interrogatingPid)
 		_data.WriteInt64(interrogatingTid)
 		_data.WriteInt32(1)
-		if _err := spec.MarshalParcel(_data); _err != nil {
+		if _err := spec.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		if matrixValues == nil {
@@ -449,13 +479,15 @@ func (p *AccessibilityInteractionConnectionProxy) FindFocus(
 				_data.WriteInt32(focusType)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := bounds.MarshalParcel(_data); _err != nil {
+				if _err := bounds.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 3:
 				_data.WriteInt32(interactionId)
 			case 4:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 5:
 				_data.WriteInt32(flags)
 			case 6:
@@ -464,7 +496,7 @@ func (p *AccessibilityInteractionConnectionProxy) FindFocus(
 				_data.WriteInt64(interrogatingTid)
 			case 8:
 				_data.WriteInt32(1)
-				if _err := spec.MarshalParcel(_data); _err != nil {
+				if _err := spec.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 9:
@@ -503,6 +535,10 @@ func (p *AccessibilityInteractionConnectionProxy) FocusSearch(
 	matrixValues []float32,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAccessibilityInteractionConnection)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccessibilityInteractionConnection, MethodIAccessibilityInteractionConnectionFocusSearch)
@@ -522,16 +558,18 @@ func (p *AccessibilityInteractionConnectionProxy) FocusSearch(
 		_data.WriteInt64(accessibilityNodeId)
 		_data.WriteInt32(direction)
 		_data.WriteInt32(1)
-		if _err := bounds.MarshalParcel(_data); _err != nil {
+		if _err := bounds.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(interactionId)
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(flags)
 		_data.WriteInt32(interrogatingPid)
 		_data.WriteInt64(interrogatingTid)
 		_data.WriteInt32(1)
-		if _err := spec.MarshalParcel(_data); _err != nil {
+		if _err := spec.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		if matrixValues == nil {
@@ -552,13 +590,15 @@ func (p *AccessibilityInteractionConnectionProxy) FocusSearch(
 				_data.WriteInt32(direction)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := bounds.MarshalParcel(_data); _err != nil {
+				if _err := bounds.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 3:
 				_data.WriteInt32(interactionId)
 			case 4:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 5:
 				_data.WriteInt32(flags)
 			case 6:
@@ -567,7 +607,7 @@ func (p *AccessibilityInteractionConnectionProxy) FocusSearch(
 				_data.WriteInt64(interrogatingTid)
 			case 8:
 				_data.WriteInt32(1)
-				if _err := spec.MarshalParcel(_data); _err != nil {
+				if _err := spec.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 9:
@@ -604,6 +644,10 @@ func (p *AccessibilityInteractionConnectionProxy) PerformAccessibilityAction(
 	interrogatingTid int64,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAccessibilityInteractionConnection)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccessibilityInteractionConnection, MethodIAccessibilityInteractionConnectionPerformAccessibilityAction)
@@ -621,11 +665,13 @@ func (p *AccessibilityInteractionConnectionProxy) PerformAccessibilityAction(
 		_data.WriteInt64(accessibilityNodeId)
 		_data.WriteInt32(action)
 		_data.WriteInt32(1)
-		if _err := arguments.MarshalParcel(_data); _err != nil {
+		if _err := arguments.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(interactionId)
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(flags)
 		_data.WriteInt32(interrogatingPid)
 		_data.WriteInt64(interrogatingTid)
@@ -639,13 +685,15 @@ func (p *AccessibilityInteractionConnectionProxy) PerformAccessibilityAction(
 				_data.WriteInt32(action)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := arguments.MarshalParcel(_data); _err != nil {
+				if _err := arguments.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 3:
 				_data.WriteInt32(interactionId)
 			case 4:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 5:
 				_data.WriteInt32(flags)
 			case 6:
@@ -704,21 +752,27 @@ func (p *AccessibilityInteractionConnectionProxy) TakeScreenshotOfWindow(
 	callback IAccessibilityInteractionConnectionCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAccessibilityInteractionConnection)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccessibilityInteractionConnection, MethodIAccessibilityInteractionConnectionTakeScreenshotOfWindow)
 	_compiledDescs := []string{
 		"I",
-		"LScreenCapture/ScreenCaptureListener;",
+		"Landroid/window/ScreenCapture$ScreenCaptureListener;",
 		"Landroid/view/accessibility/IAccessibilityInteractionConnectionCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(interactionId)
 		_data.WriteInt32(1)
-		if _err := listener.MarshalParcel(_data); _err != nil {
+		if _err := listener.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -727,11 +781,13 @@ func (p *AccessibilityInteractionConnectionProxy) TakeScreenshotOfWindow(
 				_data.WriteInt32(interactionId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := listener.MarshalParcel(_data); _err != nil {
+				if _err := listener.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -752,6 +808,10 @@ func (p *AccessibilityInteractionConnectionProxy) AttachAccessibilityOverlayToWi
 	callback IAccessibilityInteractionConnectionCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAccessibilityInteractionConnection)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccessibilityInteractionConnection, MethodIAccessibilityInteractionConnectionAttachAccessibilityOverlayToWindow)
@@ -762,24 +822,28 @@ func (p *AccessibilityInteractionConnectionProxy) AttachAccessibilityOverlayToWi
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := sc.MarshalParcel(_data); _err != nil {
+		if _err := sc.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(interactionId)
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := sc.MarshalParcel(_data); _err != nil {
+				if _err := sc.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteInt32(interactionId)
 			case 2:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -839,11 +903,13 @@ func (s *AccessibilityInteractionConnectionStub) OnTransaction(
 		}
 		var _arg_callback IAccessibilityInteractionConnectionCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewAccessibilityInteractionConnectionCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewAccessibilityInteractionConnectionCallbackProxy(_callbackBinder)
+			}
 		}
 		_arg_flags, _err := _data.ReadInt32()
 		if _err != nil {
@@ -929,11 +995,13 @@ func (s *AccessibilityInteractionConnectionStub) OnTransaction(
 		}
 		var _arg_callback IAccessibilityInteractionConnectionCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewAccessibilityInteractionConnectionCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewAccessibilityInteractionConnectionCallbackProxy(_callbackBinder)
+			}
 		}
 		_arg_flags, _err := _data.ReadInt32()
 		if _err != nil {
@@ -1007,11 +1075,13 @@ func (s *AccessibilityInteractionConnectionStub) OnTransaction(
 		}
 		var _arg_callback IAccessibilityInteractionConnectionCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewAccessibilityInteractionConnectionCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewAccessibilityInteractionConnectionCallbackProxy(_callbackBinder)
+			}
 		}
 		_arg_flags, _err := _data.ReadInt32()
 		if _err != nil {
@@ -1085,11 +1155,13 @@ func (s *AccessibilityInteractionConnectionStub) OnTransaction(
 		}
 		var _arg_callback IAccessibilityInteractionConnectionCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewAccessibilityInteractionConnectionCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewAccessibilityInteractionConnectionCallbackProxy(_callbackBinder)
+			}
 		}
 		_arg_flags, _err := _data.ReadInt32()
 		if _err != nil {
@@ -1163,11 +1235,13 @@ func (s *AccessibilityInteractionConnectionStub) OnTransaction(
 		}
 		var _arg_callback IAccessibilityInteractionConnectionCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewAccessibilityInteractionConnectionCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewAccessibilityInteractionConnectionCallbackProxy(_callbackBinder)
+			}
 		}
 		_arg_flags, _err := _data.ReadInt32()
 		if _err != nil {
@@ -1241,11 +1315,13 @@ func (s *AccessibilityInteractionConnectionStub) OnTransaction(
 		}
 		var _arg_callback IAccessibilityInteractionConnectionCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewAccessibilityInteractionConnectionCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewAccessibilityInteractionConnectionCallbackProxy(_callbackBinder)
+			}
 		}
 		_arg_flags, _err := _data.ReadInt32()
 		if _err != nil {
@@ -1286,11 +1362,13 @@ func (s *AccessibilityInteractionConnectionStub) OnTransaction(
 		}
 		var _arg_callback IAccessibilityInteractionConnectionCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewAccessibilityInteractionConnectionCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewAccessibilityInteractionConnectionCallbackProxy(_callbackBinder)
+			}
 		}
 		_err = s.Impl.TakeScreenshotOfWindow(ctx, _arg_interactionId, _arg_listener, _arg_callback)
 		return nil, _err
@@ -1313,11 +1391,13 @@ func (s *AccessibilityInteractionConnectionStub) OnTransaction(
 		}
 		var _arg_callback IAccessibilityInteractionConnectionCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewAccessibilityInteractionConnectionCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewAccessibilityInteractionConnectionCallbackProxy(_callbackBinder)
+			}
 		}
 		_err = s.Impl.AttachAccessibilityOverlayToWindow(ctx, _arg_sc, _arg_interactionId, _arg_callback)
 		return nil, _err

@@ -1,6 +1,7 @@
 package os
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -13,6 +14,7 @@ type AppFuseMount struct {
 var _ parcel.Parcelable = (*AppFuseMount)(nil)
 
 func (s *AppFuseMount) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.MountPointId)

@@ -1,6 +1,7 @@
 package bufferstreams
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,6 +16,7 @@ type Frame struct {
 var _ parcel.Parcelable = (*Frame)(nil)
 
 func (s *Frame) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

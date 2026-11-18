@@ -1,6 +1,7 @@
 package pm
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -18,6 +19,7 @@ type SharedLibraryInfo struct {
 var _ parcel.Parcelable = (*SharedLibraryInfo)(nil)
 
 func (s *SharedLibraryInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteString(s.Path)

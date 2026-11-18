@@ -96,6 +96,10 @@ func (p *JobSchedulerProxy) Schedule(
 ) (int32, error) {
 	var _result int32
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIJobScheduler)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIJobScheduler, MethodIJobSchedulerSchedule)
@@ -106,7 +110,7 @@ func (p *JobSchedulerProxy) Schedule(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(namespace)
 		_data.WriteInt32(1)
-		if _err := job.MarshalParcel(_data); _err != nil {
+		if _err := job.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -117,7 +121,7 @@ func (p *JobSchedulerProxy) Schedule(
 				_data.WriteString16(namespace)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := job.MarshalParcel(_data); _err != nil {
+				if _err := job.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -134,6 +138,11 @@ func (p *JobSchedulerProxy) Schedule(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -143,6 +152,7 @@ func (p *JobSchedulerProxy) Schedule(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -154,6 +164,10 @@ func (p *JobSchedulerProxy) Enqueue(
 ) (int32, error) {
 	var _result int32
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIJobScheduler)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIJobScheduler, MethodIJobSchedulerEnqueue)
@@ -165,11 +179,11 @@ func (p *JobSchedulerProxy) Enqueue(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(namespace)
 		_data.WriteInt32(1)
-		if _err := job.MarshalParcel(_data); _err != nil {
+		if _err := job.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(1)
-		if _err := work.MarshalParcel(_data); _err != nil {
+		if _err := work.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -180,12 +194,12 @@ func (p *JobSchedulerProxy) Enqueue(
 				_data.WriteString16(namespace)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := job.MarshalParcel(_data); _err != nil {
+				if _err := job.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 2:
 				_data.WriteInt32(1)
-				if _err := work.MarshalParcel(_data); _err != nil {
+				if _err := work.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -202,6 +216,11 @@ func (p *JobSchedulerProxy) Enqueue(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -211,6 +230,7 @@ func (p *JobSchedulerProxy) Enqueue(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -224,6 +244,10 @@ func (p *JobSchedulerProxy) ScheduleAsPackage(
 	var _result int32
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIJobScheduler)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIJobScheduler, MethodIJobSchedulerScheduleAsPackage)
@@ -237,7 +261,7 @@ func (p *JobSchedulerProxy) ScheduleAsPackage(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(namespace)
 		_data.WriteInt32(1)
-		if _err := job.MarshalParcel(_data); _err != nil {
+		if _err := job.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(packageName)
@@ -251,7 +275,7 @@ func (p *JobSchedulerProxy) ScheduleAsPackage(
 				_data.WriteString16(namespace)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := job.MarshalParcel(_data); _err != nil {
+				if _err := job.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 2:
@@ -274,6 +298,11 @@ func (p *JobSchedulerProxy) ScheduleAsPackage(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -283,6 +312,7 @@ func (p *JobSchedulerProxy) ScheduleAsPackage(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -403,6 +433,10 @@ func (p *JobSchedulerProxy) GetAllPendingJobs(
 ) (map[string]pm.ParceledListSlice, error) {
 	var _result map[string]pm.ParceledListSlice
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIJobScheduler)
 
@@ -416,6 +450,11 @@ func (p *JobSchedulerProxy) GetAllPendingJobs(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -444,6 +483,7 @@ func (p *JobSchedulerProxy) GetAllPendingJobs(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -453,6 +493,10 @@ func (p *JobSchedulerProxy) GetAllPendingJobsInNamespace(
 ) (pm.ParceledListSlice, error) {
 	var _result pm.ParceledListSlice
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIJobScheduler)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIJobScheduler, MethodIJobSchedulerGetAllPendingJobsInNamespace)
@@ -481,6 +525,11 @@ func (p *JobSchedulerProxy) GetAllPendingJobsInNamespace(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -495,6 +544,7 @@ func (p *JobSchedulerProxy) GetAllPendingJobsInNamespace(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -505,6 +555,10 @@ func (p *JobSchedulerProxy) GetPendingJob(
 ) (JobInfo, error) {
 	var _result JobInfo
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIJobScheduler)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIJobScheduler, MethodIJobSchedulerGetPendingJob)
@@ -537,6 +591,11 @@ func (p *JobSchedulerProxy) GetPendingJob(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -551,6 +610,7 @@ func (p *JobSchedulerProxy) GetPendingJob(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -602,6 +662,7 @@ func (p *JobSchedulerProxy) GetPendingJobReason(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -648,6 +709,7 @@ func (p *JobSchedulerProxy) CanRunUserInitiatedJobs(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -699,6 +761,7 @@ func (p *JobSchedulerProxy) HasRunUserInitiatedJobsPermission(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -707,6 +770,10 @@ func (p *JobSchedulerProxy) GetStartedJobs(
 ) ([]JobInfo, error) {
 	var _result []JobInfo
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIJobScheduler)
 
@@ -720,6 +787,11 @@ func (p *JobSchedulerProxy) GetStartedJobs(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -747,6 +819,7 @@ func (p *JobSchedulerProxy) GetStartedJobs(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -782,6 +855,7 @@ func (p *JobSchedulerProxy) GetAllJobSnapshots(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -790,6 +864,10 @@ func (p *JobSchedulerProxy) RegisterUserVisibleJobObserver(
 	observer IUserVisibleJobObserver,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIJobScheduler)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIJobScheduler, MethodIJobSchedulerRegisterUserVisibleJobObserver)
@@ -797,13 +875,17 @@ func (p *JobSchedulerProxy) RegisterUserVisibleJobObserver(
 		"Landroid/app/job/IUserVisibleJobObserver;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, observer.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(observer), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, observer.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(observer), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -818,6 +900,11 @@ func (p *JobSchedulerProxy) RegisterUserVisibleJobObserver(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -831,6 +918,10 @@ func (p *JobSchedulerProxy) UnregisterUserVisibleJobObserver(
 	observer IUserVisibleJobObserver,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIJobScheduler)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIJobScheduler, MethodIJobSchedulerUnregisterUserVisibleJobObserver)
@@ -838,13 +929,17 @@ func (p *JobSchedulerProxy) UnregisterUserVisibleJobObserver(
 		"Landroid/app/job/IUserVisibleJobObserver;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, observer.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(observer), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, observer.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(observer), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -859,6 +954,11 @@ func (p *JobSchedulerProxy) UnregisterUserVisibleJobObserver(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -960,12 +1060,23 @@ func (s *JobSchedulerStub) OnTransaction(
 		}
 		_result, _err := s.Impl.Schedule(ctx, _arg_namespace, _arg_job)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIJobSchedulerEnqueue:
 		_arg_namespace, _err := _data.ReadString16()
@@ -998,12 +1109,23 @@ func (s *JobSchedulerStub) OnTransaction(
 		}
 		_result, _err := s.Impl.Enqueue(ctx, _arg_namespace, _arg_job, _arg_work)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIJobSchedulerScheduleAsPackage:
 		_arg_namespace, _err := _data.ReadString16()
@@ -1035,12 +1157,23 @@ func (s *JobSchedulerStub) OnTransaction(
 		}
 		_result, _err := s.Impl.ScheduleAsPackage(ctx, _arg_namespace, _arg_job, _arg_packageName, _arg_tag)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIJobSchedulerCancel:
 		_arg_namespace, _err := _data.ReadString16()
@@ -1084,8 +1217,18 @@ func (s *JobSchedulerStub) OnTransaction(
 	case TransactionIJobSchedulerGetAllPendingJobs:
 		_result, _err := s.Impl.GetAllPendingJobs(ctx)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
@@ -1096,11 +1239,12 @@ func (s *JobSchedulerStub) OnTransaction(
 			for _k, _v := range _result {
 				_reply.WriteString16(_k)
 				_reply.WriteInt32(1)
-				if _err := _v.MarshalParcel(_reply); _err != nil {
+				if _err := _v.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIJobSchedulerGetAllPendingJobsInNamespace:
 		_arg_namespace, _err := _data.ReadString16()
@@ -1109,15 +1253,26 @@ func (s *JobSchedulerStub) OnTransaction(
 		}
 		_result, _err := s.Impl.GetAllPendingJobsInNamespace(ctx, _arg_namespace)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIJobSchedulerGetPendingJob:
 		_arg_namespace, _err := _data.ReadString16()
@@ -1130,15 +1285,26 @@ func (s *JobSchedulerStub) OnTransaction(
 		}
 		_result, _err := s.Impl.GetPendingJob(ctx, _arg_namespace, _arg_jobId)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIJobSchedulerGetPendingJobReason:
 		_arg_namespace, _err := _data.ReadString16()
@@ -1192,8 +1358,18 @@ func (s *JobSchedulerStub) OnTransaction(
 	case TransactionIJobSchedulerGetStartedJobs:
 		_result, _err := s.Impl.GetStartedJobs(ctx)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
@@ -1203,11 +1379,12 @@ func (s *JobSchedulerStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIJobSchedulerGetAllJobSnapshots:
 		_result, _err := s.Impl.GetAllJobSnapshots(ctx)
@@ -1218,43 +1395,69 @@ func (s *JobSchedulerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
 	case TransactionIJobSchedulerRegisterUserVisibleJobObserver:
 		var _arg_observer IUserVisibleJobObserver
 		{
-			_observerHandle, _err := _data.ReadStrongBinder()
+			_observerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_observer = NewUserVisibleJobObserverProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _observerHandle))
+			if _observerBinder != nil {
+				_arg_observer = NewUserVisibleJobObserverProxy(_observerBinder)
+			}
 		}
 		_err := s.Impl.RegisterUserVisibleJobObserver(ctx, _arg_observer)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIJobSchedulerUnregisterUserVisibleJobObserver:
 		var _arg_observer IUserVisibleJobObserver
 		{
-			_observerHandle, _err := _data.ReadStrongBinder()
+			_observerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_observer = NewUserVisibleJobObserverProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _observerHandle))
+			if _observerBinder != nil {
+				_arg_observer = NewUserVisibleJobObserverProxy(_observerBinder)
+			}
 		}
 		_err := s.Impl.UnregisterUserVisibleJobObserver(ctx, _arg_observer)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIJobSchedulerNotePendingUserRequestedAppStop:
 		_arg_packageName, _err := _data.ReadString16()

@@ -1,6 +1,7 @@
 package usage
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,6 +16,7 @@ type CacheQuotaHint struct {
 var _ parcel.Parcelable = (*CacheQuotaHint)(nil)
 
 func (s *CacheQuotaHint) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteString16(s.Uuid)

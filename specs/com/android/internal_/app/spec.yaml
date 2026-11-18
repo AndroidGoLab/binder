@@ -13,29 +13,47 @@ interfaces:
             - name: op
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: attributionTag
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: virtualDeviceId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: active
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: attributionFlags
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: attributionChainId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IAppOpsAsyncNotedCallback
       descriptor: com.android.internal.app.IAppOpsAsyncNotedCallback
       oneway: true
@@ -46,9 +64,15 @@ interfaces:
             - name: op
               type:
                 name: AsyncNotedAppOp
+                binding:
+                    canonical: android.app.AsyncNotedAppOp
+                    package: android.app
+                    type: AsyncNotedAppOp
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IAppOpsCallback
       descriptor: com.android.internal.app.IAppOpsCallback
       oneway: true
@@ -59,17 +83,27 @@ interfaces:
             - name: op
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: persistentDeviceId
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IAppOpsNotedCallback
       descriptor: com.android.internal.app.IAppOpsNotedCallback
       oneway: true
@@ -80,26 +114,42 @@ interfaces:
             - name: op
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: attributionTag
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: virtualDeviceId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: flags
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: mode
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IAppOpsService
       descriptor: com.android.internal.app.IAppOpsService
       methods:
@@ -109,104 +159,168 @@ interfaces:
             - name: code
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: noteOperation
           transaction_code_offset: 1
           params:
             - name: code
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: attributionTag
               type:
                 name: String
+                binding:
+                    canonical: String
               annotations:
                 - nullable
             - name: shouldCollectAsyncNotedOp
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: message
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: shouldCollectMessage
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: SyncNotedAppOp
+            binding:
+                canonical: android.app.SyncNotedAppOp
+                package: android.app
+                type: SyncNotedAppOp
         - name: startOperation
           transaction_code_offset: 2
           params:
             - name: clientId
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
             - name: code
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: attributionTag
               type:
                 name: String
+                binding:
+                    canonical: String
               annotations:
                 - nullable
             - name: startIfModeDefault
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: shouldCollectAsyncNotedOp
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: message
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: shouldCollectMessage
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: attributionFlags
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: attributionChainId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: SyncNotedAppOp
+            binding:
+                canonical: android.app.SyncNotedAppOp
+                package: android.app
+                type: SyncNotedAppOp
         - name: finishOperation
           transaction_code_offset: 3
           params:
             - name: clientId
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
             - name: code
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: attributionTag
               type:
                 name: String
+                binding:
+                    canonical: String
               annotations:
                 - nullable
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - UnsupportedAppUsage
         - name: startWatchingMode
@@ -215,203 +329,341 @@ interfaces:
             - name: op
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: callback
               type:
                 name: IAppOpsCallback
+                binding:
+                    canonical: com.android.internal.app.IAppOpsCallback
+                    package: com.android.internal.app
+                    type: IAppOpsCallback
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: stopWatchingMode
           transaction_code_offset: 5
           params:
             - name: callback
               type:
                 name: IAppOpsCallback
+                binding:
+                    canonical: com.android.internal.app.IAppOpsCallback
+                    package: com.android.internal.app
+                    type: IAppOpsCallback
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: permissionToOpCode
           transaction_code_offset: 6
           params:
             - name: permission
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: checkAudioOperation
           transaction_code_offset: 7
           params:
             - name: code
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: usage
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: shouldCollectNotes
           transaction_code_offset: 8
           params:
             - name: opCode
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: setCameraAudioRestriction
           transaction_code_offset: 9
           params:
             - name: mode
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: startWatchingModeWithFlags
           transaction_code_offset: 10
           params:
             - name: op
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: flags
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: callback
               type:
                 name: IAppOpsCallback
+                binding:
+                    canonical: com.android.internal.app.IAppOpsCallback
+                    package: com.android.internal.app
+                    type: IAppOpsCallback
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: noteProxyOperation
           transaction_code_offset: 11
           params:
             - name: code
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: attributionSource
               type:
                 name: AttributionSource
+                binding:
+                    canonical: android.content.AttributionSource
+                    package: android.content
+                    type: AttributionSource
               direction: in
             - name: shouldCollectAsyncNotedOp
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: message
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: shouldCollectMessage
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: skipProxyOperation
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: SyncNotedAppOp
+            binding:
+                canonical: android.app.SyncNotedAppOp
+                package: android.app
+                type: SyncNotedAppOp
         - name: startProxyOperation
           transaction_code_offset: 12
           params:
             - name: clientId
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
             - name: code
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: attributionSource
               type:
                 name: AttributionSource
+                binding:
+                    canonical: android.content.AttributionSource
+                    package: android.content
+                    type: AttributionSource
               direction: in
             - name: startIfModeDefault
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: shouldCollectAsyncNotedOp
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: message
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: shouldCollectMessage
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: skipProxyOperation
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: proxyAttributionFlags
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: proxiedAttributionFlags
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: attributionChainId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: SyncNotedAppOp
+            binding:
+                canonical: android.app.SyncNotedAppOp
+                package: android.app
+                type: SyncNotedAppOp
         - name: finishProxyOperation
           transaction_code_offset: 13
           params:
             - name: clientId
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
             - name: code
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: attributionSource
               type:
                 name: AttributionSource
+                binding:
+                    canonical: android.content.AttributionSource
+                    package: android.content
+                    type: AttributionSource
               direction: in
             - name: skipProxyOperation
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: checkPackage
           transaction_code_offset: 14
           params:
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: collectRuntimeAppOpAccessMessage
           transaction_code_offset: 15
           return_type:
             name: RuntimeAppOpAccessMessage
+            binding:
+                canonical: android.app.RuntimeAppOpAccessMessage
+                package: android.app
+                type: RuntimeAppOpAccessMessage
         - name: reportRuntimeAppOpAccessMessageAndGetConfig
           transaction_code_offset: 16
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: appOp
               type:
                 name: SyncNotedAppOp
+                binding:
+                    canonical: android.app.SyncNotedAppOp
+                    package: android.app
+                    type: SyncNotedAppOp
               direction: in
             - name: message
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: MessageSamplingConfig
+            binding:
+                canonical: com.android.internal.app.MessageSamplingConfig
+                package: com.android.internal.app
+                type: MessageSamplingConfig
         - name: getPackagesForOps
           transaction_code_offset: 17
           params:
             - name: ops
               type:
                 name: int
+                binding:
+                    canonical: int
                 is_array: true
               direction: in
           return_type:
             name: List
+            binding:
+                canonical: List
             type_args:
                 - name: AppOpsManager.PackageOps
+                  binding:
+                    canonical: android.app.AppOpsManager.PackageOps
+                    package: android.app
+                    type: AppOpsManager.PackageOps
           annotations:
             - UnsupportedAppUsage
         - name: getOpsForPackage
@@ -420,18 +672,30 @@ interfaces:
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: ops
               type:
                 name: int
+                binding:
+                    canonical: int
                 is_array: true
               direction: in
           return_type:
             name: List
+            binding:
+                canonical: List
             type_args:
                 - name: AppOpsManager.PackageOps
+                  binding:
+                    canonical: android.app.AppOpsManager.PackageOps
+                    package: android.app
+                    type: AppOpsManager.PackageOps
           annotations:
             - UnsupportedAppUsage
         - name: getHistoricalOps
@@ -440,86 +704,142 @@ interfaces:
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: attributionTag
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: ops
               type:
                 name: List
+                binding:
+                    canonical: List
                 type_args:
                     - name: String
+                      binding:
+                        canonical: String
               direction: in
             - name: historyFlags
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: filter
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: beginTimeMillis
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: endTimeMillis
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: flags
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: callback
               type:
                 name: RemoteCallback
+                binding:
+                    canonical: android.os.RemoteCallback
+                    package: android.os
+                    type: RemoteCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getHistoricalOpsFromDiskRaw
           transaction_code_offset: 20
           params:
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: attributionTag
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: ops
               type:
                 name: List
+                binding:
+                    canonical: List
                 type_args:
                     - name: String
+                      binding:
+                        canonical: String
               direction: in
             - name: historyFlags
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: filter
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: beginTimeMillis
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: endTimeMillis
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: flags
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: callback
               type:
                 name: RemoteCallback
+                binding:
+                    canonical: android.os.RemoteCallback
+                    package: android.os
+                    type: RemoteCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: offsetHistory
           transaction_code_offset: 21
           params:
             - name: duration
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: setHistoryParameters
@@ -528,14 +848,22 @@ interfaces:
             - name: mode
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: baseSnapshotInterval
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: compressionStep
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: addHistoricalOps
@@ -544,15 +872,23 @@ interfaces:
             - name: ops
               type:
                 name: AppOpsManager.HistoricalOps
+                binding:
+                    canonical: android.app.AppOpsManager.HistoricalOps
+                    package: android.app
+                    type: AppOpsManager.HistoricalOps
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: resetHistoryParameters
           transaction_code_offset: 24
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: resetPackageOpsNoHistory
@@ -561,14 +897,20 @@ interfaces:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: clearHistory
           transaction_code_offset: 26
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: rebootHistory
@@ -577,8 +919,12 @@ interfaces:
             - name: offlineDurationMillis
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: getUidOps
@@ -587,46 +933,74 @@ interfaces:
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: ops
               type:
                 name: int
+                binding:
+                    canonical: int
                 is_array: true
               direction: in
           return_type:
             name: List
+            binding:
+                canonical: List
             type_args:
                 - name: AppOpsManager.PackageOps
+                  binding:
+                    canonical: android.app.AppOpsManager.PackageOps
+                    package: android.app
+                    type: AppOpsManager.PackageOps
         - name: setUidMode
           transaction_code_offset: 29
           params:
             - name: code
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: mode
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setMode
           transaction_code_offset: 30
           params:
             - name: code
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: mode
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - UnsupportedAppUsage
         - name: resetAllModes
@@ -635,11 +1009,17 @@ interfaces:
             - name: reqUserId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: reqPackageName
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - UnsupportedAppUsage
         - name: setAudioRestriction
@@ -648,469 +1028,769 @@ interfaces:
             - name: code
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: usage
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: mode
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: exceptionPackages
               type:
                 name: String
+                binding:
+                    canonical: String
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setUserRestrictions
           transaction_code_offset: 33
           params:
             - name: restrictions
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
             - name: token
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
             - name: userHandle
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setUserRestriction
           transaction_code_offset: 34
           params:
             - name: code
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: restricted
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: token
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
             - name: userHandle
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: excludedPackageTags
               type:
                 name: PackageTagsList
+                binding:
+                    canonical: android.os.PackageTagsList
+                    package: android.os
+                    type: PackageTagsList
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: removeUser
           transaction_code_offset: 35
           params:
             - name: userHandle
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: startWatchingActive
           transaction_code_offset: 36
           params:
             - name: ops
               type:
                 name: int
+                binding:
+                    canonical: int
                 is_array: true
               direction: in
             - name: callback
               type:
                 name: IAppOpsActiveCallback
+                binding:
+                    canonical: com.android.internal.app.IAppOpsActiveCallback
+                    package: com.android.internal.app
+                    type: IAppOpsActiveCallback
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: stopWatchingActive
           transaction_code_offset: 37
           params:
             - name: callback
               type:
                 name: IAppOpsActiveCallback
+                binding:
+                    canonical: com.android.internal.app.IAppOpsActiveCallback
+                    package: com.android.internal.app
+                    type: IAppOpsActiveCallback
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: isOperationActive
           transaction_code_offset: 38
           params:
             - name: code
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: isProxying
           transaction_code_offset: 39
           params:
             - name: op
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: proxyPackageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: proxyAttributionTag
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: proxiedUid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: proxiedPackageName
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: startWatchingStarted
           transaction_code_offset: 40
           params:
             - name: ops
               type:
                 name: int
+                binding:
+                    canonical: int
                 is_array: true
               direction: in
             - name: callback
               type:
                 name: IAppOpsStartedCallback
+                binding:
+                    canonical: com.android.internal.app.IAppOpsStartedCallback
+                    package: com.android.internal.app
+                    type: IAppOpsStartedCallback
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: stopWatchingStarted
           transaction_code_offset: 41
           params:
             - name: callback
               type:
                 name: IAppOpsStartedCallback
+                binding:
+                    canonical: com.android.internal.app.IAppOpsStartedCallback
+                    package: com.android.internal.app
+                    type: IAppOpsStartedCallback
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: startWatchingNoted
           transaction_code_offset: 42
           params:
             - name: ops
               type:
                 name: int
+                binding:
+                    canonical: int
                 is_array: true
               direction: in
             - name: callback
               type:
                 name: IAppOpsNotedCallback
+                binding:
+                    canonical: com.android.internal.app.IAppOpsNotedCallback
+                    package: com.android.internal.app
+                    type: IAppOpsNotedCallback
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: stopWatchingNoted
           transaction_code_offset: 43
           params:
             - name: callback
               type:
                 name: IAppOpsNotedCallback
+                binding:
+                    canonical: com.android.internal.app.IAppOpsNotedCallback
+                    package: com.android.internal.app
+                    type: IAppOpsNotedCallback
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: startWatchingAsyncNoted
           transaction_code_offset: 44
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: callback
               type:
                 name: IAppOpsAsyncNotedCallback
+                binding:
+                    canonical: com.android.internal.app.IAppOpsAsyncNotedCallback
+                    package: com.android.internal.app
+                    type: IAppOpsAsyncNotedCallback
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: stopWatchingAsyncNoted
           transaction_code_offset: 45
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: callback
               type:
                 name: IAppOpsAsyncNotedCallback
+                binding:
+                    canonical: com.android.internal.app.IAppOpsAsyncNotedCallback
+                    package: com.android.internal.app
+                    type: IAppOpsAsyncNotedCallback
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: extractAsyncOps
           transaction_code_offset: 46
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: List
+            binding:
+                canonical: List
             type_args:
                 - name: AsyncNotedAppOp
+                  binding:
+                    canonical: android.app.AsyncNotedAppOp
+                    package: android.app
+                    type: AsyncNotedAppOp
         - name: checkOperationRaw
           transaction_code_offset: 47
           params:
             - name: code
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: attributionTag
               type:
                 name: String
+                binding:
+                    canonical: String
               annotations:
                 - nullable
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: reloadNonHistoricalState
           transaction_code_offset: 48
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: collectNoteOpCallsForValidation
           transaction_code_offset: 49
           params:
             - name: stackTrace
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: op
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: version
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: noteProxyOperationWithState
           transaction_code_offset: 50
           params:
             - name: code
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: attributionSourceStateState
               type:
                 name: AttributionSourceState
+                binding:
+                    canonical: android.content.AttributionSourceState
+                    package: android.content
+                    type: AttributionSourceState
               direction: in
             - name: shouldCollectAsyncNotedOp
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: message
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: shouldCollectMessage
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: skipProxyOperation
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: SyncNotedAppOp
+            binding:
+                canonical: android.app.SyncNotedAppOp
+                package: android.app
+                type: SyncNotedAppOp
         - name: startProxyOperationWithState
           transaction_code_offset: 51
           params:
             - name: clientId
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
             - name: code
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: attributionSourceStateState
               type:
                 name: AttributionSourceState
+                binding:
+                    canonical: android.content.AttributionSourceState
+                    package: android.content
+                    type: AttributionSourceState
               direction: in
             - name: startIfModeDefault
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: shouldCollectAsyncNotedOp
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: message
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: shouldCollectMessage
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: skipProxyOperation
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: proxyAttributionFlags
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: proxiedAttributionFlags
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: attributionChainId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: SyncNotedAppOp
+            binding:
+                canonical: android.app.SyncNotedAppOp
+                package: android.app
+                type: SyncNotedAppOp
         - name: finishProxyOperationWithState
           transaction_code_offset: 52
           params:
             - name: clientId
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
             - name: code
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: attributionSourceStateState
               type:
                 name: AttributionSourceState
+                binding:
+                    canonical: android.content.AttributionSourceState
+                    package: android.content
+                    type: AttributionSourceState
               direction: in
             - name: skipProxyOperation
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: checkOperationRawForDevice
           transaction_code_offset: 53
           params:
             - name: code
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: attributionTag
               type:
                 name: String
+                binding:
+                    canonical: String
               annotations:
                 - nullable
             - name: virtualDeviceId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: checkOperationForDevice
           transaction_code_offset: 54
           params:
             - name: code
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: virtualDeviceId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: noteOperationForDevice
           transaction_code_offset: 55
           params:
             - name: code
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: attributionTag
               type:
                 name: String
+                binding:
+                    canonical: String
               annotations:
                 - nullable
             - name: virtualDeviceId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: shouldCollectAsyncNotedOp
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: message
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: shouldCollectMessage
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: SyncNotedAppOp
+            binding:
+                canonical: android.app.SyncNotedAppOp
+                package: android.app
+                type: SyncNotedAppOp
         - name: startOperationForDevice
           transaction_code_offset: 56
           params:
             - name: clientId
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
             - name: code
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: attributionTag
               type:
                 name: String
+                binding:
+                    canonical: String
               annotations:
                 - nullable
             - name: virtualDeviceId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: startIfModeDefault
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: shouldCollectAsyncNotedOp
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: message
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: shouldCollectMessage
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: attributionFlags
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: attributionChainId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: SyncNotedAppOp
+            binding:
+                canonical: android.app.SyncNotedAppOp
+                package: android.app
+                type: SyncNotedAppOp
         - name: finishOperationForDevice
           transaction_code_offset: 57
           params:
             - name: clientId
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
             - name: code
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: attributionTag
               type:
                 name: String
+                binding:
+                    canonical: String
               annotations:
                 - nullable
             - name: virtualDeviceId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getPackagesForOpsForDevice
           transaction_code_offset: 58
           params:
             - name: ops
               type:
                 name: int
+                binding:
+                    canonical: int
                 is_array: true
               direction: in
             - name: persistentDeviceId
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: List
+            binding:
+                canonical: List
             type_args:
                 - name: AppOpsManager.PackageOps
+                  binding:
+                    canonical: android.app.AppOpsManager.PackageOps
+                    package: android.app
+                    type: AppOpsManager.PackageOps
     - name: IAppOpsStartedCallback
       descriptor: com.android.internal.app.IAppOpsStartedCallback
       oneway: true
@@ -1121,35 +1801,57 @@ interfaces:
             - name: op
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: attributionTag
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: virtualDeviceId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: flags
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: mode
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: startedType
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: attributionFlags
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: attributionChainId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IBatteryStats
       descriptor: com.android.internal.app.IBatteryStats
       methods:
@@ -1159,11 +1861,17 @@ interfaces:
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: sensor
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: noteStopSensor
@@ -1172,11 +1880,17 @@ interfaces:
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: sensor
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: noteStartVideo
@@ -1185,8 +1899,12 @@ interfaces:
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: noteStopVideo
@@ -1195,8 +1913,12 @@ interfaces:
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: noteStartAudio
@@ -1206,8 +1928,12 @@ interfaces:
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: noteStopAudio
@@ -1217,14 +1943,20 @@ interfaces:
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: noteResetVideo
           transaction_code_offset: 6
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: noteResetAudio
@@ -1232,6 +1964,8 @@ interfaces:
           oneway: true
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: noteFlashlightOn
@@ -1240,8 +1974,12 @@ interfaces:
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: noteFlashlightOff
@@ -1250,8 +1988,12 @@ interfaces:
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: noteStartCamera
@@ -1260,8 +2002,12 @@ interfaces:
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: noteStopCamera
@@ -1270,20 +2016,28 @@ interfaces:
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: noteResetCamera
           transaction_code_offset: 12
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: noteResetFlashlight
           transaction_code_offset: 13
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: noteWakeupSensorEvent
@@ -1292,33 +2046,55 @@ interfaces:
             - name: elapsedNanos
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: handle
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getBatteryUsageStats
           transaction_code_offset: 15
           params:
             - name: queries
               type:
                 name: List
+                binding:
+                    canonical: List
                 type_args:
                     - name: BatteryUsageStatsQuery
+                      binding:
+                        canonical: android.os.BatteryUsageStatsQuery
+                        package: android.os
+                        type: BatteryUsageStatsQuery
               direction: in
           return_type:
             name: List
+            binding:
+                canonical: List
             type_args:
                 - name: BatteryUsageStats
+                  binding:
+                    canonical: android.os.BatteryUsageStats
+                    package: android.os
+                    type: BatteryUsageStats
           annotations:
             - EnforcePermission
         - name: isCharging
           transaction_code_offset: 16
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
           annotations:
             - UnsupportedAppUsage
             - RequiresNoPermission
@@ -1326,12 +2102,16 @@ interfaces:
           transaction_code_offset: 17
           return_type:
             name: long
+            binding:
+                canonical: long
           annotations:
             - RequiresNoPermission
         - name: computeChargeTimeRemaining
           transaction_code_offset: 18
           return_type:
             name: long
+            binding:
+                canonical: long
           annotations:
             - UnsupportedAppUsage
             - RequiresNoPermission
@@ -1339,12 +2119,16 @@ interfaces:
           transaction_code_offset: 19
           return_type:
             name: long
+            binding:
+                canonical: long
           annotations:
             - EnforcePermission
         - name: getScreenOffDischargeMah
           transaction_code_offset: 20
           return_type:
             name: long
+            binding:
+                canonical: long
           annotations:
             - EnforcePermission
         - name: noteEvent
@@ -1353,14 +2137,22 @@ interfaces:
             - name: code
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: name
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: noteSyncStart
@@ -1369,11 +2161,17 @@ interfaces:
             - name: name
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: noteSyncFinish
@@ -1382,11 +2180,17 @@ interfaces:
             - name: name
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: noteJobStart
@@ -1395,11 +2199,17 @@ interfaces:
             - name: name
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: noteJobFinish
@@ -1408,14 +2218,22 @@ interfaces:
             - name: name
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: stopReason
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: noteStartWakelock
@@ -1424,23 +2242,37 @@ interfaces:
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: pid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: name
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: historyName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: type
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: unimportantForLogging
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: noteStopWakelock
@@ -1449,20 +2281,32 @@ interfaces:
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: pid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: name
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: historyName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: type
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: noteStartWakelockFromSource
@@ -1471,24 +2315,40 @@ interfaces:
             - name: ws
               type:
                 name: WorkSource
+                binding:
+                    canonical: android.os.WorkSource
+                    package: android.os
+                    type: WorkSource
               direction: in
             - name: pid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: name
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: historyName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: type
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: unimportantForLogging
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: noteChangeWakelockFromSource
@@ -1497,40 +2357,68 @@ interfaces:
             - name: ws
               type:
                 name: WorkSource
+                binding:
+                    canonical: android.os.WorkSource
+                    package: android.os
+                    type: WorkSource
               direction: in
             - name: pid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: name
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: histyoryName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: type
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: newWs
               type:
                 name: WorkSource
+                binding:
+                    canonical: android.os.WorkSource
+                    package: android.os
+                    type: WorkSource
               direction: in
             - name: newPid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: newName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: newHistoryName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: newType
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: newUnimportantForLogging
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: noteStopWakelockFromSource
@@ -1539,21 +2427,35 @@ interfaces:
             - name: ws
               type:
                 name: WorkSource
+                binding:
+                    canonical: android.os.WorkSource
+                    package: android.os
+                    type: WorkSource
               direction: in
             - name: pid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: name
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: historyName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: type
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: noteLongPartialWakelockStart
@@ -1562,14 +2464,22 @@ interfaces:
             - name: name
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: historyName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: noteLongPartialWakelockStartFromSource
@@ -1578,15 +2488,25 @@ interfaces:
             - name: name
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: historyName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: workSource
               type:
                 name: WorkSource
+                binding:
+                    canonical: android.os.WorkSource
+                    package: android.os
+                    type: WorkSource
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: noteLongPartialWakelockFinish
@@ -1595,14 +2515,22 @@ interfaces:
             - name: name
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: historyName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: noteLongPartialWakelockFinishFromSource
@@ -1611,15 +2539,25 @@ interfaces:
             - name: name
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: historyName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: workSource
               type:
                 name: WorkSource
+                binding:
+                    canonical: android.os.WorkSource
+                    package: android.os
+                    type: WorkSource
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: noteVibratorOn
@@ -1628,11 +2566,17 @@ interfaces:
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: durationMillis
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: noteVibratorOff
@@ -1641,8 +2585,12 @@ interfaces:
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: noteGpsChanged
@@ -1651,13 +2599,23 @@ interfaces:
             - name: oldSource
               type:
                 name: WorkSource
+                binding:
+                    canonical: android.os.WorkSource
+                    package: android.os
+                    type: WorkSource
               direction: in
             - name: newSource
               type:
                 name: WorkSource
+                binding:
+                    canonical: android.os.WorkSource
+                    package: android.os
+                    type: WorkSource
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: noteGpsSignalQuality
@@ -1666,8 +2624,12 @@ interfaces:
             - name: signalLevel
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: noteScreenState
@@ -1676,8 +2638,12 @@ interfaces:
             - name: state
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: noteScreenBrightness
@@ -1686,8 +2652,12 @@ interfaces:
             - name: brightness
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: noteUserActivity
@@ -1696,11 +2666,17 @@ interfaces:
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: event
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: noteWakeUp
@@ -1709,11 +2685,17 @@ interfaces:
             - name: reason
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: reasonUid
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: noteInteractive
@@ -1722,8 +2704,12 @@ interfaces:
             - name: interactive
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: noteConnectivityChanged
@@ -1732,11 +2718,17 @@ interfaces:
             - name: type
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: extra
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: noteMobileRadioPowerState
@@ -1745,26 +2737,38 @@ interfaces:
             - name: powerState
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: timestampNs
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: notePhoneOn
           transaction_code_offset: 46
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: notePhoneOff
           transaction_code_offset: 47
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: notePhoneSignalStrength
@@ -1773,9 +2777,15 @@ interfaces:
             - name: signalStrength
               type:
                 name: SignalStrength
+                binding:
+                    canonical: android.telephony.SignalStrength
+                    package: android.telephony
+                    type: SignalStrength
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: notePhoneDataConnectionState
@@ -1784,20 +2794,32 @@ interfaces:
             - name: dataType
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: hasData
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: serviceType
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: nrState
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: nrFrequency
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: notePhoneState
@@ -1806,20 +2828,28 @@ interfaces:
             - name: phoneState
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: noteWifiOn
           transaction_code_offset: 51
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: noteWifiOff
           transaction_code_offset: 52
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: noteWifiRunning
@@ -1828,9 +2858,15 @@ interfaces:
             - name: ws
               type:
                 name: WorkSource
+                binding:
+                    canonical: android.os.WorkSource
+                    package: android.os
+                    type: WorkSource
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: noteWifiRunningChanged
@@ -1839,13 +2875,23 @@ interfaces:
             - name: oldWs
               type:
                 name: WorkSource
+                binding:
+                    canonical: android.os.WorkSource
+                    package: android.os
+                    type: WorkSource
               direction: in
             - name: newWs
               type:
                 name: WorkSource
+                binding:
+                    canonical: android.os.WorkSource
+                    package: android.os
+                    type: WorkSource
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: noteWifiStopped
@@ -1854,9 +2900,15 @@ interfaces:
             - name: ws
               type:
                 name: WorkSource
+                binding:
+                    canonical: android.os.WorkSource
+                    package: android.os
+                    type: WorkSource
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: noteWifiState
@@ -1865,11 +2917,17 @@ interfaces:
             - name: wifiState
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: accessPoint
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: noteWifiSupplicantStateChanged
@@ -1878,11 +2936,17 @@ interfaces:
             - name: supplState
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: failedAuth
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: noteWifiRssiChanged
@@ -1891,8 +2955,12 @@ interfaces:
             - name: newRssi
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: noteFullWifiLockAcquired
@@ -1901,8 +2969,12 @@ interfaces:
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: noteFullWifiLockReleased
@@ -1911,8 +2983,12 @@ interfaces:
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: noteWifiScanStarted
@@ -1921,8 +2997,12 @@ interfaces:
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: noteWifiScanStopped
@@ -1931,8 +3011,12 @@ interfaces:
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: noteWifiMulticastEnabled
@@ -1941,8 +3025,12 @@ interfaces:
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: noteWifiMulticastDisabled
@@ -1951,8 +3039,12 @@ interfaces:
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: noteFullWifiLockAcquiredFromSource
@@ -1961,9 +3053,15 @@ interfaces:
             - name: ws
               type:
                 name: WorkSource
+                binding:
+                    canonical: android.os.WorkSource
+                    package: android.os
+                    type: WorkSource
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: noteFullWifiLockReleasedFromSource
@@ -1972,9 +3070,15 @@ interfaces:
             - name: ws
               type:
                 name: WorkSource
+                binding:
+                    canonical: android.os.WorkSource
+                    package: android.os
+                    type: WorkSource
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: noteWifiScanStartedFromSource
@@ -1983,9 +3087,15 @@ interfaces:
             - name: ws
               type:
                 name: WorkSource
+                binding:
+                    canonical: android.os.WorkSource
+                    package: android.os
+                    type: WorkSource
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: noteWifiScanStoppedFromSource
@@ -1994,9 +3104,15 @@ interfaces:
             - name: ws
               type:
                 name: WorkSource
+                binding:
+                    canonical: android.os.WorkSource
+                    package: android.os
+                    type: WorkSource
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: noteWifiBatchedScanStartedFromSource
@@ -2005,12 +3121,20 @@ interfaces:
             - name: ws
               type:
                 name: WorkSource
+                binding:
+                    canonical: android.os.WorkSource
+                    package: android.os
+                    type: WorkSource
               direction: in
             - name: csph
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: noteWifiBatchedScanStoppedFromSource
@@ -2019,9 +3143,15 @@ interfaces:
             - name: ws
               type:
                 name: WorkSource
+                binding:
+                    canonical: android.os.WorkSource
+                    package: android.os
+                    type: WorkSource
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: noteWifiRadioPowerState
@@ -2030,14 +3160,22 @@ interfaces:
             - name: powerState
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: timestampNs
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: noteNetworkInterfaceForTransports
@@ -2046,19 +3184,27 @@ interfaces:
             - name: iface
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: transportTypes
               type:
                 name: int
+                binding:
+                    canonical: int
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: noteNetworkStatsEnabled
           transaction_code_offset: 73
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: noteDeviceIdleMode
@@ -2067,14 +3213,22 @@ interfaces:
             - name: mode
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: activeReason
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: activeUid
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: setBatteryState
@@ -2083,38 +3237,60 @@ interfaces:
             - name: status
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: health
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: plugType
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: level
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: temp
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: volt
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: chargeUAh
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: chargeFullUAh
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: chargeTimeToFullSeconds
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: getAwakeTimeBattery
           transaction_code_offset: 76
           return_type:
             name: long
+            binding:
+                canonical: long
           annotations:
             - UnsupportedAppUsage
             - EnforcePermission
@@ -2122,6 +3298,8 @@ interfaces:
           transaction_code_offset: 77
           return_type:
             name: long
+            binding:
+                canonical: long
           annotations:
             - EnforcePermission
         - name: noteBleScanStarted
@@ -2130,12 +3308,20 @@ interfaces:
             - name: ws
               type:
                 name: WorkSource
+                binding:
+                    canonical: android.os.WorkSource
+                    package: android.os
+                    type: WorkSource
               direction: in
             - name: isUnoptimized
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: noteBleScanStopped
@@ -2144,18 +3330,28 @@ interfaces:
             - name: ws
               type:
                 name: WorkSource
+                binding:
+                    canonical: android.os.WorkSource
+                    package: android.os
+                    type: WorkSource
               direction: in
             - name: isUnoptimized
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: noteBleScanReset
           transaction_code_offset: 80
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: noteBleScanResults
@@ -2164,42 +3360,70 @@ interfaces:
             - name: ws
               type:
                 name: WorkSource
+                binding:
+                    canonical: android.os.WorkSource
+                    package: android.os
+                    type: WorkSource
               direction: in
             - name: numNewResults
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: getCellularBatteryStats
           transaction_code_offset: 82
           return_type:
             name: CellularBatteryStats
+            binding:
+                canonical: android.os.connectivity.CellularBatteryStats
+                package: android.os.connectivity
+                type: CellularBatteryStats
           annotations:
             - EnforcePermission
         - name: getWifiBatteryStats
           transaction_code_offset: 83
           return_type:
             name: WifiBatteryStats
+            binding:
+                canonical: android.os.connectivity.WifiBatteryStats
+                package: android.os.connectivity
+                type: WifiBatteryStats
           annotations:
             - EnforcePermission
         - name: getGpsBatteryStats
           transaction_code_offset: 84
           return_type:
             name: GpsBatteryStats
+            binding:
+                canonical: android.os.connectivity.GpsBatteryStats
+                package: android.os.connectivity
+                type: GpsBatteryStats
           annotations:
             - EnforcePermission
         - name: getWakeLockStats
           transaction_code_offset: 85
           return_type:
             name: WakeLockStats
+            binding:
+                canonical: android.os.WakeLockStats
+                package: android.os
+                type: WakeLockStats
           annotations:
             - EnforcePermission
         - name: getBluetoothBatteryStats
           transaction_code_offset: 86
           return_type:
             name: BluetoothBatteryStats
+            binding:
+                canonical: android.os.BluetoothBatteryStats
+                package: android.os
+                type: BluetoothBatteryStats
           annotations:
             - EnforcePermission
         - name: takeUidSnapshot
@@ -2208,8 +3432,14 @@ interfaces:
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: HealthStatsParceler
+            binding:
+                canonical: android.os.health.HealthStatsParceler
+                package: android.os.health
+                type: HealthStatsParceler
           annotations:
             - PermissionManuallyEnforced
         - name: takeUidSnapshots
@@ -2218,10 +3448,16 @@ interfaces:
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
                 is_array: true
               direction: in
           return_type:
             name: HealthStatsParceler
+            binding:
+                canonical: android.os.health.HealthStatsParceler
+                package: android.os.health
+                type: HealthStatsParceler
             is_array: true
           annotations:
             - PermissionManuallyEnforced
@@ -2232,9 +3468,15 @@ interfaces:
             - name: info
               type:
                 name: BluetoothActivityEnergyInfo
+                binding:
+                    canonical: android.bluetooth.BluetoothActivityEnergyInfo
+                    package: android.bluetooth
+                    type: BluetoothActivityEnergyInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: noteModemControllerActivity
@@ -2244,9 +3486,15 @@ interfaces:
             - name: info
               type:
                 name: ModemActivityInfo
+                binding:
+                    canonical: android.telephony.ModemActivityInfo
+                    package: android.telephony
+                    type: ModemActivityInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: noteWifiControllerActivity
@@ -2256,9 +3504,15 @@ interfaces:
             - name: info
               type:
                 name: WifiActivityEnergyInfo
+                binding:
+                    canonical: android.os.connectivity.WifiActivityEnergyInfo
+                    package: android.os.connectivity
+                    type: WifiActivityEnergyInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: setChargingStateUpdateDelayMillis
@@ -2267,8 +3521,12 @@ interfaces:
             - name: delay
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
           annotations:
             - EnforcePermission
         - name: setChargerAcOnline
@@ -2277,11 +3535,17 @@ interfaces:
             - name: online
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: forceUpdate
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: setBatteryLevel
@@ -2290,11 +3554,17 @@ interfaces:
             - name: level
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: forceUpdate
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: unplugBattery
@@ -2303,8 +3573,12 @@ interfaces:
             - name: forceUpdate
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: resetBattery
@@ -2313,14 +3587,20 @@ interfaces:
             - name: forceUpdate
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: suspendBatteryInput
           transaction_code_offset: 97
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
     - name: IHotwordRecognitionStatusCallback
@@ -2333,109 +3613,177 @@ interfaces:
             - name: recognitionEvent
               type:
                 name: SoundTrigger.KeyphraseRecognitionEvent
+                binding:
+                    canonical: android.hardware.soundtrigger.SoundTrigger.KeyphraseRecognitionEvent
+                    package: android.hardware.soundtrigger
+                    type: SoundTrigger.KeyphraseRecognitionEvent
               direction: in
             - name: result
               type:
                 name: HotwordDetectedResult
+                binding:
+                    canonical: android.service.voice.HotwordDetectedResult
+                    package: android.service.voice
+                    type: HotwordDetectedResult
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onKeyphraseDetectedFromExternalSource
           transaction_code_offset: 1
           params:
             - name: result
               type:
                 name: HotwordDetectedResult
+                binding:
+                    canonical: android.service.voice.HotwordDetectedResult
+                    package: android.service.voice
+                    type: HotwordDetectedResult
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onGenericSoundTriggerDetected
           transaction_code_offset: 2
           params:
             - name: recognitionEvent
               type:
                 name: SoundTrigger.GenericRecognitionEvent
+                binding:
+                    canonical: android.hardware.soundtrigger.SoundTrigger.GenericRecognitionEvent
+                    package: android.hardware.soundtrigger
+                    type: SoundTrigger.GenericRecognitionEvent
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onRejected
           transaction_code_offset: 3
           params:
             - name: result
               type:
                 name: HotwordRejectedResult
+                binding:
+                    canonical: android.service.voice.HotwordRejectedResult
+                    package: android.service.voice
+                    type: HotwordRejectedResult
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onHotwordDetectionServiceFailure
           transaction_code_offset: 4
           params:
             - name: hotwordDetectionServiceFailure
               type:
                 name: HotwordDetectionServiceFailure
+                binding:
+                    canonical: android.service.voice.HotwordDetectionServiceFailure
+                    package: android.service.voice
+                    type: HotwordDetectionServiceFailure
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onVisualQueryDetectionServiceFailure
           transaction_code_offset: 5
           params:
             - name: visualQueryDetectionServiceFailure
               type:
                 name: VisualQueryDetectionServiceFailure
+                binding:
+                    canonical: android.service.voice.VisualQueryDetectionServiceFailure
+                    package: android.service.voice
+                    type: VisualQueryDetectionServiceFailure
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onSoundTriggerFailure
           transaction_code_offset: 6
           params:
             - name: soundTriggerFailure
               type:
                 name: SoundTriggerFailure
+                binding:
+                    canonical: android.service.voice.SoundTriggerFailure
+                    package: android.service.voice
+                    type: SoundTriggerFailure
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onUnknownFailure
           transaction_code_offset: 7
           params:
             - name: errorMessage
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onRecognitionPaused
           transaction_code_offset: 8
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onRecognitionResumed
           transaction_code_offset: 9
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onStatusReported
           transaction_code_offset: 10
           params:
             - name: status
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onProcessRestarted
           transaction_code_offset: 11
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onOpenFile
           transaction_code_offset: 12
           params:
             - name: filename
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: future
               type:
                 name: AndroidFuture
+                binding:
+                    canonical: com.android.internal.infra.AndroidFuture
+                    package: com.android.internal.infra
+                    type: AndroidFuture
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: ILogAccessDialogCallback
       descriptor: com.android.internal.app.ILogAccessDialogCallback
       oneway: true
@@ -2446,22 +3794,34 @@ interfaces:
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: declineAccessForClient
           transaction_code_offset: 1
           params:
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IMediaContainerService
       descriptor: com.android.internal.app.IMediaContainerService
       methods:
@@ -2471,45 +3831,75 @@ interfaces:
             - name: packagePath
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: target
               type:
                 name: IParcelFileDescriptorFactory
+                binding:
+                    canonical: com.android.internal.os.IParcelFileDescriptorFactory
+                    package: com.android.internal.os
+                    type: IParcelFileDescriptorFactory
               direction: in
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: getMinimalPackageInfo
           transaction_code_offset: 1
           params:
             - name: packagePath
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: flags
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: abiOverride
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: PackageInfoLite
+            binding:
+                canonical: android.content.pm.PackageInfoLite
+                package: android.content.pm
+                type: PackageInfoLite
         - name: getObbInfo
           transaction_code_offset: 2
           params:
             - name: filename
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: ObbInfo
+            binding:
+                canonical: android.content.res.ObbInfo
+                package: android.content.res
+                type: ObbInfo
         - name: calculateInstalledSize
           transaction_code_offset: 3
           params:
             - name: packagePath
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: abiOverride
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: long
+            binding:
+                canonical: long
     - name: ISoundTriggerService
       descriptor: com.android.internal.app.ISoundTriggerService
       methods:
@@ -2519,63 +3909,115 @@ interfaces:
             - name: originatorIdentity
               type:
                 name: Identity
+                binding:
+                    canonical: android.media.permission.Identity
+                    package: android.media.permission
+                    type: Identity
               direction: in
             - name: moduleProperties
               type:
                 name: SoundTrigger.ModuleProperties
+                binding:
+                    canonical: android.hardware.soundtrigger.SoundTrigger.ModuleProperties
+                    package: android.hardware.soundtrigger
+                    type: SoundTrigger.ModuleProperties
               direction: in
             - name: client
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
           return_type:
             name: ISoundTriggerSession
+            binding:
+                canonical: com.android.internal.app.ISoundTriggerSession
+                package: com.android.internal.app
+                type: ISoundTriggerSession
         - name: attachAsMiddleman
           transaction_code_offset: 1
           params:
             - name: middlemanIdentity
               type:
                 name: Identity
+                binding:
+                    canonical: android.media.permission.Identity
+                    package: android.media.permission
+                    type: Identity
               direction: in
             - name: originatorIdentity
               type:
                 name: Identity
+                binding:
+                    canonical: android.media.permission.Identity
+                    package: android.media.permission
+                    type: Identity
               direction: in
             - name: moduleProperties
               type:
                 name: SoundTrigger.ModuleProperties
+                binding:
+                    canonical: android.hardware.soundtrigger.SoundTrigger.ModuleProperties
+                    package: android.hardware.soundtrigger
+                    type: SoundTrigger.ModuleProperties
               direction: in
             - name: client
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
           return_type:
             name: ISoundTriggerSession
+            binding:
+                canonical: com.android.internal.app.ISoundTriggerSession
+                package: com.android.internal.app
+                type: ISoundTriggerSession
         - name: listModuleProperties
           transaction_code_offset: 2
           params:
             - name: originatorIdentity
               type:
                 name: Identity
+                binding:
+                    canonical: android.media.permission.Identity
+                    package: android.media.permission
+                    type: Identity
               direction: in
           return_type:
             name: List
+            binding:
+                canonical: List
             type_args:
                 - name: SoundTrigger.ModuleProperties
+                  binding:
+                    canonical: android.hardware.soundtrigger.SoundTrigger.ModuleProperties
+                    package: android.hardware.soundtrigger
+                    type: SoundTrigger.ModuleProperties
         - name: attachInjection
           transaction_code_offset: 3
           params:
             - name: injection
               type:
                 name: ISoundTriggerInjection
+                binding:
+                    canonical: android.media.soundtrigger_middleware.ISoundTriggerInjection
+                    package: android.media.soundtrigger_middleware
+                    type: ISoundTriggerInjection
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setInPhoneCallState
           transaction_code_offset: 4
           params:
             - name: isInPhoneCall
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: ISoundTriggerSession
       descriptor: com.android.internal.app.ISoundTriggerSession
       methods:
@@ -2585,139 +4027,243 @@ interfaces:
             - name: soundModelId
               type:
                 name: ParcelUuid
+                binding:
+                    canonical: android.os.ParcelUuid
+                    package: android.os
+                    type: ParcelUuid
               direction: in
           return_type:
             name: SoundTrigger.GenericSoundModel
+            binding:
+                canonical: android.hardware.soundtrigger.SoundTrigger.GenericSoundModel
+                package: android.hardware.soundtrigger
+                type: SoundTrigger.GenericSoundModel
         - name: updateSoundModel
           transaction_code_offset: 1
           params:
             - name: soundModel
               type:
                 name: SoundTrigger.GenericSoundModel
+                binding:
+                    canonical: android.hardware.soundtrigger.SoundTrigger.GenericSoundModel
+                    package: android.hardware.soundtrigger
+                    type: SoundTrigger.GenericSoundModel
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: deleteSoundModel
           transaction_code_offset: 2
           params:
             - name: soundModelId
               type:
                 name: ParcelUuid
+                binding:
+                    canonical: android.os.ParcelUuid
+                    package: android.os
+                    type: ParcelUuid
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: startRecognition
           transaction_code_offset: 3
           params:
             - name: soundModel
               type:
                 name: SoundTrigger.GenericSoundModel
+                binding:
+                    canonical: android.hardware.soundtrigger.SoundTrigger.GenericSoundModel
+                    package: android.hardware.soundtrigger
+                    type: SoundTrigger.GenericSoundModel
               direction: in
             - name: callback
               type:
                 name: IRecognitionStatusCallback
+                binding:
+                    canonical: android.hardware.soundtrigger.IRecognitionStatusCallback
+                    package: android.hardware.soundtrigger
+                    type: IRecognitionStatusCallback
               direction: in
             - name: config
               type:
                 name: SoundTrigger.RecognitionConfig
+                binding:
+                    canonical: android.hardware.soundtrigger.SoundTrigger.RecognitionConfig
+                    package: android.hardware.soundtrigger
+                    type: SoundTrigger.RecognitionConfig
               direction: in
             - name: runInBatterySaver
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: stopRecognition
           transaction_code_offset: 4
           params:
             - name: soundModelId
               type:
                 name: ParcelUuid
+                binding:
+                    canonical: android.os.ParcelUuid
+                    package: android.os
+                    type: ParcelUuid
               direction: in
             - name: callback
               type:
                 name: IRecognitionStatusCallback
+                binding:
+                    canonical: android.hardware.soundtrigger.IRecognitionStatusCallback
+                    package: android.hardware.soundtrigger
+                    type: IRecognitionStatusCallback
               direction: in
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: loadGenericSoundModel
           transaction_code_offset: 5
           params:
             - name: soundModel
               type:
                 name: SoundTrigger.GenericSoundModel
+                binding:
+                    canonical: android.hardware.soundtrigger.SoundTrigger.GenericSoundModel
+                    package: android.hardware.soundtrigger
+                    type: SoundTrigger.GenericSoundModel
               direction: in
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: loadKeyphraseSoundModel
           transaction_code_offset: 6
           params:
             - name: soundModel
               type:
                 name: SoundTrigger.KeyphraseSoundModel
+                binding:
+                    canonical: android.hardware.soundtrigger.SoundTrigger.KeyphraseSoundModel
+                    package: android.hardware.soundtrigger
+                    type: SoundTrigger.KeyphraseSoundModel
               direction: in
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: startRecognitionForService
           transaction_code_offset: 7
           params:
             - name: soundModelId
               type:
                 name: ParcelUuid
+                binding:
+                    canonical: android.os.ParcelUuid
+                    package: android.os
+                    type: ParcelUuid
               direction: in
             - name: params
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
             - name: callbackIntent
               type:
                 name: ComponentName
+                binding:
+                    canonical: android.content.ComponentName
+                    package: android.content
+                    type: ComponentName
               direction: in
             - name: config
               type:
                 name: SoundTrigger.RecognitionConfig
+                binding:
+                    canonical: android.hardware.soundtrigger.SoundTrigger.RecognitionConfig
+                    package: android.hardware.soundtrigger
+                    type: SoundTrigger.RecognitionConfig
               direction: in
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: stopRecognitionForService
           transaction_code_offset: 8
           params:
             - name: soundModelId
               type:
                 name: ParcelUuid
+                binding:
+                    canonical: android.os.ParcelUuid
+                    package: android.os
+                    type: ParcelUuid
               direction: in
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: unloadSoundModel
           transaction_code_offset: 9
           params:
             - name: soundModelId
               type:
                 name: ParcelUuid
+                binding:
+                    canonical: android.os.ParcelUuid
+                    package: android.os
+                    type: ParcelUuid
               direction: in
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: isRecognitionActive
           transaction_code_offset: 10
           params:
             - name: parcelUuid
               type:
                 name: ParcelUuid
+                binding:
+                    canonical: android.os.ParcelUuid
+                    package: android.os
+                    type: ParcelUuid
               direction: in
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: getModelState
           transaction_code_offset: 11
           params:
             - name: soundModelId
               type:
                 name: ParcelUuid
+                binding:
+                    canonical: android.os.ParcelUuid
+                    package: android.os
+                    type: ParcelUuid
               direction: in
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: getModuleProperties
           transaction_code_offset: 12
           return_type:
             name: SoundTrigger.ModuleProperties
+            binding:
+                canonical: android.hardware.soundtrigger.SoundTrigger.ModuleProperties
+                package: android.hardware.soundtrigger
+                type: SoundTrigger.ModuleProperties
           annotations:
             - nullable
         - name: setParameter
@@ -2726,42 +4272,76 @@ interfaces:
             - name: soundModelId
               type:
                 name: ParcelUuid
+                binding:
+                    canonical: android.os.ParcelUuid
+                    package: android.os
+                    type: ParcelUuid
               direction: in
             - name: modelParam
               type:
                 name: ModelParams
+                binding:
+                    canonical: android.hardware.soundtrigger.ModelParams
+                    package: android.hardware.soundtrigger
+                    type: ModelParams
               direction: in
             - name: value
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: getParameter
           transaction_code_offset: 14
           params:
             - name: soundModelId
               type:
                 name: ParcelUuid
+                binding:
+                    canonical: android.os.ParcelUuid
+                    package: android.os
+                    type: ParcelUuid
               direction: in
             - name: modelParam
               type:
                 name: ModelParams
+                binding:
+                    canonical: android.hardware.soundtrigger.ModelParams
+                    package: android.hardware.soundtrigger
+                    type: ModelParams
               direction: in
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: queryParameter
           transaction_code_offset: 15
           params:
             - name: soundModelId
               type:
                 name: ParcelUuid
+                binding:
+                    canonical: android.os.ParcelUuid
+                    package: android.os
+                    type: ParcelUuid
               direction: in
             - name: modelParam
               type:
                 name: ModelParams
+                binding:
+                    canonical: android.hardware.soundtrigger.ModelParams
+                    package: android.hardware.soundtrigger
+                    type: ModelParams
               direction: in
           return_type:
             name: SoundTrigger.ModelParamRange
+            binding:
+                canonical: android.hardware.soundtrigger.SoundTrigger.ModelParamRange
+                package: android.hardware.soundtrigger
+                type: SoundTrigger.ModelParamRange
           annotations:
             - nullable
     - name: IVisualQueryDetectionAttentionListener
@@ -2774,17 +4354,27 @@ interfaces:
             - name: attentionResult
               type:
                 name: VisualQueryAttentionResult
+                binding:
+                    canonical: android.service.voice.VisualQueryAttentionResult
+                    package: android.service.voice
+                    type: VisualQueryAttentionResult
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onAttentionLost
           transaction_code_offset: 1
           params:
             - name: interactionIntention
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IVisualQueryRecognitionStatusListener
       descriptor: com.android.internal.app.IVisualQueryRecognitionStatusListener
       oneway: true
@@ -2793,10 +4383,14 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onStopPerceiving
           transaction_code_offset: 1
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IVoiceActionCheckCallback
       descriptor: com.android.internal.app.IVoiceActionCheckCallback
       oneway: true
@@ -2807,11 +4401,17 @@ interfaces:
             - name: voiceActions
               type:
                 name: List
+                binding:
+                    canonical: List
                 type_args:
                     - name: String
+                      binding:
+                        canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IVoiceInteractionAccessibilitySettingsListener
       descriptor: com.android.internal.app.IVoiceInteractionAccessibilitySettingsListener
       oneway: true
@@ -2822,8 +4422,12 @@ interfaces:
             - name: enable
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IVoiceInteractionManagerService
       descriptor: com.android.internal.app.IVoiceInteractionManagerService
       methods:
@@ -2833,150 +4437,246 @@ interfaces:
             - name: sessionArgs
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
             - name: flags
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: attributionTag
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: deliverNewSession
           transaction_code_offset: 1
           params:
             - name: token
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
             - name: session
               type:
                 name: IVoiceInteractionSession
+                binding:
+                    canonical: android.service.voice.IVoiceInteractionSession
+                    package: android.service.voice
+                    type: IVoiceInteractionSession
             - name: interactor
               type:
                 name: IVoiceInteractor
+                binding:
+                    canonical: com.android.internal.app.IVoiceInteractor
+                    package: com.android.internal.app
+                    type: IVoiceInteractor
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: showSessionFromSession
           transaction_code_offset: 2
           params:
             - name: token
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
             - name: sessionArgs
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
             - name: flags
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: attributionTag
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: hideSessionFromSession
           transaction_code_offset: 3
           params:
             - name: token
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: startVoiceActivity
           transaction_code_offset: 4
           params:
             - name: token
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
             - name: intent
               type:
                 name: Intent
+                binding:
+                    canonical: android.content.Intent
+                    package: android.content
+                    type: Intent
               direction: in
             - name: resolvedType
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: attributionTag
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: startAssistantActivity
           transaction_code_offset: 5
           params:
             - name: token
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
             - name: intent
               type:
                 name: Intent
+                binding:
+                    canonical: android.content.Intent
+                    package: android.content
+                    type: Intent
               direction: in
             - name: resolvedType
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: attributionTag
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: bundle
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: setKeepAwake
           transaction_code_offset: 6
           params:
             - name: token
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
             - name: keepAwake
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: closeSystemDialogs
           transaction_code_offset: 7
           params:
             - name: token
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: finish
           transaction_code_offset: 8
           params:
             - name: token
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setDisabledShowContext
           transaction_code_offset: 9
           params:
             - name: flags
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getDisabledShowContext
           transaction_code_offset: 10
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: getUserDisabledShowContext
           transaction_code_offset: 11
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: getKeyphraseSoundModel
           transaction_code_offset: 12
           params:
             - name: keyphraseId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: bcp47Locale
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: SoundTrigger.KeyphraseSoundModel
+            binding:
+                canonical: android.hardware.soundtrigger.SoundTrigger.KeyphraseSoundModel
+                package: android.hardware.soundtrigger
+                type: SoundTrigger.KeyphraseSoundModel
           annotations:
             - UnsupportedAppUsage
         - name: updateKeyphraseSoundModel
@@ -2985,32 +4685,50 @@ interfaces:
             - name: model
               type:
                 name: SoundTrigger.KeyphraseSoundModel
+                binding:
+                    canonical: android.hardware.soundtrigger.SoundTrigger.KeyphraseSoundModel
+                    package: android.hardware.soundtrigger
+                    type: SoundTrigger.KeyphraseSoundModel
               direction: in
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: deleteKeyphraseSoundModel
           transaction_code_offset: 14
           params:
             - name: keyphraseId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: bcp47Locale
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: setModelDatabaseForTestEnabled
           transaction_code_offset: 15
           params:
             - name: enabled
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: token
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
             - JavaPassthrough
@@ -3020,83 +4738,129 @@ interfaces:
             - name: keyphraseId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: bcp47Locale
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: getEnrolledKeyphraseMetadata
           transaction_code_offset: 17
           params:
             - name: keyphrase
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: bcp47Locale
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: KeyphraseMetadata
+            binding:
+                canonical: android.hardware.soundtrigger.KeyphraseMetadata
+                package: android.hardware.soundtrigger
+                type: KeyphraseMetadata
         - name: getActiveServiceComponentName
           transaction_code_offset: 18
           return_type:
             name: ComponentName
+            binding:
+                canonical: android.content.ComponentName
+                package: android.content
+                type: ComponentName
         - name: showSessionForActiveService
           transaction_code_offset: 19
           params:
             - name: args
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
             - name: sourceFlags
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: attributionTag
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: showCallback
               type:
                 name: IVoiceInteractionSessionShowCallback
+                binding:
+                    canonical: com.android.internal.app.IVoiceInteractionSessionShowCallback
+                    package: com.android.internal.app
+                    type: IVoiceInteractionSessionShowCallback
             - name: activityToken
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
           annotations:
             - EnforcePermission
         - name: hideCurrentSession
           transaction_code_offset: 20
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: launchVoiceAssistFromKeyguard
           transaction_code_offset: 21
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: isSessionRunning
           transaction_code_offset: 22
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
           annotations:
             - EnforcePermission
         - name: activeServiceSupportsAssist
           transaction_code_offset: 23
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
           annotations:
             - EnforcePermission
         - name: activeServiceSupportsLaunchFromKeyguard
           transaction_code_offset: 24
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
           annotations:
             - EnforcePermission
         - name: onLockscreenShown
           transaction_code_offset: 25
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: registerVoiceInteractionSessionListener
@@ -3105,8 +4869,14 @@ interfaces:
             - name: listener
               type:
                 name: IVoiceInteractionSessionListener
+                binding:
+                    canonical: com.android.internal.app.IVoiceInteractionSessionListener
+                    package: com.android.internal.app
+                    type: IVoiceInteractionSessionListener
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: getActiveServiceSupportedActions
@@ -3115,15 +4885,25 @@ interfaces:
             - name: voiceActions
               type:
                 name: List
+                binding:
+                    canonical: List
                 type_args:
                     - name: String
+                      binding:
+                        canonical: String
               direction: in
             - name: callback
               type:
                 name: IVoiceActionCheckCallback
+                binding:
+                    canonical: com.android.internal.app.IVoiceActionCheckCallback
+                    package: com.android.internal.app
+                    type: IVoiceActionCheckCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: setUiHints
@@ -3132,70 +4912,118 @@ interfaces:
             - name: hints
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: requestDirectActions
           transaction_code_offset: 29
           params:
             - name: token
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
               direction: in
             - name: taskId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: assistToken
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
             - name: cancellationCallback
               type:
                 name: RemoteCallback
+                binding:
+                    canonical: android.os.RemoteCallback
+                    package: android.os
+                    type: RemoteCallback
               direction: in
             - name: callback
               type:
                 name: RemoteCallback
+                binding:
+                    canonical: android.os.RemoteCallback
+                    package: android.os
+                    type: RemoteCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: performDirectAction
           transaction_code_offset: 30
           params:
             - name: token
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
               direction: in
             - name: actionId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: arguments
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
             - name: taskId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: assistToken
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
             - name: cancellationCallback
               type:
                 name: RemoteCallback
+                binding:
+                    canonical: android.os.RemoteCallback
+                    package: android.os
+                    type: RemoteCallback
               direction: in
             - name: resultCallback
               type:
                 name: RemoteCallback
+                binding:
+                    canonical: android.os.RemoteCallback
+                    package: android.os
+                    type: RemoteCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setDisabled
           transaction_code_offset: 31
           params:
             - name: disabled
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: createSoundTriggerSessionAsOriginator
@@ -3204,44 +5032,80 @@ interfaces:
             - name: originatorIdentity
               type:
                 name: Identity
+                binding:
+                    canonical: android.media.permission.Identity
+                    package: android.media.permission
+                    type: Identity
               direction: in
             - name: client
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
             - name: moduleProperties
               type:
                 name: SoundTrigger.ModuleProperties
+                binding:
+                    canonical: android.hardware.soundtrigger.SoundTrigger.ModuleProperties
+                    package: android.hardware.soundtrigger
+                    type: SoundTrigger.ModuleProperties
               direction: in
           return_type:
             name: IVoiceInteractionSoundTriggerSession
+            binding:
+                canonical: com.android.internal.app.IVoiceInteractionSoundTriggerSession
+                package: com.android.internal.app
+                type: IVoiceInteractionSoundTriggerSession
         - name: listModuleProperties
           transaction_code_offset: 33
           params:
             - name: originatorIdentity
               type:
                 name: Identity
+                binding:
+                    canonical: android.media.permission.Identity
+                    package: android.media.permission
+                    type: Identity
               direction: in
           return_type:
             name: List
+            binding:
+                canonical: List
             type_args:
                 - name: SoundTrigger.ModuleProperties
+                  binding:
+                    canonical: android.hardware.soundtrigger.SoundTrigger.ModuleProperties
+                    package: android.hardware.soundtrigger
+                    type: SoundTrigger.ModuleProperties
         - name: updateState
           transaction_code_offset: 34
           params:
             - name: options
               type:
                 name: PersistableBundle
+                binding:
+                    canonical: android.os.PersistableBundle
+                    package: android.os
+                    type: PersistableBundle
               direction: in
             - name: sharedMemory
               type:
                 name: SharedMemory
+                binding:
+                    canonical: android.os.SharedMemory
+                    package: android.os
+                    type: SharedMemory
               direction: in
             - name: token
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: initAndVerifyDetector
@@ -3250,28 +5114,50 @@ interfaces:
             - name: originatorIdentity
               type:
                 name: Identity
+                binding:
+                    canonical: android.media.permission.Identity
+                    package: android.media.permission
+                    type: Identity
               direction: in
             - name: options
               type:
                 name: PersistableBundle
+                binding:
+                    canonical: android.os.PersistableBundle
+                    package: android.os
+                    type: PersistableBundle
               direction: in
             - name: sharedMemory
               type:
                 name: SharedMemory
+                binding:
+                    canonical: android.os.SharedMemory
+                    package: android.os
+                    type: SharedMemory
               direction: in
             - name: token
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
               direction: in
             - name: callback
               type:
                 name: IHotwordRecognitionStatusCallback
+                binding:
+                    canonical: com.android.internal.app.IHotwordRecognitionStatusCallback
+                    package: com.android.internal.app
+                    type: IHotwordRecognitionStatusCallback
               direction: in
             - name: detectorType
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: destroyDetector
@@ -3280,22 +5166,34 @@ interfaces:
             - name: token
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: shutdownHotwordDetectionService
           transaction_code_offset: 37
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: subscribeVisualQueryRecognitionStatus
           transaction_code_offset: 38
           params:
             - name: listener
               type:
                 name: IVisualQueryRecognitionStatusListener
+                binding:
+                    canonical: com.android.internal.app.IVisualQueryRecognitionStatusListener
+                    package: com.android.internal.app
+                    type: IVisualQueryRecognitionStatusListener
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: enableVisualQueryDetection
@@ -3304,15 +5202,23 @@ interfaces:
             - name: Listener
               type:
                 name: IVisualQueryDetectionAttentionListener
+                binding:
+                    canonical: com.android.internal.app.IVisualQueryDetectionAttentionListener
+                    package: com.android.internal.app
+                    type: IVisualQueryDetectionAttentionListener
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: disableVisualQueryDetection
           transaction_code_offset: 40
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: startPerceiving
@@ -3321,98 +5227,160 @@ interfaces:
             - name: callback
               type:
                 name: IVisualQueryDetectionVoiceInteractionCallback
+                binding:
+                    canonical: android.service.voice.IVisualQueryDetectionVoiceInteractionCallback
+                    package: android.service.voice
+                    type: IVisualQueryDetectionVoiceInteractionCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: stopPerceiving
           transaction_code_offset: 42
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: startListeningFromMic
           transaction_code_offset: 43
           params:
             - name: audioFormat
               type:
                 name: AudioFormat
+                binding:
+                    canonical: android.media.AudioFormat
+                    package: android.media
+                    type: AudioFormat
               direction: in
             - name: callback
               type:
                 name: IMicrophoneHotwordDetectionVoiceInteractionCallback
+                binding:
+                    canonical: android.service.voice.IMicrophoneHotwordDetectionVoiceInteractionCallback
+                    package: android.service.voice
+                    type: IMicrophoneHotwordDetectionVoiceInteractionCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: stopListeningFromMic
           transaction_code_offset: 44
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: startListeningFromExternalSource
           transaction_code_offset: 45
           params:
             - name: audioStream
               type:
                 name: ParcelFileDescriptor
+                binding:
+                    canonical: ParcelFileDescriptor
               direction: in
             - name: audioFormat
               type:
                 name: AudioFormat
+                binding:
+                    canonical: android.media.AudioFormat
+                    package: android.media
+                    type: AudioFormat
               direction: in
             - name: options
               type:
                 name: PersistableBundle
+                binding:
+                    canonical: android.os.PersistableBundle
+                    package: android.os
+                    type: PersistableBundle
               direction: in
             - name: token
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
               direction: in
             - name: callback
               type:
                 name: IMicrophoneHotwordDetectionVoiceInteractionCallback
+                binding:
+                    canonical: android.service.voice.IMicrophoneHotwordDetectionVoiceInteractionCallback
+                    package: android.service.voice
+                    type: IMicrophoneHotwordDetectionVoiceInteractionCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: triggerHardwareRecognitionEventForTest
           transaction_code_offset: 46
           params:
             - name: event
               type:
                 name: SoundTrigger.KeyphraseRecognitionEvent
+                binding:
+                    canonical: android.hardware.soundtrigger.SoundTrigger.KeyphraseRecognitionEvent
+                    package: android.hardware.soundtrigger
+                    type: SoundTrigger.KeyphraseRecognitionEvent
               direction: in
             - name: callback
               type:
                 name: IHotwordRecognitionStatusCallback
+                binding:
+                    canonical: com.android.internal.app.IHotwordRecognitionStatusCallback
+                    package: com.android.internal.app
+                    type: IHotwordRecognitionStatusCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: startListeningVisibleActivityChanged
           transaction_code_offset: 47
           params:
             - name: token
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: stopListeningVisibleActivityChanged
           transaction_code_offset: 48
           params:
             - name: token
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setSessionWindowVisible
           transaction_code_offset: 49
           params:
             - name: token
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
               direction: in
             - name: visible
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: notifyActivityEventChanged
           transaction_code_offset: 50
           oneway: true
@@ -3420,16 +5388,24 @@ interfaces:
             - name: activityToken
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
               direction: in
             - name: type
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getAccessibilityDetectionEnabled
           transaction_code_offset: 51
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: registerAccessibilityDetectionSettingsListener
           transaction_code_offset: 52
           oneway: true
@@ -3437,9 +5413,15 @@ interfaces:
             - name: listener
               type:
                 name: IVoiceInteractionAccessibilitySettingsListener
+                binding:
+                    canonical: com.android.internal.app.IVoiceInteractionAccessibilitySettingsListener
+                    package: com.android.internal.app
+                    type: IVoiceInteractionAccessibilitySettingsListener
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: unregisterAccessibilityDetectionSettingsListener
           transaction_code_offset: 53
           oneway: true
@@ -3447,9 +5429,15 @@ interfaces:
             - name: listener
               type:
                 name: IVoiceInteractionAccessibilitySettingsListener
+                binding:
+                    canonical: com.android.internal.app.IVoiceInteractionAccessibilitySettingsListener
+                    package: com.android.internal.app
+                    type: IVoiceInteractionAccessibilitySettingsListener
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IVoiceInteractionSessionListener
       descriptor: com.android.internal.app.IVoiceInteractionSessionListener
       oneway: true
@@ -3458,27 +5446,41 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onVoiceSessionHidden
           transaction_code_offset: 1
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onVoiceSessionWindowVisibilityChanged
           transaction_code_offset: 2
           params:
             - name: visible
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onSetUiHints
           transaction_code_offset: 3
           params:
             - name: args
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IVoiceInteractionSessionShowCallback
       descriptor: com.android.internal.app.IVoiceInteractionSessionShowCallback
       oneway: true
@@ -3487,10 +5489,14 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onShown
           transaction_code_offset: 1
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IVoiceInteractionSoundTriggerSession
       descriptor: com.android.internal.app.IVoiceInteractionSoundTriggerSession
       methods:
@@ -3498,86 +5504,144 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: SoundTrigger.ModuleProperties
+            binding:
+                canonical: android.hardware.soundtrigger.SoundTrigger.ModuleProperties
+                package: android.hardware.soundtrigger
+                type: SoundTrigger.ModuleProperties
         - name: startRecognition
           transaction_code_offset: 1
           params:
             - name: keyphraseId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: bcp47Locale
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: callback
               type:
                 name: IHotwordRecognitionStatusCallback
+                binding:
+                    canonical: com.android.internal.app.IHotwordRecognitionStatusCallback
+                    package: com.android.internal.app
+                    type: IHotwordRecognitionStatusCallback
               direction: in
             - name: recognitionConfig
               type:
                 name: SoundTrigger.RecognitionConfig
+                binding:
+                    canonical: android.hardware.soundtrigger.SoundTrigger.RecognitionConfig
+                    package: android.hardware.soundtrigger
+                    type: SoundTrigger.RecognitionConfig
               direction: in
             - name: runInBatterySaver
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: stopRecognition
           transaction_code_offset: 2
           params:
             - name: keyphraseId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: callback
               type:
                 name: IHotwordRecognitionStatusCallback
+                binding:
+                    canonical: com.android.internal.app.IHotwordRecognitionStatusCallback
+                    package: com.android.internal.app
+                    type: IHotwordRecognitionStatusCallback
               direction: in
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: setParameter
           transaction_code_offset: 3
           params:
             - name: keyphraseId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: modelParam
               type:
                 name: ModelParams
+                binding:
+                    canonical: android.hardware.soundtrigger.ModelParams
+                    package: android.hardware.soundtrigger
+                    type: ModelParams
               direction: in
             - name: value
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: getParameter
           transaction_code_offset: 4
           params:
             - name: keyphraseId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: modelParam
               type:
                 name: ModelParams
+                binding:
+                    canonical: android.hardware.soundtrigger.ModelParams
+                    package: android.hardware.soundtrigger
+                    type: ModelParams
               direction: in
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: queryParameter
           transaction_code_offset: 5
           params:
             - name: keyphraseId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: modelParam
               type:
                 name: ModelParams
+                binding:
+                    canonical: android.hardware.soundtrigger.ModelParams
+                    package: android.hardware.soundtrigger
+                    type: ModelParams
               direction: in
           return_type:
             name: SoundTrigger.ModelParamRange
+            binding:
+                canonical: android.hardware.soundtrigger.SoundTrigger.ModelParamRange
+                package: android.hardware.soundtrigger
+                type: SoundTrigger.ModelParamRange
           annotations:
             - nullable
         - name: detach
           transaction_code_offset: 6
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IVoiceInteractor
       descriptor: com.android.internal.app.IVoiceInteractor
       methods:
@@ -3587,112 +5651,210 @@ interfaces:
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: callback
               type:
                 name: IVoiceInteractorCallback
+                binding:
+                    canonical: com.android.internal.app.IVoiceInteractorCallback
+                    package: com.android.internal.app
+                    type: IVoiceInteractorCallback
             - name: prompt
               type:
                 name: VoiceInteractor.Prompt
+                binding:
+                    canonical: android.app.VoiceInteractor.Prompt
+                    package: android.app
+                    type: VoiceInteractor.Prompt
               direction: in
             - name: extras
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
           return_type:
             name: IVoiceInteractorRequest
+            binding:
+                canonical: com.android.internal.app.IVoiceInteractorRequest
+                package: com.android.internal.app
+                type: IVoiceInteractorRequest
         - name: startPickOption
           transaction_code_offset: 1
           params:
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: callback
               type:
                 name: IVoiceInteractorCallback
+                binding:
+                    canonical: com.android.internal.app.IVoiceInteractorCallback
+                    package: com.android.internal.app
+                    type: IVoiceInteractorCallback
             - name: prompt
               type:
                 name: VoiceInteractor.Prompt
+                binding:
+                    canonical: android.app.VoiceInteractor.Prompt
+                    package: android.app
+                    type: VoiceInteractor.Prompt
               direction: in
             - name: options
               type:
                 name: VoiceInteractor.PickOptionRequest.Option
+                binding:
+                    canonical: android.app.VoiceInteractor.PickOptionRequest.Option
+                    package: android.app
+                    type: VoiceInteractor.PickOptionRequest.Option
                 is_array: true
               direction: in
             - name: extras
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
           return_type:
             name: IVoiceInteractorRequest
+            binding:
+                canonical: com.android.internal.app.IVoiceInteractorRequest
+                package: com.android.internal.app
+                type: IVoiceInteractorRequest
         - name: startCompleteVoice
           transaction_code_offset: 2
           params:
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: callback
               type:
                 name: IVoiceInteractorCallback
+                binding:
+                    canonical: com.android.internal.app.IVoiceInteractorCallback
+                    package: com.android.internal.app
+                    type: IVoiceInteractorCallback
             - name: prompt
               type:
                 name: VoiceInteractor.Prompt
+                binding:
+                    canonical: android.app.VoiceInteractor.Prompt
+                    package: android.app
+                    type: VoiceInteractor.Prompt
               direction: in
             - name: extras
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
           return_type:
             name: IVoiceInteractorRequest
+            binding:
+                canonical: com.android.internal.app.IVoiceInteractorRequest
+                package: com.android.internal.app
+                type: IVoiceInteractorRequest
         - name: startAbortVoice
           transaction_code_offset: 3
           params:
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: callback
               type:
                 name: IVoiceInteractorCallback
+                binding:
+                    canonical: com.android.internal.app.IVoiceInteractorCallback
+                    package: com.android.internal.app
+                    type: IVoiceInteractorCallback
             - name: prompt
               type:
                 name: VoiceInteractor.Prompt
+                binding:
+                    canonical: android.app.VoiceInteractor.Prompt
+                    package: android.app
+                    type: VoiceInteractor.Prompt
               direction: in
             - name: extras
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
           return_type:
             name: IVoiceInteractorRequest
+            binding:
+                canonical: com.android.internal.app.IVoiceInteractorRequest
+                package: com.android.internal.app
+                type: IVoiceInteractorRequest
         - name: startCommand
           transaction_code_offset: 4
           params:
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: callback
               type:
                 name: IVoiceInteractorCallback
+                binding:
+                    canonical: com.android.internal.app.IVoiceInteractorCallback
+                    package: com.android.internal.app
+                    type: IVoiceInteractorCallback
             - name: command
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: extras
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
           return_type:
             name: IVoiceInteractorRequest
+            binding:
+                canonical: com.android.internal.app.IVoiceInteractorRequest
+                package: com.android.internal.app
+                type: IVoiceInteractorRequest
         - name: supportsCommands
           transaction_code_offset: 5
           params:
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: commands
               type:
                 name: String
+                binding:
+                    canonical: String
                 is_array: true
               direction: in
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
             is_array: true
         - name: notifyDirectActionsChanged
           transaction_code_offset: 6
@@ -3700,20 +5862,32 @@ interfaces:
             - name: taskId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: assistToken
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setKillCallback
           transaction_code_offset: 7
           params:
             - name: callback
               type:
                 name: ICancellationSignal
+                binding:
+                    canonical: android.os.ICancellationSignal
+                    package: android.os
+                    type: ICancellationSignal
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IVoiceInteractorCallback
       descriptor: com.android.internal.app.IVoiceInteractorCallback
       oneway: true
@@ -3724,86 +5898,154 @@ interfaces:
             - name: request
               type:
                 name: IVoiceInteractorRequest
+                binding:
+                    canonical: com.android.internal.app.IVoiceInteractorRequest
+                    package: com.android.internal.app
+                    type: IVoiceInteractorRequest
             - name: confirmed
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: result
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: deliverPickOptionResult
           transaction_code_offset: 1
           params:
             - name: request
               type:
                 name: IVoiceInteractorRequest
+                binding:
+                    canonical: com.android.internal.app.IVoiceInteractorRequest
+                    package: com.android.internal.app
+                    type: IVoiceInteractorRequest
             - name: finished
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: selections
               type:
                 name: VoiceInteractor.PickOptionRequest.Option
+                binding:
+                    canonical: android.app.VoiceInteractor.PickOptionRequest.Option
+                    package: android.app
+                    type: VoiceInteractor.PickOptionRequest.Option
                 is_array: true
               direction: in
             - name: result
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: deliverCompleteVoiceResult
           transaction_code_offset: 2
           params:
             - name: request
               type:
                 name: IVoiceInteractorRequest
+                binding:
+                    canonical: com.android.internal.app.IVoiceInteractorRequest
+                    package: com.android.internal.app
+                    type: IVoiceInteractorRequest
             - name: result
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: deliverAbortVoiceResult
           transaction_code_offset: 3
           params:
             - name: request
               type:
                 name: IVoiceInteractorRequest
+                binding:
+                    canonical: com.android.internal.app.IVoiceInteractorRequest
+                    package: com.android.internal.app
+                    type: IVoiceInteractorRequest
             - name: result
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: deliverCommandResult
           transaction_code_offset: 4
           params:
             - name: request
               type:
                 name: IVoiceInteractorRequest
+                binding:
+                    canonical: com.android.internal.app.IVoiceInteractorRequest
+                    package: com.android.internal.app
+                    type: IVoiceInteractorRequest
             - name: finished
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: result
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: deliverCancel
           transaction_code_offset: 5
           params:
             - name: request
               type:
                 name: IVoiceInteractorRequest
+                binding:
+                    canonical: com.android.internal.app.IVoiceInteractorRequest
+                    package: com.android.internal.app
+                    type: IVoiceInteractorRequest
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: destroy
           transaction_code_offset: 6
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IVoiceInteractorRequest
       descriptor: com.android.internal.app.IVoiceInteractorRequest
       methods:
@@ -3811,6 +6053,8 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: void
+            binding:
+                canonical: void
 parcelables:
     - name: MessageSamplingConfig
       java_wire_format:

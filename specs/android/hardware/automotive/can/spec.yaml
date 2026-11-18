@@ -10,6 +10,10 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: InterfaceType
+            binding:
+                canonical: android.hardware.automotive.can.InterfaceType
+                package: android.hardware.automotive.can
+                type: InterfaceType
             is_array: true
         - name: getInterfaceName
           transaction_code_offset: 1
@@ -17,27 +21,41 @@ interfaces:
             - name: busName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: String
+            binding:
+                canonical: String
         - name: upBus
           transaction_code_offset: 2
           params:
             - name: config
               type:
                 name: BusConfig
+                binding:
+                    canonical: android.hardware.automotive.can.BusConfig
+                    package: android.hardware.automotive.can
+                    type: BusConfig
               direction: in
           return_type:
             name: String
+            binding:
+                canonical: String
         - name: downBus
           transaction_code_offset: 3
           params:
             - name: name
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
 parcelables:
@@ -46,12 +64,20 @@ parcelables:
         - name: name
           type:
             name: String
+            binding:
+                canonical: String
         - name: interfaceId
           type:
             name: InterfaceId
+            binding:
+                canonical: android.hardware.automotive.can.BusConfig.InterfaceId
+                package: android.hardware.automotive.can
+                type: BusConfig.InterfaceId
         - name: bitrate
           type:
             name: int
+            binding:
+                canonical: int
       nested_types:
         - BusConfig.InterfaceId
       annotations:
@@ -61,6 +87,8 @@ parcelables:
         - name: index
           type:
             name: byte
+            binding:
+                canonical: byte
       annotations:
         - VintfStability
     - name: NativeInterface
@@ -68,6 +96,10 @@ parcelables:
         - name: interfaceId
           type:
             name: InterfaceId
+            binding:
+                canonical: android.hardware.automotive.can.NativeInterface.InterfaceId
+                package: android.hardware.automotive.can
+                type: NativeInterface.InterfaceId
       nested_types:
         - NativeInterface.InterfaceId
       annotations:
@@ -77,6 +109,10 @@ parcelables:
         - name: interfaceId
           type:
             name: InterfaceId
+            binding:
+                canonical: android.hardware.automotive.can.SlcanInterface.InterfaceId
+                package: android.hardware.automotive.can
+                type: SlcanInterface.InterfaceId
       nested_types:
         - SlcanInterface.InterfaceId
       annotations:
@@ -86,9 +122,22 @@ parcelables:
         - name: ifname
           type:
             name: String
+            binding:
+                canonical: String
       annotations:
         - VintfStability
 enums:
+    - name: BusConfig.InterfaceId.Tag
+      backing_type: int
+      values:
+        - name: virtualif
+          value: ""
+        - name: nativeif
+          value: ""
+        - name: slcan
+          value: ""
+        - name: indexed
+          value: ""
     - name: InterfaceType
       backing_type: byte
       values:
@@ -103,6 +152,13 @@ enums:
       annotations:
         - VintfStability
         - Backing
+    - name: NativeInterface.InterfaceId.Tag
+      backing_type: int
+      values:
+        - name: ifname
+          value: ""
+        - name: serialno
+          value: ""
     - name: Result
       backing_type: int
       values:
@@ -125,36 +181,73 @@ enums:
       annotations:
         - VintfStability
         - Backing
+    - name: SlcanInterface.InterfaceId.Tag
+      backing_type: int
+      values:
+        - name: ttyname
+          value: ""
+        - name: serialno
+          value: ""
 unions:
     - name: BusConfig.InterfaceId
       fields:
         - name: virtualif
           type:
             name: VirtualInterface
+            binding:
+                canonical: android.hardware.automotive.can.VirtualInterface
+                package: android.hardware.automotive.can
+                type: VirtualInterface
         - name: nativeif
           type:
             name: NativeInterface
+            binding:
+                canonical: android.hardware.automotive.can.NativeInterface
+                package: android.hardware.automotive.can
+                type: NativeInterface
         - name: slcan
           type:
             name: SlcanInterface
+            binding:
+                canonical: android.hardware.automotive.can.SlcanInterface
+                package: android.hardware.automotive.can
+                type: SlcanInterface
         - name: indexed
           type:
             name: IndexedInterface
+            binding:
+                canonical: android.hardware.automotive.can.IndexedInterface
+                package: android.hardware.automotive.can
+                type: IndexedInterface
+      nested_types:
+        - BusConfig.InterfaceId.Tag
     - name: NativeInterface.InterfaceId
       fields:
         - name: ifname
           type:
             name: String
+            binding:
+                canonical: String
         - name: serialno
           type:
             name: String
+            binding:
+                canonical: String
             is_array: true
+      nested_types:
+        - NativeInterface.InterfaceId.Tag
     - name: SlcanInterface.InterfaceId
       fields:
         - name: ttyname
           type:
             name: String
+            binding:
+                canonical: String
         - name: serialno
           type:
             name: String
+            binding:
+                canonical: String
             is_array: true
+      nested_types:
+        - SlcanInterface.InterfaceId.Tag

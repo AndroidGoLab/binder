@@ -1,6 +1,7 @@
 package os
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -12,6 +13,7 @@ type AidlTestTestParcelable struct {
 var _ parcel.Parcelable = (*AidlTestTestParcelable)(nil)
 
 func (s *AidlTestTestParcelable) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

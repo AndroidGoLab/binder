@@ -138,6 +138,10 @@ func (p *SessionManagerProxy) CreateSession(
 	var _result ISession
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISessionManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISessionManager, MethodISessionManagerCreateSession)
@@ -150,10 +154,12 @@ func (p *SessionManagerProxy) CreateSession(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
-		binder.WriteBinderToParcel(ctx, _data, sessionCb.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(sessionCb), p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 		_data.WriteString16(tag)
 		_data.WriteInt32(1)
-		if _err := sessionInfo.MarshalParcel(_data); _err != nil {
+		if _err := sessionInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(_identity.UserID)
@@ -164,12 +170,14 @@ func (p *SessionManagerProxy) CreateSession(
 			case 0:
 				_data.WriteString16(packageName)
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, sessionCb.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(sessionCb), p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			case 2:
 				_data.WriteString16(tag)
 			case 3:
 				_data.WriteInt32(1)
-				if _err := sessionInfo.MarshalParcel(_data); _err != nil {
+				if _err := sessionInfo.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 4:
@@ -188,16 +196,24 @@ func (p *SessionManagerProxy) CreateSession(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
 
-	_handle, _err := _reply.ReadStrongBinder()
+	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
 		return _result, _err
 	}
-	_result = NewSessionProxy(binder.NewProxyBinder(p.Remote.Transport(), p.Remote.Identity(), _handle))
+	if _binder != nil {
+		_result = NewSessionProxy(_binder)
+	}
+
 	return _result, nil
 }
 
@@ -217,7 +233,7 @@ func (p *SessionManagerProxy) GetSessions(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := compName.MarshalParcel(_data); _err != nil {
+		if _err := compName.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(_identity.UserID)
@@ -227,7 +243,7 @@ func (p *SessionManagerProxy) GetSessions(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := compName.MarshalParcel(_data); _err != nil {
+				if _err := compName.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -273,6 +289,7 @@ func (p *SessionManagerProxy) GetSessions(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -324,6 +341,7 @@ func (p *SessionManagerProxy) GetMediaKeyEventSession(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -370,6 +388,7 @@ func (p *SessionManagerProxy) GetMediaKeyEventSessionPackageName(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -394,7 +413,7 @@ func (p *SessionManagerProxy) DispatchMediaKeyEvent(
 		_data.WriteString16(packageName)
 		_data.WriteBool(asSystemService)
 		_data.WriteInt32(1)
-		if _err := keyEvent.MarshalParcel(_data); _err != nil {
+		if _err := keyEvent.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteBool(needWakeLock)
@@ -408,7 +427,7 @@ func (p *SessionManagerProxy) DispatchMediaKeyEvent(
 				_data.WriteBool(asSystemService)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := keyEvent.MarshalParcel(_data); _err != nil {
+				if _err := keyEvent.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 3:
@@ -449,16 +468,16 @@ func (p *SessionManagerProxy) DispatchMediaKeyEventToSessionAsSystemService(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 		"Landroid/view/KeyEvent;",
-		"LMediaSession/Token;",
+		"Landroid/media/session/MediaSession$Token;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(1)
-		if _err := keyEvent.MarshalParcel(_data); _err != nil {
+		if _err := keyEvent.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(1)
-		if _err := sessionToken.MarshalParcel(_data); _err != nil {
+		if _err := sessionToken.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -469,12 +488,12 @@ func (p *SessionManagerProxy) DispatchMediaKeyEventToSessionAsSystemService(
 				_data.WriteString16(packageName)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := keyEvent.MarshalParcel(_data); _err != nil {
+				if _err := keyEvent.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 2:
 				_data.WriteInt32(1)
-				if _err := sessionToken.MarshalParcel(_data); _err != nil {
+				if _err := sessionToken.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -500,6 +519,7 @@ func (p *SessionManagerProxy) DispatchMediaKeyEventToSessionAsSystemService(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -529,7 +549,7 @@ func (p *SessionManagerProxy) DispatchVolumeKeyEvent(
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteBool(asSystemService)
 		_data.WriteInt32(1)
-		if _err := keyEvent.MarshalParcel(_data); _err != nil {
+		if _err := keyEvent.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(stream)
@@ -546,7 +566,7 @@ func (p *SessionManagerProxy) DispatchVolumeKeyEvent(
 				_data.WriteBool(asSystemService)
 			case 3:
 				_data.WriteInt32(1)
-				if _err := keyEvent.MarshalParcel(_data); _err != nil {
+				if _err := keyEvent.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 4:
@@ -590,17 +610,17 @@ func (p *SessionManagerProxy) DispatchVolumeKeyEventToSessionAsSystemService(
 		"Ljava/lang/String;",
 		"Ljava/lang/String;",
 		"Landroid/view/KeyEvent;",
-		"LMediaSession/Token;",
+		"Landroid/media/session/MediaSession$Token;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteInt32(1)
-		if _err := keyEvent.MarshalParcel(_data); _err != nil {
+		if _err := keyEvent.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := sessionToken.MarshalParcel(_data); _err != nil {
+		if _err := sessionToken.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -613,12 +633,12 @@ func (p *SessionManagerProxy) DispatchVolumeKeyEventToSessionAsSystemService(
 				_data.WriteString16(_identity.PackageName)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := keyEvent.MarshalParcel(_data); _err != nil {
+				if _err := keyEvent.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 3:
 				_data.WriteInt32(1)
-				if _err := sessionToken.MarshalParcel(_data); _err != nil {
+				if _err := sessionToken.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -711,6 +731,10 @@ func (p *SessionManagerProxy) AddSessionsListener(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISessionManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISessionManager, MethodISessionManagerAddSessionsListener)
@@ -720,9 +744,11 @@ func (p *SessionManagerProxy) AddSessionsListener(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(1)
-		if _err := compName.MarshalParcel(_data); _err != nil {
+		if _err := compName.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(_identity.UserID)
@@ -731,10 +757,12 @@ func (p *SessionManagerProxy) AddSessionsListener(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := compName.MarshalParcel(_data); _err != nil {
+				if _err := compName.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
@@ -753,6 +781,11 @@ func (p *SessionManagerProxy) AddSessionsListener(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -766,6 +799,10 @@ func (p *SessionManagerProxy) RemoveSessionsListener(
 	listener IActiveSessionsListener,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISessionManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISessionManager, MethodISessionManagerRemoveSessionsListener)
@@ -773,13 +810,17 @@ func (p *SessionManagerProxy) RemoveSessionsListener(
 		"Landroid/media/session/IActiveSessionsListener;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -794,6 +835,11 @@ func (p *SessionManagerProxy) RemoveSessionsListener(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -808,6 +854,10 @@ func (p *SessionManagerProxy) AddSession2TokensListener(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISessionManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISessionManager, MethodISessionManagerAddSession2TokensListener)
@@ -816,14 +866,18 @@ func (p *SessionManagerProxy) AddSession2TokensListener(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(_identity.UserID)
 			}
@@ -840,6 +894,11 @@ func (p *SessionManagerProxy) AddSession2TokensListener(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -853,6 +912,10 @@ func (p *SessionManagerProxy) RemoveSession2TokensListener(
 	listener ISession2TokensListener,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISessionManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISessionManager, MethodISessionManagerRemoveSession2TokensListener)
@@ -860,13 +923,17 @@ func (p *SessionManagerProxy) RemoveSession2TokensListener(
 		"Landroid/media/session/ISession2TokensListener;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -881,6 +948,11 @@ func (p *SessionManagerProxy) RemoveSession2TokensListener(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -894,6 +966,10 @@ func (p *SessionManagerProxy) RegisterRemoteSessionCallback(
 	rvc types.IRemoteSessionCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISessionManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISessionManager, MethodISessionManagerRegisterRemoteSessionCallback)
@@ -901,13 +977,17 @@ func (p *SessionManagerProxy) RegisterRemoteSessionCallback(
 		"Landroid/media/IRemoteSessionCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		// WARNING: param rvc (type types.IRemoteSessionCallback) cannot be serialized — type not resolved
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(rvc), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				// WARNING: param rvc (type types.IRemoteSessionCallback) cannot be serialized — type not resolved
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(rvc), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -922,6 +1002,11 @@ func (p *SessionManagerProxy) RegisterRemoteSessionCallback(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -935,6 +1020,10 @@ func (p *SessionManagerProxy) UnregisterRemoteSessionCallback(
 	rvc types.IRemoteSessionCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISessionManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISessionManager, MethodISessionManagerUnregisterRemoteSessionCallback)
@@ -942,13 +1031,17 @@ func (p *SessionManagerProxy) UnregisterRemoteSessionCallback(
 		"Landroid/media/IRemoteSessionCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		// WARNING: param rvc (type types.IRemoteSessionCallback) cannot be serialized — type not resolved
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(rvc), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				// WARNING: param rvc (type types.IRemoteSessionCallback) cannot be serialized — type not resolved
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(rvc), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -963,6 +1056,11 @@ func (p *SessionManagerProxy) UnregisterRemoteSessionCallback(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -998,6 +1096,7 @@ func (p *SessionManagerProxy) IsGlobalPriorityActive(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1006,6 +1105,10 @@ func (p *SessionManagerProxy) AddOnMediaKeyEventDispatchedListener(
 	listener IOnMediaKeyEventDispatchedListener,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISessionManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISessionManager, MethodISessionManagerAddOnMediaKeyEventDispatchedListener)
@@ -1013,13 +1116,17 @@ func (p *SessionManagerProxy) AddOnMediaKeyEventDispatchedListener(
 		"Landroid/media/session/IOnMediaKeyEventDispatchedListener;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -1034,6 +1141,11 @@ func (p *SessionManagerProxy) AddOnMediaKeyEventDispatchedListener(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1047,6 +1159,10 @@ func (p *SessionManagerProxy) RemoveOnMediaKeyEventDispatchedListener(
 	listener IOnMediaKeyEventDispatchedListener,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISessionManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISessionManager, MethodISessionManagerRemoveOnMediaKeyEventDispatchedListener)
@@ -1054,13 +1170,17 @@ func (p *SessionManagerProxy) RemoveOnMediaKeyEventDispatchedListener(
 		"Landroid/media/session/IOnMediaKeyEventDispatchedListener;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -1075,6 +1195,11 @@ func (p *SessionManagerProxy) RemoveOnMediaKeyEventDispatchedListener(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1089,6 +1214,10 @@ func (p *SessionManagerProxy) AddOnMediaKeyEventSessionChangedListener(
 	packageName string,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISessionManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISessionManager, MethodISessionManagerAddOnMediaKeyEventSessionChangedListener)
@@ -1097,14 +1226,18 @@ func (p *SessionManagerProxy) AddOnMediaKeyEventSessionChangedListener(
 		"Ljava/lang/String;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteString16(packageName)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteString16(packageName)
 			}
@@ -1121,6 +1254,11 @@ func (p *SessionManagerProxy) AddOnMediaKeyEventSessionChangedListener(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1134,6 +1272,10 @@ func (p *SessionManagerProxy) RemoveOnMediaKeyEventSessionChangedListener(
 	listener IOnMediaKeyEventSessionChangedListener,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISessionManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISessionManager, MethodISessionManagerRemoveOnMediaKeyEventSessionChangedListener)
@@ -1141,13 +1283,17 @@ func (p *SessionManagerProxy) RemoveOnMediaKeyEventSessionChangedListener(
 		"Landroid/media/session/IOnMediaKeyEventSessionChangedListener;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -1162,6 +1308,11 @@ func (p *SessionManagerProxy) RemoveOnMediaKeyEventSessionChangedListener(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1175,6 +1326,10 @@ func (p *SessionManagerProxy) SetOnVolumeKeyLongPressListener(
 	listener IOnVolumeKeyLongPressListener,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISessionManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISessionManager, MethodISessionManagerSetOnVolumeKeyLongPressListener)
@@ -1182,13 +1337,17 @@ func (p *SessionManagerProxy) SetOnVolumeKeyLongPressListener(
 		"Landroid/media/session/IOnVolumeKeyLongPressListener;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -1203,6 +1362,11 @@ func (p *SessionManagerProxy) SetOnVolumeKeyLongPressListener(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1216,6 +1380,10 @@ func (p *SessionManagerProxy) SetOnMediaKeyListener(
 	listener IOnMediaKeyListener,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISessionManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISessionManager, MethodISessionManagerSetOnMediaKeyListener)
@@ -1223,13 +1391,17 @@ func (p *SessionManagerProxy) SetOnMediaKeyListener(
 		"Landroid/media/session/IOnMediaKeyListener;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -1244,6 +1416,11 @@ func (p *SessionManagerProxy) SetOnMediaKeyListener(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1305,6 +1482,7 @@ func (p *SessionManagerProxy) IsTrusted(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1433,6 +1611,7 @@ func (p *SessionManagerProxy) HasCustomMediaKeyDispatcher(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1479,6 +1658,7 @@ func (p *SessionManagerProxy) HasCustomMediaSessionPolicyProvider(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1492,11 +1672,11 @@ func (p *SessionManagerProxy) GetSessionPolicies(
 	_data.WriteInterfaceToken(DescriptorISessionManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISessionManager, MethodISessionManagerGetSessionPolicies)
 	_compiledDescs := []string{
-		"LMediaSession/Token;",
+		"Landroid/media/session/MediaSession$Token;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := token.MarshalParcel(_data); _err != nil {
+		if _err := token.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -1505,7 +1685,7 @@ func (p *SessionManagerProxy) GetSessionPolicies(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := token.MarshalParcel(_data); _err != nil {
+				if _err := token.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -1531,6 +1711,7 @@ func (p *SessionManagerProxy) GetSessionPolicies(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1544,12 +1725,12 @@ func (p *SessionManagerProxy) SetSessionPolicies(
 	_data.WriteInterfaceToken(DescriptorISessionManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISessionManager, MethodISessionManagerSetSessionPolicies)
 	_compiledDescs := []string{
-		"LMediaSession/Token;",
+		"Landroid/media/session/MediaSession$Token;",
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := token.MarshalParcel(_data); _err != nil {
+		if _err := token.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(policies)
@@ -1559,7 +1740,7 @@ func (p *SessionManagerProxy) SetSessionPolicies(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := token.MarshalParcel(_data); _err != nil {
+				if _err := token.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -1616,11 +1797,13 @@ func (s *SessionManagerStub) OnTransaction(
 		}
 		var _arg_sessionCb ISessionCallback
 		{
-			_sessionCbHandle, _err := _data.ReadStrongBinder()
+			_sessionCbBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_sessionCb = NewSessionCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _sessionCbHandle))
+			if _sessionCbBinder != nil {
+				_arg_sessionCb = NewSessionCallbackProxy(_sessionCbBinder)
+			}
 		}
 		_arg_tag, _err := _data.ReadString16()
 		if _err != nil {
@@ -1643,12 +1826,25 @@ func (s *SessionManagerStub) OnTransaction(
 		}
 		_result, _err := s.Impl.CreateSession(ctx, _arg_packageName, _arg_sessionCb, _arg_tag, _arg_sessionInfo)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		binder.WriteBinderToParcel(ctx, _reply, _result.AsBinder(), s.Transport)
+		if _err := binder.WriteBinderToParcel(ctx, _reply, binder.InterfaceBinder(_result), s.Transport); _err != nil {
+			return nil, _err
+		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionISessionManagerGetSessions:
 		var _arg_compName content.ComponentName
@@ -1679,7 +1875,7 @@ func (s *SessionManagerStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -1698,7 +1894,7 @@ func (s *SessionManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -1898,11 +2094,13 @@ func (s *SessionManagerStub) OnTransaction(
 	case TransactionISessionManagerAddSessionsListener:
 		var _arg_listener IActiveSessionsListener
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = NewActiveSessionsListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = NewActiveSessionsListenerProxy(_listenerBinder)
+			}
 		}
 		var _arg_compName content.ComponentName
 		{
@@ -1921,85 +2119,175 @@ func (s *SessionManagerStub) OnTransaction(
 		}
 		_err := s.Impl.AddSessionsListener(ctx, _arg_listener, _arg_compName)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionISessionManagerRemoveSessionsListener:
 		var _arg_listener IActiveSessionsListener
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = NewActiveSessionsListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = NewActiveSessionsListenerProxy(_listenerBinder)
+			}
 		}
 		_err := s.Impl.RemoveSessionsListener(ctx, _arg_listener)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionISessionManagerAddSession2TokensListener:
 		var _arg_listener ISession2TokensListener
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = NewSession2TokensListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = NewSession2TokensListenerProxy(_listenerBinder)
+			}
 		}
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		_err := s.Impl.AddSession2TokensListener(ctx, _arg_listener)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionISessionManagerRemoveSession2TokensListener:
 		var _arg_listener ISession2TokensListener
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = NewSession2TokensListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = NewSession2TokensListenerProxy(_listenerBinder)
+			}
 		}
 		_err := s.Impl.RemoveSession2TokensListener(ctx, _arg_listener)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionISessionManagerRegisterRemoteSessionCallback:
 		var _arg_rvc types.IRemoteSessionCallback
+		{
+			_rvcBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
+			if _err != nil {
+				return nil, _err
+			}
+			if _rvcBinder != nil {
+				_arg_rvc = types.NewRemoteSessionCallbackProxy(_rvcBinder)
+			}
+		}
 		_err := s.Impl.RegisterRemoteSessionCallback(ctx, _arg_rvc)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionISessionManagerUnregisterRemoteSessionCallback:
 		var _arg_rvc types.IRemoteSessionCallback
+		{
+			_rvcBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
+			if _err != nil {
+				return nil, _err
+			}
+			if _rvcBinder != nil {
+				_arg_rvc = types.NewRemoteSessionCallbackProxy(_rvcBinder)
+			}
+		}
 		_err := s.Impl.UnregisterRemoteSessionCallback(ctx, _arg_rvc)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionISessionManagerIsGlobalPriorityActive:
 		_result, _err := s.Impl.IsGlobalPriorityActive(ctx)
@@ -2014,45 +2302,73 @@ func (s *SessionManagerStub) OnTransaction(
 	case TransactionISessionManagerAddOnMediaKeyEventDispatchedListener:
 		var _arg_listener IOnMediaKeyEventDispatchedListener
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = NewOnMediaKeyEventDispatchedListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = NewOnMediaKeyEventDispatchedListenerProxy(_listenerBinder)
+			}
 		}
 		_err := s.Impl.AddOnMediaKeyEventDispatchedListener(ctx, _arg_listener)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionISessionManagerRemoveOnMediaKeyEventDispatchedListener:
 		var _arg_listener IOnMediaKeyEventDispatchedListener
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = NewOnMediaKeyEventDispatchedListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = NewOnMediaKeyEventDispatchedListenerProxy(_listenerBinder)
+			}
 		}
 		_err := s.Impl.RemoveOnMediaKeyEventDispatchedListener(ctx, _arg_listener)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionISessionManagerAddOnMediaKeyEventSessionChangedListener:
 		var _arg_listener IOnMediaKeyEventSessionChangedListener
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = NewOnMediaKeyEventSessionChangedListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = NewOnMediaKeyEventSessionChangedListenerProxy(_listenerBinder)
+			}
 		}
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
@@ -2060,62 +2376,112 @@ func (s *SessionManagerStub) OnTransaction(
 		}
 		_err = s.Impl.AddOnMediaKeyEventSessionChangedListener(ctx, _arg_listener, _arg_packageName)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionISessionManagerRemoveOnMediaKeyEventSessionChangedListener:
 		var _arg_listener IOnMediaKeyEventSessionChangedListener
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = NewOnMediaKeyEventSessionChangedListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = NewOnMediaKeyEventSessionChangedListenerProxy(_listenerBinder)
+			}
 		}
 		_err := s.Impl.RemoveOnMediaKeyEventSessionChangedListener(ctx, _arg_listener)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionISessionManagerSetOnVolumeKeyLongPressListener:
 		var _arg_listener IOnVolumeKeyLongPressListener
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = NewOnVolumeKeyLongPressListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = NewOnVolumeKeyLongPressListenerProxy(_listenerBinder)
+			}
 		}
 		_err := s.Impl.SetOnVolumeKeyLongPressListener(ctx, _arg_listener)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionISessionManagerSetOnMediaKeyListener:
 		var _arg_listener IOnMediaKeyListener
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = NewOnMediaKeyListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = NewOnMediaKeyListenerProxy(_listenerBinder)
+			}
 		}
 		_err := s.Impl.SetOnMediaKeyListener(ctx, _arg_listener)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionISessionManagerIsTrusted:
 		_arg_controllerPackageName, _err := _data.ReadString16()

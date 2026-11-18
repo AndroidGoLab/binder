@@ -1,6 +1,7 @@
 package app
 
 import (
+	"context"
 	types "github.com/AndroidGoLab/binder/android/content/pm/types"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -25,6 +26,7 @@ type WallpaperInfo struct {
 var _ parcel.Parcelable = (*WallpaperInfo)(nil)
 
 func (s *WallpaperInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteString16(s.SettingsActivityName)
@@ -38,7 +40,7 @@ func (s *WallpaperInfo) MarshalParcel(
 	p.WriteString16(s.SettingsSliceUri)
 	p.WriteBool(s.SupportMultipleDisplays)
 	p.WriteBool(s.ShouldUseDefaultUnfoldTransition)
-	if _err := s.Service.MarshalParcel(p); _err != nil {
+	if _err := s.Service.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	return nil

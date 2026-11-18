@@ -1,6 +1,7 @@
 package gnss
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -16,6 +17,7 @@ type CorrelationVector struct {
 var _ parcel.Parcelable = (*CorrelationVector)(nil)
 
 func (s *CorrelationVector) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

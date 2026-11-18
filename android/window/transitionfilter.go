@@ -1,6 +1,7 @@
 package window
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type TransitionFilter struct {
 var _ parcel.Parcelable = (*TransitionFilter)(nil)
 
 func (s *TransitionFilter) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(-1) // null TypeSet

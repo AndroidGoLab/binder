@@ -1,6 +1,7 @@
 package voice
 
 import (
+	"context"
 	radio "github.com/AndroidGoLab/binder/android/hardware/radio"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -63,6 +64,7 @@ const (
 var _ parcel.Parcelable = (*StkCcUnsolSsResult)(nil)
 
 func (s *StkCcUnsolSsResult) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -77,7 +79,7 @@ func (s *StkCcUnsolSsResult) MarshalParcel(
 		p.WriteInt32(int32(len(s.SsInfo)))
 		for _, _item := range s.SsInfo {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}
@@ -88,7 +90,7 @@ func (s *StkCcUnsolSsResult) MarshalParcel(
 		p.WriteInt32(int32(len(s.CfData)))
 		for _, _item := range s.CfData {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}

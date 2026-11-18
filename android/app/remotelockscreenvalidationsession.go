@@ -1,6 +1,7 @@
 package app
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type RemoteLockscreenValidationSession struct {
 var _ parcel.Parcelable = (*RemoteLockscreenValidationSession)(nil)
 
 func (s *RemoteLockscreenValidationSession) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.LockType)

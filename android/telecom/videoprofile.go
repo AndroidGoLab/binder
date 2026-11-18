@@ -1,6 +1,7 @@
 package telecom
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type VideoProfile struct {
 var _ parcel.Parcelable = (*VideoProfile)(nil)
 
 func (s *VideoProfile) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.VideoState)

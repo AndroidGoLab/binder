@@ -46,6 +46,10 @@ func (p *KeyguardClientProxy) OnCreateKeyguardSurface(
 	keyguardCallback IKeyguardCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIKeyguardClient)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeyguardClient, MethodIKeyguardClientOnCreateKeyguardSurface)
@@ -54,16 +58,24 @@ func (p *KeyguardClientProxy) OnCreateKeyguardSurface(
 		"Landroid/app/admin/IKeyguardCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, hostInputToken, p.Remote.Transport())
-		binder.WriteBinderToParcel(ctx, _data, keyguardCallback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, hostInputToken, p.Remote.Transport()); _err != nil {
+			return _err
+		}
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(keyguardCallback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, hostInputToken, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, hostInputToken, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, keyguardCallback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(keyguardCallback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -103,19 +115,21 @@ func (s *KeyguardClientStub) OnTransaction(
 	case TransactionIKeyguardClientOnCreateKeyguardSurface:
 		var _arg_hostInputToken binder.IBinder
 		{
-			_hostInputTokenHandle, _err := _data.ReadStrongBinder()
+			_hostInputTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_hostInputToken = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _hostInputTokenHandle)
+			_arg_hostInputToken = _hostInputTokenBinder
 		}
 		var _arg_keyguardCallback IKeyguardCallback
 		{
-			_keyguardCallbackHandle, _err := _data.ReadStrongBinder()
+			_keyguardCallbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_keyguardCallback = NewKeyguardCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _keyguardCallbackHandle))
+			if _keyguardCallbackBinder != nil {
+				_arg_keyguardCallback = NewKeyguardCallbackProxy(_keyguardCallbackBinder)
+			}
 		}
 		_err := s.Impl.OnCreateKeyguardSurface(ctx, _arg_hostInputToken, _arg_keyguardCallback)
 		return nil, _err

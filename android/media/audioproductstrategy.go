@@ -1,6 +1,7 @@
 package media
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,6 +16,7 @@ type AudioProductStrategy struct {
 var _ parcel.Parcelable = (*AudioProductStrategy)(nil)
 
 func (s *AudioProductStrategy) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -26,7 +28,7 @@ func (s *AudioProductStrategy) MarshalParcel(
 		p.WriteInt32(int32(len(s.AudioAttributes)))
 		for _, _item := range s.AudioAttributes {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}

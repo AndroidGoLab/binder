@@ -57,7 +57,7 @@ func (p *RetrieveNotificationCallbackProxy) OnComplete(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(resultCode)
 		_data.WriteInt32(1)
-		if _err := notification.MarshalParcel(_data); _err != nil {
+		if _err := notification.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -68,7 +68,7 @@ func (p *RetrieveNotificationCallbackProxy) OnComplete(
 				_data.WriteInt32(resultCode)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := notification.MarshalParcel(_data); _err != nil {
+				if _err := notification.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}

@@ -70,6 +70,7 @@ func (p *DeviceIdentifiersPolicyServiceProxy) GetSerial(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -120,6 +121,7 @@ func (p *DeviceIdentifiersPolicyServiceProxy) GetSerialForPackage(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 

@@ -13,114 +13,202 @@ interfaces:
             - name: context
               type:
                 name: AppPredictionContext
+                binding:
+                    canonical: android.app.prediction.AppPredictionContext
+                    package: android.app.prediction
+                    type: AppPredictionContext
               direction: in
             - name: sessionId
               type:
                 name: AppPredictionSessionId
+                binding:
+                    canonical: android.app.prediction.AppPredictionSessionId
+                    package: android.app.prediction
+                    type: AppPredictionSessionId
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: notifyAppTargetEvent
           transaction_code_offset: 1
           params:
             - name: sessionId
               type:
                 name: AppPredictionSessionId
+                binding:
+                    canonical: android.app.prediction.AppPredictionSessionId
+                    package: android.app.prediction
+                    type: AppPredictionSessionId
               direction: in
             - name: event
               type:
                 name: AppTargetEvent
+                binding:
+                    canonical: android.app.prediction.AppTargetEvent
+                    package: android.app.prediction
+                    type: AppTargetEvent
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: notifyLaunchLocationShown
           transaction_code_offset: 2
           params:
             - name: sessionId
               type:
                 name: AppPredictionSessionId
+                binding:
+                    canonical: android.app.prediction.AppPredictionSessionId
+                    package: android.app.prediction
+                    type: AppPredictionSessionId
               direction: in
             - name: launchLocation
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: targetIds
               type:
                 name: ParceledListSlice
+                binding:
+                    canonical: android.content.pm.ParceledListSlice
+                    package: android.content.pm
+                    type: ParceledListSlice
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: sortAppTargets
           transaction_code_offset: 3
           params:
             - name: sessionId
               type:
                 name: AppPredictionSessionId
+                binding:
+                    canonical: android.app.prediction.AppPredictionSessionId
+                    package: android.app.prediction
+                    type: AppPredictionSessionId
               direction: in
             - name: targets
               type:
                 name: ParceledListSlice
+                binding:
+                    canonical: android.content.pm.ParceledListSlice
+                    package: android.content.pm
+                    type: ParceledListSlice
               direction: in
             - name: callback
               type:
                 name: IPredictionCallback
+                binding:
+                    canonical: android.app.prediction.IPredictionCallback
+                    package: android.app.prediction
+                    type: IPredictionCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: registerPredictionUpdates
           transaction_code_offset: 4
           params:
             - name: sessionId
               type:
                 name: AppPredictionSessionId
+                binding:
+                    canonical: android.app.prediction.AppPredictionSessionId
+                    package: android.app.prediction
+                    type: AppPredictionSessionId
               direction: in
             - name: callback
               type:
                 name: IPredictionCallback
+                binding:
+                    canonical: android.app.prediction.IPredictionCallback
+                    package: android.app.prediction
+                    type: IPredictionCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: unregisterPredictionUpdates
           transaction_code_offset: 5
           params:
             - name: sessionId
               type:
                 name: AppPredictionSessionId
+                binding:
+                    canonical: android.app.prediction.AppPredictionSessionId
+                    package: android.app.prediction
+                    type: AppPredictionSessionId
               direction: in
             - name: callback
               type:
                 name: IPredictionCallback
+                binding:
+                    canonical: android.app.prediction.IPredictionCallback
+                    package: android.app.prediction
+                    type: IPredictionCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: requestPredictionUpdate
           transaction_code_offset: 6
           params:
             - name: sessionId
               type:
                 name: AppPredictionSessionId
+                binding:
+                    canonical: android.app.prediction.AppPredictionSessionId
+                    package: android.app.prediction
+                    type: AppPredictionSessionId
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onDestroyPredictionSession
           transaction_code_offset: 7
           params:
             - name: sessionId
               type:
                 name: AppPredictionSessionId
+                binding:
+                    canonical: android.app.prediction.AppPredictionSessionId
+                    package: android.app.prediction
+                    type: AppPredictionSessionId
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: requestServiceFeatures
           transaction_code_offset: 8
           params:
             - name: sessionId
               type:
                 name: AppPredictionSessionId
+                binding:
+                    canonical: android.app.prediction.AppPredictionSessionId
+                    package: android.app.prediction
+                    type: AppPredictionSessionId
               direction: in
             - name: callback
               type:
                 name: IRemoteCallback
+                binding:
+                    canonical: android.os.IRemoteCallback
+                    package: android.os
+                    type: IRemoteCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void

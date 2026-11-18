@@ -1,6 +1,7 @@
 package telephony
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -19,6 +20,7 @@ type TelephonyHistogram struct {
 var _ parcel.Parcelable = (*TelephonyHistogram)(nil)
 
 func (s *TelephonyHistogram) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.Category)

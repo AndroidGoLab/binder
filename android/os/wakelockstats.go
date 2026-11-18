@@ -1,6 +1,7 @@
 package os
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type WakeLockStats struct {
 var _ parcel.Parcelable = (*WakeLockStats)(nil)
 
 func (s *WakeLockStats) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.WakelockSize)

@@ -1,6 +1,7 @@
 package textservice
 
 import (
+	"context"
 	pm "github.com/AndroidGoLab/binder/android/content/pm"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -17,12 +18,13 @@ type SpellCheckerInfo struct {
 var _ parcel.Parcelable = (*SpellCheckerInfo)(nil)
 
 func (s *SpellCheckerInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.Label)
 	p.WriteString16(s.Id)
 	p.WriteString16(s.SettingsActivityName)
-	if _err := s.Service.MarshalParcel(p); _err != nil {
+	if _err := s.Service.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(-1) // null Subtypes

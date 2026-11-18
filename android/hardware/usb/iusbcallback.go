@@ -81,7 +81,7 @@ func (p *UsbCallbackProxy) NotifyPortStatusChange(
 			_data.WriteInt32(int32(len(currentPortStatus)))
 			for _, _item := range currentPortStatus {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -98,7 +98,7 @@ func (p *UsbCallbackProxy) NotifyPortStatusChange(
 					_data.WriteInt32(int32(len(currentPortStatus)))
 					for _, _item := range currentPortStatus {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -138,7 +138,7 @@ func (p *UsbCallbackProxy) NotifyRoleSwitchStatus(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(portName)
 		_data.WriteInt32(1)
-		if _err := newRole.MarshalParcel(_data); _err != nil {
+		if _err := newRole.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(int32(retval))
@@ -151,7 +151,7 @@ func (p *UsbCallbackProxy) NotifyRoleSwitchStatus(
 				_data.WriteString16(portName)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := newRole.MarshalParcel(_data); _err != nil {
+				if _err := newRole.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:

@@ -67,6 +67,10 @@ func (p *VoiceInteractorCallbackProxy) DeliverConfirmationResult(
 	result os.Bundle,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractorCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVoiceInteractorCallback, MethodIVoiceInteractorCallbackDeliverConfirmationResult)
@@ -76,10 +80,12 @@ func (p *VoiceInteractorCallbackProxy) DeliverConfirmationResult(
 		"Landroid/os/Bundle;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, request.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(request), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteBool(confirmed)
 		_data.WriteInt32(1)
-		if _err := result.MarshalParcel(_data); _err != nil {
+		if _err := result.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -87,12 +93,14 @@ func (p *VoiceInteractorCallbackProxy) DeliverConfirmationResult(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, request.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(request), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteBool(confirmed)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := result.MarshalParcel(_data); _err != nil {
+				if _err := result.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -116,17 +124,23 @@ func (p *VoiceInteractorCallbackProxy) DeliverPickOptionResult(
 	result os.Bundle,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractorCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVoiceInteractorCallback, MethodIVoiceInteractorCallbackDeliverPickOptionResult)
 	_compiledDescs := []string{
 		"Lcom/android/internal/app/IVoiceInteractorRequest;",
 		"Z",
-		"[LVoiceInteractor/PickOptionRequest/Option;",
+		"[Landroid/app/VoiceInteractor$PickOptionRequest$Option;",
 		"Landroid/os/Bundle;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, request.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(request), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteBool(finished)
 		if selections == nil {
 			_data.WriteInt32(-1)
@@ -134,13 +148,13 @@ func (p *VoiceInteractorCallbackProxy) DeliverPickOptionResult(
 			_data.WriteInt32(int32(len(selections)))
 			for _, _item := range selections {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
 		}
 		_data.WriteInt32(1)
-		if _err := result.MarshalParcel(_data); _err != nil {
+		if _err := result.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -148,7 +162,9 @@ func (p *VoiceInteractorCallbackProxy) DeliverPickOptionResult(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, request.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(request), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteBool(finished)
 			case 2:
@@ -158,14 +174,14 @@ func (p *VoiceInteractorCallbackProxy) DeliverPickOptionResult(
 					_data.WriteInt32(int32(len(selections)))
 					for _, _item := range selections {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
 				}
 			case 3:
 				_data.WriteInt32(1)
-				if _err := result.MarshalParcel(_data); _err != nil {
+				if _err := result.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -187,6 +203,10 @@ func (p *VoiceInteractorCallbackProxy) DeliverCompleteVoiceResult(
 	result os.Bundle,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractorCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVoiceInteractorCallback, MethodIVoiceInteractorCallbackDeliverCompleteVoiceResult)
@@ -195,9 +215,11 @@ func (p *VoiceInteractorCallbackProxy) DeliverCompleteVoiceResult(
 		"Landroid/os/Bundle;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, request.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(request), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(1)
-		if _err := result.MarshalParcel(_data); _err != nil {
+		if _err := result.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -205,10 +227,12 @@ func (p *VoiceInteractorCallbackProxy) DeliverCompleteVoiceResult(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, request.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(request), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := result.MarshalParcel(_data); _err != nil {
+				if _err := result.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -230,6 +254,10 @@ func (p *VoiceInteractorCallbackProxy) DeliverAbortVoiceResult(
 	result os.Bundle,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractorCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVoiceInteractorCallback, MethodIVoiceInteractorCallbackDeliverAbortVoiceResult)
@@ -238,9 +266,11 @@ func (p *VoiceInteractorCallbackProxy) DeliverAbortVoiceResult(
 		"Landroid/os/Bundle;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, request.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(request), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(1)
-		if _err := result.MarshalParcel(_data); _err != nil {
+		if _err := result.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -248,10 +278,12 @@ func (p *VoiceInteractorCallbackProxy) DeliverAbortVoiceResult(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, request.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(request), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := result.MarshalParcel(_data); _err != nil {
+				if _err := result.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -274,6 +306,10 @@ func (p *VoiceInteractorCallbackProxy) DeliverCommandResult(
 	result os.Bundle,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractorCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVoiceInteractorCallback, MethodIVoiceInteractorCallbackDeliverCommandResult)
@@ -283,10 +319,12 @@ func (p *VoiceInteractorCallbackProxy) DeliverCommandResult(
 		"Landroid/os/Bundle;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, request.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(request), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteBool(finished)
 		_data.WriteInt32(1)
-		if _err := result.MarshalParcel(_data); _err != nil {
+		if _err := result.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -294,12 +332,14 @@ func (p *VoiceInteractorCallbackProxy) DeliverCommandResult(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, request.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(request), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteBool(finished)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := result.MarshalParcel(_data); _err != nil {
+				if _err := result.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -320,6 +360,10 @@ func (p *VoiceInteractorCallbackProxy) DeliverCancel(
 	request IVoiceInteractorRequest,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIVoiceInteractorCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVoiceInteractorCallback, MethodIVoiceInteractorCallbackDeliverCancel)
@@ -327,13 +371,17 @@ func (p *VoiceInteractorCallbackProxy) DeliverCancel(
 		"Lcom/android/internal/app/IVoiceInteractorRequest;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, request.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(request), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, request.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(request), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -389,11 +437,13 @@ func (s *VoiceInteractorCallbackStub) OnTransaction(
 	case TransactionIVoiceInteractorCallbackDeliverConfirmationResult:
 		var _arg_request IVoiceInteractorRequest
 		{
-			_requestHandle, _err := _data.ReadStrongBinder()
+			_requestBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_request = NewVoiceInteractorRequestProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _requestHandle))
+			if _requestBinder != nil {
+				_arg_request = NewVoiceInteractorRequestProxy(_requestBinder)
+			}
 		}
 		_arg_confirmed, _err := _data.ReadBool()
 		if _err != nil {
@@ -416,11 +466,13 @@ func (s *VoiceInteractorCallbackStub) OnTransaction(
 	case TransactionIVoiceInteractorCallbackDeliverPickOptionResult:
 		var _arg_request IVoiceInteractorRequest
 		{
-			_requestHandle, _err := _data.ReadStrongBinder()
+			_requestBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_request = NewVoiceInteractorRequestProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _requestHandle))
+			if _requestBinder != nil {
+				_arg_request = NewVoiceInteractorRequestProxy(_requestBinder)
+			}
 		}
 		_arg_finished, _err := _data.ReadBool()
 		if _err != nil {
@@ -464,11 +516,13 @@ func (s *VoiceInteractorCallbackStub) OnTransaction(
 	case TransactionIVoiceInteractorCallbackDeliverCompleteVoiceResult:
 		var _arg_request IVoiceInteractorRequest
 		{
-			_requestHandle, _err := _data.ReadStrongBinder()
+			_requestBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_request = NewVoiceInteractorRequestProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _requestHandle))
+			if _requestBinder != nil {
+				_arg_request = NewVoiceInteractorRequestProxy(_requestBinder)
+			}
 		}
 		var _arg_result os.Bundle
 		{
@@ -487,11 +541,13 @@ func (s *VoiceInteractorCallbackStub) OnTransaction(
 	case TransactionIVoiceInteractorCallbackDeliverAbortVoiceResult:
 		var _arg_request IVoiceInteractorRequest
 		{
-			_requestHandle, _err := _data.ReadStrongBinder()
+			_requestBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_request = NewVoiceInteractorRequestProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _requestHandle))
+			if _requestBinder != nil {
+				_arg_request = NewVoiceInteractorRequestProxy(_requestBinder)
+			}
 		}
 		var _arg_result os.Bundle
 		{
@@ -510,11 +566,13 @@ func (s *VoiceInteractorCallbackStub) OnTransaction(
 	case TransactionIVoiceInteractorCallbackDeliverCommandResult:
 		var _arg_request IVoiceInteractorRequest
 		{
-			_requestHandle, _err := _data.ReadStrongBinder()
+			_requestBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_request = NewVoiceInteractorRequestProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _requestHandle))
+			if _requestBinder != nil {
+				_arg_request = NewVoiceInteractorRequestProxy(_requestBinder)
+			}
 		}
 		_arg_finished, _err := _data.ReadBool()
 		if _err != nil {
@@ -537,11 +595,13 @@ func (s *VoiceInteractorCallbackStub) OnTransaction(
 	case TransactionIVoiceInteractorCallbackDeliverCancel:
 		var _arg_request IVoiceInteractorRequest
 		{
-			_requestHandle, _err := _data.ReadStrongBinder()
+			_requestBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_request = NewVoiceInteractorRequestProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _requestHandle))
+			if _requestBinder != nil {
+				_arg_request = NewVoiceInteractorRequestProxy(_requestBinder)
+			}
 		}
 		_err := s.Impl.DeliverCancel(ctx, _arg_request)
 		return nil, _err

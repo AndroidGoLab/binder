@@ -143,6 +143,10 @@ func (p *TunerResourceManagerProxy) RegisterClientProfile(
 	clientId []int32,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITunerResourceManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITunerResourceManager, MethodITunerResourceManagerRegisterClientProfile)
@@ -152,21 +156,25 @@ func (p *TunerResourceManagerProxy) RegisterClientProfile(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := profile.MarshalParcel(_data); _err != nil {
+		if _err := profile.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := profile.MarshalParcel(_data); _err != nil {
+				if _err := profile.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -181,6 +189,11 @@ func (p *TunerResourceManagerProxy) RegisterClientProfile(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -299,6 +312,7 @@ func (p *TunerResourceManagerProxy) UpdateClientPriority(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -345,6 +359,7 @@ func (p *TunerResourceManagerProxy) HasUnusedFrontend(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -396,6 +411,7 @@ func (p *TunerResourceManagerProxy) IsLowestPriority(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -417,7 +433,7 @@ func (p *TunerResourceManagerProxy) SetFrontendInfoList(
 			_data.WriteInt32(int32(len(infos)))
 			for _, _item := range infos {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -433,7 +449,7 @@ func (p *TunerResourceManagerProxy) SetFrontendInfoList(
 					_data.WriteInt32(int32(len(infos)))
 					for _, _item := range infos {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -524,7 +540,7 @@ func (p *TunerResourceManagerProxy) SetDemuxInfoList(
 			_data.WriteInt32(int32(len(infos)))
 			for _, _item := range infos {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -540,7 +556,7 @@ func (p *TunerResourceManagerProxy) SetDemuxInfoList(
 					_data.WriteInt32(int32(len(infos)))
 					for _, _item := range infos {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -637,7 +653,7 @@ func (p *TunerResourceManagerProxy) RequestFrontend(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := request.MarshalParcel(_data); _err != nil {
+		if _err := request.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -646,7 +662,7 @@ func (p *TunerResourceManagerProxy) RequestFrontend(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := request.MarshalParcel(_data); _err != nil {
+				if _err := request.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -667,6 +683,11 @@ func (p *TunerResourceManagerProxy) RequestFrontend(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+
+	_result, _err = _reply.ReadBool()
+	if _err != nil {
+		return _result, _err
+	}
 	_outCount0, _err := _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
@@ -684,10 +705,6 @@ func (p *TunerResourceManagerProxy) RequestFrontend(
 		}
 	}
 
-	_result, _err = _reply.ReadBool()
-	if _err != nil {
-		return _result, _err
-	}
 	return _result, nil
 }
 
@@ -739,6 +756,7 @@ func (p *TunerResourceManagerProxy) SetMaxNumberOfFrontends(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -785,6 +803,7 @@ func (p *TunerResourceManagerProxy) GetMaxNumberOfFrontends(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -887,6 +906,7 @@ func (p *TunerResourceManagerProxy) TransferOwner(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -905,7 +925,7 @@ func (p *TunerResourceManagerProxy) RequestDemux(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := request.MarshalParcel(_data); _err != nil {
+		if _err := request.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -914,7 +934,7 @@ func (p *TunerResourceManagerProxy) RequestDemux(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := request.MarshalParcel(_data); _err != nil {
+				if _err := request.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -935,6 +955,11 @@ func (p *TunerResourceManagerProxy) RequestDemux(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+
+	_result, _err = _reply.ReadBool()
+	if _err != nil {
+		return _result, _err
+	}
 	_outCount0, _err := _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
@@ -952,10 +977,6 @@ func (p *TunerResourceManagerProxy) RequestDemux(
 		}
 	}
 
-	_result, _err = _reply.ReadBool()
-	if _err != nil {
-		return _result, _err
-	}
 	return _result, nil
 }
 
@@ -974,7 +995,7 @@ func (p *TunerResourceManagerProxy) RequestDescrambler(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := request.MarshalParcel(_data); _err != nil {
+		if _err := request.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -983,7 +1004,7 @@ func (p *TunerResourceManagerProxy) RequestDescrambler(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := request.MarshalParcel(_data); _err != nil {
+				if _err := request.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -1004,6 +1025,11 @@ func (p *TunerResourceManagerProxy) RequestDescrambler(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+
+	_result, _err = _reply.ReadBool()
+	if _err != nil {
+		return _result, _err
+	}
 	_outCount0, _err := _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
@@ -1021,10 +1047,6 @@ func (p *TunerResourceManagerProxy) RequestDescrambler(
 		}
 	}
 
-	_result, _err = _reply.ReadBool()
-	if _err != nil {
-		return _result, _err
-	}
 	return _result, nil
 }
 
@@ -1043,7 +1065,7 @@ func (p *TunerResourceManagerProxy) RequestCasSession(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := request.MarshalParcel(_data); _err != nil {
+		if _err := request.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -1052,7 +1074,7 @@ func (p *TunerResourceManagerProxy) RequestCasSession(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := request.MarshalParcel(_data); _err != nil {
+				if _err := request.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -1073,6 +1095,11 @@ func (p *TunerResourceManagerProxy) RequestCasSession(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+
+	_result, _err = _reply.ReadBool()
+	if _err != nil {
+		return _result, _err
+	}
 	_outCount0, _err := _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
@@ -1090,10 +1117,6 @@ func (p *TunerResourceManagerProxy) RequestCasSession(
 		}
 	}
 
-	_result, _err = _reply.ReadBool()
-	if _err != nil {
-		return _result, _err
-	}
 	return _result, nil
 }
 
@@ -1112,7 +1135,7 @@ func (p *TunerResourceManagerProxy) RequestCiCam(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := request.MarshalParcel(_data); _err != nil {
+		if _err := request.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -1121,7 +1144,7 @@ func (p *TunerResourceManagerProxy) RequestCiCam(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := request.MarshalParcel(_data); _err != nil {
+				if _err := request.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -1142,6 +1165,11 @@ func (p *TunerResourceManagerProxy) RequestCiCam(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+
+	_result, _err = _reply.ReadBool()
+	if _err != nil {
+		return _result, _err
+	}
 	_outCount0, _err := _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
@@ -1159,10 +1187,6 @@ func (p *TunerResourceManagerProxy) RequestCiCam(
 		}
 	}
 
-	_result, _err = _reply.ReadBool()
-	if _err != nil {
-		return _result, _err
-	}
 	return _result, nil
 }
 
@@ -1181,7 +1205,7 @@ func (p *TunerResourceManagerProxy) RequestLnb(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := request.MarshalParcel(_data); _err != nil {
+		if _err := request.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -1190,7 +1214,7 @@ func (p *TunerResourceManagerProxy) RequestLnb(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := request.MarshalParcel(_data); _err != nil {
+				if _err := request.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -1211,6 +1235,11 @@ func (p *TunerResourceManagerProxy) RequestLnb(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+
+	_result, _err = _reply.ReadBool()
+	if _err != nil {
+		return _result, _err
+	}
 	_outCount0, _err := _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
@@ -1228,10 +1257,6 @@ func (p *TunerResourceManagerProxy) RequestLnb(
 		}
 	}
 
-	_result, _err = _reply.ReadBool()
-	if _err != nil {
-		return _result, _err
-	}
 	return _result, nil
 }
 
@@ -1527,11 +1552,11 @@ func (p *TunerResourceManagerProxy) IsHigherPriority(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := challengerProfile.MarshalParcel(_data); _err != nil {
+		if _err := challengerProfile.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(1)
-		if _err := holderProfile.MarshalParcel(_data); _err != nil {
+		if _err := holderProfile.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -1540,12 +1565,12 @@ func (p *TunerResourceManagerProxy) IsHigherPriority(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := challengerProfile.MarshalParcel(_data); _err != nil {
+				if _err := challengerProfile.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := holderProfile.MarshalParcel(_data); _err != nil {
+				if _err := holderProfile.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -1571,6 +1596,7 @@ func (p *TunerResourceManagerProxy) IsHigherPriority(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1745,6 +1771,7 @@ func (p *TunerResourceManagerProxy) AcquireLock(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1791,6 +1818,7 @@ func (p *TunerResourceManagerProxy) ReleaseLock(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1842,6 +1870,7 @@ func (p *TunerResourceManagerProxy) GetClientPriority(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1893,6 +1922,7 @@ func (p *TunerResourceManagerProxy) GetConfigPriority(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1934,17 +1964,29 @@ func (s *TunerResourceManagerStub) OnTransaction(
 		}
 		var _arg_listener IResourcesReclaimListener
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = NewResourcesReclaimListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = NewResourcesReclaimListenerProxy(_listenerBinder)
+			}
 		}
 		var _arg_clientId []int32
 		_err := s.Impl.RegisterClientProfile(ctx, _arg_profile, _arg_listener, _arg_clientId)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
@@ -1956,6 +1998,7 @@ func (s *TunerResourceManagerStub) OnTransaction(
 				_reply.WriteInt32(_item)
 			}
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionITunerResourceManagerUnregisterClientProfile:
 		_arg_clientId, _err := _data.ReadInt32()

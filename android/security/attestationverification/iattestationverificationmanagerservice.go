@@ -66,17 +66,17 @@ func (p *AttestationVerificationManagerServiceProxy) VerifyAttestation(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := profile.MarshalParcel(_data); _err != nil {
+		if _err := profile.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(localBindingType)
 		_data.WriteInt32(1)
-		if _err := requirements.MarshalParcel(_data); _err != nil {
+		if _err := requirements.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteByteArray(attestation)
 		_data.WriteInt32(1)
-		if _err := resultCallback.MarshalParcel(_data); _err != nil {
+		if _err := resultCallback.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -85,21 +85,21 @@ func (p *AttestationVerificationManagerServiceProxy) VerifyAttestation(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := profile.MarshalParcel(_data); _err != nil {
+				if _err := profile.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteInt32(localBindingType)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := requirements.MarshalParcel(_data); _err != nil {
+				if _err := requirements.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 3:
 				_data.WriteByteArray(attestation)
 			case 4:
 				_data.WriteInt32(1)
-				if _err := resultCallback.MarshalParcel(_data); _err != nil {
+				if _err := resultCallback.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -132,15 +132,15 @@ func (p *AttestationVerificationManagerServiceProxy) VerifyToken(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := token.MarshalParcel(_data); _err != nil {
+		if _err := token.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := maximumTokenAge.MarshalParcel(_data); _err != nil {
+		if _err := maximumTokenAge.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := resultCallback.MarshalParcel(_data); _err != nil {
+		if _err := resultCallback.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -149,17 +149,17 @@ func (p *AttestationVerificationManagerServiceProxy) VerifyToken(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := token.MarshalParcel(_data); _err != nil {
+				if _err := token.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := maximumTokenAge.MarshalParcel(_data); _err != nil {
+				if _err := maximumTokenAge.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
 				_data.WriteInt32(1)
-				if _err := resultCallback.MarshalParcel(_data); _err != nil {
+				if _err := resultCallback.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}

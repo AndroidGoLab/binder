@@ -1,6 +1,7 @@
 package composer3
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,6 +16,7 @@ type VsyncPeriodChangeTimeline struct {
 var _ parcel.Parcelable = (*VsyncPeriodChangeTimeline)(nil)
 
 func (s *VsyncPeriodChangeTimeline) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

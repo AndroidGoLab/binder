@@ -66,6 +66,10 @@ func (p *RemoteServiceCallbackProxy) OnResult(
 	callServices []binder.IBinder,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorRemoteServiceCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorRemoteServiceCallback, MethodRemoteServiceCallbackOnResult)
@@ -80,7 +84,7 @@ func (p *RemoteServiceCallbackProxy) OnResult(
 			_data.WriteInt32(int32(len(components)))
 			for _, _item := range components {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -90,7 +94,9 @@ func (p *RemoteServiceCallbackProxy) OnResult(
 		} else {
 			_data.WriteInt32(int32(len(callServices)))
 			for _, _item := range callServices {
-				binder.WriteBinderToParcel(ctx, _data, _item, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, _item, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	} else {
@@ -104,7 +110,7 @@ func (p *RemoteServiceCallbackProxy) OnResult(
 					_data.WriteInt32(int32(len(components)))
 					for _, _item := range components {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -115,7 +121,9 @@ func (p *RemoteServiceCallbackProxy) OnResult(
 				} else {
 					_data.WriteInt32(int32(len(callServices)))
 					for _, _item := range callServices {
-						binder.WriteBinderToParcel(ctx, _data, _item, p.Remote.Transport())
+						if _err := binder.WriteBinderToParcel(ctx, _data, _item, p.Remote.Transport()); _err != nil {
+							return _err
+						}
 					}
 				}
 			}
@@ -191,11 +199,11 @@ func (s *RemoteServiceCallbackStub) OnTransaction(
 			if _count >= 0 {
 				_arg_callServices = make([]binder.IBinder, _count)
 				for _i := int32(0); _i < _count; _i++ {
-					_handle, _err := _data.ReadStrongBinder()
+					_binder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 					if _err != nil {
 						return nil, _err
 					}
-					_arg_callServices[_i] = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _handle)
+					_arg_callServices[_i] = _binder
 				}
 			}
 		}

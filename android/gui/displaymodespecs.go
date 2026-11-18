@@ -1,6 +1,7 @@
 package gui
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -16,17 +17,18 @@ type DisplayModeSpecs struct {
 var _ parcel.Parcelable = (*DisplayModeSpecs)(nil)
 
 func (s *DisplayModeSpecs) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(s.DefaultMode)
 	p.WriteBool(s.AllowGroupSwitching)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.PrimaryRanges.MarshalParcel(p); _err != nil {
+	if _err := s.PrimaryRanges.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.AppRequestRanges.MarshalParcel(p); _err != nil {
+	if _err := s.AppRequestRanges.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 

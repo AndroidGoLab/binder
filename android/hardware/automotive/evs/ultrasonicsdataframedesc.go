@@ -1,6 +1,7 @@
 package evs
 
 import (
+	"context"
 	common "github.com/AndroidGoLab/binder/android/hardware/common"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -19,6 +20,7 @@ type UltrasonicsDataFrameDesc struct {
 var _ parcel.Parcelable = (*UltrasonicsDataFrameDesc)(nil)
 
 func (s *UltrasonicsDataFrameDesc) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -35,7 +37,7 @@ func (s *UltrasonicsDataFrameDesc) MarshalParcel(
 		}
 	}
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.WaveformsData.MarshalParcel(p); _err != nil {
+	if _err := s.WaveformsData.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 

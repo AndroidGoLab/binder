@@ -1,6 +1,7 @@
 package common
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -16,6 +17,7 @@ type AudioPlaybackRate struct {
 var _ parcel.Parcelable = (*AudioPlaybackRate)(nil)
 
 func (s *AudioPlaybackRate) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

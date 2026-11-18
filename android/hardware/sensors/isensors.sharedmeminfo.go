@@ -1,6 +1,7 @@
 package sensors
 
 import (
+	"context"
 	common "github.com/AndroidGoLab/binder/android/hardware/common"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -17,6 +18,7 @@ type ISensorsSharedMemInfo struct {
 var _ parcel.Parcelable = (*ISensorsSharedMemInfo)(nil)
 
 func (s *ISensorsSharedMemInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -24,7 +26,7 @@ func (s *ISensorsSharedMemInfo) MarshalParcel(
 	p.WriteInt32(int32(s.Format))
 	p.WriteInt32(s.Size)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.MemoryHandle.MarshalParcel(p); _err != nil {
+	if _err := s.MemoryHandle.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 

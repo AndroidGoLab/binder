@@ -1,6 +1,7 @@
 package nfc
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -16,6 +17,7 @@ type WlcListenerDeviceInfo struct {
 var _ parcel.Parcelable = (*WlcListenerDeviceInfo)(nil)
 
 func (s *WlcListenerDeviceInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.ProductId)

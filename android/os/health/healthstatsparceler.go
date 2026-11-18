@@ -1,6 +1,7 @@
 package health
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -12,6 +13,7 @@ type HealthStatsParceler struct {
 var _ parcel.Parcelable = (*HealthStatsParceler)(nil)
 
 func (s *HealthStatsParceler) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

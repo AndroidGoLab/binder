@@ -1,6 +1,7 @@
 package autofill
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -12,6 +13,7 @@ type FillEventHistory struct {
 var _ parcel.Parcelable = (*FillEventHistory)(nil)
 
 func (s *FillEventHistory) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(-1) // null ClientState

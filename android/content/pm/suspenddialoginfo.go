@@ -1,6 +1,7 @@
 package pm
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -20,6 +21,7 @@ type SuspendDialogInfo struct {
 var _ parcel.Parcelable = (*SuspendDialogInfo)(nil)
 
 func (s *SuspendDialogInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.IconResId)

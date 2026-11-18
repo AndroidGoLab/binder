@@ -66,7 +66,7 @@ func (p *RequestUpdateProcessorImplProxy) OnOutputSurface(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := surface.MarshalParcel(_data); _err != nil {
+		if _err := surface.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(imageFormat)
@@ -76,7 +76,7 @@ func (p *RequestUpdateProcessorImplProxy) OnOutputSurface(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := surface.MarshalParcel(_data); _err != nil {
+				if _err := surface.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -116,7 +116,7 @@ func (p *RequestUpdateProcessorImplProxy) OnResolutionUpdate(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := size.MarshalParcel(_data); _err != nil {
+		if _err := size.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -125,7 +125,7 @@ func (p *RequestUpdateProcessorImplProxy) OnResolutionUpdate(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := size.MarshalParcel(_data); _err != nil {
+				if _err := size.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -207,7 +207,7 @@ func (p *RequestUpdateProcessorImplProxy) Process(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := result.MarshalParcel(_data); _err != nil {
+		if _err := result.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(sequenceId)
@@ -217,7 +217,7 @@ func (p *RequestUpdateProcessorImplProxy) Process(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := result.MarshalParcel(_data); _err != nil {
+				if _err := result.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -250,6 +250,7 @@ func (p *RequestUpdateProcessorImplProxy) Process(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -360,7 +361,7 @@ func (s *RequestUpdateProcessorImplStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil

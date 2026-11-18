@@ -12,27 +12,45 @@ interfaces:
             - name: hostToken
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
             - name: width
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: height
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: callback
               type:
                 name: IAttachEmbeddedWindowCallback
+                binding:
+                    canonical: com.android.test.viewembed.IAttachEmbeddedWindowCallback
+                    package: com.android.test.viewembed
+                    type: IAttachEmbeddedWindowCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: relayout
           transaction_code_offset: 1
           params:
             - name: lp
               type:
                 name: LayoutParams
+                binding:
+                    canonical: android.view.WindowManager.LayoutParams
+                    package: android.view
+                    type: WindowManager.LayoutParams
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: attachEmbeddedSurfaceControl
           transaction_code_offset: 2
           oneway: true
@@ -40,21 +58,35 @@ interfaces:
             - name: parentSurfaceControl
               type:
                 name: SurfaceControl
+                binding:
+                    canonical: android.view.SurfaceControl
+                    package: android.view
+                    type: SurfaceControl
               direction: in
             - name: displayId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: inputTransferToken
               type:
                 name: InputTransferToken
+                binding:
+                    canonical: android.window.InputTransferToken
+                    package: android.window
+                    type: InputTransferToken
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: tearDownEmbeddedSurfaceControl
           transaction_code_offset: 3
           oneway: true
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IAttachEmbeddedWindowCallback
       descriptor: com.android.test.viewembed.IAttachEmbeddedWindowCallback
       methods:
@@ -64,6 +96,12 @@ interfaces:
             - name: surfacePackage
               type:
                 name: SurfacePackage
+                binding:
+                    canonical: android.view.SurfaceControlViewHost.SurfacePackage
+                    package: android.view
+                    type: SurfaceControlViewHost.SurfacePackage
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void

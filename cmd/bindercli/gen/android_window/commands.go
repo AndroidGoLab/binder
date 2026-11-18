@@ -6,6 +6,7 @@ package android_window
 
 import (
 	"context"
+	"encoding/json"
 	"fmt"
 	"os"
 	"strconv"
@@ -17,6 +18,8 @@ import (
 	"github.com/AndroidGoLab/binder/cmd/bindercli/output"
 	"github.com/spf13/cobra"
 
+	types2 "github.com/AndroidGoLab/binder/android/app/types"
+	"github.com/AndroidGoLab/binder/android/view/types"
 	"github.com/AndroidGoLab/binder/android/window"
 )
 
@@ -27,20 +30,26 @@ func Register(root *cobra.Command) {
 	root.AddCommand(newCmdAndroidWindowIDisplayAreaOrganizer())
 	root.AddCommand(newCmdAndroidWindowIDisplayAreaOrganizerController())
 	root.AddCommand(newCmdAndroidWindowIDumpCallback())
+	root.AddCommand(newCmdAndroidWindowIGlobalDragListener())
 	root.AddCommand(newCmdAndroidWindowIOnBackInvokedCallback())
 	root.AddCommand(newCmdAndroidWindowIRemoteTransition())
+	root.AddCommand(newCmdAndroidWindowIRemoteTransitionFinishedCallback())
 	root.AddCommand(newCmdAndroidWindowIScreenRecordingCallback())
 	root.AddCommand(newCmdAndroidWindowISurfaceSyncGroup())
 	root.AddCommand(newCmdAndroidWindowISurfaceSyncGroupCompletedListener())
 	root.AddCommand(newCmdAndroidWindowITaskFpsCallback())
+	root.AddCommand(newCmdAndroidWindowITaskFragmentOrganizer())
 	root.AddCommand(newCmdAndroidWindowITaskFragmentOrganizerController())
 	root.AddCommand(newCmdAndroidWindowITaskOrganizer())
 	root.AddCommand(newCmdAndroidWindowITaskOrganizerController())
+	root.AddCommand(newCmdAndroidWindowITransactionReadyCallback())
 	root.AddCommand(newCmdAndroidWindowITransitionMetricsReporter())
 	root.AddCommand(newCmdAndroidWindowITransitionPlayer())
 	root.AddCommand(newCmdAndroidWindowITrustedPresentationListener())
 	root.AddCommand(newCmdAndroidWindowIUnhandledDragCallback())
+	root.AddCommand(newCmdAndroidWindowIWindowContainerTransactionCallback())
 	root.AddCommand(newCmdAndroidWindowIWindowOrganizerController())
+	root.AddCommand(newCmdAndroidWindowIWindowlessStartingSurfaceCallback())
 }
 
 func newCmdAndroidWindowIBackAnimationFinishedCallback() *cobra.Command {
@@ -111,6 +120,7 @@ func newCmdAndroidWindowIBackAnimationRunner() *cobra.Command {
 	}
 
 	cmd.AddCommand(newCmdAndroidWindowIBackAnimationRunner_OnAnimationCancelled())
+	cmd.AddCommand(newCmdAndroidWindowIBackAnimationRunner_OnAnimationStart())
 
 	return cmd
 }
@@ -158,14 +168,156 @@ func newCmdAndroidWindowIBackAnimationRunner_OnAnimationCancelled() *cobra.Comma
 	return cmd
 }
 
+func newCmdAndroidWindowIBackAnimationRunner_OnAnimationStart() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-animation-start",
+		Short: "Call OnAnimationStart(apps []RemoteAnimationTarget, wallpapers []RemoteAnimationTarget, nonApps []RemoteAnimationTarget, finishedCallback IBackAnimationFinishedCallback)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.window.IBackAnimationRunner")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := window.NewBackAnimationRunnerProxy(svc)
+
+			flagAppsJSON, err := cmd.Flags().GetString("apps")
+			if err != nil {
+				return fmt.Errorf("reading flag apps: %w", err)
+			}
+			var flagApps []types.RemoteAnimationTarget
+			if flagAppsJSON != "" {
+				if err := json.Unmarshal([]byte(flagAppsJSON), &flagApps); err != nil {
+					return fmt.Errorf("invalid JSON for apps: %w", err)
+				}
+			}
+
+			flagWallpapersJSON, err := cmd.Flags().GetString("wallpapers")
+			if err != nil {
+				return fmt.Errorf("reading flag wallpapers: %w", err)
+			}
+			var flagWallpapers []types.RemoteAnimationTarget
+			if flagWallpapersJSON != "" {
+				if err := json.Unmarshal([]byte(flagWallpapersJSON), &flagWallpapers); err != nil {
+					return fmt.Errorf("invalid JSON for wallpapers: %w", err)
+				}
+			}
+
+			flagNonAppsJSON, err := cmd.Flags().GetString("nonApps")
+			if err != nil {
+				return fmt.Errorf("reading flag nonApps: %w", err)
+			}
+			var flagNonApps []types.RemoteAnimationTarget
+			if flagNonAppsJSON != "" {
+				if err := json.Unmarshal([]byte(flagNonAppsJSON), &flagNonApps); err != nil {
+					return fmt.Errorf("invalid JSON for nonApps: %w", err)
+				}
+			}
+
+			flagFinishedCallbackName, err := cmd.Flags().GetString("finishedCallback")
+			if err != nil {
+				return fmt.Errorf("reading flag finishedCallback: %w", err)
+			}
+			flagFinishedCallbackBinder, err := conn.GetService(ctx, flagFinishedCallbackName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for finishedCallback: %w", flagFinishedCallbackName, err)
+			}
+			var flagFinishedCallback window.IBackAnimationFinishedCallback = window.NewBackAnimationFinishedCallbackProxy(flagFinishedCallbackBinder)
+
+			err = svcProxy.OnAnimationStart(ctx, flagApps, flagWallpapers, flagNonApps, flagFinishedCallback)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("apps", "", "apps (JSON []RemoteAnimationTarget)")
+	_ = cmd.MarkFlagRequired("apps")
+	cmd.Flags().String("wallpapers", "", "wallpapers (JSON []RemoteAnimationTarget)")
+	_ = cmd.MarkFlagRequired("wallpapers")
+	cmd.Flags().String("nonApps", "", "nonApps (JSON []RemoteAnimationTarget)")
+	_ = cmd.MarkFlagRequired("nonApps")
+	cmd.Flags().String("finishedCallback", "", "finishedCallback (service name for IBackAnimationFinishedCallback)")
+	_ = cmd.MarkFlagRequired("finishedCallback")
+
+	return cmd
+}
+
 func newCmdAndroidWindowIDisplayAreaOrganizer() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "android.window.IDisplayAreaOrganizer",
 		Short: "android.window.IDisplayAreaOrganizer methods",
 	}
 
+	cmd.AddCommand(newCmdAndroidWindowIDisplayAreaOrganizer_OnDisplayAreaAppeared())
 	cmd.AddCommand(newCmdAndroidWindowIDisplayAreaOrganizer_OnDisplayAreaVanished())
 	cmd.AddCommand(newCmdAndroidWindowIDisplayAreaOrganizer_OnDisplayAreaInfoChanged())
+
+	return cmd
+}
+
+func newCmdAndroidWindowIDisplayAreaOrganizer_OnDisplayAreaAppeared() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-display-area-appeared",
+		Short: "Call OnDisplayAreaAppeared(displayAreaInfo DisplayAreaInfo, leash SurfaceControl)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.window.IDisplayAreaOrganizer")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := window.NewDisplayAreaOrganizerProxy(svc)
+
+			var flagDisplayAreaInfo window.DisplayAreaInfo
+
+			var flagLeash types.SurfaceControl
+
+			err = svcProxy.OnDisplayAreaAppeared(ctx, flagDisplayAreaInfo, flagLeash)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 
 	return cmd
 }
@@ -266,8 +418,127 @@ func newCmdAndroidWindowIDisplayAreaOrganizerController() *cobra.Command {
 		Short: "android.window.IDisplayAreaOrganizerController methods",
 	}
 
+	cmd.AddCommand(newCmdAndroidWindowIDisplayAreaOrganizerController_RegisterOrganizer())
+	cmd.AddCommand(newCmdAndroidWindowIDisplayAreaOrganizerController_UnregisterOrganizer())
 	cmd.AddCommand(newCmdAndroidWindowIDisplayAreaOrganizerController_CreateTaskDisplayArea())
 	cmd.AddCommand(newCmdAndroidWindowIDisplayAreaOrganizerController_DeleteTaskDisplayArea())
+
+	return cmd
+}
+
+func newCmdAndroidWindowIDisplayAreaOrganizerController_RegisterOrganizer() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "register-organizer",
+		Short: "Call RegisterOrganizer(organizer IDisplayAreaOrganizer, displayAreaFeature int32) -> ParceledListSlice",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.window.IDisplayAreaOrganizerController")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := window.NewDisplayAreaOrganizerControllerProxy(svc)
+
+			flagOrganizerName, err := cmd.Flags().GetString("organizer")
+			if err != nil {
+				return fmt.Errorf("reading flag organizer: %w", err)
+			}
+			flagOrganizerBinder, err := conn.GetService(ctx, flagOrganizerName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for organizer: %w", flagOrganizerName, err)
+			}
+			var flagOrganizer window.IDisplayAreaOrganizer = window.NewDisplayAreaOrganizerProxy(flagOrganizerBinder)
+
+			flagDisplayAreaFeature, err := cmd.Flags().GetInt32("displayAreaFeature")
+			if err != nil {
+				return fmt.Errorf("reading flag displayAreaFeature: %w", err)
+			}
+
+			result, err := svcProxy.RegisterOrganizer(ctx, flagOrganizer, flagDisplayAreaFeature)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("organizer", "", "organizer (service name for IDisplayAreaOrganizer)")
+	_ = cmd.MarkFlagRequired("organizer")
+	cmd.Flags().Int32("displayAreaFeature", 0, "displayAreaFeature (int32)")
+	_ = cmd.MarkFlagRequired("displayAreaFeature")
+
+	return cmd
+}
+
+func newCmdAndroidWindowIDisplayAreaOrganizerController_UnregisterOrganizer() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "unregister-organizer",
+		Short: "Call UnregisterOrganizer(organizer IDisplayAreaOrganizer)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.window.IDisplayAreaOrganizerController")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := window.NewDisplayAreaOrganizerControllerProxy(svc)
+
+			flagOrganizerName, err := cmd.Flags().GetString("organizer")
+			if err != nil {
+				return fmt.Errorf("reading flag organizer: %w", err)
+			}
+			flagOrganizerBinder, err := conn.GetService(ctx, flagOrganizerName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for organizer: %w", flagOrganizerName, err)
+			}
+			var flagOrganizer window.IDisplayAreaOrganizer = window.NewDisplayAreaOrganizerProxy(flagOrganizerBinder)
+
+			err = svcProxy.UnregisterOrganizer(ctx, flagOrganizer)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("organizer", "", "organizer (service name for IDisplayAreaOrganizer)")
+	_ = cmd.MarkFlagRequired("organizer")
 
 	return cmd
 }
@@ -450,6 +721,120 @@ func newCmdAndroidWindowIDumpCallback_OnDump() *cobra.Command {
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 	cmd.Flags().Int32("outFd", 0, "outFd (int32)")
 	_ = cmd.MarkFlagRequired("outFd")
+
+	return cmd
+}
+
+func newCmdAndroidWindowIGlobalDragListener() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "android.window.IGlobalDragListener",
+		Short: "android.window.IGlobalDragListener methods",
+	}
+
+	cmd.AddCommand(newCmdAndroidWindowIGlobalDragListener_OnCrossWindowDrop())
+	cmd.AddCommand(newCmdAndroidWindowIGlobalDragListener_OnUnhandledDrop())
+
+	return cmd
+}
+
+func newCmdAndroidWindowIGlobalDragListener_OnCrossWindowDrop() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-cross-window-drop",
+		Short: "Call OnCrossWindowDrop(taskInfo ActivityManagerRunningTaskInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.window.IGlobalDragListener")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := window.NewGlobalDragListenerProxy(svc)
+
+			var flagTaskInfo types2.ActivityManagerRunningTaskInfo
+
+			err = svcProxy.OnCrossWindowDrop(ctx, flagTaskInfo)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidWindowIGlobalDragListener_OnUnhandledDrop() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-unhandled-drop",
+		Short: "Call OnUnhandledDrop(event DragEvent, callback IUnhandledDragCallback)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.window.IGlobalDragListener")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := window.NewGlobalDragListenerProxy(svc)
+
+			var flagEvent types.DragEvent
+
+			flagCallbackName, err := cmd.Flags().GetString("callback")
+			if err != nil {
+				return fmt.Errorf("reading flag callback: %w", err)
+			}
+			flagCallbackBinder, err := conn.GetService(ctx, flagCallbackName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for callback: %w", flagCallbackName, err)
+			}
+			var flagCallback window.IUnhandledDragCallback = window.NewUnhandledDragCallbackProxy(flagCallbackBinder)
+
+			err = svcProxy.OnUnhandledDrop(ctx, flagEvent, flagCallback)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callback", "", "callback (service name for IUnhandledDragCallback)")
+	_ = cmd.MarkFlagRequired("callback")
 
 	return cmd
 }
@@ -650,7 +1035,160 @@ func newCmdAndroidWindowIRemoteTransition() *cobra.Command {
 		Short: "android.window.IRemoteTransition methods",
 	}
 
+	cmd.AddCommand(newCmdAndroidWindowIRemoteTransition_StartAnimation())
+	cmd.AddCommand(newCmdAndroidWindowIRemoteTransition_MergeAnimation())
 	cmd.AddCommand(newCmdAndroidWindowIRemoteTransition_OnTransitionConsumed())
+
+	return cmd
+}
+
+func newCmdAndroidWindowIRemoteTransition_StartAnimation() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "start-animation",
+		Short: "Call StartAnimation(token binder.IBinder, info TransitionInfo, t SurfaceControlTransaction, finishCallback IRemoteTransitionFinishedCallback)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.window.IRemoteTransition")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := window.NewRemoteTransitionProxy(svc)
+
+			flagTokenName, err := cmd.Flags().GetString("token")
+			if err != nil {
+				return fmt.Errorf("reading flag token: %w", err)
+			}
+			flagToken, err := conn.GetService(ctx, flagTokenName)
+			if err != nil {
+				return fmt.Errorf("resolving binder %q: %w", flagTokenName, err)
+			}
+
+			var flagInfo window.TransitionInfo
+
+			var flagT types.SurfaceControlTransaction
+
+			flagFinishCallbackName, err := cmd.Flags().GetString("finishCallback")
+			if err != nil {
+				return fmt.Errorf("reading flag finishCallback: %w", err)
+			}
+			flagFinishCallbackBinder, err := conn.GetService(ctx, flagFinishCallbackName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for finishCallback: %w", flagFinishCallbackName, err)
+			}
+			var flagFinishCallback window.IRemoteTransitionFinishedCallback = window.NewRemoteTransitionFinishedCallbackProxy(flagFinishCallbackBinder)
+
+			err = svcProxy.StartAnimation(ctx, flagToken, flagInfo, flagT, flagFinishCallback)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("token", "", "token (service name)")
+	_ = cmd.MarkFlagRequired("token")
+	cmd.Flags().String("finishCallback", "", "finishCallback (service name for IRemoteTransitionFinishedCallback)")
+	_ = cmd.MarkFlagRequired("finishCallback")
+
+	return cmd
+}
+
+func newCmdAndroidWindowIRemoteTransition_MergeAnimation() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "merge-animation",
+		Short: "Call MergeAnimation(transition binder.IBinder, info TransitionInfo, t SurfaceControlTransaction, mergeTarget binder.IBinder, finishCallback IRemoteTransitionFinishedCallback)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.window.IRemoteTransition")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := window.NewRemoteTransitionProxy(svc)
+
+			flagTransitionName, err := cmd.Flags().GetString("transition")
+			if err != nil {
+				return fmt.Errorf("reading flag transition: %w", err)
+			}
+			flagTransition, err := conn.GetService(ctx, flagTransitionName)
+			if err != nil {
+				return fmt.Errorf("resolving binder %q: %w", flagTransitionName, err)
+			}
+
+			var flagInfo window.TransitionInfo
+
+			var flagT types.SurfaceControlTransaction
+
+			flagMergeTargetName, err := cmd.Flags().GetString("mergeTarget")
+			if err != nil {
+				return fmt.Errorf("reading flag mergeTarget: %w", err)
+			}
+			flagMergeTarget, err := conn.GetService(ctx, flagMergeTargetName)
+			if err != nil {
+				return fmt.Errorf("resolving binder %q: %w", flagMergeTargetName, err)
+			}
+
+			flagFinishCallbackName, err := cmd.Flags().GetString("finishCallback")
+			if err != nil {
+				return fmt.Errorf("reading flag finishCallback: %w", err)
+			}
+			flagFinishCallbackBinder, err := conn.GetService(ctx, flagFinishCallbackName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for finishCallback: %w", flagFinishCallbackName, err)
+			}
+			var flagFinishCallback window.IRemoteTransitionFinishedCallback = window.NewRemoteTransitionFinishedCallbackProxy(flagFinishCallbackBinder)
+
+			err = svcProxy.MergeAnimation(ctx, flagTransition, flagInfo, flagT, flagMergeTarget, flagFinishCallback)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("transition", "", "transition (service name)")
+	_ = cmd.MarkFlagRequired("transition")
+	cmd.Flags().String("mergeTarget", "", "mergeTarget (service name)")
+	_ = cmd.MarkFlagRequired("mergeTarget")
+	cmd.Flags().String("finishCallback", "", "finishCallback (service name for IRemoteTransitionFinishedCallback)")
+	_ = cmd.MarkFlagRequired("finishCallback")
 
 	return cmd
 }
@@ -712,6 +1250,64 @@ func newCmdAndroidWindowIRemoteTransition_OnTransitionConsumed() *cobra.Command 
 	_ = cmd.MarkFlagRequired("transition")
 	cmd.Flags().Bool("aborted", false, "aborted (bool)")
 	_ = cmd.MarkFlagRequired("aborted")
+
+	return cmd
+}
+
+func newCmdAndroidWindowIRemoteTransitionFinishedCallback() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "android.window.IRemoteTransitionFinishedCallback",
+		Short: "android.window.IRemoteTransitionFinishedCallback methods",
+	}
+
+	cmd.AddCommand(newCmdAndroidWindowIRemoteTransitionFinishedCallback_OnTransitionFinished())
+
+	return cmd
+}
+
+func newCmdAndroidWindowIRemoteTransitionFinishedCallback_OnTransitionFinished() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-transition-finished",
+		Short: "Call OnTransitionFinished(wct WindowContainerTransaction, sct SurfaceControlTransaction)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.window.IRemoteTransitionFinishedCallback")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := window.NewRemoteTransitionFinishedCallbackProxy(svc)
+
+			var flagWct window.WindowContainerTransaction
+
+			var flagSct types.SurfaceControlTransaction
+
+			err = svcProxy.OnTransitionFinished(ctx, flagWct, flagSct)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 
 	return cmd
 }
@@ -1027,6 +1623,62 @@ func newCmdAndroidWindowITaskFpsCallback_OnFpsReported() *cobra.Command {
 	return cmd
 }
 
+func newCmdAndroidWindowITaskFragmentOrganizer() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "android.window.ITaskFragmentOrganizer",
+		Short: "android.window.ITaskFragmentOrganizer methods",
+	}
+
+	cmd.AddCommand(newCmdAndroidWindowITaskFragmentOrganizer_OnTransactionReady())
+
+	return cmd
+}
+
+func newCmdAndroidWindowITaskFragmentOrganizer_OnTransactionReady() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-transaction-ready",
+		Short: "Call OnTransactionReady(transaction TaskFragmentTransaction)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.window.ITaskFragmentOrganizer")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := window.NewTaskFragmentOrganizerProxy(svc)
+
+			var flagTransaction window.TaskFragmentTransaction
+
+			err = svcProxy.OnTransactionReady(ctx, flagTransaction)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
 func newCmdAndroidWindowITaskFragmentOrganizerController() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "android.window.ITaskFragmentOrganizerController",
@@ -1035,6 +1687,7 @@ func newCmdAndroidWindowITaskFragmentOrganizerController() *cobra.Command {
 
 	cmd.AddCommand(newCmdAndroidWindowITaskFragmentOrganizerController_RegisterOrganizer())
 	cmd.AddCommand(newCmdAndroidWindowITaskFragmentOrganizerController_UnregisterOrganizer())
+	cmd.AddCommand(newCmdAndroidWindowITaskFragmentOrganizerController_RegisterRemoteAnimations())
 	cmd.AddCommand(newCmdAndroidWindowITaskFragmentOrganizerController_UnregisterRemoteAnimations())
 	cmd.AddCommand(newCmdAndroidWindowITaskFragmentOrganizerController_IsActivityEmbedded())
 	cmd.AddCommand(newCmdAndroidWindowITaskFragmentOrganizerController_OnTransactionHandled())
@@ -1142,6 +1795,63 @@ func newCmdAndroidWindowITaskFragmentOrganizerController_UnregisterOrganizer() *
 			var flagOrganizer window.ITaskFragmentOrganizer = window.NewTaskFragmentOrganizerProxy(flagOrganizerBinder)
 
 			err = svcProxy.UnregisterOrganizer(ctx, flagOrganizer)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("organizer", "", "organizer (service name for ITaskFragmentOrganizer)")
+	_ = cmd.MarkFlagRequired("organizer")
+
+	return cmd
+}
+
+func newCmdAndroidWindowITaskFragmentOrganizerController_RegisterRemoteAnimations() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "register-remote-animations",
+		Short: "Call RegisterRemoteAnimations(organizer ITaskFragmentOrganizer, definition RemoteAnimationDefinition)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.window.ITaskFragmentOrganizerController")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := window.NewTaskFragmentOrganizerControllerProxy(svc)
+
+			flagOrganizerName, err := cmd.Flags().GetString("organizer")
+			if err != nil {
+				return fmt.Errorf("reading flag organizer: %w", err)
+			}
+			flagOrganizerBinder, err := conn.GetService(ctx, flagOrganizerName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for organizer: %w", flagOrganizerName, err)
+			}
+			var flagOrganizer window.ITaskFragmentOrganizer = window.NewTaskFragmentOrganizerProxy(flagOrganizerBinder)
+
+			var flagDefinition types.RemoteAnimationDefinition
+
+			err = svcProxy.RegisterRemoteAnimations(ctx, flagOrganizer, flagDefinition)
 			if err != nil {
 				return err
 			}
@@ -1410,6 +2120,10 @@ func newCmdAndroidWindowITaskOrganizer() *cobra.Command {
 	cmd.AddCommand(newCmdAndroidWindowITaskOrganizer_RemoveStartingWindow())
 	cmd.AddCommand(newCmdAndroidWindowITaskOrganizer_CopySplashScreenView())
 	cmd.AddCommand(newCmdAndroidWindowITaskOrganizer_OnAppSplashScreenViewRemoved())
+	cmd.AddCommand(newCmdAndroidWindowITaskOrganizer_OnTaskAppeared())
+	cmd.AddCommand(newCmdAndroidWindowITaskOrganizer_OnTaskVanished())
+	cmd.AddCommand(newCmdAndroidWindowITaskOrganizer_OnTaskInfoChanged())
+	cmd.AddCommand(newCmdAndroidWindowITaskOrganizer_OnBackPressedOnTaskRoot())
 	cmd.AddCommand(newCmdAndroidWindowITaskOrganizer_OnImeDrawnOnTask())
 
 	return cmd
@@ -1601,6 +2315,188 @@ func newCmdAndroidWindowITaskOrganizer_OnAppSplashScreenViewRemoved() *cobra.Com
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 	cmd.Flags().Int32("taskId", 0, "taskId (int32)")
 	_ = cmd.MarkFlagRequired("taskId")
+
+	return cmd
+}
+
+func newCmdAndroidWindowITaskOrganizer_OnTaskAppeared() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-task-appeared",
+		Short: "Call OnTaskAppeared(taskInfo ActivityManagerRunningTaskInfo, leash SurfaceControl)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.window.ITaskOrganizer")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := window.NewTaskOrganizerProxy(svc)
+
+			var flagTaskInfo types2.ActivityManagerRunningTaskInfo
+
+			var flagLeash types.SurfaceControl
+
+			err = svcProxy.OnTaskAppeared(ctx, flagTaskInfo, flagLeash)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidWindowITaskOrganizer_OnTaskVanished() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-task-vanished",
+		Short: "Call OnTaskVanished(taskInfo ActivityManagerRunningTaskInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.window.ITaskOrganizer")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := window.NewTaskOrganizerProxy(svc)
+
+			var flagTaskInfo types2.ActivityManagerRunningTaskInfo
+
+			err = svcProxy.OnTaskVanished(ctx, flagTaskInfo)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidWindowITaskOrganizer_OnTaskInfoChanged() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-task-info-changed",
+		Short: "Call OnTaskInfoChanged(taskInfo ActivityManagerRunningTaskInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.window.ITaskOrganizer")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := window.NewTaskOrganizerProxy(svc)
+
+			var flagTaskInfo types2.ActivityManagerRunningTaskInfo
+
+			err = svcProxy.OnTaskInfoChanged(ctx, flagTaskInfo)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidWindowITaskOrganizer_OnBackPressedOnTaskRoot() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-back-pressed-on-task-root",
+		Short: "Call OnBackPressedOnTaskRoot(taskInfo ActivityManagerRunningTaskInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.window.ITaskOrganizer")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := window.NewTaskOrganizerProxy(svc)
+
+			var flagTaskInfo types2.ActivityManagerRunningTaskInfo
+
+			err = svcProxy.OnBackPressedOnTaskRoot(ctx, flagTaskInfo)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 
 	return cmd
 }
@@ -2233,6 +3129,63 @@ func newCmdAndroidWindowITaskOrganizerController_UpdateCameraCompatControlState(
 	return cmd
 }
 
+func newCmdAndroidWindowITransactionReadyCallback() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "android.window.ITransactionReadyCallback",
+		Short: "android.window.ITransactionReadyCallback methods",
+	}
+
+	cmd.AddCommand(newCmdAndroidWindowITransactionReadyCallback_OnTransactionReady())
+
+	return cmd
+}
+
+func newCmdAndroidWindowITransactionReadyCallback_OnTransactionReady() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-transaction-ready",
+		Short: "Call OnTransactionReady(t *SurfaceControlTransaction)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.window.ITransactionReadyCallback")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := window.NewTransactionReadyCallbackProxy(svc)
+
+			var flagTVal types.SurfaceControlTransaction
+			flagT := &flagTVal
+
+			err = svcProxy.OnTransactionReady(ctx, flagT)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
 func newCmdAndroidWindowITransitionMetricsReporter() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "android.window.ITransitionMetricsReporter",
@@ -2311,7 +3264,68 @@ func newCmdAndroidWindowITransitionPlayer() *cobra.Command {
 		Short: "android.window.ITransitionPlayer methods",
 	}
 
+	cmd.AddCommand(newCmdAndroidWindowITransitionPlayer_OnTransitionReady())
 	cmd.AddCommand(newCmdAndroidWindowITransitionPlayer_RequestStartTransition())
+
+	return cmd
+}
+
+func newCmdAndroidWindowITransitionPlayer_OnTransitionReady() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-transition-ready",
+		Short: "Call OnTransitionReady(transitionToken binder.IBinder, info TransitionInfo, t SurfaceControlTransaction, finishT SurfaceControlTransaction)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.window.ITransitionPlayer")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := window.NewTransitionPlayerProxy(svc)
+
+			flagTransitionTokenName, err := cmd.Flags().GetString("transitionToken")
+			if err != nil {
+				return fmt.Errorf("reading flag transitionToken: %w", err)
+			}
+			flagTransitionToken, err := conn.GetService(ctx, flagTransitionTokenName)
+			if err != nil {
+				return fmt.Errorf("resolving binder %q: %w", flagTransitionTokenName, err)
+			}
+
+			var flagInfo window.TransitionInfo
+
+			var flagT types.SurfaceControlTransaction
+
+			var flagFinishT types.SurfaceControlTransaction
+
+			err = svcProxy.OnTransitionReady(ctx, flagTransitionToken, flagInfo, flagT, flagFinishT)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("transitionToken", "", "transitionToken (service name)")
+	_ = cmd.MarkFlagRequired("transitionToken")
 
 	return cmd
 }
@@ -2521,6 +3535,69 @@ func newCmdAndroidWindowIUnhandledDragCallback_NotifyUnhandledDropComplete() *co
 	return cmd
 }
 
+func newCmdAndroidWindowIWindowContainerTransactionCallback() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "android.window.IWindowContainerTransactionCallback",
+		Short: "android.window.IWindowContainerTransactionCallback methods",
+	}
+
+	cmd.AddCommand(newCmdAndroidWindowIWindowContainerTransactionCallback_OnTransactionReady())
+
+	return cmd
+}
+
+func newCmdAndroidWindowIWindowContainerTransactionCallback_OnTransactionReady() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-transaction-ready",
+		Short: "Call OnTransactionReady(id int32, t SurfaceControlTransaction)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.window.IWindowContainerTransactionCallback")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := window.NewWindowContainerTransactionCallbackProxy(svc)
+
+			flagId, err := cmd.Flags().GetInt32("id")
+			if err != nil {
+				return fmt.Errorf("reading flag id: %w", err)
+			}
+
+			var flagT types.SurfaceControlTransaction
+
+			err = svcProxy.OnTransactionReady(ctx, flagId, flagT)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("id", 0, "id (int32)")
+	_ = cmd.MarkFlagRequired("id")
+
+	return cmd
+}
+
 func newCmdAndroidWindowIWindowOrganizerController() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "android.window.IWindowOrganizerController",
@@ -2531,6 +3608,7 @@ func newCmdAndroidWindowIWindowOrganizerController() *cobra.Command {
 	cmd.AddCommand(newCmdAndroidWindowIWindowOrganizerController_ApplySyncTransaction())
 	cmd.AddCommand(newCmdAndroidWindowIWindowOrganizerController_StartNewTransition())
 	cmd.AddCommand(newCmdAndroidWindowIWindowOrganizerController_StartTransition())
+	cmd.AddCommand(newCmdAndroidWindowIWindowOrganizerController_StartLegacyTransition())
 	cmd.AddCommand(newCmdAndroidWindowIWindowOrganizerController_FinishTransition())
 	cmd.AddCommand(newCmdAndroidWindowIWindowOrganizerController_GetTaskOrganizerController())
 	cmd.AddCommand(newCmdAndroidWindowIWindowOrganizerController_GetDisplayAreaOrganizerController())
@@ -2750,6 +3828,72 @@ func newCmdAndroidWindowIWindowOrganizerController_StartTransition() *cobra.Comm
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 	cmd.Flags().String("transitionToken", "", "transitionToken (service name)")
 	_ = cmd.MarkFlagRequired("transitionToken")
+
+	return cmd
+}
+
+func newCmdAndroidWindowIWindowOrganizerController_StartLegacyTransition() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "start-legacy-transition",
+		Short: "Call StartLegacyTransition(type_ int32, adapter RemoteAnimationAdapter, syncCallback IWindowContainerTransactionCallback, t WindowContainerTransaction) -> int32",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.window.IWindowOrganizerController")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := window.NewWindowOrganizerControllerProxy(svc)
+
+			flagType_, err := cmd.Flags().GetInt32("type_")
+			if err != nil {
+				return fmt.Errorf("reading flag type_: %w", err)
+			}
+
+			var flagAdapter types.RemoteAnimationAdapter
+
+			flagSyncCallbackName, err := cmd.Flags().GetString("syncCallback")
+			if err != nil {
+				return fmt.Errorf("reading flag syncCallback: %w", err)
+			}
+			flagSyncCallbackBinder, err := conn.GetService(ctx, flagSyncCallbackName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for syncCallback: %w", flagSyncCallbackName, err)
+			}
+			var flagSyncCallback window.IWindowContainerTransactionCallback = window.NewWindowContainerTransactionCallbackProxy(flagSyncCallbackBinder)
+
+			var flagT window.WindowContainerTransaction
+
+			result, err := svcProxy.StartLegacyTransition(ctx, flagType_, flagAdapter, flagSyncCallback, flagT)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("type_", 0, "type_ (int32)")
+	_ = cmd.MarkFlagRequired("type_")
+	cmd.Flags().String("syncCallback", "", "syncCallback (service name for IWindowContainerTransactionCallback)")
+	_ = cmd.MarkFlagRequired("syncCallback")
 
 	return cmd
 }
@@ -3072,6 +4216,62 @@ func newCmdAndroidWindowIWindowOrganizerController_GetApplyToken() *cobra.Comman
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
 			f := output.NewFormatter(mode, os.Stdout)
 			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidWindowIWindowlessStartingSurfaceCallback() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "android.window.IWindowlessStartingSurfaceCallback",
+		Short: "android.window.IWindowlessStartingSurfaceCallback methods",
+	}
+
+	cmd.AddCommand(newCmdAndroidWindowIWindowlessStartingSurfaceCallback_OnSurfaceAdded())
+
+	return cmd
+}
+
+func newCmdAndroidWindowIWindowlessStartingSurfaceCallback_OnSurfaceAdded() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-surface-added",
+		Short: "Call OnSurfaceAdded(addedSurface SurfaceControl)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.window.IWindowlessStartingSurfaceCallback")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := window.NewWindowlessStartingSurfaceCallbackProxy(svc)
+
+			var flagAddedSurface types.SurfaceControl
+
+			err = svcProxy.OnSurfaceAdded(ctx, flagAddedSurface)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
 			return nil
 		},
 	}

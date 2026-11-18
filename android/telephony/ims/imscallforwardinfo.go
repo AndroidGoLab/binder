@@ -1,6 +1,7 @@
 package ims
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -18,6 +19,7 @@ type ImsCallForwardInfo struct {
 var _ parcel.Parcelable = (*ImsCallForwardInfo)(nil)
 
 func (s *ImsCallForwardInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.Condition)

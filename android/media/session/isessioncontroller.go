@@ -162,6 +162,10 @@ func (p *SessionControllerProxy) SendCommand(
 	cb os.ResultReceiver,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISessionController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISessionController, MethodISessionControllerSendCommand)
@@ -175,11 +179,11 @@ func (p *SessionControllerProxy) SendCommand(
 		_data.WriteString16(packageName)
 		_data.WriteString16(command)
 		_data.WriteInt32(1)
-		if _err := args.MarshalParcel(_data); _err != nil {
+		if _err := args.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := cb.MarshalParcel(_data); _err != nil {
+		if _err := cb.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -192,12 +196,12 @@ func (p *SessionControllerProxy) SendCommand(
 				_data.WriteString16(command)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := args.MarshalParcel(_data); _err != nil {
+				if _err := args.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 3:
 				_data.WriteInt32(1)
-				if _err := cb.MarshalParcel(_data); _err != nil {
+				if _err := cb.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -214,6 +218,11 @@ func (p *SessionControllerProxy) SendCommand(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -239,7 +248,7 @@ func (p *SessionControllerProxy) SendMediaButton(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(1)
-		if _err := mediaButton.MarshalParcel(_data); _err != nil {
+		if _err := mediaButton.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -250,7 +259,7 @@ func (p *SessionControllerProxy) SendMediaButton(
 				_data.WriteString16(packageName)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := mediaButton.MarshalParcel(_data); _err != nil {
+				if _err := mediaButton.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -276,6 +285,7 @@ func (p *SessionControllerProxy) SendMediaButton(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -285,6 +295,10 @@ func (p *SessionControllerProxy) RegisterCallback(
 	cb ISessionControllerCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISessionController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISessionController, MethodISessionControllerRegisterCallback)
@@ -294,7 +308,9 @@ func (p *SessionControllerProxy) RegisterCallback(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
-		binder.WriteBinderToParcel(ctx, _data, cb.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(cb), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -302,7 +318,9 @@ func (p *SessionControllerProxy) RegisterCallback(
 			case 0:
 				_data.WriteString16(packageName)
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, cb.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(cb), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -317,6 +335,11 @@ func (p *SessionControllerProxy) RegisterCallback(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -330,6 +353,10 @@ func (p *SessionControllerProxy) UnregisterCallback(
 	cb ISessionControllerCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISessionController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISessionController, MethodISessionControllerUnregisterCallback)
@@ -337,13 +364,17 @@ func (p *SessionControllerProxy) UnregisterCallback(
 		"Landroid/media/session/ISessionControllerCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, cb.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(cb), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, cb.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(cb), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -358,6 +389,11 @@ func (p *SessionControllerProxy) UnregisterCallback(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -393,6 +429,7 @@ func (p *SessionControllerProxy) GetPackageName(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -423,6 +460,7 @@ func (p *SessionControllerProxy) GetTag(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -458,6 +496,7 @@ func (p *SessionControllerProxy) GetSessionInfo(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -466,6 +505,10 @@ func (p *SessionControllerProxy) GetLaunchPendingIntent(
 ) (types.PendingIntent, error) {
 	var _result types.PendingIntent
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISessionController)
 
@@ -479,6 +522,11 @@ func (p *SessionControllerProxy) GetLaunchPendingIntent(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -493,6 +541,7 @@ func (p *SessionControllerProxy) GetLaunchPendingIntent(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -523,6 +572,7 @@ func (p *SessionControllerProxy) GetFlags(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -558,6 +608,7 @@ func (p *SessionControllerProxy) GetVolumeAttributes(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -733,7 +784,7 @@ func (p *SessionControllerProxy) PrepareFromMediaId(
 		_data.WriteString16(packageName)
 		_data.WriteString16(mediaId)
 		_data.WriteInt32(1)
-		if _err := extras.MarshalParcel(_data); _err != nil {
+		if _err := extras.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -746,7 +797,7 @@ func (p *SessionControllerProxy) PrepareFromMediaId(
 				_data.WriteString16(mediaId)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := extras.MarshalParcel(_data); _err != nil {
+				if _err := extras.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -790,7 +841,7 @@ func (p *SessionControllerProxy) PrepareFromSearch(
 		_data.WriteString16(packageName)
 		_data.WriteString16(string_)
 		_data.WriteInt32(1)
-		if _err := extras.MarshalParcel(_data); _err != nil {
+		if _err := extras.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -803,7 +854,7 @@ func (p *SessionControllerProxy) PrepareFromSearch(
 				_data.WriteString16(string_)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := extras.MarshalParcel(_data); _err != nil {
+				if _err := extras.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -846,11 +897,11 @@ func (p *SessionControllerProxy) PrepareFromUri(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(1)
-		if _err := uri.MarshalParcel(_data); _err != nil {
+		if _err := uri.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := extras.MarshalParcel(_data); _err != nil {
+		if _err := extras.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -861,12 +912,12 @@ func (p *SessionControllerProxy) PrepareFromUri(
 				_data.WriteString16(packageName)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := uri.MarshalParcel(_data); _err != nil {
+				if _err := uri.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
 				_data.WriteInt32(1)
-				if _err := extras.MarshalParcel(_data); _err != nil {
+				if _err := extras.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -951,7 +1002,7 @@ func (p *SessionControllerProxy) PlayFromMediaId(
 		_data.WriteString16(packageName)
 		_data.WriteString16(mediaId)
 		_data.WriteInt32(1)
-		if _err := extras.MarshalParcel(_data); _err != nil {
+		if _err := extras.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -964,7 +1015,7 @@ func (p *SessionControllerProxy) PlayFromMediaId(
 				_data.WriteString16(mediaId)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := extras.MarshalParcel(_data); _err != nil {
+				if _err := extras.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1008,7 +1059,7 @@ func (p *SessionControllerProxy) PlayFromSearch(
 		_data.WriteString16(packageName)
 		_data.WriteString16(string_)
 		_data.WriteInt32(1)
-		if _err := extras.MarshalParcel(_data); _err != nil {
+		if _err := extras.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -1021,7 +1072,7 @@ func (p *SessionControllerProxy) PlayFromSearch(
 				_data.WriteString16(string_)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := extras.MarshalParcel(_data); _err != nil {
+				if _err := extras.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1064,11 +1115,11 @@ func (p *SessionControllerProxy) PlayFromUri(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(1)
-		if _err := uri.MarshalParcel(_data); _err != nil {
+		if _err := uri.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := extras.MarshalParcel(_data); _err != nil {
+		if _err := extras.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -1079,12 +1130,12 @@ func (p *SessionControllerProxy) PlayFromUri(
 				_data.WriteString16(packageName)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := uri.MarshalParcel(_data); _err != nil {
+				if _err := uri.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
 				_data.WriteInt32(1)
-				if _err := extras.MarshalParcel(_data); _err != nil {
+				if _err := extras.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1463,7 +1514,7 @@ func (p *SessionControllerProxy) Rate(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(1)
-		if _err := rating.MarshalParcel(_data); _err != nil {
+		if _err := rating.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -1474,7 +1525,7 @@ func (p *SessionControllerProxy) Rate(
 				_data.WriteString16(packageName)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := rating.MarshalParcel(_data); _err != nil {
+				if _err := rating.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1564,7 +1615,7 @@ func (p *SessionControllerProxy) SendCustomAction(
 		_data.WriteString16(packageName)
 		_data.WriteString16(action)
 		_data.WriteInt32(1)
-		if _err := args.MarshalParcel(_data); _err != nil {
+		if _err := args.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -1577,7 +1628,7 @@ func (p *SessionControllerProxy) SendCustomAction(
 				_data.WriteString16(action)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := args.MarshalParcel(_data); _err != nil {
+				if _err := args.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1634,6 +1685,7 @@ func (p *SessionControllerProxy) GetMetadata(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1642,6 +1694,10 @@ func (p *SessionControllerProxy) GetPlaybackState(
 ) (PlaybackState, error) {
 	var _result PlaybackState
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISessionController)
 
@@ -1655,6 +1711,11 @@ func (p *SessionControllerProxy) GetPlaybackState(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1669,6 +1730,7 @@ func (p *SessionControllerProxy) GetPlaybackState(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1704,6 +1766,7 @@ func (p *SessionControllerProxy) GetQueue(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1712,6 +1775,10 @@ func (p *SessionControllerProxy) GetQueueTitle(
 ) (string, error) {
 	var _result string
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISessionController)
 
@@ -1725,6 +1792,11 @@ func (p *SessionControllerProxy) GetQueueTitle(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1734,6 +1806,7 @@ func (p *SessionControllerProxy) GetQueueTitle(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1769,6 +1842,7 @@ func (p *SessionControllerProxy) GetExtras(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1799,6 +1873,7 @@ func (p *SessionControllerProxy) GetRatingType(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1860,11 +1935,22 @@ func (s *SessionControllerStub) OnTransaction(
 		}
 		_err = s.Impl.SendCommand(ctx, _arg_packageName, _arg_command, _arg_args, _arg_cb)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionISessionControllerSendMediaButton:
 		_arg_packageName, _err := _data.ReadString16()
@@ -1899,36 +1985,62 @@ func (s *SessionControllerStub) OnTransaction(
 		}
 		var _arg_cb ISessionControllerCallback
 		{
-			_cbHandle, _err := _data.ReadStrongBinder()
+			_cbBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_cb = NewSessionControllerCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _cbHandle))
+			if _cbBinder != nil {
+				_arg_cb = NewSessionControllerCallbackProxy(_cbBinder)
+			}
 		}
 		_err = s.Impl.RegisterCallback(ctx, _arg_packageName, _arg_cb)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionISessionControllerUnregisterCallback:
 		var _arg_cb ISessionControllerCallback
 		{
-			_cbHandle, _err := _data.ReadStrongBinder()
+			_cbBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_cb = NewSessionControllerCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _cbHandle))
+			if _cbBinder != nil {
+				_arg_cb = NewSessionControllerCallbackProxy(_cbBinder)
+			}
 		}
 		_err := s.Impl.UnregisterCallback(ctx, _arg_cb)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionISessionControllerGetPackageName:
 		_result, _err := s.Impl.GetPackageName(ctx)
@@ -1959,22 +2071,33 @@ func (s *SessionControllerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
 	case TransactionISessionControllerGetLaunchPendingIntent:
 		_result, _err := s.Impl.GetLaunchPendingIntent(ctx)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionISessionControllerGetFlags:
 		_result, _err := s.Impl.GetFlags(ctx)
@@ -1995,7 +2118,7 @@ func (s *SessionControllerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -2455,22 +2578,33 @@ func (s *SessionControllerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
 	case TransactionISessionControllerGetPlaybackState:
 		_result, _err := s.Impl.GetPlaybackState(ctx)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionISessionControllerGetQueue:
 		_result, _err := s.Impl.GetQueue(ctx)
@@ -2481,19 +2615,30 @@ func (s *SessionControllerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
 	case TransactionISessionControllerGetQueueTitle:
 		_result, _err := s.Impl.GetQueueTitle(ctx)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteString16(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionISessionControllerGetExtras:
 		_result, _err := s.Impl.GetExtras(ctx)
@@ -2504,7 +2649,7 @@ func (s *SessionControllerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil

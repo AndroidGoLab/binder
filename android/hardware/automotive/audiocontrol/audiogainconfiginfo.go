@@ -1,6 +1,7 @@
 package audiocontrol
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,6 +16,7 @@ type AudioGainConfigInfo struct {
 var _ parcel.Parcelable = (*AudioGainConfigInfo)(nil)
 
 func (s *AudioGainConfigInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

@@ -1,6 +1,7 @@
 package types
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type HostUsiVersion struct {
 var _ parcel.Parcelable = (*HostUsiVersion)(nil)
 
 func (s *HostUsiVersion) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.MajorVersion)

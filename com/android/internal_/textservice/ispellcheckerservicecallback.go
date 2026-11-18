@@ -45,6 +45,10 @@ func (p *SpellCheckerServiceCallbackProxy) OnSessionCreated(
 	newSession ISpellCheckerSession,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISpellCheckerServiceCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISpellCheckerServiceCallback, MethodISpellCheckerServiceCallbackOnSessionCreated)
@@ -52,13 +56,17 @@ func (p *SpellCheckerServiceCallbackProxy) OnSessionCreated(
 		"Lcom/android/internal/textservice/ISpellCheckerSession;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, newSession.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(newSession), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, newSession.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(newSession), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -98,11 +106,13 @@ func (s *SpellCheckerServiceCallbackStub) OnTransaction(
 	case TransactionISpellCheckerServiceCallbackOnSessionCreated:
 		var _arg_newSession ISpellCheckerSession
 		{
-			_newSessionHandle, _err := _data.ReadStrongBinder()
+			_newSessionBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_newSession = NewSpellCheckerSessionProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _newSessionHandle))
+			if _newSessionBinder != nil {
+				_arg_newSession = NewSpellCheckerSessionProxy(_newSessionBinder)
+			}
 		}
 		_err := s.Impl.OnSessionCreated(ctx, _arg_newSession)
 		return nil, _err

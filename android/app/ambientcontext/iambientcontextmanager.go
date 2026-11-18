@@ -61,6 +61,10 @@ func (p *AmbientContextManagerProxy) RegisterObserver(
 	statusCallback os.RemoteCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAmbientContextManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAmbientContextManager, MethodIAmbientContextManagerRegisterObserver)
@@ -71,15 +75,15 @@ func (p *AmbientContextManagerProxy) RegisterObserver(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := request.MarshalParcel(_data); _err != nil {
+		if _err := request.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := resultPendingIntent.MarshalParcel(_data); _err != nil {
+		if _err := resultPendingIntent.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := statusCallback.MarshalParcel(_data); _err != nil {
+		if _err := statusCallback.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -88,17 +92,17 @@ func (p *AmbientContextManagerProxy) RegisterObserver(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := request.MarshalParcel(_data); _err != nil {
+				if _err := request.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := resultPendingIntent.MarshalParcel(_data); _err != nil {
+				if _err := resultPendingIntent.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
 				_data.WriteInt32(1)
-				if _err := statusCallback.MarshalParcel(_data); _err != nil {
+				if _err := statusCallback.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -115,6 +119,11 @@ func (p *AmbientContextManagerProxy) RegisterObserver(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -130,6 +139,10 @@ func (p *AmbientContextManagerProxy) RegisterObserverWithCallback(
 	observer IAmbientContextObserver,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAmbientContextManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAmbientContextManager, MethodIAmbientContextManagerRegisterObserverWithCallback)
@@ -140,24 +153,28 @@ func (p *AmbientContextManagerProxy) RegisterObserverWithCallback(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := request.MarshalParcel(_data); _err != nil {
+		if _err := request.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(packageName)
-		binder.WriteBinderToParcel(ctx, _data, observer.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(observer), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := request.MarshalParcel(_data); _err != nil {
+				if _err := request.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteString16(packageName)
 			case 2:
-				binder.WriteBinderToParcel(ctx, _data, observer.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(observer), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -172,6 +189,11 @@ func (p *AmbientContextManagerProxy) RegisterObserverWithCallback(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -228,6 +250,10 @@ func (p *AmbientContextManagerProxy) QueryServiceStatus(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAmbientContextManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAmbientContextManager, MethodIAmbientContextManagerQueryServiceStatus)
@@ -247,7 +273,7 @@ func (p *AmbientContextManagerProxy) QueryServiceStatus(
 		}
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteInt32(1)
-		if _err := statusCallback.MarshalParcel(_data); _err != nil {
+		if _err := statusCallback.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -267,7 +293,7 @@ func (p *AmbientContextManagerProxy) QueryServiceStatus(
 				_data.WriteString16(_identity.PackageName)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := statusCallback.MarshalParcel(_data); _err != nil {
+				if _err := statusCallback.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -284,6 +310,11 @@ func (p *AmbientContextManagerProxy) QueryServiceStatus(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -414,11 +445,22 @@ func (s *AmbientContextManagerStub) OnTransaction(
 		}
 		_err := s.Impl.RegisterObserver(ctx, _arg_request, _arg_resultPendingIntent, _arg_statusCallback)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIAmbientContextManagerRegisterObserverWithCallback:
 		var _arg_request AmbientContextEventRequest
@@ -439,19 +481,32 @@ func (s *AmbientContextManagerStub) OnTransaction(
 		}
 		var _arg_observer IAmbientContextObserver
 		{
-			_observerHandle, _err := _data.ReadStrongBinder()
+			_observerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_observer = NewAmbientContextObserverProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _observerHandle))
+			if _observerBinder != nil {
+				_arg_observer = NewAmbientContextObserverProxy(_observerBinder)
+			}
 		}
 		_err = s.Impl.RegisterObserverWithCallback(ctx, _arg_request, _arg_packageName, _arg_observer)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIAmbientContextManagerUnregisterObserver:
 		if _, _err := _data.ReadString16(); _err != nil {
@@ -502,11 +557,22 @@ func (s *AmbientContextManagerStub) OnTransaction(
 		}
 		_err := s.Impl.QueryServiceStatus(ctx, _arg_eventTypes, _arg_statusCallback)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIAmbientContextManagerStartConsentActivity:
 		var _arg_eventTypes []int32

@@ -95,6 +95,10 @@ func (p *VirtualDeviceManagerProxy) CreateVirtualDevice(
 ) (IVirtualDevice, error) {
 	var _result IVirtualDevice
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIVirtualDeviceManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVirtualDeviceManager, MethodIVirtualDeviceManagerCreateVirtualDevice)
@@ -107,40 +111,52 @@ func (p *VirtualDeviceManagerProxy) CreateVirtualDevice(
 		"Landroid/companion/virtual/IVirtualDeviceSoundEffectListener;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 		_data.WriteInt32(1)
-		if _err := attributionSource.MarshalParcel(_data); _err != nil {
+		if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(associationId)
 		_data.WriteInt32(1)
-		if _err := params.MarshalParcel(_data); _err != nil {
+		if _err := params.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
-		binder.WriteBinderToParcel(ctx, _data, activityListener.AsBinder(), p.Remote.Transport())
-		binder.WriteBinderToParcel(ctx, _data, soundEffectListener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(activityListener), p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(soundEffectListener), p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := attributionSource.MarshalParcel(_data); _err != nil {
+				if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 2:
 				_data.WriteInt32(associationId)
 			case 3:
 				_data.WriteInt32(1)
-				if _err := params.MarshalParcel(_data); _err != nil {
+				if _err := params.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 4:
-				binder.WriteBinderToParcel(ctx, _data, activityListener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(activityListener), p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			case 5:
-				binder.WriteBinderToParcel(ctx, _data, soundEffectListener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(soundEffectListener), p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -155,16 +171,24 @@ func (p *VirtualDeviceManagerProxy) CreateVirtualDevice(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
 
-	_handle, _err := _reply.ReadStrongBinder()
+	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
 		return _result, _err
 	}
-	_result = NewVirtualDeviceProxy(binder.NewProxyBinder(p.Remote.Transport(), p.Remote.Identity(), _handle))
+	if _binder != nil {
+		_result = NewVirtualDeviceProxy(_binder)
+	}
+
 	return _result, nil
 }
 
@@ -173,6 +197,10 @@ func (p *VirtualDeviceManagerProxy) GetVirtualDevices(
 ) ([]VirtualDevice, error) {
 	var _result []VirtualDevice
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIVirtualDeviceManager)
 
@@ -186,6 +214,11 @@ func (p *VirtualDeviceManagerProxy) GetVirtualDevices(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -213,6 +246,7 @@ func (p *VirtualDeviceManagerProxy) GetVirtualDevices(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -222,6 +256,10 @@ func (p *VirtualDeviceManagerProxy) GetVirtualDevice(
 ) (VirtualDevice, error) {
 	var _result VirtualDevice
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIVirtualDeviceManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVirtualDeviceManager, MethodIVirtualDeviceManagerGetVirtualDevice)
@@ -250,6 +288,11 @@ func (p *VirtualDeviceManagerProxy) GetVirtualDevice(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -264,6 +307,7 @@ func (p *VirtualDeviceManagerProxy) GetVirtualDevice(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -272,6 +316,10 @@ func (p *VirtualDeviceManagerProxy) RegisterVirtualDeviceListener(
 	listener IVirtualDeviceListener,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIVirtualDeviceManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVirtualDeviceManager, MethodIVirtualDeviceManagerRegisterVirtualDeviceListener)
@@ -279,13 +327,17 @@ func (p *VirtualDeviceManagerProxy) RegisterVirtualDeviceListener(
 		"Landroid/companion/virtual/IVirtualDeviceListener;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -300,6 +352,11 @@ func (p *VirtualDeviceManagerProxy) RegisterVirtualDeviceListener(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -313,6 +370,10 @@ func (p *VirtualDeviceManagerProxy) UnregisterVirtualDeviceListener(
 	listener IVirtualDeviceListener,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIVirtualDeviceManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVirtualDeviceManager, MethodIVirtualDeviceManagerUnregisterVirtualDeviceListener)
@@ -320,13 +381,17 @@ func (p *VirtualDeviceManagerProxy) UnregisterVirtualDeviceListener(
 		"Landroid/companion/virtual/IVirtualDeviceListener;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -341,6 +406,11 @@ func (p *VirtualDeviceManagerProxy) UnregisterVirtualDeviceListener(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -392,6 +462,7 @@ func (p *VirtualDeviceManagerProxy) GetDeviceIdForDisplayId(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -401,6 +472,10 @@ func (p *VirtualDeviceManagerProxy) GetDisplayNameForPersistentDeviceId(
 ) (string, error) {
 	var _result string
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIVirtualDeviceManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVirtualDeviceManager, MethodIVirtualDeviceManagerGetDisplayNameForPersistentDeviceId)
@@ -429,6 +504,11 @@ func (p *VirtualDeviceManagerProxy) GetDisplayNameForPersistentDeviceId(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -438,6 +518,7 @@ func (p *VirtualDeviceManagerProxy) GetDisplayNameForPersistentDeviceId(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -484,6 +565,7 @@ func (p *VirtualDeviceManagerProxy) IsValidVirtualDeviceId(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -535,6 +617,7 @@ func (p *VirtualDeviceManagerProxy) GetDevicePolicy(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -547,6 +630,10 @@ func (p *VirtualDeviceManagerProxy) CreateVirtualDisplay(
 ) (int32, error) {
 	var _result int32
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIVirtualDeviceManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVirtualDeviceManager, MethodIVirtualDeviceManagerCreateVirtualDisplay)
@@ -558,11 +645,15 @@ func (p *VirtualDeviceManagerProxy) CreateVirtualDisplay(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := virtualDisplayConfig.MarshalParcel(_data); _err != nil {
+		if _err := virtualDisplayConfig.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
-		binder.WriteBinderToParcel(ctx, _data, virtualDevice.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(virtualDevice), p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 		_data.WriteString16(packageName)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
@@ -570,13 +661,17 @@ func (p *VirtualDeviceManagerProxy) CreateVirtualDisplay(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := virtualDisplayConfig.MarshalParcel(_data); _err != nil {
+				if _err := virtualDisplayConfig.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			case 2:
-				binder.WriteBinderToParcel(ctx, _data, virtualDevice.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(virtualDevice), p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			case 3:
 				_data.WriteString16(packageName)
 			}
@@ -593,6 +688,11 @@ func (p *VirtualDeviceManagerProxy) CreateVirtualDisplay(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -602,6 +702,7 @@ func (p *VirtualDeviceManagerProxy) CreateVirtualDisplay(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -648,6 +749,7 @@ func (p *VirtualDeviceManagerProxy) GetAudioPlaybackSessionId(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -694,6 +796,7 @@ func (p *VirtualDeviceManagerProxy) GetAudioRecordingSessionId(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -786,6 +889,7 @@ func (p *VirtualDeviceManagerProxy) IsVirtualDeviceOwnedMirrorDisplay(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -829,6 +933,7 @@ func (p *VirtualDeviceManagerProxy) GetAllPersistentDeviceIds(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -858,11 +963,11 @@ func (s *VirtualDeviceManagerStub) OnTransaction(
 	case TransactionIVirtualDeviceManagerCreateVirtualDevice:
 		var _arg_token binder.IBinder
 		{
-			_tokenHandle, _err := _data.ReadStrongBinder()
+			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_token = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _tokenHandle)
+			_arg_token = _tokenBinder
 		}
 		var _arg_attributionSource content.AttributionSource
 		{
@@ -894,34 +999,61 @@ func (s *VirtualDeviceManagerStub) OnTransaction(
 		}
 		var _arg_activityListener IVirtualDeviceActivityListener
 		{
-			_activityListenerHandle, _err := _data.ReadStrongBinder()
+			_activityListenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_activityListener = NewVirtualDeviceActivityListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _activityListenerHandle))
+			if _activityListenerBinder != nil {
+				_arg_activityListener = NewVirtualDeviceActivityListenerProxy(_activityListenerBinder)
+			}
 		}
 		var _arg_soundEffectListener IVirtualDeviceSoundEffectListener
 		{
-			_soundEffectListenerHandle, _err := _data.ReadStrongBinder()
+			_soundEffectListenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_soundEffectListener = NewVirtualDeviceSoundEffectListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _soundEffectListenerHandle))
+			if _soundEffectListenerBinder != nil {
+				_arg_soundEffectListener = NewVirtualDeviceSoundEffectListenerProxy(_soundEffectListenerBinder)
+			}
 		}
 		_result, _err := s.Impl.CreateVirtualDevice(ctx, _arg_token, _arg_attributionSource, _arg_associationId, _arg_params, _arg_activityListener, _arg_soundEffectListener)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		binder.WriteBinderToParcel(ctx, _reply, _result.AsBinder(), s.Transport)
+		if _err := binder.WriteBinderToParcel(ctx, _reply, binder.InterfaceBinder(_result), s.Transport); _err != nil {
+			return nil, _err
+		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIVirtualDeviceManagerGetVirtualDevices:
 		_result, _err := s.Impl.GetVirtualDevices(ctx)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
@@ -931,11 +1063,12 @@ func (s *VirtualDeviceManagerStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIVirtualDeviceManagerGetVirtualDevice:
 		_arg_deviceId, _err := _data.ReadInt32()
@@ -944,49 +1077,86 @@ func (s *VirtualDeviceManagerStub) OnTransaction(
 		}
 		_result, _err := s.Impl.GetVirtualDevice(ctx, _arg_deviceId)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIVirtualDeviceManagerRegisterVirtualDeviceListener:
 		var _arg_listener IVirtualDeviceListener
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = NewVirtualDeviceListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = NewVirtualDeviceListenerProxy(_listenerBinder)
+			}
 		}
 		_err := s.Impl.RegisterVirtualDeviceListener(ctx, _arg_listener)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIVirtualDeviceManagerUnregisterVirtualDeviceListener:
 		var _arg_listener IVirtualDeviceListener
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = NewVirtualDeviceListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = NewVirtualDeviceListenerProxy(_listenerBinder)
+			}
 		}
 		_err := s.Impl.UnregisterVirtualDeviceListener(ctx, _arg_listener)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIVirtualDeviceManagerGetDeviceIdForDisplayId:
 		_arg_displayId, _err := _data.ReadInt32()
@@ -1009,12 +1179,23 @@ func (s *VirtualDeviceManagerStub) OnTransaction(
 		}
 		_result, _err := s.Impl.GetDisplayNameForPersistentDeviceId(ctx, _arg_persistentDeviceId)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteString16(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIVirtualDeviceManagerIsValidVirtualDeviceId:
 		_arg_deviceId, _err := _data.ReadInt32()
@@ -1063,19 +1244,23 @@ func (s *VirtualDeviceManagerStub) OnTransaction(
 		}
 		var _arg_callback display.IVirtualDisplayCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = display.NewVirtualDisplayCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = display.NewVirtualDisplayCallbackProxy(_callbackBinder)
+			}
 		}
 		var _arg_virtualDevice IVirtualDevice
 		{
-			_virtualDeviceHandle, _err := _data.ReadStrongBinder()
+			_virtualDeviceBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_virtualDevice = NewVirtualDeviceProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _virtualDeviceHandle))
+			if _virtualDeviceBinder != nil {
+				_arg_virtualDevice = NewVirtualDeviceProxy(_virtualDeviceBinder)
+			}
 		}
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
@@ -1083,12 +1268,23 @@ func (s *VirtualDeviceManagerStub) OnTransaction(
 		}
 		_result, _err := s.Impl.CreateVirtualDisplay(ctx, _arg_virtualDisplayConfig, _arg_callback, _arg_virtualDevice, _arg_packageName)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIVirtualDeviceManagerGetAudioPlaybackSessionId:
 		_arg_deviceId, _err := _data.ReadInt32()

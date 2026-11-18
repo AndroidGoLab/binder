@@ -13,22 +13,34 @@ interfaces:
             - name: strongAuthRequired
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onIsNonStrongBiometricAllowedChanged
           transaction_code_offset: 1
           params:
             - name: allowed
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: ITrustListener
       descriptor: android.app.trust.ITrustListener
       oneway: true
@@ -39,62 +51,96 @@ interfaces:
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onTrustChanged
           transaction_code_offset: 1
           params:
             - name: enabled
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: newlyUnlocked
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: flags
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: trustGrantedMessages
               type:
                 name: List
+                binding:
+                    canonical: List
                 type_args:
                     - name: String
+                      binding:
+                        canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onTrustManagedChanged
           transaction_code_offset: 2
           params:
             - name: managed
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onTrustError
           transaction_code_offset: 3
           params:
             - name: message
               type:
                 name: CharSequence
+                binding:
+                    canonical: CharSequence
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onIsActiveUnlockRunningChanged
           transaction_code_offset: 4
           params:
             - name: isRunning
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: ITrustManager
       descriptor: android.app.trust.ITrustManager
       methods:
@@ -104,112 +150,174 @@ interfaces:
             - name: successful
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: reportUserRequestedUnlock
           transaction_code_offset: 1
           params:
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: dismissKeyguard
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: reportUserMayRequestUnlock
           transaction_code_offset: 2
           params:
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: reportUnlockLockout
           transaction_code_offset: 3
           params:
             - name: timeoutMs
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: reportEnabledTrustAgentsChanged
           transaction_code_offset: 4
           params:
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: registerTrustListener
           transaction_code_offset: 5
           params:
             - name: trustListener
               type:
                 name: ITrustListener
+                binding:
+                    canonical: android.app.trust.ITrustListener
+                    package: android.app.trust
+                    type: ITrustListener
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: unregisterTrustListener
           transaction_code_offset: 6
           params:
             - name: trustListener
               type:
                 name: ITrustListener
+                binding:
+                    canonical: android.app.trust.ITrustListener
+                    package: android.app.trust
+                    type: ITrustListener
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: reportKeyguardShowingChanged
           transaction_code_offset: 7
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setDeviceLockedForUser
           transaction_code_offset: 8
           params:
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: locked
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: isDeviceLocked
           transaction_code_offset: 9
           params:
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: deviceId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: isDeviceSecure
           transaction_code_offset: 10
           params:
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: deviceId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: isTrustUsuallyManaged
           transaction_code_offset: 11
           params:
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
           annotations:
             - EnforcePermission
         - name: unlockedByBiometricForUser
@@ -218,29 +326,49 @@ interfaces:
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: source
               type:
                 name: BiometricSourceType
+                binding:
+                    canonical: android.hardware.biometrics.BiometricSourceType
+                    package: android.hardware.biometrics
+                    type: BiometricSourceType
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: clearAllBiometricRecognized
           transaction_code_offset: 13
           params:
             - name: target
               type:
                 name: BiometricSourceType
+                binding:
+                    canonical: android.hardware.biometrics.BiometricSourceType
+                    package: android.hardware.biometrics
+                    type: BiometricSourceType
               direction: in
             - name: unlockedUser
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: isActiveUnlockRunning
           transaction_code_offset: 14
           params:
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: boolean
+            binding:
+                canonical: boolean

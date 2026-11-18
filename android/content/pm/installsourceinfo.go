@@ -1,6 +1,7 @@
 package pm
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -17,6 +18,7 @@ type InstallSourceInfo struct {
 var _ parcel.Parcelable = (*InstallSourceInfo)(nil)
 
 func (s *InstallSourceInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteString16(s.InitiatingPackageName)

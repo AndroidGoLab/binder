@@ -1,6 +1,7 @@
 package widget
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,6 +16,7 @@ type VerifyCredentialResponse struct {
 var _ parcel.Parcelable = (*VerifyCredentialResponse)(nil)
 
 func (s *VerifyCredentialResponse) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.ResponseCode)

@@ -71,7 +71,7 @@ func (p *BluetoothLeAudioCallbackProxy) OnCodecConfigChanged(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(groupId)
 		_data.WriteInt32(1)
-		if _err := status.MarshalParcel(_data); _err != nil {
+		if _err := status.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -82,7 +82,7 @@ func (p *BluetoothLeAudioCallbackProxy) OnCodecConfigChanged(
 				_data.WriteInt32(groupId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := status.MarshalParcel(_data); _err != nil {
+				if _err := status.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -113,7 +113,7 @@ func (p *BluetoothLeAudioCallbackProxy) OnGroupNodeAdded(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := device.MarshalParcel(_data); _err != nil {
+		if _err := device.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(groupId)
@@ -123,7 +123,7 @@ func (p *BluetoothLeAudioCallbackProxy) OnGroupNodeAdded(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := device.MarshalParcel(_data); _err != nil {
+				if _err := device.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -156,7 +156,7 @@ func (p *BluetoothLeAudioCallbackProxy) OnGroupNodeRemoved(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := device.MarshalParcel(_data); _err != nil {
+		if _err := device.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(groupId)
@@ -166,7 +166,7 @@ func (p *BluetoothLeAudioCallbackProxy) OnGroupNodeRemoved(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := device.MarshalParcel(_data); _err != nil {
+				if _err := device.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:

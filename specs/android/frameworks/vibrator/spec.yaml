@@ -13,9 +13,15 @@ interfaces:
             - name: controller
               type:
                 name: IVibratorController
+                binding:
+                    canonical: android.frameworks.vibrator.IVibratorController
+                    package: android.frameworks.vibrator
+                    type: IVibratorController
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: unregisterVibratorController
           transaction_code_offset: 1
           oneway: true
@@ -23,9 +29,15 @@ interfaces:
             - name: controller
               type:
                 name: IVibratorController
+                binding:
+                    canonical: android.frameworks.vibrator.IVibratorController
+                    package: android.frameworks.vibrator
+                    type: IVibratorController
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setVibrationParams
           transaction_code_offset: 2
           oneway: true
@@ -33,14 +45,24 @@ interfaces:
             - name: params
               type:
                 name: VibrationParam
+                binding:
+                    canonical: android.frameworks.vibrator.VibrationParam
+                    package: android.frameworks.vibrator
+                    type: VibrationParam
                 is_array: true
               direction: in
             - name: token
               type:
                 name: IVibratorController
+                binding:
+                    canonical: android.frameworks.vibrator.IVibratorController
+                    package: android.frameworks.vibrator
+                    type: IVibratorController
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: clearVibrationParams
           transaction_code_offset: 3
           oneway: true
@@ -48,13 +70,21 @@ interfaces:
             - name: typesMask
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: token
               type:
                 name: IVibratorController
+                binding:
+                    canonical: android.frameworks.vibrator.IVibratorController
+                    package: android.frameworks.vibrator
+                    type: IVibratorController
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onRequestVibrationParamsComplete
           transaction_code_offset: 4
           oneway: true
@@ -62,14 +92,22 @@ interfaces:
             - name: requestToken
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
               direction: in
             - name: result
               type:
                 name: VibrationParam
+                binding:
+                    canonical: android.frameworks.vibrator.VibrationParam
+                    package: android.frameworks.vibrator
+                    type: VibrationParam
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
     - name: IVibratorController
@@ -82,17 +120,25 @@ interfaces:
             - name: typesMask
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: deadlineElapsedRealtimeMillis
               type:
                 name: long
+                binding:
+                    canonical: long
               direction: in
             - name: requestToken
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
 parcelables:
@@ -101,9 +147,13 @@ parcelables:
         - name: typesMask
           type:
             name: int
+            binding:
+                canonical: int
         - name: scale
           type:
             name: float
+            binding:
+                canonical: float
       constants:
         - name: TYPE_ALARM
           type: int
@@ -122,11 +172,23 @@ parcelables:
           value: 1 << 4
       annotations:
         - VintfStability
+enums:
+    - name: VibrationParam.Tag
+      backing_type: int
+      values:
+        - name: scale
+          value: ""
 unions:
     - name: VibrationParam
       fields:
         - name: scale
           type:
             name: ScaleParam
+            binding:
+                canonical: android.frameworks.vibrator.ScaleParam
+                package: android.frameworks.vibrator
+                type: ScaleParam
+      nested_types:
+        - VibrationParam.Tag
       annotations:
         - VintfStability

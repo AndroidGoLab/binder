@@ -1,6 +1,7 @@
 package wifi
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -20,6 +21,7 @@ type StaBackgroundScanBucketParameters struct {
 var _ parcel.Parcelable = (*StaBackgroundScanBucketParameters)(nil)
 
 func (s *StaBackgroundScanBucketParameters) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

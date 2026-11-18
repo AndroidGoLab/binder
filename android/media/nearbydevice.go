@@ -1,6 +1,7 @@
 package media
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type NearbyDevice struct {
 var _ parcel.Parcelable = (*NearbyDevice)(nil)
 
 func (s *NearbyDevice) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteString(s.MediaRoute2Id)

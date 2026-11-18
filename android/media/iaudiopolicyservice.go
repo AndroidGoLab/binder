@@ -233,23 +233,23 @@ type IAudioPolicyService interface {
 	SetForceUse(ctx context.Context, usage AudioPolicyForceUse, config AudioPolicyForcedConfig) error
 	GetForceUse(ctx context.Context, usage AudioPolicyForceUse) (AudioPolicyForcedConfig, error)
 	GetOutput(ctx context.Context, stream common.AudioStreamType) (int32, error)
-	GetOutputForAttr(ctx context.Context, attr AudioAttributes, session int32, attributionSource content.AttributionSourceState, config common.AudioConfig, flags int32, selectedDeviceId int32) (GetOutputForAttrResponse, error)
+	GetOutputForAttr(ctx context.Context, attr common.AudioAttributes, session int32, attributionSource content.AttributionSourceState, config common.AudioConfig, flags int32, selectedDeviceId int32) (GetOutputForAttrResponse, error)
 	StartOutput(ctx context.Context, portId int32) error
 	StopOutput(ctx context.Context, portId int32) error
 	ReleaseOutput(ctx context.Context, portId int32) error
-	GetInputForAttr(ctx context.Context, attr AudioAttributes, input int32, riid int32, session int32, attributionSource content.AttributionSourceState, config common.AudioConfigBase, flags int32, selectedDeviceId int32) (GetInputForAttrResponse, error)
+	GetInputForAttr(ctx context.Context, attr common.AudioAttributes, input int32, riid int32, session int32, attributionSource content.AttributionSourceState, config common.AudioConfigBase, flags int32, selectedDeviceId int32) (GetInputForAttrResponse, error)
 	StartInput(ctx context.Context, portId int32) error
 	StopInput(ctx context.Context, portId int32) error
 	ReleaseInput(ctx context.Context, portId int32) error
 	InitStreamVolume(ctx context.Context, stream common.AudioStreamType, indexMin int32, indexMax int32) error
 	SetStreamVolumeIndex(ctx context.Context, stream common.AudioStreamType, device common.AudioDeviceDescription, index int32) error
 	GetStreamVolumeIndex(ctx context.Context, stream common.AudioStreamType, device common.AudioDeviceDescription) (int32, error)
-	SetVolumeIndexForAttributes(ctx context.Context, attr AudioAttributes, device common.AudioDeviceDescription, index int32) error
-	GetVolumeIndexForAttributes(ctx context.Context, attr AudioAttributes, device common.AudioDeviceDescription) (int32, error)
-	GetMaxVolumeIndexForAttributes(ctx context.Context, attr AudioAttributes) (int32, error)
-	GetMinVolumeIndexForAttributes(ctx context.Context, attr AudioAttributes) (int32, error)
+	SetVolumeIndexForAttributes(ctx context.Context, attr common.AudioAttributes, device common.AudioDeviceDescription, index int32) error
+	GetVolumeIndexForAttributes(ctx context.Context, attr common.AudioAttributes, device common.AudioDeviceDescription) (int32, error)
+	GetMaxVolumeIndexForAttributes(ctx context.Context, attr common.AudioAttributes) (int32, error)
+	GetMinVolumeIndexForAttributes(ctx context.Context, attr common.AudioAttributes) (int32, error)
 	GetStrategyForStream(ctx context.Context, stream common.AudioStreamType) (int32, error)
-	GetDevicesForAttributes(ctx context.Context, attr AudioAttributes, forVolume bool) ([]common.AudioDevice, error)
+	GetDevicesForAttributes(ctx context.Context, attr common.AudioAttributes, forVolume bool) ([]common.AudioDevice, error)
 	GetOutputForEffect(ctx context.Context, desc EffectDescriptor) (int32, error)
 	RegisterEffect(ctx context.Context, desc EffectDescriptor, io int32, strategy int32, session int32, id int32) error
 	UnregisterEffect(ctx context.Context, id int32) error
@@ -266,7 +266,7 @@ type IAudioPolicyService interface {
 	SetSupportedSystemUsages(ctx context.Context, systemUsages []common.AudioUsage) error
 	SetAllowedCapturePolicy(ctx context.Context, uid int32, capturePolicy int32) error
 	GetOffloadSupport(ctx context.Context, info common.AudioOffloadInfo) (AudioOffloadMode, error)
-	IsDirectOutputSupported(ctx context.Context, config common.AudioConfigBase, attributes AudioAttributes) (bool, error)
+	IsDirectOutputSupported(ctx context.Context, config common.AudioConfigBase, attributes common.AudioAttributes) (bool, error)
 	ListAudioPorts(ctx context.Context, role AudioPortRole, type_ AudioPortType, count common.Int, ports []AudioPortFw) (int32, error)
 	ListDeclaredDevicePorts(ctx context.Context, role AudioPortRole) ([]AudioPortFw, error)
 	GetAudioPort(ctx context.Context, portId int32) (AudioPortFw, error)
@@ -287,7 +287,7 @@ type IAudioPolicyService interface {
 	RemoveUidDeviceAffinities(ctx context.Context, uid int32) error
 	SetUserIdDeviceAffinities(ctx context.Context, devices []common.AudioDevice) error
 	RemoveUserIdDeviceAffinities(ctx context.Context) error
-	StartAudioSource(ctx context.Context, source AudioPortConfigFw, attributes AudioAttributes) (int32, error)
+	StartAudioSource(ctx context.Context, source AudioPortConfigFw, attributes common.AudioAttributes) (int32, error)
 	StopAudioSource(ctx context.Context, portId int32) error
 	SetMasterMono(ctx context.Context, mono bool) error
 	GetMasterMono(ctx context.Context) (bool, error)
@@ -304,9 +304,9 @@ type IAudioPolicyService interface {
 	IsUltrasoundSupported(ctx context.Context) (bool, error)
 	IsHotwordStreamSupported(ctx context.Context, lookbackAudio bool) (bool, error)
 	ListAudioProductStrategies(ctx context.Context) ([]AudioProductStrategy, error)
-	GetProductStrategyFromAudioAttributes(ctx context.Context, aa AudioAttributes, fallbackOnDefault bool) (int32, error)
+	GetProductStrategyFromAudioAttributes(ctx context.Context, aa common.AudioAttributes, fallbackOnDefault bool) (int32, error)
 	ListAudioVolumeGroups(ctx context.Context) ([]AudioVolumeGroup, error)
-	GetVolumeGroupFromAudioAttributes(ctx context.Context, aa AudioAttributes, fallbackOnDefault bool) (int32, error)
+	GetVolumeGroupFromAudioAttributes(ctx context.Context, aa common.AudioAttributes, fallbackOnDefault bool) (int32, error)
 	SetRttEnabled(ctx context.Context, enabled bool) error
 	IsCallScreenModeSupported(ctx context.Context) (bool, error)
 	SetDevicesRoleForStrategy(ctx context.Context, strategy int32, role DeviceRole, devices []common.AudioDevice) error
@@ -320,13 +320,13 @@ type IAudioPolicyService interface {
 	GetDevicesForRoleAndCapturePreset(ctx context.Context, audioSource common.AudioSource, role DeviceRole) ([]common.AudioDevice, error)
 	RegisterSoundTriggerCaptureStateListener(ctx context.Context, listener ICaptureStateListener) (bool, error)
 	GetSpatializer(ctx context.Context, callback INativeSpatializerCallback) (GetSpatializerResponse, error)
-	CanBeSpatialized(ctx context.Context, attr *AudioAttributes, config *common.AudioConfig, devices []common.AudioDevice) (bool, error)
-	GetDirectPlaybackSupport(ctx context.Context, attr AudioAttributes, config common.AudioConfig) (AudioDirectMode, error)
-	GetDirectProfilesForAttributes(ctx context.Context, attr AudioAttributes) ([]common.AudioProfile, error)
+	CanBeSpatialized(ctx context.Context, attr *common.AudioAttributes, config *common.AudioConfig, devices []common.AudioDevice) (bool, error)
+	GetDirectPlaybackSupport(ctx context.Context, attr common.AudioAttributes, config common.AudioConfig) (AudioDirectMode, error)
+	GetDirectProfilesForAttributes(ctx context.Context, attr common.AudioAttributes) ([]common.AudioProfile, error)
 	GetSupportedMixerAttributes(ctx context.Context, portId int32) ([]AudioMixerAttributesInternal, error)
-	SetPreferredMixerAttributes(ctx context.Context, attr AudioAttributes, portId int32, uid int32, mixerAttr AudioMixerAttributesInternal) error
-	GetPreferredMixerAttributes(ctx context.Context, attr AudioAttributes, portId int32) (AudioMixerAttributesInternal, error)
-	ClearPreferredMixerAttributes(ctx context.Context, attr AudioAttributes, portId int32, uid int32) error
+	SetPreferredMixerAttributes(ctx context.Context, attr common.AudioAttributes, portId int32, uid int32, mixerAttr AudioMixerAttributesInternal) error
+	GetPreferredMixerAttributes(ctx context.Context, attr common.AudioAttributes, portId int32) (AudioMixerAttributesInternal, error)
+	ClearPreferredMixerAttributes(ctx context.Context, attr common.AudioAttributes, portId int32, uid int32) error
 }
 
 type AudioPolicyServiceProxy struct {
@@ -379,11 +379,11 @@ func (p *AudioPolicyServiceProxy) SetDeviceConnectionState(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(state))
 		_data.WriteInt32(1)
-		if _err := port.MarshalParcel(_data); _err != nil {
+		if _err := port.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := encodedFormat.MarshalParcel(_data); _err != nil {
+		if _err := encodedFormat.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -394,12 +394,12 @@ func (p *AudioPolicyServiceProxy) SetDeviceConnectionState(
 				_data.WriteInt32(int32(state))
 			case 1:
 				_data.WriteInt32(1)
-				if _err := port.MarshalParcel(_data); _err != nil {
+				if _err := port.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
 				_data.WriteInt32(1)
-				if _err := encodedFormat.MarshalParcel(_data); _err != nil {
+				if _err := encodedFormat.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -438,7 +438,7 @@ func (p *AudioPolicyServiceProxy) GetDeviceConnectionState(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := device.MarshalParcel(_data); _err != nil {
+		if _err := device.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -447,7 +447,7 @@ func (p *AudioPolicyServiceProxy) GetDeviceConnectionState(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := device.MarshalParcel(_data); _err != nil {
+				if _err := device.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -474,6 +474,7 @@ func (p *AudioPolicyServiceProxy) GetDeviceConnectionState(
 		return _result, _err
 	}
 	_result = AudioPolicyDeviceState(_raw)
+
 	return _result, nil
 }
 
@@ -494,12 +495,12 @@ func (p *AudioPolicyServiceProxy) HandleDeviceConfigChange(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := device.MarshalParcel(_data); _err != nil {
+		if _err := device.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(deviceName)
 		_data.WriteInt32(1)
-		if _err := encodedFormat.MarshalParcel(_data); _err != nil {
+		if _err := encodedFormat.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -508,14 +509,14 @@ func (p *AudioPolicyServiceProxy) HandleDeviceConfigChange(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := device.MarshalParcel(_data); _err != nil {
+				if _err := device.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteString16(deviceName)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := encodedFormat.MarshalParcel(_data); _err != nil {
+				if _err := encodedFormat.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -676,6 +677,7 @@ func (p *AudioPolicyServiceProxy) GetForceUse(
 		return _result, _err
 	}
 	_result = AudioPolicyForcedConfig(_raw)
+
 	return _result, nil
 }
 
@@ -722,12 +724,13 @@ func (p *AudioPolicyServiceProxy) GetOutput(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
 func (p *AudioPolicyServiceProxy) GetOutputForAttr(
 	ctx context.Context,
-	attr AudioAttributes,
+	attr common.AudioAttributes,
 	session int32,
 	attributionSource content.AttributionSourceState,
 	config common.AudioConfig,
@@ -736,11 +739,15 @@ func (p *AudioPolicyServiceProxy) GetOutputForAttr(
 ) (GetOutputForAttrResponse, error) {
 	var _result GetOutputForAttrResponse
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAudioPolicyService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceGetOutputForAttr)
 	_compiledDescs := []string{
-		"Landroid/media/AudioAttributes;",
+		"Landroid/media/audio/common/AudioAttributes;",
 		"I",
 		"Landroid/content/AttributionSourceState;",
 		"Landroid/media/audio/common/AudioConfig;",
@@ -749,16 +756,16 @@ func (p *AudioPolicyServiceProxy) GetOutputForAttr(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := attr.MarshalParcel(_data); _err != nil {
+		if _err := attr.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(session)
 		_data.WriteInt32(1)
-		if _err := attributionSource.MarshalParcel(_data); _err != nil {
+		if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(1)
-		if _err := config.MarshalParcel(_data); _err != nil {
+		if _err := config.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(flags)
@@ -769,19 +776,19 @@ func (p *AudioPolicyServiceProxy) GetOutputForAttr(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := attr.MarshalParcel(_data); _err != nil {
+				if _err := attr.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
 				_data.WriteInt32(session)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := attributionSource.MarshalParcel(_data); _err != nil {
+				if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 3:
 				_data.WriteInt32(1)
-				if _err := config.MarshalParcel(_data); _err != nil {
+				if _err := config.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 4:
@@ -802,6 +809,11 @@ func (p *AudioPolicyServiceProxy) GetOutputForAttr(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -816,6 +828,7 @@ func (p *AudioPolicyServiceProxy) GetOutputForAttr(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -944,7 +957,7 @@ func (p *AudioPolicyServiceProxy) ReleaseOutput(
 
 func (p *AudioPolicyServiceProxy) GetInputForAttr(
 	ctx context.Context,
-	attr AudioAttributes,
+	attr common.AudioAttributes,
 	input int32,
 	riid int32,
 	session int32,
@@ -955,11 +968,15 @@ func (p *AudioPolicyServiceProxy) GetInputForAttr(
 ) (GetInputForAttrResponse, error) {
 	var _result GetInputForAttrResponse
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAudioPolicyService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceGetInputForAttr)
 	_compiledDescs := []string{
-		"Landroid/media/AudioAttributes;",
+		"Landroid/media/audio/common/AudioAttributes;",
 		"I",
 		"I",
 		"I",
@@ -970,18 +987,18 @@ func (p *AudioPolicyServiceProxy) GetInputForAttr(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := attr.MarshalParcel(_data); _err != nil {
+		if _err := attr.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(input)
 		_data.WriteInt32(riid)
 		_data.WriteInt32(session)
 		_data.WriteInt32(1)
-		if _err := attributionSource.MarshalParcel(_data); _err != nil {
+		if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(1)
-		if _err := config.MarshalParcel(_data); _err != nil {
+		if _err := config.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(flags)
@@ -992,7 +1009,7 @@ func (p *AudioPolicyServiceProxy) GetInputForAttr(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := attr.MarshalParcel(_data); _err != nil {
+				if _err := attr.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -1003,12 +1020,12 @@ func (p *AudioPolicyServiceProxy) GetInputForAttr(
 				_data.WriteInt32(session)
 			case 4:
 				_data.WriteInt32(1)
-				if _err := attributionSource.MarshalParcel(_data); _err != nil {
+				if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 5:
 				_data.WriteInt32(1)
-				if _err := config.MarshalParcel(_data); _err != nil {
+				if _err := config.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 6:
@@ -1029,6 +1046,11 @@ func (p *AudioPolicyServiceProxy) GetInputForAttr(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1043,6 +1065,7 @@ func (p *AudioPolicyServiceProxy) GetInputForAttr(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1238,7 +1261,7 @@ func (p *AudioPolicyServiceProxy) SetStreamVolumeIndex(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(stream))
 		_data.WriteInt32(1)
-		if _err := device.MarshalParcel(_data); _err != nil {
+		if _err := device.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(index)
@@ -1250,7 +1273,7 @@ func (p *AudioPolicyServiceProxy) SetStreamVolumeIndex(
 				_data.WriteInt32(int32(stream))
 			case 1:
 				_data.WriteInt32(1)
-				if _err := device.MarshalParcel(_data); _err != nil {
+				if _err := device.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
@@ -1294,7 +1317,7 @@ func (p *AudioPolicyServiceProxy) GetStreamVolumeIndex(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(stream))
 		_data.WriteInt32(1)
-		if _err := device.MarshalParcel(_data); _err != nil {
+		if _err := device.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -1305,7 +1328,7 @@ func (p *AudioPolicyServiceProxy) GetStreamVolumeIndex(
 				_data.WriteInt32(int32(stream))
 			case 1:
 				_data.WriteInt32(1)
-				if _err := device.MarshalParcel(_data); _err != nil {
+				if _err := device.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -1331,12 +1354,13 @@ func (p *AudioPolicyServiceProxy) GetStreamVolumeIndex(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
 func (p *AudioPolicyServiceProxy) SetVolumeIndexForAttributes(
 	ctx context.Context,
-	attr AudioAttributes,
+	attr common.AudioAttributes,
 	device common.AudioDeviceDescription,
 	index int32,
 ) error {
@@ -1345,17 +1369,17 @@ func (p *AudioPolicyServiceProxy) SetVolumeIndexForAttributes(
 	_data.WriteInterfaceToken(DescriptorIAudioPolicyService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceSetVolumeIndexForAttributes)
 	_compiledDescs := []string{
-		"Landroid/media/AudioAttributes;",
+		"Landroid/media/audio/common/AudioAttributes;",
 		"Landroid/media/audio/common/AudioDeviceDescription;",
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := attr.MarshalParcel(_data); _err != nil {
+		if _err := attr.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := device.MarshalParcel(_data); _err != nil {
+		if _err := device.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(index)
@@ -1365,12 +1389,12 @@ func (p *AudioPolicyServiceProxy) SetVolumeIndexForAttributes(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := attr.MarshalParcel(_data); _err != nil {
+				if _err := attr.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := device.MarshalParcel(_data); _err != nil {
+				if _err := device.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
@@ -1399,7 +1423,7 @@ func (p *AudioPolicyServiceProxy) SetVolumeIndexForAttributes(
 
 func (p *AudioPolicyServiceProxy) GetVolumeIndexForAttributes(
 	ctx context.Context,
-	attr AudioAttributes,
+	attr common.AudioAttributes,
 	device common.AudioDeviceDescription,
 ) (int32, error) {
 	var _result int32
@@ -1408,16 +1432,16 @@ func (p *AudioPolicyServiceProxy) GetVolumeIndexForAttributes(
 	_data.WriteInterfaceToken(DescriptorIAudioPolicyService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceGetVolumeIndexForAttributes)
 	_compiledDescs := []string{
-		"Landroid/media/AudioAttributes;",
+		"Landroid/media/audio/common/AudioAttributes;",
 		"Landroid/media/audio/common/AudioDeviceDescription;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := attr.MarshalParcel(_data); _err != nil {
+		if _err := attr.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(1)
-		if _err := device.MarshalParcel(_data); _err != nil {
+		if _err := device.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -1426,12 +1450,12 @@ func (p *AudioPolicyServiceProxy) GetVolumeIndexForAttributes(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := attr.MarshalParcel(_data); _err != nil {
+				if _err := attr.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := device.MarshalParcel(_data); _err != nil {
+				if _err := device.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -1457,12 +1481,13 @@ func (p *AudioPolicyServiceProxy) GetVolumeIndexForAttributes(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
 func (p *AudioPolicyServiceProxy) GetMaxVolumeIndexForAttributes(
 	ctx context.Context,
-	attr AudioAttributes,
+	attr common.AudioAttributes,
 ) (int32, error) {
 	var _result int32
 	_data := parcel.New()
@@ -1470,11 +1495,11 @@ func (p *AudioPolicyServiceProxy) GetMaxVolumeIndexForAttributes(
 	_data.WriteInterfaceToken(DescriptorIAudioPolicyService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceGetMaxVolumeIndexForAttributes)
 	_compiledDescs := []string{
-		"Landroid/media/AudioAttributes;",
+		"Landroid/media/audio/common/AudioAttributes;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := attr.MarshalParcel(_data); _err != nil {
+		if _err := attr.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -1483,7 +1508,7 @@ func (p *AudioPolicyServiceProxy) GetMaxVolumeIndexForAttributes(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := attr.MarshalParcel(_data); _err != nil {
+				if _err := attr.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -1509,12 +1534,13 @@ func (p *AudioPolicyServiceProxy) GetMaxVolumeIndexForAttributes(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
 func (p *AudioPolicyServiceProxy) GetMinVolumeIndexForAttributes(
 	ctx context.Context,
-	attr AudioAttributes,
+	attr common.AudioAttributes,
 ) (int32, error) {
 	var _result int32
 	_data := parcel.New()
@@ -1522,11 +1548,11 @@ func (p *AudioPolicyServiceProxy) GetMinVolumeIndexForAttributes(
 	_data.WriteInterfaceToken(DescriptorIAudioPolicyService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceGetMinVolumeIndexForAttributes)
 	_compiledDescs := []string{
-		"Landroid/media/AudioAttributes;",
+		"Landroid/media/audio/common/AudioAttributes;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := attr.MarshalParcel(_data); _err != nil {
+		if _err := attr.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -1535,7 +1561,7 @@ func (p *AudioPolicyServiceProxy) GetMinVolumeIndexForAttributes(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := attr.MarshalParcel(_data); _err != nil {
+				if _err := attr.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -1561,6 +1587,7 @@ func (p *AudioPolicyServiceProxy) GetMinVolumeIndexForAttributes(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1607,12 +1634,13 @@ func (p *AudioPolicyServiceProxy) GetStrategyForStream(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
 func (p *AudioPolicyServiceProxy) GetDevicesForAttributes(
 	ctx context.Context,
-	attr AudioAttributes,
+	attr common.AudioAttributes,
 	forVolume bool,
 ) ([]common.AudioDevice, error) {
 	var _result []common.AudioDevice
@@ -1621,12 +1649,12 @@ func (p *AudioPolicyServiceProxy) GetDevicesForAttributes(
 	_data.WriteInterfaceToken(DescriptorIAudioPolicyService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceGetDevicesForAttributes)
 	_compiledDescs := []string{
-		"Landroid/media/AudioAttributes;",
+		"Landroid/media/audio/common/AudioAttributes;",
 		"Z",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := attr.MarshalParcel(_data); _err != nil {
+		if _err := attr.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteBool(forVolume)
@@ -1636,7 +1664,7 @@ func (p *AudioPolicyServiceProxy) GetDevicesForAttributes(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := attr.MarshalParcel(_data); _err != nil {
+				if _err := attr.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -1682,6 +1710,7 @@ func (p *AudioPolicyServiceProxy) GetDevicesForAttributes(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1699,7 +1728,7 @@ func (p *AudioPolicyServiceProxy) GetOutputForEffect(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := desc.MarshalParcel(_data); _err != nil {
+		if _err := desc.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -1708,7 +1737,7 @@ func (p *AudioPolicyServiceProxy) GetOutputForEffect(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := desc.MarshalParcel(_data); _err != nil {
+				if _err := desc.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -1734,6 +1763,7 @@ func (p *AudioPolicyServiceProxy) GetOutputForEffect(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1758,7 +1788,7 @@ func (p *AudioPolicyServiceProxy) RegisterEffect(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := desc.MarshalParcel(_data); _err != nil {
+		if _err := desc.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(io)
@@ -1771,7 +1801,7 @@ func (p *AudioPolicyServiceProxy) RegisterEffect(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := desc.MarshalParcel(_data); _err != nil {
+				if _err := desc.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -1999,6 +2029,7 @@ func (p *AudioPolicyServiceProxy) IsStreamActive(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2050,6 +2081,7 @@ func (p *AudioPolicyServiceProxy) IsStreamActiveRemotely(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2096,6 +2128,7 @@ func (p *AudioPolicyServiceProxy) IsSourceActive(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2116,7 +2149,7 @@ func (p *AudioPolicyServiceProxy) QueryDefaultPreProcessing(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(audioSession)
 		_data.WriteInt32(1)
-		if _err := count.MarshalParcel(_data); _err != nil {
+		if _err := count.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -2127,7 +2160,7 @@ func (p *AudioPolicyServiceProxy) QueryDefaultPreProcessing(
 				_data.WriteInt32(audioSession)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := count.MarshalParcel(_data); _err != nil {
+				if _err := count.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -2147,17 +2180,6 @@ func (p *AudioPolicyServiceProxy) QueryDefaultPreProcessing(
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
-	}
-	{
-		_nullInd, _err := _reply.ReadInt32()
-		if _err != nil {
-			return _result, _err
-		}
-		if _nullInd != 0 {
-			if _err = count.UnmarshalParcel(_reply); _err != nil {
-				return _result, _err
-			}
-		}
 	}
 
 	_count, _err := _reply.ReadInt32()
@@ -2182,6 +2204,18 @@ func (p *AudioPolicyServiceProxy) QueryDefaultPreProcessing(
 			}
 		}
 	}
+	{
+		_nullInd, _err := _reply.ReadInt32()
+		if _err != nil {
+			return _result, _err
+		}
+		if _nullInd != 0 {
+			if _err = count.UnmarshalParcel(_reply); _err != nil {
+				return _result, _err
+			}
+		}
+	}
+
 	return _result, nil
 }
 
@@ -2207,12 +2241,12 @@ func (p *AudioPolicyServiceProxy) AddSourceDefaultEffect(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := type_.MarshalParcel(_data); _err != nil {
+		if _err := type_.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteInt32(1)
-		if _err := uuid.MarshalParcel(_data); _err != nil {
+		if _err := uuid.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(priority)
@@ -2223,14 +2257,14 @@ func (p *AudioPolicyServiceProxy) AddSourceDefaultEffect(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := type_.MarshalParcel(_data); _err != nil {
+				if _err := type_.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
 				_data.WriteString16(_identity.PackageName)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := uuid.MarshalParcel(_data); _err != nil {
+				if _err := uuid.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 3:
@@ -2260,6 +2294,7 @@ func (p *AudioPolicyServiceProxy) AddSourceDefaultEffect(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2285,12 +2320,12 @@ func (p *AudioPolicyServiceProxy) AddStreamDefaultEffect(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := type_.MarshalParcel(_data); _err != nil {
+		if _err := type_.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteInt32(1)
-		if _err := uuid.MarshalParcel(_data); _err != nil {
+		if _err := uuid.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(priority)
@@ -2301,14 +2336,14 @@ func (p *AudioPolicyServiceProxy) AddStreamDefaultEffect(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := type_.MarshalParcel(_data); _err != nil {
+				if _err := type_.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
 				_data.WriteString16(_identity.PackageName)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := uuid.MarshalParcel(_data); _err != nil {
+				if _err := uuid.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 3:
@@ -2338,6 +2373,7 @@ func (p *AudioPolicyServiceProxy) AddStreamDefaultEffect(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2538,7 +2574,7 @@ func (p *AudioPolicyServiceProxy) GetOffloadSupport(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := info.MarshalParcel(_data); _err != nil {
+		if _err := info.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -2547,7 +2583,7 @@ func (p *AudioPolicyServiceProxy) GetOffloadSupport(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := info.MarshalParcel(_data); _err != nil {
+				if _err := info.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -2574,13 +2610,14 @@ func (p *AudioPolicyServiceProxy) GetOffloadSupport(
 		return _result, _err
 	}
 	_result = AudioOffloadMode(_raw)
+
 	return _result, nil
 }
 
 func (p *AudioPolicyServiceProxy) IsDirectOutputSupported(
 	ctx context.Context,
 	config common.AudioConfigBase,
-	attributes AudioAttributes,
+	attributes common.AudioAttributes,
 ) (bool, error) {
 	var _result bool
 	_data := parcel.New()
@@ -2589,15 +2626,15 @@ func (p *AudioPolicyServiceProxy) IsDirectOutputSupported(
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceIsDirectOutputSupported)
 	_compiledDescs := []string{
 		"Landroid/media/audio/common/AudioConfigBase;",
-		"Landroid/media/AudioAttributes;",
+		"Landroid/media/audio/common/AudioAttributes;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := config.MarshalParcel(_data); _err != nil {
+		if _err := config.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(1)
-		if _err := attributes.MarshalParcel(_data); _err != nil {
+		if _err := attributes.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -2606,12 +2643,12 @@ func (p *AudioPolicyServiceProxy) IsDirectOutputSupported(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := config.MarshalParcel(_data); _err != nil {
+				if _err := config.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := attributes.MarshalParcel(_data); _err != nil {
+				if _err := attributes.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -2637,6 +2674,7 @@ func (p *AudioPolicyServiceProxy) IsDirectOutputSupported(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2661,7 +2699,7 @@ func (p *AudioPolicyServiceProxy) ListAudioPorts(
 		_data.WriteInt32(int32(role))
 		_data.WriteInt32(int32(type_))
 		_data.WriteInt32(1)
-		if _err := count.MarshalParcel(_data); _err != nil {
+		if _err := count.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -2674,7 +2712,7 @@ func (p *AudioPolicyServiceProxy) ListAudioPorts(
 				_data.WriteInt32(int32(type_))
 			case 2:
 				_data.WriteInt32(1)
-				if _err := count.MarshalParcel(_data); _err != nil {
+				if _err := count.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -2693,6 +2731,11 @@ func (p *AudioPolicyServiceProxy) ListAudioPorts(
 	defer _reply.Recycle()
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
+		return _result, _err
+	}
+
+	_result, _err = _reply.ReadInt32()
+	if _err != nil {
 		return _result, _err
 	}
 	{
@@ -2725,10 +2768,6 @@ func (p *AudioPolicyServiceProxy) ListAudioPorts(
 		}
 	}
 
-	_result, _err = _reply.ReadInt32()
-	if _err != nil {
-		return _result, _err
-	}
 	return _result, nil
 }
 
@@ -2793,6 +2832,7 @@ func (p *AudioPolicyServiceProxy) ListDeclaredDevicePorts(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -2844,6 +2884,7 @@ func (p *AudioPolicyServiceProxy) GetAudioPort(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -2863,7 +2904,7 @@ func (p *AudioPolicyServiceProxy) CreateAudioPatch(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := patch.MarshalParcel(_data); _err != nil {
+		if _err := patch.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(handle)
@@ -2873,7 +2914,7 @@ func (p *AudioPolicyServiceProxy) CreateAudioPatch(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := patch.MarshalParcel(_data); _err != nil {
+				if _err := patch.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -2901,6 +2942,7 @@ func (p *AudioPolicyServiceProxy) CreateAudioPatch(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2960,7 +3002,7 @@ func (p *AudioPolicyServiceProxy) ListAudioPatches(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := count.MarshalParcel(_data); _err != nil {
+		if _err := count.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -2969,7 +3011,7 @@ func (p *AudioPolicyServiceProxy) ListAudioPatches(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := count.MarshalParcel(_data); _err != nil {
+				if _err := count.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -2988,6 +3030,11 @@ func (p *AudioPolicyServiceProxy) ListAudioPatches(
 	defer _reply.Recycle()
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
+		return _result, _err
+	}
+
+	_result, _err = _reply.ReadInt32()
+	if _err != nil {
 		return _result, _err
 	}
 	{
@@ -3020,10 +3067,6 @@ func (p *AudioPolicyServiceProxy) ListAudioPatches(
 		}
 	}
 
-	_result, _err = _reply.ReadInt32()
-	if _err != nil {
-		return _result, _err
-	}
 	return _result, nil
 }
 
@@ -3040,7 +3083,7 @@ func (p *AudioPolicyServiceProxy) SetAudioPortConfig(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := config.MarshalParcel(_data); _err != nil {
+		if _err := config.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -3049,7 +3092,7 @@ func (p *AudioPolicyServiceProxy) SetAudioPortConfig(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := config.MarshalParcel(_data); _err != nil {
+				if _err := config.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -3079,6 +3122,10 @@ func (p *AudioPolicyServiceProxy) RegisterClient(
 	client IAudioPolicyServiceClient,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAudioPolicyService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceRegisterClient)
@@ -3086,13 +3133,17 @@ func (p *AudioPolicyServiceProxy) RegisterClient(
 		"Landroid/media/IAudioPolicyServiceClient;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, client.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, client.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -3107,6 +3158,11 @@ func (p *AudioPolicyServiceProxy) RegisterClient(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -3229,6 +3285,7 @@ func (p *AudioPolicyServiceProxy) AcquireSoundTriggerSession(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -3301,6 +3358,7 @@ func (p *AudioPolicyServiceProxy) GetPhoneState(
 		return _result, _err
 	}
 	_result = common.AudioMode(_raw)
+
 	return _result, nil
 }
 
@@ -3310,6 +3368,10 @@ func (p *AudioPolicyServiceProxy) RegisterPolicyMixes(
 	registration bool,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAudioPolicyService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceRegisterPolicyMixes)
@@ -3324,7 +3386,7 @@ func (p *AudioPolicyServiceProxy) RegisterPolicyMixes(
 			_data.WriteInt32(int32(len(mixes)))
 			for _, _item := range mixes {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -3341,7 +3403,7 @@ func (p *AudioPolicyServiceProxy) RegisterPolicyMixes(
 					_data.WriteInt32(int32(len(mixes)))
 					for _, _item := range mixes {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -3362,6 +3424,11 @@ func (p *AudioPolicyServiceProxy) RegisterPolicyMixes(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -3375,6 +3442,10 @@ func (p *AudioPolicyServiceProxy) GetRegisteredPolicyMixes(
 ) ([]AudioMix, error) {
 	var _result []AudioMix
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAudioPolicyService)
 
@@ -3388,6 +3459,11 @@ func (p *AudioPolicyServiceProxy) GetRegisteredPolicyMixes(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -3415,6 +3491,7 @@ func (p *AudioPolicyServiceProxy) GetRegisteredPolicyMixes(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -3423,6 +3500,10 @@ func (p *AudioPolicyServiceProxy) UpdatePolicyMixes(
 	updates []AudioMixUpdate,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAudioPolicyService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceUpdatePolicyMixes)
@@ -3436,7 +3517,7 @@ func (p *AudioPolicyServiceProxy) UpdatePolicyMixes(
 			_data.WriteInt32(int32(len(updates)))
 			for _, _item := range updates {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -3452,7 +3533,7 @@ func (p *AudioPolicyServiceProxy) UpdatePolicyMixes(
 					_data.WriteInt32(int32(len(updates)))
 					for _, _item := range updates {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -3471,6 +3552,11 @@ func (p *AudioPolicyServiceProxy) UpdatePolicyMixes(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -3500,7 +3586,7 @@ func (p *AudioPolicyServiceProxy) SetUidDeviceAffinities(
 			_data.WriteInt32(int32(len(devices)))
 			for _, _item := range devices {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -3518,7 +3604,7 @@ func (p *AudioPolicyServiceProxy) SetUidDeviceAffinities(
 					_data.WriteInt32(int32(len(devices)))
 					for _, _item := range devices {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -3607,7 +3693,7 @@ func (p *AudioPolicyServiceProxy) SetUserIdDeviceAffinities(
 			_data.WriteInt32(int32(len(devices)))
 			for _, _item := range devices {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -3625,7 +3711,7 @@ func (p *AudioPolicyServiceProxy) SetUserIdDeviceAffinities(
 					_data.WriteInt32(int32(len(devices)))
 					for _, _item := range devices {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -3696,7 +3782,7 @@ func (p *AudioPolicyServiceProxy) RemoveUserIdDeviceAffinities(
 func (p *AudioPolicyServiceProxy) StartAudioSource(
 	ctx context.Context,
 	source AudioPortConfigFw,
-	attributes AudioAttributes,
+	attributes common.AudioAttributes,
 ) (int32, error) {
 	var _result int32
 	_data := parcel.New()
@@ -3705,15 +3791,15 @@ func (p *AudioPolicyServiceProxy) StartAudioSource(
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceStartAudioSource)
 	_compiledDescs := []string{
 		"Landroid/media/AudioPortConfigFw;",
-		"Landroid/media/AudioAttributes;",
+		"Landroid/media/audio/common/AudioAttributes;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := source.MarshalParcel(_data); _err != nil {
+		if _err := source.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(1)
-		if _err := attributes.MarshalParcel(_data); _err != nil {
+		if _err := attributes.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -3722,12 +3808,12 @@ func (p *AudioPolicyServiceProxy) StartAudioSource(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := source.MarshalParcel(_data); _err != nil {
+				if _err := source.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := attributes.MarshalParcel(_data); _err != nil {
+				if _err := attributes.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -3753,6 +3839,7 @@ func (p *AudioPolicyServiceProxy) StartAudioSource(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -3865,6 +3952,7 @@ func (p *AudioPolicyServiceProxy) GetMasterMono(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -3888,7 +3976,7 @@ func (p *AudioPolicyServiceProxy) GetStreamVolumeDB(
 		_data.WriteInt32(int32(stream))
 		_data.WriteInt32(index)
 		_data.WriteInt32(1)
-		if _err := device.MarshalParcel(_data); _err != nil {
+		if _err := device.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -3901,7 +3989,7 @@ func (p *AudioPolicyServiceProxy) GetStreamVolumeDB(
 				_data.WriteInt32(index)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := device.MarshalParcel(_data); _err != nil {
+				if _err := device.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -3927,6 +4015,7 @@ func (p *AudioPolicyServiceProxy) GetStreamVolumeDB(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -3945,7 +4034,7 @@ func (p *AudioPolicyServiceProxy) GetSurroundFormats(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := count.MarshalParcel(_data); _err != nil {
+		if _err := count.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -3954,7 +4043,7 @@ func (p *AudioPolicyServiceProxy) GetSurroundFormats(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := count.MarshalParcel(_data); _err != nil {
+				if _err := count.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -4038,7 +4127,7 @@ func (p *AudioPolicyServiceProxy) GetReportedSurroundFormats(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := count.MarshalParcel(_data); _err != nil {
+		if _err := count.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -4047,7 +4136,7 @@ func (p *AudioPolicyServiceProxy) GetReportedSurroundFormats(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := count.MarshalParcel(_data); _err != nil {
+				if _err := count.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -4115,7 +4204,7 @@ func (p *AudioPolicyServiceProxy) GetHwOffloadFormatsSupportedForBluetoothMedia(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := device.MarshalParcel(_data); _err != nil {
+		if _err := device.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -4124,7 +4213,7 @@ func (p *AudioPolicyServiceProxy) GetHwOffloadFormatsSupportedForBluetoothMedia(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := device.MarshalParcel(_data); _err != nil {
+				if _err := device.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -4168,6 +4257,7 @@ func (p *AudioPolicyServiceProxy) GetHwOffloadFormatsSupportedForBluetoothMedia(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -4186,7 +4276,7 @@ func (p *AudioPolicyServiceProxy) SetSurroundFormatEnabled(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := audioFormat.MarshalParcel(_data); _err != nil {
+		if _err := audioFormat.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteBool(enabled)
@@ -4196,7 +4286,7 @@ func (p *AudioPolicyServiceProxy) SetSurroundFormatEnabled(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := audioFormat.MarshalParcel(_data); _err != nil {
+				if _err := audioFormat.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -4456,6 +4546,7 @@ func (p *AudioPolicyServiceProxy) IsHapticPlaybackSupported(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -4486,6 +4577,7 @@ func (p *AudioPolicyServiceProxy) IsUltrasoundSupported(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -4532,6 +4624,7 @@ func (p *AudioPolicyServiceProxy) IsHotwordStreamSupported(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -4580,12 +4673,13 @@ func (p *AudioPolicyServiceProxy) ListAudioProductStrategies(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
 func (p *AudioPolicyServiceProxy) GetProductStrategyFromAudioAttributes(
 	ctx context.Context,
-	aa AudioAttributes,
+	aa common.AudioAttributes,
 	fallbackOnDefault bool,
 ) (int32, error) {
 	var _result int32
@@ -4594,12 +4688,12 @@ func (p *AudioPolicyServiceProxy) GetProductStrategyFromAudioAttributes(
 	_data.WriteInterfaceToken(DescriptorIAudioPolicyService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceGetProductStrategyFromAudioAttributes)
 	_compiledDescs := []string{
-		"Landroid/media/AudioAttributes;",
+		"Landroid/media/audio/common/AudioAttributes;",
 		"Z",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := aa.MarshalParcel(_data); _err != nil {
+		if _err := aa.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteBool(fallbackOnDefault)
@@ -4609,7 +4703,7 @@ func (p *AudioPolicyServiceProxy) GetProductStrategyFromAudioAttributes(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := aa.MarshalParcel(_data); _err != nil {
+				if _err := aa.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -4637,6 +4731,7 @@ func (p *AudioPolicyServiceProxy) GetProductStrategyFromAudioAttributes(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -4685,12 +4780,13 @@ func (p *AudioPolicyServiceProxy) ListAudioVolumeGroups(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
 func (p *AudioPolicyServiceProxy) GetVolumeGroupFromAudioAttributes(
 	ctx context.Context,
-	aa AudioAttributes,
+	aa common.AudioAttributes,
 	fallbackOnDefault bool,
 ) (int32, error) {
 	var _result int32
@@ -4699,12 +4795,12 @@ func (p *AudioPolicyServiceProxy) GetVolumeGroupFromAudioAttributes(
 	_data.WriteInterfaceToken(DescriptorIAudioPolicyService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceGetVolumeGroupFromAudioAttributes)
 	_compiledDescs := []string{
-		"Landroid/media/AudioAttributes;",
+		"Landroid/media/audio/common/AudioAttributes;",
 		"Z",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := aa.MarshalParcel(_data); _err != nil {
+		if _err := aa.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteBool(fallbackOnDefault)
@@ -4714,7 +4810,7 @@ func (p *AudioPolicyServiceProxy) GetVolumeGroupFromAudioAttributes(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := aa.MarshalParcel(_data); _err != nil {
+				if _err := aa.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -4742,6 +4838,7 @@ func (p *AudioPolicyServiceProxy) GetVolumeGroupFromAudioAttributes(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -4813,6 +4910,7 @@ func (p *AudioPolicyServiceProxy) IsCallScreenModeSupported(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -4840,7 +4938,7 @@ func (p *AudioPolicyServiceProxy) SetDevicesRoleForStrategy(
 			_data.WriteInt32(int32(len(devices)))
 			for _, _item := range devices {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -4860,7 +4958,7 @@ func (p *AudioPolicyServiceProxy) SetDevicesRoleForStrategy(
 					_data.WriteInt32(int32(len(devices)))
 					for _, _item := range devices {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -4911,7 +5009,7 @@ func (p *AudioPolicyServiceProxy) RemoveDevicesRoleForStrategy(
 			_data.WriteInt32(int32(len(devices)))
 			for _, _item := range devices {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -4931,7 +5029,7 @@ func (p *AudioPolicyServiceProxy) RemoveDevicesRoleForStrategy(
 					_data.WriteInt32(int32(len(devices)))
 					for _, _item := range devices {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -5070,6 +5168,7 @@ func (p *AudioPolicyServiceProxy) GetDevicesForRoleAndStrategy(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -5097,7 +5196,7 @@ func (p *AudioPolicyServiceProxy) SetDevicesRoleForCapturePreset(
 			_data.WriteInt32(int32(len(devices)))
 			for _, _item := range devices {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -5117,7 +5216,7 @@ func (p *AudioPolicyServiceProxy) SetDevicesRoleForCapturePreset(
 					_data.WriteInt32(int32(len(devices)))
 					for _, _item := range devices {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -5168,7 +5267,7 @@ func (p *AudioPolicyServiceProxy) AddDevicesRoleForCapturePreset(
 			_data.WriteInt32(int32(len(devices)))
 			for _, _item := range devices {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -5188,7 +5287,7 @@ func (p *AudioPolicyServiceProxy) AddDevicesRoleForCapturePreset(
 					_data.WriteInt32(int32(len(devices)))
 					for _, _item := range devices {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -5239,7 +5338,7 @@ func (p *AudioPolicyServiceProxy) RemoveDevicesRoleForCapturePreset(
 			_data.WriteInt32(int32(len(devices)))
 			for _, _item := range devices {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -5259,7 +5358,7 @@ func (p *AudioPolicyServiceProxy) RemoveDevicesRoleForCapturePreset(
 					_data.WriteInt32(int32(len(devices)))
 					for _, _item := range devices {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -5398,6 +5497,7 @@ func (p *AudioPolicyServiceProxy) GetDevicesForRoleAndCapturePreset(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -5407,6 +5507,10 @@ func (p *AudioPolicyServiceProxy) RegisterSoundTriggerCaptureStateListener(
 ) (bool, error) {
 	var _result bool
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAudioPolicyService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceRegisterSoundTriggerCaptureStateListener)
@@ -5414,13 +5518,17 @@ func (p *AudioPolicyServiceProxy) RegisterSoundTriggerCaptureStateListener(
 		"Landroid/media/ICaptureStateListener;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -5435,6 +5543,11 @@ func (p *AudioPolicyServiceProxy) RegisterSoundTriggerCaptureStateListener(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -5444,6 +5557,7 @@ func (p *AudioPolicyServiceProxy) RegisterSoundTriggerCaptureStateListener(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -5453,6 +5567,10 @@ func (p *AudioPolicyServiceProxy) GetSpatializer(
 ) (GetSpatializerResponse, error) {
 	var _result GetSpatializerResponse
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAudioPolicyService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceGetSpatializer)
@@ -5460,13 +5578,17 @@ func (p *AudioPolicyServiceProxy) GetSpatializer(
 		"Landroid/media/INativeSpatializerCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -5481,6 +5603,11 @@ func (p *AudioPolicyServiceProxy) GetSpatializer(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -5495,12 +5622,13 @@ func (p *AudioPolicyServiceProxy) GetSpatializer(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
 func (p *AudioPolicyServiceProxy) CanBeSpatialized(
 	ctx context.Context,
-	attr *AudioAttributes,
+	attr *common.AudioAttributes,
 	config *common.AudioConfig,
 	devices []common.AudioDevice,
 ) (bool, error) {
@@ -5510,14 +5638,14 @@ func (p *AudioPolicyServiceProxy) CanBeSpatialized(
 	_data.WriteInterfaceToken(DescriptorIAudioPolicyService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceCanBeSpatialized)
 	_compiledDescs := []string{
-		"Landroid/media/AudioAttributes;",
+		"Landroid/media/audio/common/AudioAttributes;",
 		"Landroid/media/audio/common/AudioConfig;",
 		"[Landroid/media/audio/common/AudioDevice;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if attr != nil {
 			_data.WriteInt32(1)
-			if _err := (*attr).MarshalParcel(_data); _err != nil {
+			if _err := (*attr).MarshalParcel(ctx, _data); _err != nil {
 				return _result, _err
 			}
 		} else {
@@ -5525,7 +5653,7 @@ func (p *AudioPolicyServiceProxy) CanBeSpatialized(
 		}
 		if config != nil {
 			_data.WriteInt32(1)
-			if _err := (*config).MarshalParcel(_data); _err != nil {
+			if _err := (*config).MarshalParcel(ctx, _data); _err != nil {
 				return _result, _err
 			}
 		} else {
@@ -5537,7 +5665,7 @@ func (p *AudioPolicyServiceProxy) CanBeSpatialized(
 			_data.WriteInt32(int32(len(devices)))
 			for _, _item := range devices {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -5549,7 +5677,7 @@ func (p *AudioPolicyServiceProxy) CanBeSpatialized(
 			case 0:
 				if attr != nil {
 					_data.WriteInt32(1)
-					if _err := (*attr).MarshalParcel(_data); _err != nil {
+					if _err := (*attr).MarshalParcel(ctx, _data); _err != nil {
 						return _result, _err
 					}
 				} else {
@@ -5558,7 +5686,7 @@ func (p *AudioPolicyServiceProxy) CanBeSpatialized(
 			case 1:
 				if config != nil {
 					_data.WriteInt32(1)
-					if _err := (*config).MarshalParcel(_data); _err != nil {
+					if _err := (*config).MarshalParcel(ctx, _data); _err != nil {
 						return _result, _err
 					}
 				} else {
@@ -5571,7 +5699,7 @@ func (p *AudioPolicyServiceProxy) CanBeSpatialized(
 					_data.WriteInt32(int32(len(devices)))
 					for _, _item := range devices {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _result, _err
 						}
 					}
@@ -5599,12 +5727,13 @@ func (p *AudioPolicyServiceProxy) CanBeSpatialized(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
 func (p *AudioPolicyServiceProxy) GetDirectPlaybackSupport(
 	ctx context.Context,
-	attr AudioAttributes,
+	attr common.AudioAttributes,
 	config common.AudioConfig,
 ) (AudioDirectMode, error) {
 	var _result AudioDirectMode
@@ -5613,16 +5742,16 @@ func (p *AudioPolicyServiceProxy) GetDirectPlaybackSupport(
 	_data.WriteInterfaceToken(DescriptorIAudioPolicyService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceGetDirectPlaybackSupport)
 	_compiledDescs := []string{
-		"Landroid/media/AudioAttributes;",
+		"Landroid/media/audio/common/AudioAttributes;",
 		"Landroid/media/audio/common/AudioConfig;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := attr.MarshalParcel(_data); _err != nil {
+		if _err := attr.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(1)
-		if _err := config.MarshalParcel(_data); _err != nil {
+		if _err := config.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -5631,12 +5760,12 @@ func (p *AudioPolicyServiceProxy) GetDirectPlaybackSupport(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := attr.MarshalParcel(_data); _err != nil {
+				if _err := attr.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := config.MarshalParcel(_data); _err != nil {
+				if _err := config.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -5663,12 +5792,13 @@ func (p *AudioPolicyServiceProxy) GetDirectPlaybackSupport(
 		return _result, _err
 	}
 	_result = AudioDirectMode(_raw)
+
 	return _result, nil
 }
 
 func (p *AudioPolicyServiceProxy) GetDirectProfilesForAttributes(
 	ctx context.Context,
-	attr AudioAttributes,
+	attr common.AudioAttributes,
 ) ([]common.AudioProfile, error) {
 	var _result []common.AudioProfile
 	_data := parcel.New()
@@ -5676,11 +5806,11 @@ func (p *AudioPolicyServiceProxy) GetDirectProfilesForAttributes(
 	_data.WriteInterfaceToken(DescriptorIAudioPolicyService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceGetDirectProfilesForAttributes)
 	_compiledDescs := []string{
-		"Landroid/media/AudioAttributes;",
+		"Landroid/media/audio/common/AudioAttributes;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := attr.MarshalParcel(_data); _err != nil {
+		if _err := attr.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -5689,7 +5819,7 @@ func (p *AudioPolicyServiceProxy) GetDirectProfilesForAttributes(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := attr.MarshalParcel(_data); _err != nil {
+				if _err := attr.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -5733,6 +5863,7 @@ func (p *AudioPolicyServiceProxy) GetDirectProfilesForAttributes(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -5797,12 +5928,13 @@ func (p *AudioPolicyServiceProxy) GetSupportedMixerAttributes(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
 func (p *AudioPolicyServiceProxy) SetPreferredMixerAttributes(
 	ctx context.Context,
-	attr AudioAttributes,
+	attr common.AudioAttributes,
 	portId int32,
 	uid int32,
 	mixerAttr AudioMixerAttributesInternal,
@@ -5812,20 +5944,20 @@ func (p *AudioPolicyServiceProxy) SetPreferredMixerAttributes(
 	_data.WriteInterfaceToken(DescriptorIAudioPolicyService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceSetPreferredMixerAttributes)
 	_compiledDescs := []string{
-		"Landroid/media/AudioAttributes;",
+		"Landroid/media/audio/common/AudioAttributes;",
 		"I",
 		"I",
 		"Landroid/media/AudioMixerAttributesInternal;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := attr.MarshalParcel(_data); _err != nil {
+		if _err := attr.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(portId)
 		_data.WriteInt32(uid)
 		_data.WriteInt32(1)
-		if _err := mixerAttr.MarshalParcel(_data); _err != nil {
+		if _err := mixerAttr.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -5834,7 +5966,7 @@ func (p *AudioPolicyServiceProxy) SetPreferredMixerAttributes(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := attr.MarshalParcel(_data); _err != nil {
+				if _err := attr.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -5843,7 +5975,7 @@ func (p *AudioPolicyServiceProxy) SetPreferredMixerAttributes(
 				_data.WriteInt32(uid)
 			case 3:
 				_data.WriteInt32(1)
-				if _err := mixerAttr.MarshalParcel(_data); _err != nil {
+				if _err := mixerAttr.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -5870,7 +6002,7 @@ func (p *AudioPolicyServiceProxy) SetPreferredMixerAttributes(
 
 func (p *AudioPolicyServiceProxy) GetPreferredMixerAttributes(
 	ctx context.Context,
-	attr AudioAttributes,
+	attr common.AudioAttributes,
 	portId int32,
 ) (AudioMixerAttributesInternal, error) {
 	var _result AudioMixerAttributesInternal
@@ -5879,12 +6011,12 @@ func (p *AudioPolicyServiceProxy) GetPreferredMixerAttributes(
 	_data.WriteInterfaceToken(DescriptorIAudioPolicyService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceGetPreferredMixerAttributes)
 	_compiledDescs := []string{
-		"Landroid/media/AudioAttributes;",
+		"Landroid/media/audio/common/AudioAttributes;",
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := attr.MarshalParcel(_data); _err != nil {
+		if _err := attr.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(portId)
@@ -5894,7 +6026,7 @@ func (p *AudioPolicyServiceProxy) GetPreferredMixerAttributes(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := attr.MarshalParcel(_data); _err != nil {
+				if _err := attr.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -5927,12 +6059,13 @@ func (p *AudioPolicyServiceProxy) GetPreferredMixerAttributes(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
 func (p *AudioPolicyServiceProxy) ClearPreferredMixerAttributes(
 	ctx context.Context,
-	attr AudioAttributes,
+	attr common.AudioAttributes,
 	portId int32,
 	uid int32,
 ) error {
@@ -5941,13 +6074,13 @@ func (p *AudioPolicyServiceProxy) ClearPreferredMixerAttributes(
 	_data.WriteInterfaceToken(DescriptorIAudioPolicyService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAudioPolicyService, MethodIAudioPolicyServiceClearPreferredMixerAttributes)
 	_compiledDescs := []string{
-		"Landroid/media/AudioAttributes;",
+		"Landroid/media/audio/common/AudioAttributes;",
 		"I",
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := attr.MarshalParcel(_data); _err != nil {
+		if _err := attr.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(portId)
@@ -5958,7 +6091,7 @@ func (p *AudioPolicyServiceProxy) ClearPreferredMixerAttributes(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := attr.MarshalParcel(_data); _err != nil {
+				if _err := attr.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -6178,7 +6311,7 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIAudioPolicyServiceGetOutputForAttr:
-		var _arg_attr AudioAttributes
+		var _arg_attr common.AudioAttributes
 		{
 			_nullInd, _err := _data.ReadInt32()
 			if _err != nil {
@@ -6228,15 +6361,26 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		}
 		_result, _err := s.Impl.GetOutputForAttr(ctx, _arg_attr, _arg_session, _arg_attributionSource, _arg_config, _arg_flags, _arg_selectedDeviceId)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIAudioPolicyServiceStartOutput:
 		_arg_portId, _err := _data.ReadInt32()
@@ -6278,7 +6422,7 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAudioPolicyServiceGetInputForAttr:
-		var _arg_attr AudioAttributes
+		var _arg_attr common.AudioAttributes
 		{
 			_nullInd, _err := _data.ReadInt32()
 			if _err != nil {
@@ -6336,15 +6480,26 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		}
 		_result, _err := s.Impl.GetInputForAttr(ctx, _arg_attr, _arg_input, _arg_riid, _arg_session, _arg_attributionSource, _arg_config, _arg_flags, _arg_selectedDeviceId)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIAudioPolicyServiceStartInput:
 		_arg_portId, _err := _data.ReadInt32()
@@ -6465,7 +6620,7 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIAudioPolicyServiceSetVolumeIndexForAttributes:
-		var _arg_attr AudioAttributes
+		var _arg_attr common.AudioAttributes
 		{
 			_nullInd, _err := _data.ReadInt32()
 			if _err != nil {
@@ -6502,7 +6657,7 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAudioPolicyServiceGetVolumeIndexForAttributes:
-		var _arg_attr AudioAttributes
+		var _arg_attr common.AudioAttributes
 		{
 			_nullInd, _err := _data.ReadInt32()
 			if _err != nil {
@@ -6536,7 +6691,7 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIAudioPolicyServiceGetMaxVolumeIndexForAttributes:
-		var _arg_attr AudioAttributes
+		var _arg_attr common.AudioAttributes
 		{
 			_nullInd, _err := _data.ReadInt32()
 			if _err != nil {
@@ -6558,7 +6713,7 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIAudioPolicyServiceGetMinVolumeIndexForAttributes:
-		var _arg_attr AudioAttributes
+		var _arg_attr common.AudioAttributes
 		{
 			_nullInd, _err := _data.ReadInt32()
 			if _err != nil {
@@ -6595,7 +6750,7 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIAudioPolicyServiceGetDevicesForAttributes:
-		var _arg_attr AudioAttributes
+		var _arg_attr common.AudioAttributes
 		{
 			_nullInd, _err := _data.ReadInt32()
 			if _err != nil {
@@ -6624,7 +6779,7 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -6834,13 +6989,13 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
 		}
 		_reply.WriteInt32(1)
-		if _err := _arg_count.MarshalParcel(_reply); _err != nil {
+		if _err := _arg_count.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -7043,7 +7198,7 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 				}
 			}
 		}
-		var _arg_attributes AudioAttributes
+		var _arg_attributes common.AudioAttributes
 		{
 			_nullInd, _err := _data.ReadInt32()
 			if _err != nil {
@@ -7097,7 +7252,7 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(_result)
 		_reply.WriteInt32(1)
-		if _err := _arg_count.MarshalParcel(_reply); _err != nil {
+		if _err := _arg_count.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		if _arg_ports == nil {
@@ -7106,7 +7261,7 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_arg_ports)))
 			for _, _item := range _arg_ports {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -7131,7 +7286,7 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -7150,7 +7305,7 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -7216,7 +7371,7 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(_result)
 		_reply.WriteInt32(1)
-		if _err := _arg_count.MarshalParcel(_reply); _err != nil {
+		if _err := _arg_count.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		if _arg_patches == nil {
@@ -7225,7 +7380,7 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_arg_patches)))
 			for _, _item := range _arg_patches {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -7255,19 +7410,32 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 	case TransactionIAudioPolicyServiceRegisterClient:
 		var _arg_client IAudioPolicyServiceClient
 		{
-			_clientHandle, _err := _data.ReadStrongBinder()
+			_clientBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_client = NewAudioPolicyServiceClientProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _clientHandle))
+			if _clientBinder != nil {
+				_arg_client = NewAudioPolicyServiceClientProxy(_clientBinder)
+			}
 		}
 		_err := s.Impl.RegisterClient(ctx, _arg_client)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIAudioPolicyServiceSetAudioPortCallbacksEnabled:
 		_arg_enabled, _err := _data.ReadBool()
@@ -7304,7 +7472,7 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -7359,17 +7527,38 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		}
 		_err = s.Impl.RegisterPolicyMixes(ctx, _arg_mixes, _arg_registration)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIAudioPolicyServiceGetRegisteredPolicyMixes:
 		_result, _err := s.Impl.GetRegisteredPolicyMixes(ctx)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
@@ -7379,11 +7568,12 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIAudioPolicyServiceUpdatePolicyMixes:
 		var _arg_updates []AudioMixUpdate
@@ -7409,11 +7599,22 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		}
 		_err := s.Impl.UpdatePolicyMixes(ctx, _arg_updates)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIAudioPolicyServiceSetUidDeviceAffinities:
 		_arg_uid, _err := _data.ReadInt32()
@@ -7520,7 +7721,7 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 				}
 			}
 		}
-		var _arg_attributes AudioAttributes
+		var _arg_attributes common.AudioAttributes
 		{
 			_nullInd, _err := _data.ReadInt32()
 			if _err != nil {
@@ -7631,7 +7832,7 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _arg_count.MarshalParcel(_reply); _err != nil {
+		if _err := _arg_count.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		if _arg_formats == nil {
@@ -7640,7 +7841,7 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_arg_formats)))
 			for _, _item := range _arg_formats {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -7676,7 +7877,7 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _arg_count.MarshalParcel(_reply); _err != nil {
+		if _err := _arg_count.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		if _arg_formats == nil {
@@ -7685,7 +7886,7 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_arg_formats)))
 			for _, _item := range _arg_formats {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -7717,7 +7918,7 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -7893,14 +8094,14 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
 		}
 		return _reply, nil
 	case TransactionIAudioPolicyServiceGetProductStrategyFromAudioAttributes:
-		var _arg_aa AudioAttributes
+		var _arg_aa common.AudioAttributes
 		{
 			_nullInd, _err := _data.ReadInt32()
 			if _err != nil {
@@ -7939,14 +8140,14 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
 		}
 		return _reply, nil
 	case TransactionIAudioPolicyServiceGetVolumeGroupFromAudioAttributes:
-		var _arg_aa AudioAttributes
+		var _arg_aa common.AudioAttributes
 		{
 			_nullInd, _err := _data.ReadInt32()
 			if _err != nil {
@@ -8113,7 +8314,7 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -8282,7 +8483,7 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -8291,51 +8492,77 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 	case TransactionIAudioPolicyServiceRegisterSoundTriggerCaptureStateListener:
 		var _arg_listener ICaptureStateListener
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = NewCaptureStateListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = NewCaptureStateListenerProxy(_listenerBinder)
+			}
 		}
 		_result, _err := s.Impl.RegisterSoundTriggerCaptureStateListener(ctx, _arg_listener)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteBool(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIAudioPolicyServiceGetSpatializer:
 		var _arg_callback INativeSpatializerCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewNativeSpatializerCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewNativeSpatializerCallbackProxy(_callbackBinder)
+			}
 		}
 		_result, _err := s.Impl.GetSpatializer(ctx, _arg_callback)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIAudioPolicyServiceCanBeSpatialized:
-		var _arg_attr *AudioAttributes
+		var _arg_attr *common.AudioAttributes
 		{
 			_nullInd, _err := _data.ReadInt32()
 			if _err != nil {
 				return nil, _err
 			}
 			if _nullInd != 0 {
-				_arg_attr = new(AudioAttributes)
+				_arg_attr = new(common.AudioAttributes)
 				if _err = _arg_attr.UnmarshalParcel(_data); _err != nil {
 					return nil, _err
 				}
@@ -8385,7 +8612,7 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIAudioPolicyServiceGetDirectPlaybackSupport:
-		var _arg_attr AudioAttributes
+		var _arg_attr common.AudioAttributes
 		{
 			_nullInd, _err := _data.ReadInt32()
 			if _err != nil {
@@ -8419,7 +8646,7 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		_reply.WriteInt32(int32(_result))
 		return _reply, nil
 	case TransactionIAudioPolicyServiceGetDirectProfilesForAttributes:
-		var _arg_attr AudioAttributes
+		var _arg_attr common.AudioAttributes
 		{
 			_nullInd, _err := _data.ReadInt32()
 			if _err != nil {
@@ -8444,7 +8671,7 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -8468,14 +8695,14 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
 		}
 		return _reply, nil
 	case TransactionIAudioPolicyServiceSetPreferredMixerAttributes:
-		var _arg_attr AudioAttributes
+		var _arg_attr common.AudioAttributes
 		{
 			_nullInd, _err := _data.ReadInt32()
 			if _err != nil {
@@ -8516,7 +8743,7 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIAudioPolicyServiceGetPreferredMixerAttributes:
-		var _arg_attr AudioAttributes
+		var _arg_attr common.AudioAttributes
 		{
 			_nullInd, _err := _data.ReadInt32()
 			if _err != nil {
@@ -8540,12 +8767,12 @@ func (s *AudioPolicyServiceStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
 	case TransactionIAudioPolicyServiceClearPreferredMixerAttributes:
-		var _arg_attr AudioAttributes
+		var _arg_attr common.AudioAttributes
 		{
 			_nullInd, _err := _data.ReadInt32()
 			if _err != nil {
@@ -8590,23 +8817,23 @@ type IAudioPolicyServiceServer interface {
 	SetForceUse(ctx context.Context, usage AudioPolicyForceUse, config AudioPolicyForcedConfig) error
 	GetForceUse(ctx context.Context, usage AudioPolicyForceUse) (AudioPolicyForcedConfig, error)
 	GetOutput(ctx context.Context, stream common.AudioStreamType) (int32, error)
-	GetOutputForAttr(ctx context.Context, attr AudioAttributes, session int32, attributionSource content.AttributionSourceState, config common.AudioConfig, flags int32, selectedDeviceId int32) (GetOutputForAttrResponse, error)
+	GetOutputForAttr(ctx context.Context, attr common.AudioAttributes, session int32, attributionSource content.AttributionSourceState, config common.AudioConfig, flags int32, selectedDeviceId int32) (GetOutputForAttrResponse, error)
 	StartOutput(ctx context.Context, portId int32) error
 	StopOutput(ctx context.Context, portId int32) error
 	ReleaseOutput(ctx context.Context, portId int32) error
-	GetInputForAttr(ctx context.Context, attr AudioAttributes, input int32, riid int32, session int32, attributionSource content.AttributionSourceState, config common.AudioConfigBase, flags int32, selectedDeviceId int32) (GetInputForAttrResponse, error)
+	GetInputForAttr(ctx context.Context, attr common.AudioAttributes, input int32, riid int32, session int32, attributionSource content.AttributionSourceState, config common.AudioConfigBase, flags int32, selectedDeviceId int32) (GetInputForAttrResponse, error)
 	StartInput(ctx context.Context, portId int32) error
 	StopInput(ctx context.Context, portId int32) error
 	ReleaseInput(ctx context.Context, portId int32) error
 	InitStreamVolume(ctx context.Context, stream common.AudioStreamType, indexMin int32, indexMax int32) error
 	SetStreamVolumeIndex(ctx context.Context, stream common.AudioStreamType, device common.AudioDeviceDescription, index int32) error
 	GetStreamVolumeIndex(ctx context.Context, stream common.AudioStreamType, device common.AudioDeviceDescription) (int32, error)
-	SetVolumeIndexForAttributes(ctx context.Context, attr AudioAttributes, device common.AudioDeviceDescription, index int32) error
-	GetVolumeIndexForAttributes(ctx context.Context, attr AudioAttributes, device common.AudioDeviceDescription) (int32, error)
-	GetMaxVolumeIndexForAttributes(ctx context.Context, attr AudioAttributes) (int32, error)
-	GetMinVolumeIndexForAttributes(ctx context.Context, attr AudioAttributes) (int32, error)
+	SetVolumeIndexForAttributes(ctx context.Context, attr common.AudioAttributes, device common.AudioDeviceDescription, index int32) error
+	GetVolumeIndexForAttributes(ctx context.Context, attr common.AudioAttributes, device common.AudioDeviceDescription) (int32, error)
+	GetMaxVolumeIndexForAttributes(ctx context.Context, attr common.AudioAttributes) (int32, error)
+	GetMinVolumeIndexForAttributes(ctx context.Context, attr common.AudioAttributes) (int32, error)
 	GetStrategyForStream(ctx context.Context, stream common.AudioStreamType) (int32, error)
-	GetDevicesForAttributes(ctx context.Context, attr AudioAttributes, forVolume bool) ([]common.AudioDevice, error)
+	GetDevicesForAttributes(ctx context.Context, attr common.AudioAttributes, forVolume bool) ([]common.AudioDevice, error)
 	GetOutputForEffect(ctx context.Context, desc EffectDescriptor) (int32, error)
 	RegisterEffect(ctx context.Context, desc EffectDescriptor, io int32, strategy int32, session int32, id int32) error
 	UnregisterEffect(ctx context.Context, id int32) error
@@ -8623,7 +8850,7 @@ type IAudioPolicyServiceServer interface {
 	SetSupportedSystemUsages(ctx context.Context, systemUsages []common.AudioUsage) error
 	SetAllowedCapturePolicy(ctx context.Context, uid int32, capturePolicy int32) error
 	GetOffloadSupport(ctx context.Context, info common.AudioOffloadInfo) (AudioOffloadMode, error)
-	IsDirectOutputSupported(ctx context.Context, config common.AudioConfigBase, attributes AudioAttributes) (bool, error)
+	IsDirectOutputSupported(ctx context.Context, config common.AudioConfigBase, attributes common.AudioAttributes) (bool, error)
 	ListAudioPorts(ctx context.Context, role AudioPortRole, type_ AudioPortType, count common.Int, ports []AudioPortFw) (int32, error)
 	ListDeclaredDevicePorts(ctx context.Context, role AudioPortRole) ([]AudioPortFw, error)
 	GetAudioPort(ctx context.Context, portId int32) (AudioPortFw, error)
@@ -8644,7 +8871,7 @@ type IAudioPolicyServiceServer interface {
 	RemoveUidDeviceAffinities(ctx context.Context, uid int32) error
 	SetUserIdDeviceAffinities(ctx context.Context, devices []common.AudioDevice) error
 	RemoveUserIdDeviceAffinities(ctx context.Context) error
-	StartAudioSource(ctx context.Context, source AudioPortConfigFw, attributes AudioAttributes) (int32, error)
+	StartAudioSource(ctx context.Context, source AudioPortConfigFw, attributes common.AudioAttributes) (int32, error)
 	StopAudioSource(ctx context.Context, portId int32) error
 	SetMasterMono(ctx context.Context, mono bool) error
 	GetMasterMono(ctx context.Context) (bool, error)
@@ -8661,9 +8888,9 @@ type IAudioPolicyServiceServer interface {
 	IsUltrasoundSupported(ctx context.Context) (bool, error)
 	IsHotwordStreamSupported(ctx context.Context, lookbackAudio bool) (bool, error)
 	ListAudioProductStrategies(ctx context.Context) ([]AudioProductStrategy, error)
-	GetProductStrategyFromAudioAttributes(ctx context.Context, aa AudioAttributes, fallbackOnDefault bool) (int32, error)
+	GetProductStrategyFromAudioAttributes(ctx context.Context, aa common.AudioAttributes, fallbackOnDefault bool) (int32, error)
 	ListAudioVolumeGroups(ctx context.Context) ([]AudioVolumeGroup, error)
-	GetVolumeGroupFromAudioAttributes(ctx context.Context, aa AudioAttributes, fallbackOnDefault bool) (int32, error)
+	GetVolumeGroupFromAudioAttributes(ctx context.Context, aa common.AudioAttributes, fallbackOnDefault bool) (int32, error)
 	SetRttEnabled(ctx context.Context, enabled bool) error
 	IsCallScreenModeSupported(ctx context.Context) (bool, error)
 	SetDevicesRoleForStrategy(ctx context.Context, strategy int32, role DeviceRole, devices []common.AudioDevice) error
@@ -8677,13 +8904,13 @@ type IAudioPolicyServiceServer interface {
 	GetDevicesForRoleAndCapturePreset(ctx context.Context, audioSource common.AudioSource, role DeviceRole) ([]common.AudioDevice, error)
 	RegisterSoundTriggerCaptureStateListener(ctx context.Context, listener ICaptureStateListener) (bool, error)
 	GetSpatializer(ctx context.Context, callback INativeSpatializerCallback) (GetSpatializerResponse, error)
-	CanBeSpatialized(ctx context.Context, attr *AudioAttributes, config *common.AudioConfig, devices []common.AudioDevice) (bool, error)
-	GetDirectPlaybackSupport(ctx context.Context, attr AudioAttributes, config common.AudioConfig) (AudioDirectMode, error)
-	GetDirectProfilesForAttributes(ctx context.Context, attr AudioAttributes) ([]common.AudioProfile, error)
+	CanBeSpatialized(ctx context.Context, attr *common.AudioAttributes, config *common.AudioConfig, devices []common.AudioDevice) (bool, error)
+	GetDirectPlaybackSupport(ctx context.Context, attr common.AudioAttributes, config common.AudioConfig) (AudioDirectMode, error)
+	GetDirectProfilesForAttributes(ctx context.Context, attr common.AudioAttributes) ([]common.AudioProfile, error)
 	GetSupportedMixerAttributes(ctx context.Context, portId int32) ([]AudioMixerAttributesInternal, error)
-	SetPreferredMixerAttributes(ctx context.Context, attr AudioAttributes, portId int32, uid int32, mixerAttr AudioMixerAttributesInternal) error
-	GetPreferredMixerAttributes(ctx context.Context, attr AudioAttributes, portId int32) (AudioMixerAttributesInternal, error)
-	ClearPreferredMixerAttributes(ctx context.Context, attr AudioAttributes, portId int32, uid int32) error
+	SetPreferredMixerAttributes(ctx context.Context, attr common.AudioAttributes, portId int32, uid int32, mixerAttr AudioMixerAttributesInternal) error
+	GetPreferredMixerAttributes(ctx context.Context, attr common.AudioAttributes, portId int32) (AudioMixerAttributesInternal, error)
+	ClearPreferredMixerAttributes(ctx context.Context, attr common.AudioAttributes, portId int32, uid int32) error
 }
 
 type audioPolicyServiceStubWrapper struct {
@@ -8758,7 +8985,7 @@ func (w *audioPolicyServiceStubWrapper) GetOutput(
 
 func (w *audioPolicyServiceStubWrapper) GetOutputForAttr(
 	ctx context.Context,
-	attr AudioAttributes,
+	attr common.AudioAttributes,
 	session int32,
 	attributionSource content.AttributionSourceState,
 	config common.AudioConfig,
@@ -8791,7 +9018,7 @@ func (w *audioPolicyServiceStubWrapper) ReleaseOutput(
 
 func (w *audioPolicyServiceStubWrapper) GetInputForAttr(
 	ctx context.Context,
-	attr AudioAttributes,
+	attr common.AudioAttributes,
 	input int32,
 	riid int32,
 	session int32,
@@ -8852,7 +9079,7 @@ func (w *audioPolicyServiceStubWrapper) GetStreamVolumeIndex(
 
 func (w *audioPolicyServiceStubWrapper) SetVolumeIndexForAttributes(
 	ctx context.Context,
-	attr AudioAttributes,
+	attr common.AudioAttributes,
 	device common.AudioDeviceDescription,
 	index int32,
 ) error {
@@ -8861,7 +9088,7 @@ func (w *audioPolicyServiceStubWrapper) SetVolumeIndexForAttributes(
 
 func (w *audioPolicyServiceStubWrapper) GetVolumeIndexForAttributes(
 	ctx context.Context,
-	attr AudioAttributes,
+	attr common.AudioAttributes,
 	device common.AudioDeviceDescription,
 ) (int32, error) {
 	return w.impl.GetVolumeIndexForAttributes(ctx, attr, device)
@@ -8869,14 +9096,14 @@ func (w *audioPolicyServiceStubWrapper) GetVolumeIndexForAttributes(
 
 func (w *audioPolicyServiceStubWrapper) GetMaxVolumeIndexForAttributes(
 	ctx context.Context,
-	attr AudioAttributes,
+	attr common.AudioAttributes,
 ) (int32, error) {
 	return w.impl.GetMaxVolumeIndexForAttributes(ctx, attr)
 }
 
 func (w *audioPolicyServiceStubWrapper) GetMinVolumeIndexForAttributes(
 	ctx context.Context,
-	attr AudioAttributes,
+	attr common.AudioAttributes,
 ) (int32, error) {
 	return w.impl.GetMinVolumeIndexForAttributes(ctx, attr)
 }
@@ -8890,7 +9117,7 @@ func (w *audioPolicyServiceStubWrapper) GetStrategyForStream(
 
 func (w *audioPolicyServiceStubWrapper) GetDevicesForAttributes(
 	ctx context.Context,
-	attr AudioAttributes,
+	attr common.AudioAttributes,
 	forVolume bool,
 ) ([]common.AudioDevice, error) {
 	return w.impl.GetDevicesForAttributes(ctx, attr, forVolume)
@@ -9027,7 +9254,7 @@ func (w *audioPolicyServiceStubWrapper) GetOffloadSupport(
 func (w *audioPolicyServiceStubWrapper) IsDirectOutputSupported(
 	ctx context.Context,
 	config common.AudioConfigBase,
-	attributes AudioAttributes,
+	attributes common.AudioAttributes,
 ) (bool, error) {
 	return w.impl.IsDirectOutputSupported(ctx, config, attributes)
 }
@@ -9178,7 +9405,7 @@ func (w *audioPolicyServiceStubWrapper) RemoveUserIdDeviceAffinities(
 func (w *audioPolicyServiceStubWrapper) StartAudioSource(
 	ctx context.Context,
 	source AudioPortConfigFw,
-	attributes AudioAttributes,
+	attributes common.AudioAttributes,
 ) (int32, error) {
 	return w.impl.StartAudioSource(ctx, source, attributes)
 }
@@ -9299,7 +9526,7 @@ func (w *audioPolicyServiceStubWrapper) ListAudioProductStrategies(
 
 func (w *audioPolicyServiceStubWrapper) GetProductStrategyFromAudioAttributes(
 	ctx context.Context,
-	aa AudioAttributes,
+	aa common.AudioAttributes,
 	fallbackOnDefault bool,
 ) (int32, error) {
 	return w.impl.GetProductStrategyFromAudioAttributes(ctx, aa, fallbackOnDefault)
@@ -9313,7 +9540,7 @@ func (w *audioPolicyServiceStubWrapper) ListAudioVolumeGroups(
 
 func (w *audioPolicyServiceStubWrapper) GetVolumeGroupFromAudioAttributes(
 	ctx context.Context,
-	aa AudioAttributes,
+	aa common.AudioAttributes,
 	fallbackOnDefault bool,
 ) (int32, error) {
 	return w.impl.GetVolumeGroupFromAudioAttributes(ctx, aa, fallbackOnDefault)
@@ -9425,7 +9652,7 @@ func (w *audioPolicyServiceStubWrapper) GetSpatializer(
 
 func (w *audioPolicyServiceStubWrapper) CanBeSpatialized(
 	ctx context.Context,
-	attr *AudioAttributes,
+	attr *common.AudioAttributes,
 	config *common.AudioConfig,
 	devices []common.AudioDevice,
 ) (bool, error) {
@@ -9434,7 +9661,7 @@ func (w *audioPolicyServiceStubWrapper) CanBeSpatialized(
 
 func (w *audioPolicyServiceStubWrapper) GetDirectPlaybackSupport(
 	ctx context.Context,
-	attr AudioAttributes,
+	attr common.AudioAttributes,
 	config common.AudioConfig,
 ) (AudioDirectMode, error) {
 	return w.impl.GetDirectPlaybackSupport(ctx, attr, config)
@@ -9442,7 +9669,7 @@ func (w *audioPolicyServiceStubWrapper) GetDirectPlaybackSupport(
 
 func (w *audioPolicyServiceStubWrapper) GetDirectProfilesForAttributes(
 	ctx context.Context,
-	attr AudioAttributes,
+	attr common.AudioAttributes,
 ) ([]common.AudioProfile, error) {
 	return w.impl.GetDirectProfilesForAttributes(ctx, attr)
 }
@@ -9456,7 +9683,7 @@ func (w *audioPolicyServiceStubWrapper) GetSupportedMixerAttributes(
 
 func (w *audioPolicyServiceStubWrapper) SetPreferredMixerAttributes(
 	ctx context.Context,
-	attr AudioAttributes,
+	attr common.AudioAttributes,
 	portId int32,
 	uid int32,
 	mixerAttr AudioMixerAttributesInternal,
@@ -9466,7 +9693,7 @@ func (w *audioPolicyServiceStubWrapper) SetPreferredMixerAttributes(
 
 func (w *audioPolicyServiceStubWrapper) GetPreferredMixerAttributes(
 	ctx context.Context,
-	attr AudioAttributes,
+	attr common.AudioAttributes,
 	portId int32,
 ) (AudioMixerAttributesInternal, error) {
 	return w.impl.GetPreferredMixerAttributes(ctx, attr, portId)
@@ -9474,7 +9701,7 @@ func (w *audioPolicyServiceStubWrapper) GetPreferredMixerAttributes(
 
 func (w *audioPolicyServiceStubWrapper) ClearPreferredMixerAttributes(
 	ctx context.Context,
-	attr AudioAttributes,
+	attr common.AudioAttributes,
 	portId int32,
 	uid int32,
 ) error {

@@ -57,13 +57,13 @@ func (p *PreferredMixerAttributesDispatcherProxy) DispatchPrefMixerAttributesCha
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := attributes.MarshalParcel(_data); _err != nil {
+		if _err := attributes.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(deviceId)
 		if mixerAttributes != nil {
 			_data.WriteInt32(1)
-			if _err := (*mixerAttributes).MarshalParcel(_data); _err != nil {
+			if _err := (*mixerAttributes).MarshalParcel(ctx, _data); _err != nil {
 				return _err
 			}
 		} else {
@@ -75,7 +75,7 @@ func (p *PreferredMixerAttributesDispatcherProxy) DispatchPrefMixerAttributesCha
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := attributes.MarshalParcel(_data); _err != nil {
+				if _err := attributes.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -83,7 +83,7 @@ func (p *PreferredMixerAttributesDispatcherProxy) DispatchPrefMixerAttributesCha
 			case 2:
 				if mixerAttributes != nil {
 					_data.WriteInt32(1)
-					if _err := (*mixerAttributes).MarshalParcel(_data); _err != nil {
+					if _err := (*mixerAttributes).MarshalParcel(ctx, _data); _err != nil {
 						return _err
 					}
 				} else {

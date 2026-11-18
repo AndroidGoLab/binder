@@ -9,3 +9,18 @@ import (
 type IRemoteSessionCallback interface {
 	AsBinder() binder.IBinder
 }
+type RemoteSessionCallbackProxy struct {
+	Remote binder.IBinder
+}
+
+func NewRemoteSessionCallbackProxy(
+	remote binder.IBinder,
+) *RemoteSessionCallbackProxy {
+	return &RemoteSessionCallbackProxy{Remote: remote}
+}
+
+func (p *RemoteSessionCallbackProxy) AsBinder() binder.IBinder {
+	return p.Remote
+}
+
+var _ IRemoteSessionCallback = (*RemoteSessionCallbackProxy)(nil)

@@ -1,6 +1,7 @@
 package provider
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -18,6 +19,7 @@ type ReverseGeocodeRequest struct {
 var _ parcel.Parcelable = (*ReverseGeocodeRequest)(nil)
 
 func (s *ReverseGeocodeRequest) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteFloat64(s.Latitude)

@@ -1,6 +1,7 @@
 package effect
 
 import (
+	"context"
 	common "github.com/AndroidGoLab/binder/android/media/audio/common"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -15,15 +16,16 @@ type VirtualizerSpeakerAnglesPayload struct {
 var _ parcel.Parcelable = (*VirtualizerSpeakerAnglesPayload)(nil)
 
 func (s *VirtualizerSpeakerAnglesPayload) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.Layout.MarshalParcel(p); _err != nil {
+	if _err := s.Layout.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.Device.MarshalParcel(p); _err != nil {
+	if _err := s.Device.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 

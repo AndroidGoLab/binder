@@ -10,20 +10,36 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: showOrHideAppBubble
           transaction_code_offset: 1
           params:
             - name: intent
               type:
                 name: Intent
+                binding:
+                    canonical: android.content.Intent
+                    package: android.content
+                    type: Intent
               direction: in
             - name: userHandle
               type:
                 name: UserHandle
+                binding:
+                    canonical: android.os.UserHandle
+                    package: android.os
+                    type: UserHandle
               direction: in
             - name: icon
               type:
                 name: Icon
+                binding:
+                    canonical: android.graphics.drawable.Icon
+                    package: android.graphics.drawable
+                    type: Icon
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void

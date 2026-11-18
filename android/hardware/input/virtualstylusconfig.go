@@ -1,6 +1,7 @@
 package input
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -12,6 +13,7 @@ type VirtualStylusConfig struct {
 var _ parcel.Parcelable = (*VirtualStylusConfig)(nil)
 
 func (s *VirtualStylusConfig) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(-1) // null Super

@@ -1,6 +1,7 @@
 package keystore2
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -17,19 +18,18 @@ type CreateOperationResponse struct {
 var _ parcel.Parcelable = (*CreateOperationResponse)(nil)
 
 func (s *CreateOperationResponse) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
-	if s.IOperation == nil {
-		p.WriteNullStrongBinder()
-	} else {
-		p.WriteStrongBinder(s.IOperation.AsBinder().Handle())
+	if _err := binder.WriteBinderToParcel(ctx, p, binder.InterfaceBinder(s.IOperation), nil); _err != nil {
+		return _err
 	}
 	if s.OperationChallenge == nil {
 		p.WriteInt32(0)
 	} else {
 		p.WriteInt32(1)
-		if _err := s.OperationChallenge.MarshalParcel(p); _err != nil {
+		if _err := s.OperationChallenge.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	}
@@ -37,7 +37,7 @@ func (s *CreateOperationResponse) MarshalParcel(
 		p.WriteInt32(0)
 	} else {
 		p.WriteInt32(1)
-		if _err := s.Parameters.MarshalParcel(p); _err != nil {
+		if _err := s.Parameters.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	}
@@ -60,11 +60,14 @@ func (s *CreateOperationResponse) UnmarshalParcel(
 		return nil
 	}
 
-	_iOperationHandle, _err := p.ReadStrongBinder()
+	_iOperationBinder, _err := binder.ReadBinderFromParcel(p, nil, binder.CallerIdentity{})
 	if _err != nil {
 		return _err
 	}
-	s.IOperation = NewKeystoreOperationProxy(binder.NewProxyBinder(nil, binder.CallerIdentity{}, _iOperationHandle))
+	s.IOperation = nil
+	if _iOperationBinder != nil {
+		s.IOperation = NewKeystoreOperationProxy(_iOperationBinder)
+	}
 
 	if p.Position() >= _endPos {
 		parcel.SkipToParcelableEnd(p, _endPos)

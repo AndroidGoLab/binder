@@ -57,6 +57,10 @@ func (p *DisplayAreaOrganizerControllerProxy) RegisterOrganizer(
 ) (types.ParceledListSlice, error) {
 	var _result types.ParceledListSlice
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIDisplayAreaOrganizerController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDisplayAreaOrganizerController, MethodIDisplayAreaOrganizerControllerRegisterOrganizer)
@@ -65,14 +69,18 @@ func (p *DisplayAreaOrganizerControllerProxy) RegisterOrganizer(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, organizer.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(organizer), p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 		_data.WriteInt32(displayAreaFeature)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, organizer.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(organizer), p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			case 1:
 				_data.WriteInt32(displayAreaFeature)
 			}
@@ -89,6 +97,11 @@ func (p *DisplayAreaOrganizerControllerProxy) RegisterOrganizer(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -103,6 +116,7 @@ func (p *DisplayAreaOrganizerControllerProxy) RegisterOrganizer(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -111,6 +125,10 @@ func (p *DisplayAreaOrganizerControllerProxy) UnregisterOrganizer(
 	organizer IDisplayAreaOrganizer,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIDisplayAreaOrganizerController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDisplayAreaOrganizerController, MethodIDisplayAreaOrganizerControllerUnregisterOrganizer)
@@ -118,13 +136,17 @@ func (p *DisplayAreaOrganizerControllerProxy) UnregisterOrganizer(
 		"Landroid/window/IDisplayAreaOrganizer;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, organizer.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(organizer), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, organizer.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(organizer), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -139,6 +161,11 @@ func (p *DisplayAreaOrganizerControllerProxy) UnregisterOrganizer(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -156,6 +183,10 @@ func (p *DisplayAreaOrganizerControllerProxy) CreateTaskDisplayArea(
 ) (DisplayAreaAppearedInfo, error) {
 	var _result DisplayAreaAppearedInfo
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIDisplayAreaOrganizerController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDisplayAreaOrganizerController, MethodIDisplayAreaOrganizerControllerCreateTaskDisplayArea)
@@ -166,7 +197,9 @@ func (p *DisplayAreaOrganizerControllerProxy) CreateTaskDisplayArea(
 		"Ljava/lang/String;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, organizer.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(organizer), p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 		_data.WriteInt32(displayId)
 		_data.WriteInt32(parentFeatureId)
 		_data.WriteString16(name)
@@ -175,7 +208,9 @@ func (p *DisplayAreaOrganizerControllerProxy) CreateTaskDisplayArea(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, organizer.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(organizer), p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			case 1:
 				_data.WriteInt32(displayId)
 			case 2:
@@ -196,6 +231,11 @@ func (p *DisplayAreaOrganizerControllerProxy) CreateTaskDisplayArea(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -210,6 +250,7 @@ func (p *DisplayAreaOrganizerControllerProxy) CreateTaskDisplayArea(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -218,6 +259,10 @@ func (p *DisplayAreaOrganizerControllerProxy) DeleteTaskDisplayArea(
 	taskDisplayArea WindowContainerToken,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIDisplayAreaOrganizerController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDisplayAreaOrganizerController, MethodIDisplayAreaOrganizerControllerDeleteTaskDisplayArea)
@@ -226,7 +271,7 @@ func (p *DisplayAreaOrganizerControllerProxy) DeleteTaskDisplayArea(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := taskDisplayArea.MarshalParcel(_data); _err != nil {
+		if _err := taskDisplayArea.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -235,7 +280,7 @@ func (p *DisplayAreaOrganizerControllerProxy) DeleteTaskDisplayArea(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := taskDisplayArea.MarshalParcel(_data); _err != nil {
+				if _err := taskDisplayArea.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -252,6 +297,11 @@ func (p *DisplayAreaOrganizerControllerProxy) DeleteTaskDisplayArea(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -286,11 +336,13 @@ func (s *DisplayAreaOrganizerControllerStub) OnTransaction(
 	case TransactionIDisplayAreaOrganizerControllerRegisterOrganizer:
 		var _arg_organizer IDisplayAreaOrganizer
 		{
-			_organizerHandle, _err := _data.ReadStrongBinder()
+			_organizerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_organizer = NewDisplayAreaOrganizerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _organizerHandle))
+			if _organizerBinder != nil {
+				_arg_organizer = NewDisplayAreaOrganizerProxy(_organizerBinder)
+			}
 		}
 		_arg_displayAreaFeature, _err := _data.ReadInt32()
 		if _err != nil {
@@ -298,41 +350,67 @@ func (s *DisplayAreaOrganizerControllerStub) OnTransaction(
 		}
 		_result, _err := s.Impl.RegisterOrganizer(ctx, _arg_organizer, _arg_displayAreaFeature)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIDisplayAreaOrganizerControllerUnregisterOrganizer:
 		var _arg_organizer IDisplayAreaOrganizer
 		{
-			_organizerHandle, _err := _data.ReadStrongBinder()
+			_organizerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_organizer = NewDisplayAreaOrganizerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _organizerHandle))
+			if _organizerBinder != nil {
+				_arg_organizer = NewDisplayAreaOrganizerProxy(_organizerBinder)
+			}
 		}
 		_err := s.Impl.UnregisterOrganizer(ctx, _arg_organizer)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIDisplayAreaOrganizerControllerCreateTaskDisplayArea:
 		var _arg_organizer IDisplayAreaOrganizer
 		{
-			_organizerHandle, _err := _data.ReadStrongBinder()
+			_organizerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_organizer = NewDisplayAreaOrganizerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _organizerHandle))
+			if _organizerBinder != nil {
+				_arg_organizer = NewDisplayAreaOrganizerProxy(_organizerBinder)
+			}
 		}
 		_arg_displayId, _err := _data.ReadInt32()
 		if _err != nil {
@@ -348,15 +426,26 @@ func (s *DisplayAreaOrganizerControllerStub) OnTransaction(
 		}
 		_result, _err := s.Impl.CreateTaskDisplayArea(ctx, _arg_organizer, _arg_displayId, _arg_parentFeatureId, _arg_name)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIDisplayAreaOrganizerControllerDeleteTaskDisplayArea:
 		var _arg_taskDisplayArea WindowContainerToken
@@ -373,11 +462,22 @@ func (s *DisplayAreaOrganizerControllerStub) OnTransaction(
 		}
 		_err := s.Impl.DeleteTaskDisplayArea(ctx, _arg_taskDisplayArea)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

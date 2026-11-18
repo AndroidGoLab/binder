@@ -1,6 +1,7 @@
 package provider
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -21,6 +22,7 @@ type ForwardGeocodeRequest struct {
 var _ parcel.Parcelable = (*ForwardGeocodeRequest)(nil)
 
 func (s *ForwardGeocodeRequest) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteString(s.LocationName)

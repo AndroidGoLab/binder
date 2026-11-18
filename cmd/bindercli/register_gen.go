@@ -52,6 +52,7 @@ import (
 	android_content_pm_dex "github.com/AndroidGoLab/binder/cmd/bindercli/gen/android_content_pm_dex"
 	android_content_pm_permission "github.com/AndroidGoLab/binder/cmd/bindercli/gen/android_content_pm_permission"
 	android_content_pm_verify_domain "github.com/AndroidGoLab/binder/cmd/bindercli/gen/android_content_pm_verify_domain"
+	android_content_res "github.com/AndroidGoLab/binder/cmd/bindercli/gen/android_content_res"
 	android_content_rollback "github.com/AndroidGoLab/binder/cmd/bindercli/gen/android_content_rollback"
 	android_credentials "github.com/AndroidGoLab/binder/cmd/bindercli/gen/android_credentials"
 	android_database "github.com/AndroidGoLab/binder/cmd/bindercli/gen/android_database"
@@ -69,6 +70,7 @@ import (
 	android_frameworks_stats "github.com/AndroidGoLab/binder/cmd/bindercli/gen/android_frameworks_stats"
 	android_frameworks_vibrator "github.com/AndroidGoLab/binder/cmd/bindercli/gen/android_frameworks_vibrator"
 	android_graphics_bufferstreams "github.com/AndroidGoLab/binder/cmd/bindercli/gen/android_graphics_bufferstreams"
+	android_gsi "github.com/AndroidGoLab/binder/cmd/bindercli/gen/android_gsi"
 	android_gui "github.com/AndroidGoLab/binder/cmd/bindercli/gen/android_gui"
 	android_hardware "github.com/AndroidGoLab/binder/cmd/bindercli/gen/android_hardware"
 	android_hardware_audio_core "github.com/AndroidGoLab/binder/cmd/bindercli/gen/android_hardware_audio_core"
@@ -194,6 +196,9 @@ import (
 	android_media_tv_tuner "github.com/AndroidGoLab/binder/cmd/bindercli/gen/android_media_tv_tuner"
 	android_media_tv_tunerresourcemanager "github.com/AndroidGoLab/binder/cmd/bindercli/gen/android_media_tv_tunerresourcemanager"
 	android_net "github.com/AndroidGoLab/binder/cmd/bindercli/gen/android_net"
+	android_net_netstats "github.com/AndroidGoLab/binder/cmd/bindercli/gen/android_net_netstats"
+	android_net_netstats_provider "github.com/AndroidGoLab/binder/cmd/bindercli/gen/android_net_netstats_provider"
+	android_net_nsd "github.com/AndroidGoLab/binder/cmd/bindercli/gen/android_net_nsd"
 	android_net_vcn "github.com/AndroidGoLab/binder/cmd/bindercli/gen/android_net_vcn"
 	android_net_wifi_nl80211 "github.com/AndroidGoLab/binder/cmd/bindercli/gen/android_net_wifi_nl80211"
 	android_net_wifi_sharedconnectivity_service "github.com/AndroidGoLab/binder/cmd/bindercli/gen/android_net_wifi_sharedconnectivity_service"
@@ -239,7 +244,9 @@ import (
 	android_service_resolver "github.com/AndroidGoLab/binder/cmd/bindercli/gen/android_service_resolver"
 	android_service_resumeonreboot "github.com/AndroidGoLab/binder/cmd/bindercli/gen/android_service_resumeonreboot"
 	android_service_rotationresolver "github.com/AndroidGoLab/binder/cmd/bindercli/gen/android_service_rotationresolver"
+	android_service_search "github.com/AndroidGoLab/binder/cmd/bindercli/gen/android_service_search"
 	android_service_settings_suggestions "github.com/AndroidGoLab/binder/cmd/bindercli/gen/android_service_settings_suggestions"
+	android_service_smartspace "github.com/AndroidGoLab/binder/cmd/bindercli/gen/android_service_smartspace"
 	android_service_storage "github.com/AndroidGoLab/binder/cmd/bindercli/gen/android_service_storage"
 	android_service_textclassifier "github.com/AndroidGoLab/binder/cmd/bindercli/gen/android_service_textclassifier"
 	android_service_timezone "github.com/AndroidGoLab/binder/cmd/bindercli/gen/android_service_timezone"
@@ -248,6 +255,7 @@ import (
 	android_service_voice "github.com/AndroidGoLab/binder/cmd/bindercli/gen/android_service_voice"
 	android_service_vr "github.com/AndroidGoLab/binder/cmd/bindercli/gen/android_service_vr"
 	android_service_wallpaper "github.com/AndroidGoLab/binder/cmd/bindercli/gen/android_service_wallpaper"
+	android_service_wallpapereffectsgeneration "github.com/AndroidGoLab/binder/cmd/bindercli/gen/android_service_wallpapereffectsgeneration"
 	android_service_watchdog "github.com/AndroidGoLab/binder/cmd/bindercli/gen/android_service_watchdog"
 	android_service_wearable "github.com/AndroidGoLab/binder/cmd/bindercli/gen/android_service_wearable"
 	android_speech "github.com/AndroidGoLab/binder/cmd/bindercli/gen/android_speech"
@@ -354,6 +362,7 @@ func init() {
 		"ILegacyPermissionManager":               "legacy_permission",
 		"ILightsManager":                         "lights",
 		"ILocaleManager":                         "locale",
+		"IMediaCommunicationService":             "media_communication",
 		"IMediaProjection":                       "media_projection",
 		"IMediaRouterService":                    "media_router",
 		"INetworkManagementService":              "network_management",
@@ -518,6 +527,7 @@ func addGeneratedCommands(root *cobra.Command) {
 	android_content_pm_dex.Register(root)
 	android_content_pm_permission.Register(root)
 	android_content_pm_verify_domain.Register(root)
+	android_content_res.Register(root)
 	android_content_rollback.Register(root)
 	android_credentials.Register(root)
 	android_database.Register(root)
@@ -535,6 +545,7 @@ func addGeneratedCommands(root *cobra.Command) {
 	android_frameworks_stats.Register(root)
 	android_frameworks_vibrator.Register(root)
 	android_graphics_bufferstreams.Register(root)
+	android_gsi.Register(root)
 	android_gui.Register(root)
 	android_hardware.Register(root)
 	android_hardware_audio_core.Register(root)
@@ -660,6 +671,9 @@ func addGeneratedCommands(root *cobra.Command) {
 	android_media_tv_tuner.Register(root)
 	android_media_tv_tunerresourcemanager.Register(root)
 	android_net.Register(root)
+	android_net_netstats.Register(root)
+	android_net_netstats_provider.Register(root)
+	android_net_nsd.Register(root)
 	android_net_vcn.Register(root)
 	android_net_wifi_nl80211.Register(root)
 	android_net_wifi_sharedconnectivity_service.Register(root)
@@ -705,7 +719,9 @@ func addGeneratedCommands(root *cobra.Command) {
 	android_service_resolver.Register(root)
 	android_service_resumeonreboot.Register(root)
 	android_service_rotationresolver.Register(root)
+	android_service_search.Register(root)
 	android_service_settings_suggestions.Register(root)
+	android_service_smartspace.Register(root)
 	android_service_storage.Register(root)
 	android_service_textclassifier.Register(root)
 	android_service_timezone.Register(root)
@@ -714,6 +730,7 @@ func addGeneratedCommands(root *cobra.Command) {
 	android_service_voice.Register(root)
 	android_service_vr.Register(root)
 	android_service_wallpaper.Register(root)
+	android_service_wallpapereffectsgeneration.Register(root)
 	android_service_watchdog.Register(root)
 	android_service_wearable.Register(root)
 	android_speech.Register(root)

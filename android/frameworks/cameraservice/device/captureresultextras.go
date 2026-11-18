@@ -1,6 +1,7 @@
 package device
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -18,6 +19,7 @@ type CaptureResultExtras struct {
 var _ parcel.Parcelable = (*CaptureResultExtras)(nil)
 
 func (s *CaptureResultExtras) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

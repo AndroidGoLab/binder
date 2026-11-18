@@ -84,6 +84,7 @@ func (p *EvsDisplayProxy) GetDisplayInfo(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -115,6 +116,7 @@ func (p *EvsDisplayProxy) GetDisplayState(
 		return _result, _err
 	}
 	_result = DisplayState(_raw)
+
 	return _result, nil
 }
 
@@ -150,6 +152,7 @@ func (p *EvsDisplayProxy) GetTargetBuffer(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -166,7 +169,7 @@ func (p *EvsDisplayProxy) ReturnTargetBufferForDisplay(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := buffer.MarshalParcel(_data); _err != nil {
+		if _err := buffer.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -175,7 +178,7 @@ func (p *EvsDisplayProxy) ReturnTargetBufferForDisplay(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := buffer.MarshalParcel(_data); _err != nil {
+				if _err := buffer.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -273,7 +276,7 @@ func (s *EvsDisplayStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -296,7 +299,7 @@ func (s *EvsDisplayStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil

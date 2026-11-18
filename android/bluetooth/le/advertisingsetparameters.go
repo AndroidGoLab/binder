@@ -1,6 +1,7 @@
 package le
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -26,6 +27,7 @@ type AdvertisingSetParameters struct {
 var _ parcel.Parcelable = (*AdvertisingSetParameters)(nil)
 
 func (s *AdvertisingSetParameters) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteBool(s.Connectable)

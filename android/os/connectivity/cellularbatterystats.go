@@ -1,6 +1,7 @@
 package connectivity
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -23,6 +24,7 @@ type CellularBatteryStats struct {
 var _ parcel.Parcelable = (*CellularBatteryStats)(nil)
 
 func (s *CellularBatteryStats) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt64(s.LoggingDurationMs)

@@ -1,6 +1,7 @@
 package inline
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -12,6 +13,7 @@ type InlinePresentationSpec struct {
 var _ parcel.Parcelable = (*InlinePresentationSpec)(nil)
 
 func (s *InlinePresentationSpec) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(-1) // null MinSize

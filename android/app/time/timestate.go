@@ -1,6 +1,7 @@
 package time
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,11 +15,12 @@ type TimeState struct {
 var _ parcel.Parcelable = (*TimeState)(nil)
 
 func (s *TimeState) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	if s.UnixEpochTime != nil {
 		p.WriteInt32(1)
-		if _err := s.UnixEpochTime.MarshalParcel(p); _err != nil {
+		if _err := s.UnixEpochTime.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {

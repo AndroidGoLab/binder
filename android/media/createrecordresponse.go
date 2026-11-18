@@ -1,6 +1,7 @@
 package media
 
 import (
+	"context"
 	common "github.com/AndroidGoLab/binder/android/media/audio/common"
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/parcel"
@@ -27,6 +28,7 @@ type CreateRecordResponse struct {
 var _ parcel.Parcelable = (*CreateRecordResponse)(nil)
 
 func (s *CreateRecordResponse) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -41,7 +43,7 @@ func (s *CreateRecordResponse) MarshalParcel(
 		p.WriteInt32(0)
 	} else {
 		p.WriteInt32(1)
-		if _err := s.Cblk.MarshalParcel(p); _err != nil {
+		if _err := s.Cblk.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	}
@@ -49,22 +51,20 @@ func (s *CreateRecordResponse) MarshalParcel(
 		p.WriteInt32(0)
 	} else {
 		p.WriteInt32(1)
-		if _err := s.Buffers.MarshalParcel(p); _err != nil {
+		if _err := s.Buffers.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	}
 	p.WriteInt32(s.PortId)
-	if s.AudioRecord == nil {
-		p.WriteNullStrongBinder()
-	} else {
-		p.WriteStrongBinder(s.AudioRecord.AsBinder().Handle())
-	}
-	p.WriteInt32(1) // non-null indicator
-	if _err := s.ServerConfig.MarshalParcel(p); _err != nil {
+	if _err := binder.WriteBinderToParcel(ctx, p, binder.InterfaceBinder(s.AudioRecord), nil); _err != nil {
 		return _err
 	}
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.HalConfig.MarshalParcel(p); _err != nil {
+	if _err := s.ServerConfig.MarshalParcel(ctx, p); _err != nil {
+		return _err
+	}
+	p.WriteInt32(1) // non-null indicator
+	if _err := s.HalConfig.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 
@@ -203,11 +203,14 @@ func (s *CreateRecordResponse) UnmarshalParcel(
 		return nil
 	}
 
-	_audioRecordHandle, _err := p.ReadStrongBinder()
+	_audioRecordBinder, _err := binder.ReadBinderFromParcel(p, nil, binder.CallerIdentity{})
 	if _err != nil {
 		return _err
 	}
-	s.AudioRecord = NewAudioRecordProxy(binder.NewProxyBinder(nil, binder.CallerIdentity{}, _audioRecordHandle))
+	s.AudioRecord = nil
+	if _audioRecordBinder != nil {
+		s.AudioRecord = NewAudioRecordProxy(_audioRecordBinder)
+	}
 
 	if p.Position() >= _endPos {
 		parcel.SkipToParcelableEnd(p, _endPos)

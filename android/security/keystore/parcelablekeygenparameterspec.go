@@ -1,6 +1,7 @@
 package keystore
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -12,6 +13,7 @@ type ParcelableKeyGenParameterSpec struct {
 var _ parcel.Parcelable = (*ParcelableKeyGenParameterSpec)(nil)
 
 func (s *ParcelableKeyGenParameterSpec) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteString16("") // placeholder GetKeystoreAlias()

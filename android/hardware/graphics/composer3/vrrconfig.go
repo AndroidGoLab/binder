@@ -1,6 +1,7 @@
 package composer3
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,6 +16,7 @@ type VrrConfig struct {
 var _ parcel.Parcelable = (*VrrConfig)(nil)
 
 func (s *VrrConfig) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -25,7 +27,7 @@ func (s *VrrConfig) MarshalParcel(
 		p.WriteInt32(int32(len(s.FrameIntervalPowerHints)))
 		for _, _item := range s.FrameIntervalPowerHints {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}
@@ -34,7 +36,7 @@ func (s *VrrConfig) MarshalParcel(
 		p.WriteInt32(0)
 	} else {
 		p.WriteInt32(1)
-		if _err := s.NotifyExpectedPresentConfig.MarshalParcel(p); _err != nil {
+		if _err := s.NotifyExpectedPresentConfig.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	}

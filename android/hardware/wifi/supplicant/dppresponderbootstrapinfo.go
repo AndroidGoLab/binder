@@ -1,6 +1,7 @@
 package supplicant
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,6 +16,7 @@ type DppResponderBootstrapInfo struct {
 var _ parcel.Parcelable = (*DppResponderBootstrapInfo)(nil)
 
 func (s *DppResponderBootstrapInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

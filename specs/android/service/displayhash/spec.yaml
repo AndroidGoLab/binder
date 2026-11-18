@@ -13,62 +13,104 @@ interfaces:
             - name: salt
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: buffer
               type:
                 name: HardwareBuffer
+                binding:
+                    canonical: android.hardware.HardwareBuffer
+                    package: android.hardware
+                    type: HardwareBuffer
               direction: in
             - name: bounds
               type:
                 name: Rect
+                binding:
+                    canonical: android.graphics.Rect
+                    package: android.graphics
+                    type: Rect
               direction: in
             - name: hashAlgorithm
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: callback
               type:
                 name: RemoteCallback
+                binding:
+                    canonical: android.os.RemoteCallback
+                    package: android.os
+                    type: RemoteCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: verifyDisplayHash
           transaction_code_offset: 1
           params:
             - name: salt
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: displayHash
               type:
                 name: DisplayHash
+                binding:
+                    canonical: android.view.displayhash.DisplayHash
+                    package: android.view.displayhash
+                    type: DisplayHash
               direction: in
             - name: callback
               type:
                 name: RemoteCallback
+                binding:
+                    canonical: android.os.RemoteCallback
+                    package: android.os
+                    type: RemoteCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getDisplayHashAlgorithms
           transaction_code_offset: 2
           params:
             - name: callback
               type:
                 name: RemoteCallback
+                binding:
+                    canonical: android.os.RemoteCallback
+                    package: android.os
+                    type: RemoteCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getIntervalBetweenRequestsMillis
           transaction_code_offset: 3
           params:
             - name: callback
               type:
                 name: RemoteCallback
+                binding:
+                    canonical: android.os.RemoteCallback
+                    package: android.os
+                    type: RemoteCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
 parcelables:
     - name: DisplayHashParams
       java_wire_format:

@@ -1,6 +1,7 @@
 package modem
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -13,6 +14,7 @@ type HardwareConfigSim struct {
 var _ parcel.Parcelable = (*HardwareConfigSim)(nil)
 
 func (s *HardwareConfigSim) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

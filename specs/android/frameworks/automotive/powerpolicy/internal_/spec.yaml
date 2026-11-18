@@ -10,32 +10,46 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: PolicyState
+            binding:
+                canonical: android.frameworks.automotive.powerpolicy.internal.PolicyState
+                package: android.frameworks.automotive.powerpolicy.internal
+                type: PolicyState
         - name: notifyPowerPolicyChange
           transaction_code_offset: 1
           params:
             - name: policyId
               type:
                 name: String
+                binding:
+                    canonical: String
                 annotations:
                     - utf8InCpp
               direction: in
             - name: force
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: notifyPowerPolicyDefinition
           transaction_code_offset: 2
           params:
             - name: policyId
               type:
                 name: String
+                binding:
+                    canonical: String
                 annotations:
                     - utf8InCpp
               direction: in
             - name: enabledComponents
               type:
                 name: String
+                binding:
+                    canonical: String
                 is_array: true
                 annotations:
                     - utf8InCpp
@@ -43,12 +57,16 @@ interfaces:
             - name: disabledComponents
               type:
                 name: String
+                binding:
+                    canonical: String
                 is_array: true
                 annotations:
                     - utf8InCpp
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
 parcelables:
@@ -57,11 +75,15 @@ parcelables:
         - name: policyId
           type:
             name: String
+            binding:
+                canonical: String
           annotations:
             - utf8InCpp
         - name: policyGroupId
           type:
             name: String
+            binding:
+                canonical: String
           annotations:
             - utf8InCpp
       annotations:

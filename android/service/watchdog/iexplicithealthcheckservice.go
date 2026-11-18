@@ -58,6 +58,10 @@ func (p *ExplicitHealthCheckServiceProxy) SetCallback(
 	callback *os.RemoteCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIExplicitHealthCheckService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIExplicitHealthCheckService, MethodIExplicitHealthCheckServiceSetCallback)
@@ -67,7 +71,7 @@ func (p *ExplicitHealthCheckServiceProxy) SetCallback(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if callback != nil {
 			_data.WriteInt32(1)
-			if _err := (*callback).MarshalParcel(_data); _err != nil {
+			if _err := (*callback).MarshalParcel(ctx, _data); _err != nil {
 				return _err
 			}
 		} else {
@@ -80,7 +84,7 @@ func (p *ExplicitHealthCheckServiceProxy) SetCallback(
 			case 0:
 				if callback != nil {
 					_data.WriteInt32(1)
-					if _err := (*callback).MarshalParcel(_data); _err != nil {
+					if _err := (*callback).MarshalParcel(ctx, _data); _err != nil {
 						return _err
 					}
 				} else {
@@ -168,6 +172,10 @@ func (p *ExplicitHealthCheckServiceProxy) GetSupportedPackages(
 	callback os.RemoteCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIExplicitHealthCheckService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIExplicitHealthCheckService, MethodIExplicitHealthCheckServiceGetSupportedPackages)
@@ -176,7 +184,7 @@ func (p *ExplicitHealthCheckServiceProxy) GetSupportedPackages(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := callback.MarshalParcel(_data); _err != nil {
+		if _err := callback.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -185,7 +193,7 @@ func (p *ExplicitHealthCheckServiceProxy) GetSupportedPackages(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := callback.MarshalParcel(_data); _err != nil {
+				if _err := callback.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -206,6 +214,10 @@ func (p *ExplicitHealthCheckServiceProxy) GetRequestedPackages(
 	callback os.RemoteCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIExplicitHealthCheckService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIExplicitHealthCheckService, MethodIExplicitHealthCheckServiceGetRequestedPackages)
@@ -214,7 +226,7 @@ func (p *ExplicitHealthCheckServiceProxy) GetRequestedPackages(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := callback.MarshalParcel(_data); _err != nil {
+		if _err := callback.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -223,7 +235,7 @@ func (p *ExplicitHealthCheckServiceProxy) GetRequestedPackages(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := callback.MarshalParcel(_data); _err != nil {
+				if _err := callback.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}

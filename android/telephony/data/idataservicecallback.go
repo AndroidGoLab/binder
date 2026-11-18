@@ -83,7 +83,7 @@ func (p *DataServiceCallbackProxy) OnSetupDataCallComplete(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(result)
 		_data.WriteInt32(1)
-		if _err := dataCallResponse.MarshalParcel(_data); _err != nil {
+		if _err := dataCallResponse.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -94,7 +94,7 @@ func (p *DataServiceCallbackProxy) OnSetupDataCallComplete(
 				_data.WriteInt32(result)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := dataCallResponse.MarshalParcel(_data); _err != nil {
+				if _err := dataCallResponse.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -227,7 +227,7 @@ func (p *DataServiceCallbackProxy) OnRequestDataCallListComplete(
 			_data.WriteInt32(int32(len(dataCallList)))
 			for _, _item := range dataCallList {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -245,7 +245,7 @@ func (p *DataServiceCallbackProxy) OnRequestDataCallListComplete(
 					_data.WriteInt32(int32(len(dataCallList)))
 					for _, _item := range dataCallList {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -281,7 +281,7 @@ func (p *DataServiceCallbackProxy) OnDataCallListChanged(
 			_data.WriteInt32(int32(len(dataCallList)))
 			for _, _item := range dataCallList {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -297,7 +297,7 @@ func (p *DataServiceCallbackProxy) OnDataCallListChanged(
 					_data.WriteInt32(int32(len(dataCallList)))
 					for _, _item := range dataCallList {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -424,7 +424,7 @@ func (p *DataServiceCallbackProxy) OnDataProfileUnthrottled(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := dp.MarshalParcel(_data); _err != nil {
+		if _err := dp.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -433,7 +433,7 @@ func (p *DataServiceCallbackProxy) OnDataProfileUnthrottled(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := dp.MarshalParcel(_data); _err != nil {
+				if _err := dp.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}

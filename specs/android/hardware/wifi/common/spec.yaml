@@ -8,8 +8,14 @@ parcelables:
         - name: oui
           type:
             name: int
+            binding:
+                canonical: int
         - name: vendorData
           type:
             name: PersistableBundle
+            binding:
+                canonical: android.os.PersistableBundle
+                package: android.os
+                type: PersistableBundle
       annotations:
         - VintfStability

@@ -1,6 +1,7 @@
 package accessibility
 
 import (
+	"context"
 	view "github.com/AndroidGoLab/binder/android/view"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -15,6 +16,7 @@ type IAccessibilityManagerWindowTransformationSpec struct {
 var _ parcel.Parcelable = (*IAccessibilityManagerWindowTransformationSpec)(nil)
 
 func (s *IAccessibilityManagerWindowTransformationSpec) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -27,7 +29,7 @@ func (s *IAccessibilityManagerWindowTransformationSpec) MarshalParcel(
 		}
 	}
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.MagnificationSpec.MarshalParcel(p); _err != nil {
+	if _err := s.MagnificationSpec.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 

@@ -1,6 +1,7 @@
 package extension
 
 import (
+	"context"
 	camera2 "github.com/AndroidGoLab/binder/android/hardware/camera2"
 	impl "github.com/AndroidGoLab/binder/android/hardware/camera2/impl"
 	"github.com/AndroidGoLab/binder/parcel"
@@ -19,16 +20,17 @@ type ParcelCaptureResult struct {
 var _ parcel.Parcelable = (*ParcelCaptureResult)(nil)
 
 func (s *ParcelCaptureResult) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteString16(s.CameraId)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.Results.MarshalParcel(p); _err != nil {
+	if _err := s.Results.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.Parent.MarshalParcel(p); _err != nil {
+	if _err := s.Parent.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(s.SequenceId)

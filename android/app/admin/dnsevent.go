@@ -1,6 +1,7 @@
 package admin
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -18,6 +19,7 @@ type DnsEvent struct {
 var _ parcel.Parcelable = (*DnsEvent)(nil)
 
 func (s *DnsEvent) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.ParcelTokenDnsEvent)

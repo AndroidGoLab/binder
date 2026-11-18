@@ -1,6 +1,7 @@
 package data
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,12 +16,13 @@ type QosSession struct {
 var _ parcel.Parcelable = (*QosSession)(nil)
 
 func (s *QosSession) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(s.QosSessionId)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.Qos.MarshalParcel(p); _err != nil {
+	if _err := s.Qos.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	if s.QosFilters == nil {
@@ -29,7 +31,7 @@ func (s *QosSession) MarshalParcel(
 		p.WriteInt32(int32(len(s.QosFilters)))
 		for _, _item := range s.QosFilters {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}

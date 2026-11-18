@@ -12,11 +12,17 @@ interfaces:
             - name: historic
               type:
                 name: List
+                binding:
+                    canonical: List
                 type_args:
                     - name: ParcelFileDescriptor
+                      binding:
+                        canonical: ParcelFileDescriptor
               direction: out
           return_type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
           annotations:
             - EnforcePermission
@@ -26,64 +32,100 @@ interfaces:
             - name: minTime
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: ParcelFileDescriptor
+            binding:
+                canonical: ParcelFileDescriptor
           annotations:
             - EnforcePermission
         - name: getCurrentMemoryState
           transaction_code_offset: 2
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: getCommittedStats
           transaction_code_offset: 3
           params:
             - name: highWaterMarkMs
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: section
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: doAggregate
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: committedStats
               type:
                 name: List
+                binding:
+                    canonical: List
                 type_args:
                     - name: ParcelFileDescriptor
+                      binding:
+                        canonical: ParcelFileDescriptor
               direction: out
           return_type:
             name: long
+            binding:
+                canonical: long
         - name: getCommittedStatsMerged
           transaction_code_offset: 4
           params:
             - name: highWaterMarkMs
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: section
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: doAggregate
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: committedStats
               type:
                 name: List
+                binding:
+                    canonical: List
                 type_args:
                     - name: ParcelFileDescriptor
+                      binding:
+                        canonical: ParcelFileDescriptor
               direction: out
             - name: mergedStats
               type:
                 name: ProcessStats
+                binding:
+                    canonical: com.android.internal.app.procstats.ProcessStats
+                    package: com.android.internal.app.procstats
+                    type: ProcessStats
               direction: out
           return_type:
             name: long
+            binding:
+                canonical: long
           annotations:
             - EnforcePermission
         - name: getMinAssociationDumpDuration
           transaction_code_offset: 5
           return_type:
             name: long
+            binding:
+                canonical: long
 parcelables:
     - name: ProcessStats
       java_wire_format:

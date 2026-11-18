@@ -184,7 +184,7 @@ func (p *OMXBufferSourceProxy) OnInputBufferEmptied(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(bufferID)
 		_data.WriteInt32(1)
-		if _err := fenceParcel.MarshalParcel(_data); _err != nil {
+		if _err := fenceParcel.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -195,7 +195,7 @@ func (p *OMXBufferSourceProxy) OnInputBufferEmptied(
 				_data.WriteInt32(bufferID)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := fenceParcel.MarshalParcel(_data); _err != nil {
+				if _err := fenceParcel.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}

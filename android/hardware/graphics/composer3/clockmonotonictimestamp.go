@@ -1,6 +1,7 @@
 package composer3
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -13,6 +14,7 @@ type ClockMonotonicTimestamp struct {
 var _ parcel.Parcelable = (*ClockMonotonicTimestamp)(nil)
 
 func (s *ClockMonotonicTimestamp) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

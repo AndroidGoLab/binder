@@ -11,6 +11,8 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: ILockSettings
       descriptor: com.android.internal.widget.ILockSettings
       methods:
@@ -20,17 +22,25 @@ interfaces:
             - name: key
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: value
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - UnsupportedAppUsage
         - name: setLong
@@ -39,17 +49,25 @@ interfaces:
             - name: key
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: value
               type:
                 name: long
+                binding:
+                    canonical: long
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - UnsupportedAppUsage
         - name: setString
@@ -58,17 +76,25 @@ interfaces:
             - name: key
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: value
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - UnsupportedAppUsage
         - name: getBoolean
@@ -77,17 +103,25 @@ interfaces:
             - name: key
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: defaultValue
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
           annotations:
             - UnsupportedAppUsage
         - name: getLong
@@ -96,17 +130,25 @@ interfaces:
             - name: key
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: defaultValue
               type:
                 name: long
+                binding:
+                    canonical: long
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: long
+            binding:
+                canonical: long
           annotations:
             - UnsupportedAppUsage
         - name: getString
@@ -115,17 +157,25 @@ interfaces:
             - name: key
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: defaultValue
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: String
+            binding:
+                canonical: String
           annotations:
             - UnsupportedAppUsage
         - name: setLockCredential
@@ -134,128 +184,216 @@ interfaces:
             - name: credential
               type:
                 name: LockscreenCredential
+                binding:
+                    canonical: com.android.internal.widget.LockscreenCredential
+                    package: com.android.internal.widget
+                    type: LockscreenCredential
               direction: in
             - name: savedCredential
               type:
                 name: LockscreenCredential
+                binding:
+                    canonical: com.android.internal.widget.LockscreenCredential
+                    package: com.android.internal.widget
+                    type: LockscreenCredential
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: resetKeyStore
           transaction_code_offset: 7
           params:
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: checkCredential
           transaction_code_offset: 8
           params:
             - name: credential
               type:
                 name: LockscreenCredential
+                binding:
+                    canonical: com.android.internal.widget.LockscreenCredential
+                    package: com.android.internal.widget
+                    type: LockscreenCredential
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: progressCallback
               type:
                 name: ICheckCredentialProgressCallback
+                binding:
+                    canonical: com.android.internal.widget.ICheckCredentialProgressCallback
+                    package: com.android.internal.widget
+                    type: ICheckCredentialProgressCallback
               direction: in
           return_type:
             name: VerifyCredentialResponse
+            binding:
+                canonical: com.android.internal.widget.VerifyCredentialResponse
+                package: com.android.internal.widget
+                type: VerifyCredentialResponse
         - name: verifyCredential
           transaction_code_offset: 9
           params:
             - name: credential
               type:
                 name: LockscreenCredential
+                binding:
+                    canonical: com.android.internal.widget.LockscreenCredential
+                    package: com.android.internal.widget
+                    type: LockscreenCredential
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: flags
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: VerifyCredentialResponse
+            binding:
+                canonical: com.android.internal.widget.VerifyCredentialResponse
+                package: com.android.internal.widget
+                type: VerifyCredentialResponse
         - name: verifyTiedProfileChallenge
           transaction_code_offset: 10
           params:
             - name: credential
               type:
                 name: LockscreenCredential
+                binding:
+                    canonical: com.android.internal.widget.LockscreenCredential
+                    package: com.android.internal.widget
+                    type: LockscreenCredential
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: flags
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: VerifyCredentialResponse
+            binding:
+                canonical: com.android.internal.widget.VerifyCredentialResponse
+                package: com.android.internal.widget
+                type: VerifyCredentialResponse
         - name: verifyGatekeeperPasswordHandle
           transaction_code_offset: 11
           params:
             - name: gatekeeperPasswordHandle
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: challenge
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: VerifyCredentialResponse
+            binding:
+                canonical: com.android.internal.widget.VerifyCredentialResponse
+                package: com.android.internal.widget
+                type: VerifyCredentialResponse
         - name: removeGatekeeperPasswordHandle
           transaction_code_offset: 12
           params:
             - name: gatekeeperPasswordHandle
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getCredentialType
           transaction_code_offset: 13
           params:
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: getPinLength
           transaction_code_offset: 14
           params:
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: refreshStoredPinLength
           transaction_code_offset: 15
           params:
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: getHashFactor
           transaction_code_offset: 16
           params:
             - name: currentCredential
               type:
                 name: LockscreenCredential
+                binding:
+                    canonical: com.android.internal.widget.LockscreenCredential
+                    package: com.android.internal.widget
+                    type: LockscreenCredential
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: setSeparateProfileChallengeEnabled
           transaction_code_offset: 17
@@ -263,239 +401,363 @@ interfaces:
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: enabled
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: managedUserPassword
               type:
                 name: LockscreenCredential
+                binding:
+                    canonical: com.android.internal.widget.LockscreenCredential
+                    package: com.android.internal.widget
+                    type: LockscreenCredential
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getSeparateProfileChallengeEnabled
           transaction_code_offset: 18
           params:
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: registerStrongAuthTracker
           transaction_code_offset: 19
           params:
             - name: tracker
               type:
                 name: IStrongAuthTracker
+                binding:
+                    canonical: android.app.trust.IStrongAuthTracker
+                    package: android.app.trust
+                    type: IStrongAuthTracker
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: unregisterStrongAuthTracker
           transaction_code_offset: 20
           params:
             - name: tracker
               type:
                 name: IStrongAuthTracker
+                binding:
+                    canonical: android.app.trust.IStrongAuthTracker
+                    package: android.app.trust
+                    type: IStrongAuthTracker
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: requireStrongAuth
           transaction_code_offset: 21
           params:
             - name: strongAuthReason
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: reportSuccessfulBiometricUnlock
           transaction_code_offset: 22
           params:
             - name: isStrongBiometric
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: scheduleNonStrongBiometricIdleTimeout
           transaction_code_offset: 23
           params:
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: systemReady
           transaction_code_offset: 24
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: userPresent
           transaction_code_offset: 25
           params:
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getStrongAuthForUser
           transaction_code_offset: 26
           params:
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: hasPendingEscrowToken
           transaction_code_offset: 27
           params:
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: initRecoveryServiceWithSigFile
           transaction_code_offset: 28
           params:
             - name: rootCertificateAlias
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: recoveryServiceCertFile
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: recoveryServiceSigFile
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getKeyChainSnapshot
           transaction_code_offset: 29
           return_type:
             name: KeyChainSnapshot
+            binding:
+                canonical: android.security.keystore.recovery.KeyChainSnapshot
+                package: android.security.keystore.recovery
+                type: KeyChainSnapshot
         - name: generateKey
           transaction_code_offset: 30
           params:
             - name: alias
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: String
+            binding:
+                canonical: String
         - name: generateKeyWithMetadata
           transaction_code_offset: 31
           params:
             - name: alias
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: metadata
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: String
+            binding:
+                canonical: String
         - name: importKey
           transaction_code_offset: 32
           params:
             - name: alias
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: keyBytes
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: String
+            binding:
+                canonical: String
         - name: importKeyWithMetadata
           transaction_code_offset: 33
           params:
             - name: alias
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: keyBytes
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: metadata
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: String
+            binding:
+                canonical: String
         - name: getKey
           transaction_code_offset: 34
           params:
             - name: alias
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: String
+            binding:
+                canonical: String
         - name: removeKey
           transaction_code_offset: 35
           params:
             - name: alias
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setSnapshotCreatedPendingIntent
           transaction_code_offset: 36
           params:
             - name: intent
               type:
                 name: PendingIntent
+                binding:
+                    canonical: android.app.PendingIntent
+                    package: android.app
+                    type: PendingIntent
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setServerParams
           transaction_code_offset: 37
           params:
             - name: serverParams
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setRecoveryStatus
           transaction_code_offset: 38
           params:
             - name: alias
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: status
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getRecoveryStatus
           transaction_code_offset: 39
           return_type:
             name: Map
+            binding:
+                canonical: Map
         - name: setRecoverySecretTypes
           transaction_code_offset: 40
           params:
             - name: secretTypes
               type:
                 name: int
+                binding:
+                    canonical: int
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getRecoverySecretTypes
           transaction_code_offset: 41
           return_type:
             name: int
+            binding:
+                canonical: int
             is_array: true
         - name: startRecoverySessionWithCertPath
           transaction_code_offset: 42
@@ -503,33 +765,53 @@ interfaces:
             - name: sessionId
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: rootCertificateAlias
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: verifierCertPath
               type:
                 name: RecoveryCertPath
+                binding:
+                    canonical: android.security.keystore.recovery.RecoveryCertPath
+                    package: android.security.keystore.recovery
+                    type: RecoveryCertPath
               direction: in
             - name: vaultParams
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: vaultChallenge
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: secrets
               type:
                 name: List
+                binding:
+                    canonical: List
                 type_args:
                     - name: KeyChainProtectionParams
+                      binding:
+                        canonical: android.security.keystore.recovery.KeyChainProtectionParams
+                        package: android.security.keystore.recovery
+                        type: KeyChainProtectionParams
               direction: in
           return_type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: recoverKeyChainSnapshot
           transaction_code_offset: 43
@@ -537,144 +819,226 @@ interfaces:
             - name: sessionId
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: recoveryKeyBlob
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: applicationKeys
               type:
                 name: List
+                binding:
+                    canonical: List
                 type_args:
                     - name: WrappedApplicationKey
+                      binding:
+                        canonical: android.security.keystore.recovery.WrappedApplicationKey
+                        package: android.security.keystore.recovery
+                        type: WrappedApplicationKey
               direction: in
           return_type:
             name: Map
+            binding:
+                canonical: Map
         - name: closeSession
           transaction_code_offset: 44
           params:
             - name: sessionId
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: startRemoteLockscreenValidation
           transaction_code_offset: 45
           return_type:
             name: RemoteLockscreenValidationSession
+            binding:
+                canonical: android.app.RemoteLockscreenValidationSession
+                package: android.app
+                type: RemoteLockscreenValidationSession
         - name: validateRemoteLockscreen
           transaction_code_offset: 46
           params:
             - name: encryptedCredential
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: RemoteLockscreenValidationResult
+            binding:
+                canonical: android.app.RemoteLockscreenValidationResult
+                package: android.app
+                type: RemoteLockscreenValidationResult
         - name: hasSecureLockScreen
           transaction_code_offset: 47
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: tryUnlockWithCachedUnifiedChallenge
           transaction_code_offset: 48
           params:
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: removeCachedUnifiedChallenge
           transaction_code_offset: 49
           params:
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: registerWeakEscrowTokenRemovedListener
           transaction_code_offset: 50
           params:
             - name: listener
               type:
                 name: IWeakEscrowTokenRemovedListener
+                binding:
+                    canonical: com.android.internal.widget.IWeakEscrowTokenRemovedListener
+                    package: com.android.internal.widget
+                    type: IWeakEscrowTokenRemovedListener
               direction: in
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: unregisterWeakEscrowTokenRemovedListener
           transaction_code_offset: 51
           params:
             - name: listener
               type:
                 name: IWeakEscrowTokenRemovedListener
+                binding:
+                    canonical: com.android.internal.widget.IWeakEscrowTokenRemovedListener
+                    package: com.android.internal.widget
+                    type: IWeakEscrowTokenRemovedListener
               direction: in
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: addWeakEscrowToken
           transaction_code_offset: 52
           params:
             - name: token
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: callback
               type:
                 name: IWeakEscrowTokenActivatedListener
+                binding:
+                    canonical: com.android.internal.widget.IWeakEscrowTokenActivatedListener
+                    package: com.android.internal.widget
+                    type: IWeakEscrowTokenActivatedListener
               direction: in
           return_type:
             name: long
+            binding:
+                canonical: long
         - name: removeWeakEscrowToken
           transaction_code_offset: 53
           params:
             - name: handle
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: isWeakEscrowTokenActive
           transaction_code_offset: 54
           params:
             - name: handle
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: isWeakEscrowTokenValid
           transaction_code_offset: 55
           params:
             - name: handle
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: token
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: unlockUserKeyIfUnsecured
           transaction_code_offset: 56
           params:
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IRemoteViewsFactory
       descriptor: com.android.internal.widget.IRemoteViewsFactory
       methods:
@@ -682,6 +1046,8 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - UnsupportedAppUsage
         - name: onDataSetChangedAsync
@@ -689,6 +1055,8 @@ interfaces:
           oneway: true
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onDestroy
           transaction_code_offset: 2
           oneway: true
@@ -696,13 +1064,21 @@ interfaces:
             - name: intent
               type:
                 name: Intent
+                binding:
+                    canonical: android.content.Intent
+                    package: android.content
+                    type: Intent
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getCount
           transaction_code_offset: 3
           return_type:
             name: int
+            binding:
+                canonical: int
           annotations:
             - UnsupportedAppUsage
         - name: getViewAt
@@ -711,20 +1087,32 @@ interfaces:
             - name: position
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: RemoteViews
+            binding:
+                canonical: android.widget.RemoteViews
+                package: android.widget
+                type: RemoteViews
           annotations:
             - UnsupportedAppUsage
         - name: getLoadingView
           transaction_code_offset: 5
           return_type:
             name: RemoteViews
+            binding:
+                canonical: android.widget.RemoteViews
+                package: android.widget
+                type: RemoteViews
           annotations:
             - UnsupportedAppUsage
         - name: getViewTypeCount
           transaction_code_offset: 6
           return_type:
             name: int
+            binding:
+                canonical: int
           annotations:
             - UnsupportedAppUsage
         - name: getItemId
@@ -733,26 +1121,38 @@ interfaces:
             - name: position
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: long
+            binding:
+                canonical: long
           annotations:
             - UnsupportedAppUsage
         - name: hasStableIds
           transaction_code_offset: 8
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
           annotations:
             - UnsupportedAppUsage
         - name: isCreated
           transaction_code_offset: 9
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
           annotations:
             - UnsupportedAppUsage
         - name: getRemoteCollectionItems
           transaction_code_offset: 10
           return_type:
             name: RemoteViews.RemoteCollectionItems
+            binding:
+                canonical: android.widget.RemoteViews.RemoteCollectionItems
+                package: android.widget
+                type: RemoteViews.RemoteCollectionItems
     - name: IWeakEscrowTokenActivatedListener
       descriptor: com.android.internal.widget.IWeakEscrowTokenActivatedListener
       oneway: true
@@ -763,11 +1163,17 @@ interfaces:
             - name: handle
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IWeakEscrowTokenRemovedListener
       descriptor: com.android.internal.widget.IWeakEscrowTokenRemovedListener
       oneway: true
@@ -778,11 +1184,17 @@ interfaces:
             - name: handle
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
 parcelables:
     - name: LockscreenCredential
       java_wire_format:

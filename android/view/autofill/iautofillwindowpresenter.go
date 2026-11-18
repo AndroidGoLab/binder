@@ -57,18 +57,18 @@ func (p *AutofillWindowPresenterProxy) Show(
 	_data.WriteInterfaceToken(DescriptorIAutofillWindowPresenter)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAutofillWindowPresenter, MethodIAutofillWindowPresenterShow)
 	_compiledDescs := []string{
-		"LWindowManager/LayoutParams;",
+		"Landroid/view/WindowManager$LayoutParams;",
 		"Landroid/graphics/Rect;",
 		"Z",
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := p_.MarshalParcel(_data); _err != nil {
+		if _err := p_.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := transitionEpicenter.MarshalParcel(_data); _err != nil {
+		if _err := transitionEpicenter.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteBool(fitsSystemWindows)
@@ -79,12 +79,12 @@ func (p *AutofillWindowPresenterProxy) Show(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := p_.MarshalParcel(_data); _err != nil {
+				if _err := p_.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := transitionEpicenter.MarshalParcel(_data); _err != nil {
+				if _err := transitionEpicenter.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
@@ -117,7 +117,7 @@ func (p *AutofillWindowPresenterProxy) Hide(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := transitionEpicenter.MarshalParcel(_data); _err != nil {
+		if _err := transitionEpicenter.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -126,7 +126,7 @@ func (p *AutofillWindowPresenterProxy) Hide(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := transitionEpicenter.MarshalParcel(_data); _err != nil {
+				if _err := transitionEpicenter.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}

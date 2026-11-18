@@ -52,6 +52,10 @@ func (p *SipTransportProxy) CreateSipDelegate(
 	mc ISipDelegateMessageCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISipTransport)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISipTransport, MethodISipTransportCreateSipDelegate)
@@ -64,11 +68,15 @@ func (p *SipTransportProxy) CreateSipDelegate(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(subId)
 		_data.WriteInt32(1)
-		if _err := request.MarshalParcel(_data); _err != nil {
+		if _err := request.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		binder.WriteBinderToParcel(ctx, _data, dc.AsBinder(), p.Remote.Transport())
-		binder.WriteBinderToParcel(ctx, _data, mc.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(dc), p.Remote.Transport()); _err != nil {
+			return _err
+		}
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(mc), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -77,13 +85,17 @@ func (p *SipTransportProxy) CreateSipDelegate(
 				_data.WriteInt32(subId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := request.MarshalParcel(_data); _err != nil {
+				if _err := request.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
-				binder.WriteBinderToParcel(ctx, _data, dc.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(dc), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 3:
-				binder.WriteBinderToParcel(ctx, _data, mc.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(mc), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -103,6 +115,10 @@ func (p *SipTransportProxy) DestroySipDelegate(
 	reason int32,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISipTransport)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISipTransport, MethodISipTransportDestroySipDelegate)
@@ -111,14 +127,18 @@ func (p *SipTransportProxy) DestroySipDelegate(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, delegate.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(delegate), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(reason)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, delegate.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(delegate), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(reason)
 			}
@@ -176,30 +196,36 @@ func (s *SipTransportStub) OnTransaction(
 		}
 		var _arg_dc ISipDelegateStateCallback
 		{
-			_dcHandle, _err := _data.ReadStrongBinder()
+			_dcBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_dc = NewSipDelegateStateCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _dcHandle))
+			if _dcBinder != nil {
+				_arg_dc = NewSipDelegateStateCallbackProxy(_dcBinder)
+			}
 		}
 		var _arg_mc ISipDelegateMessageCallback
 		{
-			_mcHandle, _err := _data.ReadStrongBinder()
+			_mcBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_mc = NewSipDelegateMessageCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _mcHandle))
+			if _mcBinder != nil {
+				_arg_mc = NewSipDelegateMessageCallbackProxy(_mcBinder)
+			}
 		}
 		_err = s.Impl.CreateSipDelegate(ctx, _arg_subId, _arg_request, _arg_dc, _arg_mc)
 		return nil, _err
 	case TransactionISipTransportDestroySipDelegate:
 		var _arg_delegate ISipDelegate
 		{
-			_delegateHandle, _err := _data.ReadStrongBinder()
+			_delegateBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_delegate = NewSipDelegateProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _delegateHandle))
+			if _delegateBinder != nil {
+				_arg_delegate = NewSipDelegateProxy(_delegateBinder)
+			}
 		}
 		_arg_reason, _err := _data.ReadInt32()
 		if _err != nil {

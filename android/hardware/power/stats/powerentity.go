@@ -1,6 +1,7 @@
 package stats
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,6 +16,7 @@ type PowerEntity struct {
 var _ parcel.Parcelable = (*PowerEntity)(nil)
 
 func (s *PowerEntity) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -26,7 +28,7 @@ func (s *PowerEntity) MarshalParcel(
 		p.WriteInt32(int32(len(s.States)))
 		for _, _item := range s.States {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}

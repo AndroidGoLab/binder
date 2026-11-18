@@ -1,6 +1,7 @@
 package credentials
 
 import (
+	"context"
 	types "github.com/AndroidGoLab/binder/android/app/types"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -17,6 +18,7 @@ type PrepareGetCredentialResponseInternal struct {
 var _ parcel.Parcelable = (*PrepareGetCredentialResponseInternal)(nil)
 
 func (s *PrepareGetCredentialResponseInternal) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteBool(s.HasQueryApiPermission)
@@ -25,7 +27,7 @@ func (s *PrepareGetCredentialResponseInternal) MarshalParcel(
 	p.WriteBool(s.HasRemoteResults)
 	if s.PendingIntent != nil {
 		p.WriteInt32(1)
-		if _err := s.PendingIntent.MarshalParcel(p); _err != nil {
+		if _err := s.PendingIntent.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {

@@ -119,6 +119,8 @@ func newCmdAndroidHardwareDrmICryptoPlugin_Decrypt() *cobra.Command {
 				}
 			}
 			flagArgs.Offset, _ = cmd.Flags().GetInt64("args-offset")
+			_args_destination_tag, _ := cmd.Flags().GetInt32("args-destination-tag")
+			flagArgs.Destination.Tag = drm.DestinationBufferTag(_args_destination_tag)
 			flagArgs.Destination.NonsecureMemory.BufferId, _ = cmd.Flags().GetInt32("args-destination-nonsecure-memory-buffer-id")
 			flagArgs.Destination.NonsecureMemory.Offset, _ = cmd.Flags().GetInt64("args-destination-nonsecure-memory-offset")
 			flagArgs.Destination.NonsecureMemory.Size, _ = cmd.Flags().GetInt64("args-destination-nonsecure-memory-size")
@@ -185,6 +187,7 @@ func newCmdAndroidHardwareDrmICryptoPlugin_Decrypt() *cobra.Command {
 	cmd.Flags().String("args-source-handle-fds", "", "args-source-handle.Fds (comma-separated int32)")
 	cmd.Flags().String("args-source-handle-ints", "", "args-source-handle.Ints (comma-separated int32)")
 	cmd.Flags().Int64("args-offset", 0, "args.Offset (int64)")
+	cmd.Flags().Int32("args-destination-tag", 0, "args-destination.Tag (enum)")
 	cmd.Flags().Int32("args-destination-nonsecure-memory-buffer-id", 0, "args-destination-nonsecure-memory.BufferId (int32)")
 	cmd.Flags().Int64("args-destination-nonsecure-memory-offset", 0, "args-destination-nonsecure-memory.Offset (int64)")
 	cmd.Flags().Int64("args-destination-nonsecure-memory-size", 0, "args-destination-nonsecure-memory.Size (int64)")
@@ -487,7 +490,7 @@ func newCmdAndroidHardwareDrmIDrmFactory() *cobra.Command {
 func newCmdAndroidHardwareDrmIDrmFactory_CreateDrmPlugin() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "create-drm-plugin",
-		Short: "Call CreateDrmPlugin(uuid Uuid, appPackageName string) -> AndroidHardwareDrmIDrmPlugin",
+		Short: "Call CreateDrmPlugin(uuid Uuid, appPackageName string) -> IDrmPlugin",
 		RunE: func(cmd *cobra.Command, args []string) error {
 			ctx := context.Background()
 
@@ -547,7 +550,7 @@ func newCmdAndroidHardwareDrmIDrmFactory_CreateDrmPlugin() *cobra.Command {
 func newCmdAndroidHardwareDrmIDrmFactory_CreateCryptoPlugin() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "create-crypto-plugin",
-		Short: "Call CreateCryptoPlugin(uuid Uuid, initData []byte) -> AndroidHardwareDrmICryptoPlugin",
+		Short: "Call CreateCryptoPlugin(uuid Uuid, initData []byte) -> ICryptoPlugin",
 		RunE: func(cmd *cobra.Command, args []string) error {
 			ctx := context.Background()
 

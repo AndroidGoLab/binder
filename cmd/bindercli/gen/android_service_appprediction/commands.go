@@ -48,7 +48,7 @@ func newCmdAndroidServiceApppredictionIPredictionService() *cobra.Command {
 func newCmdAndroidServiceApppredictionIPredictionService_OnCreatePredictionSession() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "on-create-prediction-session",
-		Short: "Call OnCreatePredictionSession(context AppPredictionContext, sessionId AppPredictionSessionId)",
+		Short: "Call OnCreatePredictionSession(context_ AppPredictionContext, sessionId AppPredictionSessionId)",
 		RunE: func(cmd *cobra.Command, args []string) error {
 			ctx := context.Background()
 
@@ -71,11 +71,11 @@ func newCmdAndroidServiceApppredictionIPredictionService_OnCreatePredictionSessi
 
 			svcProxy := appprediction.NewPredictionServiceProxy(svc)
 
-			var flagContext prediction.AppPredictionContext
+			var flagContext_ prediction.AppPredictionContext
 
 			var flagSessionId prediction.AppPredictionSessionId
 
-			err = svcProxy.OnCreatePredictionSession(ctx, flagContext, flagSessionId)
+			err = svcProxy.OnCreatePredictionSession(ctx, flagContext_, flagSessionId)
 			if err != nil {
 				return err
 			}

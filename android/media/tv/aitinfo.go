@@ -1,6 +1,7 @@
 package tv
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type AitInfo struct {
 var _ parcel.Parcelable = (*AitInfo)(nil)
 
 func (s *AitInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.Type)

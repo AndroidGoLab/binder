@@ -9,3 +9,18 @@ import (
 type IVisualQueryDetectionVoiceInteractionCallback interface {
 	AsBinder() binder.IBinder
 }
+type VisualQueryDetectionVoiceInteractionCallbackProxy struct {
+	Remote binder.IBinder
+}
+
+func NewVisualQueryDetectionVoiceInteractionCallbackProxy(
+	remote binder.IBinder,
+) *VisualQueryDetectionVoiceInteractionCallbackProxy {
+	return &VisualQueryDetectionVoiceInteractionCallbackProxy{Remote: remote}
+}
+
+func (p *VisualQueryDetectionVoiceInteractionCallbackProxy) AsBinder() binder.IBinder {
+	return p.Remote
+}
+
+var _ IVisualQueryDetectionVoiceInteractionCallback = (*VisualQueryDetectionVoiceInteractionCallbackProxy)(nil)

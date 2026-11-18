@@ -1,6 +1,7 @@
 package textclassifier
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -16,6 +17,7 @@ type TextSelection struct {
 var _ parcel.Parcelable = (*TextSelection)(nil)
 
 func (s *TextSelection) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.StartIndex)
@@ -25,7 +27,7 @@ func (s *TextSelection) MarshalParcel(
 	p.WriteInt32(-1) // null Extras
 	if s.TextClassification != nil {
 		p.WriteInt32(1)
-		if _err := s.TextClassification.MarshalParcel(p); _err != nil {
+		if _err := s.TextClassification.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {

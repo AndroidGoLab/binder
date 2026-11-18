@@ -8,9 +8,15 @@ parcelables:
         - name: providerId
           type:
             name: long
+            binding:
+                canonical: long
         - name: vendorTagSections
           type:
             name: VendorTagSection
+            binding:
+                canonical: android.frameworks.cameraservice.common.VendorTagSection
+                package: android.frameworks.cameraservice.common
+                type: VendorTagSection
             is_array: true
       annotations:
         - VintfStability
@@ -19,12 +25,20 @@ parcelables:
         - name: tagId
           type:
             name: long
+            binding:
+                canonical: long
         - name: tagName
           type:
             name: String
+            binding:
+                canonical: String
         - name: tagType
           type:
             name: CameraMetadataType
+            binding:
+                canonical: android.frameworks.cameraservice.common.CameraMetadataType
+                package: android.frameworks.cameraservice.common
+                type: CameraMetadataType
       annotations:
         - VintfStability
     - name: VendorTagSection
@@ -32,9 +46,15 @@ parcelables:
         - name: sectionName
           type:
             name: String
+            binding:
+                canonical: String
         - name: tags
           type:
             name: VendorTag
+            binding:
+                canonical: android.frameworks.cameraservice.common.VendorTag
+                package: android.frameworks.cameraservice.common
+                type: VendorTag
             is_array: true
       annotations:
         - VintfStability

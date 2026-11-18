@@ -12,41 +12,63 @@ interfaces:
             - name: source
               type:
                 name: ParcelFileDescriptor
+                binding:
+                    canonical: ParcelFileDescriptor
               direction: in
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: removePages
           transaction_code_offset: 1
           params:
             - name: pages
               type:
                 name: PageRange
+                binding:
+                    canonical: android.print.PageRange
+                    package: android.print
+                    type: PageRange
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: applyPrintAttributes
           transaction_code_offset: 2
           params:
             - name: attributes
               type:
                 name: PrintAttributes
+                binding:
+                    canonical: android.print.PrintAttributes
+                    package: android.print
+                    type: PrintAttributes
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: write
           transaction_code_offset: 3
           params:
             - name: destination
               type:
                 name: ParcelFileDescriptor
+                binding:
+                    canonical: ParcelFileDescriptor
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: closeDocument
           transaction_code_offset: 4
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IPdfRenderer
       descriptor: com.android.printspooler.renderer.IPdfRenderer
       methods:
@@ -56,9 +78,13 @@ interfaces:
             - name: source
               type:
                 name: ParcelFileDescriptor
+                binding:
+                    canonical: ParcelFileDescriptor
               direction: in
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: renderPage
           transaction_code_offset: 1
           oneway: true
@@ -66,24 +92,40 @@ interfaces:
             - name: pageIndex
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: bitmapWidth
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: bitmapHeight
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: attributes
               type:
                 name: PrintAttributes
+                binding:
+                    canonical: android.print.PrintAttributes
+                    package: android.print
+                    type: PrintAttributes
               direction: in
             - name: destination
               type:
                 name: ParcelFileDescriptor
+                binding:
+                    canonical: ParcelFileDescriptor
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: closeDocument
           transaction_code_offset: 2
           oneway: true
           return_type:
             name: void
+            binding:
+                canonical: void

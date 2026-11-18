@@ -45,6 +45,10 @@ func (p *TaskFragmentOrganizerProxy) OnTransactionReady(
 	transaction TaskFragmentTransaction,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITaskFragmentOrganizer)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITaskFragmentOrganizer, MethodITaskFragmentOrganizerOnTransactionReady)
@@ -53,7 +57,7 @@ func (p *TaskFragmentOrganizerProxy) OnTransactionReady(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := transaction.MarshalParcel(_data); _err != nil {
+		if _err := transaction.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -62,7 +66,7 @@ func (p *TaskFragmentOrganizerProxy) OnTransactionReady(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := transaction.MarshalParcel(_data); _err != nil {
+				if _err := transaction.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}

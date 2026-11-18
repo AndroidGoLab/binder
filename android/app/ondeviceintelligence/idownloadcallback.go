@@ -133,7 +133,7 @@ func (p *DownloadCallbackProxy) OnDownloadFailed(
 		_data.WriteInt32(failureStatus)
 		_data.WriteString16(errorMessage)
 		_data.WriteInt32(1)
-		if _err := errorParams.MarshalParcel(_data); _err != nil {
+		if _err := errorParams.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -146,7 +146,7 @@ func (p *DownloadCallbackProxy) OnDownloadFailed(
 				_data.WriteString16(errorMessage)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := errorParams.MarshalParcel(_data); _err != nil {
+				if _err := errorParams.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -175,7 +175,7 @@ func (p *DownloadCallbackProxy) OnDownloadCompleted(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := downloadParams.MarshalParcel(_data); _err != nil {
+		if _err := downloadParams.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -184,7 +184,7 @@ func (p *DownloadCallbackProxy) OnDownloadCompleted(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := downloadParams.MarshalParcel(_data); _err != nil {
+				if _err := downloadParams.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}

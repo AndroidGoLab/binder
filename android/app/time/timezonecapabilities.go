@@ -1,6 +1,7 @@
 package time
 
 import (
+	"context"
 	os "github.com/AndroidGoLab/binder/android/os"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -18,9 +19,10 @@ type TimeZoneCapabilities struct {
 var _ parcel.Parcelable = (*TimeZoneCapabilities)(nil)
 
 func (s *TimeZoneCapabilities) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
-	if _err := s.UserHandle.MarshalParcel(p); _err != nil {
+	if _err := s.UserHandle.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(s.ConfigureAutoDetectionEnabledCapability)

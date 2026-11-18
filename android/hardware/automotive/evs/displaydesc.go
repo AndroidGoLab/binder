@@ -1,6 +1,7 @@
 package evs
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -17,6 +18,7 @@ type DisplayDesc struct {
 var _ parcel.Parcelable = (*DisplayDesc)(nil)
 
 func (s *DisplayDesc) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

@@ -1,6 +1,7 @@
 package cardemulation
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type AidGroup struct {
 var _ parcel.Parcelable = (*AidGroup)(nil)
 
 func (s *AidGroup) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteString(s.Category)

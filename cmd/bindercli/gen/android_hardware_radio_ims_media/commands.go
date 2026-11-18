@@ -36,8 +36,64 @@ func newCmdAndroidHardwareRadioImsMediaIImsMedia() *cobra.Command {
 		Short: "android.hardware.radio.ims.media.IImsMedia methods",
 	}
 
+	cmd.AddCommand(newCmdAndroidHardwareRadioImsMediaIImsMedia_SetListener())
 	cmd.AddCommand(newCmdAndroidHardwareRadioImsMediaIImsMedia_OpenSession())
 	cmd.AddCommand(newCmdAndroidHardwareRadioImsMediaIImsMedia_CloseSession())
+
+	return cmd
+}
+
+func newCmdAndroidHardwareRadioImsMediaIImsMedia_SetListener() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-listener",
+		Short: "Call SetListener(mediaListener IImsMediaListener)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.hardware.radio.ims.media.IImsMedia")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := media.NewImsMediaProxy(svc)
+
+			flagMediaListenerName, err := cmd.Flags().GetString("mediaListener")
+			if err != nil {
+				return fmt.Errorf("reading flag mediaListener: %w", err)
+			}
+			flagMediaListenerBinder, err := conn.GetService(ctx, flagMediaListenerName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for mediaListener: %w", flagMediaListenerName, err)
+			}
+			var flagMediaListener media.IImsMediaListener = media.NewImsMediaListenerProxy(flagMediaListenerBinder)
+
+			err = svcProxy.SetListener(ctx, flagMediaListener)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("mediaListener", "", "mediaListener (service name for IImsMediaListener)")
+	_ = cmd.MarkFlagRequired("mediaListener")
 
 	return cmd
 }
@@ -96,6 +152,8 @@ func newCmdAndroidHardwareRadioImsMediaIImsMedia_OpenSession() *cobra.Command {
 			flagConfig.SessionParams.CodecParams.TxPayloadTypeNumber, _ = cmd.Flags().GetUint8("config-session-params-codec-params-tx-payload-type-number")
 			flagConfig.SessionParams.CodecParams.SamplingRateKHz, _ = cmd.Flags().GetUint8("config-session-params-codec-params-sampling-rate-k-hz")
 			flagConfig.SessionParams.CodecParams.DtxEnabled, _ = cmd.Flags().GetBool("config-session-params-codec-params-dtx-enabled")
+			_config_session_params_codec_params_codec_specific_params_tag, _ := cmd.Flags().GetInt32("config-session-params-codec-params-codec-specific-params-tag")
+			flagConfig.SessionParams.CodecParams.CodecSpecificParams.Tag = media.CodecSpecificParamsTag(_config_session_params_codec_params_codec_specific_params_tag)
 			if _config_session_params_codec_params_codec_specific_params_amr, _ := cmd.Flags().GetString("config-session-params-codec-params-codec-specific-params-amr"); _config_session_params_codec_params_codec_specific_params_amr != "" {
 				if _err := json.Unmarshal([]byte(_config_session_params_codec_params_codec_specific_params_amr), &flagConfig.SessionParams.CodecParams.CodecSpecificParams.Amr); _err != nil {
 					return fmt.Errorf("invalid JSON for config-session-params-codec-params-codec-specific-params-amr: %w", _err)
@@ -110,11 +168,15 @@ func newCmdAndroidHardwareRadioImsMediaIImsMedia_OpenSession() *cobra.Command {
 			flagConfig.RtcpConfig.TransmitPort, _ = cmd.Flags().GetInt32("config-rtcp-config-transmit-port")
 			flagConfig.RtcpConfig.TransmitIntervalSec, _ = cmd.Flags().GetInt32("config-rtcp-config-transmit-interval-sec")
 			flagConfig.RtcpConfig.RtcpXrBlocks, _ = cmd.Flags().GetInt32("config-rtcp-config-rtcp-xr-blocks")
+			_config_anbr_mode_params_anbr_uplink_mode_tag, _ := cmd.Flags().GetInt32("config-anbr-mode-params-anbr-uplink-mode-tag")
+			flagConfig.AnbrModeParams.AnbrUplinkMode.Tag = media.CodecModeTag(_config_anbr_mode_params_anbr_uplink_mode_tag)
 			flagConfig.AnbrModeParams.AnbrUplinkMode.Noinit, _ = cmd.Flags().GetBool("config-anbr-mode-params-anbr-uplink-mode-noinit")
 			_config_anbr_mode_params_anbr_uplink_mode_amr, _ := cmd.Flags().GetInt32("config-anbr-mode-params-anbr-uplink-mode-amr")
 			flagConfig.AnbrModeParams.AnbrUplinkMode.Amr = media.AmrMode(_config_anbr_mode_params_anbr_uplink_mode_amr)
 			_config_anbr_mode_params_anbr_uplink_mode_evs, _ := cmd.Flags().GetInt32("config-anbr-mode-params-anbr-uplink-mode-evs")
 			flagConfig.AnbrModeParams.AnbrUplinkMode.Evs = media.EvsMode(_config_anbr_mode_params_anbr_uplink_mode_evs)
+			_config_anbr_mode_params_anbr_downlink_mode_tag, _ := cmd.Flags().GetInt32("config-anbr-mode-params-anbr-downlink-mode-tag")
+			flagConfig.AnbrModeParams.AnbrDownlinkMode.Tag = media.CodecModeTag(_config_anbr_mode_params_anbr_downlink_mode_tag)
 			flagConfig.AnbrModeParams.AnbrDownlinkMode.Noinit, _ = cmd.Flags().GetBool("config-anbr-mode-params-anbr-downlink-mode-noinit")
 			_config_anbr_mode_params_anbr_downlink_mode_amr, _ := cmd.Flags().GetInt32("config-anbr-mode-params-anbr-downlink-mode-amr")
 			flagConfig.AnbrModeParams.AnbrDownlinkMode.Amr = media.AmrMode(_config_anbr_mode_params_anbr_downlink_mode_amr)
@@ -154,15 +216,18 @@ func newCmdAndroidHardwareRadioImsMediaIImsMedia_OpenSession() *cobra.Command {
 	cmd.Flags().Uint8("config-session-params-codec-params-tx-payload-type-number", 0, "config-session-params-codec-params.TxPayloadTypeNumber (byte)")
 	cmd.Flags().Uint8("config-session-params-codec-params-sampling-rate-k-hz", 0, "config-session-params-codec-params.SamplingRateKHz (byte)")
 	cmd.Flags().Bool("config-session-params-codec-params-dtx-enabled", false, "config-session-params-codec-params.DtxEnabled (bool)")
+	cmd.Flags().Int32("config-session-params-codec-params-codec-specific-params-tag", 0, "config-session-params-codec-params-codec-specific-params.Tag (enum)")
 	cmd.Flags().String("config-session-params-codec-params-codec-specific-params-amr", "", "config-session-params-codec-params-codec-specific-params-amr (JSON)")
 	cmd.Flags().String("config-session-params-codec-params-codec-specific-params-evs", "", "config-session-params-codec-params-codec-specific-params-evs (JSON)")
 	cmd.Flags().String("config-rtcp-config-canonical-name", "", "config-rtcp-config.CanonicalName (string)")
 	cmd.Flags().Int32("config-rtcp-config-transmit-port", 0, "config-rtcp-config.TransmitPort (int32)")
 	cmd.Flags().Int32("config-rtcp-config-transmit-interval-sec", 0, "config-rtcp-config.TransmitIntervalSec (int32)")
 	cmd.Flags().Int32("config-rtcp-config-rtcp-xr-blocks", 0, "config-rtcp-config.RtcpXrBlocks (int32)")
+	cmd.Flags().Int32("config-anbr-mode-params-anbr-uplink-mode-tag", 0, "config-anbr-mode-params-anbr-uplink-mode.Tag (enum)")
 	cmd.Flags().Bool("config-anbr-mode-params-anbr-uplink-mode-noinit", false, "config-anbr-mode-params-anbr-uplink-mode.Noinit (bool)")
 	cmd.Flags().Int32("config-anbr-mode-params-anbr-uplink-mode-amr", 0, "config-anbr-mode-params-anbr-uplink-mode.Amr (enum)")
 	cmd.Flags().Int32("config-anbr-mode-params-anbr-uplink-mode-evs", 0, "config-anbr-mode-params-anbr-uplink-mode.Evs (enum)")
+	cmd.Flags().Int32("config-anbr-mode-params-anbr-downlink-mode-tag", 0, "config-anbr-mode-params-anbr-downlink-mode.Tag (enum)")
 	cmd.Flags().Bool("config-anbr-mode-params-anbr-downlink-mode-noinit", false, "config-anbr-mode-params-anbr-downlink-mode.Noinit (bool)")
 	cmd.Flags().Int32("config-anbr-mode-params-anbr-downlink-mode-amr", 0, "config-anbr-mode-params-anbr-downlink-mode.Amr (enum)")
 	cmd.Flags().Int32("config-anbr-mode-params-anbr-downlink-mode-evs", 0, "config-anbr-mode-params-anbr-downlink-mode.Evs (enum)")
@@ -521,6 +586,8 @@ func newCmdAndroidHardwareRadioImsMediaIImsMediaSession_ModifySession() *cobra.C
 			flagConfig.SessionParams.CodecParams.TxPayloadTypeNumber, _ = cmd.Flags().GetUint8("config-session-params-codec-params-tx-payload-type-number")
 			flagConfig.SessionParams.CodecParams.SamplingRateKHz, _ = cmd.Flags().GetUint8("config-session-params-codec-params-sampling-rate-k-hz")
 			flagConfig.SessionParams.CodecParams.DtxEnabled, _ = cmd.Flags().GetBool("config-session-params-codec-params-dtx-enabled")
+			_config_session_params_codec_params_codec_specific_params_tag, _ := cmd.Flags().GetInt32("config-session-params-codec-params-codec-specific-params-tag")
+			flagConfig.SessionParams.CodecParams.CodecSpecificParams.Tag = media.CodecSpecificParamsTag(_config_session_params_codec_params_codec_specific_params_tag)
 			if _config_session_params_codec_params_codec_specific_params_amr, _ := cmd.Flags().GetString("config-session-params-codec-params-codec-specific-params-amr"); _config_session_params_codec_params_codec_specific_params_amr != "" {
 				if _err := json.Unmarshal([]byte(_config_session_params_codec_params_codec_specific_params_amr), &flagConfig.SessionParams.CodecParams.CodecSpecificParams.Amr); _err != nil {
 					return fmt.Errorf("invalid JSON for config-session-params-codec-params-codec-specific-params-amr: %w", _err)
@@ -535,11 +602,15 @@ func newCmdAndroidHardwareRadioImsMediaIImsMediaSession_ModifySession() *cobra.C
 			flagConfig.RtcpConfig.TransmitPort, _ = cmd.Flags().GetInt32("config-rtcp-config-transmit-port")
 			flagConfig.RtcpConfig.TransmitIntervalSec, _ = cmd.Flags().GetInt32("config-rtcp-config-transmit-interval-sec")
 			flagConfig.RtcpConfig.RtcpXrBlocks, _ = cmd.Flags().GetInt32("config-rtcp-config-rtcp-xr-blocks")
+			_config_anbr_mode_params_anbr_uplink_mode_tag, _ := cmd.Flags().GetInt32("config-anbr-mode-params-anbr-uplink-mode-tag")
+			flagConfig.AnbrModeParams.AnbrUplinkMode.Tag = media.CodecModeTag(_config_anbr_mode_params_anbr_uplink_mode_tag)
 			flagConfig.AnbrModeParams.AnbrUplinkMode.Noinit, _ = cmd.Flags().GetBool("config-anbr-mode-params-anbr-uplink-mode-noinit")
 			_config_anbr_mode_params_anbr_uplink_mode_amr, _ := cmd.Flags().GetInt32("config-anbr-mode-params-anbr-uplink-mode-amr")
 			flagConfig.AnbrModeParams.AnbrUplinkMode.Amr = media.AmrMode(_config_anbr_mode_params_anbr_uplink_mode_amr)
 			_config_anbr_mode_params_anbr_uplink_mode_evs, _ := cmd.Flags().GetInt32("config-anbr-mode-params-anbr-uplink-mode-evs")
 			flagConfig.AnbrModeParams.AnbrUplinkMode.Evs = media.EvsMode(_config_anbr_mode_params_anbr_uplink_mode_evs)
+			_config_anbr_mode_params_anbr_downlink_mode_tag, _ := cmd.Flags().GetInt32("config-anbr-mode-params-anbr-downlink-mode-tag")
+			flagConfig.AnbrModeParams.AnbrDownlinkMode.Tag = media.CodecModeTag(_config_anbr_mode_params_anbr_downlink_mode_tag)
 			flagConfig.AnbrModeParams.AnbrDownlinkMode.Noinit, _ = cmd.Flags().GetBool("config-anbr-mode-params-anbr-downlink-mode-noinit")
 			_config_anbr_mode_params_anbr_downlink_mode_amr, _ := cmd.Flags().GetInt32("config-anbr-mode-params-anbr-downlink-mode-amr")
 			flagConfig.AnbrModeParams.AnbrDownlinkMode.Amr = media.AmrMode(_config_anbr_mode_params_anbr_downlink_mode_amr)
@@ -574,15 +645,18 @@ func newCmdAndroidHardwareRadioImsMediaIImsMediaSession_ModifySession() *cobra.C
 	cmd.Flags().Uint8("config-session-params-codec-params-tx-payload-type-number", 0, "config-session-params-codec-params.TxPayloadTypeNumber (byte)")
 	cmd.Flags().Uint8("config-session-params-codec-params-sampling-rate-k-hz", 0, "config-session-params-codec-params.SamplingRateKHz (byte)")
 	cmd.Flags().Bool("config-session-params-codec-params-dtx-enabled", false, "config-session-params-codec-params.DtxEnabled (bool)")
+	cmd.Flags().Int32("config-session-params-codec-params-codec-specific-params-tag", 0, "config-session-params-codec-params-codec-specific-params.Tag (enum)")
 	cmd.Flags().String("config-session-params-codec-params-codec-specific-params-amr", "", "config-session-params-codec-params-codec-specific-params-amr (JSON)")
 	cmd.Flags().String("config-session-params-codec-params-codec-specific-params-evs", "", "config-session-params-codec-params-codec-specific-params-evs (JSON)")
 	cmd.Flags().String("config-rtcp-config-canonical-name", "", "config-rtcp-config.CanonicalName (string)")
 	cmd.Flags().Int32("config-rtcp-config-transmit-port", 0, "config-rtcp-config.TransmitPort (int32)")
 	cmd.Flags().Int32("config-rtcp-config-transmit-interval-sec", 0, "config-rtcp-config.TransmitIntervalSec (int32)")
 	cmd.Flags().Int32("config-rtcp-config-rtcp-xr-blocks", 0, "config-rtcp-config.RtcpXrBlocks (int32)")
+	cmd.Flags().Int32("config-anbr-mode-params-anbr-uplink-mode-tag", 0, "config-anbr-mode-params-anbr-uplink-mode.Tag (enum)")
 	cmd.Flags().Bool("config-anbr-mode-params-anbr-uplink-mode-noinit", false, "config-anbr-mode-params-anbr-uplink-mode.Noinit (bool)")
 	cmd.Flags().Int32("config-anbr-mode-params-anbr-uplink-mode-amr", 0, "config-anbr-mode-params-anbr-uplink-mode.Amr (enum)")
 	cmd.Flags().Int32("config-anbr-mode-params-anbr-uplink-mode-evs", 0, "config-anbr-mode-params-anbr-uplink-mode.Evs (enum)")
+	cmd.Flags().Int32("config-anbr-mode-params-anbr-downlink-mode-tag", 0, "config-anbr-mode-params-anbr-downlink-mode.Tag (enum)")
 	cmd.Flags().Bool("config-anbr-mode-params-anbr-downlink-mode-noinit", false, "config-anbr-mode-params-anbr-downlink-mode.Noinit (bool)")
 	cmd.Flags().Int32("config-anbr-mode-params-anbr-downlink-mode-amr", 0, "config-anbr-mode-params-anbr-downlink-mode.Amr (enum)")
 	cmd.Flags().Int32("config-anbr-mode-params-anbr-downlink-mode-evs", 0, "config-anbr-mode-params-anbr-downlink-mode.Evs (enum)")
@@ -1041,6 +1115,8 @@ func newCmdAndroidHardwareRadioImsMediaIImsMediaSessionListener_OnModifySessionR
 			flagConfig.SessionParams.CodecParams.TxPayloadTypeNumber, _ = cmd.Flags().GetUint8("config-session-params-codec-params-tx-payload-type-number")
 			flagConfig.SessionParams.CodecParams.SamplingRateKHz, _ = cmd.Flags().GetUint8("config-session-params-codec-params-sampling-rate-k-hz")
 			flagConfig.SessionParams.CodecParams.DtxEnabled, _ = cmd.Flags().GetBool("config-session-params-codec-params-dtx-enabled")
+			_config_session_params_codec_params_codec_specific_params_tag, _ := cmd.Flags().GetInt32("config-session-params-codec-params-codec-specific-params-tag")
+			flagConfig.SessionParams.CodecParams.CodecSpecificParams.Tag = media.CodecSpecificParamsTag(_config_session_params_codec_params_codec_specific_params_tag)
 			if _config_session_params_codec_params_codec_specific_params_amr, _ := cmd.Flags().GetString("config-session-params-codec-params-codec-specific-params-amr"); _config_session_params_codec_params_codec_specific_params_amr != "" {
 				if _err := json.Unmarshal([]byte(_config_session_params_codec_params_codec_specific_params_amr), &flagConfig.SessionParams.CodecParams.CodecSpecificParams.Amr); _err != nil {
 					return fmt.Errorf("invalid JSON for config-session-params-codec-params-codec-specific-params-amr: %w", _err)
@@ -1055,11 +1131,15 @@ func newCmdAndroidHardwareRadioImsMediaIImsMediaSessionListener_OnModifySessionR
 			flagConfig.RtcpConfig.TransmitPort, _ = cmd.Flags().GetInt32("config-rtcp-config-transmit-port")
 			flagConfig.RtcpConfig.TransmitIntervalSec, _ = cmd.Flags().GetInt32("config-rtcp-config-transmit-interval-sec")
 			flagConfig.RtcpConfig.RtcpXrBlocks, _ = cmd.Flags().GetInt32("config-rtcp-config-rtcp-xr-blocks")
+			_config_anbr_mode_params_anbr_uplink_mode_tag, _ := cmd.Flags().GetInt32("config-anbr-mode-params-anbr-uplink-mode-tag")
+			flagConfig.AnbrModeParams.AnbrUplinkMode.Tag = media.CodecModeTag(_config_anbr_mode_params_anbr_uplink_mode_tag)
 			flagConfig.AnbrModeParams.AnbrUplinkMode.Noinit, _ = cmd.Flags().GetBool("config-anbr-mode-params-anbr-uplink-mode-noinit")
 			_config_anbr_mode_params_anbr_uplink_mode_amr, _ := cmd.Flags().GetInt32("config-anbr-mode-params-anbr-uplink-mode-amr")
 			flagConfig.AnbrModeParams.AnbrUplinkMode.Amr = media.AmrMode(_config_anbr_mode_params_anbr_uplink_mode_amr)
 			_config_anbr_mode_params_anbr_uplink_mode_evs, _ := cmd.Flags().GetInt32("config-anbr-mode-params-anbr-uplink-mode-evs")
 			flagConfig.AnbrModeParams.AnbrUplinkMode.Evs = media.EvsMode(_config_anbr_mode_params_anbr_uplink_mode_evs)
+			_config_anbr_mode_params_anbr_downlink_mode_tag, _ := cmd.Flags().GetInt32("config-anbr-mode-params-anbr-downlink-mode-tag")
+			flagConfig.AnbrModeParams.AnbrDownlinkMode.Tag = media.CodecModeTag(_config_anbr_mode_params_anbr_downlink_mode_tag)
 			flagConfig.AnbrModeParams.AnbrDownlinkMode.Noinit, _ = cmd.Flags().GetBool("config-anbr-mode-params-anbr-downlink-mode-noinit")
 			_config_anbr_mode_params_anbr_downlink_mode_amr, _ := cmd.Flags().GetInt32("config-anbr-mode-params-anbr-downlink-mode-amr")
 			flagConfig.AnbrModeParams.AnbrDownlinkMode.Amr = media.AmrMode(_config_anbr_mode_params_anbr_downlink_mode_amr)
@@ -1100,15 +1180,18 @@ func newCmdAndroidHardwareRadioImsMediaIImsMediaSessionListener_OnModifySessionR
 	cmd.Flags().Uint8("config-session-params-codec-params-tx-payload-type-number", 0, "config-session-params-codec-params.TxPayloadTypeNumber (byte)")
 	cmd.Flags().Uint8("config-session-params-codec-params-sampling-rate-k-hz", 0, "config-session-params-codec-params.SamplingRateKHz (byte)")
 	cmd.Flags().Bool("config-session-params-codec-params-dtx-enabled", false, "config-session-params-codec-params.DtxEnabled (bool)")
+	cmd.Flags().Int32("config-session-params-codec-params-codec-specific-params-tag", 0, "config-session-params-codec-params-codec-specific-params.Tag (enum)")
 	cmd.Flags().String("config-session-params-codec-params-codec-specific-params-amr", "", "config-session-params-codec-params-codec-specific-params-amr (JSON)")
 	cmd.Flags().String("config-session-params-codec-params-codec-specific-params-evs", "", "config-session-params-codec-params-codec-specific-params-evs (JSON)")
 	cmd.Flags().String("config-rtcp-config-canonical-name", "", "config-rtcp-config.CanonicalName (string)")
 	cmd.Flags().Int32("config-rtcp-config-transmit-port", 0, "config-rtcp-config.TransmitPort (int32)")
 	cmd.Flags().Int32("config-rtcp-config-transmit-interval-sec", 0, "config-rtcp-config.TransmitIntervalSec (int32)")
 	cmd.Flags().Int32("config-rtcp-config-rtcp-xr-blocks", 0, "config-rtcp-config.RtcpXrBlocks (int32)")
+	cmd.Flags().Int32("config-anbr-mode-params-anbr-uplink-mode-tag", 0, "config-anbr-mode-params-anbr-uplink-mode.Tag (enum)")
 	cmd.Flags().Bool("config-anbr-mode-params-anbr-uplink-mode-noinit", false, "config-anbr-mode-params-anbr-uplink-mode.Noinit (bool)")
 	cmd.Flags().Int32("config-anbr-mode-params-anbr-uplink-mode-amr", 0, "config-anbr-mode-params-anbr-uplink-mode.Amr (enum)")
 	cmd.Flags().Int32("config-anbr-mode-params-anbr-uplink-mode-evs", 0, "config-anbr-mode-params-anbr-uplink-mode.Evs (enum)")
+	cmd.Flags().Int32("config-anbr-mode-params-anbr-downlink-mode-tag", 0, "config-anbr-mode-params-anbr-downlink-mode.Tag (enum)")
 	cmd.Flags().Bool("config-anbr-mode-params-anbr-downlink-mode-noinit", false, "config-anbr-mode-params-anbr-downlink-mode.Noinit (bool)")
 	cmd.Flags().Int32("config-anbr-mode-params-anbr-downlink-mode-amr", 0, "config-anbr-mode-params-anbr-downlink-mode.Amr (enum)")
 	cmd.Flags().Int32("config-anbr-mode-params-anbr-downlink-mode-evs", 0, "config-anbr-mode-params-anbr-downlink-mode.Evs (enum)")
@@ -1162,6 +1245,8 @@ func newCmdAndroidHardwareRadioImsMediaIImsMediaSessionListener_OnFirstMediaPack
 			flagConfig.SessionParams.CodecParams.TxPayloadTypeNumber, _ = cmd.Flags().GetUint8("config-session-params-codec-params-tx-payload-type-number")
 			flagConfig.SessionParams.CodecParams.SamplingRateKHz, _ = cmd.Flags().GetUint8("config-session-params-codec-params-sampling-rate-k-hz")
 			flagConfig.SessionParams.CodecParams.DtxEnabled, _ = cmd.Flags().GetBool("config-session-params-codec-params-dtx-enabled")
+			_config_session_params_codec_params_codec_specific_params_tag, _ := cmd.Flags().GetInt32("config-session-params-codec-params-codec-specific-params-tag")
+			flagConfig.SessionParams.CodecParams.CodecSpecificParams.Tag = media.CodecSpecificParamsTag(_config_session_params_codec_params_codec_specific_params_tag)
 			if _config_session_params_codec_params_codec_specific_params_amr, _ := cmd.Flags().GetString("config-session-params-codec-params-codec-specific-params-amr"); _config_session_params_codec_params_codec_specific_params_amr != "" {
 				if _err := json.Unmarshal([]byte(_config_session_params_codec_params_codec_specific_params_amr), &flagConfig.SessionParams.CodecParams.CodecSpecificParams.Amr); _err != nil {
 					return fmt.Errorf("invalid JSON for config-session-params-codec-params-codec-specific-params-amr: %w", _err)
@@ -1176,11 +1261,15 @@ func newCmdAndroidHardwareRadioImsMediaIImsMediaSessionListener_OnFirstMediaPack
 			flagConfig.RtcpConfig.TransmitPort, _ = cmd.Flags().GetInt32("config-rtcp-config-transmit-port")
 			flagConfig.RtcpConfig.TransmitIntervalSec, _ = cmd.Flags().GetInt32("config-rtcp-config-transmit-interval-sec")
 			flagConfig.RtcpConfig.RtcpXrBlocks, _ = cmd.Flags().GetInt32("config-rtcp-config-rtcp-xr-blocks")
+			_config_anbr_mode_params_anbr_uplink_mode_tag, _ := cmd.Flags().GetInt32("config-anbr-mode-params-anbr-uplink-mode-tag")
+			flagConfig.AnbrModeParams.AnbrUplinkMode.Tag = media.CodecModeTag(_config_anbr_mode_params_anbr_uplink_mode_tag)
 			flagConfig.AnbrModeParams.AnbrUplinkMode.Noinit, _ = cmd.Flags().GetBool("config-anbr-mode-params-anbr-uplink-mode-noinit")
 			_config_anbr_mode_params_anbr_uplink_mode_amr, _ := cmd.Flags().GetInt32("config-anbr-mode-params-anbr-uplink-mode-amr")
 			flagConfig.AnbrModeParams.AnbrUplinkMode.Amr = media.AmrMode(_config_anbr_mode_params_anbr_uplink_mode_amr)
 			_config_anbr_mode_params_anbr_uplink_mode_evs, _ := cmd.Flags().GetInt32("config-anbr-mode-params-anbr-uplink-mode-evs")
 			flagConfig.AnbrModeParams.AnbrUplinkMode.Evs = media.EvsMode(_config_anbr_mode_params_anbr_uplink_mode_evs)
+			_config_anbr_mode_params_anbr_downlink_mode_tag, _ := cmd.Flags().GetInt32("config-anbr-mode-params-anbr-downlink-mode-tag")
+			flagConfig.AnbrModeParams.AnbrDownlinkMode.Tag = media.CodecModeTag(_config_anbr_mode_params_anbr_downlink_mode_tag)
 			flagConfig.AnbrModeParams.AnbrDownlinkMode.Noinit, _ = cmd.Flags().GetBool("config-anbr-mode-params-anbr-downlink-mode-noinit")
 			_config_anbr_mode_params_anbr_downlink_mode_amr, _ := cmd.Flags().GetInt32("config-anbr-mode-params-anbr-downlink-mode-amr")
 			flagConfig.AnbrModeParams.AnbrDownlinkMode.Amr = media.AmrMode(_config_anbr_mode_params_anbr_downlink_mode_amr)
@@ -1215,15 +1304,18 @@ func newCmdAndroidHardwareRadioImsMediaIImsMediaSessionListener_OnFirstMediaPack
 	cmd.Flags().Uint8("config-session-params-codec-params-tx-payload-type-number", 0, "config-session-params-codec-params.TxPayloadTypeNumber (byte)")
 	cmd.Flags().Uint8("config-session-params-codec-params-sampling-rate-k-hz", 0, "config-session-params-codec-params.SamplingRateKHz (byte)")
 	cmd.Flags().Bool("config-session-params-codec-params-dtx-enabled", false, "config-session-params-codec-params.DtxEnabled (bool)")
+	cmd.Flags().Int32("config-session-params-codec-params-codec-specific-params-tag", 0, "config-session-params-codec-params-codec-specific-params.Tag (enum)")
 	cmd.Flags().String("config-session-params-codec-params-codec-specific-params-amr", "", "config-session-params-codec-params-codec-specific-params-amr (JSON)")
 	cmd.Flags().String("config-session-params-codec-params-codec-specific-params-evs", "", "config-session-params-codec-params-codec-specific-params-evs (JSON)")
 	cmd.Flags().String("config-rtcp-config-canonical-name", "", "config-rtcp-config.CanonicalName (string)")
 	cmd.Flags().Int32("config-rtcp-config-transmit-port", 0, "config-rtcp-config.TransmitPort (int32)")
 	cmd.Flags().Int32("config-rtcp-config-transmit-interval-sec", 0, "config-rtcp-config.TransmitIntervalSec (int32)")
 	cmd.Flags().Int32("config-rtcp-config-rtcp-xr-blocks", 0, "config-rtcp-config.RtcpXrBlocks (int32)")
+	cmd.Flags().Int32("config-anbr-mode-params-anbr-uplink-mode-tag", 0, "config-anbr-mode-params-anbr-uplink-mode.Tag (enum)")
 	cmd.Flags().Bool("config-anbr-mode-params-anbr-uplink-mode-noinit", false, "config-anbr-mode-params-anbr-uplink-mode.Noinit (bool)")
 	cmd.Flags().Int32("config-anbr-mode-params-anbr-uplink-mode-amr", 0, "config-anbr-mode-params-anbr-uplink-mode.Amr (enum)")
 	cmd.Flags().Int32("config-anbr-mode-params-anbr-uplink-mode-evs", 0, "config-anbr-mode-params-anbr-uplink-mode.Evs (enum)")
+	cmd.Flags().Int32("config-anbr-mode-params-anbr-downlink-mode-tag", 0, "config-anbr-mode-params-anbr-downlink-mode.Tag (enum)")
 	cmd.Flags().Bool("config-anbr-mode-params-anbr-downlink-mode-noinit", false, "config-anbr-mode-params-anbr-downlink-mode.Noinit (bool)")
 	cmd.Flags().Int32("config-anbr-mode-params-anbr-downlink-mode-amr", 0, "config-anbr-mode-params-anbr-downlink-mode.Amr (enum)")
 	cmd.Flags().Int32("config-anbr-mode-params-anbr-downlink-mode-evs", 0, "config-anbr-mode-params-anbr-downlink-mode.Evs (enum)")
@@ -1384,6 +1476,8 @@ func newCmdAndroidHardwareRadioImsMediaIImsMediaSessionListener_TriggerAnbrQuery
 			flagConfig.SessionParams.CodecParams.TxPayloadTypeNumber, _ = cmd.Flags().GetUint8("config-session-params-codec-params-tx-payload-type-number")
 			flagConfig.SessionParams.CodecParams.SamplingRateKHz, _ = cmd.Flags().GetUint8("config-session-params-codec-params-sampling-rate-k-hz")
 			flagConfig.SessionParams.CodecParams.DtxEnabled, _ = cmd.Flags().GetBool("config-session-params-codec-params-dtx-enabled")
+			_config_session_params_codec_params_codec_specific_params_tag, _ := cmd.Flags().GetInt32("config-session-params-codec-params-codec-specific-params-tag")
+			flagConfig.SessionParams.CodecParams.CodecSpecificParams.Tag = media.CodecSpecificParamsTag(_config_session_params_codec_params_codec_specific_params_tag)
 			if _config_session_params_codec_params_codec_specific_params_amr, _ := cmd.Flags().GetString("config-session-params-codec-params-codec-specific-params-amr"); _config_session_params_codec_params_codec_specific_params_amr != "" {
 				if _err := json.Unmarshal([]byte(_config_session_params_codec_params_codec_specific_params_amr), &flagConfig.SessionParams.CodecParams.CodecSpecificParams.Amr); _err != nil {
 					return fmt.Errorf("invalid JSON for config-session-params-codec-params-codec-specific-params-amr: %w", _err)
@@ -1398,11 +1492,15 @@ func newCmdAndroidHardwareRadioImsMediaIImsMediaSessionListener_TriggerAnbrQuery
 			flagConfig.RtcpConfig.TransmitPort, _ = cmd.Flags().GetInt32("config-rtcp-config-transmit-port")
 			flagConfig.RtcpConfig.TransmitIntervalSec, _ = cmd.Flags().GetInt32("config-rtcp-config-transmit-interval-sec")
 			flagConfig.RtcpConfig.RtcpXrBlocks, _ = cmd.Flags().GetInt32("config-rtcp-config-rtcp-xr-blocks")
+			_config_anbr_mode_params_anbr_uplink_mode_tag, _ := cmd.Flags().GetInt32("config-anbr-mode-params-anbr-uplink-mode-tag")
+			flagConfig.AnbrModeParams.AnbrUplinkMode.Tag = media.CodecModeTag(_config_anbr_mode_params_anbr_uplink_mode_tag)
 			flagConfig.AnbrModeParams.AnbrUplinkMode.Noinit, _ = cmd.Flags().GetBool("config-anbr-mode-params-anbr-uplink-mode-noinit")
 			_config_anbr_mode_params_anbr_uplink_mode_amr, _ := cmd.Flags().GetInt32("config-anbr-mode-params-anbr-uplink-mode-amr")
 			flagConfig.AnbrModeParams.AnbrUplinkMode.Amr = media.AmrMode(_config_anbr_mode_params_anbr_uplink_mode_amr)
 			_config_anbr_mode_params_anbr_uplink_mode_evs, _ := cmd.Flags().GetInt32("config-anbr-mode-params-anbr-uplink-mode-evs")
 			flagConfig.AnbrModeParams.AnbrUplinkMode.Evs = media.EvsMode(_config_anbr_mode_params_anbr_uplink_mode_evs)
+			_config_anbr_mode_params_anbr_downlink_mode_tag, _ := cmd.Flags().GetInt32("config-anbr-mode-params-anbr-downlink-mode-tag")
+			flagConfig.AnbrModeParams.AnbrDownlinkMode.Tag = media.CodecModeTag(_config_anbr_mode_params_anbr_downlink_mode_tag)
 			flagConfig.AnbrModeParams.AnbrDownlinkMode.Noinit, _ = cmd.Flags().GetBool("config-anbr-mode-params-anbr-downlink-mode-noinit")
 			_config_anbr_mode_params_anbr_downlink_mode_amr, _ := cmd.Flags().GetInt32("config-anbr-mode-params-anbr-downlink-mode-amr")
 			flagConfig.AnbrModeParams.AnbrDownlinkMode.Amr = media.AmrMode(_config_anbr_mode_params_anbr_downlink_mode_amr)
@@ -1437,15 +1535,18 @@ func newCmdAndroidHardwareRadioImsMediaIImsMediaSessionListener_TriggerAnbrQuery
 	cmd.Flags().Uint8("config-session-params-codec-params-tx-payload-type-number", 0, "config-session-params-codec-params.TxPayloadTypeNumber (byte)")
 	cmd.Flags().Uint8("config-session-params-codec-params-sampling-rate-k-hz", 0, "config-session-params-codec-params.SamplingRateKHz (byte)")
 	cmd.Flags().Bool("config-session-params-codec-params-dtx-enabled", false, "config-session-params-codec-params.DtxEnabled (bool)")
+	cmd.Flags().Int32("config-session-params-codec-params-codec-specific-params-tag", 0, "config-session-params-codec-params-codec-specific-params.Tag (enum)")
 	cmd.Flags().String("config-session-params-codec-params-codec-specific-params-amr", "", "config-session-params-codec-params-codec-specific-params-amr (JSON)")
 	cmd.Flags().String("config-session-params-codec-params-codec-specific-params-evs", "", "config-session-params-codec-params-codec-specific-params-evs (JSON)")
 	cmd.Flags().String("config-rtcp-config-canonical-name", "", "config-rtcp-config.CanonicalName (string)")
 	cmd.Flags().Int32("config-rtcp-config-transmit-port", 0, "config-rtcp-config.TransmitPort (int32)")
 	cmd.Flags().Int32("config-rtcp-config-transmit-interval-sec", 0, "config-rtcp-config.TransmitIntervalSec (int32)")
 	cmd.Flags().Int32("config-rtcp-config-rtcp-xr-blocks", 0, "config-rtcp-config.RtcpXrBlocks (int32)")
+	cmd.Flags().Int32("config-anbr-mode-params-anbr-uplink-mode-tag", 0, "config-anbr-mode-params-anbr-uplink-mode.Tag (enum)")
 	cmd.Flags().Bool("config-anbr-mode-params-anbr-uplink-mode-noinit", false, "config-anbr-mode-params-anbr-uplink-mode.Noinit (bool)")
 	cmd.Flags().Int32("config-anbr-mode-params-anbr-uplink-mode-amr", 0, "config-anbr-mode-params-anbr-uplink-mode.Amr (enum)")
 	cmd.Flags().Int32("config-anbr-mode-params-anbr-uplink-mode-evs", 0, "config-anbr-mode-params-anbr-uplink-mode.Evs (enum)")
+	cmd.Flags().Int32("config-anbr-mode-params-anbr-downlink-mode-tag", 0, "config-anbr-mode-params-anbr-downlink-mode.Tag (enum)")
 	cmd.Flags().Bool("config-anbr-mode-params-anbr-downlink-mode-noinit", false, "config-anbr-mode-params-anbr-downlink-mode.Noinit (bool)")
 	cmd.Flags().Int32("config-anbr-mode-params-anbr-downlink-mode-amr", 0, "config-anbr-mode-params-anbr-downlink-mode.Amr (enum)")
 	cmd.Flags().Int32("config-anbr-mode-params-anbr-downlink-mode-evs", 0, "config-anbr-mode-params-anbr-downlink-mode.Evs (enum)")

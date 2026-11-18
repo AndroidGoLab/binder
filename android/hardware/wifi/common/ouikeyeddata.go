@@ -1,6 +1,7 @@
 package common
 
 import (
+	"context"
 	os "github.com/AndroidGoLab/binder/android/os"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -15,12 +16,13 @@ type OuiKeyedData struct {
 var _ parcel.Parcelable = (*OuiKeyedData)(nil)
 
 func (s *OuiKeyedData) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(s.Oui)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.VendorData.MarshalParcel(p); _err != nil {
+	if _err := s.VendorData.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 

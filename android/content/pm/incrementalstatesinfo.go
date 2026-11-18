@@ -1,6 +1,7 @@
 package pm
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,6 +16,7 @@ type IncrementalStatesInfo struct {
 var _ parcel.Parcelable = (*IncrementalStatesInfo)(nil)
 
 func (s *IncrementalStatesInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteBool(s.IsLoading)

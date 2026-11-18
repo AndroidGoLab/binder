@@ -1,6 +1,7 @@
 package cas
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type AidlCasPluginDescriptor struct {
 var _ parcel.Parcelable = (*AidlCasPluginDescriptor)(nil)
 
 func (s *AidlCasPluginDescriptor) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

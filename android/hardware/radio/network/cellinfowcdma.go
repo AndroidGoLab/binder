@@ -1,6 +1,7 @@
 package network
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,15 +15,16 @@ type CellInfoWcdma struct {
 var _ parcel.Parcelable = (*CellInfoWcdma)(nil)
 
 func (s *CellInfoWcdma) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.CellIdentityWcdma.MarshalParcel(p); _err != nil {
+	if _err := s.CellIdentityWcdma.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.SignalStrengthWcdma.MarshalParcel(p); _err != nil {
+	if _err := s.SignalStrengthWcdma.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 

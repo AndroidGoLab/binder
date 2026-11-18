@@ -9,3 +9,18 @@ import (
 type IAccessibilityServiceClient interface {
 	AsBinder() binder.IBinder
 }
+type AccessibilityServiceClientProxy struct {
+	Remote binder.IBinder
+}
+
+func NewAccessibilityServiceClientProxy(
+	remote binder.IBinder,
+) *AccessibilityServiceClientProxy {
+	return &AccessibilityServiceClientProxy{Remote: remote}
+}
+
+func (p *AccessibilityServiceClientProxy) AsBinder() binder.IBinder {
+	return p.Remote
+}
+
+var _ IAccessibilityServiceClient = (*AccessibilityServiceClientProxy)(nil)

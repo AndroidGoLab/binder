@@ -8,6 +8,8 @@ import (
 	"context"
 	"fmt"
 	"os"
+	"strconv"
+	"strings"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -29,8 +31,84 @@ func newCmdAndroidHardwareDumpstateIDumpstateDevice() *cobra.Command {
 		Short: "android.hardware.dumpstate.IDumpstateDevice methods",
 	}
 
+	cmd.AddCommand(newCmdAndroidHardwareDumpstateIDumpstateDevice_DumpstateBoard())
 	cmd.AddCommand(newCmdAndroidHardwareDumpstateIDumpstateDevice_GetVerboseLoggingEnabled())
 	cmd.AddCommand(newCmdAndroidHardwareDumpstateIDumpstateDevice_SetVerboseLoggingEnabled())
+
+	return cmd
+}
+
+func newCmdAndroidHardwareDumpstateIDumpstateDevice_DumpstateBoard() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "dumpstate-board",
+		Short: "Call DumpstateBoard(fd []int32, mode IDumpstateDeviceDumpstateMode, timeoutMillis int64)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.hardware.dumpstate.IDumpstateDevice")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := dumpstate.NewDumpstateDeviceProxy(svc)
+
+			flagFdStr, err := cmd.Flags().GetString("fd")
+			if err != nil {
+				return fmt.Errorf("reading flag fd: %w", err)
+			}
+			var flagFd []int32
+			if flagFdStr != "" {
+				for _, _s := range strings.Split(flagFdStr, ",") {
+					_v, _err := strconv.ParseInt(strings.TrimSpace(_s), 0, 32)
+					if _err != nil {
+						return fmt.Errorf("invalid int32 in fd: %w", _err)
+					}
+					flagFd = append(flagFd, int32(_v))
+				}
+			}
+
+			flagModeRaw, err := cmd.Flags().GetInt32("mode")
+			if err != nil {
+				return fmt.Errorf("reading flag mode: %w", err)
+			}
+			flagMode := dumpstate.IDumpstateDeviceDumpstateMode(flagModeRaw)
+
+			flagTimeoutMillis, err := cmd.Flags().GetInt64("timeoutMillis")
+			if err != nil {
+				return fmt.Errorf("reading flag timeoutMillis: %w", err)
+			}
+
+			err = svcProxy.DumpstateBoard(ctx, flagFd, flagMode, flagTimeoutMillis)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("fd", "", "fd (comma-separated int32)")
+	_ = cmd.MarkFlagRequired("fd")
+	cmd.Flags().Int32("mode", 0, "mode (IDumpstateDeviceDumpstateMode enum)")
+	_ = cmd.MarkFlagRequired("mode")
+	cmd.Flags().Int64("timeoutMillis", 0, "timeoutMillis (int64)")
+	_ = cmd.MarkFlagRequired("timeoutMillis")
 
 	return cmd
 }

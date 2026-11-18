@@ -61,6 +61,10 @@ func (p *AppIntegrityManagerProxy) UpdateRuleSet(
 	statusReceiver content.IntentSender,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAppIntegrityManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAppIntegrityManager, MethodIAppIntegrityManagerUpdateRuleSet)
@@ -72,11 +76,11 @@ func (p *AppIntegrityManagerProxy) UpdateRuleSet(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(version)
 		_data.WriteInt32(1)
-		if _err := rules.MarshalParcel(_data); _err != nil {
+		if _err := rules.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := statusReceiver.MarshalParcel(_data); _err != nil {
+		if _err := statusReceiver.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -87,12 +91,12 @@ func (p *AppIntegrityManagerProxy) UpdateRuleSet(
 				_data.WriteString16(version)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := rules.MarshalParcel(_data); _err != nil {
+				if _err := rules.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
 				_data.WriteInt32(1)
-				if _err := statusReceiver.MarshalParcel(_data); _err != nil {
+				if _err := statusReceiver.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -109,6 +113,11 @@ func (p *AppIntegrityManagerProxy) UpdateRuleSet(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -144,6 +153,7 @@ func (p *AppIntegrityManagerProxy) GetCurrentRuleSetVersion(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -174,6 +184,7 @@ func (p *AppIntegrityManagerProxy) GetCurrentRuleSetProvider(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -209,6 +220,7 @@ func (p *AppIntegrityManagerProxy) GetCurrentRules(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -252,6 +264,7 @@ func (p *AppIntegrityManagerProxy) GetWhitelistedRuleProviders(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -309,11 +322,22 @@ func (s *AppIntegrityManagerStub) OnTransaction(
 		}
 		_err = s.Impl.UpdateRuleSet(ctx, _arg_version, _arg_rules, _arg_statusReceiver)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIAppIntegrityManagerGetCurrentRuleSetVersion:
 		_result, _err := s.Impl.GetCurrentRuleSetVersion(ctx)
@@ -344,7 +368,7 @@ func (s *AppIntegrityManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil

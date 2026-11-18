@@ -61,7 +61,7 @@ func (p *InputProcessorProxy) Classify(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := event.MarshalParcel(_data); _err != nil {
+		if _err := event.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -70,7 +70,7 @@ func (p *InputProcessorProxy) Classify(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := event.MarshalParcel(_data); _err != nil {
+				if _err := event.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -97,6 +97,7 @@ func (p *InputProcessorProxy) Classify(
 		return _result, _err
 	}
 	_result = common.Classification(_raw)
+
 	return _result, nil
 }
 

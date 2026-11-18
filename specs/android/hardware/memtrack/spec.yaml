@@ -12,18 +12,32 @@ interfaces:
             - name: pid
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: type
               type:
                 name: MemtrackType
+                binding:
+                    canonical: android.hardware.memtrack.MemtrackType
+                    package: android.hardware.memtrack
+                    type: MemtrackType
               direction: in
           return_type:
             name: MemtrackRecord
+            binding:
+                canonical: android.hardware.memtrack.MemtrackRecord
+                package: android.hardware.memtrack
+                type: MemtrackRecord
             is_array: true
         - name: getGpuDeviceInfo
           transaction_code_offset: 1
           return_type:
             name: DeviceInfo
+            binding:
+                canonical: android.hardware.memtrack.DeviceInfo
+                package: android.hardware.memtrack
+                type: DeviceInfo
             is_array: true
       annotations:
         - VintfStability
@@ -33,9 +47,13 @@ parcelables:
         - name: id
           type:
             name: int
+            binding:
+                canonical: int
         - name: name
           type:
             name: String
+            binding:
+                canonical: String
           annotations:
             - utf8InCpp
       annotations:
@@ -45,9 +63,13 @@ parcelables:
         - name: flags
           type:
             name: int
+            binding:
+                canonical: int
         - name: sizeInBytes
           type:
             name: long
+            binding:
+                canonical: long
       constants:
         - name: FLAG_SMAPS_ACCOUNTED
           type: int

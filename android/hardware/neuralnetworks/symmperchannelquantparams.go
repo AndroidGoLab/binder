@@ -1,6 +1,7 @@
 package neuralnetworks
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type SymmPerChannelQuantParams struct {
 var _ parcel.Parcelable = (*SymmPerChannelQuantParams)(nil)
 
 func (s *SymmPerChannelQuantParams) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

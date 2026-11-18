@@ -1,6 +1,7 @@
 package aaudio
 
 import (
+	"context"
 	media "github.com/AndroidGoLab/binder/android/media"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -18,23 +19,24 @@ type Endpoint struct {
 var _ parcel.Parcelable = (*Endpoint)(nil)
 
 func (s *Endpoint) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.UpMessageQueueParcelable.MarshalParcel(p); _err != nil {
+	if _err := s.UpMessageQueueParcelable.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.DownMessageQueueParcelable.MarshalParcel(p); _err != nil {
+	if _err := s.DownMessageQueueParcelable.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.UpDataQueueParcelable.MarshalParcel(p); _err != nil {
+	if _err := s.UpDataQueueParcelable.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.DownDataQueueParcelable.MarshalParcel(p); _err != nil {
+	if _err := s.DownDataQueueParcelable.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	if s.SharedMemories == nil {
@@ -43,7 +45,7 @@ func (s *Endpoint) MarshalParcel(
 		p.WriteInt32(int32(len(s.SharedMemories)))
 		for _, _item := range s.SharedMemories {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}

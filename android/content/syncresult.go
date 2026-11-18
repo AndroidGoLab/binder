@@ -1,6 +1,7 @@
 package content
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -21,6 +22,7 @@ type SyncResult struct {
 var _ parcel.Parcelable = (*SyncResult)(nil)
 
 func (s *SyncResult) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteBool(s.SyncAlreadyInProgress)
@@ -31,7 +33,7 @@ func (s *SyncResult) MarshalParcel(
 	p.WriteBool(s.PartialSyncUnavailable)
 	p.WriteBool(s.MoreRecordsToGet)
 	p.WriteInt64(s.DelayUntil)
-	if _err := s.Stats.MarshalParcel(p); _err != nil {
+	if _err := s.Stats.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	return nil

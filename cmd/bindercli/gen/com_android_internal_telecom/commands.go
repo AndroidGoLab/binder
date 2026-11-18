@@ -9,6 +9,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"os"
+	"strings"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -20,6 +21,7 @@ import (
 	"github.com/AndroidGoLab/binder/android/net"
 	os2 "github.com/AndroidGoLab/binder/android/os"
 	telecom2 "github.com/AndroidGoLab/binder/android/telecom"
+	"github.com/AndroidGoLab/binder/android/telecom/Logging"
 	"github.com/AndroidGoLab/binder/android/telephony"
 	"github.com/AndroidGoLab/binder/android/view"
 	"github.com/AndroidGoLab/binder/com/android/internal_/telecom"
@@ -33,11 +35,16 @@ func Register(root *cobra.Command) {
 	root.AddCommand(newCmdComAndroidInternalTelecomICallEventCallback())
 	root.AddCommand(newCmdComAndroidInternalTelecomICallRedirectionAdapter())
 	root.AddCommand(newCmdComAndroidInternalTelecomICallRedirectionService())
+	root.AddCommand(newCmdComAndroidInternalTelecomICallScreeningAdapter())
+	root.AddCommand(newCmdComAndroidInternalTelecomICallScreeningService())
 	root.AddCommand(newCmdComAndroidInternalTelecomICallStreamingService())
+	root.AddCommand(newCmdComAndroidInternalTelecomIConnectionService())
+	root.AddCommand(newCmdComAndroidInternalTelecomIConnectionServiceAdapter())
 	root.AddCommand(newCmdComAndroidInternalTelecomIDeviceIdleControllerAdapter())
 	root.AddCommand(newCmdComAndroidInternalTelecomIInCallAdapter())
 	root.AddCommand(newCmdComAndroidInternalTelecomIInCallService())
 	root.AddCommand(newCmdComAndroidInternalTelecomIInternalServiceRetriever())
+	root.AddCommand(newCmdComAndroidInternalTelecomIPhoneAccountSuggestionCallback())
 	root.AddCommand(newCmdComAndroidInternalTelecomIPhoneAccountSuggestionService())
 	root.AddCommand(newCmdComAndroidInternalTelecomIStreamingCallAdapter())
 	root.AddCommand(newCmdComAndroidInternalTelecomITelecomLoader())
@@ -53,11 +60,126 @@ func newCmdComAndroidInternalTelecomICallControl() *cobra.Command {
 		Short: "com.android.internal.telecom.ICallControl methods",
 	}
 
+	cmd.AddCommand(newCmdComAndroidInternalTelecomICallControl_SetActive())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomICallControl_Answer())
 	cmd.AddCommand(newCmdComAndroidInternalTelecomICallControl_SetInactive())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomICallControl_Disconnect())
 	cmd.AddCommand(newCmdComAndroidInternalTelecomICallControl_StartCallStreaming())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomICallControl_RequestCallEndpointChange())
 	cmd.AddCommand(newCmdComAndroidInternalTelecomICallControl_SetMuteState())
 	cmd.AddCommand(newCmdComAndroidInternalTelecomICallControl_SendEvent())
 	cmd.AddCommand(newCmdComAndroidInternalTelecomICallControl_RequestVideoState())
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomICallControl_SetActive() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-active",
+		Short: "Call SetActive(callId string, callback ResultReceiver)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.ICallControl")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewCallControlProxy(svc)
+
+			flagCallId, err := cmd.Flags().GetString("callId")
+			if err != nil {
+				return fmt.Errorf("reading flag callId: %w", err)
+			}
+
+			var flagCallback os2.ResultReceiver
+
+			err = svcProxy.SetActive(ctx, flagCallId, flagCallback)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callId", "", "callId (string)")
+	_ = cmd.MarkFlagRequired("callId")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomICallControl_Answer() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "answer",
+		Short: "Call Answer(videoState int32, callId string, callback ResultReceiver)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.ICallControl")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewCallControlProxy(svc)
+
+			flagVideoState, err := cmd.Flags().GetInt32("videoState")
+			if err != nil {
+				return fmt.Errorf("reading flag videoState: %w", err)
+			}
+
+			flagCallId, err := cmd.Flags().GetString("callId")
+			if err != nil {
+				return fmt.Errorf("reading flag callId: %w", err)
+			}
+
+			var flagCallback os2.ResultReceiver
+
+			err = svcProxy.Answer(ctx, flagVideoState, flagCallId, flagCallback)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("videoState", 0, "videoState (int32)")
+	_ = cmd.MarkFlagRequired("videoState")
+	cmd.Flags().String("callId", "", "callId (string)")
+	_ = cmd.MarkFlagRequired("callId")
 
 	return cmd
 }
@@ -96,6 +218,60 @@ func newCmdComAndroidInternalTelecomICallControl_SetInactive() *cobra.Command {
 			var flagCallback os2.ResultReceiver
 
 			err = svcProxy.SetInactive(ctx, flagCallId, flagCallback)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callId", "", "callId (string)")
+	_ = cmd.MarkFlagRequired("callId")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomICallControl_Disconnect() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "disconnect",
+		Short: "Call Disconnect(callId string, disconnectCause DisconnectCause, callback ResultReceiver)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.ICallControl")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewCallControlProxy(svc)
+
+			flagCallId, err := cmd.Flags().GetString("callId")
+			if err != nil {
+				return fmt.Errorf("reading flag callId: %w", err)
+			}
+
+			var flagDisconnectCause telecom2.DisconnectCause
+
+			var flagCallback os2.ResultReceiver
+
+			err = svcProxy.Disconnect(ctx, flagCallId, flagDisconnectCause, flagCallback)
 			if err != nil {
 				return err
 			}
@@ -162,6 +338,53 @@ func newCmdComAndroidInternalTelecomICallControl_StartCallStreaming() *cobra.Com
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 	cmd.Flags().String("callId", "", "callId (string)")
 	_ = cmd.MarkFlagRequired("callId")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomICallControl_RequestCallEndpointChange() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "request-call-endpoint-change",
+		Short: "Call RequestCallEndpointChange(callEndpoint CallEndpoint, callback ResultReceiver)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.ICallControl")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewCallControlProxy(svc)
+
+			var flagCallEndpoint telecom2.CallEndpoint
+
+			var flagCallback os2.ResultReceiver
+
+			err = svcProxy.RequestCallEndpointChange(ctx, flagCallEndpoint, flagCallback)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 
 	return cmd
 }
@@ -343,9 +566,14 @@ func newCmdComAndroidInternalTelecomICallDiagnosticService() *cobra.Command {
 	}
 
 	cmd.AddCommand(newCmdComAndroidInternalTelecomICallDiagnosticService_SetAdapter())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomICallDiagnosticService_InitializeDiagnosticCall())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomICallDiagnosticService_UpdateCall())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomICallDiagnosticService_UpdateCallAudioState())
 	cmd.AddCommand(newCmdComAndroidInternalTelecomICallDiagnosticService_RemoveDiagnosticCall())
 	cmd.AddCommand(newCmdComAndroidInternalTelecomICallDiagnosticService_ReceiveDeviceToDeviceMessage())
 	cmd.AddCommand(newCmdComAndroidInternalTelecomICallDiagnosticService_CallQualityChanged())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomICallDiagnosticService_ReceiveBluetoothCallQualityReport())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomICallDiagnosticService_NotifyCallDisconnected())
 
 	return cmd
 }
@@ -401,6 +629,141 @@ func newCmdComAndroidInternalTelecomICallDiagnosticService_SetAdapter() *cobra.C
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 	cmd.Flags().String("adapter", "", "adapter (service name for ICallDiagnosticServiceAdapter)")
 	_ = cmd.MarkFlagRequired("adapter")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomICallDiagnosticService_InitializeDiagnosticCall() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "initialize-diagnostic-call",
+		Short: "Call InitializeDiagnosticCall(call ParcelableCall)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.ICallDiagnosticService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewCallDiagnosticServiceProxy(svc)
+
+			var flagCall telecom2.ParcelableCall
+
+			err = svcProxy.InitializeDiagnosticCall(ctx, flagCall)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomICallDiagnosticService_UpdateCall() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "update-call",
+		Short: "Call UpdateCall(call ParcelableCall)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.ICallDiagnosticService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewCallDiagnosticServiceProxy(svc)
+
+			var flagCall telecom2.ParcelableCall
+
+			err = svcProxy.UpdateCall(ctx, flagCall)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomICallDiagnosticService_UpdateCallAudioState() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "update-call-audio-state",
+		Short: "Call UpdateCallAudioState(callAudioState CallAudioState)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.ICallDiagnosticService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewCallDiagnosticServiceProxy(svc)
+
+			var flagCallAudioState telecom2.CallAudioState
+
+			err = svcProxy.UpdateCallAudioState(ctx, flagCallAudioState)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 
 	return cmd
 }
@@ -553,6 +916,103 @@ func newCmdComAndroidInternalTelecomICallDiagnosticService_CallQualityChanged() 
 			var flagCallQuality telephony.CallQuality
 
 			err = svcProxy.CallQualityChanged(ctx, flagCallId, flagCallQuality)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callId", "", "callId (string)")
+	_ = cmd.MarkFlagRequired("callId")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomICallDiagnosticService_ReceiveBluetoothCallQualityReport() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "receive-bluetooth-call-quality-report",
+		Short: "Call ReceiveBluetoothCallQualityReport(qualityReport BluetoothCallQualityReport)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.ICallDiagnosticService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewCallDiagnosticServiceProxy(svc)
+
+			var flagQualityReport telecom2.BluetoothCallQualityReport
+
+			err = svcProxy.ReceiveBluetoothCallQualityReport(ctx, flagQualityReport)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomICallDiagnosticService_NotifyCallDisconnected() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "notify-call-disconnected",
+		Short: "Call NotifyCallDisconnected(callId string, disconnectCause DisconnectCause)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.ICallDiagnosticService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewCallDiagnosticServiceProxy(svc)
+
+			flagCallId, err := cmd.Flags().GetString("callId")
+			if err != nil {
+				return fmt.Errorf("reading flag callId: %w", err)
+			}
+
+			var flagDisconnectCause telecom2.DisconnectCause
+
+			err = svcProxy.NotifyCallDisconnected(ctx, flagCallId, flagDisconnectCause)
 			if err != nil {
 				return err
 			}
@@ -833,14 +1293,90 @@ func newCmdComAndroidInternalTelecomICallEventCallback() *cobra.Command {
 		Short: "com.android.internal.telecom.ICallEventCallback methods",
 	}
 
+	cmd.AddCommand(newCmdComAndroidInternalTelecomICallEventCallback_OnAddCallControl())
 	cmd.AddCommand(newCmdComAndroidInternalTelecomICallEventCallback_OnSetActive())
 	cmd.AddCommand(newCmdComAndroidInternalTelecomICallEventCallback_OnSetInactive())
 	cmd.AddCommand(newCmdComAndroidInternalTelecomICallEventCallback_OnAnswer())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomICallEventCallback_OnDisconnect())
 	cmd.AddCommand(newCmdComAndroidInternalTelecomICallEventCallback_OnCallStreamingStarted())
 	cmd.AddCommand(newCmdComAndroidInternalTelecomICallEventCallback_OnCallStreamingFailed())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomICallEventCallback_OnCallEndpointChanged())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomICallEventCallback_OnAvailableCallEndpointsChanged())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomICallEventCallback_OnMuteStateChanged())
 	cmd.AddCommand(newCmdComAndroidInternalTelecomICallEventCallback_OnVideoStateChanged())
 	cmd.AddCommand(newCmdComAndroidInternalTelecomICallEventCallback_OnEvent())
 	cmd.AddCommand(newCmdComAndroidInternalTelecomICallEventCallback_RemoveCallFromTransactionalServiceWrapper())
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomICallEventCallback_OnAddCallControl() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-add-call-control",
+		Short: "Call OnAddCallControl(callId string, resultCode int32, callControl ICallControl, exception CallException)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.ICallEventCallback")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewCallEventCallbackProxy(svc)
+
+			flagCallId, err := cmd.Flags().GetString("callId")
+			if err != nil {
+				return fmt.Errorf("reading flag callId: %w", err)
+			}
+
+			flagResultCode, err := cmd.Flags().GetInt32("resultCode")
+			if err != nil {
+				return fmt.Errorf("reading flag resultCode: %w", err)
+			}
+
+			flagCallControlName, err := cmd.Flags().GetString("callControl")
+			if err != nil {
+				return fmt.Errorf("reading flag callControl: %w", err)
+			}
+			flagCallControlBinder, err := conn.GetService(ctx, flagCallControlName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for callControl: %w", flagCallControlName, err)
+			}
+			var flagCallControl telecom.ICallControl = telecom.NewCallControlProxy(flagCallControlBinder)
+
+			var flagException telecom2.CallException
+
+			err = svcProxy.OnAddCallControl(ctx, flagCallId, flagResultCode, flagCallControl, flagException)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callId", "", "callId (string)")
+	_ = cmd.MarkFlagRequired("callId")
+	cmd.Flags().Int32("resultCode", 0, "resultCode (int32)")
+	_ = cmd.MarkFlagRequired("resultCode")
+	cmd.Flags().String("callControl", "", "callControl (service name for ICallControl)")
+	_ = cmd.MarkFlagRequired("callControl")
 
 	return cmd
 }
@@ -1008,6 +1544,60 @@ func newCmdComAndroidInternalTelecomICallEventCallback_OnAnswer() *cobra.Command
 	return cmd
 }
 
+func newCmdComAndroidInternalTelecomICallEventCallback_OnDisconnect() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-disconnect",
+		Short: "Call OnDisconnect(callId string, cause DisconnectCause, callback ResultReceiver)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.ICallEventCallback")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewCallEventCallbackProxy(svc)
+
+			flagCallId, err := cmd.Flags().GetString("callId")
+			if err != nil {
+				return fmt.Errorf("reading flag callId: %w", err)
+			}
+
+			var flagCause telecom2.DisconnectCause
+
+			var flagCallback os2.ResultReceiver
+
+			err = svcProxy.OnDisconnect(ctx, flagCallId, flagCause, flagCallback)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callId", "", "callId (string)")
+	_ = cmd.MarkFlagRequired("callId")
+
+	return cmd
+}
+
 func newCmdComAndroidInternalTelecomICallEventCallback_OnCallStreamingStarted() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "on-call-streaming-started",
@@ -1113,6 +1703,178 @@ func newCmdComAndroidInternalTelecomICallEventCallback_OnCallStreamingFailed() *
 	_ = cmd.MarkFlagRequired("callId")
 	cmd.Flags().Int32("reason", 0, "reason (int32)")
 	_ = cmd.MarkFlagRequired("reason")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomICallEventCallback_OnCallEndpointChanged() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-call-endpoint-changed",
+		Short: "Call OnCallEndpointChanged(callId string, endpoint CallEndpoint)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.ICallEventCallback")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewCallEventCallbackProxy(svc)
+
+			flagCallId, err := cmd.Flags().GetString("callId")
+			if err != nil {
+				return fmt.Errorf("reading flag callId: %w", err)
+			}
+
+			var flagEndpoint telecom2.CallEndpoint
+
+			err = svcProxy.OnCallEndpointChanged(ctx, flagCallId, flagEndpoint)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callId", "", "callId (string)")
+	_ = cmd.MarkFlagRequired("callId")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomICallEventCallback_OnAvailableCallEndpointsChanged() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-available-call-endpoints-changed",
+		Short: "Call OnAvailableCallEndpointsChanged(callId string, endpoint []CallEndpoint)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.ICallEventCallback")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewCallEventCallbackProxy(svc)
+
+			flagCallId, err := cmd.Flags().GetString("callId")
+			if err != nil {
+				return fmt.Errorf("reading flag callId: %w", err)
+			}
+
+			flagEndpointJSON, err := cmd.Flags().GetString("endpoint")
+			if err != nil {
+				return fmt.Errorf("reading flag endpoint: %w", err)
+			}
+			var flagEndpoint []telecom2.CallEndpoint
+			if flagEndpointJSON != "" {
+				if err := json.Unmarshal([]byte(flagEndpointJSON), &flagEndpoint); err != nil {
+					return fmt.Errorf("invalid JSON for endpoint: %w", err)
+				}
+			}
+
+			err = svcProxy.OnAvailableCallEndpointsChanged(ctx, flagCallId, flagEndpoint)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callId", "", "callId (string)")
+	_ = cmd.MarkFlagRequired("callId")
+	cmd.Flags().String("endpoint", "", "endpoint (JSON []CallEndpoint)")
+	_ = cmd.MarkFlagRequired("endpoint")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomICallEventCallback_OnMuteStateChanged() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-mute-state-changed",
+		Short: "Call OnMuteStateChanged(callId string, isMuted bool)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.ICallEventCallback")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewCallEventCallbackProxy(svc)
+
+			flagCallId, err := cmd.Flags().GetString("callId")
+			if err != nil {
+				return fmt.Errorf("reading flag callId: %w", err)
+			}
+
+			flagIsMuted, err := cmd.Flags().GetBool("isMuted")
+			if err != nil {
+				return fmt.Errorf("reading flag isMuted: %w", err)
+			}
+
+			err = svcProxy.OnMuteStateChanged(ctx, flagCallId, flagIsMuted)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callId", "", "callId (string)")
+	_ = cmd.MarkFlagRequired("callId")
+	cmd.Flags().Bool("isMuted", false, "isMuted (bool)")
+	_ = cmd.MarkFlagRequired("isMuted")
 
 	return cmd
 }
@@ -1291,6 +2053,7 @@ func newCmdComAndroidInternalTelecomICallRedirectionAdapter() *cobra.Command {
 
 	cmd.AddCommand(newCmdComAndroidInternalTelecomICallRedirectionAdapter_CancelCall())
 	cmd.AddCommand(newCmdComAndroidInternalTelecomICallRedirectionAdapter_PlaceCallUnmodified())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomICallRedirectionAdapter_RedirectCall())
 
 	return cmd
 }
@@ -1377,6 +2140,60 @@ func newCmdComAndroidInternalTelecomICallRedirectionAdapter_PlaceCallUnmodified(
 	}
 
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomICallRedirectionAdapter_RedirectCall() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "redirect-call",
+		Short: "Call RedirectCall(handle Uri, targetPhoneAccount PhoneAccountHandle, confirmFirst bool)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.ICallRedirectionAdapter")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewCallRedirectionAdapterProxy(svc)
+
+			var flagHandle net.Uri
+
+			var flagTargetPhoneAccount telecom2.PhoneAccountHandle
+
+			flagConfirmFirst, err := cmd.Flags().GetBool("confirmFirst")
+			if err != nil {
+				return fmt.Errorf("reading flag confirmFirst: %w", err)
+			}
+
+			err = svcProxy.RedirectCall(ctx, flagHandle, flagTargetPhoneAccount, flagConfirmFirst)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Bool("confirmFirst", false, "confirmFirst (bool)")
+	_ = cmd.MarkFlagRequired("confirmFirst")
 
 	return cmd
 }
@@ -1502,6 +2319,139 @@ func newCmdComAndroidInternalTelecomICallRedirectionService_NotifyTimeout() *cob
 	return cmd
 }
 
+func newCmdComAndroidInternalTelecomICallScreeningAdapter() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "com.android.internal.telecom.ICallScreeningAdapter",
+		Short: "com.android.internal.telecom.ICallScreeningAdapter methods",
+	}
+
+	cmd.AddCommand(newCmdComAndroidInternalTelecomICallScreeningAdapter_OnScreeningResponse())
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomICallScreeningAdapter_OnScreeningResponse() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-screening-response",
+		Short: "Call OnScreeningResponse(callId string, componentName ComponentName, response CallScreeningServiceParcelableCallResponse)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.ICallScreeningAdapter")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewCallScreeningAdapterProxy(svc)
+
+			flagCallId, err := cmd.Flags().GetString("callId")
+			if err != nil {
+				return fmt.Errorf("reading flag callId: %w", err)
+			}
+
+			var flagComponentName content.ComponentName
+
+			var flagResponse telecom2.CallScreeningServiceParcelableCallResponse
+
+			err = svcProxy.OnScreeningResponse(ctx, flagCallId, flagComponentName, flagResponse)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callId", "", "callId (string)")
+	_ = cmd.MarkFlagRequired("callId")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomICallScreeningService() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "com.android.internal.telecom.ICallScreeningService",
+		Short: "com.android.internal.telecom.ICallScreeningService methods",
+	}
+
+	cmd.AddCommand(newCmdComAndroidInternalTelecomICallScreeningService_ScreenCall())
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomICallScreeningService_ScreenCall() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "screen-call",
+		Short: "Call ScreenCall(adapter ICallScreeningAdapter, call ParcelableCall)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.ICallScreeningService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewCallScreeningServiceProxy(svc)
+
+			flagAdapterName, err := cmd.Flags().GetString("adapter")
+			if err != nil {
+				return fmt.Errorf("reading flag adapter: %w", err)
+			}
+			flagAdapterBinder, err := conn.GetService(ctx, flagAdapterName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for adapter: %w", flagAdapterName, err)
+			}
+			var flagAdapter telecom.ICallScreeningAdapter = telecom.NewCallScreeningAdapterProxy(flagAdapterBinder)
+
+			var flagCall telecom2.ParcelableCall
+
+			err = svcProxy.ScreenCall(ctx, flagAdapter, flagCall)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("adapter", "", "adapter (service name for ICallScreeningAdapter)")
+	_ = cmd.MarkFlagRequired("adapter")
+
+	return cmd
+}
+
 func newCmdComAndroidInternalTelecomICallStreamingService() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "com.android.internal.telecom.ICallStreamingService",
@@ -1509,6 +2459,7 @@ func newCmdComAndroidInternalTelecomICallStreamingService() *cobra.Command {
 	}
 
 	cmd.AddCommand(newCmdComAndroidInternalTelecomICallStreamingService_SetStreamingCallAdapter())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomICallStreamingService_OnCallStreamingStarted())
 	cmd.AddCommand(newCmdComAndroidInternalTelecomICallStreamingService_OnCallStreamingStopped())
 	cmd.AddCommand(newCmdComAndroidInternalTelecomICallStreamingService_OnCallStreamingStateChanged())
 
@@ -1566,6 +2517,51 @@ func newCmdComAndroidInternalTelecomICallStreamingService_SetStreamingCallAdapte
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 	cmd.Flags().String("streamingCallAdapter", "", "streamingCallAdapter (service name for IStreamingCallAdapter)")
 	_ = cmd.MarkFlagRequired("streamingCallAdapter")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomICallStreamingService_OnCallStreamingStarted() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-call-streaming-started",
+		Short: "Call OnCallStreamingStarted(call StreamingCall)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.ICallStreamingService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewCallStreamingServiceProxy(svc)
+
+			var flagCall telecom2.StreamingCall
+
+			err = svcProxy.OnCallStreamingStarted(ctx, flagCall)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 
 	return cmd
 }
@@ -1663,6 +2659,5047 @@ func newCmdComAndroidInternalTelecomICallStreamingService_OnCallStreamingStateCh
 	return cmd
 }
 
+func newCmdComAndroidInternalTelecomIConnectionService() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "com.android.internal.telecom.IConnectionService",
+		Short: "com.android.internal.telecom.IConnectionService methods",
+	}
+
+	cmd.AddCommand(newCmdComAndroidInternalTelecomIConnectionService_AddConnectionServiceAdapter())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomIConnectionService_RemoveConnectionServiceAdapter())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomIConnectionService_CreateConnection())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomIConnectionService_CreateConnectionComplete())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomIConnectionService_CreateConnectionFailed())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomIConnectionService_CreateConference())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomIConnectionService_CreateConferenceComplete())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomIConnectionService_CreateConferenceFailed())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomIConnectionService_Abort())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomIConnectionService_AnswerVideo())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomIConnectionService_Answer())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomIConnectionService_Deflect())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomIConnectionService_Reject())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomIConnectionService_RejectWithReason())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomIConnectionService_RejectWithMessage())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomIConnectionService_Transfer())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomIConnectionService_ConsultativeTransfer())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomIConnectionService_Disconnect())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomIConnectionService_Silence())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomIConnectionService_Hold())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomIConnectionService_Unhold())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomIConnectionService_OnCallAudioStateChanged())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomIConnectionService_OnCallEndpointChanged())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomIConnectionService_OnAvailableCallEndpointsChanged())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomIConnectionService_OnMuteStateChanged())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomIConnectionService_PlayDtmfTone())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomIConnectionService_StopDtmfTone())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomIConnectionService_Conference())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomIConnectionService_SplitFromConference())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomIConnectionService_MergeConference())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomIConnectionService_SwapConference())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomIConnectionService_AddConferenceParticipants())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomIConnectionService_OnPostDialContinue())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomIConnectionService_PullExternalCall())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomIConnectionService_SendCallEvent())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomIConnectionService_OnCallFilteringCompleted())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomIConnectionService_OnExtrasChanged())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomIConnectionService_StartRtt())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomIConnectionService_StopRtt())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomIConnectionService_RespondToRttUpgradeRequest())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomIConnectionService_ConnectionServiceFocusLost())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomIConnectionService_ConnectionServiceFocusGained())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomIConnectionService_HandoverFailed())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomIConnectionService_HandoverComplete())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomIConnectionService_OnUsingAlternativeUi())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomIConnectionService_OnTrackedByNonUiService())
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomIConnectionService_AddConnectionServiceAdapter() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "add-connection-service-adapter",
+		Short: "Call AddConnectionServiceAdapter(adapter IConnectionServiceAdapter, sessionInfo SessionInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.IConnectionService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewConnectionServiceProxy(svc)
+
+			flagAdapterName, err := cmd.Flags().GetString("adapter")
+			if err != nil {
+				return fmt.Errorf("reading flag adapter: %w", err)
+			}
+			flagAdapterBinder, err := conn.GetService(ctx, flagAdapterName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for adapter: %w", flagAdapterName, err)
+			}
+			var flagAdapter telecom.IConnectionServiceAdapter = telecom.NewConnectionServiceAdapterProxy(flagAdapterBinder)
+
+			var flagSessionInfo Logging.SessionInfo
+
+			err = svcProxy.AddConnectionServiceAdapter(ctx, flagAdapter, flagSessionInfo)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("adapter", "", "adapter (service name for IConnectionServiceAdapter)")
+	_ = cmd.MarkFlagRequired("adapter")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomIConnectionService_RemoveConnectionServiceAdapter() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "remove-connection-service-adapter",
+		Short: "Call RemoveConnectionServiceAdapter(adapter IConnectionServiceAdapter, sessionInfo SessionInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.IConnectionService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewConnectionServiceProxy(svc)
+
+			flagAdapterName, err := cmd.Flags().GetString("adapter")
+			if err != nil {
+				return fmt.Errorf("reading flag adapter: %w", err)
+			}
+			flagAdapterBinder, err := conn.GetService(ctx, flagAdapterName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for adapter: %w", flagAdapterName, err)
+			}
+			var flagAdapter telecom.IConnectionServiceAdapter = telecom.NewConnectionServiceAdapterProxy(flagAdapterBinder)
+
+			var flagSessionInfo Logging.SessionInfo
+
+			err = svcProxy.RemoveConnectionServiceAdapter(ctx, flagAdapter, flagSessionInfo)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("adapter", "", "adapter (service name for IConnectionServiceAdapter)")
+	_ = cmd.MarkFlagRequired("adapter")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomIConnectionService_CreateConnection() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "create-connection",
+		Short: "Call CreateConnection(connectionManagerPhoneAccount PhoneAccountHandle, callId string, request ConnectionRequest, isIncoming bool, isUnknown bool, sessionInfo SessionInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.IConnectionService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewConnectionServiceProxy(svc)
+
+			var flagConnectionManagerPhoneAccount telecom2.PhoneAccountHandle
+
+			flagCallId, err := cmd.Flags().GetString("callId")
+			if err != nil {
+				return fmt.Errorf("reading flag callId: %w", err)
+			}
+
+			var flagRequest telecom2.ConnectionRequest
+
+			flagIsIncoming, err := cmd.Flags().GetBool("isIncoming")
+			if err != nil {
+				return fmt.Errorf("reading flag isIncoming: %w", err)
+			}
+
+			flagIsUnknown, err := cmd.Flags().GetBool("isUnknown")
+			if err != nil {
+				return fmt.Errorf("reading flag isUnknown: %w", err)
+			}
+
+			var flagSessionInfo Logging.SessionInfo
+
+			err = svcProxy.CreateConnection(ctx, flagConnectionManagerPhoneAccount, flagCallId, flagRequest, flagIsIncoming, flagIsUnknown, flagSessionInfo)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callId", "", "callId (string)")
+	_ = cmd.MarkFlagRequired("callId")
+	cmd.Flags().Bool("isIncoming", false, "isIncoming (bool)")
+	_ = cmd.MarkFlagRequired("isIncoming")
+	cmd.Flags().Bool("isUnknown", false, "isUnknown (bool)")
+	_ = cmd.MarkFlagRequired("isUnknown")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomIConnectionService_CreateConnectionComplete() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "create-connection-complete",
+		Short: "Call CreateConnectionComplete(callId string, sessionInfo SessionInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.IConnectionService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewConnectionServiceProxy(svc)
+
+			flagCallId, err := cmd.Flags().GetString("callId")
+			if err != nil {
+				return fmt.Errorf("reading flag callId: %w", err)
+			}
+
+			var flagSessionInfo Logging.SessionInfo
+
+			err = svcProxy.CreateConnectionComplete(ctx, flagCallId, flagSessionInfo)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callId", "", "callId (string)")
+	_ = cmd.MarkFlagRequired("callId")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomIConnectionService_CreateConnectionFailed() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "create-connection-failed",
+		Short: "Call CreateConnectionFailed(connectionManagerPhoneAccount PhoneAccountHandle, callId string, request ConnectionRequest, isIncoming bool, sessionInfo SessionInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.IConnectionService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewConnectionServiceProxy(svc)
+
+			var flagConnectionManagerPhoneAccount telecom2.PhoneAccountHandle
+
+			flagCallId, err := cmd.Flags().GetString("callId")
+			if err != nil {
+				return fmt.Errorf("reading flag callId: %w", err)
+			}
+
+			var flagRequest telecom2.ConnectionRequest
+
+			flagIsIncoming, err := cmd.Flags().GetBool("isIncoming")
+			if err != nil {
+				return fmt.Errorf("reading flag isIncoming: %w", err)
+			}
+
+			var flagSessionInfo Logging.SessionInfo
+
+			err = svcProxy.CreateConnectionFailed(ctx, flagConnectionManagerPhoneAccount, flagCallId, flagRequest, flagIsIncoming, flagSessionInfo)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callId", "", "callId (string)")
+	_ = cmd.MarkFlagRequired("callId")
+	cmd.Flags().Bool("isIncoming", false, "isIncoming (bool)")
+	_ = cmd.MarkFlagRequired("isIncoming")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomIConnectionService_CreateConference() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "create-conference",
+		Short: "Call CreateConference(connectionManagerPhoneAccount PhoneAccountHandle, callId string, request ConnectionRequest, isIncoming bool, isUnknown bool, sessionInfo SessionInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.IConnectionService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewConnectionServiceProxy(svc)
+
+			var flagConnectionManagerPhoneAccount telecom2.PhoneAccountHandle
+
+			flagCallId, err := cmd.Flags().GetString("callId")
+			if err != nil {
+				return fmt.Errorf("reading flag callId: %w", err)
+			}
+
+			var flagRequest telecom2.ConnectionRequest
+
+			flagIsIncoming, err := cmd.Flags().GetBool("isIncoming")
+			if err != nil {
+				return fmt.Errorf("reading flag isIncoming: %w", err)
+			}
+
+			flagIsUnknown, err := cmd.Flags().GetBool("isUnknown")
+			if err != nil {
+				return fmt.Errorf("reading flag isUnknown: %w", err)
+			}
+
+			var flagSessionInfo Logging.SessionInfo
+
+			err = svcProxy.CreateConference(ctx, flagConnectionManagerPhoneAccount, flagCallId, flagRequest, flagIsIncoming, flagIsUnknown, flagSessionInfo)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callId", "", "callId (string)")
+	_ = cmd.MarkFlagRequired("callId")
+	cmd.Flags().Bool("isIncoming", false, "isIncoming (bool)")
+	_ = cmd.MarkFlagRequired("isIncoming")
+	cmd.Flags().Bool("isUnknown", false, "isUnknown (bool)")
+	_ = cmd.MarkFlagRequired("isUnknown")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomIConnectionService_CreateConferenceComplete() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "create-conference-complete",
+		Short: "Call CreateConferenceComplete(callId string, sessionInfo SessionInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.IConnectionService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewConnectionServiceProxy(svc)
+
+			flagCallId, err := cmd.Flags().GetString("callId")
+			if err != nil {
+				return fmt.Errorf("reading flag callId: %w", err)
+			}
+
+			var flagSessionInfo Logging.SessionInfo
+
+			err = svcProxy.CreateConferenceComplete(ctx, flagCallId, flagSessionInfo)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callId", "", "callId (string)")
+	_ = cmd.MarkFlagRequired("callId")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomIConnectionService_CreateConferenceFailed() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "create-conference-failed",
+		Short: "Call CreateConferenceFailed(connectionManagerPhoneAccount PhoneAccountHandle, callId string, request ConnectionRequest, isIncoming bool, sessionInfo SessionInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.IConnectionService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewConnectionServiceProxy(svc)
+
+			var flagConnectionManagerPhoneAccount telecom2.PhoneAccountHandle
+
+			flagCallId, err := cmd.Flags().GetString("callId")
+			if err != nil {
+				return fmt.Errorf("reading flag callId: %w", err)
+			}
+
+			var flagRequest telecom2.ConnectionRequest
+
+			flagIsIncoming, err := cmd.Flags().GetBool("isIncoming")
+			if err != nil {
+				return fmt.Errorf("reading flag isIncoming: %w", err)
+			}
+
+			var flagSessionInfo Logging.SessionInfo
+
+			err = svcProxy.CreateConferenceFailed(ctx, flagConnectionManagerPhoneAccount, flagCallId, flagRequest, flagIsIncoming, flagSessionInfo)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callId", "", "callId (string)")
+	_ = cmd.MarkFlagRequired("callId")
+	cmd.Flags().Bool("isIncoming", false, "isIncoming (bool)")
+	_ = cmd.MarkFlagRequired("isIncoming")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomIConnectionService_Abort() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "abort",
+		Short: "Call Abort(callId string, sessionInfo SessionInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.IConnectionService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewConnectionServiceProxy(svc)
+
+			flagCallId, err := cmd.Flags().GetString("callId")
+			if err != nil {
+				return fmt.Errorf("reading flag callId: %w", err)
+			}
+
+			var flagSessionInfo Logging.SessionInfo
+
+			err = svcProxy.Abort(ctx, flagCallId, flagSessionInfo)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callId", "", "callId (string)")
+	_ = cmd.MarkFlagRequired("callId")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomIConnectionService_AnswerVideo() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "answer-video",
+		Short: "Call AnswerVideo(callId string, videoState int32, sessionInfo SessionInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.IConnectionService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewConnectionServiceProxy(svc)
+
+			flagCallId, err := cmd.Flags().GetString("callId")
+			if err != nil {
+				return fmt.Errorf("reading flag callId: %w", err)
+			}
+
+			flagVideoState, err := cmd.Flags().GetInt32("videoState")
+			if err != nil {
+				return fmt.Errorf("reading flag videoState: %w", err)
+			}
+
+			var flagSessionInfo Logging.SessionInfo
+
+			err = svcProxy.AnswerVideo(ctx, flagCallId, flagVideoState, flagSessionInfo)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callId", "", "callId (string)")
+	_ = cmd.MarkFlagRequired("callId")
+	cmd.Flags().Int32("videoState", 0, "videoState (int32)")
+	_ = cmd.MarkFlagRequired("videoState")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomIConnectionService_Answer() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "answer",
+		Short: "Call Answer(callId string, sessionInfo SessionInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.IConnectionService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewConnectionServiceProxy(svc)
+
+			flagCallId, err := cmd.Flags().GetString("callId")
+			if err != nil {
+				return fmt.Errorf("reading flag callId: %w", err)
+			}
+
+			var flagSessionInfo Logging.SessionInfo
+
+			err = svcProxy.Answer(ctx, flagCallId, flagSessionInfo)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callId", "", "callId (string)")
+	_ = cmd.MarkFlagRequired("callId")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomIConnectionService_Deflect() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "deflect",
+		Short: "Call Deflect(callId string, address Uri, sessionInfo SessionInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.IConnectionService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewConnectionServiceProxy(svc)
+
+			flagCallId, err := cmd.Flags().GetString("callId")
+			if err != nil {
+				return fmt.Errorf("reading flag callId: %w", err)
+			}
+
+			var flagAddress net.Uri
+
+			var flagSessionInfo Logging.SessionInfo
+
+			err = svcProxy.Deflect(ctx, flagCallId, flagAddress, flagSessionInfo)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callId", "", "callId (string)")
+	_ = cmd.MarkFlagRequired("callId")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomIConnectionService_Reject() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "reject",
+		Short: "Call Reject(callId string, sessionInfo SessionInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.IConnectionService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewConnectionServiceProxy(svc)
+
+			flagCallId, err := cmd.Flags().GetString("callId")
+			if err != nil {
+				return fmt.Errorf("reading flag callId: %w", err)
+			}
+
+			var flagSessionInfo Logging.SessionInfo
+
+			err = svcProxy.Reject(ctx, flagCallId, flagSessionInfo)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callId", "", "callId (string)")
+	_ = cmd.MarkFlagRequired("callId")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomIConnectionService_RejectWithReason() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "reject-with-reason",
+		Short: "Call RejectWithReason(callId string, rejectReason int32, sessionInfo SessionInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.IConnectionService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewConnectionServiceProxy(svc)
+
+			flagCallId, err := cmd.Flags().GetString("callId")
+			if err != nil {
+				return fmt.Errorf("reading flag callId: %w", err)
+			}
+
+			flagRejectReason, err := cmd.Flags().GetInt32("rejectReason")
+			if err != nil {
+				return fmt.Errorf("reading flag rejectReason: %w", err)
+			}
+
+			var flagSessionInfo Logging.SessionInfo
+
+			err = svcProxy.RejectWithReason(ctx, flagCallId, flagRejectReason, flagSessionInfo)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callId", "", "callId (string)")
+	_ = cmd.MarkFlagRequired("callId")
+	cmd.Flags().Int32("rejectReason", 0, "rejectReason (int32)")
+	_ = cmd.MarkFlagRequired("rejectReason")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomIConnectionService_RejectWithMessage() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "reject-with-message",
+		Short: "Call RejectWithMessage(callId string, message string, sessionInfo SessionInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.IConnectionService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewConnectionServiceProxy(svc)
+
+			flagCallId, err := cmd.Flags().GetString("callId")
+			if err != nil {
+				return fmt.Errorf("reading flag callId: %w", err)
+			}
+
+			flagMessage, err := cmd.Flags().GetString("message")
+			if err != nil {
+				return fmt.Errorf("reading flag message: %w", err)
+			}
+
+			var flagSessionInfo Logging.SessionInfo
+
+			err = svcProxy.RejectWithMessage(ctx, flagCallId, flagMessage, flagSessionInfo)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callId", "", "callId (string)")
+	_ = cmd.MarkFlagRequired("callId")
+	cmd.Flags().String("message", "", "message (string)")
+	_ = cmd.MarkFlagRequired("message")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomIConnectionService_Transfer() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "transfer",
+		Short: "Call Transfer(callId string, number Uri, isConfirmationRequired bool, sessionInfo SessionInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.IConnectionService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewConnectionServiceProxy(svc)
+
+			flagCallId, err := cmd.Flags().GetString("callId")
+			if err != nil {
+				return fmt.Errorf("reading flag callId: %w", err)
+			}
+
+			var flagNumber net.Uri
+
+			flagIsConfirmationRequired, err := cmd.Flags().GetBool("isConfirmationRequired")
+			if err != nil {
+				return fmt.Errorf("reading flag isConfirmationRequired: %w", err)
+			}
+
+			var flagSessionInfo Logging.SessionInfo
+
+			err = svcProxy.Transfer(ctx, flagCallId, flagNumber, flagIsConfirmationRequired, flagSessionInfo)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callId", "", "callId (string)")
+	_ = cmd.MarkFlagRequired("callId")
+	cmd.Flags().Bool("isConfirmationRequired", false, "isConfirmationRequired (bool)")
+	_ = cmd.MarkFlagRequired("isConfirmationRequired")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomIConnectionService_ConsultativeTransfer() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "consultative-transfer",
+		Short: "Call ConsultativeTransfer(callId string, otherCallId string, sessionInfo SessionInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.IConnectionService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewConnectionServiceProxy(svc)
+
+			flagCallId, err := cmd.Flags().GetString("callId")
+			if err != nil {
+				return fmt.Errorf("reading flag callId: %w", err)
+			}
+
+			flagOtherCallId, err := cmd.Flags().GetString("otherCallId")
+			if err != nil {
+				return fmt.Errorf("reading flag otherCallId: %w", err)
+			}
+
+			var flagSessionInfo Logging.SessionInfo
+
+			err = svcProxy.ConsultativeTransfer(ctx, flagCallId, flagOtherCallId, flagSessionInfo)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callId", "", "callId (string)")
+	_ = cmd.MarkFlagRequired("callId")
+	cmd.Flags().String("otherCallId", "", "otherCallId (string)")
+	_ = cmd.MarkFlagRequired("otherCallId")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomIConnectionService_Disconnect() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "disconnect",
+		Short: "Call Disconnect(callId string, sessionInfo SessionInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.IConnectionService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewConnectionServiceProxy(svc)
+
+			flagCallId, err := cmd.Flags().GetString("callId")
+			if err != nil {
+				return fmt.Errorf("reading flag callId: %w", err)
+			}
+
+			var flagSessionInfo Logging.SessionInfo
+
+			err = svcProxy.Disconnect(ctx, flagCallId, flagSessionInfo)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callId", "", "callId (string)")
+	_ = cmd.MarkFlagRequired("callId")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomIConnectionService_Silence() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "silence",
+		Short: "Call Silence(callId string, sessionInfo SessionInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.IConnectionService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewConnectionServiceProxy(svc)
+
+			flagCallId, err := cmd.Flags().GetString("callId")
+			if err != nil {
+				return fmt.Errorf("reading flag callId: %w", err)
+			}
+
+			var flagSessionInfo Logging.SessionInfo
+
+			err = svcProxy.Silence(ctx, flagCallId, flagSessionInfo)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callId", "", "callId (string)")
+	_ = cmd.MarkFlagRequired("callId")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomIConnectionService_Hold() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "hold",
+		Short: "Call Hold(callId string, sessionInfo SessionInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.IConnectionService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewConnectionServiceProxy(svc)
+
+			flagCallId, err := cmd.Flags().GetString("callId")
+			if err != nil {
+				return fmt.Errorf("reading flag callId: %w", err)
+			}
+
+			var flagSessionInfo Logging.SessionInfo
+
+			err = svcProxy.Hold(ctx, flagCallId, flagSessionInfo)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callId", "", "callId (string)")
+	_ = cmd.MarkFlagRequired("callId")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomIConnectionService_Unhold() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "unhold",
+		Short: "Call Unhold(callId string, sessionInfo SessionInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.IConnectionService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewConnectionServiceProxy(svc)
+
+			flagCallId, err := cmd.Flags().GetString("callId")
+			if err != nil {
+				return fmt.Errorf("reading flag callId: %w", err)
+			}
+
+			var flagSessionInfo Logging.SessionInfo
+
+			err = svcProxy.Unhold(ctx, flagCallId, flagSessionInfo)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callId", "", "callId (string)")
+	_ = cmd.MarkFlagRequired("callId")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomIConnectionService_OnCallAudioStateChanged() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-call-audio-state-changed",
+		Short: "Call OnCallAudioStateChanged(activeCallId string, callAudioState CallAudioState, sessionInfo SessionInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.IConnectionService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewConnectionServiceProxy(svc)
+
+			flagActiveCallId, err := cmd.Flags().GetString("activeCallId")
+			if err != nil {
+				return fmt.Errorf("reading flag activeCallId: %w", err)
+			}
+
+			var flagCallAudioState telecom2.CallAudioState
+
+			var flagSessionInfo Logging.SessionInfo
+
+			err = svcProxy.OnCallAudioStateChanged(ctx, flagActiveCallId, flagCallAudioState, flagSessionInfo)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("activeCallId", "", "activeCallId (string)")
+	_ = cmd.MarkFlagRequired("activeCallId")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomIConnectionService_OnCallEndpointChanged() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-call-endpoint-changed",
+		Short: "Call OnCallEndpointChanged(activeCallId string, callEndpoint CallEndpoint, sessionInfo SessionInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.IConnectionService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewConnectionServiceProxy(svc)
+
+			flagActiveCallId, err := cmd.Flags().GetString("activeCallId")
+			if err != nil {
+				return fmt.Errorf("reading flag activeCallId: %w", err)
+			}
+
+			var flagCallEndpoint telecom2.CallEndpoint
+
+			var flagSessionInfo Logging.SessionInfo
+
+			err = svcProxy.OnCallEndpointChanged(ctx, flagActiveCallId, flagCallEndpoint, flagSessionInfo)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("activeCallId", "", "activeCallId (string)")
+	_ = cmd.MarkFlagRequired("activeCallId")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomIConnectionService_OnAvailableCallEndpointsChanged() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-available-call-endpoints-changed",
+		Short: "Call OnAvailableCallEndpointsChanged(activeCallId string, availableCallEndpoints []CallEndpoint, sessionInfo SessionInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.IConnectionService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewConnectionServiceProxy(svc)
+
+			flagActiveCallId, err := cmd.Flags().GetString("activeCallId")
+			if err != nil {
+				return fmt.Errorf("reading flag activeCallId: %w", err)
+			}
+
+			flagAvailableCallEndpointsJSON, err := cmd.Flags().GetString("availableCallEndpoints")
+			if err != nil {
+				return fmt.Errorf("reading flag availableCallEndpoints: %w", err)
+			}
+			var flagAvailableCallEndpoints []telecom2.CallEndpoint
+			if flagAvailableCallEndpointsJSON != "" {
+				if err := json.Unmarshal([]byte(flagAvailableCallEndpointsJSON), &flagAvailableCallEndpoints); err != nil {
+					return fmt.Errorf("invalid JSON for availableCallEndpoints: %w", err)
+				}
+			}
+
+			var flagSessionInfo Logging.SessionInfo
+
+			err = svcProxy.OnAvailableCallEndpointsChanged(ctx, flagActiveCallId, flagAvailableCallEndpoints, flagSessionInfo)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("activeCallId", "", "activeCallId (string)")
+	_ = cmd.MarkFlagRequired("activeCallId")
+	cmd.Flags().String("availableCallEndpoints", "", "availableCallEndpoints (JSON []CallEndpoint)")
+	_ = cmd.MarkFlagRequired("availableCallEndpoints")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomIConnectionService_OnMuteStateChanged() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-mute-state-changed",
+		Short: "Call OnMuteStateChanged(activeCallId string, isMuted bool, sessionInfo SessionInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.IConnectionService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewConnectionServiceProxy(svc)
+
+			flagActiveCallId, err := cmd.Flags().GetString("activeCallId")
+			if err != nil {
+				return fmt.Errorf("reading flag activeCallId: %w", err)
+			}
+
+			flagIsMuted, err := cmd.Flags().GetBool("isMuted")
+			if err != nil {
+				return fmt.Errorf("reading flag isMuted: %w", err)
+			}
+
+			var flagSessionInfo Logging.SessionInfo
+
+			err = svcProxy.OnMuteStateChanged(ctx, flagActiveCallId, flagIsMuted, flagSessionInfo)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("activeCallId", "", "activeCallId (string)")
+	_ = cmd.MarkFlagRequired("activeCallId")
+	cmd.Flags().Bool("isMuted", false, "isMuted (bool)")
+	_ = cmd.MarkFlagRequired("isMuted")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomIConnectionService_PlayDtmfTone() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "play-dtmf-tone",
+		Short: "Call PlayDtmfTone(callId string, digit uint16, sessionInfo SessionInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.IConnectionService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewConnectionServiceProxy(svc)
+
+			flagCallId, err := cmd.Flags().GetString("callId")
+			if err != nil {
+				return fmt.Errorf("reading flag callId: %w", err)
+			}
+
+			flagDigit, err := cmd.Flags().GetUint16("digit")
+			if err != nil {
+				return fmt.Errorf("reading flag digit: %w", err)
+			}
+
+			var flagSessionInfo Logging.SessionInfo
+
+			err = svcProxy.PlayDtmfTone(ctx, flagCallId, flagDigit, flagSessionInfo)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callId", "", "callId (string)")
+	_ = cmd.MarkFlagRequired("callId")
+	cmd.Flags().Uint16("digit", 0, "digit (uint16)")
+	_ = cmd.MarkFlagRequired("digit")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomIConnectionService_StopDtmfTone() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "stop-dtmf-tone",
+		Short: "Call StopDtmfTone(callId string, sessionInfo SessionInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.IConnectionService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewConnectionServiceProxy(svc)
+
+			flagCallId, err := cmd.Flags().GetString("callId")
+			if err != nil {
+				return fmt.Errorf("reading flag callId: %w", err)
+			}
+
+			var flagSessionInfo Logging.SessionInfo
+
+			err = svcProxy.StopDtmfTone(ctx, flagCallId, flagSessionInfo)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callId", "", "callId (string)")
+	_ = cmd.MarkFlagRequired("callId")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomIConnectionService_Conference() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "conference",
+		Short: "Call Conference(conferenceCallId string, callId string, sessionInfo SessionInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.IConnectionService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewConnectionServiceProxy(svc)
+
+			flagConferenceCallId, err := cmd.Flags().GetString("conferenceCallId")
+			if err != nil {
+				return fmt.Errorf("reading flag conferenceCallId: %w", err)
+			}
+
+			flagCallId, err := cmd.Flags().GetString("callId")
+			if err != nil {
+				return fmt.Errorf("reading flag callId: %w", err)
+			}
+
+			var flagSessionInfo Logging.SessionInfo
+
+			err = svcProxy.Conference(ctx, flagConferenceCallId, flagCallId, flagSessionInfo)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("conferenceCallId", "", "conferenceCallId (string)")
+	_ = cmd.MarkFlagRequired("conferenceCallId")
+	cmd.Flags().String("callId", "", "callId (string)")
+	_ = cmd.MarkFlagRequired("callId")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomIConnectionService_SplitFromConference() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "split-from-conference",
+		Short: "Call SplitFromConference(callId string, sessionInfo SessionInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.IConnectionService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewConnectionServiceProxy(svc)
+
+			flagCallId, err := cmd.Flags().GetString("callId")
+			if err != nil {
+				return fmt.Errorf("reading flag callId: %w", err)
+			}
+
+			var flagSessionInfo Logging.SessionInfo
+
+			err = svcProxy.SplitFromConference(ctx, flagCallId, flagSessionInfo)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callId", "", "callId (string)")
+	_ = cmd.MarkFlagRequired("callId")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomIConnectionService_MergeConference() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "merge-conference",
+		Short: "Call MergeConference(conferenceCallId string, sessionInfo SessionInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.IConnectionService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewConnectionServiceProxy(svc)
+
+			flagConferenceCallId, err := cmd.Flags().GetString("conferenceCallId")
+			if err != nil {
+				return fmt.Errorf("reading flag conferenceCallId: %w", err)
+			}
+
+			var flagSessionInfo Logging.SessionInfo
+
+			err = svcProxy.MergeConference(ctx, flagConferenceCallId, flagSessionInfo)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("conferenceCallId", "", "conferenceCallId (string)")
+	_ = cmd.MarkFlagRequired("conferenceCallId")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomIConnectionService_SwapConference() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "swap-conference",
+		Short: "Call SwapConference(conferenceCallId string, sessionInfo SessionInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.IConnectionService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewConnectionServiceProxy(svc)
+
+			flagConferenceCallId, err := cmd.Flags().GetString("conferenceCallId")
+			if err != nil {
+				return fmt.Errorf("reading flag conferenceCallId: %w", err)
+			}
+
+			var flagSessionInfo Logging.SessionInfo
+
+			err = svcProxy.SwapConference(ctx, flagConferenceCallId, flagSessionInfo)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("conferenceCallId", "", "conferenceCallId (string)")
+	_ = cmd.MarkFlagRequired("conferenceCallId")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomIConnectionService_AddConferenceParticipants() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "add-conference-participants",
+		Short: "Call AddConferenceParticipants(CallId string, participants []Uri, sessionInfo SessionInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.IConnectionService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewConnectionServiceProxy(svc)
+
+			flagCallId, err := cmd.Flags().GetString("CallId")
+			if err != nil {
+				return fmt.Errorf("reading flag CallId: %w", err)
+			}
+
+			flagParticipantsJSON, err := cmd.Flags().GetString("participants")
+			if err != nil {
+				return fmt.Errorf("reading flag participants: %w", err)
+			}
+			var flagParticipants []net.Uri
+			if flagParticipantsJSON != "" {
+				if err := json.Unmarshal([]byte(flagParticipantsJSON), &flagParticipants); err != nil {
+					return fmt.Errorf("invalid JSON for participants: %w", err)
+				}
+			}
+
+			var flagSessionInfo Logging.SessionInfo
+
+			err = svcProxy.AddConferenceParticipants(ctx, flagCallId, flagParticipants, flagSessionInfo)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("CallId", "", "CallId (string)")
+	_ = cmd.MarkFlagRequired("CallId")
+	cmd.Flags().String("participants", "", "participants (JSON []Uri)")
+	_ = cmd.MarkFlagRequired("participants")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomIConnectionService_OnPostDialContinue() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-post-dial-continue",
+		Short: "Call OnPostDialContinue(callId string, proceed bool, sessionInfo SessionInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.IConnectionService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewConnectionServiceProxy(svc)
+
+			flagCallId, err := cmd.Flags().GetString("callId")
+			if err != nil {
+				return fmt.Errorf("reading flag callId: %w", err)
+			}
+
+			flagProceed, err := cmd.Flags().GetBool("proceed")
+			if err != nil {
+				return fmt.Errorf("reading flag proceed: %w", err)
+			}
+
+			var flagSessionInfo Logging.SessionInfo
+
+			err = svcProxy.OnPostDialContinue(ctx, flagCallId, flagProceed, flagSessionInfo)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callId", "", "callId (string)")
+	_ = cmd.MarkFlagRequired("callId")
+	cmd.Flags().Bool("proceed", false, "proceed (bool)")
+	_ = cmd.MarkFlagRequired("proceed")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomIConnectionService_PullExternalCall() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "pull-external-call",
+		Short: "Call PullExternalCall(callId string, sessionInfo SessionInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.IConnectionService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewConnectionServiceProxy(svc)
+
+			flagCallId, err := cmd.Flags().GetString("callId")
+			if err != nil {
+				return fmt.Errorf("reading flag callId: %w", err)
+			}
+
+			var flagSessionInfo Logging.SessionInfo
+
+			err = svcProxy.PullExternalCall(ctx, flagCallId, flagSessionInfo)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callId", "", "callId (string)")
+	_ = cmd.MarkFlagRequired("callId")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomIConnectionService_SendCallEvent() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "send-call-event",
+		Short: "Call SendCallEvent(callId string, event string, extras Bundle, sessionInfo SessionInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.IConnectionService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewConnectionServiceProxy(svc)
+
+			flagCallId, err := cmd.Flags().GetString("callId")
+			if err != nil {
+				return fmt.Errorf("reading flag callId: %w", err)
+			}
+
+			flagEvent, err := cmd.Flags().GetString("event")
+			if err != nil {
+				return fmt.Errorf("reading flag event: %w", err)
+			}
+
+			var flagExtras os2.Bundle
+
+			var flagSessionInfo Logging.SessionInfo
+
+			err = svcProxy.SendCallEvent(ctx, flagCallId, flagEvent, flagExtras, flagSessionInfo)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callId", "", "callId (string)")
+	_ = cmd.MarkFlagRequired("callId")
+	cmd.Flags().String("event", "", "event (string)")
+	_ = cmd.MarkFlagRequired("event")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomIConnectionService_OnCallFilteringCompleted() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-call-filtering-completed",
+		Short: "Call OnCallFilteringCompleted(callId string, completionInfo ConnectionCallFilteringCompletionInfo, sessionInfo SessionInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.IConnectionService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewConnectionServiceProxy(svc)
+
+			flagCallId, err := cmd.Flags().GetString("callId")
+			if err != nil {
+				return fmt.Errorf("reading flag callId: %w", err)
+			}
+
+			var flagCompletionInfo telecom2.ConnectionCallFilteringCompletionInfo
+
+			var flagSessionInfo Logging.SessionInfo
+
+			err = svcProxy.OnCallFilteringCompleted(ctx, flagCallId, flagCompletionInfo, flagSessionInfo)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callId", "", "callId (string)")
+	_ = cmd.MarkFlagRequired("callId")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomIConnectionService_OnExtrasChanged() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-extras-changed",
+		Short: "Call OnExtrasChanged(callId string, extras Bundle, sessionInfo SessionInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.IConnectionService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewConnectionServiceProxy(svc)
+
+			flagCallId, err := cmd.Flags().GetString("callId")
+			if err != nil {
+				return fmt.Errorf("reading flag callId: %w", err)
+			}
+
+			var flagExtras os2.Bundle
+
+			var flagSessionInfo Logging.SessionInfo
+
+			err = svcProxy.OnExtrasChanged(ctx, flagCallId, flagExtras, flagSessionInfo)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callId", "", "callId (string)")
+	_ = cmd.MarkFlagRequired("callId")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomIConnectionService_StartRtt() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "start-rtt",
+		Short: "Call StartRtt(callId string, fromInCall int32, toInCall int32, sessionInfo SessionInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.IConnectionService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewConnectionServiceProxy(svc)
+
+			flagCallId, err := cmd.Flags().GetString("callId")
+			if err != nil {
+				return fmt.Errorf("reading flag callId: %w", err)
+			}
+
+			flagFromInCall, err := cmd.Flags().GetInt32("fromInCall")
+			if err != nil {
+				return fmt.Errorf("reading flag fromInCall: %w", err)
+			}
+
+			flagToInCall, err := cmd.Flags().GetInt32("toInCall")
+			if err != nil {
+				return fmt.Errorf("reading flag toInCall: %w", err)
+			}
+
+			var flagSessionInfo Logging.SessionInfo
+
+			err = svcProxy.StartRtt(ctx, flagCallId, flagFromInCall, flagToInCall, flagSessionInfo)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callId", "", "callId (string)")
+	_ = cmd.MarkFlagRequired("callId")
+	cmd.Flags().Int32("fromInCall", 0, "fromInCall (int32)")
+	_ = cmd.MarkFlagRequired("fromInCall")
+	cmd.Flags().Int32("toInCall", 0, "toInCall (int32)")
+	_ = cmd.MarkFlagRequired("toInCall")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomIConnectionService_StopRtt() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "stop-rtt",
+		Short: "Call StopRtt(callId string, sessionInfo SessionInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.IConnectionService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewConnectionServiceProxy(svc)
+
+			flagCallId, err := cmd.Flags().GetString("callId")
+			if err != nil {
+				return fmt.Errorf("reading flag callId: %w", err)
+			}
+
+			var flagSessionInfo Logging.SessionInfo
+
+			err = svcProxy.StopRtt(ctx, flagCallId, flagSessionInfo)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callId", "", "callId (string)")
+	_ = cmd.MarkFlagRequired("callId")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomIConnectionService_RespondToRttUpgradeRequest() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "respond-to-rtt-upgrade-request",
+		Short: "Call RespondToRttUpgradeRequest(callId string, fromInCall int32, toInCall int32, sessionInfo SessionInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.IConnectionService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewConnectionServiceProxy(svc)
+
+			flagCallId, err := cmd.Flags().GetString("callId")
+			if err != nil {
+				return fmt.Errorf("reading flag callId: %w", err)
+			}
+
+			flagFromInCall, err := cmd.Flags().GetInt32("fromInCall")
+			if err != nil {
+				return fmt.Errorf("reading flag fromInCall: %w", err)
+			}
+
+			flagToInCall, err := cmd.Flags().GetInt32("toInCall")
+			if err != nil {
+				return fmt.Errorf("reading flag toInCall: %w", err)
+			}
+
+			var flagSessionInfo Logging.SessionInfo
+
+			err = svcProxy.RespondToRttUpgradeRequest(ctx, flagCallId, flagFromInCall, flagToInCall, flagSessionInfo)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callId", "", "callId (string)")
+	_ = cmd.MarkFlagRequired("callId")
+	cmd.Flags().Int32("fromInCall", 0, "fromInCall (int32)")
+	_ = cmd.MarkFlagRequired("fromInCall")
+	cmd.Flags().Int32("toInCall", 0, "toInCall (int32)")
+	_ = cmd.MarkFlagRequired("toInCall")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomIConnectionService_ConnectionServiceFocusLost() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "connection-service-focus-lost",
+		Short: "Call ConnectionServiceFocusLost(sessionInfo SessionInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.IConnectionService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewConnectionServiceProxy(svc)
+
+			var flagSessionInfo Logging.SessionInfo
+
+			err = svcProxy.ConnectionServiceFocusLost(ctx, flagSessionInfo)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomIConnectionService_ConnectionServiceFocusGained() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "connection-service-focus-gained",
+		Short: "Call ConnectionServiceFocusGained(sessionInfo SessionInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.IConnectionService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewConnectionServiceProxy(svc)
+
+			var flagSessionInfo Logging.SessionInfo
+
+			err = svcProxy.ConnectionServiceFocusGained(ctx, flagSessionInfo)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomIConnectionService_HandoverFailed() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "handover-failed",
+		Short: "Call HandoverFailed(callId string, request ConnectionRequest, error_ int32, sessionInfo SessionInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.IConnectionService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewConnectionServiceProxy(svc)
+
+			flagCallId, err := cmd.Flags().GetString("callId")
+			if err != nil {
+				return fmt.Errorf("reading flag callId: %w", err)
+			}
+
+			var flagRequest telecom2.ConnectionRequest
+
+			flagError_, err := cmd.Flags().GetInt32("error_")
+			if err != nil {
+				return fmt.Errorf("reading flag error_: %w", err)
+			}
+
+			var flagSessionInfo Logging.SessionInfo
+
+			err = svcProxy.HandoverFailed(ctx, flagCallId, flagRequest, flagError_, flagSessionInfo)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callId", "", "callId (string)")
+	_ = cmd.MarkFlagRequired("callId")
+	cmd.Flags().Int32("error_", 0, "error_ (int32)")
+	_ = cmd.MarkFlagRequired("error_")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomIConnectionService_HandoverComplete() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "handover-complete",
+		Short: "Call HandoverComplete(callId string, sessionInfo SessionInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.IConnectionService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewConnectionServiceProxy(svc)
+
+			flagCallId, err := cmd.Flags().GetString("callId")
+			if err != nil {
+				return fmt.Errorf("reading flag callId: %w", err)
+			}
+
+			var flagSessionInfo Logging.SessionInfo
+
+			err = svcProxy.HandoverComplete(ctx, flagCallId, flagSessionInfo)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callId", "", "callId (string)")
+	_ = cmd.MarkFlagRequired("callId")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomIConnectionService_OnUsingAlternativeUi() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-using-alternative-ui",
+		Short: "Call OnUsingAlternativeUi(callId string, isUsingAlternativeUi bool, sessionInfo SessionInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.IConnectionService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewConnectionServiceProxy(svc)
+
+			flagCallId, err := cmd.Flags().GetString("callId")
+			if err != nil {
+				return fmt.Errorf("reading flag callId: %w", err)
+			}
+
+			flagIsUsingAlternativeUi, err := cmd.Flags().GetBool("isUsingAlternativeUi")
+			if err != nil {
+				return fmt.Errorf("reading flag isUsingAlternativeUi: %w", err)
+			}
+
+			var flagSessionInfo Logging.SessionInfo
+
+			err = svcProxy.OnUsingAlternativeUi(ctx, flagCallId, flagIsUsingAlternativeUi, flagSessionInfo)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callId", "", "callId (string)")
+	_ = cmd.MarkFlagRequired("callId")
+	cmd.Flags().Bool("isUsingAlternativeUi", false, "isUsingAlternativeUi (bool)")
+	_ = cmd.MarkFlagRequired("isUsingAlternativeUi")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomIConnectionService_OnTrackedByNonUiService() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-tracked-by-non-ui-service",
+		Short: "Call OnTrackedByNonUiService(callId string, isTracked bool, sessionInfo SessionInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.IConnectionService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewConnectionServiceProxy(svc)
+
+			flagCallId, err := cmd.Flags().GetString("callId")
+			if err != nil {
+				return fmt.Errorf("reading flag callId: %w", err)
+			}
+
+			flagIsTracked, err := cmd.Flags().GetBool("isTracked")
+			if err != nil {
+				return fmt.Errorf("reading flag isTracked: %w", err)
+			}
+
+			var flagSessionInfo Logging.SessionInfo
+
+			err = svcProxy.OnTrackedByNonUiService(ctx, flagCallId, flagIsTracked, flagSessionInfo)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callId", "", "callId (string)")
+	_ = cmd.MarkFlagRequired("callId")
+	cmd.Flags().Bool("isTracked", false, "isTracked (bool)")
+	_ = cmd.MarkFlagRequired("isTracked")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomIConnectionServiceAdapter() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "com.android.internal.telecom.IConnectionServiceAdapter",
+		Short: "com.android.internal.telecom.IConnectionServiceAdapter methods",
+	}
+
+	cmd.AddCommand(newCmdComAndroidInternalTelecomIConnectionServiceAdapter_HandleCreateConnectionComplete())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomIConnectionServiceAdapter_HandleCreateConferenceComplete())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomIConnectionServiceAdapter_SetActive())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomIConnectionServiceAdapter_SetRinging())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomIConnectionServiceAdapter_SetDialing())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomIConnectionServiceAdapter_SetPulling())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomIConnectionServiceAdapter_SetDisconnected())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomIConnectionServiceAdapter_SetOnHold())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomIConnectionServiceAdapter_SetRingbackRequested())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomIConnectionServiceAdapter_SetConnectionCapabilities())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomIConnectionServiceAdapter_SetConnectionProperties())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomIConnectionServiceAdapter_SetIsConferenced())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomIConnectionServiceAdapter_SetConferenceMergeFailed())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomIConnectionServiceAdapter_AddConferenceCall())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomIConnectionServiceAdapter_RemoveCall())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomIConnectionServiceAdapter_OnPostDialWait())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomIConnectionServiceAdapter_OnPostDialChar())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomIConnectionServiceAdapter_QueryRemoteConnectionServices())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomIConnectionServiceAdapter_SetVideoProvider())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomIConnectionServiceAdapter_SetVideoState())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomIConnectionServiceAdapter_SetIsVoipAudioMode())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomIConnectionServiceAdapter_SetStatusHints())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomIConnectionServiceAdapter_SetAddress())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomIConnectionServiceAdapter_SetCallerDisplayName())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomIConnectionServiceAdapter_SetConferenceableConnections())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomIConnectionServiceAdapter_AddExistingConnection())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomIConnectionServiceAdapter_PutExtras())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomIConnectionServiceAdapter_RemoveExtras())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomIConnectionServiceAdapter_SetAudioRoute())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomIConnectionServiceAdapter_RequestCallEndpointChange())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomIConnectionServiceAdapter_OnConnectionEvent())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomIConnectionServiceAdapter_OnRttInitiationSuccess())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomIConnectionServiceAdapter_OnRttInitiationFailure())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomIConnectionServiceAdapter_OnRttSessionRemotelyTerminated())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomIConnectionServiceAdapter_OnRemoteRttRequest())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomIConnectionServiceAdapter_OnPhoneAccountChanged())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomIConnectionServiceAdapter_OnConnectionServiceFocusReleased())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomIConnectionServiceAdapter_ResetConnectionTime())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomIConnectionServiceAdapter_SetConferenceState())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomIConnectionServiceAdapter_SetCallDirection())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomIConnectionServiceAdapter_QueryLocation())
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomIConnectionServiceAdapter_HandleCreateConnectionComplete() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "handle-create-connection-complete",
+		Short: "Call HandleCreateConnectionComplete(callId string, request ConnectionRequest, connection ParcelableConnection, sessionInfo SessionInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.IConnectionServiceAdapter")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewConnectionServiceAdapterProxy(svc)
+
+			flagCallId, err := cmd.Flags().GetString("callId")
+			if err != nil {
+				return fmt.Errorf("reading flag callId: %w", err)
+			}
+
+			var flagRequest telecom2.ConnectionRequest
+
+			var flagConnection telecom2.ParcelableConnection
+
+			var flagSessionInfo Logging.SessionInfo
+
+			err = svcProxy.HandleCreateConnectionComplete(ctx, flagCallId, flagRequest, flagConnection, flagSessionInfo)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callId", "", "callId (string)")
+	_ = cmd.MarkFlagRequired("callId")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomIConnectionServiceAdapter_HandleCreateConferenceComplete() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "handle-create-conference-complete",
+		Short: "Call HandleCreateConferenceComplete(callId string, request ConnectionRequest, connection ParcelableConference, sessionInfo SessionInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.IConnectionServiceAdapter")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewConnectionServiceAdapterProxy(svc)
+
+			flagCallId, err := cmd.Flags().GetString("callId")
+			if err != nil {
+				return fmt.Errorf("reading flag callId: %w", err)
+			}
+
+			var flagRequest telecom2.ConnectionRequest
+
+			var flagConnection telecom2.ParcelableConference
+
+			var flagSessionInfo Logging.SessionInfo
+
+			err = svcProxy.HandleCreateConferenceComplete(ctx, flagCallId, flagRequest, flagConnection, flagSessionInfo)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callId", "", "callId (string)")
+	_ = cmd.MarkFlagRequired("callId")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomIConnectionServiceAdapter_SetActive() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-active",
+		Short: "Call SetActive(callId string, sessionInfo SessionInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.IConnectionServiceAdapter")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewConnectionServiceAdapterProxy(svc)
+
+			flagCallId, err := cmd.Flags().GetString("callId")
+			if err != nil {
+				return fmt.Errorf("reading flag callId: %w", err)
+			}
+
+			var flagSessionInfo Logging.SessionInfo
+
+			err = svcProxy.SetActive(ctx, flagCallId, flagSessionInfo)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callId", "", "callId (string)")
+	_ = cmd.MarkFlagRequired("callId")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomIConnectionServiceAdapter_SetRinging() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-ringing",
+		Short: "Call SetRinging(callId string, sessionInfo SessionInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.IConnectionServiceAdapter")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewConnectionServiceAdapterProxy(svc)
+
+			flagCallId, err := cmd.Flags().GetString("callId")
+			if err != nil {
+				return fmt.Errorf("reading flag callId: %w", err)
+			}
+
+			var flagSessionInfo Logging.SessionInfo
+
+			err = svcProxy.SetRinging(ctx, flagCallId, flagSessionInfo)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callId", "", "callId (string)")
+	_ = cmd.MarkFlagRequired("callId")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomIConnectionServiceAdapter_SetDialing() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-dialing",
+		Short: "Call SetDialing(callId string, sessionInfo SessionInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.IConnectionServiceAdapter")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewConnectionServiceAdapterProxy(svc)
+
+			flagCallId, err := cmd.Flags().GetString("callId")
+			if err != nil {
+				return fmt.Errorf("reading flag callId: %w", err)
+			}
+
+			var flagSessionInfo Logging.SessionInfo
+
+			err = svcProxy.SetDialing(ctx, flagCallId, flagSessionInfo)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callId", "", "callId (string)")
+	_ = cmd.MarkFlagRequired("callId")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomIConnectionServiceAdapter_SetPulling() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-pulling",
+		Short: "Call SetPulling(callId string, sessionInfo SessionInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.IConnectionServiceAdapter")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewConnectionServiceAdapterProxy(svc)
+
+			flagCallId, err := cmd.Flags().GetString("callId")
+			if err != nil {
+				return fmt.Errorf("reading flag callId: %w", err)
+			}
+
+			var flagSessionInfo Logging.SessionInfo
+
+			err = svcProxy.SetPulling(ctx, flagCallId, flagSessionInfo)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callId", "", "callId (string)")
+	_ = cmd.MarkFlagRequired("callId")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomIConnectionServiceAdapter_SetDisconnected() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-disconnected",
+		Short: "Call SetDisconnected(callId string, disconnectCause DisconnectCause, sessionInfo SessionInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.IConnectionServiceAdapter")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewConnectionServiceAdapterProxy(svc)
+
+			flagCallId, err := cmd.Flags().GetString("callId")
+			if err != nil {
+				return fmt.Errorf("reading flag callId: %w", err)
+			}
+
+			var flagDisconnectCause telecom2.DisconnectCause
+
+			var flagSessionInfo Logging.SessionInfo
+
+			err = svcProxy.SetDisconnected(ctx, flagCallId, flagDisconnectCause, flagSessionInfo)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callId", "", "callId (string)")
+	_ = cmd.MarkFlagRequired("callId")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomIConnectionServiceAdapter_SetOnHold() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-on-hold",
+		Short: "Call SetOnHold(callId string, sessionInfo SessionInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.IConnectionServiceAdapter")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewConnectionServiceAdapterProxy(svc)
+
+			flagCallId, err := cmd.Flags().GetString("callId")
+			if err != nil {
+				return fmt.Errorf("reading flag callId: %w", err)
+			}
+
+			var flagSessionInfo Logging.SessionInfo
+
+			err = svcProxy.SetOnHold(ctx, flagCallId, flagSessionInfo)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callId", "", "callId (string)")
+	_ = cmd.MarkFlagRequired("callId")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomIConnectionServiceAdapter_SetRingbackRequested() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-ringback-requested",
+		Short: "Call SetRingbackRequested(callId string, ringing bool, sessionInfo SessionInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.IConnectionServiceAdapter")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewConnectionServiceAdapterProxy(svc)
+
+			flagCallId, err := cmd.Flags().GetString("callId")
+			if err != nil {
+				return fmt.Errorf("reading flag callId: %w", err)
+			}
+
+			flagRinging, err := cmd.Flags().GetBool("ringing")
+			if err != nil {
+				return fmt.Errorf("reading flag ringing: %w", err)
+			}
+
+			var flagSessionInfo Logging.SessionInfo
+
+			err = svcProxy.SetRingbackRequested(ctx, flagCallId, flagRinging, flagSessionInfo)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callId", "", "callId (string)")
+	_ = cmd.MarkFlagRequired("callId")
+	cmd.Flags().Bool("ringing", false, "ringing (bool)")
+	_ = cmd.MarkFlagRequired("ringing")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomIConnectionServiceAdapter_SetConnectionCapabilities() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-connection-capabilities",
+		Short: "Call SetConnectionCapabilities(callId string, connectionCapabilities int32, sessionInfo SessionInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.IConnectionServiceAdapter")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewConnectionServiceAdapterProxy(svc)
+
+			flagCallId, err := cmd.Flags().GetString("callId")
+			if err != nil {
+				return fmt.Errorf("reading flag callId: %w", err)
+			}
+
+			flagConnectionCapabilities, err := cmd.Flags().GetInt32("connectionCapabilities")
+			if err != nil {
+				return fmt.Errorf("reading flag connectionCapabilities: %w", err)
+			}
+
+			var flagSessionInfo Logging.SessionInfo
+
+			err = svcProxy.SetConnectionCapabilities(ctx, flagCallId, flagConnectionCapabilities, flagSessionInfo)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callId", "", "callId (string)")
+	_ = cmd.MarkFlagRequired("callId")
+	cmd.Flags().Int32("connectionCapabilities", 0, "connectionCapabilities (int32)")
+	_ = cmd.MarkFlagRequired("connectionCapabilities")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomIConnectionServiceAdapter_SetConnectionProperties() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-connection-properties",
+		Short: "Call SetConnectionProperties(callId string, connectionProperties int32, sessionInfo SessionInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.IConnectionServiceAdapter")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewConnectionServiceAdapterProxy(svc)
+
+			flagCallId, err := cmd.Flags().GetString("callId")
+			if err != nil {
+				return fmt.Errorf("reading flag callId: %w", err)
+			}
+
+			flagConnectionProperties, err := cmd.Flags().GetInt32("connectionProperties")
+			if err != nil {
+				return fmt.Errorf("reading flag connectionProperties: %w", err)
+			}
+
+			var flagSessionInfo Logging.SessionInfo
+
+			err = svcProxy.SetConnectionProperties(ctx, flagCallId, flagConnectionProperties, flagSessionInfo)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callId", "", "callId (string)")
+	_ = cmd.MarkFlagRequired("callId")
+	cmd.Flags().Int32("connectionProperties", 0, "connectionProperties (int32)")
+	_ = cmd.MarkFlagRequired("connectionProperties")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomIConnectionServiceAdapter_SetIsConferenced() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-is-conferenced",
+		Short: "Call SetIsConferenced(callId string, conferenceCallId string, sessionInfo SessionInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.IConnectionServiceAdapter")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewConnectionServiceAdapterProxy(svc)
+
+			flagCallId, err := cmd.Flags().GetString("callId")
+			if err != nil {
+				return fmt.Errorf("reading flag callId: %w", err)
+			}
+
+			flagConferenceCallId, err := cmd.Flags().GetString("conferenceCallId")
+			if err != nil {
+				return fmt.Errorf("reading flag conferenceCallId: %w", err)
+			}
+
+			var flagSessionInfo Logging.SessionInfo
+
+			err = svcProxy.SetIsConferenced(ctx, flagCallId, flagConferenceCallId, flagSessionInfo)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callId", "", "callId (string)")
+	_ = cmd.MarkFlagRequired("callId")
+	cmd.Flags().String("conferenceCallId", "", "conferenceCallId (string)")
+	_ = cmd.MarkFlagRequired("conferenceCallId")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomIConnectionServiceAdapter_SetConferenceMergeFailed() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-conference-merge-failed",
+		Short: "Call SetConferenceMergeFailed(callId string, sessionInfo SessionInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.IConnectionServiceAdapter")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewConnectionServiceAdapterProxy(svc)
+
+			flagCallId, err := cmd.Flags().GetString("callId")
+			if err != nil {
+				return fmt.Errorf("reading flag callId: %w", err)
+			}
+
+			var flagSessionInfo Logging.SessionInfo
+
+			err = svcProxy.SetConferenceMergeFailed(ctx, flagCallId, flagSessionInfo)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callId", "", "callId (string)")
+	_ = cmd.MarkFlagRequired("callId")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomIConnectionServiceAdapter_AddConferenceCall() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "add-conference-call",
+		Short: "Call AddConferenceCall(callId string, conference ParcelableConference, sessionInfo SessionInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.IConnectionServiceAdapter")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewConnectionServiceAdapterProxy(svc)
+
+			flagCallId, err := cmd.Flags().GetString("callId")
+			if err != nil {
+				return fmt.Errorf("reading flag callId: %w", err)
+			}
+
+			var flagConference telecom2.ParcelableConference
+
+			var flagSessionInfo Logging.SessionInfo
+
+			err = svcProxy.AddConferenceCall(ctx, flagCallId, flagConference, flagSessionInfo)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callId", "", "callId (string)")
+	_ = cmd.MarkFlagRequired("callId")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomIConnectionServiceAdapter_RemoveCall() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "remove-call",
+		Short: "Call RemoveCall(callId string, sessionInfo SessionInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.IConnectionServiceAdapter")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewConnectionServiceAdapterProxy(svc)
+
+			flagCallId, err := cmd.Flags().GetString("callId")
+			if err != nil {
+				return fmt.Errorf("reading flag callId: %w", err)
+			}
+
+			var flagSessionInfo Logging.SessionInfo
+
+			err = svcProxy.RemoveCall(ctx, flagCallId, flagSessionInfo)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callId", "", "callId (string)")
+	_ = cmd.MarkFlagRequired("callId")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomIConnectionServiceAdapter_OnPostDialWait() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-post-dial-wait",
+		Short: "Call OnPostDialWait(callId string, remaining string, sessionInfo SessionInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.IConnectionServiceAdapter")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewConnectionServiceAdapterProxy(svc)
+
+			flagCallId, err := cmd.Flags().GetString("callId")
+			if err != nil {
+				return fmt.Errorf("reading flag callId: %w", err)
+			}
+
+			flagRemaining, err := cmd.Flags().GetString("remaining")
+			if err != nil {
+				return fmt.Errorf("reading flag remaining: %w", err)
+			}
+
+			var flagSessionInfo Logging.SessionInfo
+
+			err = svcProxy.OnPostDialWait(ctx, flagCallId, flagRemaining, flagSessionInfo)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callId", "", "callId (string)")
+	_ = cmd.MarkFlagRequired("callId")
+	cmd.Flags().String("remaining", "", "remaining (string)")
+	_ = cmd.MarkFlagRequired("remaining")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomIConnectionServiceAdapter_OnPostDialChar() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-post-dial-char",
+		Short: "Call OnPostDialChar(callId string, nextChar uint16, sessionInfo SessionInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.IConnectionServiceAdapter")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewConnectionServiceAdapterProxy(svc)
+
+			flagCallId, err := cmd.Flags().GetString("callId")
+			if err != nil {
+				return fmt.Errorf("reading flag callId: %w", err)
+			}
+
+			flagNextChar, err := cmd.Flags().GetUint16("nextChar")
+			if err != nil {
+				return fmt.Errorf("reading flag nextChar: %w", err)
+			}
+
+			var flagSessionInfo Logging.SessionInfo
+
+			err = svcProxy.OnPostDialChar(ctx, flagCallId, flagNextChar, flagSessionInfo)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callId", "", "callId (string)")
+	_ = cmd.MarkFlagRequired("callId")
+	cmd.Flags().Uint16("nextChar", 0, "nextChar (uint16)")
+	_ = cmd.MarkFlagRequired("nextChar")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomIConnectionServiceAdapter_QueryRemoteConnectionServices() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "query-remote-connection-services",
+		Short: "Call QueryRemoteConnectionServices(callback RemoteServiceCallback, sessionInfo SessionInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.IConnectionServiceAdapter")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewConnectionServiceAdapterProxy(svc)
+
+			flagCallbackName, err := cmd.Flags().GetString("callback")
+			if err != nil {
+				return fmt.Errorf("reading flag callback: %w", err)
+			}
+			flagCallbackBinder, err := conn.GetService(ctx, flagCallbackName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for callback: %w", flagCallbackName, err)
+			}
+			var flagCallback telecom.RemoteServiceCallback = telecom.NewRemoteServiceCallbackProxy(flagCallbackBinder)
+
+			var flagSessionInfo Logging.SessionInfo
+
+			err = svcProxy.QueryRemoteConnectionServices(ctx, flagCallback, flagSessionInfo)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callback", "", "callback (service name for RemoteServiceCallback)")
+	_ = cmd.MarkFlagRequired("callback")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomIConnectionServiceAdapter_SetVideoProvider() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-video-provider",
+		Short: "Call SetVideoProvider(callId string, videoProvider IVideoProvider, sessionInfo SessionInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.IConnectionServiceAdapter")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewConnectionServiceAdapterProxy(svc)
+
+			flagCallId, err := cmd.Flags().GetString("callId")
+			if err != nil {
+				return fmt.Errorf("reading flag callId: %w", err)
+			}
+
+			flagVideoProviderName, err := cmd.Flags().GetString("videoProvider")
+			if err != nil {
+				return fmt.Errorf("reading flag videoProvider: %w", err)
+			}
+			flagVideoProviderBinder, err := conn.GetService(ctx, flagVideoProviderName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for videoProvider: %w", flagVideoProviderName, err)
+			}
+			var flagVideoProvider telecom.IVideoProvider = telecom.NewVideoProviderProxy(flagVideoProviderBinder)
+
+			var flagSessionInfo Logging.SessionInfo
+
+			err = svcProxy.SetVideoProvider(ctx, flagCallId, flagVideoProvider, flagSessionInfo)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callId", "", "callId (string)")
+	_ = cmd.MarkFlagRequired("callId")
+	cmd.Flags().String("videoProvider", "", "videoProvider (service name for IVideoProvider)")
+	_ = cmd.MarkFlagRequired("videoProvider")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomIConnectionServiceAdapter_SetVideoState() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-video-state",
+		Short: "Call SetVideoState(callId string, videoState int32, sessionInfo SessionInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.IConnectionServiceAdapter")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewConnectionServiceAdapterProxy(svc)
+
+			flagCallId, err := cmd.Flags().GetString("callId")
+			if err != nil {
+				return fmt.Errorf("reading flag callId: %w", err)
+			}
+
+			flagVideoState, err := cmd.Flags().GetInt32("videoState")
+			if err != nil {
+				return fmt.Errorf("reading flag videoState: %w", err)
+			}
+
+			var flagSessionInfo Logging.SessionInfo
+
+			err = svcProxy.SetVideoState(ctx, flagCallId, flagVideoState, flagSessionInfo)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callId", "", "callId (string)")
+	_ = cmd.MarkFlagRequired("callId")
+	cmd.Flags().Int32("videoState", 0, "videoState (int32)")
+	_ = cmd.MarkFlagRequired("videoState")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomIConnectionServiceAdapter_SetIsVoipAudioMode() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-is-voip-audio-mode",
+		Short: "Call SetIsVoipAudioMode(callId string, isVoip bool, sessionInfo SessionInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.IConnectionServiceAdapter")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewConnectionServiceAdapterProxy(svc)
+
+			flagCallId, err := cmd.Flags().GetString("callId")
+			if err != nil {
+				return fmt.Errorf("reading flag callId: %w", err)
+			}
+
+			flagIsVoip, err := cmd.Flags().GetBool("isVoip")
+			if err != nil {
+				return fmt.Errorf("reading flag isVoip: %w", err)
+			}
+
+			var flagSessionInfo Logging.SessionInfo
+
+			err = svcProxy.SetIsVoipAudioMode(ctx, flagCallId, flagIsVoip, flagSessionInfo)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callId", "", "callId (string)")
+	_ = cmd.MarkFlagRequired("callId")
+	cmd.Flags().Bool("isVoip", false, "isVoip (bool)")
+	_ = cmd.MarkFlagRequired("isVoip")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomIConnectionServiceAdapter_SetStatusHints() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-status-hints",
+		Short: "Call SetStatusHints(callId string, statusHints StatusHints, sessionInfo SessionInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.IConnectionServiceAdapter")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewConnectionServiceAdapterProxy(svc)
+
+			flagCallId, err := cmd.Flags().GetString("callId")
+			if err != nil {
+				return fmt.Errorf("reading flag callId: %w", err)
+			}
+
+			var flagStatusHints telecom2.StatusHints
+
+			var flagSessionInfo Logging.SessionInfo
+
+			err = svcProxy.SetStatusHints(ctx, flagCallId, flagStatusHints, flagSessionInfo)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callId", "", "callId (string)")
+	_ = cmd.MarkFlagRequired("callId")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomIConnectionServiceAdapter_SetAddress() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-address",
+		Short: "Call SetAddress(callId string, address Uri, presentation int32, sessionInfo SessionInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.IConnectionServiceAdapter")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewConnectionServiceAdapterProxy(svc)
+
+			flagCallId, err := cmd.Flags().GetString("callId")
+			if err != nil {
+				return fmt.Errorf("reading flag callId: %w", err)
+			}
+
+			var flagAddress net.Uri
+
+			flagPresentation, err := cmd.Flags().GetInt32("presentation")
+			if err != nil {
+				return fmt.Errorf("reading flag presentation: %w", err)
+			}
+
+			var flagSessionInfo Logging.SessionInfo
+
+			err = svcProxy.SetAddress(ctx, flagCallId, flagAddress, flagPresentation, flagSessionInfo)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callId", "", "callId (string)")
+	_ = cmd.MarkFlagRequired("callId")
+	cmd.Flags().Int32("presentation", 0, "presentation (int32)")
+	_ = cmd.MarkFlagRequired("presentation")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomIConnectionServiceAdapter_SetCallerDisplayName() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-caller-display-name",
+		Short: "Call SetCallerDisplayName(callId string, callerDisplayName string, presentation int32, sessionInfo SessionInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.IConnectionServiceAdapter")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewConnectionServiceAdapterProxy(svc)
+
+			flagCallId, err := cmd.Flags().GetString("callId")
+			if err != nil {
+				return fmt.Errorf("reading flag callId: %w", err)
+			}
+
+			flagCallerDisplayName, err := cmd.Flags().GetString("callerDisplayName")
+			if err != nil {
+				return fmt.Errorf("reading flag callerDisplayName: %w", err)
+			}
+
+			flagPresentation, err := cmd.Flags().GetInt32("presentation")
+			if err != nil {
+				return fmt.Errorf("reading flag presentation: %w", err)
+			}
+
+			var flagSessionInfo Logging.SessionInfo
+
+			err = svcProxy.SetCallerDisplayName(ctx, flagCallId, flagCallerDisplayName, flagPresentation, flagSessionInfo)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callId", "", "callId (string)")
+	_ = cmd.MarkFlagRequired("callId")
+	cmd.Flags().String("callerDisplayName", "", "callerDisplayName (string)")
+	_ = cmd.MarkFlagRequired("callerDisplayName")
+	cmd.Flags().Int32("presentation", 0, "presentation (int32)")
+	_ = cmd.MarkFlagRequired("presentation")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomIConnectionServiceAdapter_SetConferenceableConnections() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-conferenceable-connections",
+		Short: "Call SetConferenceableConnections(callId string, conferenceableCallIds []string, sessionInfo SessionInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.IConnectionServiceAdapter")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewConnectionServiceAdapterProxy(svc)
+
+			flagCallId, err := cmd.Flags().GetString("callId")
+			if err != nil {
+				return fmt.Errorf("reading flag callId: %w", err)
+			}
+
+			flagConferenceableCallIdsStr, err := cmd.Flags().GetString("conferenceableCallIds")
+			if err != nil {
+				return fmt.Errorf("reading flag conferenceableCallIds: %w", err)
+			}
+			var flagConferenceableCallIds []string
+			if flagConferenceableCallIdsStr != "" {
+				flagConferenceableCallIds = strings.Split(flagConferenceableCallIdsStr, ",")
+			}
+
+			var flagSessionInfo Logging.SessionInfo
+
+			err = svcProxy.SetConferenceableConnections(ctx, flagCallId, flagConferenceableCallIds, flagSessionInfo)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callId", "", "callId (string)")
+	_ = cmd.MarkFlagRequired("callId")
+	cmd.Flags().String("conferenceableCallIds", "", "conferenceableCallIds (comma-separated)")
+	_ = cmd.MarkFlagRequired("conferenceableCallIds")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomIConnectionServiceAdapter_AddExistingConnection() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "add-existing-connection",
+		Short: "Call AddExistingConnection(callId string, connection ParcelableConnection, sessionInfo SessionInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.IConnectionServiceAdapter")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewConnectionServiceAdapterProxy(svc)
+
+			flagCallId, err := cmd.Flags().GetString("callId")
+			if err != nil {
+				return fmt.Errorf("reading flag callId: %w", err)
+			}
+
+			var flagConnection telecom2.ParcelableConnection
+
+			var flagSessionInfo Logging.SessionInfo
+
+			err = svcProxy.AddExistingConnection(ctx, flagCallId, flagConnection, flagSessionInfo)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callId", "", "callId (string)")
+	_ = cmd.MarkFlagRequired("callId")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomIConnectionServiceAdapter_PutExtras() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "put-extras",
+		Short: "Call PutExtras(callId string, extras Bundle, sessionInfo SessionInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.IConnectionServiceAdapter")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewConnectionServiceAdapterProxy(svc)
+
+			flagCallId, err := cmd.Flags().GetString("callId")
+			if err != nil {
+				return fmt.Errorf("reading flag callId: %w", err)
+			}
+
+			var flagExtras os2.Bundle
+
+			var flagSessionInfo Logging.SessionInfo
+
+			err = svcProxy.PutExtras(ctx, flagCallId, flagExtras, flagSessionInfo)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callId", "", "callId (string)")
+	_ = cmd.MarkFlagRequired("callId")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomIConnectionServiceAdapter_RemoveExtras() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "remove-extras",
+		Short: "Call RemoveExtras(callId string, keys []string, sessionInfo SessionInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.IConnectionServiceAdapter")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewConnectionServiceAdapterProxy(svc)
+
+			flagCallId, err := cmd.Flags().GetString("callId")
+			if err != nil {
+				return fmt.Errorf("reading flag callId: %w", err)
+			}
+
+			flagKeysStr, err := cmd.Flags().GetString("keys")
+			if err != nil {
+				return fmt.Errorf("reading flag keys: %w", err)
+			}
+			var flagKeys []string
+			if flagKeysStr != "" {
+				flagKeys = strings.Split(flagKeysStr, ",")
+			}
+
+			var flagSessionInfo Logging.SessionInfo
+
+			err = svcProxy.RemoveExtras(ctx, flagCallId, flagKeys, flagSessionInfo)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callId", "", "callId (string)")
+	_ = cmd.MarkFlagRequired("callId")
+	cmd.Flags().String("keys", "", "keys (comma-separated)")
+	_ = cmd.MarkFlagRequired("keys")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomIConnectionServiceAdapter_SetAudioRoute() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-audio-route",
+		Short: "Call SetAudioRoute(callId string, audioRoute int32, bluetoothAddress string, sessionInfo SessionInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.IConnectionServiceAdapter")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewConnectionServiceAdapterProxy(svc)
+
+			flagCallId, err := cmd.Flags().GetString("callId")
+			if err != nil {
+				return fmt.Errorf("reading flag callId: %w", err)
+			}
+
+			flagAudioRoute, err := cmd.Flags().GetInt32("audioRoute")
+			if err != nil {
+				return fmt.Errorf("reading flag audioRoute: %w", err)
+			}
+
+			flagBluetoothAddress, err := cmd.Flags().GetString("bluetoothAddress")
+			if err != nil {
+				return fmt.Errorf("reading flag bluetoothAddress: %w", err)
+			}
+
+			var flagSessionInfo Logging.SessionInfo
+
+			err = svcProxy.SetAudioRoute(ctx, flagCallId, flagAudioRoute, flagBluetoothAddress, flagSessionInfo)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callId", "", "callId (string)")
+	_ = cmd.MarkFlagRequired("callId")
+	cmd.Flags().Int32("audioRoute", 0, "audioRoute (int32)")
+	_ = cmd.MarkFlagRequired("audioRoute")
+	cmd.Flags().String("bluetoothAddress", "", "bluetoothAddress (string)")
+	_ = cmd.MarkFlagRequired("bluetoothAddress")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomIConnectionServiceAdapter_RequestCallEndpointChange() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "request-call-endpoint-change",
+		Short: "Call RequestCallEndpointChange(callId string, endpoint CallEndpoint, callback ResultReceiver, sessionInfo SessionInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.IConnectionServiceAdapter")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewConnectionServiceAdapterProxy(svc)
+
+			flagCallId, err := cmd.Flags().GetString("callId")
+			if err != nil {
+				return fmt.Errorf("reading flag callId: %w", err)
+			}
+
+			var flagEndpoint telecom2.CallEndpoint
+
+			var flagCallback os2.ResultReceiver
+
+			var flagSessionInfo Logging.SessionInfo
+
+			err = svcProxy.RequestCallEndpointChange(ctx, flagCallId, flagEndpoint, flagCallback, flagSessionInfo)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callId", "", "callId (string)")
+	_ = cmd.MarkFlagRequired("callId")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomIConnectionServiceAdapter_OnConnectionEvent() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-connection-event",
+		Short: "Call OnConnectionEvent(callId string, event string, extras Bundle, sessionInfo SessionInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.IConnectionServiceAdapter")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewConnectionServiceAdapterProxy(svc)
+
+			flagCallId, err := cmd.Flags().GetString("callId")
+			if err != nil {
+				return fmt.Errorf("reading flag callId: %w", err)
+			}
+
+			flagEvent, err := cmd.Flags().GetString("event")
+			if err != nil {
+				return fmt.Errorf("reading flag event: %w", err)
+			}
+
+			var flagExtras os2.Bundle
+
+			var flagSessionInfo Logging.SessionInfo
+
+			err = svcProxy.OnConnectionEvent(ctx, flagCallId, flagEvent, flagExtras, flagSessionInfo)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callId", "", "callId (string)")
+	_ = cmd.MarkFlagRequired("callId")
+	cmd.Flags().String("event", "", "event (string)")
+	_ = cmd.MarkFlagRequired("event")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomIConnectionServiceAdapter_OnRttInitiationSuccess() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-rtt-initiation-success",
+		Short: "Call OnRttInitiationSuccess(callId string, sessionInfo SessionInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.IConnectionServiceAdapter")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewConnectionServiceAdapterProxy(svc)
+
+			flagCallId, err := cmd.Flags().GetString("callId")
+			if err != nil {
+				return fmt.Errorf("reading flag callId: %w", err)
+			}
+
+			var flagSessionInfo Logging.SessionInfo
+
+			err = svcProxy.OnRttInitiationSuccess(ctx, flagCallId, flagSessionInfo)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callId", "", "callId (string)")
+	_ = cmd.MarkFlagRequired("callId")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomIConnectionServiceAdapter_OnRttInitiationFailure() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-rtt-initiation-failure",
+		Short: "Call OnRttInitiationFailure(callId string, reason int32, sessionInfo SessionInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.IConnectionServiceAdapter")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewConnectionServiceAdapterProxy(svc)
+
+			flagCallId, err := cmd.Flags().GetString("callId")
+			if err != nil {
+				return fmt.Errorf("reading flag callId: %w", err)
+			}
+
+			flagReason, err := cmd.Flags().GetInt32("reason")
+			if err != nil {
+				return fmt.Errorf("reading flag reason: %w", err)
+			}
+
+			var flagSessionInfo Logging.SessionInfo
+
+			err = svcProxy.OnRttInitiationFailure(ctx, flagCallId, flagReason, flagSessionInfo)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callId", "", "callId (string)")
+	_ = cmd.MarkFlagRequired("callId")
+	cmd.Flags().Int32("reason", 0, "reason (int32)")
+	_ = cmd.MarkFlagRequired("reason")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomIConnectionServiceAdapter_OnRttSessionRemotelyTerminated() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-rtt-session-remotely-terminated",
+		Short: "Call OnRttSessionRemotelyTerminated(callId string, sessionInfo SessionInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.IConnectionServiceAdapter")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewConnectionServiceAdapterProxy(svc)
+
+			flagCallId, err := cmd.Flags().GetString("callId")
+			if err != nil {
+				return fmt.Errorf("reading flag callId: %w", err)
+			}
+
+			var flagSessionInfo Logging.SessionInfo
+
+			err = svcProxy.OnRttSessionRemotelyTerminated(ctx, flagCallId, flagSessionInfo)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callId", "", "callId (string)")
+	_ = cmd.MarkFlagRequired("callId")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomIConnectionServiceAdapter_OnRemoteRttRequest() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-remote-rtt-request",
+		Short: "Call OnRemoteRttRequest(callId string, sessionInfo SessionInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.IConnectionServiceAdapter")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewConnectionServiceAdapterProxy(svc)
+
+			flagCallId, err := cmd.Flags().GetString("callId")
+			if err != nil {
+				return fmt.Errorf("reading flag callId: %w", err)
+			}
+
+			var flagSessionInfo Logging.SessionInfo
+
+			err = svcProxy.OnRemoteRttRequest(ctx, flagCallId, flagSessionInfo)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callId", "", "callId (string)")
+	_ = cmd.MarkFlagRequired("callId")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomIConnectionServiceAdapter_OnPhoneAccountChanged() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-phone-account-changed",
+		Short: "Call OnPhoneAccountChanged(callId string, pHandle PhoneAccountHandle, sessionInfo SessionInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.IConnectionServiceAdapter")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewConnectionServiceAdapterProxy(svc)
+
+			flagCallId, err := cmd.Flags().GetString("callId")
+			if err != nil {
+				return fmt.Errorf("reading flag callId: %w", err)
+			}
+
+			var flagPHandle telecom2.PhoneAccountHandle
+
+			var flagSessionInfo Logging.SessionInfo
+
+			err = svcProxy.OnPhoneAccountChanged(ctx, flagCallId, flagPHandle, flagSessionInfo)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callId", "", "callId (string)")
+	_ = cmd.MarkFlagRequired("callId")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomIConnectionServiceAdapter_OnConnectionServiceFocusReleased() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-connection-service-focus-released",
+		Short: "Call OnConnectionServiceFocusReleased(sessionInfo SessionInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.IConnectionServiceAdapter")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewConnectionServiceAdapterProxy(svc)
+
+			var flagSessionInfo Logging.SessionInfo
+
+			err = svcProxy.OnConnectionServiceFocusReleased(ctx, flagSessionInfo)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomIConnectionServiceAdapter_ResetConnectionTime() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "reset-connection-time",
+		Short: "Call ResetConnectionTime(callIdi string, sessionInfo SessionInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.IConnectionServiceAdapter")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewConnectionServiceAdapterProxy(svc)
+
+			flagCallIdi, err := cmd.Flags().GetString("callIdi")
+			if err != nil {
+				return fmt.Errorf("reading flag callIdi: %w", err)
+			}
+
+			var flagSessionInfo Logging.SessionInfo
+
+			err = svcProxy.ResetConnectionTime(ctx, flagCallIdi, flagSessionInfo)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callIdi", "", "callIdi (string)")
+	_ = cmd.MarkFlagRequired("callIdi")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomIConnectionServiceAdapter_SetConferenceState() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-conference-state",
+		Short: "Call SetConferenceState(callId string, isConference bool, sessionInfo SessionInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.IConnectionServiceAdapter")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewConnectionServiceAdapterProxy(svc)
+
+			flagCallId, err := cmd.Flags().GetString("callId")
+			if err != nil {
+				return fmt.Errorf("reading flag callId: %w", err)
+			}
+
+			flagIsConference, err := cmd.Flags().GetBool("isConference")
+			if err != nil {
+				return fmt.Errorf("reading flag isConference: %w", err)
+			}
+
+			var flagSessionInfo Logging.SessionInfo
+
+			err = svcProxy.SetConferenceState(ctx, flagCallId, flagIsConference, flagSessionInfo)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callId", "", "callId (string)")
+	_ = cmd.MarkFlagRequired("callId")
+	cmd.Flags().Bool("isConference", false, "isConference (bool)")
+	_ = cmd.MarkFlagRequired("isConference")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomIConnectionServiceAdapter_SetCallDirection() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-call-direction",
+		Short: "Call SetCallDirection(callId string, direction int32, sessionInfo SessionInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.IConnectionServiceAdapter")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewConnectionServiceAdapterProxy(svc)
+
+			flagCallId, err := cmd.Flags().GetString("callId")
+			if err != nil {
+				return fmt.Errorf("reading flag callId: %w", err)
+			}
+
+			flagDirection, err := cmd.Flags().GetInt32("direction")
+			if err != nil {
+				return fmt.Errorf("reading flag direction: %w", err)
+			}
+
+			var flagSessionInfo Logging.SessionInfo
+
+			err = svcProxy.SetCallDirection(ctx, flagCallId, flagDirection, flagSessionInfo)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callId", "", "callId (string)")
+	_ = cmd.MarkFlagRequired("callId")
+	cmd.Flags().Int32("direction", 0, "direction (int32)")
+	_ = cmd.MarkFlagRequired("direction")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomIConnectionServiceAdapter_QueryLocation() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "query-location",
+		Short: "Call QueryLocation(callId string, timeoutMillis int64, provider string, callback ResultReceiver, sessionInfo SessionInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.IConnectionServiceAdapter")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewConnectionServiceAdapterProxy(svc)
+
+			flagCallId, err := cmd.Flags().GetString("callId")
+			if err != nil {
+				return fmt.Errorf("reading flag callId: %w", err)
+			}
+
+			flagTimeoutMillis, err := cmd.Flags().GetInt64("timeoutMillis")
+			if err != nil {
+				return fmt.Errorf("reading flag timeoutMillis: %w", err)
+			}
+
+			flagProvider, err := cmd.Flags().GetString("provider")
+			if err != nil {
+				return fmt.Errorf("reading flag provider: %w", err)
+			}
+
+			var flagCallback os2.ResultReceiver
+
+			var flagSessionInfo Logging.SessionInfo
+
+			err = svcProxy.QueryLocation(ctx, flagCallId, flagTimeoutMillis, flagProvider, flagCallback, flagSessionInfo)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callId", "", "callId (string)")
+	_ = cmd.MarkFlagRequired("callId")
+	cmd.Flags().Int64("timeoutMillis", 0, "timeoutMillis (int64)")
+	_ = cmd.MarkFlagRequired("timeoutMillis")
+	cmd.Flags().String("provider", "", "provider (string)")
+	_ = cmd.MarkFlagRequired("provider")
+
+	return cmd
+}
+
 func newCmdComAndroidInternalTelecomIDeviceIdleControllerAdapter() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "com.android.internal.telecom.IDeviceIdleControllerAdapter",
@@ -1749,18 +7786,35 @@ func newCmdComAndroidInternalTelecomIInCallAdapter() *cobra.Command {
 	cmd.AddCommand(newCmdComAndroidInternalTelecomIInCallAdapter_RejectCall())
 	cmd.AddCommand(newCmdComAndroidInternalTelecomIInCallAdapter_RejectCallWithReason())
 	cmd.AddCommand(newCmdComAndroidInternalTelecomIInCallAdapter_TransferCall())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomIInCallAdapter_ConsultativeTransfer())
 	cmd.AddCommand(newCmdComAndroidInternalTelecomIInCallAdapter_DisconnectCall())
 	cmd.AddCommand(newCmdComAndroidInternalTelecomIInCallAdapter_HoldCall())
 	cmd.AddCommand(newCmdComAndroidInternalTelecomIInCallAdapter_UnholdCall())
 	cmd.AddCommand(newCmdComAndroidInternalTelecomIInCallAdapter_Mute())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomIInCallAdapter_SetAudioRoute())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomIInCallAdapter_RequestCallEndpointChange())
 	cmd.AddCommand(newCmdComAndroidInternalTelecomIInCallAdapter_EnterBackgroundAudioProcessing())
 	cmd.AddCommand(newCmdComAndroidInternalTelecomIInCallAdapter_ExitBackgroundAudioProcessing())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomIInCallAdapter_PlayDtmfTone())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomIInCallAdapter_StopDtmfTone())
 	cmd.AddCommand(newCmdComAndroidInternalTelecomIInCallAdapter_PostDialContinue())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomIInCallAdapter_PhoneAccountSelected())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomIInCallAdapter_Conference())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomIInCallAdapter_SplitFromConference())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomIInCallAdapter_MergeConference())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomIInCallAdapter_SwapConference())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomIInCallAdapter_AddConferenceParticipants())
 	cmd.AddCommand(newCmdComAndroidInternalTelecomIInCallAdapter_TurnOnProximitySensor())
 	cmd.AddCommand(newCmdComAndroidInternalTelecomIInCallAdapter_TurnOffProximitySensor())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomIInCallAdapter_PullExternalCall())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomIInCallAdapter_SendCallEvent())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomIInCallAdapter_PutExtras())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomIInCallAdapter_RemoveExtras())
 	cmd.AddCommand(newCmdComAndroidInternalTelecomIInCallAdapter_SendRttRequest())
 	cmd.AddCommand(newCmdComAndroidInternalTelecomIInCallAdapter_RespondToRttRequest())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomIInCallAdapter_StopRtt())
 	cmd.AddCommand(newCmdComAndroidInternalTelecomIInCallAdapter_SetRttMode())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomIInCallAdapter_HandoverTo())
 
 	return cmd
 }
@@ -2054,6 +8108,63 @@ func newCmdComAndroidInternalTelecomIInCallAdapter_TransferCall() *cobra.Command
 	return cmd
 }
 
+func newCmdComAndroidInternalTelecomIInCallAdapter_ConsultativeTransfer() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "consultative-transfer",
+		Short: "Call ConsultativeTransfer(callId string, otherCallId string)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.IInCallAdapter")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewInCallAdapterProxy(svc)
+
+			flagCallId, err := cmd.Flags().GetString("callId")
+			if err != nil {
+				return fmt.Errorf("reading flag callId: %w", err)
+			}
+
+			flagOtherCallId, err := cmd.Flags().GetString("otherCallId")
+			if err != nil {
+				return fmt.Errorf("reading flag otherCallId: %w", err)
+			}
+
+			err = svcProxy.ConsultativeTransfer(ctx, flagCallId, flagOtherCallId)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callId", "", "callId (string)")
+	_ = cmd.MarkFlagRequired("callId")
+	cmd.Flags().String("otherCallId", "", "otherCallId (string)")
+	_ = cmd.MarkFlagRequired("otherCallId")
+
+	return cmd
+}
+
 func newCmdComAndroidInternalTelecomIInCallAdapter_DisconnectCall() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "disconnect-call",
@@ -2254,6 +8365,110 @@ func newCmdComAndroidInternalTelecomIInCallAdapter_Mute() *cobra.Command {
 	return cmd
 }
 
+func newCmdComAndroidInternalTelecomIInCallAdapter_SetAudioRoute() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-audio-route",
+		Short: "Call SetAudioRoute(route int32, bluetoothAddress string)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.IInCallAdapter")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewInCallAdapterProxy(svc)
+
+			flagRoute, err := cmd.Flags().GetInt32("route")
+			if err != nil {
+				return fmt.Errorf("reading flag route: %w", err)
+			}
+
+			flagBluetoothAddress, err := cmd.Flags().GetString("bluetoothAddress")
+			if err != nil {
+				return fmt.Errorf("reading flag bluetoothAddress: %w", err)
+			}
+
+			err = svcProxy.SetAudioRoute(ctx, flagRoute, flagBluetoothAddress)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("route", 0, "route (int32)")
+	_ = cmd.MarkFlagRequired("route")
+	cmd.Flags().String("bluetoothAddress", "", "bluetoothAddress (string)")
+	_ = cmd.MarkFlagRequired("bluetoothAddress")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomIInCallAdapter_RequestCallEndpointChange() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "request-call-endpoint-change",
+		Short: "Call RequestCallEndpointChange(endpoint CallEndpoint, callback ResultReceiver)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.IInCallAdapter")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewInCallAdapterProxy(svc)
+
+			var flagEndpoint telecom2.CallEndpoint
+
+			var flagCallback os2.ResultReceiver
+
+			err = svcProxy.RequestCallEndpointChange(ctx, flagEndpoint, flagCallback)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
 func newCmdComAndroidInternalTelecomIInCallAdapter_EnterBackgroundAudioProcessing() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "enter-background-audio-processing",
@@ -2361,6 +8576,113 @@ func newCmdComAndroidInternalTelecomIInCallAdapter_ExitBackgroundAudioProcessing
 	return cmd
 }
 
+func newCmdComAndroidInternalTelecomIInCallAdapter_PlayDtmfTone() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "play-dtmf-tone",
+		Short: "Call PlayDtmfTone(callId string, digit uint16)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.IInCallAdapter")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewInCallAdapterProxy(svc)
+
+			flagCallId, err := cmd.Flags().GetString("callId")
+			if err != nil {
+				return fmt.Errorf("reading flag callId: %w", err)
+			}
+
+			flagDigit, err := cmd.Flags().GetUint16("digit")
+			if err != nil {
+				return fmt.Errorf("reading flag digit: %w", err)
+			}
+
+			err = svcProxy.PlayDtmfTone(ctx, flagCallId, flagDigit)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callId", "", "callId (string)")
+	_ = cmd.MarkFlagRequired("callId")
+	cmd.Flags().Uint16("digit", 0, "digit (uint16)")
+	_ = cmd.MarkFlagRequired("digit")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomIInCallAdapter_StopDtmfTone() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "stop-dtmf-tone",
+		Short: "Call StopDtmfTone(callId string)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.IInCallAdapter")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewInCallAdapterProxy(svc)
+
+			flagCallId, err := cmd.Flags().GetString("callId")
+			if err != nil {
+				return fmt.Errorf("reading flag callId: %w", err)
+			}
+
+			err = svcProxy.StopDtmfTone(ctx, flagCallId)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callId", "", "callId (string)")
+	_ = cmd.MarkFlagRequired("callId")
+
+	return cmd
+}
+
 func newCmdComAndroidInternalTelecomIInCallAdapter_PostDialContinue() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "post-dial-continue",
@@ -2414,6 +8736,335 @@ func newCmdComAndroidInternalTelecomIInCallAdapter_PostDialContinue() *cobra.Com
 	_ = cmd.MarkFlagRequired("callId")
 	cmd.Flags().Bool("proceed", false, "proceed (bool)")
 	_ = cmd.MarkFlagRequired("proceed")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomIInCallAdapter_PhoneAccountSelected() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "phone-account-selected",
+		Short: "Call PhoneAccountSelected(callId string, accountHandle PhoneAccountHandle, setDefault bool)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.IInCallAdapter")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewInCallAdapterProxy(svc)
+
+			flagCallId, err := cmd.Flags().GetString("callId")
+			if err != nil {
+				return fmt.Errorf("reading flag callId: %w", err)
+			}
+
+			var flagAccountHandle telecom2.PhoneAccountHandle
+
+			flagSetDefault, err := cmd.Flags().GetBool("setDefault")
+			if err != nil {
+				return fmt.Errorf("reading flag setDefault: %w", err)
+			}
+
+			err = svcProxy.PhoneAccountSelected(ctx, flagCallId, flagAccountHandle, flagSetDefault)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callId", "", "callId (string)")
+	_ = cmd.MarkFlagRequired("callId")
+	cmd.Flags().Bool("setDefault", false, "setDefault (bool)")
+	_ = cmd.MarkFlagRequired("setDefault")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomIInCallAdapter_Conference() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "conference",
+		Short: "Call Conference(callId string, otherCallId string)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.IInCallAdapter")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewInCallAdapterProxy(svc)
+
+			flagCallId, err := cmd.Flags().GetString("callId")
+			if err != nil {
+				return fmt.Errorf("reading flag callId: %w", err)
+			}
+
+			flagOtherCallId, err := cmd.Flags().GetString("otherCallId")
+			if err != nil {
+				return fmt.Errorf("reading flag otherCallId: %w", err)
+			}
+
+			err = svcProxy.Conference(ctx, flagCallId, flagOtherCallId)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callId", "", "callId (string)")
+	_ = cmd.MarkFlagRequired("callId")
+	cmd.Flags().String("otherCallId", "", "otherCallId (string)")
+	_ = cmd.MarkFlagRequired("otherCallId")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomIInCallAdapter_SplitFromConference() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "split-from-conference",
+		Short: "Call SplitFromConference(callId string)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.IInCallAdapter")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewInCallAdapterProxy(svc)
+
+			flagCallId, err := cmd.Flags().GetString("callId")
+			if err != nil {
+				return fmt.Errorf("reading flag callId: %w", err)
+			}
+
+			err = svcProxy.SplitFromConference(ctx, flagCallId)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callId", "", "callId (string)")
+	_ = cmd.MarkFlagRequired("callId")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomIInCallAdapter_MergeConference() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "merge-conference",
+		Short: "Call MergeConference(callId string)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.IInCallAdapter")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewInCallAdapterProxy(svc)
+
+			flagCallId, err := cmd.Flags().GetString("callId")
+			if err != nil {
+				return fmt.Errorf("reading flag callId: %w", err)
+			}
+
+			err = svcProxy.MergeConference(ctx, flagCallId)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callId", "", "callId (string)")
+	_ = cmd.MarkFlagRequired("callId")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomIInCallAdapter_SwapConference() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "swap-conference",
+		Short: "Call SwapConference(callId string)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.IInCallAdapter")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewInCallAdapterProxy(svc)
+
+			flagCallId, err := cmd.Flags().GetString("callId")
+			if err != nil {
+				return fmt.Errorf("reading flag callId: %w", err)
+			}
+
+			err = svcProxy.SwapConference(ctx, flagCallId)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callId", "", "callId (string)")
+	_ = cmd.MarkFlagRequired("callId")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomIInCallAdapter_AddConferenceParticipants() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "add-conference-participants",
+		Short: "Call AddConferenceParticipants(callId string, participants []Uri)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.IInCallAdapter")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewInCallAdapterProxy(svc)
+
+			flagCallId, err := cmd.Flags().GetString("callId")
+			if err != nil {
+				return fmt.Errorf("reading flag callId: %w", err)
+			}
+
+			flagParticipantsJSON, err := cmd.Flags().GetString("participants")
+			if err != nil {
+				return fmt.Errorf("reading flag participants: %w", err)
+			}
+			var flagParticipants []net.Uri
+			if flagParticipantsJSON != "" {
+				if err := json.Unmarshal([]byte(flagParticipantsJSON), &flagParticipants); err != nil {
+					return fmt.Errorf("invalid JSON for participants: %w", err)
+				}
+			}
+
+			err = svcProxy.AddConferenceParticipants(ctx, flagCallId, flagParticipants)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callId", "", "callId (string)")
+	_ = cmd.MarkFlagRequired("callId")
+	cmd.Flags().String("participants", "", "participants (JSON []Uri)")
+	_ = cmd.MarkFlagRequired("participants")
 
 	return cmd
 }
@@ -2507,6 +9158,235 @@ func newCmdComAndroidInternalTelecomIInCallAdapter_TurnOffProximitySensor() *cob
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 	cmd.Flags().Bool("screenOnImmediately", false, "screenOnImmediately (bool)")
 	_ = cmd.MarkFlagRequired("screenOnImmediately")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomIInCallAdapter_PullExternalCall() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "pull-external-call",
+		Short: "Call PullExternalCall(callId string)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.IInCallAdapter")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewInCallAdapterProxy(svc)
+
+			flagCallId, err := cmd.Flags().GetString("callId")
+			if err != nil {
+				return fmt.Errorf("reading flag callId: %w", err)
+			}
+
+			err = svcProxy.PullExternalCall(ctx, flagCallId)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callId", "", "callId (string)")
+	_ = cmd.MarkFlagRequired("callId")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomIInCallAdapter_SendCallEvent() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "send-call-event",
+		Short: "Call SendCallEvent(callId string, event string, targetSdkVer int32, extras Bundle)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.IInCallAdapter")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewInCallAdapterProxy(svc)
+
+			flagCallId, err := cmd.Flags().GetString("callId")
+			if err != nil {
+				return fmt.Errorf("reading flag callId: %w", err)
+			}
+
+			flagEvent, err := cmd.Flags().GetString("event")
+			if err != nil {
+				return fmt.Errorf("reading flag event: %w", err)
+			}
+
+			flagTargetSdkVer, err := cmd.Flags().GetInt32("targetSdkVer")
+			if err != nil {
+				return fmt.Errorf("reading flag targetSdkVer: %w", err)
+			}
+
+			var flagExtras os2.Bundle
+
+			err = svcProxy.SendCallEvent(ctx, flagCallId, flagEvent, flagTargetSdkVer, flagExtras)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callId", "", "callId (string)")
+	_ = cmd.MarkFlagRequired("callId")
+	cmd.Flags().String("event", "", "event (string)")
+	_ = cmd.MarkFlagRequired("event")
+	cmd.Flags().Int32("targetSdkVer", 0, "targetSdkVer (int32)")
+	_ = cmd.MarkFlagRequired("targetSdkVer")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomIInCallAdapter_PutExtras() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "put-extras",
+		Short: "Call PutExtras(callId string, extras Bundle)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.IInCallAdapter")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewInCallAdapterProxy(svc)
+
+			flagCallId, err := cmd.Flags().GetString("callId")
+			if err != nil {
+				return fmt.Errorf("reading flag callId: %w", err)
+			}
+
+			var flagExtras os2.Bundle
+
+			err = svcProxy.PutExtras(ctx, flagCallId, flagExtras)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callId", "", "callId (string)")
+	_ = cmd.MarkFlagRequired("callId")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomIInCallAdapter_RemoveExtras() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "remove-extras",
+		Short: "Call RemoveExtras(callId string, keys []string)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.IInCallAdapter")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewInCallAdapterProxy(svc)
+
+			flagCallId, err := cmd.Flags().GetString("callId")
+			if err != nil {
+				return fmt.Errorf("reading flag callId: %w", err)
+			}
+
+			flagKeysStr, err := cmd.Flags().GetString("keys")
+			if err != nil {
+				return fmt.Errorf("reading flag keys: %w", err)
+			}
+			var flagKeys []string
+			if flagKeysStr != "" {
+				flagKeys = strings.Split(flagKeysStr, ",")
+			}
+
+			err = svcProxy.RemoveExtras(ctx, flagCallId, flagKeys)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callId", "", "callId (string)")
+	_ = cmd.MarkFlagRequired("callId")
+	cmd.Flags().String("keys", "", "keys (comma-separated)")
+	_ = cmd.MarkFlagRequired("keys")
 
 	return cmd
 }
@@ -2625,6 +9505,56 @@ func newCmdComAndroidInternalTelecomIInCallAdapter_RespondToRttRequest() *cobra.
 	return cmd
 }
 
+func newCmdComAndroidInternalTelecomIInCallAdapter_StopRtt() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "stop-rtt",
+		Short: "Call StopRtt(callId string)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.IInCallAdapter")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewInCallAdapterProxy(svc)
+
+			flagCallId, err := cmd.Flags().GetString("callId")
+			if err != nil {
+				return fmt.Errorf("reading flag callId: %w", err)
+			}
+
+			err = svcProxy.StopRtt(ctx, flagCallId)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callId", "", "callId (string)")
+	_ = cmd.MarkFlagRequired("callId")
+
+	return cmd
+}
+
 func newCmdComAndroidInternalTelecomIInCallAdapter_SetRttMode() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "set-rtt-mode",
@@ -2682,6 +9612,67 @@ func newCmdComAndroidInternalTelecomIInCallAdapter_SetRttMode() *cobra.Command {
 	return cmd
 }
 
+func newCmdComAndroidInternalTelecomIInCallAdapter_HandoverTo() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "handover-to",
+		Short: "Call HandoverTo(callId string, destAcct PhoneAccountHandle, videoState int32, extras Bundle)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.IInCallAdapter")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewInCallAdapterProxy(svc)
+
+			flagCallId, err := cmd.Flags().GetString("callId")
+			if err != nil {
+				return fmt.Errorf("reading flag callId: %w", err)
+			}
+
+			var flagDestAcct telecom2.PhoneAccountHandle
+
+			flagVideoState, err := cmd.Flags().GetInt32("videoState")
+			if err != nil {
+				return fmt.Errorf("reading flag videoState: %w", err)
+			}
+
+			var flagExtras os2.Bundle
+
+			err = svcProxy.HandoverTo(ctx, flagCallId, flagDestAcct, flagVideoState, flagExtras)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callId", "", "callId (string)")
+	_ = cmd.MarkFlagRequired("callId")
+	cmd.Flags().Int32("videoState", 0, "videoState (int32)")
+	_ = cmd.MarkFlagRequired("videoState")
+
+	return cmd
+}
+
 func newCmdComAndroidInternalTelecomIInCallService() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "com.android.internal.telecom.IInCallService",
@@ -2690,12 +9681,19 @@ func newCmdComAndroidInternalTelecomIInCallService() *cobra.Command {
 
 	cmd.AddCommand(newCmdComAndroidInternalTelecomIInCallService_SetInCallAdapter())
 	cmd.AddCommand(newCmdComAndroidInternalTelecomIInCallService_AddCall())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomIInCallService_UpdateCall())
 	cmd.AddCommand(newCmdComAndroidInternalTelecomIInCallService_SetPostDial())
 	cmd.AddCommand(newCmdComAndroidInternalTelecomIInCallService_SetPostDialWait())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomIInCallService_OnCallAudioStateChanged())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomIInCallService_OnCallEndpointChanged())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomIInCallService_OnAvailableCallEndpointsChanged())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomIInCallService_OnMuteStateChanged())
 	cmd.AddCommand(newCmdComAndroidInternalTelecomIInCallService_BringToForeground())
 	cmd.AddCommand(newCmdComAndroidInternalTelecomIInCallService_OnCanAddCallChanged())
 	cmd.AddCommand(newCmdComAndroidInternalTelecomIInCallService_SilenceRinger())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomIInCallService_OnConnectionEvent())
 	cmd.AddCommand(newCmdComAndroidInternalTelecomIInCallService_OnRttUpgradeRequest())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomIInCallService_OnRttInitiationFailure())
 	cmd.AddCommand(newCmdComAndroidInternalTelecomIInCallService_OnHandoverFailed())
 	cmd.AddCommand(newCmdComAndroidInternalTelecomIInCallService_OnHandoverComplete())
 
@@ -2786,6 +9784,51 @@ func newCmdComAndroidInternalTelecomIInCallService_AddCall() *cobra.Command {
 			var flagCall telecom2.ParcelableCall
 
 			err = svcProxy.AddCall(ctx, flagCall)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomIInCallService_UpdateCall() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "update-call",
+		Short: "Call UpdateCall(call ParcelableCall)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.IInCallService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewInCallServiceProxy(svc)
+
+			var flagCall telecom2.ParcelableCall
+
+			err = svcProxy.UpdateCall(ctx, flagCall)
 			if err != nil {
 				return err
 			}
@@ -2912,6 +9955,202 @@ func newCmdComAndroidInternalTelecomIInCallService_SetPostDialWait() *cobra.Comm
 	_ = cmd.MarkFlagRequired("callId")
 	cmd.Flags().String("remaining", "", "remaining (string)")
 	_ = cmd.MarkFlagRequired("remaining")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomIInCallService_OnCallAudioStateChanged() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-call-audio-state-changed",
+		Short: "Call OnCallAudioStateChanged(callAudioState CallAudioState)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.IInCallService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewInCallServiceProxy(svc)
+
+			var flagCallAudioState telecom2.CallAudioState
+
+			err = svcProxy.OnCallAudioStateChanged(ctx, flagCallAudioState)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomIInCallService_OnCallEndpointChanged() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-call-endpoint-changed",
+		Short: "Call OnCallEndpointChanged(callEndpoint CallEndpoint)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.IInCallService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewInCallServiceProxy(svc)
+
+			var flagCallEndpoint telecom2.CallEndpoint
+
+			err = svcProxy.OnCallEndpointChanged(ctx, flagCallEndpoint)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomIInCallService_OnAvailableCallEndpointsChanged() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-available-call-endpoints-changed",
+		Short: "Call OnAvailableCallEndpointsChanged(availableCallEndpoints []CallEndpoint)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.IInCallService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewInCallServiceProxy(svc)
+
+			flagAvailableCallEndpointsJSON, err := cmd.Flags().GetString("availableCallEndpoints")
+			if err != nil {
+				return fmt.Errorf("reading flag availableCallEndpoints: %w", err)
+			}
+			var flagAvailableCallEndpoints []telecom2.CallEndpoint
+			if flagAvailableCallEndpointsJSON != "" {
+				if err := json.Unmarshal([]byte(flagAvailableCallEndpointsJSON), &flagAvailableCallEndpoints); err != nil {
+					return fmt.Errorf("invalid JSON for availableCallEndpoints: %w", err)
+				}
+			}
+
+			err = svcProxy.OnAvailableCallEndpointsChanged(ctx, flagAvailableCallEndpoints)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("availableCallEndpoints", "", "availableCallEndpoints (JSON []CallEndpoint)")
+	_ = cmd.MarkFlagRequired("availableCallEndpoints")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomIInCallService_OnMuteStateChanged() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-mute-state-changed",
+		Short: "Call OnMuteStateChanged(isMuted bool)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.IInCallService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewInCallServiceProxy(svc)
+
+			flagIsMuted, err := cmd.Flags().GetBool("isMuted")
+			if err != nil {
+				return fmt.Errorf("reading flag isMuted: %w", err)
+			}
+
+			err = svcProxy.OnMuteStateChanged(ctx, flagIsMuted)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Bool("isMuted", false, "isMuted (bool)")
+	_ = cmd.MarkFlagRequired("isMuted")
 
 	return cmd
 }
@@ -3059,6 +10298,65 @@ func newCmdComAndroidInternalTelecomIInCallService_SilenceRinger() *cobra.Comman
 	return cmd
 }
 
+func newCmdComAndroidInternalTelecomIInCallService_OnConnectionEvent() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-connection-event",
+		Short: "Call OnConnectionEvent(callId string, event string, extras Bundle)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.IInCallService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewInCallServiceProxy(svc)
+
+			flagCallId, err := cmd.Flags().GetString("callId")
+			if err != nil {
+				return fmt.Errorf("reading flag callId: %w", err)
+			}
+
+			flagEvent, err := cmd.Flags().GetString("event")
+			if err != nil {
+				return fmt.Errorf("reading flag event: %w", err)
+			}
+
+			var flagExtras os2.Bundle
+
+			err = svcProxy.OnConnectionEvent(ctx, flagCallId, flagEvent, flagExtras)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callId", "", "callId (string)")
+	_ = cmd.MarkFlagRequired("callId")
+	cmd.Flags().String("event", "", "event (string)")
+	_ = cmd.MarkFlagRequired("event")
+
+	return cmd
+}
+
 func newCmdComAndroidInternalTelecomIInCallService_OnRttUpgradeRequest() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "on-rtt-upgrade-request",
@@ -3112,6 +10410,63 @@ func newCmdComAndroidInternalTelecomIInCallService_OnRttUpgradeRequest() *cobra.
 	_ = cmd.MarkFlagRequired("callId")
 	cmd.Flags().Int32("id", 0, "id (int32)")
 	_ = cmd.MarkFlagRequired("id")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomIInCallService_OnRttInitiationFailure() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-rtt-initiation-failure",
+		Short: "Call OnRttInitiationFailure(callId string, reason int32)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.IInCallService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewInCallServiceProxy(svc)
+
+			flagCallId, err := cmd.Flags().GetString("callId")
+			if err != nil {
+				return fmt.Errorf("reading flag callId: %w", err)
+			}
+
+			flagReason, err := cmd.Flags().GetInt32("reason")
+			if err != nil {
+				return fmt.Errorf("reading flag reason: %w", err)
+			}
+
+			err = svcProxy.OnRttInitiationFailure(ctx, flagCallId, flagReason)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callId", "", "callId (string)")
+	_ = cmd.MarkFlagRequired("callId")
+	cmd.Flags().Int32("reason", 0, "reason (int32)")
+	_ = cmd.MarkFlagRequired("reason")
 
 	return cmd
 }
@@ -3273,6 +10628,80 @@ func newCmdComAndroidInternalTelecomIInternalServiceRetriever_GetDeviceIdleContr
 	}
 
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomIPhoneAccountSuggestionCallback() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "com.android.internal.telecom.IPhoneAccountSuggestionCallback",
+		Short: "com.android.internal.telecom.IPhoneAccountSuggestionCallback methods",
+	}
+
+	cmd.AddCommand(newCmdComAndroidInternalTelecomIPhoneAccountSuggestionCallback_SuggestPhoneAccounts())
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomIPhoneAccountSuggestionCallback_SuggestPhoneAccounts() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "suggest-phone-accounts",
+		Short: "Call SuggestPhoneAccounts(number string, suggestions []PhoneAccountSuggestion)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.IPhoneAccountSuggestionCallback")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewPhoneAccountSuggestionCallbackProxy(svc)
+
+			flagNumber, err := cmd.Flags().GetString("number")
+			if err != nil {
+				return fmt.Errorf("reading flag number: %w", err)
+			}
+
+			flagSuggestionsJSON, err := cmd.Flags().GetString("suggestions")
+			if err != nil {
+				return fmt.Errorf("reading flag suggestions: %w", err)
+			}
+			var flagSuggestions []telecom2.PhoneAccountSuggestion
+			if flagSuggestionsJSON != "" {
+				if err := json.Unmarshal([]byte(flagSuggestionsJSON), &flagSuggestions); err != nil {
+					return fmt.Errorf("invalid JSON for suggestions: %w", err)
+				}
+			}
+
+			err = svcProxy.SuggestPhoneAccounts(ctx, flagNumber, flagSuggestions)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("number", "", "number (string)")
+	_ = cmd.MarkFlagRequired("number")
+	cmd.Flags().String("suggestions", "", "suggestions (JSON []PhoneAccountSuggestion)")
+	_ = cmd.MarkFlagRequired("suggestions")
 
 	return cmd
 }
@@ -3486,18 +10915,25 @@ func newCmdComAndroidInternalTelecomITelecomService() *cobra.Command {
 	cmd.AddCommand(newCmdComAndroidInternalTelecomITelecomService_ShowInCallScreen())
 	cmd.AddCommand(newCmdComAndroidInternalTelecomITelecomService_GetDefaultOutgoingPhoneAccount())
 	cmd.AddCommand(newCmdComAndroidInternalTelecomITelecomService_GetUserSelectedOutgoingPhoneAccount())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomITelecomService_SetUserSelectedOutgoingPhoneAccount())
 	cmd.AddCommand(newCmdComAndroidInternalTelecomITelecomService_GetCallCapablePhoneAccounts())
 	cmd.AddCommand(newCmdComAndroidInternalTelecomITelecomService_GetSelfManagedPhoneAccounts())
 	cmd.AddCommand(newCmdComAndroidInternalTelecomITelecomService_GetOwnSelfManagedPhoneAccounts())
 	cmd.AddCommand(newCmdComAndroidInternalTelecomITelecomService_GetPhoneAccountsSupportingScheme())
 	cmd.AddCommand(newCmdComAndroidInternalTelecomITelecomService_GetPhoneAccountsForPackage())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomITelecomService_GetPhoneAccount())
 	cmd.AddCommand(newCmdComAndroidInternalTelecomITelecomService_GetRegisteredPhoneAccounts())
 	cmd.AddCommand(newCmdComAndroidInternalTelecomITelecomService_GetAllPhoneAccountsCount())
 	cmd.AddCommand(newCmdComAndroidInternalTelecomITelecomService_GetAllPhoneAccounts())
 	cmd.AddCommand(newCmdComAndroidInternalTelecomITelecomService_GetAllPhoneAccountHandles())
 	cmd.AddCommand(newCmdComAndroidInternalTelecomITelecomService_GetSimCallManager())
 	cmd.AddCommand(newCmdComAndroidInternalTelecomITelecomService_GetSimCallManagerForUser())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomITelecomService_RegisterPhoneAccount())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomITelecomService_UnregisterPhoneAccount())
 	cmd.AddCommand(newCmdComAndroidInternalTelecomITelecomService_ClearAccounts())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomITelecomService_IsVoiceMailNumber())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomITelecomService_GetVoiceMailNumber())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomITelecomService_GetLine1Number())
 	cmd.AddCommand(newCmdComAndroidInternalTelecomITelecomService_GetDefaultPhoneApp())
 	cmd.AddCommand(newCmdComAndroidInternalTelecomITelecomService_GetDefaultDialerPackage())
 	cmd.AddCommand(newCmdComAndroidInternalTelecomITelecomService_GetDefaultDialerPackageForUser())
@@ -3515,15 +10951,24 @@ func newCmdComAndroidInternalTelecomITelecomService() *cobra.Command {
 	cmd.AddCommand(newCmdComAndroidInternalTelecomITelecomService_AcceptRingingCallWithVideoState())
 	cmd.AddCommand(newCmdComAndroidInternalTelecomITelecomService_CancelMissedCallsNotification())
 	cmd.AddCommand(newCmdComAndroidInternalTelecomITelecomService_HandlePinMmi())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomITelecomService_HandlePinMmiForPhoneAccount())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomITelecomService_GetAdnUriForPhoneAccount())
 	cmd.AddCommand(newCmdComAndroidInternalTelecomITelecomService_IsTtySupported())
 	cmd.AddCommand(newCmdComAndroidInternalTelecomITelecomService_GetCurrentTtyMode())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomITelecomService_AddNewIncomingCall())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomITelecomService_AddNewIncomingConference())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomITelecomService_AddNewUnknownCall())
 	cmd.AddCommand(newCmdComAndroidInternalTelecomITelecomService_StartConference())
 	cmd.AddCommand(newCmdComAndroidInternalTelecomITelecomService_PlaceCall())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomITelecomService_EnablePhoneAccount())
 	cmd.AddCommand(newCmdComAndroidInternalTelecomITelecomService_SetDefaultDialer())
 	cmd.AddCommand(newCmdComAndroidInternalTelecomITelecomService_StopBlockSuppression())
 	cmd.AddCommand(newCmdComAndroidInternalTelecomITelecomService_CreateManageBlockedNumbersIntent())
 	cmd.AddCommand(newCmdComAndroidInternalTelecomITelecomService_CreateLaunchEmergencyDialerIntent())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomITelecomService_IsIncomingCallPermitted())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomITelecomService_IsOutgoingCallPermitted())
 	cmd.AddCommand(newCmdComAndroidInternalTelecomITelecomService_WaitOnHandlers())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomITelecomService_AcceptHandover())
 	cmd.AddCommand(newCmdComAndroidInternalTelecomITelecomService_SetTestEmergencyPhoneAccountPackageNameFilter())
 	cmd.AddCommand(newCmdComAndroidInternalTelecomITelecomService_IsInEmergencyCall())
 	cmd.AddCommand(newCmdComAndroidInternalTelecomITelecomService_HandleCallIntent())
@@ -3540,6 +10985,7 @@ func newCmdComAndroidInternalTelecomITelecomService() *cobra.Command {
 	cmd.AddCommand(newCmdComAndroidInternalTelecomITelecomService_SetTestDefaultDialer())
 	cmd.AddCommand(newCmdComAndroidInternalTelecomITelecomService_SetTestCallDiagnosticService())
 	cmd.AddCommand(newCmdComAndroidInternalTelecomITelecomService_IsInSelfManagedCall())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomITelecomService_AddCall())
 
 	return cmd
 }
@@ -3678,6 +11124,51 @@ func newCmdComAndroidInternalTelecomITelecomService_GetUserSelectedOutgoingPhone
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
 			f := output.NewFormatter(mode, os.Stdout)
 			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomITelecomService_SetUserSelectedOutgoingPhoneAccount() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-user-selected-outgoing-phone-account",
+		Short: "Call SetUserSelectedOutgoingPhoneAccount(account PhoneAccountHandle)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.ITelecomService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewTelecomServiceProxy(svc)
+
+			var flagAccount telecom2.PhoneAccountHandle
+
+			err = svcProxy.SetUserSelectedOutgoingPhoneAccount(ctx, flagAccount)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
 			return nil
 		},
 	}
@@ -3926,6 +11417,51 @@ func newCmdComAndroidInternalTelecomITelecomService_GetPhoneAccountsForPackage()
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 	cmd.Flags().String("packageName", "", "packageName (string)")
 	_ = cmd.MarkFlagRequired("packageName")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomITelecomService_GetPhoneAccount() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "get-phone-account",
+		Short: "Call GetPhoneAccount(account PhoneAccountHandle) -> PhoneAccount",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.ITelecomService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewTelecomServiceProxy(svc)
+
+			var flagAccount telecom2.PhoneAccountHandle
+
+			result, err := svcProxy.GetPhoneAccount(ctx, flagAccount)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 
 	return cmd
 }
@@ -4195,6 +11731,96 @@ func newCmdComAndroidInternalTelecomITelecomService_GetSimCallManagerForUser() *
 	return cmd
 }
 
+func newCmdComAndroidInternalTelecomITelecomService_RegisterPhoneAccount() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "register-phone-account",
+		Short: "Call RegisterPhoneAccount(metadata PhoneAccount)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.ITelecomService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewTelecomServiceProxy(svc)
+
+			var flagMetadata telecom2.PhoneAccount
+
+			err = svcProxy.RegisterPhoneAccount(ctx, flagMetadata)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomITelecomService_UnregisterPhoneAccount() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "unregister-phone-account",
+		Short: "Call UnregisterPhoneAccount(account PhoneAccountHandle)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.ITelecomService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewTelecomServiceProxy(svc)
+
+			var flagAccount telecom2.PhoneAccountHandle
+
+			err = svcProxy.UnregisterPhoneAccount(ctx, flagAccount)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
 func newCmdComAndroidInternalTelecomITelecomService_ClearAccounts() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "clear-accounts",
@@ -4241,6 +11867,148 @@ func newCmdComAndroidInternalTelecomITelecomService_ClearAccounts() *cobra.Comma
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 	cmd.Flags().String("packageName", "", "packageName (string)")
 	_ = cmd.MarkFlagRequired("packageName")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomITelecomService_IsVoiceMailNumber() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "is-voice-mail-number",
+		Short: "Call IsVoiceMailNumber(accountHandle PhoneAccountHandle, number string) -> bool",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.ITelecomService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewTelecomServiceProxy(svc)
+
+			var flagAccountHandle telecom2.PhoneAccountHandle
+
+			flagNumber, err := cmd.Flags().GetString("number")
+			if err != nil {
+				return fmt.Errorf("reading flag number: %w", err)
+			}
+
+			result, err := svcProxy.IsVoiceMailNumber(ctx, flagAccountHandle, flagNumber)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("number", "", "number (string)")
+	_ = cmd.MarkFlagRequired("number")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomITelecomService_GetVoiceMailNumber() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "get-voice-mail-number",
+		Short: "Call GetVoiceMailNumber(accountHandle PhoneAccountHandle) -> string",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.ITelecomService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewTelecomServiceProxy(svc)
+
+			var flagAccountHandle telecom2.PhoneAccountHandle
+
+			result, err := svcProxy.GetVoiceMailNumber(ctx, flagAccountHandle)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomITelecomService_GetLine1Number() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "get-line1-number",
+		Short: "Call GetLine1Number(accountHandle PhoneAccountHandle) -> string",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.ITelecomService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewTelecomServiceProxy(svc)
+
+			var flagAccountHandle telecom2.PhoneAccountHandle
+
+			result, err := svcProxy.GetLine1Number(ctx, flagAccountHandle)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 
 	return cmd
 }
@@ -4990,6 +12758,103 @@ func newCmdComAndroidInternalTelecomITelecomService_HandlePinMmi() *cobra.Comman
 	return cmd
 }
 
+func newCmdComAndroidInternalTelecomITelecomService_HandlePinMmiForPhoneAccount() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "handle-pin-mmi-for-phone-account",
+		Short: "Call HandlePinMmiForPhoneAccount(accountHandle PhoneAccountHandle, dialString string) -> bool",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.ITelecomService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewTelecomServiceProxy(svc)
+
+			var flagAccountHandle telecom2.PhoneAccountHandle
+
+			flagDialString, err := cmd.Flags().GetString("dialString")
+			if err != nil {
+				return fmt.Errorf("reading flag dialString: %w", err)
+			}
+
+			result, err := svcProxy.HandlePinMmiForPhoneAccount(ctx, flagAccountHandle, flagDialString)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("dialString", "", "dialString (string)")
+	_ = cmd.MarkFlagRequired("dialString")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomITelecomService_GetAdnUriForPhoneAccount() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "get-adn-uri-for-phone-account",
+		Short: "Call GetAdnUriForPhoneAccount(accountHandle PhoneAccountHandle) -> Uri",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.ITelecomService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewTelecomServiceProxy(svc)
+
+			var flagAccountHandle telecom2.PhoneAccountHandle
+
+			result, err := svcProxy.GetAdnUriForPhoneAccount(ctx, flagAccountHandle)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
 func newCmdComAndroidInternalTelecomITelecomService_IsTtySupported() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "is-tty-supported",
@@ -5067,6 +12932,147 @@ func newCmdComAndroidInternalTelecomITelecomService_GetCurrentTtyMode() *cobra.C
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
 			f := output.NewFormatter(mode, os.Stdout)
 			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomITelecomService_AddNewIncomingCall() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "add-new-incoming-call",
+		Short: "Call AddNewIncomingCall(phoneAccount PhoneAccountHandle, extras Bundle)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.ITelecomService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewTelecomServiceProxy(svc)
+
+			var flagPhoneAccount telecom2.PhoneAccountHandle
+
+			var flagExtras os2.Bundle
+
+			err = svcProxy.AddNewIncomingCall(ctx, flagPhoneAccount, flagExtras)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomITelecomService_AddNewIncomingConference() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "add-new-incoming-conference",
+		Short: "Call AddNewIncomingConference(phoneAccount PhoneAccountHandle, extras Bundle)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.ITelecomService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewTelecomServiceProxy(svc)
+
+			var flagPhoneAccount telecom2.PhoneAccountHandle
+
+			var flagExtras os2.Bundle
+
+			err = svcProxy.AddNewIncomingConference(ctx, flagPhoneAccount, flagExtras)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomITelecomService_AddNewUnknownCall() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "add-new-unknown-call",
+		Short: "Call AddNewUnknownCall(phoneAccount PhoneAccountHandle, extras Bundle)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.ITelecomService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewTelecomServiceProxy(svc)
+
+			var flagPhoneAccount telecom2.PhoneAccountHandle
+
+			var flagExtras os2.Bundle
+
+			err = svcProxy.AddNewUnknownCall(ctx, flagPhoneAccount, flagExtras)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
 			return nil
 		},
 	}
@@ -5177,6 +13183,58 @@ func newCmdComAndroidInternalTelecomITelecomService_PlaceCall() *cobra.Command {
 	}
 
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomITelecomService_EnablePhoneAccount() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "enable-phone-account",
+		Short: "Call EnablePhoneAccount(accountHandle PhoneAccountHandle, isEnabled bool) -> bool",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.ITelecomService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewTelecomServiceProxy(svc)
+
+			var flagAccountHandle telecom2.PhoneAccountHandle
+
+			flagIsEnabled, err := cmd.Flags().GetBool("isEnabled")
+			if err != nil {
+				return fmt.Errorf("reading flag isEnabled: %w", err)
+			}
+
+			result, err := svcProxy.EnablePhoneAccount(ctx, flagAccountHandle, flagIsEnabled)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Bool("isEnabled", false, "isEnabled (bool)")
+	_ = cmd.MarkFlagRequired("isEnabled")
 
 	return cmd
 }
@@ -5367,6 +13425,96 @@ func newCmdComAndroidInternalTelecomITelecomService_CreateLaunchEmergencyDialerI
 	return cmd
 }
 
+func newCmdComAndroidInternalTelecomITelecomService_IsIncomingCallPermitted() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "is-incoming-call-permitted",
+		Short: "Call IsIncomingCallPermitted(phoneAccountHandle PhoneAccountHandle) -> bool",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.ITelecomService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewTelecomServiceProxy(svc)
+
+			var flagPhoneAccountHandle telecom2.PhoneAccountHandle
+
+			result, err := svcProxy.IsIncomingCallPermitted(ctx, flagPhoneAccountHandle)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomITelecomService_IsOutgoingCallPermitted() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "is-outgoing-call-permitted",
+		Short: "Call IsOutgoingCallPermitted(phoneAccountHandle PhoneAccountHandle) -> bool",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.ITelecomService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewTelecomServiceProxy(svc)
+
+			var flagPhoneAccountHandle telecom2.PhoneAccountHandle
+
+			result, err := svcProxy.IsOutgoingCallPermitted(ctx, flagPhoneAccountHandle)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
 func newCmdComAndroidInternalTelecomITelecomService_WaitOnHandlers() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "wait-on-handlers",
@@ -5406,6 +13554,60 @@ func newCmdComAndroidInternalTelecomITelecomService_WaitOnHandlers() *cobra.Comm
 	}
 
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomITelecomService_AcceptHandover() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "accept-handover",
+		Short: "Call AcceptHandover(srcAddr Uri, videoState int32, destAcct PhoneAccountHandle)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.ITelecomService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewTelecomServiceProxy(svc)
+
+			var flagSrcAddr net.Uri
+
+			flagVideoState, err := cmd.Flags().GetInt32("videoState")
+			if err != nil {
+				return fmt.Errorf("reading flag videoState: %w", err)
+			}
+
+			var flagDestAcct telecom2.PhoneAccountHandle
+
+			err = svcProxy.AcceptHandover(ctx, flagSrcAddr, flagVideoState, flagDestAcct)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("videoState", 0, "videoState (int32)")
+	_ = cmd.MarkFlagRequired("videoState")
 
 	return cmd
 }
@@ -6195,16 +14397,182 @@ func newCmdComAndroidInternalTelecomITelecomService_IsInSelfManagedCall() *cobra
 	return cmd
 }
 
+func newCmdComAndroidInternalTelecomITelecomService_AddCall() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "add-call",
+		Short: "Call AddCall(callAttributes CallAttributes, callback ICallEventCallback, callId string)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.ITelecomService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewTelecomServiceProxy(svc)
+
+			var flagCallAttributes telecom2.CallAttributes
+
+			flagCallbackName, err := cmd.Flags().GetString("callback")
+			if err != nil {
+				return fmt.Errorf("reading flag callback: %w", err)
+			}
+			flagCallbackBinder, err := conn.GetService(ctx, flagCallbackName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for callback: %w", flagCallbackName, err)
+			}
+			var flagCallback telecom.ICallEventCallback = telecom.NewCallEventCallbackProxy(flagCallbackBinder)
+
+			flagCallId, err := cmd.Flags().GetString("callId")
+			if err != nil {
+				return fmt.Errorf("reading flag callId: %w", err)
+			}
+
+			err = svcProxy.AddCall(ctx, flagCallAttributes, flagCallback, flagCallId)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callback", "", "callback (service name for ICallEventCallback)")
+	_ = cmd.MarkFlagRequired("callback")
+	cmd.Flags().String("callId", "", "callId (string)")
+	_ = cmd.MarkFlagRequired("callId")
+
+	return cmd
+}
+
 func newCmdComAndroidInternalTelecomIVideoCallback() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "com.android.internal.telecom.IVideoCallback",
 		Short: "com.android.internal.telecom.IVideoCallback methods",
 	}
 
+	cmd.AddCommand(newCmdComAndroidInternalTelecomIVideoCallback_ReceiveSessionModifyRequest())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomIVideoCallback_ReceiveSessionModifyResponse())
 	cmd.AddCommand(newCmdComAndroidInternalTelecomIVideoCallback_HandleCallSessionEvent())
 	cmd.AddCommand(newCmdComAndroidInternalTelecomIVideoCallback_ChangePeerDimensions())
 	cmd.AddCommand(newCmdComAndroidInternalTelecomIVideoCallback_ChangeCallDataUsage())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomIVideoCallback_ChangeCameraCapabilities())
 	cmd.AddCommand(newCmdComAndroidInternalTelecomIVideoCallback_ChangeVideoQuality())
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomIVideoCallback_ReceiveSessionModifyRequest() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "receive-session-modify-request",
+		Short: "Call ReceiveSessionModifyRequest(videoProfile VideoProfile)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.IVideoCallback")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewVideoCallbackProxy(svc)
+
+			var flagVideoProfile telecom2.VideoProfile
+
+			err = svcProxy.ReceiveSessionModifyRequest(ctx, flagVideoProfile)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomIVideoCallback_ReceiveSessionModifyResponse() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "receive-session-modify-response",
+		Short: "Call ReceiveSessionModifyResponse(status int32, requestedProfile VideoProfile, responseProfile VideoProfile)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.IVideoCallback")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewVideoCallbackProxy(svc)
+
+			flagStatus, err := cmd.Flags().GetInt32("status")
+			if err != nil {
+				return fmt.Errorf("reading flag status: %w", err)
+			}
+
+			var flagRequestedProfile telecom2.VideoProfile
+
+			var flagResponseProfile telecom2.VideoProfile
+
+			err = svcProxy.ReceiveSessionModifyResponse(ctx, flagStatus, flagRequestedProfile, flagResponseProfile)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("status", 0, "status (int32)")
+	_ = cmd.MarkFlagRequired("status")
 
 	return cmd
 }
@@ -6366,6 +14734,51 @@ func newCmdComAndroidInternalTelecomIVideoCallback_ChangeCallDataUsage() *cobra.
 	return cmd
 }
 
+func newCmdComAndroidInternalTelecomIVideoCallback_ChangeCameraCapabilities() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "change-camera-capabilities",
+		Short: "Call ChangeCameraCapabilities(cameraCapabilities VideoProfileCameraCapabilities)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.IVideoCallback")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewVideoCallbackProxy(svc)
+
+			var flagCameraCapabilities telecom2.VideoProfileCameraCapabilities
+
+			err = svcProxy.ChangeCameraCapabilities(ctx, flagCameraCapabilities)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
 func newCmdComAndroidInternalTelecomIVideoCallback_ChangeVideoQuality() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "change-video-quality",
@@ -6429,6 +14842,8 @@ func newCmdComAndroidInternalTelecomIVideoProvider() *cobra.Command {
 	cmd.AddCommand(newCmdComAndroidInternalTelecomIVideoProvider_SetDisplaySurface())
 	cmd.AddCommand(newCmdComAndroidInternalTelecomIVideoProvider_SetDeviceOrientation())
 	cmd.AddCommand(newCmdComAndroidInternalTelecomIVideoProvider_SetZoom())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomIVideoProvider_SendSessionModifyRequest())
+	cmd.AddCommand(newCmdComAndroidInternalTelecomIVideoProvider_SendSessionModifyResponse())
 	cmd.AddCommand(newCmdComAndroidInternalTelecomIVideoProvider_RequestCameraCapabilities())
 	cmd.AddCommand(newCmdComAndroidInternalTelecomIVideoProvider_RequestCallDataUsage())
 	cmd.AddCommand(newCmdComAndroidInternalTelecomIVideoProvider_SetPauseImage())
@@ -6794,6 +15209,98 @@ func newCmdComAndroidInternalTelecomIVideoProvider_SetZoom() *cobra.Command {
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 	cmd.Flags().Float32("value", 0, "value (float32)")
 	_ = cmd.MarkFlagRequired("value")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomIVideoProvider_SendSessionModifyRequest() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "send-session-modify-request",
+		Short: "Call SendSessionModifyRequest(fromProfile VideoProfile, toProfile VideoProfile)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.IVideoProvider")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewVideoProviderProxy(svc)
+
+			var flagFromProfile telecom2.VideoProfile
+
+			var flagToProfile telecom2.VideoProfile
+
+			err = svcProxy.SendSessionModifyRequest(ctx, flagFromProfile, flagToProfile)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelecomIVideoProvider_SendSessionModifyResponse() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "send-session-modify-response",
+		Short: "Call SendSessionModifyResponse(responseProfile VideoProfile)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telecom.IVideoProvider")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telecom.NewVideoProviderProxy(svc)
+
+			var flagResponseProfile telecom2.VideoProfile
+
+			err = svcProxy.SendSessionModifyResponse(ctx, flagResponseProfile)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 
 	return cmd
 }

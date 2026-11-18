@@ -1,7 +1,8 @@
 package telecom
 
 import (
-	os "github.com/AndroidGoLab/binder/android/os"
+	"context"
+	types "github.com/AndroidGoLab/binder/android/os/types"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -9,17 +10,18 @@ import (
 
 type CallEndpoint struct {
 	Type       int32
-	Identifier os.ParcelUuid
+	Identifier types.ParcelUuid
 }
 
 var _ parcel.Parcelable = (*CallEndpoint)(nil)
 
 func (s *CallEndpoint) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(-1) // null Name
 	p.WriteInt32(s.Type)
-	if _err := s.Identifier.MarshalParcel(p); _err != nil {
+	if _err := s.Identifier.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	return nil

@@ -145,6 +145,7 @@ func (p *TunerTimeFilterProxy) GetSourceTime(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -175,6 +176,7 @@ func (p *TunerTimeFilterProxy) GetTimeStamp(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 

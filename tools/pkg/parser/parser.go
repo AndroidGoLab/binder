@@ -733,6 +733,22 @@ func (p *parserState) parseUnion(
 		return nil, err
 	}
 
+	// AIDL exposes the discriminator enum even when source has no Tag declaration.
+	backing := "int"
+	for _, annotation := range decl.Annots {
+		if annotation.Name == "FixedSize" {
+			backing = "byte"
+		}
+	}
+	tag := &EnumDecl{
+		Pos: decl.Pos, EnumName: "Tag",
+		BackingType: &TypeSpecifier{Name: backing},
+	}
+	for _, field := range decl.Fields {
+		tag.Enumerators = append(tag.Enumerators, &Enumerator{Pos: field.Pos, Name: field.FieldName})
+	}
+	decl.NestedTypes = append(decl.NestedTypes, tag)
+
 	return decl, nil
 }
 

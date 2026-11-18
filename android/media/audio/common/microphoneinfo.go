@@ -1,6 +1,7 @@
 package common
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -27,12 +28,13 @@ const (
 var _ parcel.Parcelable = (*MicrophoneInfo)(nil)
 
 func (s *MicrophoneInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteString16(s.Id)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.Device.MarshalParcel(p); _err != nil {
+	if _err := s.Device.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(int32(s.Location))
@@ -42,7 +44,7 @@ func (s *MicrophoneInfo) MarshalParcel(
 		p.WriteInt32(0)
 	} else {
 		p.WriteInt32(1)
-		if _err := s.Sensitivity.MarshalParcel(p); _err != nil {
+		if _err := s.Sensitivity.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	}
@@ -53,7 +55,7 @@ func (s *MicrophoneInfo) MarshalParcel(
 		p.WriteInt32(int32(len(s.FrequencyResponse)))
 		for _, _item := range s.FrequencyResponse {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}
@@ -62,7 +64,7 @@ func (s *MicrophoneInfo) MarshalParcel(
 		p.WriteInt32(0)
 	} else {
 		p.WriteInt32(1)
-		if _err := s.Position.MarshalParcel(p); _err != nil {
+		if _err := s.Position.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	}
@@ -70,7 +72,7 @@ func (s *MicrophoneInfo) MarshalParcel(
 		p.WriteInt32(0)
 	} else {
 		p.WriteInt32(1)
-		if _err := s.Orientation.MarshalParcel(p); _err != nil {
+		if _err := s.Orientation.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	}

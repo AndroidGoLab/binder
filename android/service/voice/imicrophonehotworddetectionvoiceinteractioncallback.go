@@ -64,11 +64,11 @@ func (p *MicrophoneHotwordDetectionVoiceInteractionCallbackProxy) OnDetected(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := hotwordDetectedResult.MarshalParcel(_data); _err != nil {
+		if _err := hotwordDetectedResult.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := audioFormat.MarshalParcel(_data); _err != nil {
+		if _err := audioFormat.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteParcelFileDescriptor(audioStream)
@@ -78,12 +78,12 @@ func (p *MicrophoneHotwordDetectionVoiceInteractionCallbackProxy) OnDetected(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := hotwordDetectedResult.MarshalParcel(_data); _err != nil {
+				if _err := hotwordDetectedResult.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := audioFormat.MarshalParcel(_data); _err != nil {
+				if _err := audioFormat.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
@@ -114,7 +114,7 @@ func (p *MicrophoneHotwordDetectionVoiceInteractionCallbackProxy) OnHotwordDetec
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := hotwordDetectionServiceFailure.MarshalParcel(_data); _err != nil {
+		if _err := hotwordDetectionServiceFailure.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -123,7 +123,7 @@ func (p *MicrophoneHotwordDetectionVoiceInteractionCallbackProxy) OnHotwordDetec
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := hotwordDetectionServiceFailure.MarshalParcel(_data); _err != nil {
+				if _err := hotwordDetectionServiceFailure.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -152,7 +152,7 @@ func (p *MicrophoneHotwordDetectionVoiceInteractionCallbackProxy) OnRejected(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := hotwordRejectedResult.MarshalParcel(_data); _err != nil {
+		if _err := hotwordRejectedResult.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -161,7 +161,7 @@ func (p *MicrophoneHotwordDetectionVoiceInteractionCallbackProxy) OnRejected(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := hotwordRejectedResult.MarshalParcel(_data); _err != nil {
+				if _err := hotwordRejectedResult.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}

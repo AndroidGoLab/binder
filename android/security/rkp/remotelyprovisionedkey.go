@@ -1,6 +1,7 @@
 package rkp
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type RemotelyProvisionedKey struct {
 var _ parcel.Parcelable = (*RemotelyProvisionedKey)(nil)
 
 func (s *RemotelyProvisionedKey) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

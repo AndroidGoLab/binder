@@ -57,7 +57,7 @@ func (p *MediaScannerListenerProxy) ScanCompleted(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(path)
 		_data.WriteInt32(1)
-		if _err := uri.MarshalParcel(_data); _err != nil {
+		if _err := uri.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -68,7 +68,7 @@ func (p *MediaScannerListenerProxy) ScanCompleted(
 				_data.WriteString16(path)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := uri.MarshalParcel(_data); _err != nil {
+				if _err := uri.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}

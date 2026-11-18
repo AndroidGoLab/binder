@@ -1,6 +1,7 @@
 package inputmethod
 
 import (
+	"context"
 	viewInputmethod "github.com/AndroidGoLab/binder/android/view/inputmethod"
 	window "github.com/AndroidGoLab/binder/android/window"
 	"github.com/AndroidGoLab/binder/binder"
@@ -21,27 +22,24 @@ type IInputMethodStartInputParams struct {
 var _ parcel.Parcelable = (*IInputMethodStartInputParams)(nil)
 
 func (s *IInputMethodStartInputParams) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
-	if s.StartInputToken == nil {
-		p.WriteNullStrongBinder()
-	} else {
-		p.WriteStrongBinder(s.StartInputToken.Handle())
+	if _err := binder.WriteBinderToParcel(ctx, p, s.StartInputToken, nil); _err != nil {
+		return _err
 	}
-	if s.RemoteInputConnection == nil {
-		p.WriteNullStrongBinder()
-	} else {
-		p.WriteStrongBinder(s.RemoteInputConnection.AsBinder().Handle())
+	if _err := binder.WriteBinderToParcel(ctx, p, binder.InterfaceBinder(s.RemoteInputConnection), nil); _err != nil {
+		return _err
 	}
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.EditorInfo.MarshalParcel(p); _err != nil {
+	if _err := s.EditorInfo.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteBool(s.Restarting)
 	p.WriteInt32(s.NavigationBarFlags)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.ImeDispatcher.MarshalParcel(p); _err != nil {
+	if _err := s.ImeDispatcher.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 
@@ -62,24 +60,25 @@ func (s *IInputMethodStartInputParams) UnmarshalParcel(
 		return nil
 	}
 
-	_startInputTokenHandle, _err := p.ReadStrongBinder()
+	_startInputTokenBinder, _err := binder.ReadBinderFromParcel(p, nil, binder.CallerIdentity{})
 	if _err != nil {
 		return _err
 	}
-	if _startInputTokenHandle != 0 {
-		s.StartInputToken = binder.NewProxyBinder(nil, binder.CallerIdentity{}, _startInputTokenHandle)
-	}
+	s.StartInputToken = _startInputTokenBinder
 
 	if p.Position() >= _endPos {
 		parcel.SkipToParcelableEnd(p, _endPos)
 		return nil
 	}
 
-	_remoteInputConnectionHandle, _err := p.ReadStrongBinder()
+	_remoteInputConnectionBinder, _err := binder.ReadBinderFromParcel(p, nil, binder.CallerIdentity{})
 	if _err != nil {
 		return _err
 	}
-	s.RemoteInputConnection = NewRemoteInputConnectionProxy(binder.NewProxyBinder(nil, binder.CallerIdentity{}, _remoteInputConnectionHandle))
+	s.RemoteInputConnection = nil
+	if _remoteInputConnectionBinder != nil {
+		s.RemoteInputConnection = NewRemoteInputConnectionProxy(_remoteInputConnectionBinder)
+	}
 
 	if p.Position() >= _endPos {
 		parcel.SkipToParcelableEnd(p, _endPos)

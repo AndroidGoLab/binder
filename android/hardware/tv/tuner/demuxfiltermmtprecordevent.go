@@ -1,6 +1,7 @@
 package tuner
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -18,6 +19,7 @@ type DemuxFilterMmtpRecordEvent struct {
 var _ parcel.Parcelable = (*DemuxFilterMmtpRecordEvent)(nil)
 
 func (s *DemuxFilterMmtpRecordEvent) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

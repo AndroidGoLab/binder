@@ -1,6 +1,7 @@
 package app
 
 import (
+	"context"
 	types "github.com/AndroidGoLab/binder/android/service/notification/types"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -20,6 +21,7 @@ type AutomaticZenRule struct {
 var _ parcel.Parcelable = (*AutomaticZenRule)(nil)
 
 func (s *AutomaticZenRule) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteBool(s.Enabled)
@@ -36,7 +38,7 @@ func (s *AutomaticZenRule) MarshalParcel(
 	p.WriteInt64(s.CreationTime)
 	if s.ZenPolicy != nil {
 		p.WriteInt32(1)
-		if _err := s.ZenPolicy.MarshalParcel(p); _err != nil {
+		if _err := s.ZenPolicy.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {

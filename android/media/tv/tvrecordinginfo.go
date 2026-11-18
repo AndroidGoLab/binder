@@ -1,6 +1,7 @@
 package tv
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -22,6 +23,7 @@ type TvRecordingInfo struct {
 var _ parcel.Parcelable = (*TvRecordingInfo)(nil)
 
 func (s *TvRecordingInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteString16(s.RecordingId)

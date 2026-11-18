@@ -12,40 +12,62 @@ interfaces:
             - name: enabled
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: isEArcEnabled
           transaction_code_offset: 1
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: setCallback
           transaction_code_offset: 2
           params:
             - name: callback
               type:
                 name: IEArcCallback
+                binding:
+                    canonical: android.hardware.tv.hdmi.earc.IEArcCallback
+                    package: android.hardware.tv.hdmi.earc
+                    type: IEArcCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getState
           transaction_code_offset: 3
           params:
             - name: portId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: IEArcStatus
+            binding:
+                canonical: android.hardware.tv.hdmi.earc.IEArcStatus
+                package: android.hardware.tv.hdmi.earc
+                type: IEArcStatus
         - name: getLastReportedAudioCapabilities
           transaction_code_offset: 4
           params:
             - name: portId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
       annotations:
         - VintfStability
@@ -59,27 +81,41 @@ interfaces:
             - name: status
               type:
                 name: IEArcStatus
+                binding:
+                    canonical: android.hardware.tv.hdmi.earc.IEArcStatus
+                    package: android.hardware.tv.hdmi.earc
+                    type: IEArcStatus
               direction: in
             - name: portId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onCapabilitiesReported
           transaction_code_offset: 1
           params:
             - name: rawCapabilities
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: portId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
 enums:

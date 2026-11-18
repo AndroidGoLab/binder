@@ -31,7 +31,7 @@ type IIpConnectivityMetrics interface {
 	AsBinder() binder.IBinder
 	LogEvent(ctx context.Context, event ConnectivityMetricsEvent) (int32, error)
 	LogDefaultNetworkValidity(ctx context.Context, valid bool) error
-	LogDefaultNetworkEvent(ctx context.Context, defaultNetwork any, score int32, validated bool, lp any, nc any, previousDefaultNetwork any, previousScore int32, previousLp any, previousNc any) error
+	LogDefaultNetworkEvent(ctx context.Context, defaultNetwork Network, score int32, validated bool, lp *LinkProperties, nc *NetworkCapabilities, previousDefaultNetwork Network, previousScore int32, previousLp *LinkProperties, previousNc *NetworkCapabilities) error
 	AddNetdEventCallback(ctx context.Context, callerType int32, callback INetdEventCallback) (bool, error)
 	RemoveNetdEventCallback(ctx context.Context, callerType int32) (bool, error)
 }
@@ -66,7 +66,7 @@ func (p *IpConnectivityMetricsProxy) LogEvent(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := event.MarshalParcel(_data); _err != nil {
+		if _err := event.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -75,7 +75,7 @@ func (p *IpConnectivityMetricsProxy) LogEvent(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := event.MarshalParcel(_data); _err != nil {
+				if _err := event.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -101,6 +101,7 @@ func (p *IpConnectivityMetricsProxy) LogEvent(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -147,28 +148,90 @@ func (p *IpConnectivityMetricsProxy) LogDefaultNetworkValidity(
 
 func (p *IpConnectivityMetricsProxy) LogDefaultNetworkEvent(
 	ctx context.Context,
-	defaultNetwork any,
+	defaultNetwork Network,
 	score int32,
 	validated bool,
-	lp any,
-	nc any,
-	previousDefaultNetwork any,
+	lp *LinkProperties,
+	nc *NetworkCapabilities,
+	previousDefaultNetwork Network,
 	previousScore int32,
-	previousLp any,
-	previousNc any,
+	previousLp *LinkProperties,
+	previousNc *NetworkCapabilities,
 ) error {
+	if lp != nil {
+		return fmt.Errorf("android.net.LinkProperties lp: %w", parcel.ErrIncompleteCodec)
+	}
+	if nc != nil {
+		return fmt.Errorf("android.net.NetworkCapabilities nc: %w", parcel.ErrIncompleteCodec)
+	}
+	if previousLp != nil {
+		return fmt.Errorf("android.net.LinkProperties previousLp: %w", parcel.ErrIncompleteCodec)
+	}
+	if previousNc != nil {
+		return fmt.Errorf("android.net.NetworkCapabilities previousNc: %w", parcel.ErrIncompleteCodec)
+	}
 	_data := parcel.New()
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIIpConnectivityMetrics)
-	// WARNING: param defaultNetwork (type any) cannot be serialized — type not resolved
-	_data.WriteInt32(score)
-	_data.WriteBool(validated)
-	// WARNING: param lp (type any) cannot be serialized — type not resolved
-	// WARNING: param nc (type any) cannot be serialized — type not resolved
-	// WARNING: param previousDefaultNetwork (type any) cannot be serialized — type not resolved
-	_data.WriteInt32(previousScore)
-	// WARNING: param previousLp (type any) cannot be serialized — type not resolved
-	// WARNING: param previousNc (type any) cannot be serialized — type not resolved
+	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIpConnectivityMetrics, MethodIIpConnectivityMetricsLogDefaultNetworkEvent)
+	_compiledDescs := []string{
+		"Landroid/net/Network;",
+		"I",
+		"Z",
+		"Landroid/net/LinkProperties;",
+		"Landroid/net/NetworkCapabilities;",
+		"Landroid/net/Network;",
+		"I",
+		"Landroid/net/LinkProperties;",
+		"Landroid/net/NetworkCapabilities;",
+	}
+	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+		_data.WriteInt32(1)
+		if _err := defaultNetwork.MarshalParcel(ctx, _data); _err != nil {
+			return _err
+		}
+		_data.WriteInt32(score)
+		_data.WriteBool(validated)
+		_data.WriteInt32(0)
+		_data.WriteInt32(0)
+		_data.WriteInt32(1)
+		if _err := previousDefaultNetwork.MarshalParcel(ctx, _data); _err != nil {
+			return _err
+		}
+		_data.WriteInt32(previousScore)
+		_data.WriteInt32(0)
+		_data.WriteInt32(0)
+	} else {
+		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _, _pi := range _paramMap {
+			switch _pi {
+			case 0:
+				_data.WriteInt32(1)
+				if _err := defaultNetwork.MarshalParcel(ctx, _data); _err != nil {
+					return _err
+				}
+			case 1:
+				_data.WriteInt32(score)
+			case 2:
+				_data.WriteBool(validated)
+			case 3:
+				_data.WriteInt32(0)
+			case 4:
+				_data.WriteInt32(0)
+			case 5:
+				_data.WriteInt32(1)
+				if _err := previousDefaultNetwork.MarshalParcel(ctx, _data); _err != nil {
+					return _err
+				}
+			case 6:
+				_data.WriteInt32(previousScore)
+			case 7:
+				_data.WriteInt32(0)
+			case 8:
+				_data.WriteInt32(0)
+			}
+		}
+	}
 
 	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIIpConnectivityMetrics, MethodIIpConnectivityMetricsLogDefaultNetworkEvent)
 	if _err != nil {
@@ -195,6 +258,10 @@ func (p *IpConnectivityMetricsProxy) AddNetdEventCallback(
 ) (bool, error) {
 	var _result bool
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIIpConnectivityMetrics)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIpConnectivityMetrics, MethodIIpConnectivityMetricsAddNetdEventCallback)
@@ -204,7 +271,9 @@ func (p *IpConnectivityMetricsProxy) AddNetdEventCallback(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(callerType)
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -212,7 +281,9 @@ func (p *IpConnectivityMetricsProxy) AddNetdEventCallback(
 			case 0:
 				_data.WriteInt32(callerType)
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -227,6 +298,11 @@ func (p *IpConnectivityMetricsProxy) AddNetdEventCallback(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -236,6 +312,7 @@ func (p *IpConnectivityMetricsProxy) AddNetdEventCallback(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -282,6 +359,7 @@ func (p *IpConnectivityMetricsProxy) RemoveNetdEventCallback(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -344,7 +422,18 @@ func (s *IpConnectivityMetricsStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIIpConnectivityMetricsLogDefaultNetworkEvent:
-		var _arg_defaultNetwork any
+		var _arg_defaultNetwork Network
+		{
+			_nullInd, _err := _data.ReadInt32()
+			if _err != nil {
+				return nil, _err
+			}
+			if _nullInd != 0 {
+				if _err = _arg_defaultNetwork.UnmarshalParcel(_data); _err != nil {
+					return nil, _err
+				}
+			}
+		}
 		_arg_score, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -353,15 +442,62 @@ func (s *IpConnectivityMetricsStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		var _arg_lp any
-		var _arg_nc any
-		var _arg_previousDefaultNetwork any
+		var _arg_lp *LinkProperties
+		{
+			_marker, _err := _data.ReadInt32()
+			if _err != nil {
+				return nil, _err
+			}
+			if _marker != 0 {
+				return nil, fmt.Errorf("android.net.LinkProperties _arg_lp: %w", parcel.ErrIncompleteCodec)
+			}
+		}
+		var _arg_nc *NetworkCapabilities
+		{
+			_marker, _err := _data.ReadInt32()
+			if _err != nil {
+				return nil, _err
+			}
+			if _marker != 0 {
+				return nil, fmt.Errorf("android.net.NetworkCapabilities _arg_nc: %w", parcel.ErrIncompleteCodec)
+			}
+		}
+		var _arg_previousDefaultNetwork Network
+		{
+			_nullInd, _err := _data.ReadInt32()
+			if _err != nil {
+				return nil, _err
+			}
+			if _nullInd != 0 {
+				if _err = _arg_previousDefaultNetwork.UnmarshalParcel(_data); _err != nil {
+					return nil, _err
+				}
+			}
+		}
 		_arg_previousScore, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		var _arg_previousLp any
-		var _arg_previousNc any
+		var _arg_previousLp *LinkProperties
+		{
+			_marker, _err := _data.ReadInt32()
+			if _err != nil {
+				return nil, _err
+			}
+			if _marker != 0 {
+				return nil, fmt.Errorf("android.net.LinkProperties _arg_previousLp: %w", parcel.ErrIncompleteCodec)
+			}
+		}
+		var _arg_previousNc *NetworkCapabilities
+		{
+			_marker, _err := _data.ReadInt32()
+			if _err != nil {
+				return nil, _err
+			}
+			if _marker != 0 {
+				return nil, fmt.Errorf("android.net.NetworkCapabilities _arg_previousNc: %w", parcel.ErrIncompleteCodec)
+			}
+		}
 		_err = s.Impl.LogDefaultNetworkEvent(ctx, _arg_defaultNetwork, _arg_score, _arg_validated, _arg_lp, _arg_nc, _arg_previousDefaultNetwork, _arg_previousScore, _arg_previousLp, _arg_previousNc)
 		_reply := parcel.New()
 		if _err != nil {
@@ -377,20 +513,33 @@ func (s *IpConnectivityMetricsStub) OnTransaction(
 		}
 		var _arg_callback INetdEventCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewNetdEventCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewNetdEventCallbackProxy(_callbackBinder)
+			}
 		}
 		_result, _err := s.Impl.AddNetdEventCallback(ctx, _arg_callerType, _arg_callback)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteBool(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIIpConnectivityMetricsRemoveNetdEventCallback:
 		_arg_callerType, _err := _data.ReadInt32()
@@ -417,7 +566,7 @@ func (s *IpConnectivityMetricsStub) OnTransaction(
 type IIpConnectivityMetricsServer interface {
 	LogEvent(ctx context.Context, event ConnectivityMetricsEvent) (int32, error)
 	LogDefaultNetworkValidity(ctx context.Context, valid bool) error
-	LogDefaultNetworkEvent(ctx context.Context, defaultNetwork any, score int32, validated bool, lp any, nc any, previousDefaultNetwork any, previousScore int32, previousLp any, previousNc any) error
+	LogDefaultNetworkEvent(ctx context.Context, defaultNetwork Network, score int32, validated bool, lp *LinkProperties, nc *NetworkCapabilities, previousDefaultNetwork Network, previousScore int32, previousLp *LinkProperties, previousNc *NetworkCapabilities) error
 	AddNetdEventCallback(ctx context.Context, callerType int32, callback INetdEventCallback) (bool, error)
 	RemoveNetdEventCallback(ctx context.Context, callerType int32) (bool, error)
 }
@@ -447,15 +596,15 @@ func (w *ipConnectivityMetricsStubWrapper) LogDefaultNetworkValidity(
 
 func (w *ipConnectivityMetricsStubWrapper) LogDefaultNetworkEvent(
 	ctx context.Context,
-	defaultNetwork any,
+	defaultNetwork Network,
 	score int32,
 	validated bool,
-	lp any,
-	nc any,
-	previousDefaultNetwork any,
+	lp *LinkProperties,
+	nc *NetworkCapabilities,
+	previousDefaultNetwork Network,
 	previousScore int32,
-	previousLp any,
-	previousNc any,
+	previousLp *LinkProperties,
+	previousNc *NetworkCapabilities,
 ) error {
 	return w.impl.LogDefaultNetworkEvent(ctx, defaultNetwork, score, validated, lp, nc, previousDefaultNetwork, previousScore, previousLp, previousNc)
 }

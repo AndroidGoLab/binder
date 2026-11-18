@@ -105,7 +105,7 @@ func (p *DisplayWindowListenerProxy) OnDisplayConfigurationChanged(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(displayId)
 		_data.WriteInt32(1)
-		if _err := newConfig.MarshalParcel(_data); _err != nil {
+		if _err := newConfig.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -116,7 +116,7 @@ func (p *DisplayWindowListenerProxy) OnDisplayConfigurationChanged(
 				_data.WriteInt32(displayId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := newConfig.MarshalParcel(_data); _err != nil {
+				if _err := newConfig.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -256,7 +256,7 @@ func (p *DisplayWindowListenerProxy) OnKeepClearAreasChanged(
 			_data.WriteInt32(int32(len(restricted)))
 			for _, _item := range restricted {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -267,7 +267,7 @@ func (p *DisplayWindowListenerProxy) OnKeepClearAreasChanged(
 			_data.WriteInt32(int32(len(unrestricted)))
 			for _, _item := range unrestricted {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -285,7 +285,7 @@ func (p *DisplayWindowListenerProxy) OnKeepClearAreasChanged(
 					_data.WriteInt32(int32(len(restricted)))
 					for _, _item := range restricted {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -297,7 +297,7 @@ func (p *DisplayWindowListenerProxy) OnKeepClearAreasChanged(
 					_data.WriteInt32(int32(len(unrestricted)))
 					for _, _item := range unrestricted {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}

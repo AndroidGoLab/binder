@@ -1,6 +1,7 @@
 package media
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -12,6 +13,7 @@ type MediaRouterClientState struct {
 var _ parcel.Parcelable = (*MediaRouterClientState)(nil)
 
 func (s *MediaRouterClientState) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(-1) // null Routes

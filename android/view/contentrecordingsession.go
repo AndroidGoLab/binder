@@ -1,6 +1,7 @@
 package view
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -17,13 +18,16 @@ type ContentRecordingSession struct {
 var _ parcel.Parcelable = (*ContentRecordingSession)(nil)
 
 func (s *ContentRecordingSession) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.Flg)
 	p.WriteInt32(s.VirtualDisplayId)
 	p.WriteInt32(s.ContentToRecord)
 	p.WriteInt32(s.DisplayToRecord)
-	p.WriteNullStrongBinder() // null TokenToRecord
+	if _err := p.WriteBinderReference(ctx, parcel.BinderReference{}); _err != nil {
+		return _err
+	}
 	p.WriteInt32(s.TargetUid)
 	return nil
 }
@@ -48,7 +52,7 @@ func (s *ContentRecordingSession) UnmarshalParcel(
 	if _err != nil {
 		return _err
 	}
-	if _, _, _binderErr := p.ReadNullableStrongBinder(); _binderErr != nil {
+	if _, _binderErr := p.ReadBinderReference(); _binderErr != nil {
 		return _binderErr
 	}
 	s.TargetUid, _err = p.ReadInt32()

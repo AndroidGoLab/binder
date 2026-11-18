@@ -26,7 +26,8 @@ type Generator struct {
 	// sub-packages during codegen to break import cycles. Populated during
 	// GenerateAll and used to generate the sub-package files afterward.
 	// Maps qualified AIDL name → types sub-package AIDL name.
-	CycleTypes map[string]string
+	CycleTypes       map[string]string
+	IncompleteCodecs map[string]bool
 }
 
 // NewGenerator creates a Generator that writes output to outputDir.
@@ -420,10 +421,8 @@ func (g *Generator) generateCycleTypeSource(
 	goPackage := "types"
 	origPkg, _ := definitionParts(registry, qualifiedName, def)
 
-	// For interface types, generate ONLY the Go interface definition
-	// (no proxy/stub). The proxy/stub stays in the original package.
-	if iface, isIface := def.(*parser.InterfaceDecl); isIface {
-		return g.generateCycleInterfaceDefinition(iface, goPackage, origPkg, registry)
+	if iface, isIface := def.(*parser.InterfaceDecl); isIface && !splitInterfaceHasStableSignature(iface, origPkg, registry, importGraph) {
+		return generateCycleInterfaceDefinition(iface, goPackage)
 	}
 
 	// Use the ORIGINAL package as CurrentPkg so that co-package type
@@ -447,14 +446,37 @@ func (g *Generator) generateCycleTypeSource(
 	return src
 }
 
-// generateCycleInterfaceDefinition generates a Go interface definition
-// for use in a types sub-package. Only the interface type is emitted
-// (with AsBinder method); proxy/stub code stays in the original package.
-func (g *Generator) generateCycleInterfaceDefinition(
+// splitInterfaceHasStableSignature checks whether an owner and split proxy
+// can share method types without importing another package in their cycle.
+//
+// Example: ICancellationSignal has only a void method and is safe to copy.
+func splitInterfaceHasStableSignature(
+	iface *parser.InterfaceDecl,
+	owner string,
+	registry *resolver.TypeRegistry,
+	graph *ImportGraph,
+) bool {
+	for _, name := range collectTypeNames(iface) {
+		qualified := resolveTypeQN(name, owner, registry)
+		def, ok := registry.Lookup(qualified)
+		if !ok {
+			continue
+		}
+		pkg, _ := definitionParts(registry, qualified, def)
+		if pkg == owner || graph.SameSCC(owner, pkg) {
+			return false
+		}
+	}
+	return true
+}
+
+// generateCycleInterfaceDefinition emits a Binder carrier for a split interface.
+// TODO: share cycle-sensitive method declarations through cycle-free ownership.
+//
+// Example: a remote callback parameter retains its Binder without importing its owner.
+func generateCycleInterfaceDefinition(
 	iface *parser.InterfaceDecl,
 	goPackage string,
-	origPkg string,
-	registry *resolver.TypeRegistry,
 ) []byte {
 	f := NewGoFile(goPackage)
 	f.AddImport("github.com/AndroidGoLab/binder/binder", "")
@@ -466,6 +488,7 @@ func (g *Generator) generateCycleInterfaceDefinition(
 	f.P("type %s interface {", goName)
 	f.P("	AsBinder() binder.IBinder")
 	f.P("}")
+	writeProxyStruct(f, goName, deriveProxyName(goName))
 
 	src, err := f.Bytes()
 	if err != nil {
@@ -639,6 +662,10 @@ func (g *Generator) generateDefinition(
 	aidlPkg, typeName := definitionParts(registry, qualifiedName, def)
 	baseOpts := []GenOption{WithRegistry(registry), WithCurrentPkg(aidlPkg), WithCurrentDef(qualifiedName)}
 	baseOpts = append(baseOpts, extraOptions...)
+	// Carry the one confined classification into every emitted wire position.
+	//
+	// Example: a proxy and its request parcelable agree on nominal identities.
+	baseOpts = append(baseOpts, func(opts *GenOptions) { opts.IncompleteCodecs = g.IncompleteCodecs })
 	switch d := def.(type) {
 	case *parser.InterfaceDecl:
 		copy := *d

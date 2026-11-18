@@ -69,7 +69,7 @@ func (p *VirtualCameraCallbackProxy) OnStreamConfigured(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(streamId)
 		_data.WriteInt32(1)
-		if _err := surface.MarshalParcel(_data); _err != nil {
+		if _err := surface.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(width)
@@ -83,7 +83,7 @@ func (p *VirtualCameraCallbackProxy) OnStreamConfigured(
 				_data.WriteInt32(streamId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := surface.MarshalParcel(_data); _err != nil {
+				if _err := surface.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:

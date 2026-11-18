@@ -1,6 +1,7 @@
 package aaudio
 
 import (
+	"context"
 	content "github.com/AndroidGoLab/binder/android/content"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -17,15 +18,16 @@ type StreamRequest struct {
 var _ parcel.Parcelable = (*StreamRequest)(nil)
 
 func (s *StreamRequest) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.Params.MarshalParcel(p); _err != nil {
+	if _err := s.Params.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.AttributionSource.MarshalParcel(p); _err != nil {
+	if _err := s.AttributionSource.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteBool(s.SharingModeMatchRequired)

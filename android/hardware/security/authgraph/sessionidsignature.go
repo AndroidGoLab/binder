@@ -1,6 +1,7 @@
 package authgraph
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -13,6 +14,7 @@ type SessionIdSignature struct {
 var _ parcel.Parcelable = (*SessionIdSignature)(nil)
 
 func (s *SessionIdSignature) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

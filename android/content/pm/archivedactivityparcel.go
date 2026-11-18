@@ -1,6 +1,7 @@
 package pm
 
 import (
+	"context"
 	content "github.com/AndroidGoLab/binder/android/content"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -17,12 +18,13 @@ type ArchivedActivityParcel struct {
 var _ parcel.Parcelable = (*ArchivedActivityParcel)(nil)
 
 func (s *ArchivedActivityParcel) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteString16(s.Title)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.OriginalComponentName.MarshalParcel(p); _err != nil {
+	if _err := s.OriginalComponentName.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteByteArray(s.IconBitmap)

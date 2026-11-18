@@ -9,38 +9,60 @@ parcelables:
         - name: data
           type:
             name: int
+            binding:
+                canonical: int
         - name: majorVersion
           type:
             name: float
+            binding:
+                canonical: float
         - name: minorVersion
           type:
             name: float
+            binding:
+                canonical: float
         - name: binder
           type:
             name: IBinder
+            binding:
+                canonical: IBinder
         - name: fileDescriptor
           type:
             name: ParcelFileDescriptor
+            binding:
+                canonical: ParcelFileDescriptor
         - name: array
           type:
             name: int
+            binding:
+                canonical: int
             is_array: true
         - name: greatString
           type:
             name: String
+            binding:
+                canonical: String
         - name: greaterString
           type:
             name: String
+            binding:
+                canonical: String
           annotations:
             - utf8InCpp
         - name: nullableString
           type:
             name: String
+            binding:
+                canonical: String
           annotations:
             - nullable
         - name: gretEnum
           type:
             name: JustSomeEnum
+            binding:
+                canonical: parcelables.GenericDataParcelable.JustSomeEnum
+                package: parcelables
+                type: GenericDataParcelable.JustSomeEnum
           default_value: JustSomeEnum.ANOTHER_ENUMERATOR
       constants:
         - name: COOL_CONSTANT
@@ -53,6 +75,8 @@ parcelables:
         - name: data
           type:
             name: int
+            binding:
+                canonical: int
 enums:
     - name: GenericDataParcelable.JustSomeEnum
       backing_type: ""

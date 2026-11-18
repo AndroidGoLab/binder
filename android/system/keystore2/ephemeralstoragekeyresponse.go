@@ -1,6 +1,7 @@
 package keystore2
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type EphemeralStorageKeyResponse struct {
 var _ parcel.Parcelable = (*EphemeralStorageKeyResponse)(nil)
 
 func (s *EphemeralStorageKeyResponse) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

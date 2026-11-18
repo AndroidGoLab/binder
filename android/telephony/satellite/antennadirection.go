@@ -1,6 +1,7 @@
 package satellite
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,6 +16,7 @@ type AntennaDirection struct {
 var _ parcel.Parcelable = (*AntennaDirection)(nil)
 
 func (s *AntennaDirection) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteFloat32(s.X)

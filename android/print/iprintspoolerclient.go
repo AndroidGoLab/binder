@@ -63,7 +63,7 @@ func (p *PrintSpoolerClientProxy) OnPrintJobQueued(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := printJob.MarshalParcel(_data); _err != nil {
+		if _err := printJob.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -72,7 +72,7 @@ func (p *PrintSpoolerClientProxy) OnPrintJobQueued(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := printJob.MarshalParcel(_data); _err != nil {
+				if _err := printJob.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -101,7 +101,7 @@ func (p *PrintSpoolerClientProxy) OnAllPrintJobsForServiceHandled(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := printService.MarshalParcel(_data); _err != nil {
+		if _err := printService.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -110,7 +110,7 @@ func (p *PrintSpoolerClientProxy) OnAllPrintJobsForServiceHandled(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := printService.MarshalParcel(_data); _err != nil {
+				if _err := printService.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -155,7 +155,7 @@ func (p *PrintSpoolerClientProxy) OnPrintJobStateChanged(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := printJob.MarshalParcel(_data); _err != nil {
+		if _err := printJob.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -164,7 +164,7 @@ func (p *PrintSpoolerClientProxy) OnPrintJobStateChanged(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := printJob.MarshalParcel(_data); _err != nil {
+				if _err := printJob.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}

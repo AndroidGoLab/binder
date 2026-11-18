@@ -1,6 +1,7 @@
 package telephony
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -21,6 +22,7 @@ type PhysicalChannelConfig struct {
 var _ parcel.Parcelable = (*PhysicalChannelConfig)(nil)
 
 func (s *PhysicalChannelConfig) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.CellConnectionStatus)

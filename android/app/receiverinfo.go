@@ -1,6 +1,7 @@
 package app
 
 import (
+	"context"
 	content "github.com/AndroidGoLab/binder/android/content"
 	types "github.com/AndroidGoLab/binder/android/content/pm/types"
 	res "github.com/AndroidGoLab/binder/android/content/res"
@@ -33,16 +34,17 @@ type ReceiverInfo struct {
 var _ parcel.Parcelable = (*ReceiverInfo)(nil)
 
 func (s *ReceiverInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.Intent.MarshalParcel(p); _err != nil {
+	if _err := s.Intent.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteString16(s.Data)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.Extras.MarshalParcel(p); _err != nil {
+	if _err := s.Extras.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteBool(s.AssumeDelivered)
@@ -52,19 +54,17 @@ func (s *ReceiverInfo) MarshalParcel(
 	p.WriteInt32(s.SendingUid)
 	p.WriteString16(s.SendingPackage)
 	p.WriteBool(s.Registered)
-	if s.Receiver == nil {
-		p.WriteNullStrongBinder()
-	} else {
-		p.WriteStrongBinder(s.Receiver.AsBinder().Handle())
+	if _err := binder.WriteBinderToParcel(ctx, p, binder.InterfaceBinder(s.Receiver), nil); _err != nil {
+		return _err
 	}
 	p.WriteBool(s.Ordered)
 	p.WriteBool(s.Sticky)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.ActivityInfo.MarshalParcel(p); _err != nil {
+	if _err := s.ActivityInfo.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.CompatInfo.MarshalParcel(p); _err != nil {
+	if _err := s.CompatInfo.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteBool(s.Sync)
@@ -190,11 +190,14 @@ func (s *ReceiverInfo) UnmarshalParcel(
 		return nil
 	}
 
-	_receiverHandle, _err := p.ReadStrongBinder()
+	_receiverBinder, _err := binder.ReadBinderFromParcel(p, nil, binder.CallerIdentity{})
 	if _err != nil {
 		return _err
 	}
-	s.Receiver = content.NewIntentReceiverProxy(binder.NewProxyBinder(nil, binder.CallerIdentity{}, _receiverHandle))
+	s.Receiver = nil
+	if _receiverBinder != nil {
+		s.Receiver = content.NewIntentReceiverProxy(_receiverBinder)
+	}
 
 	if p.Position() >= _endPos {
 		parcel.SkipToParcelableEnd(p, _endPos)

@@ -138,6 +138,8 @@ func newCmdAndroidHardwareTvTunerIDemux_OpenFilter() *cobra.Command {
 			var flagType_ tuner.DemuxFilterType
 			_type__main_type, _ := cmd.Flags().GetInt32("type_-main-type")
 			flagType_.MainType = tuner.DemuxFilterMainType(_type__main_type)
+			_type__sub_type_tag, _ := cmd.Flags().GetInt32("type_-sub-type-tag")
+			flagType_.SubType.Tag = tuner.DemuxFilterSubTypeTag(_type__sub_type_tag)
 			_type__sub_type_ts_filter_type, _ := cmd.Flags().GetInt32("type_-sub-type-ts-filter-type")
 			flagType_.SubType.TsFilterType = tuner.DemuxTsFilterType(_type__sub_type_ts_filter_type)
 			_type__sub_type_mmtp_filter_type, _ := cmd.Flags().GetInt32("type_-sub-type-mmtp-filter-type")
@@ -178,6 +180,7 @@ func newCmdAndroidHardwareTvTunerIDemux_OpenFilter() *cobra.Command {
 
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 	cmd.Flags().Int32("type_-main-type", 0, "type_.MainType (enum)")
+	cmd.Flags().Int32("type_-sub-type-tag", 0, "type_-sub-type.Tag (enum)")
 	cmd.Flags().Int32("type_-sub-type-ts-filter-type", 0, "type_-sub-type.TsFilterType (enum)")
 	cmd.Flags().Int32("type_-sub-type-mmtp-filter-type", 0, "type_-sub-type.MmtpFilterType (enum)")
 	cmd.Flags().Int32("type_-sub-type-ip-filter-type", 0, "type_-sub-type.IpFilterType (enum)")
@@ -691,6 +694,8 @@ func newCmdAndroidHardwareTvTunerIDescrambler_AddPid() *cobra.Command {
 			svcProxy := tuner.NewDescramblerProxy(svc)
 
 			var flagPid tuner.DemuxPid
+			_pid_tag, _ := cmd.Flags().GetInt32("pid-tag")
+			flagPid.Tag = tuner.DemuxPidTag(_pid_tag)
 			flagPid.TPid, _ = cmd.Flags().GetInt32("pid-t-pid")
 			flagPid.MmtpPid, _ = cmd.Flags().GetInt32("pid-mmtp-pid")
 
@@ -717,6 +722,7 @@ func newCmdAndroidHardwareTvTunerIDescrambler_AddPid() *cobra.Command {
 	}
 
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("pid-tag", 0, "pid.Tag (enum)")
 	cmd.Flags().Int32("pid-t-pid", 0, "pid.TPid (int32)")
 	cmd.Flags().Int32("pid-mmtp-pid", 0, "pid.MmtpPid (int32)")
 	cmd.Flags().String("optionalSourceFilter", "", "optionalSourceFilter (service name for IFilter)")
@@ -752,6 +758,8 @@ func newCmdAndroidHardwareTvTunerIDescrambler_RemovePid() *cobra.Command {
 			svcProxy := tuner.NewDescramblerProxy(svc)
 
 			var flagPid tuner.DemuxPid
+			_pid_tag, _ := cmd.Flags().GetInt32("pid-tag")
+			flagPid.Tag = tuner.DemuxPidTag(_pid_tag)
 			flagPid.TPid, _ = cmd.Flags().GetInt32("pid-t-pid")
 			flagPid.MmtpPid, _ = cmd.Flags().GetInt32("pid-mmtp-pid")
 
@@ -778,6 +786,7 @@ func newCmdAndroidHardwareTvTunerIDescrambler_RemovePid() *cobra.Command {
 	}
 
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("pid-tag", 0, "pid.Tag (enum)")
 	cmd.Flags().Int32("pid-t-pid", 0, "pid.TPid (int32)")
 	cmd.Flags().Int32("pid-mmtp-pid", 0, "pid.MmtpPid (int32)")
 	cmd.Flags().String("optionalSourceFilter", "", "optionalSourceFilter (service name for IFilter)")
@@ -836,6 +845,7 @@ func newCmdAndroidHardwareTvTunerIDvr() *cobra.Command {
 	}
 
 	cmd.AddCommand(newCmdAndroidHardwareTvTunerIDvr_GetQueueDesc())
+	cmd.AddCommand(newCmdAndroidHardwareTvTunerIDvr_Configure())
 	cmd.AddCommand(newCmdAndroidHardwareTvTunerIDvr_AttachFilter())
 	cmd.AddCommand(newCmdAndroidHardwareTvTunerIDvr_DetachFilter())
 	cmd.AddCommand(newCmdAndroidHardwareTvTunerIDvr_Start())
@@ -887,6 +897,76 @@ func newCmdAndroidHardwareTvTunerIDvr_GetQueueDesc() *cobra.Command {
 	}
 
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidHardwareTvTunerIDvr_Configure() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "configure",
+		Short: "Call Configure(settings DvrSettings)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.hardware.tv.tuner.IDvr")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := tuner.NewDvrProxy(svc)
+
+			var flagSettings tuner.DvrSettings
+			_settings_tag, _ := cmd.Flags().GetInt32("settings-tag")
+			flagSettings.Tag = tuner.DvrSettingsTag(_settings_tag)
+			flagSettings.Record.StatusMask, _ = cmd.Flags().GetInt32("settings-record-status-mask")
+			flagSettings.Record.LowThreshold, _ = cmd.Flags().GetInt64("settings-record-low-threshold")
+			flagSettings.Record.HighThreshold, _ = cmd.Flags().GetInt64("settings-record-high-threshold")
+			_settings_record_data_format, _ := cmd.Flags().GetInt32("settings-record-data-format")
+			flagSettings.Record.DataFormat = tuner.DataFormat(_settings_record_data_format)
+			flagSettings.Record.PacketSize, _ = cmd.Flags().GetInt64("settings-record-packet-size")
+			flagSettings.Playback.StatusMask, _ = cmd.Flags().GetInt32("settings-playback-status-mask")
+			flagSettings.Playback.LowThreshold, _ = cmd.Flags().GetInt64("settings-playback-low-threshold")
+			flagSettings.Playback.HighThreshold, _ = cmd.Flags().GetInt64("settings-playback-high-threshold")
+			_settings_playback_data_format, _ := cmd.Flags().GetInt32("settings-playback-data-format")
+			flagSettings.Playback.DataFormat = tuner.DataFormat(_settings_playback_data_format)
+			flagSettings.Playback.PacketSize, _ = cmd.Flags().GetInt64("settings-playback-packet-size")
+
+			err = svcProxy.Configure(ctx, flagSettings)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("settings-tag", 0, "settings.Tag (enum)")
+	cmd.Flags().Int32("settings-record-status-mask", 0, "settings-record.StatusMask (int32)")
+	cmd.Flags().Int64("settings-record-low-threshold", 0, "settings-record.LowThreshold (int64)")
+	cmd.Flags().Int64("settings-record-high-threshold", 0, "settings-record.HighThreshold (int64)")
+	cmd.Flags().Int32("settings-record-data-format", 0, "settings-record.DataFormat (enum)")
+	cmd.Flags().Int64("settings-record-packet-size", 0, "settings-record.PacketSize (int64)")
+	cmd.Flags().Int32("settings-playback-status-mask", 0, "settings-playback.StatusMask (int32)")
+	cmd.Flags().Int64("settings-playback-low-threshold", 0, "settings-playback.LowThreshold (int64)")
+	cmd.Flags().Int64("settings-playback-high-threshold", 0, "settings-playback.HighThreshold (int64)")
+	cmd.Flags().Int32("settings-playback-data-format", 0, "settings-playback.DataFormat (enum)")
+	cmd.Flags().Int64("settings-playback-packet-size", 0, "settings-playback.PacketSize (int64)")
 
 	return cmd
 }
@@ -1476,7 +1556,11 @@ func newCmdAndroidHardwareTvTunerIFilter_Configure() *cobra.Command {
 			svcProxy := tuner.NewFilterProxy(svc)
 
 			var flagSettings tuner.DemuxFilterSettings
+			_settings_tag, _ := cmd.Flags().GetInt32("settings-tag")
+			flagSettings.Tag = tuner.DemuxFilterSettingsTag(_settings_tag)
 			flagSettings.Ts.Tpid, _ = cmd.Flags().GetInt32("settings-ts-tpid")
+			_settings_ts_filter_settings_tag, _ := cmd.Flags().GetInt32("settings-ts-filter-settings-tag")
+			flagSettings.Ts.FilterSettings.Tag = tuner.DemuxTsFilterSettingsFilterSettingsTag(_settings_ts_filter_settings_tag)
 			flagSettings.Ts.FilterSettings.Noinit, _ = cmd.Flags().GetBool("settings-ts-filter-settings-noinit")
 			if _settings_ts_filter_settings_section_condition, _ := cmd.Flags().GetString("settings-ts-filter-settings-section-condition"); _settings_ts_filter_settings_section_condition != "" {
 				if _err := json.Unmarshal([]byte(_settings_ts_filter_settings_section_condition), &flagSettings.Ts.FilterSettings.Section.Condition); _err != nil {
@@ -1500,6 +1584,8 @@ func newCmdAndroidHardwareTvTunerIFilter_Configure() *cobra.Command {
 				}
 			}
 			flagSettings.Mmtp.MmtpPid, _ = cmd.Flags().GetInt32("settings-mmtp-mmtp-pid")
+			_settings_mmtp_filter_settings_tag, _ := cmd.Flags().GetInt32("settings-mmtp-filter-settings-tag")
+			flagSettings.Mmtp.FilterSettings.Tag = tuner.DemuxMmtpFilterSettingsFilterSettingsTag(_settings_mmtp_filter_settings_tag)
 			flagSettings.Mmtp.FilterSettings.Noinit, _ = cmd.Flags().GetBool("settings-mmtp-filter-settings-noinit")
 			if _settings_mmtp_filter_settings_section_condition, _ := cmd.Flags().GetString("settings-mmtp-filter-settings-section-condition"); _settings_mmtp_filter_settings_section_condition != "" {
 				if _err := json.Unmarshal([]byte(_settings_mmtp_filter_settings_section_condition), &flagSettings.Mmtp.FilterSettings.Section.Condition); _err != nil {
@@ -1524,6 +1610,8 @@ func newCmdAndroidHardwareTvTunerIFilter_Configure() *cobra.Command {
 			}
 			flagSettings.Mmtp.FilterSettings.Download.UseDownloadId, _ = cmd.Flags().GetBool("settings-mmtp-filter-settings-download-use-download-id")
 			flagSettings.Mmtp.FilterSettings.Download.DownloadId, _ = cmd.Flags().GetInt32("settings-mmtp-filter-settings-download-download-id")
+			_settings_ip_ip_addr_src_ip_address_tag, _ := cmd.Flags().GetInt32("settings-ip-ip-addr-src-ip-address-tag")
+			flagSettings.Ip.IpAddr.SrcIpAddress.Tag = tuner.DemuxIpAddressIpAddressTag(_settings_ip_ip_addr_src_ip_address_tag)
 			if _settings_ip_ip_addr_src_ip_address_v4, _ := cmd.Flags().GetString("settings-ip-ip-addr-src-ip-address-v4"); _settings_ip_ip_addr_src_ip_address_v4 != "" {
 				_decoded, _err := hex.DecodeString(_settings_ip_ip_addr_src_ip_address_v4)
 				if _err != nil {
@@ -1538,6 +1626,8 @@ func newCmdAndroidHardwareTvTunerIFilter_Configure() *cobra.Command {
 				}
 				flagSettings.Ip.IpAddr.SrcIpAddress.V6 = _decoded
 			}
+			_settings_ip_ip_addr_dst_ip_address_tag, _ := cmd.Flags().GetInt32("settings-ip-ip-addr-dst-ip-address-tag")
+			flagSettings.Ip.IpAddr.DstIpAddress.Tag = tuner.DemuxIpAddressIpAddressTag(_settings_ip_ip_addr_dst_ip_address_tag)
 			if _settings_ip_ip_addr_dst_ip_address_v4, _ := cmd.Flags().GetString("settings-ip-ip-addr-dst-ip-address-v4"); _settings_ip_ip_addr_dst_ip_address_v4 != "" {
 				_decoded, _err := hex.DecodeString(_settings_ip_ip_addr_dst_ip_address_v4)
 				if _err != nil {
@@ -1554,6 +1644,8 @@ func newCmdAndroidHardwareTvTunerIFilter_Configure() *cobra.Command {
 			}
 			flagSettings.Ip.IpAddr.SrcPort, _ = cmd.Flags().GetInt32("settings-ip-ip-addr-src-port")
 			flagSettings.Ip.IpAddr.DstPort, _ = cmd.Flags().GetInt32("settings-ip-ip-addr-dst-port")
+			_settings_ip_filter_settings_tag, _ := cmd.Flags().GetInt32("settings-ip-filter-settings-tag")
+			flagSettings.Ip.FilterSettings.Tag = tuner.DemuxIpFilterSettingsFilterSettingsTag(_settings_ip_filter_settings_tag)
 			flagSettings.Ip.FilterSettings.Noinit, _ = cmd.Flags().GetBool("settings-ip-filter-settings-noinit")
 			if _settings_ip_filter_settings_section_condition, _ := cmd.Flags().GetString("settings-ip-filter-settings-section-condition"); _settings_ip_filter_settings_section_condition != "" {
 				if _err := json.Unmarshal([]byte(_settings_ip_filter_settings_section_condition), &flagSettings.Ip.FilterSettings.Section.Condition); _err != nil {
@@ -1567,6 +1659,8 @@ func newCmdAndroidHardwareTvTunerIFilter_Configure() *cobra.Command {
 			flagSettings.Ip.FilterSettings.BPassthrough, _ = cmd.Flags().GetBool("settings-ip-filter-settings-b-passthrough")
 			flagSettings.Tlv.PacketType, _ = cmd.Flags().GetInt32("settings-tlv-packet-type")
 			flagSettings.Tlv.IsCompressedIpPacket, _ = cmd.Flags().GetBool("settings-tlv-is-compressed-ip-packet")
+			_settings_tlv_filter_settings_tag, _ := cmd.Flags().GetInt32("settings-tlv-filter-settings-tag")
+			flagSettings.Tlv.FilterSettings.Tag = tuner.DemuxTlvFilterSettingsFilterSettingsTag(_settings_tlv_filter_settings_tag)
 			flagSettings.Tlv.FilterSettings.Noinit, _ = cmd.Flags().GetBool("settings-tlv-filter-settings-noinit")
 			if _settings_tlv_filter_settings_section_condition, _ := cmd.Flags().GetString("settings-tlv-filter-settings-section-condition"); _settings_tlv_filter_settings_section_condition != "" {
 				if _err := json.Unmarshal([]byte(_settings_tlv_filter_settings_section_condition), &flagSettings.Tlv.FilterSettings.Section.Condition); _err != nil {
@@ -1581,6 +1675,8 @@ func newCmdAndroidHardwareTvTunerIFilter_Configure() *cobra.Command {
 			flagSettings.Alp.PacketType, _ = cmd.Flags().GetInt32("settings-alp-packet-type")
 			_settings_alp_length_type, _ := cmd.Flags().GetInt32("settings-alp-length-type")
 			flagSettings.Alp.LengthType = tuner.DemuxAlpLengthType(_settings_alp_length_type)
+			_settings_alp_filter_settings_tag, _ := cmd.Flags().GetInt32("settings-alp-filter-settings-tag")
+			flagSettings.Alp.FilterSettings.Tag = tuner.DemuxAlpFilterSettingsFilterSettingsTag(_settings_alp_filter_settings_tag)
 			flagSettings.Alp.FilterSettings.Noinit, _ = cmd.Flags().GetBool("settings-alp-filter-settings-noinit")
 			if _settings_alp_filter_settings_section_condition, _ := cmd.Flags().GetString("settings-alp-filter-settings-section-condition"); _settings_alp_filter_settings_section_condition != "" {
 				if _err := json.Unmarshal([]byte(_settings_alp_filter_settings_section_condition), &flagSettings.Alp.FilterSettings.Section.Condition); _err != nil {
@@ -1605,7 +1701,9 @@ func newCmdAndroidHardwareTvTunerIFilter_Configure() *cobra.Command {
 	}
 
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("settings-tag", 0, "settings.Tag (enum)")
 	cmd.Flags().Int32("settings-ts-tpid", 0, "settings-ts.Tpid (int32)")
+	cmd.Flags().Int32("settings-ts-filter-settings-tag", 0, "settings-ts-filter-settings.Tag (enum)")
 	cmd.Flags().Bool("settings-ts-filter-settings-noinit", false, "settings-ts-filter-settings.Noinit (bool)")
 	cmd.Flags().String("settings-ts-filter-settings-section-condition", "", "settings-ts-filter-settings-section-condition (JSON)")
 	cmd.Flags().Bool("settings-ts-filter-settings-section-is-check-crc", false, "settings-ts-filter-settings-section.IsCheckCrc (bool)")
@@ -1620,6 +1718,7 @@ func newCmdAndroidHardwareTvTunerIFilter_Configure() *cobra.Command {
 	cmd.Flags().Int32("settings-ts-filter-settings-record-sc-index-type", 0, "settings-ts-filter-settings-record.ScIndexType (enum)")
 	cmd.Flags().String("settings-ts-filter-settings-record-sc-index-mask", "", "settings-ts-filter-settings-record-sc-index-mask (JSON)")
 	cmd.Flags().Int32("settings-mmtp-mmtp-pid", 0, "settings-mmtp.MmtpPid (int32)")
+	cmd.Flags().Int32("settings-mmtp-filter-settings-tag", 0, "settings-mmtp-filter-settings.Tag (enum)")
 	cmd.Flags().Bool("settings-mmtp-filter-settings-noinit", false, "settings-mmtp-filter-settings.Noinit (bool)")
 	cmd.Flags().String("settings-mmtp-filter-settings-section-condition", "", "settings-mmtp-filter-settings-section-condition (JSON)")
 	cmd.Flags().Bool("settings-mmtp-filter-settings-section-is-check-crc", false, "settings-mmtp-filter-settings-section.IsCheckCrc (bool)")
@@ -1635,12 +1734,15 @@ func newCmdAndroidHardwareTvTunerIFilter_Configure() *cobra.Command {
 	cmd.Flags().String("settings-mmtp-filter-settings-record-sc-index-mask", "", "settings-mmtp-filter-settings-record-sc-index-mask (JSON)")
 	cmd.Flags().Bool("settings-mmtp-filter-settings-download-use-download-id", false, "settings-mmtp-filter-settings-download.UseDownloadId (bool)")
 	cmd.Flags().Int32("settings-mmtp-filter-settings-download-download-id", 0, "settings-mmtp-filter-settings-download.DownloadId (int32)")
+	cmd.Flags().Int32("settings-ip-ip-addr-src-ip-address-tag", 0, "settings-ip-ip-addr-src-ip-address.Tag (enum)")
 	cmd.Flags().String("settings-ip-ip-addr-src-ip-address-v4", "", "settings-ip-ip-addr-src-ip-address.V4 (hex bytes)")
 	cmd.Flags().String("settings-ip-ip-addr-src-ip-address-v6", "", "settings-ip-ip-addr-src-ip-address.V6 (hex bytes)")
+	cmd.Flags().Int32("settings-ip-ip-addr-dst-ip-address-tag", 0, "settings-ip-ip-addr-dst-ip-address.Tag (enum)")
 	cmd.Flags().String("settings-ip-ip-addr-dst-ip-address-v4", "", "settings-ip-ip-addr-dst-ip-address.V4 (hex bytes)")
 	cmd.Flags().String("settings-ip-ip-addr-dst-ip-address-v6", "", "settings-ip-ip-addr-dst-ip-address.V6 (hex bytes)")
 	cmd.Flags().Int32("settings-ip-ip-addr-src-port", 0, "settings-ip-ip-addr.SrcPort (int32)")
 	cmd.Flags().Int32("settings-ip-ip-addr-dst-port", 0, "settings-ip-ip-addr.DstPort (int32)")
+	cmd.Flags().Int32("settings-ip-filter-settings-tag", 0, "settings-ip-filter-settings.Tag (enum)")
 	cmd.Flags().Bool("settings-ip-filter-settings-noinit", false, "settings-ip-filter-settings.Noinit (bool)")
 	cmd.Flags().String("settings-ip-filter-settings-section-condition", "", "settings-ip-filter-settings-section-condition (JSON)")
 	cmd.Flags().Bool("settings-ip-filter-settings-section-is-check-crc", false, "settings-ip-filter-settings-section.IsCheckCrc (bool)")
@@ -1650,6 +1752,7 @@ func newCmdAndroidHardwareTvTunerIFilter_Configure() *cobra.Command {
 	cmd.Flags().Bool("settings-ip-filter-settings-b-passthrough", false, "settings-ip-filter-settings.BPassthrough (bool)")
 	cmd.Flags().Int32("settings-tlv-packet-type", 0, "settings-tlv.PacketType (int32)")
 	cmd.Flags().Bool("settings-tlv-is-compressed-ip-packet", false, "settings-tlv.IsCompressedIpPacket (bool)")
+	cmd.Flags().Int32("settings-tlv-filter-settings-tag", 0, "settings-tlv-filter-settings.Tag (enum)")
 	cmd.Flags().Bool("settings-tlv-filter-settings-noinit", false, "settings-tlv-filter-settings.Noinit (bool)")
 	cmd.Flags().String("settings-tlv-filter-settings-section-condition", "", "settings-tlv-filter-settings-section-condition (JSON)")
 	cmd.Flags().Bool("settings-tlv-filter-settings-section-is-check-crc", false, "settings-tlv-filter-settings-section.IsCheckCrc (bool)")
@@ -1659,6 +1762,7 @@ func newCmdAndroidHardwareTvTunerIFilter_Configure() *cobra.Command {
 	cmd.Flags().Bool("settings-tlv-filter-settings-b-passthrough", false, "settings-tlv-filter-settings.BPassthrough (bool)")
 	cmd.Flags().Int32("settings-alp-packet-type", 0, "settings-alp.PacketType (int32)")
 	cmd.Flags().Int32("settings-alp-length-type", 0, "settings-alp.LengthType (enum)")
+	cmd.Flags().Int32("settings-alp-filter-settings-tag", 0, "settings-alp-filter-settings.Tag (enum)")
 	cmd.Flags().Bool("settings-alp-filter-settings-noinit", false, "settings-alp-filter-settings.Noinit (bool)")
 	cmd.Flags().String("settings-alp-filter-settings-section-condition", "", "settings-alp-filter-settings-section-condition (JSON)")
 	cmd.Flags().Bool("settings-alp-filter-settings-section-is-check-crc", false, "settings-alp-filter-settings-section.IsCheckCrc (bool)")
@@ -1696,6 +1800,8 @@ func newCmdAndroidHardwareTvTunerIFilter_ConfigureAvStreamType() *cobra.Command 
 			svcProxy := tuner.NewFilterProxy(svc)
 
 			var flagAvStreamType tuner.AvStreamType
+			_avStreamType_tag, _ := cmd.Flags().GetInt32("avStreamType-tag")
+			flagAvStreamType.Tag = tuner.AvStreamTypeTag(_avStreamType_tag)
 			_avStreamType_video, _ := cmd.Flags().GetInt32("avStreamType-video")
 			flagAvStreamType.Video = tuner.VideoStreamType(_avStreamType_video)
 			_avStreamType_audio, _ := cmd.Flags().GetInt32("avStreamType-audio")
@@ -1714,6 +1820,7 @@ func newCmdAndroidHardwareTvTunerIFilter_ConfigureAvStreamType() *cobra.Command 
 	}
 
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("avStreamType-tag", 0, "avStreamType.Tag (enum)")
 	cmd.Flags().Int32("avStreamType-video", 0, "avStreamType.Video (enum)")
 	cmd.Flags().Int32("avStreamType-audio", 0, "avStreamType.Audio (enum)")
 
@@ -2381,6 +2488,7 @@ func newCmdAndroidHardwareTvTunerIFrontend() *cobra.Command {
 		Short: "android.hardware.tv.tuner.IFrontend methods",
 	}
 
+	cmd.AddCommand(newCmdAndroidHardwareTvTunerIFrontend_SetCallback())
 	cmd.AddCommand(newCmdAndroidHardwareTvTunerIFrontend_Tune())
 	cmd.AddCommand(newCmdAndroidHardwareTvTunerIFrontend_StopTune())
 	cmd.AddCommand(newCmdAndroidHardwareTvTunerIFrontend_Close())
@@ -2393,6 +2501,61 @@ func newCmdAndroidHardwareTvTunerIFrontend() *cobra.Command {
 	cmd.AddCommand(newCmdAndroidHardwareTvTunerIFrontend_GetHardwareInfo())
 	cmd.AddCommand(newCmdAndroidHardwareTvTunerIFrontend_RemoveOutputPid())
 	cmd.AddCommand(newCmdAndroidHardwareTvTunerIFrontend_GetFrontendStatusReadiness())
+
+	return cmd
+}
+
+func newCmdAndroidHardwareTvTunerIFrontend_SetCallback() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-callback",
+		Short: "Call SetCallback(callback IFrontendCallback)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.hardware.tv.tuner.IFrontend")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := tuner.NewFrontendProxy(svc)
+
+			flagCallbackName, err := cmd.Flags().GetString("callback")
+			if err != nil {
+				return fmt.Errorf("reading flag callback: %w", err)
+			}
+			flagCallbackBinder, err := conn.GetService(ctx, flagCallbackName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for callback: %w", flagCallbackName, err)
+			}
+			var flagCallback tuner.IFrontendCallback = tuner.NewFrontendCallbackProxy(flagCallbackBinder)
+
+			err = svcProxy.SetCallback(ctx, flagCallback)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callback", "", "callback (service name for IFrontendCallback)")
+	_ = cmd.MarkFlagRequired("callback")
 
 	return cmd
 }
@@ -2424,6 +2587,8 @@ func newCmdAndroidHardwareTvTunerIFrontend_Tune() *cobra.Command {
 			svcProxy := tuner.NewFrontendProxy(svc)
 
 			var flagSettings tuner.FrontendSettings
+			_settings_tag, _ := cmd.Flags().GetInt32("settings-tag")
+			flagSettings.Tag = tuner.FrontendSettingsTag(_settings_tag)
 			flagSettings.Analog.Frequency, _ = cmd.Flags().GetInt64("settings-analog-frequency")
 			flagSettings.Analog.EndFrequency, _ = cmd.Flags().GetInt64("settings-analog-end-frequency")
 			_settings_analog_inversion, _ := cmd.Flags().GetInt32("settings-analog-inversion")
@@ -2587,6 +2752,8 @@ func newCmdAndroidHardwareTvTunerIFrontend_Tune() *cobra.Command {
 			_settings_iptv_igmp, _ := cmd.Flags().GetInt32("settings-iptv-igmp")
 			flagSettings.Iptv.Igmp = tuner.FrontendIptvSettingsIgmp(_settings_iptv_igmp)
 			flagSettings.Iptv.Bitrate, _ = cmd.Flags().GetInt64("settings-iptv-bitrate")
+			_settings_iptv_ip_addr_src_ip_address_tag, _ := cmd.Flags().GetInt32("settings-iptv-ip-addr-src-ip-address-tag")
+			flagSettings.Iptv.IpAddr.SrcIpAddress.Tag = tuner.DemuxIpAddressIpAddressTag(_settings_iptv_ip_addr_src_ip_address_tag)
 			if _settings_iptv_ip_addr_src_ip_address_v4, _ := cmd.Flags().GetString("settings-iptv-ip-addr-src-ip-address-v4"); _settings_iptv_ip_addr_src_ip_address_v4 != "" {
 				_decoded, _err := hex.DecodeString(_settings_iptv_ip_addr_src_ip_address_v4)
 				if _err != nil {
@@ -2601,6 +2768,8 @@ func newCmdAndroidHardwareTvTunerIFrontend_Tune() *cobra.Command {
 				}
 				flagSettings.Iptv.IpAddr.SrcIpAddress.V6 = _decoded
 			}
+			_settings_iptv_ip_addr_dst_ip_address_tag, _ := cmd.Flags().GetInt32("settings-iptv-ip-addr-dst-ip-address-tag")
+			flagSettings.Iptv.IpAddr.DstIpAddress.Tag = tuner.DemuxIpAddressIpAddressTag(_settings_iptv_ip_addr_dst_ip_address_tag)
 			if _settings_iptv_ip_addr_dst_ip_address_v4, _ := cmd.Flags().GetString("settings-iptv-ip-addr-dst-ip-address-v4"); _settings_iptv_ip_addr_dst_ip_address_v4 != "" {
 				_decoded, _err := hex.DecodeString(_settings_iptv_ip_addr_dst_ip_address_v4)
 				if _err != nil {
@@ -2632,6 +2801,7 @@ func newCmdAndroidHardwareTvTunerIFrontend_Tune() *cobra.Command {
 	}
 
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("settings-tag", 0, "settings.Tag (enum)")
 	cmd.Flags().Int64("settings-analog-frequency", 0, "settings-analog.Frequency (int64)")
 	cmd.Flags().Int64("settings-analog-end-frequency", 0, "settings-analog.EndFrequency (int64)")
 	cmd.Flags().Int32("settings-analog-inversion", 0, "settings-analog.Inversion (enum)")
@@ -2730,8 +2900,10 @@ func newCmdAndroidHardwareTvTunerIFrontend_Tune() *cobra.Command {
 	cmd.Flags().Int32("settings-iptv-fec-fec-row-num", 0, "settings-iptv-fec.FecRowNum (int32)")
 	cmd.Flags().Int32("settings-iptv-igmp", 0, "settings-iptv.Igmp (enum)")
 	cmd.Flags().Int64("settings-iptv-bitrate", 0, "settings-iptv.Bitrate (int64)")
+	cmd.Flags().Int32("settings-iptv-ip-addr-src-ip-address-tag", 0, "settings-iptv-ip-addr-src-ip-address.Tag (enum)")
 	cmd.Flags().String("settings-iptv-ip-addr-src-ip-address-v4", "", "settings-iptv-ip-addr-src-ip-address.V4 (hex bytes)")
 	cmd.Flags().String("settings-iptv-ip-addr-src-ip-address-v6", "", "settings-iptv-ip-addr-src-ip-address.V6 (hex bytes)")
+	cmd.Flags().Int32("settings-iptv-ip-addr-dst-ip-address-tag", 0, "settings-iptv-ip-addr-dst-ip-address.Tag (enum)")
 	cmd.Flags().String("settings-iptv-ip-addr-dst-ip-address-v4", "", "settings-iptv-ip-addr-dst-ip-address.V4 (hex bytes)")
 	cmd.Flags().String("settings-iptv-ip-addr-dst-ip-address-v6", "", "settings-iptv-ip-addr-dst-ip-address.V6 (hex bytes)")
 	cmd.Flags().Int32("settings-iptv-ip-addr-src-port", 0, "settings-iptv-ip-addr.SrcPort (int32)")
@@ -2854,6 +3026,8 @@ func newCmdAndroidHardwareTvTunerIFrontend_Scan() *cobra.Command {
 			svcProxy := tuner.NewFrontendProxy(svc)
 
 			var flagSettings tuner.FrontendSettings
+			_settings_tag, _ := cmd.Flags().GetInt32("settings-tag")
+			flagSettings.Tag = tuner.FrontendSettingsTag(_settings_tag)
 			flagSettings.Analog.Frequency, _ = cmd.Flags().GetInt64("settings-analog-frequency")
 			flagSettings.Analog.EndFrequency, _ = cmd.Flags().GetInt64("settings-analog-end-frequency")
 			_settings_analog_inversion, _ := cmd.Flags().GetInt32("settings-analog-inversion")
@@ -3017,6 +3191,8 @@ func newCmdAndroidHardwareTvTunerIFrontend_Scan() *cobra.Command {
 			_settings_iptv_igmp, _ := cmd.Flags().GetInt32("settings-iptv-igmp")
 			flagSettings.Iptv.Igmp = tuner.FrontendIptvSettingsIgmp(_settings_iptv_igmp)
 			flagSettings.Iptv.Bitrate, _ = cmd.Flags().GetInt64("settings-iptv-bitrate")
+			_settings_iptv_ip_addr_src_ip_address_tag, _ := cmd.Flags().GetInt32("settings-iptv-ip-addr-src-ip-address-tag")
+			flagSettings.Iptv.IpAddr.SrcIpAddress.Tag = tuner.DemuxIpAddressIpAddressTag(_settings_iptv_ip_addr_src_ip_address_tag)
 			if _settings_iptv_ip_addr_src_ip_address_v4, _ := cmd.Flags().GetString("settings-iptv-ip-addr-src-ip-address-v4"); _settings_iptv_ip_addr_src_ip_address_v4 != "" {
 				_decoded, _err := hex.DecodeString(_settings_iptv_ip_addr_src_ip_address_v4)
 				if _err != nil {
@@ -3031,6 +3207,8 @@ func newCmdAndroidHardwareTvTunerIFrontend_Scan() *cobra.Command {
 				}
 				flagSettings.Iptv.IpAddr.SrcIpAddress.V6 = _decoded
 			}
+			_settings_iptv_ip_addr_dst_ip_address_tag, _ := cmd.Flags().GetInt32("settings-iptv-ip-addr-dst-ip-address-tag")
+			flagSettings.Iptv.IpAddr.DstIpAddress.Tag = tuner.DemuxIpAddressIpAddressTag(_settings_iptv_ip_addr_dst_ip_address_tag)
 			if _settings_iptv_ip_addr_dst_ip_address_v4, _ := cmd.Flags().GetString("settings-iptv-ip-addr-dst-ip-address-v4"); _settings_iptv_ip_addr_dst_ip_address_v4 != "" {
 				_decoded, _err := hex.DecodeString(_settings_iptv_ip_addr_dst_ip_address_v4)
 				if _err != nil {
@@ -3068,6 +3246,7 @@ func newCmdAndroidHardwareTvTunerIFrontend_Scan() *cobra.Command {
 	}
 
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("settings-tag", 0, "settings.Tag (enum)")
 	cmd.Flags().Int64("settings-analog-frequency", 0, "settings-analog.Frequency (int64)")
 	cmd.Flags().Int64("settings-analog-end-frequency", 0, "settings-analog.EndFrequency (int64)")
 	cmd.Flags().Int32("settings-analog-inversion", 0, "settings-analog.Inversion (enum)")
@@ -3166,8 +3345,10 @@ func newCmdAndroidHardwareTvTunerIFrontend_Scan() *cobra.Command {
 	cmd.Flags().Int32("settings-iptv-fec-fec-row-num", 0, "settings-iptv-fec.FecRowNum (int32)")
 	cmd.Flags().Int32("settings-iptv-igmp", 0, "settings-iptv.Igmp (enum)")
 	cmd.Flags().Int64("settings-iptv-bitrate", 0, "settings-iptv.Bitrate (int64)")
+	cmd.Flags().Int32("settings-iptv-ip-addr-src-ip-address-tag", 0, "settings-iptv-ip-addr-src-ip-address.Tag (enum)")
 	cmd.Flags().String("settings-iptv-ip-addr-src-ip-address-v4", "", "settings-iptv-ip-addr-src-ip-address.V4 (hex bytes)")
 	cmd.Flags().String("settings-iptv-ip-addr-src-ip-address-v6", "", "settings-iptv-ip-addr-src-ip-address.V6 (hex bytes)")
+	cmd.Flags().Int32("settings-iptv-ip-addr-dst-ip-address-tag", 0, "settings-iptv-ip-addr-dst-ip-address.Tag (enum)")
 	cmd.Flags().String("settings-iptv-ip-addr-dst-ip-address-v4", "", "settings-iptv-ip-addr-dst-ip-address.V4 (hex bytes)")
 	cmd.Flags().String("settings-iptv-ip-addr-dst-ip-address-v6", "", "settings-iptv-ip-addr-dst-ip-address.V6 (hex bytes)")
 	cmd.Flags().Int32("settings-iptv-ip-addr-src-port", 0, "settings-iptv-ip-addr.SrcPort (int32)")
@@ -3583,7 +3764,59 @@ func newCmdAndroidHardwareTvTunerIFrontendCallback() *cobra.Command {
 		Short: "android.hardware.tv.tuner.IFrontendCallback methods",
 	}
 
+	cmd.AddCommand(newCmdAndroidHardwareTvTunerIFrontendCallback_OnEvent())
 	cmd.AddCommand(newCmdAndroidHardwareTvTunerIFrontendCallback_OnScanMessage())
+
+	return cmd
+}
+
+func newCmdAndroidHardwareTvTunerIFrontendCallback_OnEvent() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-event",
+		Short: "Call OnEvent(frontendEventType FrontendEventType)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.hardware.tv.tuner.IFrontendCallback")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := tuner.NewFrontendCallbackProxy(svc)
+
+			flagFrontendEventTypeRaw, err := cmd.Flags().GetInt32("frontendEventType")
+			if err != nil {
+				return fmt.Errorf("reading flag frontendEventType: %w", err)
+			}
+			flagFrontendEventType := tuner.FrontendEventType(flagFrontendEventTypeRaw)
+
+			err = svcProxy.OnEvent(ctx, flagFrontendEventType)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("frontendEventType", 0, "frontendEventType (FrontendEventType enum)")
+	_ = cmd.MarkFlagRequired("frontendEventType")
 
 	return cmd
 }
@@ -3621,6 +3854,8 @@ func newCmdAndroidHardwareTvTunerIFrontendCallback_OnScanMessage() *cobra.Comman
 			flagType_ := tuner.FrontendScanMessageType(flagType_Raw)
 
 			var flagMessage tuner.FrontendScanMessage
+			_message_tag, _ := cmd.Flags().GetInt32("message-tag")
+			flagMessage.Tag = tuner.FrontendScanMessageTag(_message_tag)
 			flagMessage.IsLocked, _ = cmd.Flags().GetBool("message-is-locked")
 			flagMessage.IsEnd, _ = cmd.Flags().GetBool("message-is-end")
 			flagMessage.ProgressPercent, _ = cmd.Flags().GetInt32("message-progress-percent")
@@ -3673,6 +3908,8 @@ func newCmdAndroidHardwareTvTunerIFrontendCallback_OnScanMessage() *cobra.Comman
 					flagMessage.InputStreamIds = append(flagMessage.InputStreamIds, int32(_v))
 				}
 			}
+			_message_std_tag, _ := cmd.Flags().GetInt32("message-std-tag")
+			flagMessage.Std.Tag = tuner.FrontendScanMessageStandardTag(_message_std_tag)
 			_message_std_s_std, _ := cmd.Flags().GetInt32("message-std-s-std")
 			flagMessage.Std.SStd = tuner.FrontendDvbsStandard(_message_std_s_std)
 			_message_std_t_std, _ := cmd.Flags().GetInt32("message-std-t-std")
@@ -3684,6 +3921,8 @@ func newCmdAndroidHardwareTvTunerIFrontendCallback_OnScanMessage() *cobra.Comman
 					return fmt.Errorf("invalid JSON for message-atsc3-plp-infos: %w", _err)
 				}
 			}
+			_message_modulation_tag, _ := cmd.Flags().GetInt32("message-modulation-tag")
+			flagMessage.Modulation.Tag = tuner.FrontendModulationTag(_message_modulation_tag)
 			_message_modulation_dvbc, _ := cmd.Flags().GetInt32("message-modulation-dvbc")
 			flagMessage.Modulation.Dvbc = tuner.FrontendDvbcModulation(_message_modulation_dvbc)
 			_message_modulation_dvbs, _ := cmd.Flags().GetInt32("message-modulation-dvbs")
@@ -3730,6 +3969,7 @@ func newCmdAndroidHardwareTvTunerIFrontendCallback_OnScanMessage() *cobra.Comman
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 	cmd.Flags().Int32("type_", 0, "type_ (FrontendScanMessageType enum)")
 	_ = cmd.MarkFlagRequired("type_")
+	cmd.Flags().Int32("message-tag", 0, "message.Tag (enum)")
 	cmd.Flags().Bool("message-is-locked", false, "message.IsLocked (bool)")
 	cmd.Flags().Bool("message-is-end", false, "message.IsEnd (bool)")
 	cmd.Flags().Int32("message-progress-percent", 0, "message.ProgressPercent (int32)")
@@ -3740,10 +3980,12 @@ func newCmdAndroidHardwareTvTunerIFrontendCallback_OnScanMessage() *cobra.Comman
 	cmd.Flags().String("message-plp-ids", "", "message.PlpIds (comma-separated int32)")
 	cmd.Flags().String("message-group-ids", "", "message.GroupIds (comma-separated int32)")
 	cmd.Flags().String("message-input-stream-ids", "", "message.InputStreamIds (comma-separated int32)")
+	cmd.Flags().Int32("message-std-tag", 0, "message-std.Tag (enum)")
 	cmd.Flags().Int32("message-std-s-std", 0, "message-std.SStd (enum)")
 	cmd.Flags().Int32("message-std-t-std", 0, "message-std.TStd (enum)")
 	cmd.Flags().Int32("message-std-sif-std", 0, "message-std.SifStd (enum)")
 	cmd.Flags().String("message-atsc3-plp-infos", "", "message.Atsc3PlpInfos (JSON)")
+	cmd.Flags().Int32("message-modulation-tag", 0, "message-modulation.Tag (enum)")
 	cmd.Flags().Int32("message-modulation-dvbc", 0, "message-modulation.Dvbc (enum)")
 	cmd.Flags().Int32("message-modulation-dvbs", 0, "message-modulation.Dvbs (enum)")
 	cmd.Flags().Int32("message-modulation-dvbt", 0, "message-modulation.Dvbt (enum)")

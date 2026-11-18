@@ -13,146 +13,226 @@ interfaces:
             - name: activeRegion
               type:
                 name: Region
+                binding:
+                    canonical: android.graphics.Region
+                    package: android.graphics
+                    type: Region
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onInitialize
           transaction_code_offset: 11
           params:
             - name: params
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onOverviewToggle
           transaction_code_offset: 5
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onOverviewShown
           transaction_code_offset: 6
           params:
             - name: triggeredFromAltTab
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onOverviewHidden
           transaction_code_offset: 7
           params:
             - name: triggeredFromAltTab
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: triggeredFromHomeKey
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onAssistantAvailable
           transaction_code_offset: 12
           params:
             - name: available
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: longPressHomeEnabled
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onAssistantVisibilityChanged
           transaction_code_offset: 13
           params:
             - name: visibility
               type:
                 name: float
+                binding:
+                    canonical: float
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onAssistantOverrideInvoked
           transaction_code_offset: 27
           params:
             - name: invocationType
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onSystemUiStateChanged
           transaction_code_offset: 15
           params:
             - name: stateFlags
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onRotationProposal
           transaction_code_offset: 17
           params:
             - name: rotation
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: isValid
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: disable
           transaction_code_offset: 18
           params:
             - name: displayId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: state1
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: state2
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: animate
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onSystemBarAttributesChanged
           transaction_code_offset: 19
           params:
             - name: displayId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: behavior
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onNavButtonsDarkIntensityChanged
           transaction_code_offset: 21
           params:
             - name: darkIntensity
               type:
                 name: float
+                binding:
+                    canonical: float
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onNavigationBarLumaSamplingEnabled
           transaction_code_offset: 22
           params:
             - name: displayId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: enable
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: enterStageSplitFromRunningApp
           transaction_code_offset: 24
           params:
             - name: leftOrTop
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onTaskbarToggled
           transaction_code_offset: 26
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: ISystemUiProxy
       descriptor: com.android.systemui.shared.recents.ISystemUiProxy
       methods:
@@ -163,8 +243,12 @@ interfaces:
             - name: taskId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onOverviewShown
           transaction_code_offset: 5
           oneway: true
@@ -172,8 +256,12 @@ interfaces:
             - name: fromHome
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onStatusBarTouchEvent
           transaction_code_offset: 8
           oneway: true
@@ -181,9 +269,15 @@ interfaces:
             - name: event
               type:
                 name: MotionEvent
+                binding:
+                    canonical: android.view.MotionEvent
+                    package: android.view
+                    type: MotionEvent
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onAssistantProgress
           transaction_code_offset: 11
           oneway: true
@@ -191,8 +285,12 @@ interfaces:
             - name: progress
               type:
                 name: float
+                binding:
+                    canonical: float
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onAssistantGestureCompletion
           transaction_code_offset: 17
           oneway: true
@@ -200,8 +298,12 @@ interfaces:
             - name: velocity
               type:
                 name: float
+                binding:
+                    canonical: float
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: startAssistant
           transaction_code_offset: 12
           oneway: true
@@ -209,9 +311,15 @@ interfaces:
             - name: bundle
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setAssistantOverridesRequested
           transaction_code_offset: 52
           oneway: true
@@ -219,10 +327,14 @@ interfaces:
             - name: invocationTypes
               type:
                 name: int
+                binding:
+                    canonical: int
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: notifyAccessibilityButtonClicked
           transaction_code_offset: 14
           oneway: true
@@ -230,18 +342,26 @@ interfaces:
             - name: displayId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: notifyAccessibilityButtonLongClicked
           transaction_code_offset: 15
           oneway: true
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: stopScreenPinning
           transaction_code_offset: 16
           oneway: true
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: notifyPrioritizedRotation
           transaction_code_offset: 24
           oneway: true
@@ -249,18 +369,26 @@ interfaces:
             - name: rotation
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: expandNotificationPanel
           transaction_code_offset: 28
           oneway: true
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onBackPressed
           transaction_code_offset: 43
           oneway: true
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setHomeRotationEnabled
           transaction_code_offset: 44
           oneway: true
@@ -268,8 +396,12 @@ interfaces:
             - name: enabled
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: notifyTaskbarStatus
           transaction_code_offset: 46
           oneway: true
@@ -277,11 +409,17 @@ interfaces:
             - name: visible
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: stashed
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: notifyTaskbarAutohideSuspend
           transaction_code_offset: 47
           oneway: true
@@ -289,18 +427,26 @@ interfaces:
             - name: suspend
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onImeSwitcherPressed
           transaction_code_offset: 48
           oneway: true
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: toggleNotificationPanel
           transaction_code_offset: 49
           oneway: true
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: takeScreenshot
           transaction_code_offset: 50
           oneway: true
@@ -308,9 +454,15 @@ interfaces:
             - name: request
               type:
                 name: ScreenshotRequest
+                binding:
+                    canonical: com.android.internal.util.ScreenshotRequest
+                    package: com.android.internal.util
+                    type: ScreenshotRequest
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onStatusBarTrackpadEvent
           transaction_code_offset: 51
           oneway: true
@@ -318,9 +470,15 @@ interfaces:
             - name: event
               type:
                 name: MotionEvent
+                binding:
+                    canonical: android.view.MotionEvent
+                    package: android.view
+                    type: MotionEvent
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: animateNavBarLongPress
           transaction_code_offset: 53
           oneway: true
@@ -328,11 +486,19 @@ interfaces:
             - name: isTouchDown
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: shrink
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: durationMs
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: void
+            binding:
+                canonical: void

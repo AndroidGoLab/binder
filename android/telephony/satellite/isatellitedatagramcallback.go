@@ -49,6 +49,10 @@ func (p *SatelliteDatagramCallbackProxy) OnSatelliteDatagramReceived(
 	callback types.IVoidConsumer,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISatelliteDatagramCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISatelliteDatagramCallback, MethodISatelliteDatagramCallbackOnSatelliteDatagramReceived)
@@ -61,11 +65,13 @@ func (p *SatelliteDatagramCallbackProxy) OnSatelliteDatagramReceived(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(datagramId)
 		_data.WriteInt32(1)
-		if _err := datagram.MarshalParcel(_data); _err != nil {
+		if _err := datagram.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(pendingCount)
-		// WARNING: param callback (type types.IVoidConsumer) cannot be serialized — type not resolved
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -74,13 +80,15 @@ func (p *SatelliteDatagramCallbackProxy) OnSatelliteDatagramReceived(
 				_data.WriteInt64(datagramId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := datagram.MarshalParcel(_data); _err != nil {
+				if _err := datagram.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
 				_data.WriteInt32(pendingCount)
 			case 3:
-				// WARNING: param callback (type types.IVoidConsumer) cannot be serialized — type not resolved
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -139,6 +147,15 @@ func (s *SatelliteDatagramCallbackStub) OnTransaction(
 			return nil, _err
 		}
 		var _arg_callback types.IVoidConsumer
+		{
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
+			if _err != nil {
+				return nil, _err
+			}
+			if _callbackBinder != nil {
+				_arg_callback = types.NewVoidConsumerProxy(_callbackBinder)
+			}
+		}
 		_err = s.Impl.OnSatelliteDatagramReceived(ctx, _arg_datagramId, _arg_datagram, _arg_pendingCount, _arg_callback)
 		return nil, _err
 	default:

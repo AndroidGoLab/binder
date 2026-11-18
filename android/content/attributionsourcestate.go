@@ -1,6 +1,7 @@
 package content
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -21,6 +22,7 @@ type AttributionSourceState struct {
 var _ parcel.Parcelable = (*AttributionSourceState)(nil)
 
 func (s *AttributionSourceState) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -29,10 +31,8 @@ func (s *AttributionSourceState) MarshalParcel(
 	p.WriteInt32(s.DeviceId)
 	p.WriteString16(s.PackageName)
 	p.WriteString16(s.AttributionTag)
-	if s.Token == nil {
-		p.WriteNullStrongBinder()
-	} else {
-		p.WriteStrongBinder(s.Token.Handle())
+	if _err := binder.WriteBinderToParcel(ctx, p, s.Token, nil); _err != nil {
+		return _err
 	}
 	if s.RenouncedPermissions == nil {
 		p.WriteInt32(-1)
@@ -48,7 +48,7 @@ func (s *AttributionSourceState) MarshalParcel(
 		p.WriteInt32(int32(len(s.Next)))
 		for _, _item := range s.Next {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}
@@ -121,13 +121,11 @@ func (s *AttributionSourceState) UnmarshalParcel(
 		return nil
 	}
 
-	_tokenHandle, _err := p.ReadStrongBinder()
+	_tokenBinder, _err := binder.ReadBinderFromParcel(p, nil, binder.CallerIdentity{})
 	if _err != nil {
 		return _err
 	}
-	if _tokenHandle != 0 {
-		s.Token = binder.NewProxyBinder(nil, binder.CallerIdentity{}, _tokenHandle)
-	}
+	s.Token = _tokenBinder
 
 	if p.Position() >= _endPos {
 		parcel.SkipToParcelableEnd(p, _endPos)

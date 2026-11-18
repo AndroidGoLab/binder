@@ -12,18 +12,30 @@ interfaces:
             - name: callback
               type:
                 name: ITestRemoteCallback
+                binding:
+                    canonical: com.android.frameworks.coretests.aidl.ITestRemoteCallback
+                    package: com.android.frameworks.coretests.aidl
+                    type: ITestRemoteCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: unregisterCallback
           transaction_code_offset: 1
           params:
             - name: callback
               type:
                 name: ITestRemoteCallback
+                binding:
+                    canonical: com.android.frameworks.coretests.aidl.ITestRemoteCallback
+                    package: com.android.frameworks.coretests.aidl
+                    type: ITestRemoteCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IBpcCallbackObserver
       descriptor: com.android.frameworks.coretests.aidl.IBpcCallbackObserver
       methods:
@@ -33,8 +45,12 @@ interfaces:
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IBpcTestAppCmdService
       descriptor: com.android.frameworks.coretests.aidl.IBpcTestAppCmdService
       methods:
@@ -44,44 +60,66 @@ interfaces:
             - name: count
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: releaseSystemBinders
           transaction_code_offset: 1
           params:
             - name: count
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: createTestBinders
           transaction_code_offset: 2
           params:
             - name: count
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: releaseTestBinders
           transaction_code_offset: 3
           params:
             - name: count
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: releaseAllBinders
           transaction_code_offset: 4
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: bindToTestService
           transaction_code_offset: 5
           return_type:
             name: String
+            binding:
+                canonical: String
         - name: unbindFromTestService
           transaction_code_offset: 6
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IBpcTestServiceCmdService
       descriptor: com.android.frameworks.coretests.aidl.IBpcTestServiceCmdService
       methods:
@@ -89,41 +127,63 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getBinderProxyCount
           transaction_code_offset: 1
           params:
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: setBinderProxyWatermarks
           transaction_code_offset: 2
           params:
             - name: high
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: low
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: enableBinderProxyLimit
           transaction_code_offset: 3
           params:
             - name: enable
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setBinderProxyCountCallback
           transaction_code_offset: 4
           params:
             - name: observer
               type:
                 name: IBpcCallbackObserver
+                binding:
+                    canonical: com.android.frameworks.coretests.aidl.IBpcCallbackObserver
+                    package: com.android.frameworks.coretests.aidl
+                    type: IBpcCallbackObserver
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: ICmdCallback
       descriptor: com.android.frameworks.coretests.aidl.ICmdCallback
       methods:
@@ -133,8 +193,12 @@ interfaces:
             - name: receiver
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: ICmdReceiver
       descriptor: com.android.frameworks.coretests.aidl.ICmdReceiver
       methods:
@@ -144,16 +208,24 @@ interfaces:
             - name: durationMs
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: showApplicationOverlay
           transaction_code_offset: 1
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: finishHost
           transaction_code_offset: 2
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: ITestRemoteCallback
       descriptor: com.android.frameworks.coretests.aidl.ITestRemoteCallback
     - name: ITestServiceConnectorService
@@ -163,3 +235,5 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: void
+            binding:
+                canonical: void

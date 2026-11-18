@@ -1,6 +1,7 @@
 package gui
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -12,6 +13,7 @@ type ParcelableVsyncEventData struct {
 var _ parcel.Parcelable = (*ParcelableVsyncEventData)(nil)
 
 func (s *ParcelableVsyncEventData) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

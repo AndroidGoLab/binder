@@ -48,6 +48,10 @@ func (p *CrossProfileServiceProxy) LaunchIntent(
 	bundle os.Bundle,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorICrossProfileService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICrossProfileService, MethodICrossProfileServiceLaunchIntent)
@@ -57,11 +61,11 @@ func (p *CrossProfileServiceProxy) LaunchIntent(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := intent.MarshalParcel(_data); _err != nil {
+		if _err := intent.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := bundle.MarshalParcel(_data); _err != nil {
+		if _err := bundle.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -70,12 +74,12 @@ func (p *CrossProfileServiceProxy) LaunchIntent(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := intent.MarshalParcel(_data); _err != nil {
+				if _err := intent.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := bundle.MarshalParcel(_data); _err != nil {
+				if _err := bundle.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -92,6 +96,11 @@ func (p *CrossProfileServiceProxy) LaunchIntent(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -150,11 +159,22 @@ func (s *CrossProfileServiceStub) OnTransaction(
 		}
 		_err := s.Impl.LaunchIntent(ctx, _arg_intent, _arg_bundle)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

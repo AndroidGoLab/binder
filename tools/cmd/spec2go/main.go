@@ -85,6 +85,11 @@ func run(
 	// Generate Go code.
 	fmt.Fprintf(os.Stderr, "Generating Go code into %s...\n", outputDir)
 	gen := codegen.NewGenerator(r, outputDir)
+	packages := make([]*spec.PackageSpec, 0, len(specs))
+	for _, pkg := range specs {
+		packages = append(packages, pkg)
+	}
+	gen.IncompleteCodecs = codegen.IncompleteParcelables(packages)
 	gen.NativeImplsDir = nativeImplsDir
 	gen.SetSkipErrors(true)
 	if err := gen.GenerateAll(); err != nil {
@@ -383,8 +388,8 @@ var javaWireTypeToAIDL = map[string]string{
 	"int64":    "long",
 	"float32":  "float",
 	"float64":  "double",
-	"string8":  "String",  // UTF-8
-	"string16": "String",  // UTF-16
+	"string8":  "String", // UTF-8
+	"string16": "String", // UTF-16
 }
 
 // isValidJavaWireFieldName returns true if the name is a simple identifier
@@ -444,6 +449,30 @@ func isResolvableJavaWireCondition(condition string) bool {
 	return isValidJavaWireFieldName(parts[0])
 }
 
+// clipItemOpaqueProjection recognizes the five legacy ClipData item positions.
+//
+// Example: a Uri remains represented by a null marker, never a header-only codec.
+func clipItemOpaqueProjection(pkg, name, field, item, identity string) bool {
+	if pkg != "android.content" || name != "ClipData" || field != "Items" || identity == "" {
+		return false
+	}
+	// TODO: expose these typed fields when their complete codecs are available.
+	switch item {
+	case "Intent":
+		return identity == "android.content.Intent"
+	case "IntentSender":
+		return identity == "android.content.IntentSender"
+	case "Uri":
+		return identity == "android.net.Uri"
+	case "ActivityInfo":
+		return identity == "android.content.pm.ActivityInfo"
+	case "TextLinks":
+		return identity == "android.view.textclassifier.TextLinks"
+	default:
+		return false
+	}
+}
+
 // convertParcelableToAST converts a ParcelableSpec back to a parser.ParcelableDecl.
 // currentPkg is the AIDL package of the parcelable being converted.
 // parcIdx maps short parcelable names to AIDL qualified names, used
@@ -484,10 +513,18 @@ func convertParcelableToAST(
 			if jwf.WriteMethod == "repeated" && len(jwf.Elements) > 0 {
 				var elems []parser.JavaWireField
 				for _, e := range jwf.Elements {
-					// Repeated codegen has no typed fields; don't erase an
-					// explicit or discoverable parcelable identity as a null marker.
-					if e.WriteMethod == "delegate" || e.WriteMethod == "typed_object" && (e.DelegateType != "" || parcIdx[delegateFieldName(e.Name)] != "") {
-						return nil, fmt.Errorf("repeated field %s element %s: %s identity cannot be projected", jwf.Name, e.Name, e.WriteMethod)
+					var identity string
+					switch e.WriteMethod {
+					case "delegate":
+						return nil, fmt.Errorf("repeated field %s element %s: delegate identity cannot be projected", jwf.Name, e.Name)
+					case "typed_object":
+						identity = parcIdx[delegateFieldName(e.Name)]
+						if identity == "" {
+							identity = parcIdx[e.DelegateType]
+						}
+						if (identity != "" || e.DelegateType != "") && !clipItemOpaqueProjection(currentPkg, parc.Name, jwf.Name, e.Name, identity) {
+							return nil, fmt.Errorf("repeated field %s element %s: typed_object identity cannot be projected", jwf.Name, e.Name)
+						}
 					}
 					if e.WriteMethod == "repeated" || len(e.Elements) > 0 {
 						return nil, fmt.Errorf("repeated field %s element %s: nested repeated projection is unsupported", jwf.Name, e.Name)
@@ -495,6 +532,7 @@ func convertParcelableToAST(
 					elems = append(elems, parser.JavaWireField{
 						Name:        e.Name,
 						WriteMethod: e.WriteMethod,
+						GoType:      identity,
 					})
 				}
 				wireFields = append(wireFields, parser.JavaWireField{
@@ -593,6 +631,7 @@ func convertParcelableToAST(
 				Name:        dedupName,
 				WriteMethod: jwf.WriteMethod,
 				Condition:   jwf.Condition,
+				NullableString: parc.ConfinedJavaCodec && (jwf.WriteMethod == "string8" || jwf.WriteMethod == "string16"),
 			})
 
 			aidlType := javaWireTypeToAIDL[jwf.WriteMethod]

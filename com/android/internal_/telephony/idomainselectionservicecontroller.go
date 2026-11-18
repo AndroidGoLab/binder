@@ -53,30 +53,38 @@ func (p *DomainSelectionServiceControllerProxy) SelectDomain(
 	callback ITransportSelectorCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIDomainSelectionServiceController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDomainSelectionServiceController, MethodIDomainSelectionServiceControllerSelectDomain)
 	_compiledDescs := []string{
-		"Landroid/telephony/DomainSelectionService/SelectionAttributes;",
+		"Landroid/telephony/DomainSelectionService$SelectionAttributes;",
 		"Lcom/android/internal/telephony/ITransportSelectorCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := attr.MarshalParcel(_data); _err != nil {
+		if _err := attr.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := attr.MarshalParcel(_data); _err != nil {
+				if _err := attr.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -109,7 +117,7 @@ func (p *DomainSelectionServiceControllerProxy) UpdateServiceState(
 		_data.WriteInt32(slotId)
 		_data.WriteInt32(subId)
 		_data.WriteInt32(1)
-		if _err := serviceState.MarshalParcel(_data); _err != nil {
+		if _err := serviceState.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -122,7 +130,7 @@ func (p *DomainSelectionServiceControllerProxy) UpdateServiceState(
 				_data.WriteInt32(subId)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := serviceState.MarshalParcel(_data); _err != nil {
+				if _err := serviceState.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -151,13 +159,13 @@ func (p *DomainSelectionServiceControllerProxy) UpdateBarringInfo(
 	_compiledDescs := []string{
 		"I",
 		"I",
-		"Landroid/hardware/radio/network/BarringInfo;",
+		"Landroid/telephony/BarringInfo;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(slotId)
 		_data.WriteInt32(subId)
 		_data.WriteInt32(1)
-		if _err := info.MarshalParcel(_data); _err != nil {
+		if _err := info.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -170,7 +178,7 @@ func (p *DomainSelectionServiceControllerProxy) UpdateBarringInfo(
 				_data.WriteInt32(subId)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := info.MarshalParcel(_data); _err != nil {
+				if _err := info.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -224,11 +232,13 @@ func (s *DomainSelectionServiceControllerStub) OnTransaction(
 		}
 		var _arg_callback ITransportSelectorCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewTransportSelectorCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewTransportSelectorCallbackProxy(_callbackBinder)
+			}
 		}
 		_err := s.Impl.SelectDomain(ctx, _arg_attr, _arg_callback)
 		return nil, _err

@@ -1,6 +1,7 @@
 package data
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type TrafficDescriptor struct {
 var _ parcel.Parcelable = (*TrafficDescriptor)(nil)
 
 func (s *TrafficDescriptor) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -22,7 +24,7 @@ func (s *TrafficDescriptor) MarshalParcel(
 		p.WriteInt32(0)
 	} else {
 		p.WriteInt32(1)
-		if _err := s.OsAppId.MarshalParcel(p); _err != nil {
+		if _err := s.OsAppId.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	}

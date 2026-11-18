@@ -55,6 +55,10 @@ func (p *DreamServiceProxy) Attach(
 	started os.IRemoteCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIDreamService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDreamService, MethodIDreamServiceAttach)
@@ -65,22 +69,30 @@ func (p *DreamServiceProxy) Attach(
 		"Landroid/os/IRemoteCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, windowToken, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, windowToken, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteBool(canDoze)
 		_data.WriteBool(isPreviewMode)
-		binder.WriteBinderToParcel(ctx, _data, started.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(started), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, windowToken, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, windowToken, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteBool(canDoze)
 			case 2:
 				_data.WriteBool(isPreviewMode)
 			case 3:
-				binder.WriteBinderToParcel(ctx, _data, started.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(started), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -152,11 +164,11 @@ func (s *DreamServiceStub) OnTransaction(
 	case TransactionIDreamServiceAttach:
 		var _arg_windowToken binder.IBinder
 		{
-			_windowTokenHandle, _err := _data.ReadStrongBinder()
+			_windowTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_windowToken = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _windowTokenHandle)
+			_arg_windowToken = _windowTokenBinder
 		}
 		_arg_canDoze, _err := _data.ReadBool()
 		if _err != nil {
@@ -168,11 +180,13 @@ func (s *DreamServiceStub) OnTransaction(
 		}
 		var _arg_started os.IRemoteCallback
 		{
-			_startedHandle, _err := _data.ReadStrongBinder()
+			_startedBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_started = os.NewRemoteCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _startedHandle))
+			if _startedBinder != nil {
+				_arg_started = os.NewRemoteCallbackProxy(_startedBinder)
+			}
 		}
 		_err = s.Impl.Attach(ctx, _arg_windowToken, _arg_canDoze, _arg_isPreviewMode, _arg_started)
 		return nil, _err

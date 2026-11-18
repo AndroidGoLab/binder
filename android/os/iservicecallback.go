@@ -46,6 +46,10 @@ func (p *ServiceCallbackProxy) OnRegistration(
 	binder_ binder.IBinder,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIServiceCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIServiceCallback, MethodIServiceCallbackOnRegistration)
@@ -55,7 +59,9 @@ func (p *ServiceCallbackProxy) OnRegistration(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(name)
-		binder.WriteBinderToParcel(ctx, _data, binder_, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder_, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -63,7 +69,9 @@ func (p *ServiceCallbackProxy) OnRegistration(
 			case 0:
 				_data.WriteString16(name)
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, binder_, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder_, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -107,11 +115,11 @@ func (s *ServiceCallbackStub) OnTransaction(
 		}
 		var _arg_binder_ binder.IBinder
 		{
-			_binderHandle, _err := _data.ReadStrongBinder()
+			_binderBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_binder_ = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _binderHandle)
+			_arg_binder_ = _binderBinder
 		}
 		_err = s.Impl.OnRegistration(ctx, _arg_name, _arg_binder_)
 		return nil, _err

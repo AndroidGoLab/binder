@@ -1,6 +1,7 @@
 package notification
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -18,6 +19,7 @@ type Condition struct {
 var _ parcel.Parcelable = (*Condition)(nil)
 
 func (s *Condition) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(0) // null Id

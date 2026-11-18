@@ -1,6 +1,7 @@
 package power
 
 import (
+	"context"
 	fmq "github.com/AndroidGoLab/binder/android/hardware/common/fmq"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -17,18 +18,19 @@ type ChannelConfig struct {
 var _ parcel.Parcelable = (*ChannelConfig)(nil)
 
 func (s *ChannelConfig) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.ChannelDescriptor.MarshalParcel(p); _err != nil {
+	if _err := s.ChannelDescriptor.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	if s.EventFlagDescriptor == nil {
 		p.WriteInt32(0)
 	} else {
 		p.WriteInt32(1)
-		if _err := s.EventFlagDescriptor.MarshalParcel(p); _err != nil {
+		if _err := s.EventFlagDescriptor.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	}

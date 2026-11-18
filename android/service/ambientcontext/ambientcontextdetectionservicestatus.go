@@ -1,6 +1,7 @@
 package ambientcontext
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,6 +16,7 @@ type AmbientContextDetectionServiceStatus struct {
 var _ parcel.Parcelable = (*AmbientContextDetectionServiceStatus)(nil)
 
 func (s *AmbientContextDetectionServiceStatus) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.Flg)

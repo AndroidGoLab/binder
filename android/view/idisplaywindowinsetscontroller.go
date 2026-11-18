@@ -3,7 +3,7 @@ package view
 import (
 	"context"
 	"fmt"
-	content "github.com/AndroidGoLab/binder/android/content"
+	contentTypes "github.com/AndroidGoLab/binder/android/content/types"
 	inputmethod "github.com/AndroidGoLab/binder/android/view/inputmethod"
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/parcel"
@@ -31,7 +31,7 @@ const (
 
 type IDisplayWindowInsetsController interface {
 	AsBinder() binder.IBinder
-	TopFocusedWindowChanged(ctx context.Context, component content.ComponentName, requestedVisibleTypes int32) error
+	TopFocusedWindowChanged(ctx context.Context, component contentTypes.ComponentName, requestedVisibleTypes int32) error
 	InsetsChanged(ctx context.Context, insetsState InsetsState) error
 	InsetsControlChanged(ctx context.Context, insetsState InsetsState, activeControls []InsetsSourceControl) error
 	ShowInsets(ctx context.Context, types int32, fromIme bool, statsToken *inputmethod.ImeTrackerToken) error
@@ -56,7 +56,7 @@ var _ IDisplayWindowInsetsController = (*DisplayWindowInsetsControllerProxy)(nil
 
 func (p *DisplayWindowInsetsControllerProxy) TopFocusedWindowChanged(
 	ctx context.Context,
-	component content.ComponentName,
+	component contentTypes.ComponentName,
 	requestedVisibleTypes int32,
 ) error {
 	_data := parcel.New()
@@ -69,7 +69,7 @@ func (p *DisplayWindowInsetsControllerProxy) TopFocusedWindowChanged(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := component.MarshalParcel(_data); _err != nil {
+		if _err := component.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(requestedVisibleTypes)
@@ -79,7 +79,7 @@ func (p *DisplayWindowInsetsControllerProxy) TopFocusedWindowChanged(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := component.MarshalParcel(_data); _err != nil {
+				if _err := component.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -110,7 +110,7 @@ func (p *DisplayWindowInsetsControllerProxy) InsetsChanged(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := insetsState.MarshalParcel(_data); _err != nil {
+		if _err := insetsState.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -119,7 +119,7 @@ func (p *DisplayWindowInsetsControllerProxy) InsetsChanged(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := insetsState.MarshalParcel(_data); _err != nil {
+				if _err := insetsState.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -150,7 +150,7 @@ func (p *DisplayWindowInsetsControllerProxy) InsetsControlChanged(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := insetsState.MarshalParcel(_data); _err != nil {
+		if _err := insetsState.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		if activeControls == nil {
@@ -159,7 +159,7 @@ func (p *DisplayWindowInsetsControllerProxy) InsetsControlChanged(
 			_data.WriteInt32(int32(len(activeControls)))
 			for _, _item := range activeControls {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -170,7 +170,7 @@ func (p *DisplayWindowInsetsControllerProxy) InsetsControlChanged(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := insetsState.MarshalParcel(_data); _err != nil {
+				if _err := insetsState.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -180,7 +180,7 @@ func (p *DisplayWindowInsetsControllerProxy) InsetsControlChanged(
 					_data.WriteInt32(int32(len(activeControls)))
 					for _, _item := range activeControls {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -211,14 +211,14 @@ func (p *DisplayWindowInsetsControllerProxy) ShowInsets(
 	_compiledDescs := []string{
 		"I",
 		"Z",
-		"LImeTracker/Token;",
+		"Landroid/view/inputmethod/ImeTracker$Token;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(types)
 		_data.WriteBool(fromIme)
 		if statsToken != nil {
 			_data.WriteInt32(1)
-			if _err := (*statsToken).MarshalParcel(_data); _err != nil {
+			if _err := (*statsToken).MarshalParcel(ctx, _data); _err != nil {
 				return _err
 			}
 		} else {
@@ -235,7 +235,7 @@ func (p *DisplayWindowInsetsControllerProxy) ShowInsets(
 			case 2:
 				if statsToken != nil {
 					_data.WriteInt32(1)
-					if _err := (*statsToken).MarshalParcel(_data); _err != nil {
+					if _err := (*statsToken).MarshalParcel(ctx, _data); _err != nil {
 						return _err
 					}
 				} else {
@@ -267,14 +267,14 @@ func (p *DisplayWindowInsetsControllerProxy) HideInsets(
 	_compiledDescs := []string{
 		"I",
 		"Z",
-		"LImeTracker/Token;",
+		"Landroid/view/inputmethod/ImeTracker$Token;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(types)
 		_data.WriteBool(fromIme)
 		if statsToken != nil {
 			_data.WriteInt32(1)
-			if _err := (*statsToken).MarshalParcel(_data); _err != nil {
+			if _err := (*statsToken).MarshalParcel(ctx, _data); _err != nil {
 				return _err
 			}
 		} else {
@@ -291,7 +291,7 @@ func (p *DisplayWindowInsetsControllerProxy) HideInsets(
 			case 2:
 				if statsToken != nil {
 					_data.WriteInt32(1)
-					if _err := (*statsToken).MarshalParcel(_data); _err != nil {
+					if _err := (*statsToken).MarshalParcel(ctx, _data); _err != nil {
 						return _err
 					}
 				} else {
@@ -334,7 +334,7 @@ func (s *DisplayWindowInsetsControllerStub) OnTransaction(
 
 	switch code {
 	case TransactionIDisplayWindowInsetsControllerTopFocusedWindowChanged:
-		var _arg_component content.ComponentName
+		var _arg_component contentTypes.ComponentName
 		{
 			_nullInd, _err := _data.ReadInt32()
 			if _err != nil {
@@ -460,7 +460,7 @@ func (s *DisplayWindowInsetsControllerStub) OnTransaction(
 // provide to NewDisplayWindowInsetsControllerStub. It contains only the business methods,
 // without AsBinder (which is provided by the stub itself).
 type IDisplayWindowInsetsControllerServer interface {
-	TopFocusedWindowChanged(ctx context.Context, component content.ComponentName, requestedVisibleTypes int32) error
+	TopFocusedWindowChanged(ctx context.Context, component contentTypes.ComponentName, requestedVisibleTypes int32) error
 	InsetsChanged(ctx context.Context, insetsState InsetsState) error
 	InsetsControlChanged(ctx context.Context, insetsState InsetsState, activeControls []InsetsSourceControl) error
 	ShowInsets(ctx context.Context, types int32, fromIme bool, statsToken *inputmethod.ImeTrackerToken) error
@@ -478,7 +478,7 @@ func (w *displayWindowInsetsControllerStubWrapper) AsBinder() binder.IBinder {
 
 func (w *displayWindowInsetsControllerStubWrapper) TopFocusedWindowChanged(
 	ctx context.Context,
-	component content.ComponentName,
+	component contentTypes.ComponentName,
 	requestedVisibleTypes int32,
 ) error {
 	return w.impl.TopFocusedWindowChanged(ctx, component, requestedVisibleTypes)

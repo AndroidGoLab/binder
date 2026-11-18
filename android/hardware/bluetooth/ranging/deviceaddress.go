@@ -1,6 +1,7 @@
 package ranging
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type DeviceAddress struct {
 var _ parcel.Parcelable = (*DeviceAddress)(nil)
 
 func (s *DeviceAddress) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

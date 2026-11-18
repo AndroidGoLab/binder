@@ -1,6 +1,7 @@
 package core
 
 import (
+	"context"
 	fmq "github.com/AndroidGoLab/binder/android/hardware/common/fmq"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -22,21 +23,22 @@ const (
 var _ parcel.Parcelable = (*StreamDescriptor)(nil)
 
 func (s *StreamDescriptor) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.Command.MarshalParcel(p); _err != nil {
+	if _err := s.Command.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.Reply.MarshalParcel(p); _err != nil {
+	if _err := s.Reply.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(s.FrameSizeBytes)
 	p.WriteInt64(s.BufferSizeFrames)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.Audio.MarshalParcel(p); _err != nil {
+	if _err := s.Audio.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 

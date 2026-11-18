@@ -1,6 +1,7 @@
 package network
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,6 +16,7 @@ type BarringTypeSpecificInfo struct {
 var _ parcel.Parcelable = (*BarringTypeSpecificInfo)(nil)
 
 func (s *BarringTypeSpecificInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

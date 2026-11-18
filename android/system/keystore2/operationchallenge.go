@@ -1,6 +1,7 @@
 package keystore2
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -13,6 +14,7 @@ type OperationChallenge struct {
 var _ parcel.Parcelable = (*OperationChallenge)(nil)
 
 func (s *OperationChallenge) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

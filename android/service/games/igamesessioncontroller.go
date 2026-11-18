@@ -60,7 +60,7 @@ func (p *GameSessionControllerProxy) TakeScreenshot(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(taskId)
 		_data.WriteInt32(1)
-		if _err := gameScreenshotResultFuture.MarshalParcel(_data); _err != nil {
+		if _err := gameScreenshotResultFuture.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -71,7 +71,7 @@ func (p *GameSessionControllerProxy) TakeScreenshot(
 				_data.WriteInt32(taskId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := gameScreenshotResultFuture.MarshalParcel(_data); _err != nil {
+				if _err := gameScreenshotResultFuture.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}

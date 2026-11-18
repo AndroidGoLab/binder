@@ -1,6 +1,7 @@
 package graphics
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -16,6 +17,7 @@ type RectF struct {
 var _ parcel.Parcelable = (*RectF)(nil)
 
 func (s *RectF) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteFloat32(s.Left)

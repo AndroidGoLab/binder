@@ -117,6 +117,7 @@ func (p *HdmiCecProxy) AddLogicalAddress(
 		return _result, _err
 	}
 	_result = Result(_raw)
+
 	return _result, nil
 }
 
@@ -218,6 +219,7 @@ func (p *HdmiCecProxy) GetCecVersion(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -248,6 +250,7 @@ func (p *HdmiCecProxy) GetPhysicalAddress(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -278,6 +281,7 @@ func (p *HdmiCecProxy) GetVendorId(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -295,7 +299,7 @@ func (p *HdmiCecProxy) SendMessage(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := message.MarshalParcel(_data); _err != nil {
+		if _err := message.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -304,7 +308,7 @@ func (p *HdmiCecProxy) SendMessage(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := message.MarshalParcel(_data); _err != nil {
+				if _err := message.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -331,6 +335,7 @@ func (p *HdmiCecProxy) SendMessage(
 		return _result, _err
 	}
 	_result = SendMessageResult(_raw)
+
 	return _result, nil
 }
 
@@ -339,6 +344,10 @@ func (p *HdmiCecProxy) SetCallback(
 	callback IHdmiCecCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIHdmiCec)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIHdmiCec, MethodIHdmiCecSetCallback)
@@ -346,13 +355,17 @@ func (p *HdmiCecProxy) SetCallback(
 		"Landroid/hardware/tv/hdmi/cec/IHdmiCecCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -367,6 +380,11 @@ func (p *HdmiCecProxy) SetCallback(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -658,19 +676,32 @@ func (s *HdmiCecStub) OnTransaction(
 	case TransactionIHdmiCecSetCallback:
 		var _arg_callback IHdmiCecCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewHdmiCecCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewHdmiCecCallbackProxy(_callbackBinder)
+			}
 		}
 		_err := s.Impl.SetCallback(ctx, _arg_callback)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIHdmiCecSetLanguage:
 		_arg_language, _err := _data.ReadString16()

@@ -15,12 +15,72 @@ import (
 	"github.com/AndroidGoLab/binder/cmd/bindercli/output"
 	"github.com/spf13/cobra"
 
+	os3 "github.com/AndroidGoLab/binder/android/os"
 	"github.com/AndroidGoLab/binder/android/service/translation"
+	"github.com/AndroidGoLab/binder/android/view/translation/types"
+	os2 "github.com/AndroidGoLab/binder/com/android/internal_/os"
 )
 
 // Register adds all generated commands for this AIDL package to root.
 func Register(root *cobra.Command) {
+	root.AddCommand(newCmdAndroidServiceTranslationITranslationCallback())
 	root.AddCommand(newCmdAndroidServiceTranslationITranslationService())
+}
+
+func newCmdAndroidServiceTranslationITranslationCallback() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "android.service.translation.ITranslationCallback",
+		Short: "android.service.translation.ITranslationCallback methods",
+	}
+
+	cmd.AddCommand(newCmdAndroidServiceTranslationITranslationCallback_OnTranslationResponse())
+
+	return cmd
+}
+
+func newCmdAndroidServiceTranslationITranslationCallback_OnTranslationResponse() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-translation-response",
+		Short: "Call OnTranslationResponse(translationResponse TranslationResponse)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.service.translation.ITranslationCallback")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := translation.NewTranslationCallbackProxy(svc)
+
+			var flagTranslationResponse types.TranslationResponse
+
+			err = svcProxy.OnTranslationResponse(ctx, flagTranslationResponse)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
 }
 
 func newCmdAndroidServiceTranslationITranslationService() *cobra.Command {
@@ -31,6 +91,8 @@ func newCmdAndroidServiceTranslationITranslationService() *cobra.Command {
 
 	cmd.AddCommand(newCmdAndroidServiceTranslationITranslationService_OnConnected())
 	cmd.AddCommand(newCmdAndroidServiceTranslationITranslationService_OnDisconnected())
+	cmd.AddCommand(newCmdAndroidServiceTranslationITranslationService_OnCreateTranslationSession())
+	cmd.AddCommand(newCmdAndroidServiceTranslationITranslationService_OnTranslationCapabilitiesRequest())
 
 	return cmd
 }
@@ -128,6 +190,129 @@ func newCmdAndroidServiceTranslationITranslationService_OnDisconnected() *cobra.
 	}
 
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidServiceTranslationITranslationService_OnCreateTranslationSession() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-create-translation-session",
+		Short: "Call OnCreateTranslationSession(translationContext TranslationContext, sessionId int32, receiver IResultReceiver)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.service.translation.ITranslationService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := translation.NewTranslationServiceProxy(svc)
+
+			var flagTranslationContext types.TranslationContext
+
+			flagSessionId, err := cmd.Flags().GetInt32("sessionId")
+			if err != nil {
+				return fmt.Errorf("reading flag sessionId: %w", err)
+			}
+
+			flagReceiverName, err := cmd.Flags().GetString("receiver")
+			if err != nil {
+				return fmt.Errorf("reading flag receiver: %w", err)
+			}
+			flagReceiverBinder, err := conn.GetService(ctx, flagReceiverName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for receiver: %w", flagReceiverName, err)
+			}
+			var flagReceiver os2.IResultReceiver = os2.NewResultReceiverProxy(flagReceiverBinder)
+
+			err = svcProxy.OnCreateTranslationSession(ctx, flagTranslationContext, flagSessionId, flagReceiver)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("sessionId", 0, "sessionId (int32)")
+	_ = cmd.MarkFlagRequired("sessionId")
+	cmd.Flags().String("receiver", "", "receiver (service name for IResultReceiver)")
+	_ = cmd.MarkFlagRequired("receiver")
+
+	return cmd
+}
+
+func newCmdAndroidServiceTranslationITranslationService_OnTranslationCapabilitiesRequest() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-translation-capabilities-request",
+		Short: "Call OnTranslationCapabilitiesRequest(sourceFormat int32, targetFormat int32, receiver ResultReceiver)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.service.translation.ITranslationService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := translation.NewTranslationServiceProxy(svc)
+
+			flagSourceFormat, err := cmd.Flags().GetInt32("sourceFormat")
+			if err != nil {
+				return fmt.Errorf("reading flag sourceFormat: %w", err)
+			}
+
+			flagTargetFormat, err := cmd.Flags().GetInt32("targetFormat")
+			if err != nil {
+				return fmt.Errorf("reading flag targetFormat: %w", err)
+			}
+
+			var flagReceiver os3.ResultReceiver
+
+			err = svcProxy.OnTranslationCapabilitiesRequest(ctx, flagSourceFormat, flagTargetFormat, flagReceiver)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("sourceFormat", 0, "sourceFormat (int32)")
+	_ = cmd.MarkFlagRequired("sourceFormat")
+	cmd.Flags().Int32("targetFormat", 0, "targetFormat (int32)")
+	_ = cmd.MarkFlagRequired("targetFormat")
 
 	return cmd
 }

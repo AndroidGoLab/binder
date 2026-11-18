@@ -13,8 +13,12 @@ interfaces:
             - name: sessionStolen
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: reportTrace
           transaction_code_offset: 1
           oneway: true
@@ -22,27 +26,45 @@ interfaces:
             - name: params
               type:
                 name: TraceReportParams
+                binding:
+                    canonical: android.tracing.TraceReportParams
+                    package: android.tracing
+                    type: TraceReportParams
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
 parcelables:
     - name: TraceReportParams
       fields:
         - name: reporterPackageName
           type:
             name: String
+            binding:
+                canonical: String
         - name: reporterClassName
           type:
             name: String
+            binding:
+                canonical: String
         - name: fd
           type:
             name: ParcelFileDescriptor
+            binding:
+                canonical: ParcelFileDescriptor
         - name: uuidLsb
           type:
             name: long
+            binding:
+                canonical: long
         - name: uuidMsb
           type:
             name: long
+            binding:
+                canonical: long
         - name: usePipeForTesting
           type:
             name: boolean
+            binding:
+                canonical: boolean

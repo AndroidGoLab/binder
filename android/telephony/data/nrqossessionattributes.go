@@ -1,6 +1,7 @@
 package data
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -20,6 +21,7 @@ type NrQosSessionAttributes struct {
 var _ parcel.Parcelable = (*NrQosSessionAttributes)(nil)
 
 func (s *NrQosSessionAttributes) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.M5Qi)

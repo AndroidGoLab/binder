@@ -85,6 +85,10 @@ func (p *DeviceProxy) Allocate(
 ) (DeviceBuffer, error) {
 	var _result DeviceBuffer
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIDevice)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDevice, MethodIDeviceAllocate)
@@ -96,7 +100,7 @@ func (p *DeviceProxy) Allocate(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := desc.MarshalParcel(_data); _err != nil {
+		if _err := desc.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		if preparedModels == nil {
@@ -105,7 +109,7 @@ func (p *DeviceProxy) Allocate(
 			_data.WriteInt32(int32(len(preparedModels)))
 			for _, _item := range preparedModels {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -116,7 +120,7 @@ func (p *DeviceProxy) Allocate(
 			_data.WriteInt32(int32(len(inputRoles)))
 			for _, _item := range inputRoles {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -127,7 +131,7 @@ func (p *DeviceProxy) Allocate(
 			_data.WriteInt32(int32(len(outputRoles)))
 			for _, _item := range outputRoles {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -138,7 +142,7 @@ func (p *DeviceProxy) Allocate(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := desc.MarshalParcel(_data); _err != nil {
+				if _err := desc.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -148,7 +152,7 @@ func (p *DeviceProxy) Allocate(
 					_data.WriteInt32(int32(len(preparedModels)))
 					for _, _item := range preparedModels {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _result, _err
 						}
 					}
@@ -160,7 +164,7 @@ func (p *DeviceProxy) Allocate(
 					_data.WriteInt32(int32(len(inputRoles)))
 					for _, _item := range inputRoles {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _result, _err
 						}
 					}
@@ -172,7 +176,7 @@ func (p *DeviceProxy) Allocate(
 					_data.WriteInt32(int32(len(outputRoles)))
 					for _, _item := range outputRoles {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _result, _err
 						}
 					}
@@ -191,6 +195,11 @@ func (p *DeviceProxy) Allocate(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -205,6 +214,7 @@ func (p *DeviceProxy) Allocate(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -240,6 +250,7 @@ func (p *DeviceProxy) GetCapabilities(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -275,6 +286,7 @@ func (p *DeviceProxy) GetNumberOfCacheFilesNeeded(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -323,6 +335,7 @@ func (p *DeviceProxy) GetSupportedExtensions(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -340,7 +353,7 @@ func (p *DeviceProxy) GetSupportedOperations(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := model.MarshalParcel(_data); _err != nil {
+		if _err := model.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -349,7 +362,7 @@ func (p *DeviceProxy) GetSupportedOperations(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := model.MarshalParcel(_data); _err != nil {
+				if _err := model.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -388,6 +401,7 @@ func (p *DeviceProxy) GetSupportedOperations(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -419,6 +433,7 @@ func (p *DeviceProxy) GetType(
 		return _result, _err
 	}
 	_result = DeviceType(_raw)
+
 	return _result, nil
 }
 
@@ -449,6 +464,7 @@ func (p *DeviceProxy) GetVersionString(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -464,6 +480,10 @@ func (p *DeviceProxy) PrepareModel(
 	callback IPreparedModelCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIDevice)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDevice, MethodIDevicePrepareModel)
@@ -479,7 +499,7 @@ func (p *DeviceProxy) PrepareModel(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := model.MarshalParcel(_data); _err != nil {
+		if _err := model.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(int32(preference))
@@ -502,14 +522,16 @@ func (p *DeviceProxy) PrepareModel(
 			}
 		}
 		_data.WriteByteArray(token)
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := model.MarshalParcel(_data); _err != nil {
+				if _err := model.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -539,7 +561,9 @@ func (p *DeviceProxy) PrepareModel(
 			case 6:
 				_data.WriteByteArray(token)
 			case 7:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -554,6 +578,11 @@ func (p *DeviceProxy) PrepareModel(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -571,6 +600,10 @@ func (p *DeviceProxy) PrepareModelFromCache(
 	callback IPreparedModelCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIDevice)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDevice, MethodIDevicePrepareModelFromCache)
@@ -600,7 +633,9 @@ func (p *DeviceProxy) PrepareModelFromCache(
 			}
 		}
 		_data.WriteByteArray(token)
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -628,7 +663,9 @@ func (p *DeviceProxy) PrepareModelFromCache(
 			case 3:
 				_data.WriteByteArray(token)
 			case 4:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -643,6 +680,11 @@ func (p *DeviceProxy) PrepareModelFromCache(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -658,6 +700,10 @@ func (p *DeviceProxy) PrepareModelWithConfig(
 	callback IPreparedModelCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIDevice)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDevice, MethodIDevicePrepareModelWithConfig)
@@ -668,30 +714,34 @@ func (p *DeviceProxy) PrepareModelWithConfig(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := model.MarshalParcel(_data); _err != nil {
+		if _err := model.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := config.MarshalParcel(_data); _err != nil {
+		if _err := config.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := model.MarshalParcel(_data); _err != nil {
+				if _err := model.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := config.MarshalParcel(_data); _err != nil {
+				if _err := config.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -706,6 +756,11 @@ func (p *DeviceProxy) PrepareModelWithConfig(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -815,15 +870,26 @@ func (s *DeviceStub) OnTransaction(
 		}
 		_result, _err := s.Impl.Allocate(ctx, _arg_desc, _arg_preparedModels, _arg_inputRoles, _arg_outputRoles)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIDeviceGetCapabilities:
 		_result, _err := s.Impl.GetCapabilities(ctx)
@@ -834,7 +900,7 @@ func (s *DeviceStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -847,7 +913,7 @@ func (s *DeviceStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -865,7 +931,7 @@ func (s *DeviceStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -995,19 +1061,32 @@ func (s *DeviceStub) OnTransaction(
 		}
 		var _arg_callback IPreparedModelCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewPreparedModelCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewPreparedModelCallbackProxy(_callbackBinder)
+			}
 		}
 		_err = s.Impl.PrepareModel(ctx, _arg_model, _arg_preference, _arg_priority, _arg_deadlineNs, _arg_modelCache, _arg_dataCache, _arg_token, _arg_callback)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIDevicePrepareModelFromCache:
 		_arg_deadlineNs, _err := _data.ReadInt64()
@@ -1062,19 +1141,32 @@ func (s *DeviceStub) OnTransaction(
 		}
 		var _arg_callback IPreparedModelCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewPreparedModelCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewPreparedModelCallbackProxy(_callbackBinder)
+			}
 		}
 		_err = s.Impl.PrepareModelFromCache(ctx, _arg_deadlineNs, _arg_modelCache, _arg_dataCache, _arg_token, _arg_callback)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIDevicePrepareModelWithConfig:
 		var _arg_model Model
@@ -1103,19 +1195,32 @@ func (s *DeviceStub) OnTransaction(
 		}
 		var _arg_callback IPreparedModelCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewPreparedModelCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewPreparedModelCallbackProxy(_callbackBinder)
+			}
 		}
 		_err := s.Impl.PrepareModelWithConfig(ctx, _arg_model, _arg_config, _arg_callback)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

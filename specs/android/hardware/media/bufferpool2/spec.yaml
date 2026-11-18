@@ -12,9 +12,17 @@ interfaces:
             - name: observer
               type:
                 name: IObserver
+                binding:
+                    canonical: android.hardware.media.bufferpool2.IObserver
+                    package: android.hardware.media.bufferpool2
+                    type: IObserver
               direction: in
           return_type:
             name: ConnectionInfo
+            binding:
+                canonical: android.hardware.media.bufferpool2.IAccessor.ConnectionInfo
+                package: android.hardware.media.bufferpool2
+                type: IAccessor.ConnectionInfo
       nested_types:
         - IAccessor.ConnectionInfo
       annotations:
@@ -28,18 +36,34 @@ interfaces:
             - name: bufferPool
               type:
                 name: IAccessor
+                binding:
+                    canonical: android.hardware.media.bufferpool2.IAccessor
+                    package: android.hardware.media.bufferpool2
+                    type: IAccessor
               direction: in
           return_type:
             name: Registration
+            binding:
+                canonical: android.hardware.media.bufferpool2.IClientManager.Registration
+                package: android.hardware.media.bufferpool2
+                type: IClientManager.Registration
         - name: registerPassiveSender
           transaction_code_offset: 1
           params:
             - name: bufferPool
               type:
                 name: IAccessor
+                binding:
+                    canonical: android.hardware.media.bufferpool2.IAccessor
+                    package: android.hardware.media.bufferpool2
+                    type: IAccessor
               direction: in
           return_type:
             name: Registration
+            binding:
+                canonical: android.hardware.media.bufferpool2.IClientManager.Registration
+                package: android.hardware.media.bufferpool2
+                type: IClientManager.Registration
       nested_types:
         - IClientManager.Registration
       annotations:
@@ -53,15 +77,25 @@ interfaces:
             - name: fetchInfos
               type:
                 name: FetchInfo
+                binding:
+                    canonical: android.hardware.media.bufferpool2.IConnection.FetchInfo
+                    package: android.hardware.media.bufferpool2
+                    type: IConnection.FetchInfo
                 is_array: true
               direction: in
           return_type:
             name: FetchResult
+            binding:
+                canonical: android.hardware.media.bufferpool2.IConnection.FetchResult
+                package: android.hardware.media.bufferpool2
+                type: IConnection.FetchResult
             is_array: true
         - name: sync
           transaction_code_offset: 1
           return_type:
             name: void
+            binding:
+                canonical: void
       nested_types:
         - IConnection.FetchInfo
         - IConnection.FetchResult
@@ -77,13 +111,19 @@ interfaces:
             - name: connectionId
               type:
                 name: long
+                binding:
+                    canonical: long
               direction: in
             - name: msgId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
 parcelables:
@@ -92,14 +132,24 @@ parcelables:
         - name: id
           type:
             name: int
+            binding:
+                canonical: int
         - name: buffer
           type:
             name: NativeHandle
+            binding:
+                canonical: android.hardware.common.NativeHandle
+                package: android.hardware.common
+                type: NativeHandle
           annotations:
             - nullable
         - name: hwbBuffer
           type:
             name: HardwareBuffer
+            binding:
+                canonical: android.hardware.HardwareBuffer
+                package: android.hardware
+                type: HardwareBuffer
           annotations:
             - nullable
       annotations:
@@ -109,12 +159,18 @@ parcelables:
         - name: messageId
           type:
             name: int
+            binding:
+                canonical: int
         - name: fromBufferId
           type:
             name: int
+            binding:
+                canonical: int
         - name: toBufferId
           type:
             name: int
+            binding:
+                canonical: int
       annotations:
         - VintfStability
         - FixedSize
@@ -123,21 +179,35 @@ parcelables:
         - name: transactionId
           type:
             name: long
+            binding:
+                canonical: long
         - name: bufferId
           type:
             name: int
+            binding:
+                canonical: int
         - name: status
           type:
             name: BufferStatus
+            binding:
+                canonical: android.hardware.media.bufferpool2.BufferStatus
+                package: android.hardware.media.bufferpool2
+                type: BufferStatus
         - name: connectionId
           type:
             name: long
+            binding:
+                canonical: long
         - name: targetConnectionId
           type:
             name: long
+            binding:
+                canonical: long
         - name: timestampUs
           type:
             name: long
+            binding:
+                canonical: long
       annotations:
         - VintfStability
         - FixedSize
@@ -146,24 +216,56 @@ parcelables:
         - name: connection
           type:
             name: IConnection
+            binding:
+                canonical: android.hardware.media.bufferpool2.IConnection
+                package: android.hardware.media.bufferpool2
+                type: IConnection
         - name: connectionId
           type:
             name: long
+            binding:
+                canonical: long
         - name: msgId
           type:
             name: int
+            binding:
+                canonical: int
         - name: toFmqDesc
           type:
             name: MQDescriptor
+            binding:
+                canonical: android.hardware.common.fmq.MQDescriptor
+                package: android.hardware.common.fmq
+                type: MQDescriptor
             type_args:
                 - name: BufferStatusMessage
+                  binding:
+                    canonical: android.hardware.media.bufferpool2.BufferStatusMessage
+                    package: android.hardware.media.bufferpool2
+                    type: BufferStatusMessage
                 - name: SynchronizedReadWrite
+                  binding:
+                    canonical: android.hardware.common.fmq.SynchronizedReadWrite
+                    package: android.hardware.common.fmq
+                    type: SynchronizedReadWrite
         - name: fromFmqDesc
           type:
             name: MQDescriptor
+            binding:
+                canonical: android.hardware.common.fmq.MQDescriptor
+                package: android.hardware.common.fmq
+                type: MQDescriptor
             type_args:
                 - name: BufferInvalidationMessage
+                  binding:
+                    canonical: android.hardware.media.bufferpool2.BufferInvalidationMessage
+                    package: android.hardware.media.bufferpool2
+                    type: BufferInvalidationMessage
                 - name: UnsynchronizedWrite
+                  binding:
+                    canonical: android.hardware.common.fmq.UnsynchronizedWrite
+                    package: android.hardware.common.fmq
+                    type: UnsynchronizedWrite
       annotations:
         - VintfStability
     - name: IClientManager.Registration
@@ -171,9 +273,13 @@ parcelables:
         - name: connectionId
           type:
             name: long
+            binding:
+                canonical: long
         - name: isNew
           type:
             name: boolean
+            binding:
+                canonical: boolean
           default_value: "true"
       annotations:
         - VintfStability
@@ -182,9 +288,13 @@ parcelables:
         - name: transactionId
           type:
             name: long
+            binding:
+                canonical: long
         - name: bufferId
           type:
             name: int
+            binding:
+                canonical: int
     - name: ResultStatus
       constants:
         - name: OK
@@ -231,12 +341,27 @@ enums:
       annotations:
         - VintfStability
         - Backing
+    - name: IConnection.FetchResult.Tag
+      backing_type: int
+      values:
+        - name: buffer
+          value: ""
+        - name: failure
+          value: ""
 unions:
     - name: IConnection.FetchResult
       fields:
         - name: buffer
           type:
             name: Buffer
+            binding:
+                canonical: android.hardware.media.bufferpool2.Buffer
+                package: android.hardware.media.bufferpool2
+                type: Buffer
         - name: failure
           type:
             name: int
+            binding:
+                canonical: int
+      nested_types:
+        - IConnection.FetchResult.Tag

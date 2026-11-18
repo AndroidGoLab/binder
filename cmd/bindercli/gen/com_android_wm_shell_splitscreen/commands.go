@@ -19,6 +19,7 @@ import (
 	"github.com/AndroidGoLab/binder/android/app"
 	"github.com/AndroidGoLab/binder/android/content"
 	"github.com/AndroidGoLab/binder/android/content/pm"
+	"github.com/AndroidGoLab/binder/android/graphics"
 	os2 "github.com/AndroidGoLab/binder/android/os"
 	"github.com/AndroidGoLab/binder/android/view"
 	"github.com/AndroidGoLab/binder/android/window"
@@ -30,6 +31,7 @@ import (
 func Register(root *cobra.Command) {
 	root.AddCommand(newCmdComAndroidWmShellSplitscreenISplitScreen())
 	root.AddCommand(newCmdComAndroidWmShellSplitscreenISplitScreenListener())
+	root.AddCommand(newCmdComAndroidWmShellSplitscreenISplitSelectListener())
 }
 
 func newCmdComAndroidWmShellSplitscreenISplitScreen() *cobra.Command {
@@ -1546,6 +1548,71 @@ func newCmdComAndroidWmShellSplitscreenISplitScreenListener_OnTaskStageChanged()
 	_ = cmd.MarkFlagRequired("stage")
 	cmd.Flags().Bool("visible", false, "visible (bool)")
 	_ = cmd.MarkFlagRequired("visible")
+
+	return cmd
+}
+
+func newCmdComAndroidWmShellSplitscreenISplitSelectListener() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "com.android.wm.shell.splitscreen.ISplitSelectListener",
+		Short: "com.android.wm.shell.splitscreen.ISplitSelectListener methods",
+	}
+
+	cmd.AddCommand(newCmdComAndroidWmShellSplitscreenISplitSelectListener_OnRequestSplitSelect())
+
+	return cmd
+}
+
+func newCmdComAndroidWmShellSplitscreenISplitSelectListener_OnRequestSplitSelect() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-request-split-select",
+		Short: "Call OnRequestSplitSelect(taskInfo ActivityManagerRunningTaskInfo, splitPosition int32, taskBounds Rect) -> bool",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.wm.shell.splitscreen.ISplitSelectListener")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := splitscreen.NewSplitSelectListenerProxy(svc)
+
+			var flagTaskInfo app.ActivityManagerRunningTaskInfo
+
+			flagSplitPosition, err := cmd.Flags().GetInt32("splitPosition")
+			if err != nil {
+				return fmt.Errorf("reading flag splitPosition: %w", err)
+			}
+
+			var flagTaskBounds graphics.Rect
+
+			result, err := svcProxy.OnRequestSplitSelect(ctx, flagTaskInfo, flagSplitPosition, flagTaskBounds)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("splitPosition", 0, "splitPosition (int32)")
+	_ = cmd.MarkFlagRequired("splitPosition")
 
 	return cmd
 }

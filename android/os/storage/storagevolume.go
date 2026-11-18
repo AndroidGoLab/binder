@@ -1,6 +1,7 @@
 package storage
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -22,6 +23,7 @@ type StorageVolume struct {
 var _ parcel.Parcelable = (*StorageVolume)(nil)
 
 func (s *StorageVolume) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteString(s.Id)

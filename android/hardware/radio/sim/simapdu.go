@@ -1,6 +1,7 @@
 package sim
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -20,6 +21,7 @@ type SimApdu struct {
 var _ parcel.Parcelable = (*SimApdu)(nil)
 
 func (s *SimApdu) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

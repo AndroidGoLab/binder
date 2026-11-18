@@ -101,7 +101,7 @@ func (p *TunerFrontendCallbackProxy) OnScanMessage(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(messageType))
 		_data.WriteInt32(1)
-		if _err := message.MarshalParcel(_data); _err != nil {
+		if _err := message.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -112,7 +112,7 @@ func (p *TunerFrontendCallbackProxy) OnScanMessage(
 				_data.WriteInt32(int32(messageType))
 			case 1:
 				_data.WriteInt32(1)
-				if _err := message.MarshalParcel(_data); _err != nil {
+				if _err := message.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}

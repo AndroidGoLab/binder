@@ -1,6 +1,7 @@
 package inputmethod
 
 import (
+	"context"
 	stats "github.com/AndroidGoLab/binder/android/hardware/power/stats"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -18,6 +19,7 @@ type InputBindResult struct {
 var _ parcel.Parcelable = (*InputBindResult)(nil)
 
 func (s *InputBindResult) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.Result)
@@ -25,7 +27,7 @@ func (s *InputBindResult) MarshalParcel(
 	p.WriteInt32(-1)
 	if s.Channel != nil {
 		p.WriteInt32(1)
-		if _err := s.Channel.MarshalParcel(p); _err != nil {
+		if _err := s.Channel.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {

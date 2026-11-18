@@ -1,6 +1,7 @@
 package hostapd
 
 import (
+	"context"
 	common "github.com/AndroidGoLab/binder/android/hardware/wifi/common"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -17,12 +18,13 @@ type IfaceParams struct {
 var _ parcel.Parcelable = (*IfaceParams)(nil)
 
 func (s *IfaceParams) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteString16(s.Name)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.HwModeParams.MarshalParcel(p); _err != nil {
+	if _err := s.HwModeParams.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	if s.ChannelParams == nil {
@@ -31,7 +33,7 @@ func (s *IfaceParams) MarshalParcel(
 		p.WriteInt32(int32(len(s.ChannelParams)))
 		for _, _item := range s.ChannelParams {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}
@@ -42,7 +44,7 @@ func (s *IfaceParams) MarshalParcel(
 		p.WriteInt32(int32(len(s.VendorData)))
 		for _, _item := range s.VendorData {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}

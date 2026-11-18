@@ -1,6 +1,7 @@
 package data
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -18,6 +19,7 @@ type ThrottleStatus struct {
 var _ parcel.Parcelable = (*ThrottleStatus)(nil)
 
 func (s *ThrottleStatus) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.SlotIndex)

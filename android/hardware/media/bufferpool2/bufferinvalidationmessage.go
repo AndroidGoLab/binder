@@ -1,6 +1,7 @@
 package bufferpool2
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,6 +16,7 @@ type BufferInvalidationMessage struct {
 var _ parcel.Parcelable = (*BufferInvalidationMessage)(nil)
 
 func (s *BufferInvalidationMessage) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

@@ -12,23 +12,41 @@ interfaces:
             - name: callback
               type:
                 name: IOnBackInvokedCallback
+                binding:
+                    canonical: android.window.IOnBackInvokedCallback
+                    package: android.window
+                    type: IOnBackInvokedCallback
               direction: in
             - name: runner
               type:
                 name: IRemoteAnimationRunner
+                binding:
+                    canonical: android.view.IRemoteAnimationRunner
+                    package: android.view
+                    type: IRemoteAnimationRunner
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: clearBackToLauncherCallback
           transaction_code_offset: 1
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: customizeStatusBarAppearance
           transaction_code_offset: 2
           params:
             - name: appearance
               type:
                 name: AppearanceRegion
+                binding:
+                    canonical: com.android.internal.view.AppearanceRegion
+                    package: com.android.internal.view
+                    type: AppearanceRegion
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void

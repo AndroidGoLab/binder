@@ -193,6 +193,10 @@ func (p *TvInputManagerCallbackProxy) OnTvInputInfoUpdated(
 	TvInputInfo TvInputInfo,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInputManagerCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInputManagerCallback, MethodITvInputManagerCallbackOnTvInputInfoUpdated)
@@ -201,7 +205,7 @@ func (p *TvInputManagerCallbackProxy) OnTvInputInfoUpdated(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := TvInputInfo.MarshalParcel(_data); _err != nil {
+		if _err := TvInputInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -210,7 +214,7 @@ func (p *TvInputManagerCallbackProxy) OnTvInputInfoUpdated(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := TvInputInfo.MarshalParcel(_data); _err != nil {
+				if _err := TvInputInfo.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -244,7 +248,7 @@ func (p *TvInputManagerCallbackProxy) OnCurrentTunedInfosUpdated(
 			_data.WriteInt32(int32(len(currentTunedInfos)))
 			for _, _item := range currentTunedInfos {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -260,7 +264,7 @@ func (p *TvInputManagerCallbackProxy) OnCurrentTunedInfosUpdated(
 					_data.WriteInt32(int32(len(currentTunedInfos)))
 					for _, _item := range currentTunedInfos {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}

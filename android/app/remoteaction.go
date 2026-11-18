@@ -1,6 +1,7 @@
 package app
 
 import (
+	"context"
 	drawable "github.com/AndroidGoLab/binder/android/graphics/drawable"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -19,14 +20,15 @@ type RemoteAction struct {
 var _ parcel.Parcelable = (*RemoteAction)(nil)
 
 func (s *RemoteAction) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
-	if _err := s.Icon.MarshalParcel(p); _err != nil {
+	if _err := s.Icon.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	parcel.WritePlainCharSequence(p, s.Title)
 	parcel.WritePlainCharSequence(p, s.ContentDescription)
-	if _err := s.ActionIntent.MarshalParcel(p); _err != nil {
+	if _err := s.ActionIntent.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteBool(s.Enabled)

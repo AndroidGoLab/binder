@@ -1,6 +1,7 @@
 package attestationverification
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type AttestationProfile struct {
 var _ parcel.Parcelable = (*AttestationProfile)(nil)
 
 func (s *AttestationProfile) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.Flg)

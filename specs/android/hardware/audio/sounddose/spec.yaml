@@ -12,11 +12,17 @@ interfaces:
             - name: module
               type:
                 name: String
+                binding:
+                    canonical: String
                 annotations:
                     - utf8InCpp
               direction: in
           return_type:
             name: ISoundDose
+            binding:
+                canonical: android.hardware.audio.core.sounddose.ISoundDose
+                package: android.hardware.audio.core.sounddose
+                type: ISoundDose
           annotations:
             - nullable
       annotations:

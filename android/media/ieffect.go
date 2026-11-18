@@ -82,6 +82,7 @@ func (p *EffectProxy) Enable(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -112,6 +113,7 @@ func (p *EffectProxy) Disable(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -164,15 +166,16 @@ func (p *EffectProxy) Command(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
-	response, _err = _reply.ReadByteArray()
-	if _err != nil {
-		return _result, _err
-	}
 
 	_result, _err = _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
 	}
+	response, _err = _reply.ReadByteArray()
+	if _err != nil {
+		return _result, _err
+	}
+
 	return _result, nil
 }
 
@@ -233,6 +236,7 @@ func (p *EffectProxy) GetCblk(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -259,6 +263,11 @@ func (p *EffectProxy) GetConfig(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+
+	_result, _err = _reply.ReadInt32()
+	if _err != nil {
+		return _result, _err
+	}
 	{
 		_nullInd, _err := _reply.ReadInt32()
 		if _err != nil {
@@ -271,10 +280,6 @@ func (p *EffectProxy) GetConfig(
 		}
 	}
 
-	_result, _err = _reply.ReadInt32()
-	if _err != nil {
-		return _result, _err
-	}
 	return _result, nil
 }
 
@@ -367,7 +372,7 @@ func (s *EffectStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -382,7 +387,7 @@ func (s *EffectStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(_result)
 		_reply.WriteInt32(1)
-		if _err := _arg_config.MarshalParcel(_reply); _err != nil {
+		if _err := _arg_config.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil

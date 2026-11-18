@@ -48,6 +48,10 @@ func (p *DataShareCallbackProxy) Accept(
 	adapter IDataShareReadAdapter,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIDataShareCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDataShareCallback, MethodIDataShareCallbackAccept)
@@ -55,13 +59,17 @@ func (p *DataShareCallbackProxy) Accept(
 		"Landroid/service/contentcapture/IDataShareReadAdapter;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, adapter.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(adapter), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, adapter.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(adapter), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -117,11 +125,13 @@ func (s *DataShareCallbackStub) OnTransaction(
 	case TransactionIDataShareCallbackAccept:
 		var _arg_adapter IDataShareReadAdapter
 		{
-			_adapterHandle, _err := _data.ReadStrongBinder()
+			_adapterBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_adapter = NewDataShareReadAdapterProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _adapterHandle))
+			if _adapterBinder != nil {
+				_arg_adapter = NewDataShareReadAdapterProxy(_adapterBinder)
+			}
 		}
 		_err := s.Impl.Accept(ctx, _arg_adapter)
 		return nil, _err

@@ -6,6 +6,7 @@ package android_media_audio
 
 import (
 	"context"
+	"encoding/json"
 	"fmt"
 	"os"
 
@@ -15,6 +16,7 @@ import (
 	"github.com/AndroidGoLab/binder/cmd/bindercli/output"
 	"github.com/spf13/cobra"
 
+	"github.com/AndroidGoLab/binder/android/hardware/audio/core"
 	"github.com/AndroidGoLab/binder/android/media/audio"
 )
 
@@ -29,8 +31,129 @@ func newCmdAndroidMediaAudioIHalAdapterVendorExtension() *cobra.Command {
 		Short: "android.media.audio.IHalAdapterVendorExtension methods",
 	}
 
+	cmd.AddCommand(newCmdAndroidMediaAudioIHalAdapterVendorExtension_ParseVendorParameterIds())
+	cmd.AddCommand(newCmdAndroidMediaAudioIHalAdapterVendorExtension_ParseVendorParameters())
 	cmd.AddCommand(newCmdAndroidMediaAudioIHalAdapterVendorExtension_ParseBluetoothA2dpReconfigureOffload())
 	cmd.AddCommand(newCmdAndroidMediaAudioIHalAdapterVendorExtension_ParseBluetoothLeReconfigureOffload())
+	cmd.AddCommand(newCmdAndroidMediaAudioIHalAdapterVendorExtension_ProcessVendorParameters())
+
+	return cmd
+}
+
+func newCmdAndroidMediaAudioIHalAdapterVendorExtension_ParseVendorParameterIds() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "parse-vendor-parameter-ids",
+		Short: "Call ParseVendorParameterIds(scope IHalAdapterVendorExtensionParameterScope, rawKeys string) -> []string",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.media.audio.IHalAdapterVendorExtension")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := audio.NewHalAdapterVendorExtensionProxy(svc)
+
+			flagScopeRaw, err := cmd.Flags().GetInt32("scope")
+			if err != nil {
+				return fmt.Errorf("reading flag scope: %w", err)
+			}
+			flagScope := audio.IHalAdapterVendorExtensionParameterScope(flagScopeRaw)
+
+			flagRawKeys, err := cmd.Flags().GetString("rawKeys")
+			if err != nil {
+				return fmt.Errorf("reading flag rawKeys: %w", err)
+			}
+
+			result, err := svcProxy.ParseVendorParameterIds(ctx, flagScope, flagRawKeys)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("scope", 0, "scope (IHalAdapterVendorExtensionParameterScope enum)")
+	_ = cmd.MarkFlagRequired("scope")
+	cmd.Flags().String("rawKeys", "", "rawKeys (string)")
+	_ = cmd.MarkFlagRequired("rawKeys")
+
+	return cmd
+}
+
+func newCmdAndroidMediaAudioIHalAdapterVendorExtension_ParseVendorParameters() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "parse-vendor-parameters",
+		Short: "Call ParseVendorParameters(scope IHalAdapterVendorExtensionParameterScope, rawKeysAndValues string, syncParameters []VendorParameter, asyncParameters []VendorParameter)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.media.audio.IHalAdapterVendorExtension")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := audio.NewHalAdapterVendorExtensionProxy(svc)
+
+			flagScopeRaw, err := cmd.Flags().GetInt32("scope")
+			if err != nil {
+				return fmt.Errorf("reading flag scope: %w", err)
+			}
+			flagScope := audio.IHalAdapterVendorExtensionParameterScope(flagScopeRaw)
+
+			flagRawKeysAndValues, err := cmd.Flags().GetString("rawKeysAndValues")
+			if err != nil {
+				return fmt.Errorf("reading flag rawKeysAndValues: %w", err)
+			}
+
+			var flagSyncParameters []core.VendorParameter
+			var flagAsyncParameters []core.VendorParameter
+			err = svcProxy.ParseVendorParameters(ctx, flagScope, flagRawKeysAndValues, flagSyncParameters, flagAsyncParameters)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("scope", 0, "scope (IHalAdapterVendorExtensionParameterScope enum)")
+	_ = cmd.MarkFlagRequired("scope")
+	cmd.Flags().String("rawKeysAndValues", "", "rawKeysAndValues (string)")
+	_ = cmd.MarkFlagRequired("rawKeysAndValues")
 
 	return cmd
 }
@@ -131,6 +254,70 @@ func newCmdAndroidMediaAudioIHalAdapterVendorExtension_ParseBluetoothLeReconfigu
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 	cmd.Flags().String("rawValue", "", "rawValue (string)")
 	_ = cmd.MarkFlagRequired("rawValue")
+
+	return cmd
+}
+
+func newCmdAndroidMediaAudioIHalAdapterVendorExtension_ProcessVendorParameters() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "process-vendor-parameters",
+		Short: "Call ProcessVendorParameters(scope IHalAdapterVendorExtensionParameterScope, parameters []VendorParameter) -> string",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.media.audio.IHalAdapterVendorExtension")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := audio.NewHalAdapterVendorExtensionProxy(svc)
+
+			flagScopeRaw, err := cmd.Flags().GetInt32("scope")
+			if err != nil {
+				return fmt.Errorf("reading flag scope: %w", err)
+			}
+			flagScope := audio.IHalAdapterVendorExtensionParameterScope(flagScopeRaw)
+
+			flagParametersJSON, err := cmd.Flags().GetString("parameters")
+			if err != nil {
+				return fmt.Errorf("reading flag parameters: %w", err)
+			}
+			var flagParameters []core.VendorParameter
+			if flagParametersJSON != "" {
+				if err := json.Unmarshal([]byte(flagParametersJSON), &flagParameters); err != nil {
+					return fmt.Errorf("invalid JSON for parameters: %w", err)
+				}
+			}
+
+			result, err := svcProxy.ProcessVendorParameters(ctx, flagScope, flagParameters)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("scope", 0, "scope (IHalAdapterVendorExtensionParameterScope enum)")
+	_ = cmd.MarkFlagRequired("scope")
+	cmd.Flags().String("parameters", "", "parameters (JSON []VendorParameter)")
+	_ = cmd.MarkFlagRequired("parameters")
 
 	return cmd
 }

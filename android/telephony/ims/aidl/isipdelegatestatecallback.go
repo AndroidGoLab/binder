@@ -59,6 +59,10 @@ func (p *SipDelegateStateCallbackProxy) OnCreated(
 	deniedFeatureTags []ims.FeatureTagState,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISipDelegateStateCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISipDelegateStateCallback, MethodISipDelegateStateCallbackOnCreated)
@@ -67,14 +71,16 @@ func (p *SipDelegateStateCallbackProxy) OnCreated(
 		"Ljava/util/List;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, c.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(c), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		if deniedFeatureTags == nil {
 			_data.WriteInt32(-1)
 		} else {
 			_data.WriteInt32(int32(len(deniedFeatureTags)))
 			for _, _item := range deniedFeatureTags {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -84,7 +90,9 @@ func (p *SipDelegateStateCallbackProxy) OnCreated(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, c.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(c), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				if deniedFeatureTags == nil {
 					_data.WriteInt32(-1)
@@ -92,7 +100,7 @@ func (p *SipDelegateStateCallbackProxy) OnCreated(
 					_data.WriteInt32(int32(len(deniedFeatureTags)))
 					for _, _item := range deniedFeatureTags {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -123,7 +131,7 @@ func (p *SipDelegateStateCallbackProxy) OnFeatureTagRegistrationChanged(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := registrationState.MarshalParcel(_data); _err != nil {
+		if _err := registrationState.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -132,7 +140,7 @@ func (p *SipDelegateStateCallbackProxy) OnFeatureTagRegistrationChanged(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := registrationState.MarshalParcel(_data); _err != nil {
+				if _err := registrationState.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -161,7 +169,7 @@ func (p *SipDelegateStateCallbackProxy) OnImsConfigurationChanged(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := registeredSipConfig.MarshalParcel(_data); _err != nil {
+		if _err := registeredSipConfig.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -170,7 +178,7 @@ func (p *SipDelegateStateCallbackProxy) OnImsConfigurationChanged(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := registeredSipConfig.MarshalParcel(_data); _err != nil {
+				if _err := registeredSipConfig.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -199,7 +207,7 @@ func (p *SipDelegateStateCallbackProxy) OnConfigurationChanged(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := registeredSipConfig.MarshalParcel(_data); _err != nil {
+		if _err := registeredSipConfig.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -208,7 +216,7 @@ func (p *SipDelegateStateCallbackProxy) OnConfigurationChanged(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := registeredSipConfig.MarshalParcel(_data); _err != nil {
+				if _err := registeredSipConfig.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -282,11 +290,13 @@ func (s *SipDelegateStateCallbackStub) OnTransaction(
 	case TransactionISipDelegateStateCallbackOnCreated:
 		var _arg_c ISipDelegate
 		{
-			_cHandle, _err := _data.ReadStrongBinder()
+			_cBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_c = NewSipDelegateProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _cHandle))
+			if _cBinder != nil {
+				_arg_c = NewSipDelegateProxy(_cBinder)
+			}
 		}
 		var _arg_deniedFeatureTags []ims.FeatureTagState
 		{

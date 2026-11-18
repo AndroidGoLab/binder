@@ -1,6 +1,7 @@
 package app
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -12,6 +13,7 @@ type ApplicationErrorReportParcelableCrashInfo struct {
 var _ parcel.Parcelable = (*ApplicationErrorReportParcelableCrashInfo)(nil)
 
 func (s *ApplicationErrorReportParcelableCrashInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

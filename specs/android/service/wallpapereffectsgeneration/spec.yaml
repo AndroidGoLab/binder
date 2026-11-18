@@ -13,6 +13,12 @@ interfaces:
             - name: request
               type:
                 name: CinematicEffectRequest
+                binding:
+                    canonical: android.app.wallpapereffectsgeneration.CinematicEffectRequest
+                    package: android.app.wallpapereffectsgeneration
+                    type: CinematicEffectRequest
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void

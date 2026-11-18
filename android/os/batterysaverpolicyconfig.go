@@ -1,6 +1,7 @@
 package os
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -31,6 +32,7 @@ type BatterySaverPolicyConfig struct {
 var _ parcel.Parcelable = (*BatterySaverPolicyConfig)(nil)
 
 func (s *BatterySaverPolicyConfig) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteFloat32(s.AdjustBrightnessFactor)

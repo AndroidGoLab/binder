@@ -61,7 +61,7 @@ func (p *ActivityPendingResultProxy) SendResult(
 		_data.WriteInt32(code)
 		_data.WriteString16(data)
 		_data.WriteInt32(1)
-		if _err := ex.MarshalParcel(_data); _err != nil {
+		if _err := ex.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -74,7 +74,7 @@ func (p *ActivityPendingResultProxy) SendResult(
 				_data.WriteString16(data)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := ex.MarshalParcel(_data); _err != nil {
+				if _err := ex.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -100,6 +100,7 @@ func (p *ActivityPendingResultProxy) SendResult(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 

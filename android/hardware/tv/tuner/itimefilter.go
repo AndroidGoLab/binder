@@ -145,6 +145,7 @@ func (p *TimeFilterProxy) GetTimeStamp(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -175,6 +176,7 @@ func (p *TimeFilterProxy) GetSourceTime(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 

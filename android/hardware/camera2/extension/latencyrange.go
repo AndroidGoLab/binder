@@ -1,6 +1,7 @@
 package extension
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type LatencyRange struct {
 var _ parcel.Parcelable = (*LatencyRange)(nil)
 
 func (s *LatencyRange) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

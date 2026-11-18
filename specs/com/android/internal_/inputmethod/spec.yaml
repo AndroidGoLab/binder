@@ -13,47 +13,77 @@ interfaces:
             - name: oldSelStart
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: oldSelEnd
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: newSelStart
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: newSelEnd
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: candidatesStart
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: candidatesEnd
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: finishInput
           transaction_code_offset: 1
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: finishSession
           transaction_code_offset: 2
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: invalidateInput
           transaction_code_offset: 3
           params:
             - name: editorInfo
               type:
                 name: EditorInfo
+                binding:
+                    canonical: android.view.inputmethod.EditorInfo
+                    package: android.view.inputmethod
+                    type: EditorInfo
               direction: in
             - name: connection
               type:
                 name: IRemoteAccessibilityInputConnection
+                binding:
+                    canonical: com.android.internal.inputmethod.IRemoteAccessibilityInputConnection
+                    package: com.android.internal.inputmethod
+                    type: IRemoteAccessibilityInputConnection
               direction: in
             - name: sessionId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IAccessibilityInputMethodSessionCallback
       descriptor: com.android.internal.inputmethod.IAccessibilityInputMethodSessionCallback
       oneway: true
@@ -64,11 +94,19 @@ interfaces:
             - name: session
               type:
                 name: IAccessibilityInputMethodSession
+                binding:
+                    canonical: com.android.internal.inputmethod.IAccessibilityInputMethodSession
+                    package: com.android.internal.inputmethod
+                    type: IAccessibilityInputMethodSession
             - name: id
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IBooleanListener
       descriptor: com.android.internal.inputmethod.IBooleanListener
       oneway: true
@@ -79,8 +117,12 @@ interfaces:
             - name: value
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IConnectionlessHandwritingCallback
       descriptor: com.android.internal.inputmethod.IConnectionlessHandwritingCallback
       oneway: true
@@ -91,17 +133,25 @@ interfaces:
             - name: text
               type:
                 name: CharSequence
+                binding:
+                    canonical: CharSequence
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onError
           transaction_code_offset: 1
           params:
             - name: errorCode
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IImeTracker
       descriptor: com.android.internal.inputmethod.IImeTracker
       methods:
@@ -111,23 +161,39 @@ interfaces:
             - name: tag
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: type
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: origin
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: reason
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: fromUser
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: ImeTracker.Token
+            binding:
+                canonical: android.view.inputmethod.ImeTracker.Token
+                package: android.view.inputmethod
+                type: ImeTracker.Token
         - name: onProgress
           transaction_code_offset: 1
           oneway: true
@@ -135,12 +201,18 @@ interfaces:
             - name: binder
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
               direction: in
             - name: phase
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onFailed
           transaction_code_offset: 2
           oneway: true
@@ -148,12 +220,20 @@ interfaces:
             - name: statsToken
               type:
                 name: ImeTracker.Token
+                binding:
+                    canonical: android.view.inputmethod.ImeTracker.Token
+                    package: android.view.inputmethod
+                    type: ImeTracker.Token
               direction: in
             - name: phase
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onCancelled
           transaction_code_offset: 3
           oneway: true
@@ -161,12 +241,20 @@ interfaces:
             - name: statsToken
               type:
                 name: ImeTracker.Token
+                binding:
+                    canonical: android.view.inputmethod.ImeTracker.Token
+                    package: android.view.inputmethod
+                    type: ImeTracker.Token
               direction: in
             - name: phase
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onShown
           transaction_code_offset: 4
           oneway: true
@@ -174,9 +262,15 @@ interfaces:
             - name: statsToken
               type:
                 name: ImeTracker.Token
+                binding:
+                    canonical: android.view.inputmethod.ImeTracker.Token
+                    package: android.view.inputmethod
+                    type: ImeTracker.Token
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onHidden
           transaction_code_offset: 5
           oneway: true
@@ -184,13 +278,21 @@ interfaces:
             - name: statsToken
               type:
                 name: ImeTracker.Token
+                binding:
+                    canonical: android.view.inputmethod.ImeTracker.Token
+                    package: android.view.inputmethod
+                    type: ImeTracker.Token
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: hasPendingImeVisibilityRequests
           transaction_code_offset: 6
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
           annotations:
             - EnforcePermission
             - JavaPassthrough
@@ -202,52 +304,82 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onInlineSuggestionsRequest
           transaction_code_offset: 1
           params:
             - name: request
               type:
                 name: InlineSuggestionsRequest
+                binding:
+                    canonical: android.view.inputmethod.InlineSuggestionsRequest
+                    package: android.view.inputmethod
+                    type: InlineSuggestionsRequest
               direction: in
             - name: callback
               type:
                 name: IInlineSuggestionsResponseCallback
+                binding:
+                    canonical: com.android.internal.inputmethod.IInlineSuggestionsResponseCallback
+                    package: com.android.internal.inputmethod
+                    type: IInlineSuggestionsResponseCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onInputMethodStartInput
           transaction_code_offset: 2
           params:
             - name: imeFieldId
               type:
                 name: AutofillId
+                binding:
+                    canonical: android.view.autofill.AutofillId
+                    package: android.view.autofill
+                    type: AutofillId
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onInputMethodShowInputRequested
           transaction_code_offset: 3
           params:
             - name: requestResult
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onInputMethodStartInputView
           transaction_code_offset: 4
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onInputMethodFinishInputView
           transaction_code_offset: 5
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onInputMethodFinishInput
           transaction_code_offset: 6
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onInlineSuggestionsSessionInvalidated
           transaction_code_offset: 7
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IInlineSuggestionsResponseCallback
       descriptor: com.android.internal.inputmethod.IInlineSuggestionsResponseCallback
       oneway: true
@@ -258,13 +390,23 @@ interfaces:
             - name: fieldId
               type:
                 name: AutofillId
+                binding:
+                    canonical: android.view.autofill.AutofillId
+                    package: android.view.autofill
+                    type: AutofillId
               direction: in
             - name: response
               type:
                 name: InlineSuggestionsResponse
+                binding:
+                    canonical: android.view.inputmethod.InlineSuggestionsResponse
+                    package: android.view.inputmethod
+                    type: InlineSuggestionsResponse
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IInputContentUriToken
       descriptor: com.android.internal.inputmethod.IInputContentUriToken
       methods:
@@ -272,10 +414,14 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: release
           transaction_code_offset: 1
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IInputMethod
       descriptor: com.android.internal.inputmethod.IInputMethod
       oneway: true
@@ -286,197 +432,329 @@ interfaces:
             - name: params
               type:
                 name: InitParams
+                binding:
+                    canonical: com.android.internal.inputmethod.IInputMethod.InitParams
+                    package: com.android.internal.inputmethod
+                    type: IInputMethod.InitParams
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onCreateInlineSuggestionsRequest
           transaction_code_offset: 1
           params:
             - name: requestInfo
               type:
                 name: InlineSuggestionsRequestInfo
+                binding:
+                    canonical: com.android.internal.inputmethod.InlineSuggestionsRequestInfo
+                    package: com.android.internal.inputmethod
+                    type: InlineSuggestionsRequestInfo
               direction: in
             - name: cb
               type:
                 name: IInlineSuggestionsRequestCallback
+                binding:
+                    canonical: com.android.internal.inputmethod.IInlineSuggestionsRequestCallback
+                    package: com.android.internal.inputmethod
+                    type: IInlineSuggestionsRequestCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: bindInput
           transaction_code_offset: 2
           params:
             - name: binding
               type:
                 name: InputBinding
+                binding:
+                    canonical: android.view.inputmethod.InputBinding
+                    package: android.view.inputmethod
+                    type: InputBinding
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: unbindInput
           transaction_code_offset: 3
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: startInput
           transaction_code_offset: 4
           params:
             - name: params
               type:
                 name: StartInputParams
+                binding:
+                    canonical: com.android.internal.inputmethod.IInputMethod.StartInputParams
+                    package: com.android.internal.inputmethod
+                    type: IInputMethod.StartInputParams
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onNavButtonFlagsChanged
           transaction_code_offset: 5
           params:
             - name: navButtonFlags
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: createSession
           transaction_code_offset: 6
           params:
             - name: channel
               type:
                 name: InputChannel
+                binding:
+                    canonical: android.view.InputChannel
+                    package: android.view
+                    type: InputChannel
               direction: in
             - name: callback
               type:
                 name: IInputMethodSessionCallback
+                binding:
+                    canonical: com.android.internal.inputmethod.IInputMethodSessionCallback
+                    package: com.android.internal.inputmethod
+                    type: IInputMethodSessionCallback
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setSessionEnabled
           transaction_code_offset: 7
           params:
             - name: session
               type:
                 name: IInputMethodSession
+                binding:
+                    canonical: com.android.internal.inputmethod.IInputMethodSession
+                    package: com.android.internal.inputmethod
+                    type: IInputMethodSession
             - name: enabled
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: showSoftInput
           transaction_code_offset: 8
           params:
             - name: showInputToken
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
               direction: in
             - name: statsToken
               type:
                 name: ImeTracker.Token
+                binding:
+                    canonical: android.view.inputmethod.ImeTracker.Token
+                    package: android.view.inputmethod
+                    type: ImeTracker.Token
               direction: in
             - name: flags
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: resultReceiver
               type:
                 name: ResultReceiver
+                binding:
+                    canonical: android.os.ResultReceiver
+                    package: android.os
+                    type: ResultReceiver
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: hideSoftInput
           transaction_code_offset: 9
           params:
             - name: hideInputToken
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
               direction: in
             - name: statsToken
               type:
                 name: ImeTracker.Token
+                binding:
+                    canonical: android.view.inputmethod.ImeTracker.Token
+                    package: android.view.inputmethod
+                    type: ImeTracker.Token
               direction: in
             - name: flags
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: resultReceiver
               type:
                 name: ResultReceiver
+                binding:
+                    canonical: android.os.ResultReceiver
+                    package: android.os
+                    type: ResultReceiver
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: updateEditorToolType
           transaction_code_offset: 10
           params:
             - name: toolType
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: changeInputMethodSubtype
           transaction_code_offset: 11
           params:
             - name: subtype
               type:
                 name: InputMethodSubtype
+                binding:
+                    canonical: android.view.inputmethod.InputMethodSubtype
+                    package: android.view.inputmethod
+                    type: InputMethodSubtype
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: canStartStylusHandwriting
           transaction_code_offset: 12
           params:
             - name: requestId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: connectionlessCallback
               type:
                 name: IConnectionlessHandwritingCallback
+                binding:
+                    canonical: com.android.internal.inputmethod.IConnectionlessHandwritingCallback
+                    package: com.android.internal.inputmethod
+                    type: IConnectionlessHandwritingCallback
               direction: in
             - name: cursorAnchorInfo
               type:
                 name: CursorAnchorInfo
+                binding:
+                    canonical: android.view.inputmethod.CursorAnchorInfo
+                    package: android.view.inputmethod
+                    type: CursorAnchorInfo
               direction: in
             - name: isConnectionlessForDelegation
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: startStylusHandwriting
           transaction_code_offset: 13
           params:
             - name: requestId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: channel
               type:
                 name: InputChannel
+                binding:
+                    canonical: android.view.InputChannel
+                    package: android.view
+                    type: InputChannel
               direction: in
             - name: events
               type:
                 name: List
+                binding:
+                    canonical: List
                 type_args:
                     - name: MotionEvent
+                      binding:
+                        canonical: android.view.MotionEvent
+                        package: android.view
+                        type: MotionEvent
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: commitHandwritingDelegationTextIfAvailable
           transaction_code_offset: 14
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: discardHandwritingDelegationText
           transaction_code_offset: 15
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: initInkWindow
           transaction_code_offset: 16
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: finishStylusHandwriting
           transaction_code_offset: 17
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: removeStylusHandwritingWindow
           transaction_code_offset: 18
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setStylusWindowIdleTimeoutForTest
           transaction_code_offset: 19
           params:
             - name: timeout
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: void
+            binding:
+                canonical: void
       nested_types:
         - IInputMethod.InitParams
         - IInputMethod.StartInputParams
@@ -490,109 +768,171 @@ interfaces:
             - name: res
               type:
                 name: InputBindResult
+                binding:
+                    canonical: com.android.internal.inputmethod.InputBindResult
+                    package: com.android.internal.inputmethod
+                    type: InputBindResult
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onStartInputResult
           transaction_code_offset: 1
           params:
             - name: res
               type:
                 name: InputBindResult
+                binding:
+                    canonical: com.android.internal.inputmethod.InputBindResult
+                    package: com.android.internal.inputmethod
+                    type: InputBindResult
               direction: in
             - name: startInputSeq
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onBindAccessibilityService
           transaction_code_offset: 2
           params:
             - name: res
               type:
                 name: InputBindResult
+                binding:
+                    canonical: com.android.internal.inputmethod.InputBindResult
+                    package: com.android.internal.inputmethod
+                    type: InputBindResult
               direction: in
             - name: id
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onUnbindMethod
           transaction_code_offset: 3
           params:
             - name: sequence
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: unbindReason
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onUnbindAccessibilityService
           transaction_code_offset: 4
           params:
             - name: sequence
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: id
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setActive
           transaction_code_offset: 5
           params:
             - name: active
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: fullscreen
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setInteractive
           transaction_code_offset: 6
           params:
             - name: active
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: fullscreen
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: scheduleStartInputIfNecessary
           transaction_code_offset: 7
           params:
             - name: fullscreen
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: reportFullscreenMode
           transaction_code_offset: 8
           params:
             - name: fullscreen
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setImeTraceEnabled
           transaction_code_offset: 9
           params:
             - name: enabled
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: throwExceptionFromSystem
           transaction_code_offset: 10
           params:
             - name: message
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IInputMethodPrivilegedOperations
       descriptor: com.android.internal.inputmethod.IInputMethodPrivilegedOperations
       oneway: true
@@ -603,198 +943,324 @@ interfaces:
             - name: vis
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: backDisposition
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: reportStartInputAsync
           transaction_code_offset: 1
           params:
             - name: startInputToken
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: createInputContentUriToken
           transaction_code_offset: 2
           params:
             - name: contentUri
               type:
                 name: Uri
+                binding:
+                    canonical: android.net.Uri
+                    package: android.net
+                    type: Uri
               direction: in
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: future
               type:
                 name: AndroidFuture
+                binding:
+                    canonical: com.android.internal.infra.AndroidFuture
+                    package: com.android.internal.infra
+                    type: AndroidFuture
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: reportFullscreenModeAsync
           transaction_code_offset: 3
           params:
             - name: fullscreen
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setInputMethod
           transaction_code_offset: 4
           params:
             - name: id
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: future
               type:
                 name: AndroidFuture
+                binding:
+                    canonical: com.android.internal.infra.AndroidFuture
+                    package: com.android.internal.infra
+                    type: AndroidFuture
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setInputMethodAndSubtype
           transaction_code_offset: 5
           params:
             - name: id
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: subtype
               type:
                 name: InputMethodSubtype
+                binding:
+                    canonical: android.view.inputmethod.InputMethodSubtype
+                    package: android.view.inputmethod
+                    type: InputMethodSubtype
               direction: in
             - name: future
               type:
                 name: AndroidFuture
+                binding:
+                    canonical: com.android.internal.infra.AndroidFuture
+                    package: com.android.internal.infra
+                    type: AndroidFuture
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: hideMySoftInput
           transaction_code_offset: 6
           params:
             - name: statsToken
               type:
                 name: ImeTracker.Token
+                binding:
+                    canonical: android.view.inputmethod.ImeTracker.Token
+                    package: android.view.inputmethod
+                    type: ImeTracker.Token
               direction: in
             - name: flags
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: reason
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: future
               type:
                 name: AndroidFuture
+                binding:
+                    canonical: com.android.internal.infra.AndroidFuture
+                    package: com.android.internal.infra
+                    type: AndroidFuture
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: showMySoftInput
           transaction_code_offset: 7
           params:
             - name: statsToken
               type:
                 name: ImeTracker.Token
+                binding:
+                    canonical: android.view.inputmethod.ImeTracker.Token
+                    package: android.view.inputmethod
+                    type: ImeTracker.Token
               direction: in
             - name: flags
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: reason
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: future
               type:
                 name: AndroidFuture
+                binding:
+                    canonical: com.android.internal.infra.AndroidFuture
+                    package: com.android.internal.infra
+                    type: AndroidFuture
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: updateStatusIconAsync
           transaction_code_offset: 8
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: iconId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: switchToPreviousInputMethod
           transaction_code_offset: 9
           params:
             - name: future
               type:
                 name: AndroidFuture
+                binding:
+                    canonical: com.android.internal.infra.AndroidFuture
+                    package: com.android.internal.infra
+                    type: AndroidFuture
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: switchToNextInputMethod
           transaction_code_offset: 10
           params:
             - name: onlyCurrentIme
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: future
               type:
                 name: AndroidFuture
+                binding:
+                    canonical: com.android.internal.infra.AndroidFuture
+                    package: com.android.internal.infra
+                    type: AndroidFuture
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: shouldOfferSwitchingToNextInputMethod
           transaction_code_offset: 11
           params:
             - name: future
               type:
                 name: AndroidFuture
+                binding:
+                    canonical: com.android.internal.infra.AndroidFuture
+                    package: com.android.internal.infra
+                    type: AndroidFuture
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: notifyUserActionAsync
           transaction_code_offset: 12
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: applyImeVisibilityAsync
           transaction_code_offset: 13
           params:
             - name: showOrHideInputToken
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
             - name: setVisible
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: statsToken
               type:
                 name: ImeTracker.Token
+                binding:
+                    canonical: android.view.inputmethod.ImeTracker.Token
+                    package: android.view.inputmethod
+                    type: ImeTracker.Token
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onStylusHandwritingReady
           transaction_code_offset: 14
           params:
             - name: requestId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: pid
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: resetStylusHandwriting
           transaction_code_offset: 15
           params:
             - name: requestId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: switchKeyboardLayoutAsync
           transaction_code_offset: 16
           params:
             - name: direction
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IInputMethodSession
       descriptor: com.android.internal.inputmethod.IInputMethodSession
       oneway: true
@@ -805,111 +1271,181 @@ interfaces:
             - name: token
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: text
               type:
                 name: ExtractedText
+                binding:
+                    canonical: android.view.inputmethod.ExtractedText
+                    package: android.view.inputmethod
+                    type: ExtractedText
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: updateSelection
           transaction_code_offset: 1
           params:
             - name: oldSelStart
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: oldSelEnd
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: newSelStart
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: newSelEnd
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: candidatesStart
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: candidatesEnd
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: viewClicked
           transaction_code_offset: 2
           params:
             - name: focusChanged
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: updateCursor
           transaction_code_offset: 3
           params:
             - name: newCursor
               type:
                 name: Rect
+                binding:
+                    canonical: android.graphics.Rect
+                    package: android.graphics
+                    type: Rect
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: displayCompletions
           transaction_code_offset: 4
           params:
             - name: completions
               type:
                 name: CompletionInfo
+                binding:
+                    canonical: android.view.inputmethod.CompletionInfo
+                    package: android.view.inputmethod
+                    type: CompletionInfo
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: appPrivateCommand
           transaction_code_offset: 5
           params:
             - name: action
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: data
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: finishSession
           transaction_code_offset: 6
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: updateCursorAnchorInfo
           transaction_code_offset: 7
           params:
             - name: cursorAnchorInfo
               type:
                 name: CursorAnchorInfo
+                binding:
+                    canonical: android.view.inputmethod.CursorAnchorInfo
+                    package: android.view.inputmethod
+                    type: CursorAnchorInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: removeImeSurface
           transaction_code_offset: 8
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: finishInput
           transaction_code_offset: 9
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: invalidateInput
           transaction_code_offset: 10
           params:
             - name: editorInfo
               type:
                 name: EditorInfo
+                binding:
+                    canonical: android.view.inputmethod.EditorInfo
+                    package: android.view.inputmethod
+                    type: EditorInfo
               direction: in
             - name: inputConnection
               type:
                 name: IRemoteInputConnection
+                binding:
+                    canonical: com.android.internal.inputmethod.IRemoteInputConnection
+                    package: com.android.internal.inputmethod
+                    type: IRemoteInputConnection
               direction: in
             - name: sessionId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IInputMethodSessionCallback
       descriptor: com.android.internal.inputmethod.IInputMethodSessionCallback
       oneway: true
@@ -920,8 +1456,14 @@ interfaces:
             - name: session
               type:
                 name: IInputMethodSession
+                binding:
+                    canonical: com.android.internal.inputmethod.IInputMethodSession
+                    package: com.android.internal.inputmethod
+                    type: IInputMethodSession
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IRemoteAccessibilityInputConnection
       descriptor: com.android.internal.inputmethod.IRemoteAccessibilityInputConnection
       oneway: true
@@ -932,136 +1474,232 @@ interfaces:
             - name: header
               type:
                 name: InputConnectionCommandHeader
+                binding:
+                    canonical: com.android.internal.inputmethod.InputConnectionCommandHeader
+                    package: com.android.internal.inputmethod
+                    type: InputConnectionCommandHeader
               direction: in
             - name: text
               type:
                 name: CharSequence
+                binding:
+                    canonical: CharSequence
             - name: newCursorPosition
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: textAttribute
               type:
                 name: TextAttribute
+                binding:
+                    canonical: android.view.inputmethod.TextAttribute
+                    package: android.view.inputmethod
+                    type: TextAttribute
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setSelection
           transaction_code_offset: 1
           params:
             - name: header
               type:
                 name: InputConnectionCommandHeader
+                binding:
+                    canonical: com.android.internal.inputmethod.InputConnectionCommandHeader
+                    package: com.android.internal.inputmethod
+                    type: InputConnectionCommandHeader
               direction: in
             - name: start
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: end
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getSurroundingText
           transaction_code_offset: 2
           params:
             - name: header
               type:
                 name: InputConnectionCommandHeader
+                binding:
+                    canonical: com.android.internal.inputmethod.InputConnectionCommandHeader
+                    package: com.android.internal.inputmethod
+                    type: InputConnectionCommandHeader
               direction: in
             - name: beforeLength
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: afterLength
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: flags
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: future
               type:
                 name: AndroidFuture
+                binding:
+                    canonical: com.android.internal.infra.AndroidFuture
+                    package: com.android.internal.infra
+                    type: AndroidFuture
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: deleteSurroundingText
           transaction_code_offset: 3
           params:
             - name: header
               type:
                 name: InputConnectionCommandHeader
+                binding:
+                    canonical: com.android.internal.inputmethod.InputConnectionCommandHeader
+                    package: com.android.internal.inputmethod
+                    type: InputConnectionCommandHeader
               direction: in
             - name: beforeLength
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: afterLength
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: sendKeyEvent
           transaction_code_offset: 4
           params:
             - name: header
               type:
                 name: InputConnectionCommandHeader
+                binding:
+                    canonical: com.android.internal.inputmethod.InputConnectionCommandHeader
+                    package: com.android.internal.inputmethod
+                    type: InputConnectionCommandHeader
               direction: in
             - name: event
               type:
                 name: KeyEvent
+                binding:
+                    canonical: android.view.KeyEvent
+                    package: android.view
+                    type: KeyEvent
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: performEditorAction
           transaction_code_offset: 5
           params:
             - name: header
               type:
                 name: InputConnectionCommandHeader
+                binding:
+                    canonical: com.android.internal.inputmethod.InputConnectionCommandHeader
+                    package: com.android.internal.inputmethod
+                    type: InputConnectionCommandHeader
               direction: in
             - name: actionCode
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: performContextMenuAction
           transaction_code_offset: 6
           params:
             - name: header
               type:
                 name: InputConnectionCommandHeader
+                binding:
+                    canonical: com.android.internal.inputmethod.InputConnectionCommandHeader
+                    package: com.android.internal.inputmethod
+                    type: InputConnectionCommandHeader
               direction: in
             - name: id
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getCursorCapsMode
           transaction_code_offset: 7
           params:
             - name: header
               type:
                 name: InputConnectionCommandHeader
+                binding:
+                    canonical: com.android.internal.inputmethod.InputConnectionCommandHeader
+                    package: com.android.internal.inputmethod
+                    type: InputConnectionCommandHeader
               direction: in
             - name: reqModes
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: future
               type:
                 name: AndroidFuture
+                binding:
+                    canonical: com.android.internal.infra.AndroidFuture
+                    package: com.android.internal.infra
+                    type: AndroidFuture
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: clearMetaKeyStates
           transaction_code_offset: 8
           params:
             - name: header
               type:
                 name: InputConnectionCommandHeader
+                binding:
+                    canonical: com.android.internal.inputmethod.InputConnectionCommandHeader
+                    package: com.android.internal.inputmethod
+                    type: InputConnectionCommandHeader
               direction: in
             - name: states
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IRemoteInputConnection
       descriptor: com.android.internal.inputmethod.IRemoteInputConnection
       oneway: true
@@ -1072,589 +1710,1015 @@ interfaces:
             - name: header
               type:
                 name: InputConnectionCommandHeader
+                binding:
+                    canonical: com.android.internal.inputmethod.InputConnectionCommandHeader
+                    package: com.android.internal.inputmethod
+                    type: InputConnectionCommandHeader
               direction: in
             - name: length
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: flags
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: future
               type:
                 name: AndroidFuture
+                binding:
+                    canonical: com.android.internal.infra.AndroidFuture
+                    package: com.android.internal.infra
+                    type: AndroidFuture
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getTextAfterCursor
           transaction_code_offset: 1
           params:
             - name: header
               type:
                 name: InputConnectionCommandHeader
+                binding:
+                    canonical: com.android.internal.inputmethod.InputConnectionCommandHeader
+                    package: com.android.internal.inputmethod
+                    type: InputConnectionCommandHeader
               direction: in
             - name: length
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: flags
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: future
               type:
                 name: AndroidFuture
+                binding:
+                    canonical: com.android.internal.infra.AndroidFuture
+                    package: com.android.internal.infra
+                    type: AndroidFuture
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getCursorCapsMode
           transaction_code_offset: 2
           params:
             - name: header
               type:
                 name: InputConnectionCommandHeader
+                binding:
+                    canonical: com.android.internal.inputmethod.InputConnectionCommandHeader
+                    package: com.android.internal.inputmethod
+                    type: InputConnectionCommandHeader
               direction: in
             - name: reqModes
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: future
               type:
                 name: AndroidFuture
+                binding:
+                    canonical: com.android.internal.infra.AndroidFuture
+                    package: com.android.internal.infra
+                    type: AndroidFuture
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getExtractedText
           transaction_code_offset: 3
           params:
             - name: header
               type:
                 name: InputConnectionCommandHeader
+                binding:
+                    canonical: com.android.internal.inputmethod.InputConnectionCommandHeader
+                    package: com.android.internal.inputmethod
+                    type: InputConnectionCommandHeader
               direction: in
             - name: request
               type:
                 name: ExtractedTextRequest
+                binding:
+                    canonical: android.view.inputmethod.ExtractedTextRequest
+                    package: android.view.inputmethod
+                    type: ExtractedTextRequest
               direction: in
             - name: flags
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: future
               type:
                 name: AndroidFuture
+                binding:
+                    canonical: com.android.internal.infra.AndroidFuture
+                    package: com.android.internal.infra
+                    type: AndroidFuture
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: deleteSurroundingText
           transaction_code_offset: 4
           params:
             - name: header
               type:
                 name: InputConnectionCommandHeader
+                binding:
+                    canonical: com.android.internal.inputmethod.InputConnectionCommandHeader
+                    package: com.android.internal.inputmethod
+                    type: InputConnectionCommandHeader
               direction: in
             - name: beforeLength
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: afterLength
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: deleteSurroundingTextInCodePoints
           transaction_code_offset: 5
           params:
             - name: header
               type:
                 name: InputConnectionCommandHeader
+                binding:
+                    canonical: com.android.internal.inputmethod.InputConnectionCommandHeader
+                    package: com.android.internal.inputmethod
+                    type: InputConnectionCommandHeader
               direction: in
             - name: beforeLength
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: afterLength
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setComposingText
           transaction_code_offset: 6
           params:
             - name: header
               type:
                 name: InputConnectionCommandHeader
+                binding:
+                    canonical: com.android.internal.inputmethod.InputConnectionCommandHeader
+                    package: com.android.internal.inputmethod
+                    type: InputConnectionCommandHeader
               direction: in
             - name: text
               type:
                 name: CharSequence
+                binding:
+                    canonical: CharSequence
             - name: newCursorPosition
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setComposingTextWithTextAttribute
           transaction_code_offset: 7
           params:
             - name: header
               type:
                 name: InputConnectionCommandHeader
+                binding:
+                    canonical: com.android.internal.inputmethod.InputConnectionCommandHeader
+                    package: com.android.internal.inputmethod
+                    type: InputConnectionCommandHeader
               direction: in
             - name: text
               type:
                 name: CharSequence
+                binding:
+                    canonical: CharSequence
             - name: newCursorPosition
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: textAttribute
               type:
                 name: TextAttribute
+                binding:
+                    canonical: android.view.inputmethod.TextAttribute
+                    package: android.view.inputmethod
+                    type: TextAttribute
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: finishComposingText
           transaction_code_offset: 8
           params:
             - name: header
               type:
                 name: InputConnectionCommandHeader
+                binding:
+                    canonical: com.android.internal.inputmethod.InputConnectionCommandHeader
+                    package: com.android.internal.inputmethod
+                    type: InputConnectionCommandHeader
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: commitText
           transaction_code_offset: 9
           params:
             - name: header
               type:
                 name: InputConnectionCommandHeader
+                binding:
+                    canonical: com.android.internal.inputmethod.InputConnectionCommandHeader
+                    package: com.android.internal.inputmethod
+                    type: InputConnectionCommandHeader
               direction: in
             - name: text
               type:
                 name: CharSequence
+                binding:
+                    canonical: CharSequence
             - name: newCursorPosition
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: commitTextWithTextAttribute
           transaction_code_offset: 10
           params:
             - name: header
               type:
                 name: InputConnectionCommandHeader
+                binding:
+                    canonical: com.android.internal.inputmethod.InputConnectionCommandHeader
+                    package: com.android.internal.inputmethod
+                    type: InputConnectionCommandHeader
               direction: in
             - name: text
               type:
                 name: CharSequence
+                binding:
+                    canonical: CharSequence
             - name: newCursorPosition
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: textAttribute
               type:
                 name: TextAttribute
+                binding:
+                    canonical: android.view.inputmethod.TextAttribute
+                    package: android.view.inputmethod
+                    type: TextAttribute
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: commitCompletion
           transaction_code_offset: 11
           params:
             - name: header
               type:
                 name: InputConnectionCommandHeader
+                binding:
+                    canonical: com.android.internal.inputmethod.InputConnectionCommandHeader
+                    package: com.android.internal.inputmethod
+                    type: InputConnectionCommandHeader
               direction: in
             - name: completion
               type:
                 name: CompletionInfo
+                binding:
+                    canonical: android.view.inputmethod.CompletionInfo
+                    package: android.view.inputmethod
+                    type: CompletionInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: commitCorrection
           transaction_code_offset: 12
           params:
             - name: header
               type:
                 name: InputConnectionCommandHeader
+                binding:
+                    canonical: com.android.internal.inputmethod.InputConnectionCommandHeader
+                    package: com.android.internal.inputmethod
+                    type: InputConnectionCommandHeader
               direction: in
             - name: correction
               type:
                 name: CorrectionInfo
+                binding:
+                    canonical: android.view.inputmethod.CorrectionInfo
+                    package: android.view.inputmethod
+                    type: CorrectionInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setSelection
           transaction_code_offset: 13
           params:
             - name: header
               type:
                 name: InputConnectionCommandHeader
+                binding:
+                    canonical: com.android.internal.inputmethod.InputConnectionCommandHeader
+                    package: com.android.internal.inputmethod
+                    type: InputConnectionCommandHeader
               direction: in
             - name: start
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: end
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: performEditorAction
           transaction_code_offset: 14
           params:
             - name: header
               type:
                 name: InputConnectionCommandHeader
+                binding:
+                    canonical: com.android.internal.inputmethod.InputConnectionCommandHeader
+                    package: com.android.internal.inputmethod
+                    type: InputConnectionCommandHeader
               direction: in
             - name: actionCode
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: performContextMenuAction
           transaction_code_offset: 15
           params:
             - name: header
               type:
                 name: InputConnectionCommandHeader
+                binding:
+                    canonical: com.android.internal.inputmethod.InputConnectionCommandHeader
+                    package: com.android.internal.inputmethod
+                    type: InputConnectionCommandHeader
               direction: in
             - name: id
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: beginBatchEdit
           transaction_code_offset: 16
           params:
             - name: header
               type:
                 name: InputConnectionCommandHeader
+                binding:
+                    canonical: com.android.internal.inputmethod.InputConnectionCommandHeader
+                    package: com.android.internal.inputmethod
+                    type: InputConnectionCommandHeader
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: endBatchEdit
           transaction_code_offset: 17
           params:
             - name: header
               type:
                 name: InputConnectionCommandHeader
+                binding:
+                    canonical: com.android.internal.inputmethod.InputConnectionCommandHeader
+                    package: com.android.internal.inputmethod
+                    type: InputConnectionCommandHeader
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: sendKeyEvent
           transaction_code_offset: 18
           params:
             - name: header
               type:
                 name: InputConnectionCommandHeader
+                binding:
+                    canonical: com.android.internal.inputmethod.InputConnectionCommandHeader
+                    package: com.android.internal.inputmethod
+                    type: InputConnectionCommandHeader
               direction: in
             - name: event
               type:
                 name: KeyEvent
+                binding:
+                    canonical: android.view.KeyEvent
+                    package: android.view
+                    type: KeyEvent
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: clearMetaKeyStates
           transaction_code_offset: 19
           params:
             - name: header
               type:
                 name: InputConnectionCommandHeader
+                binding:
+                    canonical: com.android.internal.inputmethod.InputConnectionCommandHeader
+                    package: com.android.internal.inputmethod
+                    type: InputConnectionCommandHeader
               direction: in
             - name: states
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: performSpellCheck
           transaction_code_offset: 20
           params:
             - name: header
               type:
                 name: InputConnectionCommandHeader
+                binding:
+                    canonical: com.android.internal.inputmethod.InputConnectionCommandHeader
+                    package: com.android.internal.inputmethod
+                    type: InputConnectionCommandHeader
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: performPrivateCommand
           transaction_code_offset: 21
           params:
             - name: header
               type:
                 name: InputConnectionCommandHeader
+                binding:
+                    canonical: com.android.internal.inputmethod.InputConnectionCommandHeader
+                    package: com.android.internal.inputmethod
+                    type: InputConnectionCommandHeader
               direction: in
             - name: action
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: data
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: performHandwritingGesture
           transaction_code_offset: 22
           params:
             - name: header
               type:
                 name: InputConnectionCommandHeader
+                binding:
+                    canonical: com.android.internal.inputmethod.InputConnectionCommandHeader
+                    package: com.android.internal.inputmethod
+                    type: InputConnectionCommandHeader
               direction: in
             - name: gesture
               type:
                 name: ParcelableHandwritingGesture
+                binding:
+                    canonical: android.view.inputmethod.ParcelableHandwritingGesture
+                    package: android.view.inputmethod
+                    type: ParcelableHandwritingGesture
               direction: in
             - name: resultReceiver
               type:
                 name: ResultReceiver
+                binding:
+                    canonical: android.os.ResultReceiver
+                    package: android.os
+                    type: ResultReceiver
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: previewHandwritingGesture
           transaction_code_offset: 23
           params:
             - name: header
               type:
                 name: InputConnectionCommandHeader
+                binding:
+                    canonical: com.android.internal.inputmethod.InputConnectionCommandHeader
+                    package: com.android.internal.inputmethod
+                    type: InputConnectionCommandHeader
               direction: in
             - name: gesture
               type:
                 name: ParcelableHandwritingGesture
+                binding:
+                    canonical: android.view.inputmethod.ParcelableHandwritingGesture
+                    package: android.view.inputmethod
+                    type: ParcelableHandwritingGesture
               direction: in
             - name: cancellationSignal
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setComposingRegion
           transaction_code_offset: 24
           params:
             - name: header
               type:
                 name: InputConnectionCommandHeader
+                binding:
+                    canonical: com.android.internal.inputmethod.InputConnectionCommandHeader
+                    package: com.android.internal.inputmethod
+                    type: InputConnectionCommandHeader
               direction: in
             - name: start
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: end
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setComposingRegionWithTextAttribute
           transaction_code_offset: 25
           params:
             - name: header
               type:
                 name: InputConnectionCommandHeader
+                binding:
+                    canonical: com.android.internal.inputmethod.InputConnectionCommandHeader
+                    package: com.android.internal.inputmethod
+                    type: InputConnectionCommandHeader
               direction: in
             - name: start
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: end
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: textAttribute
               type:
                 name: TextAttribute
+                binding:
+                    canonical: android.view.inputmethod.TextAttribute
+                    package: android.view.inputmethod
+                    type: TextAttribute
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getSelectedText
           transaction_code_offset: 26
           params:
             - name: header
               type:
                 name: InputConnectionCommandHeader
+                binding:
+                    canonical: com.android.internal.inputmethod.InputConnectionCommandHeader
+                    package: com.android.internal.inputmethod
+                    type: InputConnectionCommandHeader
               direction: in
             - name: flags
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: future
               type:
                 name: AndroidFuture
+                binding:
+                    canonical: com.android.internal.infra.AndroidFuture
+                    package: com.android.internal.infra
+                    type: AndroidFuture
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: requestCursorUpdates
           transaction_code_offset: 27
           params:
             - name: header
               type:
                 name: InputConnectionCommandHeader
+                binding:
+                    canonical: com.android.internal.inputmethod.InputConnectionCommandHeader
+                    package: com.android.internal.inputmethod
+                    type: InputConnectionCommandHeader
               direction: in
             - name: cursorUpdateMode
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: imeDisplayId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: future
               type:
                 name: AndroidFuture
+                binding:
+                    canonical: com.android.internal.infra.AndroidFuture
+                    package: com.android.internal.infra
+                    type: AndroidFuture
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: requestCursorUpdatesWithFilter
           transaction_code_offset: 28
           params:
             - name: header
               type:
                 name: InputConnectionCommandHeader
+                binding:
+                    canonical: com.android.internal.inputmethod.InputConnectionCommandHeader
+                    package: com.android.internal.inputmethod
+                    type: InputConnectionCommandHeader
               direction: in
             - name: cursorUpdateMode
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: cursorUpdateFilter
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: imeDisplayId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: future
               type:
                 name: AndroidFuture
+                binding:
+                    canonical: com.android.internal.infra.AndroidFuture
+                    package: com.android.internal.infra
+                    type: AndroidFuture
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: requestTextBoundsInfo
           transaction_code_offset: 29
           params:
             - name: header
               type:
                 name: InputConnectionCommandHeader
+                binding:
+                    canonical: com.android.internal.inputmethod.InputConnectionCommandHeader
+                    package: com.android.internal.inputmethod
+                    type: InputConnectionCommandHeader
               direction: in
             - name: bounds
               type:
                 name: RectF
+                binding:
+                    canonical: android.graphics.RectF
+                    package: android.graphics
+                    type: RectF
               direction: in
             - name: resultReceiver
               type:
                 name: ResultReceiver
+                binding:
+                    canonical: android.os.ResultReceiver
+                    package: android.os
+                    type: ResultReceiver
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: commitContent
           transaction_code_offset: 30
           params:
             - name: header
               type:
                 name: InputConnectionCommandHeader
+                binding:
+                    canonical: com.android.internal.inputmethod.InputConnectionCommandHeader
+                    package: com.android.internal.inputmethod
+                    type: InputConnectionCommandHeader
               direction: in
             - name: inputContentInfo
               type:
                 name: InputContentInfo
+                binding:
+                    canonical: android.view.inputmethod.InputContentInfo
+                    package: android.view.inputmethod
+                    type: InputContentInfo
               direction: in
             - name: flags
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: opts
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
             - name: future
               type:
                 name: AndroidFuture
+                binding:
+                    canonical: com.android.internal.infra.AndroidFuture
+                    package: com.android.internal.infra
+                    type: AndroidFuture
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getSurroundingText
           transaction_code_offset: 31
           params:
             - name: header
               type:
                 name: InputConnectionCommandHeader
+                binding:
+                    canonical: com.android.internal.inputmethod.InputConnectionCommandHeader
+                    package: com.android.internal.inputmethod
+                    type: InputConnectionCommandHeader
               direction: in
             - name: beforeLength
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: afterLength
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: flags
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: future
               type:
                 name: AndroidFuture
+                binding:
+                    canonical: com.android.internal.infra.AndroidFuture
+                    package: com.android.internal.infra
+                    type: AndroidFuture
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setImeConsumesInput
           transaction_code_offset: 32
           params:
             - name: header
               type:
                 name: InputConnectionCommandHeader
+                binding:
+                    canonical: com.android.internal.inputmethod.InputConnectionCommandHeader
+                    package: com.android.internal.inputmethod
+                    type: InputConnectionCommandHeader
               direction: in
             - name: imeConsumesInput
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: replaceText
           transaction_code_offset: 33
           params:
             - name: header
               type:
                 name: InputConnectionCommandHeader
+                binding:
+                    canonical: com.android.internal.inputmethod.InputConnectionCommandHeader
+                    package: com.android.internal.inputmethod
+                    type: InputConnectionCommandHeader
               direction: in
             - name: start
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: end
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: text
               type:
                 name: CharSequence
+                binding:
+                    canonical: CharSequence
             - name: newCursorPosition
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: textAttribute
               type:
                 name: TextAttribute
+                binding:
+                    canonical: android.view.inputmethod.TextAttribute
+                    package: android.view.inputmethod
+                    type: TextAttribute
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: cancelCancellationSignal
           transaction_code_offset: 34
           params:
             - name: token
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: forgetCancellationSignal
           transaction_code_offset: 35
           params:
             - name: token
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
 parcelables:
     - name: IInputMethod.InitParams
       fields:
         - name: token
           type:
             name: IBinder
+            binding:
+                canonical: IBinder
         - name: privilegedOperations
           type:
             name: IInputMethodPrivilegedOperations
+            binding:
+                canonical: com.android.internal.inputmethod.IInputMethodPrivilegedOperations
+                package: com.android.internal.inputmethod
+                type: IInputMethodPrivilegedOperations
         - name: navigationBarFlags
           type:
             name: int
+            binding:
+                canonical: int
     - name: IInputMethod.StartInputParams
       fields:
         - name: startInputToken
           type:
             name: IBinder
+            binding:
+                canonical: IBinder
         - name: remoteInputConnection
           type:
             name: IRemoteInputConnection
+            binding:
+                canonical: com.android.internal.inputmethod.IRemoteInputConnection
+                package: com.android.internal.inputmethod
+                type: IRemoteInputConnection
         - name: editorInfo
           type:
             name: EditorInfo
+            binding:
+                canonical: android.view.inputmethod.EditorInfo
+                package: android.view.inputmethod
+                type: EditorInfo
         - name: restarting
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: navigationBarFlags
           type:
             name: int
+            binding:
+                canonical: int
         - name: imeDispatcher
           type:
             name: ImeOnBackInvokedDispatcher
+            binding:
+                canonical: android.window.ImeOnBackInvokedDispatcher
+                package: android.window
+                type: ImeOnBackInvokedDispatcher
     - name: InlineSuggestionsRequestInfo
       java_wire_format:
         - name: ComponentName

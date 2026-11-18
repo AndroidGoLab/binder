@@ -9,8 +9,6 @@ import (
 	"encoding/json"
 	"fmt"
 	"os"
-	"strconv"
-	"strings"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -21,7 +19,6 @@ import (
 	"github.com/AndroidGoLab/binder/android/hardware/camera2"
 	"github.com/AndroidGoLab/binder/android/hardware/camera2/extension"
 	"github.com/AndroidGoLab/binder/android/hardware/camera2/impl"
-	"github.com/AndroidGoLab/binder/android/hardware/graphics/common"
 	"github.com/AndroidGoLab/binder/android/view"
 )
 
@@ -50,6 +47,8 @@ func newCmdAndroidHardwareCamera2ExtensionIAdvancedExtenderImpl() *cobra.Command
 		Short: "android.hardware.camera2.extension.IAdvancedExtenderImpl methods",
 	}
 
+	cmd.AddCommand(newCmdAndroidHardwareCamera2ExtensionIAdvancedExtenderImpl_IsExtensionAvailable())
+	cmd.AddCommand(newCmdAndroidHardwareCamera2ExtensionIAdvancedExtenderImpl_Init())
 	cmd.AddCommand(newCmdAndroidHardwareCamera2ExtensionIAdvancedExtenderImpl_GetEstimatedCaptureLatencyRange())
 	cmd.AddCommand(newCmdAndroidHardwareCamera2ExtensionIAdvancedExtenderImpl_GetSupportedPreviewOutputResolutions())
 	cmd.AddCommand(newCmdAndroidHardwareCamera2ExtensionIAdvancedExtenderImpl_GetSupportedCaptureOutputResolutions())
@@ -60,6 +59,132 @@ func newCmdAndroidHardwareCamera2ExtensionIAdvancedExtenderImpl() *cobra.Command
 	cmd.AddCommand(newCmdAndroidHardwareCamera2ExtensionIAdvancedExtenderImpl_IsCaptureProcessProgressAvailable())
 	cmd.AddCommand(newCmdAndroidHardwareCamera2ExtensionIAdvancedExtenderImpl_IsPostviewAvailable())
 	cmd.AddCommand(newCmdAndroidHardwareCamera2ExtensionIAdvancedExtenderImpl_GetAvailableCharacteristicsKeyValues())
+
+	return cmd
+}
+
+func newCmdAndroidHardwareCamera2ExtensionIAdvancedExtenderImpl_IsExtensionAvailable() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "is-extension-available",
+		Short: "Call IsExtensionAvailable(cameraId string, charsMap map[string]CameraMetadataNative) -> bool",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.hardware.camera2.extension.IAdvancedExtenderImpl")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := extension.NewAdvancedExtenderImplProxy(svc)
+
+			flagCameraId, err := cmd.Flags().GetString("cameraId")
+			if err != nil {
+				return fmt.Errorf("reading flag cameraId: %w", err)
+			}
+
+			flagCharsMapJSON, err := cmd.Flags().GetString("charsMap")
+			if err != nil {
+				return fmt.Errorf("reading flag charsMap: %w", err)
+			}
+			var flagCharsMap map[string]impl.CameraMetadataNative
+			if flagCharsMapJSON != "" {
+				if err := json.Unmarshal([]byte(flagCharsMapJSON), &flagCharsMap); err != nil {
+					return fmt.Errorf("invalid JSON for charsMap: %w", err)
+				}
+			}
+
+			result, err := svcProxy.IsExtensionAvailable(ctx, flagCameraId, flagCharsMap)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("cameraId", "", "cameraId (string)")
+	_ = cmd.MarkFlagRequired("cameraId")
+	cmd.Flags().String("charsMap", "", "charsMap (JSON map[string]CameraMetadataNative)")
+	_ = cmd.MarkFlagRequired("charsMap")
+
+	return cmd
+}
+
+func newCmdAndroidHardwareCamera2ExtensionIAdvancedExtenderImpl_Init() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "init",
+		Short: "Call Init(cameraId string, charsMap map[string]CameraMetadataNative)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.hardware.camera2.extension.IAdvancedExtenderImpl")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := extension.NewAdvancedExtenderImplProxy(svc)
+
+			flagCameraId, err := cmd.Flags().GetString("cameraId")
+			if err != nil {
+				return fmt.Errorf("reading flag cameraId: %w", err)
+			}
+
+			flagCharsMapJSON, err := cmd.Flags().GetString("charsMap")
+			if err != nil {
+				return fmt.Errorf("reading flag charsMap: %w", err)
+			}
+			var flagCharsMap map[string]impl.CameraMetadataNative
+			if flagCharsMapJSON != "" {
+				if err := json.Unmarshal([]byte(flagCharsMapJSON), &flagCharsMap); err != nil {
+					return fmt.Errorf("invalid JSON for charsMap: %w", err)
+				}
+			}
+
+			err = svcProxy.Init(ctx, flagCameraId, flagCharsMap)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("cameraId", "", "cameraId (string)")
+	_ = cmd.MarkFlagRequired("cameraId")
+	cmd.Flags().String("charsMap", "", "charsMap (JSON map[string]CameraMetadataNative)")
+	_ = cmd.MarkFlagRequired("charsMap")
 
 	return cmd
 }
@@ -2660,36 +2785,6 @@ func newCmdAndroidHardwareCamera2ExtensionIImageProcessorImpl_OnNextImageAvailab
 			flagImage.ScalingMode, _ = cmd.Flags().GetInt32("image-scaling-mode")
 			flagImage.Timestamp, _ = cmd.Flags().GetInt64("image-timestamp")
 			flagImage.PlaneCount, _ = cmd.Flags().GetInt32("image-plane-count")
-			flagImage.Crop.Left, _ = cmd.Flags().GetInt32("image-crop-left")
-			flagImage.Crop.Top, _ = cmd.Flags().GetInt32("image-crop-top")
-			flagImage.Crop.Right, _ = cmd.Flags().GetInt32("image-crop-right")
-			flagImage.Crop.Bottom, _ = cmd.Flags().GetInt32("image-crop-bottom")
-			flagImage.Buffer.Description.Width, _ = cmd.Flags().GetInt32("image-buffer-description-width")
-			flagImage.Buffer.Description.Height, _ = cmd.Flags().GetInt32("image-buffer-description-height")
-			flagImage.Buffer.Description.Layers, _ = cmd.Flags().GetInt32("image-buffer-description-layers")
-			_image_buffer_description_format, _ := cmd.Flags().GetInt32("image-buffer-description-format")
-			flagImage.Buffer.Description.Format = common.PixelFormat(_image_buffer_description_format)
-			_image_buffer_description_usage, _ := cmd.Flags().GetInt32("image-buffer-description-usage")
-			flagImage.Buffer.Description.Usage = common.BufferUsage(_image_buffer_description_usage)
-			flagImage.Buffer.Description.Stride, _ = cmd.Flags().GetInt32("image-buffer-description-stride")
-			if _image_buffer_handle_fds, _ := cmd.Flags().GetString("image-buffer-handle-fds"); _image_buffer_handle_fds != "" {
-				for _, _s := range strings.Split(_image_buffer_handle_fds, ",") {
-					_v, _err := strconv.ParseInt(strings.TrimSpace(_s), 0, 32)
-					if _err != nil {
-						return fmt.Errorf("invalid int32 in image-buffer-handle-fds: %w", _err)
-					}
-					flagImage.Buffer.Handle.Fds = append(flagImage.Buffer.Handle.Fds, int32(_v))
-				}
-			}
-			if _image_buffer_handle_ints, _ := cmd.Flags().GetString("image-buffer-handle-ints"); _image_buffer_handle_ints != "" {
-				for _, _s := range strings.Split(_image_buffer_handle_ints, ",") {
-					_v, _err := strconv.ParseInt(strings.TrimSpace(_s), 0, 32)
-					if _err != nil {
-						return fmt.Errorf("invalid int32 in image-buffer-handle-ints: %w", _err)
-					}
-					flagImage.Buffer.Handle.Ints = append(flagImage.Buffer.Handle.Ints, int32(_v))
-				}
-			}
 			flagImage.Fence, _ = cmd.Flags().GetInt32("image-fence")
 
 			flagPhysicalCameraId, err := cmd.Flags().GetString("physicalCameraId")
@@ -2718,18 +2813,6 @@ func newCmdAndroidHardwareCamera2ExtensionIImageProcessorImpl_OnNextImageAvailab
 	cmd.Flags().Int32("image-scaling-mode", 0, "image.ScalingMode (int32)")
 	cmd.Flags().Int64("image-timestamp", 0, "image.Timestamp (int64)")
 	cmd.Flags().Int32("image-plane-count", 0, "image.PlaneCount (int32)")
-	cmd.Flags().Int32("image-crop-left", 0, "image-crop.Left (int32)")
-	cmd.Flags().Int32("image-crop-top", 0, "image-crop.Top (int32)")
-	cmd.Flags().Int32("image-crop-right", 0, "image-crop.Right (int32)")
-	cmd.Flags().Int32("image-crop-bottom", 0, "image-crop.Bottom (int32)")
-	cmd.Flags().Int32("image-buffer-description-width", 0, "image-buffer-description.Width (int32)")
-	cmd.Flags().Int32("image-buffer-description-height", 0, "image-buffer-description.Height (int32)")
-	cmd.Flags().Int32("image-buffer-description-layers", 0, "image-buffer-description.Layers (int32)")
-	cmd.Flags().Int32("image-buffer-description-format", 0, "image-buffer-description.Format (enum)")
-	cmd.Flags().Int32("image-buffer-description-usage", 0, "image-buffer-description.Usage (enum)")
-	cmd.Flags().Int32("image-buffer-description-stride", 0, "image-buffer-description.Stride (int32)")
-	cmd.Flags().String("image-buffer-handle-fds", "", "image-buffer-handle.Fds (comma-separated int32)")
-	cmd.Flags().String("image-buffer-handle-ints", "", "image-buffer-handle.Ints (comma-separated int32)")
 	cmd.Flags().Int32("image-fence", 0, "image.Fence (int32)")
 	cmd.Flags().String("physicalCameraId", "", "physicalCameraId (string)")
 	_ = cmd.MarkFlagRequired("physicalCameraId")
@@ -3851,36 +3934,6 @@ func newCmdAndroidHardwareCamera2ExtensionIPreviewImageProcessorImpl_Process() *
 			flagImage.ScalingMode, _ = cmd.Flags().GetInt32("image-scaling-mode")
 			flagImage.Timestamp, _ = cmd.Flags().GetInt64("image-timestamp")
 			flagImage.PlaneCount, _ = cmd.Flags().GetInt32("image-plane-count")
-			flagImage.Crop.Left, _ = cmd.Flags().GetInt32("image-crop-left")
-			flagImage.Crop.Top, _ = cmd.Flags().GetInt32("image-crop-top")
-			flagImage.Crop.Right, _ = cmd.Flags().GetInt32("image-crop-right")
-			flagImage.Crop.Bottom, _ = cmd.Flags().GetInt32("image-crop-bottom")
-			flagImage.Buffer.Description.Width, _ = cmd.Flags().GetInt32("image-buffer-description-width")
-			flagImage.Buffer.Description.Height, _ = cmd.Flags().GetInt32("image-buffer-description-height")
-			flagImage.Buffer.Description.Layers, _ = cmd.Flags().GetInt32("image-buffer-description-layers")
-			_image_buffer_description_format, _ := cmd.Flags().GetInt32("image-buffer-description-format")
-			flagImage.Buffer.Description.Format = common.PixelFormat(_image_buffer_description_format)
-			_image_buffer_description_usage, _ := cmd.Flags().GetInt32("image-buffer-description-usage")
-			flagImage.Buffer.Description.Usage = common.BufferUsage(_image_buffer_description_usage)
-			flagImage.Buffer.Description.Stride, _ = cmd.Flags().GetInt32("image-buffer-description-stride")
-			if _image_buffer_handle_fds, _ := cmd.Flags().GetString("image-buffer-handle-fds"); _image_buffer_handle_fds != "" {
-				for _, _s := range strings.Split(_image_buffer_handle_fds, ",") {
-					_v, _err := strconv.ParseInt(strings.TrimSpace(_s), 0, 32)
-					if _err != nil {
-						return fmt.Errorf("invalid int32 in image-buffer-handle-fds: %w", _err)
-					}
-					flagImage.Buffer.Handle.Fds = append(flagImage.Buffer.Handle.Fds, int32(_v))
-				}
-			}
-			if _image_buffer_handle_ints, _ := cmd.Flags().GetString("image-buffer-handle-ints"); _image_buffer_handle_ints != "" {
-				for _, _s := range strings.Split(_image_buffer_handle_ints, ",") {
-					_v, _err := strconv.ParseInt(strings.TrimSpace(_s), 0, 32)
-					if _err != nil {
-						return fmt.Errorf("invalid int32 in image-buffer-handle-ints: %w", _err)
-					}
-					flagImage.Buffer.Handle.Ints = append(flagImage.Buffer.Handle.Ints, int32(_v))
-				}
-			}
 			flagImage.Fence, _ = cmd.Flags().GetInt32("image-fence")
 
 			var flagResult impl.CameraMetadataNative
@@ -3920,18 +3973,6 @@ func newCmdAndroidHardwareCamera2ExtensionIPreviewImageProcessorImpl_Process() *
 	cmd.Flags().Int32("image-scaling-mode", 0, "image.ScalingMode (int32)")
 	cmd.Flags().Int64("image-timestamp", 0, "image.Timestamp (int64)")
 	cmd.Flags().Int32("image-plane-count", 0, "image.PlaneCount (int32)")
-	cmd.Flags().Int32("image-crop-left", 0, "image-crop.Left (int32)")
-	cmd.Flags().Int32("image-crop-top", 0, "image-crop.Top (int32)")
-	cmd.Flags().Int32("image-crop-right", 0, "image-crop.Right (int32)")
-	cmd.Flags().Int32("image-crop-bottom", 0, "image-crop.Bottom (int32)")
-	cmd.Flags().Int32("image-buffer-description-width", 0, "image-buffer-description.Width (int32)")
-	cmd.Flags().Int32("image-buffer-description-height", 0, "image-buffer-description.Height (int32)")
-	cmd.Flags().Int32("image-buffer-description-layers", 0, "image-buffer-description.Layers (int32)")
-	cmd.Flags().Int32("image-buffer-description-format", 0, "image-buffer-description.Format (enum)")
-	cmd.Flags().Int32("image-buffer-description-usage", 0, "image-buffer-description.Usage (enum)")
-	cmd.Flags().Int32("image-buffer-description-stride", 0, "image-buffer-description.Stride (int32)")
-	cmd.Flags().String("image-buffer-handle-fds", "", "image-buffer-handle.Fds (comma-separated int32)")
-	cmd.Flags().String("image-buffer-handle-ints", "", "image-buffer-handle.Ints (comma-separated int32)")
 	cmd.Flags().Int32("image-fence", 0, "image.Fence (int32)")
 	cmd.Flags().Int32("sequenceId", 0, "sequenceId (int32)")
 	_ = cmd.MarkFlagRequired("sequenceId")
@@ -3947,7 +3988,60 @@ func newCmdAndroidHardwareCamera2ExtensionIProcessResultImpl() *cobra.Command {
 		Short: "android.hardware.camera2.extension.IProcessResultImpl methods",
 	}
 
+	cmd.AddCommand(newCmdAndroidHardwareCamera2ExtensionIProcessResultImpl_OnCaptureCompleted())
 	cmd.AddCommand(newCmdAndroidHardwareCamera2ExtensionIProcessResultImpl_OnCaptureProcessProgressed())
+
+	return cmd
+}
+
+func newCmdAndroidHardwareCamera2ExtensionIProcessResultImpl_OnCaptureCompleted() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-capture-completed",
+		Short: "Call OnCaptureCompleted(shutterTimestamp int64, results CameraMetadataNative)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.hardware.camera2.extension.IProcessResultImpl")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := extension.NewProcessResultImplProxy(svc)
+
+			flagShutterTimestamp, err := cmd.Flags().GetInt64("shutterTimestamp")
+			if err != nil {
+				return fmt.Errorf("reading flag shutterTimestamp: %w", err)
+			}
+
+			var flagResults impl.CameraMetadataNative
+
+			err = svcProxy.OnCaptureCompleted(ctx, flagShutterTimestamp, flagResults)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int64("shutterTimestamp", 0, "shutterTimestamp (int64)")
+	_ = cmd.MarkFlagRequired("shutterTimestamp")
 
 	return cmd
 }
@@ -5032,6 +5126,7 @@ func newCmdAndroidHardwareCamera2ExtensionISessionProcessorImpl() *cobra.Command
 		Short: "android.hardware.camera2.extension.ISessionProcessorImpl methods",
 	}
 
+	cmd.AddCommand(newCmdAndroidHardwareCamera2ExtensionISessionProcessorImpl_InitSession())
 	cmd.AddCommand(newCmdAndroidHardwareCamera2ExtensionISessionProcessorImpl_DeInitSession())
 	cmd.AddCommand(newCmdAndroidHardwareCamera2ExtensionISessionProcessorImpl_OnCaptureSessionStart())
 	cmd.AddCommand(newCmdAndroidHardwareCamera2ExtensionISessionProcessorImpl_OnCaptureSessionEnd())
@@ -5041,6 +5136,116 @@ func newCmdAndroidHardwareCamera2ExtensionISessionProcessorImpl() *cobra.Command
 	cmd.AddCommand(newCmdAndroidHardwareCamera2ExtensionISessionProcessorImpl_SetParameters())
 	cmd.AddCommand(newCmdAndroidHardwareCamera2ExtensionISessionProcessorImpl_StartTrigger())
 	cmd.AddCommand(newCmdAndroidHardwareCamera2ExtensionISessionProcessorImpl_GetRealtimeCaptureLatency())
+
+	return cmd
+}
+
+func newCmdAndroidHardwareCamera2ExtensionISessionProcessorImpl_InitSession() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "init-session",
+		Short: "Call InitSession(token binder.IBinder, cameraId string, charsMap map[string]CameraMetadataNative, previewSurface OutputSurface, imageCaptureSurface OutputSurface, postviewSurface OutputSurface) -> CameraSessionConfig",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.hardware.camera2.extension.ISessionProcessorImpl")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := extension.NewSessionProcessorImplProxy(svc)
+
+			flagTokenName, err := cmd.Flags().GetString("token")
+			if err != nil {
+				return fmt.Errorf("reading flag token: %w", err)
+			}
+			flagToken, err := conn.GetService(ctx, flagTokenName)
+			if err != nil {
+				return fmt.Errorf("resolving binder %q: %w", flagTokenName, err)
+			}
+
+			flagCameraId, err := cmd.Flags().GetString("cameraId")
+			if err != nil {
+				return fmt.Errorf("reading flag cameraId: %w", err)
+			}
+
+			flagCharsMapJSON, err := cmd.Flags().GetString("charsMap")
+			if err != nil {
+				return fmt.Errorf("reading flag charsMap: %w", err)
+			}
+			var flagCharsMap map[string]impl.CameraMetadataNative
+			if flagCharsMapJSON != "" {
+				if err := json.Unmarshal([]byte(flagCharsMapJSON), &flagCharsMap); err != nil {
+					return fmt.Errorf("invalid JSON for charsMap: %w", err)
+				}
+			}
+
+			var flagPreviewSurface extension.OutputSurface
+			flagPreviewSurface.Size.Width, _ = cmd.Flags().GetInt32("previewSurface-size-width")
+			flagPreviewSurface.Size.Height, _ = cmd.Flags().GetInt32("previewSurface-size-height")
+			flagPreviewSurface.ImageFormat, _ = cmd.Flags().GetInt32("previewSurface-image-format")
+			flagPreviewSurface.DynamicRangeProfile, _ = cmd.Flags().GetInt64("previewSurface-dynamic-range-profile")
+			flagPreviewSurface.ColorSpace, _ = cmd.Flags().GetInt32("previewSurface-color-space")
+
+			var flagImageCaptureSurface extension.OutputSurface
+			flagImageCaptureSurface.Size.Width, _ = cmd.Flags().GetInt32("imageCaptureSurface-size-width")
+			flagImageCaptureSurface.Size.Height, _ = cmd.Flags().GetInt32("imageCaptureSurface-size-height")
+			flagImageCaptureSurface.ImageFormat, _ = cmd.Flags().GetInt32("imageCaptureSurface-image-format")
+			flagImageCaptureSurface.DynamicRangeProfile, _ = cmd.Flags().GetInt64("imageCaptureSurface-dynamic-range-profile")
+			flagImageCaptureSurface.ColorSpace, _ = cmd.Flags().GetInt32("imageCaptureSurface-color-space")
+
+			var flagPostviewSurface extension.OutputSurface
+			flagPostviewSurface.Size.Width, _ = cmd.Flags().GetInt32("postviewSurface-size-width")
+			flagPostviewSurface.Size.Height, _ = cmd.Flags().GetInt32("postviewSurface-size-height")
+			flagPostviewSurface.ImageFormat, _ = cmd.Flags().GetInt32("postviewSurface-image-format")
+			flagPostviewSurface.DynamicRangeProfile, _ = cmd.Flags().GetInt64("postviewSurface-dynamic-range-profile")
+			flagPostviewSurface.ColorSpace, _ = cmd.Flags().GetInt32("postviewSurface-color-space")
+
+			result, err := svcProxy.InitSession(ctx, flagToken, flagCameraId, flagCharsMap, flagPreviewSurface, flagImageCaptureSurface, flagPostviewSurface)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("token", "", "token (service name)")
+	_ = cmd.MarkFlagRequired("token")
+	cmd.Flags().String("cameraId", "", "cameraId (string)")
+	_ = cmd.MarkFlagRequired("cameraId")
+	cmd.Flags().String("charsMap", "", "charsMap (JSON map[string]CameraMetadataNative)")
+	_ = cmd.MarkFlagRequired("charsMap")
+	cmd.Flags().Int32("previewSurface-size-width", 0, "previewSurface-size.Width (int32)")
+	cmd.Flags().Int32("previewSurface-size-height", 0, "previewSurface-size.Height (int32)")
+	cmd.Flags().Int32("previewSurface-image-format", 0, "previewSurface.ImageFormat (int32)")
+	cmd.Flags().Int64("previewSurface-dynamic-range-profile", 0, "previewSurface.DynamicRangeProfile (int64)")
+	cmd.Flags().Int32("previewSurface-color-space", 0, "previewSurface.ColorSpace (int32)")
+	cmd.Flags().Int32("imageCaptureSurface-size-width", 0, "imageCaptureSurface-size.Width (int32)")
+	cmd.Flags().Int32("imageCaptureSurface-size-height", 0, "imageCaptureSurface-size.Height (int32)")
+	cmd.Flags().Int32("imageCaptureSurface-image-format", 0, "imageCaptureSurface.ImageFormat (int32)")
+	cmd.Flags().Int64("imageCaptureSurface-dynamic-range-profile", 0, "imageCaptureSurface.DynamicRangeProfile (int64)")
+	cmd.Flags().Int32("imageCaptureSurface-color-space", 0, "imageCaptureSurface.ColorSpace (int32)")
+	cmd.Flags().Int32("postviewSurface-size-width", 0, "postviewSurface-size.Width (int32)")
+	cmd.Flags().Int32("postviewSurface-size-height", 0, "postviewSurface-size.Height (int32)")
+	cmd.Flags().Int32("postviewSurface-image-format", 0, "postviewSurface.ImageFormat (int32)")
+	cmd.Flags().Int64("postviewSurface-dynamic-range-profile", 0, "postviewSurface.DynamicRangeProfile (int64)")
+	cmd.Flags().Int32("postviewSurface-color-space", 0, "postviewSurface.ColorSpace (int32)")
 
 	return cmd
 }

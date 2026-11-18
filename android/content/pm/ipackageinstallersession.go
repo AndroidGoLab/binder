@@ -263,6 +263,7 @@ func (p *PackageInstallerSessionProxy) GetNames(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -319,6 +320,7 @@ func (p *PackageInstallerSessionProxy) OpenWrite(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -365,6 +367,7 @@ func (p *PackageInstallerSessionProxy) OpenRead(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -488,7 +491,7 @@ func (p *PackageInstallerSessionProxy) SetChecksums(
 			_data.WriteInt32(int32(len(checksums)))
 			for _, _item := range checksums {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -507,7 +510,7 @@ func (p *PackageInstallerSessionProxy) SetChecksums(
 					_data.WriteInt32(int32(len(checksums)))
 					for _, _item := range checksums {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -545,6 +548,10 @@ func (p *PackageInstallerSessionProxy) RequestChecksums(
 	onChecksumsReadyListener IOnChecksumsReadyListener,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionRequestChecksums)
@@ -564,7 +571,9 @@ func (p *PackageInstallerSessionProxy) RequestChecksums(
 		} else {
 			_data.WriteInt32(int32(len(trustedInstallers)))
 		}
-		binder.WriteBinderToParcel(ctx, _data, onChecksumsReadyListener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(onChecksumsReadyListener), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -582,7 +591,9 @@ func (p *PackageInstallerSessionProxy) RequestChecksums(
 					_data.WriteInt32(int32(len(trustedInstallers)))
 				}
 			case 4:
-				binder.WriteBinderToParcel(ctx, _data, onChecksumsReadyListener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(onChecksumsReadyListener), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -597,6 +608,11 @@ func (p *PackageInstallerSessionProxy) RequestChecksums(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -677,6 +693,10 @@ func (p *PackageInstallerSessionProxy) Commit(
 	forTransferred bool,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionCommit)
@@ -686,7 +706,7 @@ func (p *PackageInstallerSessionProxy) Commit(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := statusReceiver.MarshalParcel(_data); _err != nil {
+		if _err := statusReceiver.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteBool(forTransferred)
@@ -696,7 +716,7 @@ func (p *PackageInstallerSessionProxy) Commit(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := statusReceiver.MarshalParcel(_data); _err != nil {
+				if _err := statusReceiver.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -715,6 +735,11 @@ func (p *PackageInstallerSessionProxy) Commit(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -854,6 +879,7 @@ func (p *PackageInstallerSessionProxy) FetchPackageNames(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -889,6 +915,7 @@ func (p *PackageInstallerSessionProxy) GetDataLoaderParams(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1026,6 +1053,7 @@ func (p *PackageInstallerSessionProxy) IsMultiPackage(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1069,6 +1097,7 @@ func (p *PackageInstallerSessionProxy) GetChildSessionIds(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1181,6 +1210,7 @@ func (p *PackageInstallerSessionProxy) GetParentSessionId(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1211,6 +1241,7 @@ func (p *PackageInstallerSessionProxy) IsStaged(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1241,6 +1272,7 @@ func (p *PackageInstallerSessionProxy) GetInstallFlags(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1250,20 +1282,24 @@ func (p *PackageInstallerSessionProxy) RequestUserPreapproval(
 	statusReceiver content.IntentSender,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPackageInstallerSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPackageInstallerSession, MethodIPackageInstallerSessionRequestUserPreapproval)
 	_compiledDescs := []string{
-		"LPackageInstaller/PreapprovalDetails;",
+		"Landroid/content/pm/PackageInstaller$PreapprovalDetails;",
 		"Landroid/content/IntentSender;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := details.MarshalParcel(_data); _err != nil {
+		if _err := details.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := statusReceiver.MarshalParcel(_data); _err != nil {
+		if _err := statusReceiver.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -1272,12 +1308,12 @@ func (p *PackageInstallerSessionProxy) RequestUserPreapproval(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := details.MarshalParcel(_data); _err != nil {
+				if _err := details.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := statusReceiver.MarshalParcel(_data); _err != nil {
+				if _err := statusReceiver.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1294,6 +1330,11 @@ func (p *PackageInstallerSessionProxy) RequestUserPreapproval(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1329,6 +1370,7 @@ func (p *PackageInstallerSessionProxy) IsApplicationEnabledSettingPersistent(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1359,6 +1401,7 @@ func (p *PackageInstallerSessionProxy) IsRequestUpdateOwnership(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1389,6 +1432,7 @@ func (p *PackageInstallerSessionProxy) GetAppMetadataFd(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1419,6 +1463,7 @@ func (p *PackageInstallerSessionProxy) OpenWriteAppMetadata(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1460,7 +1505,7 @@ func (p *PackageInstallerSessionProxy) SetPreVerifiedDomains(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := preVerifiedDomains.MarshalParcel(_data); _err != nil {
+		if _err := preVerifiedDomains.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -1469,7 +1514,7 @@ func (p *PackageInstallerSessionProxy) SetPreVerifiedDomains(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := preVerifiedDomains.MarshalParcel(_data); _err != nil {
+				if _err := preVerifiedDomains.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1526,6 +1571,7 @@ func (p *PackageInstallerSessionProxy) GetPreVerifiedDomains(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1739,19 +1785,32 @@ func (s *PackageInstallerSessionStub) OnTransaction(
 		}
 		var _arg_onChecksumsReadyListener IOnChecksumsReadyListener
 		{
-			_onChecksumsReadyListenerHandle, _err := _data.ReadStrongBinder()
+			_onChecksumsReadyListenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_onChecksumsReadyListener = NewOnChecksumsReadyListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _onChecksumsReadyListenerHandle))
+			if _onChecksumsReadyListenerBinder != nil {
+				_arg_onChecksumsReadyListener = NewOnChecksumsReadyListenerProxy(_onChecksumsReadyListenerBinder)
+			}
 		}
 		_err = s.Impl.RequestChecksums(ctx, _arg_name, _arg_optional, _arg_required, _arg_trustedInstallers, _arg_onChecksumsReadyListener)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIPackageInstallerSessionRemoveSplit:
 		_arg_splitName, _err := _data.ReadString16()
@@ -1794,11 +1853,22 @@ func (s *PackageInstallerSessionStub) OnTransaction(
 		}
 		_err = s.Impl.Commit(ctx, _arg_statusReceiver, _arg_forTransferred)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIPackageInstallerSessionTransfer:
 		_arg_packageName, _err := _data.ReadString16()
@@ -1857,7 +1927,7 @@ func (s *PackageInstallerSessionStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -2025,11 +2095,22 @@ func (s *PackageInstallerSessionStub) OnTransaction(
 		}
 		_err := s.Impl.RequestUserPreapproval(ctx, _arg_details, _arg_statusReceiver)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIPackageInstallerSessionIsApplicationEnabledSettingPersistent:
 		_result, _err := s.Impl.IsApplicationEnabledSettingPersistent(ctx)
@@ -2110,7 +2191,7 @@ func (s *PackageInstallerSessionStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil

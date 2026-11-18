@@ -1,6 +1,7 @@
 package audio
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -18,6 +19,7 @@ type LeAudioConfigurationStreamMap struct {
 var _ parcel.Parcelable = (*LeAudioConfigurationStreamMap)(nil)
 
 func (s *LeAudioConfigurationStreamMap) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -28,7 +30,7 @@ func (s *LeAudioConfigurationStreamMap) MarshalParcel(
 		p.WriteInt32(0)
 	} else {
 		p.WriteInt32(1)
-		if _err := s.AseConfiguration.MarshalParcel(p); _err != nil {
+		if _err := s.AseConfiguration.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	}
@@ -36,7 +38,7 @@ func (s *LeAudioConfigurationStreamMap) MarshalParcel(
 		p.WriteInt32(0)
 	} else {
 		p.WriteInt32(1)
-		if _err := s.Flags.MarshalParcel(p); _err != nil {
+		if _err := s.Flags.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	}
@@ -44,7 +46,7 @@ func (s *LeAudioConfigurationStreamMap) MarshalParcel(
 		p.WriteInt32(0)
 	} else {
 		p.WriteInt32(1)
-		if _err := s.BluetoothDeviceAddress.MarshalParcel(p); _err != nil {
+		if _err := s.BluetoothDeviceAddress.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	}

@@ -1,6 +1,7 @@
 package recovery
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,13 +16,14 @@ type KeyChainProtectionParams struct {
 var _ parcel.Parcelable = (*KeyChainProtectionParams)(nil)
 
 func (s *KeyChainProtectionParams) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.UserSecretType)
 	p.WriteInt32(s.LockScreenUiFormat)
 	if s.KeyDerivationParams != nil {
 		p.WriteInt32(1)
-		if _err := s.KeyDerivationParams.MarshalParcel(p); _err != nil {
+		if _err := s.KeyDerivationParams.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {

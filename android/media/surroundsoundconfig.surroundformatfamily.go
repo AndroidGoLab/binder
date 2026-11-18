@@ -1,6 +1,7 @@
 package media
 
 import (
+	"context"
 	common "github.com/AndroidGoLab/binder/android/media/audio/common"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -15,11 +16,12 @@ type SurroundSoundConfigSurroundFormatFamily struct {
 var _ parcel.Parcelable = (*SurroundSoundConfigSurroundFormatFamily)(nil)
 
 func (s *SurroundSoundConfigSurroundFormatFamily) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.PrimaryFormat.MarshalParcel(p); _err != nil {
+	if _err := s.PrimaryFormat.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	if s.SubFormats == nil {
@@ -28,7 +30,7 @@ func (s *SurroundSoundConfigSurroundFormatFamily) MarshalParcel(
 		p.WriteInt32(int32(len(s.SubFormats)))
 		for _, _item := range s.SubFormats {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}

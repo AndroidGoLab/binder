@@ -1,6 +1,7 @@
 package sensor
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type VirtualSensorEvent struct {
 var _ parcel.Parcelable = (*VirtualSensorEvent)(nil)
 
 func (s *VirtualSensorEvent) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.Length)

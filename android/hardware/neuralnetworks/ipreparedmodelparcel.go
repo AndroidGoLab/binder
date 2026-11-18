@@ -1,6 +1,7 @@
 package neuralnetworks
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -14,13 +15,12 @@ type IPreparedModelParcel struct {
 var _ parcel.Parcelable = (*IPreparedModelParcel)(nil)
 
 func (s *IPreparedModelParcel) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
-	if s.PreparedModel == nil {
-		p.WriteNullStrongBinder()
-	} else {
-		p.WriteStrongBinder(s.PreparedModel.AsBinder().Handle())
+	if _err := binder.WriteBinderToParcel(ctx, p, binder.InterfaceBinder(s.PreparedModel), nil); _err != nil {
+		return _err
 	}
 
 	parcel.WriteParcelableFooter(p, _headerPos)
@@ -40,11 +40,14 @@ func (s *IPreparedModelParcel) UnmarshalParcel(
 		return nil
 	}
 
-	_preparedModelHandle, _err := p.ReadStrongBinder()
+	_preparedModelBinder, _err := binder.ReadBinderFromParcel(p, nil, binder.CallerIdentity{})
 	if _err != nil {
 		return _err
 	}
-	s.PreparedModel = NewPreparedModelProxy(binder.NewProxyBinder(nil, binder.CallerIdentity{}, _preparedModelHandle))
+	s.PreparedModel = nil
+	if _preparedModelBinder != nil {
+		s.PreparedModel = NewPreparedModelProxy(_preparedModelBinder)
+	}
 
 	parcel.SkipToParcelableEnd(p, _endPos)
 	return nil

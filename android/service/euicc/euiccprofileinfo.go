@@ -1,6 +1,7 @@
 package euicc
 
 import (
+	"context"
 	carrier "github.com/AndroidGoLab/binder/android/service/carrier"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -21,6 +22,7 @@ type EuiccProfileInfo struct {
 var _ parcel.Parcelable = (*EuiccProfileInfo)(nil)
 
 func (s *EuiccProfileInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteString16(s.Iccid)
@@ -30,7 +32,7 @@ func (s *EuiccProfileInfo) MarshalParcel(
 	p.WriteInt32(s.ProfileClass)
 	p.WriteInt32(s.State)
 	p.WriteInt32(0) // placeholder (byte)1
-	if _err := s.CarrierIdentifier.MarshalParcel(p); _err != nil {
+	if _err := s.CarrierIdentifier.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(s.PolicyRules)

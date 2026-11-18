@@ -1,6 +1,7 @@
 package window
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -12,12 +13,15 @@ type WindowContainerTransaction struct {
 var _ parcel.Parcelable = (*WindowContainerTransaction)(nil)
 
 func (s *WindowContainerTransaction) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
-	p.WriteInt32(-1)          // null Changes
-	p.WriteInt32(-1)          // null HierarchyOps
-	p.WriteNullStrongBinder() // null ErrorCallbackToken
-	p.WriteInt32(-1)          // null TaskFragmentOrganizer
+	p.WriteInt32(-1) // null Changes
+	p.WriteInt32(-1) // null HierarchyOps
+	if _err := p.WriteBinderReference(ctx, parcel.BinderReference{}); _err != nil {
+		return _err
+	}
+	p.WriteInt32(-1) // null TaskFragmentOrganizer
 	return nil
 }
 

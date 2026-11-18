@@ -58,7 +58,7 @@ func (p *VrListenerProxy) FocusedActivityChanged(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := component.MarshalParcel(_data); _err != nil {
+		if _err := component.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteBool(running2dInVr)
@@ -69,7 +69,7 @@ func (p *VrListenerProxy) FocusedActivityChanged(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := component.MarshalParcel(_data); _err != nil {
+				if _err := component.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:

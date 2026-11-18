@@ -1,6 +1,7 @@
 package keymint
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,6 +16,7 @@ type KeyCreationResult struct {
 var _ parcel.Parcelable = (*KeyCreationResult)(nil)
 
 func (s *KeyCreationResult) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -25,7 +27,7 @@ func (s *KeyCreationResult) MarshalParcel(
 		p.WriteInt32(int32(len(s.KeyCharacteristics)))
 		for _, _item := range s.KeyCharacteristics {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}
@@ -36,7 +38,7 @@ func (s *KeyCreationResult) MarshalParcel(
 		p.WriteInt32(int32(len(s.CertificateChain)))
 		for _, _item := range s.CertificateChain {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}

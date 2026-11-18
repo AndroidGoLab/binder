@@ -107,7 +107,7 @@ func (p *RadioNetworkIndicationProxy) BarringInfoChanged(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(type_))
 		_data.WriteInt32(1)
-		if _err := cellIdentity.MarshalParcel(_data); _err != nil {
+		if _err := cellIdentity.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		if barringInfos == nil {
@@ -116,7 +116,7 @@ func (p *RadioNetworkIndicationProxy) BarringInfoChanged(
 			_data.WriteInt32(int32(len(barringInfos)))
 			for _, _item := range barringInfos {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -129,7 +129,7 @@ func (p *RadioNetworkIndicationProxy) BarringInfoChanged(
 				_data.WriteInt32(int32(type_))
 			case 1:
 				_data.WriteInt32(1)
-				if _err := cellIdentity.MarshalParcel(_data); _err != nil {
+				if _err := cellIdentity.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
@@ -139,7 +139,7 @@ func (p *RadioNetworkIndicationProxy) BarringInfoChanged(
 					_data.WriteInt32(int32(len(barringInfos)))
 					for _, _item := range barringInfos {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -215,7 +215,7 @@ func (p *RadioNetworkIndicationProxy) CellInfoList(
 			_data.WriteInt32(int32(len(records)))
 			for _, _item := range records {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -233,7 +233,7 @@ func (p *RadioNetworkIndicationProxy) CellInfoList(
 					_data.WriteInt32(int32(len(records)))
 					for _, _item := range records {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -267,7 +267,7 @@ func (p *RadioNetworkIndicationProxy) CurrentLinkCapacityEstimate(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(type_))
 		_data.WriteInt32(1)
-		if _err := lce.MarshalParcel(_data); _err != nil {
+		if _err := lce.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -278,7 +278,7 @@ func (p *RadioNetworkIndicationProxy) CurrentLinkCapacityEstimate(
 				_data.WriteInt32(int32(type_))
 			case 1:
 				_data.WriteInt32(1)
-				if _err := lce.MarshalParcel(_data); _err != nil {
+				if _err := lce.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -315,7 +315,7 @@ func (p *RadioNetworkIndicationProxy) CurrentPhysicalChannelConfigs(
 			_data.WriteInt32(int32(len(configs)))
 			for _, _item := range configs {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -333,7 +333,7 @@ func (p *RadioNetworkIndicationProxy) CurrentPhysicalChannelConfigs(
 					_data.WriteInt32(int32(len(configs)))
 					for _, _item := range configs {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -367,7 +367,7 @@ func (p *RadioNetworkIndicationProxy) CurrentSignalStrength(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(type_))
 		_data.WriteInt32(1)
-		if _err := signalStrength.MarshalParcel(_data); _err != nil {
+		if _err := signalStrength.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -378,7 +378,7 @@ func (p *RadioNetworkIndicationProxy) CurrentSignalStrength(
 				_data.WriteInt32(int32(type_))
 			case 1:
 				_data.WriteInt32(1)
-				if _err := signalStrength.MarshalParcel(_data); _err != nil {
+				if _err := signalStrength.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -442,7 +442,7 @@ func (p *RadioNetworkIndicationProxy) NetworkScanResult(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(type_))
 		_data.WriteInt32(1)
-		if _err := result.MarshalParcel(_data); _err != nil {
+		if _err := result.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -453,7 +453,7 @@ func (p *RadioNetworkIndicationProxy) NetworkScanResult(
 				_data.WriteInt32(int32(type_))
 			case 1:
 				_data.WriteInt32(1)
-				if _err := result.MarshalParcel(_data); _err != nil {
+				if _err := result.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -572,7 +572,7 @@ func (p *RadioNetworkIndicationProxy) RegistrationFailed(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(type_))
 		_data.WriteInt32(1)
-		if _err := cellIdentity.MarshalParcel(_data); _err != nil {
+		if _err := cellIdentity.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(chosenPlmn)
@@ -587,7 +587,7 @@ func (p *RadioNetworkIndicationProxy) RegistrationFailed(
 				_data.WriteInt32(int32(type_))
 			case 1:
 				_data.WriteInt32(1)
-				if _err := cellIdentity.MarshalParcel(_data); _err != nil {
+				if _err := cellIdentity.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
@@ -664,7 +664,7 @@ func (p *RadioNetworkIndicationProxy) SuppSvcNotify(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(type_))
 		_data.WriteInt32(1)
-		if _err := suppSvc.MarshalParcel(_data); _err != nil {
+		if _err := suppSvc.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -675,7 +675,7 @@ func (p *RadioNetworkIndicationProxy) SuppSvcNotify(
 				_data.WriteInt32(int32(type_))
 			case 1:
 				_data.WriteInt32(1)
-				if _err := suppSvc.MarshalParcel(_data); _err != nil {
+				if _err := suppSvc.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -744,7 +744,7 @@ func (p *RadioNetworkIndicationProxy) EmergencyNetworkScanResult(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(type_))
 		_data.WriteInt32(1)
-		if _err := result.MarshalParcel(_data); _err != nil {
+		if _err := result.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -755,7 +755,7 @@ func (p *RadioNetworkIndicationProxy) EmergencyNetworkScanResult(
 				_data.WriteInt32(int32(type_))
 			case 1:
 				_data.WriteInt32(1)
-				if _err := result.MarshalParcel(_data); _err != nil {
+				if _err := result.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -787,7 +787,7 @@ func (p *RadioNetworkIndicationProxy) CellularIdentifierDisclosed(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(type_))
 		_data.WriteInt32(1)
-		if _err := disclosure.MarshalParcel(_data); _err != nil {
+		if _err := disclosure.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -798,7 +798,7 @@ func (p *RadioNetworkIndicationProxy) CellularIdentifierDisclosed(
 				_data.WriteInt32(int32(type_))
 			case 1:
 				_data.WriteInt32(1)
-				if _err := disclosure.MarshalParcel(_data); _err != nil {
+				if _err := disclosure.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -830,7 +830,7 @@ func (p *RadioNetworkIndicationProxy) SecurityAlgorithmsUpdated(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(type_))
 		_data.WriteInt32(1)
-		if _err := securityAlgorithmUpdate.MarshalParcel(_data); _err != nil {
+		if _err := securityAlgorithmUpdate.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -841,7 +841,7 @@ func (p *RadioNetworkIndicationProxy) SecurityAlgorithmsUpdated(
 				_data.WriteInt32(int32(type_))
 			case 1:
 				_data.WriteInt32(1)
-				if _err := securityAlgorithmUpdate.MarshalParcel(_data); _err != nil {
+				if _err := securityAlgorithmUpdate.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}

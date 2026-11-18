@@ -72,7 +72,7 @@ func (p *MagnificationConnectionCallbackProxy) OnWindowMagnifierBoundsChanged(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(displayId)
 		_data.WriteInt32(1)
-		if _err := bounds.MarshalParcel(_data); _err != nil {
+		if _err := bounds.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -83,7 +83,7 @@ func (p *MagnificationConnectionCallbackProxy) OnWindowMagnifierBoundsChanged(
 				_data.WriteInt32(displayId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := bounds.MarshalParcel(_data); _err != nil {
+				if _err := bounds.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -152,7 +152,7 @@ func (p *MagnificationConnectionCallbackProxy) OnSourceBoundsChanged(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(displayId)
 		_data.WriteInt32(1)
-		if _err := sourceBounds.MarshalParcel(_data); _err != nil {
+		if _err := sourceBounds.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -163,7 +163,7 @@ func (p *MagnificationConnectionCallbackProxy) OnSourceBoundsChanged(
 				_data.WriteInt32(displayId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := sourceBounds.MarshalParcel(_data); _err != nil {
+				if _err := sourceBounds.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}

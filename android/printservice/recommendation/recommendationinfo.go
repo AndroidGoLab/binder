@@ -1,6 +1,7 @@
 package recommendation
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -13,6 +14,7 @@ type RecommendationInfo struct {
 var _ parcel.Parcelable = (*RecommendationInfo)(nil)
 
 func (s *RecommendationInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(-1) // null PackageName

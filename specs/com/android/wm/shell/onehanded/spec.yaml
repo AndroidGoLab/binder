@@ -11,8 +11,12 @@ interfaces:
           oneway: true
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: stopOneHanded
           transaction_code_offset: 1
           oneway: true
           return_type:
             name: void
+            binding:
+                canonical: void

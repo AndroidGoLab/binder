@@ -1,6 +1,7 @@
 package gui
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,6 +16,7 @@ type TrustedPresentationThresholds struct {
 var _ parcel.Parcelable = (*TrustedPresentationThresholds)(nil)
 
 func (s *TrustedPresentationThresholds) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

@@ -1,7 +1,8 @@
 package keystore2
 
 import (
-	drm "github.com/AndroidGoLab/binder/android/hardware/drm"
+	"context"
+	keymint "github.com/AndroidGoLab/binder/android/hardware/security/keymint"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -9,7 +10,7 @@ import (
 
 type KeyMetadata struct {
 	Key                KeyDescriptor
-	KeySecurityLevel   drm.SecurityLevel
+	KeySecurityLevel   keymint.SecurityLevel
 	Authorizations     []Authorization
 	Certificate        []byte
 	CertificateChain   []byte
@@ -19,11 +20,12 @@ type KeyMetadata struct {
 var _ parcel.Parcelable = (*KeyMetadata)(nil)
 
 func (s *KeyMetadata) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.Key.MarshalParcel(p); _err != nil {
+	if _err := s.Key.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(int32(s.KeySecurityLevel))
@@ -33,7 +35,7 @@ func (s *KeyMetadata) MarshalParcel(
 		p.WriteInt32(int32(len(s.Authorizations)))
 		for _, _item := range s.Authorizations {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}
@@ -75,7 +77,7 @@ func (s *KeyMetadata) UnmarshalParcel(
 	if _err != nil {
 		return _err
 	}
-	s.KeySecurityLevel = drm.SecurityLevel(_keySecurityLevelRaw)
+	s.KeySecurityLevel = keymint.SecurityLevel(_keySecurityLevelRaw)
 
 	if p.Position() >= _endPos {
 		parcel.SkipToParcelableEnd(p, _endPos)

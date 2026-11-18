@@ -13,193 +13,311 @@ interfaces:
             - name: connection
               type:
                 name: IAccessibilityServiceConnection
+                binding:
+                    canonical: android.accessibilityservice.IAccessibilityServiceConnection
+                    package: android.accessibilityservice
+                    type: IAccessibilityServiceConnection
               direction: in
             - name: connectionId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: windowToken
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onAccessibilityEvent
           transaction_code_offset: 1
           params:
             - name: event
               type:
                 name: AccessibilityEvent
+                binding:
+                    canonical: android.view.accessibility.AccessibilityEvent
+                    package: android.view.accessibility
+                    type: AccessibilityEvent
               direction: in
             - name: serviceWantsEvent
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onInterrupt
           transaction_code_offset: 2
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onGesture
           transaction_code_offset: 3
           params:
             - name: gestureEvent
               type:
                 name: AccessibilityGestureEvent
+                binding:
+                    canonical: android.accessibilityservice.AccessibilityGestureEvent
+                    package: android.accessibilityservice
+                    type: AccessibilityGestureEvent
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: clearAccessibilityCache
           transaction_code_offset: 4
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onKeyEvent
           transaction_code_offset: 5
           params:
             - name: event
               type:
                 name: KeyEvent
+                binding:
+                    canonical: android.view.KeyEvent
+                    package: android.view
+                    type: KeyEvent
               direction: in
             - name: sequence
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onMagnificationChanged
           transaction_code_offset: 6
           params:
             - name: displayId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: region
               type:
                 name: Region
+                binding:
+                    canonical: android.graphics.Region
+                    package: android.graphics
+                    type: Region
               direction: in
             - name: config
               type:
                 name: MagnificationConfig
+                binding:
+                    canonical: android.accessibilityservice.MagnificationConfig
+                    package: android.accessibilityservice
+                    type: MagnificationConfig
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onMotionEvent
           transaction_code_offset: 7
           params:
             - name: event
               type:
                 name: MotionEvent
+                binding:
+                    canonical: android.view.MotionEvent
+                    package: android.view
+                    type: MotionEvent
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onTouchStateChanged
           transaction_code_offset: 8
           params:
             - name: displayId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: state
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onSoftKeyboardShowModeChanged
           transaction_code_offset: 9
           params:
             - name: showMode
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onPerformGestureResult
           transaction_code_offset: 10
           params:
             - name: sequence
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: completedSuccessfully
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onFingerprintCapturingGesturesChanged
           transaction_code_offset: 11
           params:
             - name: capturing
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onFingerprintGesture
           transaction_code_offset: 12
           params:
             - name: gesture
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onAccessibilityButtonClicked
           transaction_code_offset: 13
           params:
             - name: displayId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onAccessibilityButtonAvailabilityChanged
           transaction_code_offset: 14
           params:
             - name: available
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onSystemActionsChanged
           transaction_code_offset: 15
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: createImeSession
           transaction_code_offset: 16
           params:
             - name: callback
               type:
                 name: IAccessibilityInputMethodSessionCallback
+                binding:
+                    canonical: com.android.internal.inputmethod.IAccessibilityInputMethodSessionCallback
+                    package: com.android.internal.inputmethod
+                    type: IAccessibilityInputMethodSessionCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setImeSessionEnabled
           transaction_code_offset: 17
           params:
             - name: session
               type:
                 name: IAccessibilityInputMethodSession
+                binding:
+                    canonical: com.android.internal.inputmethod.IAccessibilityInputMethodSession
+                    package: com.android.internal.inputmethod
+                    type: IAccessibilityInputMethodSession
               direction: in
             - name: enabled
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: bindInput
           transaction_code_offset: 18
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: unbindInput
           transaction_code_offset: 19
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: startInput
           transaction_code_offset: 20
           params:
             - name: connection
               type:
                 name: IRemoteAccessibilityInputConnection
+                binding:
+                    canonical: com.android.internal.inputmethod.IRemoteAccessibilityInputConnection
+                    package: com.android.internal.inputmethod
+                    type: IRemoteAccessibilityInputConnection
               direction: in
             - name: editorInfo
               type:
                 name: EditorInfo
+                binding:
+                    canonical: android.view.inputmethod.EditorInfo
+                    package: android.view.inputmethod
+                    type: EditorInfo
               direction: in
             - name: restarting
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IAccessibilityServiceConnection
       descriptor: android.accessibilityservice.IAccessibilityServiceConnection
       methods:
@@ -209,45 +327,75 @@ interfaces:
             - name: info
               type:
                 name: AccessibilityServiceInfo
+                binding:
+                    canonical: android.accessibilityservice.AccessibilityServiceInfo
+                    package: android.accessibilityservice
+                    type: AccessibilityServiceInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setAttributionTag
           transaction_code_offset: 1
           params:
             - name: attributionTag
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: findAccessibilityNodeInfoByAccessibilityId
           transaction_code_offset: 2
           params:
             - name: accessibilityWindowId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: accessibilityNodeId
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: interactionId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: callback
               type:
                 name: IAccessibilityInteractionConnectionCallback
+                binding:
+                    canonical: android.view.accessibility.IAccessibilityInteractionConnectionCallback
+                    package: android.view.accessibility
+                    type: IAccessibilityInteractionConnectionCallback
             - name: flags
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: threadId
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: arguments
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
           return_type:
             name: String
+            binding:
+                canonical: String
             is_array: true
         - name: findAccessibilityNodeInfosByText
           transaction_code_offset: 3
@@ -255,23 +403,39 @@ interfaces:
             - name: accessibilityWindowId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: accessibilityNodeId
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: text
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: interactionId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: callback
               type:
                 name: IAccessibilityInteractionConnectionCallback
+                binding:
+                    canonical: android.view.accessibility.IAccessibilityInteractionConnectionCallback
+                    package: android.view.accessibility
+                    type: IAccessibilityInteractionConnectionCallback
             - name: threadId
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: String
+            binding:
+                canonical: String
             is_array: true
         - name: findAccessibilityNodeInfosByViewId
           transaction_code_offset: 4
@@ -279,23 +443,39 @@ interfaces:
             - name: accessibilityWindowId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: accessibilityNodeId
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: viewId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: interactionId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: callback
               type:
                 name: IAccessibilityInteractionConnectionCallback
+                binding:
+                    canonical: android.view.accessibility.IAccessibilityInteractionConnectionCallback
+                    package: android.view.accessibility
+                    type: IAccessibilityInteractionConnectionCallback
             - name: threadId
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: String
+            binding:
+                canonical: String
             is_array: true
         - name: findFocus
           transaction_code_offset: 5
@@ -303,23 +483,39 @@ interfaces:
             - name: accessibilityWindowId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: accessibilityNodeId
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: focusType
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: interactionId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: callback
               type:
                 name: IAccessibilityInteractionConnectionCallback
+                binding:
+                    canonical: android.view.accessibility.IAccessibilityInteractionConnectionCallback
+                    package: android.view.accessibility
+                    type: IAccessibilityInteractionConnectionCallback
             - name: threadId
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: String
+            binding:
+                canonical: String
             is_array: true
         - name: focusSearch
           transaction_code_offset: 6
@@ -327,23 +523,39 @@ interfaces:
             - name: accessibilityWindowId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: accessibilityNodeId
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: direction
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: interactionId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: callback
               type:
                 name: IAccessibilityInteractionConnectionCallback
+                binding:
+                    canonical: android.view.accessibility.IAccessibilityInteractionConnectionCallback
+                    package: android.view.accessibility
+                    type: IAccessibilityInteractionConnectionCallback
             - name: threadId
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: String
+            binding:
+                canonical: String
             is_array: true
         - name: performAccessibilityAction
           transaction_code_offset: 7
@@ -351,61 +563,107 @@ interfaces:
             - name: accessibilityWindowId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: accessibilityNodeId
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: action
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: arguments
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
             - name: interactionId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: callback
               type:
                 name: IAccessibilityInteractionConnectionCallback
+                binding:
+                    canonical: android.view.accessibility.IAccessibilityInteractionConnectionCallback
+                    package: android.view.accessibility
+                    type: IAccessibilityInteractionConnectionCallback
             - name: threadId
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: getWindow
           transaction_code_offset: 8
           params:
             - name: windowId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: AccessibilityWindowInfo
+            binding:
+                canonical: android.view.accessibility.AccessibilityWindowInfo
+                package: android.view.accessibility
+                type: AccessibilityWindowInfo
         - name: getWindows
           transaction_code_offset: 9
           return_type:
             name: AccessibilityWindowInfo.WindowListSparseArray
+            binding:
+                canonical: android.view.accessibility.AccessibilityWindowInfo.WindowListSparseArray
+                package: android.view.accessibility
+                type: AccessibilityWindowInfo.WindowListSparseArray
         - name: getServiceInfo
           transaction_code_offset: 10
           return_type:
             name: AccessibilityServiceInfo
+            binding:
+                canonical: android.accessibilityservice.AccessibilityServiceInfo
+                package: android.accessibilityservice
+                type: AccessibilityServiceInfo
         - name: performGlobalAction
           transaction_code_offset: 11
           params:
             - name: action
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: getSystemActions
           transaction_code_offset: 12
           return_type:
             name: List
+            binding:
+                canonical: List
             type_args:
                 - name: AccessibilityNodeInfo.AccessibilityAction
+                  binding:
+                    canonical: android.view.accessibility.AccessibilityNodeInfo.AccessibilityAction
+                    package: android.view.accessibility
+                    type: AccessibilityNodeInfo.AccessibilityAction
         - name: disableSelf
           transaction_code_offset: 13
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setOnKeyEventResult
           transaction_code_offset: 14
           oneway: true
@@ -413,270 +671,432 @@ interfaces:
             - name: handled
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: sequence
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getMagnificationConfig
           transaction_code_offset: 15
           params:
             - name: displayId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: MagnificationConfig
+            binding:
+                canonical: android.accessibilityservice.MagnificationConfig
+                package: android.accessibilityservice
+                type: MagnificationConfig
         - name: getMagnificationScale
           transaction_code_offset: 16
           params:
             - name: displayId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: float
+            binding:
+                canonical: float
         - name: getMagnificationCenterX
           transaction_code_offset: 17
           params:
             - name: displayId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: float
+            binding:
+                canonical: float
         - name: getMagnificationCenterY
           transaction_code_offset: 18
           params:
             - name: displayId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: float
+            binding:
+                canonical: float
         - name: getMagnificationRegion
           transaction_code_offset: 19
           params:
             - name: displayId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: Region
+            binding:
+                canonical: android.graphics.Region
+                package: android.graphics
+                type: Region
         - name: getCurrentMagnificationRegion
           transaction_code_offset: 20
           params:
             - name: displayId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: Region
+            binding:
+                canonical: android.graphics.Region
+                package: android.graphics
+                type: Region
         - name: resetMagnification
           transaction_code_offset: 21
           params:
             - name: displayId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: animate
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: resetCurrentMagnification
           transaction_code_offset: 22
           params:
             - name: displayId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: animate
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: setMagnificationConfig
           transaction_code_offset: 23
           params:
             - name: displayId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: config
               type:
                 name: MagnificationConfig
+                binding:
+                    canonical: android.accessibilityservice.MagnificationConfig
+                    package: android.accessibilityservice
+                    type: MagnificationConfig
               direction: in
             - name: animate
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: setMagnificationCallbackEnabled
           transaction_code_offset: 24
           params:
             - name: displayId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: enabled
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setSoftKeyboardShowMode
           transaction_code_offset: 25
           params:
             - name: showMode
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: getSoftKeyboardShowMode
           transaction_code_offset: 26
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: setSoftKeyboardCallbackEnabled
           transaction_code_offset: 27
           params:
             - name: enabled
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: switchToInputMethod
           transaction_code_offset: 28
           params:
             - name: imeId
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: setInputMethodEnabled
           transaction_code_offset: 29
           params:
             - name: imeId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: enabled
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: isAccessibilityButtonAvailable
           transaction_code_offset: 30
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: sendGesture
           transaction_code_offset: 31
           params:
             - name: sequence
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: gestureSteps
               type:
                 name: ParceledListSlice
+                binding:
+                    canonical: android.content.pm.ParceledListSlice
+                    package: android.content.pm
+                    type: ParceledListSlice
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: dispatchGesture
           transaction_code_offset: 32
           params:
             - name: sequence
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: gestureSteps
               type:
                 name: ParceledListSlice
+                binding:
+                    canonical: android.content.pm.ParceledListSlice
+                    package: android.content.pm
+                    type: ParceledListSlice
               direction: in
             - name: displayId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: isFingerprintGestureDetectionAvailable
           transaction_code_offset: 33
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: getOverlayWindowToken
           transaction_code_offset: 34
           params:
             - name: displayid
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: IBinder
+            binding:
+                canonical: IBinder
         - name: getWindowIdForLeashToken
           transaction_code_offset: 35
           params:
             - name: token
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: takeScreenshot
           transaction_code_offset: 36
           params:
             - name: displayId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: callback
               type:
                 name: RemoteCallback
+                binding:
+                    canonical: android.os.RemoteCallback
+                    package: android.os
+                    type: RemoteCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: takeScreenshotOfWindow
           transaction_code_offset: 37
           params:
             - name: accessibilityWindowId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: interactionId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: listener
               type:
                 name: ScreenCapture.ScreenCaptureListener
+                binding:
+                    canonical: android.window.ScreenCapture.ScreenCaptureListener
+                    package: android.window
+                    type: ScreenCapture.ScreenCaptureListener
               direction: in
             - name: callback
               type:
                 name: IAccessibilityInteractionConnectionCallback
+                binding:
+                    canonical: android.view.accessibility.IAccessibilityInteractionConnectionCallback
+                    package: android.view.accessibility
+                    type: IAccessibilityInteractionConnectionCallback
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setGestureDetectionPassthroughRegion
           transaction_code_offset: 38
           params:
             - name: displayId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: region
               type:
                 name: Region
+                binding:
+                    canonical: android.graphics.Region
+                    package: android.graphics
+                    type: Region
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setTouchExplorationPassthroughRegion
           transaction_code_offset: 39
           params:
             - name: displayId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: region
               type:
                 name: Region
+                binding:
+                    canonical: android.graphics.Region
+                    package: android.graphics
+                    type: Region
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setFocusAppearance
           transaction_code_offset: 40
           params:
             - name: strokeWidth
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: color
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setCacheEnabled
           transaction_code_offset: 41
           params:
             - name: enabled
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: logTrace
           transaction_code_offset: 42
           oneway: true
@@ -684,158 +1104,260 @@ interfaces:
             - name: timestamp
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: where
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: loggingTypes
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: callingParams
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: processId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: threadId
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: callingUid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: serializedCallingStackInBundle
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setServiceDetectsGesturesEnabled
           transaction_code_offset: 43
           params:
             - name: displayId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: mode
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: requestTouchExploration
           transaction_code_offset: 44
           params:
             - name: displayId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: requestDragging
           transaction_code_offset: 45
           params:
             - name: displayId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: pointerId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: requestDelegating
           transaction_code_offset: 46
           params:
             - name: displayId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onDoubleTap
           transaction_code_offset: 47
           params:
             - name: displayId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onDoubleTapAndHold
           transaction_code_offset: 48
           params:
             - name: displayId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setAnimationScale
           transaction_code_offset: 49
           params:
             - name: scale
               type:
                 name: float
+                binding:
+                    canonical: float
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setInstalledAndEnabledServices
           transaction_code_offset: 50
           params:
             - name: infos
               type:
                 name: List
+                binding:
+                    canonical: List
                 type_args:
                     - name: AccessibilityServiceInfo
+                      binding:
+                        canonical: android.accessibilityservice.AccessibilityServiceInfo
+                        package: android.accessibilityservice
+                        type: AccessibilityServiceInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getInstalledAndEnabledServices
           transaction_code_offset: 51
           return_type:
             name: List
+            binding:
+                canonical: List
             type_args:
                 - name: AccessibilityServiceInfo
+                  binding:
+                    canonical: android.accessibilityservice.AccessibilityServiceInfo
+                    package: android.accessibilityservice
+                    type: AccessibilityServiceInfo
         - name: attachAccessibilityOverlayToDisplay
           transaction_code_offset: 52
           params:
             - name: interactionId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: displayId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: sc
               type:
                 name: SurfaceControl
+                binding:
+                    canonical: android.view.SurfaceControl
+                    package: android.view
+                    type: SurfaceControl
               direction: in
             - name: callback
               type:
                 name: IAccessibilityInteractionConnectionCallback
+                binding:
+                    canonical: android.view.accessibility.IAccessibilityInteractionConnectionCallback
+                    package: android.view.accessibility
+                    type: IAccessibilityInteractionConnectionCallback
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: attachAccessibilityOverlayToWindow
           transaction_code_offset: 53
           params:
             - name: interactionId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: accessibilityWindowId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: sc
               type:
                 name: SurfaceControl
+                binding:
+                    canonical: android.view.SurfaceControl
+                    package: android.view
+                    type: SurfaceControl
               direction: in
             - name: callback
               type:
                 name: IAccessibilityInteractionConnectionCallback
+                binding:
+                    canonical: android.view.accessibility.IAccessibilityInteractionConnectionCallback
+                    package: android.view.accessibility
+                    type: IAccessibilityInteractionConnectionCallback
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: connectBluetoothBrailleDisplay
           transaction_code_offset: 54
           params:
             - name: bluetoothAddress
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: controller
               type:
                 name: IBrailleDisplayController
+                binding:
+                    canonical: android.accessibilityservice.IBrailleDisplayController
+                    package: android.accessibilityservice
+                    type: IBrailleDisplayController
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - JavaPassthrough
         - name: connectUsbBrailleDisplay
@@ -844,24 +1366,42 @@ interfaces:
             - name: usbDevice
               type:
                 name: UsbDevice
+                binding:
+                    canonical: android.hardware.usb.UsbDevice
+                    package: android.hardware.usb
+                    type: UsbDevice
               direction: in
             - name: controller
               type:
                 name: IBrailleDisplayController
+                binding:
+                    canonical: android.accessibilityservice.IBrailleDisplayController
+                    package: android.accessibilityservice
+                    type: IBrailleDisplayController
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setTestBrailleDisplayData
           transaction_code_offset: 56
           params:
             - name: brailleDisplays
               type:
                 name: List
+                binding:
+                    canonical: List
                 type_args:
                     - name: Bundle
+                      binding:
+                        canonical: android.os.Bundle
+                        package: android.os
+                        type: Bundle
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - JavaPassthrough
     - name: IBrailleDisplayConnection
@@ -872,6 +1412,8 @@ interfaces:
           oneway: true
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: write
           transaction_code_offset: 1
           oneway: true
@@ -879,10 +1421,14 @@ interfaces:
             - name: output
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IBrailleDisplayController
       descriptor: android.accessibilityservice.IBrailleDisplayController
       oneway: true
@@ -893,36 +1439,54 @@ interfaces:
             - name: connection
               type:
                 name: IBrailleDisplayConnection
+                binding:
+                    canonical: android.accessibilityservice.IBrailleDisplayConnection
+                    package: android.accessibilityservice
+                    type: IBrailleDisplayConnection
               direction: in
             - name: hidDescriptor
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onConnectionFailed
           transaction_code_offset: 1
           params:
             - name: error
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onInput
           transaction_code_offset: 2
           params:
             - name: input
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onDisconnected
           transaction_code_offset: 3
           return_type:
             name: void
+            binding:
+                canonical: void
 parcelables:
     - name: AccessibilityGestureEvent
       java_wire_format:

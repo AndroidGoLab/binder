@@ -1,6 +1,7 @@
 package network
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -63,6 +64,7 @@ const (
 var _ parcel.Parcelable = (*BarringInfo)(nil)
 
 func (s *BarringInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -72,7 +74,7 @@ func (s *BarringInfo) MarshalParcel(
 		p.WriteInt32(0)
 	} else {
 		p.WriteInt32(1)
-		if _err := s.BarringTypeSpecificInfo.MarshalParcel(p); _err != nil {
+		if _err := s.BarringTypeSpecificInfo.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	}

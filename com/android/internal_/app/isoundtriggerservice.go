@@ -63,40 +63,48 @@ func (p *SoundTriggerServiceProxy) AttachAsOriginator(
 ) (ISoundTriggerSession, error) {
 	var _result ISoundTriggerSession
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISoundTriggerService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISoundTriggerService, MethodISoundTriggerServiceAttachAsOriginator)
 	_compiledDescs := []string{
 		"Landroid/media/permission/Identity;",
-		"LSoundTrigger/ModuleProperties;",
+		"Landroid/hardware/soundtrigger/SoundTrigger$ModuleProperties;",
 		"Landroid/os/IBinder;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := originatorIdentity.MarshalParcel(_data); _err != nil {
+		if _err := originatorIdentity.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(1)
-		if _err := moduleProperties.MarshalParcel(_data); _err != nil {
+		if _err := moduleProperties.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
-		binder.WriteBinderToParcel(ctx, _data, client, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, client, p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := originatorIdentity.MarshalParcel(_data); _err != nil {
+				if _err := originatorIdentity.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := moduleProperties.MarshalParcel(_data); _err != nil {
+				if _err := moduleProperties.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 2:
-				binder.WriteBinderToParcel(ctx, _data, client, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, client, p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -111,16 +119,24 @@ func (p *SoundTriggerServiceProxy) AttachAsOriginator(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
 
-	_handle, _err := _reply.ReadStrongBinder()
+	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
 		return _result, _err
 	}
-	_result = NewSoundTriggerSessionProxy(binder.NewProxyBinder(p.Remote.Transport(), p.Remote.Identity(), _handle))
+	if _binder != nil {
+		_result = NewSoundTriggerSessionProxy(_binder)
+	}
+
 	return _result, nil
 }
 
@@ -133,50 +149,58 @@ func (p *SoundTriggerServiceProxy) AttachAsMiddleman(
 ) (ISoundTriggerSession, error) {
 	var _result ISoundTriggerSession
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISoundTriggerService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISoundTriggerService, MethodISoundTriggerServiceAttachAsMiddleman)
 	_compiledDescs := []string{
 		"Landroid/media/permission/Identity;",
 		"Landroid/media/permission/Identity;",
-		"LSoundTrigger/ModuleProperties;",
+		"Landroid/hardware/soundtrigger/SoundTrigger$ModuleProperties;",
 		"Landroid/os/IBinder;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := middlemanIdentity.MarshalParcel(_data); _err != nil {
+		if _err := middlemanIdentity.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(1)
-		if _err := originatorIdentity.MarshalParcel(_data); _err != nil {
+		if _err := originatorIdentity.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(1)
-		if _err := moduleProperties.MarshalParcel(_data); _err != nil {
+		if _err := moduleProperties.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
-		binder.WriteBinderToParcel(ctx, _data, client, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, client, p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := middlemanIdentity.MarshalParcel(_data); _err != nil {
+				if _err := middlemanIdentity.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := originatorIdentity.MarshalParcel(_data); _err != nil {
+				if _err := originatorIdentity.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 2:
 				_data.WriteInt32(1)
-				if _err := moduleProperties.MarshalParcel(_data); _err != nil {
+				if _err := moduleProperties.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 3:
-				binder.WriteBinderToParcel(ctx, _data, client, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, client, p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -191,16 +215,24 @@ func (p *SoundTriggerServiceProxy) AttachAsMiddleman(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
 
-	_handle, _err := _reply.ReadStrongBinder()
+	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
 		return _result, _err
 	}
-	_result = NewSoundTriggerSessionProxy(binder.NewProxyBinder(p.Remote.Transport(), p.Remote.Identity(), _handle))
+	if _binder != nil {
+		_result = NewSoundTriggerSessionProxy(_binder)
+	}
+
 	return _result, nil
 }
 
@@ -218,7 +250,7 @@ func (p *SoundTriggerServiceProxy) ListModuleProperties(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := originatorIdentity.MarshalParcel(_data); _err != nil {
+		if _err := originatorIdentity.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -227,7 +259,7 @@ func (p *SoundTriggerServiceProxy) ListModuleProperties(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := originatorIdentity.MarshalParcel(_data); _err != nil {
+				if _err := originatorIdentity.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -271,6 +303,7 @@ func (p *SoundTriggerServiceProxy) ListModuleProperties(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -279,6 +312,10 @@ func (p *SoundTriggerServiceProxy) AttachInjection(
 	injection soundtrigger_middleware.ISoundTriggerInjection,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISoundTriggerService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISoundTriggerService, MethodISoundTriggerServiceAttachInjection)
@@ -286,13 +323,17 @@ func (p *SoundTriggerServiceProxy) AttachInjection(
 		"Landroid/media/soundtrigger_middleware/ISoundTriggerInjection;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, injection.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(injection), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, injection.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(injection), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -307,6 +348,11 @@ func (p *SoundTriggerServiceProxy) AttachInjection(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -406,20 +452,33 @@ func (s *SoundTriggerServiceStub) OnTransaction(
 		}
 		var _arg_client binder.IBinder
 		{
-			_clientHandle, _err := _data.ReadStrongBinder()
+			_clientBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_client = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _clientHandle)
+			_arg_client = _clientBinder
 		}
 		_result, _err := s.Impl.AttachAsOriginator(ctx, _arg_originatorIdentity, _arg_moduleProperties, _arg_client)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		binder.WriteBinderToParcel(ctx, _reply, _result.AsBinder(), s.Transport)
+		if _err := binder.WriteBinderToParcel(ctx, _reply, binder.InterfaceBinder(_result), s.Transport); _err != nil {
+			return nil, _err
+		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionISoundTriggerServiceAttachAsMiddleman:
 		var _arg_middlemanIdentity permission.Identity
@@ -460,20 +519,33 @@ func (s *SoundTriggerServiceStub) OnTransaction(
 		}
 		var _arg_client binder.IBinder
 		{
-			_clientHandle, _err := _data.ReadStrongBinder()
+			_clientBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_client = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _clientHandle)
+			_arg_client = _clientBinder
 		}
 		_result, _err := s.Impl.AttachAsMiddleman(ctx, _arg_middlemanIdentity, _arg_originatorIdentity, _arg_moduleProperties, _arg_client)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		binder.WriteBinderToParcel(ctx, _reply, _result.AsBinder(), s.Transport)
+		if _err := binder.WriteBinderToParcel(ctx, _reply, binder.InterfaceBinder(_result), s.Transport); _err != nil {
+			return nil, _err
+		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionISoundTriggerServiceListModuleProperties:
 		var _arg_originatorIdentity permission.Identity
@@ -501,7 +573,7 @@ func (s *SoundTriggerServiceStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -510,19 +582,32 @@ func (s *SoundTriggerServiceStub) OnTransaction(
 	case TransactionISoundTriggerServiceAttachInjection:
 		var _arg_injection soundtrigger_middleware.ISoundTriggerInjection
 		{
-			_injectionHandle, _err := _data.ReadStrongBinder()
+			_injectionBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_injection = soundtrigger_middleware.NewSoundTriggerInjectionProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _injectionHandle))
+			if _injectionBinder != nil {
+				_arg_injection = soundtrigger_middleware.NewSoundTriggerInjectionProxy(_injectionBinder)
+			}
 		}
 		_err := s.Impl.AttachInjection(ctx, _arg_injection)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionISoundTriggerServiceSetInPhoneCallState:
 		_arg_isInPhoneCall, _err := _data.ReadBool()

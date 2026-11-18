@@ -69,7 +69,7 @@ func (p *CryptoPluginProxy) Decrypt(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := args.MarshalParcel(_data); _err != nil {
+		if _err := args.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -78,7 +78,7 @@ func (p *CryptoPluginProxy) Decrypt(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := args.MarshalParcel(_data); _err != nil {
+				if _err := args.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -104,6 +104,7 @@ func (p *CryptoPluginProxy) Decrypt(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -152,6 +153,7 @@ func (p *CryptoPluginProxy) GetLogMessages(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -244,6 +246,7 @@ func (p *CryptoPluginProxy) RequiresSecureDecoderComponent(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -301,7 +304,7 @@ func (p *CryptoPluginProxy) SetSharedBufferBase(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := base.MarshalParcel(_data); _err != nil {
+		if _err := base.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -310,7 +313,7 @@ func (p *CryptoPluginProxy) SetSharedBufferBase(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := base.MarshalParcel(_data); _err != nil {
+				if _err := base.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -394,7 +397,7 @@ func (s *CryptoPluginStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}

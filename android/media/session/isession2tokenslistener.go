@@ -3,6 +3,7 @@ package session
 import (
 	"context"
 	"fmt"
+	types "github.com/AndroidGoLab/binder/android/media/types"
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -21,7 +22,7 @@ const (
 
 type ISession2TokensListener interface {
 	AsBinder() binder.IBinder
-	OnSession2TokensChanged(ctx context.Context, tokens []any) error
+	OnSession2TokensChanged(ctx context.Context, tokens []types.Session2Token) error
 }
 
 type Session2TokensListenerProxy struct {
@@ -42,8 +43,11 @@ var _ ISession2TokensListener = (*Session2TokensListenerProxy)(nil)
 
 func (p *Session2TokensListenerProxy) OnSession2TokensChanged(
 	ctx context.Context,
-	tokens []any,
+	tokens []types.Session2Token,
 ) error {
+	if len(tokens) != 0 {
+		return fmt.Errorf("android.media.Session2Token tokens: %w", parcel.ErrIncompleteCodec)
+	}
 	_data := parcel.New()
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISession2TokensListener)
@@ -55,7 +59,7 @@ func (p *Session2TokensListenerProxy) OnSession2TokensChanged(
 		if tokens == nil {
 			_data.WriteInt32(-1)
 		} else {
-			_data.WriteInt32(int32(len(tokens)))
+			_data.WriteInt32(0)
 		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
@@ -65,7 +69,7 @@ func (p *Session2TokensListenerProxy) OnSession2TokensChanged(
 				if tokens == nil {
 					_data.WriteInt32(-1)
 				} else {
-					_data.WriteInt32(int32(len(tokens)))
+					_data.WriteInt32(0)
 				}
 			}
 		}
@@ -104,17 +108,17 @@ func (s *Session2TokensListenerStub) OnTransaction(
 
 	switch code {
 	case TransactionISession2TokensListenerOnSession2TokensChanged:
-		var _arg_tokens []any
+		var _arg_tokens []types.Session2Token
 		{
-			_count, _err := _data.ReadInt32()
+			_marker, _err := _data.ReadInt32()
 			if _err != nil {
 				return nil, _err
 			}
-			if _count > 1000000 {
-				return nil, fmt.Errorf("array count too large: %d", _count)
+			if _marker != -1 && _marker != 0 {
+				return nil, fmt.Errorf("android.media.Session2Token _arg_tokens: %w", parcel.ErrIncompleteCodec)
 			}
-			if _count >= 0 {
-				_arg_tokens = make([]any, _count)
+			if _marker == 0 {
+				_arg_tokens = []types.Session2Token{}
 			}
 		}
 		_err := s.Impl.OnSession2TokensChanged(ctx, _arg_tokens)
@@ -128,7 +132,7 @@ func (s *Session2TokensListenerStub) OnTransaction(
 // provide to NewSession2TokensListenerStub. It contains only the business methods,
 // without AsBinder (which is provided by the stub itself).
 type ISession2TokensListenerServer interface {
-	OnSession2TokensChanged(ctx context.Context, tokens []any) error
+	OnSession2TokensChanged(ctx context.Context, tokens []types.Session2Token) error
 }
 
 type session2TokensListenerStubWrapper struct {
@@ -142,7 +146,7 @@ func (w *session2TokensListenerStubWrapper) AsBinder() binder.IBinder {
 
 func (w *session2TokensListenerStubWrapper) OnSession2TokensChanged(
 	ctx context.Context,
-	tokens []any,
+	tokens []types.Session2Token,
 ) error {
 	return w.impl.OnSession2TokensChanged(ctx, tokens)
 }

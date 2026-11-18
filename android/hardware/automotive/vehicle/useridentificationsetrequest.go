@@ -1,6 +1,7 @@
 package vehicle
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -16,12 +17,13 @@ type UserIdentificationSetRequest struct {
 var _ parcel.Parcelable = (*UserIdentificationSetRequest)(nil)
 
 func (s *UserIdentificationSetRequest) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(s.RequestId)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.UserInfo.MarshalParcel(p); _err != nil {
+	if _err := s.UserInfo.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(s.NumberAssociations)
@@ -31,7 +33,7 @@ func (s *UserIdentificationSetRequest) MarshalParcel(
 		p.WriteInt32(int32(len(s.Associations)))
 		for _, _item := range s.Associations {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}

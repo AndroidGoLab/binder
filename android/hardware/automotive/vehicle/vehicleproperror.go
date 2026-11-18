@@ -1,6 +1,7 @@
 package vehicle
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,6 +16,7 @@ type VehiclePropError struct {
 var _ parcel.Parcelable = (*VehiclePropError)(nil)
 
 func (s *VehiclePropError) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

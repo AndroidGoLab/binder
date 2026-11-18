@@ -1,6 +1,7 @@
 package c2
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -16,6 +17,7 @@ type IGraphicBufferAllocatorDescription struct {
 var _ parcel.Parcelable = (*IGraphicBufferAllocatorDescription)(nil)
 
 func (s *IGraphicBufferAllocatorDescription) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

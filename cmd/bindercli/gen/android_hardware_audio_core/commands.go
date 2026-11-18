@@ -21,11 +21,13 @@ import (
 
 	common2 "github.com/AndroidGoLab/binder/android/hardware/audio/common"
 	"github.com/AndroidGoLab/binder/android/hardware/audio/core"
+	"github.com/AndroidGoLab/binder/android/hardware/audio/effect"
 	"github.com/AndroidGoLab/binder/android/media/audio/common"
 )
 
 // Register adds all generated commands for this AIDL package to root.
 func Register(root *cobra.Command) {
+	root.AddCommand(newCmdAndroidHardwareAudioCoreIBluetooth())
 	root.AddCommand(newCmdAndroidHardwareAudioCoreIBluetoothA2dp())
 	root.AddCommand(newCmdAndroidHardwareAudioCoreIBluetoothLe())
 	root.AddCommand(newCmdAndroidHardwareAudioCoreIConfig())
@@ -36,6 +38,123 @@ func Register(root *cobra.Command) {
 	root.AddCommand(newCmdAndroidHardwareAudioCoreIStreamOut())
 	root.AddCommand(newCmdAndroidHardwareAudioCoreIStreamOutEventCallback())
 	root.AddCommand(newCmdAndroidHardwareAudioCoreITelephony())
+}
+
+func newCmdAndroidHardwareAudioCoreIBluetooth() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "android.hardware.audio.core.IBluetooth",
+		Short: "android.hardware.audio.core.IBluetooth methods",
+	}
+
+	cmd.AddCommand(newCmdAndroidHardwareAudioCoreIBluetooth_SetScoConfig())
+	cmd.AddCommand(newCmdAndroidHardwareAudioCoreIBluetooth_SetHfpConfig())
+
+	return cmd
+}
+
+func newCmdAndroidHardwareAudioCoreIBluetooth_SetScoConfig() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-sco-config",
+		Short: "Call SetScoConfig(config IBluetoothScoConfig) -> IBluetoothScoConfig",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.hardware.audio.core.IBluetooth")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := core.NewBluetoothProxy(svc)
+
+			var flagConfig core.IBluetoothScoConfig
+			flagConfig.IsEnabled.Value, _ = cmd.Flags().GetBool("config-is-enabled-value")
+			flagConfig.IsNrecEnabled.Value, _ = cmd.Flags().GetBool("config-is-nrec-enabled-value")
+			_config_mode, _ := cmd.Flags().GetInt32("config-mode")
+			flagConfig.Mode = core.IBluetoothScoConfigMode(_config_mode)
+			flagConfig.DebugName, _ = cmd.Flags().GetString("config-debug-name")
+
+			result, err := svcProxy.SetScoConfig(ctx, flagConfig)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Bool("config-is-enabled-value", false, "config-is-enabled.Value (bool)")
+	cmd.Flags().Bool("config-is-nrec-enabled-value", false, "config-is-nrec-enabled.Value (bool)")
+	cmd.Flags().Int32("config-mode", 0, "config.Mode (enum)")
+	cmd.Flags().String("config-debug-name", "", "config.DebugName (string)")
+
+	return cmd
+}
+
+func newCmdAndroidHardwareAudioCoreIBluetooth_SetHfpConfig() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-hfp-config",
+		Short: "Call SetHfpConfig(config IBluetoothHfpConfig) -> IBluetoothHfpConfig",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.hardware.audio.core.IBluetooth")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := core.NewBluetoothProxy(svc)
+
+			var flagConfig core.IBluetoothHfpConfig
+			flagConfig.IsEnabled.Value, _ = cmd.Flags().GetBool("config-is-enabled-value")
+			flagConfig.SampleRate.Value, _ = cmd.Flags().GetInt32("config-sample-rate-value")
+			flagConfig.Volume.Value, _ = cmd.Flags().GetFloat32("config-volume-value")
+
+			result, err := svcProxy.SetHfpConfig(ctx, flagConfig)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Bool("config-is-enabled-value", false, "config-is-enabled.Value (bool)")
+	cmd.Flags().Int32("config-sample-rate-value", 0, "config-sample-rate.Value (int32)")
+	cmd.Flags().Float32("config-volume-value", 0, "config-volume.Value (float32)")
+
+	return cmd
 }
 
 func newCmdAndroidHardwareAudioCoreIBluetoothA2dp() *cobra.Command {
@@ -567,6 +686,8 @@ func newCmdAndroidHardwareAudioCoreIModule() *cobra.Command {
 	cmd.AddCommand(newCmdAndroidHardwareAudioCoreIModule_GetAudioPorts())
 	cmd.AddCommand(newCmdAndroidHardwareAudioCoreIModule_GetAudioRoutes())
 	cmd.AddCommand(newCmdAndroidHardwareAudioCoreIModule_GetAudioRoutesForAudioPort())
+	cmd.AddCommand(newCmdAndroidHardwareAudioCoreIModule_OpenInputStream())
+	cmd.AddCommand(newCmdAndroidHardwareAudioCoreIModule_OpenOutputStream())
 	cmd.AddCommand(newCmdAndroidHardwareAudioCoreIModule_GetSupportedPlaybackRateFactors())
 	cmd.AddCommand(newCmdAndroidHardwareAudioCoreIModule_SetAudioPatch())
 	cmd.AddCommand(newCmdAndroidHardwareAudioCoreIModule_SetAudioPortConfig())
@@ -580,11 +701,14 @@ func newCmdAndroidHardwareAudioCoreIModule() *cobra.Command {
 	cmd.AddCommand(newCmdAndroidHardwareAudioCoreIModule_SetMicMute())
 	cmd.AddCommand(newCmdAndroidHardwareAudioCoreIModule_GetMicrophones())
 	cmd.AddCommand(newCmdAndroidHardwareAudioCoreIModule_UpdateAudioMode())
+	cmd.AddCommand(newCmdAndroidHardwareAudioCoreIModule_UpdateScreenRotation())
 	cmd.AddCommand(newCmdAndroidHardwareAudioCoreIModule_UpdateScreenState())
 	cmd.AddCommand(newCmdAndroidHardwareAudioCoreIModule_GetSoundDose())
 	cmd.AddCommand(newCmdAndroidHardwareAudioCoreIModule_GenerateHwAvSyncId())
 	cmd.AddCommand(newCmdAndroidHardwareAudioCoreIModule_GetVendorParameters())
 	cmd.AddCommand(newCmdAndroidHardwareAudioCoreIModule_SetVendorParameters())
+	cmd.AddCommand(newCmdAndroidHardwareAudioCoreIModule_AddDeviceEffect())
+	cmd.AddCommand(newCmdAndroidHardwareAudioCoreIModule_RemoveDeviceEffect())
 	cmd.AddCommand(newCmdAndroidHardwareAudioCoreIModule_GetMmapPolicyInfos())
 	cmd.AddCommand(newCmdAndroidHardwareAudioCoreIModule_SupportsVariableLatency())
 	cmd.AddCommand(newCmdAndroidHardwareAudioCoreIModule_GetAAudioMixerBurstCount())
@@ -849,6 +973,8 @@ func newCmdAndroidHardwareAudioCoreIModule_ConnectExternalDevice() *cobra.Comman
 					return fmt.Errorf("invalid JSON for templateIdAndAdditionalData-profiles: %w", _err)
 				}
 			}
+			_templateIdAndAdditionalData_flags_tag, _ := cmd.Flags().GetInt32("templateIdAndAdditionalData-flags-tag")
+			flagTemplateIdAndAdditionalData.Flags.Tag = common.AudioIoFlagsTag(_templateIdAndAdditionalData_flags_tag)
 			flagTemplateIdAndAdditionalData.Flags.Input, _ = cmd.Flags().GetInt32("templateIdAndAdditionalData-flags-input")
 			flagTemplateIdAndAdditionalData.Flags.Output, _ = cmd.Flags().GetInt32("templateIdAndAdditionalData-flags-output")
 			if _templateIdAndAdditionalData_extra_audio_descriptors, _ := cmd.Flags().GetString("templateIdAndAdditionalData-extra-audio-descriptors"); _templateIdAndAdditionalData_extra_audio_descriptors != "" {
@@ -861,6 +987,8 @@ func newCmdAndroidHardwareAudioCoreIModule_ConnectExternalDevice() *cobra.Comman
 					return fmt.Errorf("invalid JSON for templateIdAndAdditionalData-gains: %w", _err)
 				}
 			}
+			_templateIdAndAdditionalData_ext_tag, _ := cmd.Flags().GetInt32("templateIdAndAdditionalData-ext-tag")
+			flagTemplateIdAndAdditionalData.Ext.Tag = common.AudioPortExtTag(_templateIdAndAdditionalData_ext_tag)
 			flagTemplateIdAndAdditionalData.Ext.Unspecified, _ = cmd.Flags().GetBool("templateIdAndAdditionalData-ext-unspecified")
 			if _templateIdAndAdditionalData_ext_device_device_type, _ := cmd.Flags().GetString("templateIdAndAdditionalData-ext-device-device-type"); _templateIdAndAdditionalData_ext_device_device_type != "" {
 				if _err := json.Unmarshal([]byte(_templateIdAndAdditionalData_ext_device_device_type), &flagTemplateIdAndAdditionalData.Ext.Device.Device.Type); _err != nil {
@@ -881,6 +1009,8 @@ func newCmdAndroidHardwareAudioCoreIModule_ConnectExternalDevice() *cobra.Comman
 			flagTemplateIdAndAdditionalData.Ext.Device.EncapsulationModes, _ = cmd.Flags().GetInt32("templateIdAndAdditionalData-ext-device-encapsulation-modes")
 			flagTemplateIdAndAdditionalData.Ext.Device.EncapsulationMetadataTypes, _ = cmd.Flags().GetInt32("templateIdAndAdditionalData-ext-device-encapsulation-metadata-types")
 			flagTemplateIdAndAdditionalData.Ext.Mix.Handle, _ = cmd.Flags().GetInt32("templateIdAndAdditionalData-ext-mix-handle")
+			_templateIdAndAdditionalData_ext_mix_usecase_tag, _ := cmd.Flags().GetInt32("templateIdAndAdditionalData-ext-mix-usecase-tag")
+			flagTemplateIdAndAdditionalData.Ext.Mix.Usecase.Tag = common.AudioPortMixExtUseCaseTag(_templateIdAndAdditionalData_ext_mix_usecase_tag)
 			flagTemplateIdAndAdditionalData.Ext.Mix.Usecase.Unspecified, _ = cmd.Flags().GetBool("templateIdAndAdditionalData-ext-mix-usecase-unspecified")
 			_templateIdAndAdditionalData_ext_mix_usecase_stream, _ := cmd.Flags().GetInt32("templateIdAndAdditionalData-ext-mix-usecase-stream")
 			flagTemplateIdAndAdditionalData.Ext.Mix.Usecase.Stream = common.AudioStreamType(_templateIdAndAdditionalData_ext_mix_usecase_stream)
@@ -907,10 +1037,12 @@ func newCmdAndroidHardwareAudioCoreIModule_ConnectExternalDevice() *cobra.Comman
 	cmd.Flags().Int32("templateIdAndAdditionalData-id", 0, "templateIdAndAdditionalData.Id (int32)")
 	cmd.Flags().String("templateIdAndAdditionalData-name", "", "templateIdAndAdditionalData.Name (string)")
 	cmd.Flags().String("templateIdAndAdditionalData-profiles", "", "templateIdAndAdditionalData.Profiles (JSON)")
+	cmd.Flags().Int32("templateIdAndAdditionalData-flags-tag", 0, "templateIdAndAdditionalData-flags.Tag (enum)")
 	cmd.Flags().Int32("templateIdAndAdditionalData-flags-input", 0, "templateIdAndAdditionalData-flags.Input (int32)")
 	cmd.Flags().Int32("templateIdAndAdditionalData-flags-output", 0, "templateIdAndAdditionalData-flags.Output (int32)")
 	cmd.Flags().String("templateIdAndAdditionalData-extra-audio-descriptors", "", "templateIdAndAdditionalData.ExtraAudioDescriptors (JSON)")
 	cmd.Flags().String("templateIdAndAdditionalData-gains", "", "templateIdAndAdditionalData.Gains (JSON)")
+	cmd.Flags().Int32("templateIdAndAdditionalData-ext-tag", 0, "templateIdAndAdditionalData-ext.Tag (enum)")
 	cmd.Flags().Bool("templateIdAndAdditionalData-ext-unspecified", false, "templateIdAndAdditionalData-ext.Unspecified (bool)")
 	cmd.Flags().String("templateIdAndAdditionalData-ext-device-device-type", "", "templateIdAndAdditionalData-ext-device-device-type (JSON)")
 	cmd.Flags().String("templateIdAndAdditionalData-ext-device-device-address", "", "templateIdAndAdditionalData-ext-device-device-address (JSON)")
@@ -919,6 +1051,7 @@ func newCmdAndroidHardwareAudioCoreIModule_ConnectExternalDevice() *cobra.Comman
 	cmd.Flags().Int32("templateIdAndAdditionalData-ext-device-encapsulation-modes", 0, "templateIdAndAdditionalData-ext-device.EncapsulationModes (int32)")
 	cmd.Flags().Int32("templateIdAndAdditionalData-ext-device-encapsulation-metadata-types", 0, "templateIdAndAdditionalData-ext-device.EncapsulationMetadataTypes (int32)")
 	cmd.Flags().Int32("templateIdAndAdditionalData-ext-mix-handle", 0, "templateIdAndAdditionalData-ext-mix.Handle (int32)")
+	cmd.Flags().Int32("templateIdAndAdditionalData-ext-mix-usecase-tag", 0, "templateIdAndAdditionalData-ext-mix-usecase.Tag (enum)")
 	cmd.Flags().Bool("templateIdAndAdditionalData-ext-mix-usecase-unspecified", false, "templateIdAndAdditionalData-ext-mix-usecase.Unspecified (bool)")
 	cmd.Flags().Int32("templateIdAndAdditionalData-ext-mix-usecase-stream", 0, "templateIdAndAdditionalData-ext-mix-usecase.Stream (enum)")
 	cmd.Flags().Int32("templateIdAndAdditionalData-ext-mix-usecase-source", 0, "templateIdAndAdditionalData-ext-mix-usecase.Source (enum)")
@@ -1252,10 +1385,180 @@ func newCmdAndroidHardwareAudioCoreIModule_GetAudioRoutesForAudioPort() *cobra.C
 	return cmd
 }
 
+func newCmdAndroidHardwareAudioCoreIModule_OpenInputStream() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "open-input-stream",
+		Short: "Call OpenInputStream(args IModuleOpenInputStreamArguments) -> IModuleOpenInputStreamReturn",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.hardware.audio.core.IModule")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := core.NewModuleProxy(svc)
+
+			var flagArgs core.IModuleOpenInputStreamArguments
+			flagArgs.PortConfigId, _ = cmd.Flags().GetInt32("args-port-config-id")
+			if _args_sink_metadata_tracks, _ := cmd.Flags().GetString("args-sink-metadata-tracks"); _args_sink_metadata_tracks != "" {
+				if _err := json.Unmarshal([]byte(_args_sink_metadata_tracks), &flagArgs.SinkMetadata.Tracks); _err != nil {
+					return fmt.Errorf("invalid JSON for args-sink-metadata-tracks: %w", _err)
+				}
+			}
+			flagArgs.BufferSizeFrames, _ = cmd.Flags().GetInt64("args-buffer-size-frames")
+
+			result, err := svcProxy.OpenInputStream(ctx, flagArgs)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("args-port-config-id", 0, "args.PortConfigId (int32)")
+	cmd.Flags().String("args-sink-metadata-tracks", "", "args-sink-metadata.Tracks (JSON)")
+	cmd.Flags().Int64("args-buffer-size-frames", 0, "args.BufferSizeFrames (int64)")
+
+	return cmd
+}
+
+func newCmdAndroidHardwareAudioCoreIModule_OpenOutputStream() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "open-output-stream",
+		Short: "Call OpenOutputStream(args IModuleOpenOutputStreamArguments) -> IModuleOpenOutputStreamReturn",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.hardware.audio.core.IModule")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := core.NewModuleProxy(svc)
+
+			var flagArgs core.IModuleOpenOutputStreamArguments
+			flagArgs.PortConfigId, _ = cmd.Flags().GetInt32("args-port-config-id")
+			if _args_source_metadata_tracks, _ := cmd.Flags().GetString("args-source-metadata-tracks"); _args_source_metadata_tracks != "" {
+				if _err := json.Unmarshal([]byte(_args_source_metadata_tracks), &flagArgs.SourceMetadata.Tracks); _err != nil {
+					return fmt.Errorf("invalid JSON for args-source-metadata-tracks: %w", _err)
+				}
+			}
+			flagArgs.OffloadInfo.Base.SampleRate, _ = cmd.Flags().GetInt32("args-offload-info-base-sample-rate")
+			_args_offload_info_base_channel_mask_tag, _ := cmd.Flags().GetInt32("args-offload-info-base-channel-mask-tag")
+			flagArgs.OffloadInfo.Base.ChannelMask.Tag = common.AudioChannelLayoutTag(_args_offload_info_base_channel_mask_tag)
+			flagArgs.OffloadInfo.Base.ChannelMask.None, _ = cmd.Flags().GetInt32("args-offload-info-base-channel-mask-none")
+			flagArgs.OffloadInfo.Base.ChannelMask.Invalid, _ = cmd.Flags().GetInt32("args-offload-info-base-channel-mask-invalid")
+			flagArgs.OffloadInfo.Base.ChannelMask.IndexMask, _ = cmd.Flags().GetInt32("args-offload-info-base-channel-mask-index-mask")
+			flagArgs.OffloadInfo.Base.ChannelMask.LayoutMask, _ = cmd.Flags().GetInt32("args-offload-info-base-channel-mask-layout-mask")
+			flagArgs.OffloadInfo.Base.ChannelMask.VoiceMask, _ = cmd.Flags().GetInt32("args-offload-info-base-channel-mask-voice-mask")
+			_args_offload_info_base_format_type, _ := cmd.Flags().GetInt32("args-offload-info-base-format-type")
+			flagArgs.OffloadInfo.Base.Format.Type = common.AudioFormatType(_args_offload_info_base_format_type)
+			_args_offload_info_base_format_pcm, _ := cmd.Flags().GetInt32("args-offload-info-base-format-pcm")
+			flagArgs.OffloadInfo.Base.Format.Pcm = common.PcmType(_args_offload_info_base_format_pcm)
+			flagArgs.OffloadInfo.Base.Format.Encoding, _ = cmd.Flags().GetString("args-offload-info-base-format-encoding")
+			_args_offload_info_stream_type, _ := cmd.Flags().GetInt32("args-offload-info-stream-type")
+			flagArgs.OffloadInfo.StreamType = common.AudioStreamType(_args_offload_info_stream_type)
+			flagArgs.OffloadInfo.BitRatePerSecond, _ = cmd.Flags().GetInt32("args-offload-info-bit-rate-per-second")
+			flagArgs.OffloadInfo.DurationUs, _ = cmd.Flags().GetInt64("args-offload-info-duration-us")
+			flagArgs.OffloadInfo.HasVideo, _ = cmd.Flags().GetBool("args-offload-info-has-video")
+			flagArgs.OffloadInfo.IsStreaming, _ = cmd.Flags().GetBool("args-offload-info-is-streaming")
+			flagArgs.OffloadInfo.BitWidth, _ = cmd.Flags().GetInt32("args-offload-info-bit-width")
+			flagArgs.OffloadInfo.OffloadBufferSize, _ = cmd.Flags().GetInt32("args-offload-info-offload-buffer-size")
+			_args_offload_info_usage, _ := cmd.Flags().GetInt32("args-offload-info-usage")
+			flagArgs.OffloadInfo.Usage = common.AudioUsage(_args_offload_info_usage)
+			_args_offload_info_encapsulation_mode, _ := cmd.Flags().GetInt32("args-offload-info-encapsulation-mode")
+			flagArgs.OffloadInfo.EncapsulationMode = common.AudioEncapsulationMode(_args_offload_info_encapsulation_mode)
+			flagArgs.OffloadInfo.ContentId, _ = cmd.Flags().GetInt32("args-offload-info-content-id")
+			flagArgs.OffloadInfo.SyncId, _ = cmd.Flags().GetInt32("args-offload-info-sync-id")
+			flagArgs.BufferSizeFrames, _ = cmd.Flags().GetInt64("args-buffer-size-frames")
+			if _args_callback, _ := cmd.Flags().GetString("args-callback"); _args_callback != "" {
+				if _err := json.Unmarshal([]byte(_args_callback), &flagArgs.Callback); _err != nil {
+					return fmt.Errorf("invalid JSON for args-callback: %w", _err)
+				}
+			}
+			if _args_event_callback, _ := cmd.Flags().GetString("args-event-callback"); _args_event_callback != "" {
+				if _err := json.Unmarshal([]byte(_args_event_callback), &flagArgs.EventCallback); _err != nil {
+					return fmt.Errorf("invalid JSON for args-event-callback: %w", _err)
+				}
+			}
+
+			result, err := svcProxy.OpenOutputStream(ctx, flagArgs)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("args-port-config-id", 0, "args.PortConfigId (int32)")
+	cmd.Flags().String("args-source-metadata-tracks", "", "args-source-metadata.Tracks (JSON)")
+	cmd.Flags().Int32("args-offload-info-base-sample-rate", 0, "args-offload-info-base.SampleRate (int32)")
+	cmd.Flags().Int32("args-offload-info-base-channel-mask-tag", 0, "args-offload-info-base-channel-mask.Tag (enum)")
+	cmd.Flags().Int32("args-offload-info-base-channel-mask-none", 0, "args-offload-info-base-channel-mask.None (int32)")
+	cmd.Flags().Int32("args-offload-info-base-channel-mask-invalid", 0, "args-offload-info-base-channel-mask.Invalid (int32)")
+	cmd.Flags().Int32("args-offload-info-base-channel-mask-index-mask", 0, "args-offload-info-base-channel-mask.IndexMask (int32)")
+	cmd.Flags().Int32("args-offload-info-base-channel-mask-layout-mask", 0, "args-offload-info-base-channel-mask.LayoutMask (int32)")
+	cmd.Flags().Int32("args-offload-info-base-channel-mask-voice-mask", 0, "args-offload-info-base-channel-mask.VoiceMask (int32)")
+	cmd.Flags().Int32("args-offload-info-base-format-type", 0, "args-offload-info-base-format.Type (enum)")
+	cmd.Flags().Int32("args-offload-info-base-format-pcm", 0, "args-offload-info-base-format.Pcm (enum)")
+	cmd.Flags().String("args-offload-info-base-format-encoding", "", "args-offload-info-base-format.Encoding (string)")
+	cmd.Flags().Int32("args-offload-info-stream-type", 0, "args-offload-info.StreamType (enum)")
+	cmd.Flags().Int32("args-offload-info-bit-rate-per-second", 0, "args-offload-info.BitRatePerSecond (int32)")
+	cmd.Flags().Int64("args-offload-info-duration-us", 0, "args-offload-info.DurationUs (int64)")
+	cmd.Flags().Bool("args-offload-info-has-video", false, "args-offload-info.HasVideo (bool)")
+	cmd.Flags().Bool("args-offload-info-is-streaming", false, "args-offload-info.IsStreaming (bool)")
+	cmd.Flags().Int32("args-offload-info-bit-width", 0, "args-offload-info.BitWidth (int32)")
+	cmd.Flags().Int32("args-offload-info-offload-buffer-size", 0, "args-offload-info.OffloadBufferSize (int32)")
+	cmd.Flags().Int32("args-offload-info-usage", 0, "args-offload-info.Usage (enum)")
+	cmd.Flags().Int32("args-offload-info-encapsulation-mode", 0, "args-offload-info.EncapsulationMode (enum)")
+	cmd.Flags().Int32("args-offload-info-content-id", 0, "args-offload-info.ContentId (int32)")
+	cmd.Flags().Int32("args-offload-info-sync-id", 0, "args-offload-info.SyncId (int32)")
+	cmd.Flags().Int64("args-buffer-size-frames", 0, "args.BufferSizeFrames (int64)")
+	cmd.Flags().String("args-callback", "", "args.Callback (JSON)")
+	cmd.Flags().String("args-event-callback", "", "args.EventCallback (JSON)")
+
+	return cmd
+}
+
 func newCmdAndroidHardwareAudioCoreIModule_GetSupportedPlaybackRateFactors() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "get-supported-playback-rate-factors",
-		Short: "Call GetSupportedPlaybackRateFactors() -> SupportedPlaybackRateFactors",
+		Short: "Call GetSupportedPlaybackRateFactors() -> IModuleSupportedPlaybackRateFactors",
 		RunE: func(cmd *cobra.Command, args []string) error {
 			ctx := context.Background()
 
@@ -1404,6 +1707,8 @@ func newCmdAndroidHardwareAudioCoreIModule_SetAudioPortConfig() *cobra.Command {
 			flagRequested.Id, _ = cmd.Flags().GetInt32("requested-id")
 			flagRequested.PortId, _ = cmd.Flags().GetInt32("requested-port-id")
 			flagRequested.SampleRate.Value, _ = cmd.Flags().GetInt32("requested-sample-rate-value")
+			_requested_channel_mask_tag, _ := cmd.Flags().GetInt32("requested-channel-mask-tag")
+			flagRequested.ChannelMask.Tag = common.AudioChannelLayoutTag(_requested_channel_mask_tag)
 			flagRequested.ChannelMask.None, _ = cmd.Flags().GetInt32("requested-channel-mask-none")
 			flagRequested.ChannelMask.Invalid, _ = cmd.Flags().GetInt32("requested-channel-mask-invalid")
 			flagRequested.ChannelMask.IndexMask, _ = cmd.Flags().GetInt32("requested-channel-mask-index-mask")
@@ -1416,6 +1721,8 @@ func newCmdAndroidHardwareAudioCoreIModule_SetAudioPortConfig() *cobra.Command {
 			flagRequested.Format.Encoding, _ = cmd.Flags().GetString("requested-format-encoding")
 			flagRequested.Gain.Index, _ = cmd.Flags().GetInt32("requested-gain-index")
 			flagRequested.Gain.Mode, _ = cmd.Flags().GetInt32("requested-gain-mode")
+			_requested_gain_channel_mask_tag, _ := cmd.Flags().GetInt32("requested-gain-channel-mask-tag")
+			flagRequested.Gain.ChannelMask.Tag = common.AudioChannelLayoutTag(_requested_gain_channel_mask_tag)
 			flagRequested.Gain.ChannelMask.None, _ = cmd.Flags().GetInt32("requested-gain-channel-mask-none")
 			flagRequested.Gain.ChannelMask.Invalid, _ = cmd.Flags().GetInt32("requested-gain-channel-mask-invalid")
 			flagRequested.Gain.ChannelMask.IndexMask, _ = cmd.Flags().GetInt32("requested-gain-channel-mask-index-mask")
@@ -1431,8 +1738,12 @@ func newCmdAndroidHardwareAudioCoreIModule_SetAudioPortConfig() *cobra.Command {
 				}
 			}
 			flagRequested.Gain.RampDurationMs, _ = cmd.Flags().GetInt32("requested-gain-ramp-duration-ms")
+			_requested_flags_tag, _ := cmd.Flags().GetInt32("requested-flags-tag")
+			flagRequested.Flags.Tag = common.AudioIoFlagsTag(_requested_flags_tag)
 			flagRequested.Flags.Input, _ = cmd.Flags().GetInt32("requested-flags-input")
 			flagRequested.Flags.Output, _ = cmd.Flags().GetInt32("requested-flags-output")
+			_requested_ext_tag, _ := cmd.Flags().GetInt32("requested-ext-tag")
+			flagRequested.Ext.Tag = common.AudioPortExtTag(_requested_ext_tag)
 			flagRequested.Ext.Unspecified, _ = cmd.Flags().GetBool("requested-ext-unspecified")
 			if _requested_ext_device_device_type, _ := cmd.Flags().GetString("requested-ext-device-device-type"); _requested_ext_device_device_type != "" {
 				if _err := json.Unmarshal([]byte(_requested_ext_device_device_type), &flagRequested.Ext.Device.Device.Type); _err != nil {
@@ -1453,6 +1764,8 @@ func newCmdAndroidHardwareAudioCoreIModule_SetAudioPortConfig() *cobra.Command {
 			flagRequested.Ext.Device.EncapsulationModes, _ = cmd.Flags().GetInt32("requested-ext-device-encapsulation-modes")
 			flagRequested.Ext.Device.EncapsulationMetadataTypes, _ = cmd.Flags().GetInt32("requested-ext-device-encapsulation-metadata-types")
 			flagRequested.Ext.Mix.Handle, _ = cmd.Flags().GetInt32("requested-ext-mix-handle")
+			_requested_ext_mix_usecase_tag, _ := cmd.Flags().GetInt32("requested-ext-mix-usecase-tag")
+			flagRequested.Ext.Mix.Usecase.Tag = common.AudioPortMixExtUseCaseTag(_requested_ext_mix_usecase_tag)
 			flagRequested.Ext.Mix.Usecase.Unspecified, _ = cmd.Flags().GetBool("requested-ext-mix-usecase-unspecified")
 			_requested_ext_mix_usecase_stream, _ := cmd.Flags().GetInt32("requested-ext-mix-usecase-stream")
 			flagRequested.Ext.Mix.Usecase.Stream = common.AudioStreamType(_requested_ext_mix_usecase_stream)
@@ -1480,6 +1793,7 @@ func newCmdAndroidHardwareAudioCoreIModule_SetAudioPortConfig() *cobra.Command {
 	cmd.Flags().Int32("requested-id", 0, "requested.Id (int32)")
 	cmd.Flags().Int32("requested-port-id", 0, "requested.PortId (int32)")
 	cmd.Flags().Int32("requested-sample-rate-value", 0, "requested-sample-rate.Value (int32)")
+	cmd.Flags().Int32("requested-channel-mask-tag", 0, "requested-channel-mask.Tag (enum)")
 	cmd.Flags().Int32("requested-channel-mask-none", 0, "requested-channel-mask.None (int32)")
 	cmd.Flags().Int32("requested-channel-mask-invalid", 0, "requested-channel-mask.Invalid (int32)")
 	cmd.Flags().Int32("requested-channel-mask-index-mask", 0, "requested-channel-mask.IndexMask (int32)")
@@ -1490,6 +1804,7 @@ func newCmdAndroidHardwareAudioCoreIModule_SetAudioPortConfig() *cobra.Command {
 	cmd.Flags().String("requested-format-encoding", "", "requested-format.Encoding (string)")
 	cmd.Flags().Int32("requested-gain-index", 0, "requested-gain.Index (int32)")
 	cmd.Flags().Int32("requested-gain-mode", 0, "requested-gain.Mode (int32)")
+	cmd.Flags().Int32("requested-gain-channel-mask-tag", 0, "requested-gain-channel-mask.Tag (enum)")
 	cmd.Flags().Int32("requested-gain-channel-mask-none", 0, "requested-gain-channel-mask.None (int32)")
 	cmd.Flags().Int32("requested-gain-channel-mask-invalid", 0, "requested-gain-channel-mask.Invalid (int32)")
 	cmd.Flags().Int32("requested-gain-channel-mask-index-mask", 0, "requested-gain-channel-mask.IndexMask (int32)")
@@ -1497,8 +1812,10 @@ func newCmdAndroidHardwareAudioCoreIModule_SetAudioPortConfig() *cobra.Command {
 	cmd.Flags().Int32("requested-gain-channel-mask-voice-mask", 0, "requested-gain-channel-mask.VoiceMask (int32)")
 	cmd.Flags().String("requested-gain-values", "", "requested-gain.Values (comma-separated int32)")
 	cmd.Flags().Int32("requested-gain-ramp-duration-ms", 0, "requested-gain.RampDurationMs (int32)")
+	cmd.Flags().Int32("requested-flags-tag", 0, "requested-flags.Tag (enum)")
 	cmd.Flags().Int32("requested-flags-input", 0, "requested-flags.Input (int32)")
 	cmd.Flags().Int32("requested-flags-output", 0, "requested-flags.Output (int32)")
+	cmd.Flags().Int32("requested-ext-tag", 0, "requested-ext.Tag (enum)")
 	cmd.Flags().Bool("requested-ext-unspecified", false, "requested-ext.Unspecified (bool)")
 	cmd.Flags().String("requested-ext-device-device-type", "", "requested-ext-device-device-type (JSON)")
 	cmd.Flags().String("requested-ext-device-device-address", "", "requested-ext-device-device-address (JSON)")
@@ -1507,6 +1824,7 @@ func newCmdAndroidHardwareAudioCoreIModule_SetAudioPortConfig() *cobra.Command {
 	cmd.Flags().Int32("requested-ext-device-encapsulation-modes", 0, "requested-ext-device.EncapsulationModes (int32)")
 	cmd.Flags().Int32("requested-ext-device-encapsulation-metadata-types", 0, "requested-ext-device.EncapsulationMetadataTypes (int32)")
 	cmd.Flags().Int32("requested-ext-mix-handle", 0, "requested-ext-mix.Handle (int32)")
+	cmd.Flags().Int32("requested-ext-mix-usecase-tag", 0, "requested-ext-mix-usecase.Tag (enum)")
 	cmd.Flags().Bool("requested-ext-mix-usecase-unspecified", false, "requested-ext-mix-usecase.Unspecified (bool)")
 	cmd.Flags().Int32("requested-ext-mix-usecase-stream", 0, "requested-ext-mix-usecase.Stream (enum)")
 	cmd.Flags().Int32("requested-ext-mix-usecase-source", 0, "requested-ext-mix-usecase.Source (enum)")
@@ -1991,6 +2309,57 @@ func newCmdAndroidHardwareAudioCoreIModule_UpdateAudioMode() *cobra.Command {
 	return cmd
 }
 
+func newCmdAndroidHardwareAudioCoreIModule_UpdateScreenRotation() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "update-screen-rotation",
+		Short: "Call UpdateScreenRotation(rotation IModuleScreenRotation)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.hardware.audio.core.IModule")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := core.NewModuleProxy(svc)
+
+			flagRotationRaw, err := cmd.Flags().GetInt32("rotation")
+			if err != nil {
+				return fmt.Errorf("reading flag rotation: %w", err)
+			}
+			flagRotation := core.IModuleScreenRotation(flagRotationRaw)
+
+			err = svcProxy.UpdateScreenRotation(ctx, flagRotation)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("rotation", 0, "rotation (IModuleScreenRotation enum)")
+	_ = cmd.MarkFlagRequired("rotation")
+
+	return cmd
+}
+
 func newCmdAndroidHardwareAudioCoreIModule_UpdateScreenState() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "update-screen-state",
@@ -2240,6 +2609,130 @@ func newCmdAndroidHardwareAudioCoreIModule_SetVendorParameters() *cobra.Command 
 	_ = cmd.MarkFlagRequired("parameters")
 	cmd.Flags().Bool("async", false, "async (bool)")
 	_ = cmd.MarkFlagRequired("async")
+
+	return cmd
+}
+
+func newCmdAndroidHardwareAudioCoreIModule_AddDeviceEffect() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "add-device-effect",
+		Short: "Call AddDeviceEffect(portConfigId int32, effect IEffect)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.hardware.audio.core.IModule")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := core.NewModuleProxy(svc)
+
+			flagPortConfigId, err := cmd.Flags().GetInt32("portConfigId")
+			if err != nil {
+				return fmt.Errorf("reading flag portConfigId: %w", err)
+			}
+
+			flagEffectName, err := cmd.Flags().GetString("effect")
+			if err != nil {
+				return fmt.Errorf("reading flag effect: %w", err)
+			}
+			flagEffectBinder, err := conn.GetService(ctx, flagEffectName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for effect: %w", flagEffectName, err)
+			}
+			var flagEffect effect.IEffect = effect.NewEffectProxy(flagEffectBinder)
+
+			err = svcProxy.AddDeviceEffect(ctx, flagPortConfigId, flagEffect)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("portConfigId", 0, "portConfigId (int32)")
+	_ = cmd.MarkFlagRequired("portConfigId")
+	cmd.Flags().String("effect", "", "effect (service name for IEffect)")
+	_ = cmd.MarkFlagRequired("effect")
+
+	return cmd
+}
+
+func newCmdAndroidHardwareAudioCoreIModule_RemoveDeviceEffect() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "remove-device-effect",
+		Short: "Call RemoveDeviceEffect(portConfigId int32, effect IEffect)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.hardware.audio.core.IModule")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := core.NewModuleProxy(svc)
+
+			flagPortConfigId, err := cmd.Flags().GetInt32("portConfigId")
+			if err != nil {
+				return fmt.Errorf("reading flag portConfigId: %w", err)
+			}
+
+			flagEffectName, err := cmd.Flags().GetString("effect")
+			if err != nil {
+				return fmt.Errorf("reading flag effect: %w", err)
+			}
+			flagEffectBinder, err := conn.GetService(ctx, flagEffectName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for effect: %w", flagEffectName, err)
+			}
+			var flagEffect effect.IEffect = effect.NewEffectProxy(flagEffectBinder)
+
+			err = svcProxy.RemoveDeviceEffect(ctx, flagPortConfigId, flagEffect)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("portConfigId", 0, "portConfigId (int32)")
+	_ = cmd.MarkFlagRequired("portConfigId")
+	cmd.Flags().String("effect", "", "effect (service name for IEffect)")
+	_ = cmd.MarkFlagRequired("effect")
 
 	return cmd
 }
@@ -2627,6 +3120,8 @@ func newCmdAndroidHardwareAudioCoreIStreamCommon() *cobra.Command {
 	cmd.AddCommand(newCmdAndroidHardwareAudioCoreIStreamCommon_UpdateHwAvSyncId())
 	cmd.AddCommand(newCmdAndroidHardwareAudioCoreIStreamCommon_GetVendorParameters())
 	cmd.AddCommand(newCmdAndroidHardwareAudioCoreIStreamCommon_SetVendorParameters())
+	cmd.AddCommand(newCmdAndroidHardwareAudioCoreIStreamCommon_AddEffect())
+	cmd.AddCommand(newCmdAndroidHardwareAudioCoreIStreamCommon_RemoveEffect())
 
 	return cmd
 }
@@ -2884,6 +3379,116 @@ func newCmdAndroidHardwareAudioCoreIStreamCommon_SetVendorParameters() *cobra.Co
 	return cmd
 }
 
+func newCmdAndroidHardwareAudioCoreIStreamCommon_AddEffect() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "add-effect",
+		Short: "Call AddEffect(effect IEffect)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.hardware.audio.core.IStreamCommon")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := core.NewStreamCommonProxy(svc)
+
+			flagEffectName, err := cmd.Flags().GetString("effect")
+			if err != nil {
+				return fmt.Errorf("reading flag effect: %w", err)
+			}
+			flagEffectBinder, err := conn.GetService(ctx, flagEffectName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for effect: %w", flagEffectName, err)
+			}
+			var flagEffect effect.IEffect = effect.NewEffectProxy(flagEffectBinder)
+
+			err = svcProxy.AddEffect(ctx, flagEffect)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("effect", "", "effect (service name for IEffect)")
+	_ = cmd.MarkFlagRequired("effect")
+
+	return cmd
+}
+
+func newCmdAndroidHardwareAudioCoreIStreamCommon_RemoveEffect() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "remove-effect",
+		Short: "Call RemoveEffect(effect IEffect)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.hardware.audio.core.IStreamCommon")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := core.NewStreamCommonProxy(svc)
+
+			flagEffectName, err := cmd.Flags().GetString("effect")
+			if err != nil {
+				return fmt.Errorf("reading flag effect: %w", err)
+			}
+			flagEffectBinder, err := conn.GetService(ctx, flagEffectName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for effect: %w", flagEffectName, err)
+			}
+			var flagEffect effect.IEffect = effect.NewEffectProxy(flagEffectBinder)
+
+			err = svcProxy.RemoveEffect(ctx, flagEffect)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("effect", "", "effect (service name for IEffect)")
+	_ = cmd.MarkFlagRequired("effect")
+
+	return cmd
+}
+
 func newCmdAndroidHardwareAudioCoreIStreamIn() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "android.hardware.audio.core.IStreamIn",
@@ -2893,8 +3498,10 @@ func newCmdAndroidHardwareAudioCoreIStreamIn() *cobra.Command {
 	cmd.AddCommand(newCmdAndroidHardwareAudioCoreIStreamIn_GetStreamCommon())
 	cmd.AddCommand(newCmdAndroidHardwareAudioCoreIStreamIn_GetActiveMicrophones())
 	cmd.AddCommand(newCmdAndroidHardwareAudioCoreIStreamIn_GetMicrophoneDirection())
+	cmd.AddCommand(newCmdAndroidHardwareAudioCoreIStreamIn_SetMicrophoneDirection())
 	cmd.AddCommand(newCmdAndroidHardwareAudioCoreIStreamIn_GetMicrophoneFieldDimension())
 	cmd.AddCommand(newCmdAndroidHardwareAudioCoreIStreamIn_SetMicrophoneFieldDimension())
+	cmd.AddCommand(newCmdAndroidHardwareAudioCoreIStreamIn_UpdateMetadata())
 	cmd.AddCommand(newCmdAndroidHardwareAudioCoreIStreamIn_GetHwGain())
 	cmd.AddCommand(newCmdAndroidHardwareAudioCoreIStreamIn_SetHwGain())
 
@@ -2990,7 +3597,7 @@ func newCmdAndroidHardwareAudioCoreIStreamIn_GetActiveMicrophones() *cobra.Comma
 func newCmdAndroidHardwareAudioCoreIStreamIn_GetMicrophoneDirection() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "get-microphone-direction",
-		Short: "Call GetMicrophoneDirection() -> MicrophoneDirection",
+		Short: "Call GetMicrophoneDirection() -> IStreamInMicrophoneDirection",
 		RunE: func(cmd *cobra.Command, args []string) error {
 			ctx := context.Background()
 
@@ -3026,6 +3633,57 @@ func newCmdAndroidHardwareAudioCoreIStreamIn_GetMicrophoneDirection() *cobra.Com
 	}
 
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidHardwareAudioCoreIStreamIn_SetMicrophoneDirection() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-microphone-direction",
+		Short: "Call SetMicrophoneDirection(direction IStreamInMicrophoneDirection)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.hardware.audio.core.IStreamIn")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := core.NewStreamInProxy(svc)
+
+			flagDirectionRaw, err := cmd.Flags().GetInt32("direction")
+			if err != nil {
+				return fmt.Errorf("reading flag direction: %w", err)
+			}
+			flagDirection := core.IStreamInMicrophoneDirection(flagDirectionRaw)
+
+			err = svcProxy.SetMicrophoneDirection(ctx, flagDirection)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("direction", 0, "direction (IStreamInMicrophoneDirection enum)")
+	_ = cmd.MarkFlagRequired("direction")
 
 	return cmd
 }
@@ -3119,6 +3777,57 @@ func newCmdAndroidHardwareAudioCoreIStreamIn_SetMicrophoneFieldDimension() *cobr
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 	cmd.Flags().Float32("zoom", 0, "zoom (float32)")
 	_ = cmd.MarkFlagRequired("zoom")
+
+	return cmd
+}
+
+func newCmdAndroidHardwareAudioCoreIStreamIn_UpdateMetadata() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "update-metadata",
+		Short: "Call UpdateMetadata(sinkMetadata SinkMetadata)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.hardware.audio.core.IStreamIn")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := core.NewStreamInProxy(svc)
+
+			var flagSinkMetadata common2.SinkMetadata
+			if _sinkMetadata_tracks, _ := cmd.Flags().GetString("sinkMetadata-tracks"); _sinkMetadata_tracks != "" {
+				if _err := json.Unmarshal([]byte(_sinkMetadata_tracks), &flagSinkMetadata.Tracks); _err != nil {
+					return fmt.Errorf("invalid JSON for sinkMetadata-tracks: %w", _err)
+				}
+			}
+
+			err = svcProxy.UpdateMetadata(ctx, flagSinkMetadata)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("sinkMetadata-tracks", "", "sinkMetadata.Tracks (JSON)")
 
 	return cmd
 }
@@ -3240,8 +3949,11 @@ func newCmdAndroidHardwareAudioCoreIStreamOut() *cobra.Command {
 	cmd.AddCommand(newCmdAndroidHardwareAudioCoreIStreamOut_GetAudioDescriptionMixLevel())
 	cmd.AddCommand(newCmdAndroidHardwareAudioCoreIStreamOut_SetAudioDescriptionMixLevel())
 	cmd.AddCommand(newCmdAndroidHardwareAudioCoreIStreamOut_GetDualMonoMode())
+	cmd.AddCommand(newCmdAndroidHardwareAudioCoreIStreamOut_SetDualMonoMode())
 	cmd.AddCommand(newCmdAndroidHardwareAudioCoreIStreamOut_GetRecommendedLatencyModes())
+	cmd.AddCommand(newCmdAndroidHardwareAudioCoreIStreamOut_SetLatencyMode())
 	cmd.AddCommand(newCmdAndroidHardwareAudioCoreIStreamOut_GetPlaybackRateParameters())
+	cmd.AddCommand(newCmdAndroidHardwareAudioCoreIStreamOut_SetPlaybackRateParameters())
 	cmd.AddCommand(newCmdAndroidHardwareAudioCoreIStreamOut_SelectPresentation())
 
 	return cmd
@@ -3369,6 +4081,8 @@ func newCmdAndroidHardwareAudioCoreIStreamOut_UpdateOffloadMetadata() *cobra.Com
 
 			var flagOffloadMetadata common2.AudioOffloadMetadata
 			flagOffloadMetadata.SampleRate, _ = cmd.Flags().GetInt32("offloadMetadata-sample-rate")
+			_offloadMetadata_channel_mask_tag, _ := cmd.Flags().GetInt32("offloadMetadata-channel-mask-tag")
+			flagOffloadMetadata.ChannelMask.Tag = common.AudioChannelLayoutTag(_offloadMetadata_channel_mask_tag)
 			flagOffloadMetadata.ChannelMask.None, _ = cmd.Flags().GetInt32("offloadMetadata-channel-mask-none")
 			flagOffloadMetadata.ChannelMask.Invalid, _ = cmd.Flags().GetInt32("offloadMetadata-channel-mask-invalid")
 			flagOffloadMetadata.ChannelMask.IndexMask, _ = cmd.Flags().GetInt32("offloadMetadata-channel-mask-index-mask")
@@ -3392,6 +4106,7 @@ func newCmdAndroidHardwareAudioCoreIStreamOut_UpdateOffloadMetadata() *cobra.Com
 
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 	cmd.Flags().Int32("offloadMetadata-sample-rate", 0, "offloadMetadata.SampleRate (int32)")
+	cmd.Flags().Int32("offloadMetadata-channel-mask-tag", 0, "offloadMetadata-channel-mask.Tag (enum)")
 	cmd.Flags().Int32("offloadMetadata-channel-mask-none", 0, "offloadMetadata-channel-mask.None (int32)")
 	cmd.Flags().Int32("offloadMetadata-channel-mask-invalid", 0, "offloadMetadata-channel-mask.Invalid (int32)")
 	cmd.Flags().Int32("offloadMetadata-channel-mask-index-mask", 0, "offloadMetadata-channel-mask.IndexMask (int32)")
@@ -3643,6 +4358,57 @@ func newCmdAndroidHardwareAudioCoreIStreamOut_GetDualMonoMode() *cobra.Command {
 	return cmd
 }
 
+func newCmdAndroidHardwareAudioCoreIStreamOut_SetDualMonoMode() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-dual-mono-mode",
+		Short: "Call SetDualMonoMode(mode AudioDualMonoMode)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.hardware.audio.core.IStreamOut")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := core.NewStreamOutProxy(svc)
+
+			flagModeRaw, err := cmd.Flags().GetInt32("mode")
+			if err != nil {
+				return fmt.Errorf("reading flag mode: %w", err)
+			}
+			flagMode := common.AudioDualMonoMode(flagModeRaw)
+
+			err = svcProxy.SetDualMonoMode(ctx, flagMode)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("mode", 0, "mode (AudioDualMonoMode enum)")
+	_ = cmd.MarkFlagRequired("mode")
+
+	return cmd
+}
+
 func newCmdAndroidHardwareAudioCoreIStreamOut_GetRecommendedLatencyModes() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "get-recommended-latency-modes",
@@ -3686,6 +4452,57 @@ func newCmdAndroidHardwareAudioCoreIStreamOut_GetRecommendedLatencyModes() *cobr
 	return cmd
 }
 
+func newCmdAndroidHardwareAudioCoreIStreamOut_SetLatencyMode() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-latency-mode",
+		Short: "Call SetLatencyMode(mode AudioLatencyMode)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.hardware.audio.core.IStreamOut")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := core.NewStreamOutProxy(svc)
+
+			flagModeRaw, err := cmd.Flags().GetInt32("mode")
+			if err != nil {
+				return fmt.Errorf("reading flag mode: %w", err)
+			}
+			flagMode := common.AudioLatencyMode(flagModeRaw)
+
+			err = svcProxy.SetLatencyMode(ctx, flagMode)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("mode", 0, "mode (AudioLatencyMode enum)")
+	_ = cmd.MarkFlagRequired("mode")
+
+	return cmd
+}
+
 func newCmdAndroidHardwareAudioCoreIStreamOut_GetPlaybackRateParameters() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "get-playback-rate-parameters",
@@ -3725,6 +4542,61 @@ func newCmdAndroidHardwareAudioCoreIStreamOut_GetPlaybackRateParameters() *cobra
 	}
 
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidHardwareAudioCoreIStreamOut_SetPlaybackRateParameters() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-playback-rate-parameters",
+		Short: "Call SetPlaybackRateParameters(playbackRate AudioPlaybackRate)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.hardware.audio.core.IStreamOut")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := core.NewStreamOutProxy(svc)
+
+			var flagPlaybackRate common.AudioPlaybackRate
+			flagPlaybackRate.Speed, _ = cmd.Flags().GetFloat32("playbackRate-speed")
+			flagPlaybackRate.Pitch, _ = cmd.Flags().GetFloat32("playbackRate-pitch")
+			_playbackRate_timestretch_mode, _ := cmd.Flags().GetInt32("playbackRate-timestretch-mode")
+			flagPlaybackRate.TimestretchMode = common.AudioPlaybackRateTimestretchMode(_playbackRate_timestretch_mode)
+			_playbackRate_fallback_mode, _ := cmd.Flags().GetInt32("playbackRate-fallback-mode")
+			flagPlaybackRate.FallbackMode = common.AudioPlaybackRateTimestretchFallbackMode(_playbackRate_fallback_mode)
+
+			err = svcProxy.SetPlaybackRateParameters(ctx, flagPlaybackRate)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Float32("playbackRate-speed", 0, "playbackRate.Speed (float32)")
+	cmd.Flags().Float32("playbackRate-pitch", 0, "playbackRate.Pitch (float32)")
+	cmd.Flags().Int32("playbackRate-timestretch-mode", 0, "playbackRate.TimestretchMode (enum)")
+	cmd.Flags().Int32("playbackRate-fallback-mode", 0, "playbackRate.FallbackMode (enum)")
 
 	return cmd
 }
@@ -3916,6 +4788,7 @@ func newCmdAndroidHardwareAudioCoreITelephony() *cobra.Command {
 
 	cmd.AddCommand(newCmdAndroidHardwareAudioCoreITelephony_GetSupportedAudioModes())
 	cmd.AddCommand(newCmdAndroidHardwareAudioCoreITelephony_SwitchAudioMode())
+	cmd.AddCommand(newCmdAndroidHardwareAudioCoreITelephony_SetTelecomConfig())
 
 	return cmd
 }
@@ -4010,6 +4883,58 @@ func newCmdAndroidHardwareAudioCoreITelephony_SwitchAudioMode() *cobra.Command {
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 	cmd.Flags().Int32("mode", 0, "mode (AudioMode enum)")
 	_ = cmd.MarkFlagRequired("mode")
+
+	return cmd
+}
+
+func newCmdAndroidHardwareAudioCoreITelephony_SetTelecomConfig() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-telecom-config",
+		Short: "Call SetTelecomConfig(config ITelephonyTelecomConfig) -> ITelephonyTelecomConfig",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.hardware.audio.core.ITelephony")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := core.NewTelephonyProxy(svc)
+
+			var flagConfig core.ITelephonyTelecomConfig
+			flagConfig.VoiceVolume.Value, _ = cmd.Flags().GetFloat32("config-voice-volume-value")
+			_config_tty_mode, _ := cmd.Flags().GetInt32("config-tty-mode")
+			flagConfig.TtyMode = core.ITelephonyTelecomConfigTtyMode(_config_tty_mode)
+			flagConfig.IsHacEnabled.Value, _ = cmd.Flags().GetBool("config-is-hac-enabled-value")
+
+			result, err := svcProxy.SetTelecomConfig(ctx, flagConfig)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Float32("config-voice-volume-value", 0, "config-voice-volume.Value (float32)")
+	cmd.Flags().Int32("config-tty-mode", 0, "config.TtyMode (enum)")
+	cmd.Flags().Bool("config-is-hac-enabled-value", false, "config-is-hac-enabled.Value (bool)")
 
 	return cmd
 }

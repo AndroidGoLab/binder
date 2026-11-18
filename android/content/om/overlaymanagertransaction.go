@@ -1,6 +1,7 @@
 package om
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -19,6 +20,7 @@ type OverlayManagerTransaction struct {
 var _ parcel.Parcelable = (*OverlayManagerTransaction)(nil)
 
 func (s *OverlayManagerTransaction) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.Size)

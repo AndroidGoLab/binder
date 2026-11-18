@@ -191,7 +191,7 @@ func (p *AccountManagerProxy) GetPassword(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := account.MarshalParcel(_data); _err != nil {
+		if _err := account.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -200,7 +200,7 @@ func (p *AccountManagerProxy) GetPassword(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := account.MarshalParcel(_data); _err != nil {
+				if _err := account.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -226,6 +226,7 @@ func (p *AccountManagerProxy) GetPassword(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -245,7 +246,7 @@ func (p *AccountManagerProxy) GetUserData(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := account.MarshalParcel(_data); _err != nil {
+		if _err := account.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(key)
@@ -255,7 +256,7 @@ func (p *AccountManagerProxy) GetUserData(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := account.MarshalParcel(_data); _err != nil {
+				if _err := account.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -283,6 +284,7 @@ func (p *AccountManagerProxy) GetUserData(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -347,6 +349,7 @@ func (p *AccountManagerProxy) GetAuthenticatorTypes(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -421,6 +424,7 @@ func (p *AccountManagerProxy) GetAccountsForPackage(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -495,6 +499,7 @@ func (p *AccountManagerProxy) GetAccountsByTypeForPackage(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -568,6 +573,7 @@ func (p *AccountManagerProxy) GetAccountsAsUser(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -579,6 +585,10 @@ func (p *AccountManagerProxy) HasFeatures(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountManager, MethodIAccountManagerHasFeatures)
@@ -590,9 +600,11 @@ func (p *AccountManagerProxy) HasFeatures(
 		"Ljava/lang/String;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, response.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(1)
-		if _err := account.MarshalParcel(_data); _err != nil {
+		if _err := account.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		if features == nil {
@@ -610,10 +622,12 @@ func (p *AccountManagerProxy) HasFeatures(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, response.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := account.MarshalParcel(_data); _err != nil {
+				if _err := account.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
@@ -643,6 +657,11 @@ func (p *AccountManagerProxy) HasFeatures(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -659,6 +678,10 @@ func (p *AccountManagerProxy) GetAccountByTypeAndFeatures(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountManager, MethodIAccountManagerGetAccountByTypeAndFeatures)
@@ -669,7 +692,9 @@ func (p *AccountManagerProxy) GetAccountByTypeAndFeatures(
 		"Ljava/lang/String;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, response.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteString16(accountType)
 		if features == nil {
 			_data.WriteInt32(-1)
@@ -685,7 +710,9 @@ func (p *AccountManagerProxy) GetAccountByTypeAndFeatures(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, response.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteString16(accountType)
 			case 2:
@@ -713,6 +740,11 @@ func (p *AccountManagerProxy) GetAccountByTypeAndFeatures(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -729,6 +761,10 @@ func (p *AccountManagerProxy) GetAccountsByFeatures(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountManager, MethodIAccountManagerGetAccountsByFeatures)
@@ -739,7 +775,9 @@ func (p *AccountManagerProxy) GetAccountsByFeatures(
 		"Ljava/lang/String;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, response.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteString16(accountType)
 		if features == nil {
 			_data.WriteInt32(-1)
@@ -755,7 +793,9 @@ func (p *AccountManagerProxy) GetAccountsByFeatures(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, response.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteString16(accountType)
 			case 2:
@@ -783,6 +823,11 @@ func (p *AccountManagerProxy) GetAccountsByFeatures(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -811,12 +856,12 @@ func (p *AccountManagerProxy) AddAccountExplicitly(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := account.MarshalParcel(_data); _err != nil {
+		if _err := account.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(password)
 		_data.WriteInt32(1)
-		if _err := extras.MarshalParcel(_data); _err != nil {
+		if _err := extras.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(_identity.PackageName)
@@ -826,14 +871,14 @@ func (p *AccountManagerProxy) AddAccountExplicitly(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := account.MarshalParcel(_data); _err != nil {
+				if _err := account.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
 				_data.WriteString16(password)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := extras.MarshalParcel(_data); _err != nil {
+				if _err := extras.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 3:
@@ -861,6 +906,7 @@ func (p *AccountManagerProxy) AddAccountExplicitly(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -872,6 +918,10 @@ func (p *AccountManagerProxy) RemoveAccountAsUser(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountManager, MethodIAccountManagerRemoveAccountAsUser)
@@ -882,9 +932,11 @@ func (p *AccountManagerProxy) RemoveAccountAsUser(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, response.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(1)
-		if _err := account.MarshalParcel(_data); _err != nil {
+		if _err := account.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteBool(expectActivityLaunch)
@@ -894,10 +946,12 @@ func (p *AccountManagerProxy) RemoveAccountAsUser(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, response.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := account.MarshalParcel(_data); _err != nil {
+				if _err := account.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
@@ -918,6 +972,11 @@ func (p *AccountManagerProxy) RemoveAccountAsUser(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -940,7 +999,7 @@ func (p *AccountManagerProxy) RemoveAccountExplicitly(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := account.MarshalParcel(_data); _err != nil {
+		if _err := account.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -949,7 +1008,7 @@ func (p *AccountManagerProxy) RemoveAccountExplicitly(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := account.MarshalParcel(_data); _err != nil {
+				if _err := account.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -975,6 +1034,7 @@ func (p *AccountManagerProxy) RemoveAccountExplicitly(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -986,6 +1046,10 @@ func (p *AccountManagerProxy) CopyAccountToUser(
 	userTo int32,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountManager, MethodIAccountManagerCopyAccountToUser)
@@ -996,9 +1060,11 @@ func (p *AccountManagerProxy) CopyAccountToUser(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, response.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(1)
-		if _err := account.MarshalParcel(_data); _err != nil {
+		if _err := account.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(userFrom)
@@ -1008,10 +1074,12 @@ func (p *AccountManagerProxy) CopyAccountToUser(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, response.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := account.MarshalParcel(_data); _err != nil {
+				if _err := account.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
@@ -1032,6 +1100,11 @@ func (p *AccountManagerProxy) CopyAccountToUser(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1102,7 +1175,7 @@ func (p *AccountManagerProxy) PeekAuthToken(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := account.MarshalParcel(_data); _err != nil {
+		if _err := account.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(authTokenType)
@@ -1112,7 +1185,7 @@ func (p *AccountManagerProxy) PeekAuthToken(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := account.MarshalParcel(_data); _err != nil {
+				if _err := account.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -1140,6 +1213,7 @@ func (p *AccountManagerProxy) PeekAuthToken(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1160,7 +1234,7 @@ func (p *AccountManagerProxy) SetAuthToken(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := account.MarshalParcel(_data); _err != nil {
+		if _err := account.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(authTokenType)
@@ -1171,7 +1245,7 @@ func (p *AccountManagerProxy) SetAuthToken(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := account.MarshalParcel(_data); _err != nil {
+				if _err := account.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -1215,7 +1289,7 @@ func (p *AccountManagerProxy) SetPassword(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := account.MarshalParcel(_data); _err != nil {
+		if _err := account.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(password)
@@ -1225,7 +1299,7 @@ func (p *AccountManagerProxy) SetPassword(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := account.MarshalParcel(_data); _err != nil {
+				if _err := account.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -1265,7 +1339,7 @@ func (p *AccountManagerProxy) ClearPassword(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := account.MarshalParcel(_data); _err != nil {
+		if _err := account.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -1274,7 +1348,7 @@ func (p *AccountManagerProxy) ClearPassword(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := account.MarshalParcel(_data); _err != nil {
+				if _err := account.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1316,7 +1390,7 @@ func (p *AccountManagerProxy) SetUserData(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := account.MarshalParcel(_data); _err != nil {
+		if _err := account.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(key)
@@ -1327,7 +1401,7 @@ func (p *AccountManagerProxy) SetUserData(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := account.MarshalParcel(_data); _err != nil {
+				if _err := account.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -1375,7 +1449,7 @@ func (p *AccountManagerProxy) UpdateAppPermission(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := account.MarshalParcel(_data); _err != nil {
+		if _err := account.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(authTokenType)
@@ -1387,7 +1461,7 @@ func (p *AccountManagerProxy) UpdateAppPermission(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := account.MarshalParcel(_data); _err != nil {
+				if _err := account.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -1428,6 +1502,10 @@ func (p *AccountManagerProxy) GetAuthToken(
 	options os.Bundle,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountManager, MethodIAccountManagerGetAuthToken)
@@ -1440,16 +1518,18 @@ func (p *AccountManagerProxy) GetAuthToken(
 		"Landroid/os/Bundle;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, response.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(1)
-		if _err := account.MarshalParcel(_data); _err != nil {
+		if _err := account.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(authTokenType)
 		_data.WriteBool(notifyOnAuthFailure)
 		_data.WriteBool(expectActivityLaunch)
 		_data.WriteInt32(1)
-		if _err := options.MarshalParcel(_data); _err != nil {
+		if _err := options.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -1457,10 +1537,12 @@ func (p *AccountManagerProxy) GetAuthToken(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, response.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := account.MarshalParcel(_data); _err != nil {
+				if _err := account.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
@@ -1471,7 +1553,7 @@ func (p *AccountManagerProxy) GetAuthToken(
 				_data.WriteBool(expectActivityLaunch)
 			case 5:
 				_data.WriteInt32(1)
-				if _err := options.MarshalParcel(_data); _err != nil {
+				if _err := options.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1488,6 +1570,11 @@ func (p *AccountManagerProxy) GetAuthToken(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1506,6 +1593,10 @@ func (p *AccountManagerProxy) AddAccount(
 	options os.Bundle,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountManager, MethodIAccountManagerAddAccount)
@@ -1518,7 +1609,9 @@ func (p *AccountManagerProxy) AddAccount(
 		"Landroid/os/Bundle;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, response.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteString16(accountType)
 		_data.WriteString16(authTokenType)
 		if requiredFeatures == nil {
@@ -1531,7 +1624,7 @@ func (p *AccountManagerProxy) AddAccount(
 		}
 		_data.WriteBool(expectActivityLaunch)
 		_data.WriteInt32(1)
-		if _err := options.MarshalParcel(_data); _err != nil {
+		if _err := options.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -1539,7 +1632,9 @@ func (p *AccountManagerProxy) AddAccount(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, response.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteString16(accountType)
 			case 2:
@@ -1557,7 +1652,7 @@ func (p *AccountManagerProxy) AddAccount(
 				_data.WriteBool(expectActivityLaunch)
 			case 5:
 				_data.WriteInt32(1)
-				if _err := options.MarshalParcel(_data); _err != nil {
+				if _err := options.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1574,6 +1669,11 @@ func (p *AccountManagerProxy) AddAccount(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1593,6 +1693,10 @@ func (p *AccountManagerProxy) AddAccountAsUser(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountManager, MethodIAccountManagerAddAccountAsUser)
@@ -1606,7 +1710,9 @@ func (p *AccountManagerProxy) AddAccountAsUser(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, response.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteString16(accountType)
 		_data.WriteString16(authTokenType)
 		if requiredFeatures == nil {
@@ -1619,7 +1725,7 @@ func (p *AccountManagerProxy) AddAccountAsUser(
 		}
 		_data.WriteBool(expectActivityLaunch)
 		_data.WriteInt32(1)
-		if _err := options.MarshalParcel(_data); _err != nil {
+		if _err := options.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(_identity.UserID)
@@ -1628,7 +1734,9 @@ func (p *AccountManagerProxy) AddAccountAsUser(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, response.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteString16(accountType)
 			case 2:
@@ -1646,7 +1754,7 @@ func (p *AccountManagerProxy) AddAccountAsUser(
 				_data.WriteBool(expectActivityLaunch)
 			case 5:
 				_data.WriteInt32(1)
-				if _err := options.MarshalParcel(_data); _err != nil {
+				if _err := options.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 6:
@@ -1665,6 +1773,11 @@ func (p *AccountManagerProxy) AddAccountAsUser(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1682,6 +1795,10 @@ func (p *AccountManagerProxy) UpdateCredentials(
 	options os.Bundle,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountManager, MethodIAccountManagerUpdateCredentials)
@@ -1693,15 +1810,17 @@ func (p *AccountManagerProxy) UpdateCredentials(
 		"Landroid/os/Bundle;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, response.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(1)
-		if _err := account.MarshalParcel(_data); _err != nil {
+		if _err := account.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(authTokenType)
 		_data.WriteBool(expectActivityLaunch)
 		_data.WriteInt32(1)
-		if _err := options.MarshalParcel(_data); _err != nil {
+		if _err := options.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -1709,10 +1828,12 @@ func (p *AccountManagerProxy) UpdateCredentials(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, response.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := account.MarshalParcel(_data); _err != nil {
+				if _err := account.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
@@ -1721,7 +1842,7 @@ func (p *AccountManagerProxy) UpdateCredentials(
 				_data.WriteBool(expectActivityLaunch)
 			case 4:
 				_data.WriteInt32(1)
-				if _err := options.MarshalParcel(_data); _err != nil {
+				if _err := options.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1738,6 +1859,11 @@ func (p *AccountManagerProxy) UpdateCredentials(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1753,6 +1879,10 @@ func (p *AccountManagerProxy) EditProperties(
 	expectActivityLaunch bool,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountManager, MethodIAccountManagerEditProperties)
@@ -1762,7 +1892,9 @@ func (p *AccountManagerProxy) EditProperties(
 		"Z",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, response.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteString16(accountType)
 		_data.WriteBool(expectActivityLaunch)
 	} else {
@@ -1770,7 +1902,9 @@ func (p *AccountManagerProxy) EditProperties(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, response.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteString16(accountType)
 			case 2:
@@ -1789,6 +1923,11 @@ func (p *AccountManagerProxy) EditProperties(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1806,6 +1945,10 @@ func (p *AccountManagerProxy) ConfirmCredentialsAsUser(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountManager, MethodIAccountManagerConfirmCredentialsAsUser)
@@ -1817,13 +1960,15 @@ func (p *AccountManagerProxy) ConfirmCredentialsAsUser(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, response.AsBinder(), p.Remote.Transport())
-		_data.WriteInt32(1)
-		if _err := account.MarshalParcel(_data); _err != nil {
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := options.MarshalParcel(_data); _err != nil {
+		if _err := account.MarshalParcel(ctx, _data); _err != nil {
+			return _err
+		}
+		_data.WriteInt32(1)
+		if _err := options.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteBool(expectActivityLaunch)
@@ -1833,15 +1978,17 @@ func (p *AccountManagerProxy) ConfirmCredentialsAsUser(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, response.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := account.MarshalParcel(_data); _err != nil {
+				if _err := account.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
 				_data.WriteInt32(1)
-				if _err := options.MarshalParcel(_data); _err != nil {
+				if _err := options.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 3:
@@ -1862,6 +2009,11 @@ func (p *AccountManagerProxy) ConfirmCredentialsAsUser(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1884,7 +2036,7 @@ func (p *AccountManagerProxy) AccountAuthenticated(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := account.MarshalParcel(_data); _err != nil {
+		if _err := account.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -1893,7 +2045,7 @@ func (p *AccountManagerProxy) AccountAuthenticated(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := account.MarshalParcel(_data); _err != nil {
+				if _err := account.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -1919,6 +2071,7 @@ func (p *AccountManagerProxy) AccountAuthenticated(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1929,6 +2082,10 @@ func (p *AccountManagerProxy) GetAuthTokenLabel(
 	authTokenType string,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountManager, MethodIAccountManagerGetAuthTokenLabel)
@@ -1938,7 +2095,9 @@ func (p *AccountManagerProxy) GetAuthTokenLabel(
 		"Ljava/lang/String;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, response.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteString16(accountType)
 		_data.WriteString16(authTokenType)
 	} else {
@@ -1946,7 +2105,9 @@ func (p *AccountManagerProxy) GetAuthTokenLabel(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, response.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteString16(accountType)
 			case 2:
@@ -1965,6 +2126,11 @@ func (p *AccountManagerProxy) GetAuthTokenLabel(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -2030,6 +2196,10 @@ func (p *AccountManagerProxy) RenameAccount(
 	newName string,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountManager, MethodIAccountManagerRenameAccount)
@@ -2039,9 +2209,11 @@ func (p *AccountManagerProxy) RenameAccount(
 		"Ljava/lang/String;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, response.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(1)
-		if _err := accountToRename.MarshalParcel(_data); _err != nil {
+		if _err := accountToRename.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(newName)
@@ -2050,10 +2222,12 @@ func (p *AccountManagerProxy) RenameAccount(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, response.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := accountToRename.MarshalParcel(_data); _err != nil {
+				if _err := accountToRename.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
@@ -2072,6 +2246,11 @@ func (p *AccountManagerProxy) RenameAccount(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -2094,7 +2273,7 @@ func (p *AccountManagerProxy) GetPreviousName(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := account.MarshalParcel(_data); _err != nil {
+		if _err := account.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -2103,7 +2282,7 @@ func (p *AccountManagerProxy) GetPreviousName(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := account.MarshalParcel(_data); _err != nil {
+				if _err := account.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -2129,6 +2308,7 @@ func (p *AccountManagerProxy) GetPreviousName(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2142,6 +2322,10 @@ func (p *AccountManagerProxy) StartAddAccountSession(
 	options os.Bundle,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountManager, MethodIAccountManagerStartAddAccountSession)
@@ -2154,7 +2338,9 @@ func (p *AccountManagerProxy) StartAddAccountSession(
 		"Landroid/os/Bundle;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, response.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteString16(accountType)
 		_data.WriteString16(authTokenType)
 		if requiredFeatures == nil {
@@ -2167,7 +2353,7 @@ func (p *AccountManagerProxy) StartAddAccountSession(
 		}
 		_data.WriteBool(expectActivityLaunch)
 		_data.WriteInt32(1)
-		if _err := options.MarshalParcel(_data); _err != nil {
+		if _err := options.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -2175,7 +2361,9 @@ func (p *AccountManagerProxy) StartAddAccountSession(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, response.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteString16(accountType)
 			case 2:
@@ -2193,7 +2381,7 @@ func (p *AccountManagerProxy) StartAddAccountSession(
 				_data.WriteBool(expectActivityLaunch)
 			case 5:
 				_data.WriteInt32(1)
-				if _err := options.MarshalParcel(_data); _err != nil {
+				if _err := options.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -2210,6 +2398,11 @@ func (p *AccountManagerProxy) StartAddAccountSession(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -2227,6 +2420,10 @@ func (p *AccountManagerProxy) StartUpdateCredentialsSession(
 	options os.Bundle,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountManager, MethodIAccountManagerStartUpdateCredentialsSession)
@@ -2238,15 +2435,17 @@ func (p *AccountManagerProxy) StartUpdateCredentialsSession(
 		"Landroid/os/Bundle;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, response.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(1)
-		if _err := account.MarshalParcel(_data); _err != nil {
+		if _err := account.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(authTokenType)
 		_data.WriteBool(expectActivityLaunch)
 		_data.WriteInt32(1)
-		if _err := options.MarshalParcel(_data); _err != nil {
+		if _err := options.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -2254,10 +2453,12 @@ func (p *AccountManagerProxy) StartUpdateCredentialsSession(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, response.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := account.MarshalParcel(_data); _err != nil {
+				if _err := account.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
@@ -2266,7 +2467,7 @@ func (p *AccountManagerProxy) StartUpdateCredentialsSession(
 				_data.WriteBool(expectActivityLaunch)
 			case 4:
 				_data.WriteInt32(1)
-				if _err := options.MarshalParcel(_data); _err != nil {
+				if _err := options.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -2283,6 +2484,11 @@ func (p *AccountManagerProxy) StartUpdateCredentialsSession(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -2300,6 +2506,10 @@ func (p *AccountManagerProxy) FinishSessionAsUser(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountManager, MethodIAccountManagerFinishSessionAsUser)
@@ -2311,14 +2521,16 @@ func (p *AccountManagerProxy) FinishSessionAsUser(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, response.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(1)
-		if _err := sessionBundle.MarshalParcel(_data); _err != nil {
+		if _err := sessionBundle.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteBool(expectActivityLaunch)
 		_data.WriteInt32(1)
-		if _err := appInfo.MarshalParcel(_data); _err != nil {
+		if _err := appInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(_identity.UserID)
@@ -2327,17 +2539,19 @@ func (p *AccountManagerProxy) FinishSessionAsUser(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, response.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := sessionBundle.MarshalParcel(_data); _err != nil {
+				if _err := sessionBundle.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
 				_data.WriteBool(expectActivityLaunch)
 			case 3:
 				_data.WriteInt32(1)
-				if _err := appInfo.MarshalParcel(_data); _err != nil {
+				if _err := appInfo.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 4:
@@ -2356,6 +2570,11 @@ func (p *AccountManagerProxy) FinishSessionAsUser(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -2378,7 +2597,7 @@ func (p *AccountManagerProxy) SomeUserHasAccount(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := account.MarshalParcel(_data); _err != nil {
+		if _err := account.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -2387,7 +2606,7 @@ func (p *AccountManagerProxy) SomeUserHasAccount(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := account.MarshalParcel(_data); _err != nil {
+				if _err := account.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -2413,6 +2632,7 @@ func (p *AccountManagerProxy) SomeUserHasAccount(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2423,6 +2643,10 @@ func (p *AccountManagerProxy) IsCredentialsUpdateSuggested(
 	statusToken string,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountManager, MethodIAccountManagerIsCredentialsUpdateSuggested)
@@ -2432,9 +2656,11 @@ func (p *AccountManagerProxy) IsCredentialsUpdateSuggested(
 		"Ljava/lang/String;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, response.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(1)
-		if _err := account.MarshalParcel(_data); _err != nil {
+		if _err := account.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(statusToken)
@@ -2443,10 +2669,12 @@ func (p *AccountManagerProxy) IsCredentialsUpdateSuggested(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, response.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(response), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := account.MarshalParcel(_data); _err != nil {
+				if _err := account.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
@@ -2465,6 +2693,11 @@ func (p *AccountManagerProxy) IsCredentialsUpdateSuggested(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -2487,7 +2720,7 @@ func (p *AccountManagerProxy) GetPackagesAndVisibilityForAccount(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := account.MarshalParcel(_data); _err != nil {
+		if _err := account.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -2496,7 +2729,7 @@ func (p *AccountManagerProxy) GetPackagesAndVisibilityForAccount(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := account.MarshalParcel(_data); _err != nil {
+				if _err := account.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -2538,6 +2771,7 @@ func (p *AccountManagerProxy) GetPackagesAndVisibilityForAccount(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -2563,12 +2797,12 @@ func (p *AccountManagerProxy) AddAccountExplicitlyWithVisibility(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := account.MarshalParcel(_data); _err != nil {
+		if _err := account.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(password)
 		_data.WriteInt32(1)
-		if _err := extras.MarshalParcel(_data); _err != nil {
+		if _err := extras.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		if visibility == nil {
@@ -2587,14 +2821,14 @@ func (p *AccountManagerProxy) AddAccountExplicitlyWithVisibility(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := account.MarshalParcel(_data); _err != nil {
+				if _err := account.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
 				_data.WriteString16(password)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := extras.MarshalParcel(_data); _err != nil {
+				if _err := extras.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 3:
@@ -2632,6 +2866,7 @@ func (p *AccountManagerProxy) AddAccountExplicitlyWithVisibility(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2653,7 +2888,7 @@ func (p *AccountManagerProxy) SetAccountVisibility(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := a.MarshalParcel(_data); _err != nil {
+		if _err := a.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(packageName)
@@ -2664,7 +2899,7 @@ func (p *AccountManagerProxy) SetAccountVisibility(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := a.MarshalParcel(_data); _err != nil {
+				if _err := a.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -2694,6 +2929,7 @@ func (p *AccountManagerProxy) SetAccountVisibility(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2713,7 +2949,7 @@ func (p *AccountManagerProxy) GetAccountVisibility(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := a.MarshalParcel(_data); _err != nil {
+		if _err := a.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(packageName)
@@ -2723,7 +2959,7 @@ func (p *AccountManagerProxy) GetAccountVisibility(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := a.MarshalParcel(_data); _err != nil {
+				if _err := a.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -2751,6 +2987,7 @@ func (p *AccountManagerProxy) GetAccountVisibility(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2818,6 +3055,7 @@ func (p *AccountManagerProxy) GetAccountsAndVisibilityForPackage(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -2959,12 +3197,12 @@ func (p *AccountManagerProxy) HasAccountAccess(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := account.MarshalParcel(_data); _err != nil {
+		if _err := account.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(packageName)
 		_data.WriteInt32(1)
-		if _err := userHandle.MarshalParcel(_data); _err != nil {
+		if _err := userHandle.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -2973,14 +3211,14 @@ func (p *AccountManagerProxy) HasAccountAccess(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := account.MarshalParcel(_data); _err != nil {
+				if _err := account.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
 				_data.WriteString16(packageName)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := userHandle.MarshalParcel(_data); _err != nil {
+				if _err := userHandle.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -3006,6 +3244,7 @@ func (p *AccountManagerProxy) HasAccountAccess(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -3017,6 +3256,10 @@ func (p *AccountManagerProxy) CreateRequestAccountAccessIntentSenderAsUser(
 ) (types.IntentSender, error) {
 	var _result types.IntentSender
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAccountManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccountManager, MethodIAccountManagerCreateRequestAccountAccessIntentSenderAsUser)
@@ -3027,12 +3270,12 @@ func (p *AccountManagerProxy) CreateRequestAccountAccessIntentSenderAsUser(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := account.MarshalParcel(_data); _err != nil {
+		if _err := account.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(packageName)
 		_data.WriteInt32(1)
-		if _err := userHandle.MarshalParcel(_data); _err != nil {
+		if _err := userHandle.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -3041,14 +3284,14 @@ func (p *AccountManagerProxy) CreateRequestAccountAccessIntentSenderAsUser(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := account.MarshalParcel(_data); _err != nil {
+				if _err := account.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
 				_data.WriteString16(packageName)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := userHandle.MarshalParcel(_data); _err != nil {
+				if _err := userHandle.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -3065,6 +3308,11 @@ func (p *AccountManagerProxy) CreateRequestAccountAccessIntentSenderAsUser(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -3079,6 +3327,7 @@ func (p *AccountManagerProxy) CreateRequestAccountAccessIntentSenderAsUser(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -3211,7 +3460,7 @@ func (s *AccountManagerStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -3242,7 +3491,7 @@ func (s *AccountManagerStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -3273,7 +3522,7 @@ func (s *AccountManagerStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -3303,7 +3552,7 @@ func (s *AccountManagerStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -3312,11 +3561,13 @@ func (s *AccountManagerStub) OnTransaction(
 	case TransactionIAccountManagerHasFeatures:
 		var _arg_response IAccountManagerResponse
 		{
-			_responseHandle, _err := _data.ReadStrongBinder()
+			_responseBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_response = NewAccountManagerResponseProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _responseHandle))
+			if _responseBinder != nil {
+				_arg_response = NewAccountManagerResponseProxy(_responseBinder)
+			}
 		}
 		var _arg_account Account
 		{
@@ -3357,20 +3608,33 @@ func (s *AccountManagerStub) OnTransaction(
 		}
 		_err := s.Impl.HasFeatures(ctx, _arg_response, _arg_account, _arg_features)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIAccountManagerGetAccountByTypeAndFeatures:
 		var _arg_response IAccountManagerResponse
 		{
-			_responseHandle, _err := _data.ReadStrongBinder()
+			_responseBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_response = NewAccountManagerResponseProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _responseHandle))
+			if _responseBinder != nil {
+				_arg_response = NewAccountManagerResponseProxy(_responseBinder)
+			}
 		}
 		_arg_accountType, _err := _data.ReadString16()
 		if _err != nil {
@@ -3400,20 +3664,33 @@ func (s *AccountManagerStub) OnTransaction(
 		}
 		_err = s.Impl.GetAccountByTypeAndFeatures(ctx, _arg_response, _arg_accountType, _arg_features)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIAccountManagerGetAccountsByFeatures:
 		var _arg_response IAccountManagerResponse
 		{
-			_responseHandle, _err := _data.ReadStrongBinder()
+			_responseBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_response = NewAccountManagerResponseProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _responseHandle))
+			if _responseBinder != nil {
+				_arg_response = NewAccountManagerResponseProxy(_responseBinder)
+			}
 		}
 		_arg_accountType, _err := _data.ReadString16()
 		if _err != nil {
@@ -3443,11 +3720,22 @@ func (s *AccountManagerStub) OnTransaction(
 		}
 		_err = s.Impl.GetAccountsByFeatures(ctx, _arg_response, _arg_accountType, _arg_features)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIAccountManagerAddAccountExplicitly:
 		var _arg_account Account
@@ -3493,11 +3781,13 @@ func (s *AccountManagerStub) OnTransaction(
 	case TransactionIAccountManagerRemoveAccountAsUser:
 		var _arg_response IAccountManagerResponse
 		{
-			_responseHandle, _err := _data.ReadStrongBinder()
+			_responseBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_response = NewAccountManagerResponseProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _responseHandle))
+			if _responseBinder != nil {
+				_arg_response = NewAccountManagerResponseProxy(_responseBinder)
+			}
 		}
 		var _arg_account Account
 		{
@@ -3520,11 +3810,22 @@ func (s *AccountManagerStub) OnTransaction(
 		}
 		_err = s.Impl.RemoveAccountAsUser(ctx, _arg_response, _arg_account, _arg_expectActivityLaunch)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIAccountManagerRemoveAccountExplicitly:
 		var _arg_account Account
@@ -3551,11 +3852,13 @@ func (s *AccountManagerStub) OnTransaction(
 	case TransactionIAccountManagerCopyAccountToUser:
 		var _arg_response IAccountManagerResponse
 		{
-			_responseHandle, _err := _data.ReadStrongBinder()
+			_responseBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_response = NewAccountManagerResponseProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _responseHandle))
+			if _responseBinder != nil {
+				_arg_response = NewAccountManagerResponseProxy(_responseBinder)
+			}
 		}
 		var _arg_account Account
 		{
@@ -3579,11 +3882,22 @@ func (s *AccountManagerStub) OnTransaction(
 		}
 		_err = s.Impl.CopyAccountToUser(ctx, _arg_response, _arg_account, _arg_userFrom, _arg_userTo)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIAccountManagerInvalidateAuthToken:
 		_arg_accountType, _err := _data.ReadString16()
@@ -3768,11 +4082,13 @@ func (s *AccountManagerStub) OnTransaction(
 	case TransactionIAccountManagerGetAuthToken:
 		var _arg_response IAccountManagerResponse
 		{
-			_responseHandle, _err := _data.ReadStrongBinder()
+			_responseBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_response = NewAccountManagerResponseProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _responseHandle))
+			if _responseBinder != nil {
+				_arg_response = NewAccountManagerResponseProxy(_responseBinder)
+			}
 		}
 		var _arg_account Account
 		{
@@ -3812,20 +4128,33 @@ func (s *AccountManagerStub) OnTransaction(
 		}
 		_err = s.Impl.GetAuthToken(ctx, _arg_response, _arg_account, _arg_authTokenType, _arg_notifyOnAuthFailure, _arg_expectActivityLaunch, _arg_options)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIAccountManagerAddAccount:
 		var _arg_response IAccountManagerResponse
 		{
-			_responseHandle, _err := _data.ReadStrongBinder()
+			_responseBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_response = NewAccountManagerResponseProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _responseHandle))
+			if _responseBinder != nil {
+				_arg_response = NewAccountManagerResponseProxy(_responseBinder)
+			}
 		}
 		_arg_accountType, _err := _data.ReadString16()
 		if _err != nil {
@@ -3872,20 +4201,33 @@ func (s *AccountManagerStub) OnTransaction(
 		}
 		_err = s.Impl.AddAccount(ctx, _arg_response, _arg_accountType, _arg_authTokenType, _arg_requiredFeatures, _arg_expectActivityLaunch, _arg_options)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIAccountManagerAddAccountAsUser:
 		var _arg_response IAccountManagerResponse
 		{
-			_responseHandle, _err := _data.ReadStrongBinder()
+			_responseBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_response = NewAccountManagerResponseProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _responseHandle))
+			if _responseBinder != nil {
+				_arg_response = NewAccountManagerResponseProxy(_responseBinder)
+			}
 		}
 		_arg_accountType, _err := _data.ReadString16()
 		if _err != nil {
@@ -3935,20 +4277,33 @@ func (s *AccountManagerStub) OnTransaction(
 		}
 		_err = s.Impl.AddAccountAsUser(ctx, _arg_response, _arg_accountType, _arg_authTokenType, _arg_requiredFeatures, _arg_expectActivityLaunch, _arg_options)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIAccountManagerUpdateCredentials:
 		var _arg_response IAccountManagerResponse
 		{
-			_responseHandle, _err := _data.ReadStrongBinder()
+			_responseBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_response = NewAccountManagerResponseProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _responseHandle))
+			if _responseBinder != nil {
+				_arg_response = NewAccountManagerResponseProxy(_responseBinder)
+			}
 		}
 		var _arg_account Account
 		{
@@ -3984,20 +4339,33 @@ func (s *AccountManagerStub) OnTransaction(
 		}
 		_err = s.Impl.UpdateCredentials(ctx, _arg_response, _arg_account, _arg_authTokenType, _arg_expectActivityLaunch, _arg_options)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIAccountManagerEditProperties:
 		var _arg_response IAccountManagerResponse
 		{
-			_responseHandle, _err := _data.ReadStrongBinder()
+			_responseBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_response = NewAccountManagerResponseProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _responseHandle))
+			if _responseBinder != nil {
+				_arg_response = NewAccountManagerResponseProxy(_responseBinder)
+			}
 		}
 		_arg_accountType, _err := _data.ReadString16()
 		if _err != nil {
@@ -4009,20 +4377,33 @@ func (s *AccountManagerStub) OnTransaction(
 		}
 		_err = s.Impl.EditProperties(ctx, _arg_response, _arg_accountType, _arg_expectActivityLaunch)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIAccountManagerConfirmCredentialsAsUser:
 		var _arg_response IAccountManagerResponse
 		{
-			_responseHandle, _err := _data.ReadStrongBinder()
+			_responseBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_response = NewAccountManagerResponseProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _responseHandle))
+			if _responseBinder != nil {
+				_arg_response = NewAccountManagerResponseProxy(_responseBinder)
+			}
 		}
 		var _arg_account Account
 		{
@@ -4057,11 +4438,22 @@ func (s *AccountManagerStub) OnTransaction(
 		}
 		_err = s.Impl.ConfirmCredentialsAsUser(ctx, _arg_response, _arg_account, _arg_options, _arg_expectActivityLaunch)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIAccountManagerAccountAuthenticated:
 		var _arg_account Account
@@ -4088,11 +4480,13 @@ func (s *AccountManagerStub) OnTransaction(
 	case TransactionIAccountManagerGetAuthTokenLabel:
 		var _arg_response IAccountManagerResponse
 		{
-			_responseHandle, _err := _data.ReadStrongBinder()
+			_responseBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_response = NewAccountManagerResponseProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _responseHandle))
+			if _responseBinder != nil {
+				_arg_response = NewAccountManagerResponseProxy(_responseBinder)
+			}
 		}
 		_arg_accountType, _err := _data.ReadString16()
 		if _err != nil {
@@ -4104,11 +4498,22 @@ func (s *AccountManagerStub) OnTransaction(
 		}
 		_err = s.Impl.GetAuthTokenLabel(ctx, _arg_response, _arg_accountType, _arg_authTokenType)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIAccountManagerAddSharedAccountsFromParentUser:
 		_arg_parentUserId, _err := _data.ReadInt32()
@@ -4132,11 +4537,13 @@ func (s *AccountManagerStub) OnTransaction(
 	case TransactionIAccountManagerRenameAccount:
 		var _arg_response IAccountManagerResponse
 		{
-			_responseHandle, _err := _data.ReadStrongBinder()
+			_responseBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_response = NewAccountManagerResponseProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _responseHandle))
+			if _responseBinder != nil {
+				_arg_response = NewAccountManagerResponseProxy(_responseBinder)
+			}
 		}
 		var _arg_accountToRename Account
 		{
@@ -4156,11 +4563,22 @@ func (s *AccountManagerStub) OnTransaction(
 		}
 		_err = s.Impl.RenameAccount(ctx, _arg_response, _arg_accountToRename, _arg_newName)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIAccountManagerGetPreviousName:
 		var _arg_account Account
@@ -4187,11 +4605,13 @@ func (s *AccountManagerStub) OnTransaction(
 	case TransactionIAccountManagerStartAddAccountSession:
 		var _arg_response IAccountManagerResponse
 		{
-			_responseHandle, _err := _data.ReadStrongBinder()
+			_responseBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_response = NewAccountManagerResponseProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _responseHandle))
+			if _responseBinder != nil {
+				_arg_response = NewAccountManagerResponseProxy(_responseBinder)
+			}
 		}
 		_arg_accountType, _err := _data.ReadString16()
 		if _err != nil {
@@ -4238,20 +4658,33 @@ func (s *AccountManagerStub) OnTransaction(
 		}
 		_err = s.Impl.StartAddAccountSession(ctx, _arg_response, _arg_accountType, _arg_authTokenType, _arg_requiredFeatures, _arg_expectActivityLaunch, _arg_options)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIAccountManagerStartUpdateCredentialsSession:
 		var _arg_response IAccountManagerResponse
 		{
-			_responseHandle, _err := _data.ReadStrongBinder()
+			_responseBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_response = NewAccountManagerResponseProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _responseHandle))
+			if _responseBinder != nil {
+				_arg_response = NewAccountManagerResponseProxy(_responseBinder)
+			}
 		}
 		var _arg_account Account
 		{
@@ -4287,20 +4720,33 @@ func (s *AccountManagerStub) OnTransaction(
 		}
 		_err = s.Impl.StartUpdateCredentialsSession(ctx, _arg_response, _arg_account, _arg_authTokenType, _arg_expectActivityLaunch, _arg_options)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIAccountManagerFinishSessionAsUser:
 		var _arg_response IAccountManagerResponse
 		{
-			_responseHandle, _err := _data.ReadStrongBinder()
+			_responseBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_response = NewAccountManagerResponseProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _responseHandle))
+			if _responseBinder != nil {
+				_arg_response = NewAccountManagerResponseProxy(_responseBinder)
+			}
 		}
 		var _arg_sessionBundle os.Bundle
 		{
@@ -4335,11 +4781,22 @@ func (s *AccountManagerStub) OnTransaction(
 		}
 		_err = s.Impl.FinishSessionAsUser(ctx, _arg_response, _arg_sessionBundle, _arg_expectActivityLaunch, _arg_appInfo)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIAccountManagerSomeUserHasAccount:
 		var _arg_account Account
@@ -4366,11 +4823,13 @@ func (s *AccountManagerStub) OnTransaction(
 	case TransactionIAccountManagerIsCredentialsUpdateSuggested:
 		var _arg_response IAccountManagerResponse
 		{
-			_responseHandle, _err := _data.ReadStrongBinder()
+			_responseBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_response = NewAccountManagerResponseProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _responseHandle))
+			if _responseBinder != nil {
+				_arg_response = NewAccountManagerResponseProxy(_responseBinder)
+			}
 		}
 		var _arg_account Account
 		{
@@ -4390,11 +4849,22 @@ func (s *AccountManagerStub) OnTransaction(
 		}
 		_err = s.Impl.IsCredentialsUpdateSuggested(ctx, _arg_response, _arg_account, _arg_statusToken)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIAccountManagerGetPackagesAndVisibilityForAccount:
 		var _arg_account Account
@@ -4701,15 +5171,26 @@ func (s *AccountManagerStub) OnTransaction(
 		}
 		_result, _err := s.Impl.CreateRequestAccountAccessIntentSenderAsUser(ctx, _arg_account, _arg_packageName, _arg_userHandle)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIAccountManagerOnAccountAccessed:
 		_arg_token, _err := _data.ReadString16()

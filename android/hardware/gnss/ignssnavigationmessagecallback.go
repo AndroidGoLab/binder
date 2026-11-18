@@ -49,11 +49,11 @@ func (p *GnssNavigationMessageCallbackProxy) GnssNavigationMessageCb(
 	_data.WriteInterfaceToken(DescriptorIGnssNavigationMessageCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGnssNavigationMessageCallback, MethodIGnssNavigationMessageCallbackGnssNavigationMessageCb)
 	_compiledDescs := []string{
-		"Landroid/hardware/gnss/IGnssNavigationMessageCallback/GnssNavigationMessage;",
+		"Landroid/hardware/gnss/IGnssNavigationMessageCallback$GnssNavigationMessage;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := message.MarshalParcel(_data); _err != nil {
+		if _err := message.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -62,7 +62,7 @@ func (p *GnssNavigationMessageCallbackProxy) GnssNavigationMessageCb(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := message.MarshalParcel(_data); _err != nil {
+				if _err := message.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}

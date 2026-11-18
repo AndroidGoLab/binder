@@ -1,6 +1,7 @@
 package soundtrigger
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -12,6 +13,7 @@ type SoundTriggerConfidenceLevel struct {
 var _ parcel.Parcelable = (*SoundTriggerConfidenceLevel)(nil)
 
 func (s *SoundTriggerConfidenceLevel) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

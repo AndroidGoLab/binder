@@ -1,6 +1,7 @@
 package input
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -18,6 +19,7 @@ type TouchCalibration struct {
 var _ parcel.Parcelable = (*TouchCalibration)(nil)
 
 func (s *TouchCalibration) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteFloat32(s.XScale)

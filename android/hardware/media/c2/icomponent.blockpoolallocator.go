@@ -1,6 +1,7 @@
 package c2
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,6 +16,7 @@ type IComponentBlockPoolAllocator struct {
 var _ parcel.Parcelable = (*IComponentBlockPoolAllocator)(nil)
 
 func (s *IComponentBlockPoolAllocator) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -23,7 +25,7 @@ func (s *IComponentBlockPoolAllocator) MarshalParcel(
 		p.WriteInt32(0)
 	} else {
 		p.WriteInt32(1)
-		if _err := s.GbAllocator.MarshalParcel(p); _err != nil {
+		if _err := s.GbAllocator.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	}
@@ -31,7 +33,7 @@ func (s *IComponentBlockPoolAllocator) MarshalParcel(
 		p.WriteInt32(0)
 	} else {
 		p.WriteInt32(1)
-		if _err := s.PooledGbAllocator.MarshalParcel(p); _err != nil {
+		if _err := s.PooledGbAllocator.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	}

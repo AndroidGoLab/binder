@@ -77,7 +77,7 @@ func (p *RadioConfigResponseProxy) GetHalDeviceCapabilitiesResponse(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := info.MarshalParcel(_data); _err != nil {
+		if _err := info.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteBool(modemReducedFeatureSet1)
@@ -87,7 +87,7 @@ func (p *RadioConfigResponseProxy) GetHalDeviceCapabilitiesResponse(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := info.MarshalParcel(_data); _err != nil {
+				if _err := info.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -120,7 +120,7 @@ func (p *RadioConfigResponseProxy) GetNumOfLiveModemsResponse(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := info.MarshalParcel(_data); _err != nil {
+		if _err := info.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WritePaddedByte(numOfLiveModems)
@@ -130,7 +130,7 @@ func (p *RadioConfigResponseProxy) GetNumOfLiveModemsResponse(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := info.MarshalParcel(_data); _err != nil {
+				if _err := info.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -163,11 +163,11 @@ func (p *RadioConfigResponseProxy) GetPhoneCapabilityResponse(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := info.MarshalParcel(_data); _err != nil {
+		if _err := info.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := phoneCapability.MarshalParcel(_data); _err != nil {
+		if _err := phoneCapability.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -176,12 +176,12 @@ func (p *RadioConfigResponseProxy) GetPhoneCapabilityResponse(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := info.MarshalParcel(_data); _err != nil {
+				if _err := info.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := phoneCapability.MarshalParcel(_data); _err != nil {
+				if _err := phoneCapability.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -212,7 +212,7 @@ func (p *RadioConfigResponseProxy) GetSimSlotsStatusResponse(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := info.MarshalParcel(_data); _err != nil {
+		if _err := info.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		if slotStatus == nil {
@@ -221,7 +221,7 @@ func (p *RadioConfigResponseProxy) GetSimSlotsStatusResponse(
 			_data.WriteInt32(int32(len(slotStatus)))
 			for _, _item := range slotStatus {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -232,7 +232,7 @@ func (p *RadioConfigResponseProxy) GetSimSlotsStatusResponse(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := info.MarshalParcel(_data); _err != nil {
+				if _err := info.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -242,7 +242,7 @@ func (p *RadioConfigResponseProxy) GetSimSlotsStatusResponse(
 					_data.WriteInt32(int32(len(slotStatus)))
 					for _, _item := range slotStatus {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -273,7 +273,7 @@ func (p *RadioConfigResponseProxy) SetNumOfLiveModemsResponse(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := info.MarshalParcel(_data); _err != nil {
+		if _err := info.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -282,7 +282,7 @@ func (p *RadioConfigResponseProxy) SetNumOfLiveModemsResponse(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := info.MarshalParcel(_data); _err != nil {
+				if _err := info.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -311,7 +311,7 @@ func (p *RadioConfigResponseProxy) SetPreferredDataModemResponse(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := info.MarshalParcel(_data); _err != nil {
+		if _err := info.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -320,7 +320,7 @@ func (p *RadioConfigResponseProxy) SetPreferredDataModemResponse(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := info.MarshalParcel(_data); _err != nil {
+				if _err := info.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -349,7 +349,7 @@ func (p *RadioConfigResponseProxy) SetSimSlotsMappingResponse(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := info.MarshalParcel(_data); _err != nil {
+		if _err := info.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -358,7 +358,7 @@ func (p *RadioConfigResponseProxy) SetSimSlotsMappingResponse(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := info.MarshalParcel(_data); _err != nil {
+				if _err := info.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -389,7 +389,7 @@ func (p *RadioConfigResponseProxy) GetSimultaneousCallingSupportResponse(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := info.MarshalParcel(_data); _err != nil {
+		if _err := info.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		if enabledLogicalSlots == nil {
@@ -406,7 +406,7 @@ func (p *RadioConfigResponseProxy) GetSimultaneousCallingSupportResponse(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := info.MarshalParcel(_data); _err != nil {
+				if _err := info.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:

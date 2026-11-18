@@ -1,6 +1,7 @@
 package virtualcamera
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -17,6 +18,7 @@ type VirtualCameraConfiguration struct {
 var _ parcel.Parcelable = (*VirtualCameraConfiguration)(nil)
 
 func (s *VirtualCameraConfiguration) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -26,15 +28,13 @@ func (s *VirtualCameraConfiguration) MarshalParcel(
 		p.WriteInt32(int32(len(s.SupportedStreamConfigs)))
 		for _, _item := range s.SupportedStreamConfigs {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}
 	}
-	if s.VirtualCameraCallback == nil {
-		p.WriteNullStrongBinder()
-	} else {
-		p.WriteStrongBinder(s.VirtualCameraCallback.AsBinder().Handle())
+	if _err := binder.WriteBinderToParcel(ctx, p, binder.InterfaceBinder(s.VirtualCameraCallback), nil); _err != nil {
+		return _err
 	}
 	p.WriteInt32(int32(s.SensorOrientation))
 	p.WriteInt32(int32(s.LensFacing))
@@ -78,11 +78,14 @@ func (s *VirtualCameraConfiguration) UnmarshalParcel(
 		return nil
 	}
 
-	_virtualCameraCallbackHandle, _err := p.ReadStrongBinder()
+	_virtualCameraCallbackBinder, _err := binder.ReadBinderFromParcel(p, nil, binder.CallerIdentity{})
 	if _err != nil {
 		return _err
 	}
-	s.VirtualCameraCallback = NewVirtualCameraCallbackProxy(binder.NewProxyBinder(nil, binder.CallerIdentity{}, _virtualCameraCallbackHandle))
+	s.VirtualCameraCallback = nil
+	if _virtualCameraCallbackBinder != nil {
+		s.VirtualCameraCallback = NewVirtualCameraCallbackProxy(_virtualCameraCallbackBinder)
+	}
 
 	if p.Position() >= _endPos {
 		parcel.SkipToParcelableEnd(p, _endPos)

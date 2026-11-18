@@ -1,6 +1,7 @@
 package location
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -27,6 +28,7 @@ type Address struct {
 var _ parcel.Parcelable = (*Address)(nil)
 
 func (s *Address) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteString16("") // placeholder GetLanguage()

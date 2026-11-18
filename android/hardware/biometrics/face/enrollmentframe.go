@@ -1,6 +1,7 @@
 package face
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,6 +16,7 @@ type EnrollmentFrame struct {
 var _ parcel.Parcelable = (*EnrollmentFrame)(nil)
 
 func (s *EnrollmentFrame) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -22,13 +24,13 @@ func (s *EnrollmentFrame) MarshalParcel(
 		p.WriteInt32(0)
 	} else {
 		p.WriteInt32(1)
-		if _err := s.Cell.MarshalParcel(p); _err != nil {
+		if _err := s.Cell.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	}
 	p.WritePaddedByte(byte(s.Stage))
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.Data.MarshalParcel(p); _err != nil {
+	if _err := s.Data.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 

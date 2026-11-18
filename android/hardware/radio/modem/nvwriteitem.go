@@ -1,6 +1,7 @@
 package modem
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type NvWriteItem struct {
 var _ parcel.Parcelable = (*NvWriteItem)(nil)
 
 func (s *NvWriteItem) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

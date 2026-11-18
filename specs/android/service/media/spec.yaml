@@ -13,94 +13,164 @@ interfaces:
             - name: pkg
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: rootHints
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
             - name: callbacks
               type:
                 name: IMediaBrowserServiceCallbacks
+                binding:
+                    canonical: android.service.media.IMediaBrowserServiceCallbacks
+                    package: android.service.media
+                    type: IMediaBrowserServiceCallbacks
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: disconnect
           transaction_code_offset: 1
           params:
             - name: callbacks
               type:
                 name: IMediaBrowserServiceCallbacks
+                binding:
+                    canonical: android.service.media.IMediaBrowserServiceCallbacks
+                    package: android.service.media
+                    type: IMediaBrowserServiceCallbacks
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: addSubscriptionDeprecated
           transaction_code_offset: 2
           params:
             - name: uri
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: callbacks
               type:
                 name: IMediaBrowserServiceCallbacks
+                binding:
+                    canonical: android.service.media.IMediaBrowserServiceCallbacks
+                    package: android.service.media
+                    type: IMediaBrowserServiceCallbacks
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: removeSubscriptionDeprecated
           transaction_code_offset: 3
           params:
             - name: uri
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: callbacks
               type:
                 name: IMediaBrowserServiceCallbacks
+                binding:
+                    canonical: android.service.media.IMediaBrowserServiceCallbacks
+                    package: android.service.media
+                    type: IMediaBrowserServiceCallbacks
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getMediaItem
           transaction_code_offset: 4
           params:
             - name: uri
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: cb
               type:
                 name: ResultReceiver
+                binding:
+                    canonical: android.os.ResultReceiver
+                    package: android.os
+                    type: ResultReceiver
               direction: in
             - name: callbacks
               type:
                 name: IMediaBrowserServiceCallbacks
+                binding:
+                    canonical: android.service.media.IMediaBrowserServiceCallbacks
+                    package: android.service.media
+                    type: IMediaBrowserServiceCallbacks
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: addSubscription
           transaction_code_offset: 5
           params:
             - name: uri
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: token
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
               direction: in
             - name: options
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
             - name: callbacks
               type:
                 name: IMediaBrowserServiceCallbacks
+                binding:
+                    canonical: android.service.media.IMediaBrowserServiceCallbacks
+                    package: android.service.media
+                    type: IMediaBrowserServiceCallbacks
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: removeSubscription
           transaction_code_offset: 6
           params:
             - name: uri
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: token
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
               direction: in
             - name: callbacks
               type:
                 name: IMediaBrowserServiceCallbacks
+                binding:
+                    canonical: android.service.media.IMediaBrowserServiceCallbacks
+                    package: android.service.media
+                    type: IMediaBrowserServiceCallbacks
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IMediaBrowserServiceCallbacks
       descriptor: android.service.media.IMediaBrowserServiceCallbacks
       oneway: true
@@ -111,22 +181,36 @@ interfaces:
             - name: root
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: session
               type:
                 name: MediaSession.Token
+                binding:
+                    canonical: android.media.session.MediaSession.Token
+                    package: android.media.session
+                    type: MediaSession.Token
               direction: in
             - name: extras
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - UnsupportedAppUsage
         - name: onConnectFailed
           transaction_code_offset: 1
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - UnsupportedAppUsage
         - name: onLoadChildren
@@ -135,17 +219,31 @@ interfaces:
             - name: mediaId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: list
               type:
                 name: ParceledListSlice
+                binding:
+                    canonical: android.content.pm.ParceledListSlice
+                    package: android.content.pm
+                    type: ParceledListSlice
               direction: in
             - name: options
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onDisconnect
           transaction_code_offset: 3
           return_type:
             name: void
+            binding:
+                canonical: void

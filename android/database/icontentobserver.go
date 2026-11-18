@@ -62,7 +62,7 @@ func (p *ContentObserverProxy) OnChange(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(selfUpdate)
 		_data.WriteInt32(1)
-		if _err := uri.MarshalParcel(_data); _err != nil {
+		if _err := uri.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(_identity.UserID)
@@ -74,7 +74,7 @@ func (p *ContentObserverProxy) OnChange(
 				_data.WriteBool(selfUpdate)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := uri.MarshalParcel(_data); _err != nil {
+				if _err := uri.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
@@ -117,7 +117,7 @@ func (p *ContentObserverProxy) OnChangeEtc(
 			_data.WriteInt32(int32(len(uri)))
 			for _, _item := range uri {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -137,7 +137,7 @@ func (p *ContentObserverProxy) OnChangeEtc(
 					_data.WriteInt32(int32(len(uri)))
 					for _, _item := range uri {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}

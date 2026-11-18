@@ -1,6 +1,7 @@
 package gui
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -13,6 +14,7 @@ type DeviceProductInfoModelYear struct {
 var _ parcel.Parcelable = (*DeviceProductInfoModelYear)(nil)
 
 func (s *DeviceProductInfoModelYear) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

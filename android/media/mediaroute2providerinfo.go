@@ -1,6 +1,7 @@
 package media
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -13,6 +14,7 @@ type MediaRoute2ProviderInfo struct {
 var _ parcel.Parcelable = (*MediaRoute2ProviderInfo)(nil)
 
 func (s *MediaRoute2ProviderInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteString16(s.UniqueId)

@@ -12,17 +12,29 @@ interfaces:
             - name: callback
               type:
                 name: ICameraProviderCallback
+                binding:
+                    canonical: android.hardware.camera.provider.ICameraProviderCallback
+                    package: android.hardware.camera.provider
+                    type: ICameraProviderCallback
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getVendorTags
           transaction_code_offset: 1
           return_type:
             name: VendorTagSection
+            binding:
+                canonical: android.hardware.camera.common.VendorTagSection
+                package: android.hardware.camera.common
+                type: VendorTagSection
             is_array: true
         - name: getCameraIdList
           transaction_code_offset: 2
           return_type:
             name: String
+            binding:
+                canonical: String
             is_array: true
         - name: getCameraDeviceInterface
           transaction_code_offset: 3
@@ -30,20 +42,34 @@ interfaces:
             - name: cameraDeviceName
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: ICameraDevice
+            binding:
+                canonical: android.hardware.camera.device.ICameraDevice
+                package: android.hardware.camera.device
+                type: ICameraDevice
         - name: notifyDeviceStateChange
           transaction_code_offset: 4
           params:
             - name: deviceState
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getConcurrentCameraIds
           transaction_code_offset: 5
           return_type:
             name: ConcurrentCameraIdCombination
+            binding:
+                canonical: android.hardware.camera.provider.ConcurrentCameraIdCombination
+                package: android.hardware.camera.provider
+                type: ConcurrentCameraIdCombination
             is_array: true
         - name: isConcurrentStreamCombinationSupported
           transaction_code_offset: 6
@@ -51,10 +77,16 @@ interfaces:
             - name: configs
               type:
                 name: CameraIdAndStreamCombination
+                binding:
+                    canonical: android.hardware.camera.provider.CameraIdAndStreamCombination
+                    package: android.hardware.camera.provider
+                    type: CameraIdAndStreamCombination
                 is_array: true
               direction: in
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
       constants:
         - name: DEVICE_STATE_NORMAL
           type: long
@@ -79,36 +111,62 @@ interfaces:
             - name: cameraDeviceName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: newStatus
               type:
                 name: CameraDeviceStatus
+                binding:
+                    canonical: android.hardware.camera.common.CameraDeviceStatus
+                    package: android.hardware.camera.common
+                    type: CameraDeviceStatus
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: torchModeStatusChange
           transaction_code_offset: 1
           params:
             - name: cameraDeviceName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: newStatus
               type:
                 name: TorchModeStatus
+                binding:
+                    canonical: android.hardware.camera.common.TorchModeStatus
+                    package: android.hardware.camera.common
+                    type: TorchModeStatus
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: physicalCameraDeviceStatusChange
           transaction_code_offset: 2
           params:
             - name: cameraDeviceName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: physicalCameraDeviceName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: newStatus
               type:
                 name: CameraDeviceStatus
+                binding:
+                    canonical: android.hardware.camera.common.CameraDeviceStatus
+                    package: android.hardware.camera.common
+                    type: CameraDeviceStatus
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
 parcelables:
@@ -117,9 +175,15 @@ parcelables:
         - name: cameraId
           type:
             name: String
+            binding:
+                canonical: String
         - name: streamConfiguration
           type:
             name: StreamConfiguration
+            binding:
+                canonical: android.hardware.camera.device.StreamConfiguration
+                package: android.hardware.camera.device
+                type: StreamConfiguration
       annotations:
         - VintfStability
     - name: ConcurrentCameraIdCombination
@@ -127,7 +191,11 @@ parcelables:
         - name: combination
           type:
             name: List
+            binding:
+                canonical: List
             type_args:
                 - name: String
+                  binding:
+                    canonical: String
       annotations:
         - VintfStability

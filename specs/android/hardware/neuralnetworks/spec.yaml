@@ -12,23 +12,37 @@ interfaces:
             - name: src
               type:
                 name: Memory
+                binding:
+                    canonical: android.hardware.neuralnetworks.Memory
+                    package: android.hardware.neuralnetworks
+                    type: Memory
               direction: in
             - name: dimensions
               type:
                 name: int
+                binding:
+                    canonical: int
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: copyTo
           transaction_code_offset: 1
           params:
             - name: dst
               type:
                 name: Memory
+                binding:
+                    canonical: android.hardware.neuralnetworks.Memory
+                    package: android.hardware.neuralnetworks
+                    type: Memory
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
     - name: IBurst
@@ -40,57 +54,93 @@ interfaces:
             - name: request
               type:
                 name: Request
+                binding:
+                    canonical: android.hardware.neuralnetworks.Request
+                    package: android.hardware.neuralnetworks
+                    type: Request
               direction: in
             - name: memoryIdentifierTokens
               type:
                 name: long
+                binding:
+                    canonical: long
                 is_array: true
               direction: in
             - name: measureTiming
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
             - name: deadlineNs
               type:
                 name: long
+                binding:
+                    canonical: long
               direction: in
             - name: loopTimeoutDurationNs
               type:
                 name: long
+                binding:
+                    canonical: long
               direction: in
           return_type:
             name: ExecutionResult
+            binding:
+                canonical: android.hardware.neuralnetworks.ExecutionResult
+                package: android.hardware.neuralnetworks
+                type: ExecutionResult
         - name: releaseMemoryResource
           transaction_code_offset: 1
           params:
             - name: memoryIdentifierToken
               type:
                 name: long
+                binding:
+                    canonical: long
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: executeSynchronouslyWithConfig
           transaction_code_offset: 2
           params:
             - name: request
               type:
                 name: Request
+                binding:
+                    canonical: android.hardware.neuralnetworks.Request
+                    package: android.hardware.neuralnetworks
+                    type: Request
               direction: in
             - name: memoryIdentifierTokens
               type:
                 name: long
+                binding:
+                    canonical: long
                 is_array: true
               direction: in
             - name: config
               type:
                 name: ExecutionConfig
+                binding:
+                    canonical: android.hardware.neuralnetworks.ExecutionConfig
+                    package: android.hardware.neuralnetworks
+                    type: ExecutionConfig
               direction: in
             - name: deadlineNs
               type:
                 name: long
+                binding:
+                    canonical: long
               direction: in
           return_type:
             name: ExecutionResult
+            binding:
+                canonical: android.hardware.neuralnetworks.ExecutionResult
+                package: android.hardware.neuralnetworks
+                type: ExecutionResult
       annotations:
         - VintfStability
     - name: IDevice
@@ -102,36 +152,68 @@ interfaces:
             - name: desc
               type:
                 name: BufferDesc
+                binding:
+                    canonical: android.hardware.neuralnetworks.BufferDesc
+                    package: android.hardware.neuralnetworks
+                    type: BufferDesc
               direction: in
             - name: preparedModels
               type:
                 name: IPreparedModelParcel
+                binding:
+                    canonical: android.hardware.neuralnetworks.IPreparedModelParcel
+                    package: android.hardware.neuralnetworks
+                    type: IPreparedModelParcel
                 is_array: true
               direction: in
             - name: inputRoles
               type:
                 name: BufferRole
+                binding:
+                    canonical: android.hardware.neuralnetworks.BufferRole
+                    package: android.hardware.neuralnetworks
+                    type: BufferRole
                 is_array: true
               direction: in
             - name: outputRoles
               type:
                 name: BufferRole
+                binding:
+                    canonical: android.hardware.neuralnetworks.BufferRole
+                    package: android.hardware.neuralnetworks
+                    type: BufferRole
                 is_array: true
               direction: in
           return_type:
             name: DeviceBuffer
+            binding:
+                canonical: android.hardware.neuralnetworks.DeviceBuffer
+                package: android.hardware.neuralnetworks
+                type: DeviceBuffer
         - name: getCapabilities
           transaction_code_offset: 1
           return_type:
             name: Capabilities
+            binding:
+                canonical: android.hardware.neuralnetworks.Capabilities
+                package: android.hardware.neuralnetworks
+                type: Capabilities
         - name: getNumberOfCacheFilesNeeded
           transaction_code_offset: 2
           return_type:
             name: NumberOfCacheFiles
+            binding:
+                canonical: android.hardware.neuralnetworks.NumberOfCacheFiles
+                package: android.hardware.neuralnetworks
+                type: NumberOfCacheFiles
         - name: getSupportedExtensions
           transaction_code_offset: 3
           return_type:
             name: Extension
+            binding:
+                canonical: android.hardware.neuralnetworks.Extension
+                package: android.hardware.neuralnetworks
+                type: Extension
             is_array: true
         - name: getSupportedOperations
           transaction_code_offset: 4
@@ -139,103 +221,169 @@ interfaces:
             - name: model
               type:
                 name: Model
+                binding:
+                    canonical: android.hardware.neuralnetworks.Model
+                    package: android.hardware.neuralnetworks
+                    type: Model
               direction: in
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
             is_array: true
         - name: getType
           transaction_code_offset: 5
           return_type:
             name: DeviceType
+            binding:
+                canonical: android.hardware.neuralnetworks.DeviceType
+                package: android.hardware.neuralnetworks
+                type: DeviceType
         - name: getVersionString
           transaction_code_offset: 6
           return_type:
             name: String
+            binding:
+                canonical: String
         - name: prepareModel
           transaction_code_offset: 7
           params:
             - name: model
               type:
                 name: Model
+                binding:
+                    canonical: android.hardware.neuralnetworks.Model
+                    package: android.hardware.neuralnetworks
+                    type: Model
               direction: in
             - name: preference
               type:
                 name: ExecutionPreference
+                binding:
+                    canonical: android.hardware.neuralnetworks.ExecutionPreference
+                    package: android.hardware.neuralnetworks
+                    type: ExecutionPreference
               direction: in
             - name: priority
               type:
                 name: Priority
+                binding:
+                    canonical: android.hardware.neuralnetworks.Priority
+                    package: android.hardware.neuralnetworks
+                    type: Priority
               direction: in
             - name: deadlineNs
               type:
                 name: long
+                binding:
+                    canonical: long
               direction: in
             - name: modelCache
               type:
                 name: ParcelFileDescriptor
+                binding:
+                    canonical: ParcelFileDescriptor
                 is_array: true
               direction: in
             - name: dataCache
               type:
                 name: ParcelFileDescriptor
+                binding:
+                    canonical: ParcelFileDescriptor
                 is_array: true
               direction: in
             - name: token
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: callback
               type:
                 name: IPreparedModelCallback
+                binding:
+                    canonical: android.hardware.neuralnetworks.IPreparedModelCallback
+                    package: android.hardware.neuralnetworks
+                    type: IPreparedModelCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: prepareModelFromCache
           transaction_code_offset: 8
           params:
             - name: deadlineNs
               type:
                 name: long
+                binding:
+                    canonical: long
               direction: in
             - name: modelCache
               type:
                 name: ParcelFileDescriptor
+                binding:
+                    canonical: ParcelFileDescriptor
                 is_array: true
               direction: in
             - name: dataCache
               type:
                 name: ParcelFileDescriptor
+                binding:
+                    canonical: ParcelFileDescriptor
                 is_array: true
               direction: in
             - name: token
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: callback
               type:
                 name: IPreparedModelCallback
+                binding:
+                    canonical: android.hardware.neuralnetworks.IPreparedModelCallback
+                    package: android.hardware.neuralnetworks
+                    type: IPreparedModelCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: prepareModelWithConfig
           transaction_code_offset: 9
           params:
             - name: model
               type:
                 name: Model
+                binding:
+                    canonical: android.hardware.neuralnetworks.Model
+                    package: android.hardware.neuralnetworks
+                    type: Model
               direction: in
             - name: config
               type:
                 name: PrepareModelConfig
+                binding:
+                    canonical: android.hardware.neuralnetworks.PrepareModelConfig
+                    package: android.hardware.neuralnetworks
+                    type: PrepareModelConfig
               direction: in
             - name: callback
               type:
                 name: IPreparedModelCallback
+                binding:
+                    canonical: android.hardware.neuralnetworks.IPreparedModelCallback
+                    package: android.hardware.neuralnetworks
+                    type: IPreparedModelCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       constants:
         - name: BYTE_SIZE_OF_CACHE_TOKEN
           type: int
@@ -266,27 +414,43 @@ interfaces:
             - name: deadlineNs
               type:
                 name: long
+                binding:
+                    canonical: long
               direction: in
           return_type:
             name: ExecutionResult
+            binding:
+                canonical: android.hardware.neuralnetworks.ExecutionResult
+                package: android.hardware.neuralnetworks
+                type: ExecutionResult
         - name: executeFenced
           transaction_code_offset: 1
           params:
             - name: waitFor
               type:
                 name: ParcelFileDescriptor
+                binding:
+                    canonical: ParcelFileDescriptor
                 is_array: true
               direction: in
             - name: deadlineNs
               type:
                 name: long
+                binding:
+                    canonical: long
               direction: in
             - name: durationNs
               type:
                 name: long
+                binding:
+                    canonical: long
               direction: in
           return_type:
             name: FencedExecutionResult
+            binding:
+                canonical: android.hardware.neuralnetworks.FencedExecutionResult
+                package: android.hardware.neuralnetworks
+                type: FencedExecutionResult
       annotations:
         - VintfStability
     - name: IFencedExecutionCallback
@@ -298,13 +462,25 @@ interfaces:
             - name: timingLaunched
               type:
                 name: Timing
+                binding:
+                    canonical: android.hardware.neuralnetworks.Timing
+                    package: android.hardware.neuralnetworks
+                    type: Timing
               direction: out
             - name: timingFenced
               type:
                 name: Timing
+                binding:
+                    canonical: android.hardware.neuralnetworks.Timing
+                    package: android.hardware.neuralnetworks
+                    type: Timing
               direction: out
           return_type:
             name: ErrorStatus
+            binding:
+                canonical: android.hardware.neuralnetworks.ErrorStatus
+                package: android.hardware.neuralnetworks
+                type: ErrorStatus
       annotations:
         - VintfStability
     - name: IPreparedModel
@@ -316,111 +492,191 @@ interfaces:
             - name: request
               type:
                 name: Request
+                binding:
+                    canonical: android.hardware.neuralnetworks.Request
+                    package: android.hardware.neuralnetworks
+                    type: Request
               direction: in
             - name: measureTiming
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
             - name: deadlineNs
               type:
                 name: long
+                binding:
+                    canonical: long
               direction: in
             - name: loopTimeoutDurationNs
               type:
                 name: long
+                binding:
+                    canonical: long
               direction: in
           return_type:
             name: ExecutionResult
+            binding:
+                canonical: android.hardware.neuralnetworks.ExecutionResult
+                package: android.hardware.neuralnetworks
+                type: ExecutionResult
         - name: executeFenced
           transaction_code_offset: 1
           params:
             - name: request
               type:
                 name: Request
+                binding:
+                    canonical: android.hardware.neuralnetworks.Request
+                    package: android.hardware.neuralnetworks
+                    type: Request
               direction: in
             - name: waitFor
               type:
                 name: ParcelFileDescriptor
+                binding:
+                    canonical: ParcelFileDescriptor
                 is_array: true
               direction: in
             - name: measureTiming
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
             - name: deadlineNs
               type:
                 name: long
+                binding:
+                    canonical: long
               direction: in
             - name: loopTimeoutDurationNs
               type:
                 name: long
+                binding:
+                    canonical: long
               direction: in
             - name: durationNs
               type:
                 name: long
+                binding:
+                    canonical: long
               direction: in
           return_type:
             name: FencedExecutionResult
+            binding:
+                canonical: android.hardware.neuralnetworks.FencedExecutionResult
+                package: android.hardware.neuralnetworks
+                type: FencedExecutionResult
         - name: configureExecutionBurst
           transaction_code_offset: 2
           return_type:
             name: IBurst
+            binding:
+                canonical: android.hardware.neuralnetworks.IBurst
+                package: android.hardware.neuralnetworks
+                type: IBurst
         - name: createReusableExecution
           transaction_code_offset: 3
           params:
             - name: request
               type:
                 name: Request
+                binding:
+                    canonical: android.hardware.neuralnetworks.Request
+                    package: android.hardware.neuralnetworks
+                    type: Request
               direction: in
             - name: config
               type:
                 name: ExecutionConfig
+                binding:
+                    canonical: android.hardware.neuralnetworks.ExecutionConfig
+                    package: android.hardware.neuralnetworks
+                    type: ExecutionConfig
               direction: in
           return_type:
             name: IExecution
+            binding:
+                canonical: android.hardware.neuralnetworks.IExecution
+                package: android.hardware.neuralnetworks
+                type: IExecution
         - name: executeSynchronouslyWithConfig
           transaction_code_offset: 4
           params:
             - name: request
               type:
                 name: Request
+                binding:
+                    canonical: android.hardware.neuralnetworks.Request
+                    package: android.hardware.neuralnetworks
+                    type: Request
               direction: in
             - name: config
               type:
                 name: ExecutionConfig
+                binding:
+                    canonical: android.hardware.neuralnetworks.ExecutionConfig
+                    package: android.hardware.neuralnetworks
+                    type: ExecutionConfig
               direction: in
             - name: deadlineNs
               type:
                 name: long
+                binding:
+                    canonical: long
               direction: in
           return_type:
             name: ExecutionResult
+            binding:
+                canonical: android.hardware.neuralnetworks.ExecutionResult
+                package: android.hardware.neuralnetworks
+                type: ExecutionResult
         - name: executeFencedWithConfig
           transaction_code_offset: 5
           params:
             - name: request
               type:
                 name: Request
+                binding:
+                    canonical: android.hardware.neuralnetworks.Request
+                    package: android.hardware.neuralnetworks
+                    type: Request
               direction: in
             - name: waitFor
               type:
                 name: ParcelFileDescriptor
+                binding:
+                    canonical: ParcelFileDescriptor
                 is_array: true
               direction: in
             - name: config
               type:
                 name: ExecutionConfig
+                binding:
+                    canonical: android.hardware.neuralnetworks.ExecutionConfig
+                    package: android.hardware.neuralnetworks
+                    type: ExecutionConfig
               direction: in
             - name: deadlineNs
               type:
                 name: long
+                binding:
+                    canonical: long
               direction: in
             - name: durationNs
               type:
                 name: long
+                binding:
+                    canonical: long
               direction: in
           return_type:
             name: FencedExecutionResult
+            binding:
+                canonical: android.hardware.neuralnetworks.FencedExecutionResult
+                package: android.hardware.neuralnetworks
+                type: FencedExecutionResult
       constants:
         - name: DEFAULT_LOOP_TIMEOUT_DURATION_NS
           type: long
@@ -439,13 +695,23 @@ interfaces:
             - name: status
               type:
                 name: ErrorStatus
+                binding:
+                    canonical: android.hardware.neuralnetworks.ErrorStatus
+                    package: android.hardware.neuralnetworks
+                    type: ErrorStatus
               direction: in
             - name: preparedModel
               type:
                 name: IPreparedModel
+                binding:
+                    canonical: android.hardware.neuralnetworks.IPreparedModel
+                    package: android.hardware.neuralnetworks
+                    type: IPreparedModel
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
 parcelables:
@@ -454,6 +720,8 @@ parcelables:
         - name: dimensions
           type:
             name: int
+            binding:
+                canonical: int
             is_array: true
       annotations:
         - VintfStability
@@ -462,12 +730,18 @@ parcelables:
         - name: modelIndex
           type:
             name: int
+            binding:
+                canonical: int
         - name: ioIndex
           type:
             name: int
+            binding:
+                canonical: int
         - name: probability
           type:
             name: float
+            binding:
+                canonical: float
       annotations:
         - VintfStability
     - name: Capabilities
@@ -475,19 +749,39 @@ parcelables:
         - name: relaxedFloat32toFloat16PerformanceScalar
           type:
             name: PerformanceInfo
+            binding:
+                canonical: android.hardware.neuralnetworks.PerformanceInfo
+                package: android.hardware.neuralnetworks
+                type: PerformanceInfo
         - name: relaxedFloat32toFloat16PerformanceTensor
           type:
             name: PerformanceInfo
+            binding:
+                canonical: android.hardware.neuralnetworks.PerformanceInfo
+                package: android.hardware.neuralnetworks
+                type: PerformanceInfo
         - name: operandPerformance
           type:
             name: OperandPerformance
+            binding:
+                canonical: android.hardware.neuralnetworks.OperandPerformance
+                package: android.hardware.neuralnetworks
+                type: OperandPerformance
             is_array: true
         - name: ifPerformance
           type:
             name: PerformanceInfo
+            binding:
+                canonical: android.hardware.neuralnetworks.PerformanceInfo
+                package: android.hardware.neuralnetworks
+                type: PerformanceInfo
         - name: whilePerformance
           type:
             name: PerformanceInfo
+            binding:
+                canonical: android.hardware.neuralnetworks.PerformanceInfo
+                package: android.hardware.neuralnetworks
+                type: PerformanceInfo
       annotations:
         - VintfStability
     - name: DataLocation
@@ -495,15 +789,23 @@ parcelables:
         - name: poolIndex
           type:
             name: int
+            binding:
+                canonical: int
         - name: offset
           type:
             name: long
+            binding:
+                canonical: long
         - name: length
           type:
             name: long
+            binding:
+                canonical: long
         - name: padding
           type:
             name: long
+            binding:
+                canonical: long
       annotations:
         - VintfStability
     - name: DeviceBuffer
@@ -511,9 +813,15 @@ parcelables:
         - name: buffer
           type:
             name: IBuffer
+            binding:
+                canonical: android.hardware.neuralnetworks.IBuffer
+                package: android.hardware.neuralnetworks
+                type: IBuffer
         - name: token
           type:
             name: int
+            binding:
+                canonical: int
       annotations:
         - VintfStability
     - name: ExecutionConfig
@@ -521,16 +829,28 @@ parcelables:
         - name: measureTiming
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: loopTimeoutDurationNs
           type:
             name: long
+            binding:
+                canonical: long
         - name: executionHints
           type:
             name: TokenValuePair
+            binding:
+                canonical: android.hardware.neuralnetworks.TokenValuePair
+                package: android.hardware.neuralnetworks
+                type: TokenValuePair
             is_array: true
         - name: extensionNameToPrefix
           type:
             name: ExtensionNameAndPrefix
+            binding:
+                canonical: android.hardware.neuralnetworks.ExtensionNameAndPrefix
+                package: android.hardware.neuralnetworks
+                type: ExtensionNameAndPrefix
             is_array: true
       annotations:
         - VintfStability
@@ -539,13 +859,23 @@ parcelables:
         - name: outputSufficientSize
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: outputShapes
           type:
             name: OutputShape
+            binding:
+                canonical: android.hardware.neuralnetworks.OutputShape
+                package: android.hardware.neuralnetworks
+                type: OutputShape
             is_array: true
         - name: timing
           type:
             name: Timing
+            binding:
+                canonical: android.hardware.neuralnetworks.Timing
+                package: android.hardware.neuralnetworks
+                type: Timing
       annotations:
         - VintfStability
     - name: Extension
@@ -553,9 +883,15 @@ parcelables:
         - name: name
           type:
             name: String
+            binding:
+                canonical: String
         - name: operandTypes
           type:
             name: ExtensionOperandTypeInformation
+            binding:
+                canonical: android.hardware.neuralnetworks.ExtensionOperandTypeInformation
+                package: android.hardware.neuralnetworks
+                type: ExtensionOperandTypeInformation
             is_array: true
       annotations:
         - VintfStability
@@ -564,9 +900,13 @@ parcelables:
         - name: name
           type:
             name: String
+            binding:
+                canonical: String
         - name: prefix
           type:
             name: char
+            binding:
+                canonical: char
       annotations:
         - VintfStability
     - name: ExtensionOperandTypeInformation
@@ -574,12 +914,18 @@ parcelables:
         - name: type
           type:
             name: char
+            binding:
+                canonical: char
         - name: isTensor
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: byteSize
           type:
             name: int
+            binding:
+                canonical: int
       annotations:
         - VintfStability
     - name: FencedExecutionResult
@@ -587,9 +933,15 @@ parcelables:
         - name: callback
           type:
             name: IFencedExecutionCallback
+            binding:
+                canonical: android.hardware.neuralnetworks.IFencedExecutionCallback
+                package: android.hardware.neuralnetworks
+                type: IFencedExecutionCallback
         - name: syncFence
           type:
             name: ParcelFileDescriptor
+            binding:
+                canonical: ParcelFileDescriptor
           annotations:
             - nullable
       annotations:
@@ -599,6 +951,10 @@ parcelables:
         - name: preparedModel
           type:
             name: IPreparedModel
+            binding:
+                canonical: android.hardware.neuralnetworks.IPreparedModel
+                package: android.hardware.neuralnetworks
+                type: IPreparedModel
       annotations:
         - VintfStability
     - name: Model
@@ -606,24 +962,44 @@ parcelables:
         - name: main
           type:
             name: Subgraph
+            binding:
+                canonical: android.hardware.neuralnetworks.Subgraph
+                package: android.hardware.neuralnetworks
+                type: Subgraph
         - name: referenced
           type:
             name: Subgraph
+            binding:
+                canonical: android.hardware.neuralnetworks.Subgraph
+                package: android.hardware.neuralnetworks
+                type: Subgraph
             is_array: true
         - name: operandValues
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: pools
           type:
             name: Memory
+            binding:
+                canonical: android.hardware.neuralnetworks.Memory
+                package: android.hardware.neuralnetworks
+                type: Memory
             is_array: true
         - name: relaxComputationFloat32toFloat16
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: extensionNameToPrefix
           type:
             name: ExtensionNameAndPrefix
+            binding:
+                canonical: android.hardware.neuralnetworks.ExtensionNameAndPrefix
+                package: android.hardware.neuralnetworks
+                type: ExtensionNameAndPrefix
             is_array: true
       annotations:
         - VintfStability
@@ -632,9 +1008,13 @@ parcelables:
         - name: numModelCache
           type:
             name: int
+            binding:
+                canonical: int
         - name: numDataCache
           type:
             name: int
+            binding:
+                canonical: int
       annotations:
         - VintfStability
     - name: Operand
@@ -642,27 +1022,49 @@ parcelables:
         - name: type
           type:
             name: OperandType
+            binding:
+                canonical: android.hardware.neuralnetworks.OperandType
+                package: android.hardware.neuralnetworks
+                type: OperandType
           default_value: OperandType.FLOAT32
         - name: dimensions
           type:
             name: int
+            binding:
+                canonical: int
             is_array: true
         - name: scale
           type:
             name: float
+            binding:
+                canonical: float
         - name: zeroPoint
           type:
             name: int
+            binding:
+                canonical: int
         - name: lifetime
           type:
             name: OperandLifeTime
+            binding:
+                canonical: android.hardware.neuralnetworks.OperandLifeTime
+                package: android.hardware.neuralnetworks
+                type: OperandLifeTime
           default_value: OperandLifeTime.TEMPORARY_VARIABLE
         - name: location
           type:
             name: DataLocation
+            binding:
+                canonical: android.hardware.neuralnetworks.DataLocation
+                package: android.hardware.neuralnetworks
+                type: DataLocation
         - name: extraParams
           type:
             name: OperandExtraParams
+            binding:
+                canonical: android.hardware.neuralnetworks.OperandExtraParams
+                package: android.hardware.neuralnetworks
+                type: OperandExtraParams
           annotations:
             - nullable
       annotations:
@@ -672,10 +1074,18 @@ parcelables:
         - name: type
           type:
             name: OperandType
+            binding:
+                canonical: android.hardware.neuralnetworks.OperandType
+                package: android.hardware.neuralnetworks
+                type: OperandType
           default_value: OperandType.FLOAT32
         - name: info
           type:
             name: PerformanceInfo
+            binding:
+                canonical: android.hardware.neuralnetworks.PerformanceInfo
+                package: android.hardware.neuralnetworks
+                type: PerformanceInfo
       annotations:
         - VintfStability
     - name: Operation
@@ -683,14 +1093,22 @@ parcelables:
         - name: type
           type:
             name: OperationType
+            binding:
+                canonical: android.hardware.neuralnetworks.OperationType
+                package: android.hardware.neuralnetworks
+                type: OperationType
           default_value: OperationType.ADD
         - name: inputs
           type:
             name: int
+            binding:
+                canonical: int
             is_array: true
         - name: outputs
           type:
             name: int
+            binding:
+                canonical: int
             is_array: true
       annotations:
         - VintfStability
@@ -699,10 +1117,14 @@ parcelables:
         - name: dimensions
           type:
             name: int
+            binding:
+                canonical: int
             is_array: true
         - name: isSufficient
           type:
             name: boolean
+            binding:
+                canonical: boolean
       annotations:
         - VintfStability
     - name: PerformanceInfo
@@ -710,9 +1132,13 @@ parcelables:
         - name: execTime
           type:
             name: float
+            binding:
+                canonical: float
         - name: powerUsage
           type:
             name: float
+            binding:
+                canonical: float
       annotations:
         - VintfStability
     - name: PrepareModelConfig
@@ -720,32 +1146,56 @@ parcelables:
         - name: preference
           type:
             name: ExecutionPreference
+            binding:
+                canonical: android.hardware.neuralnetworks.ExecutionPreference
+                package: android.hardware.neuralnetworks
+                type: ExecutionPreference
         - name: priority
           type:
             name: Priority
+            binding:
+                canonical: android.hardware.neuralnetworks.Priority
+                package: android.hardware.neuralnetworks
+                type: Priority
         - name: deadlineNs
           type:
             name: long
+            binding:
+                canonical: long
         - name: modelCache
           type:
             name: ParcelFileDescriptor
+            binding:
+                canonical: ParcelFileDescriptor
             is_array: true
         - name: dataCache
           type:
             name: ParcelFileDescriptor
+            binding:
+                canonical: ParcelFileDescriptor
             is_array: true
         - name: cacheToken
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
             fixed_size: BYTE_SIZE_OF_CACHE_TOKEN
         - name: compilationHints
           type:
             name: TokenValuePair
+            binding:
+                canonical: android.hardware.neuralnetworks.TokenValuePair
+                package: android.hardware.neuralnetworks
+                type: TokenValuePair
             is_array: true
         - name: extensionNameToPrefix
           type:
             name: ExtensionNameAndPrefix
+            binding:
+                canonical: android.hardware.neuralnetworks.ExtensionNameAndPrefix
+                package: android.hardware.neuralnetworks
+                type: ExtensionNameAndPrefix
             is_array: true
       constants:
         - name: BYTE_SIZE_OF_CACHE_TOKEN
@@ -758,14 +1208,26 @@ parcelables:
         - name: inputs
           type:
             name: RequestArgument
+            binding:
+                canonical: android.hardware.neuralnetworks.RequestArgument
+                package: android.hardware.neuralnetworks
+                type: RequestArgument
             is_array: true
         - name: outputs
           type:
             name: RequestArgument
+            binding:
+                canonical: android.hardware.neuralnetworks.RequestArgument
+                package: android.hardware.neuralnetworks
+                type: RequestArgument
             is_array: true
         - name: pools
           type:
             name: RequestMemoryPool
+            binding:
+                canonical: android.hardware.neuralnetworks.RequestMemoryPool
+                package: android.hardware.neuralnetworks
+                type: RequestMemoryPool
             is_array: true
       annotations:
         - VintfStability
@@ -774,12 +1236,20 @@ parcelables:
         - name: hasNoValue
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: location
           type:
             name: DataLocation
+            binding:
+                canonical: android.hardware.neuralnetworks.DataLocation
+                package: android.hardware.neuralnetworks
+                type: DataLocation
         - name: dimensions
           type:
             name: int
+            binding:
+                canonical: int
             is_array: true
       annotations:
         - VintfStability
@@ -788,18 +1258,30 @@ parcelables:
         - name: operands
           type:
             name: Operand
+            binding:
+                canonical: android.hardware.neuralnetworks.Operand
+                package: android.hardware.neuralnetworks
+                type: Operand
             is_array: true
         - name: operations
           type:
             name: Operation
+            binding:
+                canonical: android.hardware.neuralnetworks.Operation
+                package: android.hardware.neuralnetworks
+                type: Operation
             is_array: true
         - name: inputIndexes
           type:
             name: int
+            binding:
+                canonical: int
             is_array: true
         - name: outputIndexes
           type:
             name: int
+            binding:
+                canonical: int
             is_array: true
       annotations:
         - VintfStability
@@ -808,10 +1290,14 @@ parcelables:
         - name: scales
           type:
             name: float
+            binding:
+                canonical: float
             is_array: true
         - name: channelDim
           type:
             name: int
+            binding:
+                canonical: int
       annotations:
         - VintfStability
     - name: Timing
@@ -819,9 +1305,13 @@ parcelables:
         - name: timeOnDeviceNs
           type:
             name: long
+            binding:
+                canonical: long
         - name: timeInDriverNs
           type:
             name: long
+            binding:
+                canonical: long
       annotations:
         - VintfStability
     - name: TokenValuePair
@@ -829,9 +1319,13 @@ parcelables:
         - name: token
           type:
             name: int
+            binding:
+                canonical: int
         - name: value
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
       annotations:
         - VintfStability
@@ -900,6 +1394,22 @@ enums:
       annotations:
         - VintfStability
         - Backing
+    - name: Memory.Tag
+      backing_type: int
+      values:
+        - name: ashmem
+          value: ""
+        - name: mappableFile
+          value: ""
+        - name: hardwareBuffer
+          value: ""
+    - name: OperandExtraParams.Tag
+      backing_type: int
+      values:
+        - name: channelQuant
+          value: ""
+        - name: extension
+          value: ""
     - name: OperandLifeTime
       backing_type: int
       values:
@@ -1188,18 +1698,39 @@ enums:
       annotations:
         - VintfStability
         - Backing
+    - name: RequestMemoryPool.Tag
+      backing_type: int
+      values:
+        - name: pool
+          value: ""
+        - name: token
+          value: ""
 unions:
     - name: Memory
       fields:
         - name: ashmem
           type:
             name: Ashmem
+            binding:
+                canonical: android.hardware.common.Ashmem
+                package: android.hardware.common
+                type: Ashmem
         - name: mappableFile
           type:
             name: MappableFile
+            binding:
+                canonical: android.hardware.common.MappableFile
+                package: android.hardware.common
+                type: MappableFile
         - name: hardwareBuffer
           type:
             name: HardwareBuffer
+            binding:
+                canonical: android.hardware.graphics.common.HardwareBuffer
+                package: android.hardware.graphics.common
+                type: HardwareBuffer
+      nested_types:
+        - Memory.Tag
       annotations:
         - VintfStability
     - name: OperandExtraParams
@@ -1207,10 +1738,18 @@ unions:
         - name: channelQuant
           type:
             name: SymmPerChannelQuantParams
+            binding:
+                canonical: android.hardware.neuralnetworks.SymmPerChannelQuantParams
+                package: android.hardware.neuralnetworks
+                type: SymmPerChannelQuantParams
         - name: extension
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
+      nested_types:
+        - OperandExtraParams.Tag
       annotations:
         - VintfStability
     - name: RequestMemoryPool
@@ -1218,8 +1757,16 @@ unions:
         - name: pool
           type:
             name: Memory
+            binding:
+                canonical: android.hardware.neuralnetworks.Memory
+                package: android.hardware.neuralnetworks
+                type: Memory
         - name: token
           type:
             name: int
+            binding:
+                canonical: int
+      nested_types:
+        - RequestMemoryPool.Tag
       annotations:
         - VintfStability

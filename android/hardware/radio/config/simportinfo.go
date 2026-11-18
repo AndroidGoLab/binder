@@ -1,6 +1,7 @@
 package config
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,6 +16,7 @@ type SimPortInfo struct {
 var _ parcel.Parcelable = (*SimPortInfo)(nil)
 
 func (s *SimPortInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

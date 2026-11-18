@@ -1,6 +1,7 @@
 package compat
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -19,6 +20,7 @@ type CompatibilityChangeInfo struct {
 var _ parcel.Parcelable = (*CompatibilityChangeInfo)(nil)
 
 func (s *CompatibilityChangeInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt64(s.ChangeId)

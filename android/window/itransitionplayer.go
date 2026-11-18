@@ -52,27 +52,33 @@ func (p *TransitionPlayerProxy) OnTransitionReady(
 	finishT types.SurfaceControlTransaction,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITransitionPlayer)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITransitionPlayer, MethodITransitionPlayerOnTransitionReady)
 	_compiledDescs := []string{
 		"Landroid/os/IBinder;",
 		"Landroid/window/TransitionInfo;",
-		"LSurfaceControl/Transaction;",
-		"LSurfaceControl/Transaction;",
+		"Landroid/view/SurfaceControl$Transaction;",
+		"Landroid/view/SurfaceControl$Transaction;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, transitionToken, p.Remote.Transport())
-		_data.WriteInt32(1)
-		if _err := info.MarshalParcel(_data); _err != nil {
+		if _err := binder.WriteBinderToParcel(ctx, _data, transitionToken, p.Remote.Transport()); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := t.MarshalParcel(_data); _err != nil {
+		if _err := info.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := finishT.MarshalParcel(_data); _err != nil {
+		if _err := t.MarshalParcel(ctx, _data); _err != nil {
+			return _err
+		}
+		_data.WriteInt32(1)
+		if _err := finishT.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -80,20 +86,22 @@ func (p *TransitionPlayerProxy) OnTransitionReady(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, transitionToken, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, transitionToken, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := info.MarshalParcel(_data); _err != nil {
+				if _err := info.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
 				_data.WriteInt32(1)
-				if _err := t.MarshalParcel(_data); _err != nil {
+				if _err := t.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 3:
 				_data.WriteInt32(1)
-				if _err := finishT.MarshalParcel(_data); _err != nil {
+				if _err := finishT.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -115,6 +123,10 @@ func (p *TransitionPlayerProxy) RequestStartTransition(
 	request TransitionRequestInfo,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITransitionPlayer)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITransitionPlayer, MethodITransitionPlayerRequestStartTransition)
@@ -123,9 +135,11 @@ func (p *TransitionPlayerProxy) RequestStartTransition(
 		"Landroid/window/TransitionRequestInfo;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, transitionToken, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, transitionToken, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(1)
-		if _err := request.MarshalParcel(_data); _err != nil {
+		if _err := request.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -133,10 +147,12 @@ func (p *TransitionPlayerProxy) RequestStartTransition(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, transitionToken, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, transitionToken, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := request.MarshalParcel(_data); _err != nil {
+				if _err := request.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -178,11 +194,11 @@ func (s *TransitionPlayerStub) OnTransaction(
 	case TransactionITransitionPlayerOnTransitionReady:
 		var _arg_transitionToken binder.IBinder
 		{
-			_transitionTokenHandle, _err := _data.ReadStrongBinder()
+			_transitionTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_transitionToken = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _transitionTokenHandle)
+			_arg_transitionToken = _transitionTokenBinder
 		}
 		var _arg_info TransitionInfo
 		{
@@ -225,11 +241,11 @@ func (s *TransitionPlayerStub) OnTransaction(
 	case TransactionITransitionPlayerRequestStartTransition:
 		var _arg_transitionToken binder.IBinder
 		{
-			_transitionTokenHandle, _err := _data.ReadStrongBinder()
+			_transitionTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_transitionToken = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _transitionTokenHandle)
+			_arg_transitionToken = _transitionTokenBinder
 		}
 		var _arg_request TransitionRequestInfo
 		{

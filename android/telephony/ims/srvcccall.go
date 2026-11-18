@@ -1,6 +1,7 @@
 package ims
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,13 +16,14 @@ type SrvccCall struct {
 var _ parcel.Parcelable = (*SrvccCall)(nil)
 
 func (s *SrvccCall) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteString16(s.CallId)
 	p.WriteInt32(s.CallState)
 	if s.ImsCallProfile != nil {
 		p.WriteInt32(1)
-		if _err := s.ImsCallProfile.MarshalParcel(p); _err != nil {
+		if _err := s.ImsCallProfile.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {

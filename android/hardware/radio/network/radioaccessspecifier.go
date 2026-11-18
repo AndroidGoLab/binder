@@ -1,6 +1,7 @@
 package network
 
 import (
+	"context"
 	radio "github.com/AndroidGoLab/binder/android/hardware/radio"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -16,12 +17,13 @@ type RadioAccessSpecifier struct {
 var _ parcel.Parcelable = (*RadioAccessSpecifier)(nil)
 
 func (s *RadioAccessSpecifier) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(int32(s.AccessNetwork))
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.Bands.MarshalParcel(p); _err != nil {
+	if _err := s.Bands.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	if s.Channels == nil {

@@ -1,6 +1,7 @@
 package fingerprint
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -17,6 +18,7 @@ type FingerprintAuthenticateOptions struct {
 var _ parcel.Parcelable = (*FingerprintAuthenticateOptions)(nil)
 
 func (s *FingerprintAuthenticateOptions) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.Flg)

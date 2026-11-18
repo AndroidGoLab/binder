@@ -1,6 +1,7 @@
 package admin
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -18,6 +19,7 @@ type ConnectEvent struct {
 var _ parcel.Parcelable = (*ConnectEvent)(nil)
 
 func (s *ConnectEvent) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.ParcelTokenConnectEvent)

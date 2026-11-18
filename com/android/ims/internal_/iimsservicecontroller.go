@@ -61,6 +61,10 @@ func (p *ImsServiceControllerProxy) CreateEmergencyMMTelFeature(
 ) (IImsMMTelFeature, error) {
 	var _result IImsMMTelFeature
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImsServiceController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsServiceController, MethodIImsServiceControllerCreateEmergencyMMTelFeature)
@@ -89,16 +93,24 @@ func (p *ImsServiceControllerProxy) CreateEmergencyMMTelFeature(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
 
-	_handle, _err := _reply.ReadStrongBinder()
+	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
 		return _result, _err
 	}
-	_result = NewImsMMTelFeatureProxy(binder.NewProxyBinder(p.Remote.Transport(), p.Remote.Identity(), _handle))
+	if _binder != nil {
+		_result = NewImsMMTelFeatureProxy(_binder)
+	}
+
 	return _result, nil
 }
 
@@ -108,6 +120,10 @@ func (p *ImsServiceControllerProxy) CreateMMTelFeature(
 ) (IImsMMTelFeature, error) {
 	var _result IImsMMTelFeature
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImsServiceController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsServiceController, MethodIImsServiceControllerCreateMMTelFeature)
@@ -136,16 +152,24 @@ func (p *ImsServiceControllerProxy) CreateMMTelFeature(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
 
-	_handle, _err := _reply.ReadStrongBinder()
+	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
 		return _result, _err
 	}
-	_result = NewImsMMTelFeatureProxy(binder.NewProxyBinder(p.Remote.Transport(), p.Remote.Identity(), _handle))
+	if _binder != nil {
+		_result = NewImsMMTelFeatureProxy(_binder)
+	}
+
 	return _result, nil
 }
 
@@ -155,6 +179,10 @@ func (p *ImsServiceControllerProxy) CreateRcsFeature(
 ) (IImsRcsFeature, error) {
 	var _result IImsRcsFeature
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImsServiceController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsServiceController, MethodIImsServiceControllerCreateRcsFeature)
@@ -183,16 +211,24 @@ func (p *ImsServiceControllerProxy) CreateRcsFeature(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
 
-	_handle, _err := _reply.ReadStrongBinder()
+	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
 		return _result, _err
 	}
-	_result = NewImsRcsFeatureProxy(binder.NewProxyBinder(p.Remote.Transport(), p.Remote.Identity(), _handle))
+	if _binder != nil {
+		_result = NewImsRcsFeatureProxy(_binder)
+	}
+
 	return _result, nil
 }
 
@@ -249,6 +285,10 @@ func (p *ImsServiceControllerProxy) AddFeatureStatusCallback(
 	c IImsFeatureStatusCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImsServiceController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsServiceController, MethodIImsServiceControllerAddFeatureStatusCallback)
@@ -260,7 +300,9 @@ func (p *ImsServiceControllerProxy) AddFeatureStatusCallback(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(slotId)
 		_data.WriteInt32(featureType)
-		binder.WriteBinderToParcel(ctx, _data, c.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(c), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -270,7 +312,9 @@ func (p *ImsServiceControllerProxy) AddFeatureStatusCallback(
 			case 1:
 				_data.WriteInt32(featureType)
 			case 2:
-				binder.WriteBinderToParcel(ctx, _data, c.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(c), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -285,6 +329,11 @@ func (p *ImsServiceControllerProxy) AddFeatureStatusCallback(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -300,6 +349,10 @@ func (p *ImsServiceControllerProxy) RemoveFeatureStatusCallback(
 	c IImsFeatureStatusCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImsServiceController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsServiceController, MethodIImsServiceControllerRemoveFeatureStatusCallback)
@@ -311,7 +364,9 @@ func (p *ImsServiceControllerProxy) RemoveFeatureStatusCallback(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(slotId)
 		_data.WriteInt32(featureType)
-		binder.WriteBinderToParcel(ctx, _data, c.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(c), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -321,7 +376,9 @@ func (p *ImsServiceControllerProxy) RemoveFeatureStatusCallback(
 			case 1:
 				_data.WriteInt32(featureType)
 			case 2:
-				binder.WriteBinderToParcel(ctx, _data, c.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(c), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -336,6 +393,11 @@ func (p *ImsServiceControllerProxy) RemoveFeatureStatusCallback(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -374,12 +436,25 @@ func (s *ImsServiceControllerStub) OnTransaction(
 		}
 		_result, _err := s.Impl.CreateEmergencyMMTelFeature(ctx, _arg_slotId)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		binder.WriteBinderToParcel(ctx, _reply, _result.AsBinder(), s.Transport)
+		if _err := binder.WriteBinderToParcel(ctx, _reply, binder.InterfaceBinder(_result), s.Transport); _err != nil {
+			return nil, _err
+		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIImsServiceControllerCreateMMTelFeature:
 		_arg_slotId, _err := _data.ReadInt32()
@@ -388,12 +463,25 @@ func (s *ImsServiceControllerStub) OnTransaction(
 		}
 		_result, _err := s.Impl.CreateMMTelFeature(ctx, _arg_slotId)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		binder.WriteBinderToParcel(ctx, _reply, _result.AsBinder(), s.Transport)
+		if _err := binder.WriteBinderToParcel(ctx, _reply, binder.InterfaceBinder(_result), s.Transport); _err != nil {
+			return nil, _err
+		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIImsServiceControllerCreateRcsFeature:
 		_arg_slotId, _err := _data.ReadInt32()
@@ -402,12 +490,25 @@ func (s *ImsServiceControllerStub) OnTransaction(
 		}
 		_result, _err := s.Impl.CreateRcsFeature(ctx, _arg_slotId)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		binder.WriteBinderToParcel(ctx, _reply, _result.AsBinder(), s.Transport)
+		if _err := binder.WriteBinderToParcel(ctx, _reply, binder.InterfaceBinder(_result), s.Transport); _err != nil {
+			return nil, _err
+		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIImsServiceControllerRemoveImsFeature:
 		_arg_slotId, _err := _data.ReadInt32()
@@ -437,19 +538,32 @@ func (s *ImsServiceControllerStub) OnTransaction(
 		}
 		var _arg_c IImsFeatureStatusCallback
 		{
-			_cHandle, _err := _data.ReadStrongBinder()
+			_cBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_c = NewImsFeatureStatusCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _cHandle))
+			if _cBinder != nil {
+				_arg_c = NewImsFeatureStatusCallbackProxy(_cBinder)
+			}
 		}
 		_err = s.Impl.AddFeatureStatusCallback(ctx, _arg_slotId, _arg_featureType, _arg_c)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIImsServiceControllerRemoveFeatureStatusCallback:
 		_arg_slotId, _err := _data.ReadInt32()
@@ -462,19 +576,32 @@ func (s *ImsServiceControllerStub) OnTransaction(
 		}
 		var _arg_c IImsFeatureStatusCallback
 		{
-			_cHandle, _err := _data.ReadStrongBinder()
+			_cBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_c = NewImsFeatureStatusCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _cHandle))
+			if _cBinder != nil {
+				_arg_c = NewImsFeatureStatusCallbackProxy(_cBinder)
+			}
 		}
 		_err = s.Impl.RemoveFeatureStatusCallback(ctx, _arg_slotId, _arg_featureType, _arg_c)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

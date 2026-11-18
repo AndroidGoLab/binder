@@ -1,6 +1,7 @@
 package gnss
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -20,6 +21,7 @@ type IAGnssRilAGnssRefLocationCellID struct {
 var _ parcel.Parcelable = (*IAGnssRilAGnssRefLocationCellID)(nil)
 
 func (s *IAGnssRilAGnssRefLocationCellID) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

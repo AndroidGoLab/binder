@@ -10,10 +10,18 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: IComposerClient
+            binding:
+                canonical: android.hardware.graphics.composer3.IComposerClient
+                package: android.hardware.graphics.composer3
+                type: IComposerClient
         - name: getCapabilities
           transaction_code_offset: 1
           return_type:
             name: Capability
+            binding:
+                canonical: android.hardware.graphics.composer3.Capability
+                package: android.hardware.graphics.composer3
+                type: Capability
             is_array: true
       constants:
         - name: EX_NO_RESOURCES
@@ -30,11 +38,17 @@ interfaces:
             - name: display
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: connected
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onRefresh
           transaction_code_offset: 1
           oneway: true
@@ -42,8 +56,12 @@ interfaces:
             - name: display
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onSeamlessPossible
           transaction_code_offset: 2
           oneway: true
@@ -51,8 +69,12 @@ interfaces:
             - name: display
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onVsync
           transaction_code_offset: 3
           oneway: true
@@ -60,14 +82,22 @@ interfaces:
             - name: display
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: timestamp
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: vsyncPeriodNanos
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onVsyncPeriodTimingChanged
           transaction_code_offset: 4
           oneway: true
@@ -75,12 +105,20 @@ interfaces:
             - name: display
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: updatedTimeline
               type:
                 name: VsyncPeriodChangeTimeline
+                binding:
+                    canonical: android.hardware.graphics.composer3.VsyncPeriodChangeTimeline
+                    package: android.hardware.graphics.composer3
+                    type: VsyncPeriodChangeTimeline
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onVsyncIdle
           transaction_code_offset: 5
           oneway: true
@@ -88,8 +126,12 @@ interfaces:
             - name: display
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onRefreshRateChangedDebug
           transaction_code_offset: 6
           oneway: true
@@ -97,20 +139,34 @@ interfaces:
             - name: data
               type:
                 name: RefreshRateChangedDebugData
+                binding:
+                    canonical: android.hardware.graphics.composer3.RefreshRateChangedDebugData
+                    package: android.hardware.graphics.composer3
+                    type: RefreshRateChangedDebugData
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onHotplugEvent
           transaction_code_offset: 7
           params:
             - name: display
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: event
               type:
                 name: DisplayHotplugEvent
+                binding:
+                    canonical: android.hardware.graphics.common.DisplayHotplugEvent
+                    package: android.hardware.graphics.common
+                    type: DisplayHotplugEvent
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
     - name: IComposerClient
@@ -122,57 +178,95 @@ interfaces:
             - name: display
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: bufferSlotCount
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: long
+            binding:
+                canonical: long
         - name: createVirtualDisplay
           transaction_code_offset: 1
           params:
             - name: width
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: height
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: formatHint
               type:
                 name: android.hardware.graphics.common.PixelFormat
+                binding:
+                    canonical: android.hardware.graphics.common.PixelFormat
+                    package: android.hardware.graphics.common
+                    type: PixelFormat
             - name: outputBufferSlotCount
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: VirtualDisplay
+            binding:
+                canonical: android.hardware.graphics.composer3.VirtualDisplay
+                package: android.hardware.graphics.composer3
+                type: VirtualDisplay
         - name: destroyLayer
           transaction_code_offset: 2
           params:
             - name: display
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: layer
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: destroyVirtualDisplay
           transaction_code_offset: 3
           params:
             - name: display
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: executeCommands
           transaction_code_offset: 4
           params:
             - name: commands
               type:
                 name: DisplayCommand
+                binding:
+                    canonical: android.hardware.graphics.composer3.DisplayCommand
+                    package: android.hardware.graphics.composer3
+                    type: DisplayCommand
                 is_array: true
               direction: in
           return_type:
             name: CommandResultPayload
+            binding:
+                canonical: android.hardware.graphics.composer3.CommandResultPayload
+                package: android.hardware.graphics.composer3
+                type: CommandResultPayload
             is_array: true
         - name: getActiveConfig
           transaction_code_offset: 5
@@ -180,16 +274,26 @@ interfaces:
             - name: display
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: getColorModes
           transaction_code_offset: 6
           params:
             - name: display
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: ColorMode
+            binding:
+                canonical: android.hardware.graphics.composer3.ColorMode
+                package: android.hardware.graphics.composer3
+                type: ColorMode
             is_array: true
         - name: getDataspaceSaturationMatrix
           transaction_code_offset: 7
@@ -197,8 +301,14 @@ interfaces:
             - name: dataspace
               type:
                 name: android.hardware.graphics.common.Dataspace
+                binding:
+                    canonical: android.hardware.graphics.common.Dataspace
+                    package: android.hardware.graphics.common
+                    type: Dataspace
           return_type:
             name: float
+            binding:
+                canonical: float
             is_array: true
         - name: getDisplayAttribute
           transaction_code_offset: 8
@@ -206,22 +316,38 @@ interfaces:
             - name: display
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: config
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: attribute
               type:
                 name: DisplayAttribute
+                binding:
+                    canonical: android.hardware.graphics.composer3.DisplayAttribute
+                    package: android.hardware.graphics.composer3
+                    type: DisplayAttribute
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: getDisplayCapabilities
           transaction_code_offset: 9
           params:
             - name: display
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: DisplayCapability
+            binding:
+                canonical: android.hardware.graphics.composer3.DisplayCapability
+                package: android.hardware.graphics.composer3
+                type: DisplayCapability
             is_array: true
         - name: getDisplayConfigs
           transaction_code_offset: 10
@@ -229,8 +355,12 @@ interfaces:
             - name: display
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: int
+            binding:
+                canonical: int
             is_array: true
         - name: getDisplayConnectionType
           transaction_code_offset: 11
@@ -238,82 +368,138 @@ interfaces:
             - name: display
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: DisplayConnectionType
+            binding:
+                canonical: android.hardware.graphics.composer3.DisplayConnectionType
+                package: android.hardware.graphics.composer3
+                type: DisplayConnectionType
         - name: getDisplayIdentificationData
           transaction_code_offset: 12
           params:
             - name: display
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: DisplayIdentification
+            binding:
+                canonical: android.hardware.graphics.composer3.DisplayIdentification
+                package: android.hardware.graphics.composer3
+                type: DisplayIdentification
         - name: getDisplayName
           transaction_code_offset: 13
           params:
             - name: display
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: String
+            binding:
+                canonical: String
         - name: getDisplayVsyncPeriod
           transaction_code_offset: 14
           params:
             - name: display
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: getDisplayedContentSample
           transaction_code_offset: 15
           params:
             - name: display
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: maxFrames
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: timestamp
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: DisplayContentSample
+            binding:
+                canonical: android.hardware.graphics.composer3.DisplayContentSample
+                package: android.hardware.graphics.composer3
+                type: DisplayContentSample
         - name: getDisplayedContentSamplingAttributes
           transaction_code_offset: 16
           params:
             - name: display
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: DisplayContentSamplingAttributes
+            binding:
+                canonical: android.hardware.graphics.composer3.DisplayContentSamplingAttributes
+                package: android.hardware.graphics.composer3
+                type: DisplayContentSamplingAttributes
         - name: getDisplayPhysicalOrientation
           transaction_code_offset: 17
           params:
             - name: display
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: Transform
+            binding:
+                canonical: android.hardware.graphics.common.Transform
+                package: android.hardware.graphics.common
+                type: Transform
         - name: getHdrCapabilities
           transaction_code_offset: 18
           params:
             - name: display
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: HdrCapabilities
+            binding:
+                canonical: android.hardware.graphics.composer3.HdrCapabilities
+                package: android.hardware.graphics.composer3
+                type: HdrCapabilities
         - name: getMaxVirtualDisplayCount
           transaction_code_offset: 19
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: getPerFrameMetadataKeys
           transaction_code_offset: 20
           params:
             - name: display
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: PerFrameMetadataKey
+            binding:
+                canonical: android.hardware.graphics.composer3.PerFrameMetadataKey
+                package: android.hardware.graphics.composer3
+                type: PerFrameMetadataKey
             is_array: true
         - name: getReadbackBufferAttributes
           transaction_code_offset: 21
@@ -321,16 +507,26 @@ interfaces:
             - name: display
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: ReadbackBufferAttributes
+            binding:
+                canonical: android.hardware.graphics.composer3.ReadbackBufferAttributes
+                package: android.hardware.graphics.composer3
+                type: ReadbackBufferAttributes
         - name: getReadbackBufferFence
           transaction_code_offset: 22
           params:
             - name: display
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: ParcelFileDescriptor
+            binding:
+                canonical: ParcelFileDescriptor
           annotations:
             - nullable
         - name: getRenderIntents
@@ -339,11 +535,21 @@ interfaces:
             - name: display
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: mode
               type:
                 name: ColorMode
+                binding:
+                    canonical: android.hardware.graphics.composer3.ColorMode
+                    package: android.hardware.graphics.composer3
+                    type: ColorMode
           return_type:
             name: RenderIntent
+            binding:
+                canonical: android.hardware.graphics.composer3.RenderIntent
+                package: android.hardware.graphics.composer3
+                type: RenderIntent
             is_array: true
         - name: getSupportedContentTypes
           transaction_code_offset: 24
@@ -351,8 +557,14 @@ interfaces:
             - name: display
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: ContentType
+            binding:
+                canonical: android.hardware.graphics.composer3.ContentType
+                package: android.hardware.graphics.composer3
+                type: ContentType
             is_array: true
         - name: getDisplayDecorationSupport
           transaction_code_offset: 25
@@ -360,8 +572,14 @@ interfaces:
             - name: display
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: DisplayDecorationSupport
+            binding:
+                canonical: android.hardware.graphics.common.DisplayDecorationSupport
+                package: android.hardware.graphics.common
+                type: DisplayDecorationSupport
           annotations:
             - nullable
         - name: registerCallback
@@ -370,184 +588,304 @@ interfaces:
             - name: callback
               type:
                 name: IComposerCallback
+                binding:
+                    canonical: android.hardware.graphics.composer3.IComposerCallback
+                    package: android.hardware.graphics.composer3
+                    type: IComposerCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setActiveConfig
           transaction_code_offset: 27
           params:
             - name: display
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: config
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setActiveConfigWithConstraints
           transaction_code_offset: 28
           params:
             - name: display
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: config
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: vsyncPeriodChangeConstraints
               type:
                 name: VsyncPeriodChangeConstraints
+                binding:
+                    canonical: android.hardware.graphics.composer3.VsyncPeriodChangeConstraints
+                    package: android.hardware.graphics.composer3
+                    type: VsyncPeriodChangeConstraints
               direction: in
           return_type:
             name: VsyncPeriodChangeTimeline
+            binding:
+                canonical: android.hardware.graphics.composer3.VsyncPeriodChangeTimeline
+                package: android.hardware.graphics.composer3
+                type: VsyncPeriodChangeTimeline
         - name: setBootDisplayConfig
           transaction_code_offset: 29
           params:
             - name: display
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: config
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: clearBootDisplayConfig
           transaction_code_offset: 30
           params:
             - name: display
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getPreferredBootDisplayConfig
           transaction_code_offset: 31
           params:
             - name: display
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: setAutoLowLatencyMode
           transaction_code_offset: 32
           params:
             - name: display
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: "on"
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setClientTargetSlotCount
           transaction_code_offset: 33
           params:
             - name: display
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: clientTargetSlotCount
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setColorMode
           transaction_code_offset: 34
           params:
             - name: display
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: mode
               type:
                 name: ColorMode
+                binding:
+                    canonical: android.hardware.graphics.composer3.ColorMode
+                    package: android.hardware.graphics.composer3
+                    type: ColorMode
             - name: intent
               type:
                 name: RenderIntent
+                binding:
+                    canonical: android.hardware.graphics.composer3.RenderIntent
+                    package: android.hardware.graphics.composer3
+                    type: RenderIntent
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setContentType
           transaction_code_offset: 35
           params:
             - name: display
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: type
               type:
                 name: ContentType
+                binding:
+                    canonical: android.hardware.graphics.composer3.ContentType
+                    package: android.hardware.graphics.composer3
+                    type: ContentType
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setDisplayedContentSamplingEnabled
           transaction_code_offset: 36
           params:
             - name: display
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: enable
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: componentMask
               type:
                 name: FormatColorComponent
+                binding:
+                    canonical: android.hardware.graphics.composer3.FormatColorComponent
+                    package: android.hardware.graphics.composer3
+                    type: FormatColorComponent
             - name: maxFrames
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setPowerMode
           transaction_code_offset: 37
           params:
             - name: display
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: mode
               type:
                 name: PowerMode
+                binding:
+                    canonical: android.hardware.graphics.composer3.PowerMode
+                    package: android.hardware.graphics.composer3
+                    type: PowerMode
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setReadbackBuffer
           transaction_code_offset: 38
           params:
             - name: display
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: buffer
               type:
                 name: android.hardware.common.NativeHandle
+                binding:
+                    canonical: android.hardware.common.NativeHandle
+                    package: android.hardware.common
+                    type: NativeHandle
               direction: in
             - name: releaseFence
               type:
                 name: ParcelFileDescriptor
+                binding:
+                    canonical: ParcelFileDescriptor
                 is_nullable: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setVsyncEnabled
           transaction_code_offset: 39
           params:
             - name: display
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: enabled
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setIdleTimerEnabled
           transaction_code_offset: 40
           params:
             - name: display
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: timeoutMs
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getOverlaySupport
           transaction_code_offset: 41
           return_type:
             name: OverlayProperties
+            binding:
+                canonical: android.hardware.graphics.composer3.OverlayProperties
+                package: android.hardware.graphics.composer3
+                type: OverlayProperties
         - name: getHdrConversionCapabilities
           transaction_code_offset: 42
           return_type:
             name: HdrConversionCapability
+            binding:
+                canonical: android.hardware.graphics.common.HdrConversionCapability
+                package: android.hardware.graphics.common
+                type: HdrConversionCapability
             is_array: true
         - name: setHdrConversionStrategy
           transaction_code_offset: 43
@@ -555,31 +893,53 @@ interfaces:
             - name: conversionStrategy
               type:
                 name: HdrConversionStrategy
+                binding:
+                    canonical: android.hardware.graphics.common.HdrConversionStrategy
+                    package: android.hardware.graphics.common
+                    type: HdrConversionStrategy
               direction: in
           return_type:
             name: Hdr
+            binding:
+                canonical: android.hardware.graphics.common.Hdr
+                package: android.hardware.graphics.common
+                type: Hdr
         - name: setRefreshRateChangedCallbackDebugEnabled
           transaction_code_offset: 44
           params:
             - name: display
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: enabled
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getDisplayConfigurations
           transaction_code_offset: 45
           params:
             - name: display
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: maxFrameIntervalNs
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: DisplayConfiguration
+            binding:
+                canonical: android.hardware.graphics.composer3.DisplayConfiguration
+                package: android.hardware.graphics.composer3
+                type: DisplayConfiguration
             is_array: true
         - name: notifyExpectedPresent
           transaction_code_offset: 46
@@ -588,15 +948,25 @@ interfaces:
             - name: display
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: expectedPresentTime
               type:
                 name: ClockMonotonicTimestamp
+                binding:
+                    canonical: android.hardware.graphics.composer3.ClockMonotonicTimestamp
+                    package: android.hardware.graphics.composer3
+                    type: ClockMonotonicTimestamp
               direction: in
             - name: frameIntervalNs
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
       constants:
         - name: EX_BAD_CONFIG
           type: int
@@ -639,14 +1009,22 @@ parcelables:
         - name: slot
           type:
             name: int
+            binding:
+                canonical: int
         - name: handle
           type:
             name: NativeHandle
+            binding:
+                canonical: android.hardware.common.NativeHandle
+                package: android.hardware.common
+                type: NativeHandle
           annotations:
             - nullable
         - name: fence
           type:
             name: ParcelFileDescriptor
+            binding:
+                canonical: ParcelFileDescriptor
           annotations:
             - nullable
       annotations:
@@ -656,9 +1034,15 @@ parcelables:
         - name: layer
           type:
             name: long
+            binding:
+                canonical: long
         - name: composition
           type:
             name: Composition
+            binding:
+                canonical: android.hardware.graphics.composer3.Composition
+                package: android.hardware.graphics.composer3
+                type: Composition
       annotations:
         - VintfStability
     - name: ChangedCompositionTypes
@@ -666,9 +1050,15 @@ parcelables:
         - name: display
           type:
             name: long
+            binding:
+                canonical: long
         - name: layers
           type:
             name: ChangedCompositionLayer
+            binding:
+                canonical: android.hardware.graphics.composer3.ChangedCompositionLayer
+                package: android.hardware.graphics.composer3
+                type: ChangedCompositionLayer
             is_array: true
       annotations:
         - VintfStability
@@ -677,16 +1067,30 @@ parcelables:
         - name: buffer
           type:
             name: Buffer
+            binding:
+                canonical: android.hardware.graphics.composer3.Buffer
+                package: android.hardware.graphics.composer3
+                type: Buffer
         - name: dataspace
           type:
             name: Dataspace
+            binding:
+                canonical: android.hardware.graphics.common.Dataspace
+                package: android.hardware.graphics.common
+                type: Dataspace
         - name: damage
           type:
             name: Rect
+            binding:
+                canonical: android.hardware.graphics.common.Rect
+                package: android.hardware.graphics.common
+                type: Rect
             is_array: true
         - name: hdrSdrRatio
           type:
             name: float
+            binding:
+                canonical: float
           default_value: 1.0f
       annotations:
         - VintfStability
@@ -695,9 +1099,17 @@ parcelables:
         - name: pixelFormat
           type:
             name: android.hardware.graphics.common.PixelFormat
+            binding:
+                canonical: android.hardware.graphics.common.PixelFormat
+                package: android.hardware.graphics.common
+                type: PixelFormat
         - name: dataspace
           type:
             name: android.hardware.graphics.common.Dataspace
+            binding:
+                canonical: android.hardware.graphics.common.Dataspace
+                package: android.hardware.graphics.common
+                type: Dataspace
       annotations:
         - VintfStability
     - name: ClientTargetPropertyWithBrightness
@@ -705,15 +1117,27 @@ parcelables:
         - name: display
           type:
             name: long
+            binding:
+                canonical: long
         - name: clientTargetProperty
           type:
             name: ClientTargetProperty
+            binding:
+                canonical: android.hardware.graphics.composer3.ClientTargetProperty
+                package: android.hardware.graphics.composer3
+                type: ClientTargetProperty
         - name: brightness
           type:
             name: float
+            binding:
+                canonical: float
         - name: dimmingStage
           type:
             name: DimmingStage
+            binding:
+                canonical: android.hardware.graphics.composer3.DimmingStage
+                package: android.hardware.graphics.composer3
+                type: DimmingStage
       annotations:
         - VintfStability
     - name: ClockMonotonicTimestamp
@@ -721,6 +1145,8 @@ parcelables:
         - name: timestampNanos
           type:
             name: long
+            binding:
+                canonical: long
       annotations:
         - VintfStability
     - name: Color
@@ -728,15 +1154,23 @@ parcelables:
         - name: r
           type:
             name: float
+            binding:
+                canonical: float
         - name: g
           type:
             name: float
+            binding:
+                canonical: float
         - name: b
           type:
             name: float
+            binding:
+                canonical: float
         - name: a
           type:
             name: float
+            binding:
+                canonical: float
       annotations:
         - VintfStability
     - name: CommandError
@@ -744,9 +1178,13 @@ parcelables:
         - name: commandIndex
           type:
             name: int
+            binding:
+                canonical: int
         - name: errorCode
           type:
             name: int
+            binding:
+                canonical: int
       annotations:
         - VintfStability
     - name: DisplayBrightness
@@ -754,9 +1192,13 @@ parcelables:
         - name: brightness
           type:
             name: float
+            binding:
+                canonical: float
         - name: brightnessNits
           type:
             name: float
+            binding:
+                canonical: float
       annotations:
         - VintfStability
     - name: DisplayCommand
@@ -764,51 +1206,85 @@ parcelables:
         - name: display
           type:
             name: long
+            binding:
+                canonical: long
         - name: layers
           type:
             name: LayerCommand
+            binding:
+                canonical: android.hardware.graphics.composer3.LayerCommand
+                package: android.hardware.graphics.composer3
+                type: LayerCommand
             is_array: true
         - name: colorTransformMatrix
           type:
             name: float
+            binding:
+                canonical: float
             is_array: true
           annotations:
             - nullable
         - name: brightness
           type:
             name: DisplayBrightness
+            binding:
+                canonical: android.hardware.graphics.composer3.DisplayBrightness
+                package: android.hardware.graphics.composer3
+                type: DisplayBrightness
           annotations:
             - nullable
         - name: clientTarget
           type:
             name: ClientTarget
+            binding:
+                canonical: android.hardware.graphics.composer3.ClientTarget
+                package: android.hardware.graphics.composer3
+                type: ClientTarget
           annotations:
             - nullable
         - name: virtualDisplayOutputBuffer
           type:
             name: Buffer
+            binding:
+                canonical: android.hardware.graphics.composer3.Buffer
+                package: android.hardware.graphics.composer3
+                type: Buffer
           annotations:
             - nullable
         - name: expectedPresentTime
           type:
             name: ClockMonotonicTimestamp
+            binding:
+                canonical: android.hardware.graphics.composer3.ClockMonotonicTimestamp
+                package: android.hardware.graphics.composer3
+                type: ClockMonotonicTimestamp
           annotations:
             - nullable
         - name: validateDisplay
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: acceptDisplayChanges
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: presentDisplay
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: presentOrValidateDisplay
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: frameIntervalNs
           type:
             name: int
+            binding:
+                canonical: int
       annotations:
         - VintfStability
     - name: DisplayConfiguration
@@ -816,26 +1292,44 @@ parcelables:
         - name: configId
           type:
             name: int
+            binding:
+                canonical: int
         - name: width
           type:
             name: int
+            binding:
+                canonical: int
         - name: height
           type:
             name: int
+            binding:
+                canonical: int
         - name: dpi
           type:
             name: Dpi
+            binding:
+                canonical: android.hardware.graphics.composer3.DisplayConfiguration.Dpi
+                package: android.hardware.graphics.composer3
+                type: DisplayConfiguration.Dpi
           annotations:
             - nullable
         - name: configGroup
           type:
             name: int
+            binding:
+                canonical: int
         - name: vsyncPeriod
           type:
             name: int
+            binding:
+                canonical: int
         - name: vrrConfig
           type:
             name: VrrConfig
+            binding:
+                canonical: android.hardware.graphics.composer3.VrrConfig
+                package: android.hardware.graphics.composer3
+                type: VrrConfig
           annotations:
             - nullable
       nested_types:
@@ -847,29 +1341,43 @@ parcelables:
         - name: x
           type:
             name: float
+            binding:
+                canonical: float
         - name: "y"
           type:
             name: float
+            binding:
+                canonical: float
     - name: DisplayContentSample
       fields:
         - name: frameCount
           type:
             name: long
+            binding:
+                canonical: long
         - name: sampleComponent0
           type:
             name: long
+            binding:
+                canonical: long
             is_array: true
         - name: sampleComponent1
           type:
             name: long
+            binding:
+                canonical: long
             is_array: true
         - name: sampleComponent2
           type:
             name: long
+            binding:
+                canonical: long
             is_array: true
         - name: sampleComponent3
           type:
             name: long
+            binding:
+                canonical: long
             is_array: true
       annotations:
         - VintfStability
@@ -878,12 +1386,24 @@ parcelables:
         - name: format
           type:
             name: android.hardware.graphics.common.PixelFormat
+            binding:
+                canonical: android.hardware.graphics.common.PixelFormat
+                package: android.hardware.graphics.common
+                type: PixelFormat
         - name: dataspace
           type:
             name: android.hardware.graphics.common.Dataspace
+            binding:
+                canonical: android.hardware.graphics.common.Dataspace
+                package: android.hardware.graphics.common
+                type: Dataspace
         - name: componentMask
           type:
             name: FormatColorComponent
+            binding:
+                canonical: android.hardware.graphics.composer3.FormatColorComponent
+                package: android.hardware.graphics.composer3
+                type: FormatColorComponent
       annotations:
         - VintfStability
     - name: DisplayIdentification
@@ -891,9 +1411,13 @@ parcelables:
         - name: port
           type:
             name: byte
+            binding:
+                canonical: byte
         - name: data
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
       annotations:
         - VintfStability
@@ -902,12 +1426,20 @@ parcelables:
         - name: display
           type:
             name: long
+            binding:
+                canonical: long
         - name: mask
           type:
             name: int
+            binding:
+                canonical: int
         - name: layerRequests
           type:
             name: LayerRequest
+            binding:
+                canonical: android.hardware.graphics.composer3.DisplayRequest.LayerRequest
+                package: android.hardware.graphics.composer3
+                type: DisplayRequest.LayerRequest
             is_array: true
       constants:
         - name: FLIP_CLIENT_TARGET
@@ -925,9 +1457,13 @@ parcelables:
         - name: layer
           type:
             name: long
+            binding:
+                canonical: long
         - name: mask
           type:
             name: int
+            binding:
+                canonical: int
       constants:
         - name: CLEAR_CLIENT_TARGET
           type: int
@@ -939,16 +1475,26 @@ parcelables:
         - name: types
           type:
             name: android.hardware.graphics.common.Hdr
+            binding:
+                canonical: android.hardware.graphics.common.Hdr
+                package: android.hardware.graphics.common
+                type: Hdr
             is_array: true
         - name: maxLuminance
           type:
             name: float
+            binding:
+                canonical: float
         - name: maxAverageLuminance
           type:
             name: float
+            binding:
+                canonical: float
         - name: minLuminance
           type:
             name: float
+            binding:
+                canonical: float
       annotations:
         - VintfStability
     - name: LayerBrightness
@@ -956,6 +1502,8 @@ parcelables:
         - name: brightness
           type:
             name: float
+            binding:
+                canonical: float
       annotations:
         - VintfStability
     - name: LayerCommand
@@ -963,119 +1511,203 @@ parcelables:
         - name: layer
           type:
             name: long
+            binding:
+                canonical: long
         - name: cursorPosition
           type:
             name: Point
+            binding:
+                canonical: android.hardware.graphics.common.Point
+                package: android.hardware.graphics.common
+                type: Point
           annotations:
             - nullable
         - name: buffer
           type:
             name: Buffer
+            binding:
+                canonical: android.hardware.graphics.composer3.Buffer
+                package: android.hardware.graphics.composer3
+                type: Buffer
           annotations:
             - nullable
         - name: damage
           type:
             name: Rect
+            binding:
+                canonical: android.hardware.graphics.common.Rect
+                package: android.hardware.graphics.common
+                type: Rect
             is_array: true
           annotations:
             - nullable
         - name: blendMode
           type:
             name: ParcelableBlendMode
+            binding:
+                canonical: android.hardware.graphics.composer3.ParcelableBlendMode
+                package: android.hardware.graphics.composer3
+                type: ParcelableBlendMode
           annotations:
             - nullable
         - name: color
           type:
             name: Color
+            binding:
+                canonical: android.hardware.graphics.composer3.Color
+                package: android.hardware.graphics.composer3
+                type: Color
           annotations:
             - nullable
         - name: composition
           type:
             name: ParcelableComposition
+            binding:
+                canonical: android.hardware.graphics.composer3.ParcelableComposition
+                package: android.hardware.graphics.composer3
+                type: ParcelableComposition
           annotations:
             - nullable
         - name: dataspace
           type:
             name: ParcelableDataspace
+            binding:
+                canonical: android.hardware.graphics.composer3.ParcelableDataspace
+                package: android.hardware.graphics.composer3
+                type: ParcelableDataspace
           annotations:
             - nullable
         - name: displayFrame
           type:
             name: Rect
+            binding:
+                canonical: android.hardware.graphics.common.Rect
+                package: android.hardware.graphics.common
+                type: Rect
           annotations:
             - nullable
         - name: planeAlpha
           type:
             name: PlaneAlpha
+            binding:
+                canonical: android.hardware.graphics.composer3.PlaneAlpha
+                package: android.hardware.graphics.composer3
+                type: PlaneAlpha
           annotations:
             - nullable
         - name: sidebandStream
           type:
             name: NativeHandle
+            binding:
+                canonical: android.hardware.common.NativeHandle
+                package: android.hardware.common
+                type: NativeHandle
           annotations:
             - nullable
         - name: sourceCrop
           type:
             name: FRect
+            binding:
+                canonical: android.hardware.graphics.common.FRect
+                package: android.hardware.graphics.common
+                type: FRect
           annotations:
             - nullable
         - name: transform
           type:
             name: ParcelableTransform
+            binding:
+                canonical: android.hardware.graphics.composer3.ParcelableTransform
+                package: android.hardware.graphics.composer3
+                type: ParcelableTransform
           annotations:
             - nullable
         - name: visibleRegion
           type:
             name: Rect
+            binding:
+                canonical: android.hardware.graphics.common.Rect
+                package: android.hardware.graphics.common
+                type: Rect
             is_array: true
           annotations:
             - nullable
         - name: z
           type:
             name: ZOrder
+            binding:
+                canonical: android.hardware.graphics.composer3.ZOrder
+                package: android.hardware.graphics.composer3
+                type: ZOrder
           annotations:
             - nullable
         - name: colorTransform
           type:
             name: float
+            binding:
+                canonical: float
             is_array: true
           annotations:
             - nullable
         - name: brightness
           type:
             name: LayerBrightness
+            binding:
+                canonical: android.hardware.graphics.composer3.LayerBrightness
+                package: android.hardware.graphics.composer3
+                type: LayerBrightness
           annotations:
             - nullable
         - name: perFrameMetadata
           type:
             name: PerFrameMetadata
+            binding:
+                canonical: android.hardware.graphics.composer3.PerFrameMetadata
+                package: android.hardware.graphics.composer3
+                type: PerFrameMetadata
             is_array: true
           annotations:
             - nullable
         - name: perFrameMetadataBlob
           type:
             name: PerFrameMetadataBlob
+            binding:
+                canonical: android.hardware.graphics.composer3.PerFrameMetadataBlob
+                package: android.hardware.graphics.composer3
+                type: PerFrameMetadataBlob
             is_array: true
           annotations:
             - nullable
         - name: blockingRegion
           type:
             name: Rect
+            binding:
+                canonical: android.hardware.graphics.common.Rect
+                package: android.hardware.graphics.common
+                type: Rect
             is_array: true
           annotations:
             - nullable
         - name: bufferSlotsToClear
           type:
             name: int
+            binding:
+                canonical: int
             is_array: true
           annotations:
             - nullable
         - name: layerLifecycleBatchCommandType
           type:
             name: LayerLifecycleBatchCommandType
+            binding:
+                canonical: android.hardware.graphics.composer3.LayerLifecycleBatchCommandType
+                package: android.hardware.graphics.composer3
+                type: LayerLifecycleBatchCommandType
         - name: newBufferSlotCount
           type:
             name: int
+            binding:
+                canonical: int
       annotations:
         - VintfStability
     - name: OverlayProperties
@@ -1083,10 +1715,16 @@ parcelables:
         - name: combinations
           type:
             name: SupportedBufferCombinations
+            binding:
+                canonical: android.hardware.graphics.composer3.OverlayProperties.SupportedBufferCombinations
+                package: android.hardware.graphics.composer3
+                type: OverlayProperties.SupportedBufferCombinations
             is_array: true
         - name: supportMixedColorSpaces
           type:
             name: boolean
+            binding:
+                canonical: boolean
       nested_types:
         - OverlayProperties.SupportedBufferCombinations
       annotations:
@@ -1096,24 +1734,44 @@ parcelables:
         - name: pixelFormats
           type:
             name: android.hardware.graphics.common.PixelFormat
+            binding:
+                canonical: android.hardware.graphics.common.PixelFormat
+                package: android.hardware.graphics.common
+                type: PixelFormat
             is_array: true
         - name: standards
           type:
             name: android.hardware.graphics.common.Dataspace
+            binding:
+                canonical: android.hardware.graphics.common.Dataspace
+                package: android.hardware.graphics.common
+                type: Dataspace
             is_array: true
         - name: transfers
           type:
             name: android.hardware.graphics.common.Dataspace
+            binding:
+                canonical: android.hardware.graphics.common.Dataspace
+                package: android.hardware.graphics.common
+                type: Dataspace
             is_array: true
         - name: ranges
           type:
             name: android.hardware.graphics.common.Dataspace
+            binding:
+                canonical: android.hardware.graphics.common.Dataspace
+                package: android.hardware.graphics.common
+                type: Dataspace
             is_array: true
     - name: ParcelableBlendMode
       fields:
         - name: blendMode
           type:
             name: BlendMode
+            binding:
+                canonical: android.hardware.graphics.common.BlendMode
+                package: android.hardware.graphics.common
+                type: BlendMode
       annotations:
         - VintfStability
     - name: ParcelableComposition
@@ -1121,6 +1779,10 @@ parcelables:
         - name: composition
           type:
             name: Composition
+            binding:
+                canonical: android.hardware.graphics.composer3.Composition
+                package: android.hardware.graphics.composer3
+                type: Composition
       annotations:
         - VintfStability
     - name: ParcelableDataspace
@@ -1128,6 +1790,10 @@ parcelables:
         - name: dataspace
           type:
             name: Dataspace
+            binding:
+                canonical: android.hardware.graphics.common.Dataspace
+                package: android.hardware.graphics.common
+                type: Dataspace
       annotations:
         - VintfStability
     - name: ParcelableTransform
@@ -1135,6 +1801,10 @@ parcelables:
         - name: transform
           type:
             name: Transform
+            binding:
+                canonical: android.hardware.graphics.common.Transform
+                package: android.hardware.graphics.common
+                type: Transform
       annotations:
         - VintfStability
     - name: PerFrameMetadata
@@ -1142,9 +1812,15 @@ parcelables:
         - name: key
           type:
             name: PerFrameMetadataKey
+            binding:
+                canonical: android.hardware.graphics.composer3.PerFrameMetadataKey
+                package: android.hardware.graphics.composer3
+                type: PerFrameMetadataKey
         - name: value
           type:
             name: float
+            binding:
+                canonical: float
       annotations:
         - VintfStability
     - name: PerFrameMetadataBlob
@@ -1152,9 +1828,15 @@ parcelables:
         - name: key
           type:
             name: PerFrameMetadataKey
+            binding:
+                canonical: android.hardware.graphics.composer3.PerFrameMetadataKey
+                package: android.hardware.graphics.composer3
+                type: PerFrameMetadataKey
         - name: blob
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
       annotations:
         - VintfStability
@@ -1163,6 +1845,8 @@ parcelables:
         - name: alpha
           type:
             name: float
+            binding:
+                canonical: float
       annotations:
         - VintfStability
     - name: PresentFence
@@ -1170,9 +1854,13 @@ parcelables:
         - name: display
           type:
             name: long
+            binding:
+                canonical: long
         - name: fence
           type:
             name: ParcelFileDescriptor
+            binding:
+                canonical: ParcelFileDescriptor
       annotations:
         - VintfStability
     - name: PresentOrValidate
@@ -1180,9 +1868,15 @@ parcelables:
         - name: display
           type:
             name: long
+            binding:
+                canonical: long
         - name: result
           type:
             name: Result
+            binding:
+                canonical: android.hardware.graphics.composer3.PresentOrValidate.Result
+                package: android.hardware.graphics.composer3
+                type: PresentOrValidate.Result
       nested_types:
         - PresentOrValidate.Result
       annotations:
@@ -1192,9 +1886,17 @@ parcelables:
         - name: format
           type:
             name: android.hardware.graphics.common.PixelFormat
+            binding:
+                canonical: android.hardware.graphics.common.PixelFormat
+                package: android.hardware.graphics.common
+                type: PixelFormat
         - name: dataspace
           type:
             name: android.hardware.graphics.common.Dataspace
+            binding:
+                canonical: android.hardware.graphics.common.Dataspace
+                package: android.hardware.graphics.common
+                type: Dataspace
       annotations:
         - VintfStability
     - name: RefreshRateChangedDebugData
@@ -1202,12 +1904,18 @@ parcelables:
         - name: display
           type:
             name: long
+            binding:
+                canonical: long
         - name: vsyncPeriodNanos
           type:
             name: int
+            binding:
+                canonical: int
         - name: refreshPeriodNanos
           type:
             name: int
+            binding:
+                canonical: int
       annotations:
         - VintfStability
     - name: ReleaseFences
@@ -1215,9 +1923,15 @@ parcelables:
         - name: display
           type:
             name: long
+            binding:
+                canonical: long
         - name: layers
           type:
             name: Layer
+            binding:
+                canonical: android.hardware.graphics.composer3.ReleaseFences.Layer
+                package: android.hardware.graphics.composer3
+                type: ReleaseFences.Layer
             is_array: true
       nested_types:
         - ReleaseFences.Layer
@@ -1228,9 +1942,13 @@ parcelables:
         - name: layer
           type:
             name: long
+            binding:
+                canonical: long
         - name: fence
           type:
             name: ParcelFileDescriptor
+            binding:
+                canonical: ParcelFileDescriptor
       annotations:
         - VintfStability
     - name: VirtualDisplay
@@ -1238,9 +1956,15 @@ parcelables:
         - name: display
           type:
             name: long
+            binding:
+                canonical: long
         - name: format
           type:
             name: android.hardware.graphics.common.PixelFormat
+            binding:
+                canonical: android.hardware.graphics.common.PixelFormat
+                package: android.hardware.graphics.common
+                type: PixelFormat
       annotations:
         - VintfStability
     - name: VrrConfig
@@ -1248,15 +1972,25 @@ parcelables:
         - name: minFrameIntervalNs
           type:
             name: int
+            binding:
+                canonical: int
         - name: frameIntervalPowerHints
           type:
             name: FrameIntervalPowerHint
+            binding:
+                canonical: android.hardware.graphics.composer3.VrrConfig.FrameIntervalPowerHint
+                package: android.hardware.graphics.composer3
+                type: VrrConfig.FrameIntervalPowerHint
             is_array: true
           annotations:
             - nullable
         - name: notifyExpectedPresentConfig
           type:
             name: NotifyExpectedPresentConfig
+            binding:
+                canonical: android.hardware.graphics.composer3.VrrConfig.NotifyExpectedPresentConfig
+                package: android.hardware.graphics.composer3
+                type: VrrConfig.NotifyExpectedPresentConfig
           annotations:
             - nullable
       nested_types:
@@ -1269,25 +2003,37 @@ parcelables:
         - name: frameIntervalNs
           type:
             name: int
+            binding:
+                canonical: int
         - name: averageRefreshPeriodNs
           type:
             name: int
+            binding:
+                canonical: int
     - name: VrrConfig.NotifyExpectedPresentConfig
       fields:
         - name: headsUpNs
           type:
             name: int
+            binding:
+                canonical: int
         - name: timeoutNs
           type:
             name: int
+            binding:
+                canonical: int
     - name: VsyncPeriodChangeConstraints
       fields:
         - name: desiredTimeNanos
           type:
             name: long
+            binding:
+                canonical: long
         - name: seamlessRequired
           type:
             name: boolean
+            binding:
+                canonical: boolean
       annotations:
         - VintfStability
     - name: VsyncPeriodChangeTimeline
@@ -1295,12 +2041,18 @@ parcelables:
         - name: newVsyncAppliedTimeNanos
           type:
             name: long
+            binding:
+                canonical: long
         - name: refreshRequired
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: refreshTimeNanos
           type:
             name: long
+            binding:
+                canonical: long
       annotations:
         - VintfStability
     - name: ZOrder
@@ -1308,6 +2060,8 @@ parcelables:
         - name: z
           type:
             name: int
+            binding:
+                canonical: int
       annotations:
         - VintfStability
 enums:
@@ -1369,6 +2123,23 @@ enums:
       annotations:
         - VintfStability
         - Backing
+    - name: CommandResultPayload.Tag
+      backing_type: int
+      values:
+        - name: error
+          value: ""
+        - name: changedCompositionTypes
+          value: ""
+        - name: displayRequest
+          value: ""
+        - name: presentFence
+          value: ""
+        - name: releaseFences
+          value: ""
+        - name: presentOrValidateResult
+          value: ""
+        - name: clientTargetProperty
+          value: ""
     - name: Composition
       backing_type: int
       values:
@@ -1576,23 +2347,53 @@ unions:
         - name: error
           type:
             name: CommandError
+            binding:
+                canonical: android.hardware.graphics.composer3.CommandError
+                package: android.hardware.graphics.composer3
+                type: CommandError
         - name: changedCompositionTypes
           type:
             name: ChangedCompositionTypes
+            binding:
+                canonical: android.hardware.graphics.composer3.ChangedCompositionTypes
+                package: android.hardware.graphics.composer3
+                type: ChangedCompositionTypes
         - name: displayRequest
           type:
             name: DisplayRequest
+            binding:
+                canonical: android.hardware.graphics.composer3.DisplayRequest
+                package: android.hardware.graphics.composer3
+                type: DisplayRequest
         - name: presentFence
           type:
             name: PresentFence
+            binding:
+                canonical: android.hardware.graphics.composer3.PresentFence
+                package: android.hardware.graphics.composer3
+                type: PresentFence
         - name: releaseFences
           type:
             name: ReleaseFences
+            binding:
+                canonical: android.hardware.graphics.composer3.ReleaseFences
+                package: android.hardware.graphics.composer3
+                type: ReleaseFences
         - name: presentOrValidateResult
           type:
             name: PresentOrValidate
+            binding:
+                canonical: android.hardware.graphics.composer3.PresentOrValidate
+                package: android.hardware.graphics.composer3
+                type: PresentOrValidate
         - name: clientTargetProperty
           type:
             name: ClientTargetPropertyWithBrightness
+            binding:
+                canonical: android.hardware.graphics.composer3.ClientTargetPropertyWithBrightness
+                package: android.hardware.graphics.composer3
+                type: ClientTargetPropertyWithBrightness
+      nested_types:
+        - CommandResultPayload.Tag
       annotations:
         - VintfStability

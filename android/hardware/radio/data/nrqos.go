@@ -1,6 +1,7 @@
 package data
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -24,16 +25,17 @@ const (
 var _ parcel.Parcelable = (*NrQos)(nil)
 
 func (s *NrQos) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(s.FiveQi)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.Downlink.MarshalParcel(p); _err != nil {
+	if _err := s.Downlink.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.Uplink.MarshalParcel(p); _err != nil {
+	if _err := s.Uplink.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WritePaddedByte(s.Qfi)

@@ -75,40 +75,48 @@ func (p *TextClassifierServiceProxy) OnSuggestSelection(
 	callback ITextClassifierCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITextClassifierService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITextClassifierService, MethodITextClassifierServiceOnSuggestSelection)
 	_compiledDescs := []string{
 		"Landroid/view/textclassifier/TextClassificationSessionId;",
-		"LTextSelection/Request;",
+		"Landroid/view/textclassifier/TextSelection$Request;",
 		"Landroid/service/textclassifier/ITextClassifierCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := sessionId.MarshalParcel(_data); _err != nil {
+		if _err := sessionId.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := request.MarshalParcel(_data); _err != nil {
+		if _err := request.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := sessionId.MarshalParcel(_data); _err != nil {
+				if _err := sessionId.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := request.MarshalParcel(_data); _err != nil {
+				if _err := request.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -129,40 +137,48 @@ func (p *TextClassifierServiceProxy) OnClassifyText(
 	callback ITextClassifierCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITextClassifierService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITextClassifierService, MethodITextClassifierServiceOnClassifyText)
 	_compiledDescs := []string{
 		"Landroid/view/textclassifier/TextClassificationSessionId;",
-		"LTextClassification/Request;",
+		"Landroid/view/textclassifier/TextClassification$Request;",
 		"Landroid/service/textclassifier/ITextClassifierCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := sessionId.MarshalParcel(_data); _err != nil {
+		if _err := sessionId.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := request.MarshalParcel(_data); _err != nil {
+		if _err := request.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := sessionId.MarshalParcel(_data); _err != nil {
+				if _err := sessionId.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := request.MarshalParcel(_data); _err != nil {
+				if _err := request.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -183,40 +199,48 @@ func (p *TextClassifierServiceProxy) OnGenerateLinks(
 	callback ITextClassifierCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITextClassifierService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITextClassifierService, MethodITextClassifierServiceOnGenerateLinks)
 	_compiledDescs := []string{
 		"Landroid/view/textclassifier/TextClassificationSessionId;",
-		"LTextLinks/Request;",
+		"Landroid/view/textclassifier/TextLinks$Request;",
 		"Landroid/service/textclassifier/ITextClassifierCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := sessionId.MarshalParcel(_data); _err != nil {
+		if _err := sessionId.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := request.MarshalParcel(_data); _err != nil {
+		if _err := request.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := sessionId.MarshalParcel(_data); _err != nil {
+				if _err := sessionId.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := request.MarshalParcel(_data); _err != nil {
+				if _err := request.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -236,6 +260,10 @@ func (p *TextClassifierServiceProxy) OnSelectionEvent(
 	event viewTextclassifier.SelectionEvent,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITextClassifierService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITextClassifierService, MethodITextClassifierServiceOnSelectionEvent)
@@ -245,11 +273,11 @@ func (p *TextClassifierServiceProxy) OnSelectionEvent(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := sessionId.MarshalParcel(_data); _err != nil {
+		if _err := sessionId.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := event.MarshalParcel(_data); _err != nil {
+		if _err := event.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -258,12 +286,12 @@ func (p *TextClassifierServiceProxy) OnSelectionEvent(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := sessionId.MarshalParcel(_data); _err != nil {
+				if _err := sessionId.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := event.MarshalParcel(_data); _err != nil {
+				if _err := event.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -285,6 +313,10 @@ func (p *TextClassifierServiceProxy) OnTextClassifierEvent(
 	event viewTextclassifier.TextClassifierEvent,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITextClassifierService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITextClassifierService, MethodITextClassifierServiceOnTextClassifierEvent)
@@ -294,11 +326,11 @@ func (p *TextClassifierServiceProxy) OnTextClassifierEvent(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := sessionId.MarshalParcel(_data); _err != nil {
+		if _err := sessionId.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := event.MarshalParcel(_data); _err != nil {
+		if _err := event.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -307,12 +339,12 @@ func (p *TextClassifierServiceProxy) OnTextClassifierEvent(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := sessionId.MarshalParcel(_data); _err != nil {
+				if _err := sessionId.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := event.MarshalParcel(_data); _err != nil {
+				if _err := event.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -334,6 +366,10 @@ func (p *TextClassifierServiceProxy) OnCreateTextClassificationSession(
 	sessionId viewTextclassifier.TextClassificationSessionId,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITextClassifierService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITextClassifierService, MethodITextClassifierServiceOnCreateTextClassificationSession)
@@ -343,11 +379,11 @@ func (p *TextClassifierServiceProxy) OnCreateTextClassificationSession(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := context_.MarshalParcel(_data); _err != nil {
+		if _err := context_.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := sessionId.MarshalParcel(_data); _err != nil {
+		if _err := sessionId.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -356,12 +392,12 @@ func (p *TextClassifierServiceProxy) OnCreateTextClassificationSession(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := context_.MarshalParcel(_data); _err != nil {
+				if _err := context_.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := sessionId.MarshalParcel(_data); _err != nil {
+				if _err := sessionId.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -382,6 +418,10 @@ func (p *TextClassifierServiceProxy) OnDestroyTextClassificationSession(
 	sessionId viewTextclassifier.TextClassificationSessionId,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITextClassifierService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITextClassifierService, MethodITextClassifierServiceOnDestroyTextClassificationSession)
@@ -390,7 +430,7 @@ func (p *TextClassifierServiceProxy) OnDestroyTextClassificationSession(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := sessionId.MarshalParcel(_data); _err != nil {
+		if _err := sessionId.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -399,7 +439,7 @@ func (p *TextClassifierServiceProxy) OnDestroyTextClassificationSession(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := sessionId.MarshalParcel(_data); _err != nil {
+				if _err := sessionId.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -422,40 +462,48 @@ func (p *TextClassifierServiceProxy) OnDetectLanguage(
 	callback ITextClassifierCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITextClassifierService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITextClassifierService, MethodITextClassifierServiceOnDetectLanguage)
 	_compiledDescs := []string{
 		"Landroid/view/textclassifier/TextClassificationSessionId;",
-		"LTextLanguage/Request;",
+		"Landroid/view/textclassifier/TextLanguage$Request;",
 		"Landroid/service/textclassifier/ITextClassifierCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := sessionId.MarshalParcel(_data); _err != nil {
+		if _err := sessionId.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := request.MarshalParcel(_data); _err != nil {
+		if _err := request.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := sessionId.MarshalParcel(_data); _err != nil {
+				if _err := sessionId.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := request.MarshalParcel(_data); _err != nil {
+				if _err := request.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -476,40 +524,48 @@ func (p *TextClassifierServiceProxy) OnSuggestConversationActions(
 	callback ITextClassifierCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITextClassifierService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITextClassifierService, MethodITextClassifierServiceOnSuggestConversationActions)
 	_compiledDescs := []string{
 		"Landroid/view/textclassifier/TextClassificationSessionId;",
-		"LConversationActions/Request;",
+		"Landroid/view/textclassifier/ConversationActions$Request;",
 		"Landroid/service/textclassifier/ITextClassifierCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := sessionId.MarshalParcel(_data); _err != nil {
+		if _err := sessionId.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := request.MarshalParcel(_data); _err != nil {
+		if _err := request.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := sessionId.MarshalParcel(_data); _err != nil {
+				if _err := sessionId.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := request.MarshalParcel(_data); _err != nil {
+				if _err := request.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -605,11 +661,13 @@ func (s *TextClassifierServiceStub) OnTransaction(
 		}
 		var _arg_callback ITextClassifierCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewTextClassifierCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewTextClassifierCallbackProxy(_callbackBinder)
+			}
 		}
 		_err := s.Impl.OnSuggestSelection(ctx, _arg_sessionId, _arg_request, _arg_callback)
 		return nil, _err
@@ -640,11 +698,13 @@ func (s *TextClassifierServiceStub) OnTransaction(
 		}
 		var _arg_callback ITextClassifierCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewTextClassifierCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewTextClassifierCallbackProxy(_callbackBinder)
+			}
 		}
 		_err := s.Impl.OnClassifyText(ctx, _arg_sessionId, _arg_request, _arg_callback)
 		return nil, _err
@@ -675,11 +735,13 @@ func (s *TextClassifierServiceStub) OnTransaction(
 		}
 		var _arg_callback ITextClassifierCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewTextClassifierCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewTextClassifierCallbackProxy(_callbackBinder)
+			}
 		}
 		_err := s.Impl.OnGenerateLinks(ctx, _arg_sessionId, _arg_request, _arg_callback)
 		return nil, _err
@@ -806,11 +868,13 @@ func (s *TextClassifierServiceStub) OnTransaction(
 		}
 		var _arg_callback ITextClassifierCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewTextClassifierCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewTextClassifierCallbackProxy(_callbackBinder)
+			}
 		}
 		_err := s.Impl.OnDetectLanguage(ctx, _arg_sessionId, _arg_request, _arg_callback)
 		return nil, _err
@@ -841,11 +905,13 @@ func (s *TextClassifierServiceStub) OnTransaction(
 		}
 		var _arg_callback ITextClassifierCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewTextClassifierCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewTextClassifierCallbackProxy(_callbackBinder)
+			}
 		}
 		_err := s.Impl.OnSuggestConversationActions(ctx, _arg_sessionId, _arg_request, _arg_callback)
 		return nil, _err

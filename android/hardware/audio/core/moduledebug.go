@@ -1,6 +1,7 @@
 package core
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type ModuleDebug struct {
 var _ parcel.Parcelable = (*ModuleDebug)(nil)
 
 func (s *ModuleDebug) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

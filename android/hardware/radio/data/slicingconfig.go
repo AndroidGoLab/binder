@@ -1,6 +1,7 @@
 package data
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type SlicingConfig struct {
 var _ parcel.Parcelable = (*SlicingConfig)(nil)
 
 func (s *SlicingConfig) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -23,7 +25,7 @@ func (s *SlicingConfig) MarshalParcel(
 		p.WriteInt32(int32(len(s.UrspRules)))
 		for _, _item := range s.UrspRules {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}
@@ -34,7 +36,7 @@ func (s *SlicingConfig) MarshalParcel(
 		p.WriteInt32(int32(len(s.SliceInfo)))
 		for _, _item := range s.SliceInfo {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}

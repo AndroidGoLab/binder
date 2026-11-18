@@ -1,6 +1,7 @@
 package autofill
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -21,6 +22,7 @@ type FillResponse struct {
 var _ parcel.Parcelable = (*FillResponse)(nil)
 
 func (s *FillResponse) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(0)  // null Datasets
@@ -31,7 +33,7 @@ func (s *FillResponse) MarshalParcel(
 	p.WriteInt32(0)  // null Presentation
 	if s.InlinePresentation != nil {
 		p.WriteInt32(1)
-		if _err := s.InlinePresentation.MarshalParcel(p); _err != nil {
+		if _err := s.InlinePresentation.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {
@@ -46,7 +48,7 @@ func (s *FillResponse) MarshalParcel(
 	p.WriteInt32(0)  // null Footer
 	if s.UserData != nil {
 		p.WriteInt32(1)
-		if _err := s.UserData.MarshalParcel(p); _err != nil {
+		if _err := s.UserData.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {

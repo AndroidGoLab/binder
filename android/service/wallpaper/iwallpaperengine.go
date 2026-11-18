@@ -141,7 +141,7 @@ func (p *WallpaperEngineProxy) SetDisplayPadding(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := padding.MarshalParcel(_data); _err != nil {
+		if _err := padding.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -150,7 +150,7 @@ func (p *WallpaperEngineProxy) SetDisplayPadding(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := padding.MarshalParcel(_data); _err != nil {
+				if _err := padding.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -276,11 +276,11 @@ func (p *WallpaperEngineProxy) DispatchPointer(
 	_data.WriteInterfaceToken(DescriptorIWallpaperEngine)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWallpaperEngine, MethodIWallpaperEngineDispatchPointer)
 	_compiledDescs := []string{
-		"Landroid/hardware/input/common/MotionEvent;",
+		"Landroid/view/MotionEvent;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := event.MarshalParcel(_data); _err != nil {
+		if _err := event.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -289,7 +289,7 @@ func (p *WallpaperEngineProxy) DispatchPointer(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := event.MarshalParcel(_data); _err != nil {
+				if _err := event.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -330,7 +330,7 @@ func (p *WallpaperEngineProxy) DispatchWallpaperCommand(
 		_data.WriteInt32(y)
 		_data.WriteInt32(z)
 		_data.WriteInt32(1)
-		if _err := extras.MarshalParcel(_data); _err != nil {
+		if _err := extras.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -347,7 +347,7 @@ func (p *WallpaperEngineProxy) DispatchWallpaperCommand(
 				_data.WriteInt32(z)
 			case 4:
 				_data.WriteInt32(1)
-				if _err := extras.MarshalParcel(_data); _err != nil {
+				if _err := extras.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -440,7 +440,7 @@ func (p *WallpaperEngineProxy) ResizePreview(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := positionInWindow.MarshalParcel(_data); _err != nil {
+		if _err := positionInWindow.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -449,7 +449,7 @@ func (p *WallpaperEngineProxy) ResizePreview(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := positionInWindow.MarshalParcel(_data); _err != nil {
+				if _err := positionInWindow.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -483,7 +483,7 @@ func (p *WallpaperEngineProxy) RemoveLocalColorsAreas(
 			_data.WriteInt32(int32(len(regions)))
 			for _, _item := range regions {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -499,7 +499,7 @@ func (p *WallpaperEngineProxy) RemoveLocalColorsAreas(
 					_data.WriteInt32(int32(len(regions)))
 					for _, _item := range regions {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -535,7 +535,7 @@ func (p *WallpaperEngineProxy) AddLocalColorsAreas(
 			_data.WriteInt32(int32(len(regions)))
 			for _, _item := range regions {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -551,7 +551,7 @@ func (p *WallpaperEngineProxy) AddLocalColorsAreas(
 					_data.WriteInt32(int32(len(regions)))
 					for _, _item := range regions {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -601,6 +601,7 @@ func (p *WallpaperEngineProxy) MirrorSurfaceControl(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -872,7 +873,7 @@ func (s *WallpaperEngineStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil

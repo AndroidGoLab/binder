@@ -1,6 +1,7 @@
 package gui
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -17,13 +18,12 @@ type FocusRequest struct {
 var _ parcel.Parcelable = (*FocusRequest)(nil)
 
 func (s *FocusRequest) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
-	if s.Token == nil {
-		p.WriteNullStrongBinder()
-	} else {
-		p.WriteStrongBinder(s.Token.Handle())
+	if _err := binder.WriteBinderToParcel(ctx, p, s.Token, nil); _err != nil {
+		return _err
 	}
 	p.WriteString16(s.WindowName)
 	p.WriteInt64(s.Timestamp)
@@ -46,13 +46,11 @@ func (s *FocusRequest) UnmarshalParcel(
 		return nil
 	}
 
-	_tokenHandle, _err := p.ReadStrongBinder()
+	_tokenBinder, _err := binder.ReadBinderFromParcel(p, nil, binder.CallerIdentity{})
 	if _err != nil {
 		return _err
 	}
-	if _tokenHandle != 0 {
-		s.Token = binder.NewProxyBinder(nil, binder.CallerIdentity{}, _tokenHandle)
-	}
+	s.Token = _tokenBinder
 
 	if p.Position() >= _endPos {
 		parcel.SkipToParcelableEnd(p, _endPos)

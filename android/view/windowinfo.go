@@ -1,6 +1,7 @@
 package view
 
 import (
+	"context"
 	graphics "github.com/AndroidGoLab/binder/android/graphics"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -23,17 +24,24 @@ type WindowInfo struct {
 var _ parcel.Parcelable = (*WindowInfo)(nil)
 
 func (s *WindowInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.DisplayId)
 	p.WriteInt32(s.TaskId)
 	p.WriteInt32(s.Type)
 	p.WriteInt32(s.Layer)
-	p.WriteNullStrongBinder() // null Token
-	p.WriteNullStrongBinder() // null ParentToken
-	p.WriteNullStrongBinder() // null ActivityToken
+	if _err := p.WriteBinderReference(ctx, parcel.BinderReference{}); _err != nil {
+		return _err
+	}
+	if _err := p.WriteBinderReference(ctx, parcel.BinderReference{}); _err != nil {
+		return _err
+	}
+	if _err := p.WriteBinderReference(ctx, parcel.BinderReference{}); _err != nil {
+		return _err
+	}
 	p.WriteBool(s.Focused)
-	if _err := s.RegionInScreen.MarshalParcel(p); _err != nil {
+	if _err := s.RegionInScreen.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(-1) // null Title
@@ -43,7 +51,7 @@ func (s *WindowInfo) MarshalParcel(
 	p.WriteInt32(-1) // null TransformMatrix
 	p.WriteInt32(1)
 	p.WriteInt32(-1) // null ChildTokens
-	if _err := s.MagnificationSpec.MarshalParcel(p); _err != nil {
+	if _err := s.MagnificationSpec.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(0) // null Locales
@@ -70,13 +78,13 @@ func (s *WindowInfo) UnmarshalParcel(
 	if _err != nil {
 		return _err
 	}
-	if _, _, _binderErr := p.ReadNullableStrongBinder(); _binderErr != nil {
+	if _, _binderErr := p.ReadBinderReference(); _binderErr != nil {
 		return _binderErr
 	}
-	if _, _, _binderErr := p.ReadNullableStrongBinder(); _binderErr != nil {
+	if _, _binderErr := p.ReadBinderReference(); _binderErr != nil {
 		return _binderErr
 	}
-	if _, _, _binderErr := p.ReadNullableStrongBinder(); _binderErr != nil {
+	if _, _binderErr := p.ReadBinderReference(); _binderErr != nil {
 		return _binderErr
 	}
 	s.Focused, _err = p.ReadBool()

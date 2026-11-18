@@ -1,6 +1,7 @@
 package app
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type NotificationHistory struct {
 var _ parcel.Parcelable = (*NotificationHistory)(nil)
 
 func (s *NotificationHistory) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.HistoryCount)

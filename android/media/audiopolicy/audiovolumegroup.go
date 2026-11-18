@@ -1,6 +1,7 @@
 package audiopolicy
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -16,6 +17,7 @@ type AudioVolumeGroup struct {
 var _ parcel.Parcelable = (*AudioVolumeGroup)(nil)
 
 func (s *AudioVolumeGroup) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteString16(s.Name)

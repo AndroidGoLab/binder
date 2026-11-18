@@ -1,6 +1,7 @@
 package style
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -12,6 +13,7 @@ type SuggestionSpan struct {
 var _ parcel.Parcelable = (*SuggestionSpan)(nil)
 
 func (s *SuggestionSpan) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

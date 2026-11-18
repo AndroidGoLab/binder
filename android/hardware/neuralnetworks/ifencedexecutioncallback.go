@@ -64,6 +64,12 @@ func (p *FencedExecutionCallbackProxy) GetExecutionInfo(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+
+	_raw, _err := _reply.ReadInt32()
+	if _err != nil {
+		return _result, _err
+	}
+	_result = ErrorStatus(_raw)
 	{
 		_nullInd, _err := _reply.ReadInt32()
 		if _err != nil {
@@ -87,11 +93,6 @@ func (p *FencedExecutionCallbackProxy) GetExecutionInfo(
 		}
 	}
 
-	_raw, _err := _reply.ReadInt32()
-	if _err != nil {
-		return _result, _err
-	}
-	_result = ErrorStatus(_raw)
 	return _result, nil
 }
 
@@ -130,11 +131,11 @@ func (s *FencedExecutionCallbackStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(int32(_result))
 		_reply.WriteInt32(1)
-		if _err := _arg_timingLaunched.MarshalParcel(_reply); _err != nil {
+		if _err := _arg_timingLaunched.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		_reply.WriteInt32(1)
-		if _err := _arg_timingFenced.MarshalParcel(_reply); _err != nil {
+		if _err := _arg_timingFenced.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil

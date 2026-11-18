@@ -137,6 +137,7 @@ func (p *SecureElementProxy) GetAtr(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -145,6 +146,10 @@ func (p *SecureElementProxy) Init(
 	clientCallback ISecureElementCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISecureElement)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISecureElement, MethodISecureElementInit)
@@ -152,13 +157,17 @@ func (p *SecureElementProxy) Init(
 		"Landroid/hardware/secure_element/ISecureElementCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, clientCallback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(clientCallback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, clientCallback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(clientCallback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -173,6 +182,11 @@ func (p *SecureElementProxy) Init(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -208,6 +222,7 @@ func (p *SecureElementProxy) IsCardPresent(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -259,6 +274,7 @@ func (p *SecureElementProxy) OpenBasicChannel(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -315,6 +331,7 @@ func (p *SecureElementProxy) OpenLogicalChannel(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -386,6 +403,7 @@ func (p *SecureElementProxy) Transmit(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -438,19 +456,32 @@ func (s *SecureElementStub) OnTransaction(
 	case TransactionISecureElementInit:
 		var _arg_clientCallback ISecureElementCallback
 		{
-			_clientCallbackHandle, _err := _data.ReadStrongBinder()
+			_clientCallbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_clientCallback = NewSecureElementCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _clientCallbackHandle))
+			if _clientCallbackBinder != nil {
+				_arg_clientCallback = NewSecureElementCallbackProxy(_clientCallbackBinder)
+			}
 		}
 		_err := s.Impl.Init(ctx, _arg_clientCallback)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionISecureElementIsCardPresent:
 		_result, _err := s.Impl.IsCardPresent(ctx)
@@ -505,7 +536,7 @@ func (s *SecureElementStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil

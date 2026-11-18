@@ -10,16 +10,26 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: List
+            binding:
+                canonical: List
             type_args:
                 - name: String
+                  binding:
+                    canonical: String
         - name: getDomainVerificationInfo
           transaction_code_offset: 1
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: DomainVerificationInfo
+            binding:
+                canonical: android.content.pm.verify.domain.DomainVerificationInfo
+                package: android.content.pm.verify.domain
+                type: DomainVerificationInfo
           annotations:
             - nullable
         - name: getDomainVerificationUserState
@@ -28,11 +38,19 @@ interfaces:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: DomainVerificationUserState
+            binding:
+                canonical: android.content.pm.verify.domain.DomainVerificationUserState
+                package: android.content.pm.verify.domain
+                type: DomainVerificationUserState
           annotations:
             - nullable
         - name: getOwnersForDomain
@@ -41,13 +59,23 @@ interfaces:
             - name: domain
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: List
+            binding:
+                canonical: List
             type_args:
                 - name: DomainOwner
+                  binding:
+                    canonical: android.content.pm.verify.domain.DomainOwner
+                    package: android.content.pm.verify.domain
+                    type: DomainOwner
           annotations:
             - nullable
         - name: setDomainVerificationStatus
@@ -56,73 +84,121 @@ interfaces:
             - name: domainSetId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: domains
               type:
                 name: DomainSet
+                binding:
+                    canonical: android.content.pm.verify.domain.DomainSet
+                    package: android.content.pm.verify.domain
+                    type: DomainSet
               direction: in
             - name: state
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: setDomainVerificationLinkHandlingAllowed
           transaction_code_offset: 5
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: allowed
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setDomainVerificationUserSelection
           transaction_code_offset: 6
           params:
             - name: domainSetId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: domains
               type:
                 name: DomainSet
+                binding:
+                    canonical: android.content.pm.verify.domain.DomainSet
+                    package: android.content.pm.verify.domain
+                    type: DomainSet
               direction: in
             - name: enabled
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: setUriRelativeFilterGroups
           transaction_code_offset: 7
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: domainToGroupsBundle
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getUriRelativeFilterGroups
           transaction_code_offset: 8
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: domains
               type:
                 name: List
+                binding:
+                    canonical: List
                 type_args:
                     - name: String
+                      binding:
+                        canonical: String
               direction: in
           return_type:
             name: Bundle
+            binding:
+                canonical: android.os.Bundle
+                package: android.os
+                type: Bundle
 parcelables:
     - name: DomainOwner
       java_wire_format:

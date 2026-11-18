@@ -1,6 +1,7 @@
 package secure_element
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type LogicalChannelResponse struct {
 var _ parcel.Parcelable = (*LogicalChannelResponse)(nil)
 
 func (s *LogicalChannelResponse) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

@@ -1,6 +1,7 @@
 package inputmethod
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -12,6 +13,7 @@ type InputMethodSubtypeHandle struct {
 var _ parcel.Parcelable = (*InputMethodSubtypeHandle)(nil)
 
 func (s *InputMethodSubtypeHandle) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteString("") // placeholder ToStringHandle()

@@ -1,6 +1,7 @@
 package extension
 
 import (
+	"context"
 	camera2 "github.com/AndroidGoLab/binder/android/hardware/camera2"
 	impl "github.com/AndroidGoLab/binder/android/hardware/camera2/impl"
 	"github.com/AndroidGoLab/binder/parcel"
@@ -22,16 +23,17 @@ type ParcelTotalCaptureResult struct {
 var _ parcel.Parcelable = (*ParcelTotalCaptureResult)(nil)
 
 func (s *ParcelTotalCaptureResult) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteString16(s.LogicalCameraId)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.Results.MarshalParcel(p); _err != nil {
+	if _err := s.Results.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.Parent.MarshalParcel(p); _err != nil {
+	if _err := s.Parent.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(s.SequenceId)
@@ -42,7 +44,7 @@ func (s *ParcelTotalCaptureResult) MarshalParcel(
 		p.WriteInt32(int32(len(s.Partials)))
 		for _, _item := range s.Partials {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}
@@ -54,7 +56,7 @@ func (s *ParcelTotalCaptureResult) MarshalParcel(
 		p.WriteInt32(int32(len(s.PhysicalResult)))
 		for _, _item := range s.PhysicalResult {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}

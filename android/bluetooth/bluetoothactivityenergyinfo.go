@@ -1,6 +1,7 @@
 package bluetooth
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -18,6 +19,7 @@ type BluetoothActivityEnergyInfo struct {
 var _ parcel.Parcelable = (*BluetoothActivityEnergyInfo)(nil)
 
 func (s *BluetoothActivityEnergyInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt64(s.Timestamp)

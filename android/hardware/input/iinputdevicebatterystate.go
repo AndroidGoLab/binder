@@ -1,6 +1,7 @@
 package input
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -17,6 +18,7 @@ type IInputDeviceBatteryState struct {
 var _ parcel.Parcelable = (*IInputDeviceBatteryState)(nil)
 
 func (s *IInputDeviceBatteryState) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

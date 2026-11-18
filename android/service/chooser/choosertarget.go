@@ -1,6 +1,7 @@
 package chooser
 
 import (
+	"context"
 	content "github.com/AndroidGoLab/binder/android/content"
 	drawable "github.com/AndroidGoLab/binder/android/graphics/drawable"
 	"github.com/AndroidGoLab/binder/parcel"
@@ -17,19 +18,20 @@ type ChooserTarget struct {
 var _ parcel.Parcelable = (*ChooserTarget)(nil)
 
 func (s *ChooserTarget) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(-1) // null Title
 	if s.Icon != nil {
 		p.WriteInt32(1)
-		if _err := s.Icon.MarshalParcel(p); _err != nil {
+		if _err := s.Icon.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {
 		p.WriteInt32(0)
 	}
 	p.WriteFloat32(s.Score)
-	if _err := s.ComponentName.MarshalParcel(p); _err != nil {
+	if _err := s.ComponentName.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(-1) // null IntentExtras

@@ -1,6 +1,7 @@
 package provider
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -13,6 +14,7 @@ type ConcurrentCameraIdCombination struct {
 var _ parcel.Parcelable = (*ConcurrentCameraIdCombination)(nil)
 
 func (s *ConcurrentCameraIdCombination) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

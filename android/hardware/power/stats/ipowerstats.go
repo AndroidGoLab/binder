@@ -100,6 +100,7 @@ func (p *PowerStatsProxy) GetPowerEntityInfo(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -178,6 +179,7 @@ func (p *PowerStatsProxy) GetStateResidency(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -226,6 +228,7 @@ func (p *PowerStatsProxy) GetEnergyConsumerInfo(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -304,6 +307,7 @@ func (p *PowerStatsProxy) GetEnergyConsumed(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -352,6 +356,7 @@ func (p *PowerStatsProxy) GetEnergyMeterInfo(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -430,6 +435,7 @@ func (p *PowerStatsProxy) ReadEnergyMeter(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -470,7 +476,7 @@ func (s *PowerStatsStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -509,7 +515,7 @@ func (s *PowerStatsStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -529,7 +535,7 @@ func (s *PowerStatsStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -568,7 +574,7 @@ func (s *PowerStatsStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -588,7 +594,7 @@ func (s *PowerStatsStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -627,7 +633,7 @@ func (s *PowerStatsStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}

@@ -1,6 +1,7 @@
 package inputmethod
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type InsertGesture struct {
 var _ parcel.Parcelable = (*InsertGesture)(nil)
 
 func (s *InsertGesture) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteString(s.FallbackText)

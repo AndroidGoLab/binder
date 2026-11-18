@@ -12,18 +12,34 @@ interfaces:
             - name: config
               type:
                 name: ScoConfig
+                binding:
+                    canonical: android.hardware.audio.core.IBluetooth.ScoConfig
+                    package: android.hardware.audio.core
+                    type: IBluetooth.ScoConfig
               direction: in
           return_type:
             name: ScoConfig
+            binding:
+                canonical: android.hardware.audio.core.IBluetooth.ScoConfig
+                package: android.hardware.audio.core
+                type: IBluetooth.ScoConfig
         - name: setHfpConfig
           transaction_code_offset: 1
           params:
             - name: config
               type:
                 name: HfpConfig
+                binding:
+                    canonical: android.hardware.audio.core.IBluetooth.HfpConfig
+                    package: android.hardware.audio.core
+                    type: IBluetooth.HfpConfig
               direction: in
           return_type:
             name: HfpConfig
+            binding:
+                canonical: android.hardware.audio.core.IBluetooth.HfpConfig
+                package: android.hardware.audio.core
+                type: IBluetooth.HfpConfig
       nested_types:
         - IBluetooth.ScoConfig
         - IBluetooth.HfpConfig
@@ -36,28 +52,42 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: setEnabled
           transaction_code_offset: 1
           params:
             - name: enabled
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: supportsOffloadReconfiguration
           transaction_code_offset: 2
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: reconfigureOffload
           transaction_code_offset: 3
           params:
             - name: parameters
               type:
                 name: VendorParameter
+                binding:
+                    canonical: android.hardware.audio.core.VendorParameter
+                    package: android.hardware.audio.core
+                    type: VendorParameter
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
     - name: IBluetoothLe
@@ -67,28 +97,42 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: setEnabled
           transaction_code_offset: 1
           params:
             - name: enabled
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: supportsOffloadReconfiguration
           transaction_code_offset: 2
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: reconfigureOffload
           transaction_code_offset: 3
           params:
             - name: parameters
               type:
                 name: VendorParameter
+                binding:
+                    canonical: android.hardware.audio.core.VendorParameter
+                    package: android.hardware.audio.core
+                    type: VendorParameter
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
     - name: IConfig
@@ -98,10 +142,18 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: SurroundSoundConfig
+            binding:
+                canonical: android.hardware.audio.core.SurroundSoundConfig
+                package: android.hardware.audio.core
+                type: SurroundSoundConfig
         - name: getEngineConfig
           transaction_code_offset: 1
           return_type:
             name: AudioHalEngineConfig
+            binding:
+                canonical: android.media.audio.common.AudioHalEngineConfig
+                package: android.media.audio.common
+                type: AudioHalEngineConfig
       annotations:
         - VintfStability
     - name: IModule
@@ -113,31 +165,53 @@ interfaces:
             - name: debug
               type:
                 name: ModuleDebug
+                binding:
+                    canonical: android.hardware.audio.core.ModuleDebug
+                    package: android.hardware.audio.core
+                    type: ModuleDebug
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getTelephony
           transaction_code_offset: 1
           return_type:
             name: ITelephony
+            binding:
+                canonical: android.hardware.audio.core.ITelephony
+                package: android.hardware.audio.core
+                type: ITelephony
           annotations:
             - nullable
         - name: getBluetooth
           transaction_code_offset: 2
           return_type:
             name: IBluetooth
+            binding:
+                canonical: android.hardware.audio.core.IBluetooth
+                package: android.hardware.audio.core
+                type: IBluetooth
           annotations:
             - nullable
         - name: getBluetoothA2dp
           transaction_code_offset: 3
           return_type:
             name: IBluetoothA2dp
+            binding:
+                canonical: android.hardware.audio.core.IBluetoothA2dp
+                package: android.hardware.audio.core
+                type: IBluetoothA2dp
           annotations:
             - nullable
         - name: getBluetoothLe
           transaction_code_offset: 4
           return_type:
             name: IBluetoothLe
+            binding:
+                canonical: android.hardware.audio.core.IBluetoothLe
+                package: android.hardware.audio.core
+                type: IBluetoothLe
           annotations:
             - nullable
         - name: connectExternalDevice
@@ -146,21 +220,37 @@ interfaces:
             - name: templateIdAndAdditionalData
               type:
                 name: AudioPort
+                binding:
+                    canonical: android.media.audio.common.AudioPort
+                    package: android.media.audio.common
+                    type: AudioPort
               direction: in
           return_type:
             name: AudioPort
+            binding:
+                canonical: android.media.audio.common.AudioPort
+                package: android.media.audio.common
+                type: AudioPort
         - name: disconnectExternalDevice
           transaction_code_offset: 6
           params:
             - name: portId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getAudioPatches
           transaction_code_offset: 7
           return_type:
             name: AudioPatch
+            binding:
+                canonical: android.hardware.audio.core.AudioPatch
+                package: android.hardware.audio.core
+                type: AudioPatch
             is_array: true
         - name: getAudioPort
           transaction_code_offset: 8
@@ -168,22 +258,40 @@ interfaces:
             - name: portId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: AudioPort
+            binding:
+                canonical: android.media.audio.common.AudioPort
+                package: android.media.audio.common
+                type: AudioPort
         - name: getAudioPortConfigs
           transaction_code_offset: 9
           return_type:
             name: AudioPortConfig
+            binding:
+                canonical: android.media.audio.common.AudioPortConfig
+                package: android.media.audio.common
+                type: AudioPortConfig
             is_array: true
         - name: getAudioPorts
           transaction_code_offset: 10
           return_type:
             name: AudioPort
+            binding:
+                canonical: android.media.audio.common.AudioPort
+                package: android.media.audio.common
+                type: AudioPort
             is_array: true
         - name: getAudioRoutes
           transaction_code_offset: 11
           return_type:
             name: AudioRoute
+            binding:
+                canonical: android.hardware.audio.core.AudioRoute
+                package: android.hardware.audio.core
+                type: AudioRoute
             is_array: true
         - name: getAudioRoutesForAudioPort
           transaction_code_offset: 12
@@ -191,8 +299,14 @@ interfaces:
             - name: portId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: AudioRoute
+            binding:
+                canonical: android.hardware.audio.core.AudioRoute
+                package: android.hardware.audio.core
+                type: AudioRoute
             is_array: true
         - name: openInputStream
           transaction_code_offset: 13
@@ -200,100 +314,168 @@ interfaces:
             - name: args
               type:
                 name: OpenInputStreamArguments
+                binding:
+                    canonical: android.hardware.audio.core.IModule.OpenInputStreamArguments
+                    package: android.hardware.audio.core
+                    type: IModule.OpenInputStreamArguments
               direction: in
           return_type:
             name: OpenInputStreamReturn
+            binding:
+                canonical: android.hardware.audio.core.IModule.OpenInputStreamReturn
+                package: android.hardware.audio.core
+                type: IModule.OpenInputStreamReturn
         - name: openOutputStream
           transaction_code_offset: 14
           params:
             - name: args
               type:
                 name: OpenOutputStreamArguments
+                binding:
+                    canonical: android.hardware.audio.core.IModule.OpenOutputStreamArguments
+                    package: android.hardware.audio.core
+                    type: IModule.OpenOutputStreamArguments
               direction: in
           return_type:
             name: OpenOutputStreamReturn
+            binding:
+                canonical: android.hardware.audio.core.IModule.OpenOutputStreamReturn
+                package: android.hardware.audio.core
+                type: IModule.OpenOutputStreamReturn
         - name: getSupportedPlaybackRateFactors
           transaction_code_offset: 15
           return_type:
             name: SupportedPlaybackRateFactors
+            binding:
+                canonical: android.hardware.audio.core.IModule.SupportedPlaybackRateFactors
+                package: android.hardware.audio.core
+                type: IModule.SupportedPlaybackRateFactors
         - name: setAudioPatch
           transaction_code_offset: 16
           params:
             - name: requested
               type:
                 name: AudioPatch
+                binding:
+                    canonical: android.hardware.audio.core.AudioPatch
+                    package: android.hardware.audio.core
+                    type: AudioPatch
               direction: in
           return_type:
             name: AudioPatch
+            binding:
+                canonical: android.hardware.audio.core.AudioPatch
+                package: android.hardware.audio.core
+                type: AudioPatch
         - name: setAudioPortConfig
           transaction_code_offset: 17
           params:
             - name: requested
               type:
                 name: AudioPortConfig
+                binding:
+                    canonical: android.media.audio.common.AudioPortConfig
+                    package: android.media.audio.common
+                    type: AudioPortConfig
               direction: in
             - name: suggested
               type:
                 name: AudioPortConfig
+                binding:
+                    canonical: android.media.audio.common.AudioPortConfig
+                    package: android.media.audio.common
+                    type: AudioPortConfig
               direction: out
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: resetAudioPatch
           transaction_code_offset: 18
           params:
             - name: patchId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: resetAudioPortConfig
           transaction_code_offset: 19
           params:
             - name: portConfigId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getMasterMute
           transaction_code_offset: 20
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: setMasterMute
           transaction_code_offset: 21
           params:
             - name: mute
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getMasterVolume
           transaction_code_offset: 22
           return_type:
             name: float
+            binding:
+                canonical: float
         - name: setMasterVolume
           transaction_code_offset: 23
           params:
             - name: volume
               type:
                 name: float
+                binding:
+                    canonical: float
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getMicMute
           transaction_code_offset: 24
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: setMicMute
           transaction_code_offset: 25
           params:
             - name: mute
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getMicrophones
           transaction_code_offset: 26
           return_type:
             name: MicrophoneInfo
+            binding:
+                canonical: android.media.audio.common.MicrophoneInfo
+                package: android.media.audio.common
+                type: MicrophoneInfo
             is_array: true
         - name: updateAudioMode
           transaction_code_offset: 27
@@ -301,46 +483,74 @@ interfaces:
             - name: mode
               type:
                 name: AudioMode
+                binding:
+                    canonical: android.media.audio.common.AudioMode
+                    package: android.media.audio.common
+                    type: AudioMode
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: updateScreenRotation
           transaction_code_offset: 28
           params:
             - name: rotation
               type:
                 name: ScreenRotation
+                binding:
+                    canonical: android.hardware.audio.core.IModule.ScreenRotation
+                    package: android.hardware.audio.core
+                    type: IModule.ScreenRotation
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: updateScreenState
           transaction_code_offset: 29
           params:
             - name: isTurnedOn
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getSoundDose
           transaction_code_offset: 30
           return_type:
             name: ISoundDose
+            binding:
+                canonical: android.hardware.audio.core.sounddose.ISoundDose
+                package: android.hardware.audio.core.sounddose
+                type: ISoundDose
           annotations:
             - nullable
         - name: generateHwAvSyncId
           transaction_code_offset: 31
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: getVendorParameters
           transaction_code_offset: 32
           params:
             - name: ids
               type:
                 name: String
+                binding:
+                    canonical: String
                 is_array: true
                 annotations:
                     - utf8InCpp
               direction: in
           return_type:
             name: VendorParameter
+            binding:
+                canonical: android.hardware.audio.core.VendorParameter
+                package: android.hardware.audio.core
+                type: VendorParameter
             is_array: true
         - name: setVendorParameters
           transaction_code_offset: 33
@@ -348,66 +558,108 @@ interfaces:
             - name: parameters
               type:
                 name: VendorParameter
+                binding:
+                    canonical: android.hardware.audio.core.VendorParameter
+                    package: android.hardware.audio.core
+                    type: VendorParameter
                 is_array: true
               direction: in
             - name: async
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: addDeviceEffect
           transaction_code_offset: 34
           params:
             - name: portConfigId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: effect
               type:
                 name: IEffect
+                binding:
+                    canonical: android.hardware.audio.effect.IEffect
+                    package: android.hardware.audio.effect
+                    type: IEffect
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: removeDeviceEffect
           transaction_code_offset: 35
           params:
             - name: portConfigId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: effect
               type:
                 name: IEffect
+                binding:
+                    canonical: android.hardware.audio.effect.IEffect
+                    package: android.hardware.audio.effect
+                    type: IEffect
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getMmapPolicyInfos
           transaction_code_offset: 36
           params:
             - name: mmapPolicyType
               type:
                 name: AudioMMapPolicyType
+                binding:
+                    canonical: android.media.audio.common.AudioMMapPolicyType
+                    package: android.media.audio.common
+                    type: AudioMMapPolicyType
           return_type:
             name: AudioMMapPolicyInfo
+            binding:
+                canonical: android.media.audio.common.AudioMMapPolicyInfo
+                package: android.media.audio.common
+                type: AudioMMapPolicyInfo
             is_array: true
         - name: supportsVariableLatency
           transaction_code_offset: 37
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: getAAudioMixerBurstCount
           transaction_code_offset: 38
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: getAAudioHardwareBurstMinUsec
           transaction_code_offset: 39
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: prepareToDisconnectExternalDevice
           transaction_code_offset: 40
           params:
             - name: portId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
       constants:
         - name: DEFAULT_AAUDIO_MIXER_BURST_COUNT
           type: int
@@ -432,14 +684,20 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onError
           transaction_code_offset: 1
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onDrainReady
           transaction_code_offset: 2
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
     - name: IStreamCommon
@@ -449,30 +707,44 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: prepareToClose
           transaction_code_offset: 1
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: updateHwAvSyncId
           transaction_code_offset: 2
           params:
             - name: hwAvSyncId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getVendorParameters
           transaction_code_offset: 3
           params:
             - name: ids
               type:
                 name: String
+                binding:
+                    canonical: String
                 is_array: true
                 annotations:
                     - utf8InCpp
               direction: in
           return_type:
             name: VendorParameter
+            binding:
+                canonical: android.hardware.audio.core.VendorParameter
+                package: android.hardware.audio.core
+                type: VendorParameter
             is_array: true
         - name: setVendorParameters
           transaction_code_offset: 4
@@ -480,31 +752,51 @@ interfaces:
             - name: parameters
               type:
                 name: VendorParameter
+                binding:
+                    canonical: android.hardware.audio.core.VendorParameter
+                    package: android.hardware.audio.core
+                    type: VendorParameter
                 is_array: true
               direction: in
             - name: async
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: addEffect
           transaction_code_offset: 5
           params:
             - name: effect
               type:
                 name: IEffect
+                binding:
+                    canonical: android.hardware.audio.effect.IEffect
+                    package: android.hardware.audio.effect
+                    type: IEffect
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: removeEffect
           transaction_code_offset: 6
           params:
             - name: effect
               type:
                 name: IEffect
+                binding:
+                    canonical: android.hardware.audio.effect.IEffect
+                    package: android.hardware.audio.effect
+                    type: IEffect
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
     - name: IStreamIn
@@ -514,48 +806,80 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: IStreamCommon
+            binding:
+                canonical: android.hardware.audio.core.IStreamCommon
+                package: android.hardware.audio.core
+                type: IStreamCommon
         - name: getActiveMicrophones
           transaction_code_offset: 1
           return_type:
             name: MicrophoneDynamicInfo
+            binding:
+                canonical: android.media.audio.common.MicrophoneDynamicInfo
+                package: android.media.audio.common
+                type: MicrophoneDynamicInfo
             is_array: true
         - name: getMicrophoneDirection
           transaction_code_offset: 2
           return_type:
             name: MicrophoneDirection
+            binding:
+                canonical: android.hardware.audio.core.IStreamIn.MicrophoneDirection
+                package: android.hardware.audio.core
+                type: IStreamIn.MicrophoneDirection
         - name: setMicrophoneDirection
           transaction_code_offset: 3
           params:
             - name: direction
               type:
                 name: MicrophoneDirection
+                binding:
+                    canonical: android.hardware.audio.core.IStreamIn.MicrophoneDirection
+                    package: android.hardware.audio.core
+                    type: IStreamIn.MicrophoneDirection
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getMicrophoneFieldDimension
           transaction_code_offset: 4
           return_type:
             name: float
+            binding:
+                canonical: float
         - name: setMicrophoneFieldDimension
           transaction_code_offset: 5
           params:
             - name: zoom
               type:
                 name: float
+                binding:
+                    canonical: float
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: updateMetadata
           transaction_code_offset: 6
           params:
             - name: sinkMetadata
               type:
                 name: SinkMetadata
+                binding:
+                    canonical: android.hardware.audio.common.SinkMetadata
+                    package: android.hardware.audio.common
+                    type: SinkMetadata
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getHwGain
           transaction_code_offset: 7
           return_type:
             name: float
+            binding:
+                canonical: float
             is_array: true
         - name: setHwGain
           transaction_code_offset: 8
@@ -563,10 +887,14 @@ interfaces:
             - name: channelGains
               type:
                 name: float
+                binding:
+                    canonical: float
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       constants:
         - name: MIC_FIELD_DIMENSION_WIDE_ANGLE
           type: int
@@ -594,28 +922,46 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: IStreamCommon
+            binding:
+                canonical: android.hardware.audio.core.IStreamCommon
+                package: android.hardware.audio.core
+                type: IStreamCommon
         - name: updateMetadata
           transaction_code_offset: 1
           params:
             - name: sourceMetadata
               type:
                 name: SourceMetadata
+                binding:
+                    canonical: android.hardware.audio.common.SourceMetadata
+                    package: android.hardware.audio.common
+                    type: SourceMetadata
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: updateOffloadMetadata
           transaction_code_offset: 2
           params:
             - name: offloadMetadata
               type:
                 name: AudioOffloadMetadata
+                binding:
+                    canonical: android.hardware.audio.common.AudioOffloadMetadata
+                    package: android.hardware.audio.common
+                    type: AudioOffloadMetadata
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getHwVolume
           transaction_code_offset: 3
           return_type:
             name: float
+            binding:
+                canonical: float
             is_array: true
         - name: setHwVolume
           transaction_code_offset: 4
@@ -623,38 +969,62 @@ interfaces:
             - name: channelVolumes
               type:
                 name: float
+                binding:
+                    canonical: float
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getAudioDescriptionMixLevel
           transaction_code_offset: 5
           return_type:
             name: float
+            binding:
+                canonical: float
         - name: setAudioDescriptionMixLevel
           transaction_code_offset: 6
           params:
             - name: leveldB
               type:
                 name: float
+                binding:
+                    canonical: float
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getDualMonoMode
           transaction_code_offset: 7
           return_type:
             name: AudioDualMonoMode
+            binding:
+                canonical: android.media.audio.common.AudioDualMonoMode
+                package: android.media.audio.common
+                type: AudioDualMonoMode
         - name: setDualMonoMode
           transaction_code_offset: 8
           params:
             - name: mode
               type:
                 name: AudioDualMonoMode
+                binding:
+                    canonical: android.media.audio.common.AudioDualMonoMode
+                    package: android.media.audio.common
+                    type: AudioDualMonoMode
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getRecommendedLatencyModes
           transaction_code_offset: 9
           return_type:
             name: AudioLatencyMode
+            binding:
+                canonical: android.media.audio.common.AudioLatencyMode
+                package: android.media.audio.common
+                type: AudioLatencyMode
             is_array: true
         - name: setLatencyMode
           transaction_code_offset: 10
@@ -662,32 +1032,54 @@ interfaces:
             - name: mode
               type:
                 name: AudioLatencyMode
+                binding:
+                    canonical: android.media.audio.common.AudioLatencyMode
+                    package: android.media.audio.common
+                    type: AudioLatencyMode
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getPlaybackRateParameters
           transaction_code_offset: 11
           return_type:
             name: AudioPlaybackRate
+            binding:
+                canonical: android.media.audio.common.AudioPlaybackRate
+                package: android.media.audio.common
+                type: AudioPlaybackRate
         - name: setPlaybackRateParameters
           transaction_code_offset: 12
           params:
             - name: playbackRate
               type:
                 name: AudioPlaybackRate
+                binding:
+                    canonical: android.media.audio.common.AudioPlaybackRate
+                    package: android.media.audio.common
+                    type: AudioPlaybackRate
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: selectPresentation
           transaction_code_offset: 13
           params:
             - name: presentationId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: programId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
       constants:
         - name: HW_VOLUME_MIN
           type: int
@@ -710,20 +1102,30 @@ interfaces:
             - name: audioMetadata
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onRecommendedLatencyModeChanged
           transaction_code_offset: 1
           params:
             - name: modes
               type:
                 name: AudioLatencyMode
+                binding:
+                    canonical: android.media.audio.common.AudioLatencyMode
+                    package: android.media.audio.common
+                    type: AudioLatencyMode
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
     - name: ITelephony
@@ -733,6 +1135,10 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: AudioMode
+            binding:
+                canonical: android.media.audio.common.AudioMode
+                package: android.media.audio.common
+                type: AudioMode
             is_array: true
         - name: switchAudioMode
           transaction_code_offset: 1
@@ -740,17 +1146,31 @@ interfaces:
             - name: mode
               type:
                 name: AudioMode
+                binding:
+                    canonical: android.media.audio.common.AudioMode
+                    package: android.media.audio.common
+                    type: AudioMode
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setTelecomConfig
           transaction_code_offset: 2
           params:
             - name: config
               type:
                 name: TelecomConfig
+                binding:
+                    canonical: android.hardware.audio.core.ITelephony.TelecomConfig
+                    package: android.hardware.audio.core
+                    type: ITelephony.TelecomConfig
               direction: in
           return_type:
             name: TelecomConfig
+            binding:
+                canonical: android.hardware.audio.core.ITelephony.TelecomConfig
+                package: android.hardware.audio.core
+                type: ITelephony.TelecomConfig
       nested_types:
         - ITelephony.TelecomConfig
       annotations:
@@ -761,20 +1181,30 @@ parcelables:
         - name: id
           type:
             name: int
+            binding:
+                canonical: int
         - name: sourcePortConfigIds
           type:
             name: int
+            binding:
+                canonical: int
             is_array: true
         - name: sinkPortConfigIds
           type:
             name: int
+            binding:
+                canonical: int
             is_array: true
         - name: minimumStreamBufferSizeFrames
           type:
             name: int
+            binding:
+                canonical: int
         - name: latenciesMs
           type:
             name: int
+            binding:
+                canonical: int
             is_array: true
       annotations:
         - JavaDerive
@@ -784,13 +1214,19 @@ parcelables:
         - name: sourcePortIds
           type:
             name: int
+            binding:
+                canonical: int
             is_array: true
         - name: sinkPortId
           type:
             name: int
+            binding:
+                canonical: int
         - name: isExclusive
           type:
             name: boolean
+            binding:
+                canonical: boolean
       annotations:
         - JavaDerive
         - VintfStability
@@ -799,16 +1235,28 @@ parcelables:
         - name: isEnabled
           type:
             name: Boolean
+            binding:
+                canonical: android.media.audio.common.Boolean
+                package: android.media.audio.common
+                type: Boolean
           annotations:
             - nullable
         - name: sampleRate
           type:
             name: Int
+            binding:
+                canonical: android.media.audio.common.Int
+                package: android.media.audio.common
+                type: Int
           annotations:
             - nullable
         - name: volume
           type:
             name: Float
+            binding:
+                canonical: android.media.audio.common.Float
+                package: android.media.audio.common
+                type: Float
           annotations:
             - nullable
       constants:
@@ -826,20 +1274,34 @@ parcelables:
         - name: isEnabled
           type:
             name: Boolean
+            binding:
+                canonical: android.media.audio.common.Boolean
+                package: android.media.audio.common
+                type: Boolean
           annotations:
             - nullable
         - name: isNrecEnabled
           type:
             name: Boolean
+            binding:
+                canonical: android.media.audio.common.Boolean
+                package: android.media.audio.common
+                type: Boolean
           annotations:
             - nullable
         - name: mode
           type:
             name: Mode
+            binding:
+                canonical: android.hardware.audio.core.IBluetooth.ScoConfig.Mode
+                package: android.hardware.audio.core
+                type: IBluetooth.ScoConfig.Mode
           default_value: Mode.UNSPECIFIED
         - name: debugName
           type:
             name: String
+            binding:
+                canonical: String
           annotations:
             - nullable
             - utf8InCpp
@@ -853,12 +1315,20 @@ parcelables:
         - name: portConfigId
           type:
             name: int
+            binding:
+                canonical: int
         - name: sinkMetadata
           type:
             name: SinkMetadata
+            binding:
+                canonical: android.hardware.audio.common.SinkMetadata
+                package: android.hardware.audio.common
+                type: SinkMetadata
         - name: bufferSizeFrames
           type:
             name: long
+            binding:
+                canonical: long
       annotations:
         - VintfStability
     - name: IModule.OpenInputStreamReturn
@@ -866,9 +1336,17 @@ parcelables:
         - name: stream
           type:
             name: IStreamIn
+            binding:
+                canonical: android.hardware.audio.core.IStreamIn
+                package: android.hardware.audio.core
+                type: IStreamIn
         - name: desc
           type:
             name: StreamDescriptor
+            binding:
+                canonical: android.hardware.audio.core.StreamDescriptor
+                package: android.hardware.audio.core
+                type: StreamDescriptor
       annotations:
         - VintfStability
     - name: IModule.OpenOutputStreamArguments
@@ -876,25 +1354,45 @@ parcelables:
         - name: portConfigId
           type:
             name: int
+            binding:
+                canonical: int
         - name: sourceMetadata
           type:
             name: SourceMetadata
+            binding:
+                canonical: android.hardware.audio.common.SourceMetadata
+                package: android.hardware.audio.common
+                type: SourceMetadata
         - name: offloadInfo
           type:
             name: AudioOffloadInfo
+            binding:
+                canonical: android.media.audio.common.AudioOffloadInfo
+                package: android.media.audio.common
+                type: AudioOffloadInfo
           annotations:
             - nullable
         - name: bufferSizeFrames
           type:
             name: long
+            binding:
+                canonical: long
         - name: callback
           type:
             name: IStreamCallback
+            binding:
+                canonical: android.hardware.audio.core.IStreamCallback
+                package: android.hardware.audio.core
+                type: IStreamCallback
           annotations:
             - nullable
         - name: eventCallback
           type:
             name: IStreamOutEventCallback
+            binding:
+                canonical: android.hardware.audio.core.IStreamOutEventCallback
+                package: android.hardware.audio.core
+                type: IStreamOutEventCallback
           annotations:
             - nullable
       annotations:
@@ -904,9 +1402,17 @@ parcelables:
         - name: stream
           type:
             name: IStreamOut
+            binding:
+                canonical: android.hardware.audio.core.IStreamOut
+                package: android.hardware.audio.core
+                type: IStreamOut
         - name: desc
           type:
             name: StreamDescriptor
+            binding:
+                canonical: android.hardware.audio.core.StreamDescriptor
+                package: android.hardware.audio.core
+                type: StreamDescriptor
       annotations:
         - VintfStability
     - name: IModule.SupportedPlaybackRateFactors
@@ -914,15 +1420,23 @@ parcelables:
         - name: minSpeed
           type:
             name: float
+            binding:
+                canonical: float
         - name: maxSpeed
           type:
             name: float
+            binding:
+                canonical: float
         - name: minPitch
           type:
             name: float
+            binding:
+                canonical: float
         - name: maxPitch
           type:
             name: float
+            binding:
+                canonical: float
       annotations:
         - VintfStability
     - name: ITelephony.TelecomConfig
@@ -930,15 +1444,27 @@ parcelables:
         - name: voiceVolume
           type:
             name: Float
+            binding:
+                canonical: android.media.audio.common.Float
+                package: android.media.audio.common
+                type: Float
           annotations:
             - nullable
         - name: ttyMode
           type:
             name: TtyMode
+            binding:
+                canonical: android.hardware.audio.core.ITelephony.TelecomConfig.TtyMode
+                package: android.hardware.audio.core
+                type: ITelephony.TelecomConfig.TtyMode
           default_value: TtyMode.UNSPECIFIED
         - name: isHacEnabled
           type:
             name: Boolean
+            binding:
+                canonical: android.media.audio.common.Boolean
+                package: android.media.audio.common
+                type: Boolean
           annotations:
             - nullable
       constants:
@@ -958,12 +1484,20 @@ parcelables:
         - name: sharedMemory
           type:
             name: Ashmem
+            binding:
+                canonical: android.hardware.common.Ashmem
+                package: android.hardware.common
+                type: Ashmem
         - name: burstSizeFrames
           type:
             name: long
+            binding:
+                canonical: long
         - name: flags
           type:
             name: int
+            binding:
+                canonical: int
       constants:
         - name: FLAG_INDEX_APPLICATION_SHAREABLE
           type: int
@@ -976,9 +1510,13 @@ parcelables:
         - name: simulateDeviceConnections
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: streamTransientStateDelayMs
           type:
             name: int
+            binding:
+                canonical: int
       annotations:
         - JavaDerive
         - VintfStability
@@ -987,24 +1525,56 @@ parcelables:
         - name: command
           type:
             name: MQDescriptor
+            binding:
+                canonical: android.hardware.common.fmq.MQDescriptor
+                package: android.hardware.common.fmq
+                type: MQDescriptor
             type_args:
                 - name: Command
+                  binding:
+                    canonical: android.hardware.audio.core.StreamDescriptor.Command
+                    package: android.hardware.audio.core
+                    type: StreamDescriptor.Command
                 - name: SynchronizedReadWrite
+                  binding:
+                    canonical: android.hardware.common.fmq.SynchronizedReadWrite
+                    package: android.hardware.common.fmq
+                    type: SynchronizedReadWrite
         - name: reply
           type:
             name: MQDescriptor
+            binding:
+                canonical: android.hardware.common.fmq.MQDescriptor
+                package: android.hardware.common.fmq
+                type: MQDescriptor
             type_args:
                 - name: Reply
+                  binding:
+                    canonical: android.hardware.audio.core.StreamDescriptor.Reply
+                    package: android.hardware.audio.core
+                    type: StreamDescriptor.Reply
                 - name: SynchronizedReadWrite
+                  binding:
+                    canonical: android.hardware.common.fmq.SynchronizedReadWrite
+                    package: android.hardware.common.fmq
+                    type: SynchronizedReadWrite
         - name: frameSizeBytes
           type:
             name: int
+            binding:
+                canonical: int
         - name: bufferSizeFrames
           type:
             name: long
+            binding:
+                canonical: long
         - name: audio
           type:
             name: AudioBuffer
+            binding:
+                canonical: android.hardware.audio.core.StreamDescriptor.AudioBuffer
+                package: android.hardware.audio.core
+                type: StreamDescriptor.AudioBuffer
       constants:
         - name: LATENCY_UNKNOWN
           type: int
@@ -1024,10 +1594,14 @@ parcelables:
         - name: frames
           type:
             name: long
+            binding:
+                canonical: long
           default_value: UNKNOWN
         - name: timeNs
           type:
             name: long
+            binding:
+                canonical: long
           default_value: UNKNOWN
       constants:
         - name: UNKNOWN
@@ -1041,24 +1615,44 @@ parcelables:
         - name: status
           type:
             name: int
+            binding:
+                canonical: int
         - name: fmqByteCount
           type:
             name: int
+            binding:
+                canonical: int
         - name: observable
           type:
             name: Position
+            binding:
+                canonical: android.hardware.audio.core.StreamDescriptor.Position
+                package: android.hardware.audio.core
+                type: StreamDescriptor.Position
         - name: hardware
           type:
             name: Position
+            binding:
+                canonical: android.hardware.audio.core.StreamDescriptor.Position
+                package: android.hardware.audio.core
+                type: StreamDescriptor.Position
         - name: latencyMs
           type:
             name: int
+            binding:
+                canonical: int
         - name: xrunFrames
           type:
             name: int
+            binding:
+                canonical: int
         - name: state
           type:
             name: State
+            binding:
+                canonical: android.hardware.audio.core.StreamDescriptor.State
+                package: android.hardware.audio.core
+                type: StreamDescriptor.State
           default_value: State.STANDBY
       annotations:
         - VintfStability
@@ -1068,6 +1662,10 @@ parcelables:
         - name: formatFamilies
           type:
             name: SurroundFormatFamily
+            binding:
+                canonical: android.hardware.audio.core.SurroundSoundConfig.SurroundFormatFamily
+                package: android.hardware.audio.core
+                type: SurroundSoundConfig.SurroundFormatFamily
             is_array: true
       nested_types:
         - SurroundSoundConfig.SurroundFormatFamily
@@ -1079,9 +1677,17 @@ parcelables:
         - name: primaryFormat
           type:
             name: AudioFormatDescription
+            binding:
+                canonical: android.media.audio.common.AudioFormatDescription
+                package: android.media.audio.common
+                type: AudioFormatDescription
         - name: subFormats
           type:
             name: AudioFormatDescription
+            binding:
+                canonical: android.media.audio.common.AudioFormatDescription
+                package: android.media.audio.common
+                type: AudioFormatDescription
             is_array: true
       annotations:
         - VintfStability
@@ -1090,11 +1696,15 @@ parcelables:
         - name: id
           type:
             name: String
+            binding:
+                canonical: String
           annotations:
             - utf8InCpp
         - name: ext
           type:
             name: ParcelableHolder
+            binding:
+                canonical: ParcelableHolder
       annotations:
         - JavaDerive
         - VintfStability
@@ -1156,6 +1766,32 @@ enums:
       annotations:
         - VintfStability
         - Backing
+    - name: StreamDescriptor.AudioBuffer.Tag
+      backing_type: int
+      values:
+        - name: fmq
+          value: ""
+        - name: mmap
+          value: ""
+    - name: StreamDescriptor.Command.Tag
+      backing_type: byte
+      values:
+        - name: halReservedExit
+          value: ""
+        - name: getStatus
+          value: ""
+        - name: start
+          value: ""
+        - name: burst
+          value: ""
+        - name: drain
+          value: ""
+        - name: standby
+          value: ""
+        - name: pause
+          value: ""
+        - name: flush
+          value: ""
     - name: StreamDescriptor.DrainMode
       backing_type: byte
       values:
@@ -1198,12 +1834,28 @@ unions:
         - name: fmq
           type:
             name: MQDescriptor
+            binding:
+                canonical: android.hardware.common.fmq.MQDescriptor
+                package: android.hardware.common.fmq
+                type: MQDescriptor
             type_args:
                 - name: byte
+                  binding:
+                    canonical: byte
                 - name: SynchronizedReadWrite
+                  binding:
+                    canonical: android.hardware.common.fmq.SynchronizedReadWrite
+                    package: android.hardware.common.fmq
+                    type: SynchronizedReadWrite
         - name: mmap
           type:
             name: MmapBufferDescriptor
+            binding:
+                canonical: android.hardware.audio.core.MmapBufferDescriptor
+                package: android.hardware.audio.core
+                type: MmapBufferDescriptor
+      nested_types:
+        - StreamDescriptor.AudioBuffer.Tag
       annotations:
         - VintfStability
     - name: StreamDescriptor.Command
@@ -1211,27 +1863,57 @@ unions:
         - name: halReservedExit
           type:
             name: int
+            binding:
+                canonical: int
         - name: getStatus
           type:
             name: Void
+            binding:
+                canonical: android.media.audio.common.Void
+                package: android.media.audio.common
+                type: Void
         - name: start
           type:
             name: Void
+            binding:
+                canonical: android.media.audio.common.Void
+                package: android.media.audio.common
+                type: Void
         - name: burst
           type:
             name: int
+            binding:
+                canonical: int
         - name: drain
           type:
             name: DrainMode
+            binding:
+                canonical: android.hardware.audio.core.StreamDescriptor.DrainMode
+                package: android.hardware.audio.core
+                type: StreamDescriptor.DrainMode
         - name: standby
           type:
             name: Void
+            binding:
+                canonical: android.media.audio.common.Void
+                package: android.media.audio.common
+                type: Void
         - name: pause
           type:
             name: Void
+            binding:
+                canonical: android.media.audio.common.Void
+                package: android.media.audio.common
+                type: Void
         - name: flush
           type:
             name: Void
+            binding:
+                canonical: android.media.audio.common.Void
+                package: android.media.audio.common
+                type: Void
+      nested_types:
+        - StreamDescriptor.Command.Tag
       annotations:
         - VintfStability
         - FixedSize

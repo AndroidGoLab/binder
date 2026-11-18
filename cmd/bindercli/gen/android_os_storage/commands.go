@@ -16,8 +16,12 @@ import (
 	"github.com/AndroidGoLab/binder/cmd/bindercli/output"
 	"github.com/spf13/cobra"
 
+	"github.com/AndroidGoLab/binder/android/content/pm"
+	"github.com/AndroidGoLab/binder/android/content/pm/types"
 	"github.com/AndroidGoLab/binder/android/content/res"
+	os2 "github.com/AndroidGoLab/binder/android/os"
 	"github.com/AndroidGoLab/binder/android/os/storage"
+	types2 "github.com/AndroidGoLab/binder/android/os/types"
 )
 
 // Register adds all generated commands for this AIDL package to root.
@@ -516,6 +520,8 @@ func newCmdAndroidOsStorageIStorageManager() *cobra.Command {
 	cmd.AddCommand(newCmdAndroidOsStorageIStorageManager_ForgetVolume())
 	cmd.AddCommand(newCmdAndroidOsStorageIStorageManager_ForgetAllVolumes())
 	cmd.AddCommand(newCmdAndroidOsStorageIStorageManager_GetPrimaryStorageUuid())
+	cmd.AddCommand(newCmdAndroidOsStorageIStorageManager_SetPrimaryStorageUuid())
+	cmd.AddCommand(newCmdAndroidOsStorageIStorageManager_Benchmark())
 	cmd.AddCommand(newCmdAndroidOsStorageIStorageManager_SetDebugFlags())
 	cmd.AddCommand(newCmdAndroidOsStorageIStorageManager_CreateUserStorageKeys())
 	cmd.AddCommand(newCmdAndroidOsStorageIStorageManager_DestroyUserStorageKeys())
@@ -525,6 +531,7 @@ func newCmdAndroidOsStorageIStorageManager() *cobra.Command {
 	cmd.AddCommand(newCmdAndroidOsStorageIStorageManager_PrepareUserStorage())
 	cmd.AddCommand(newCmdAndroidOsStorageIStorageManager_DestroyUserStorage())
 	cmd.AddCommand(newCmdAndroidOsStorageIStorageManager_SetCeStorageProtection())
+	cmd.AddCommand(newCmdAndroidOsStorageIStorageManager_Fstrim())
 	cmd.AddCommand(newCmdAndroidOsStorageIStorageManager_MountProxyFileDescriptorBridge())
 	cmd.AddCommand(newCmdAndroidOsStorageIStorageManager_OpenProxyFileDescriptor())
 	cmd.AddCommand(newCmdAndroidOsStorageIStorageManager_GetCacheQuotaBytes())
@@ -1872,6 +1879,130 @@ func newCmdAndroidOsStorageIStorageManager_GetPrimaryStorageUuid() *cobra.Comman
 	return cmd
 }
 
+func newCmdAndroidOsStorageIStorageManager_SetPrimaryStorageUuid() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-primary-storage-uuid",
+		Short: "Call SetPrimaryStorageUuid(volumeUuid string, callback IPackageMoveObserver)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.os.storage.IStorageManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := storage.NewStorageManagerProxy(svc)
+
+			flagVolumeUuid, err := cmd.Flags().GetString("volumeUuid")
+			if err != nil {
+				return fmt.Errorf("reading flag volumeUuid: %w", err)
+			}
+
+			flagCallbackName, err := cmd.Flags().GetString("callback")
+			if err != nil {
+				return fmt.Errorf("reading flag callback: %w", err)
+			}
+			flagCallbackBinder, err := conn.GetService(ctx, flagCallbackName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for callback: %w", flagCallbackName, err)
+			}
+			var flagCallback types.IPackageMoveObserver = pm.NewPackageMoveObserverProxy(flagCallbackBinder)
+
+			err = svcProxy.SetPrimaryStorageUuid(ctx, flagVolumeUuid, flagCallback)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("volumeUuid", "", "volumeUuid (string)")
+	_ = cmd.MarkFlagRequired("volumeUuid")
+	cmd.Flags().String("callback", "", "callback (service name for IPackageMoveObserver)")
+	_ = cmd.MarkFlagRequired("callback")
+
+	return cmd
+}
+
+func newCmdAndroidOsStorageIStorageManager_Benchmark() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "benchmark",
+		Short: "Call Benchmark(volId string, listener IVoldTaskListener)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.os.storage.IStorageManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := storage.NewStorageManagerProxy(svc)
+
+			flagVolId, err := cmd.Flags().GetString("volId")
+			if err != nil {
+				return fmt.Errorf("reading flag volId: %w", err)
+			}
+
+			flagListenerName, err := cmd.Flags().GetString("listener")
+			if err != nil {
+				return fmt.Errorf("reading flag listener: %w", err)
+			}
+			flagListenerBinder, err := conn.GetService(ctx, flagListenerName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for listener: %w", flagListenerName, err)
+			}
+			var flagListener types2.IVoldTaskListener = os2.NewVoldTaskListenerProxy(flagListenerBinder)
+
+			err = svcProxy.Benchmark(ctx, flagVolId, flagListener)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("volId", "", "volId (string)")
+	_ = cmd.MarkFlagRequired("volId")
+	cmd.Flags().String("listener", "", "listener (service name for IVoldTaskListener)")
+	_ = cmd.MarkFlagRequired("listener")
+
+	return cmd
+}
+
 func newCmdAndroidOsStorageIStorageManager_SetDebugFlags() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "set-debug-flags",
@@ -2326,6 +2457,68 @@ func newCmdAndroidOsStorageIStorageManager_SetCeStorageProtection() *cobra.Comma
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 	cmd.Flags().String("secret", "", "secret (hex bytes)")
 	_ = cmd.MarkFlagRequired("secret")
+
+	return cmd
+}
+
+func newCmdAndroidOsStorageIStorageManager_Fstrim() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "fstrim",
+		Short: "Call Fstrim(flags int32, listener IVoldTaskListener)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.os.storage.IStorageManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := storage.NewStorageManagerProxy(svc)
+
+			flagFlags, err := cmd.Flags().GetInt32("flags")
+			if err != nil {
+				return fmt.Errorf("reading flag flags: %w", err)
+			}
+
+			flagListenerName, err := cmd.Flags().GetString("listener")
+			if err != nil {
+				return fmt.Errorf("reading flag listener: %w", err)
+			}
+			flagListenerBinder, err := conn.GetService(ctx, flagListenerName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for listener: %w", flagListenerName, err)
+			}
+			var flagListener types2.IVoldTaskListener = os2.NewVoldTaskListenerProxy(flagListenerBinder)
+
+			err = svcProxy.Fstrim(ctx, flagFlags, flagListener)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("flags", 0, "flags (int32)")
+	_ = cmd.MarkFlagRequired("flags")
+	cmd.Flags().String("listener", "", "listener (service name for IVoldTaskListener)")
+	_ = cmd.MarkFlagRequired("listener")
 
 	return cmd
 }

@@ -10,93 +10,161 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: CameraMetadata
+            binding:
+                canonical: android.hardware.camera.device.CameraMetadata
+                package: android.hardware.camera.device
+                type: CameraMetadata
         - name: getPhysicalCameraCharacteristics
           transaction_code_offset: 1
           params:
             - name: physicalCameraId
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: CameraMetadata
+            binding:
+                canonical: android.hardware.camera.device.CameraMetadata
+                package: android.hardware.camera.device
+                type: CameraMetadata
         - name: getResourceCost
           transaction_code_offset: 2
           return_type:
             name: CameraResourceCost
+            binding:
+                canonical: android.hardware.camera.common.CameraResourceCost
+                package: android.hardware.camera.common
+                type: CameraResourceCost
         - name: isStreamCombinationSupported
           transaction_code_offset: 3
           params:
             - name: streams
               type:
                 name: StreamConfiguration
+                binding:
+                    canonical: android.hardware.camera.device.StreamConfiguration
+                    package: android.hardware.camera.device
+                    type: StreamConfiguration
               direction: in
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: open
           transaction_code_offset: 4
           params:
             - name: callback
               type:
                 name: ICameraDeviceCallback
+                binding:
+                    canonical: android.hardware.camera.device.ICameraDeviceCallback
+                    package: android.hardware.camera.device
+                    type: ICameraDeviceCallback
               direction: in
           return_type:
             name: ICameraDeviceSession
+            binding:
+                canonical: android.hardware.camera.device.ICameraDeviceSession
+                package: android.hardware.camera.device
+                type: ICameraDeviceSession
         - name: openInjectionSession
           transaction_code_offset: 5
           params:
             - name: callback
               type:
                 name: ICameraDeviceCallback
+                binding:
+                    canonical: android.hardware.camera.device.ICameraDeviceCallback
+                    package: android.hardware.camera.device
+                    type: ICameraDeviceCallback
               direction: in
           return_type:
             name: ICameraInjectionSession
+            binding:
+                canonical: android.hardware.camera.device.ICameraInjectionSession
+                package: android.hardware.camera.device
+                type: ICameraInjectionSession
         - name: setTorchMode
           transaction_code_offset: 6
           params:
             - name: "on"
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: turnOnTorchWithStrengthLevel
           transaction_code_offset: 7
           params:
             - name: torchStrength
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getTorchStrengthLevel
           transaction_code_offset: 8
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: constructDefaultRequestSettings
           transaction_code_offset: 9
           params:
             - name: type
               type:
                 name: RequestTemplate
+                binding:
+                    canonical: android.hardware.camera.device.RequestTemplate
+                    package: android.hardware.camera.device
+                    type: RequestTemplate
               direction: in
           return_type:
             name: CameraMetadata
+            binding:
+                canonical: android.hardware.camera.device.CameraMetadata
+                package: android.hardware.camera.device
+                type: CameraMetadata
         - name: isStreamCombinationWithSettingsSupported
           transaction_code_offset: 10
           params:
             - name: streams
               type:
                 name: StreamConfiguration
+                binding:
+                    canonical: android.hardware.camera.device.StreamConfiguration
+                    package: android.hardware.camera.device
+                    type: StreamConfiguration
               direction: in
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: getSessionCharacteristics
           transaction_code_offset: 11
           params:
             - name: sessionConfig
               type:
                 name: StreamConfiguration
+                binding:
+                    canonical: android.hardware.camera.device.StreamConfiguration
+                    package: android.hardware.camera.device
+                    type: StreamConfiguration
               direction: in
           return_type:
             name: CameraMetadata
+            binding:
+                canonical: android.hardware.camera.device.CameraMetadata
+                package: android.hardware.camera.device
+                type: CameraMetadata
       annotations:
         - VintfStability
     - name: ICameraDeviceCallback
@@ -108,45 +176,75 @@ interfaces:
             - name: msgs
               type:
                 name: NotifyMsg
+                binding:
+                    canonical: android.hardware.camera.device.NotifyMsg
+                    package: android.hardware.camera.device
+                    type: NotifyMsg
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: processCaptureResult
           transaction_code_offset: 1
           params:
             - name: results
               type:
                 name: CaptureResult
+                binding:
+                    canonical: android.hardware.camera.device.CaptureResult
+                    package: android.hardware.camera.device
+                    type: CaptureResult
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: requestStreamBuffers
           transaction_code_offset: 2
           params:
             - name: bufReqs
               type:
                 name: BufferRequest
+                binding:
+                    canonical: android.hardware.camera.device.BufferRequest
+                    package: android.hardware.camera.device
+                    type: BufferRequest
                 is_array: true
               direction: in
             - name: buffers
               type:
                 name: StreamBufferRet
+                binding:
+                    canonical: android.hardware.camera.device.StreamBufferRet
+                    package: android.hardware.camera.device
+                    type: StreamBufferRet
                 is_array: true
               direction: out
           return_type:
             name: BufferRequestStatus
+            binding:
+                canonical: android.hardware.camera.device.BufferRequestStatus
+                package: android.hardware.camera.device
+                type: BufferRequestStatus
         - name: returnStreamBuffers
           transaction_code_offset: 3
           params:
             - name: buffers
               type:
                 name: StreamBuffer
+                binding:
+                    canonical: android.hardware.camera.device.StreamBuffer
+                    package: android.hardware.camera.device
+                    type: StreamBuffer
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
     - name: ICameraDeviceSession
@@ -156,15 +254,25 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: configureStreams
           transaction_code_offset: 1
           params:
             - name: requestedConfiguration
               type:
                 name: StreamConfiguration
+                binding:
+                    canonical: android.hardware.camera.device.StreamConfiguration
+                    package: android.hardware.camera.device
+                    type: StreamConfiguration
               direction: in
           return_type:
             name: HalStream
+            binding:
+                canonical: android.hardware.camera.device.HalStream
+                package: android.hardware.camera.device
+                type: HalStream
             is_array: true
         - name: constructDefaultRequestSettings
           transaction_code_offset: 2
@@ -172,55 +280,105 @@ interfaces:
             - name: type
               type:
                 name: RequestTemplate
+                binding:
+                    canonical: android.hardware.camera.device.RequestTemplate
+                    package: android.hardware.camera.device
+                    type: RequestTemplate
               direction: in
           return_type:
             name: CameraMetadata
+            binding:
+                canonical: android.hardware.camera.device.CameraMetadata
+                package: android.hardware.camera.device
+                type: CameraMetadata
         - name: flush
           transaction_code_offset: 3
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getCaptureRequestMetadataQueue
           transaction_code_offset: 4
           return_type:
             name: MQDescriptor
+            binding:
+                canonical: android.hardware.common.fmq.MQDescriptor
+                package: android.hardware.common.fmq
+                type: MQDescriptor
             type_args:
                 - name: byte
+                  binding:
+                    canonical: byte
                 - name: SynchronizedReadWrite
+                  binding:
+                    canonical: android.hardware.common.fmq.SynchronizedReadWrite
+                    package: android.hardware.common.fmq
+                    type: SynchronizedReadWrite
         - name: getCaptureResultMetadataQueue
           transaction_code_offset: 5
           return_type:
             name: MQDescriptor
+            binding:
+                canonical: android.hardware.common.fmq.MQDescriptor
+                package: android.hardware.common.fmq
+                type: MQDescriptor
             type_args:
                 - name: byte
+                  binding:
+                    canonical: byte
                 - name: SynchronizedReadWrite
+                  binding:
+                    canonical: android.hardware.common.fmq.SynchronizedReadWrite
+                    package: android.hardware.common.fmq
+                    type: SynchronizedReadWrite
         - name: isReconfigurationRequired
           transaction_code_offset: 6
           params:
             - name: oldSessionParams
               type:
                 name: CameraMetadata
+                binding:
+                    canonical: android.hardware.camera.device.CameraMetadata
+                    package: android.hardware.camera.device
+                    type: CameraMetadata
               direction: in
             - name: newSessionParams
               type:
                 name: CameraMetadata
+                binding:
+                    canonical: android.hardware.camera.device.CameraMetadata
+                    package: android.hardware.camera.device
+                    type: CameraMetadata
               direction: in
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: processCaptureRequest
           transaction_code_offset: 7
           params:
             - name: requests
               type:
                 name: CaptureRequest
+                binding:
+                    canonical: android.hardware.camera.device.CaptureRequest
+                    package: android.hardware.camera.device
+                    type: CaptureRequest
                 is_array: true
               direction: in
             - name: cachesToRemove
               type:
                 name: BufferCache
+                binding:
+                    canonical: android.hardware.camera.device.BufferCache
+                    package: android.hardware.camera.device
+                    type: BufferCache
                 is_array: true
               direction: in
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: signalStreamFlush
           transaction_code_offset: 8
           oneway: true
@@ -228,51 +386,81 @@ interfaces:
             - name: streamIds
               type:
                 name: int
+                binding:
+                    canonical: int
                 is_array: true
               direction: in
             - name: streamConfigCounter
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: switchToOffline
           transaction_code_offset: 9
           params:
             - name: streamsToKeep
               type:
                 name: int
+                binding:
+                    canonical: int
                 is_array: true
               direction: in
             - name: offlineSessionInfo
               type:
                 name: CameraOfflineSessionInfo
+                binding:
+                    canonical: android.hardware.camera.device.CameraOfflineSessionInfo
+                    package: android.hardware.camera.device
+                    type: CameraOfflineSessionInfo
               direction: out
           return_type:
             name: ICameraOfflineSession
+            binding:
+                canonical: android.hardware.camera.device.ICameraOfflineSession
+                package: android.hardware.camera.device
+                type: ICameraOfflineSession
         - name: repeatingRequestEnd
           transaction_code_offset: 10
           params:
             - name: frameNumber
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: streamIds
               type:
                 name: int
+                binding:
+                    canonical: int
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: configureStreamsV2
           transaction_code_offset: 11
           params:
             - name: requestedConfiguration
               type:
                 name: StreamConfiguration
+                binding:
+                    canonical: android.hardware.camera.device.StreamConfiguration
+                    package: android.hardware.camera.device
+                    type: StreamConfiguration
               direction: in
           return_type:
             name: ConfigureStreamsRet
+            binding:
+                canonical: android.hardware.camera.device.ConfigureStreamsRet
+                package: android.hardware.camera.device
+                type: ConfigureStreamsRet
       annotations:
         - VintfStability
     - name: ICameraInjectionSession
@@ -284,17 +472,31 @@ interfaces:
             - name: requestedConfiguration
               type:
                 name: StreamConfiguration
+                binding:
+                    canonical: android.hardware.camera.device.StreamConfiguration
+                    package: android.hardware.camera.device
+                    type: StreamConfiguration
               direction: in
             - name: characteristics
               type:
                 name: CameraMetadata
+                binding:
+                    canonical: android.hardware.camera.device.CameraMetadata
+                    package: android.hardware.camera.device
+                    type: CameraMetadata
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getCameraDeviceSession
           transaction_code_offset: 1
           return_type:
             name: ICameraDeviceSession
+            binding:
+                canonical: android.hardware.camera.device.ICameraDeviceSession
+                package: android.hardware.camera.device
+                type: ICameraDeviceSession
       annotations:
         - VintfStability
     - name: ICameraOfflineSession
@@ -304,22 +506,40 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getCaptureResultMetadataQueue
           transaction_code_offset: 1
           return_type:
             name: MQDescriptor
+            binding:
+                canonical: android.hardware.common.fmq.MQDescriptor
+                package: android.hardware.common.fmq
+                type: MQDescriptor
             type_args:
                 - name: byte
+                  binding:
+                    canonical: byte
                 - name: SynchronizedReadWrite
+                  binding:
+                    canonical: android.hardware.common.fmq.SynchronizedReadWrite
+                    package: android.hardware.common.fmq
+                    type: SynchronizedReadWrite
         - name: setCallback
           transaction_code_offset: 2
           params:
             - name: cb
               type:
                 name: ICameraDeviceCallback
+                binding:
+                    canonical: android.hardware.camera.device.ICameraDeviceCallback
+                    package: android.hardware.camera.device
+                    type: ICameraDeviceCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
 parcelables:
@@ -328,9 +548,13 @@ parcelables:
         - name: streamId
           type:
             name: int
+            binding:
+                canonical: int
         - name: bufferId
           type:
             name: long
+            binding:
+                canonical: long
       annotations:
         - VintfStability
     - name: BufferRequest
@@ -338,9 +562,13 @@ parcelables:
         - name: streamId
           type:
             name: int
+            binding:
+                canonical: int
         - name: numBuffersRequested
           type:
             name: int
+            binding:
+                canonical: int
       annotations:
         - VintfStability
     - name: CameraBlob
@@ -348,9 +576,15 @@ parcelables:
         - name: blobId
           type:
             name: CameraBlobId
+            binding:
+                canonical: android.hardware.camera.device.CameraBlobId
+                package: android.hardware.camera.device
+                type: CameraBlobId
         - name: blobSizeBytes
           type:
             name: int
+            binding:
+                canonical: int
       annotations:
         - VintfStability
     - name: CameraMetadata
@@ -358,6 +592,8 @@ parcelables:
         - name: metadata
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
       annotations:
         - VintfStability
@@ -366,10 +602,18 @@ parcelables:
         - name: offlineStreams
           type:
             name: OfflineStream
+            binding:
+                canonical: android.hardware.camera.device.OfflineStream
+                package: android.hardware.camera.device
+                type: OfflineStream
             is_array: true
         - name: offlineRequests
           type:
             name: OfflineRequest
+            binding:
+                canonical: android.hardware.camera.device.OfflineRequest
+                package: android.hardware.camera.device
+                type: OfflineRequest
             is_array: true
       annotations:
         - VintfStability
@@ -378,28 +622,52 @@ parcelables:
         - name: frameNumber
           type:
             name: int
+            binding:
+                canonical: int
         - name: fmqSettingsSize
           type:
             name: long
+            binding:
+                canonical: long
         - name: settings
           type:
             name: CameraMetadata
+            binding:
+                canonical: android.hardware.camera.device.CameraMetadata
+                package: android.hardware.camera.device
+                type: CameraMetadata
         - name: inputBuffer
           type:
             name: StreamBuffer
+            binding:
+                canonical: android.hardware.camera.device.StreamBuffer
+                package: android.hardware.camera.device
+                type: StreamBuffer
         - name: inputWidth
           type:
             name: int
+            binding:
+                canonical: int
         - name: inputHeight
           type:
             name: int
+            binding:
+                canonical: int
         - name: outputBuffers
           type:
             name: StreamBuffer
+            binding:
+                canonical: android.hardware.camera.device.StreamBuffer
+                package: android.hardware.camera.device
+                type: StreamBuffer
             is_array: true
         - name: physicalCameraSettings
           type:
             name: PhysicalCameraSetting
+            binding:
+                canonical: android.hardware.camera.device.PhysicalCameraSetting
+                package: android.hardware.camera.device
+                type: PhysicalCameraSetting
             is_array: true
       annotations:
         - VintfStability
@@ -408,25 +676,47 @@ parcelables:
         - name: frameNumber
           type:
             name: int
+            binding:
+                canonical: int
         - name: fmqResultSize
           type:
             name: long
+            binding:
+                canonical: long
         - name: result
           type:
             name: CameraMetadata
+            binding:
+                canonical: android.hardware.camera.device.CameraMetadata
+                package: android.hardware.camera.device
+                type: CameraMetadata
         - name: outputBuffers
           type:
             name: StreamBuffer
+            binding:
+                canonical: android.hardware.camera.device.StreamBuffer
+                package: android.hardware.camera.device
+                type: StreamBuffer
             is_array: true
         - name: inputBuffer
           type:
             name: StreamBuffer
+            binding:
+                canonical: android.hardware.camera.device.StreamBuffer
+                package: android.hardware.camera.device
+                type: StreamBuffer
         - name: partialResult
           type:
             name: int
+            binding:
+                canonical: int
         - name: physicalCameraMetadata
           type:
             name: PhysicalCameraMetadata
+            binding:
+                canonical: android.hardware.camera.device.PhysicalCameraMetadata
+                package: android.hardware.camera.device
+                type: PhysicalCameraMetadata
             is_array: true
       annotations:
         - VintfStability
@@ -435,6 +725,10 @@ parcelables:
         - name: halStreams
           type:
             name: HalStream
+            binding:
+                canonical: android.hardware.camera.device.HalStream
+                package: android.hardware.camera.device
+                type: HalStream
             is_array: true
       annotations:
         - VintfStability
@@ -443,12 +737,20 @@ parcelables:
         - name: frameNumber
           type:
             name: int
+            binding:
+                canonical: int
         - name: errorStreamId
           type:
             name: int
+            binding:
+                canonical: int
         - name: errorCode
           type:
             name: ErrorCode
+            binding:
+                canonical: android.hardware.camera.device.ErrorCode
+                package: android.hardware.camera.device
+                type: ErrorCode
       annotations:
         - VintfStability
     - name: HalStream
@@ -456,30 +758,56 @@ parcelables:
         - name: id
           type:
             name: int
+            binding:
+                canonical: int
         - name: overrideFormat
           type:
             name: android.hardware.graphics.common.PixelFormat
+            binding:
+                canonical: android.hardware.graphics.common.PixelFormat
+                package: android.hardware.graphics.common
+                type: PixelFormat
         - name: producerUsage
           type:
             name: android.hardware.graphics.common.BufferUsage
+            binding:
+                canonical: android.hardware.graphics.common.BufferUsage
+                package: android.hardware.graphics.common
+                type: BufferUsage
         - name: consumerUsage
           type:
             name: android.hardware.graphics.common.BufferUsage
+            binding:
+                canonical: android.hardware.graphics.common.BufferUsage
+                package: android.hardware.graphics.common
+                type: BufferUsage
         - name: maxBuffers
           type:
             name: int
+            binding:
+                canonical: int
         - name: overrideDataSpace
           type:
             name: android.hardware.graphics.common.Dataspace
+            binding:
+                canonical: android.hardware.graphics.common.Dataspace
+                package: android.hardware.graphics.common
+                type: Dataspace
         - name: physicalCameraId
           type:
             name: String
+            binding:
+                canonical: String
         - name: supportOffline
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: enableHalBufferManager
           type:
             name: boolean
+            binding:
+                canonical: boolean
       annotations:
         - VintfStability
     - name: OfflineRequest
@@ -487,9 +815,13 @@ parcelables:
         - name: frameNumber
           type:
             name: int
+            binding:
+                canonical: int
         - name: pendingStreams
           type:
             name: int
+            binding:
+                canonical: int
             is_array: true
       annotations:
         - VintfStability
@@ -498,12 +830,18 @@ parcelables:
         - name: id
           type:
             name: int
+            binding:
+                canonical: int
         - name: numOutstandingBuffers
           type:
             name: int
+            binding:
+                canonical: int
         - name: circulatingBufferIds
           type:
             name: long
+            binding:
+                canonical: long
             is_array: true
       annotations:
         - VintfStability
@@ -512,12 +850,20 @@ parcelables:
         - name: fmqMetadataSize
           type:
             name: long
+            binding:
+                canonical: long
         - name: physicalCameraId
           type:
             name: String
+            binding:
+                canonical: String
         - name: metadata
           type:
             name: CameraMetadata
+            binding:
+                canonical: android.hardware.camera.device.CameraMetadata
+                package: android.hardware.camera.device
+                type: CameraMetadata
       annotations:
         - VintfStability
     - name: PhysicalCameraSetting
@@ -525,12 +871,20 @@ parcelables:
         - name: fmqSettingsSize
           type:
             name: long
+            binding:
+                canonical: long
         - name: physicalCameraId
           type:
             name: String
+            binding:
+                canonical: String
         - name: settings
           type:
             name: CameraMetadata
+            binding:
+                canonical: android.hardware.camera.device.CameraMetadata
+                package: android.hardware.camera.device
+                type: CameraMetadata
       annotations:
         - VintfStability
     - name: ShutterMsg
@@ -538,12 +892,18 @@ parcelables:
         - name: frameNumber
           type:
             name: int
+            binding:
+                canonical: int
         - name: timestamp
           type:
             name: long
+            binding:
+                canonical: long
         - name: readoutTimestamp
           type:
             name: long
+            binding:
+                canonical: long
       annotations:
         - VintfStability
     - name: Stream
@@ -551,49 +911,95 @@ parcelables:
         - name: id
           type:
             name: int
+            binding:
+                canonical: int
         - name: streamType
           type:
             name: StreamType
+            binding:
+                canonical: android.hardware.camera.device.StreamType
+                package: android.hardware.camera.device
+                type: StreamType
         - name: width
           type:
             name: int
+            binding:
+                canonical: int
         - name: height
           type:
             name: int
+            binding:
+                canonical: int
         - name: format
           type:
             name: android.hardware.graphics.common.PixelFormat
+            binding:
+                canonical: android.hardware.graphics.common.PixelFormat
+                package: android.hardware.graphics.common
+                type: PixelFormat
         - name: usage
           type:
             name: android.hardware.graphics.common.BufferUsage
+            binding:
+                canonical: android.hardware.graphics.common.BufferUsage
+                package: android.hardware.graphics.common
+                type: BufferUsage
         - name: dataSpace
           type:
             name: android.hardware.graphics.common.Dataspace
+            binding:
+                canonical: android.hardware.graphics.common.Dataspace
+                package: android.hardware.graphics.common
+                type: Dataspace
         - name: rotation
           type:
             name: StreamRotation
+            binding:
+                canonical: android.hardware.camera.device.StreamRotation
+                package: android.hardware.camera.device
+                type: StreamRotation
         - name: physicalCameraId
           type:
             name: String
+            binding:
+                canonical: String
         - name: bufferSize
           type:
             name: int
+            binding:
+                canonical: int
         - name: groupId
           type:
             name: int
+            binding:
+                canonical: int
         - name: sensorPixelModesUsed
           type:
             name: android.hardware.camera.metadata.SensorPixelMode
+            binding:
+                canonical: android.hardware.camera.metadata.SensorPixelMode
+                package: android.hardware.camera.metadata
+                type: SensorPixelMode
             is_array: true
         - name: dynamicRangeProfile
           type:
             name: android.hardware.camera.metadata.RequestAvailableDynamicRangeProfilesMap
+            binding:
+                canonical: android.hardware.camera.metadata.RequestAvailableDynamicRangeProfilesMap
+                package: android.hardware.camera.metadata
+                type: RequestAvailableDynamicRangeProfilesMap
         - name: useCase
           type:
             name: android.hardware.camera.metadata.ScalerAvailableStreamUseCases
+            binding:
+                canonical: android.hardware.camera.metadata.ScalerAvailableStreamUseCases
+                package: android.hardware.camera.metadata
+                type: ScalerAvailableStreamUseCases
         - name: colorSpace
           type:
             name: int
+            binding:
+                canonical: int
       annotations:
         - VintfStability
     - name: StreamBuffer
@@ -601,21 +1007,41 @@ parcelables:
         - name: streamId
           type:
             name: int
+            binding:
+                canonical: int
         - name: bufferId
           type:
             name: long
+            binding:
+                canonical: long
         - name: buffer
           type:
             name: NativeHandle
+            binding:
+                canonical: android.hardware.common.NativeHandle
+                package: android.hardware.common
+                type: NativeHandle
         - name: status
           type:
             name: BufferStatus
+            binding:
+                canonical: android.hardware.camera.device.BufferStatus
+                package: android.hardware.camera.device
+                type: BufferStatus
         - name: acquireFence
           type:
             name: NativeHandle
+            binding:
+                canonical: android.hardware.common.NativeHandle
+                package: android.hardware.common
+                type: NativeHandle
         - name: releaseFence
           type:
             name: NativeHandle
+            binding:
+                canonical: android.hardware.common.NativeHandle
+                package: android.hardware.common
+                type: NativeHandle
       annotations:
         - VintfStability
     - name: StreamBufferRet
@@ -623,9 +1049,15 @@ parcelables:
         - name: streamId
           type:
             name: int
+            binding:
+                canonical: int
         - name: val
           type:
             name: StreamBuffersVal
+            binding:
+                canonical: android.hardware.camera.device.StreamBuffersVal
+                package: android.hardware.camera.device
+                type: StreamBuffersVal
       annotations:
         - VintfStability
     - name: StreamConfiguration
@@ -633,22 +1065,40 @@ parcelables:
         - name: streams
           type:
             name: Stream
+            binding:
+                canonical: android.hardware.camera.device.Stream
+                package: android.hardware.camera.device
+                type: Stream
             is_array: true
         - name: operationMode
           type:
             name: StreamConfigurationMode
+            binding:
+                canonical: android.hardware.camera.device.StreamConfigurationMode
+                package: android.hardware.camera.device
+                type: StreamConfigurationMode
         - name: sessionParams
           type:
             name: CameraMetadata
+            binding:
+                canonical: android.hardware.camera.device.CameraMetadata
+                package: android.hardware.camera.device
+                type: CameraMetadata
         - name: streamConfigCounter
           type:
             name: int
+            binding:
+                canonical: int
         - name: multiResolutionInputImage
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: logId
           type:
             name: long
+            binding:
+                canonical: long
           default_value: "0"
       annotations:
         - VintfStability
@@ -703,6 +1153,13 @@ enums:
       annotations:
         - VintfStability
         - Backing
+    - name: NotifyMsg.Tag
+      backing_type: int
+      values:
+        - name: error
+          value: ""
+        - name: shutter
+          value: ""
     - name: RequestTemplate
       backing_type: int
       values:
@@ -737,6 +1194,13 @@ enums:
       annotations:
         - VintfStability
         - Backing
+    - name: StreamBuffersVal.Tag
+      backing_type: int
+      values:
+        - name: error
+          value: ""
+        - name: buffers
+          value: ""
     - name: StreamConfigurationMode
       backing_type: int
       values:
@@ -793,9 +1257,19 @@ unions:
         - name: error
           type:
             name: ErrorMsg
+            binding:
+                canonical: android.hardware.camera.device.ErrorMsg
+                package: android.hardware.camera.device
+                type: ErrorMsg
         - name: shutter
           type:
             name: ShutterMsg
+            binding:
+                canonical: android.hardware.camera.device.ShutterMsg
+                package: android.hardware.camera.device
+                type: ShutterMsg
+      nested_types:
+        - NotifyMsg.Tag
       annotations:
         - VintfStability
     - name: StreamBuffersVal
@@ -803,10 +1277,20 @@ unions:
         - name: error
           type:
             name: StreamBufferRequestError
+            binding:
+                canonical: android.hardware.camera.device.StreamBufferRequestError
+                package: android.hardware.camera.device
+                type: StreamBufferRequestError
           default_value: StreamBufferRequestError.UNKNOWN_ERROR
         - name: buffers
           type:
             name: StreamBuffer
+            binding:
+                canonical: android.hardware.camera.device.StreamBuffer
+                package: android.hardware.camera.device
+                type: StreamBuffer
             is_array: true
+      nested_types:
+        - StreamBuffersVal.Tag
       annotations:
         - VintfStability

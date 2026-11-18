@@ -1,6 +1,7 @@
 package telecom
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -17,6 +18,7 @@ type PhoneAccount struct {
 var _ parcel.Parcelable = (*PhoneAccount)(nil)
 
 func (s *PhoneAccount) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(0)

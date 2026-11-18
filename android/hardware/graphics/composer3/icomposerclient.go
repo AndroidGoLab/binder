@@ -242,6 +242,7 @@ func (p *ComposerClientProxy) CreateLayer(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -308,6 +309,7 @@ func (p *ComposerClientProxy) CreateVirtualDisplay(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -417,7 +419,7 @@ func (p *ComposerClientProxy) ExecuteCommands(
 			_data.WriteInt32(int32(len(commands)))
 			for _, _item := range commands {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -433,7 +435,7 @@ func (p *ComposerClientProxy) ExecuteCommands(
 					_data.WriteInt32(int32(len(commands)))
 					for _, _item := range commands {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _result, _err
 						}
 					}
@@ -479,6 +481,7 @@ func (p *ComposerClientProxy) ExecuteCommands(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -525,6 +528,7 @@ func (p *ComposerClientProxy) GetActiveConfig(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -585,6 +589,7 @@ func (p *ComposerClientProxy) GetColorModes(
 			_result[_i] = ColorMode(_raw)
 		}
 	}
+
 	return _result, nil
 }
 
@@ -644,6 +649,7 @@ func (p *ComposerClientProxy) GetDataspaceSaturationMatrix(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -700,6 +706,7 @@ func (p *ComposerClientProxy) GetDisplayAttribute(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -760,6 +767,7 @@ func (p *ComposerClientProxy) GetDisplayCapabilities(
 			_result[_i] = DisplayCapability(_raw)
 		}
 	}
+
 	return _result, nil
 }
 
@@ -819,6 +827,7 @@ func (p *ComposerClientProxy) GetDisplayConfigs(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -866,6 +875,7 @@ func (p *ComposerClientProxy) GetDisplayConnectionType(
 		return _result, _err
 	}
 	_result = DisplayConnectionType(_raw)
+
 	return _result, nil
 }
 
@@ -917,6 +927,7 @@ func (p *ComposerClientProxy) GetDisplayIdentificationData(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -963,6 +974,7 @@ func (p *ComposerClientProxy) GetDisplayName(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1009,6 +1021,7 @@ func (p *ComposerClientProxy) GetDisplayVsyncPeriod(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1070,6 +1083,7 @@ func (p *ComposerClientProxy) GetDisplayedContentSample(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1121,6 +1135,7 @@ func (p *ComposerClientProxy) GetDisplayedContentSamplingAttributes(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1168,6 +1183,7 @@ func (p *ComposerClientProxy) GetDisplayPhysicalOrientation(
 		return _result, _err
 	}
 	_result = common.Transform(_raw)
+
 	return _result, nil
 }
 
@@ -1219,6 +1235,7 @@ func (p *ComposerClientProxy) GetHdrCapabilities(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1249,6 +1266,7 @@ func (p *ComposerClientProxy) GetMaxVirtualDisplayCount(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1309,6 +1327,7 @@ func (p *ComposerClientProxy) GetPerFrameMetadataKeys(
 			_result[_i] = PerFrameMetadataKey(_raw)
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1360,6 +1379,7 @@ func (p *ComposerClientProxy) GetReadbackBufferAttributes(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1406,6 +1426,7 @@ func (p *ComposerClientProxy) GetReadbackBufferFence(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1471,6 +1492,7 @@ func (p *ComposerClientProxy) GetRenderIntents(
 			_result[_i] = RenderIntent(_raw)
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1531,6 +1553,7 @@ func (p *ComposerClientProxy) GetSupportedContentTypes(
 			_result[_i] = ContentType(_raw)
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1582,6 +1605,7 @@ func (p *ComposerClientProxy) GetDisplayDecorationSupport(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1590,6 +1614,10 @@ func (p *ComposerClientProxy) RegisterCallback(
 	callback IComposerCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIComposerClient)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIComposerClient, MethodIComposerClientRegisterCallback)
@@ -1597,13 +1625,17 @@ func (p *ComposerClientProxy) RegisterCallback(
 		"Landroid/hardware/graphics/composer3/IComposerCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -1618,6 +1650,11 @@ func (p *ComposerClientProxy) RegisterCallback(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1692,7 +1729,7 @@ func (p *ComposerClientProxy) SetActiveConfigWithConstraints(
 		_data.WriteInt64(display)
 		_data.WriteInt32(config)
 		_data.WriteInt32(1)
-		if _err := vsyncPeriodChangeConstraints.MarshalParcel(_data); _err != nil {
+		if _err := vsyncPeriodChangeConstraints.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -1705,7 +1742,7 @@ func (p *ComposerClientProxy) SetActiveConfigWithConstraints(
 				_data.WriteInt32(config)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := vsyncPeriodChangeConstraints.MarshalParcel(_data); _err != nil {
+				if _err := vsyncPeriodChangeConstraints.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -1736,6 +1773,7 @@ func (p *ComposerClientProxy) SetActiveConfigWithConstraints(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1869,6 +1907,7 @@ func (p *ComposerClientProxy) GetPreferredBootDisplayConfig(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2181,7 +2220,7 @@ func (p *ComposerClientProxy) SetReadbackBuffer(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(display)
 		_data.WriteInt32(1)
-		if _err := buffer.MarshalParcel(_data); _err != nil {
+		if _err := buffer.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		if releaseFence != nil {
@@ -2197,7 +2236,7 @@ func (p *ComposerClientProxy) SetReadbackBuffer(
 				_data.WriteInt64(display)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := buffer.MarshalParcel(_data); _err != nil {
+				if _err := buffer.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
@@ -2352,6 +2391,7 @@ func (p *ComposerClientProxy) GetOverlaySupport(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -2400,6 +2440,7 @@ func (p *ComposerClientProxy) GetHdrConversionCapabilities(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -2413,11 +2454,11 @@ func (p *ComposerClientProxy) SetHdrConversionStrategy(
 	_data.WriteInterfaceToken(DescriptorIComposerClient)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIComposerClient, MethodIComposerClientSetHdrConversionStrategy)
 	_compiledDescs := []string{
-		"Landroid/gui/HdrConversionStrategy;",
+		"Landroid/hardware/graphics/common/HdrConversionStrategy;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := conversionStrategy.MarshalParcel(_data); _err != nil {
+		if _err := conversionStrategy.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -2426,7 +2467,7 @@ func (p *ComposerClientProxy) SetHdrConversionStrategy(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := conversionStrategy.MarshalParcel(_data); _err != nil {
+				if _err := conversionStrategy.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -2453,6 +2494,7 @@ func (p *ComposerClientProxy) SetHdrConversionStrategy(
 		return _result, _err
 	}
 	_result = common.Hdr(_raw)
+
 	return _result, nil
 }
 
@@ -2568,6 +2610,7 @@ func (p *ComposerClientProxy) GetDisplayConfigurations(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -2589,7 +2632,7 @@ func (p *ComposerClientProxy) NotifyExpectedPresent(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(display)
 		_data.WriteInt32(1)
-		if _err := expectedPresentTime.MarshalParcel(_data); _err != nil {
+		if _err := expectedPresentTime.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(frameIntervalNs)
@@ -2601,7 +2644,7 @@ func (p *ComposerClientProxy) NotifyExpectedPresent(
 				_data.WriteInt64(display)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := expectedPresentTime.MarshalParcel(_data); _err != nil {
+				if _err := expectedPresentTime.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
@@ -2686,7 +2729,7 @@ func (s *ComposerClientStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -2755,7 +2798,7 @@ func (s *ComposerClientStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -2910,7 +2953,7 @@ func (s *ComposerClientStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -2963,7 +3006,7 @@ func (s *ComposerClientStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -2980,7 +3023,7 @@ func (s *ComposerClientStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -3011,7 +3054,7 @@ func (s *ComposerClientStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -3059,7 +3102,7 @@ func (s *ComposerClientStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -3137,26 +3180,39 @@ func (s *ComposerClientStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
 	case TransactionIComposerClientRegisterCallback:
 		var _arg_callback IComposerCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewComposerCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewComposerCallbackProxy(_callbackBinder)
+			}
 		}
 		_err := s.Impl.RegisterCallback(ctx, _arg_callback)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIComposerClientSetActiveConfig:
 		_arg_display, _err := _data.ReadInt64()
@@ -3204,7 +3260,7 @@ func (s *ComposerClientStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -3444,7 +3500,7 @@ func (s *ComposerClientStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -3462,7 +3518,7 @@ func (s *ComposerClientStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -3529,7 +3585,7 @@ func (s *ComposerClientStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}

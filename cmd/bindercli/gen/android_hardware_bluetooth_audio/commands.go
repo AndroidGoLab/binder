@@ -392,6 +392,13 @@ func newCmdAndroidHardwareBluetoothAudioIBluetoothAudioProvider() *cobra.Command
 	cmd.AddCommand(newCmdAndroidHardwareBluetoothAudioIBluetoothAudioProvider_ParseA2dpConfiguration())
 	cmd.AddCommand(newCmdAndroidHardwareBluetoothAudioIBluetoothAudioProvider_GetA2dpConfiguration())
 	cmd.AddCommand(newCmdAndroidHardwareBluetoothAudioIBluetoothAudioProvider_SetCodecPriority())
+	cmd.AddCommand(newCmdAndroidHardwareBluetoothAudioIBluetoothAudioProvider_GetLeAudioAseConfiguration())
+	cmd.AddCommand(newCmdAndroidHardwareBluetoothAudioIBluetoothAudioProvider_GetLeAudioAseQosConfiguration())
+	cmd.AddCommand(newCmdAndroidHardwareBluetoothAudioIBluetoothAudioProvider_GetLeAudioAseDatapathConfiguration())
+	cmd.AddCommand(newCmdAndroidHardwareBluetoothAudioIBluetoothAudioProvider_OnSinkAseMetadataChanged())
+	cmd.AddCommand(newCmdAndroidHardwareBluetoothAudioIBluetoothAudioProvider_OnSourceAseMetadataChanged())
+	cmd.AddCommand(newCmdAndroidHardwareBluetoothAudioIBluetoothAudioProvider_GetLeAudioBroadcastConfiguration())
+	cmd.AddCommand(newCmdAndroidHardwareBluetoothAudioIBluetoothAudioProvider_GetLeAudioBroadcastDatapathConfiguration())
 
 	return cmd
 }
@@ -476,6 +483,8 @@ func newCmdAndroidHardwareBluetoothAudioIBluetoothAudioProvider_StartSession() *
 			var flagHostIf audio.IBluetoothAudioPort = audio.NewBluetoothAudioPortProxy(flagHostIfBinder)
 
 			var flagAudioConfig audio.AudioConfiguration
+			_audioConfig_tag, _ := cmd.Flags().GetInt32("audioConfig-tag")
+			flagAudioConfig.Tag = audio.AudioConfigurationTag(_audioConfig_tag)
 			flagAudioConfig.PcmConfig.SampleRateHz, _ = cmd.Flags().GetInt32("audioConfig-pcm-config-sample-rate-hz")
 			_audioConfig_pcm_config_channel_mode, _ := cmd.Flags().GetInt32("audioConfig-pcm-config-channel-mode")
 			flagAudioConfig.PcmConfig.ChannelMode = audio.ChannelMode(_audioConfig_pcm_config_channel_mode)
@@ -486,11 +495,83 @@ func newCmdAndroidHardwareBluetoothAudioIBluetoothAudioProvider_StartSession() *
 			flagAudioConfig.A2dpConfig.EncodedAudioBitrate, _ = cmd.Flags().GetInt32("audioConfig-a2dp-config-encoded-audio-bitrate")
 			flagAudioConfig.A2dpConfig.PeerMtu, _ = cmd.Flags().GetInt32("audioConfig-a2dp-config-peer-mtu")
 			flagAudioConfig.A2dpConfig.IsScmstEnabled, _ = cmd.Flags().GetBool("audioConfig-a2dp-config-is-scmst-enabled")
-			if _audioConfig_a2dp_config_config, _ := cmd.Flags().GetString("audioConfig-a2dp-config-config"); _audioConfig_a2dp_config_config != "" {
-				if _err := json.Unmarshal([]byte(_audioConfig_a2dp_config_config), &flagAudioConfig.A2dpConfig.Config); _err != nil {
-					return fmt.Errorf("invalid JSON for audioConfig-a2dp-config-config: %w", _err)
+			_audioConfig_a2dp_config_config_tag, _ := cmd.Flags().GetInt32("audioConfig-a2dp-config-config-tag")
+			flagAudioConfig.A2dpConfig.Config.Tag = audio.CodecConfigurationCodecSpecificTag(_audioConfig_a2dp_config_config_tag)
+			flagAudioConfig.A2dpConfig.Config.SbcConfig.SampleRateHz, _ = cmd.Flags().GetInt32("audioConfig-a2dp-config-config-sbc-config-sample-rate-hz")
+			_audioConfig_a2dp_config_config_sbc_config_channel_mode, _ := cmd.Flags().GetInt32("audioConfig-a2dp-config-config-sbc-config-channel-mode")
+			flagAudioConfig.A2dpConfig.Config.SbcConfig.ChannelMode = audio.SbcChannelMode(_audioConfig_a2dp_config_config_sbc_config_channel_mode)
+			flagAudioConfig.A2dpConfig.Config.SbcConfig.BlockLength, _ = cmd.Flags().GetUint8("audioConfig-a2dp-config-config-sbc-config-block-length")
+			flagAudioConfig.A2dpConfig.Config.SbcConfig.NumSubbands, _ = cmd.Flags().GetUint8("audioConfig-a2dp-config-config-sbc-config-num-subbands")
+			_audioConfig_a2dp_config_config_sbc_config_alloc_method, _ := cmd.Flags().GetInt32("audioConfig-a2dp-config-config-sbc-config-alloc-method")
+			flagAudioConfig.A2dpConfig.Config.SbcConfig.AllocMethod = audio.SbcAllocMethod(_audioConfig_a2dp_config_config_sbc_config_alloc_method)
+			flagAudioConfig.A2dpConfig.Config.SbcConfig.BitsPerSample, _ = cmd.Flags().GetUint8("audioConfig-a2dp-config-config-sbc-config-bits-per-sample")
+			flagAudioConfig.A2dpConfig.Config.SbcConfig.MinBitpool, _ = cmd.Flags().GetInt32("audioConfig-a2dp-config-config-sbc-config-min-bitpool")
+			flagAudioConfig.A2dpConfig.Config.SbcConfig.MaxBitpool, _ = cmd.Flags().GetInt32("audioConfig-a2dp-config-config-sbc-config-max-bitpool")
+			_audioConfig_a2dp_config_config_aac_config_object_type, _ := cmd.Flags().GetInt32("audioConfig-a2dp-config-config-aac-config-object-type")
+			flagAudioConfig.A2dpConfig.Config.AacConfig.ObjectType = audio.AacObjectType(_audioConfig_a2dp_config_config_aac_config_object_type)
+			flagAudioConfig.A2dpConfig.Config.AacConfig.SampleRateHz, _ = cmd.Flags().GetInt32("audioConfig-a2dp-config-config-aac-config-sample-rate-hz")
+			_audioConfig_a2dp_config_config_aac_config_channel_mode, _ := cmd.Flags().GetInt32("audioConfig-a2dp-config-config-aac-config-channel-mode")
+			flagAudioConfig.A2dpConfig.Config.AacConfig.ChannelMode = audio.ChannelMode(_audioConfig_a2dp_config_config_aac_config_channel_mode)
+			flagAudioConfig.A2dpConfig.Config.AacConfig.VariableBitRateEnabled, _ = cmd.Flags().GetBool("audioConfig-a2dp-config-config-aac-config-variable-bit-rate-enabled")
+			flagAudioConfig.A2dpConfig.Config.AacConfig.BitsPerSample, _ = cmd.Flags().GetUint8("audioConfig-a2dp-config-config-aac-config-bits-per-sample")
+			flagAudioConfig.A2dpConfig.Config.AacConfig.AdaptiveBitRateSupported, _ = cmd.Flags().GetBool("audioConfig-a2dp-config-config-aac-config-adaptive-bit-rate-supported")
+			flagAudioConfig.A2dpConfig.Config.LdacConfig.SampleRateHz, _ = cmd.Flags().GetInt32("audioConfig-a2dp-config-config-ldac-config-sample-rate-hz")
+			_audioConfig_a2dp_config_config_ldac_config_channel_mode, _ := cmd.Flags().GetInt32("audioConfig-a2dp-config-config-ldac-config-channel-mode")
+			flagAudioConfig.A2dpConfig.Config.LdacConfig.ChannelMode = audio.LdacChannelMode(_audioConfig_a2dp_config_config_ldac_config_channel_mode)
+			_audioConfig_a2dp_config_config_ldac_config_quality_index, _ := cmd.Flags().GetInt32("audioConfig-a2dp-config-config-ldac-config-quality-index")
+			flagAudioConfig.A2dpConfig.Config.LdacConfig.QualityIndex = audio.LdacQualityIndex(_audioConfig_a2dp_config_config_ldac_config_quality_index)
+			flagAudioConfig.A2dpConfig.Config.LdacConfig.BitsPerSample, _ = cmd.Flags().GetUint8("audioConfig-a2dp-config-config-ldac-config-bits-per-sample")
+			flagAudioConfig.A2dpConfig.Config.AptxConfig.SampleRateHz, _ = cmd.Flags().GetInt32("audioConfig-a2dp-config-config-aptx-config-sample-rate-hz")
+			_audioConfig_a2dp_config_config_aptx_config_channel_mode, _ := cmd.Flags().GetInt32("audioConfig-a2dp-config-config-aptx-config-channel-mode")
+			flagAudioConfig.A2dpConfig.Config.AptxConfig.ChannelMode = audio.ChannelMode(_audioConfig_a2dp_config_config_aptx_config_channel_mode)
+			flagAudioConfig.A2dpConfig.Config.AptxConfig.BitsPerSample, _ = cmd.Flags().GetUint8("audioConfig-a2dp-config-config-aptx-config-bits-per-sample")
+			flagAudioConfig.A2dpConfig.Config.AptxAdaptiveConfig.SampleRateHz, _ = cmd.Flags().GetInt32("audioConfig-a2dp-config-config-aptx-adaptive-config-sample-rate-hz")
+			_audioConfig_a2dp_config_config_aptx_adaptive_config_channel_mode, _ := cmd.Flags().GetInt32("audioConfig-a2dp-config-config-aptx-adaptive-config-channel-mode")
+			flagAudioConfig.A2dpConfig.Config.AptxAdaptiveConfig.ChannelMode = audio.AptxAdaptiveChannelMode(_audioConfig_a2dp_config_config_aptx_adaptive_config_channel_mode)
+			flagAudioConfig.A2dpConfig.Config.AptxAdaptiveConfig.BitsPerSample, _ = cmd.Flags().GetUint8("audioConfig-a2dp-config-config-aptx-adaptive-config-bits-per-sample")
+			_audioConfig_a2dp_config_config_aptx_adaptive_config_aptx_mode, _ := cmd.Flags().GetInt32("audioConfig-a2dp-config-config-aptx-adaptive-config-aptx-mode")
+			flagAudioConfig.A2dpConfig.Config.AptxAdaptiveConfig.AptxMode = audio.AptxMode(_audioConfig_a2dp_config_config_aptx_adaptive_config_aptx_mode)
+			if _audioConfig_a2dp_config_config_aptx_adaptive_config_sink_buffering_ms, _ := cmd.Flags().GetString("audioConfig-a2dp-config-config-aptx-adaptive-config-sink-buffering-ms"); _audioConfig_a2dp_config_config_aptx_adaptive_config_sink_buffering_ms != "" {
+				if _err := json.Unmarshal([]byte(_audioConfig_a2dp_config_config_aptx_adaptive_config_sink_buffering_ms), &flagAudioConfig.A2dpConfig.Config.AptxAdaptiveConfig.SinkBufferingMs); _err != nil {
+					return fmt.Errorf("invalid JSON for audioConfig-a2dp-config-config-aptx-adaptive-config-sink-buffering-ms: %w", _err)
 				}
 			}
+			if _audioConfig_a2dp_config_config_aptx_adaptive_config_ttp, _ := cmd.Flags().GetString("audioConfig-a2dp-config-config-aptx-adaptive-config-ttp"); _audioConfig_a2dp_config_config_aptx_adaptive_config_ttp != "" {
+				if _err := json.Unmarshal([]byte(_audioConfig_a2dp_config_config_aptx_adaptive_config_ttp), &flagAudioConfig.A2dpConfig.Config.AptxAdaptiveConfig.Ttp); _err != nil {
+					return fmt.Errorf("invalid JSON for audioConfig-a2dp-config-config-aptx-adaptive-config-ttp: %w", _err)
+				}
+			}
+			_audioConfig_a2dp_config_config_aptx_adaptive_config_input_mode, _ := cmd.Flags().GetInt32("audioConfig-a2dp-config-config-aptx-adaptive-config-input-mode")
+			flagAudioConfig.A2dpConfig.Config.AptxAdaptiveConfig.InputMode = audio.AptxAdaptiveInputMode(_audioConfig_a2dp_config_config_aptx_adaptive_config_input_mode)
+			flagAudioConfig.A2dpConfig.Config.AptxAdaptiveConfig.InputFadeDurationMs, _ = cmd.Flags().GetInt32("audioConfig-a2dp-config-config-aptx-adaptive-config-input-fade-duration-ms")
+			if _audioConfig_a2dp_config_config_aptx_adaptive_config_aptx_adaptive_config_stream, _ := cmd.Flags().GetString("audioConfig-a2dp-config-config-aptx-adaptive-config-aptx-adaptive-config-stream"); _audioConfig_a2dp_config_config_aptx_adaptive_config_aptx_adaptive_config_stream != "" {
+				_decoded, _err := hex.DecodeString(_audioConfig_a2dp_config_config_aptx_adaptive_config_aptx_adaptive_config_stream)
+				if _err != nil {
+					return fmt.Errorf("invalid hex for audioConfig-a2dp-config-config-aptx-adaptive-config-aptx-adaptive-config-stream: %w", _err)
+				}
+				flagAudioConfig.A2dpConfig.Config.AptxAdaptiveConfig.AptxAdaptiveConfigStream = _decoded
+			}
+			flagAudioConfig.A2dpConfig.Config.Lc3Config.PcmBitDepth, _ = cmd.Flags().GetUint8("audioConfig-a2dp-config-config-lc3-config-pcm-bit-depth")
+			flagAudioConfig.A2dpConfig.Config.Lc3Config.SamplingFrequencyHz, _ = cmd.Flags().GetInt32("audioConfig-a2dp-config-config-lc3-config-sampling-frequency-hz")
+			flagAudioConfig.A2dpConfig.Config.Lc3Config.FrameDurationUs, _ = cmd.Flags().GetInt32("audioConfig-a2dp-config-config-lc3-config-frame-duration-us")
+			flagAudioConfig.A2dpConfig.Config.Lc3Config.OctetsPerFrame, _ = cmd.Flags().GetInt32("audioConfig-a2dp-config-config-lc3-config-octets-per-frame")
+			flagAudioConfig.A2dpConfig.Config.Lc3Config.BlocksPerSdu, _ = cmd.Flags().GetUint8("audioConfig-a2dp-config-config-lc3-config-blocks-per-sdu")
+			_audioConfig_a2dp_config_config_lc3_config_channel_mode, _ := cmd.Flags().GetInt32("audioConfig-a2dp-config-config-lc3-config-channel-mode")
+			flagAudioConfig.A2dpConfig.Config.Lc3Config.ChannelMode = audio.ChannelMode(_audioConfig_a2dp_config_config_lc3_config_channel_mode)
+			flagAudioConfig.A2dpConfig.Config.VendorConfig.VendorId, _ = cmd.Flags().GetInt32("audioConfig-a2dp-config-config-vendor-config-vendor-id")
+			flagAudioConfig.A2dpConfig.Config.VendorConfig.CodecId, _ = cmd.Flags().GetUint16("audioConfig-a2dp-config-config-vendor-config-codec-id")
+			if _audioConfig_a2dp_config_config_vendor_config_codec_config, _ := cmd.Flags().GetString("audioConfig-a2dp-config-config-vendor-config-codec-config"); _audioConfig_a2dp_config_config_vendor_config_codec_config != "" {
+				if _err := json.Unmarshal([]byte(_audioConfig_a2dp_config_config_vendor_config_codec_config), &flagAudioConfig.A2dpConfig.Config.VendorConfig.CodecConfig); _err != nil {
+					return fmt.Errorf("invalid JSON for audioConfig-a2dp-config-config-vendor-config-codec-config: %w", _err)
+				}
+			}
+			flagAudioConfig.A2dpConfig.Config.OpusConfig.PcmBitDepth, _ = cmd.Flags().GetUint8("audioConfig-a2dp-config-config-opus-config-pcm-bit-depth")
+			flagAudioConfig.A2dpConfig.Config.OpusConfig.SamplingFrequencyHz, _ = cmd.Flags().GetInt32("audioConfig-a2dp-config-config-opus-config-sampling-frequency-hz")
+			flagAudioConfig.A2dpConfig.Config.OpusConfig.FrameDurationUs, _ = cmd.Flags().GetInt32("audioConfig-a2dp-config-config-opus-config-frame-duration-us")
+			flagAudioConfig.A2dpConfig.Config.OpusConfig.OctetsPerFrame, _ = cmd.Flags().GetInt32("audioConfig-a2dp-config-config-opus-config-octets-per-frame")
+			flagAudioConfig.A2dpConfig.Config.OpusConfig.BlocksPerSdu, _ = cmd.Flags().GetUint8("audioConfig-a2dp-config-config-opus-config-blocks-per-sdu")
+			_audioConfig_a2dp_config_config_opus_config_channel_mode, _ := cmd.Flags().GetInt32("audioConfig-a2dp-config-config-opus-config-channel-mode")
+			flagAudioConfig.A2dpConfig.Config.OpusConfig.ChannelMode = audio.ChannelMode(_audioConfig_a2dp_config_config_opus_config_channel_mode)
 			_audioConfig_le_audio_config_codec_type, _ := cmd.Flags().GetInt32("audioConfig-le-audio-config-codec-type")
 			flagAudioConfig.LeAudioConfig.CodecType = audio.CodecType(_audioConfig_le_audio_config_codec_type)
 			if _audioConfig_le_audio_config_stream_map, _ := cmd.Flags().GetString("audioConfig-le-audio-config-stream-map"); _audioConfig_le_audio_config_stream_map != "" {
@@ -499,6 +580,8 @@ func newCmdAndroidHardwareBluetoothAudioIBluetoothAudioProvider_StartSession() *
 				}
 			}
 			flagAudioConfig.LeAudioConfig.PeerDelayUs, _ = cmd.Flags().GetInt32("audioConfig-le-audio-config-peer-delay-us")
+			_audioConfig_le_audio_config_le_audio_codec_config_tag, _ := cmd.Flags().GetInt32("audioConfig-le-audio-config-le-audio-codec-config-tag")
+			flagAudioConfig.LeAudioConfig.LeAudioCodecConfig.Tag = audio.LeAudioCodecConfigurationTag(_audioConfig_le_audio_config_le_audio_codec_config_tag)
 			flagAudioConfig.LeAudioConfig.LeAudioCodecConfig.Lc3Config.PcmBitDepth, _ = cmd.Flags().GetUint8("audioConfig-le-audio-config-le-audio-codec-config-lc3-config-pcm-bit-depth")
 			flagAudioConfig.LeAudioConfig.LeAudioCodecConfig.Lc3Config.SamplingFrequencyHz, _ = cmd.Flags().GetInt32("audioConfig-le-audio-config-le-audio-codec-config-lc3-config-sampling-frequency-hz")
 			flagAudioConfig.LeAudioConfig.LeAudioCodecConfig.Lc3Config.FrameDurationUs, _ = cmd.Flags().GetInt32("audioConfig-le-audio-config-le-audio-codec-config-lc3-config-frame-duration-us")
@@ -506,9 +589,9 @@ func newCmdAndroidHardwareBluetoothAudioIBluetoothAudioProvider_StartSession() *
 			flagAudioConfig.LeAudioConfig.LeAudioCodecConfig.Lc3Config.BlocksPerSdu, _ = cmd.Flags().GetUint8("audioConfig-le-audio-config-le-audio-codec-config-lc3-config-blocks-per-sdu")
 			_audioConfig_le_audio_config_le_audio_codec_config_lc3_config_channel_mode, _ := cmd.Flags().GetInt32("audioConfig-le-audio-config-le-audio-codec-config-lc3-config-channel-mode")
 			flagAudioConfig.LeAudioConfig.LeAudioCodecConfig.Lc3Config.ChannelMode = audio.ChannelMode(_audioConfig_le_audio_config_le_audio_codec_config_lc3_config_channel_mode)
-			if _audioConfig_le_audio_config_le_audio_codec_config_vendor_config, _ := cmd.Flags().GetString("audioConfig-le-audio-config-le-audio-codec-config-vendor-config"); _audioConfig_le_audio_config_le_audio_codec_config_vendor_config != "" {
-				if _err := json.Unmarshal([]byte(_audioConfig_le_audio_config_le_audio_codec_config_vendor_config), &flagAudioConfig.LeAudioConfig.LeAudioCodecConfig.VendorConfig); _err != nil {
-					return fmt.Errorf("invalid JSON for audioConfig-le-audio-config-le-audio-codec-config-vendor-config: %w", _err)
+			if _audioConfig_le_audio_config_le_audio_codec_config_vendor_config_extension, _ := cmd.Flags().GetString("audioConfig-le-audio-config-le-audio-codec-config-vendor-config-extension"); _audioConfig_le_audio_config_le_audio_codec_config_vendor_config_extension != "" {
+				if _err := json.Unmarshal([]byte(_audioConfig_le_audio_config_le_audio_codec_config_vendor_config_extension), &flagAudioConfig.LeAudioConfig.LeAudioCodecConfig.VendorConfig.Extension); _err != nil {
+					return fmt.Errorf("invalid JSON for audioConfig-le-audio-config-le-audio-codec-config-vendor-config-extension: %w", _err)
 				}
 			}
 			flagAudioConfig.LeAudioConfig.LeAudioCodecConfig.AptxAdaptiveLeConfig.PcmBitDepth, _ = cmd.Flags().GetUint8("audioConfig-le-audio-config-le-audio-codec-config-aptx-adaptive-le-config-pcm-bit-depth")
@@ -531,21 +614,14 @@ func newCmdAndroidHardwareBluetoothAudioIBluetoothAudioProvider_StartSession() *
 					return fmt.Errorf("invalid JSON for audioConfig-le-audio-broadcast-config-stream-map: %w", _err)
 				}
 			}
-			if _audioConfig_hfp_config_codec_id_a2dp, _ := cmd.Flags().GetString("audioConfig-hfp-config-codec-id-a2dp"); _audioConfig_hfp_config_codec_id_a2dp != "" {
-				if _err := json.Unmarshal([]byte(_audioConfig_hfp_config_codec_id_a2dp), &flagAudioConfig.HfpConfig.CodecId.A2dp); _err != nil {
-					return fmt.Errorf("invalid JSON for audioConfig-hfp-config-codec-id-a2dp: %w", _err)
-				}
-			}
-			if _audioConfig_hfp_config_codec_id_core, _ := cmd.Flags().GetString("audioConfig-hfp-config-codec-id-core"); _audioConfig_hfp_config_codec_id_core != "" {
-				if _err := json.Unmarshal([]byte(_audioConfig_hfp_config_codec_id_core), &flagAudioConfig.HfpConfig.CodecId.Core); _err != nil {
-					return fmt.Errorf("invalid JSON for audioConfig-hfp-config-codec-id-core: %w", _err)
-				}
-			}
-			if _audioConfig_hfp_config_codec_id_vendor, _ := cmd.Flags().GetString("audioConfig-hfp-config-codec-id-vendor"); _audioConfig_hfp_config_codec_id_vendor != "" {
-				if _err := json.Unmarshal([]byte(_audioConfig_hfp_config_codec_id_vendor), &flagAudioConfig.HfpConfig.CodecId.Vendor); _err != nil {
-					return fmt.Errorf("invalid JSON for audioConfig-hfp-config-codec-id-vendor: %w", _err)
-				}
-			}
+			_audioConfig_hfp_config_codec_id_tag, _ := cmd.Flags().GetInt32("audioConfig-hfp-config-codec-id-tag")
+			flagAudioConfig.HfpConfig.CodecId.Tag = audio.CodecIdTag(_audioConfig_hfp_config_codec_id_tag)
+			_audioConfig_hfp_config_codec_id_a2dp, _ := cmd.Flags().GetInt32("audioConfig-hfp-config-codec-id-a2dp")
+			flagAudioConfig.HfpConfig.CodecId.A2dp = audio.CodecIdA2dp(_audioConfig_hfp_config_codec_id_a2dp)
+			_audioConfig_hfp_config_codec_id_core, _ := cmd.Flags().GetInt32("audioConfig-hfp-config-codec-id-core")
+			flagAudioConfig.HfpConfig.CodecId.Core = audio.CodecIdCore(_audioConfig_hfp_config_codec_id_core)
+			flagAudioConfig.HfpConfig.CodecId.Vendor.Id, _ = cmd.Flags().GetInt32("audioConfig-hfp-config-codec-id-vendor-id")
+			flagAudioConfig.HfpConfig.CodecId.Vendor.CodecId, _ = cmd.Flags().GetInt32("audioConfig-hfp-config-codec-id-vendor-codec-id")
 			flagAudioConfig.HfpConfig.ConnectionHandle, _ = cmd.Flags().GetInt32("audioConfig-hfp-config-connection-handle")
 			flagAudioConfig.HfpConfig.Nrec, _ = cmd.Flags().GetBool("audioConfig-hfp-config-nrec")
 			flagAudioConfig.HfpConfig.ControllerCodec, _ = cmd.Flags().GetBool("audioConfig-hfp-config-controller-codec")
@@ -557,21 +633,14 @@ func newCmdAndroidHardwareBluetoothAudioIBluetoothAudioProvider_StartSession() *
 				}
 				flagAudioConfig.A2dp.CpHeaderScmst = _decoded
 			}
-			if _audioConfig_a2dp_codec_id_a2dp, _ := cmd.Flags().GetString("audioConfig-a2dp-codec-id-a2dp"); _audioConfig_a2dp_codec_id_a2dp != "" {
-				if _err := json.Unmarshal([]byte(_audioConfig_a2dp_codec_id_a2dp), &flagAudioConfig.A2dp.CodecId.A2dp); _err != nil {
-					return fmt.Errorf("invalid JSON for audioConfig-a2dp-codec-id-a2dp: %w", _err)
-				}
-			}
-			if _audioConfig_a2dp_codec_id_core, _ := cmd.Flags().GetString("audioConfig-a2dp-codec-id-core"); _audioConfig_a2dp_codec_id_core != "" {
-				if _err := json.Unmarshal([]byte(_audioConfig_a2dp_codec_id_core), &flagAudioConfig.A2dp.CodecId.Core); _err != nil {
-					return fmt.Errorf("invalid JSON for audioConfig-a2dp-codec-id-core: %w", _err)
-				}
-			}
-			if _audioConfig_a2dp_codec_id_vendor, _ := cmd.Flags().GetString("audioConfig-a2dp-codec-id-vendor"); _audioConfig_a2dp_codec_id_vendor != "" {
-				if _err := json.Unmarshal([]byte(_audioConfig_a2dp_codec_id_vendor), &flagAudioConfig.A2dp.CodecId.Vendor); _err != nil {
-					return fmt.Errorf("invalid JSON for audioConfig-a2dp-codec-id-vendor: %w", _err)
-				}
-			}
+			_audioConfig_a2dp_codec_id_tag, _ := cmd.Flags().GetInt32("audioConfig-a2dp-codec-id-tag")
+			flagAudioConfig.A2dp.CodecId.Tag = audio.CodecIdTag(_audioConfig_a2dp_codec_id_tag)
+			_audioConfig_a2dp_codec_id_a2dp, _ := cmd.Flags().GetInt32("audioConfig-a2dp-codec-id-a2dp")
+			flagAudioConfig.A2dp.CodecId.A2dp = audio.CodecIdA2dp(_audioConfig_a2dp_codec_id_a2dp)
+			_audioConfig_a2dp_codec_id_core, _ := cmd.Flags().GetInt32("audioConfig-a2dp-codec-id-core")
+			flagAudioConfig.A2dp.CodecId.Core = audio.CodecIdCore(_audioConfig_a2dp_codec_id_core)
+			flagAudioConfig.A2dp.CodecId.Vendor.Id, _ = cmd.Flags().GetInt32("audioConfig-a2dp-codec-id-vendor-id")
+			flagAudioConfig.A2dp.CodecId.Vendor.CodecId, _ = cmd.Flags().GetInt32("audioConfig-a2dp-codec-id-vendor-codec-id")
 			if _audioConfig_a2dp_configuration, _ := cmd.Flags().GetString("audioConfig-a2dp-configuration"); _audioConfig_a2dp_configuration != "" {
 				_decoded, _err := hex.DecodeString(_audioConfig_a2dp_configuration)
 				if _err != nil {
@@ -606,6 +675,7 @@ func newCmdAndroidHardwareBluetoothAudioIBluetoothAudioProvider_StartSession() *
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 	cmd.Flags().String("hostIf", "", "hostIf (service name for IBluetoothAudioPort)")
 	_ = cmd.MarkFlagRequired("hostIf")
+	cmd.Flags().Int32("audioConfig-tag", 0, "audioConfig.Tag (enum)")
 	cmd.Flags().Int32("audioConfig-pcm-config-sample-rate-hz", 0, "audioConfig-pcm-config.SampleRateHz (int32)")
 	cmd.Flags().Int32("audioConfig-pcm-config-channel-mode", 0, "audioConfig-pcm-config.ChannelMode (enum)")
 	cmd.Flags().Uint8("audioConfig-pcm-config-bits-per-sample", 0, "audioConfig-pcm-config.BitsPerSample (byte)")
@@ -614,17 +684,63 @@ func newCmdAndroidHardwareBluetoothAudioIBluetoothAudioProvider_StartSession() *
 	cmd.Flags().Int32("audioConfig-a2dp-config-encoded-audio-bitrate", 0, "audioConfig-a2dp-config.EncodedAudioBitrate (int32)")
 	cmd.Flags().Int32("audioConfig-a2dp-config-peer-mtu", 0, "audioConfig-a2dp-config.PeerMtu (int32)")
 	cmd.Flags().Bool("audioConfig-a2dp-config-is-scmst-enabled", false, "audioConfig-a2dp-config.IsScmstEnabled (bool)")
-	cmd.Flags().String("audioConfig-a2dp-config-config", "", "audioConfig-a2dp-config.Config (JSON)")
+	cmd.Flags().Int32("audioConfig-a2dp-config-config-tag", 0, "audioConfig-a2dp-config-config.Tag (enum)")
+	cmd.Flags().Int32("audioConfig-a2dp-config-config-sbc-config-sample-rate-hz", 0, "audioConfig-a2dp-config-config-sbc-config.SampleRateHz (int32)")
+	cmd.Flags().Int32("audioConfig-a2dp-config-config-sbc-config-channel-mode", 0, "audioConfig-a2dp-config-config-sbc-config.ChannelMode (enum)")
+	cmd.Flags().Uint8("audioConfig-a2dp-config-config-sbc-config-block-length", 0, "audioConfig-a2dp-config-config-sbc-config.BlockLength (byte)")
+	cmd.Flags().Uint8("audioConfig-a2dp-config-config-sbc-config-num-subbands", 0, "audioConfig-a2dp-config-config-sbc-config.NumSubbands (byte)")
+	cmd.Flags().Int32("audioConfig-a2dp-config-config-sbc-config-alloc-method", 0, "audioConfig-a2dp-config-config-sbc-config.AllocMethod (enum)")
+	cmd.Flags().Uint8("audioConfig-a2dp-config-config-sbc-config-bits-per-sample", 0, "audioConfig-a2dp-config-config-sbc-config.BitsPerSample (byte)")
+	cmd.Flags().Int32("audioConfig-a2dp-config-config-sbc-config-min-bitpool", 0, "audioConfig-a2dp-config-config-sbc-config.MinBitpool (int32)")
+	cmd.Flags().Int32("audioConfig-a2dp-config-config-sbc-config-max-bitpool", 0, "audioConfig-a2dp-config-config-sbc-config.MaxBitpool (int32)")
+	cmd.Flags().Int32("audioConfig-a2dp-config-config-aac-config-object-type", 0, "audioConfig-a2dp-config-config-aac-config.ObjectType (enum)")
+	cmd.Flags().Int32("audioConfig-a2dp-config-config-aac-config-sample-rate-hz", 0, "audioConfig-a2dp-config-config-aac-config.SampleRateHz (int32)")
+	cmd.Flags().Int32("audioConfig-a2dp-config-config-aac-config-channel-mode", 0, "audioConfig-a2dp-config-config-aac-config.ChannelMode (enum)")
+	cmd.Flags().Bool("audioConfig-a2dp-config-config-aac-config-variable-bit-rate-enabled", false, "audioConfig-a2dp-config-config-aac-config.VariableBitRateEnabled (bool)")
+	cmd.Flags().Uint8("audioConfig-a2dp-config-config-aac-config-bits-per-sample", 0, "audioConfig-a2dp-config-config-aac-config.BitsPerSample (byte)")
+	cmd.Flags().Bool("audioConfig-a2dp-config-config-aac-config-adaptive-bit-rate-supported", false, "audioConfig-a2dp-config-config-aac-config.AdaptiveBitRateSupported (bool)")
+	cmd.Flags().Int32("audioConfig-a2dp-config-config-ldac-config-sample-rate-hz", 0, "audioConfig-a2dp-config-config-ldac-config.SampleRateHz (int32)")
+	cmd.Flags().Int32("audioConfig-a2dp-config-config-ldac-config-channel-mode", 0, "audioConfig-a2dp-config-config-ldac-config.ChannelMode (enum)")
+	cmd.Flags().Int32("audioConfig-a2dp-config-config-ldac-config-quality-index", 0, "audioConfig-a2dp-config-config-ldac-config.QualityIndex (enum)")
+	cmd.Flags().Uint8("audioConfig-a2dp-config-config-ldac-config-bits-per-sample", 0, "audioConfig-a2dp-config-config-ldac-config.BitsPerSample (byte)")
+	cmd.Flags().Int32("audioConfig-a2dp-config-config-aptx-config-sample-rate-hz", 0, "audioConfig-a2dp-config-config-aptx-config.SampleRateHz (int32)")
+	cmd.Flags().Int32("audioConfig-a2dp-config-config-aptx-config-channel-mode", 0, "audioConfig-a2dp-config-config-aptx-config.ChannelMode (enum)")
+	cmd.Flags().Uint8("audioConfig-a2dp-config-config-aptx-config-bits-per-sample", 0, "audioConfig-a2dp-config-config-aptx-config.BitsPerSample (byte)")
+	cmd.Flags().Int32("audioConfig-a2dp-config-config-aptx-adaptive-config-sample-rate-hz", 0, "audioConfig-a2dp-config-config-aptx-adaptive-config.SampleRateHz (int32)")
+	cmd.Flags().Int32("audioConfig-a2dp-config-config-aptx-adaptive-config-channel-mode", 0, "audioConfig-a2dp-config-config-aptx-adaptive-config.ChannelMode (enum)")
+	cmd.Flags().Uint8("audioConfig-a2dp-config-config-aptx-adaptive-config-bits-per-sample", 0, "audioConfig-a2dp-config-config-aptx-adaptive-config.BitsPerSample (byte)")
+	cmd.Flags().Int32("audioConfig-a2dp-config-config-aptx-adaptive-config-aptx-mode", 0, "audioConfig-a2dp-config-config-aptx-adaptive-config.AptxMode (enum)")
+	cmd.Flags().String("audioConfig-a2dp-config-config-aptx-adaptive-config-sink-buffering-ms", "", "audioConfig-a2dp-config-config-aptx-adaptive-config-sink-buffering-ms (JSON)")
+	cmd.Flags().String("audioConfig-a2dp-config-config-aptx-adaptive-config-ttp", "", "audioConfig-a2dp-config-config-aptx-adaptive-config-ttp (JSON)")
+	cmd.Flags().Int32("audioConfig-a2dp-config-config-aptx-adaptive-config-input-mode", 0, "audioConfig-a2dp-config-config-aptx-adaptive-config.InputMode (enum)")
+	cmd.Flags().Int32("audioConfig-a2dp-config-config-aptx-adaptive-config-input-fade-duration-ms", 0, "audioConfig-a2dp-config-config-aptx-adaptive-config.InputFadeDurationMs (int32)")
+	cmd.Flags().String("audioConfig-a2dp-config-config-aptx-adaptive-config-aptx-adaptive-config-stream", "", "audioConfig-a2dp-config-config-aptx-adaptive-config.AptxAdaptiveConfigStream (hex bytes)")
+	cmd.Flags().Uint8("audioConfig-a2dp-config-config-lc3-config-pcm-bit-depth", 0, "audioConfig-a2dp-config-config-lc3-config.PcmBitDepth (byte)")
+	cmd.Flags().Int32("audioConfig-a2dp-config-config-lc3-config-sampling-frequency-hz", 0, "audioConfig-a2dp-config-config-lc3-config.SamplingFrequencyHz (int32)")
+	cmd.Flags().Int32("audioConfig-a2dp-config-config-lc3-config-frame-duration-us", 0, "audioConfig-a2dp-config-config-lc3-config.FrameDurationUs (int32)")
+	cmd.Flags().Int32("audioConfig-a2dp-config-config-lc3-config-octets-per-frame", 0, "audioConfig-a2dp-config-config-lc3-config.OctetsPerFrame (int32)")
+	cmd.Flags().Uint8("audioConfig-a2dp-config-config-lc3-config-blocks-per-sdu", 0, "audioConfig-a2dp-config-config-lc3-config.BlocksPerSdu (byte)")
+	cmd.Flags().Int32("audioConfig-a2dp-config-config-lc3-config-channel-mode", 0, "audioConfig-a2dp-config-config-lc3-config.ChannelMode (enum)")
+	cmd.Flags().Int32("audioConfig-a2dp-config-config-vendor-config-vendor-id", 0, "audioConfig-a2dp-config-config-vendor-config.VendorId (int32)")
+	cmd.Flags().Uint16("audioConfig-a2dp-config-config-vendor-config-codec-id", 0, "audioConfig-a2dp-config-config-vendor-config.CodecId (uint16)")
+	cmd.Flags().String("audioConfig-a2dp-config-config-vendor-config-codec-config", "", "audioConfig-a2dp-config-config-vendor-config.CodecConfig (JSON)")
+	cmd.Flags().Uint8("audioConfig-a2dp-config-config-opus-config-pcm-bit-depth", 0, "audioConfig-a2dp-config-config-opus-config.PcmBitDepth (byte)")
+	cmd.Flags().Int32("audioConfig-a2dp-config-config-opus-config-sampling-frequency-hz", 0, "audioConfig-a2dp-config-config-opus-config.SamplingFrequencyHz (int32)")
+	cmd.Flags().Int32("audioConfig-a2dp-config-config-opus-config-frame-duration-us", 0, "audioConfig-a2dp-config-config-opus-config.FrameDurationUs (int32)")
+	cmd.Flags().Int32("audioConfig-a2dp-config-config-opus-config-octets-per-frame", 0, "audioConfig-a2dp-config-config-opus-config.OctetsPerFrame (int32)")
+	cmd.Flags().Uint8("audioConfig-a2dp-config-config-opus-config-blocks-per-sdu", 0, "audioConfig-a2dp-config-config-opus-config.BlocksPerSdu (byte)")
+	cmd.Flags().Int32("audioConfig-a2dp-config-config-opus-config-channel-mode", 0, "audioConfig-a2dp-config-config-opus-config.ChannelMode (enum)")
 	cmd.Flags().Int32("audioConfig-le-audio-config-codec-type", 0, "audioConfig-le-audio-config.CodecType (enum)")
 	cmd.Flags().String("audioConfig-le-audio-config-stream-map", "", "audioConfig-le-audio-config.StreamMap (JSON)")
 	cmd.Flags().Int32("audioConfig-le-audio-config-peer-delay-us", 0, "audioConfig-le-audio-config.PeerDelayUs (int32)")
+	cmd.Flags().Int32("audioConfig-le-audio-config-le-audio-codec-config-tag", 0, "audioConfig-le-audio-config-le-audio-codec-config.Tag (enum)")
 	cmd.Flags().Uint8("audioConfig-le-audio-config-le-audio-codec-config-lc3-config-pcm-bit-depth", 0, "audioConfig-le-audio-config-le-audio-codec-config-lc3-config.PcmBitDepth (byte)")
 	cmd.Flags().Int32("audioConfig-le-audio-config-le-audio-codec-config-lc3-config-sampling-frequency-hz", 0, "audioConfig-le-audio-config-le-audio-codec-config-lc3-config.SamplingFrequencyHz (int32)")
 	cmd.Flags().Int32("audioConfig-le-audio-config-le-audio-codec-config-lc3-config-frame-duration-us", 0, "audioConfig-le-audio-config-le-audio-codec-config-lc3-config.FrameDurationUs (int32)")
 	cmd.Flags().Int32("audioConfig-le-audio-config-le-audio-codec-config-lc3-config-octets-per-frame", 0, "audioConfig-le-audio-config-le-audio-codec-config-lc3-config.OctetsPerFrame (int32)")
 	cmd.Flags().Uint8("audioConfig-le-audio-config-le-audio-codec-config-lc3-config-blocks-per-sdu", 0, "audioConfig-le-audio-config-le-audio-codec-config-lc3-config.BlocksPerSdu (byte)")
 	cmd.Flags().Int32("audioConfig-le-audio-config-le-audio-codec-config-lc3-config-channel-mode", 0, "audioConfig-le-audio-config-le-audio-codec-config-lc3-config.ChannelMode (enum)")
-	cmd.Flags().String("audioConfig-le-audio-config-le-audio-codec-config-vendor-config", "", "audioConfig-le-audio-config-le-audio-codec-config.VendorConfig (JSON)")
+	cmd.Flags().String("audioConfig-le-audio-config-le-audio-codec-config-vendor-config-extension", "", "audioConfig-le-audio-config-le-audio-codec-config-vendor-config.Extension (JSON)")
 	cmd.Flags().Uint8("audioConfig-le-audio-config-le-audio-codec-config-aptx-adaptive-le-config-pcm-bit-depth", 0, "audioConfig-le-audio-config-le-audio-codec-config-aptx-adaptive-le-config.PcmBitDepth (byte)")
 	cmd.Flags().Int32("audioConfig-le-audio-config-le-audio-codec-config-aptx-adaptive-le-config-sampling-frequency-hz", 0, "audioConfig-le-audio-config-le-audio-codec-config-aptx-adaptive-le-config.SamplingFrequencyHz (int32)")
 	cmd.Flags().Int32("audioConfig-le-audio-config-le-audio-codec-config-aptx-adaptive-le-config-frame-duration-us", 0, "audioConfig-le-audio-config-le-audio-codec-config-aptx-adaptive-le-config.FrameDurationUs (int32)")
@@ -634,17 +750,21 @@ func newCmdAndroidHardwareBluetoothAudioIBluetoothAudioProvider_StartSession() *
 	cmd.Flags().String("audioConfig-le-audio-config-vendor-specific-metadata", "", "audioConfig-le-audio-config.VendorSpecificMetadata (hex bytes)")
 	cmd.Flags().Int32("audioConfig-le-audio-broadcast-config-codec-type", 0, "audioConfig-le-audio-broadcast-config.CodecType (enum)")
 	cmd.Flags().String("audioConfig-le-audio-broadcast-config-stream-map", "", "audioConfig-le-audio-broadcast-config.StreamMap (JSON)")
-	cmd.Flags().String("audioConfig-hfp-config-codec-id-a2dp", "", "audioConfig-hfp-config-codec-id.A2dp (JSON)")
-	cmd.Flags().String("audioConfig-hfp-config-codec-id-core", "", "audioConfig-hfp-config-codec-id.Core (JSON)")
-	cmd.Flags().String("audioConfig-hfp-config-codec-id-vendor", "", "audioConfig-hfp-config-codec-id.Vendor (JSON)")
+	cmd.Flags().Int32("audioConfig-hfp-config-codec-id-tag", 0, "audioConfig-hfp-config-codec-id.Tag (enum)")
+	cmd.Flags().Int32("audioConfig-hfp-config-codec-id-a2dp", 0, "audioConfig-hfp-config-codec-id.A2dp (enum)")
+	cmd.Flags().Int32("audioConfig-hfp-config-codec-id-core", 0, "audioConfig-hfp-config-codec-id.Core (enum)")
+	cmd.Flags().Int32("audioConfig-hfp-config-codec-id-vendor-id", 0, "audioConfig-hfp-config-codec-id-vendor.Id (int32)")
+	cmd.Flags().Int32("audioConfig-hfp-config-codec-id-vendor-codec-id", 0, "audioConfig-hfp-config-codec-id-vendor.CodecId (int32)")
 	cmd.Flags().Int32("audioConfig-hfp-config-connection-handle", 0, "audioConfig-hfp-config.ConnectionHandle (int32)")
 	cmd.Flags().Bool("audioConfig-hfp-config-nrec", false, "audioConfig-hfp-config.Nrec (bool)")
 	cmd.Flags().Bool("audioConfig-hfp-config-controller-codec", false, "audioConfig-hfp-config.ControllerCodec (bool)")
 	cmd.Flags().Int32("audioConfig-a2dp-peer-mtu", 0, "audioConfig-a2dp.PeerMtu (int32)")
 	cmd.Flags().String("audioConfig-a2dp-cp-header-scmst", "", "audioConfig-a2dp.CpHeaderScmst (hex bytes)")
-	cmd.Flags().String("audioConfig-a2dp-codec-id-a2dp", "", "audioConfig-a2dp-codec-id.A2dp (JSON)")
-	cmd.Flags().String("audioConfig-a2dp-codec-id-core", "", "audioConfig-a2dp-codec-id.Core (JSON)")
-	cmd.Flags().String("audioConfig-a2dp-codec-id-vendor", "", "audioConfig-a2dp-codec-id.Vendor (JSON)")
+	cmd.Flags().Int32("audioConfig-a2dp-codec-id-tag", 0, "audioConfig-a2dp-codec-id.Tag (enum)")
+	cmd.Flags().Int32("audioConfig-a2dp-codec-id-a2dp", 0, "audioConfig-a2dp-codec-id.A2dp (enum)")
+	cmd.Flags().Int32("audioConfig-a2dp-codec-id-core", 0, "audioConfig-a2dp-codec-id.Core (enum)")
+	cmd.Flags().Int32("audioConfig-a2dp-codec-id-vendor-id", 0, "audioConfig-a2dp-codec-id-vendor.Id (int32)")
+	cmd.Flags().Int32("audioConfig-a2dp-codec-id-vendor-codec-id", 0, "audioConfig-a2dp-codec-id-vendor.CodecId (int32)")
 	cmd.Flags().String("audioConfig-a2dp-configuration", "", "audioConfig-a2dp.Configuration (hex bytes)")
 	cmd.Flags().String("supportedLatencyModes", "", "supportedLatencyModes (JSON []LatencyMode)")
 	_ = cmd.MarkFlagRequired("supportedLatencyModes")
@@ -781,6 +901,8 @@ func newCmdAndroidHardwareBluetoothAudioIBluetoothAudioProvider_UpdateAudioConfi
 			svcProxy := audio.NewBluetoothAudioProviderProxy(svc)
 
 			var flagAudioConfig audio.AudioConfiguration
+			_audioConfig_tag, _ := cmd.Flags().GetInt32("audioConfig-tag")
+			flagAudioConfig.Tag = audio.AudioConfigurationTag(_audioConfig_tag)
 			flagAudioConfig.PcmConfig.SampleRateHz, _ = cmd.Flags().GetInt32("audioConfig-pcm-config-sample-rate-hz")
 			_audioConfig_pcm_config_channel_mode, _ := cmd.Flags().GetInt32("audioConfig-pcm-config-channel-mode")
 			flagAudioConfig.PcmConfig.ChannelMode = audio.ChannelMode(_audioConfig_pcm_config_channel_mode)
@@ -791,11 +913,83 @@ func newCmdAndroidHardwareBluetoothAudioIBluetoothAudioProvider_UpdateAudioConfi
 			flagAudioConfig.A2dpConfig.EncodedAudioBitrate, _ = cmd.Flags().GetInt32("audioConfig-a2dp-config-encoded-audio-bitrate")
 			flagAudioConfig.A2dpConfig.PeerMtu, _ = cmd.Flags().GetInt32("audioConfig-a2dp-config-peer-mtu")
 			flagAudioConfig.A2dpConfig.IsScmstEnabled, _ = cmd.Flags().GetBool("audioConfig-a2dp-config-is-scmst-enabled")
-			if _audioConfig_a2dp_config_config, _ := cmd.Flags().GetString("audioConfig-a2dp-config-config"); _audioConfig_a2dp_config_config != "" {
-				if _err := json.Unmarshal([]byte(_audioConfig_a2dp_config_config), &flagAudioConfig.A2dpConfig.Config); _err != nil {
-					return fmt.Errorf("invalid JSON for audioConfig-a2dp-config-config: %w", _err)
+			_audioConfig_a2dp_config_config_tag, _ := cmd.Flags().GetInt32("audioConfig-a2dp-config-config-tag")
+			flagAudioConfig.A2dpConfig.Config.Tag = audio.CodecConfigurationCodecSpecificTag(_audioConfig_a2dp_config_config_tag)
+			flagAudioConfig.A2dpConfig.Config.SbcConfig.SampleRateHz, _ = cmd.Flags().GetInt32("audioConfig-a2dp-config-config-sbc-config-sample-rate-hz")
+			_audioConfig_a2dp_config_config_sbc_config_channel_mode, _ := cmd.Flags().GetInt32("audioConfig-a2dp-config-config-sbc-config-channel-mode")
+			flagAudioConfig.A2dpConfig.Config.SbcConfig.ChannelMode = audio.SbcChannelMode(_audioConfig_a2dp_config_config_sbc_config_channel_mode)
+			flagAudioConfig.A2dpConfig.Config.SbcConfig.BlockLength, _ = cmd.Flags().GetUint8("audioConfig-a2dp-config-config-sbc-config-block-length")
+			flagAudioConfig.A2dpConfig.Config.SbcConfig.NumSubbands, _ = cmd.Flags().GetUint8("audioConfig-a2dp-config-config-sbc-config-num-subbands")
+			_audioConfig_a2dp_config_config_sbc_config_alloc_method, _ := cmd.Flags().GetInt32("audioConfig-a2dp-config-config-sbc-config-alloc-method")
+			flagAudioConfig.A2dpConfig.Config.SbcConfig.AllocMethod = audio.SbcAllocMethod(_audioConfig_a2dp_config_config_sbc_config_alloc_method)
+			flagAudioConfig.A2dpConfig.Config.SbcConfig.BitsPerSample, _ = cmd.Flags().GetUint8("audioConfig-a2dp-config-config-sbc-config-bits-per-sample")
+			flagAudioConfig.A2dpConfig.Config.SbcConfig.MinBitpool, _ = cmd.Flags().GetInt32("audioConfig-a2dp-config-config-sbc-config-min-bitpool")
+			flagAudioConfig.A2dpConfig.Config.SbcConfig.MaxBitpool, _ = cmd.Flags().GetInt32("audioConfig-a2dp-config-config-sbc-config-max-bitpool")
+			_audioConfig_a2dp_config_config_aac_config_object_type, _ := cmd.Flags().GetInt32("audioConfig-a2dp-config-config-aac-config-object-type")
+			flagAudioConfig.A2dpConfig.Config.AacConfig.ObjectType = audio.AacObjectType(_audioConfig_a2dp_config_config_aac_config_object_type)
+			flagAudioConfig.A2dpConfig.Config.AacConfig.SampleRateHz, _ = cmd.Flags().GetInt32("audioConfig-a2dp-config-config-aac-config-sample-rate-hz")
+			_audioConfig_a2dp_config_config_aac_config_channel_mode, _ := cmd.Flags().GetInt32("audioConfig-a2dp-config-config-aac-config-channel-mode")
+			flagAudioConfig.A2dpConfig.Config.AacConfig.ChannelMode = audio.ChannelMode(_audioConfig_a2dp_config_config_aac_config_channel_mode)
+			flagAudioConfig.A2dpConfig.Config.AacConfig.VariableBitRateEnabled, _ = cmd.Flags().GetBool("audioConfig-a2dp-config-config-aac-config-variable-bit-rate-enabled")
+			flagAudioConfig.A2dpConfig.Config.AacConfig.BitsPerSample, _ = cmd.Flags().GetUint8("audioConfig-a2dp-config-config-aac-config-bits-per-sample")
+			flagAudioConfig.A2dpConfig.Config.AacConfig.AdaptiveBitRateSupported, _ = cmd.Flags().GetBool("audioConfig-a2dp-config-config-aac-config-adaptive-bit-rate-supported")
+			flagAudioConfig.A2dpConfig.Config.LdacConfig.SampleRateHz, _ = cmd.Flags().GetInt32("audioConfig-a2dp-config-config-ldac-config-sample-rate-hz")
+			_audioConfig_a2dp_config_config_ldac_config_channel_mode, _ := cmd.Flags().GetInt32("audioConfig-a2dp-config-config-ldac-config-channel-mode")
+			flagAudioConfig.A2dpConfig.Config.LdacConfig.ChannelMode = audio.LdacChannelMode(_audioConfig_a2dp_config_config_ldac_config_channel_mode)
+			_audioConfig_a2dp_config_config_ldac_config_quality_index, _ := cmd.Flags().GetInt32("audioConfig-a2dp-config-config-ldac-config-quality-index")
+			flagAudioConfig.A2dpConfig.Config.LdacConfig.QualityIndex = audio.LdacQualityIndex(_audioConfig_a2dp_config_config_ldac_config_quality_index)
+			flagAudioConfig.A2dpConfig.Config.LdacConfig.BitsPerSample, _ = cmd.Flags().GetUint8("audioConfig-a2dp-config-config-ldac-config-bits-per-sample")
+			flagAudioConfig.A2dpConfig.Config.AptxConfig.SampleRateHz, _ = cmd.Flags().GetInt32("audioConfig-a2dp-config-config-aptx-config-sample-rate-hz")
+			_audioConfig_a2dp_config_config_aptx_config_channel_mode, _ := cmd.Flags().GetInt32("audioConfig-a2dp-config-config-aptx-config-channel-mode")
+			flagAudioConfig.A2dpConfig.Config.AptxConfig.ChannelMode = audio.ChannelMode(_audioConfig_a2dp_config_config_aptx_config_channel_mode)
+			flagAudioConfig.A2dpConfig.Config.AptxConfig.BitsPerSample, _ = cmd.Flags().GetUint8("audioConfig-a2dp-config-config-aptx-config-bits-per-sample")
+			flagAudioConfig.A2dpConfig.Config.AptxAdaptiveConfig.SampleRateHz, _ = cmd.Flags().GetInt32("audioConfig-a2dp-config-config-aptx-adaptive-config-sample-rate-hz")
+			_audioConfig_a2dp_config_config_aptx_adaptive_config_channel_mode, _ := cmd.Flags().GetInt32("audioConfig-a2dp-config-config-aptx-adaptive-config-channel-mode")
+			flagAudioConfig.A2dpConfig.Config.AptxAdaptiveConfig.ChannelMode = audio.AptxAdaptiveChannelMode(_audioConfig_a2dp_config_config_aptx_adaptive_config_channel_mode)
+			flagAudioConfig.A2dpConfig.Config.AptxAdaptiveConfig.BitsPerSample, _ = cmd.Flags().GetUint8("audioConfig-a2dp-config-config-aptx-adaptive-config-bits-per-sample")
+			_audioConfig_a2dp_config_config_aptx_adaptive_config_aptx_mode, _ := cmd.Flags().GetInt32("audioConfig-a2dp-config-config-aptx-adaptive-config-aptx-mode")
+			flagAudioConfig.A2dpConfig.Config.AptxAdaptiveConfig.AptxMode = audio.AptxMode(_audioConfig_a2dp_config_config_aptx_adaptive_config_aptx_mode)
+			if _audioConfig_a2dp_config_config_aptx_adaptive_config_sink_buffering_ms, _ := cmd.Flags().GetString("audioConfig-a2dp-config-config-aptx-adaptive-config-sink-buffering-ms"); _audioConfig_a2dp_config_config_aptx_adaptive_config_sink_buffering_ms != "" {
+				if _err := json.Unmarshal([]byte(_audioConfig_a2dp_config_config_aptx_adaptive_config_sink_buffering_ms), &flagAudioConfig.A2dpConfig.Config.AptxAdaptiveConfig.SinkBufferingMs); _err != nil {
+					return fmt.Errorf("invalid JSON for audioConfig-a2dp-config-config-aptx-adaptive-config-sink-buffering-ms: %w", _err)
 				}
 			}
+			if _audioConfig_a2dp_config_config_aptx_adaptive_config_ttp, _ := cmd.Flags().GetString("audioConfig-a2dp-config-config-aptx-adaptive-config-ttp"); _audioConfig_a2dp_config_config_aptx_adaptive_config_ttp != "" {
+				if _err := json.Unmarshal([]byte(_audioConfig_a2dp_config_config_aptx_adaptive_config_ttp), &flagAudioConfig.A2dpConfig.Config.AptxAdaptiveConfig.Ttp); _err != nil {
+					return fmt.Errorf("invalid JSON for audioConfig-a2dp-config-config-aptx-adaptive-config-ttp: %w", _err)
+				}
+			}
+			_audioConfig_a2dp_config_config_aptx_adaptive_config_input_mode, _ := cmd.Flags().GetInt32("audioConfig-a2dp-config-config-aptx-adaptive-config-input-mode")
+			flagAudioConfig.A2dpConfig.Config.AptxAdaptiveConfig.InputMode = audio.AptxAdaptiveInputMode(_audioConfig_a2dp_config_config_aptx_adaptive_config_input_mode)
+			flagAudioConfig.A2dpConfig.Config.AptxAdaptiveConfig.InputFadeDurationMs, _ = cmd.Flags().GetInt32("audioConfig-a2dp-config-config-aptx-adaptive-config-input-fade-duration-ms")
+			if _audioConfig_a2dp_config_config_aptx_adaptive_config_aptx_adaptive_config_stream, _ := cmd.Flags().GetString("audioConfig-a2dp-config-config-aptx-adaptive-config-aptx-adaptive-config-stream"); _audioConfig_a2dp_config_config_aptx_adaptive_config_aptx_adaptive_config_stream != "" {
+				_decoded, _err := hex.DecodeString(_audioConfig_a2dp_config_config_aptx_adaptive_config_aptx_adaptive_config_stream)
+				if _err != nil {
+					return fmt.Errorf("invalid hex for audioConfig-a2dp-config-config-aptx-adaptive-config-aptx-adaptive-config-stream: %w", _err)
+				}
+				flagAudioConfig.A2dpConfig.Config.AptxAdaptiveConfig.AptxAdaptiveConfigStream = _decoded
+			}
+			flagAudioConfig.A2dpConfig.Config.Lc3Config.PcmBitDepth, _ = cmd.Flags().GetUint8("audioConfig-a2dp-config-config-lc3-config-pcm-bit-depth")
+			flagAudioConfig.A2dpConfig.Config.Lc3Config.SamplingFrequencyHz, _ = cmd.Flags().GetInt32("audioConfig-a2dp-config-config-lc3-config-sampling-frequency-hz")
+			flagAudioConfig.A2dpConfig.Config.Lc3Config.FrameDurationUs, _ = cmd.Flags().GetInt32("audioConfig-a2dp-config-config-lc3-config-frame-duration-us")
+			flagAudioConfig.A2dpConfig.Config.Lc3Config.OctetsPerFrame, _ = cmd.Flags().GetInt32("audioConfig-a2dp-config-config-lc3-config-octets-per-frame")
+			flagAudioConfig.A2dpConfig.Config.Lc3Config.BlocksPerSdu, _ = cmd.Flags().GetUint8("audioConfig-a2dp-config-config-lc3-config-blocks-per-sdu")
+			_audioConfig_a2dp_config_config_lc3_config_channel_mode, _ := cmd.Flags().GetInt32("audioConfig-a2dp-config-config-lc3-config-channel-mode")
+			flagAudioConfig.A2dpConfig.Config.Lc3Config.ChannelMode = audio.ChannelMode(_audioConfig_a2dp_config_config_lc3_config_channel_mode)
+			flagAudioConfig.A2dpConfig.Config.VendorConfig.VendorId, _ = cmd.Flags().GetInt32("audioConfig-a2dp-config-config-vendor-config-vendor-id")
+			flagAudioConfig.A2dpConfig.Config.VendorConfig.CodecId, _ = cmd.Flags().GetUint16("audioConfig-a2dp-config-config-vendor-config-codec-id")
+			if _audioConfig_a2dp_config_config_vendor_config_codec_config, _ := cmd.Flags().GetString("audioConfig-a2dp-config-config-vendor-config-codec-config"); _audioConfig_a2dp_config_config_vendor_config_codec_config != "" {
+				if _err := json.Unmarshal([]byte(_audioConfig_a2dp_config_config_vendor_config_codec_config), &flagAudioConfig.A2dpConfig.Config.VendorConfig.CodecConfig); _err != nil {
+					return fmt.Errorf("invalid JSON for audioConfig-a2dp-config-config-vendor-config-codec-config: %w", _err)
+				}
+			}
+			flagAudioConfig.A2dpConfig.Config.OpusConfig.PcmBitDepth, _ = cmd.Flags().GetUint8("audioConfig-a2dp-config-config-opus-config-pcm-bit-depth")
+			flagAudioConfig.A2dpConfig.Config.OpusConfig.SamplingFrequencyHz, _ = cmd.Flags().GetInt32("audioConfig-a2dp-config-config-opus-config-sampling-frequency-hz")
+			flagAudioConfig.A2dpConfig.Config.OpusConfig.FrameDurationUs, _ = cmd.Flags().GetInt32("audioConfig-a2dp-config-config-opus-config-frame-duration-us")
+			flagAudioConfig.A2dpConfig.Config.OpusConfig.OctetsPerFrame, _ = cmd.Flags().GetInt32("audioConfig-a2dp-config-config-opus-config-octets-per-frame")
+			flagAudioConfig.A2dpConfig.Config.OpusConfig.BlocksPerSdu, _ = cmd.Flags().GetUint8("audioConfig-a2dp-config-config-opus-config-blocks-per-sdu")
+			_audioConfig_a2dp_config_config_opus_config_channel_mode, _ := cmd.Flags().GetInt32("audioConfig-a2dp-config-config-opus-config-channel-mode")
+			flagAudioConfig.A2dpConfig.Config.OpusConfig.ChannelMode = audio.ChannelMode(_audioConfig_a2dp_config_config_opus_config_channel_mode)
 			_audioConfig_le_audio_config_codec_type, _ := cmd.Flags().GetInt32("audioConfig-le-audio-config-codec-type")
 			flagAudioConfig.LeAudioConfig.CodecType = audio.CodecType(_audioConfig_le_audio_config_codec_type)
 			if _audioConfig_le_audio_config_stream_map, _ := cmd.Flags().GetString("audioConfig-le-audio-config-stream-map"); _audioConfig_le_audio_config_stream_map != "" {
@@ -804,6 +998,8 @@ func newCmdAndroidHardwareBluetoothAudioIBluetoothAudioProvider_UpdateAudioConfi
 				}
 			}
 			flagAudioConfig.LeAudioConfig.PeerDelayUs, _ = cmd.Flags().GetInt32("audioConfig-le-audio-config-peer-delay-us")
+			_audioConfig_le_audio_config_le_audio_codec_config_tag, _ := cmd.Flags().GetInt32("audioConfig-le-audio-config-le-audio-codec-config-tag")
+			flagAudioConfig.LeAudioConfig.LeAudioCodecConfig.Tag = audio.LeAudioCodecConfigurationTag(_audioConfig_le_audio_config_le_audio_codec_config_tag)
 			flagAudioConfig.LeAudioConfig.LeAudioCodecConfig.Lc3Config.PcmBitDepth, _ = cmd.Flags().GetUint8("audioConfig-le-audio-config-le-audio-codec-config-lc3-config-pcm-bit-depth")
 			flagAudioConfig.LeAudioConfig.LeAudioCodecConfig.Lc3Config.SamplingFrequencyHz, _ = cmd.Flags().GetInt32("audioConfig-le-audio-config-le-audio-codec-config-lc3-config-sampling-frequency-hz")
 			flagAudioConfig.LeAudioConfig.LeAudioCodecConfig.Lc3Config.FrameDurationUs, _ = cmd.Flags().GetInt32("audioConfig-le-audio-config-le-audio-codec-config-lc3-config-frame-duration-us")
@@ -811,9 +1007,9 @@ func newCmdAndroidHardwareBluetoothAudioIBluetoothAudioProvider_UpdateAudioConfi
 			flagAudioConfig.LeAudioConfig.LeAudioCodecConfig.Lc3Config.BlocksPerSdu, _ = cmd.Flags().GetUint8("audioConfig-le-audio-config-le-audio-codec-config-lc3-config-blocks-per-sdu")
 			_audioConfig_le_audio_config_le_audio_codec_config_lc3_config_channel_mode, _ := cmd.Flags().GetInt32("audioConfig-le-audio-config-le-audio-codec-config-lc3-config-channel-mode")
 			flagAudioConfig.LeAudioConfig.LeAudioCodecConfig.Lc3Config.ChannelMode = audio.ChannelMode(_audioConfig_le_audio_config_le_audio_codec_config_lc3_config_channel_mode)
-			if _audioConfig_le_audio_config_le_audio_codec_config_vendor_config, _ := cmd.Flags().GetString("audioConfig-le-audio-config-le-audio-codec-config-vendor-config"); _audioConfig_le_audio_config_le_audio_codec_config_vendor_config != "" {
-				if _err := json.Unmarshal([]byte(_audioConfig_le_audio_config_le_audio_codec_config_vendor_config), &flagAudioConfig.LeAudioConfig.LeAudioCodecConfig.VendorConfig); _err != nil {
-					return fmt.Errorf("invalid JSON for audioConfig-le-audio-config-le-audio-codec-config-vendor-config: %w", _err)
+			if _audioConfig_le_audio_config_le_audio_codec_config_vendor_config_extension, _ := cmd.Flags().GetString("audioConfig-le-audio-config-le-audio-codec-config-vendor-config-extension"); _audioConfig_le_audio_config_le_audio_codec_config_vendor_config_extension != "" {
+				if _err := json.Unmarshal([]byte(_audioConfig_le_audio_config_le_audio_codec_config_vendor_config_extension), &flagAudioConfig.LeAudioConfig.LeAudioCodecConfig.VendorConfig.Extension); _err != nil {
+					return fmt.Errorf("invalid JSON for audioConfig-le-audio-config-le-audio-codec-config-vendor-config-extension: %w", _err)
 				}
 			}
 			flagAudioConfig.LeAudioConfig.LeAudioCodecConfig.AptxAdaptiveLeConfig.PcmBitDepth, _ = cmd.Flags().GetUint8("audioConfig-le-audio-config-le-audio-codec-config-aptx-adaptive-le-config-pcm-bit-depth")
@@ -836,21 +1032,14 @@ func newCmdAndroidHardwareBluetoothAudioIBluetoothAudioProvider_UpdateAudioConfi
 					return fmt.Errorf("invalid JSON for audioConfig-le-audio-broadcast-config-stream-map: %w", _err)
 				}
 			}
-			if _audioConfig_hfp_config_codec_id_a2dp, _ := cmd.Flags().GetString("audioConfig-hfp-config-codec-id-a2dp"); _audioConfig_hfp_config_codec_id_a2dp != "" {
-				if _err := json.Unmarshal([]byte(_audioConfig_hfp_config_codec_id_a2dp), &flagAudioConfig.HfpConfig.CodecId.A2dp); _err != nil {
-					return fmt.Errorf("invalid JSON for audioConfig-hfp-config-codec-id-a2dp: %w", _err)
-				}
-			}
-			if _audioConfig_hfp_config_codec_id_core, _ := cmd.Flags().GetString("audioConfig-hfp-config-codec-id-core"); _audioConfig_hfp_config_codec_id_core != "" {
-				if _err := json.Unmarshal([]byte(_audioConfig_hfp_config_codec_id_core), &flagAudioConfig.HfpConfig.CodecId.Core); _err != nil {
-					return fmt.Errorf("invalid JSON for audioConfig-hfp-config-codec-id-core: %w", _err)
-				}
-			}
-			if _audioConfig_hfp_config_codec_id_vendor, _ := cmd.Flags().GetString("audioConfig-hfp-config-codec-id-vendor"); _audioConfig_hfp_config_codec_id_vendor != "" {
-				if _err := json.Unmarshal([]byte(_audioConfig_hfp_config_codec_id_vendor), &flagAudioConfig.HfpConfig.CodecId.Vendor); _err != nil {
-					return fmt.Errorf("invalid JSON for audioConfig-hfp-config-codec-id-vendor: %w", _err)
-				}
-			}
+			_audioConfig_hfp_config_codec_id_tag, _ := cmd.Flags().GetInt32("audioConfig-hfp-config-codec-id-tag")
+			flagAudioConfig.HfpConfig.CodecId.Tag = audio.CodecIdTag(_audioConfig_hfp_config_codec_id_tag)
+			_audioConfig_hfp_config_codec_id_a2dp, _ := cmd.Flags().GetInt32("audioConfig-hfp-config-codec-id-a2dp")
+			flagAudioConfig.HfpConfig.CodecId.A2dp = audio.CodecIdA2dp(_audioConfig_hfp_config_codec_id_a2dp)
+			_audioConfig_hfp_config_codec_id_core, _ := cmd.Flags().GetInt32("audioConfig-hfp-config-codec-id-core")
+			flagAudioConfig.HfpConfig.CodecId.Core = audio.CodecIdCore(_audioConfig_hfp_config_codec_id_core)
+			flagAudioConfig.HfpConfig.CodecId.Vendor.Id, _ = cmd.Flags().GetInt32("audioConfig-hfp-config-codec-id-vendor-id")
+			flagAudioConfig.HfpConfig.CodecId.Vendor.CodecId, _ = cmd.Flags().GetInt32("audioConfig-hfp-config-codec-id-vendor-codec-id")
 			flagAudioConfig.HfpConfig.ConnectionHandle, _ = cmd.Flags().GetInt32("audioConfig-hfp-config-connection-handle")
 			flagAudioConfig.HfpConfig.Nrec, _ = cmd.Flags().GetBool("audioConfig-hfp-config-nrec")
 			flagAudioConfig.HfpConfig.ControllerCodec, _ = cmd.Flags().GetBool("audioConfig-hfp-config-controller-codec")
@@ -862,21 +1051,14 @@ func newCmdAndroidHardwareBluetoothAudioIBluetoothAudioProvider_UpdateAudioConfi
 				}
 				flagAudioConfig.A2dp.CpHeaderScmst = _decoded
 			}
-			if _audioConfig_a2dp_codec_id_a2dp, _ := cmd.Flags().GetString("audioConfig-a2dp-codec-id-a2dp"); _audioConfig_a2dp_codec_id_a2dp != "" {
-				if _err := json.Unmarshal([]byte(_audioConfig_a2dp_codec_id_a2dp), &flagAudioConfig.A2dp.CodecId.A2dp); _err != nil {
-					return fmt.Errorf("invalid JSON for audioConfig-a2dp-codec-id-a2dp: %w", _err)
-				}
-			}
-			if _audioConfig_a2dp_codec_id_core, _ := cmd.Flags().GetString("audioConfig-a2dp-codec-id-core"); _audioConfig_a2dp_codec_id_core != "" {
-				if _err := json.Unmarshal([]byte(_audioConfig_a2dp_codec_id_core), &flagAudioConfig.A2dp.CodecId.Core); _err != nil {
-					return fmt.Errorf("invalid JSON for audioConfig-a2dp-codec-id-core: %w", _err)
-				}
-			}
-			if _audioConfig_a2dp_codec_id_vendor, _ := cmd.Flags().GetString("audioConfig-a2dp-codec-id-vendor"); _audioConfig_a2dp_codec_id_vendor != "" {
-				if _err := json.Unmarshal([]byte(_audioConfig_a2dp_codec_id_vendor), &flagAudioConfig.A2dp.CodecId.Vendor); _err != nil {
-					return fmt.Errorf("invalid JSON for audioConfig-a2dp-codec-id-vendor: %w", _err)
-				}
-			}
+			_audioConfig_a2dp_codec_id_tag, _ := cmd.Flags().GetInt32("audioConfig-a2dp-codec-id-tag")
+			flagAudioConfig.A2dp.CodecId.Tag = audio.CodecIdTag(_audioConfig_a2dp_codec_id_tag)
+			_audioConfig_a2dp_codec_id_a2dp, _ := cmd.Flags().GetInt32("audioConfig-a2dp-codec-id-a2dp")
+			flagAudioConfig.A2dp.CodecId.A2dp = audio.CodecIdA2dp(_audioConfig_a2dp_codec_id_a2dp)
+			_audioConfig_a2dp_codec_id_core, _ := cmd.Flags().GetInt32("audioConfig-a2dp-codec-id-core")
+			flagAudioConfig.A2dp.CodecId.Core = audio.CodecIdCore(_audioConfig_a2dp_codec_id_core)
+			flagAudioConfig.A2dp.CodecId.Vendor.Id, _ = cmd.Flags().GetInt32("audioConfig-a2dp-codec-id-vendor-id")
+			flagAudioConfig.A2dp.CodecId.Vendor.CodecId, _ = cmd.Flags().GetInt32("audioConfig-a2dp-codec-id-vendor-codec-id")
 			if _audioConfig_a2dp_configuration, _ := cmd.Flags().GetString("audioConfig-a2dp-configuration"); _audioConfig_a2dp_configuration != "" {
 				_decoded, _err := hex.DecodeString(_audioConfig_a2dp_configuration)
 				if _err != nil {
@@ -898,6 +1080,7 @@ func newCmdAndroidHardwareBluetoothAudioIBluetoothAudioProvider_UpdateAudioConfi
 	}
 
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("audioConfig-tag", 0, "audioConfig.Tag (enum)")
 	cmd.Flags().Int32("audioConfig-pcm-config-sample-rate-hz", 0, "audioConfig-pcm-config.SampleRateHz (int32)")
 	cmd.Flags().Int32("audioConfig-pcm-config-channel-mode", 0, "audioConfig-pcm-config.ChannelMode (enum)")
 	cmd.Flags().Uint8("audioConfig-pcm-config-bits-per-sample", 0, "audioConfig-pcm-config.BitsPerSample (byte)")
@@ -906,17 +1089,63 @@ func newCmdAndroidHardwareBluetoothAudioIBluetoothAudioProvider_UpdateAudioConfi
 	cmd.Flags().Int32("audioConfig-a2dp-config-encoded-audio-bitrate", 0, "audioConfig-a2dp-config.EncodedAudioBitrate (int32)")
 	cmd.Flags().Int32("audioConfig-a2dp-config-peer-mtu", 0, "audioConfig-a2dp-config.PeerMtu (int32)")
 	cmd.Flags().Bool("audioConfig-a2dp-config-is-scmst-enabled", false, "audioConfig-a2dp-config.IsScmstEnabled (bool)")
-	cmd.Flags().String("audioConfig-a2dp-config-config", "", "audioConfig-a2dp-config.Config (JSON)")
+	cmd.Flags().Int32("audioConfig-a2dp-config-config-tag", 0, "audioConfig-a2dp-config-config.Tag (enum)")
+	cmd.Flags().Int32("audioConfig-a2dp-config-config-sbc-config-sample-rate-hz", 0, "audioConfig-a2dp-config-config-sbc-config.SampleRateHz (int32)")
+	cmd.Flags().Int32("audioConfig-a2dp-config-config-sbc-config-channel-mode", 0, "audioConfig-a2dp-config-config-sbc-config.ChannelMode (enum)")
+	cmd.Flags().Uint8("audioConfig-a2dp-config-config-sbc-config-block-length", 0, "audioConfig-a2dp-config-config-sbc-config.BlockLength (byte)")
+	cmd.Flags().Uint8("audioConfig-a2dp-config-config-sbc-config-num-subbands", 0, "audioConfig-a2dp-config-config-sbc-config.NumSubbands (byte)")
+	cmd.Flags().Int32("audioConfig-a2dp-config-config-sbc-config-alloc-method", 0, "audioConfig-a2dp-config-config-sbc-config.AllocMethod (enum)")
+	cmd.Flags().Uint8("audioConfig-a2dp-config-config-sbc-config-bits-per-sample", 0, "audioConfig-a2dp-config-config-sbc-config.BitsPerSample (byte)")
+	cmd.Flags().Int32("audioConfig-a2dp-config-config-sbc-config-min-bitpool", 0, "audioConfig-a2dp-config-config-sbc-config.MinBitpool (int32)")
+	cmd.Flags().Int32("audioConfig-a2dp-config-config-sbc-config-max-bitpool", 0, "audioConfig-a2dp-config-config-sbc-config.MaxBitpool (int32)")
+	cmd.Flags().Int32("audioConfig-a2dp-config-config-aac-config-object-type", 0, "audioConfig-a2dp-config-config-aac-config.ObjectType (enum)")
+	cmd.Flags().Int32("audioConfig-a2dp-config-config-aac-config-sample-rate-hz", 0, "audioConfig-a2dp-config-config-aac-config.SampleRateHz (int32)")
+	cmd.Flags().Int32("audioConfig-a2dp-config-config-aac-config-channel-mode", 0, "audioConfig-a2dp-config-config-aac-config.ChannelMode (enum)")
+	cmd.Flags().Bool("audioConfig-a2dp-config-config-aac-config-variable-bit-rate-enabled", false, "audioConfig-a2dp-config-config-aac-config.VariableBitRateEnabled (bool)")
+	cmd.Flags().Uint8("audioConfig-a2dp-config-config-aac-config-bits-per-sample", 0, "audioConfig-a2dp-config-config-aac-config.BitsPerSample (byte)")
+	cmd.Flags().Bool("audioConfig-a2dp-config-config-aac-config-adaptive-bit-rate-supported", false, "audioConfig-a2dp-config-config-aac-config.AdaptiveBitRateSupported (bool)")
+	cmd.Flags().Int32("audioConfig-a2dp-config-config-ldac-config-sample-rate-hz", 0, "audioConfig-a2dp-config-config-ldac-config.SampleRateHz (int32)")
+	cmd.Flags().Int32("audioConfig-a2dp-config-config-ldac-config-channel-mode", 0, "audioConfig-a2dp-config-config-ldac-config.ChannelMode (enum)")
+	cmd.Flags().Int32("audioConfig-a2dp-config-config-ldac-config-quality-index", 0, "audioConfig-a2dp-config-config-ldac-config.QualityIndex (enum)")
+	cmd.Flags().Uint8("audioConfig-a2dp-config-config-ldac-config-bits-per-sample", 0, "audioConfig-a2dp-config-config-ldac-config.BitsPerSample (byte)")
+	cmd.Flags().Int32("audioConfig-a2dp-config-config-aptx-config-sample-rate-hz", 0, "audioConfig-a2dp-config-config-aptx-config.SampleRateHz (int32)")
+	cmd.Flags().Int32("audioConfig-a2dp-config-config-aptx-config-channel-mode", 0, "audioConfig-a2dp-config-config-aptx-config.ChannelMode (enum)")
+	cmd.Flags().Uint8("audioConfig-a2dp-config-config-aptx-config-bits-per-sample", 0, "audioConfig-a2dp-config-config-aptx-config.BitsPerSample (byte)")
+	cmd.Flags().Int32("audioConfig-a2dp-config-config-aptx-adaptive-config-sample-rate-hz", 0, "audioConfig-a2dp-config-config-aptx-adaptive-config.SampleRateHz (int32)")
+	cmd.Flags().Int32("audioConfig-a2dp-config-config-aptx-adaptive-config-channel-mode", 0, "audioConfig-a2dp-config-config-aptx-adaptive-config.ChannelMode (enum)")
+	cmd.Flags().Uint8("audioConfig-a2dp-config-config-aptx-adaptive-config-bits-per-sample", 0, "audioConfig-a2dp-config-config-aptx-adaptive-config.BitsPerSample (byte)")
+	cmd.Flags().Int32("audioConfig-a2dp-config-config-aptx-adaptive-config-aptx-mode", 0, "audioConfig-a2dp-config-config-aptx-adaptive-config.AptxMode (enum)")
+	cmd.Flags().String("audioConfig-a2dp-config-config-aptx-adaptive-config-sink-buffering-ms", "", "audioConfig-a2dp-config-config-aptx-adaptive-config-sink-buffering-ms (JSON)")
+	cmd.Flags().String("audioConfig-a2dp-config-config-aptx-adaptive-config-ttp", "", "audioConfig-a2dp-config-config-aptx-adaptive-config-ttp (JSON)")
+	cmd.Flags().Int32("audioConfig-a2dp-config-config-aptx-adaptive-config-input-mode", 0, "audioConfig-a2dp-config-config-aptx-adaptive-config.InputMode (enum)")
+	cmd.Flags().Int32("audioConfig-a2dp-config-config-aptx-adaptive-config-input-fade-duration-ms", 0, "audioConfig-a2dp-config-config-aptx-adaptive-config.InputFadeDurationMs (int32)")
+	cmd.Flags().String("audioConfig-a2dp-config-config-aptx-adaptive-config-aptx-adaptive-config-stream", "", "audioConfig-a2dp-config-config-aptx-adaptive-config.AptxAdaptiveConfigStream (hex bytes)")
+	cmd.Flags().Uint8("audioConfig-a2dp-config-config-lc3-config-pcm-bit-depth", 0, "audioConfig-a2dp-config-config-lc3-config.PcmBitDepth (byte)")
+	cmd.Flags().Int32("audioConfig-a2dp-config-config-lc3-config-sampling-frequency-hz", 0, "audioConfig-a2dp-config-config-lc3-config.SamplingFrequencyHz (int32)")
+	cmd.Flags().Int32("audioConfig-a2dp-config-config-lc3-config-frame-duration-us", 0, "audioConfig-a2dp-config-config-lc3-config.FrameDurationUs (int32)")
+	cmd.Flags().Int32("audioConfig-a2dp-config-config-lc3-config-octets-per-frame", 0, "audioConfig-a2dp-config-config-lc3-config.OctetsPerFrame (int32)")
+	cmd.Flags().Uint8("audioConfig-a2dp-config-config-lc3-config-blocks-per-sdu", 0, "audioConfig-a2dp-config-config-lc3-config.BlocksPerSdu (byte)")
+	cmd.Flags().Int32("audioConfig-a2dp-config-config-lc3-config-channel-mode", 0, "audioConfig-a2dp-config-config-lc3-config.ChannelMode (enum)")
+	cmd.Flags().Int32("audioConfig-a2dp-config-config-vendor-config-vendor-id", 0, "audioConfig-a2dp-config-config-vendor-config.VendorId (int32)")
+	cmd.Flags().Uint16("audioConfig-a2dp-config-config-vendor-config-codec-id", 0, "audioConfig-a2dp-config-config-vendor-config.CodecId (uint16)")
+	cmd.Flags().String("audioConfig-a2dp-config-config-vendor-config-codec-config", "", "audioConfig-a2dp-config-config-vendor-config.CodecConfig (JSON)")
+	cmd.Flags().Uint8("audioConfig-a2dp-config-config-opus-config-pcm-bit-depth", 0, "audioConfig-a2dp-config-config-opus-config.PcmBitDepth (byte)")
+	cmd.Flags().Int32("audioConfig-a2dp-config-config-opus-config-sampling-frequency-hz", 0, "audioConfig-a2dp-config-config-opus-config.SamplingFrequencyHz (int32)")
+	cmd.Flags().Int32("audioConfig-a2dp-config-config-opus-config-frame-duration-us", 0, "audioConfig-a2dp-config-config-opus-config.FrameDurationUs (int32)")
+	cmd.Flags().Int32("audioConfig-a2dp-config-config-opus-config-octets-per-frame", 0, "audioConfig-a2dp-config-config-opus-config.OctetsPerFrame (int32)")
+	cmd.Flags().Uint8("audioConfig-a2dp-config-config-opus-config-blocks-per-sdu", 0, "audioConfig-a2dp-config-config-opus-config.BlocksPerSdu (byte)")
+	cmd.Flags().Int32("audioConfig-a2dp-config-config-opus-config-channel-mode", 0, "audioConfig-a2dp-config-config-opus-config.ChannelMode (enum)")
 	cmd.Flags().Int32("audioConfig-le-audio-config-codec-type", 0, "audioConfig-le-audio-config.CodecType (enum)")
 	cmd.Flags().String("audioConfig-le-audio-config-stream-map", "", "audioConfig-le-audio-config.StreamMap (JSON)")
 	cmd.Flags().Int32("audioConfig-le-audio-config-peer-delay-us", 0, "audioConfig-le-audio-config.PeerDelayUs (int32)")
+	cmd.Flags().Int32("audioConfig-le-audio-config-le-audio-codec-config-tag", 0, "audioConfig-le-audio-config-le-audio-codec-config.Tag (enum)")
 	cmd.Flags().Uint8("audioConfig-le-audio-config-le-audio-codec-config-lc3-config-pcm-bit-depth", 0, "audioConfig-le-audio-config-le-audio-codec-config-lc3-config.PcmBitDepth (byte)")
 	cmd.Flags().Int32("audioConfig-le-audio-config-le-audio-codec-config-lc3-config-sampling-frequency-hz", 0, "audioConfig-le-audio-config-le-audio-codec-config-lc3-config.SamplingFrequencyHz (int32)")
 	cmd.Flags().Int32("audioConfig-le-audio-config-le-audio-codec-config-lc3-config-frame-duration-us", 0, "audioConfig-le-audio-config-le-audio-codec-config-lc3-config.FrameDurationUs (int32)")
 	cmd.Flags().Int32("audioConfig-le-audio-config-le-audio-codec-config-lc3-config-octets-per-frame", 0, "audioConfig-le-audio-config-le-audio-codec-config-lc3-config.OctetsPerFrame (int32)")
 	cmd.Flags().Uint8("audioConfig-le-audio-config-le-audio-codec-config-lc3-config-blocks-per-sdu", 0, "audioConfig-le-audio-config-le-audio-codec-config-lc3-config.BlocksPerSdu (byte)")
 	cmd.Flags().Int32("audioConfig-le-audio-config-le-audio-codec-config-lc3-config-channel-mode", 0, "audioConfig-le-audio-config-le-audio-codec-config-lc3-config.ChannelMode (enum)")
-	cmd.Flags().String("audioConfig-le-audio-config-le-audio-codec-config-vendor-config", "", "audioConfig-le-audio-config-le-audio-codec-config.VendorConfig (JSON)")
+	cmd.Flags().String("audioConfig-le-audio-config-le-audio-codec-config-vendor-config-extension", "", "audioConfig-le-audio-config-le-audio-codec-config-vendor-config.Extension (JSON)")
 	cmd.Flags().Uint8("audioConfig-le-audio-config-le-audio-codec-config-aptx-adaptive-le-config-pcm-bit-depth", 0, "audioConfig-le-audio-config-le-audio-codec-config-aptx-adaptive-le-config.PcmBitDepth (byte)")
 	cmd.Flags().Int32("audioConfig-le-audio-config-le-audio-codec-config-aptx-adaptive-le-config-sampling-frequency-hz", 0, "audioConfig-le-audio-config-le-audio-codec-config-aptx-adaptive-le-config.SamplingFrequencyHz (int32)")
 	cmd.Flags().Int32("audioConfig-le-audio-config-le-audio-codec-config-aptx-adaptive-le-config-frame-duration-us", 0, "audioConfig-le-audio-config-le-audio-codec-config-aptx-adaptive-le-config.FrameDurationUs (int32)")
@@ -926,17 +1155,21 @@ func newCmdAndroidHardwareBluetoothAudioIBluetoothAudioProvider_UpdateAudioConfi
 	cmd.Flags().String("audioConfig-le-audio-config-vendor-specific-metadata", "", "audioConfig-le-audio-config.VendorSpecificMetadata (hex bytes)")
 	cmd.Flags().Int32("audioConfig-le-audio-broadcast-config-codec-type", 0, "audioConfig-le-audio-broadcast-config.CodecType (enum)")
 	cmd.Flags().String("audioConfig-le-audio-broadcast-config-stream-map", "", "audioConfig-le-audio-broadcast-config.StreamMap (JSON)")
-	cmd.Flags().String("audioConfig-hfp-config-codec-id-a2dp", "", "audioConfig-hfp-config-codec-id.A2dp (JSON)")
-	cmd.Flags().String("audioConfig-hfp-config-codec-id-core", "", "audioConfig-hfp-config-codec-id.Core (JSON)")
-	cmd.Flags().String("audioConfig-hfp-config-codec-id-vendor", "", "audioConfig-hfp-config-codec-id.Vendor (JSON)")
+	cmd.Flags().Int32("audioConfig-hfp-config-codec-id-tag", 0, "audioConfig-hfp-config-codec-id.Tag (enum)")
+	cmd.Flags().Int32("audioConfig-hfp-config-codec-id-a2dp", 0, "audioConfig-hfp-config-codec-id.A2dp (enum)")
+	cmd.Flags().Int32("audioConfig-hfp-config-codec-id-core", 0, "audioConfig-hfp-config-codec-id.Core (enum)")
+	cmd.Flags().Int32("audioConfig-hfp-config-codec-id-vendor-id", 0, "audioConfig-hfp-config-codec-id-vendor.Id (int32)")
+	cmd.Flags().Int32("audioConfig-hfp-config-codec-id-vendor-codec-id", 0, "audioConfig-hfp-config-codec-id-vendor.CodecId (int32)")
 	cmd.Flags().Int32("audioConfig-hfp-config-connection-handle", 0, "audioConfig-hfp-config.ConnectionHandle (int32)")
 	cmd.Flags().Bool("audioConfig-hfp-config-nrec", false, "audioConfig-hfp-config.Nrec (bool)")
 	cmd.Flags().Bool("audioConfig-hfp-config-controller-codec", false, "audioConfig-hfp-config.ControllerCodec (bool)")
 	cmd.Flags().Int32("audioConfig-a2dp-peer-mtu", 0, "audioConfig-a2dp.PeerMtu (int32)")
 	cmd.Flags().String("audioConfig-a2dp-cp-header-scmst", "", "audioConfig-a2dp.CpHeaderScmst (hex bytes)")
-	cmd.Flags().String("audioConfig-a2dp-codec-id-a2dp", "", "audioConfig-a2dp-codec-id.A2dp (JSON)")
-	cmd.Flags().String("audioConfig-a2dp-codec-id-core", "", "audioConfig-a2dp-codec-id.Core (JSON)")
-	cmd.Flags().String("audioConfig-a2dp-codec-id-vendor", "", "audioConfig-a2dp-codec-id.Vendor (JSON)")
+	cmd.Flags().Int32("audioConfig-a2dp-codec-id-tag", 0, "audioConfig-a2dp-codec-id.Tag (enum)")
+	cmd.Flags().Int32("audioConfig-a2dp-codec-id-a2dp", 0, "audioConfig-a2dp-codec-id.A2dp (enum)")
+	cmd.Flags().Int32("audioConfig-a2dp-codec-id-core", 0, "audioConfig-a2dp-codec-id.Core (enum)")
+	cmd.Flags().Int32("audioConfig-a2dp-codec-id-vendor-id", 0, "audioConfig-a2dp-codec-id-vendor.Id (int32)")
+	cmd.Flags().Int32("audioConfig-a2dp-codec-id-vendor-codec-id", 0, "audioConfig-a2dp-codec-id-vendor.CodecId (int32)")
 	cmd.Flags().String("audioConfig-a2dp-configuration", "", "audioConfig-a2dp.Configuration (hex bytes)")
 
 	return cmd
@@ -1019,21 +1252,14 @@ func newCmdAndroidHardwareBluetoothAudioIBluetoothAudioProvider_ParseA2dpConfigu
 			svcProxy := audio.NewBluetoothAudioProviderProxy(svc)
 
 			var flagCodecId audio.CodecId
-			if _codecId_a2dp, _ := cmd.Flags().GetString("codecId-a2dp"); _codecId_a2dp != "" {
-				if _err := json.Unmarshal([]byte(_codecId_a2dp), &flagCodecId.A2dp); _err != nil {
-					return fmt.Errorf("invalid JSON for codecId-a2dp: %w", _err)
-				}
-			}
-			if _codecId_core, _ := cmd.Flags().GetString("codecId-core"); _codecId_core != "" {
-				if _err := json.Unmarshal([]byte(_codecId_core), &flagCodecId.Core); _err != nil {
-					return fmt.Errorf("invalid JSON for codecId-core: %w", _err)
-				}
-			}
-			if _codecId_vendor, _ := cmd.Flags().GetString("codecId-vendor"); _codecId_vendor != "" {
-				if _err := json.Unmarshal([]byte(_codecId_vendor), &flagCodecId.Vendor); _err != nil {
-					return fmt.Errorf("invalid JSON for codecId-vendor: %w", _err)
-				}
-			}
+			_codecId_tag, _ := cmd.Flags().GetInt32("codecId-tag")
+			flagCodecId.Tag = audio.CodecIdTag(_codecId_tag)
+			_codecId_a2dp, _ := cmd.Flags().GetInt32("codecId-a2dp")
+			flagCodecId.A2dp = audio.CodecIdA2dp(_codecId_a2dp)
+			_codecId_core, _ := cmd.Flags().GetInt32("codecId-core")
+			flagCodecId.Core = audio.CodecIdCore(_codecId_core)
+			flagCodecId.Vendor.Id, _ = cmd.Flags().GetInt32("codecId-vendor-id")
+			flagCodecId.Vendor.CodecId, _ = cmd.Flags().GetInt32("codecId-vendor-codec-id")
 
 			flagConfigurationHex, err := cmd.Flags().GetString("configuration")
 			if err != nil {
@@ -1058,9 +1284,11 @@ func newCmdAndroidHardwareBluetoothAudioIBluetoothAudioProvider_ParseA2dpConfigu
 	}
 
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
-	cmd.Flags().String("codecId-a2dp", "", "codecId.A2dp (JSON)")
-	cmd.Flags().String("codecId-core", "", "codecId.Core (JSON)")
-	cmd.Flags().String("codecId-vendor", "", "codecId.Vendor (JSON)")
+	cmd.Flags().Int32("codecId-tag", 0, "codecId.Tag (enum)")
+	cmd.Flags().Int32("codecId-a2dp", 0, "codecId.A2dp (enum)")
+	cmd.Flags().Int32("codecId-core", 0, "codecId.Core (enum)")
+	cmd.Flags().Int32("codecId-vendor-id", 0, "codecId-vendor.Id (int32)")
+	cmd.Flags().Int32("codecId-vendor-codec-id", 0, "codecId-vendor.CodecId (int32)")
 	cmd.Flags().String("configuration", "", "configuration (hex bytes)")
 	_ = cmd.MarkFlagRequired("configuration")
 
@@ -1113,21 +1341,14 @@ func newCmdAndroidHardwareBluetoothAudioIBluetoothAudioProvider_GetA2dpConfigura
 				flagHint.BdAddr = _decoded
 			}
 			flagHint.AudioContext.Bitmask, _ = cmd.Flags().GetInt32("hint-audio-context-bitmask")
-			if _hint_codec_id_a2dp, _ := cmd.Flags().GetString("hint-codec-id-a2dp"); _hint_codec_id_a2dp != "" {
-				if _err := json.Unmarshal([]byte(_hint_codec_id_a2dp), &flagHint.CodecId.A2dp); _err != nil {
-					return fmt.Errorf("invalid JSON for hint-codec-id-a2dp: %w", _err)
-				}
-			}
-			if _hint_codec_id_core, _ := cmd.Flags().GetString("hint-codec-id-core"); _hint_codec_id_core != "" {
-				if _err := json.Unmarshal([]byte(_hint_codec_id_core), &flagHint.CodecId.Core); _err != nil {
-					return fmt.Errorf("invalid JSON for hint-codec-id-core: %w", _err)
-				}
-			}
-			if _hint_codec_id_vendor, _ := cmd.Flags().GetString("hint-codec-id-vendor"); _hint_codec_id_vendor != "" {
-				if _err := json.Unmarshal([]byte(_hint_codec_id_vendor), &flagHint.CodecId.Vendor); _err != nil {
-					return fmt.Errorf("invalid JSON for hint-codec-id-vendor: %w", _err)
-				}
-			}
+			_hint_codec_id_tag, _ := cmd.Flags().GetInt32("hint-codec-id-tag")
+			flagHint.CodecId.Tag = audio.CodecIdTag(_hint_codec_id_tag)
+			_hint_codec_id_a2dp, _ := cmd.Flags().GetInt32("hint-codec-id-a2dp")
+			flagHint.CodecId.A2dp = audio.CodecIdA2dp(_hint_codec_id_a2dp)
+			_hint_codec_id_core, _ := cmd.Flags().GetInt32("hint-codec-id-core")
+			flagHint.CodecId.Core = audio.CodecIdCore(_hint_codec_id_core)
+			flagHint.CodecId.Vendor.Id, _ = cmd.Flags().GetInt32("hint-codec-id-vendor-id")
+			flagHint.CodecId.Vendor.CodecId, _ = cmd.Flags().GetInt32("hint-codec-id-vendor-codec-id")
 			_hint_codec_parameters_channel_mode, _ := cmd.Flags().GetInt32("hint-codec-parameters-channel-mode")
 			flagHint.CodecParameters.ChannelMode = audio.ChannelMode(_hint_codec_parameters_channel_mode)
 			flagHint.CodecParameters.SamplingFrequencyHz, _ = cmd.Flags().GetInt32("hint-codec-parameters-sampling-frequency-hz")
@@ -1161,9 +1382,11 @@ func newCmdAndroidHardwareBluetoothAudioIBluetoothAudioProvider_GetA2dpConfigura
 	_ = cmd.MarkFlagRequired("remoteA2dpCapabilities")
 	cmd.Flags().String("hint-bd-addr", "", "hint.BdAddr (hex bytes)")
 	cmd.Flags().Int32("hint-audio-context-bitmask", 0, "hint-audio-context.Bitmask (int32)")
-	cmd.Flags().String("hint-codec-id-a2dp", "", "hint-codec-id.A2dp (JSON)")
-	cmd.Flags().String("hint-codec-id-core", "", "hint-codec-id.Core (JSON)")
-	cmd.Flags().String("hint-codec-id-vendor", "", "hint-codec-id.Vendor (JSON)")
+	cmd.Flags().Int32("hint-codec-id-tag", 0, "hint-codec-id.Tag (enum)")
+	cmd.Flags().Int32("hint-codec-id-a2dp", 0, "hint-codec-id.A2dp (enum)")
+	cmd.Flags().Int32("hint-codec-id-core", 0, "hint-codec-id.Core (enum)")
+	cmd.Flags().Int32("hint-codec-id-vendor-id", 0, "hint-codec-id-vendor.Id (int32)")
+	cmd.Flags().Int32("hint-codec-id-vendor-codec-id", 0, "hint-codec-id-vendor.CodecId (int32)")
 	cmd.Flags().Int32("hint-codec-parameters-channel-mode", 0, "hint-codec-parameters.ChannelMode (enum)")
 	cmd.Flags().Int32("hint-codec-parameters-sampling-frequency-hz", 0, "hint-codec-parameters.SamplingFrequencyHz (int32)")
 	cmd.Flags().Int32("hint-codec-parameters-bitdepth", 0, "hint-codec-parameters.Bitdepth (int32)")
@@ -1203,21 +1426,14 @@ func newCmdAndroidHardwareBluetoothAudioIBluetoothAudioProvider_SetCodecPriority
 			svcProxy := audio.NewBluetoothAudioProviderProxy(svc)
 
 			var flagCodecId audio.CodecId
-			if _codecId_a2dp, _ := cmd.Flags().GetString("codecId-a2dp"); _codecId_a2dp != "" {
-				if _err := json.Unmarshal([]byte(_codecId_a2dp), &flagCodecId.A2dp); _err != nil {
-					return fmt.Errorf("invalid JSON for codecId-a2dp: %w", _err)
-				}
-			}
-			if _codecId_core, _ := cmd.Flags().GetString("codecId-core"); _codecId_core != "" {
-				if _err := json.Unmarshal([]byte(_codecId_core), &flagCodecId.Core); _err != nil {
-					return fmt.Errorf("invalid JSON for codecId-core: %w", _err)
-				}
-			}
-			if _codecId_vendor, _ := cmd.Flags().GetString("codecId-vendor"); _codecId_vendor != "" {
-				if _err := json.Unmarshal([]byte(_codecId_vendor), &flagCodecId.Vendor); _err != nil {
-					return fmt.Errorf("invalid JSON for codecId-vendor: %w", _err)
-				}
-			}
+			_codecId_tag, _ := cmd.Flags().GetInt32("codecId-tag")
+			flagCodecId.Tag = audio.CodecIdTag(_codecId_tag)
+			_codecId_a2dp, _ := cmd.Flags().GetInt32("codecId-a2dp")
+			flagCodecId.A2dp = audio.CodecIdA2dp(_codecId_a2dp)
+			_codecId_core, _ := cmd.Flags().GetInt32("codecId-core")
+			flagCodecId.Core = audio.CodecIdCore(_codecId_core)
+			flagCodecId.Vendor.Id, _ = cmd.Flags().GetInt32("codecId-vendor-id")
+			flagCodecId.Vendor.CodecId, _ = cmd.Flags().GetInt32("codecId-vendor-codec-id")
 
 			flagPriority, err := cmd.Flags().GetInt32("priority")
 			if err != nil {
@@ -1237,11 +1453,613 @@ func newCmdAndroidHardwareBluetoothAudioIBluetoothAudioProvider_SetCodecPriority
 	}
 
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
-	cmd.Flags().String("codecId-a2dp", "", "codecId.A2dp (JSON)")
-	cmd.Flags().String("codecId-core", "", "codecId.Core (JSON)")
-	cmd.Flags().String("codecId-vendor", "", "codecId.Vendor (JSON)")
+	cmd.Flags().Int32("codecId-tag", 0, "codecId.Tag (enum)")
+	cmd.Flags().Int32("codecId-a2dp", 0, "codecId.A2dp (enum)")
+	cmd.Flags().Int32("codecId-core", 0, "codecId.Core (enum)")
+	cmd.Flags().Int32("codecId-vendor-id", 0, "codecId-vendor.Id (int32)")
+	cmd.Flags().Int32("codecId-vendor-codec-id", 0, "codecId-vendor.CodecId (int32)")
 	cmd.Flags().Int32("priority", 0, "priority (int32)")
 	_ = cmd.MarkFlagRequired("priority")
+
+	return cmd
+}
+
+func newCmdAndroidHardwareBluetoothAudioIBluetoothAudioProvider_GetLeAudioAseConfiguration() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "get-le-audio-ase-configuration",
+		Short: "Call GetLeAudioAseConfiguration(remoteSinkAudioCapabilities []IBluetoothAudioProviderLeAudioDeviceCapabilities, remoteSourceAudioCapabilities []IBluetoothAudioProviderLeAudioDeviceCapabilities, requirements []IBluetoothAudioProviderLeAudioConfigurationRequirement) -> []IBluetoothAudioProviderLeAudioAseConfigurationSetting",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.hardware.bluetooth.audio.IBluetoothAudioProvider")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := audio.NewBluetoothAudioProviderProxy(svc)
+
+			flagRemoteSinkAudioCapabilitiesJSON, err := cmd.Flags().GetString("remoteSinkAudioCapabilities")
+			if err != nil {
+				return fmt.Errorf("reading flag remoteSinkAudioCapabilities: %w", err)
+			}
+			var flagRemoteSinkAudioCapabilities []audio.IBluetoothAudioProviderLeAudioDeviceCapabilities
+			if flagRemoteSinkAudioCapabilitiesJSON != "" {
+				if err := json.Unmarshal([]byte(flagRemoteSinkAudioCapabilitiesJSON), &flagRemoteSinkAudioCapabilities); err != nil {
+					return fmt.Errorf("invalid JSON for remoteSinkAudioCapabilities: %w", err)
+				}
+			}
+
+			flagRemoteSourceAudioCapabilitiesJSON, err := cmd.Flags().GetString("remoteSourceAudioCapabilities")
+			if err != nil {
+				return fmt.Errorf("reading flag remoteSourceAudioCapabilities: %w", err)
+			}
+			var flagRemoteSourceAudioCapabilities []audio.IBluetoothAudioProviderLeAudioDeviceCapabilities
+			if flagRemoteSourceAudioCapabilitiesJSON != "" {
+				if err := json.Unmarshal([]byte(flagRemoteSourceAudioCapabilitiesJSON), &flagRemoteSourceAudioCapabilities); err != nil {
+					return fmt.Errorf("invalid JSON for remoteSourceAudioCapabilities: %w", err)
+				}
+			}
+
+			flagRequirementsJSON, err := cmd.Flags().GetString("requirements")
+			if err != nil {
+				return fmt.Errorf("reading flag requirements: %w", err)
+			}
+			var flagRequirements []audio.IBluetoothAudioProviderLeAudioConfigurationRequirement
+			if flagRequirementsJSON != "" {
+				if err := json.Unmarshal([]byte(flagRequirementsJSON), &flagRequirements); err != nil {
+					return fmt.Errorf("invalid JSON for requirements: %w", err)
+				}
+			}
+
+			result, err := svcProxy.GetLeAudioAseConfiguration(ctx, flagRemoteSinkAudioCapabilities, flagRemoteSourceAudioCapabilities, flagRequirements)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("remoteSinkAudioCapabilities", "", "remoteSinkAudioCapabilities (JSON []IBluetoothAudioProviderLeAudioDeviceCapabilities)")
+	_ = cmd.MarkFlagRequired("remoteSinkAudioCapabilities")
+	cmd.Flags().String("remoteSourceAudioCapabilities", "", "remoteSourceAudioCapabilities (JSON []IBluetoothAudioProviderLeAudioDeviceCapabilities)")
+	_ = cmd.MarkFlagRequired("remoteSourceAudioCapabilities")
+	cmd.Flags().String("requirements", "", "requirements (JSON []IBluetoothAudioProviderLeAudioConfigurationRequirement)")
+	_ = cmd.MarkFlagRequired("requirements")
+
+	return cmd
+}
+
+func newCmdAndroidHardwareBluetoothAudioIBluetoothAudioProvider_GetLeAudioAseQosConfiguration() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "get-le-audio-ase-qos-configuration",
+		Short: "Call GetLeAudioAseQosConfiguration(qosRequirement IBluetoothAudioProviderLeAudioAseQosConfigurationRequirement) -> IBluetoothAudioProviderLeAudioAseQosConfigurationPair",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.hardware.bluetooth.audio.IBluetoothAudioProvider")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := audio.NewBluetoothAudioProviderProxy(svc)
+
+			var flagQosRequirement audio.IBluetoothAudioProviderLeAudioAseQosConfigurationRequirement
+			flagQosRequirement.AudioContext.Bitmask, _ = cmd.Flags().GetInt32("qosRequirement-audio-context-bitmask")
+			_qosRequirement_sink_ase_qos_requirement_framing, _ := cmd.Flags().GetInt32("qosRequirement-sink-ase-qos-requirement-framing")
+			flagQosRequirement.SinkAseQosRequirement.Framing = audio.IBluetoothAudioProviderFraming(_qosRequirement_sink_ase_qos_requirement_framing)
+			if _qosRequirement_sink_ase_qos_requirement_preferred_phy, _ := cmd.Flags().GetString("qosRequirement-sink-ase-qos-requirement-preferred-phy"); _qosRequirement_sink_ase_qos_requirement_preferred_phy != "" {
+				if _err := json.Unmarshal([]byte(_qosRequirement_sink_ase_qos_requirement_preferred_phy), &flagQosRequirement.SinkAseQosRequirement.PreferredPhy); _err != nil {
+					return fmt.Errorf("invalid JSON for qosRequirement-sink-ase-qos-requirement-preferred-phy: %w", _err)
+				}
+			}
+			flagQosRequirement.SinkAseQosRequirement.PreferredRetransmissionNum, _ = cmd.Flags().GetInt32("qosRequirement-sink-ase-qos-requirement-preferred-retransmission-num")
+			flagQosRequirement.SinkAseQosRequirement.MaxTransportLatencyMs, _ = cmd.Flags().GetInt32("qosRequirement-sink-ase-qos-requirement-max-transport-latency-ms")
+			flagQosRequirement.SinkAseQosRequirement.PresentationDelayMinUs, _ = cmd.Flags().GetInt32("qosRequirement-sink-ase-qos-requirement-presentation-delay-min-us")
+			flagQosRequirement.SinkAseQosRequirement.PresentationDelayMaxUs, _ = cmd.Flags().GetInt32("qosRequirement-sink-ase-qos-requirement-presentation-delay-max-us")
+			flagQosRequirement.SinkAseQosRequirement.PreferredPresentationDelayMinUs, _ = cmd.Flags().GetInt32("qosRequirement-sink-ase-qos-requirement-preferred-presentation-delay-min-us")
+			flagQosRequirement.SinkAseQosRequirement.PreferredPresentationDelayMaxUs, _ = cmd.Flags().GetInt32("qosRequirement-sink-ase-qos-requirement-preferred-presentation-delay-max-us")
+			_qosRequirement_sink_ase_qos_requirement_ase_configuration_target_latency, _ := cmd.Flags().GetInt32("qosRequirement-sink-ase-qos-requirement-ase-configuration-target-latency")
+			flagQosRequirement.SinkAseQosRequirement.AseConfiguration.TargetLatency = audio.LeAudioAseConfigurationTargetLatency(_qosRequirement_sink_ase_qos_requirement_ase_configuration_target_latency)
+			_qosRequirement_sink_ase_qos_requirement_ase_configuration_target_phy, _ := cmd.Flags().GetInt32("qosRequirement-sink-ase-qos-requirement-ase-configuration-target-phy")
+			flagQosRequirement.SinkAseQosRequirement.AseConfiguration.TargetPhy = audio.Phy(_qosRequirement_sink_ase_qos_requirement_ase_configuration_target_phy)
+			_qosRequirement_sink_ase_qos_requirement_ase_configuration_codec_id_tag, _ := cmd.Flags().GetInt32("qosRequirement-sink-ase-qos-requirement-ase-configuration-codec-id-tag")
+			flagQosRequirement.SinkAseQosRequirement.AseConfiguration.CodecId.Tag = audio.CodecIdTag(_qosRequirement_sink_ase_qos_requirement_ase_configuration_codec_id_tag)
+			_qosRequirement_sink_ase_qos_requirement_ase_configuration_codec_id_a2dp, _ := cmd.Flags().GetInt32("qosRequirement-sink-ase-qos-requirement-ase-configuration-codec-id-a2dp")
+			flagQosRequirement.SinkAseQosRequirement.AseConfiguration.CodecId.A2dp = audio.CodecIdA2dp(_qosRequirement_sink_ase_qos_requirement_ase_configuration_codec_id_a2dp)
+			_qosRequirement_sink_ase_qos_requirement_ase_configuration_codec_id_core, _ := cmd.Flags().GetInt32("qosRequirement-sink-ase-qos-requirement-ase-configuration-codec-id-core")
+			flagQosRequirement.SinkAseQosRequirement.AseConfiguration.CodecId.Core = audio.CodecIdCore(_qosRequirement_sink_ase_qos_requirement_ase_configuration_codec_id_core)
+			if _qosRequirement_sink_ase_qos_requirement_ase_configuration_codec_id_vendor, _ := cmd.Flags().GetString("qosRequirement-sink-ase-qos-requirement-ase-configuration-codec-id-vendor"); _qosRequirement_sink_ase_qos_requirement_ase_configuration_codec_id_vendor != "" {
+				if _err := json.Unmarshal([]byte(_qosRequirement_sink_ase_qos_requirement_ase_configuration_codec_id_vendor), &flagQosRequirement.SinkAseQosRequirement.AseConfiguration.CodecId.Vendor); _err != nil {
+					return fmt.Errorf("invalid JSON for qosRequirement-sink-ase-qos-requirement-ase-configuration-codec-id-vendor: %w", _err)
+				}
+			}
+			if _qosRequirement_sink_ase_qos_requirement_ase_configuration_codec_configuration, _ := cmd.Flags().GetString("qosRequirement-sink-ase-qos-requirement-ase-configuration-codec-configuration"); _qosRequirement_sink_ase_qos_requirement_ase_configuration_codec_configuration != "" {
+				if _err := json.Unmarshal([]byte(_qosRequirement_sink_ase_qos_requirement_ase_configuration_codec_configuration), &flagQosRequirement.SinkAseQosRequirement.AseConfiguration.CodecConfiguration); _err != nil {
+					return fmt.Errorf("invalid JSON for qosRequirement-sink-ase-qos-requirement-ase-configuration-codec-configuration: %w", _err)
+				}
+			}
+			if _qosRequirement_sink_ase_qos_requirement_ase_configuration_vendor_codec_configuration, _ := cmd.Flags().GetString("qosRequirement-sink-ase-qos-requirement-ase-configuration-vendor-codec-configuration"); _qosRequirement_sink_ase_qos_requirement_ase_configuration_vendor_codec_configuration != "" {
+				_decoded, _err := hex.DecodeString(_qosRequirement_sink_ase_qos_requirement_ase_configuration_vendor_codec_configuration)
+				if _err != nil {
+					return fmt.Errorf("invalid hex for qosRequirement-sink-ase-qos-requirement-ase-configuration-vendor-codec-configuration: %w", _err)
+				}
+				flagQosRequirement.SinkAseQosRequirement.AseConfiguration.VendorCodecConfiguration = _decoded
+			}
+			if _qosRequirement_sink_ase_qos_requirement_ase_configuration_metadata, _ := cmd.Flags().GetString("qosRequirement-sink-ase-qos-requirement-ase-configuration-metadata"); _qosRequirement_sink_ase_qos_requirement_ase_configuration_metadata != "" {
+				if _err := json.Unmarshal([]byte(_qosRequirement_sink_ase_qos_requirement_ase_configuration_metadata), &flagQosRequirement.SinkAseQosRequirement.AseConfiguration.Metadata); _err != nil {
+					return fmt.Errorf("invalid JSON for qosRequirement-sink-ase-qos-requirement-ase-configuration-metadata: %w", _err)
+				}
+			}
+			_qosRequirement_source_ase_qos_requirement_framing, _ := cmd.Flags().GetInt32("qosRequirement-source-ase-qos-requirement-framing")
+			flagQosRequirement.SourceAseQosRequirement.Framing = audio.IBluetoothAudioProviderFraming(_qosRequirement_source_ase_qos_requirement_framing)
+			if _qosRequirement_source_ase_qos_requirement_preferred_phy, _ := cmd.Flags().GetString("qosRequirement-source-ase-qos-requirement-preferred-phy"); _qosRequirement_source_ase_qos_requirement_preferred_phy != "" {
+				if _err := json.Unmarshal([]byte(_qosRequirement_source_ase_qos_requirement_preferred_phy), &flagQosRequirement.SourceAseQosRequirement.PreferredPhy); _err != nil {
+					return fmt.Errorf("invalid JSON for qosRequirement-source-ase-qos-requirement-preferred-phy: %w", _err)
+				}
+			}
+			flagQosRequirement.SourceAseQosRequirement.PreferredRetransmissionNum, _ = cmd.Flags().GetInt32("qosRequirement-source-ase-qos-requirement-preferred-retransmission-num")
+			flagQosRequirement.SourceAseQosRequirement.MaxTransportLatencyMs, _ = cmd.Flags().GetInt32("qosRequirement-source-ase-qos-requirement-max-transport-latency-ms")
+			flagQosRequirement.SourceAseQosRequirement.PresentationDelayMinUs, _ = cmd.Flags().GetInt32("qosRequirement-source-ase-qos-requirement-presentation-delay-min-us")
+			flagQosRequirement.SourceAseQosRequirement.PresentationDelayMaxUs, _ = cmd.Flags().GetInt32("qosRequirement-source-ase-qos-requirement-presentation-delay-max-us")
+			flagQosRequirement.SourceAseQosRequirement.PreferredPresentationDelayMinUs, _ = cmd.Flags().GetInt32("qosRequirement-source-ase-qos-requirement-preferred-presentation-delay-min-us")
+			flagQosRequirement.SourceAseQosRequirement.PreferredPresentationDelayMaxUs, _ = cmd.Flags().GetInt32("qosRequirement-source-ase-qos-requirement-preferred-presentation-delay-max-us")
+			_qosRequirement_source_ase_qos_requirement_ase_configuration_target_latency, _ := cmd.Flags().GetInt32("qosRequirement-source-ase-qos-requirement-ase-configuration-target-latency")
+			flagQosRequirement.SourceAseQosRequirement.AseConfiguration.TargetLatency = audio.LeAudioAseConfigurationTargetLatency(_qosRequirement_source_ase_qos_requirement_ase_configuration_target_latency)
+			_qosRequirement_source_ase_qos_requirement_ase_configuration_target_phy, _ := cmd.Flags().GetInt32("qosRequirement-source-ase-qos-requirement-ase-configuration-target-phy")
+			flagQosRequirement.SourceAseQosRequirement.AseConfiguration.TargetPhy = audio.Phy(_qosRequirement_source_ase_qos_requirement_ase_configuration_target_phy)
+			_qosRequirement_source_ase_qos_requirement_ase_configuration_codec_id_tag, _ := cmd.Flags().GetInt32("qosRequirement-source-ase-qos-requirement-ase-configuration-codec-id-tag")
+			flagQosRequirement.SourceAseQosRequirement.AseConfiguration.CodecId.Tag = audio.CodecIdTag(_qosRequirement_source_ase_qos_requirement_ase_configuration_codec_id_tag)
+			_qosRequirement_source_ase_qos_requirement_ase_configuration_codec_id_a2dp, _ := cmd.Flags().GetInt32("qosRequirement-source-ase-qos-requirement-ase-configuration-codec-id-a2dp")
+			flagQosRequirement.SourceAseQosRequirement.AseConfiguration.CodecId.A2dp = audio.CodecIdA2dp(_qosRequirement_source_ase_qos_requirement_ase_configuration_codec_id_a2dp)
+			_qosRequirement_source_ase_qos_requirement_ase_configuration_codec_id_core, _ := cmd.Flags().GetInt32("qosRequirement-source-ase-qos-requirement-ase-configuration-codec-id-core")
+			flagQosRequirement.SourceAseQosRequirement.AseConfiguration.CodecId.Core = audio.CodecIdCore(_qosRequirement_source_ase_qos_requirement_ase_configuration_codec_id_core)
+			if _qosRequirement_source_ase_qos_requirement_ase_configuration_codec_id_vendor, _ := cmd.Flags().GetString("qosRequirement-source-ase-qos-requirement-ase-configuration-codec-id-vendor"); _qosRequirement_source_ase_qos_requirement_ase_configuration_codec_id_vendor != "" {
+				if _err := json.Unmarshal([]byte(_qosRequirement_source_ase_qos_requirement_ase_configuration_codec_id_vendor), &flagQosRequirement.SourceAseQosRequirement.AseConfiguration.CodecId.Vendor); _err != nil {
+					return fmt.Errorf("invalid JSON for qosRequirement-source-ase-qos-requirement-ase-configuration-codec-id-vendor: %w", _err)
+				}
+			}
+			if _qosRequirement_source_ase_qos_requirement_ase_configuration_codec_configuration, _ := cmd.Flags().GetString("qosRequirement-source-ase-qos-requirement-ase-configuration-codec-configuration"); _qosRequirement_source_ase_qos_requirement_ase_configuration_codec_configuration != "" {
+				if _err := json.Unmarshal([]byte(_qosRequirement_source_ase_qos_requirement_ase_configuration_codec_configuration), &flagQosRequirement.SourceAseQosRequirement.AseConfiguration.CodecConfiguration); _err != nil {
+					return fmt.Errorf("invalid JSON for qosRequirement-source-ase-qos-requirement-ase-configuration-codec-configuration: %w", _err)
+				}
+			}
+			if _qosRequirement_source_ase_qos_requirement_ase_configuration_vendor_codec_configuration, _ := cmd.Flags().GetString("qosRequirement-source-ase-qos-requirement-ase-configuration-vendor-codec-configuration"); _qosRequirement_source_ase_qos_requirement_ase_configuration_vendor_codec_configuration != "" {
+				_decoded, _err := hex.DecodeString(_qosRequirement_source_ase_qos_requirement_ase_configuration_vendor_codec_configuration)
+				if _err != nil {
+					return fmt.Errorf("invalid hex for qosRequirement-source-ase-qos-requirement-ase-configuration-vendor-codec-configuration: %w", _err)
+				}
+				flagQosRequirement.SourceAseQosRequirement.AseConfiguration.VendorCodecConfiguration = _decoded
+			}
+			if _qosRequirement_source_ase_qos_requirement_ase_configuration_metadata, _ := cmd.Flags().GetString("qosRequirement-source-ase-qos-requirement-ase-configuration-metadata"); _qosRequirement_source_ase_qos_requirement_ase_configuration_metadata != "" {
+				if _err := json.Unmarshal([]byte(_qosRequirement_source_ase_qos_requirement_ase_configuration_metadata), &flagQosRequirement.SourceAseQosRequirement.AseConfiguration.Metadata); _err != nil {
+					return fmt.Errorf("invalid JSON for qosRequirement-source-ase-qos-requirement-ase-configuration-metadata: %w", _err)
+				}
+			}
+			flagQosRequirement.Flags.Bitmask, _ = cmd.Flags().GetInt32("qosRequirement-flags-bitmask")
+
+			result, err := svcProxy.GetLeAudioAseQosConfiguration(ctx, flagQosRequirement)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("qosRequirement-audio-context-bitmask", 0, "qosRequirement-audio-context.Bitmask (int32)")
+	cmd.Flags().Int32("qosRequirement-sink-ase-qos-requirement-framing", 0, "qosRequirement-sink-ase-qos-requirement.Framing (enum)")
+	cmd.Flags().String("qosRequirement-sink-ase-qos-requirement-preferred-phy", "", "qosRequirement-sink-ase-qos-requirement.PreferredPhy (JSON)")
+	cmd.Flags().Int32("qosRequirement-sink-ase-qos-requirement-preferred-retransmission-num", 0, "qosRequirement-sink-ase-qos-requirement.PreferredRetransmissionNum (int32)")
+	cmd.Flags().Int32("qosRequirement-sink-ase-qos-requirement-max-transport-latency-ms", 0, "qosRequirement-sink-ase-qos-requirement.MaxTransportLatencyMs (int32)")
+	cmd.Flags().Int32("qosRequirement-sink-ase-qos-requirement-presentation-delay-min-us", 0, "qosRequirement-sink-ase-qos-requirement.PresentationDelayMinUs (int32)")
+	cmd.Flags().Int32("qosRequirement-sink-ase-qos-requirement-presentation-delay-max-us", 0, "qosRequirement-sink-ase-qos-requirement.PresentationDelayMaxUs (int32)")
+	cmd.Flags().Int32("qosRequirement-sink-ase-qos-requirement-preferred-presentation-delay-min-us", 0, "qosRequirement-sink-ase-qos-requirement.PreferredPresentationDelayMinUs (int32)")
+	cmd.Flags().Int32("qosRequirement-sink-ase-qos-requirement-preferred-presentation-delay-max-us", 0, "qosRequirement-sink-ase-qos-requirement.PreferredPresentationDelayMaxUs (int32)")
+	cmd.Flags().Int32("qosRequirement-sink-ase-qos-requirement-ase-configuration-target-latency", 0, "qosRequirement-sink-ase-qos-requirement-ase-configuration.TargetLatency (enum)")
+	cmd.Flags().Int32("qosRequirement-sink-ase-qos-requirement-ase-configuration-target-phy", 0, "qosRequirement-sink-ase-qos-requirement-ase-configuration.TargetPhy (enum)")
+	cmd.Flags().Int32("qosRequirement-sink-ase-qos-requirement-ase-configuration-codec-id-tag", 0, "qosRequirement-sink-ase-qos-requirement-ase-configuration-codec-id.Tag (enum)")
+	cmd.Flags().Int32("qosRequirement-sink-ase-qos-requirement-ase-configuration-codec-id-a2dp", 0, "qosRequirement-sink-ase-qos-requirement-ase-configuration-codec-id.A2dp (enum)")
+	cmd.Flags().Int32("qosRequirement-sink-ase-qos-requirement-ase-configuration-codec-id-core", 0, "qosRequirement-sink-ase-qos-requirement-ase-configuration-codec-id.Core (enum)")
+	cmd.Flags().String("qosRequirement-sink-ase-qos-requirement-ase-configuration-codec-id-vendor", "", "qosRequirement-sink-ase-qos-requirement-ase-configuration-codec-id-vendor (JSON)")
+	cmd.Flags().String("qosRequirement-sink-ase-qos-requirement-ase-configuration-codec-configuration", "", "qosRequirement-sink-ase-qos-requirement-ase-configuration.CodecConfiguration (JSON)")
+	cmd.Flags().String("qosRequirement-sink-ase-qos-requirement-ase-configuration-vendor-codec-configuration", "", "qosRequirement-sink-ase-qos-requirement-ase-configuration.VendorCodecConfiguration (hex bytes)")
+	cmd.Flags().String("qosRequirement-sink-ase-qos-requirement-ase-configuration-metadata", "", "qosRequirement-sink-ase-qos-requirement-ase-configuration.Metadata (JSON)")
+	cmd.Flags().Int32("qosRequirement-source-ase-qos-requirement-framing", 0, "qosRequirement-source-ase-qos-requirement.Framing (enum)")
+	cmd.Flags().String("qosRequirement-source-ase-qos-requirement-preferred-phy", "", "qosRequirement-source-ase-qos-requirement.PreferredPhy (JSON)")
+	cmd.Flags().Int32("qosRequirement-source-ase-qos-requirement-preferred-retransmission-num", 0, "qosRequirement-source-ase-qos-requirement.PreferredRetransmissionNum (int32)")
+	cmd.Flags().Int32("qosRequirement-source-ase-qos-requirement-max-transport-latency-ms", 0, "qosRequirement-source-ase-qos-requirement.MaxTransportLatencyMs (int32)")
+	cmd.Flags().Int32("qosRequirement-source-ase-qos-requirement-presentation-delay-min-us", 0, "qosRequirement-source-ase-qos-requirement.PresentationDelayMinUs (int32)")
+	cmd.Flags().Int32("qosRequirement-source-ase-qos-requirement-presentation-delay-max-us", 0, "qosRequirement-source-ase-qos-requirement.PresentationDelayMaxUs (int32)")
+	cmd.Flags().Int32("qosRequirement-source-ase-qos-requirement-preferred-presentation-delay-min-us", 0, "qosRequirement-source-ase-qos-requirement.PreferredPresentationDelayMinUs (int32)")
+	cmd.Flags().Int32("qosRequirement-source-ase-qos-requirement-preferred-presentation-delay-max-us", 0, "qosRequirement-source-ase-qos-requirement.PreferredPresentationDelayMaxUs (int32)")
+	cmd.Flags().Int32("qosRequirement-source-ase-qos-requirement-ase-configuration-target-latency", 0, "qosRequirement-source-ase-qos-requirement-ase-configuration.TargetLatency (enum)")
+	cmd.Flags().Int32("qosRequirement-source-ase-qos-requirement-ase-configuration-target-phy", 0, "qosRequirement-source-ase-qos-requirement-ase-configuration.TargetPhy (enum)")
+	cmd.Flags().Int32("qosRequirement-source-ase-qos-requirement-ase-configuration-codec-id-tag", 0, "qosRequirement-source-ase-qos-requirement-ase-configuration-codec-id.Tag (enum)")
+	cmd.Flags().Int32("qosRequirement-source-ase-qos-requirement-ase-configuration-codec-id-a2dp", 0, "qosRequirement-source-ase-qos-requirement-ase-configuration-codec-id.A2dp (enum)")
+	cmd.Flags().Int32("qosRequirement-source-ase-qos-requirement-ase-configuration-codec-id-core", 0, "qosRequirement-source-ase-qos-requirement-ase-configuration-codec-id.Core (enum)")
+	cmd.Flags().String("qosRequirement-source-ase-qos-requirement-ase-configuration-codec-id-vendor", "", "qosRequirement-source-ase-qos-requirement-ase-configuration-codec-id-vendor (JSON)")
+	cmd.Flags().String("qosRequirement-source-ase-qos-requirement-ase-configuration-codec-configuration", "", "qosRequirement-source-ase-qos-requirement-ase-configuration.CodecConfiguration (JSON)")
+	cmd.Flags().String("qosRequirement-source-ase-qos-requirement-ase-configuration-vendor-codec-configuration", "", "qosRequirement-source-ase-qos-requirement-ase-configuration.VendorCodecConfiguration (hex bytes)")
+	cmd.Flags().String("qosRequirement-source-ase-qos-requirement-ase-configuration-metadata", "", "qosRequirement-source-ase-qos-requirement-ase-configuration.Metadata (JSON)")
+	cmd.Flags().Int32("qosRequirement-flags-bitmask", 0, "qosRequirement-flags.Bitmask (int32)")
+
+	return cmd
+}
+
+func newCmdAndroidHardwareBluetoothAudioIBluetoothAudioProvider_GetLeAudioAseDatapathConfiguration() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "get-le-audio-ase-datapath-configuration",
+		Short: "Call GetLeAudioAseDatapathConfiguration(sinkConfig *IBluetoothAudioProviderStreamConfig, sourceConfig *IBluetoothAudioProviderStreamConfig) -> IBluetoothAudioProviderLeAudioDataPathConfigurationPair",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.hardware.bluetooth.audio.IBluetoothAudioProvider")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := audio.NewBluetoothAudioProviderProxy(svc)
+
+			var flagSinkConfigVal audio.IBluetoothAudioProviderStreamConfig
+			flagSinkConfigVal.AudioContext.Bitmask, _ = cmd.Flags().GetInt32("sinkConfig-audio-context-bitmask")
+			if _sinkConfig_stream_map, _ := cmd.Flags().GetString("sinkConfig-stream-map"); _sinkConfig_stream_map != "" {
+				if _err := json.Unmarshal([]byte(_sinkConfig_stream_map), &flagSinkConfigVal.StreamMap); _err != nil {
+					return fmt.Errorf("invalid JSON for sinkConfig-stream-map: %w", _err)
+				}
+			}
+			flagSinkConfig := &flagSinkConfigVal
+
+			var flagSourceConfigVal audio.IBluetoothAudioProviderStreamConfig
+			flagSourceConfigVal.AudioContext.Bitmask, _ = cmd.Flags().GetInt32("sourceConfig-audio-context-bitmask")
+			if _sourceConfig_stream_map, _ := cmd.Flags().GetString("sourceConfig-stream-map"); _sourceConfig_stream_map != "" {
+				if _err := json.Unmarshal([]byte(_sourceConfig_stream_map), &flagSourceConfigVal.StreamMap); _err != nil {
+					return fmt.Errorf("invalid JSON for sourceConfig-stream-map: %w", _err)
+				}
+			}
+			flagSourceConfig := &flagSourceConfigVal
+
+			result, err := svcProxy.GetLeAudioAseDatapathConfiguration(ctx, flagSinkConfig, flagSourceConfig)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("sinkConfig-audio-context-bitmask", 0, "sinkConfig-audio-context.Bitmask (int32)")
+	cmd.Flags().String("sinkConfig-stream-map", "", "sinkConfig.StreamMap (JSON)")
+	cmd.Flags().Int32("sourceConfig-audio-context-bitmask", 0, "sourceConfig-audio-context.Bitmask (int32)")
+	cmd.Flags().String("sourceConfig-stream-map", "", "sourceConfig.StreamMap (JSON)")
+
+	return cmd
+}
+
+func newCmdAndroidHardwareBluetoothAudioIBluetoothAudioProvider_OnSinkAseMetadataChanged() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-sink-ase-metadata-changed",
+		Short: "Call OnSinkAseMetadataChanged(state IBluetoothAudioProviderAseState, cigId int32, cisId int32, metadata []MetadataLtv)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.hardware.bluetooth.audio.IBluetoothAudioProvider")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := audio.NewBluetoothAudioProviderProxy(svc)
+
+			flagStateRaw, err := cmd.Flags().GetInt32("state")
+			if err != nil {
+				return fmt.Errorf("reading flag state: %w", err)
+			}
+			flagState := audio.IBluetoothAudioProviderAseState(flagStateRaw)
+
+			flagCigId, err := cmd.Flags().GetInt32("cigId")
+			if err != nil {
+				return fmt.Errorf("reading flag cigId: %w", err)
+			}
+
+			flagCisId, err := cmd.Flags().GetInt32("cisId")
+			if err != nil {
+				return fmt.Errorf("reading flag cisId: %w", err)
+			}
+
+			flagMetadataJSON, err := cmd.Flags().GetString("metadata")
+			if err != nil {
+				return fmt.Errorf("reading flag metadata: %w", err)
+			}
+			var flagMetadata []audio.MetadataLtv
+			if flagMetadataJSON != "" {
+				if err := json.Unmarshal([]byte(flagMetadataJSON), &flagMetadata); err != nil {
+					return fmt.Errorf("invalid JSON for metadata: %w", err)
+				}
+			}
+
+			err = svcProxy.OnSinkAseMetadataChanged(ctx, flagState, flagCigId, flagCisId, flagMetadata)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("state", 0, "state (IBluetoothAudioProviderAseState enum)")
+	_ = cmd.MarkFlagRequired("state")
+	cmd.Flags().Int32("cigId", 0, "cigId (int32)")
+	_ = cmd.MarkFlagRequired("cigId")
+	cmd.Flags().Int32("cisId", 0, "cisId (int32)")
+	_ = cmd.MarkFlagRequired("cisId")
+	cmd.Flags().String("metadata", "", "metadata (JSON []MetadataLtv)")
+	_ = cmd.MarkFlagRequired("metadata")
+
+	return cmd
+}
+
+func newCmdAndroidHardwareBluetoothAudioIBluetoothAudioProvider_OnSourceAseMetadataChanged() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-source-ase-metadata-changed",
+		Short: "Call OnSourceAseMetadataChanged(state IBluetoothAudioProviderAseState, cigId int32, cisId int32, metadata []MetadataLtv)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.hardware.bluetooth.audio.IBluetoothAudioProvider")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := audio.NewBluetoothAudioProviderProxy(svc)
+
+			flagStateRaw, err := cmd.Flags().GetInt32("state")
+			if err != nil {
+				return fmt.Errorf("reading flag state: %w", err)
+			}
+			flagState := audio.IBluetoothAudioProviderAseState(flagStateRaw)
+
+			flagCigId, err := cmd.Flags().GetInt32("cigId")
+			if err != nil {
+				return fmt.Errorf("reading flag cigId: %w", err)
+			}
+
+			flagCisId, err := cmd.Flags().GetInt32("cisId")
+			if err != nil {
+				return fmt.Errorf("reading flag cisId: %w", err)
+			}
+
+			flagMetadataJSON, err := cmd.Flags().GetString("metadata")
+			if err != nil {
+				return fmt.Errorf("reading flag metadata: %w", err)
+			}
+			var flagMetadata []audio.MetadataLtv
+			if flagMetadataJSON != "" {
+				if err := json.Unmarshal([]byte(flagMetadataJSON), &flagMetadata); err != nil {
+					return fmt.Errorf("invalid JSON for metadata: %w", err)
+				}
+			}
+
+			err = svcProxy.OnSourceAseMetadataChanged(ctx, flagState, flagCigId, flagCisId, flagMetadata)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("state", 0, "state (IBluetoothAudioProviderAseState enum)")
+	_ = cmd.MarkFlagRequired("state")
+	cmd.Flags().Int32("cigId", 0, "cigId (int32)")
+	_ = cmd.MarkFlagRequired("cigId")
+	cmd.Flags().Int32("cisId", 0, "cisId (int32)")
+	_ = cmd.MarkFlagRequired("cisId")
+	cmd.Flags().String("metadata", "", "metadata (JSON []MetadataLtv)")
+	_ = cmd.MarkFlagRequired("metadata")
+
+	return cmd
+}
+
+func newCmdAndroidHardwareBluetoothAudioIBluetoothAudioProvider_GetLeAudioBroadcastConfiguration() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "get-le-audio-broadcast-configuration",
+		Short: "Call GetLeAudioBroadcastConfiguration(remoteSinkAudioCapabilities []IBluetoothAudioProviderLeAudioDeviceCapabilities, requirement IBluetoothAudioProviderLeAudioBroadcastConfigurationRequirement) -> IBluetoothAudioProviderLeAudioBroadcastConfigurationSetting",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.hardware.bluetooth.audio.IBluetoothAudioProvider")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := audio.NewBluetoothAudioProviderProxy(svc)
+
+			flagRemoteSinkAudioCapabilitiesJSON, err := cmd.Flags().GetString("remoteSinkAudioCapabilities")
+			if err != nil {
+				return fmt.Errorf("reading flag remoteSinkAudioCapabilities: %w", err)
+			}
+			var flagRemoteSinkAudioCapabilities []audio.IBluetoothAudioProviderLeAudioDeviceCapabilities
+			if flagRemoteSinkAudioCapabilitiesJSON != "" {
+				if err := json.Unmarshal([]byte(flagRemoteSinkAudioCapabilitiesJSON), &flagRemoteSinkAudioCapabilities); err != nil {
+					return fmt.Errorf("invalid JSON for remoteSinkAudioCapabilities: %w", err)
+				}
+			}
+
+			var flagRequirement audio.IBluetoothAudioProviderLeAudioBroadcastConfigurationRequirement
+			if _requirement_subgroup_configuration_requirements, _ := cmd.Flags().GetString("requirement-subgroup-configuration-requirements"); _requirement_subgroup_configuration_requirements != "" {
+				if _err := json.Unmarshal([]byte(_requirement_subgroup_configuration_requirements), &flagRequirement.SubgroupConfigurationRequirements); _err != nil {
+					return fmt.Errorf("invalid JSON for requirement-subgroup-configuration-requirements: %w", _err)
+				}
+			}
+
+			result, err := svcProxy.GetLeAudioBroadcastConfiguration(ctx, flagRemoteSinkAudioCapabilities, flagRequirement)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("remoteSinkAudioCapabilities", "", "remoteSinkAudioCapabilities (JSON []IBluetoothAudioProviderLeAudioDeviceCapabilities)")
+	_ = cmd.MarkFlagRequired("remoteSinkAudioCapabilities")
+	cmd.Flags().String("requirement-subgroup-configuration-requirements", "", "requirement.SubgroupConfigurationRequirements (JSON)")
+
+	return cmd
+}
+
+func newCmdAndroidHardwareBluetoothAudioIBluetoothAudioProvider_GetLeAudioBroadcastDatapathConfiguration() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "get-le-audio-broadcast-datapath-configuration",
+		Short: "Call GetLeAudioBroadcastDatapathConfiguration(audioContext AudioContext, streamMap []LeAudioBroadcastConfigurationBroadcastStreamMap) -> IBluetoothAudioProviderLeAudioDataPathConfiguration",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.hardware.bluetooth.audio.IBluetoothAudioProvider")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := audio.NewBluetoothAudioProviderProxy(svc)
+
+			var flagAudioContext audio.AudioContext
+			flagAudioContext.Bitmask, _ = cmd.Flags().GetInt32("audioContext-bitmask")
+
+			flagStreamMapJSON, err := cmd.Flags().GetString("streamMap")
+			if err != nil {
+				return fmt.Errorf("reading flag streamMap: %w", err)
+			}
+			var flagStreamMap []audio.LeAudioBroadcastConfigurationBroadcastStreamMap
+			if flagStreamMapJSON != "" {
+				if err := json.Unmarshal([]byte(flagStreamMapJSON), &flagStreamMap); err != nil {
+					return fmt.Errorf("invalid JSON for streamMap: %w", err)
+				}
+			}
+
+			result, err := svcProxy.GetLeAudioBroadcastDatapathConfiguration(ctx, flagAudioContext, flagStreamMap)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("audioContext-bitmask", 0, "audioContext.Bitmask (int32)")
+	cmd.Flags().String("streamMap", "", "streamMap (JSON []LeAudioBroadcastConfigurationBroadcastStreamMap)")
+	_ = cmd.MarkFlagRequired("streamMap")
 
 	return cmd
 }
@@ -1364,7 +2182,7 @@ func newCmdAndroidHardwareBluetoothAudioIBluetoothAudioProviderFactory_OpenProvi
 func newCmdAndroidHardwareBluetoothAudioIBluetoothAudioProviderFactory_GetProviderInfo() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "get-provider-info",
-		Short: "Call GetProviderInfo(sessionType SessionType) -> ProviderInfo",
+		Short: "Call GetProviderInfo(sessionType SessionType) -> IBluetoothAudioProviderFactoryProviderInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
 			ctx := context.Background()
 

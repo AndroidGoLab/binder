@@ -1,6 +1,7 @@
 package types
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -32,6 +33,7 @@ type AccessibilityServiceInfo struct {
 var _ parcel.Parcelable = (*AccessibilityServiceInfo)(nil)
 
 func (s *AccessibilityServiceInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.EventTypes)

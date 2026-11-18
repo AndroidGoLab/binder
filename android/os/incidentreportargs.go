@@ -1,6 +1,7 @@
 package os
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -18,6 +19,7 @@ type IncidentReportArgs struct {
 var _ parcel.Parcelable = (*IncidentReportArgs)(nil)
 
 func (s *IncidentReportArgs) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteBool(s.All)

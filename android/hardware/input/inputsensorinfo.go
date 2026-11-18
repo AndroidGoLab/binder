@@ -1,6 +1,7 @@
 package input
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -28,6 +29,7 @@ type InputSensorInfo struct {
 var _ parcel.Parcelable = (*InputSensorInfo)(nil)
 
 func (s *InputSensorInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteString16(s.Name)

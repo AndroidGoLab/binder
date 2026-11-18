@@ -1,6 +1,7 @@
 package broadcastradio
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type VendorKeyValue struct {
 var _ parcel.Parcelable = (*VendorKeyValue)(nil)
 
 func (s *VendorKeyValue) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

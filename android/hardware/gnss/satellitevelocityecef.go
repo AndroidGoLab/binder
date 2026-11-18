@@ -1,6 +1,7 @@
 package gnss
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -16,6 +17,7 @@ type SatelliteVelocityEcef struct {
 var _ parcel.Parcelable = (*SatelliteVelocityEcef)(nil)
 
 func (s *SatelliteVelocityEcef) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

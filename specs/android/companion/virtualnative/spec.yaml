@@ -12,8 +12,12 @@ interfaces:
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: int
+            binding:
+                canonical: int
             is_array: true
         - name: getDevicePolicy
           transaction_code_offset: 1
@@ -21,11 +25,17 @@ interfaces:
             - name: deviceId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: policyType
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: int
+            binding:
+                canonical: int
       constants:
         - name: DEVICE_POLICY_DEFAULT
           type: int

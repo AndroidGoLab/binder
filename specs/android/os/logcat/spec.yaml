@@ -13,39 +13,59 @@ interfaces:
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: gid
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: pid
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: fd
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: finishThread
           transaction_code_offset: 1
           params:
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: gid
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: pid
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: fd
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void

@@ -57,6 +57,10 @@ func (p *UsbGadgetProxy) SetCurrentUsbFunctions(
 	transactionId int64,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIUsbGadget)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsbGadget, MethodIUsbGadgetSetCurrentUsbFunctions)
@@ -68,7 +72,9 @@ func (p *UsbGadgetProxy) SetCurrentUsbFunctions(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(functions)
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt64(timeoutMs)
 		_data.WriteInt64(transactionId)
 	} else {
@@ -78,7 +84,9 @@ func (p *UsbGadgetProxy) SetCurrentUsbFunctions(
 			case 0:
 				_data.WriteInt64(functions)
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 2:
 				_data.WriteInt64(timeoutMs)
 			case 3:
@@ -102,6 +110,10 @@ func (p *UsbGadgetProxy) GetCurrentUsbFunctions(
 	transactionId int64,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIUsbGadget)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsbGadget, MethodIUsbGadgetGetCurrentUsbFunctions)
@@ -110,14 +122,18 @@ func (p *UsbGadgetProxy) GetCurrentUsbFunctions(
 		"J",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt64(transactionId)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt64(transactionId)
 			}
@@ -139,6 +155,10 @@ func (p *UsbGadgetProxy) GetUsbSpeed(
 	transactionId int64,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIUsbGadget)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsbGadget, MethodIUsbGadgetGetUsbSpeed)
@@ -147,14 +167,18 @@ func (p *UsbGadgetProxy) GetUsbSpeed(
 		"J",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt64(transactionId)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt64(transactionId)
 			}
@@ -176,6 +200,10 @@ func (p *UsbGadgetProxy) Reset(
 	transactionId int64,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIUsbGadget)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsbGadget, MethodIUsbGadgetReset)
@@ -184,14 +212,18 @@ func (p *UsbGadgetProxy) Reset(
 		"J",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt64(transactionId)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt64(transactionId)
 			}
@@ -237,11 +269,13 @@ func (s *UsbGadgetStub) OnTransaction(
 		}
 		var _arg_callback IUsbGadgetCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewUsbGadgetCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewUsbGadgetCallbackProxy(_callbackBinder)
+			}
 		}
 		_arg_timeoutMs, _err := _data.ReadInt64()
 		if _err != nil {
@@ -256,11 +290,13 @@ func (s *UsbGadgetStub) OnTransaction(
 	case TransactionIUsbGadgetGetCurrentUsbFunctions:
 		var _arg_callback IUsbGadgetCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewUsbGadgetCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewUsbGadgetCallbackProxy(_callbackBinder)
+			}
 		}
 		_arg_transactionId, _err := _data.ReadInt64()
 		if _err != nil {
@@ -271,11 +307,13 @@ func (s *UsbGadgetStub) OnTransaction(
 	case TransactionIUsbGadgetGetUsbSpeed:
 		var _arg_callback IUsbGadgetCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewUsbGadgetCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewUsbGadgetCallbackProxy(_callbackBinder)
+			}
 		}
 		_arg_transactionId, _err := _data.ReadInt64()
 		if _err != nil {
@@ -286,11 +324,13 @@ func (s *UsbGadgetStub) OnTransaction(
 	case TransactionIUsbGadgetReset:
 		var _arg_callback IUsbGadgetCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewUsbGadgetCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewUsbGadgetCallbackProxy(_callbackBinder)
+			}
 		}
 		_arg_transactionId, _err := _data.ReadInt64()
 		if _err != nil {

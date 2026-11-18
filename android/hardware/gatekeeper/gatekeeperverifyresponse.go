@@ -1,7 +1,8 @@
 package gatekeeper
 
 import (
-	keymaster "github.com/AndroidGoLab/binder/android/hardware/keymaster"
+	"context"
+	keymint "github.com/AndroidGoLab/binder/android/hardware/security/keymint"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -10,19 +11,20 @@ import (
 type GatekeeperVerifyResponse struct {
 	StatusCode        int32
 	TimeoutMs         int32
-	HardwareAuthToken keymaster.HardwareAuthToken
+	HardwareAuthToken keymint.HardwareAuthToken
 }
 
 var _ parcel.Parcelable = (*GatekeeperVerifyResponse)(nil)
 
 func (s *GatekeeperVerifyResponse) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(s.StatusCode)
 	p.WriteInt32(s.TimeoutMs)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.HardwareAuthToken.MarshalParcel(p); _err != nil {
+	if _err := s.HardwareAuthToken.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 

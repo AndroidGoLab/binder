@@ -14,6 +14,11 @@ type ParcelableSpec struct {
 	// Present only when java2spec has analyzed the corresponding Java class.
 	JavaWireFormat []JavaWireField `yaml:"java_wire_format,omitempty"`
 
+	// ConfinedJavaCodec marks a source-verified layout that must pass coverage
+	// checks before it can implement parcel.Parcelable.
+	ConfinedJavaCodec bool     `yaml:"confined_java_codec,omitempty"`
+	JavaWireNotes     []string `yaml:"java_wire_notes,omitempty"`
+
 	// NativeParcelable marks a parcelable whose wire format is defined
 	// by native C++/JNI code rather than AIDL fields. The codegen skips
 	// these types; hand-written implementations are provided via native_impls/.

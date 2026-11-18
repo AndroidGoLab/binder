@@ -81,44 +81,52 @@ func (p *SandboxedDetectionServiceProxy) DetectFromDspSource(
 	callback IDspHotwordDetectionCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISandboxedDetectionService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISandboxedDetectionService, MethodISandboxedDetectionServiceDetectFromDspSource)
 	_compiledDescs := []string{
-		"LSoundTrigger/KeyphraseRecognitionEvent;",
+		"Landroid/hardware/soundtrigger/SoundTrigger$KeyphraseRecognitionEvent;",
 		"Landroid/media/AudioFormat;",
 		"J",
 		"Landroid/service/voice/IDspHotwordDetectionCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := event.MarshalParcel(_data); _err != nil {
+		if _err := event.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := audioFormat.MarshalParcel(_data); _err != nil {
+		if _err := audioFormat.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt64(timeoutMillis)
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := event.MarshalParcel(_data); _err != nil {
+				if _err := event.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := audioFormat.MarshalParcel(_data); _err != nil {
+				if _err := audioFormat.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
 				_data.WriteInt64(timeoutMillis)
 			case 3:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -141,6 +149,10 @@ func (p *SandboxedDetectionServiceProxy) DetectFromMicrophoneSource(
 	callback IDspHotwordDetectionCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISandboxedDetectionService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISandboxedDetectionService, MethodISandboxedDetectionServiceDetectFromMicrophoneSource)
@@ -155,14 +167,16 @@ func (p *SandboxedDetectionServiceProxy) DetectFromMicrophoneSource(
 		_data.WriteParcelFileDescriptor(audioStream)
 		_data.WriteInt32(audioSource)
 		_data.WriteInt32(1)
-		if _err := audioFormat.MarshalParcel(_data); _err != nil {
+		if _err := audioFormat.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := options.MarshalParcel(_data); _err != nil {
+		if _err := options.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -173,16 +187,18 @@ func (p *SandboxedDetectionServiceProxy) DetectFromMicrophoneSource(
 				_data.WriteInt32(audioSource)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := audioFormat.MarshalParcel(_data); _err != nil {
+				if _err := audioFormat.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 3:
 				_data.WriteInt32(1)
-				if _err := options.MarshalParcel(_data); _err != nil {
+				if _err := options.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 4:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -201,6 +217,10 @@ func (p *SandboxedDetectionServiceProxy) DetectWithVisualSignals(
 	callback IDetectorSessionVisualQueryDetectionCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISandboxedDetectionService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISandboxedDetectionService, MethodISandboxedDetectionServiceDetectWithVisualSignals)
@@ -208,13 +228,17 @@ func (p *SandboxedDetectionServiceProxy) DetectWithVisualSignals(
 		"Landroid/service/voice/IDetectorSessionVisualQueryDetectionCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -235,6 +259,10 @@ func (p *SandboxedDetectionServiceProxy) UpdateState(
 	callback os.IRemoteCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISandboxedDetectionService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISandboxedDetectionService, MethodISandboxedDetectionServiceUpdateState)
@@ -245,30 +273,34 @@ func (p *SandboxedDetectionServiceProxy) UpdateState(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := options.MarshalParcel(_data); _err != nil {
+		if _err := options.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := sharedMemory.MarshalParcel(_data); _err != nil {
+		if _err := sharedMemory.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := options.MarshalParcel(_data); _err != nil {
+				if _err := options.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := sharedMemory.MarshalParcel(_data); _err != nil {
+				if _err := sharedMemory.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -287,6 +319,10 @@ func (p *SandboxedDetectionServiceProxy) UpdateAudioFlinger(
 	audioFlinger binder.IBinder,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISandboxedDetectionService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISandboxedDetectionService, MethodISandboxedDetectionServiceUpdateAudioFlinger)
@@ -294,13 +330,17 @@ func (p *SandboxedDetectionServiceProxy) UpdateAudioFlinger(
 		"Landroid/os/IBinder;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, audioFlinger, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, audioFlinger, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, audioFlinger, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, audioFlinger, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -320,6 +360,10 @@ func (p *SandboxedDetectionServiceProxy) UpdateContentCaptureManager(
 	options content.ContentCaptureOptions,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISandboxedDetectionService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISandboxedDetectionService, MethodISandboxedDetectionServiceUpdateContentCaptureManager)
@@ -328,9 +372,11 @@ func (p *SandboxedDetectionServiceProxy) UpdateContentCaptureManager(
 		"Landroid/content/ContentCaptureOptions;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, contentCaptureManager.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(contentCaptureManager), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(1)
-		if _err := options.MarshalParcel(_data); _err != nil {
+		if _err := options.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -338,10 +384,12 @@ func (p *SandboxedDetectionServiceProxy) UpdateContentCaptureManager(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, contentCaptureManager.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(contentCaptureManager), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := options.MarshalParcel(_data); _err != nil {
+				if _err := options.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -362,6 +410,10 @@ func (p *SandboxedDetectionServiceProxy) UpdateRecognitionServiceManager(
 	recognitionServiceManager speech.IRecognitionServiceManager,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISandboxedDetectionService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISandboxedDetectionService, MethodISandboxedDetectionServiceUpdateRecognitionServiceManager)
@@ -369,13 +421,17 @@ func (p *SandboxedDetectionServiceProxy) UpdateRecognitionServiceManager(
 		"Landroid/speech/IRecognitionServiceManager;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, recognitionServiceManager.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(recognitionServiceManager), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, recognitionServiceManager.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(recognitionServiceManager), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -394,6 +450,10 @@ func (p *SandboxedDetectionServiceProxy) Ping(
 	callback os.IRemoteCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISandboxedDetectionService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISandboxedDetectionService, MethodISandboxedDetectionServicePing)
@@ -401,13 +461,17 @@ func (p *SandboxedDetectionServiceProxy) Ping(
 		"Landroid/os/IRemoteCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -442,6 +506,10 @@ func (p *SandboxedDetectionServiceProxy) RegisterRemoteStorageService(
 	detectorSessionStorageService IDetectorSessionStorageService,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISandboxedDetectionService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISandboxedDetectionService, MethodISandboxedDetectionServiceRegisterRemoteStorageService)
@@ -449,13 +517,17 @@ func (p *SandboxedDetectionServiceProxy) RegisterRemoteStorageService(
 		"Landroid/service/voice/IDetectorSessionStorageService;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, detectorSessionStorageService.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(detectorSessionStorageService), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, detectorSessionStorageService.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(detectorSessionStorageService), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -523,11 +595,13 @@ func (s *SandboxedDetectionServiceStub) OnTransaction(
 		}
 		var _arg_callback IDspHotwordDetectionCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewDspHotwordDetectionCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewDspHotwordDetectionCallbackProxy(_callbackBinder)
+			}
 		}
 		_err = s.Impl.DetectFromDspSource(ctx, _arg_event, _arg_audioFormat, _arg_timeoutMillis, _arg_callback)
 		return nil, _err
@@ -566,22 +640,26 @@ func (s *SandboxedDetectionServiceStub) OnTransaction(
 		}
 		var _arg_callback IDspHotwordDetectionCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewDspHotwordDetectionCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewDspHotwordDetectionCallbackProxy(_callbackBinder)
+			}
 		}
 		_err = s.Impl.DetectFromMicrophoneSource(ctx, _arg_audioStream, _arg_audioSource, _arg_audioFormat, _arg_options, _arg_callback)
 		return nil, _err
 	case TransactionISandboxedDetectionServiceDetectWithVisualSignals:
 		var _arg_callback IDetectorSessionVisualQueryDetectionCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewDetectorSessionVisualQueryDetectionCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewDetectorSessionVisualQueryDetectionCallbackProxy(_callbackBinder)
+			}
 		}
 		_err := s.Impl.DetectWithVisualSignals(ctx, _arg_callback)
 		return nil, _err
@@ -612,33 +690,37 @@ func (s *SandboxedDetectionServiceStub) OnTransaction(
 		}
 		var _arg_callback os.IRemoteCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = os.NewRemoteCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = os.NewRemoteCallbackProxy(_callbackBinder)
+			}
 		}
 		_err := s.Impl.UpdateState(ctx, _arg_options, _arg_sharedMemory, _arg_callback)
 		return nil, _err
 	case TransactionISandboxedDetectionServiceUpdateAudioFlinger:
 		var _arg_audioFlinger binder.IBinder
 		{
-			_audioFlingerHandle, _err := _data.ReadStrongBinder()
+			_audioFlingerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_audioFlinger = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _audioFlingerHandle)
+			_arg_audioFlinger = _audioFlingerBinder
 		}
 		_err := s.Impl.UpdateAudioFlinger(ctx, _arg_audioFlinger)
 		return nil, _err
 	case TransactionISandboxedDetectionServiceUpdateContentCaptureManager:
 		var _arg_contentCaptureManager contentcapture.IContentCaptureManager
 		{
-			_contentCaptureManagerHandle, _err := _data.ReadStrongBinder()
+			_contentCaptureManagerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_contentCaptureManager = contentcapture.NewContentCaptureManagerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _contentCaptureManagerHandle))
+			if _contentCaptureManagerBinder != nil {
+				_arg_contentCaptureManager = contentcapture.NewContentCaptureManagerProxy(_contentCaptureManagerBinder)
+			}
 		}
 		var _arg_options content.ContentCaptureOptions
 		{
@@ -657,22 +739,26 @@ func (s *SandboxedDetectionServiceStub) OnTransaction(
 	case TransactionISandboxedDetectionServiceUpdateRecognitionServiceManager:
 		var _arg_recognitionServiceManager speech.IRecognitionServiceManager
 		{
-			_recognitionServiceManagerHandle, _err := _data.ReadStrongBinder()
+			_recognitionServiceManagerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_recognitionServiceManager = speech.NewRecognitionServiceManagerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _recognitionServiceManagerHandle))
+			if _recognitionServiceManagerBinder != nil {
+				_arg_recognitionServiceManager = speech.NewRecognitionServiceManagerProxy(_recognitionServiceManagerBinder)
+			}
 		}
 		_err := s.Impl.UpdateRecognitionServiceManager(ctx, _arg_recognitionServiceManager)
 		return nil, _err
 	case TransactionISandboxedDetectionServicePing:
 		var _arg_callback os.IRemoteCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = os.NewRemoteCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = os.NewRemoteCallbackProxy(_callbackBinder)
+			}
 		}
 		_err := s.Impl.Ping(ctx, _arg_callback)
 		return nil, _err
@@ -682,11 +768,13 @@ func (s *SandboxedDetectionServiceStub) OnTransaction(
 	case TransactionISandboxedDetectionServiceRegisterRemoteStorageService:
 		var _arg_detectorSessionStorageService IDetectorSessionStorageService
 		{
-			_detectorSessionStorageServiceHandle, _err := _data.ReadStrongBinder()
+			_detectorSessionStorageServiceBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_detectorSessionStorageService = NewDetectorSessionStorageServiceProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _detectorSessionStorageServiceHandle))
+			if _detectorSessionStorageServiceBinder != nil {
+				_arg_detectorSessionStorageService = NewDetectorSessionStorageServiceProxy(_detectorSessionStorageServiceBinder)
+			}
 		}
 		_err := s.Impl.RegisterRemoteStorageService(ctx, _arg_detectorSessionStorageService)
 		return nil, _err

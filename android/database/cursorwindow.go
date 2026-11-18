@@ -1,6 +1,7 @@
 package database
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -13,6 +14,7 @@ type CursorWindow struct {
 var _ parcel.Parcelable = (*CursorWindow)(nil)
 
 func (s *CursorWindow) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.StartPos)

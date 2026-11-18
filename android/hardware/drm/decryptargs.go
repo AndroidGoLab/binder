@@ -1,6 +1,7 @@
 package drm
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -21,6 +22,7 @@ type DecryptArgs struct {
 var _ parcel.Parcelable = (*DecryptArgs)(nil)
 
 func (s *DecryptArgs) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -29,7 +31,7 @@ func (s *DecryptArgs) MarshalParcel(
 	p.WriteByteArray(s.Iv)
 	p.WriteInt32(int32(s.Mode))
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.Pattern.MarshalParcel(p); _err != nil {
+	if _err := s.Pattern.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	if s.SubSamples == nil {
@@ -38,18 +40,18 @@ func (s *DecryptArgs) MarshalParcel(
 		p.WriteInt32(int32(len(s.SubSamples)))
 		for _, _item := range s.SubSamples {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}
 	}
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.Source.MarshalParcel(p); _err != nil {
+	if _err := s.Source.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt64(s.Offset)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.Destination.MarshalParcel(p); _err != nil {
+	if _err := s.Destination.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 

@@ -1,6 +1,7 @@
 package voice
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -13,10 +14,13 @@ type VisibleActivityInfo struct {
 var _ parcel.Parcelable = (*VisibleActivityInfo)(nil)
 
 func (s *VisibleActivityInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.TaskId)
-	p.WriteNullStrongBinder() // null AssistToken
+	if _err := p.WriteBinderReference(ctx, parcel.BinderReference{}); _err != nil {
+		return _err
+	}
 	return nil
 }
 
@@ -28,7 +32,7 @@ func (s *VisibleActivityInfo) UnmarshalParcel(
 	if _err != nil {
 		return _err
 	}
-	if _, _, _binderErr := p.ReadNullableStrongBinder(); _binderErr != nil {
+	if _, _binderErr := p.ReadBinderReference(); _binderErr != nil {
 		return _binderErr
 	}
 	return nil

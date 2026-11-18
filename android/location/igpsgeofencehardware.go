@@ -79,6 +79,7 @@ func (p *GpsGeofenceHardwareProxy) IsHardwareGeofenceSupported(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -160,6 +161,7 @@ func (p *GpsGeofenceHardwareProxy) AddCircularHardwareGeofence(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -206,6 +208,7 @@ func (p *GpsGeofenceHardwareProxy) RemoveHardwareGeofence(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -252,6 +255,7 @@ func (p *GpsGeofenceHardwareProxy) PauseHardwareGeofence(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -303,6 +307,7 @@ func (p *GpsGeofenceHardwareProxy) ResumeHardwareGeofence(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 

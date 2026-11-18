@@ -1,6 +1,7 @@
 package controls
 
 import (
+	"context"
 	app "github.com/AndroidGoLab/binder/android/app"
 	drawable "github.com/AndroidGoLab/binder/android/graphics/drawable"
 	"github.com/AndroidGoLab/binder/parcel"
@@ -20,6 +21,7 @@ type Control struct {
 var _ parcel.Parcelable = (*Control)(nil)
 
 func (s *Control) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteString16(s.ControlId)
@@ -30,11 +32,11 @@ func (s *Control) MarshalParcel(
 	p.WriteInt32(-1) // null Structure
 	p.WriteInt32(0)  // placeholder (byte)1
 	p.WriteInt32(-1) // null Zone
-	if _err := s.AppIntent.MarshalParcel(p); _err != nil {
+	if _err := s.AppIntent.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(0) // placeholder (byte)1
-	if _err := s.CustomIcon.MarshalParcel(p); _err != nil {
+	if _err := s.CustomIcon.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(0)  // placeholder (byte)1

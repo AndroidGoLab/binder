@@ -13,48 +13,78 @@ interfaces:
             - name: request
               type:
                 name: AmbientContextEventRequest
+                binding:
+                    canonical: android.app.ambientcontext.AmbientContextEventRequest
+                    package: android.app.ambientcontext
+                    type: AmbientContextEventRequest
               direction: in
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: detectionResultCallback
               type:
                 name: RemoteCallback
+                binding:
+                    canonical: android.os.RemoteCallback
+                    package: android.os
+                    type: RemoteCallback
               direction: in
             - name: statusCallback
               type:
                 name: RemoteCallback
+                binding:
+                    canonical: android.os.RemoteCallback
+                    package: android.os
+                    type: RemoteCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: stopDetection
           transaction_code_offset: 1
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: queryServiceStatus
           transaction_code_offset: 2
           params:
             - name: eventTypes
               type:
                 name: int
+                binding:
+                    canonical: int
                 is_array: true
               direction: in
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: callback
               type:
                 name: RemoteCallback
+                binding:
+                    canonical: android.os.RemoteCallback
+                    package: android.os
+                    type: RemoteCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
 parcelables:
     - name: AmbientContextDetectionResult
       java_wire_format:

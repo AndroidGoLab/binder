@@ -23,14 +23,13 @@ import (
 	"github.com/AndroidGoLab/binder/android/graphics/drawable"
 	"github.com/AndroidGoLab/binder/android/hardware/biometrics"
 	"github.com/AndroidGoLab/binder/android/hardware/fingerprint"
-	"github.com/AndroidGoLab/binder/android/hardware/input/common"
 	"github.com/AndroidGoLab/binder/android/media"
 	"github.com/AndroidGoLab/binder/android/net"
 	os2 "github.com/AndroidGoLab/binder/android/os"
+	"github.com/AndroidGoLab/binder/android/view"
 	"github.com/AndroidGoLab/binder/com/android/internal_/logging"
 	"github.com/AndroidGoLab/binder/com/android/internal_/statusbar"
-	"github.com/AndroidGoLab/binder/com/android/internal_/view"
-	"github.com/AndroidGoLab/binder/com/android/server/inputflinger"
+	view2 "github.com/AndroidGoLab/binder/com/android/internal_/view"
 )
 
 // Register adds all generated commands for this AIDL package to root.
@@ -2382,22 +2381,7 @@ func newCmdComAndroidInternalStatusbarIStatusBar_HandleSystemKey() *cobra.Comman
 
 			svcProxy := statusbar.NewStatusBarProxy(svc)
 
-			var flagKey inputflinger.KeyEvent
-			flagKey.Id, _ = cmd.Flags().GetInt32("key-id")
-			flagKey.DeviceId, _ = cmd.Flags().GetInt32("key-device-id")
-			flagKey.DownTime, _ = cmd.Flags().GetInt64("key-down-time")
-			flagKey.ReadTime, _ = cmd.Flags().GetInt64("key-read-time")
-			flagKey.EventTime, _ = cmd.Flags().GetInt64("key-event-time")
-			_key_source, _ := cmd.Flags().GetInt32("key-source")
-			flagKey.Source = common.Source(_key_source)
-			flagKey.DisplayId, _ = cmd.Flags().GetInt32("key-display-id")
-			flagKey.PolicyFlags, _ = cmd.Flags().GetInt32("key-policy-flags")
-			_key_action, _ := cmd.Flags().GetInt32("key-action")
-			flagKey.Action = inputflinger.KeyEventAction(_key_action)
-			flagKey.Flags, _ = cmd.Flags().GetInt32("key-flags")
-			flagKey.KeyCode, _ = cmd.Flags().GetInt32("key-key-code")
-			flagKey.ScanCode, _ = cmd.Flags().GetInt32("key-scan-code")
-			flagKey.MetaState, _ = cmd.Flags().GetInt32("key-meta-state")
+			var flagKey view.KeyEvent
 
 			err = svcProxy.HandleSystemKey(ctx, flagKey)
 			if err != nil {
@@ -2412,19 +2396,6 @@ func newCmdComAndroidInternalStatusbarIStatusBar_HandleSystemKey() *cobra.Comman
 	}
 
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
-	cmd.Flags().Int32("key-id", 0, "key.Id (int32)")
-	cmd.Flags().Int32("key-device-id", 0, "key.DeviceId (int32)")
-	cmd.Flags().Int64("key-down-time", 0, "key.DownTime (int64)")
-	cmd.Flags().Int64("key-read-time", 0, "key.ReadTime (int64)")
-	cmd.Flags().Int64("key-event-time", 0, "key.EventTime (int64)")
-	cmd.Flags().Int32("key-source", 0, "key.Source (enum)")
-	cmd.Flags().Int32("key-display-id", 0, "key.DisplayId (int32)")
-	cmd.Flags().Int32("key-policy-flags", 0, "key.PolicyFlags (int32)")
-	cmd.Flags().Int32("key-action", 0, "key.Action (enum)")
-	cmd.Flags().Int32("key-flags", 0, "key.Flags (int32)")
-	cmd.Flags().Int32("key-key-code", 0, "key.KeyCode (int32)")
-	cmd.Flags().Int32("key-scan-code", 0, "key.ScanCode (int32)")
-	cmd.Flags().Int32("key-meta-state", 0, "key.MetaState (int32)")
 
 	return cmd
 }
@@ -3152,7 +3123,7 @@ func newCmdComAndroidInternalStatusbarIStatusBar_OnSystemBarAttributesChanged() 
 			if err != nil {
 				return fmt.Errorf("reading flag appearanceRegions: %w", err)
 			}
-			var flagAppearanceRegions []view.AppearanceRegion
+			var flagAppearanceRegions []view2.AppearanceRegion
 			if flagAppearanceRegionsJSON != "" {
 				if err := json.Unmarshal([]byte(flagAppearanceRegionsJSON), &flagAppearanceRegions); err != nil {
 					return fmt.Errorf("invalid JSON for appearanceRegions: %w", err)
@@ -7158,22 +7129,7 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_HandleSystemKey() *cobra
 
 			svcProxy := statusbar.NewStatusBarServiceProxy(svc)
 
-			var flagKey inputflinger.KeyEvent
-			flagKey.Id, _ = cmd.Flags().GetInt32("key-id")
-			flagKey.DeviceId, _ = cmd.Flags().GetInt32("key-device-id")
-			flagKey.DownTime, _ = cmd.Flags().GetInt64("key-down-time")
-			flagKey.ReadTime, _ = cmd.Flags().GetInt64("key-read-time")
-			flagKey.EventTime, _ = cmd.Flags().GetInt64("key-event-time")
-			_key_source, _ := cmd.Flags().GetInt32("key-source")
-			flagKey.Source = common.Source(_key_source)
-			flagKey.DisplayId, _ = cmd.Flags().GetInt32("key-display-id")
-			flagKey.PolicyFlags, _ = cmd.Flags().GetInt32("key-policy-flags")
-			_key_action, _ := cmd.Flags().GetInt32("key-action")
-			flagKey.Action = inputflinger.KeyEventAction(_key_action)
-			flagKey.Flags, _ = cmd.Flags().GetInt32("key-flags")
-			flagKey.KeyCode, _ = cmd.Flags().GetInt32("key-key-code")
-			flagKey.ScanCode, _ = cmd.Flags().GetInt32("key-scan-code")
-			flagKey.MetaState, _ = cmd.Flags().GetInt32("key-meta-state")
+			var flagKey view.KeyEvent
 
 			err = svcProxy.HandleSystemKey(ctx, flagKey)
 			if err != nil {
@@ -7188,19 +7144,6 @@ func newCmdComAndroidInternalStatusbarIStatusBarService_HandleSystemKey() *cobra
 	}
 
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
-	cmd.Flags().Int32("key-id", 0, "key.Id (int32)")
-	cmd.Flags().Int32("key-device-id", 0, "key.DeviceId (int32)")
-	cmd.Flags().Int64("key-down-time", 0, "key.DownTime (int64)")
-	cmd.Flags().Int64("key-read-time", 0, "key.ReadTime (int64)")
-	cmd.Flags().Int64("key-event-time", 0, "key.EventTime (int64)")
-	cmd.Flags().Int32("key-source", 0, "key.Source (enum)")
-	cmd.Flags().Int32("key-display-id", 0, "key.DisplayId (int32)")
-	cmd.Flags().Int32("key-policy-flags", 0, "key.PolicyFlags (int32)")
-	cmd.Flags().Int32("key-action", 0, "key.Action (enum)")
-	cmd.Flags().Int32("key-flags", 0, "key.Flags (int32)")
-	cmd.Flags().Int32("key-key-code", 0, "key.KeyCode (int32)")
-	cmd.Flags().Int32("key-scan-code", 0, "key.ScanCode (int32)")
-	cmd.Flags().Int32("key-meta-state", 0, "key.MetaState (int32)")
 
 	return cmd
 }

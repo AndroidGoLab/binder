@@ -1,6 +1,7 @@
 package satellite
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -17,6 +18,7 @@ type SatelliteSessionStats struct {
 var _ parcel.Parcelable = (*SatelliteSessionStats)(nil)
 
 func (s *SatelliteSessionStats) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.CountOfSuccessfulUserMessages)

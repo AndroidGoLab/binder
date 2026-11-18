@@ -1,6 +1,7 @@
 package types
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -17,6 +18,7 @@ type ClipDescription struct {
 var _ parcel.Parcelable = (*ClipDescription)(nil)
 
 func (s *ClipDescription) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	parcel.WritePlainCharSequence(p, s.Label)

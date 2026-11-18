@@ -1,6 +1,7 @@
 package prediction
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,6 +16,7 @@ type AppPredictionContext struct {
 var _ parcel.Parcelable = (*AppPredictionContext)(nil)
 
 func (s *AppPredictionContext) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteString16(s.UiSurface)

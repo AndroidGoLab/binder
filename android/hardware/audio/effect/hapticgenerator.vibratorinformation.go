@@ -1,6 +1,7 @@
 package effect
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,6 +16,7 @@ type HapticGeneratorVibratorInformation struct {
 var _ parcel.Parcelable = (*HapticGeneratorVibratorInformation)(nil)
 
 func (s *HapticGeneratorVibratorInformation) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

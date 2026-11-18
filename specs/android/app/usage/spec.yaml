@@ -13,15 +13,27 @@ interfaces:
             - name: callback
               type:
                 name: RemoteCallback
+                binding:
+                    canonical: android.os.RemoteCallback
+                    package: android.os
+                    type: RemoteCallback
               direction: in
             - name: requests
               type:
                 name: List
+                binding:
+                    canonical: List
                 type_args:
                     - name: CacheQuotaHint
+                      binding:
+                        canonical: android.app.usage.CacheQuotaHint
+                        package: android.app.usage
+                        type: CacheQuotaHint
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IStorageStatsManager
       descriptor: android.app.usage.IStorageStatsManager
       methods:
@@ -31,173 +43,285 @@ interfaces:
             - name: volumeUuid
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: isReservedSupported
           transaction_code_offset: 1
           params:
             - name: volumeUuid
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: getTotalBytes
           transaction_code_offset: 2
           params:
             - name: volumeUuid
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: long
+            binding:
+                canonical: long
         - name: getFreeBytes
           transaction_code_offset: 3
           params:
             - name: volumeUuid
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: long
+            binding:
+                canonical: long
         - name: getCacheBytes
           transaction_code_offset: 4
           params:
             - name: volumeUuid
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: long
+            binding:
+                canonical: long
         - name: getCacheQuotaBytes
           transaction_code_offset: 5
           params:
             - name: volumeUuid
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: long
+            binding:
+                canonical: long
         - name: queryStatsForPackage
           transaction_code_offset: 6
           params:
             - name: volumeUuid
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: StorageStats
+            binding:
+                canonical: android.app.usage.StorageStats
+                package: android.app.usage
+                type: StorageStats
         - name: queryStatsForUid
           transaction_code_offset: 7
           params:
             - name: volumeUuid
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: StorageStats
+            binding:
+                canonical: android.app.usage.StorageStats
+                package: android.app.usage
+                type: StorageStats
         - name: queryStatsForUser
           transaction_code_offset: 8
           params:
             - name: volumeUuid
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: StorageStats
+            binding:
+                canonical: android.app.usage.StorageStats
+                package: android.app.usage
+                type: StorageStats
         - name: queryExternalStatsForUser
           transaction_code_offset: 9
           params:
             - name: volumeUuid
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: ExternalStorageStats
+            binding:
+                canonical: android.app.usage.ExternalStorageStats
+                package: android.app.usage
+                type: ExternalStorageStats
         - name: queryCratesForPackage
           transaction_code_offset: 10
           params:
             - name: volumeUuid
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: ParceledListSlice
+            binding:
+                canonical: android.content.pm.ParceledListSlice
+                package: android.content.pm
+                type: ParceledListSlice
         - name: queryCratesForUid
           transaction_code_offset: 11
           params:
             - name: volumeUuid
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: ParceledListSlice
+            binding:
+                canonical: android.content.pm.ParceledListSlice
+                package: android.content.pm
+                type: ParceledListSlice
         - name: queryCratesForUser
           transaction_code_offset: 12
           params:
             - name: volumeUuid
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: ParceledListSlice
+            binding:
+                canonical: android.content.pm.ParceledListSlice
+                package: android.content.pm
+                type: ParceledListSlice
     - name: IUsageStatsManager
       descriptor: android.app.usage.IUsageStatsManager
       methods:
@@ -207,20 +331,34 @@ interfaces:
             - name: bucketType
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: beginTime
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: endTime
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: ParceledListSlice
+            binding:
+                canonical: android.content.pm.ParceledListSlice
+                package: android.content.pm
+                type: ParceledListSlice
           annotations:
             - UnsupportedAppUsage
         - name: queryConfigurationStats
@@ -229,17 +367,29 @@ interfaces:
             - name: bucketType
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: beginTime
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: endTime
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: ParceledListSlice
+            binding:
+                canonical: android.content.pm.ParceledListSlice
+                package: android.content.pm
+                type: ParceledListSlice
           annotations:
             - UnsupportedAppUsage
         - name: queryEventStats
@@ -248,94 +398,162 @@ interfaces:
             - name: bucketType
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: beginTime
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: endTime
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: ParceledListSlice
+            binding:
+                canonical: android.content.pm.ParceledListSlice
+                package: android.content.pm
+                type: ParceledListSlice
         - name: queryEvents
           transaction_code_offset: 3
           params:
             - name: beginTime
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: endTime
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: UsageEvents
+            binding:
+                canonical: android.app.usage.UsageEvents
+                package: android.app.usage
+                type: UsageEvents
         - name: queryEventsForPackage
           transaction_code_offset: 4
           params:
             - name: beginTime
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: endTime
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: UsageEvents
+            binding:
+                canonical: android.app.usage.UsageEvents
+                package: android.app.usage
+                type: UsageEvents
         - name: queryEventsForUser
           transaction_code_offset: 5
           params:
             - name: beginTime
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: endTime
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: UsageEvents
+            binding:
+                canonical: android.app.usage.UsageEvents
+                package: android.app.usage
+                type: UsageEvents
         - name: queryEventsForPackageForUser
           transaction_code_offset: 6
           params:
             - name: beginTime
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: endTime
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: pkg
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: UsageEvents
+            binding:
+                canonical: android.app.usage.UsageEvents
+                package: android.app.usage
+                type: UsageEvents
         - name: queryEventsWithFilter
           transaction_code_offset: 7
           params:
             - name: query
               type:
                 name: UsageEventsQuery
+                binding:
+                    canonical: android.app.usage.UsageEventsQuery
+                    package: android.app.usage
+                    type: UsageEventsQuery
               direction: in
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: UsageEvents
+            binding:
+                canonical: android.app.usage.UsageEvents
+                package: android.app.usage
+                type: UsageEvents
           annotations:
             - JavaPassthrough
         - name: setAppInactive
@@ -344,90 +562,138 @@ interfaces:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: inactive
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - UnsupportedAppUsage
         - name: isAppStandbyEnabled
           transaction_code_offset: 9
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: isAppInactive
           transaction_code_offset: 10
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
           annotations:
             - UnsupportedAppUsage
         - name: onCarrierPrivilegedAppsChanged
           transaction_code_offset: 11
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: reportChooserSelection
           transaction_code_offset: 12
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: contentType
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: annotations
               type:
                 name: String
+                binding:
+                    canonical: String
                 is_array: true
               direction: in
             - name: action
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getAppStandbyBucket
           transaction_code_offset: 13
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: setAppStandbyBucket
           transaction_code_offset: 14
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: bucket
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: getAppStandbyBuckets
@@ -436,23 +702,39 @@ interfaces:
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: ParceledListSlice
+            binding:
+                canonical: android.content.pm.ParceledListSlice
+                package: android.content.pm
+                type: ParceledListSlice
         - name: setAppStandbyBuckets
           transaction_code_offset: 16
           params:
             - name: appBuckets
               type:
                 name: ParceledListSlice
+                binding:
+                    canonical: android.content.pm.ParceledListSlice
+                    package: android.content.pm
+                    type: ParceledListSlice
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: getAppMinStandbyBucket
@@ -461,28 +743,44 @@ interfaces:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: setEstimatedLaunchTime
           transaction_code_offset: 18
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: estimatedLaunchTime
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: setEstimatedLaunchTimes
@@ -491,12 +789,20 @@ interfaces:
             - name: appLaunchTimes
               type:
                 name: ParceledListSlice
+                binding:
+                    canonical: android.content.pm.ParceledListSlice
+                    package: android.content.pm
+                    type: ParceledListSlice
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: registerAppUsageObserver
@@ -505,224 +811,356 @@ interfaces:
             - name: observerId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: packages
               type:
                 name: String
+                binding:
+                    canonical: String
                 is_array: true
               direction: in
             - name: timeLimitMs
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: callback
               type:
                 name: PendingIntent
+                binding:
+                    canonical: android.app.PendingIntent
+                    package: android.app
+                    type: PendingIntent
               direction: in
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: unregisterAppUsageObserver
           transaction_code_offset: 21
           params:
             - name: observerId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: registerUsageSessionObserver
           transaction_code_offset: 22
           params:
             - name: sessionObserverId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: observed
               type:
                 name: String
+                binding:
+                    canonical: String
                 is_array: true
               direction: in
             - name: timeLimitMs
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: sessionThresholdTimeMs
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: limitReachedCallbackIntent
               type:
                 name: PendingIntent
+                binding:
+                    canonical: android.app.PendingIntent
+                    package: android.app
+                    type: PendingIntent
               direction: in
             - name: sessionEndCallbackIntent
               type:
                 name: PendingIntent
+                binding:
+                    canonical: android.app.PendingIntent
+                    package: android.app
+                    type: PendingIntent
               direction: in
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: unregisterUsageSessionObserver
           transaction_code_offset: 23
           params:
             - name: sessionObserverId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: registerAppUsageLimitObserver
           transaction_code_offset: 24
           params:
             - name: observerId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: packages
               type:
                 name: String
+                binding:
+                    canonical: String
                 is_array: true
               direction: in
             - name: timeLimitMs
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: timeUsedMs
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: callback
               type:
                 name: PendingIntent
+                binding:
+                    canonical: android.app.PendingIntent
+                    package: android.app
+                    type: PendingIntent
               direction: in
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: unregisterAppUsageLimitObserver
           transaction_code_offset: 25
           params:
             - name: observerId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: reportUsageStart
           transaction_code_offset: 26
           params:
             - name: activity
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
               direction: in
             - name: token
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: reportPastUsageStart
           transaction_code_offset: 27
           params:
             - name: activity
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
               direction: in
             - name: token
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: timeAgoMs
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: reportUsageStop
           transaction_code_offset: 28
           params:
             - name: activity
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
               direction: in
             - name: token
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: reportUserInteraction
           transaction_code_offset: 29
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: reportUserInteractionWithBundle
           transaction_code_offset: 30
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: eventExtras
               type:
                 name: PersistableBundle
+                binding:
+                    canonical: android.os.PersistableBundle
+                    package: android.os
+                    type: PersistableBundle
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - JavaPassthrough
         - name: getUsageSource
           transaction_code_offset: 31
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: forceUsageSourceSettingRead
           transaction_code_offset: 32
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getLastTimeAnyComponentUsed
           transaction_code_offset: 33
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: long
+            binding:
+                canonical: long
         - name: queryBroadcastResponseStats
           transaction_code_offset: 34
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: id
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: BroadcastResponseStatsList
+            binding:
+                canonical: android.app.usage.BroadcastResponseStatsList
+                package: android.app.usage
+                type: BroadcastResponseStatsList
           annotations:
             - JavaPassthrough
         - name: clearBroadcastResponseStats
@@ -731,17 +1169,27 @@ interfaces:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: id
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - JavaPassthrough
         - name: clearBroadcastEvents
@@ -750,11 +1198,17 @@ interfaces:
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - JavaPassthrough
         - name: isPackageExemptedFromBroadcastResponseStats
@@ -763,11 +1217,17 @@ interfaces:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
           annotations:
             - JavaPassthrough
         - name: getAppStandbyConstant
@@ -776,8 +1236,12 @@ interfaces:
             - name: key
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: String
+            binding:
+                canonical: String
           annotations:
             - JavaPassthrough
 parcelables:

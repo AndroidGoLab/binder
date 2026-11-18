@@ -12,28 +12,44 @@ interfaces:
             - name: displayId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: remoteTransition
               type:
                 name: RemoteTransition
+                binding:
+                    canonical: android.window.RemoteTransition
+                    package: android.window
+                    type: RemoteTransition
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: stashDesktopApps
           transaction_code_offset: 1
           params:
             - name: displayId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: hideStashedDesktopApps
           transaction_code_offset: 2
           params:
             - name: displayId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: showDesktopApp
           transaction_code_offset: 3
           oneway: true
@@ -41,16 +57,24 @@ interfaces:
             - name: taskId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getVisibleTaskCount
           transaction_code_offset: 4
           params:
             - name: displayId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: onDesktopSplitSelectAnimComplete
           transaction_code_offset: 5
           oneway: true
@@ -58,9 +82,15 @@ interfaces:
             - name: taskInfo
               type:
                 name: RunningTaskInfo
+                binding:
+                    canonical: android.app.ActivityManager.RunningTaskInfo
+                    package: android.app
+                    type: ActivityManager.RunningTaskInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setTaskListener
           transaction_code_offset: 6
           oneway: true
@@ -68,8 +98,14 @@ interfaces:
             - name: listener
               type:
                 name: IDesktopTaskListener
+                binding:
+                    canonical: com.android.wm.shell.desktopmode.IDesktopTaskListener
+                    package: com.android.wm.shell.desktopmode
+                    type: IDesktopTaskListener
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IDesktopTaskListener
       descriptor: com.android.wm.shell.desktopmode.IDesktopTaskListener
       methods:
@@ -80,11 +116,17 @@ interfaces:
             - name: displayId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: visibleTasksCount
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onStashedChanged
           transaction_code_offset: 1
           oneway: true
@@ -92,8 +134,14 @@ interfaces:
             - name: displayId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: stashed
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void

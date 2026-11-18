@@ -81,6 +81,10 @@ func (p *MagnificationConnectionProxy) EnableWindowMagnification(
 	callback IRemoteMagnificationAnimationCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMagnificationConnection)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMagnificationConnection, MethodIMagnificationConnectionEnableWindowMagnification)
@@ -100,7 +104,9 @@ func (p *MagnificationConnectionProxy) EnableWindowMagnification(
 		_data.WriteFloat32(centerY)
 		_data.WriteFloat32(magnificationFrameOffsetRatioX)
 		_data.WriteFloat32(magnificationFrameOffsetRatioY)
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -118,7 +124,9 @@ func (p *MagnificationConnectionProxy) EnableWindowMagnification(
 			case 5:
 				_data.WriteFloat32(magnificationFrameOffsetRatioY)
 			case 6:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -175,6 +183,10 @@ func (p *MagnificationConnectionProxy) DisableWindowMagnification(
 	callback IRemoteMagnificationAnimationCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMagnificationConnection)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMagnificationConnection, MethodIMagnificationConnectionDisableWindowMagnification)
@@ -184,7 +196,9 @@ func (p *MagnificationConnectionProxy) DisableWindowMagnification(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(displayId)
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -192,7 +206,9 @@ func (p *MagnificationConnectionProxy) DisableWindowMagnification(
 			case 0:
 				_data.WriteInt32(displayId)
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -256,6 +272,10 @@ func (p *MagnificationConnectionProxy) MoveWindowMagnifierToPosition(
 	callback IRemoteMagnificationAnimationCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMagnificationConnection)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMagnificationConnection, MethodIMagnificationConnectionMoveWindowMagnifierToPosition)
@@ -269,7 +289,9 @@ func (p *MagnificationConnectionProxy) MoveWindowMagnifierToPosition(
 		_data.WriteInt32(displayId)
 		_data.WriteFloat32(positionX)
 		_data.WriteFloat32(positionY)
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -281,7 +303,9 @@ func (p *MagnificationConnectionProxy) MoveWindowMagnifierToPosition(
 			case 2:
 				_data.WriteFloat32(positionY)
 			case 3:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -401,6 +425,10 @@ func (p *MagnificationConnectionProxy) SetConnectionCallback(
 	callback IMagnificationConnectionCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMagnificationConnection)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMagnificationConnection, MethodIMagnificationConnectionSetConnectionCallback)
@@ -408,13 +436,17 @@ func (p *MagnificationConnectionProxy) SetConnectionCallback(
 		"Landroid/view/accessibility/IMagnificationConnectionCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -557,11 +589,13 @@ func (s *MagnificationConnectionStub) OnTransaction(
 		}
 		var _arg_callback IRemoteMagnificationAnimationCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewRemoteMagnificationAnimationCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewRemoteMagnificationAnimationCallbackProxy(_callbackBinder)
+			}
 		}
 		_err = s.Impl.EnableWindowMagnification(ctx, _arg_displayId, _arg_scale, _arg_centerX, _arg_centerY, _arg_magnificationFrameOffsetRatioX, _arg_magnificationFrameOffsetRatioY, _arg_callback)
 		return nil, _err
@@ -583,11 +617,13 @@ func (s *MagnificationConnectionStub) OnTransaction(
 		}
 		var _arg_callback IRemoteMagnificationAnimationCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewRemoteMagnificationAnimationCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewRemoteMagnificationAnimationCallbackProxy(_callbackBinder)
+			}
 		}
 		_err = s.Impl.DisableWindowMagnification(ctx, _arg_displayId, _arg_callback)
 		return nil, _err
@@ -621,11 +657,13 @@ func (s *MagnificationConnectionStub) OnTransaction(
 		}
 		var _arg_callback IRemoteMagnificationAnimationCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewRemoteMagnificationAnimationCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewRemoteMagnificationAnimationCallbackProxy(_callbackBinder)
+			}
 		}
 		_err = s.Impl.MoveWindowMagnifierToPosition(ctx, _arg_displayId, _arg_positionX, _arg_positionY, _arg_callback)
 		return nil, _err
@@ -657,11 +695,13 @@ func (s *MagnificationConnectionStub) OnTransaction(
 	case TransactionIMagnificationConnectionSetConnectionCallback:
 		var _arg_callback IMagnificationConnectionCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewMagnificationConnectionCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewMagnificationConnectionCallbackProxy(_callbackBinder)
+			}
 		}
 		_err := s.Impl.SetConnectionCallback(ctx, _arg_callback)
 		return nil, _err

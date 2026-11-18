@@ -97,6 +97,7 @@ func (p *CarDisplayProxyProxy) GetDisplayIdList(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -148,6 +149,7 @@ func (p *CarDisplayProxyProxy) GetDisplayInfo(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -199,6 +201,7 @@ func (p *CarDisplayProxyProxy) GetHGraphicBufferProducer(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -332,6 +335,7 @@ func (p *CarDisplayProxyProxy) GetSurface(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -388,7 +392,7 @@ func (s *CarDisplayProxyStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -405,7 +409,7 @@ func (s *CarDisplayProxyStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -448,7 +452,7 @@ func (s *CarDisplayProxyStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil

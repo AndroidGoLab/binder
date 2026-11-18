@@ -1,6 +1,7 @@
 package gadget
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -25,6 +26,7 @@ const (
 var _ parcel.Parcelable = (*GadgetFunction)(nil)
 
 func (s *GadgetFunction) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

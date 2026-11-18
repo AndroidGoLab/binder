@@ -1,6 +1,7 @@
 package os
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -21,6 +22,7 @@ type FabricatedOverlayInternalEntry struct {
 var _ parcel.Parcelable = (*FabricatedOverlayInternalEntry)(nil)
 
 func (s *FabricatedOverlayInternalEntry) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

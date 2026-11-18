@@ -1,6 +1,7 @@
 package c2
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -15,14 +16,13 @@ type IComponentBlockPool struct {
 var _ parcel.Parcelable = (*IComponentBlockPool)(nil)
 
 func (s *IComponentBlockPool) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt64(s.BlockPoolId)
-	if s.Configurable == nil {
-		p.WriteNullStrongBinder()
-	} else {
-		p.WriteStrongBinder(s.Configurable.AsBinder().Handle())
+	if _err := binder.WriteBinderToParcel(ctx, p, binder.InterfaceBinder(s.Configurable), nil); _err != nil {
+		return _err
 	}
 
 	parcel.WriteParcelableFooter(p, _headerPos)
@@ -52,11 +52,14 @@ func (s *IComponentBlockPool) UnmarshalParcel(
 		return nil
 	}
 
-	_configurableHandle, _err := p.ReadStrongBinder()
+	_configurableBinder, _err := binder.ReadBinderFromParcel(p, nil, binder.CallerIdentity{})
 	if _err != nil {
 		return _err
 	}
-	s.Configurable = NewConfigurableProxy(binder.NewProxyBinder(nil, binder.CallerIdentity{}, _configurableHandle))
+	s.Configurable = nil
+	if _configurableBinder != nil {
+		s.Configurable = NewConfigurableProxy(_configurableBinder)
+	}
 
 	parcel.SkipToParcelableEnd(p, _endPos)
 	return nil

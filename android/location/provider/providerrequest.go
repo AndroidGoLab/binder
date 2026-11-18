@@ -1,6 +1,7 @@
 package provider
 
 import (
+	"context"
 	types "github.com/AndroidGoLab/binder/android/os/types"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -15,6 +16,7 @@ type ProviderRequest struct {
 var _ parcel.Parcelable = (*ProviderRequest)(nil)
 
 func (s *ProviderRequest) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt64(s.IntervalMillis)
@@ -25,7 +27,7 @@ func (s *ProviderRequest) MarshalParcel(
 	p.WriteInt32(0) // null LocationSettingsIgnored
 	if s.WorkSource != nil {
 		p.WriteInt32(1)
-		if _err := s.WorkSource.MarshalParcel(p); _err != nil {
+		if _err := s.WorkSource.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {

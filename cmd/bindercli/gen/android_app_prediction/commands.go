@@ -104,7 +104,7 @@ func newCmdAndroidAppPredictionIPredictionManager() *cobra.Command {
 func newCmdAndroidAppPredictionIPredictionManager_CreatePredictionSession() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "create-prediction-session",
-		Short: "Call CreatePredictionSession(context AppPredictionContext, sessionId AppPredictionSessionId, token binder.IBinder)",
+		Short: "Call CreatePredictionSession(context_ AppPredictionContext, sessionId AppPredictionSessionId, token binder.IBinder)",
 		RunE: func(cmd *cobra.Command, args []string) error {
 			ctx := context.Background()
 
@@ -127,7 +127,7 @@ func newCmdAndroidAppPredictionIPredictionManager_CreatePredictionSession() *cob
 
 			svcProxy := prediction.NewPredictionManagerProxy(svc)
 
-			var flagContext prediction.AppPredictionContext
+			var flagContext_ prediction.AppPredictionContext
 
 			var flagSessionId prediction.AppPredictionSessionId
 
@@ -140,7 +140,7 @@ func newCmdAndroidAppPredictionIPredictionManager_CreatePredictionSession() *cob
 				return fmt.Errorf("resolving binder %q: %w", flagTokenName, err)
 			}
 
-			err = svcProxy.CreatePredictionSession(ctx, flagContext, flagSessionId, flagToken)
+			err = svcProxy.CreatePredictionSession(ctx, flagContext_, flagSessionId, flagToken)
 			if err != nil {
 				return err
 			}

@@ -12,60 +12,108 @@ interfaces:
             - name: flagList
               type:
                 name: List
+                binding:
+                    canonical: List
                 type_args:
                     - name: SyncableFlag
+                      binding:
+                        canonical: android.flags.SyncableFlag
+                        package: android.flags
+                        type: SyncableFlag
               direction: in
           return_type:
             name: List
+            binding:
+                canonical: List
             type_args:
                 - name: SyncableFlag
+                  binding:
+                    canonical: android.flags.SyncableFlag
+                    package: android.flags
+                    type: SyncableFlag
         - name: registerCallback
           transaction_code_offset: 1
           params:
             - name: callback
               type:
                 name: IFeatureFlagsCallback
+                binding:
+                    canonical: android.flags.IFeatureFlagsCallback
+                    package: android.flags
+                    type: IFeatureFlagsCallback
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: unregisterCallback
           transaction_code_offset: 2
           params:
             - name: callback
               type:
                 name: IFeatureFlagsCallback
+                binding:
+                    canonical: android.flags.IFeatureFlagsCallback
+                    package: android.flags
+                    type: IFeatureFlagsCallback
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: queryFlags
           transaction_code_offset: 3
           params:
             - name: flagList
               type:
                 name: List
+                binding:
+                    canonical: List
                 type_args:
                     - name: SyncableFlag
+                      binding:
+                        canonical: android.flags.SyncableFlag
+                        package: android.flags
+                        type: SyncableFlag
               direction: in
           return_type:
             name: List
+            binding:
+                canonical: List
             type_args:
                 - name: SyncableFlag
+                  binding:
+                    canonical: android.flags.SyncableFlag
+                    package: android.flags
+                    type: SyncableFlag
         - name: overrideFlag
           transaction_code_offset: 4
           params:
             - name: flag
               type:
                 name: SyncableFlag
+                binding:
+                    canonical: android.flags.SyncableFlag
+                    package: android.flags
+                    type: SyncableFlag
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: resetFlag
           transaction_code_offset: 5
           params:
             - name: flag
               type:
                 name: SyncableFlag
+                binding:
+                    canonical: android.flags.SyncableFlag
+                    package: android.flags
+                    type: SyncableFlag
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IFeatureFlagsCallback
       descriptor: android.flags.IFeatureFlagsCallback
       oneway: true
@@ -76,9 +124,15 @@ interfaces:
             - name: flag
               type:
                 name: SyncableFlag
+                binding:
+                    canonical: android.flags.SyncableFlag
+                    package: android.flags
+                    type: SyncableFlag
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
 parcelables:
     - name: SyncableFlag
       java_wire_format:

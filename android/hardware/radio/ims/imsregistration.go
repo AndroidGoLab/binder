@@ -1,6 +1,7 @@
 package ims
 
 import (
+	"context"
 	radio "github.com/AndroidGoLab/binder/android/hardware/radio"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -25,6 +26,7 @@ const (
 var _ parcel.Parcelable = (*ImsRegistration)(nil)
 
 func (s *ImsRegistration) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

@@ -1,6 +1,7 @@
 package le
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -16,6 +17,7 @@ type PeriodicAdvertisingReport struct {
 var _ parcel.Parcelable = (*PeriodicAdvertisingReport)(nil)
 
 func (s *PeriodicAdvertisingReport) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.SyncHandle)

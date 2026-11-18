@@ -48,6 +48,10 @@ func (p *WindowFocusObserverProxy) FocusGained(
 	inputToken binder.IBinder,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWindowFocusObserver)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindowFocusObserver, MethodIWindowFocusObserverFocusGained)
@@ -55,13 +59,17 @@ func (p *WindowFocusObserverProxy) FocusGained(
 		"Landroid/os/IBinder;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, inputToken, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, inputToken, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, inputToken, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, inputToken, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -80,6 +88,10 @@ func (p *WindowFocusObserverProxy) FocusLost(
 	inputToken binder.IBinder,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWindowFocusObserver)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindowFocusObserver, MethodIWindowFocusObserverFocusLost)
@@ -87,13 +99,17 @@ func (p *WindowFocusObserverProxy) FocusLost(
 		"Landroid/os/IBinder;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, inputToken, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, inputToken, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, inputToken, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, inputToken, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -133,22 +149,22 @@ func (s *WindowFocusObserverStub) OnTransaction(
 	case TransactionIWindowFocusObserverFocusGained:
 		var _arg_inputToken binder.IBinder
 		{
-			_inputTokenHandle, _err := _data.ReadStrongBinder()
+			_inputTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_inputToken = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _inputTokenHandle)
+			_arg_inputToken = _inputTokenBinder
 		}
 		_err := s.Impl.FocusGained(ctx, _arg_inputToken)
 		return nil, _err
 	case TransactionIWindowFocusObserverFocusLost:
 		var _arg_inputToken binder.IBinder
 		{
-			_inputTokenHandle, _err := _data.ReadStrongBinder()
+			_inputTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_inputToken = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _inputTokenHandle)
+			_arg_inputToken = _inputTokenBinder
 		}
 		_err := s.Impl.FocusLost(ctx, _arg_inputToken)
 		return nil, _err

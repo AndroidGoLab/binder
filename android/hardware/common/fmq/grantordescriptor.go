@@ -1,6 +1,7 @@
 package fmq
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,6 +16,7 @@ type GrantorDescriptor struct {
 var _ parcel.Parcelable = (*GrantorDescriptor)(nil)
 
 func (s *GrantorDescriptor) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

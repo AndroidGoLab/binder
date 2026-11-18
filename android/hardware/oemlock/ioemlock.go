@@ -79,6 +79,7 @@ func (p *OemLockProxy) GetName(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -109,6 +110,7 @@ func (p *OemLockProxy) IsOemUnlockAllowedByCarrier(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -139,6 +141,7 @@ func (p *OemLockProxy) IsOemUnlockAllowedByDevice(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -191,6 +194,7 @@ func (p *OemLockProxy) SetOemUnlockAllowedByCarrier(
 		return _result, _err
 	}
 	_result = OemLockSecureStatus(_raw)
+
 	return _result, nil
 }
 

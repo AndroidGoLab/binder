@@ -1,6 +1,7 @@
 package window
 
 import (
+	"context"
 	types "github.com/AndroidGoLab/binder/android/content/res/types"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -17,9 +18,10 @@ type TaskFragmentParentInfo struct {
 var _ parcel.Parcelable = (*TaskFragmentParentInfo)(nil)
 
 func (s *TaskFragmentParentInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
-	if _err := s.Configuration.MarshalParcel(p); _err != nil {
+	if _err := s.Configuration.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(s.DisplayId)

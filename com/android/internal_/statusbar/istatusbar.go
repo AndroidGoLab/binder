@@ -10,9 +10,9 @@ import (
 	fingerprint "github.com/AndroidGoLab/binder/android/hardware/fingerprint"
 	media "github.com/AndroidGoLab/binder/android/media"
 	os "github.com/AndroidGoLab/binder/android/os"
+	view "github.com/AndroidGoLab/binder/android/view"
 	"github.com/AndroidGoLab/binder/binder"
-	view "github.com/AndroidGoLab/binder/com/android/internal_/view"
-	inputflinger "github.com/AndroidGoLab/binder/com/android/server/inputflinger"
+	internalView "github.com/AndroidGoLab/binder/com/android/internal_/view"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -225,7 +225,7 @@ type IStatusBar interface {
 	RemQsTile(ctx context.Context, tile content.ComponentName) error
 	SetQsTiles(ctx context.Context, tiles []string) error
 	ClickQsTile(ctx context.Context, tile content.ComponentName) error
-	HandleSystemKey(ctx context.Context, key inputflinger.KeyEvent) error
+	HandleSystemKey(ctx context.Context, key view.KeyEvent) error
 	ShowPinningEnterExitToast(ctx context.Context, entering bool) error
 	ShowPinningEscapeToast(ctx context.Context) error
 	ShowShutdownUi(ctx context.Context, isReboot bool, reason string) error
@@ -238,7 +238,7 @@ type IStatusBar interface {
 	SetUdfpsRefreshRateCallback(ctx context.Context, callback fingerprint.IUdfpsRefreshRateRequestCallback) error
 	OnDisplayReady(ctx context.Context, displayId int32) error
 	OnRecentsAnimationStateChanged(ctx context.Context, running bool) error
-	OnSystemBarAttributesChanged(ctx context.Context, displayId int32, appearance int32, appearanceRegions []view.AppearanceRegion, navbarColorManagedByIme bool, behavior int32, requestedVisibleTypes int32, packageName string, letterboxDetails []LetterboxDetails) error
+	OnSystemBarAttributesChanged(ctx context.Context, displayId int32, appearance int32, appearanceRegions []internalView.AppearanceRegion, navbarColorManagedByIme bool, behavior int32, requestedVisibleTypes int32, packageName string, letterboxDetails []LetterboxDetails) error
 	ShowTransient(ctx context.Context, displayId int32, types int32, isGestureOnSystemBar bool) error
 	AbortTransient(ctx context.Context, displayId int32, types int32) error
 	ShowInattentiveSleepWarning(ctx context.Context) error
@@ -299,7 +299,7 @@ func (p *StatusBarProxy) SetIcon(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(slot)
 		_data.WriteInt32(1)
-		if _err := icon.MarshalParcel(_data); _err != nil {
+		if _err := icon.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -310,7 +310,7 @@ func (p *StatusBarProxy) SetIcon(
 				_data.WriteString16(slot)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := icon.MarshalParcel(_data); _err != nil {
+				if _err := icon.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -521,6 +521,10 @@ func (p *StatusBarProxy) SetImeWindowStatus(
 	showImeSwitcher bool,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIStatusBar)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStatusBar, MethodIStatusBarSetImeWindowStatus)
@@ -533,7 +537,9 @@ func (p *StatusBarProxy) SetImeWindowStatus(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(displayId)
-		binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(vis)
 		_data.WriteInt32(backDisposition)
 		_data.WriteBool(showImeSwitcher)
@@ -544,7 +550,9 @@ func (p *StatusBarProxy) SetImeWindowStatus(
 			case 0:
 				_data.WriteInt32(displayId)
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 2:
 				_data.WriteInt32(vis)
 			case 3:
@@ -1055,7 +1063,7 @@ func (p *StatusBarProxy) StartAssist(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := args.MarshalParcel(_data); _err != nil {
+		if _err := args.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -1064,7 +1072,7 @@ func (p *StatusBarProxy) StartAssist(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := args.MarshalParcel(_data); _err != nil {
+				if _err := args.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1242,7 +1250,7 @@ func (p *StatusBarProxy) AddQsTile(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := tile.MarshalParcel(_data); _err != nil {
+		if _err := tile.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -1251,7 +1259,7 @@ func (p *StatusBarProxy) AddQsTile(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := tile.MarshalParcel(_data); _err != nil {
+				if _err := tile.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1282,7 +1290,7 @@ func (p *StatusBarProxy) AddQsTileToFrontOrEnd(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := tile.MarshalParcel(_data); _err != nil {
+		if _err := tile.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteBool(end)
@@ -1292,7 +1300,7 @@ func (p *StatusBarProxy) AddQsTileToFrontOrEnd(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := tile.MarshalParcel(_data); _err != nil {
+				if _err := tile.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -1323,7 +1331,7 @@ func (p *StatusBarProxy) RemQsTile(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := tile.MarshalParcel(_data); _err != nil {
+		if _err := tile.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -1332,7 +1340,7 @@ func (p *StatusBarProxy) RemQsTile(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := tile.MarshalParcel(_data); _err != nil {
+				if _err := tile.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1407,7 +1415,7 @@ func (p *StatusBarProxy) ClickQsTile(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := tile.MarshalParcel(_data); _err != nil {
+		if _err := tile.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -1416,7 +1424,7 @@ func (p *StatusBarProxy) ClickQsTile(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := tile.MarshalParcel(_data); _err != nil {
+				if _err := tile.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1434,7 +1442,7 @@ func (p *StatusBarProxy) ClickQsTile(
 
 func (p *StatusBarProxy) HandleSystemKey(
 	ctx context.Context,
-	key inputflinger.KeyEvent,
+	key view.KeyEvent,
 ) error {
 	_data := parcel.New()
 	defer _data.Recycle()
@@ -1445,7 +1453,7 @@ func (p *StatusBarProxy) HandleSystemKey(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := key.MarshalParcel(_data); _err != nil {
+		if _err := key.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -1454,7 +1462,7 @@ func (p *StatusBarProxy) HandleSystemKey(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := key.MarshalParcel(_data); _err != nil {
+				if _err := key.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1567,6 +1575,10 @@ func (p *StatusBarProxy) ShowAuthenticationDialog(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIStatusBar)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStatusBar, MethodIStatusBarShowAuthenticationDialog)
@@ -1583,10 +1595,12 @@ func (p *StatusBarProxy) ShowAuthenticationDialog(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := promptInfo.MarshalParcel(_data); _err != nil {
+		if _err := promptInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		binder.WriteBinderToParcel(ctx, _data, sysuiReceiver.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(sysuiReceiver), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		if sensorIds == nil {
 			_data.WriteInt32(-1)
 		} else {
@@ -1607,11 +1621,13 @@ func (p *StatusBarProxy) ShowAuthenticationDialog(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := promptInfo.MarshalParcel(_data); _err != nil {
+				if _err := promptInfo.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, sysuiReceiver.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(sysuiReceiver), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 2:
 				if sensorIds == nil {
 					_data.WriteInt32(-1)
@@ -1794,6 +1810,10 @@ func (p *StatusBarProxy) SetBiometicContextListener(
 	listener biometrics.IBiometricContextListener,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIStatusBar)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStatusBar, MethodIStatusBarSetBiometicContextListener)
@@ -1801,13 +1821,17 @@ func (p *StatusBarProxy) SetBiometicContextListener(
 		"Landroid/hardware/biometrics/IBiometricContextListener;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -1826,6 +1850,10 @@ func (p *StatusBarProxy) SetUdfpsRefreshRateCallback(
 	callback fingerprint.IUdfpsRefreshRateRequestCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIStatusBar)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStatusBar, MethodIStatusBarSetUdfpsRefreshRateCallback)
@@ -1833,13 +1861,17 @@ func (p *StatusBarProxy) SetUdfpsRefreshRateCallback(
 		"Landroid/hardware/fingerprint/IUdfpsRefreshRateRequestCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -1921,7 +1953,7 @@ func (p *StatusBarProxy) OnSystemBarAttributesChanged(
 	ctx context.Context,
 	displayId int32,
 	appearance int32,
-	appearanceRegions []view.AppearanceRegion,
+	appearanceRegions []internalView.AppearanceRegion,
 	navbarColorManagedByIme bool,
 	behavior int32,
 	requestedVisibleTypes int32,
@@ -1951,7 +1983,7 @@ func (p *StatusBarProxy) OnSystemBarAttributesChanged(
 			_data.WriteInt32(int32(len(appearanceRegions)))
 			for _, _item := range appearanceRegions {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1966,7 +1998,7 @@ func (p *StatusBarProxy) OnSystemBarAttributesChanged(
 			_data.WriteInt32(int32(len(letterboxDetails)))
 			for _, _item := range letterboxDetails {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1986,7 +2018,7 @@ func (p *StatusBarProxy) OnSystemBarAttributesChanged(
 					_data.WriteInt32(int32(len(appearanceRegions)))
 					for _, _item := range appearanceRegions {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -2006,7 +2038,7 @@ func (p *StatusBarProxy) OnSystemBarAttributesChanged(
 					_data.WriteInt32(int32(len(letterboxDetails)))
 					for _, _item := range letterboxDetails {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -2163,6 +2195,10 @@ func (p *StatusBarProxy) ShowToast(
 	displayId int32,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIStatusBar)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStatusBar, MethodIStatusBarShowToast)
@@ -2179,11 +2215,17 @@ func (p *StatusBarProxy) ShowToast(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(uid)
 		_data.WriteString16(packageName)
-		binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteString16(text)
-		binder.WriteBinderToParcel(ctx, _data, windowToken, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, windowToken, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(duration)
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(displayId)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
@@ -2194,15 +2236,21 @@ func (p *StatusBarProxy) ShowToast(
 			case 1:
 				_data.WriteString16(packageName)
 			case 2:
-				binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 3:
 				_data.WriteString16(text)
 			case 4:
-				binder.WriteBinderToParcel(ctx, _data, windowToken, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, windowToken, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 5:
 				_data.WriteInt32(duration)
 			case 6:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 7:
 				_data.WriteInt32(displayId)
 			}
@@ -2224,6 +2272,10 @@ func (p *StatusBarProxy) HideToast(
 	token binder.IBinder,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIStatusBar)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStatusBar, MethodIStatusBarHideToast)
@@ -2233,7 +2285,9 @@ func (p *StatusBarProxy) HideToast(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
-		binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -2241,7 +2295,9 @@ func (p *StatusBarProxy) HideToast(
 			case 0:
 				_data.WriteString16(packageName)
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -2468,7 +2524,7 @@ func (p *StatusBarProxy) RequestTileServiceListeningState(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := componentName.MarshalParcel(_data); _err != nil {
+		if _err := componentName.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -2477,7 +2533,7 @@ func (p *StatusBarProxy) RequestTileServiceListeningState(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := componentName.MarshalParcel(_data); _err != nil {
+				if _err := componentName.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -2503,6 +2559,10 @@ func (p *StatusBarProxy) RequestAddTile(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIStatusBar)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStatusBar, MethodIStatusBarRequestAddTile)
@@ -2517,16 +2577,18 @@ func (p *StatusBarProxy) RequestAddTile(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UID)
 		_data.WriteInt32(1)
-		if _err := componentName.MarshalParcel(_data); _err != nil {
+		if _err := componentName.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(appName)
 		_data.WriteString16(label)
 		_data.WriteInt32(1)
-		if _err := icon.MarshalParcel(_data); _err != nil {
+		if _err := icon.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -2535,7 +2597,7 @@ func (p *StatusBarProxy) RequestAddTile(
 				_data.WriteInt32(_identity.UID)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := componentName.MarshalParcel(_data); _err != nil {
+				if _err := componentName.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
@@ -2544,11 +2606,13 @@ func (p *StatusBarProxy) RequestAddTile(
 				_data.WriteString16(label)
 			case 4:
 				_data.WriteInt32(1)
-				if _err := icon.MarshalParcel(_data); _err != nil {
+				if _err := icon.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 5:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -2601,6 +2665,10 @@ func (p *StatusBarProxy) UpdateMediaTapToTransferSenderDisplay(
 	undoCallback IUndoMediaTransferCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIStatusBar)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStatusBar, MethodIStatusBarUpdateMediaTapToTransferSenderDisplay)
@@ -2612,10 +2680,12 @@ func (p *StatusBarProxy) UpdateMediaTapToTransferSenderDisplay(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(displayState)
 		_data.WriteInt32(1)
-		if _err := routeInfo.MarshalParcel(_data); _err != nil {
+		if _err := routeInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		binder.WriteBinderToParcel(ctx, _data, undoCallback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(undoCallback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -2624,11 +2694,13 @@ func (p *StatusBarProxy) UpdateMediaTapToTransferSenderDisplay(
 				_data.WriteInt32(displayState)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := routeInfo.MarshalParcel(_data); _err != nil {
+				if _err := routeInfo.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
-				binder.WriteBinderToParcel(ctx, _data, undoCallback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(undoCallback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -2650,6 +2722,10 @@ func (p *StatusBarProxy) UpdateMediaTapToTransferReceiverDisplay(
 	appName string,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIStatusBar)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStatusBar, MethodIStatusBarUpdateMediaTapToTransferReceiverDisplay)
@@ -2662,11 +2738,11 @@ func (p *StatusBarProxy) UpdateMediaTapToTransferReceiverDisplay(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(displayState)
 		_data.WriteInt32(1)
-		if _err := routeInfo.MarshalParcel(_data); _err != nil {
+		if _err := routeInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := appIcon.MarshalParcel(_data); _err != nil {
+		if _err := appIcon.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(appName)
@@ -2678,12 +2754,12 @@ func (p *StatusBarProxy) UpdateMediaTapToTransferReceiverDisplay(
 				_data.WriteInt32(displayState)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := routeInfo.MarshalParcel(_data); _err != nil {
+				if _err := routeInfo.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
 				_data.WriteInt32(1)
-				if _err := appIcon.MarshalParcel(_data); _err != nil {
+				if _err := appIcon.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 3:
@@ -2706,6 +2782,10 @@ func (p *StatusBarProxy) RegisterNearbyMediaDevicesProvider(
 	provider media.INearbyMediaDevicesProvider,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIStatusBar)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStatusBar, MethodIStatusBarRegisterNearbyMediaDevicesProvider)
@@ -2713,13 +2793,17 @@ func (p *StatusBarProxy) RegisterNearbyMediaDevicesProvider(
 		"Landroid/media/INearbyMediaDevicesProvider;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, provider.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(provider), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, provider.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(provider), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -2738,6 +2822,10 @@ func (p *StatusBarProxy) UnregisterNearbyMediaDevicesProvider(
 	provider media.INearbyMediaDevicesProvider,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIStatusBar)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStatusBar, MethodIStatusBarUnregisterNearbyMediaDevicesProvider)
@@ -2745,13 +2833,17 @@ func (p *StatusBarProxy) UnregisterNearbyMediaDevicesProvider(
 		"Landroid/media/INearbyMediaDevicesProvider;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, provider.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(provider), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, provider.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(provider), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -3070,11 +3162,11 @@ func (s *StatusBarStub) OnTransaction(
 		}
 		var _arg_token binder.IBinder
 		{
-			_tokenHandle, _err := _data.ReadStrongBinder()
+			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_token = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _tokenHandle)
+			_arg_token = _tokenBinder
 		}
 		_arg_vis, _err := _data.ReadInt32()
 		if _err != nil {
@@ -3344,7 +3436,7 @@ func (s *StatusBarStub) OnTransaction(
 		_err := s.Impl.ClickQsTile(ctx, _arg_tile)
 		return nil, _err
 	case TransactionIStatusBarHandleSystemKey:
-		var _arg_key inputflinger.KeyEvent
+		var _arg_key view.KeyEvent
 		{
 			_nullInd, _err := _data.ReadInt32()
 			if _err != nil {
@@ -3394,11 +3486,13 @@ func (s *StatusBarStub) OnTransaction(
 		}
 		var _arg_sysuiReceiver biometrics.IBiometricSysuiReceiver
 		{
-			_sysuiReceiverHandle, _err := _data.ReadStrongBinder()
+			_sysuiReceiverBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_sysuiReceiver = biometrics.NewBiometricSysuiReceiverProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _sysuiReceiverHandle))
+			if _sysuiReceiverBinder != nil {
+				_arg_sysuiReceiver = biometrics.NewBiometricSysuiReceiverProxy(_sysuiReceiverBinder)
+			}
 		}
 		var _arg_sensorIds []int32
 		{
@@ -3486,22 +3580,26 @@ func (s *StatusBarStub) OnTransaction(
 	case TransactionIStatusBarSetBiometicContextListener:
 		var _arg_listener biometrics.IBiometricContextListener
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = biometrics.NewBiometricContextListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = biometrics.NewBiometricContextListenerProxy(_listenerBinder)
+			}
 		}
 		_err := s.Impl.SetBiometicContextListener(ctx, _arg_listener)
 		return nil, _err
 	case TransactionIStatusBarSetUdfpsRefreshRateCallback:
 		var _arg_callback fingerprint.IUdfpsRefreshRateRequestCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = fingerprint.NewUdfpsRefreshRateRequestCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = fingerprint.NewUdfpsRefreshRateRequestCallbackProxy(_callbackBinder)
+			}
 		}
 		_err := s.Impl.SetUdfpsRefreshRateCallback(ctx, _arg_callback)
 		return nil, _err
@@ -3528,7 +3626,7 @@ func (s *StatusBarStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		var _arg_appearanceRegions []view.AppearanceRegion
+		var _arg_appearanceRegions []internalView.AppearanceRegion
 		{
 			_count, _err := _data.ReadInt32()
 			if _err != nil {
@@ -3538,7 +3636,7 @@ func (s *StatusBarStub) OnTransaction(
 				return nil, fmt.Errorf("array count too large: %d", _count)
 			}
 			if _count >= 0 {
-				_arg_appearanceRegions = make([]view.AppearanceRegion, _count)
+				_arg_appearanceRegions = make([]internalView.AppearanceRegion, _count)
 				for _i := int32(0); _i < _count; _i++ {
 					if _, _err = _data.ReadInt32(); _err != nil {
 						return nil, _err
@@ -3635,11 +3733,11 @@ func (s *StatusBarStub) OnTransaction(
 		}
 		var _arg_token binder.IBinder
 		{
-			_tokenHandle, _err := _data.ReadStrongBinder()
+			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_token = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _tokenHandle)
+			_arg_token = _tokenBinder
 		}
 		_arg_text, _err := _data.ReadString16()
 		if _err != nil {
@@ -3647,11 +3745,11 @@ func (s *StatusBarStub) OnTransaction(
 		}
 		var _arg_windowToken binder.IBinder
 		{
-			_windowTokenHandle, _err := _data.ReadStrongBinder()
+			_windowTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_windowToken = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _windowTokenHandle)
+			_arg_windowToken = _windowTokenBinder
 		}
 		_arg_duration, _err := _data.ReadInt32()
 		if _err != nil {
@@ -3659,11 +3757,13 @@ func (s *StatusBarStub) OnTransaction(
 		}
 		var _arg_callback app.ITransientNotificationCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = app.NewTransientNotificationCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = app.NewTransientNotificationCallbackProxy(_callbackBinder)
+			}
 		}
 		_arg_displayId, _err := _data.ReadInt32()
 		if _err != nil {
@@ -3678,11 +3778,11 @@ func (s *StatusBarStub) OnTransaction(
 		}
 		var _arg_token binder.IBinder
 		{
-			_tokenHandle, _err := _data.ReadStrongBinder()
+			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_token = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _tokenHandle)
+			_arg_token = _tokenBinder
 		}
 		_err = s.Impl.HideToast(ctx, _arg_packageName, _arg_token)
 		return nil, _err
@@ -3799,11 +3899,13 @@ func (s *StatusBarStub) OnTransaction(
 		}
 		var _arg_callback IAddTileResultCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewAddTileResultCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewAddTileResultCallbackProxy(_callbackBinder)
+			}
 		}
 		_err = s.Impl.RequestAddTile(ctx, _arg_componentName, _arg_appName, _arg_label, _arg_icon, _arg_callback)
 		return nil, _err
@@ -3833,11 +3935,13 @@ func (s *StatusBarStub) OnTransaction(
 		}
 		var _arg_undoCallback IUndoMediaTransferCallback
 		{
-			_undoCallbackHandle, _err := _data.ReadStrongBinder()
+			_undoCallbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_undoCallback = NewUndoMediaTransferCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _undoCallbackHandle))
+			if _undoCallbackBinder != nil {
+				_arg_undoCallback = NewUndoMediaTransferCallbackProxy(_undoCallbackBinder)
+			}
 		}
 		_err = s.Impl.UpdateMediaTapToTransferSenderDisplay(ctx, _arg_displayState, _arg_routeInfo, _arg_undoCallback)
 		return nil, _err
@@ -3879,22 +3983,26 @@ func (s *StatusBarStub) OnTransaction(
 	case TransactionIStatusBarRegisterNearbyMediaDevicesProvider:
 		var _arg_provider media.INearbyMediaDevicesProvider
 		{
-			_providerHandle, _err := _data.ReadStrongBinder()
+			_providerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_provider = media.NewNearbyMediaDevicesProviderProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _providerHandle))
+			if _providerBinder != nil {
+				_arg_provider = media.NewNearbyMediaDevicesProviderProxy(_providerBinder)
+			}
 		}
 		_err := s.Impl.RegisterNearbyMediaDevicesProvider(ctx, _arg_provider)
 		return nil, _err
 	case TransactionIStatusBarUnregisterNearbyMediaDevicesProvider:
 		var _arg_provider media.INearbyMediaDevicesProvider
 		{
-			_providerHandle, _err := _data.ReadStrongBinder()
+			_providerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_provider = media.NewNearbyMediaDevicesProviderProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _providerHandle))
+			if _providerBinder != nil {
+				_arg_provider = media.NewNearbyMediaDevicesProviderProxy(_providerBinder)
+			}
 		}
 		_err := s.Impl.UnregisterNearbyMediaDevicesProvider(ctx, _arg_provider)
 		return nil, _err
@@ -4007,7 +4115,7 @@ type IStatusBarServer interface {
 	RemQsTile(ctx context.Context, tile content.ComponentName) error
 	SetQsTiles(ctx context.Context, tiles []string) error
 	ClickQsTile(ctx context.Context, tile content.ComponentName) error
-	HandleSystemKey(ctx context.Context, key inputflinger.KeyEvent) error
+	HandleSystemKey(ctx context.Context, key view.KeyEvent) error
 	ShowPinningEnterExitToast(ctx context.Context, entering bool) error
 	ShowPinningEscapeToast(ctx context.Context) error
 	ShowShutdownUi(ctx context.Context, isReboot bool, reason string) error
@@ -4020,7 +4128,7 @@ type IStatusBarServer interface {
 	SetUdfpsRefreshRateCallback(ctx context.Context, callback fingerprint.IUdfpsRefreshRateRequestCallback) error
 	OnDisplayReady(ctx context.Context, displayId int32) error
 	OnRecentsAnimationStateChanged(ctx context.Context, running bool) error
-	OnSystemBarAttributesChanged(ctx context.Context, displayId int32, appearance int32, appearanceRegions []view.AppearanceRegion, navbarColorManagedByIme bool, behavior int32, requestedVisibleTypes int32, packageName string, letterboxDetails []LetterboxDetails) error
+	OnSystemBarAttributesChanged(ctx context.Context, displayId int32, appearance int32, appearanceRegions []internalView.AppearanceRegion, navbarColorManagedByIme bool, behavior int32, requestedVisibleTypes int32, packageName string, letterboxDetails []LetterboxDetails) error
 	ShowTransient(ctx context.Context, displayId int32, types int32, isGestureOnSystemBar bool) error
 	AbortTransient(ctx context.Context, displayId int32, types int32) error
 	ShowInattentiveSleepWarning(ctx context.Context) error
@@ -4334,7 +4442,7 @@ func (w *statusBarStubWrapper) ClickQsTile(
 
 func (w *statusBarStubWrapper) HandleSystemKey(
 	ctx context.Context,
-	key inputflinger.KeyEvent,
+	key view.KeyEvent,
 ) error {
 	return w.impl.HandleSystemKey(ctx, key)
 }
@@ -4436,7 +4544,7 @@ func (w *statusBarStubWrapper) OnSystemBarAttributesChanged(
 	ctx context.Context,
 	displayId int32,
 	appearance int32,
-	appearanceRegions []view.AppearanceRegion,
+	appearanceRegions []internalView.AppearanceRegion,
 	navbarColorManagedByIme bool,
 	behavior int32,
 	requestedVisibleTypes int32,

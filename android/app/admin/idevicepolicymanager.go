@@ -871,7 +871,7 @@ type IDevicePolicyManager interface {
 	SendLostModeLocationUpdate(ctx context.Context, future infra.AndroidFuture) error
 	SetGlobalProxy(ctx context.Context, admin content.ComponentName, proxySpec string, exclusionList string) (content.ComponentName, error)
 	GetGlobalProxyAdmin(ctx context.Context) (content.ComponentName, error)
-	SetRecommendedGlobalProxy(ctx context.Context, admin content.ComponentName, proxyInfo any) error
+	SetRecommendedGlobalProxy(ctx context.Context, admin content.ComponentName, proxyInfo *net.ProxyInfo) error
 	SetStorageEncryption(ctx context.Context, who content.ComponentName, encrypt bool) (int32, error)
 	GetStorageEncryption(ctx context.Context, who content.ComponentName) (bool, error)
 	GetStorageEncryptionStatus(ctx context.Context, callerPackage string) (int32, error)
@@ -1256,7 +1256,7 @@ func (p *DevicePolicyManagerProxy) SetPasswordQuality(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := who.MarshalParcel(_data); _err != nil {
+		if _err := who.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(quality)
@@ -1267,7 +1267,7 @@ func (p *DevicePolicyManagerProxy) SetPasswordQuality(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := who.MarshalParcel(_data); _err != nil {
+				if _err := who.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -1314,7 +1314,7 @@ func (p *DevicePolicyManagerProxy) GetPasswordQuality(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := who.MarshalParcel(_data); _err != nil {
+		if _err := who.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(_identity.UserID)
@@ -1325,7 +1325,7 @@ func (p *DevicePolicyManagerProxy) GetPasswordQuality(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := who.MarshalParcel(_data); _err != nil {
+				if _err := who.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -1355,6 +1355,7 @@ func (p *DevicePolicyManagerProxy) GetPasswordQuality(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1375,7 +1376,7 @@ func (p *DevicePolicyManagerProxy) SetPasswordMinimumLength(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := who.MarshalParcel(_data); _err != nil {
+		if _err := who.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(length)
@@ -1386,7 +1387,7 @@ func (p *DevicePolicyManagerProxy) SetPasswordMinimumLength(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := who.MarshalParcel(_data); _err != nil {
+				if _err := who.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -1433,7 +1434,7 @@ func (p *DevicePolicyManagerProxy) GetPasswordMinimumLength(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := who.MarshalParcel(_data); _err != nil {
+		if _err := who.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(_identity.UserID)
@@ -1444,7 +1445,7 @@ func (p *DevicePolicyManagerProxy) GetPasswordMinimumLength(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := who.MarshalParcel(_data); _err != nil {
+				if _err := who.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -1474,6 +1475,7 @@ func (p *DevicePolicyManagerProxy) GetPasswordMinimumLength(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1494,7 +1496,7 @@ func (p *DevicePolicyManagerProxy) SetPasswordMinimumUpperCase(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := who.MarshalParcel(_data); _err != nil {
+		if _err := who.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(length)
@@ -1505,7 +1507,7 @@ func (p *DevicePolicyManagerProxy) SetPasswordMinimumUpperCase(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := who.MarshalParcel(_data); _err != nil {
+				if _err := who.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -1552,7 +1554,7 @@ func (p *DevicePolicyManagerProxy) GetPasswordMinimumUpperCase(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := who.MarshalParcel(_data); _err != nil {
+		if _err := who.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(_identity.UserID)
@@ -1563,7 +1565,7 @@ func (p *DevicePolicyManagerProxy) GetPasswordMinimumUpperCase(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := who.MarshalParcel(_data); _err != nil {
+				if _err := who.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -1593,6 +1595,7 @@ func (p *DevicePolicyManagerProxy) GetPasswordMinimumUpperCase(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1613,7 +1616,7 @@ func (p *DevicePolicyManagerProxy) SetPasswordMinimumLowerCase(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := who.MarshalParcel(_data); _err != nil {
+		if _err := who.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(length)
@@ -1624,7 +1627,7 @@ func (p *DevicePolicyManagerProxy) SetPasswordMinimumLowerCase(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := who.MarshalParcel(_data); _err != nil {
+				if _err := who.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -1671,7 +1674,7 @@ func (p *DevicePolicyManagerProxy) GetPasswordMinimumLowerCase(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := who.MarshalParcel(_data); _err != nil {
+		if _err := who.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(_identity.UserID)
@@ -1682,7 +1685,7 @@ func (p *DevicePolicyManagerProxy) GetPasswordMinimumLowerCase(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := who.MarshalParcel(_data); _err != nil {
+				if _err := who.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -1712,6 +1715,7 @@ func (p *DevicePolicyManagerProxy) GetPasswordMinimumLowerCase(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1732,7 +1736,7 @@ func (p *DevicePolicyManagerProxy) SetPasswordMinimumLetters(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := who.MarshalParcel(_data); _err != nil {
+		if _err := who.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(length)
@@ -1743,7 +1747,7 @@ func (p *DevicePolicyManagerProxy) SetPasswordMinimumLetters(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := who.MarshalParcel(_data); _err != nil {
+				if _err := who.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -1790,7 +1794,7 @@ func (p *DevicePolicyManagerProxy) GetPasswordMinimumLetters(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := who.MarshalParcel(_data); _err != nil {
+		if _err := who.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(_identity.UserID)
@@ -1801,7 +1805,7 @@ func (p *DevicePolicyManagerProxy) GetPasswordMinimumLetters(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := who.MarshalParcel(_data); _err != nil {
+				if _err := who.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -1831,6 +1835,7 @@ func (p *DevicePolicyManagerProxy) GetPasswordMinimumLetters(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1851,7 +1856,7 @@ func (p *DevicePolicyManagerProxy) SetPasswordMinimumNumeric(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := who.MarshalParcel(_data); _err != nil {
+		if _err := who.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(length)
@@ -1862,7 +1867,7 @@ func (p *DevicePolicyManagerProxy) SetPasswordMinimumNumeric(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := who.MarshalParcel(_data); _err != nil {
+				if _err := who.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -1909,7 +1914,7 @@ func (p *DevicePolicyManagerProxy) GetPasswordMinimumNumeric(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := who.MarshalParcel(_data); _err != nil {
+		if _err := who.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(_identity.UserID)
@@ -1920,7 +1925,7 @@ func (p *DevicePolicyManagerProxy) GetPasswordMinimumNumeric(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := who.MarshalParcel(_data); _err != nil {
+				if _err := who.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -1950,6 +1955,7 @@ func (p *DevicePolicyManagerProxy) GetPasswordMinimumNumeric(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1970,7 +1976,7 @@ func (p *DevicePolicyManagerProxy) SetPasswordMinimumSymbols(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := who.MarshalParcel(_data); _err != nil {
+		if _err := who.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(length)
@@ -1981,7 +1987,7 @@ func (p *DevicePolicyManagerProxy) SetPasswordMinimumSymbols(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := who.MarshalParcel(_data); _err != nil {
+				if _err := who.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -2028,7 +2034,7 @@ func (p *DevicePolicyManagerProxy) GetPasswordMinimumSymbols(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := who.MarshalParcel(_data); _err != nil {
+		if _err := who.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(_identity.UserID)
@@ -2039,7 +2045,7 @@ func (p *DevicePolicyManagerProxy) GetPasswordMinimumSymbols(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := who.MarshalParcel(_data); _err != nil {
+				if _err := who.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -2069,6 +2075,7 @@ func (p *DevicePolicyManagerProxy) GetPasswordMinimumSymbols(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2089,7 +2096,7 @@ func (p *DevicePolicyManagerProxy) SetPasswordMinimumNonLetter(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := who.MarshalParcel(_data); _err != nil {
+		if _err := who.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(length)
@@ -2100,7 +2107,7 @@ func (p *DevicePolicyManagerProxy) SetPasswordMinimumNonLetter(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := who.MarshalParcel(_data); _err != nil {
+				if _err := who.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -2147,7 +2154,7 @@ func (p *DevicePolicyManagerProxy) GetPasswordMinimumNonLetter(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := who.MarshalParcel(_data); _err != nil {
+		if _err := who.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(_identity.UserID)
@@ -2158,7 +2165,7 @@ func (p *DevicePolicyManagerProxy) GetPasswordMinimumNonLetter(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := who.MarshalParcel(_data); _err != nil {
+				if _err := who.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -2188,6 +2195,7 @@ func (p *DevicePolicyManagerProxy) GetPasswordMinimumNonLetter(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2244,6 +2252,7 @@ func (p *DevicePolicyManagerProxy) GetPasswordMinimumMetrics(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -2264,7 +2273,7 @@ func (p *DevicePolicyManagerProxy) SetPasswordHistoryLength(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := who.MarshalParcel(_data); _err != nil {
+		if _err := who.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(length)
@@ -2275,7 +2284,7 @@ func (p *DevicePolicyManagerProxy) SetPasswordHistoryLength(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := who.MarshalParcel(_data); _err != nil {
+				if _err := who.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -2322,7 +2331,7 @@ func (p *DevicePolicyManagerProxy) GetPasswordHistoryLength(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := who.MarshalParcel(_data); _err != nil {
+		if _err := who.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(_identity.UserID)
@@ -2333,7 +2342,7 @@ func (p *DevicePolicyManagerProxy) GetPasswordHistoryLength(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := who.MarshalParcel(_data); _err != nil {
+				if _err := who.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -2363,6 +2372,7 @@ func (p *DevicePolicyManagerProxy) GetPasswordHistoryLength(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2385,7 +2395,7 @@ func (p *DevicePolicyManagerProxy) SetPasswordExpirationTimeout(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := who.MarshalParcel(_data); _err != nil {
+		if _err := who.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(callerPackageName)
@@ -2397,7 +2407,7 @@ func (p *DevicePolicyManagerProxy) SetPasswordExpirationTimeout(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := who.MarshalParcel(_data); _err != nil {
+				if _err := who.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -2446,7 +2456,7 @@ func (p *DevicePolicyManagerProxy) GetPasswordExpirationTimeout(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := who.MarshalParcel(_data); _err != nil {
+		if _err := who.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(_identity.UserID)
@@ -2457,7 +2467,7 @@ func (p *DevicePolicyManagerProxy) GetPasswordExpirationTimeout(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := who.MarshalParcel(_data); _err != nil {
+				if _err := who.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -2487,6 +2497,7 @@ func (p *DevicePolicyManagerProxy) GetPasswordExpirationTimeout(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2508,7 +2519,7 @@ func (p *DevicePolicyManagerProxy) GetPasswordExpiration(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := who.MarshalParcel(_data); _err != nil {
+		if _err := who.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(_identity.UserID)
@@ -2519,7 +2530,7 @@ func (p *DevicePolicyManagerProxy) GetPasswordExpiration(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := who.MarshalParcel(_data); _err != nil {
+				if _err := who.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -2549,6 +2560,7 @@ func (p *DevicePolicyManagerProxy) GetPasswordExpiration(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2605,6 +2617,7 @@ func (p *DevicePolicyManagerProxy) IsActivePasswordSufficient(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2635,6 +2648,7 @@ func (p *DevicePolicyManagerProxy) IsActivePasswordSufficientForDeviceRequiremen
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2686,6 +2700,7 @@ func (p *DevicePolicyManagerProxy) IsPasswordSufficientAfterProfileUnification(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2732,6 +2747,7 @@ func (p *DevicePolicyManagerProxy) GetPasswordComplexity(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2834,6 +2850,7 @@ func (p *DevicePolicyManagerProxy) GetRequiredPasswordComplexity(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2885,6 +2902,7 @@ func (p *DevicePolicyManagerProxy) GetAggregatedPasswordComplexityForUser(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2902,7 +2920,7 @@ func (p *DevicePolicyManagerProxy) IsUsingUnifiedPassword(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := admin.MarshalParcel(_data); _err != nil {
+		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -2911,7 +2929,7 @@ func (p *DevicePolicyManagerProxy) IsUsingUnifiedPassword(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := admin.MarshalParcel(_data); _err != nil {
+				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -2937,6 +2955,7 @@ func (p *DevicePolicyManagerProxy) IsUsingUnifiedPassword(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2993,6 +3012,7 @@ func (p *DevicePolicyManagerProxy) GetCurrentFailedPasswordAttempts(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -3044,6 +3064,7 @@ func (p *DevicePolicyManagerProxy) GetProfileWithMinimumFailedPasswordsForWipe(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -3066,7 +3087,7 @@ func (p *DevicePolicyManagerProxy) SetMaximumFailedPasswordsForWipe(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := admin.MarshalParcel(_data); _err != nil {
+		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(callerPackageName)
@@ -3078,7 +3099,7 @@ func (p *DevicePolicyManagerProxy) SetMaximumFailedPasswordsForWipe(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := admin.MarshalParcel(_data); _err != nil {
+				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -3127,7 +3148,7 @@ func (p *DevicePolicyManagerProxy) GetMaximumFailedPasswordsForWipe(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := admin.MarshalParcel(_data); _err != nil {
+		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(_identity.UserID)
@@ -3138,7 +3159,7 @@ func (p *DevicePolicyManagerProxy) GetMaximumFailedPasswordsForWipe(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := admin.MarshalParcel(_data); _err != nil {
+				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -3168,6 +3189,7 @@ func (p *DevicePolicyManagerProxy) GetMaximumFailedPasswordsForWipe(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -3219,6 +3241,7 @@ func (p *DevicePolicyManagerProxy) ResetPassword(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -3241,7 +3264,7 @@ func (p *DevicePolicyManagerProxy) SetMaximumTimeToLock(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := who.MarshalParcel(_data); _err != nil {
+		if _err := who.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(callerPackageName)
@@ -3253,7 +3276,7 @@ func (p *DevicePolicyManagerProxy) SetMaximumTimeToLock(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := who.MarshalParcel(_data); _err != nil {
+				if _err := who.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -3302,7 +3325,7 @@ func (p *DevicePolicyManagerProxy) GetMaximumTimeToLock(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := who.MarshalParcel(_data); _err != nil {
+		if _err := who.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(_identity.UserID)
@@ -3313,7 +3336,7 @@ func (p *DevicePolicyManagerProxy) GetMaximumTimeToLock(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := who.MarshalParcel(_data); _err != nil {
+				if _err := who.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -3343,6 +3366,7 @@ func (p *DevicePolicyManagerProxy) GetMaximumTimeToLock(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -3365,7 +3389,7 @@ func (p *DevicePolicyManagerProxy) SetRequiredStrongAuthTimeout(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := who.MarshalParcel(_data); _err != nil {
+		if _err := who.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(callerPackageName)
@@ -3377,7 +3401,7 @@ func (p *DevicePolicyManagerProxy) SetRequiredStrongAuthTimeout(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := who.MarshalParcel(_data); _err != nil {
+				if _err := who.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -3426,7 +3450,7 @@ func (p *DevicePolicyManagerProxy) GetRequiredStrongAuthTimeout(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := who.MarshalParcel(_data); _err != nil {
+		if _err := who.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(_identity.UserID)
@@ -3437,7 +3461,7 @@ func (p *DevicePolicyManagerProxy) GetRequiredStrongAuthTimeout(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := who.MarshalParcel(_data); _err != nil {
+				if _err := who.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -3467,6 +3491,7 @@ func (p *DevicePolicyManagerProxy) GetRequiredStrongAuthTimeout(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -3599,12 +3624,12 @@ func (p *DevicePolicyManagerProxy) SetFactoryResetProtectionPolicy(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := who.MarshalParcel(_data); _err != nil {
+		if _err := who.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(callerPackageName)
 		_data.WriteInt32(1)
-		if _err := policy.MarshalParcel(_data); _err != nil {
+		if _err := policy.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -3613,14 +3638,14 @@ func (p *DevicePolicyManagerProxy) SetFactoryResetProtectionPolicy(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := who.MarshalParcel(_data); _err != nil {
+				if _err := who.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteString16(callerPackageName)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := policy.MarshalParcel(_data); _err != nil {
+				if _err := policy.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -3659,7 +3684,7 @@ func (p *DevicePolicyManagerProxy) GetFactoryResetProtectionPolicy(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := who.MarshalParcel(_data); _err != nil {
+		if _err := who.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -3668,7 +3693,7 @@ func (p *DevicePolicyManagerProxy) GetFactoryResetProtectionPolicy(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := who.MarshalParcel(_data); _err != nil {
+				if _err := who.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -3699,6 +3724,7 @@ func (p *DevicePolicyManagerProxy) GetFactoryResetProtectionPolicy(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -3729,6 +3755,7 @@ func (p *DevicePolicyManagerProxy) IsFactoryResetProtectionPolicySupported(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -3745,7 +3772,7 @@ func (p *DevicePolicyManagerProxy) SendLostModeLocationUpdate(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := future.MarshalParcel(_data); _err != nil {
+		if _err := future.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -3754,7 +3781,7 @@ func (p *DevicePolicyManagerProxy) SendLostModeLocationUpdate(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := future.MarshalParcel(_data); _err != nil {
+				if _err := future.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -3797,7 +3824,7 @@ func (p *DevicePolicyManagerProxy) SetGlobalProxy(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := admin.MarshalParcel(_data); _err != nil {
+		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(proxySpec)
@@ -3808,7 +3835,7 @@ func (p *DevicePolicyManagerProxy) SetGlobalProxy(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := admin.MarshalParcel(_data); _err != nil {
+				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -3843,6 +3870,7 @@ func (p *DevicePolicyManagerProxy) SetGlobalProxy(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -3894,22 +3922,46 @@ func (p *DevicePolicyManagerProxy) GetGlobalProxyAdmin(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
 func (p *DevicePolicyManagerProxy) SetRecommendedGlobalProxy(
 	ctx context.Context,
 	admin content.ComponentName,
-	proxyInfo any,
+	proxyInfo *net.ProxyInfo,
 ) error {
+	if proxyInfo != nil {
+		return fmt.Errorf("android.net.ProxyInfo proxyInfo: %w", parcel.ErrIncompleteCodec)
+	}
 	_data := parcel.New()
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
-	_data.WriteInt32(1)
-	if _err := admin.MarshalParcel(_data); _err != nil {
-		return _err
+	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetRecommendedGlobalProxy)
+	_compiledDescs := []string{
+		"Landroid/content/ComponentName;",
+		"Landroid/net/ProxyInfo;",
 	}
-	// WARNING: param proxyInfo (type any) cannot be serialized — type not resolved
+	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+		_data.WriteInt32(1)
+		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
+			return _err
+		}
+		_data.WriteInt32(0)
+	} else {
+		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _, _pi := range _paramMap {
+			switch _pi {
+			case 0:
+				_data.WriteInt32(1)
+				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
+					return _err
+				}
+			case 1:
+				_data.WriteInt32(0)
+			}
+		}
+	}
 
 	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetRecommendedGlobalProxy)
 	if _err != nil {
@@ -3945,7 +3997,7 @@ func (p *DevicePolicyManagerProxy) SetStorageEncryption(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := who.MarshalParcel(_data); _err != nil {
+		if _err := who.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteBool(encrypt)
@@ -3955,7 +4007,7 @@ func (p *DevicePolicyManagerProxy) SetStorageEncryption(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := who.MarshalParcel(_data); _err != nil {
+				if _err := who.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -3983,6 +4035,7 @@ func (p *DevicePolicyManagerProxy) SetStorageEncryption(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -4002,7 +4055,7 @@ func (p *DevicePolicyManagerProxy) GetStorageEncryption(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := who.MarshalParcel(_data); _err != nil {
+		if _err := who.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(_identity.UserID)
@@ -4012,7 +4065,7 @@ func (p *DevicePolicyManagerProxy) GetStorageEncryption(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := who.MarshalParcel(_data); _err != nil {
+				if _err := who.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -4040,6 +4093,7 @@ func (p *DevicePolicyManagerProxy) GetStorageEncryption(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -4091,6 +4145,7 @@ func (p *DevicePolicyManagerProxy) GetStorageEncryptionStatus(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -4108,7 +4163,7 @@ func (p *DevicePolicyManagerProxy) RequestBugreport(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := who.MarshalParcel(_data); _err != nil {
+		if _err := who.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -4117,7 +4172,7 @@ func (p *DevicePolicyManagerProxy) RequestBugreport(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := who.MarshalParcel(_data); _err != nil {
+				if _err := who.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -4143,6 +4198,7 @@ func (p *DevicePolicyManagerProxy) RequestBugreport(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -4165,7 +4221,7 @@ func (p *DevicePolicyManagerProxy) SetCameraDisabled(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := who.MarshalParcel(_data); _err != nil {
+		if _err := who.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(callerPackageName)
@@ -4177,7 +4233,7 @@ func (p *DevicePolicyManagerProxy) SetCameraDisabled(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := who.MarshalParcel(_data); _err != nil {
+				if _err := who.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -4228,7 +4284,7 @@ func (p *DevicePolicyManagerProxy) GetCameraDisabled(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := who.MarshalParcel(_data); _err != nil {
+		if _err := who.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(callerPackageName)
@@ -4240,7 +4296,7 @@ func (p *DevicePolicyManagerProxy) GetCameraDisabled(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := who.MarshalParcel(_data); _err != nil {
+				if _err := who.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -4272,6 +4328,7 @@ func (p *DevicePolicyManagerProxy) GetCameraDisabled(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -4294,7 +4351,7 @@ func (p *DevicePolicyManagerProxy) SetScreenCaptureDisabled(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := who.MarshalParcel(_data); _err != nil {
+		if _err := who.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(callerPackageName)
@@ -4306,7 +4363,7 @@ func (p *DevicePolicyManagerProxy) SetScreenCaptureDisabled(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := who.MarshalParcel(_data); _err != nil {
+				if _err := who.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -4355,7 +4412,7 @@ func (p *DevicePolicyManagerProxy) GetScreenCaptureDisabled(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := who.MarshalParcel(_data); _err != nil {
+		if _err := who.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(_identity.UserID)
@@ -4366,7 +4423,7 @@ func (p *DevicePolicyManagerProxy) GetScreenCaptureDisabled(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := who.MarshalParcel(_data); _err != nil {
+				if _err := who.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -4396,6 +4453,7 @@ func (p *DevicePolicyManagerProxy) GetScreenCaptureDisabled(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -4483,6 +4541,7 @@ func (p *DevicePolicyManagerProxy) GetNearbyNotificationStreamingPolicy(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -4570,6 +4629,7 @@ func (p *DevicePolicyManagerProxy) GetNearbyAppStreamingPolicy(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -4592,7 +4652,7 @@ func (p *DevicePolicyManagerProxy) SetKeyguardDisabledFeatures(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := who.MarshalParcel(_data); _err != nil {
+		if _err := who.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(callerPackageName)
@@ -4604,7 +4664,7 @@ func (p *DevicePolicyManagerProxy) SetKeyguardDisabledFeatures(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := who.MarshalParcel(_data); _err != nil {
+				if _err := who.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -4653,7 +4713,7 @@ func (p *DevicePolicyManagerProxy) GetKeyguardDisabledFeatures(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := who.MarshalParcel(_data); _err != nil {
+		if _err := who.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(_identity.UserID)
@@ -4664,7 +4724,7 @@ func (p *DevicePolicyManagerProxy) GetKeyguardDisabledFeatures(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := who.MarshalParcel(_data); _err != nil {
+				if _err := who.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -4694,6 +4754,7 @@ func (p *DevicePolicyManagerProxy) GetKeyguardDisabledFeatures(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -4714,7 +4775,7 @@ func (p *DevicePolicyManagerProxy) SetActiveAdmin(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := policyReceiver.MarshalParcel(_data); _err != nil {
+		if _err := policyReceiver.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteBool(refreshing)
@@ -4725,7 +4786,7 @@ func (p *DevicePolicyManagerProxy) SetActiveAdmin(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := policyReceiver.MarshalParcel(_data); _err != nil {
+				if _err := policyReceiver.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -4770,7 +4831,7 @@ func (p *DevicePolicyManagerProxy) IsAdminActive(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := policyReceiver.MarshalParcel(_data); _err != nil {
+		if _err := policyReceiver.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(_identity.UserID)
@@ -4780,7 +4841,7 @@ func (p *DevicePolicyManagerProxy) IsAdminActive(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := policyReceiver.MarshalParcel(_data); _err != nil {
+				if _err := policyReceiver.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -4808,6 +4869,7 @@ func (p *DevicePolicyManagerProxy) IsAdminActive(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -4872,6 +4934,7 @@ func (p *DevicePolicyManagerProxy) GetActiveAdmins(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -4923,6 +4986,7 @@ func (p *DevicePolicyManagerProxy) PackageHasActiveAdmins(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -4933,6 +4997,10 @@ func (p *DevicePolicyManagerProxy) GetRemoveWarning(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetRemoveWarning)
@@ -4943,11 +5011,11 @@ func (p *DevicePolicyManagerProxy) GetRemoveWarning(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := policyReceiver.MarshalParcel(_data); _err != nil {
+		if _err := policyReceiver.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := result.MarshalParcel(_data); _err != nil {
+		if _err := result.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(_identity.UserID)
@@ -4957,12 +5025,12 @@ func (p *DevicePolicyManagerProxy) GetRemoveWarning(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := policyReceiver.MarshalParcel(_data); _err != nil {
+				if _err := policyReceiver.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := result.MarshalParcel(_data); _err != nil {
+				if _err := result.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
@@ -4981,6 +5049,11 @@ func (p *DevicePolicyManagerProxy) GetRemoveWarning(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -5004,7 +5077,7 @@ func (p *DevicePolicyManagerProxy) RemoveActiveAdmin(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := policyReceiver.MarshalParcel(_data); _err != nil {
+		if _err := policyReceiver.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(_identity.UserID)
@@ -5014,7 +5087,7 @@ func (p *DevicePolicyManagerProxy) RemoveActiveAdmin(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := policyReceiver.MarshalParcel(_data); _err != nil {
+				if _err := policyReceiver.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -5056,7 +5129,7 @@ func (p *DevicePolicyManagerProxy) ForceRemoveActiveAdmin(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := policyReceiver.MarshalParcel(_data); _err != nil {
+		if _err := policyReceiver.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(_identity.UserID)
@@ -5066,7 +5139,7 @@ func (p *DevicePolicyManagerProxy) ForceRemoveActiveAdmin(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := policyReceiver.MarshalParcel(_data); _err != nil {
+				if _err := policyReceiver.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -5111,7 +5184,7 @@ func (p *DevicePolicyManagerProxy) HasGrantedPolicy(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := policyReceiver.MarshalParcel(_data); _err != nil {
+		if _err := policyReceiver.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(usesPolicy)
@@ -5122,7 +5195,7 @@ func (p *DevicePolicyManagerProxy) HasGrantedPolicy(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := policyReceiver.MarshalParcel(_data); _err != nil {
+				if _err := policyReceiver.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -5152,6 +5225,7 @@ func (p *DevicePolicyManagerProxy) HasGrantedPolicy(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -5170,7 +5244,7 @@ func (p *DevicePolicyManagerProxy) ReportPasswordChanged(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := metrics.MarshalParcel(_data); _err != nil {
+		if _err := metrics.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(_identity.UserID)
@@ -5180,7 +5254,7 @@ func (p *DevicePolicyManagerProxy) ReportPasswordChanged(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := metrics.MarshalParcel(_data); _err != nil {
+				if _err := metrics.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -5476,7 +5550,7 @@ func (p *DevicePolicyManagerProxy) SetDeviceOwner(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := who.MarshalParcel(_data); _err != nil {
+		if _err := who.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(_identity.UserID)
@@ -5487,7 +5561,7 @@ func (p *DevicePolicyManagerProxy) SetDeviceOwner(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := who.MarshalParcel(_data); _err != nil {
+				if _err := who.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -5517,6 +5591,7 @@ func (p *DevicePolicyManagerProxy) SetDeviceOwner(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -5568,6 +5643,7 @@ func (p *DevicePolicyManagerProxy) GetDeviceOwnerComponent(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -5619,6 +5695,7 @@ func (p *DevicePolicyManagerProxy) GetDeviceOwnerComponentOnUser(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -5649,6 +5726,7 @@ func (p *DevicePolicyManagerProxy) HasDeviceOwner(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -5679,6 +5757,7 @@ func (p *DevicePolicyManagerProxy) GetDeviceOwnerName(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -5750,6 +5829,7 @@ func (p *DevicePolicyManagerProxy) GetDeviceOwnerUserId(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -5769,7 +5849,7 @@ func (p *DevicePolicyManagerProxy) SetProfileOwner(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := who.MarshalParcel(_data); _err != nil {
+		if _err := who.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(_identity.UserID)
@@ -5779,7 +5859,7 @@ func (p *DevicePolicyManagerProxy) SetProfileOwner(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := who.MarshalParcel(_data); _err != nil {
+				if _err := who.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -5807,6 +5887,7 @@ func (p *DevicePolicyManagerProxy) SetProfileOwner(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -5858,6 +5939,7 @@ func (p *DevicePolicyManagerProxy) GetProfileOwnerAsUser(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -5875,7 +5957,7 @@ func (p *DevicePolicyManagerProxy) GetProfileOwnerOrDeviceOwnerSupervisionCompon
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := userHandle.MarshalParcel(_data); _err != nil {
+		if _err := userHandle.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -5884,7 +5966,7 @@ func (p *DevicePolicyManagerProxy) GetProfileOwnerOrDeviceOwnerSupervisionCompon
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := userHandle.MarshalParcel(_data); _err != nil {
+				if _err := userHandle.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -5915,6 +5997,7 @@ func (p *DevicePolicyManagerProxy) GetProfileOwnerOrDeviceOwnerSupervisionCompon
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -5932,7 +6015,7 @@ func (p *DevicePolicyManagerProxy) IsSupervisionComponent(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := who.MarshalParcel(_data); _err != nil {
+		if _err := who.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -5941,7 +6024,7 @@ func (p *DevicePolicyManagerProxy) IsSupervisionComponent(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := who.MarshalParcel(_data); _err != nil {
+				if _err := who.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -5967,6 +6050,7 @@ func (p *DevicePolicyManagerProxy) IsSupervisionComponent(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -6013,6 +6097,7 @@ func (p *DevicePolicyManagerProxy) GetProfileOwnerName(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -6029,7 +6114,7 @@ func (p *DevicePolicyManagerProxy) SetProfileEnabled(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := who.MarshalParcel(_data); _err != nil {
+		if _err := who.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -6038,7 +6123,7 @@ func (p *DevicePolicyManagerProxy) SetProfileEnabled(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := who.MarshalParcel(_data); _err != nil {
+				if _err := who.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -6078,7 +6163,7 @@ func (p *DevicePolicyManagerProxy) SetProfileName(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := who.MarshalParcel(_data); _err != nil {
+		if _err := who.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(profileName)
@@ -6088,7 +6173,7 @@ func (p *DevicePolicyManagerProxy) SetProfileName(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := who.MarshalParcel(_data); _err != nil {
+				if _err := who.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -6128,7 +6213,7 @@ func (p *DevicePolicyManagerProxy) ClearProfileOwner(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := who.MarshalParcel(_data); _err != nil {
+		if _err := who.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -6137,7 +6222,7 @@ func (p *DevicePolicyManagerProxy) ClearProfileOwner(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := who.MarshalParcel(_data); _err != nil {
+				if _err := who.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -6189,6 +6274,7 @@ func (p *DevicePolicyManagerProxy) HasUserSetupCompleted(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -6219,6 +6305,7 @@ func (p *DevicePolicyManagerProxy) IsOrganizationOwnedDeviceWithManagedProfile(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -6275,6 +6362,7 @@ func (p *DevicePolicyManagerProxy) CheckDeviceIdentifierAccess(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -6284,6 +6372,10 @@ func (p *DevicePolicyManagerProxy) SetDeviceOwnerLockScreenInfo(
 	deviceOwnerInfo string,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetDeviceOwnerLockScreenInfo)
@@ -6293,7 +6385,7 @@ func (p *DevicePolicyManagerProxy) SetDeviceOwnerLockScreenInfo(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := who.MarshalParcel(_data); _err != nil {
+		if _err := who.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(deviceOwnerInfo)
@@ -6303,7 +6395,7 @@ func (p *DevicePolicyManagerProxy) SetDeviceOwnerLockScreenInfo(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := who.MarshalParcel(_data); _err != nil {
+				if _err := who.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -6322,6 +6414,11 @@ func (p *DevicePolicyManagerProxy) SetDeviceOwnerLockScreenInfo(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -6335,6 +6432,10 @@ func (p *DevicePolicyManagerProxy) GetDeviceOwnerLockScreenInfo(
 ) (string, error) {
 	var _result string
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 
@@ -6348,6 +6449,11 @@ func (p *DevicePolicyManagerProxy) GetDeviceOwnerLockScreenInfo(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -6357,6 +6463,7 @@ func (p *DevicePolicyManagerProxy) GetDeviceOwnerLockScreenInfo(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -6380,7 +6487,7 @@ func (p *DevicePolicyManagerProxy) SetPackagesSuspended(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := admin.MarshalParcel(_data); _err != nil {
+		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(callerPackage)
@@ -6399,7 +6506,7 @@ func (p *DevicePolicyManagerProxy) SetPackagesSuspended(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := admin.MarshalParcel(_data); _err != nil {
+				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -6451,6 +6558,7 @@ func (p *DevicePolicyManagerProxy) SetPackagesSuspended(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -6472,7 +6580,7 @@ func (p *DevicePolicyManagerProxy) IsPackageSuspended(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := admin.MarshalParcel(_data); _err != nil {
+		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(callerPackage)
@@ -6483,7 +6591,7 @@ func (p *DevicePolicyManagerProxy) IsPackageSuspended(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := admin.MarshalParcel(_data); _err != nil {
+				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -6513,6 +6621,7 @@ func (p *DevicePolicyManagerProxy) IsPackageSuspended(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -6556,6 +6665,7 @@ func (p *DevicePolicyManagerProxy) ListPolicyExemptApps(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -6577,7 +6687,7 @@ func (p *DevicePolicyManagerProxy) InstallCaCert(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := admin.MarshalParcel(_data); _err != nil {
+		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(callerPackage)
@@ -6588,7 +6698,7 @@ func (p *DevicePolicyManagerProxy) InstallCaCert(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := admin.MarshalParcel(_data); _err != nil {
+				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -6618,6 +6728,7 @@ func (p *DevicePolicyManagerProxy) InstallCaCert(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -6638,7 +6749,7 @@ func (p *DevicePolicyManagerProxy) UninstallCaCerts(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := admin.MarshalParcel(_data); _err != nil {
+		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(callerPackage)
@@ -6656,7 +6767,7 @@ func (p *DevicePolicyManagerProxy) UninstallCaCerts(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := admin.MarshalParcel(_data); _err != nil {
+				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -6707,7 +6818,7 @@ func (p *DevicePolicyManagerProxy) EnforceCanManageCaCerts(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := admin.MarshalParcel(_data); _err != nil {
+		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(callerPackage)
@@ -6717,7 +6828,7 @@ func (p *DevicePolicyManagerProxy) EnforceCanManageCaCerts(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := admin.MarshalParcel(_data); _err != nil {
+				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -6797,6 +6908,7 @@ func (p *DevicePolicyManagerProxy) ApproveCaCert(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -6848,6 +6960,7 @@ func (p *DevicePolicyManagerProxy) IsCaCertApproved(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -6879,7 +6992,7 @@ func (p *DevicePolicyManagerProxy) InstallKeyPair(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := who.MarshalParcel(_data); _err != nil {
+		if _err := who.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(callerPackage)
@@ -6895,7 +7008,7 @@ func (p *DevicePolicyManagerProxy) InstallKeyPair(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := who.MarshalParcel(_data); _err != nil {
+				if _err := who.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -6935,6 +7048,7 @@ func (p *DevicePolicyManagerProxy) InstallKeyPair(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -6956,7 +7070,7 @@ func (p *DevicePolicyManagerProxy) RemoveKeyPair(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := who.MarshalParcel(_data); _err != nil {
+		if _err := who.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(callerPackage)
@@ -6967,7 +7081,7 @@ func (p *DevicePolicyManagerProxy) RemoveKeyPair(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := who.MarshalParcel(_data); _err != nil {
+				if _err := who.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -6997,6 +7111,7 @@ func (p *DevicePolicyManagerProxy) RemoveKeyPair(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -7048,6 +7163,7 @@ func (p *DevicePolicyManagerProxy) HasKeyPair(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -7074,13 +7190,13 @@ func (p *DevicePolicyManagerProxy) GenerateKeyPair(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := who.MarshalParcel(_data); _err != nil {
+		if _err := who.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(callerPackage)
 		_data.WriteString16(algorithm)
 		_data.WriteInt32(1)
-		if _err := keySpec.MarshalParcel(_data); _err != nil {
+		if _err := keySpec.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(idAttestationFlags)
@@ -7090,7 +7206,7 @@ func (p *DevicePolicyManagerProxy) GenerateKeyPair(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := who.MarshalParcel(_data); _err != nil {
+				if _err := who.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -7099,7 +7215,7 @@ func (p *DevicePolicyManagerProxy) GenerateKeyPair(
 				_data.WriteString16(algorithm)
 			case 3:
 				_data.WriteInt32(1)
-				if _err := keySpec.MarshalParcel(_data); _err != nil {
+				if _err := keySpec.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 4:
@@ -7122,6 +7238,11 @@ func (p *DevicePolicyManagerProxy) GenerateKeyPair(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+
+	_result, _err = _reply.ReadBool()
+	if _err != nil {
+		return _result, _err
+	}
 	{
 		_nullInd, _err := _reply.ReadInt32()
 		if _err != nil {
@@ -7134,10 +7255,6 @@ func (p *DevicePolicyManagerProxy) GenerateKeyPair(
 		}
 	}
 
-	_result, _err = _reply.ReadBool()
-	if _err != nil {
-		return _result, _err
-	}
 	return _result, nil
 }
 
@@ -7165,7 +7282,7 @@ func (p *DevicePolicyManagerProxy) SetKeyPairCertificate(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := who.MarshalParcel(_data); _err != nil {
+		if _err := who.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(callerPackage)
@@ -7179,7 +7296,7 @@ func (p *DevicePolicyManagerProxy) SetKeyPairCertificate(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := who.MarshalParcel(_data); _err != nil {
+				if _err := who.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -7215,6 +7332,7 @@ func (p *DevicePolicyManagerProxy) SetKeyPairCertificate(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -7226,6 +7344,10 @@ func (p *DevicePolicyManagerProxy) ChoosePrivateKeyAlias(
 	aliasCallback binder.IBinder,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerChoosePrivateKeyAlias)
@@ -7238,11 +7360,13 @@ func (p *DevicePolicyManagerProxy) ChoosePrivateKeyAlias(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(uid)
 		_data.WriteInt32(1)
-		if _err := uri.MarshalParcel(_data); _err != nil {
+		if _err := uri.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(alias)
-		binder.WriteBinderToParcel(ctx, _data, aliasCallback, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, aliasCallback, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -7251,13 +7375,15 @@ func (p *DevicePolicyManagerProxy) ChoosePrivateKeyAlias(
 				_data.WriteInt32(uid)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := uri.MarshalParcel(_data); _err != nil {
+				if _err := uri.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
 				_data.WriteString16(alias)
 			case 3:
-				binder.WriteBinderToParcel(ctx, _data, aliasCallback, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, aliasCallback, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -7272,6 +7398,11 @@ func (p *DevicePolicyManagerProxy) ChoosePrivateKeyAlias(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -7297,7 +7428,7 @@ func (p *DevicePolicyManagerProxy) SetDelegatedScopes(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := who.MarshalParcel(_data); _err != nil {
+		if _err := who.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(delegatePackage)
@@ -7315,7 +7446,7 @@ func (p *DevicePolicyManagerProxy) SetDelegatedScopes(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := who.MarshalParcel(_data); _err != nil {
+				if _err := who.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -7367,7 +7498,7 @@ func (p *DevicePolicyManagerProxy) GetDelegatedScopes(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := who.MarshalParcel(_data); _err != nil {
+		if _err := who.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(delegatePackage)
@@ -7377,7 +7508,7 @@ func (p *DevicePolicyManagerProxy) GetDelegatedScopes(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := who.MarshalParcel(_data); _err != nil {
+				if _err := who.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -7418,6 +7549,7 @@ func (p *DevicePolicyManagerProxy) GetDelegatedScopes(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -7437,7 +7569,7 @@ func (p *DevicePolicyManagerProxy) GetDelegatePackages(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := who.MarshalParcel(_data); _err != nil {
+		if _err := who.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(scope)
@@ -7447,7 +7579,7 @@ func (p *DevicePolicyManagerProxy) GetDelegatePackages(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := who.MarshalParcel(_data); _err != nil {
+				if _err := who.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -7488,6 +7620,7 @@ func (p *DevicePolicyManagerProxy) GetDelegatePackages(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -7506,7 +7639,7 @@ func (p *DevicePolicyManagerProxy) SetCertInstallerPackage(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := who.MarshalParcel(_data); _err != nil {
+		if _err := who.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(installerPackage)
@@ -7516,7 +7649,7 @@ func (p *DevicePolicyManagerProxy) SetCertInstallerPackage(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := who.MarshalParcel(_data); _err != nil {
+				if _err := who.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -7557,7 +7690,7 @@ func (p *DevicePolicyManagerProxy) GetCertInstallerPackage(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := who.MarshalParcel(_data); _err != nil {
+		if _err := who.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -7566,7 +7699,7 @@ func (p *DevicePolicyManagerProxy) GetCertInstallerPackage(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := who.MarshalParcel(_data); _err != nil {
+				if _err := who.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -7592,6 +7725,7 @@ func (p *DevicePolicyManagerProxy) GetCertInstallerPackage(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -7615,7 +7749,7 @@ func (p *DevicePolicyManagerProxy) SetAlwaysOnVpnPackage(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := who.MarshalParcel(_data); _err != nil {
+		if _err := who.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(vpnPackage)
@@ -7634,7 +7768,7 @@ func (p *DevicePolicyManagerProxy) SetAlwaysOnVpnPackage(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := who.MarshalParcel(_data); _err != nil {
+				if _err := who.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -7673,6 +7807,7 @@ func (p *DevicePolicyManagerProxy) SetAlwaysOnVpnPackage(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -7690,7 +7825,7 @@ func (p *DevicePolicyManagerProxy) GetAlwaysOnVpnPackage(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := who.MarshalParcel(_data); _err != nil {
+		if _err := who.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -7699,7 +7834,7 @@ func (p *DevicePolicyManagerProxy) GetAlwaysOnVpnPackage(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := who.MarshalParcel(_data); _err != nil {
+				if _err := who.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -7725,6 +7860,7 @@ func (p *DevicePolicyManagerProxy) GetAlwaysOnVpnPackage(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -7771,6 +7907,7 @@ func (p *DevicePolicyManagerProxy) GetAlwaysOnVpnPackageForUser(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -7788,7 +7925,7 @@ func (p *DevicePolicyManagerProxy) IsAlwaysOnVpnLockdownEnabled(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := who.MarshalParcel(_data); _err != nil {
+		if _err := who.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -7797,7 +7934,7 @@ func (p *DevicePolicyManagerProxy) IsAlwaysOnVpnLockdownEnabled(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := who.MarshalParcel(_data); _err != nil {
+				if _err := who.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -7823,6 +7960,7 @@ func (p *DevicePolicyManagerProxy) IsAlwaysOnVpnLockdownEnabled(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -7869,6 +8007,7 @@ func (p *DevicePolicyManagerProxy) IsAlwaysOnVpnLockdownEnabledForUser(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -7886,7 +8025,7 @@ func (p *DevicePolicyManagerProxy) GetAlwaysOnVpnLockdownAllowlist(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := who.MarshalParcel(_data); _err != nil {
+		if _err := who.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -7895,7 +8034,7 @@ func (p *DevicePolicyManagerProxy) GetAlwaysOnVpnLockdownAllowlist(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := who.MarshalParcel(_data); _err != nil {
+				if _err := who.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -7934,6 +8073,7 @@ func (p *DevicePolicyManagerProxy) GetAlwaysOnVpnLockdownAllowlist(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -7956,16 +8096,16 @@ func (p *DevicePolicyManagerProxy) AddPersistentPreferredActivity(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := admin.MarshalParcel(_data); _err != nil {
+		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(callerPackageName)
 		_data.WriteInt32(1)
-		if _err := filter.MarshalParcel(_data); _err != nil {
+		if _err := filter.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := activity.MarshalParcel(_data); _err != nil {
+		if _err := activity.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -7974,19 +8114,19 @@ func (p *DevicePolicyManagerProxy) AddPersistentPreferredActivity(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := admin.MarshalParcel(_data); _err != nil {
+				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteString16(callerPackageName)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := filter.MarshalParcel(_data); _err != nil {
+				if _err := filter.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 3:
 				_data.WriteInt32(1)
-				if _err := activity.MarshalParcel(_data); _err != nil {
+				if _err := activity.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -8028,7 +8168,7 @@ func (p *DevicePolicyManagerProxy) ClearPackagePersistentPreferredActivities(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := admin.MarshalParcel(_data); _err != nil {
+		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(callerPackageName)
@@ -8039,7 +8179,7 @@ func (p *DevicePolicyManagerProxy) ClearPackagePersistentPreferredActivities(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := admin.MarshalParcel(_data); _err != nil {
+				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -8087,7 +8227,7 @@ func (p *DevicePolicyManagerProxy) SetDefaultSmsApplication(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := admin.MarshalParcel(_data); _err != nil {
+		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(callerPackageName)
@@ -8099,7 +8239,7 @@ func (p *DevicePolicyManagerProxy) SetDefaultSmsApplication(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := admin.MarshalParcel(_data); _err != nil {
+				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -8190,13 +8330,13 @@ func (p *DevicePolicyManagerProxy) SetApplicationRestrictions(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := who.MarshalParcel(_data); _err != nil {
+		if _err := who.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(callerPackage)
 		_data.WriteString16(packageName)
 		_data.WriteInt32(1)
-		if _err := settings.MarshalParcel(_data); _err != nil {
+		if _err := settings.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -8205,7 +8345,7 @@ func (p *DevicePolicyManagerProxy) SetApplicationRestrictions(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := who.MarshalParcel(_data); _err != nil {
+				if _err := who.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -8214,7 +8354,7 @@ func (p *DevicePolicyManagerProxy) SetApplicationRestrictions(
 				_data.WriteString16(packageName)
 			case 3:
 				_data.WriteInt32(1)
-				if _err := settings.MarshalParcel(_data); _err != nil {
+				if _err := settings.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -8257,7 +8397,7 @@ func (p *DevicePolicyManagerProxy) GetApplicationRestrictions(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := who.MarshalParcel(_data); _err != nil {
+		if _err := who.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(callerPackage)
@@ -8268,7 +8408,7 @@ func (p *DevicePolicyManagerProxy) GetApplicationRestrictions(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := who.MarshalParcel(_data); _err != nil {
+				if _err := who.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -8303,6 +8443,7 @@ func (p *DevicePolicyManagerProxy) GetApplicationRestrictions(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -8322,7 +8463,7 @@ func (p *DevicePolicyManagerProxy) SetApplicationRestrictionsManagingPackage(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := admin.MarshalParcel(_data); _err != nil {
+		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(packageName)
@@ -8332,7 +8473,7 @@ func (p *DevicePolicyManagerProxy) SetApplicationRestrictionsManagingPackage(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := admin.MarshalParcel(_data); _err != nil {
+				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -8360,6 +8501,7 @@ func (p *DevicePolicyManagerProxy) SetApplicationRestrictionsManagingPackage(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -8377,7 +8519,7 @@ func (p *DevicePolicyManagerProxy) GetApplicationRestrictionsManagingPackage(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := admin.MarshalParcel(_data); _err != nil {
+		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -8386,7 +8528,7 @@ func (p *DevicePolicyManagerProxy) GetApplicationRestrictionsManagingPackage(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := admin.MarshalParcel(_data); _err != nil {
+				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -8412,6 +8554,7 @@ func (p *DevicePolicyManagerProxy) GetApplicationRestrictionsManagingPackage(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -8458,6 +8601,7 @@ func (p *DevicePolicyManagerProxy) IsCallerApplicationRestrictionsManagingPackag
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -8476,11 +8620,11 @@ func (p *DevicePolicyManagerProxy) SetRestrictionsProvider(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := who.MarshalParcel(_data); _err != nil {
+		if _err := who.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := provider.MarshalParcel(_data); _err != nil {
+		if _err := provider.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -8489,12 +8633,12 @@ func (p *DevicePolicyManagerProxy) SetRestrictionsProvider(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := who.MarshalParcel(_data); _err != nil {
+				if _err := who.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := provider.MarshalParcel(_data); _err != nil {
+				if _err := provider.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -8567,6 +8711,7 @@ func (p *DevicePolicyManagerProxy) GetRestrictionsProvider(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -8591,7 +8736,7 @@ func (p *DevicePolicyManagerProxy) SetUserRestriction(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := who.MarshalParcel(_data); _err != nil {
+		if _err := who.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(callerPackage)
@@ -8604,7 +8749,7 @@ func (p *DevicePolicyManagerProxy) SetUserRestriction(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := who.MarshalParcel(_data); _err != nil {
+				if _err := who.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -8701,7 +8846,7 @@ func (p *DevicePolicyManagerProxy) GetUserRestrictions(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := who.MarshalParcel(_data); _err != nil {
+		if _err := who.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(callerPackage)
@@ -8712,7 +8857,7 @@ func (p *DevicePolicyManagerProxy) GetUserRestrictions(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := who.MarshalParcel(_data); _err != nil {
+				if _err := who.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -8747,6 +8892,7 @@ func (p *DevicePolicyManagerProxy) GetUserRestrictions(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -8798,6 +8944,7 @@ func (p *DevicePolicyManagerProxy) GetUserRestrictionsGlobally(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -8820,12 +8967,12 @@ func (p *DevicePolicyManagerProxy) AddCrossProfileIntentFilter(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := admin.MarshalParcel(_data); _err != nil {
+		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(callerPackageName)
 		_data.WriteInt32(1)
-		if _err := filter.MarshalParcel(_data); _err != nil {
+		if _err := filter.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(flags)
@@ -8835,14 +8982,14 @@ func (p *DevicePolicyManagerProxy) AddCrossProfileIntentFilter(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := admin.MarshalParcel(_data); _err != nil {
+				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteString16(callerPackageName)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := filter.MarshalParcel(_data); _err != nil {
+				if _err := filter.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 3:
@@ -8884,7 +9031,7 @@ func (p *DevicePolicyManagerProxy) ClearCrossProfileIntentFilters(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := admin.MarshalParcel(_data); _err != nil {
+		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(callerPackageName)
@@ -8894,7 +9041,7 @@ func (p *DevicePolicyManagerProxy) ClearCrossProfileIntentFilters(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := admin.MarshalParcel(_data); _err != nil {
+				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -8937,7 +9084,7 @@ func (p *DevicePolicyManagerProxy) SetPermittedAccessibilityServices(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := admin.MarshalParcel(_data); _err != nil {
+		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		if packageList == nil {
@@ -8954,7 +9101,7 @@ func (p *DevicePolicyManagerProxy) SetPermittedAccessibilityServices(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := admin.MarshalParcel(_data); _err != nil {
+				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -8989,6 +9136,7 @@ func (p *DevicePolicyManagerProxy) SetPermittedAccessibilityServices(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -9006,7 +9154,7 @@ func (p *DevicePolicyManagerProxy) GetPermittedAccessibilityServices(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := admin.MarshalParcel(_data); _err != nil {
+		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -9015,7 +9163,7 @@ func (p *DevicePolicyManagerProxy) GetPermittedAccessibilityServices(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := admin.MarshalParcel(_data); _err != nil {
+				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -9054,6 +9202,7 @@ func (p *DevicePolicyManagerProxy) GetPermittedAccessibilityServices(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -9113,6 +9262,7 @@ func (p *DevicePolicyManagerProxy) GetPermittedAccessibilityServicesForUser(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -9134,7 +9284,7 @@ func (p *DevicePolicyManagerProxy) IsAccessibilityServicePermittedByAdmin(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := admin.MarshalParcel(_data); _err != nil {
+		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(packageName)
@@ -9145,7 +9295,7 @@ func (p *DevicePolicyManagerProxy) IsAccessibilityServicePermittedByAdmin(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := admin.MarshalParcel(_data); _err != nil {
+				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -9175,6 +9325,7 @@ func (p *DevicePolicyManagerProxy) IsAccessibilityServicePermittedByAdmin(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -9198,7 +9349,7 @@ func (p *DevicePolicyManagerProxy) SetPermittedInputMethods(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := admin.MarshalParcel(_data); _err != nil {
+		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(callerPackageName)
@@ -9217,7 +9368,7 @@ func (p *DevicePolicyManagerProxy) SetPermittedInputMethods(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := admin.MarshalParcel(_data); _err != nil {
+				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -9256,6 +9407,7 @@ func (p *DevicePolicyManagerProxy) SetPermittedInputMethods(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -9277,7 +9429,7 @@ func (p *DevicePolicyManagerProxy) GetPermittedInputMethods(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := admin.MarshalParcel(_data); _err != nil {
+		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(callerPackageName)
@@ -9288,7 +9440,7 @@ func (p *DevicePolicyManagerProxy) GetPermittedInputMethods(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := admin.MarshalParcel(_data); _err != nil {
+				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -9331,6 +9483,7 @@ func (p *DevicePolicyManagerProxy) GetPermittedInputMethods(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -9390,6 +9543,7 @@ func (p *DevicePolicyManagerProxy) GetPermittedInputMethodsAsUser(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -9413,7 +9567,7 @@ func (p *DevicePolicyManagerProxy) IsInputMethodPermittedByAdmin(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := admin.MarshalParcel(_data); _err != nil {
+		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(packageName)
@@ -9425,7 +9579,7 @@ func (p *DevicePolicyManagerProxy) IsInputMethodPermittedByAdmin(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := admin.MarshalParcel(_data); _err != nil {
+				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -9457,6 +9611,7 @@ func (p *DevicePolicyManagerProxy) IsInputMethodPermittedByAdmin(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -9476,7 +9631,7 @@ func (p *DevicePolicyManagerProxy) SetPermittedCrossProfileNotificationListeners
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := admin.MarshalParcel(_data); _err != nil {
+		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		if packageList == nil {
@@ -9493,7 +9648,7 @@ func (p *DevicePolicyManagerProxy) SetPermittedCrossProfileNotificationListeners
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := admin.MarshalParcel(_data); _err != nil {
+				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -9528,6 +9683,7 @@ func (p *DevicePolicyManagerProxy) SetPermittedCrossProfileNotificationListeners
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -9545,7 +9701,7 @@ func (p *DevicePolicyManagerProxy) GetPermittedCrossProfileNotificationListeners
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := admin.MarshalParcel(_data); _err != nil {
+		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -9554,7 +9710,7 @@ func (p *DevicePolicyManagerProxy) GetPermittedCrossProfileNotificationListeners
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := admin.MarshalParcel(_data); _err != nil {
+				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -9593,6 +9749,7 @@ func (p *DevicePolicyManagerProxy) GetPermittedCrossProfileNotificationListeners
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -9644,6 +9801,7 @@ func (p *DevicePolicyManagerProxy) IsNotificationListenerServicePermitted(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -9653,6 +9811,10 @@ func (p *DevicePolicyManagerProxy) CreateAdminSupportIntent(
 ) (content.Intent, error) {
 	var _result content.Intent
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerCreateAdminSupportIntent)
@@ -9681,6 +9843,11 @@ func (p *DevicePolicyManagerProxy) CreateAdminSupportIntent(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -9695,6 +9862,7 @@ func (p *DevicePolicyManagerProxy) CreateAdminSupportIntent(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -9751,6 +9919,7 @@ func (p *DevicePolicyManagerProxy) GetEnforcingAdminAndUserDetails(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -9820,6 +9989,7 @@ func (p *DevicePolicyManagerProxy) GetEnforcingAdminsForRestriction(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -9845,7 +10015,7 @@ func (p *DevicePolicyManagerProxy) SetApplicationHidden(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := admin.MarshalParcel(_data); _err != nil {
+		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(callerPackage)
@@ -9858,7 +10028,7 @@ func (p *DevicePolicyManagerProxy) SetApplicationHidden(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := admin.MarshalParcel(_data); _err != nil {
+				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -9892,6 +10062,7 @@ func (p *DevicePolicyManagerProxy) SetApplicationHidden(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -9915,7 +10086,7 @@ func (p *DevicePolicyManagerProxy) IsApplicationHidden(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := admin.MarshalParcel(_data); _err != nil {
+		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(callerPackage)
@@ -9927,7 +10098,7 @@ func (p *DevicePolicyManagerProxy) IsApplicationHidden(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := admin.MarshalParcel(_data); _err != nil {
+				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -9959,6 +10130,7 @@ func (p *DevicePolicyManagerProxy) IsApplicationHidden(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -9984,16 +10156,16 @@ func (p *DevicePolicyManagerProxy) CreateAndManageUser(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := who.MarshalParcel(_data); _err != nil {
+		if _err := who.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(name)
 		_data.WriteInt32(1)
-		if _err := profileOwner.MarshalParcel(_data); _err != nil {
+		if _err := profileOwner.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(1)
-		if _err := adminExtras.MarshalParcel(_data); _err != nil {
+		if _err := adminExtras.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(flags)
@@ -10003,19 +10175,19 @@ func (p *DevicePolicyManagerProxy) CreateAndManageUser(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := who.MarshalParcel(_data); _err != nil {
+				if _err := who.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
 				_data.WriteString16(name)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := profileOwner.MarshalParcel(_data); _err != nil {
+				if _err := profileOwner.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 3:
 				_data.WriteInt32(1)
-				if _err := adminExtras.MarshalParcel(_data); _err != nil {
+				if _err := adminExtras.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 4:
@@ -10048,6 +10220,7 @@ func (p *DevicePolicyManagerProxy) CreateAndManageUser(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -10067,11 +10240,11 @@ func (p *DevicePolicyManagerProxy) RemoveUser(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := who.MarshalParcel(_data); _err != nil {
+		if _err := who.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(1)
-		if _err := userHandle.MarshalParcel(_data); _err != nil {
+		if _err := userHandle.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -10080,12 +10253,12 @@ func (p *DevicePolicyManagerProxy) RemoveUser(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := who.MarshalParcel(_data); _err != nil {
+				if _err := who.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := userHandle.MarshalParcel(_data); _err != nil {
+				if _err := userHandle.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -10111,6 +10284,7 @@ func (p *DevicePolicyManagerProxy) RemoveUser(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -10130,11 +10304,11 @@ func (p *DevicePolicyManagerProxy) SwitchUser(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := who.MarshalParcel(_data); _err != nil {
+		if _err := who.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(1)
-		if _err := userHandle.MarshalParcel(_data); _err != nil {
+		if _err := userHandle.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -10143,12 +10317,12 @@ func (p *DevicePolicyManagerProxy) SwitchUser(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := who.MarshalParcel(_data); _err != nil {
+				if _err := who.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := userHandle.MarshalParcel(_data); _err != nil {
+				if _err := userHandle.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -10174,6 +10348,7 @@ func (p *DevicePolicyManagerProxy) SwitchUser(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -10193,11 +10368,11 @@ func (p *DevicePolicyManagerProxy) StartUserInBackground(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := who.MarshalParcel(_data); _err != nil {
+		if _err := who.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(1)
-		if _err := userHandle.MarshalParcel(_data); _err != nil {
+		if _err := userHandle.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -10206,12 +10381,12 @@ func (p *DevicePolicyManagerProxy) StartUserInBackground(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := who.MarshalParcel(_data); _err != nil {
+				if _err := who.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := userHandle.MarshalParcel(_data); _err != nil {
+				if _err := userHandle.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -10237,6 +10412,7 @@ func (p *DevicePolicyManagerProxy) StartUserInBackground(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -10256,11 +10432,11 @@ func (p *DevicePolicyManagerProxy) StopUser(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := who.MarshalParcel(_data); _err != nil {
+		if _err := who.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(1)
-		if _err := userHandle.MarshalParcel(_data); _err != nil {
+		if _err := userHandle.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -10269,12 +10445,12 @@ func (p *DevicePolicyManagerProxy) StopUser(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := who.MarshalParcel(_data); _err != nil {
+				if _err := who.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := userHandle.MarshalParcel(_data); _err != nil {
+				if _err := userHandle.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -10300,6 +10476,7 @@ func (p *DevicePolicyManagerProxy) StopUser(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -10317,7 +10494,7 @@ func (p *DevicePolicyManagerProxy) LogoutUser(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := who.MarshalParcel(_data); _err != nil {
+		if _err := who.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -10326,7 +10503,7 @@ func (p *DevicePolicyManagerProxy) LogoutUser(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := who.MarshalParcel(_data); _err != nil {
+				if _err := who.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -10352,6 +10529,7 @@ func (p *DevicePolicyManagerProxy) LogoutUser(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -10382,6 +10560,7 @@ func (p *DevicePolicyManagerProxy) LogoutUserInternal(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -10412,6 +10591,7 @@ func (p *DevicePolicyManagerProxy) GetLogoutUserId(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -10429,7 +10609,7 @@ func (p *DevicePolicyManagerProxy) GetSecondaryUsers(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := who.MarshalParcel(_data); _err != nil {
+		if _err := who.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -10438,7 +10618,7 @@ func (p *DevicePolicyManagerProxy) GetSecondaryUsers(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := who.MarshalParcel(_data); _err != nil {
+				if _err := who.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -10482,6 +10662,7 @@ func (p *DevicePolicyManagerProxy) GetSecondaryUsers(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -10569,6 +10750,7 @@ func (p *DevicePolicyManagerProxy) IsNewUserDisclaimerAcknowledged(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -10589,7 +10771,7 @@ func (p *DevicePolicyManagerProxy) EnableSystemApp(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := admin.MarshalParcel(_data); _err != nil {
+		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(callerPackage)
@@ -10600,7 +10782,7 @@ func (p *DevicePolicyManagerProxy) EnableSystemApp(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := admin.MarshalParcel(_data); _err != nil {
+				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -10637,6 +10819,10 @@ func (p *DevicePolicyManagerProxy) EnableSystemAppWithIntent(
 ) (int32, error) {
 	var _result int32
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerEnableSystemAppWithIntent)
@@ -10647,12 +10833,12 @@ func (p *DevicePolicyManagerProxy) EnableSystemAppWithIntent(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := admin.MarshalParcel(_data); _err != nil {
+		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(callerPackage)
 		_data.WriteInt32(1)
-		if _err := intent.MarshalParcel(_data); _err != nil {
+		if _err := intent.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -10661,14 +10847,14 @@ func (p *DevicePolicyManagerProxy) EnableSystemAppWithIntent(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := admin.MarshalParcel(_data); _err != nil {
+				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
 				_data.WriteString16(callerPackage)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := intent.MarshalParcel(_data); _err != nil {
+				if _err := intent.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -10685,6 +10871,11 @@ func (p *DevicePolicyManagerProxy) EnableSystemAppWithIntent(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -10694,6 +10885,7 @@ func (p *DevicePolicyManagerProxy) EnableSystemAppWithIntent(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -10715,7 +10907,7 @@ func (p *DevicePolicyManagerProxy) InstallExistingPackage(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := admin.MarshalParcel(_data); _err != nil {
+		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(callerPackage)
@@ -10726,7 +10918,7 @@ func (p *DevicePolicyManagerProxy) InstallExistingPackage(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := admin.MarshalParcel(_data); _err != nil {
+				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -10756,6 +10948,7 @@ func (p *DevicePolicyManagerProxy) InstallExistingPackage(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -10780,7 +10973,7 @@ func (p *DevicePolicyManagerProxy) SetAccountManagementDisabled(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := who.MarshalParcel(_data); _err != nil {
+		if _err := who.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(callerPackageName)
@@ -10793,7 +10986,7 @@ func (p *DevicePolicyManagerProxy) SetAccountManagementDisabled(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := who.MarshalParcel(_data); _err != nil {
+				if _err := who.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -10882,6 +11075,7 @@ func (p *DevicePolicyManagerProxy) GetAccountTypesWithManagementDisabled(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -10951,6 +11145,7 @@ func (p *DevicePolicyManagerProxy) GetAccountTypesWithManagementDisabledAsUser(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -10969,7 +11164,7 @@ func (p *DevicePolicyManagerProxy) SetSecondaryLockscreenEnabled(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := who.MarshalParcel(_data); _err != nil {
+		if _err := who.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteBool(enabled)
@@ -10979,7 +11174,7 @@ func (p *DevicePolicyManagerProxy) SetSecondaryLockscreenEnabled(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := who.MarshalParcel(_data); _err != nil {
+				if _err := who.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -11020,7 +11215,7 @@ func (p *DevicePolicyManagerProxy) IsSecondaryLockscreenEnabled(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := userHandle.MarshalParcel(_data); _err != nil {
+		if _err := userHandle.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -11029,7 +11224,7 @@ func (p *DevicePolicyManagerProxy) IsSecondaryLockscreenEnabled(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := userHandle.MarshalParcel(_data); _err != nil {
+				if _err := userHandle.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -11055,6 +11250,7 @@ func (p *DevicePolicyManagerProxy) IsSecondaryLockscreenEnabled(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -11076,7 +11272,7 @@ func (p *DevicePolicyManagerProxy) SetPreferentialNetworkServiceConfigs(
 			_data.WriteInt32(int32(len(preferentialNetworkServiceConfigs)))
 			for _, _item := range preferentialNetworkServiceConfigs {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -11092,7 +11288,7 @@ func (p *DevicePolicyManagerProxy) SetPreferentialNetworkServiceConfigs(
 					_data.WriteInt32(int32(len(preferentialNetworkServiceConfigs)))
 					for _, _item := range preferentialNetworkServiceConfigs {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -11164,6 +11360,7 @@ func (p *DevicePolicyManagerProxy) GetPreferentialNetworkServiceConfigs(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -11184,7 +11381,7 @@ func (p *DevicePolicyManagerProxy) SetLockTaskPackages(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := who.MarshalParcel(_data); _err != nil {
+		if _err := who.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(callerPackageName)
@@ -11202,7 +11399,7 @@ func (p *DevicePolicyManagerProxy) SetLockTaskPackages(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := who.MarshalParcel(_data); _err != nil {
+				if _err := who.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -11254,7 +11451,7 @@ func (p *DevicePolicyManagerProxy) GetLockTaskPackages(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := who.MarshalParcel(_data); _err != nil {
+		if _err := who.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(callerPackageName)
@@ -11264,7 +11461,7 @@ func (p *DevicePolicyManagerProxy) GetLockTaskPackages(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := who.MarshalParcel(_data); _err != nil {
+				if _err := who.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -11305,6 +11502,7 @@ func (p *DevicePolicyManagerProxy) GetLockTaskPackages(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -11351,6 +11549,7 @@ func (p *DevicePolicyManagerProxy) IsLockTaskPermitted(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -11371,7 +11570,7 @@ func (p *DevicePolicyManagerProxy) SetLockTaskFeatures(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := who.MarshalParcel(_data); _err != nil {
+		if _err := who.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(callerPackageName)
@@ -11382,7 +11581,7 @@ func (p *DevicePolicyManagerProxy) SetLockTaskFeatures(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := who.MarshalParcel(_data); _err != nil {
+				if _err := who.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -11427,7 +11626,7 @@ func (p *DevicePolicyManagerProxy) GetLockTaskFeatures(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := who.MarshalParcel(_data); _err != nil {
+		if _err := who.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(callerPackageName)
@@ -11437,7 +11636,7 @@ func (p *DevicePolicyManagerProxy) GetLockTaskFeatures(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := who.MarshalParcel(_data); _err != nil {
+				if _err := who.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -11465,6 +11664,7 @@ func (p *DevicePolicyManagerProxy) GetLockTaskFeatures(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -11485,7 +11685,7 @@ func (p *DevicePolicyManagerProxy) SetGlobalSetting(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := who.MarshalParcel(_data); _err != nil {
+		if _err := who.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(setting)
@@ -11496,7 +11696,7 @@ func (p *DevicePolicyManagerProxy) SetGlobalSetting(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := who.MarshalParcel(_data); _err != nil {
+				if _err := who.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -11542,7 +11742,7 @@ func (p *DevicePolicyManagerProxy) SetSystemSetting(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := who.MarshalParcel(_data); _err != nil {
+		if _err := who.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(setting)
@@ -11553,7 +11753,7 @@ func (p *DevicePolicyManagerProxy) SetSystemSetting(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := who.MarshalParcel(_data); _err != nil {
+				if _err := who.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -11599,7 +11799,7 @@ func (p *DevicePolicyManagerProxy) SetSecureSetting(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := who.MarshalParcel(_data); _err != nil {
+		if _err := who.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(setting)
@@ -11610,7 +11810,7 @@ func (p *DevicePolicyManagerProxy) SetSecureSetting(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := who.MarshalParcel(_data); _err != nil {
+				if _err := who.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -11656,7 +11856,7 @@ func (p *DevicePolicyManagerProxy) SetConfiguredNetworksLockdownState(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := who.MarshalParcel(_data); _err != nil {
+		if _err := who.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(callerPackageName)
@@ -11667,7 +11867,7 @@ func (p *DevicePolicyManagerProxy) SetConfiguredNetworksLockdownState(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := who.MarshalParcel(_data); _err != nil {
+				if _err := who.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -11710,7 +11910,7 @@ func (p *DevicePolicyManagerProxy) HasLockdownAdminConfiguredNetworks(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := who.MarshalParcel(_data); _err != nil {
+		if _err := who.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -11719,7 +11919,7 @@ func (p *DevicePolicyManagerProxy) HasLockdownAdminConfiguredNetworks(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := who.MarshalParcel(_data); _err != nil {
+				if _err := who.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -11745,6 +11945,7 @@ func (p *DevicePolicyManagerProxy) HasLockdownAdminConfiguredNetworks(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -11763,7 +11964,7 @@ func (p *DevicePolicyManagerProxy) SetLocationEnabled(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := who.MarshalParcel(_data); _err != nil {
+		if _err := who.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteBool(locationEnabled)
@@ -11773,7 +11974,7 @@ func (p *DevicePolicyManagerProxy) SetLocationEnabled(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := who.MarshalParcel(_data); _err != nil {
+				if _err := who.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -11818,7 +12019,7 @@ func (p *DevicePolicyManagerProxy) SetTime(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := who.MarshalParcel(_data); _err != nil {
+		if _err := who.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(callerPackageName)
@@ -11829,7 +12030,7 @@ func (p *DevicePolicyManagerProxy) SetTime(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := who.MarshalParcel(_data); _err != nil {
+				if _err := who.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -11859,6 +12060,7 @@ func (p *DevicePolicyManagerProxy) SetTime(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -11880,7 +12082,7 @@ func (p *DevicePolicyManagerProxy) SetTimeZone(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := who.MarshalParcel(_data); _err != nil {
+		if _err := who.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(callerPackageName)
@@ -11891,7 +12093,7 @@ func (p *DevicePolicyManagerProxy) SetTimeZone(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := who.MarshalParcel(_data); _err != nil {
+				if _err := who.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -11921,6 +12123,7 @@ func (p *DevicePolicyManagerProxy) SetTimeZone(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -11939,7 +12142,7 @@ func (p *DevicePolicyManagerProxy) SetMasterVolumeMuted(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := admin.MarshalParcel(_data); _err != nil {
+		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteBool(on)
@@ -11949,7 +12152,7 @@ func (p *DevicePolicyManagerProxy) SetMasterVolumeMuted(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := admin.MarshalParcel(_data); _err != nil {
+				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -11990,7 +12193,7 @@ func (p *DevicePolicyManagerProxy) IsMasterVolumeMuted(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := admin.MarshalParcel(_data); _err != nil {
+		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -11999,7 +12202,7 @@ func (p *DevicePolicyManagerProxy) IsMasterVolumeMuted(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := admin.MarshalParcel(_data); _err != nil {
+				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -12025,6 +12228,7 @@ func (p *DevicePolicyManagerProxy) IsMasterVolumeMuted(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -12098,7 +12302,7 @@ func (p *DevicePolicyManagerProxy) SetUninstallBlocked(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := admin.MarshalParcel(_data); _err != nil {
+		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(callerPackage)
@@ -12110,7 +12314,7 @@ func (p *DevicePolicyManagerProxy) SetUninstallBlocked(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := admin.MarshalParcel(_data); _err != nil {
+				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -12184,6 +12388,7 @@ func (p *DevicePolicyManagerProxy) IsUninstallBlocked(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -12202,7 +12407,7 @@ func (p *DevicePolicyManagerProxy) SetCrossProfileCallerIdDisabled(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := who.MarshalParcel(_data); _err != nil {
+		if _err := who.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteBool(disabled)
@@ -12212,7 +12417,7 @@ func (p *DevicePolicyManagerProxy) SetCrossProfileCallerIdDisabled(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := who.MarshalParcel(_data); _err != nil {
+				if _err := who.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -12253,7 +12458,7 @@ func (p *DevicePolicyManagerProxy) GetCrossProfileCallerIdDisabled(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := who.MarshalParcel(_data); _err != nil {
+		if _err := who.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -12262,7 +12467,7 @@ func (p *DevicePolicyManagerProxy) GetCrossProfileCallerIdDisabled(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := who.MarshalParcel(_data); _err != nil {
+				if _err := who.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -12288,6 +12493,7 @@ func (p *DevicePolicyManagerProxy) GetCrossProfileCallerIdDisabled(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -12334,6 +12540,7 @@ func (p *DevicePolicyManagerProxy) GetCrossProfileCallerIdDisabledForUser(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -12352,7 +12559,7 @@ func (p *DevicePolicyManagerProxy) SetCrossProfileContactsSearchDisabled(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := who.MarshalParcel(_data); _err != nil {
+		if _err := who.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteBool(disabled)
@@ -12362,7 +12569,7 @@ func (p *DevicePolicyManagerProxy) SetCrossProfileContactsSearchDisabled(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := who.MarshalParcel(_data); _err != nil {
+				if _err := who.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -12403,7 +12610,7 @@ func (p *DevicePolicyManagerProxy) GetCrossProfileContactsSearchDisabled(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := who.MarshalParcel(_data); _err != nil {
+		if _err := who.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -12412,7 +12619,7 @@ func (p *DevicePolicyManagerProxy) GetCrossProfileContactsSearchDisabled(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := who.MarshalParcel(_data); _err != nil {
+				if _err := who.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -12438,6 +12645,7 @@ func (p *DevicePolicyManagerProxy) GetCrossProfileContactsSearchDisabled(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -12484,6 +12692,7 @@ func (p *DevicePolicyManagerProxy) GetCrossProfileContactsSearchDisabledForUser(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -12496,6 +12705,10 @@ func (p *DevicePolicyManagerProxy) StartManagedQuickContact(
 	originalIntent content.Intent,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerStartManagedQuickContact)
@@ -12512,7 +12725,7 @@ func (p *DevicePolicyManagerProxy) StartManagedQuickContact(
 		_data.WriteBool(isContactIdIgnored)
 		_data.WriteInt64(directoryId)
 		_data.WriteInt32(1)
-		if _err := originalIntent.MarshalParcel(_data); _err != nil {
+		if _err := originalIntent.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -12529,7 +12742,7 @@ func (p *DevicePolicyManagerProxy) StartManagedQuickContact(
 				_data.WriteInt64(directoryId)
 			case 4:
 				_data.WriteInt32(1)
-				if _err := originalIntent.MarshalParcel(_data); _err != nil {
+				if _err := originalIntent.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -12546,6 +12759,11 @@ func (p *DevicePolicyManagerProxy) StartManagedQuickContact(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -12567,7 +12785,7 @@ func (p *DevicePolicyManagerProxy) SetManagedProfileCallerIdAccessPolicy(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := policy.MarshalParcel(_data); _err != nil {
+		if _err := policy.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -12576,7 +12794,7 @@ func (p *DevicePolicyManagerProxy) SetManagedProfileCallerIdAccessPolicy(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := policy.MarshalParcel(_data); _err != nil {
+				if _err := policy.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -12633,6 +12851,7 @@ func (p *DevicePolicyManagerProxy) GetManagedProfileCallerIdAccessPolicy(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -12684,6 +12903,7 @@ func (p *DevicePolicyManagerProxy) HasManagedProfileCallerIdAccess(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -12700,7 +12920,7 @@ func (p *DevicePolicyManagerProxy) SetCredentialManagerPolicy(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := policy.MarshalParcel(_data); _err != nil {
+		if _err := policy.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -12709,7 +12929,7 @@ func (p *DevicePolicyManagerProxy) SetCredentialManagerPolicy(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := policy.MarshalParcel(_data); _err != nil {
+				if _err := policy.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -12782,6 +13002,7 @@ func (p *DevicePolicyManagerProxy) GetCredentialManagerPolicy(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -12798,7 +13019,7 @@ func (p *DevicePolicyManagerProxy) SetManagedProfileContactsAccessPolicy(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := policy.MarshalParcel(_data); _err != nil {
+		if _err := policy.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -12807,7 +13028,7 @@ func (p *DevicePolicyManagerProxy) SetManagedProfileContactsAccessPolicy(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := policy.MarshalParcel(_data); _err != nil {
+				if _err := policy.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -12864,6 +13085,7 @@ func (p *DevicePolicyManagerProxy) GetManagedProfileContactsAccessPolicy(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -12915,6 +13137,7 @@ func (p *DevicePolicyManagerProxy) HasManagedProfileContactsAccess(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -12933,7 +13156,7 @@ func (p *DevicePolicyManagerProxy) SetBluetoothContactSharingDisabled(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := who.MarshalParcel(_data); _err != nil {
+		if _err := who.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteBool(disabled)
@@ -12943,7 +13166,7 @@ func (p *DevicePolicyManagerProxy) SetBluetoothContactSharingDisabled(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := who.MarshalParcel(_data); _err != nil {
+				if _err := who.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -12984,7 +13207,7 @@ func (p *DevicePolicyManagerProxy) GetBluetoothContactSharingDisabled(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := who.MarshalParcel(_data); _err != nil {
+		if _err := who.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -12993,7 +13216,7 @@ func (p *DevicePolicyManagerProxy) GetBluetoothContactSharingDisabled(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := who.MarshalParcel(_data); _err != nil {
+				if _err := who.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -13019,6 +13242,7 @@ func (p *DevicePolicyManagerProxy) GetBluetoothContactSharingDisabled(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -13065,6 +13289,7 @@ func (p *DevicePolicyManagerProxy) GetBluetoothContactSharingDisabledForUser(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -13089,16 +13314,16 @@ func (p *DevicePolicyManagerProxy) SetTrustAgentConfiguration(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := admin.MarshalParcel(_data); _err != nil {
+		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(callerPackageName)
 		_data.WriteInt32(1)
-		if _err := agent.MarshalParcel(_data); _err != nil {
+		if _err := agent.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := args.MarshalParcel(_data); _err != nil {
+		if _err := args.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteBool(parent)
@@ -13108,19 +13333,19 @@ func (p *DevicePolicyManagerProxy) SetTrustAgentConfiguration(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := admin.MarshalParcel(_data); _err != nil {
+				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteString16(callerPackageName)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := agent.MarshalParcel(_data); _err != nil {
+				if _err := agent.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 3:
 				_data.WriteInt32(1)
-				if _err := args.MarshalParcel(_data); _err != nil {
+				if _err := args.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 4:
@@ -13167,11 +13392,11 @@ func (p *DevicePolicyManagerProxy) GetTrustAgentConfiguration(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := admin.MarshalParcel(_data); _err != nil {
+		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(1)
-		if _err := agent.MarshalParcel(_data); _err != nil {
+		if _err := agent.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(_identity.UserID)
@@ -13182,12 +13407,12 @@ func (p *DevicePolicyManagerProxy) GetTrustAgentConfiguration(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := admin.MarshalParcel(_data); _err != nil {
+				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := agent.MarshalParcel(_data); _err != nil {
+				if _err := agent.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 2:
@@ -13235,6 +13460,7 @@ func (p *DevicePolicyManagerProxy) GetTrustAgentConfiguration(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -13256,7 +13482,7 @@ func (p *DevicePolicyManagerProxy) AddCrossProfileWidgetProvider(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := admin.MarshalParcel(_data); _err != nil {
+		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(callerPackageName)
@@ -13267,7 +13493,7 @@ func (p *DevicePolicyManagerProxy) AddCrossProfileWidgetProvider(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := admin.MarshalParcel(_data); _err != nil {
+				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -13297,6 +13523,7 @@ func (p *DevicePolicyManagerProxy) AddCrossProfileWidgetProvider(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -13318,7 +13545,7 @@ func (p *DevicePolicyManagerProxy) RemoveCrossProfileWidgetProvider(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := admin.MarshalParcel(_data); _err != nil {
+		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(callerPackageName)
@@ -13329,7 +13556,7 @@ func (p *DevicePolicyManagerProxy) RemoveCrossProfileWidgetProvider(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := admin.MarshalParcel(_data); _err != nil {
+				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -13359,6 +13586,7 @@ func (p *DevicePolicyManagerProxy) RemoveCrossProfileWidgetProvider(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -13378,7 +13606,7 @@ func (p *DevicePolicyManagerProxy) GetCrossProfileWidgetProviders(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := admin.MarshalParcel(_data); _err != nil {
+		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(callerPackageName)
@@ -13388,7 +13616,7 @@ func (p *DevicePolicyManagerProxy) GetCrossProfileWidgetProviders(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := admin.MarshalParcel(_data); _err != nil {
+				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -13429,6 +13657,7 @@ func (p *DevicePolicyManagerProxy) GetCrossProfileWidgetProviders(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -13447,7 +13676,7 @@ func (p *DevicePolicyManagerProxy) SetAutoTimeRequired(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := who.MarshalParcel(_data); _err != nil {
+		if _err := who.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteBool(required)
@@ -13457,7 +13686,7 @@ func (p *DevicePolicyManagerProxy) SetAutoTimeRequired(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := who.MarshalParcel(_data); _err != nil {
+				if _err := who.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -13511,6 +13740,7 @@ func (p *DevicePolicyManagerProxy) GetAutoTimeRequired(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -13531,7 +13761,7 @@ func (p *DevicePolicyManagerProxy) SetAutoTimeEnabled(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := who.MarshalParcel(_data); _err != nil {
+		if _err := who.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(callerPackageName)
@@ -13542,7 +13772,7 @@ func (p *DevicePolicyManagerProxy) SetAutoTimeEnabled(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := who.MarshalParcel(_data); _err != nil {
+				if _err := who.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -13587,7 +13817,7 @@ func (p *DevicePolicyManagerProxy) GetAutoTimeEnabled(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := who.MarshalParcel(_data); _err != nil {
+		if _err := who.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(callerPackageName)
@@ -13597,7 +13827,7 @@ func (p *DevicePolicyManagerProxy) GetAutoTimeEnabled(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := who.MarshalParcel(_data); _err != nil {
+				if _err := who.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -13625,6 +13855,7 @@ func (p *DevicePolicyManagerProxy) GetAutoTimeEnabled(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -13645,7 +13876,7 @@ func (p *DevicePolicyManagerProxy) SetAutoTimeZoneEnabled(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := who.MarshalParcel(_data); _err != nil {
+		if _err := who.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(callerPackageName)
@@ -13656,7 +13887,7 @@ func (p *DevicePolicyManagerProxy) SetAutoTimeZoneEnabled(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := who.MarshalParcel(_data); _err != nil {
+				if _err := who.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -13701,7 +13932,7 @@ func (p *DevicePolicyManagerProxy) GetAutoTimeZoneEnabled(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := who.MarshalParcel(_data); _err != nil {
+		if _err := who.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(callerPackageName)
@@ -13711,7 +13942,7 @@ func (p *DevicePolicyManagerProxy) GetAutoTimeZoneEnabled(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := who.MarshalParcel(_data); _err != nil {
+				if _err := who.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -13739,6 +13970,7 @@ func (p *DevicePolicyManagerProxy) GetAutoTimeZoneEnabled(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -13757,7 +13989,7 @@ func (p *DevicePolicyManagerProxy) SetForceEphemeralUsers(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := who.MarshalParcel(_data); _err != nil {
+		if _err := who.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteBool(forceEpehemeralUsers)
@@ -13767,7 +13999,7 @@ func (p *DevicePolicyManagerProxy) SetForceEphemeralUsers(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := who.MarshalParcel(_data); _err != nil {
+				if _err := who.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -13808,7 +14040,7 @@ func (p *DevicePolicyManagerProxy) GetForceEphemeralUsers(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := who.MarshalParcel(_data); _err != nil {
+		if _err := who.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -13817,7 +14049,7 @@ func (p *DevicePolicyManagerProxy) GetForceEphemeralUsers(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := who.MarshalParcel(_data); _err != nil {
+				if _err := who.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -13843,6 +14075,7 @@ func (p *DevicePolicyManagerProxy) GetForceEphemeralUsers(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -13862,7 +14095,7 @@ func (p *DevicePolicyManagerProxy) IsRemovingAdmin(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := adminReceiver.MarshalParcel(_data); _err != nil {
+		if _err := adminReceiver.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(_identity.UserID)
@@ -13872,7 +14105,7 @@ func (p *DevicePolicyManagerProxy) IsRemovingAdmin(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := adminReceiver.MarshalParcel(_data); _err != nil {
+				if _err := adminReceiver.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -13900,6 +14133,7 @@ func (p *DevicePolicyManagerProxy) IsRemovingAdmin(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -13918,11 +14152,11 @@ func (p *DevicePolicyManagerProxy) SetUserIcon(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := admin.MarshalParcel(_data); _err != nil {
+		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := icon.MarshalParcel(_data); _err != nil {
+		if _err := icon.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -13931,12 +14165,12 @@ func (p *DevicePolicyManagerProxy) SetUserIcon(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := admin.MarshalParcel(_data); _err != nil {
+				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := icon.MarshalParcel(_data); _err != nil {
+				if _err := icon.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -13978,12 +14212,12 @@ func (p *DevicePolicyManagerProxy) SetSystemUpdatePolicy(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := who.MarshalParcel(_data); _err != nil {
+		if _err := who.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(callerPackageName)
 		_data.WriteInt32(1)
-		if _err := policy.MarshalParcel(_data); _err != nil {
+		if _err := policy.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -13992,14 +14226,14 @@ func (p *DevicePolicyManagerProxy) SetSystemUpdatePolicy(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := who.MarshalParcel(_data); _err != nil {
+				if _err := who.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteString16(callerPackageName)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := policy.MarshalParcel(_data); _err != nil {
+				if _err := policy.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -14056,6 +14290,7 @@ func (p *DevicePolicyManagerProxy) GetSystemUpdatePolicy(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -14100,7 +14335,7 @@ func (p *DevicePolicyManagerProxy) SetKeyguardDisabled(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := admin.MarshalParcel(_data); _err != nil {
+		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteBool(disabled)
@@ -14110,7 +14345,7 @@ func (p *DevicePolicyManagerProxy) SetKeyguardDisabled(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := admin.MarshalParcel(_data); _err != nil {
+				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -14138,6 +14373,7 @@ func (p *DevicePolicyManagerProxy) SetKeyguardDisabled(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -14159,7 +14395,7 @@ func (p *DevicePolicyManagerProxy) SetStatusBarDisabled(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := who.MarshalParcel(_data); _err != nil {
+		if _err := who.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(callerPackageName)
@@ -14170,7 +14406,7 @@ func (p *DevicePolicyManagerProxy) SetStatusBarDisabled(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := who.MarshalParcel(_data); _err != nil {
+				if _err := who.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -14200,6 +14436,7 @@ func (p *DevicePolicyManagerProxy) SetStatusBarDisabled(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -14246,6 +14483,7 @@ func (p *DevicePolicyManagerProxy) IsStatusBarDisabled(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -14276,6 +14514,7 @@ func (p *DevicePolicyManagerProxy) GetDoNotAskCredentialsOnBoot(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -14292,7 +14531,7 @@ func (p *DevicePolicyManagerProxy) NotifyPendingSystemUpdate(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := info.MarshalParcel(_data); _err != nil {
+		if _err := info.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -14301,7 +14540,7 @@ func (p *DevicePolicyManagerProxy) NotifyPendingSystemUpdate(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := info.MarshalParcel(_data); _err != nil {
+				if _err := info.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -14342,7 +14581,7 @@ func (p *DevicePolicyManagerProxy) GetPendingSystemUpdate(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := admin.MarshalParcel(_data); _err != nil {
+		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(callerPackage)
@@ -14352,7 +14591,7 @@ func (p *DevicePolicyManagerProxy) GetPendingSystemUpdate(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := admin.MarshalParcel(_data); _err != nil {
+				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -14385,6 +14624,7 @@ func (p *DevicePolicyManagerProxy) GetPendingSystemUpdate(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -14405,7 +14645,7 @@ func (p *DevicePolicyManagerProxy) SetPermissionPolicy(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := admin.MarshalParcel(_data); _err != nil {
+		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(callerPackage)
@@ -14416,7 +14656,7 @@ func (p *DevicePolicyManagerProxy) SetPermissionPolicy(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := admin.MarshalParcel(_data); _err != nil {
+				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -14459,7 +14699,7 @@ func (p *DevicePolicyManagerProxy) GetPermissionPolicy(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := admin.MarshalParcel(_data); _err != nil {
+		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -14468,7 +14708,7 @@ func (p *DevicePolicyManagerProxy) GetPermissionPolicy(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := admin.MarshalParcel(_data); _err != nil {
+				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -14494,6 +14734,7 @@ func (p *DevicePolicyManagerProxy) GetPermissionPolicy(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -14507,6 +14748,10 @@ func (p *DevicePolicyManagerProxy) SetPermissionGrantState(
 	resultReceiver os.RemoteCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetPermissionGrantState)
@@ -14520,7 +14765,7 @@ func (p *DevicePolicyManagerProxy) SetPermissionGrantState(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := admin.MarshalParcel(_data); _err != nil {
+		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(callerPackage)
@@ -14528,7 +14773,7 @@ func (p *DevicePolicyManagerProxy) SetPermissionGrantState(
 		_data.WriteString16(permission)
 		_data.WriteInt32(grantState)
 		_data.WriteInt32(1)
-		if _err := resultReceiver.MarshalParcel(_data); _err != nil {
+		if _err := resultReceiver.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -14537,7 +14782,7 @@ func (p *DevicePolicyManagerProxy) SetPermissionGrantState(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := admin.MarshalParcel(_data); _err != nil {
+				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -14550,7 +14795,7 @@ func (p *DevicePolicyManagerProxy) SetPermissionGrantState(
 				_data.WriteInt32(grantState)
 			case 5:
 				_data.WriteInt32(1)
-				if _err := resultReceiver.MarshalParcel(_data); _err != nil {
+				if _err := resultReceiver.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -14567,6 +14812,11 @@ func (p *DevicePolicyManagerProxy) SetPermissionGrantState(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -14595,7 +14845,7 @@ func (p *DevicePolicyManagerProxy) GetPermissionGrantState(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := admin.MarshalParcel(_data); _err != nil {
+		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(callerPackage)
@@ -14607,7 +14857,7 @@ func (p *DevicePolicyManagerProxy) GetPermissionGrantState(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := admin.MarshalParcel(_data); _err != nil {
+				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -14639,6 +14889,7 @@ func (p *DevicePolicyManagerProxy) GetPermissionGrantState(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -14690,6 +14941,7 @@ func (p *DevicePolicyManagerProxy) IsProvisioningAllowed(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -14741,6 +14993,7 @@ func (p *DevicePolicyManagerProxy) CheckProvisioningPrecondition(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -14761,7 +15014,7 @@ func (p *DevicePolicyManagerProxy) SetKeepUninstalledPackages(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := admin.MarshalParcel(_data); _err != nil {
+		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(callerPackage)
@@ -14779,7 +15032,7 @@ func (p *DevicePolicyManagerProxy) SetKeepUninstalledPackages(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := admin.MarshalParcel(_data); _err != nil {
+				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -14831,7 +15084,7 @@ func (p *DevicePolicyManagerProxy) GetKeepUninstalledPackages(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := admin.MarshalParcel(_data); _err != nil {
+		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(callerPackage)
@@ -14841,7 +15094,7 @@ func (p *DevicePolicyManagerProxy) GetKeepUninstalledPackages(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := admin.MarshalParcel(_data); _err != nil {
+				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -14882,6 +15135,7 @@ func (p *DevicePolicyManagerProxy) GetKeepUninstalledPackages(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -14899,7 +15153,7 @@ func (p *DevicePolicyManagerProxy) IsManagedProfile(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := admin.MarshalParcel(_data); _err != nil {
+		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -14908,7 +15162,7 @@ func (p *DevicePolicyManagerProxy) IsManagedProfile(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := admin.MarshalParcel(_data); _err != nil {
+				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -14934,6 +15188,7 @@ func (p *DevicePolicyManagerProxy) IsManagedProfile(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -14953,7 +15208,7 @@ func (p *DevicePolicyManagerProxy) GetWifiMacAddress(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := admin.MarshalParcel(_data); _err != nil {
+		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(callerPackageName)
@@ -14963,7 +15218,7 @@ func (p *DevicePolicyManagerProxy) GetWifiMacAddress(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := admin.MarshalParcel(_data); _err != nil {
+				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -14991,6 +15246,7 @@ func (p *DevicePolicyManagerProxy) GetWifiMacAddress(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -15007,7 +15263,7 @@ func (p *DevicePolicyManagerProxy) Reboot(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := admin.MarshalParcel(_data); _err != nil {
+		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -15016,7 +15272,7 @@ func (p *DevicePolicyManagerProxy) Reboot(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := admin.MarshalParcel(_data); _err != nil {
+				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -15048,6 +15304,10 @@ func (p *DevicePolicyManagerProxy) SetShortSupportMessage(
 	message string,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetShortSupportMessage)
@@ -15058,7 +15318,7 @@ func (p *DevicePolicyManagerProxy) SetShortSupportMessage(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := admin.MarshalParcel(_data); _err != nil {
+		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(callerPackageName)
@@ -15069,7 +15329,7 @@ func (p *DevicePolicyManagerProxy) SetShortSupportMessage(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := admin.MarshalParcel(_data); _err != nil {
+				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -15090,6 +15350,11 @@ func (p *DevicePolicyManagerProxy) SetShortSupportMessage(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -15105,6 +15370,10 @@ func (p *DevicePolicyManagerProxy) GetShortSupportMessage(
 ) (string, error) {
 	var _result string
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetShortSupportMessage)
@@ -15114,7 +15383,7 @@ func (p *DevicePolicyManagerProxy) GetShortSupportMessage(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := admin.MarshalParcel(_data); _err != nil {
+		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(callerPackageName)
@@ -15124,7 +15393,7 @@ func (p *DevicePolicyManagerProxy) GetShortSupportMessage(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := admin.MarshalParcel(_data); _err != nil {
+				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -15143,6 +15412,11 @@ func (p *DevicePolicyManagerProxy) GetShortSupportMessage(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -15152,6 +15426,7 @@ func (p *DevicePolicyManagerProxy) GetShortSupportMessage(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -15161,6 +15436,10 @@ func (p *DevicePolicyManagerProxy) SetLongSupportMessage(
 	message string,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetLongSupportMessage)
@@ -15170,7 +15449,7 @@ func (p *DevicePolicyManagerProxy) SetLongSupportMessage(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := admin.MarshalParcel(_data); _err != nil {
+		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(message)
@@ -15180,7 +15459,7 @@ func (p *DevicePolicyManagerProxy) SetLongSupportMessage(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := admin.MarshalParcel(_data); _err != nil {
+				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -15199,6 +15478,11 @@ func (p *DevicePolicyManagerProxy) SetLongSupportMessage(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -15213,6 +15497,10 @@ func (p *DevicePolicyManagerProxy) GetLongSupportMessage(
 ) (string, error) {
 	var _result string
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetLongSupportMessage)
@@ -15221,7 +15509,7 @@ func (p *DevicePolicyManagerProxy) GetLongSupportMessage(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := admin.MarshalParcel(_data); _err != nil {
+		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -15230,7 +15518,7 @@ func (p *DevicePolicyManagerProxy) GetLongSupportMessage(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := admin.MarshalParcel(_data); _err != nil {
+				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -15247,6 +15535,11 @@ func (p *DevicePolicyManagerProxy) GetLongSupportMessage(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -15256,6 +15549,7 @@ func (p *DevicePolicyManagerProxy) GetLongSupportMessage(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -15266,6 +15560,10 @@ func (p *DevicePolicyManagerProxy) GetShortSupportMessageForUser(
 	var _result string
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetShortSupportMessageForUser)
@@ -15275,7 +15573,7 @@ func (p *DevicePolicyManagerProxy) GetShortSupportMessageForUser(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := admin.MarshalParcel(_data); _err != nil {
+		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(_identity.UserID)
@@ -15285,7 +15583,7 @@ func (p *DevicePolicyManagerProxy) GetShortSupportMessageForUser(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := admin.MarshalParcel(_data); _err != nil {
+				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -15304,6 +15602,11 @@ func (p *DevicePolicyManagerProxy) GetShortSupportMessageForUser(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -15313,6 +15616,7 @@ func (p *DevicePolicyManagerProxy) GetShortSupportMessageForUser(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -15323,6 +15627,10 @@ func (p *DevicePolicyManagerProxy) GetLongSupportMessageForUser(
 	var _result string
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetLongSupportMessageForUser)
@@ -15332,7 +15640,7 @@ func (p *DevicePolicyManagerProxy) GetLongSupportMessageForUser(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := admin.MarshalParcel(_data); _err != nil {
+		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(_identity.UserID)
@@ -15342,7 +15650,7 @@ func (p *DevicePolicyManagerProxy) GetLongSupportMessageForUser(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := admin.MarshalParcel(_data); _err != nil {
+				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -15361,6 +15669,11 @@ func (p *DevicePolicyManagerProxy) GetLongSupportMessageForUser(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -15370,6 +15683,7 @@ func (p *DevicePolicyManagerProxy) GetLongSupportMessageForUser(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -15388,7 +15702,7 @@ func (p *DevicePolicyManagerProxy) SetOrganizationColor(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := admin.MarshalParcel(_data); _err != nil {
+		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(color)
@@ -15398,7 +15712,7 @@ func (p *DevicePolicyManagerProxy) SetOrganizationColor(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := admin.MarshalParcel(_data); _err != nil {
+				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -15526,7 +15840,7 @@ func (p *DevicePolicyManagerProxy) GetOrganizationColor(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := admin.MarshalParcel(_data); _err != nil {
+		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -15535,7 +15849,7 @@ func (p *DevicePolicyManagerProxy) GetOrganizationColor(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := admin.MarshalParcel(_data); _err != nil {
+				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -15561,6 +15875,7 @@ func (p *DevicePolicyManagerProxy) GetOrganizationColor(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -15607,6 +15922,7 @@ func (p *DevicePolicyManagerProxy) GetOrganizationColorForUser(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -15617,6 +15933,10 @@ func (p *DevicePolicyManagerProxy) SetOrganizationName(
 	title string,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetOrganizationName)
@@ -15627,7 +15947,7 @@ func (p *DevicePolicyManagerProxy) SetOrganizationName(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := admin.MarshalParcel(_data); _err != nil {
+		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(callerPackageName)
@@ -15638,7 +15958,7 @@ func (p *DevicePolicyManagerProxy) SetOrganizationName(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := admin.MarshalParcel(_data); _err != nil {
+				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -15659,6 +15979,11 @@ func (p *DevicePolicyManagerProxy) SetOrganizationName(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -15674,6 +15999,10 @@ func (p *DevicePolicyManagerProxy) GetOrganizationName(
 ) (string, error) {
 	var _result string
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetOrganizationName)
@@ -15683,7 +16012,7 @@ func (p *DevicePolicyManagerProxy) GetOrganizationName(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := admin.MarshalParcel(_data); _err != nil {
+		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(callerPackageName)
@@ -15693,7 +16022,7 @@ func (p *DevicePolicyManagerProxy) GetOrganizationName(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := admin.MarshalParcel(_data); _err != nil {
+				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -15712,6 +16041,11 @@ func (p *DevicePolicyManagerProxy) GetOrganizationName(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -15721,6 +16055,7 @@ func (p *DevicePolicyManagerProxy) GetOrganizationName(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -15729,6 +16064,10 @@ func (p *DevicePolicyManagerProxy) GetDeviceOwnerOrganizationName(
 ) (string, error) {
 	var _result string
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 
@@ -15742,6 +16081,11 @@ func (p *DevicePolicyManagerProxy) GetDeviceOwnerOrganizationName(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -15751,6 +16095,7 @@ func (p *DevicePolicyManagerProxy) GetDeviceOwnerOrganizationName(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -15760,6 +16105,10 @@ func (p *DevicePolicyManagerProxy) GetOrganizationNameForUser(
 	var _result string
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetOrganizationNameForUser)
@@ -15788,6 +16137,11 @@ func (p *DevicePolicyManagerProxy) GetOrganizationNameForUser(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -15797,6 +16151,7 @@ func (p *DevicePolicyManagerProxy) GetOrganizationNameForUser(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -15843,6 +16198,7 @@ func (p *DevicePolicyManagerProxy) GetUserProvisioningState(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -15907,7 +16263,7 @@ func (p *DevicePolicyManagerProxy) SetAffiliationIds(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := admin.MarshalParcel(_data); _err != nil {
+		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		if ids == nil {
@@ -15924,7 +16280,7 @@ func (p *DevicePolicyManagerProxy) SetAffiliationIds(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := admin.MarshalParcel(_data); _err != nil {
+				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -15972,7 +16328,7 @@ func (p *DevicePolicyManagerProxy) GetAffiliationIds(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := admin.MarshalParcel(_data); _err != nil {
+		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -15981,7 +16337,7 @@ func (p *DevicePolicyManagerProxy) GetAffiliationIds(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := admin.MarshalParcel(_data); _err != nil {
+				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -16020,6 +16376,7 @@ func (p *DevicePolicyManagerProxy) GetAffiliationIds(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -16050,6 +16407,7 @@ func (p *DevicePolicyManagerProxy) IsCallingUserAffiliated(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -16096,6 +16454,7 @@ func (p *DevicePolicyManagerProxy) IsAffiliatedUser(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -16116,7 +16475,7 @@ func (p *DevicePolicyManagerProxy) SetSecurityLoggingEnabled(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := admin.MarshalParcel(_data); _err != nil {
+		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(packageName)
@@ -16127,7 +16486,7 @@ func (p *DevicePolicyManagerProxy) SetSecurityLoggingEnabled(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := admin.MarshalParcel(_data); _err != nil {
+				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -16172,7 +16531,7 @@ func (p *DevicePolicyManagerProxy) IsSecurityLoggingEnabled(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := admin.MarshalParcel(_data); _err != nil {
+		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(packageName)
@@ -16182,7 +16541,7 @@ func (p *DevicePolicyManagerProxy) IsSecurityLoggingEnabled(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := admin.MarshalParcel(_data); _err != nil {
+				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -16210,6 +16569,7 @@ func (p *DevicePolicyManagerProxy) IsSecurityLoggingEnabled(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -16229,7 +16589,7 @@ func (p *DevicePolicyManagerProxy) RetrieveSecurityLogs(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := admin.MarshalParcel(_data); _err != nil {
+		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(packageName)
@@ -16239,7 +16599,7 @@ func (p *DevicePolicyManagerProxy) RetrieveSecurityLogs(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := admin.MarshalParcel(_data); _err != nil {
+				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -16272,6 +16632,7 @@ func (p *DevicePolicyManagerProxy) RetrieveSecurityLogs(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -16291,7 +16652,7 @@ func (p *DevicePolicyManagerProxy) RetrievePreRebootSecurityLogs(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := admin.MarshalParcel(_data); _err != nil {
+		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(packageName)
@@ -16301,7 +16662,7 @@ func (p *DevicePolicyManagerProxy) RetrievePreRebootSecurityLogs(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := admin.MarshalParcel(_data); _err != nil {
+				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -16334,6 +16695,7 @@ func (p *DevicePolicyManagerProxy) RetrievePreRebootSecurityLogs(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -16364,6 +16726,7 @@ func (p *DevicePolicyManagerProxy) ForceNetworkLogs(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -16394,6 +16757,7 @@ func (p *DevicePolicyManagerProxy) ForceSecurityLogs(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -16486,6 +16850,7 @@ func (p *DevicePolicyManagerProxy) IsAuditLogEnabled(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -16495,6 +16860,10 @@ func (p *DevicePolicyManagerProxy) SetAuditLogEventsCallback(
 	callback IAuditLogEventsCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetAuditLogEventsCallback)
@@ -16504,7 +16873,9 @@ func (p *DevicePolicyManagerProxy) SetAuditLogEventsCallback(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callerPackage)
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -16512,7 +16883,9 @@ func (p *DevicePolicyManagerProxy) SetAuditLogEventsCallback(
 			case 0:
 				_data.WriteString16(callerPackage)
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -16527,6 +16900,11 @@ func (p *DevicePolicyManagerProxy) SetAuditLogEventsCallback(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -16578,6 +16956,7 @@ func (p *DevicePolicyManagerProxy) IsUninstallInQueue(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -16649,6 +17028,7 @@ func (p *DevicePolicyManagerProxy) IsDeviceProvisioned(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -16679,6 +17059,7 @@ func (p *DevicePolicyManagerProxy) IsDeviceProvisioningConfigApplied(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -16763,7 +17144,7 @@ func (p *DevicePolicyManagerProxy) SetBackupServiceEnabled(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := admin.MarshalParcel(_data); _err != nil {
+		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteBool(enabled)
@@ -16773,7 +17154,7 @@ func (p *DevicePolicyManagerProxy) SetBackupServiceEnabled(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := admin.MarshalParcel(_data); _err != nil {
+				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -16814,7 +17195,7 @@ func (p *DevicePolicyManagerProxy) IsBackupServiceEnabled(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := admin.MarshalParcel(_data); _err != nil {
+		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -16823,7 +17204,7 @@ func (p *DevicePolicyManagerProxy) IsBackupServiceEnabled(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := admin.MarshalParcel(_data); _err != nil {
+				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -16849,6 +17230,7 @@ func (p *DevicePolicyManagerProxy) IsBackupServiceEnabled(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -16869,7 +17251,7 @@ func (p *DevicePolicyManagerProxy) SetNetworkLoggingEnabled(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := admin.MarshalParcel(_data); _err != nil {
+		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(packageName)
@@ -16880,7 +17262,7 @@ func (p *DevicePolicyManagerProxy) SetNetworkLoggingEnabled(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := admin.MarshalParcel(_data); _err != nil {
+				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -16925,7 +17307,7 @@ func (p *DevicePolicyManagerProxy) IsNetworkLoggingEnabled(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := admin.MarshalParcel(_data); _err != nil {
+		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(packageName)
@@ -16935,7 +17317,7 @@ func (p *DevicePolicyManagerProxy) IsNetworkLoggingEnabled(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := admin.MarshalParcel(_data); _err != nil {
+				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -16963,6 +17345,7 @@ func (p *DevicePolicyManagerProxy) IsNetworkLoggingEnabled(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -16984,7 +17367,7 @@ func (p *DevicePolicyManagerProxy) RetrieveNetworkLogs(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := admin.MarshalParcel(_data); _err != nil {
+		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(packageName)
@@ -16995,7 +17378,7 @@ func (p *DevicePolicyManagerProxy) RetrieveNetworkLogs(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := admin.MarshalParcel(_data); _err != nil {
+				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -17043,6 +17426,7 @@ func (p *DevicePolicyManagerProxy) RetrieveNetworkLogs(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -17058,6 +17442,10 @@ func (p *DevicePolicyManagerProxy) BindDeviceAdminServiceAsUser(
 ) (bool, error) {
 	var _result bool
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerBindDeviceAdminServiceAsUser)
@@ -17072,16 +17460,22 @@ func (p *DevicePolicyManagerProxy) BindDeviceAdminServiceAsUser(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := admin.MarshalParcel(_data); _err != nil {
+		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
-		binder.WriteBinderToParcel(ctx, _data, caller.AsBinder(), p.Remote.Transport())
-		binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(caller), p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
+		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 		_data.WriteInt32(1)
-		if _err := service.MarshalParcel(_data); _err != nil {
+		if _err := service.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
-		binder.WriteBinderToParcel(ctx, _data, connection.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(connection), p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 		_data.WriteInt64(flags)
 		_data.WriteInt32(targetUserId)
 	} else {
@@ -17090,20 +17484,26 @@ func (p *DevicePolicyManagerProxy) BindDeviceAdminServiceAsUser(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := admin.MarshalParcel(_data); _err != nil {
+				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, caller.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(caller), p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			case 2:
-				binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			case 3:
 				_data.WriteInt32(1)
-				if _err := service.MarshalParcel(_data); _err != nil {
+				if _err := service.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 4:
-				binder.WriteBinderToParcel(ctx, _data, connection.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(connection), p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			case 5:
 				_data.WriteInt64(flags)
 			case 6:
@@ -17122,6 +17522,11 @@ func (p *DevicePolicyManagerProxy) BindDeviceAdminServiceAsUser(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -17131,6 +17536,7 @@ func (p *DevicePolicyManagerProxy) BindDeviceAdminServiceAsUser(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -17148,7 +17554,7 @@ func (p *DevicePolicyManagerProxy) GetBindDeviceAdminTargetUsers(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := admin.MarshalParcel(_data); _err != nil {
+		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -17157,7 +17563,7 @@ func (p *DevicePolicyManagerProxy) GetBindDeviceAdminTargetUsers(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := admin.MarshalParcel(_data); _err != nil {
+				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -17201,6 +17607,7 @@ func (p *DevicePolicyManagerProxy) GetBindDeviceAdminTargetUsers(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -17218,7 +17625,7 @@ func (p *DevicePolicyManagerProxy) IsEphemeralUser(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := admin.MarshalParcel(_data); _err != nil {
+		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -17227,7 +17634,7 @@ func (p *DevicePolicyManagerProxy) IsEphemeralUser(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := admin.MarshalParcel(_data); _err != nil {
+				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -17253,6 +17660,7 @@ func (p *DevicePolicyManagerProxy) IsEphemeralUser(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -17283,6 +17691,7 @@ func (p *DevicePolicyManagerProxy) GetLastSecurityLogRetrievalTime(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -17313,6 +17722,7 @@ func (p *DevicePolicyManagerProxy) GetLastBugReportRequestTime(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -17343,6 +17753,7 @@ func (p *DevicePolicyManagerProxy) GetLastNetworkLogRetrievalTime(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -17364,7 +17775,7 @@ func (p *DevicePolicyManagerProxy) SetResetPasswordToken(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := admin.MarshalParcel(_data); _err != nil {
+		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(callerPackageName)
@@ -17375,7 +17786,7 @@ func (p *DevicePolicyManagerProxy) SetResetPasswordToken(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := admin.MarshalParcel(_data); _err != nil {
+				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -17405,6 +17816,7 @@ func (p *DevicePolicyManagerProxy) SetResetPasswordToken(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -17424,7 +17836,7 @@ func (p *DevicePolicyManagerProxy) ClearResetPasswordToken(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := admin.MarshalParcel(_data); _err != nil {
+		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(callerPackageName)
@@ -17434,7 +17846,7 @@ func (p *DevicePolicyManagerProxy) ClearResetPasswordToken(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := admin.MarshalParcel(_data); _err != nil {
+				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -17462,6 +17874,7 @@ func (p *DevicePolicyManagerProxy) ClearResetPasswordToken(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -17481,7 +17894,7 @@ func (p *DevicePolicyManagerProxy) IsResetPasswordTokenActive(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := admin.MarshalParcel(_data); _err != nil {
+		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(callerPackageName)
@@ -17491,7 +17904,7 @@ func (p *DevicePolicyManagerProxy) IsResetPasswordTokenActive(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := admin.MarshalParcel(_data); _err != nil {
+				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -17519,6 +17932,7 @@ func (p *DevicePolicyManagerProxy) IsResetPasswordTokenActive(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -17544,7 +17958,7 @@ func (p *DevicePolicyManagerProxy) ResetPasswordWithToken(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := admin.MarshalParcel(_data); _err != nil {
+		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(callerPackageName)
@@ -17557,7 +17971,7 @@ func (p *DevicePolicyManagerProxy) ResetPasswordWithToken(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := admin.MarshalParcel(_data); _err != nil {
+				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -17591,6 +18005,7 @@ func (p *DevicePolicyManagerProxy) ResetPasswordWithToken(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -17621,6 +18036,7 @@ func (p *DevicePolicyManagerProxy) IsCurrentInputMethodSetByOwner(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -17638,7 +18054,7 @@ func (p *DevicePolicyManagerProxy) GetOwnerInstalledCaCerts(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := user.MarshalParcel(_data); _err != nil {
+		if _err := user.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -17647,7 +18063,7 @@ func (p *DevicePolicyManagerProxy) GetOwnerInstalledCaCerts(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := user.MarshalParcel(_data); _err != nil {
+				if _err := user.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -17678,6 +18094,7 @@ func (p *DevicePolicyManagerProxy) GetOwnerInstalledCaCerts(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -17688,6 +18105,10 @@ func (p *DevicePolicyManagerProxy) ClearApplicationUserData(
 	callback pm.IPackageDataObserver,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerClearApplicationUserData)
@@ -17698,24 +18119,28 @@ func (p *DevicePolicyManagerProxy) ClearApplicationUserData(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := admin.MarshalParcel(_data); _err != nil {
+		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(packageName)
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := admin.MarshalParcel(_data); _err != nil {
+				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteString16(packageName)
 			case 2:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -17730,6 +18155,11 @@ func (p *DevicePolicyManagerProxy) ClearApplicationUserData(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -17753,7 +18183,7 @@ func (p *DevicePolicyManagerProxy) SetLogoutEnabled(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := admin.MarshalParcel(_data); _err != nil {
+		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteBool(enabled)
@@ -17763,7 +18193,7 @@ func (p *DevicePolicyManagerProxy) SetLogoutEnabled(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := admin.MarshalParcel(_data); _err != nil {
+				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -17817,6 +18247,7 @@ func (p *DevicePolicyManagerProxy) IsLogoutEnabled(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -17838,7 +18269,7 @@ func (p *DevicePolicyManagerProxy) GetDisallowedSystemApps(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := admin.MarshalParcel(_data); _err != nil {
+		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(_identity.UserID)
@@ -17849,7 +18280,7 @@ func (p *DevicePolicyManagerProxy) GetDisallowedSystemApps(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := admin.MarshalParcel(_data); _err != nil {
+				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -17892,6 +18323,7 @@ func (p *DevicePolicyManagerProxy) GetDisallowedSystemApps(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -17912,15 +18344,15 @@ func (p *DevicePolicyManagerProxy) TransferOwnership(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := admin.MarshalParcel(_data); _err != nil {
+		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := target.MarshalParcel(_data); _err != nil {
+		if _err := target.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := bundle.MarshalParcel(_data); _err != nil {
+		if _err := bundle.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -17929,17 +18361,17 @@ func (p *DevicePolicyManagerProxy) TransferOwnership(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := admin.MarshalParcel(_data); _err != nil {
+				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := target.MarshalParcel(_data); _err != nil {
+				if _err := target.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
 				_data.WriteInt32(1)
-				if _err := bundle.MarshalParcel(_data); _err != nil {
+				if _err := bundle.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -17996,6 +18428,7 @@ func (p *DevicePolicyManagerProxy) GetTransferOwnershipBundle(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -18005,6 +18438,10 @@ func (p *DevicePolicyManagerProxy) SetStartUserSessionMessage(
 	startUserSessionMessage string,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetStartUserSessionMessage)
@@ -18014,7 +18451,7 @@ func (p *DevicePolicyManagerProxy) SetStartUserSessionMessage(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := admin.MarshalParcel(_data); _err != nil {
+		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(startUserSessionMessage)
@@ -18024,7 +18461,7 @@ func (p *DevicePolicyManagerProxy) SetStartUserSessionMessage(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := admin.MarshalParcel(_data); _err != nil {
+				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -18043,6 +18480,11 @@ func (p *DevicePolicyManagerProxy) SetStartUserSessionMessage(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -18057,6 +18499,10 @@ func (p *DevicePolicyManagerProxy) SetEndUserSessionMessage(
 	endUserSessionMessage string,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerSetEndUserSessionMessage)
@@ -18066,7 +18512,7 @@ func (p *DevicePolicyManagerProxy) SetEndUserSessionMessage(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := admin.MarshalParcel(_data); _err != nil {
+		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(endUserSessionMessage)
@@ -18076,7 +18522,7 @@ func (p *DevicePolicyManagerProxy) SetEndUserSessionMessage(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := admin.MarshalParcel(_data); _err != nil {
+				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -18095,6 +18541,11 @@ func (p *DevicePolicyManagerProxy) SetEndUserSessionMessage(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -18109,6 +18560,10 @@ func (p *DevicePolicyManagerProxy) GetStartUserSessionMessage(
 ) (string, error) {
 	var _result string
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetStartUserSessionMessage)
@@ -18117,7 +18572,7 @@ func (p *DevicePolicyManagerProxy) GetStartUserSessionMessage(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := admin.MarshalParcel(_data); _err != nil {
+		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -18126,7 +18581,7 @@ func (p *DevicePolicyManagerProxy) GetStartUserSessionMessage(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := admin.MarshalParcel(_data); _err != nil {
+				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -18143,6 +18598,11 @@ func (p *DevicePolicyManagerProxy) GetStartUserSessionMessage(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -18152,6 +18612,7 @@ func (p *DevicePolicyManagerProxy) GetStartUserSessionMessage(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -18161,6 +18622,10 @@ func (p *DevicePolicyManagerProxy) GetEndUserSessionMessage(
 ) (string, error) {
 	var _result string
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerGetEndUserSessionMessage)
@@ -18169,7 +18634,7 @@ func (p *DevicePolicyManagerProxy) GetEndUserSessionMessage(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := admin.MarshalParcel(_data); _err != nil {
+		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -18178,7 +18643,7 @@ func (p *DevicePolicyManagerProxy) GetEndUserSessionMessage(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := admin.MarshalParcel(_data); _err != nil {
+				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -18195,6 +18660,11 @@ func (p *DevicePolicyManagerProxy) GetEndUserSessionMessage(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -18204,6 +18674,7 @@ func (p *DevicePolicyManagerProxy) GetEndUserSessionMessage(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -18223,7 +18694,7 @@ func (p *DevicePolicyManagerProxy) SetMeteredDataDisabledPackages(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := admin.MarshalParcel(_data); _err != nil {
+		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		if packageNames == nil {
@@ -18240,7 +18711,7 @@ func (p *DevicePolicyManagerProxy) SetMeteredDataDisabledPackages(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := admin.MarshalParcel(_data); _err != nil {
+				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -18288,6 +18759,7 @@ func (p *DevicePolicyManagerProxy) SetMeteredDataDisabledPackages(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -18305,7 +18777,7 @@ func (p *DevicePolicyManagerProxy) GetMeteredDataDisabledPackages(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := admin.MarshalParcel(_data); _err != nil {
+		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -18314,7 +18786,7 @@ func (p *DevicePolicyManagerProxy) GetMeteredDataDisabledPackages(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := admin.MarshalParcel(_data); _err != nil {
+				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -18353,6 +18825,7 @@ func (p *DevicePolicyManagerProxy) GetMeteredDataDisabledPackages(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -18372,11 +18845,11 @@ func (p *DevicePolicyManagerProxy) AddOverrideApn(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := admin.MarshalParcel(_data); _err != nil {
+		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(1)
-		if _err := apnSetting.MarshalParcel(_data); _err != nil {
+		if _err := apnSetting.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -18385,12 +18858,12 @@ func (p *DevicePolicyManagerProxy) AddOverrideApn(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := admin.MarshalParcel(_data); _err != nil {
+				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := apnSetting.MarshalParcel(_data); _err != nil {
+				if _err := apnSetting.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -18416,6 +18889,7 @@ func (p *DevicePolicyManagerProxy) AddOverrideApn(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -18437,12 +18911,12 @@ func (p *DevicePolicyManagerProxy) UpdateOverrideApn(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := admin.MarshalParcel(_data); _err != nil {
+		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(apnId)
 		_data.WriteInt32(1)
-		if _err := apnSetting.MarshalParcel(_data); _err != nil {
+		if _err := apnSetting.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -18451,14 +18925,14 @@ func (p *DevicePolicyManagerProxy) UpdateOverrideApn(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := admin.MarshalParcel(_data); _err != nil {
+				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
 				_data.WriteInt32(apnId)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := apnSetting.MarshalParcel(_data); _err != nil {
+				if _err := apnSetting.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -18484,6 +18958,7 @@ func (p *DevicePolicyManagerProxy) UpdateOverrideApn(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -18503,7 +18978,7 @@ func (p *DevicePolicyManagerProxy) RemoveOverrideApn(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := admin.MarshalParcel(_data); _err != nil {
+		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(apnId)
@@ -18513,7 +18988,7 @@ func (p *DevicePolicyManagerProxy) RemoveOverrideApn(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := admin.MarshalParcel(_data); _err != nil {
+				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -18541,6 +19016,7 @@ func (p *DevicePolicyManagerProxy) RemoveOverrideApn(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -18558,7 +19034,7 @@ func (p *DevicePolicyManagerProxy) GetOverrideApns(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := admin.MarshalParcel(_data); _err != nil {
+		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -18567,7 +19043,7 @@ func (p *DevicePolicyManagerProxy) GetOverrideApns(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := admin.MarshalParcel(_data); _err != nil {
+				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -18611,6 +19087,7 @@ func (p *DevicePolicyManagerProxy) GetOverrideApns(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -18629,7 +19106,7 @@ func (p *DevicePolicyManagerProxy) SetOverrideApnsEnabled(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := admin.MarshalParcel(_data); _err != nil {
+		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteBool(enabled)
@@ -18639,7 +19116,7 @@ func (p *DevicePolicyManagerProxy) SetOverrideApnsEnabled(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := admin.MarshalParcel(_data); _err != nil {
+				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -18680,7 +19157,7 @@ func (p *DevicePolicyManagerProxy) IsOverrideApnEnabled(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := admin.MarshalParcel(_data); _err != nil {
+		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -18689,7 +19166,7 @@ func (p *DevicePolicyManagerProxy) IsOverrideApnEnabled(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := admin.MarshalParcel(_data); _err != nil {
+				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -18715,6 +19192,7 @@ func (p *DevicePolicyManagerProxy) IsOverrideApnEnabled(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -18736,7 +19214,7 @@ func (p *DevicePolicyManagerProxy) IsMeteredDataDisabledPackageForUser(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := admin.MarshalParcel(_data); _err != nil {
+		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(packageName)
@@ -18747,7 +19225,7 @@ func (p *DevicePolicyManagerProxy) IsMeteredDataDisabledPackageForUser(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := admin.MarshalParcel(_data); _err != nil {
+				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -18777,6 +19255,7 @@ func (p *DevicePolicyManagerProxy) IsMeteredDataDisabledPackageForUser(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -18798,7 +19277,7 @@ func (p *DevicePolicyManagerProxy) SetGlobalPrivateDns(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := admin.MarshalParcel(_data); _err != nil {
+		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(mode)
@@ -18809,7 +19288,7 @@ func (p *DevicePolicyManagerProxy) SetGlobalPrivateDns(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := admin.MarshalParcel(_data); _err != nil {
+				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -18839,6 +19318,7 @@ func (p *DevicePolicyManagerProxy) SetGlobalPrivateDns(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -18856,7 +19336,7 @@ func (p *DevicePolicyManagerProxy) GetGlobalPrivateDnsMode(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := admin.MarshalParcel(_data); _err != nil {
+		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -18865,7 +19345,7 @@ func (p *DevicePolicyManagerProxy) GetGlobalPrivateDnsMode(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := admin.MarshalParcel(_data); _err != nil {
+				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -18891,6 +19371,7 @@ func (p *DevicePolicyManagerProxy) GetGlobalPrivateDnsMode(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -18908,7 +19389,7 @@ func (p *DevicePolicyManagerProxy) GetGlobalPrivateDnsHost(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := admin.MarshalParcel(_data); _err != nil {
+		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -18917,7 +19398,7 @@ func (p *DevicePolicyManagerProxy) GetGlobalPrivateDnsHost(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := admin.MarshalParcel(_data); _err != nil {
+				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -18943,6 +19424,7 @@ func (p *DevicePolicyManagerProxy) GetGlobalPrivateDnsHost(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -18963,7 +19445,7 @@ func (p *DevicePolicyManagerProxy) SetProfileOwnerOnOrganizationOwnedDevice(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := who.MarshalParcel(_data); _err != nil {
+		if _err := who.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(_identity.UserID)
@@ -18974,7 +19456,7 @@ func (p *DevicePolicyManagerProxy) SetProfileOwnerOnOrganizationOwnedDevice(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := who.MarshalParcel(_data); _err != nil {
+				if _err := who.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -19011,6 +19493,10 @@ func (p *DevicePolicyManagerProxy) InstallUpdateFromFile(
 	listener StartInstallingUpdateCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIDevicePolicyManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDevicePolicyManager, MethodIDevicePolicyManagerInstallUpdateFromFile)
@@ -19022,19 +19508,21 @@ func (p *DevicePolicyManagerProxy) InstallUpdateFromFile(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := admin.MarshalParcel(_data); _err != nil {
+		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(callerPackageName)
 		_data.WriteParcelFileDescriptor(updateFileDescriptor)
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := admin.MarshalParcel(_data); _err != nil {
+				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -19042,7 +19530,9 @@ func (p *DevicePolicyManagerProxy) InstallUpdateFromFile(
 			case 2:
 				_data.WriteParcelFileDescriptor(updateFileDescriptor)
 			case 3:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -19057,6 +19547,11 @@ func (p *DevicePolicyManagerProxy) InstallUpdateFromFile(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -19080,7 +19575,7 @@ func (p *DevicePolicyManagerProxy) SetCrossProfileCalendarPackages(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := admin.MarshalParcel(_data); _err != nil {
+		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		if packageNames == nil {
@@ -19097,7 +19592,7 @@ func (p *DevicePolicyManagerProxy) SetCrossProfileCalendarPackages(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := admin.MarshalParcel(_data); _err != nil {
+				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -19145,7 +19640,7 @@ func (p *DevicePolicyManagerProxy) GetCrossProfileCalendarPackages(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := admin.MarshalParcel(_data); _err != nil {
+		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -19154,7 +19649,7 @@ func (p *DevicePolicyManagerProxy) GetCrossProfileCalendarPackages(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := admin.MarshalParcel(_data); _err != nil {
+				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -19193,6 +19688,7 @@ func (p *DevicePolicyManagerProxy) GetCrossProfileCalendarPackages(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -19244,6 +19740,7 @@ func (p *DevicePolicyManagerProxy) IsPackageAllowedToAccessCalendarForUser(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -19303,6 +19800,7 @@ func (p *DevicePolicyManagerProxy) GetCrossProfileCalendarPackagesForUser(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -19321,7 +19819,7 @@ func (p *DevicePolicyManagerProxy) SetCrossProfilePackages(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := admin.MarshalParcel(_data); _err != nil {
+		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		if packageNames == nil {
@@ -19338,7 +19836,7 @@ func (p *DevicePolicyManagerProxy) SetCrossProfilePackages(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := admin.MarshalParcel(_data); _err != nil {
+				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -19386,7 +19884,7 @@ func (p *DevicePolicyManagerProxy) GetCrossProfilePackages(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := admin.MarshalParcel(_data); _err != nil {
+		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -19395,7 +19893,7 @@ func (p *DevicePolicyManagerProxy) GetCrossProfilePackages(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := admin.MarshalParcel(_data); _err != nil {
+				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -19434,6 +19932,7 @@ func (p *DevicePolicyManagerProxy) GetCrossProfilePackages(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -19493,6 +19992,7 @@ func (p *DevicePolicyManagerProxy) GetAllCrossProfilePackages(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -19536,6 +20036,7 @@ func (p *DevicePolicyManagerProxy) GetDefaultCrossProfilePackages(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -19566,6 +20067,7 @@ func (p *DevicePolicyManagerProxy) IsManagedKiosk(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -19596,6 +20098,7 @@ func (p *DevicePolicyManagerProxy) IsUnattendedManagedKiosk(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -19667,6 +20170,7 @@ func (p *DevicePolicyManagerProxy) StartViewCalendarEventInManagedProfile(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -19692,7 +20196,7 @@ func (p *DevicePolicyManagerProxy) SetKeyGrantForApp(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := admin.MarshalParcel(_data); _err != nil {
+		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(callerPackage)
@@ -19705,7 +20209,7 @@ func (p *DevicePolicyManagerProxy) SetKeyGrantForApp(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := admin.MarshalParcel(_data); _err != nil {
+				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -19739,6 +20243,7 @@ func (p *DevicePolicyManagerProxy) SetKeyGrantForApp(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -19795,6 +20300,7 @@ func (p *DevicePolicyManagerProxy) GetKeyPairGrants(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -19851,6 +20357,7 @@ func (p *DevicePolicyManagerProxy) SetKeyGrantToWifiAuth(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -19902,6 +20409,7 @@ func (p *DevicePolicyManagerProxy) IsKeyPairGrantedToWifiAuth(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -19922,7 +20430,7 @@ func (p *DevicePolicyManagerProxy) SetUserControlDisabledPackages(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := admin.MarshalParcel(_data); _err != nil {
+		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(callerPackageName)
@@ -19940,7 +20448,7 @@ func (p *DevicePolicyManagerProxy) SetUserControlDisabledPackages(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := admin.MarshalParcel(_data); _err != nil {
+				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -19992,7 +20500,7 @@ func (p *DevicePolicyManagerProxy) GetUserControlDisabledPackages(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := admin.MarshalParcel(_data); _err != nil {
+		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(callerPackageName)
@@ -20002,7 +20510,7 @@ func (p *DevicePolicyManagerProxy) GetUserControlDisabledPackages(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := admin.MarshalParcel(_data); _err != nil {
+				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -20043,6 +20551,7 @@ func (p *DevicePolicyManagerProxy) GetUserControlDisabledPackages(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -20063,7 +20572,7 @@ func (p *DevicePolicyManagerProxy) SetCommonCriteriaModeEnabled(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := admin.MarshalParcel(_data); _err != nil {
+		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(callerPackageName)
@@ -20074,7 +20583,7 @@ func (p *DevicePolicyManagerProxy) SetCommonCriteriaModeEnabled(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := admin.MarshalParcel(_data); _err != nil {
+				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -20117,7 +20626,7 @@ func (p *DevicePolicyManagerProxy) IsCommonCriteriaModeEnabled(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := admin.MarshalParcel(_data); _err != nil {
+		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -20126,7 +20635,7 @@ func (p *DevicePolicyManagerProxy) IsCommonCriteriaModeEnabled(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := admin.MarshalParcel(_data); _err != nil {
+				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -20152,6 +20661,7 @@ func (p *DevicePolicyManagerProxy) IsCommonCriteriaModeEnabled(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -20169,7 +20679,7 @@ func (p *DevicePolicyManagerProxy) GetPersonalAppsSuspendedReasons(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := admin.MarshalParcel(_data); _err != nil {
+		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -20178,7 +20688,7 @@ func (p *DevicePolicyManagerProxy) GetPersonalAppsSuspendedReasons(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := admin.MarshalParcel(_data); _err != nil {
+				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -20204,6 +20714,7 @@ func (p *DevicePolicyManagerProxy) GetPersonalAppsSuspendedReasons(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -20222,7 +20733,7 @@ func (p *DevicePolicyManagerProxy) SetPersonalAppsSuspended(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := admin.MarshalParcel(_data); _err != nil {
+		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteBool(suspended)
@@ -20232,7 +20743,7 @@ func (p *DevicePolicyManagerProxy) SetPersonalAppsSuspended(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := admin.MarshalParcel(_data); _err != nil {
+				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -20273,7 +20784,7 @@ func (p *DevicePolicyManagerProxy) GetManagedProfileMaximumTimeOff(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := admin.MarshalParcel(_data); _err != nil {
+		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -20282,7 +20793,7 @@ func (p *DevicePolicyManagerProxy) GetManagedProfileMaximumTimeOff(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := admin.MarshalParcel(_data); _err != nil {
+				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -20308,6 +20819,7 @@ func (p *DevicePolicyManagerProxy) GetManagedProfileMaximumTimeOff(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -20326,7 +20838,7 @@ func (p *DevicePolicyManagerProxy) SetManagedProfileMaximumTimeOff(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := admin.MarshalParcel(_data); _err != nil {
+		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt64(timeoutMs)
@@ -20336,7 +20848,7 @@ func (p *DevicePolicyManagerProxy) SetManagedProfileMaximumTimeOff(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := admin.MarshalParcel(_data); _err != nil {
+				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -20415,6 +20927,7 @@ func (p *DevicePolicyManagerProxy) IsComplianceAcknowledgementRequired(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -20461,6 +20974,7 @@ func (p *DevicePolicyManagerProxy) CanProfileOwnerResetPasswordWhenLocked(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -20553,6 +21067,7 @@ func (p *DevicePolicyManagerProxy) IsSafeOperation(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -20599,6 +21114,7 @@ func (p *DevicePolicyManagerProxy) GetEnrollmentSpecificId(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -20669,7 +21185,7 @@ func (p *DevicePolicyManagerProxy) CreateAndProvisionManagedProfile(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := provisioningParams.MarshalParcel(_data); _err != nil {
+		if _err := provisioningParams.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(callerPackage)
@@ -20679,7 +21195,7 @@ func (p *DevicePolicyManagerProxy) CreateAndProvisionManagedProfile(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := provisioningParams.MarshalParcel(_data); _err != nil {
+				if _err := provisioningParams.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -20712,6 +21228,7 @@ func (p *DevicePolicyManagerProxy) CreateAndProvisionManagedProfile(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -20730,7 +21247,7 @@ func (p *DevicePolicyManagerProxy) ProvisionFullyManagedDevice(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := provisioningParams.MarshalParcel(_data); _err != nil {
+		if _err := provisioningParams.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(callerPackage)
@@ -20740,7 +21257,7 @@ func (p *DevicePolicyManagerProxy) ProvisionFullyManagedDevice(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := provisioningParams.MarshalParcel(_data); _err != nil {
+				if _err := provisioningParams.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -20782,11 +21299,11 @@ func (p *DevicePolicyManagerProxy) FinalizeWorkProfileProvisioning(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := managedProfileUser.MarshalParcel(_data); _err != nil {
+		if _err := managedProfileUser.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := migratedAccount.MarshalParcel(_data); _err != nil {
+		if _err := migratedAccount.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -20795,12 +21312,12 @@ func (p *DevicePolicyManagerProxy) FinalizeWorkProfileProvisioning(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := managedProfileUser.MarshalParcel(_data); _err != nil {
+				if _err := managedProfileUser.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := migratedAccount.MarshalParcel(_data); _err != nil {
+				if _err := migratedAccount.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -20840,7 +21357,7 @@ func (p *DevicePolicyManagerProxy) SetDeviceOwnerType(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := admin.MarshalParcel(_data); _err != nil {
+		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(deviceOwnerType)
@@ -20850,7 +21367,7 @@ func (p *DevicePolicyManagerProxy) SetDeviceOwnerType(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := admin.MarshalParcel(_data); _err != nil {
+				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -20891,7 +21408,7 @@ func (p *DevicePolicyManagerProxy) GetDeviceOwnerType(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := admin.MarshalParcel(_data); _err != nil {
+		if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -20900,7 +21417,7 @@ func (p *DevicePolicyManagerProxy) GetDeviceOwnerType(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := admin.MarshalParcel(_data); _err != nil {
+				if _err := admin.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -20926,6 +21443,7 @@ func (p *DevicePolicyManagerProxy) GetDeviceOwnerType(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -20997,6 +21515,7 @@ func (p *DevicePolicyManagerProxy) CanAdminGrantSensorsPermissions(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -21089,6 +21608,7 @@ func (p *DevicePolicyManagerProxy) IsUsbDataSignalingEnabled(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -21119,6 +21639,7 @@ func (p *DevicePolicyManagerProxy) CanUsbDataSignalingBeDisabled(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -21195,6 +21716,7 @@ func (p *DevicePolicyManagerProxy) GetMinimumRequiredWifiSecurityLevel(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -21214,7 +21736,7 @@ func (p *DevicePolicyManagerProxy) SetWifiSsidPolicy(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callerPackageName)
 		_data.WriteInt32(1)
-		if _err := policy.MarshalParcel(_data); _err != nil {
+		if _err := policy.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -21225,7 +21747,7 @@ func (p *DevicePolicyManagerProxy) SetWifiSsidPolicy(
 				_data.WriteString16(callerPackageName)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := policy.MarshalParcel(_data); _err != nil {
+				if _err := policy.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -21298,6 +21820,7 @@ func (p *DevicePolicyManagerProxy) GetWifiSsidPolicy(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -21344,6 +21867,7 @@ func (p *DevicePolicyManagerProxy) IsTheftDetectionTriggered(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -21392,6 +21916,7 @@ func (p *DevicePolicyManagerProxy) ListForegroundAffiliatedUsers(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -21413,7 +21938,7 @@ func (p *DevicePolicyManagerProxy) SetDrawables(
 			_data.WriteInt32(int32(len(drawables)))
 			for _, _item := range drawables {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -21429,7 +21954,7 @@ func (p *DevicePolicyManagerProxy) SetDrawables(
 					_data.WriteInt32(int32(len(drawables)))
 					for _, _item := range drawables {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -21569,6 +22094,7 @@ func (p *DevicePolicyManagerProxy) GetDrawable(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -21599,6 +22125,7 @@ func (p *DevicePolicyManagerProxy) IsDpcDownloaded(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -21661,7 +22188,7 @@ func (p *DevicePolicyManagerProxy) SetStrings(
 			_data.WriteInt32(int32(len(strings)))
 			for _, _item := range strings {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -21677,7 +22204,7 @@ func (p *DevicePolicyManagerProxy) SetStrings(
 					_data.WriteInt32(int32(len(strings)))
 					for _, _item := range strings {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -21807,6 +22334,7 @@ func (p *DevicePolicyManagerProxy) GetString(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -21862,6 +22390,7 @@ func (p *DevicePolicyManagerProxy) ShouldAllowBypassingDevicePolicyManagementRol
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -21879,7 +22408,7 @@ func (p *DevicePolicyManagerProxy) GetPolicyManagedProfiles(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := userHandle.MarshalParcel(_data); _err != nil {
+		if _err := userHandle.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -21888,7 +22417,7 @@ func (p *DevicePolicyManagerProxy) GetPolicyManagedProfiles(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := userHandle.MarshalParcel(_data); _err != nil {
+				if _err := userHandle.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -21932,6 +22461,7 @@ func (p *DevicePolicyManagerProxy) GetPolicyManagedProfiles(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -22056,6 +22586,7 @@ func (p *DevicePolicyManagerProxy) GetApplicationExemptions(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -22148,6 +22679,7 @@ func (p *DevicePolicyManagerProxy) GetMtePolicy(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -22164,7 +22696,7 @@ func (p *DevicePolicyManagerProxy) SetManagedSubscriptionsPolicy(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := policy.MarshalParcel(_data); _err != nil {
+		if _err := policy.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -22173,7 +22705,7 @@ func (p *DevicePolicyManagerProxy) SetManagedSubscriptionsPolicy(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := policy.MarshalParcel(_data); _err != nil {
+				if _err := policy.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -22230,6 +22762,7 @@ func (p *DevicePolicyManagerProxy) GetManagedSubscriptionsPolicy(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -22265,6 +22798,7 @@ func (p *DevicePolicyManagerProxy) GetDevicePolicyState(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -22311,6 +22845,7 @@ func (p *DevicePolicyManagerProxy) TriggerDevicePolicyEngineMigration(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -22357,6 +22892,7 @@ func (p *DevicePolicyManagerProxy) IsDeviceFinanced(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -22403,6 +22939,7 @@ func (p *DevicePolicyManagerProxy) GetFinancedDeviceKioskRoleHolder(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -22448,7 +22985,7 @@ func (p *DevicePolicyManagerProxy) SetContentProtectionPolicy(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := who.MarshalParcel(_data); _err != nil {
+		if _err := who.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(callerPackageName)
@@ -22459,7 +22996,7 @@ func (p *DevicePolicyManagerProxy) SetContentProtectionPolicy(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := who.MarshalParcel(_data); _err != nil {
+				if _err := who.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -22504,7 +23041,7 @@ func (p *DevicePolicyManagerProxy) GetContentProtectionPolicy(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := who.MarshalParcel(_data); _err != nil {
+		if _err := who.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(callerPackageName)
@@ -22514,7 +23051,7 @@ func (p *DevicePolicyManagerProxy) GetContentProtectionPolicy(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := who.MarshalParcel(_data); _err != nil {
+				if _err := who.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -22542,6 +23079,7 @@ func (p *DevicePolicyManagerProxy) GetContentProtectionPolicy(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -22601,6 +23139,7 @@ func (p *DevicePolicyManagerProxy) GetSubscriptionIds(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -22693,6 +23232,7 @@ func (p *DevicePolicyManagerProxy) GetMaxPolicyStorageLimit(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -23199,7 +23739,7 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -23842,7 +24382,7 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -23906,7 +24446,7 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -23922,7 +24462,7 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -23939,7 +24479,16 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 				}
 			}
 		}
-		var _arg_proxyInfo any
+		var _arg_proxyInfo *net.ProxyInfo
+		{
+			_marker, _err := _data.ReadInt32()
+			if _err != nil {
+				return nil, _err
+			}
+			if _marker != 0 {
+				return nil, fmt.Errorf("android.net.ProxyInfo _arg_proxyInfo: %w", parcel.ErrIncompleteCodec)
+			}
+		}
 		_err := s.Impl.SetRecommendedGlobalProxy(ctx, _arg_admin, _arg_proxyInfo)
 		_reply := parcel.New()
 		if _err != nil {
@@ -24350,7 +24899,7 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -24403,11 +24952,22 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		}
 		_err := s.Impl.GetRemoveWarning(ctx, _arg_policyReceiver, _arg_result)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIDevicePolicyManagerRemoveActiveAdmin:
 		var _arg_policyReceiver content.ComponentName
@@ -24628,7 +25188,7 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -24644,7 +25204,7 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -24728,7 +25288,7 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -24753,7 +25313,7 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -24920,21 +25480,43 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		}
 		_err = s.Impl.SetDeviceOwnerLockScreenInfo(ctx, _arg_who, _arg_deviceOwnerInfo)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIDevicePolicyManagerGetDeviceOwnerLockScreenInfo:
 		_result, _err := s.Impl.GetDeviceOwnerLockScreenInfo(ctx)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteString16(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIDevicePolicyManagerSetPackagesSuspended:
 		var _arg_admin content.ComponentName
@@ -25337,7 +25919,7 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteBool(_result)
 		_reply.WriteInt32(1)
-		if _err := _arg_attestationChain.MarshalParcel(_reply); _err != nil {
+		if _err := _arg_attestationChain.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -25414,19 +25996,30 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		}
 		var _arg_aliasCallback binder.IBinder
 		{
-			_aliasCallbackHandle, _err := _data.ReadStrongBinder()
+			_aliasCallbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_aliasCallback = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _aliasCallbackHandle)
+			_arg_aliasCallback = _aliasCallbackBinder
 		}
 		_err = s.Impl.ChoosePrivateKeyAlias(ctx, _arg_uid, _arg_uri, _arg_alias, _arg_aliasCallback)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIDevicePolicyManagerSetDelegatedScopes:
 		var _arg_who content.ComponentName
@@ -25927,7 +26520,7 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -26038,7 +26631,7 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -26125,7 +26718,7 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -26142,7 +26735,7 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -26564,15 +27157,26 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		}
 		_result, _err := s.Impl.CreateAdminSupportIntent(ctx, _arg_restriction)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIDevicePolicyManagerGetEnforcingAdminAndUserDetails:
 		if _, _err := _data.ReadInt32(); _err != nil {
@@ -26590,7 +27194,7 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -26615,7 +27219,7 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -26746,7 +27350,7 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -26954,7 +27558,7 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -27045,12 +27649,23 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		}
 		_result, _err := s.Impl.EnableSystemAppWithIntent(ctx, _arg_admin, _arg_callerPackage, _arg_intent)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIDevicePolicyManagerInstallExistingPackage:
 		var _arg_admin content.ComponentName
@@ -27259,7 +27874,7 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -27899,11 +28514,22 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		}
 		_err = s.Impl.StartManagedQuickContact(ctx, _arg_lookupKey, _arg_contactId, _arg_isContactIdIgnored, _arg_directoryId, _arg_originalIntent)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIDevicePolicyManagerSetManagedProfileCallerIdAccessPolicy:
 		var _arg_policy PackagePolicy
@@ -27935,7 +28561,7 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -27989,7 +28615,7 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -28023,7 +28649,7 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -28202,7 +28828,7 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -28597,7 +29223,7 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -28736,7 +29362,7 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -28834,11 +29460,22 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		}
 		_err = s.Impl.SetPermissionGrantState(ctx, _arg_admin, _arg_callerPackage, _arg_packageName, _arg_permission, _arg_grantState, _arg_resultReceiver)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIDevicePolicyManagerGetPermissionGrantState:
 		var _arg_admin content.ComponentName
@@ -29079,11 +29716,22 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		}
 		_err = s.Impl.SetShortSupportMessage(ctx, _arg_admin, _arg_callerPackageName, _arg_message)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIDevicePolicyManagerGetShortSupportMessage:
 		var _arg_admin content.ComponentName
@@ -29104,12 +29752,23 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		}
 		_result, _err := s.Impl.GetShortSupportMessage(ctx, _arg_admin, _arg_callerPackageName)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteString16(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIDevicePolicyManagerSetLongSupportMessage:
 		var _arg_admin content.ComponentName
@@ -29130,11 +29789,22 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		}
 		_err = s.Impl.SetLongSupportMessage(ctx, _arg_admin, _arg_message)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIDevicePolicyManagerGetLongSupportMessage:
 		var _arg_admin content.ComponentName
@@ -29151,12 +29821,23 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		}
 		_result, _err := s.Impl.GetLongSupportMessage(ctx, _arg_admin)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteString16(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIDevicePolicyManagerGetShortSupportMessageForUser:
 		var _arg_admin content.ComponentName
@@ -29176,12 +29857,23 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		}
 		_result, _err := s.Impl.GetShortSupportMessageForUser(ctx, _arg_admin)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteString16(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIDevicePolicyManagerGetLongSupportMessageForUser:
 		var _arg_admin content.ComponentName
@@ -29201,12 +29893,23 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		}
 		_result, _err := s.Impl.GetLongSupportMessageForUser(ctx, _arg_admin)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteString16(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIDevicePolicyManagerSetOrganizationColor:
 		var _arg_admin content.ComponentName
@@ -29319,11 +30022,22 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		}
 		_err = s.Impl.SetOrganizationName(ctx, _arg_admin, _arg_callerPackageName, _arg_title)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIDevicePolicyManagerGetOrganizationName:
 		var _arg_admin content.ComponentName
@@ -29344,22 +30058,44 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		}
 		_result, _err := s.Impl.GetOrganizationName(ctx, _arg_admin, _arg_callerPackageName)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteString16(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIDevicePolicyManagerGetDeviceOwnerOrganizationName:
 		_result, _err := s.Impl.GetDeviceOwnerOrganizationName(ctx)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteString16(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIDevicePolicyManagerGetOrganizationNameForUser:
 		if _, _err := _data.ReadInt32(); _err != nil {
@@ -29367,12 +30103,23 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		}
 		_result, _err := s.Impl.GetOrganizationNameForUser(ctx)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteString16(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIDevicePolicyManagerGetUserProvisioningState:
 		if _, _err := _data.ReadInt32(); _err != nil {
@@ -29575,7 +30322,7 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -29604,7 +30351,7 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -29666,19 +30413,32 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		}
 		var _arg_callback IAuditLogEventsCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewAuditLogEventsCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewAuditLogEventsCallbackProxy(_callbackBinder)
+			}
 		}
 		_err = s.Impl.SetAuditLogEventsCallback(ctx, _arg_callerPackage, _arg_callback)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIDevicePolicyManagerIsUninstallInQueue:
 		_arg_packageName, _err := _data.ReadString16()
@@ -29884,7 +30644,7 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -29905,19 +30665,21 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		}
 		var _arg_caller app.IApplicationThread
 		{
-			_callerHandle, _err := _data.ReadStrongBinder()
+			_callerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_caller = app.NewApplicationThreadProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callerHandle))
+			if _callerBinder != nil {
+				_arg_caller = app.NewApplicationThreadProxy(_callerBinder)
+			}
 		}
 		var _arg_token binder.IBinder
 		{
-			_tokenHandle, _err := _data.ReadStrongBinder()
+			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_token = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _tokenHandle)
+			_arg_token = _tokenBinder
 		}
 		var _arg_service content.Intent
 		{
@@ -29933,11 +30695,13 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		}
 		var _arg_connection app.IServiceConnection
 		{
-			_connectionHandle, _err := _data.ReadStrongBinder()
+			_connectionBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_connection = app.NewServiceConnectionProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _connectionHandle))
+			if _connectionBinder != nil {
+				_arg_connection = app.NewServiceConnectionProxy(_connectionBinder)
+			}
 		}
 		_arg_flags, _err := _data.ReadInt64()
 		if _err != nil {
@@ -29949,12 +30713,23 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		}
 		_result, _err := s.Impl.BindDeviceAdminServiceAsUser(ctx, _arg_admin, _arg_caller, _arg_token, _arg_service, _arg_connection, _arg_flags, _arg_targetUserId)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteBool(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIDevicePolicyManagerGetBindDeviceAdminTargetUsers:
 		var _arg_admin content.ComponentName
@@ -29982,7 +30757,7 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -30199,7 +30974,7 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -30222,19 +30997,32 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		}
 		var _arg_callback pm.IPackageDataObserver
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = pm.NewPackageDataObserverProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = pm.NewPackageDataObserverProxy(_callbackBinder)
+			}
 		}
 		_err = s.Impl.ClearApplicationUserData(ctx, _arg_admin, _arg_packageName, _arg_callback)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIDevicePolicyManagerSetLogoutEnabled:
 		var _arg_admin content.ComponentName
@@ -30361,7 +31149,7 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -30384,11 +31172,22 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		}
 		_err = s.Impl.SetStartUserSessionMessage(ctx, _arg_admin, _arg_startUserSessionMessage)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIDevicePolicyManagerSetEndUserSessionMessage:
 		var _arg_admin content.ComponentName
@@ -30409,11 +31208,22 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		}
 		_err = s.Impl.SetEndUserSessionMessage(ctx, _arg_admin, _arg_endUserSessionMessage)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIDevicePolicyManagerGetStartUserSessionMessage:
 		var _arg_admin content.ComponentName
@@ -30430,12 +31240,23 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		}
 		_result, _err := s.Impl.GetStartUserSessionMessage(ctx, _arg_admin)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteString16(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIDevicePolicyManagerGetEndUserSessionMessage:
 		var _arg_admin content.ComponentName
@@ -30452,12 +31273,23 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		}
 		_result, _err := s.Impl.GetEndUserSessionMessage(ctx, _arg_admin)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteString16(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIDevicePolicyManagerSetMeteredDataDisabledPackages:
 		var _arg_admin content.ComponentName
@@ -30660,7 +31492,7 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -30867,19 +31699,32 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		}
 		var _arg_listener StartInstallingUpdateCallback
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = NewStartInstallingUpdateCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = NewStartInstallingUpdateCallbackProxy(_listenerBinder)
+			}
 		}
 		_err = s.Impl.InstallUpdateFromFile(ctx, _arg_admin, _arg_callerPackageName, _arg_updateFileDescriptor, _arg_listener)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIDevicePolicyManagerSetCrossProfileCalendarPackages:
 		var _arg_admin content.ComponentName
@@ -31202,7 +32047,7 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -31590,7 +32435,7 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -31827,7 +32672,7 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -31859,7 +32704,7 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -31944,7 +32789,7 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -32042,7 +32887,7 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -32091,7 +32936,7 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -32215,7 +33060,7 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -32228,7 +33073,7 @@ func (s *DevicePolicyManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -32446,7 +33291,7 @@ type IDevicePolicyManagerServer interface {
 	SendLostModeLocationUpdate(ctx context.Context, future infra.AndroidFuture) error
 	SetGlobalProxy(ctx context.Context, admin content.ComponentName, proxySpec string, exclusionList string) (content.ComponentName, error)
 	GetGlobalProxyAdmin(ctx context.Context) (content.ComponentName, error)
-	SetRecommendedGlobalProxy(ctx context.Context, admin content.ComponentName, proxyInfo any) error
+	SetRecommendedGlobalProxy(ctx context.Context, admin content.ComponentName, proxyInfo *net.ProxyInfo) error
 	SetStorageEncryption(ctx context.Context, who content.ComponentName, encrypt bool) (int32, error)
 	GetStorageEncryption(ctx context.Context, who content.ComponentName) (bool, error)
 	GetStorageEncryptionStatus(ctx context.Context, callerPackage string) (int32, error)
@@ -33196,7 +34041,7 @@ func (w *devicePolicyManagerStubWrapper) GetGlobalProxyAdmin(
 func (w *devicePolicyManagerStubWrapper) SetRecommendedGlobalProxy(
 	ctx context.Context,
 	admin content.ComponentName,
-	proxyInfo any,
+	proxyInfo *net.ProxyInfo,
 ) error {
 	return w.impl.SetRecommendedGlobalProxy(ctx, admin, proxyInfo)
 }

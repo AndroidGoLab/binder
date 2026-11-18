@@ -1,6 +1,7 @@
 package smartspace
 
 import (
+	"context"
 	os "github.com/AndroidGoLab/binder/android/os"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -15,12 +16,13 @@ type SmartspaceSessionId struct {
 var _ parcel.Parcelable = (*SmartspaceSessionId)(nil)
 
 func (s *SmartspaceSessionId) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteString16(s.Id)
 	if s.UserHandle != nil {
 		p.WriteInt32(1)
-		if _err := s.UserHandle.MarshalParcel(p); _err != nil {
+		if _err := s.UserHandle.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {

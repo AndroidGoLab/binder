@@ -1,6 +1,7 @@
 package fingerprint
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -18,6 +19,7 @@ type SensorLocation struct {
 var _ parcel.Parcelable = (*SensorLocation)(nil)
 
 func (s *SensorLocation) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

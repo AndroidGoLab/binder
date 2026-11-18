@@ -1,6 +1,7 @@
 package neuralnetworks
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -17,15 +18,16 @@ type Capabilities struct {
 var _ parcel.Parcelable = (*Capabilities)(nil)
 
 func (s *Capabilities) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.RelaxedFloat32toFloat16PerformanceScalar.MarshalParcel(p); _err != nil {
+	if _err := s.RelaxedFloat32toFloat16PerformanceScalar.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.RelaxedFloat32toFloat16PerformanceTensor.MarshalParcel(p); _err != nil {
+	if _err := s.RelaxedFloat32toFloat16PerformanceTensor.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	if s.OperandPerformance == nil {
@@ -34,17 +36,17 @@ func (s *Capabilities) MarshalParcel(
 		p.WriteInt32(int32(len(s.OperandPerformance)))
 		for _, _item := range s.OperandPerformance {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}
 	}
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.IfPerformance.MarshalParcel(p); _err != nil {
+	if _err := s.IfPerformance.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.WhilePerformance.MarshalParcel(p); _err != nil {
+	if _err := s.WhilePerformance.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 

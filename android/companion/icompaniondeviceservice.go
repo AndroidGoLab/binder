@@ -59,7 +59,7 @@ func (p *CompanionDeviceServiceProxy) OnDeviceAppeared(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := associationInfo.MarshalParcel(_data); _err != nil {
+		if _err := associationInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -68,7 +68,7 @@ func (p *CompanionDeviceServiceProxy) OnDeviceAppeared(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := associationInfo.MarshalParcel(_data); _err != nil {
+				if _err := associationInfo.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -97,7 +97,7 @@ func (p *CompanionDeviceServiceProxy) OnDeviceDisappeared(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := associationInfo.MarshalParcel(_data); _err != nil {
+		if _err := associationInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -106,7 +106,7 @@ func (p *CompanionDeviceServiceProxy) OnDeviceDisappeared(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := associationInfo.MarshalParcel(_data); _err != nil {
+				if _err := associationInfo.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -135,7 +135,7 @@ func (p *CompanionDeviceServiceProxy) OnDevicePresenceEvent(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := event.MarshalParcel(_data); _err != nil {
+		if _err := event.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -144,7 +144,7 @@ func (p *CompanionDeviceServiceProxy) OnDevicePresenceEvent(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := event.MarshalParcel(_data); _err != nil {
+				if _err := event.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}

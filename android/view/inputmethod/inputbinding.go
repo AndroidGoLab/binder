@@ -1,6 +1,7 @@
 package inputmethod
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,9 +15,12 @@ type InputBinding struct {
 var _ parcel.Parcelable = (*InputBinding)(nil)
 
 func (s *InputBinding) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
-	p.WriteNullStrongBinder() // null ConnectionToken
+	if _err := p.WriteBinderReference(ctx, parcel.BinderReference{}); _err != nil {
+		return _err
+	}
 	p.WriteInt32(s.Uid)
 	p.WriteInt32(s.Pid)
 	return nil
@@ -26,7 +30,7 @@ func (s *InputBinding) UnmarshalParcel(
 	p *parcel.Parcel,
 ) error {
 	var _err error
-	if _, _, _binderErr := p.ReadNullableStrongBinder(); _binderErr != nil {
+	if _, _binderErr := p.ReadBinderReference(); _binderErr != nil {
 		return _binderErr
 	}
 	s.Uid, _err = p.ReadInt32()

@@ -85,7 +85,7 @@ func (p *FingerprintServiceReceiverProxy) OnEnrollResult(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := fp.MarshalParcel(_data); _err != nil {
+		if _err := fp.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(remaining)
@@ -95,7 +95,7 @@ func (p *FingerprintServiceReceiverProxy) OnEnrollResult(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := fp.MarshalParcel(_data); _err != nil {
+				if _err := fp.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -167,7 +167,7 @@ func (p *FingerprintServiceReceiverProxy) OnAuthenticationSucceeded(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := fp.MarshalParcel(_data); _err != nil {
+		if _err := fp.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(_identity.UserID)
@@ -178,7 +178,7 @@ func (p *FingerprintServiceReceiverProxy) OnAuthenticationSucceeded(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := fp.MarshalParcel(_data); _err != nil {
+				if _err := fp.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -308,7 +308,7 @@ func (p *FingerprintServiceReceiverProxy) OnRemoved(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := fp.MarshalParcel(_data); _err != nil {
+		if _err := fp.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(remaining)
@@ -318,7 +318,7 @@ func (p *FingerprintServiceReceiverProxy) OnRemoved(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := fp.MarshalParcel(_data); _err != nil {
+				if _err := fp.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:

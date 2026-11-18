@@ -1,6 +1,7 @@
 package classification
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -12,6 +13,7 @@ type FieldClassificationResponse struct {
 var _ parcel.Parcelable = (*FieldClassificationResponse)(nil)
 
 func (s *FieldClassificationResponse) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

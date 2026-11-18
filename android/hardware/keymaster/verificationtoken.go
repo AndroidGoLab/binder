@@ -1,6 +1,7 @@
 package keymaster
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -16,12 +17,13 @@ type VerificationToken struct {
 var _ parcel.Parcelable = (*VerificationToken)(nil)
 
 func (s *VerificationToken) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt64(s.Challenge)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.Timestamp.MarshalParcel(p); _err != nil {
+	if _err := s.Timestamp.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(int32(s.SecurityLevel))

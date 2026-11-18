@@ -13,9 +13,13 @@ interfaces:
             - name: isVisible
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IShellTransitions
       descriptor: com.android.wm.shell.transition.IShellTransitions
       methods:
@@ -26,13 +30,23 @@ interfaces:
             - name: filter
               type:
                 name: TransitionFilter
+                binding:
+                    canonical: android.window.TransitionFilter
+                    package: android.window
+                    type: TransitionFilter
               direction: in
             - name: remoteTransition
               type:
                 name: RemoteTransition
+                binding:
+                    canonical: android.window.RemoteTransition
+                    package: android.window
+                    type: RemoteTransition
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: unregisterRemote
           transaction_code_offset: 1
           oneway: true
@@ -40,13 +54,21 @@ interfaces:
             - name: remoteTransition
               type:
                 name: RemoteTransition
+                binding:
+                    canonical: android.window.RemoteTransition
+                    package: android.window
+                    type: RemoteTransition
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getShellApplyToken
           transaction_code_offset: 2
           return_type:
             name: IBinder
+            binding:
+                canonical: IBinder
         - name: setHomeTransitionListener
           transaction_code_offset: 3
           oneway: true
@@ -54,10 +76,20 @@ interfaces:
             - name: listener
               type:
                 name: IHomeTransitionListener
+                binding:
+                    canonical: com.android.wm.shell.transition.IHomeTransitionListener
+                    package: com.android.wm.shell.transition
+                    type: IHomeTransitionListener
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getHomeTaskOverlayContainer
           transaction_code_offset: 4
           return_type:
             name: SurfaceControl
+            binding:
+                canonical: android.view.SurfaceControl
+                package: android.view
+                type: SurfaceControl

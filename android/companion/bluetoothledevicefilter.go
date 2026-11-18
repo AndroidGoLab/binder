@@ -1,6 +1,7 @@
 package companion
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -12,6 +13,7 @@ type BluetoothLEDeviceFilter struct {
 var _ parcel.Parcelable = (*BluetoothLEDeviceFilter)(nil)
 
 func (s *BluetoothLEDeviceFilter) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

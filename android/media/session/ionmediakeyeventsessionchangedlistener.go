@@ -51,12 +51,12 @@ func (p *OnMediaKeyEventSessionChangedListenerProxy) OnMediaKeyEventSessionChang
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOnMediaKeyEventSessionChangedListener, MethodIOnMediaKeyEventSessionChangedListenerOnMediaKeyEventSessionChanged)
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
-		"LMediaSession/Token;",
+		"Landroid/media/session/MediaSession$Token;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(1)
-		if _err := mediaKeyEventSessionToken.MarshalParcel(_data); _err != nil {
+		if _err := mediaKeyEventSessionToken.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -67,7 +67,7 @@ func (p *OnMediaKeyEventSessionChangedListenerProxy) OnMediaKeyEventSessionChang
 				_data.WriteString16(packageName)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := mediaKeyEventSessionToken.MarshalParcel(_data); _err != nil {
+				if _err := mediaKeyEventSessionToken.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}

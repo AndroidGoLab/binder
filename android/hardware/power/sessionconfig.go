@@ -1,6 +1,7 @@
 package power
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -13,6 +14,7 @@ type SessionConfig struct {
 var _ parcel.Parcelable = (*SessionConfig)(nil)
 
 func (s *SessionConfig) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

@@ -12,60 +12,92 @@ interfaces:
             - name: sensorHandle
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: enabled
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: batch
           transaction_code_offset: 1
           params:
             - name: sensorHandle
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: samplingPeriodNs
               type:
                 name: long
+                binding:
+                    canonical: long
               direction: in
             - name: maxReportLatencyNs
               type:
                 name: long
+                binding:
+                    canonical: long
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: configDirectReport
           transaction_code_offset: 2
           params:
             - name: sensorHandle
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: channelHandle
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: rate
               type:
                 name: RateLevel
+                binding:
+                    canonical: android.hardware.sensors.ISensors.RateLevel
+                    package: android.hardware.sensors
+                    type: ISensors.RateLevel
               direction: in
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: flush
           transaction_code_offset: 3
           params:
             - name: sensorHandle
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getSensorsList
           transaction_code_offset: 4
           return_type:
             name: SensorInfo
+            binding:
+                canonical: android.hardware.sensors.SensorInfo
+                package: android.hardware.sensors
+                type: SensorInfo
             is_array: true
         - name: initialize
           transaction_code_offset: 5
@@ -73,59 +105,109 @@ interfaces:
             - name: eventQueueDescriptor
               type:
                 name: MQDescriptor
+                binding:
+                    canonical: android.hardware.common.fmq.MQDescriptor
+                    package: android.hardware.common.fmq
+                    type: MQDescriptor
                 type_args:
                     - name: Event
+                      binding:
+                        canonical: android.hardware.sensors.Event
+                        package: android.hardware.sensors
+                        type: Event
                     - name: SynchronizedReadWrite
+                      binding:
+                        canonical: android.hardware.common.fmq.SynchronizedReadWrite
+                        package: android.hardware.common.fmq
+                        type: SynchronizedReadWrite
               direction: in
             - name: wakeLockDescriptor
               type:
                 name: MQDescriptor
+                binding:
+                    canonical: android.hardware.common.fmq.MQDescriptor
+                    package: android.hardware.common.fmq
+                    type: MQDescriptor
                 type_args:
                     - name: int
+                      binding:
+                        canonical: int
                     - name: SynchronizedReadWrite
+                      binding:
+                        canonical: android.hardware.common.fmq.SynchronizedReadWrite
+                        package: android.hardware.common.fmq
+                        type: SynchronizedReadWrite
               direction: in
             - name: sensorsCallback
               type:
                 name: ISensorsCallback
+                binding:
+                    canonical: android.hardware.sensors.ISensorsCallback
+                    package: android.hardware.sensors
+                    type: ISensorsCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: injectSensorData
           transaction_code_offset: 6
           params:
             - name: event
               type:
                 name: Event
+                binding:
+                    canonical: android.hardware.sensors.Event
+                    package: android.hardware.sensors
+                    type: Event
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: registerDirectChannel
           transaction_code_offset: 7
           params:
             - name: mem
               type:
                 name: SharedMemInfo
+                binding:
+                    canonical: android.hardware.sensors.ISensors.SharedMemInfo
+                    package: android.hardware.sensors
+                    type: ISensors.SharedMemInfo
               direction: in
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: setOperationMode
           transaction_code_offset: 8
           params:
             - name: mode
               type:
                 name: OperationMode
+                binding:
+                    canonical: android.hardware.sensors.ISensors.OperationMode
+                    package: android.hardware.sensors
+                    type: ISensors.OperationMode
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: unregisterDirectChannel
           transaction_code_offset: 9
           params:
             - name: channelHandle
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       constants:
         - name: ERROR_NO_MEMORY
           type: int
@@ -190,20 +272,30 @@ interfaces:
             - name: sensorInfos
               type:
                 name: SensorInfo
+                binding:
+                    canonical: android.hardware.sensors.SensorInfo
+                    package: android.hardware.sensors
+                    type: SensorInfo
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onDynamicSensorsDisconnected
           transaction_code_offset: 1
           params:
             - name: sensorHandles
               type:
                 name: int
+                binding:
+                    canonical: int
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
 parcelables:
@@ -212,12 +304,22 @@ parcelables:
         - name: type
           type:
             name: AdditionalInfoType
+            binding:
+                canonical: android.hardware.sensors.AdditionalInfo.AdditionalInfoType
+                package: android.hardware.sensors
+                type: AdditionalInfo.AdditionalInfoType
         - name: serial
           type:
             name: int
+            binding:
+                canonical: int
         - name: payload
           type:
             name: AdditionalInfoPayload
+            binding:
+                canonical: android.hardware.sensors.AdditionalInfo.AdditionalInfoPayload
+                package: android.hardware.sensors
+                type: AdditionalInfo.AdditionalInfoPayload
       nested_types:
         - AdditionalInfo.AdditionalInfoPayload
         - AdditionalInfo.AdditionalInfoType
@@ -229,6 +331,8 @@ parcelables:
         - name: values
           type:
             name: float
+            binding:
+                canonical: float
             is_array: true
             fixed_size: "14"
       annotations:
@@ -239,6 +343,8 @@ parcelables:
         - name: values
           type:
             name: int
+            binding:
+                canonical: int
             is_array: true
             fixed_size: "14"
       annotations:
@@ -249,12 +355,20 @@ parcelables:
         - name: connected
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: sensorHandle
           type:
             name: int
+            binding:
+                canonical: int
         - name: uuid
           type:
             name: Uuid
+            binding:
+                canonical: android.hardware.sensors.DynamicSensorInfo.Uuid
+                package: android.hardware.sensors
+                type: DynamicSensorInfo.Uuid
       nested_types:
         - DynamicSensorInfo.Uuid
       annotations:
@@ -265,6 +379,8 @@ parcelables:
         - name: values
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
             fixed_size: "16"
       annotations:
@@ -275,15 +391,27 @@ parcelables:
         - name: timestamp
           type:
             name: long
+            binding:
+                canonical: long
         - name: sensorHandle
           type:
             name: int
+            binding:
+                canonical: int
         - name: sensorType
           type:
             name: SensorType
+            binding:
+                canonical: android.hardware.sensors.SensorType
+                package: android.hardware.sensors
+                type: SensorType
         - name: payload
           type:
             name: EventPayload
+            binding:
+                canonical: android.hardware.sensors.Event.EventPayload
+                package: android.hardware.sensors
+                type: Event.EventPayload
       nested_types:
         - Event.EventPayload
       annotations:
@@ -294,6 +422,8 @@ parcelables:
         - name: values
           type:
             name: float
+            binding:
+                canonical: float
             is_array: true
             fixed_size: "16"
       annotations:
@@ -304,24 +434,38 @@ parcelables:
         - name: rx
           type:
             name: float
+            binding:
+                canonical: float
         - name: ry
           type:
             name: float
+            binding:
+                canonical: float
         - name: rz
           type:
             name: float
+            binding:
+                canonical: float
         - name: vx
           type:
             name: float
+            binding:
+                canonical: float
         - name: vy
           type:
             name: float
+            binding:
+                canonical: float
         - name: vz
           type:
             name: float
+            binding:
+                canonical: float
         - name: discontinuityCount
           type:
             name: int
+            binding:
+                canonical: int
       annotations:
         - FixedSize
         - VintfStability
@@ -330,9 +474,13 @@ parcelables:
         - name: heading
           type:
             name: float
+            binding:
+                canonical: float
         - name: accuracy
           type:
             name: float
+            binding:
+                canonical: float
       annotations:
         - FixedSize
         - VintfStability
@@ -341,9 +489,15 @@ parcelables:
         - name: bpm
           type:
             name: float
+            binding:
+                canonical: float
         - name: status
           type:
             name: SensorStatus
+            binding:
+                canonical: android.hardware.sensors.SensorStatus
+                package: android.hardware.sensors
+                type: SensorStatus
       annotations:
         - FixedSize
         - VintfStability
@@ -352,21 +506,33 @@ parcelables:
         - name: x
           type:
             name: float
+            binding:
+                canonical: float
         - name: "y"
           type:
             name: float
+            binding:
+                canonical: float
         - name: z
           type:
             name: float
+            binding:
+                canonical: float
         - name: xSupported
           type:
             name: float
+            binding:
+                canonical: float
         - name: ySupported
           type:
             name: float
+            binding:
+                canonical: float
         - name: zSupported
           type:
             name: float
+            binding:
+                canonical: float
       annotations:
         - FixedSize
         - VintfStability
@@ -375,30 +541,48 @@ parcelables:
         - name: x
           type:
             name: float
+            binding:
+                canonical: float
         - name: "y"
           type:
             name: float
+            binding:
+                canonical: float
         - name: z
           type:
             name: float
+            binding:
+                canonical: float
         - name: xBias
           type:
             name: float
+            binding:
+                canonical: float
         - name: yBias
           type:
             name: float
+            binding:
+                canonical: float
         - name: zBias
           type:
             name: float
+            binding:
+                canonical: float
         - name: xSupported
           type:
             name: float
+            binding:
+                canonical: float
         - name: ySupported
           type:
             name: float
+            binding:
+                canonical: float
         - name: zSupported
           type:
             name: float
+            binding:
+                canonical: float
       annotations:
         - FixedSize
         - VintfStability
@@ -407,6 +591,10 @@ parcelables:
         - name: what
           type:
             name: MetaDataEventType
+            binding:
+                canonical: android.hardware.sensors.Event.EventPayload.MetaData.MetaDataEventType
+                package: android.hardware.sensors
+                type: Event.EventPayload.MetaData.MetaDataEventType
       nested_types:
         - Event.EventPayload.MetaData.MetaDataEventType
       annotations:
@@ -417,6 +605,8 @@ parcelables:
         - name: values
           type:
             name: float
+            binding:
+                canonical: float
             is_array: true
             fixed_size: "15"
       annotations:
@@ -427,21 +617,33 @@ parcelables:
         - name: x
           type:
             name: float
+            binding:
+                canonical: float
         - name: "y"
           type:
             name: float
+            binding:
+                canonical: float
         - name: z
           type:
             name: float
+            binding:
+                canonical: float
         - name: xBias
           type:
             name: float
+            binding:
+                canonical: float
         - name: yBias
           type:
             name: float
+            binding:
+                canonical: float
         - name: zBias
           type:
             name: float
+            binding:
+                canonical: float
       annotations:
         - FixedSize
         - VintfStability
@@ -450,15 +652,25 @@ parcelables:
         - name: x
           type:
             name: float
+            binding:
+                canonical: float
         - name: "y"
           type:
             name: float
+            binding:
+                canonical: float
         - name: z
           type:
             name: float
+            binding:
+                canonical: float
         - name: status
           type:
             name: SensorStatus
+            binding:
+                canonical: android.hardware.sensors.SensorStatus
+                package: android.hardware.sensors
+                type: SensorStatus
       annotations:
         - FixedSize
         - VintfStability
@@ -467,15 +679,23 @@ parcelables:
         - name: x
           type:
             name: float
+            binding:
+                canonical: float
         - name: "y"
           type:
             name: float
+            binding:
+                canonical: float
         - name: z
           type:
             name: float
+            binding:
+                canonical: float
         - name: w
           type:
             name: float
+            binding:
+                canonical: float
       annotations:
         - FixedSize
         - VintfStability
@@ -484,15 +704,29 @@ parcelables:
         - name: type
           type:
             name: SharedMemType
+            binding:
+                canonical: android.hardware.sensors.ISensors.SharedMemInfo.SharedMemType
+                package: android.hardware.sensors
+                type: ISensors.SharedMemInfo.SharedMemType
         - name: format
           type:
             name: SharedMemFormat
+            binding:
+                canonical: android.hardware.sensors.ISensors.SharedMemInfo.SharedMemFormat
+                package: android.hardware.sensors
+                type: ISensors.SharedMemInfo.SharedMemFormat
         - name: size
           type:
             name: int
+            binding:
+                canonical: int
         - name: memoryHandle
           type:
             name: NativeHandle
+            binding:
+                canonical: android.hardware.common.NativeHandle
+                package: android.hardware.common
+                type: NativeHandle
       nested_types:
         - ISensors.SharedMemInfo.SharedMemFormat
         - ISensors.SharedMemInfo.SharedMemType
@@ -503,48 +737,80 @@ parcelables:
         - name: sensorHandle
           type:
             name: int
+            binding:
+                canonical: int
         - name: name
           type:
             name: String
+            binding:
+                canonical: String
         - name: vendor
           type:
             name: String
+            binding:
+                canonical: String
         - name: version
           type:
             name: int
+            binding:
+                canonical: int
         - name: type
           type:
             name: SensorType
+            binding:
+                canonical: android.hardware.sensors.SensorType
+                package: android.hardware.sensors
+                type: SensorType
         - name: typeAsString
           type:
             name: String
+            binding:
+                canonical: String
         - name: maxRange
           type:
             name: float
+            binding:
+                canonical: float
         - name: resolution
           type:
             name: float
+            binding:
+                canonical: float
         - name: power
           type:
             name: float
+            binding:
+                canonical: float
         - name: minDelayUs
           type:
             name: int
+            binding:
+                canonical: int
         - name: fifoReservedEventCount
           type:
             name: int
+            binding:
+                canonical: int
         - name: fifoMaxEventCount
           type:
             name: int
+            binding:
+                canonical: int
         - name: requiredPermission
           type:
             name: String
+            binding:
+                canonical: String
         - name: maxDelayUs
           type:
             name: int
+            binding:
+                canonical: int
         - name: flags
           type:
             name: int
+            binding:
+                canonical: int
       constants:
         - name: SENSOR_FLAG_BITS_WAKE_UP
           type: int
@@ -606,6 +872,13 @@ parcelables:
       annotations:
         - VintfStability
 enums:
+    - name: AdditionalInfo.AdditionalInfoPayload.Tag
+      backing_type: byte
+      values:
+        - name: dataInt32
+          value: ""
+        - name: dataFloat
+          value: ""
     - name: AdditionalInfo.AdditionalInfoType
       backing_type: int
       values:
@@ -660,6 +933,39 @@ enums:
       annotations:
         - VintfStability
         - Backing
+    - name: Event.EventPayload.Tag
+      backing_type: byte
+      values:
+        - name: vec3
+          value: ""
+        - name: vec4
+          value: ""
+        - name: uncal
+          value: ""
+        - name: meta
+          value: ""
+        - name: scalar
+          value: ""
+        - name: stepCount
+          value: ""
+        - name: heartRate
+          value: ""
+        - name: pose6DOF
+          value: ""
+        - name: dynamic
+          value: ""
+        - name: additional
+          value: ""
+        - name: data
+          value: ""
+        - name: headTracker
+          value: ""
+        - name: limitedAxesImu
+          value: ""
+        - name: limitedAxesImuUncal
+          value: ""
+        - name: heading
+          value: ""
     - name: ISensors.OperationMode
       backing_type: int
       values:
@@ -816,12 +1122,21 @@ unions:
         - name: dataInt32
           type:
             name: Int32Values
+            binding:
+                canonical: android.hardware.sensors.AdditionalInfo.AdditionalInfoPayload.Int32Values
+                package: android.hardware.sensors
+                type: AdditionalInfo.AdditionalInfoPayload.Int32Values
         - name: dataFloat
           type:
             name: FloatValues
+            binding:
+                canonical: android.hardware.sensors.AdditionalInfo.AdditionalInfoPayload.FloatValues
+                package: android.hardware.sensors
+                type: AdditionalInfo.AdditionalInfoPayload.FloatValues
       nested_types:
         - AdditionalInfo.AdditionalInfoPayload.Int32Values
         - AdditionalInfo.AdditionalInfoPayload.FloatValues
+        - AdditionalInfo.AdditionalInfoPayload.Tag
       annotations:
         - FixedSize
         - VintfStability
@@ -830,48 +1145,104 @@ unions:
         - name: vec3
           type:
             name: Vec3
+            binding:
+                canonical: android.hardware.sensors.Event.EventPayload.Vec3
+                package: android.hardware.sensors
+                type: Event.EventPayload.Vec3
         - name: vec4
           type:
             name: Vec4
+            binding:
+                canonical: android.hardware.sensors.Event.EventPayload.Vec4
+                package: android.hardware.sensors
+                type: Event.EventPayload.Vec4
         - name: uncal
           type:
             name: Uncal
+            binding:
+                canonical: android.hardware.sensors.Event.EventPayload.Uncal
+                package: android.hardware.sensors
+                type: Event.EventPayload.Uncal
         - name: meta
           type:
             name: MetaData
+            binding:
+                canonical: android.hardware.sensors.Event.EventPayload.MetaData
+                package: android.hardware.sensors
+                type: Event.EventPayload.MetaData
         - name: scalar
           type:
             name: float
+            binding:
+                canonical: float
         - name: stepCount
           type:
             name: long
+            binding:
+                canonical: long
         - name: heartRate
           type:
             name: HeartRate
+            binding:
+                canonical: android.hardware.sensors.Event.EventPayload.HeartRate
+                package: android.hardware.sensors
+                type: Event.EventPayload.HeartRate
         - name: pose6DOF
           type:
             name: Pose6Dof
+            binding:
+                canonical: android.hardware.sensors.Event.EventPayload.Pose6Dof
+                package: android.hardware.sensors
+                type: Event.EventPayload.Pose6Dof
         - name: dynamic
           type:
             name: DynamicSensorInfo
+            binding:
+                canonical: android.hardware.sensors.DynamicSensorInfo
+                package: android.hardware.sensors
+                type: DynamicSensorInfo
         - name: additional
           type:
             name: AdditionalInfo
+            binding:
+                canonical: android.hardware.sensors.AdditionalInfo
+                package: android.hardware.sensors
+                type: AdditionalInfo
         - name: data
           type:
             name: Data
+            binding:
+                canonical: android.hardware.sensors.Event.EventPayload.Data
+                package: android.hardware.sensors
+                type: Event.EventPayload.Data
         - name: headTracker
           type:
             name: HeadTracker
+            binding:
+                canonical: android.hardware.sensors.Event.EventPayload.HeadTracker
+                package: android.hardware.sensors
+                type: Event.EventPayload.HeadTracker
         - name: limitedAxesImu
           type:
             name: LimitedAxesImu
+            binding:
+                canonical: android.hardware.sensors.Event.EventPayload.LimitedAxesImu
+                package: android.hardware.sensors
+                type: Event.EventPayload.LimitedAxesImu
         - name: limitedAxesImuUncal
           type:
             name: LimitedAxesImuUncal
+            binding:
+                canonical: android.hardware.sensors.Event.EventPayload.LimitedAxesImuUncal
+                package: android.hardware.sensors
+                type: Event.EventPayload.LimitedAxesImuUncal
         - name: heading
           type:
             name: Heading
+            binding:
+                canonical: android.hardware.sensors.Event.EventPayload.Heading
+                package: android.hardware.sensors
+                type: Event.EventPayload.Heading
       nested_types:
         - Event.EventPayload.Vec4
         - Event.EventPayload.Vec3
@@ -884,6 +1255,7 @@ unions:
         - Event.EventPayload.MetaData
         - Event.EventPayload.Pose6Dof
         - Event.EventPayload.Data
+        - Event.EventPayload.Tag
       annotations:
         - VintfStability
         - FixedSize

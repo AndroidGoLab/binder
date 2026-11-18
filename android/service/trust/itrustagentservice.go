@@ -240,6 +240,10 @@ func (p *TrustAgentServiceProxy) OnConfigure(
 	token binder.IBinder,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITrustAgentService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITrustAgentService, MethodITrustAgentServiceOnConfigure)
@@ -254,12 +258,14 @@ func (p *TrustAgentServiceProxy) OnConfigure(
 			_data.WriteInt32(int32(len(options)))
 			for _, _item := range options {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
 		}
-		binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -271,13 +277,15 @@ func (p *TrustAgentServiceProxy) OnConfigure(
 					_data.WriteInt32(int32(len(options)))
 					for _, _item := range options {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
 				}
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -296,6 +304,10 @@ func (p *TrustAgentServiceProxy) SetCallback(
 	callback ITrustAgentServiceCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITrustAgentService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITrustAgentService, MethodITrustAgentServiceSetCallback)
@@ -303,13 +315,17 @@ func (p *TrustAgentServiceProxy) SetCallback(
 		"Landroid/service/trust/ITrustAgentServiceCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -342,7 +358,7 @@ func (p *TrustAgentServiceProxy) OnEscrowTokenAdded(
 		_data.WriteByteArray(token)
 		_data.WriteInt64(handle)
 		_data.WriteInt32(1)
-		if _err := user.MarshalParcel(_data); _err != nil {
+		if _err := user.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -355,7 +371,7 @@ func (p *TrustAgentServiceProxy) OnEscrowTokenAdded(
 				_data.WriteInt64(handle)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := user.MarshalParcel(_data); _err != nil {
+				if _err := user.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -525,22 +541,24 @@ func (s *TrustAgentServiceStub) OnTransaction(
 		}
 		var _arg_token binder.IBinder
 		{
-			_tokenHandle, _err := _data.ReadStrongBinder()
+			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_token = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _tokenHandle)
+			_arg_token = _tokenBinder
 		}
 		_err := s.Impl.OnConfigure(ctx, _arg_options, _arg_token)
 		return nil, _err
 	case TransactionITrustAgentServiceSetCallback:
 		var _arg_callback ITrustAgentServiceCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewTrustAgentServiceCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewTrustAgentServiceCallbackProxy(_callbackBinder)
+			}
 		}
 		_err := s.Impl.SetCallback(ctx, _arg_callback)
 		return nil, _err

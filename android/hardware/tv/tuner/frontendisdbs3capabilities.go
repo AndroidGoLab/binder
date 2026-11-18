@@ -1,6 +1,7 @@
 package tuner
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type FrontendIsdbs3Capabilities struct {
 var _ parcel.Parcelable = (*FrontendIsdbs3Capabilities)(nil)
 
 func (s *FrontendIsdbs3Capabilities) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

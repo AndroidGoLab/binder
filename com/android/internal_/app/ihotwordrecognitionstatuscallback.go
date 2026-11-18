@@ -89,16 +89,16 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnKeyphraseDetected(
 	_data.WriteInterfaceToken(DescriptorIHotwordRecognitionStatusCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnKeyphraseDetected)
 	_compiledDescs := []string{
-		"LSoundTrigger/KeyphraseRecognitionEvent;",
+		"Landroid/hardware/soundtrigger/SoundTrigger$KeyphraseRecognitionEvent;",
 		"Landroid/service/voice/HotwordDetectedResult;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := recognitionEvent.MarshalParcel(_data); _err != nil {
+		if _err := recognitionEvent.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := result.MarshalParcel(_data); _err != nil {
+		if _err := result.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -107,12 +107,12 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnKeyphraseDetected(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := recognitionEvent.MarshalParcel(_data); _err != nil {
+				if _err := recognitionEvent.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := result.MarshalParcel(_data); _err != nil {
+				if _err := result.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -141,7 +141,7 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnKeyphraseDetectedFromExternalS
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := result.MarshalParcel(_data); _err != nil {
+		if _err := result.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -150,7 +150,7 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnKeyphraseDetectedFromExternalS
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := result.MarshalParcel(_data); _err != nil {
+				if _err := result.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -175,11 +175,11 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnGenericSoundTriggerDetected(
 	_data.WriteInterfaceToken(DescriptorIHotwordRecognitionStatusCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIHotwordRecognitionStatusCallback, MethodIHotwordRecognitionStatusCallbackOnGenericSoundTriggerDetected)
 	_compiledDescs := []string{
-		"LSoundTrigger/GenericRecognitionEvent;",
+		"Landroid/hardware/soundtrigger/SoundTrigger$GenericRecognitionEvent;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := recognitionEvent.MarshalParcel(_data); _err != nil {
+		if _err := recognitionEvent.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -188,7 +188,7 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnGenericSoundTriggerDetected(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := recognitionEvent.MarshalParcel(_data); _err != nil {
+				if _err := recognitionEvent.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -217,7 +217,7 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnRejected(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := result.MarshalParcel(_data); _err != nil {
+		if _err := result.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -226,7 +226,7 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnRejected(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := result.MarshalParcel(_data); _err != nil {
+				if _err := result.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -255,7 +255,7 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnHotwordDetectionServiceFailure
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := hotwordDetectionServiceFailure.MarshalParcel(_data); _err != nil {
+		if _err := hotwordDetectionServiceFailure.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -264,7 +264,7 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnHotwordDetectionServiceFailure
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := hotwordDetectionServiceFailure.MarshalParcel(_data); _err != nil {
+				if _err := hotwordDetectionServiceFailure.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -293,7 +293,7 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnVisualQueryDetectionServiceFai
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := visualQueryDetectionServiceFailure.MarshalParcel(_data); _err != nil {
+		if _err := visualQueryDetectionServiceFailure.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -302,7 +302,7 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnVisualQueryDetectionServiceFai
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := visualQueryDetectionServiceFailure.MarshalParcel(_data); _err != nil {
+				if _err := visualQueryDetectionServiceFailure.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -331,7 +331,7 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnSoundTriggerFailure(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := soundTriggerFailure.MarshalParcel(_data); _err != nil {
+		if _err := soundTriggerFailure.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -340,7 +340,7 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnSoundTriggerFailure(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := soundTriggerFailure.MarshalParcel(_data); _err != nil {
+				if _err := soundTriggerFailure.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -484,7 +484,7 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnOpenFile(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(filename)
 		_data.WriteInt32(1)
-		if _err := future.MarshalParcel(_data); _err != nil {
+		if _err := future.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -495,7 +495,7 @@ func (p *HotwordRecognitionStatusCallbackProxy) OnOpenFile(
 				_data.WriteString16(filename)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := future.MarshalParcel(_data); _err != nil {
+				if _err := future.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}

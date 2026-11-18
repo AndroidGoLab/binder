@@ -1,6 +1,7 @@
 package om
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -23,6 +24,7 @@ type OverlayInfo struct {
 var _ parcel.Parcelable = (*OverlayInfo)(nil)
 
 func (s *OverlayInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteString16(s.PackageName)

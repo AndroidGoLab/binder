@@ -177,6 +177,10 @@ func (p *SessionProxy) Enroll(
 ) (common.ICancellationSignal, error) {
 	var _result common.ICancellationSignal
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISession, MethodISessionEnroll)
@@ -185,7 +189,7 @@ func (p *SessionProxy) Enroll(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := hat.MarshalParcel(_data); _err != nil {
+		if _err := hat.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -194,7 +198,7 @@ func (p *SessionProxy) Enroll(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := hat.MarshalParcel(_data); _err != nil {
+				if _err := hat.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -211,16 +215,24 @@ func (p *SessionProxy) Enroll(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
 
-	_handle, _err := _reply.ReadStrongBinder()
+	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
 		return _result, _err
 	}
-	_result = common.NewCancellationSignalProxy(binder.NewProxyBinder(p.Remote.Transport(), p.Remote.Identity(), _handle))
+	if _binder != nil {
+		_result = common.NewCancellationSignalProxy(_binder)
+	}
+
 	return _result, nil
 }
 
@@ -230,6 +242,10 @@ func (p *SessionProxy) Authenticate(
 ) (common.ICancellationSignal, error) {
 	var _result common.ICancellationSignal
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISession, MethodISessionAuthenticate)
@@ -258,16 +274,24 @@ func (p *SessionProxy) Authenticate(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
 
-	_handle, _err := _reply.ReadStrongBinder()
+	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
 		return _result, _err
 	}
-	_result = common.NewCancellationSignalProxy(binder.NewProxyBinder(p.Remote.Transport(), p.Remote.Identity(), _handle))
+	if _binder != nil {
+		_result = common.NewCancellationSignalProxy(_binder)
+	}
+
 	return _result, nil
 }
 
@@ -276,6 +300,10 @@ func (p *SessionProxy) DetectInteraction(
 ) (common.ICancellationSignal, error) {
 	var _result common.ICancellationSignal
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISession)
 
@@ -289,16 +317,24 @@ func (p *SessionProxy) DetectInteraction(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
 
-	_handle, _err := _reply.ReadStrongBinder()
+	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
 		return _result, _err
 	}
-	_result = common.NewCancellationSignalProxy(binder.NewProxyBinder(p.Remote.Transport(), p.Remote.Identity(), _handle))
+	if _binder != nil {
+		_result = common.NewCancellationSignalProxy(_binder)
+	}
+
 	return _result, nil
 }
 
@@ -445,7 +481,7 @@ func (p *SessionProxy) ResetLockout(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := hat.MarshalParcel(_data); _err != nil {
+		if _err := hat.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -454,7 +490,7 @@ func (p *SessionProxy) ResetLockout(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := hat.MarshalParcel(_data); _err != nil {
+				if _err := hat.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -638,6 +674,10 @@ func (p *SessionProxy) AuthenticateWithContext(
 ) (common.ICancellationSignal, error) {
 	var _result common.ICancellationSignal
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISession, MethodISessionAuthenticateWithContext)
@@ -648,7 +688,7 @@ func (p *SessionProxy) AuthenticateWithContext(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(operationId)
 		_data.WriteInt32(1)
-		if _err := context_.MarshalParcel(_data); _err != nil {
+		if _err := context_.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -659,7 +699,7 @@ func (p *SessionProxy) AuthenticateWithContext(
 				_data.WriteInt64(operationId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := context_.MarshalParcel(_data); _err != nil {
+				if _err := context_.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -676,16 +716,24 @@ func (p *SessionProxy) AuthenticateWithContext(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
 
-	_handle, _err := _reply.ReadStrongBinder()
+	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
 		return _result, _err
 	}
-	_result = common.NewCancellationSignalProxy(binder.NewProxyBinder(p.Remote.Transport(), p.Remote.Identity(), _handle))
+	if _binder != nil {
+		_result = common.NewCancellationSignalProxy(_binder)
+	}
+
 	return _result, nil
 }
 
@@ -696,6 +744,10 @@ func (p *SessionProxy) EnrollWithContext(
 ) (common.ICancellationSignal, error) {
 	var _result common.ICancellationSignal
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISession, MethodISessionEnrollWithContext)
@@ -705,11 +757,11 @@ func (p *SessionProxy) EnrollWithContext(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := hat.MarshalParcel(_data); _err != nil {
+		if _err := hat.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(1)
-		if _err := context_.MarshalParcel(_data); _err != nil {
+		if _err := context_.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -718,12 +770,12 @@ func (p *SessionProxy) EnrollWithContext(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := hat.MarshalParcel(_data); _err != nil {
+				if _err := hat.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := context_.MarshalParcel(_data); _err != nil {
+				if _err := context_.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -740,16 +792,24 @@ func (p *SessionProxy) EnrollWithContext(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
 
-	_handle, _err := _reply.ReadStrongBinder()
+	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
 		return _result, _err
 	}
-	_result = common.NewCancellationSignalProxy(binder.NewProxyBinder(p.Remote.Transport(), p.Remote.Identity(), _handle))
+	if _binder != nil {
+		_result = common.NewCancellationSignalProxy(_binder)
+	}
+
 	return _result, nil
 }
 
@@ -759,6 +819,10 @@ func (p *SessionProxy) DetectInteractionWithContext(
 ) (common.ICancellationSignal, error) {
 	var _result common.ICancellationSignal
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISession, MethodISessionDetectInteractionWithContext)
@@ -767,7 +831,7 @@ func (p *SessionProxy) DetectInteractionWithContext(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := context_.MarshalParcel(_data); _err != nil {
+		if _err := context_.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -776,7 +840,7 @@ func (p *SessionProxy) DetectInteractionWithContext(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := context_.MarshalParcel(_data); _err != nil {
+				if _err := context_.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -793,16 +857,24 @@ func (p *SessionProxy) DetectInteractionWithContext(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
 
-	_handle, _err := _reply.ReadStrongBinder()
+	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
 		return _result, _err
 	}
-	_result = common.NewCancellationSignalProxy(binder.NewProxyBinder(p.Remote.Transport(), p.Remote.Identity(), _handle))
+	if _binder != nil {
+		_result = common.NewCancellationSignalProxy(_binder)
+	}
+
 	return _result, nil
 }
 
@@ -819,7 +891,7 @@ func (p *SessionProxy) OnPointerDownWithContext(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := context_.MarshalParcel(_data); _err != nil {
+		if _err := context_.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -828,7 +900,7 @@ func (p *SessionProxy) OnPointerDownWithContext(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := context_.MarshalParcel(_data); _err != nil {
+				if _err := context_.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -866,7 +938,7 @@ func (p *SessionProxy) OnPointerUpWithContext(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := context_.MarshalParcel(_data); _err != nil {
+		if _err := context_.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -875,7 +947,7 @@ func (p *SessionProxy) OnPointerUpWithContext(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := context_.MarshalParcel(_data); _err != nil {
+				if _err := context_.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -913,7 +985,7 @@ func (p *SessionProxy) OnContextChanged(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := context_.MarshalParcel(_data); _err != nil {
+		if _err := context_.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -922,7 +994,7 @@ func (p *SessionProxy) OnContextChanged(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := context_.MarshalParcel(_data); _err != nil {
+				if _err := context_.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -960,7 +1032,7 @@ func (p *SessionProxy) OnPointerCancelWithContext(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := context_.MarshalParcel(_data); _err != nil {
+		if _err := context_.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -969,7 +1041,7 @@ func (p *SessionProxy) OnPointerCancelWithContext(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := context_.MarshalParcel(_data); _err != nil {
+				if _err := context_.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1095,12 +1167,25 @@ func (s *SessionStub) OnTransaction(
 		}
 		_result, _err := s.Impl.Enroll(ctx, _arg_hat)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		binder.WriteBinderToParcel(ctx, _reply, _result.AsBinder(), s.Transport)
+		if _err := binder.WriteBinderToParcel(ctx, _reply, binder.InterfaceBinder(_result), s.Transport); _err != nil {
+			return nil, _err
+		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionISessionAuthenticate:
 		_arg_operationId, _err := _data.ReadInt64()
@@ -1109,22 +1194,48 @@ func (s *SessionStub) OnTransaction(
 		}
 		_result, _err := s.Impl.Authenticate(ctx, _arg_operationId)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		binder.WriteBinderToParcel(ctx, _reply, _result.AsBinder(), s.Transport)
+		if _err := binder.WriteBinderToParcel(ctx, _reply, binder.InterfaceBinder(_result), s.Transport); _err != nil {
+			return nil, _err
+		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionISessionDetectInteraction:
 		_result, _err := s.Impl.DetectInteraction(ctx)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		binder.WriteBinderToParcel(ctx, _reply, _result.AsBinder(), s.Transport)
+		if _err := binder.WriteBinderToParcel(ctx, _reply, binder.InterfaceBinder(_result), s.Transport); _err != nil {
+			return nil, _err
+		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionISessionEnumerateEnrollments:
 		_err := s.Impl.EnumerateEnrollments(ctx)
@@ -1281,12 +1392,25 @@ func (s *SessionStub) OnTransaction(
 		}
 		_result, _err := s.Impl.AuthenticateWithContext(ctx, _arg_operationId, _arg_context_)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		binder.WriteBinderToParcel(ctx, _reply, _result.AsBinder(), s.Transport)
+		if _err := binder.WriteBinderToParcel(ctx, _reply, binder.InterfaceBinder(_result), s.Transport); _err != nil {
+			return nil, _err
+		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionISessionEnrollWithContext:
 		var _arg_hat keymaster.HardwareAuthToken
@@ -1315,12 +1439,25 @@ func (s *SessionStub) OnTransaction(
 		}
 		_result, _err := s.Impl.EnrollWithContext(ctx, _arg_hat, _arg_context_)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		binder.WriteBinderToParcel(ctx, _reply, _result.AsBinder(), s.Transport)
+		if _err := binder.WriteBinderToParcel(ctx, _reply, binder.InterfaceBinder(_result), s.Transport); _err != nil {
+			return nil, _err
+		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionISessionDetectInteractionWithContext:
 		var _arg_context_ common.OperationContext
@@ -1337,12 +1474,25 @@ func (s *SessionStub) OnTransaction(
 		}
 		_result, _err := s.Impl.DetectInteractionWithContext(ctx, _arg_context_)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		binder.WriteBinderToParcel(ctx, _reply, _result.AsBinder(), s.Transport)
+		if _err := binder.WriteBinderToParcel(ctx, _reply, binder.InterfaceBinder(_result), s.Transport); _err != nil {
+			return nil, _err
+		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionISessionOnPointerDownWithContext:
 		var _arg_context_ PointerContext

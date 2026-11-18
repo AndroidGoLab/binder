@@ -13,21 +13,39 @@ interfaces:
             - name: locale
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: listener
               type:
                 name: ISpellCheckerSessionListener
+                binding:
+                    canonical: com.android.internal.textservice.ISpellCheckerSessionListener
+                    package: com.android.internal.textservice
+                    type: ISpellCheckerSessionListener
             - name: bundle
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
             - name: supportedAttributes
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: callback
               type:
                 name: ISpellCheckerServiceCallback
+                binding:
+                    canonical: com.android.internal.textservice.ISpellCheckerServiceCallback
+                    package: com.android.internal.textservice
+                    type: ISpellCheckerServiceCallback
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: ISpellCheckerServiceCallback
       descriptor: com.android.internal.textservice.ISpellCheckerServiceCallback
       oneway: true
@@ -38,8 +56,14 @@ interfaces:
             - name: newSession
               type:
                 name: ISpellCheckerSession
+                binding:
+                    canonical: com.android.internal.textservice.ISpellCheckerSession
+                    package: com.android.internal.textservice
+                    type: ISpellCheckerSession
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: ISpellCheckerSession
       descriptor: com.android.internal.textservice.ISpellCheckerSession
       oneway: true
@@ -50,37 +74,59 @@ interfaces:
             - name: textInfos
               type:
                 name: TextInfo
+                binding:
+                    canonical: android.view.textservice.TextInfo
+                    package: android.view.textservice
+                    type: TextInfo
                 is_array: true
               direction: in
             - name: suggestionsLimit
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: multipleWords
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onGetSentenceSuggestionsMultiple
           transaction_code_offset: 1
           params:
             - name: textInfos
               type:
                 name: TextInfo
+                binding:
+                    canonical: android.view.textservice.TextInfo
+                    package: android.view.textservice
+                    type: TextInfo
                 is_array: true
               direction: in
             - name: suggestionsLimit
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onCancel
           transaction_code_offset: 2
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onClose
           transaction_code_offset: 3
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: ISpellCheckerSessionListener
       descriptor: com.android.internal.textservice.ISpellCheckerSessionListener
       oneway: true
@@ -91,20 +137,32 @@ interfaces:
             - name: results
               type:
                 name: SuggestionsInfo
+                binding:
+                    canonical: android.view.textservice.SuggestionsInfo
+                    package: android.view.textservice
+                    type: SuggestionsInfo
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onGetSentenceSuggestions
           transaction_code_offset: 1
           params:
             - name: result
               type:
                 name: SentenceSuggestionsInfo
+                binding:
+                    canonical: android.view.textservice.SentenceSuggestionsInfo
+                    package: android.view.textservice
+                    type: SentenceSuggestionsInfo
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: ITextServicesManager
       descriptor: com.android.internal.textservice.ITextServicesManager
       methods:
@@ -114,22 +172,38 @@ interfaces:
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: locale
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: SpellCheckerInfo
+            binding:
+                canonical: android.view.textservice.SpellCheckerInfo
+                package: android.view.textservice
+                type: SpellCheckerInfo
         - name: getCurrentSpellCheckerSubtype
           transaction_code_offset: 1
           params:
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: allowImplicitlySelectedSubtype
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: SpellCheckerSubtype
+            binding:
+                canonical: android.view.textservice.SpellCheckerSubtype
+                package: android.view.textservice
+                type: SpellCheckerSubtype
         - name: getSpellCheckerService
           transaction_code_offset: 2
           oneway: true
@@ -137,30 +211,52 @@ interfaces:
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: sciId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: locale
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: tsListener
               type:
                 name: ITextServicesSessionListener
+                binding:
+                    canonical: com.android.internal.textservice.ITextServicesSessionListener
+                    package: com.android.internal.textservice
+                    type: ITextServicesSessionListener
               direction: in
             - name: scListener
               type:
                 name: ISpellCheckerSessionListener
+                binding:
+                    canonical: com.android.internal.textservice.ISpellCheckerSessionListener
+                    package: com.android.internal.textservice
+                    type: ISpellCheckerSessionListener
               direction: in
             - name: bundle
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
             - name: supportedAttributes
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: finishSpellCheckerService
           transaction_code_offset: 3
           oneway: true
@@ -168,28 +264,46 @@ interfaces:
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: listener
               type:
                 name: ISpellCheckerSessionListener
+                binding:
+                    canonical: com.android.internal.textservice.ISpellCheckerSessionListener
+                    package: com.android.internal.textservice
+                    type: ISpellCheckerSessionListener
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: isSpellCheckerEnabled
           transaction_code_offset: 4
           params:
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: getEnabledSpellCheckers
           transaction_code_offset: 5
           params:
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: SpellCheckerInfo
+            binding:
+                canonical: android.view.textservice.SpellCheckerInfo
+                package: android.view.textservice
+                type: SpellCheckerInfo
             is_array: true
     - name: ITextServicesSessionListener
       descriptor: com.android.internal.textservice.ITextServicesSessionListener
@@ -201,6 +315,12 @@ interfaces:
             - name: spellCheckerSession
               type:
                 name: ISpellCheckerSession
+                binding:
+                    canonical: com.android.internal.textservice.ISpellCheckerSession
+                    package: com.android.internal.textservice
+                    type: ISpellCheckerSession
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void

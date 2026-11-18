@@ -81,6 +81,7 @@ func (p *AuthGraphKeyExchangeProxy) Create(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -104,11 +105,11 @@ func (p *AuthGraphKeyExchangeProxy) Init(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := peerPubKey.MarshalParcel(_data); _err != nil {
+		if _err := peerPubKey.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(1)
-		if _err := peerId.MarshalParcel(_data); _err != nil {
+		if _err := peerId.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteByteArray(peerNonce)
@@ -119,12 +120,12 @@ func (p *AuthGraphKeyExchangeProxy) Init(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := peerPubKey.MarshalParcel(_data); _err != nil {
+				if _err := peerPubKey.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := peerId.MarshalParcel(_data); _err != nil {
+				if _err := peerId.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 2:
@@ -159,6 +160,7 @@ func (p *AuthGraphKeyExchangeProxy) Init(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -186,21 +188,21 @@ func (p *AuthGraphKeyExchangeProxy) Finish(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := peerPubKey.MarshalParcel(_data); _err != nil {
+		if _err := peerPubKey.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(1)
-		if _err := peerId.MarshalParcel(_data); _err != nil {
+		if _err := peerId.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(1)
-		if _err := peerSignature.MarshalParcel(_data); _err != nil {
+		if _err := peerSignature.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteByteArray(peerNonce)
 		_data.WriteInt32(peerVersion)
 		_data.WriteInt32(1)
-		if _err := ownKey.MarshalParcel(_data); _err != nil {
+		if _err := ownKey.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -209,17 +211,17 @@ func (p *AuthGraphKeyExchangeProxy) Finish(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := peerPubKey.MarshalParcel(_data); _err != nil {
+				if _err := peerPubKey.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := peerId.MarshalParcel(_data); _err != nil {
+				if _err := peerId.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 2:
 				_data.WriteInt32(1)
-				if _err := peerSignature.MarshalParcel(_data); _err != nil {
+				if _err := peerSignature.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 3:
@@ -228,7 +230,7 @@ func (p *AuthGraphKeyExchangeProxy) Finish(
 				_data.WriteInt32(peerVersion)
 			case 5:
 				_data.WriteInt32(1)
-				if _err := ownKey.MarshalParcel(_data); _err != nil {
+				if _err := ownKey.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -259,6 +261,7 @@ func (p *AuthGraphKeyExchangeProxy) Finish(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -278,7 +281,7 @@ func (p *AuthGraphKeyExchangeProxy) AuthenticationComplete(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := peerSignature.MarshalParcel(_data); _err != nil {
+		if _err := peerSignature.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		if sharedKeys == nil {
@@ -287,7 +290,7 @@ func (p *AuthGraphKeyExchangeProxy) AuthenticationComplete(
 			_data.WriteInt32(int32(len(sharedKeys)))
 			for _, _item := range sharedKeys {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -298,7 +301,7 @@ func (p *AuthGraphKeyExchangeProxy) AuthenticationComplete(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := peerSignature.MarshalParcel(_data); _err != nil {
+				if _err := peerSignature.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -308,7 +311,7 @@ func (p *AuthGraphKeyExchangeProxy) AuthenticationComplete(
 					_data.WriteInt32(int32(len(sharedKeys)))
 					for _, _item := range sharedKeys {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _result, _err
 						}
 					}
@@ -354,6 +357,7 @@ func (p *AuthGraphKeyExchangeProxy) AuthenticationComplete(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -389,7 +393,7 @@ func (s *AuthGraphKeyExchangeStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -438,7 +442,7 @@ func (s *AuthGraphKeyExchangeStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -511,7 +515,7 @@ func (s *AuthGraphKeyExchangeStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -562,7 +566,7 @@ func (s *AuthGraphKeyExchangeStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}

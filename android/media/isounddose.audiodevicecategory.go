@@ -1,6 +1,7 @@
 package media
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,6 +16,7 @@ type ISoundDoseAudioDeviceCategory struct {
 var _ parcel.Parcelable = (*ISoundDoseAudioDeviceCategory)(nil)
 
 func (s *ISoundDoseAudioDeviceCategory) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

@@ -1,6 +1,7 @@
 package presence
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type PresCmdStatus struct {
 var _ parcel.Parcelable = (*PresCmdStatus)(nil)
 
 func (s *PresCmdStatus) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.UserData)

@@ -119,6 +119,7 @@ func (p *PersistentDataBlockServiceProxy) Write(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -149,6 +150,7 @@ func (p *PersistentDataBlockServiceProxy) Read(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -204,6 +206,7 @@ func (p *PersistentDataBlockServiceProxy) GetDataBlockSize(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -234,6 +237,7 @@ func (p *PersistentDataBlockServiceProxy) GetMaximumDataBlockSize(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -305,6 +309,7 @@ func (p *PersistentDataBlockServiceProxy) GetOemUnlockEnabled(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -335,6 +340,7 @@ func (p *PersistentDataBlockServiceProxy) GetFlashLockState(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -365,6 +371,7 @@ func (p *PersistentDataBlockServiceProxy) HasFrpCredentialHandle(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -395,6 +402,7 @@ func (p *PersistentDataBlockServiceProxy) GetPersistentDataPackageName(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -425,6 +433,7 @@ func (p *PersistentDataBlockServiceProxy) IsFactoryResetProtectionActive(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -471,6 +480,7 @@ func (p *PersistentDataBlockServiceProxy) DeactivateFactoryResetProtection(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -517,6 +527,7 @@ func (p *PersistentDataBlockServiceProxy) SetFactoryResetProtectionSecret(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 

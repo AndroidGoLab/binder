@@ -1,6 +1,7 @@
 package wifi
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type StaRoamingConfig struct {
 var _ parcel.Parcelable = (*StaRoamingConfig)(nil)
 
 func (s *StaRoamingConfig) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -23,7 +25,7 @@ func (s *StaRoamingConfig) MarshalParcel(
 		p.WriteInt32(int32(len(s.BssidBlocklist)))
 		for _, _item := range s.BssidBlocklist {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}
@@ -34,7 +36,7 @@ func (s *StaRoamingConfig) MarshalParcel(
 		p.WriteInt32(int32(len(s.SsidAllowlist)))
 		for _, _item := range s.SsidAllowlist {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}

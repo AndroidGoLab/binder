@@ -62,7 +62,7 @@ func (p *VirtualDeviceActivityListenerProxy) OnTopActivityChanged(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(displayId)
 		_data.WriteInt32(1)
-		if _err := topActivity.MarshalParcel(_data); _err != nil {
+		if _err := topActivity.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(_identity.UserID)
@@ -74,7 +74,7 @@ func (p *VirtualDeviceActivityListenerProxy) OnTopActivityChanged(
 				_data.WriteInt32(displayId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := topActivity.MarshalParcel(_data); _err != nil {
+				if _err := topActivity.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:

@@ -1,6 +1,7 @@
 package network
 
 import (
+	"context"
 	radio "github.com/AndroidGoLab/binder/android/hardware/radio"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -22,6 +23,7 @@ type PhysicalChannelConfig struct {
 var _ parcel.Parcelable = (*PhysicalChannelConfig)(nil)
 
 func (s *PhysicalChannelConfig) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -41,7 +43,7 @@ func (s *PhysicalChannelConfig) MarshalParcel(
 	}
 	p.WriteInt32(s.PhysicalCellId)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.Band.MarshalParcel(p); _err != nil {
+	if _err := s.Band.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 

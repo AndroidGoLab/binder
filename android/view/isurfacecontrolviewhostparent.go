@@ -52,7 +52,7 @@ func (p *SurfaceControlViewHostParentProxy) UpdateParams(
 	_data.WriteInterfaceToken(DescriptorISurfaceControlViewHostParent)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISurfaceControlViewHostParent, MethodISurfaceControlViewHostParentUpdateParams)
 	_compiledDescs := []string{
-		"[LWindowManager/LayoutParams;",
+		"[Landroid/view/WindowManager$LayoutParams;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if childAttrs == nil {
@@ -61,7 +61,7 @@ func (p *SurfaceControlViewHostParentProxy) UpdateParams(
 			_data.WriteInt32(int32(len(childAttrs)))
 			for _, _item := range childAttrs {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -77,7 +77,7 @@ func (p *SurfaceControlViewHostParentProxy) UpdateParams(
 					_data.WriteInt32(int32(len(childAttrs)))
 					for _, _item := range childAttrs {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -108,7 +108,7 @@ func (p *SurfaceControlViewHostParentProxy) ForwardBackKeyToParent(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := keyEvent.MarshalParcel(_data); _err != nil {
+		if _err := keyEvent.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -117,7 +117,7 @@ func (p *SurfaceControlViewHostParentProxy) ForwardBackKeyToParent(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := keyEvent.MarshalParcel(_data); _err != nil {
+				if _err := keyEvent.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}

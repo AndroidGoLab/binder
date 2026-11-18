@@ -1,6 +1,7 @@
 package carrier
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -12,6 +13,7 @@ type MessagePdu struct {
 var _ parcel.Parcelable = (*MessagePdu)(nil)
 
 func (s *MessagePdu) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(0) // null NULL_LENGTH

@@ -6,6 +6,7 @@ package android_os
 
 import (
 	"context"
+	"encoding/hex"
 	"encoding/json"
 	"fmt"
 	"os"
@@ -18,10 +19,12 @@ import (
 	"github.com/AndroidGoLab/binder/cmd/bindercli/output"
 	"github.com/spf13/cobra"
 
+	"github.com/AndroidGoLab/binder/android/content/types"
 	"github.com/AndroidGoLab/binder/android/graphics"
 	"github.com/AndroidGoLab/binder/android/gui"
 	"github.com/AndroidGoLab/binder/android/net"
 	os2 "github.com/AndroidGoLab/binder/android/os"
+	"github.com/AndroidGoLab/binder/android/os/incremental"
 )
 
 // Register adds all generated commands for this AIDL package to root.
@@ -76,6 +79,10 @@ func Register(root *cobra.Command) {
 	root.AddCommand(newCmdAndroidOsIUserRestrictionsListener())
 	root.AddCommand(newCmdAndroidOsIVibratorManagerService())
 	root.AddCommand(newCmdAndroidOsIVibratorStateListener())
+	root.AddCommand(newCmdAndroidOsIVold())
+	root.AddCommand(newCmdAndroidOsIVoldListener())
+	root.AddCommand(newCmdAndroidOsIVoldMountCallback())
+	root.AddCommand(newCmdAndroidOsIVoldTaskListener())
 	root.AddCommand(newCmdAndroidOsIWakeLockCallback())
 }
 
@@ -158,7 +165,7 @@ func newCmdAndroidOsIAidlTest_IntMethod() *cobra.Command {
 func newCmdAndroidOsIAidlTest_ParcelableIn() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "parcelable-in",
-		Short: "Call ParcelableIn(p AidlTestTestParcelable) -> AidlTestTestParcelable",
+		Short: "Call ParcelableIn(p_ AidlTestTestParcelable) -> AidlTestTestParcelable",
 		RunE: func(cmd *cobra.Command, args []string) error {
 			ctx := context.Background()
 
@@ -181,9 +188,9 @@ func newCmdAndroidOsIAidlTest_ParcelableIn() *cobra.Command {
 
 			svcProxy := os2.NewAidlTestProxy(svc)
 
-			var flagP os2.AidlTestTestParcelable
+			var flagP_ os2.AidlTestTestParcelable
 
-			result, err := svcProxy.ParcelableIn(ctx, flagP)
+			result, err := svcProxy.ParcelableIn(ctx, flagP_)
 			if err != nil {
 				return err
 			}
@@ -203,7 +210,7 @@ func newCmdAndroidOsIAidlTest_ParcelableIn() *cobra.Command {
 func newCmdAndroidOsIAidlTest_ParcelableOut() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "parcelable-out",
-		Short: "Call ParcelableOut(p AidlTestTestParcelable) -> AidlTestTestParcelable",
+		Short: "Call ParcelableOut(p_ AidlTestTestParcelable) -> AidlTestTestParcelable",
 		RunE: func(cmd *cobra.Command, args []string) error {
 			ctx := context.Background()
 
@@ -226,8 +233,8 @@ func newCmdAndroidOsIAidlTest_ParcelableOut() *cobra.Command {
 
 			svcProxy := os2.NewAidlTestProxy(svc)
 
-			var flagP os2.AidlTestTestParcelable
-			result, err := svcProxy.ParcelableOut(ctx, flagP)
+			var flagP_ os2.AidlTestTestParcelable
+			result, err := svcProxy.ParcelableOut(ctx, flagP_)
 			if err != nil {
 				return err
 			}
@@ -247,7 +254,7 @@ func newCmdAndroidOsIAidlTest_ParcelableOut() *cobra.Command {
 func newCmdAndroidOsIAidlTest_ParcelableInOut() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "parcelable-in-out",
-		Short: "Call ParcelableInOut(p AidlTestTestParcelable) -> AidlTestTestParcelable",
+		Short: "Call ParcelableInOut(p_ AidlTestTestParcelable) -> AidlTestTestParcelable",
 		RunE: func(cmd *cobra.Command, args []string) error {
 			ctx := context.Background()
 
@@ -270,9 +277,9 @@ func newCmdAndroidOsIAidlTest_ParcelableInOut() *cobra.Command {
 
 			svcProxy := os2.NewAidlTestProxy(svc)
 
-			var flagP os2.AidlTestTestParcelable
+			var flagP_ os2.AidlTestTestParcelable
 
-			result, err := svcProxy.ParcelableInOut(ctx, flagP)
+			result, err := svcProxy.ParcelableInOut(ctx, flagP_)
 			if err != nil {
 				return err
 			}
@@ -6900,6 +6907,9 @@ func newCmdAndroidOsIInstalld() *cobra.Command {
 	cmd.AddCommand(newCmdAndroidOsIInstalld_CreateUserData())
 	cmd.AddCommand(newCmdAndroidOsIInstalld_DestroyUserData())
 	cmd.AddCommand(newCmdAndroidOsIInstalld_SetFirstBoot())
+	cmd.AddCommand(newCmdAndroidOsIInstalld_CreateAppData())
+	cmd.AddCommand(newCmdAndroidOsIInstalld_CreateAppDataBatched())
+	cmd.AddCommand(newCmdAndroidOsIInstalld_ReconcileSdkData())
 	cmd.AddCommand(newCmdAndroidOsIInstalld_RestoreconAppData())
 	cmd.AddCommand(newCmdAndroidOsIInstalld_MigrateAppData())
 	cmd.AddCommand(newCmdAndroidOsIInstalld_ClearAppData())
@@ -6945,6 +6955,7 @@ func newCmdAndroidOsIInstalld() *cobra.Command {
 	cmd.AddCommand(newCmdAndroidOsIInstalld_CleanupInvalidPackageDirs())
 	cmd.AddCommand(newCmdAndroidOsIInstalld_GetOdexVisibility())
 	cmd.AddCommand(newCmdAndroidOsIInstalld_CreateFsveritySetupAuthToken())
+	cmd.AddCommand(newCmdAndroidOsIInstalld_EnableFsverity())
 
 	return cmd
 }
@@ -7109,6 +7120,186 @@ func newCmdAndroidOsIInstalld_SetFirstBoot() *cobra.Command {
 	}
 
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidOsIInstalld_CreateAppData() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "create-app-data",
+		Short: "Call CreateAppData(args CreateAppDataArgs) -> CreateAppDataResult",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.os.IInstalld")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := os2.NewInstalldProxy(svc)
+
+			var flagArgs os2.CreateAppDataArgs
+			flagArgs.Uuid, _ = cmd.Flags().GetString("args-uuid")
+			flagArgs.PackageName, _ = cmd.Flags().GetString("args-package-name")
+			flagArgs.UserId, _ = cmd.Flags().GetInt32("args-user-id")
+			flagArgs.Flags, _ = cmd.Flags().GetInt32("args-flags")
+			flagArgs.AppId, _ = cmd.Flags().GetInt32("args-app-id")
+			flagArgs.PreviousAppId, _ = cmd.Flags().GetInt32("args-previous-app-id")
+			flagArgs.SeInfo, _ = cmd.Flags().GetString("args-se-info")
+			flagArgs.TargetSdkVersion, _ = cmd.Flags().GetInt32("args-target-sdk-version")
+
+			result, err := svcProxy.CreateAppData(ctx, flagArgs)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("args-uuid", "", "args.Uuid (string)")
+	cmd.Flags().String("args-package-name", "", "args.PackageName (string)")
+	cmd.Flags().Int32("args-user-id", 0, "args.UserId (int32)")
+	cmd.Flags().Int32("args-flags", 0, "args.Flags (int32)")
+	cmd.Flags().Int32("args-app-id", 0, "args.AppId (int32)")
+	cmd.Flags().Int32("args-previous-app-id", 0, "args.PreviousAppId (int32)")
+	cmd.Flags().String("args-se-info", "", "args.SeInfo (string)")
+	cmd.Flags().Int32("args-target-sdk-version", 0, "args.TargetSdkVersion (int32)")
+
+	return cmd
+}
+
+func newCmdAndroidOsIInstalld_CreateAppDataBatched() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "create-app-data-batched",
+		Short: "Call CreateAppDataBatched(args []CreateAppDataArgs) -> []CreateAppDataResult",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.os.IInstalld")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := os2.NewInstalldProxy(svc)
+
+			flagArgsJSON, err := cmd.Flags().GetString("args")
+			if err != nil {
+				return fmt.Errorf("reading flag args: %w", err)
+			}
+			var flagArgs []os2.CreateAppDataArgs
+			if flagArgsJSON != "" {
+				if err := json.Unmarshal([]byte(flagArgsJSON), &flagArgs); err != nil {
+					return fmt.Errorf("invalid JSON for args: %w", err)
+				}
+			}
+
+			result, err := svcProxy.CreateAppDataBatched(ctx, flagArgs)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("args", "", "args (JSON []CreateAppDataArgs)")
+	_ = cmd.MarkFlagRequired("args")
+
+	return cmd
+}
+
+func newCmdAndroidOsIInstalld_ReconcileSdkData() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "reconcile-sdk-data",
+		Short: "Call ReconcileSdkData(args ReconcileSdkDataArgs)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.os.IInstalld")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := os2.NewInstalldProxy(svc)
+
+			var flagArgs os2.ReconcileSdkDataArgs
+			flagArgs.Uuid, _ = cmd.Flags().GetString("args-uuid")
+			flagArgs.PackageName, _ = cmd.Flags().GetString("args-package-name")
+			if _args_sub_dir_names, _ := cmd.Flags().GetString("args-sub-dir-names"); _args_sub_dir_names != "" {
+				flagArgs.SubDirNames = strings.Split(_args_sub_dir_names, ",")
+			}
+			flagArgs.UserId, _ = cmd.Flags().GetInt32("args-user-id")
+			flagArgs.AppId, _ = cmd.Flags().GetInt32("args-app-id")
+			flagArgs.PreviousAppId, _ = cmd.Flags().GetInt32("args-previous-app-id")
+			flagArgs.SeInfo, _ = cmd.Flags().GetString("args-se-info")
+			flagArgs.Flags, _ = cmd.Flags().GetInt32("args-flags")
+
+			err = svcProxy.ReconcileSdkData(ctx, flagArgs)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("args-uuid", "", "args.Uuid (string)")
+	cmd.Flags().String("args-package-name", "", "args.PackageName (string)")
+	cmd.Flags().String("args-sub-dir-names", "", "args.SubDirNames (comma-separated)")
+	cmd.Flags().Int32("args-user-id", 0, "args.UserId (int32)")
+	cmd.Flags().Int32("args-app-id", 0, "args.AppId (int32)")
+	cmd.Flags().Int32("args-previous-app-id", 0, "args.PreviousAppId (int32)")
+	cmd.Flags().String("args-se-info", "", "args.SeInfo (string)")
+	cmd.Flags().Int32("args-flags", 0, "args.Flags (int32)")
 
 	return cmd
 }
@@ -7708,7 +7899,7 @@ func newCmdAndroidOsIInstalld_GetExternalSize() *cobra.Command {
 func newCmdAndroidOsIInstalld_GetAppCrates() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "get-app-crates",
-		Short: "Call GetAppCrates(uuid string, packageNames []string) -> []AndroidOsStorageCrateMetadata",
+		Short: "Call GetAppCrates(uuid string, packageNames []string) -> []CrateMetadata",
 		RunE: func(cmd *cobra.Command, args []string) error {
 			ctx := context.Background()
 
@@ -7769,7 +7960,7 @@ func newCmdAndroidOsIInstalld_GetAppCrates() *cobra.Command {
 func newCmdAndroidOsIInstalld_GetUserCrates() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "get-user-crates",
-		Short: "Call GetUserCrates(uuid string) -> []AndroidOsStorageCrateMetadata",
+		Short: "Call GetUserCrates(uuid string) -> []CrateMetadata",
 		RunE: func(cmd *cobra.Command, args []string) error {
 			ctx := context.Background()
 
@@ -10121,7 +10312,7 @@ func newCmdAndroidOsIInstalld_GetOdexVisibility() *cobra.Command {
 func newCmdAndroidOsIInstalld_CreateFsveritySetupAuthToken() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "create-fsverity-setup-auth-token",
-		Short: "Call CreateFsveritySetupAuthToken(authFd int32, uid int32) -> IFsveritySetupAuthToken",
+		Short: "Call CreateFsveritySetupAuthToken(authFd int32, uid int32) -> IInstalldIFsveritySetupAuthToken",
 		RunE: func(cmd *cobra.Command, args []string) error {
 			ctx := context.Background()
 
@@ -10171,6 +10362,75 @@ func newCmdAndroidOsIInstalld_CreateFsveritySetupAuthToken() *cobra.Command {
 	_ = cmd.MarkFlagRequired("authFd")
 	cmd.Flags().Int32("uid", 0, "uid (int32)")
 	_ = cmd.MarkFlagRequired("uid")
+
+	return cmd
+}
+
+func newCmdAndroidOsIInstalld_EnableFsverity() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "enable-fsverity",
+		Short: "Call EnableFsverity(authToken IInstalldIFsveritySetupAuthToken, filePath string, packageName string) -> int32",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.os.IInstalld")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := os2.NewInstalldProxy(svc)
+
+			flagAuthTokenName, err := cmd.Flags().GetString("authToken")
+			if err != nil {
+				return fmt.Errorf("reading flag authToken: %w", err)
+			}
+			flagAuthTokenBinder, err := conn.GetService(ctx, flagAuthTokenName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for authToken: %w", flagAuthTokenName, err)
+			}
+			var flagAuthToken os2.IInstalldIFsveritySetupAuthToken = os2.NewInstalldIFsveritySetupAuthTokenProxy(flagAuthTokenBinder)
+
+			flagFilePath, err := cmd.Flags().GetString("filePath")
+			if err != nil {
+				return fmt.Errorf("reading flag filePath: %w", err)
+			}
+
+			flagPackageName, err := cmd.Flags().GetString("packageName")
+			if err != nil {
+				return fmt.Errorf("reading flag packageName: %w", err)
+			}
+
+			result, err := svcProxy.EnableFsverity(ctx, flagAuthToken, flagFilePath, flagPackageName)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("authToken", "", "authToken (service name for IInstalldIFsveritySetupAuthToken)")
+	_ = cmd.MarkFlagRequired("authToken")
+	cmd.Flags().String("filePath", "", "filePath (string)")
+	_ = cmd.MarkFlagRequired("filePath")
+	cmd.Flags().String("packageName", "", "packageName (string)")
+	_ = cmd.MarkFlagRequired("packageName")
 
 	return cmd
 }
@@ -12704,10 +12964,12 @@ func newCmdAndroidOsIPowerManager() *cobra.Command {
 	cmd.AddCommand(newCmdAndroidOsIPowerManager_SetLowPowerStandbyEnabled())
 	cmd.AddCommand(newCmdAndroidOsIPowerManager_SetLowPowerStandbyActiveDuringMaintenance())
 	cmd.AddCommand(newCmdAndroidOsIPowerManager_ForceLowPowerStandbyActive())
+	cmd.AddCommand(newCmdAndroidOsIPowerManager_SetLowPowerStandbyPolicy())
 	cmd.AddCommand(newCmdAndroidOsIPowerManager_GetLowPowerStandbyPolicy())
 	cmd.AddCommand(newCmdAndroidOsIPowerManager_IsExemptFromLowPowerStandby())
 	cmd.AddCommand(newCmdAndroidOsIPowerManager_IsReasonAllowedInLowPowerStandby())
 	cmd.AddCommand(newCmdAndroidOsIPowerManager_IsFeatureAllowedInLowPowerStandby())
+	cmd.AddCommand(newCmdAndroidOsIPowerManager_AcquireLowPowerStandbyPorts())
 	cmd.AddCommand(newCmdAndroidOsIPowerManager_ReleaseLowPowerStandbyPorts())
 	cmd.AddCommand(newCmdAndroidOsIPowerManager_GetActiveLowPowerStandbyPorts())
 	cmd.AddCommand(newCmdAndroidOsIPowerManager_Reboot())
@@ -14855,10 +15117,68 @@ func newCmdAndroidOsIPowerManager_ForceLowPowerStandbyActive() *cobra.Command {
 	return cmd
 }
 
+func newCmdAndroidOsIPowerManager_SetLowPowerStandbyPolicy() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-low-power-standby-policy",
+		Short: "Call SetLowPowerStandbyPolicy(policy *IPowerManagerLowPowerStandbyPolicy)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.os.IPowerManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := os2.NewPowerManagerProxy(svc)
+
+			var flagPolicyVal os2.IPowerManagerLowPowerStandbyPolicy
+			flagPolicyVal.Identifier, _ = cmd.Flags().GetString("policy-identifier")
+			if _policy_exempt_packages, _ := cmd.Flags().GetString("policy-exempt-packages"); _policy_exempt_packages != "" {
+				flagPolicyVal.ExemptPackages = strings.Split(_policy_exempt_packages, ",")
+			}
+			flagPolicyVal.AllowedReasons, _ = cmd.Flags().GetInt32("policy-allowed-reasons")
+			if _policy_allowed_features, _ := cmd.Flags().GetString("policy-allowed-features"); _policy_allowed_features != "" {
+				flagPolicyVal.AllowedFeatures = strings.Split(_policy_allowed_features, ",")
+			}
+			flagPolicy := &flagPolicyVal
+
+			err = svcProxy.SetLowPowerStandbyPolicy(ctx, flagPolicy)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("policy-identifier", "", "policy.Identifier (string)")
+	cmd.Flags().String("policy-exempt-packages", "", "policy.ExemptPackages (comma-separated)")
+	cmd.Flags().Int32("policy-allowed-reasons", 0, "policy.AllowedReasons (int32)")
+	cmd.Flags().String("policy-allowed-features", "", "policy.AllowedFeatures (comma-separated)")
+
+	return cmd
+}
+
 func newCmdAndroidOsIPowerManager_GetLowPowerStandbyPolicy() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "get-low-power-standby-policy",
-		Short: "Call GetLowPowerStandbyPolicy() -> LowPowerStandbyPolicy",
+		Short: "Call GetLowPowerStandbyPolicy() -> IPowerManagerLowPowerStandbyPolicy",
 		RunE: func(cmd *cobra.Command, args []string) error {
 			ctx := context.Background()
 
@@ -15041,6 +15361,73 @@ func newCmdAndroidOsIPowerManager_IsFeatureAllowedInLowPowerStandby() *cobra.Com
 	return cmd
 }
 
+func newCmdAndroidOsIPowerManager_AcquireLowPowerStandbyPorts() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "acquire-low-power-standby-ports",
+		Short: "Call AcquireLowPowerStandbyPorts(token binder.IBinder, ports []IPowerManagerLowPowerStandbyPortDescription)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.os.IPowerManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := os2.NewPowerManagerProxy(svc)
+
+			flagTokenName, err := cmd.Flags().GetString("token")
+			if err != nil {
+				return fmt.Errorf("reading flag token: %w", err)
+			}
+			flagToken, err := conn.GetService(ctx, flagTokenName)
+			if err != nil {
+				return fmt.Errorf("resolving binder %q: %w", flagTokenName, err)
+			}
+
+			flagPortsJSON, err := cmd.Flags().GetString("ports")
+			if err != nil {
+				return fmt.Errorf("reading flag ports: %w", err)
+			}
+			var flagPorts []os2.IPowerManagerLowPowerStandbyPortDescription
+			if flagPortsJSON != "" {
+				if err := json.Unmarshal([]byte(flagPortsJSON), &flagPorts); err != nil {
+					return fmt.Errorf("invalid JSON for ports: %w", err)
+				}
+			}
+
+			err = svcProxy.AcquireLowPowerStandbyPorts(ctx, flagToken, flagPorts)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("token", "", "token (service name)")
+	_ = cmd.MarkFlagRequired("token")
+	cmd.Flags().String("ports", "", "ports (JSON []IPowerManagerLowPowerStandbyPortDescription)")
+	_ = cmd.MarkFlagRequired("ports")
+
+	return cmd
+}
+
 func newCmdAndroidOsIPowerManager_ReleaseLowPowerStandbyPorts() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "release-low-power-standby-ports",
@@ -15098,7 +15485,7 @@ func newCmdAndroidOsIPowerManager_ReleaseLowPowerStandbyPorts() *cobra.Command {
 func newCmdAndroidOsIPowerManager_GetActiveLowPowerStandbyPorts() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "get-active-low-power-standby-ports",
-		Short: "Call GetActiveLowPowerStandbyPorts() -> []LowPowerStandbyPortDescription",
+		Short: "Call GetActiveLowPowerStandbyPorts() -> []IPowerManagerLowPowerStandbyPortDescription",
 		RunE: func(cmd *cobra.Command, args []string) error {
 			ctx := context.Background()
 
@@ -16652,6 +17039,7 @@ func newCmdAndroidOsIRecoverySystem() *cobra.Command {
 	cmd.AddCommand(newCmdAndroidOsIRecoverySystem_SetupBcb())
 	cmd.AddCommand(newCmdAndroidOsIRecoverySystem_ClearBcb())
 	cmd.AddCommand(newCmdAndroidOsIRecoverySystem_RebootRecoveryWithCommand())
+	cmd.AddCommand(newCmdAndroidOsIRecoverySystem_RequestLskf())
 	cmd.AddCommand(newCmdAndroidOsIRecoverySystem_ClearLskf())
 	cmd.AddCommand(newCmdAndroidOsIRecoverySystem_IsLskfCaptured())
 	cmd.AddCommand(newCmdAndroidOsIRecoverySystem_RebootWithLskfAssumeSlotSwitch())
@@ -16911,6 +17299,58 @@ func newCmdAndroidOsIRecoverySystem_RebootRecoveryWithCommand() *cobra.Command {
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 	cmd.Flags().String("command", "", "command (string)")
 	_ = cmd.MarkFlagRequired("command")
+
+	return cmd
+}
+
+func newCmdAndroidOsIRecoverySystem_RequestLskf() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "request-lskf",
+		Short: "Call RequestLskf(packageName string, sender IntentSender) -> bool",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.os.IRecoverySystem")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := os2.NewRecoverySystemProxy(svc)
+
+			flagPackageName, err := cmd.Flags().GetString("packageName")
+			if err != nil {
+				return fmt.Errorf("reading flag packageName: %w", err)
+			}
+
+			var flagSender types.IntentSender
+
+			result, err := svcProxy.RequestLskf(ctx, flagPackageName, flagSender)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("packageName", "", "packageName (string)")
+	_ = cmd.MarkFlagRequired("packageName")
 
 	return cmd
 }
@@ -17465,7 +17905,7 @@ func newCmdAndroidOsIServiceCallback() *cobra.Command {
 func newCmdAndroidOsIServiceCallback_OnRegistration() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "on-registration",
-		Short: "Call OnRegistration(name string, binder binder.IBinder)",
+		Short: "Call OnRegistration(name string, binder_ binder.IBinder)",
 		RunE: func(cmd *cobra.Command, args []string) error {
 			ctx := context.Background()
 
@@ -17493,16 +17933,16 @@ func newCmdAndroidOsIServiceCallback_OnRegistration() *cobra.Command {
 				return fmt.Errorf("reading flag name: %w", err)
 			}
 
-			flagBinderName, err := cmd.Flags().GetString("binder")
+			flagBinder_Name, err := cmd.Flags().GetString("binder_")
 			if err != nil {
-				return fmt.Errorf("reading flag binder: %w", err)
+				return fmt.Errorf("reading flag binder_: %w", err)
 			}
-			flagBinder, err := conn.GetService(ctx, flagBinderName)
+			flagBinder_, err := conn.GetService(ctx, flagBinder_Name)
 			if err != nil {
-				return fmt.Errorf("resolving binder %q: %w", flagBinderName, err)
+				return fmt.Errorf("resolving binder %q: %w", flagBinder_Name, err)
 			}
 
-			err = svcProxy.OnRegistration(ctx, flagName, flagBinder)
+			err = svcProxy.OnRegistration(ctx, flagName, flagBinder_)
 			if err != nil {
 				return err
 			}
@@ -17517,8 +17957,8 @@ func newCmdAndroidOsIServiceCallback_OnRegistration() *cobra.Command {
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 	cmd.Flags().String("name", "", "name (string)")
 	_ = cmd.MarkFlagRequired("name")
-	cmd.Flags().String("binder", "", "binder (service name)")
-	_ = cmd.MarkFlagRequired("binder")
+	cmd.Flags().String("binder_", "", "binder_ (service name)")
+	_ = cmd.MarkFlagRequired("binder_")
 
 	return cmd
 }
@@ -19938,6 +20378,7 @@ func newCmdAndroidOsIUserManager() *cobra.Command {
 	cmd.AddCommand(newCmdAndroidOsIUserManager_IsForegroundUserAdmin())
 	cmd.AddCommand(newCmdAndroidOsIUserManager_IsUserNameSet())
 	cmd.AddCommand(newCmdAndroidOsIUserManager_HasRestrictedProfiles())
+	cmd.AddCommand(newCmdAndroidOsIUserManager_RequestQuietModeEnabled())
 	cmd.AddCommand(newCmdAndroidOsIUserManager_GetUserName())
 	cmd.AddCommand(newCmdAndroidOsIUserManager_GetUserStartRealtime())
 	cmd.AddCommand(newCmdAndroidOsIUserManager_GetUserUnlockRealtime())
@@ -24436,6 +24877,65 @@ func newCmdAndroidOsIUserManager_HasRestrictedProfiles() *cobra.Command {
 	return cmd
 }
 
+func newCmdAndroidOsIUserManager_RequestQuietModeEnabled() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "request-quiet-mode-enabled",
+		Short: "Call RequestQuietModeEnabled(enableQuietMode bool, target IntentSender, flags int32) -> bool",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.os.IUserManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := os2.NewUserManagerProxy(svc)
+
+			flagEnableQuietMode, err := cmd.Flags().GetBool("enableQuietMode")
+			if err != nil {
+				return fmt.Errorf("reading flag enableQuietMode: %w", err)
+			}
+
+			var flagTarget types.IntentSender
+
+			flagFlags, err := cmd.Flags().GetInt32("flags")
+			if err != nil {
+				return fmt.Errorf("reading flag flags: %w", err)
+			}
+
+			result, err := svcProxy.RequestQuietModeEnabled(ctx, flagEnableQuietMode, flagTarget, flagFlags)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Bool("enableQuietMode", false, "enableQuietMode (bool)")
+	_ = cmd.MarkFlagRequired("enableQuietMode")
+	cmd.Flags().Int32("flags", 0, "flags (int32)")
+	_ = cmd.MarkFlagRequired("flags")
+
+	return cmd
+}
+
 func newCmdAndroidOsIUserManager_GetUserName() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "get-user-name",
@@ -25459,6 +25959,5023 @@ func newCmdAndroidOsIVibratorStateListener_OnVibrating() *cobra.Command {
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 	cmd.Flags().Bool("vibrating", false, "vibrating (bool)")
 	_ = cmd.MarkFlagRequired("vibrating")
+
+	return cmd
+}
+
+func newCmdAndroidOsIVold() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "android.os.IVold",
+		Short: "android.os.IVold methods",
+	}
+
+	cmd.AddCommand(newCmdAndroidOsIVold_SetListener())
+	cmd.AddCommand(newCmdAndroidOsIVold_AbortFuse())
+	cmd.AddCommand(newCmdAndroidOsIVold_Monitor())
+	cmd.AddCommand(newCmdAndroidOsIVold_Reset())
+	cmd.AddCommand(newCmdAndroidOsIVold_Shutdown())
+	cmd.AddCommand(newCmdAndroidOsIVold_OnUserAdded())
+	cmd.AddCommand(newCmdAndroidOsIVold_OnUserRemoved())
+	cmd.AddCommand(newCmdAndroidOsIVold_OnUserStarted())
+	cmd.AddCommand(newCmdAndroidOsIVold_OnUserStopped())
+	cmd.AddCommand(newCmdAndroidOsIVold_AddAppIds())
+	cmd.AddCommand(newCmdAndroidOsIVold_AddSandboxIds())
+	cmd.AddCommand(newCmdAndroidOsIVold_OnSecureKeyguardStateChanged())
+	cmd.AddCommand(newCmdAndroidOsIVold_Partition())
+	cmd.AddCommand(newCmdAndroidOsIVold_ForgetPartition())
+	cmd.AddCommand(newCmdAndroidOsIVold_Mount())
+	cmd.AddCommand(newCmdAndroidOsIVold_Unmount())
+	cmd.AddCommand(newCmdAndroidOsIVold_Format())
+	cmd.AddCommand(newCmdAndroidOsIVold_Benchmark())
+	cmd.AddCommand(newCmdAndroidOsIVold_MoveStorage())
+	cmd.AddCommand(newCmdAndroidOsIVold_RemountUid())
+	cmd.AddCommand(newCmdAndroidOsIVold_RemountAppStorageDirs())
+	cmd.AddCommand(newCmdAndroidOsIVold_UnmountAppStorageDirs())
+	cmd.AddCommand(newCmdAndroidOsIVold_SetupAppDir())
+	cmd.AddCommand(newCmdAndroidOsIVold_FixupAppDir())
+	cmd.AddCommand(newCmdAndroidOsIVold_EnsureAppDirsCreated())
+	cmd.AddCommand(newCmdAndroidOsIVold_CreateObb())
+	cmd.AddCommand(newCmdAndroidOsIVold_DestroyObb())
+	cmd.AddCommand(newCmdAndroidOsIVold_Fstrim())
+	cmd.AddCommand(newCmdAndroidOsIVold_RunIdleMaint())
+	cmd.AddCommand(newCmdAndroidOsIVold_AbortIdleMaint())
+	cmd.AddCommand(newCmdAndroidOsIVold_GetStorageLifeTime())
+	cmd.AddCommand(newCmdAndroidOsIVold_SetGCUrgentPace())
+	cmd.AddCommand(newCmdAndroidOsIVold_RefreshLatestWrite())
+	cmd.AddCommand(newCmdAndroidOsIVold_GetWriteAmount())
+	cmd.AddCommand(newCmdAndroidOsIVold_MountAppFuse())
+	cmd.AddCommand(newCmdAndroidOsIVold_UnmountAppFuse())
+	cmd.AddCommand(newCmdAndroidOsIVold_FbeEnable())
+	cmd.AddCommand(newCmdAndroidOsIVold_InitUser0())
+	cmd.AddCommand(newCmdAndroidOsIVold_MountFstab())
+	cmd.AddCommand(newCmdAndroidOsIVold_EncryptFstab())
+	cmd.AddCommand(newCmdAndroidOsIVold_SetStorageBindingSeed())
+	cmd.AddCommand(newCmdAndroidOsIVold_CreateUserStorageKeys())
+	cmd.AddCommand(newCmdAndroidOsIVold_DestroyUserStorageKeys())
+	cmd.AddCommand(newCmdAndroidOsIVold_SetCeStorageProtection())
+	cmd.AddCommand(newCmdAndroidOsIVold_GetUnlockedUsers())
+	cmd.AddCommand(newCmdAndroidOsIVold_UnlockCeStorage())
+	cmd.AddCommand(newCmdAndroidOsIVold_LockCeStorage())
+	cmd.AddCommand(newCmdAndroidOsIVold_PrepareUserStorage())
+	cmd.AddCommand(newCmdAndroidOsIVold_DestroyUserStorage())
+	cmd.AddCommand(newCmdAndroidOsIVold_PrepareSandboxForApp())
+	cmd.AddCommand(newCmdAndroidOsIVold_DestroySandboxForApp())
+	cmd.AddCommand(newCmdAndroidOsIVold_StartCheckpoint())
+	cmd.AddCommand(newCmdAndroidOsIVold_NeedsCheckpoint())
+	cmd.AddCommand(newCmdAndroidOsIVold_NeedsRollback())
+	cmd.AddCommand(newCmdAndroidOsIVold_IsCheckpointing())
+	cmd.AddCommand(newCmdAndroidOsIVold_AbortChanges())
+	cmd.AddCommand(newCmdAndroidOsIVold_CommitChanges())
+	cmd.AddCommand(newCmdAndroidOsIVold_PrepareCheckpoint())
+	cmd.AddCommand(newCmdAndroidOsIVold_RestoreCheckpoint())
+	cmd.AddCommand(newCmdAndroidOsIVold_RestoreCheckpointPart())
+	cmd.AddCommand(newCmdAndroidOsIVold_MarkBootAttempt())
+	cmd.AddCommand(newCmdAndroidOsIVold_SupportsCheckpoint())
+	cmd.AddCommand(newCmdAndroidOsIVold_SupportsBlockCheckpoint())
+	cmd.AddCommand(newCmdAndroidOsIVold_SupportsFileCheckpoint())
+	cmd.AddCommand(newCmdAndroidOsIVold_ResetCheckpoint())
+	cmd.AddCommand(newCmdAndroidOsIVold_EarlyBootEnded())
+	cmd.AddCommand(newCmdAndroidOsIVold_CreateStubVolume())
+	cmd.AddCommand(newCmdAndroidOsIVold_DestroyStubVolume())
+	cmd.AddCommand(newCmdAndroidOsIVold_OpenAppFuseFile())
+	cmd.AddCommand(newCmdAndroidOsIVold_IncFsEnabled())
+	cmd.AddCommand(newCmdAndroidOsIVold_MountIncFs())
+	cmd.AddCommand(newCmdAndroidOsIVold_UnmountIncFs())
+	cmd.AddCommand(newCmdAndroidOsIVold_SetIncFsMountOptions())
+	cmd.AddCommand(newCmdAndroidOsIVold_BindMount())
+	cmd.AddCommand(newCmdAndroidOsIVold_DestroyDsuMetadataKey())
+	cmd.AddCommand(newCmdAndroidOsIVold_GetStorageSize())
+	cmd.AddCommand(newCmdAndroidOsIVold_GetStorageRemainingLifetime())
+
+	return cmd
+}
+
+func newCmdAndroidOsIVold_SetListener() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-listener",
+		Short: "Call SetListener(listener IVoldListener)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.os.IVold")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := os2.NewVoldProxy(svc)
+
+			flagListenerName, err := cmd.Flags().GetString("listener")
+			if err != nil {
+				return fmt.Errorf("reading flag listener: %w", err)
+			}
+			flagListenerBinder, err := conn.GetService(ctx, flagListenerName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for listener: %w", flagListenerName, err)
+			}
+			var flagListener os2.IVoldListener = os2.NewVoldListenerProxy(flagListenerBinder)
+
+			err = svcProxy.SetListener(ctx, flagListener)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("listener", "", "listener (service name for IVoldListener)")
+	_ = cmd.MarkFlagRequired("listener")
+
+	return cmd
+}
+
+func newCmdAndroidOsIVold_AbortFuse() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "abort-fuse",
+		Short: "Call AbortFuse()",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.os.IVold")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := os2.NewVoldProxy(svc)
+
+			err = svcProxy.AbortFuse(ctx)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidOsIVold_Monitor() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "monitor",
+		Short: "Call Monitor()",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.os.IVold")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := os2.NewVoldProxy(svc)
+
+			err = svcProxy.Monitor(ctx)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidOsIVold_Reset() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "reset",
+		Short: "Call Reset()",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.os.IVold")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := os2.NewVoldProxy(svc)
+
+			err = svcProxy.Reset(ctx)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidOsIVold_Shutdown() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "shutdown",
+		Short: "Call Shutdown()",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.os.IVold")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := os2.NewVoldProxy(svc)
+
+			err = svcProxy.Shutdown(ctx)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidOsIVold_OnUserAdded() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-user-added",
+		Short: "Call OnUserAdded(userSerial int32, sharesStorageWithUserId int32)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.os.IVold")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := os2.NewVoldProxy(svc)
+
+			flagUserSerial, err := cmd.Flags().GetInt32("userSerial")
+			if err != nil {
+				return fmt.Errorf("reading flag userSerial: %w", err)
+			}
+
+			flagSharesStorageWithUserId, err := cmd.Flags().GetInt32("sharesStorageWithUserId")
+			if err != nil {
+				return fmt.Errorf("reading flag sharesStorageWithUserId: %w", err)
+			}
+
+			err = svcProxy.OnUserAdded(ctx, flagUserSerial, flagSharesStorageWithUserId)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("userSerial", 0, "userSerial (int32)")
+	_ = cmd.MarkFlagRequired("userSerial")
+	cmd.Flags().Int32("sharesStorageWithUserId", 0, "sharesStorageWithUserId (int32)")
+	_ = cmd.MarkFlagRequired("sharesStorageWithUserId")
+
+	return cmd
+}
+
+func newCmdAndroidOsIVold_OnUserRemoved() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-user-removed",
+		Short: "Call OnUserRemoved()",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.os.IVold")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := os2.NewVoldProxy(svc)
+
+			err = svcProxy.OnUserRemoved(ctx)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidOsIVold_OnUserStarted() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-user-started",
+		Short: "Call OnUserStarted()",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.os.IVold")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := os2.NewVoldProxy(svc)
+
+			err = svcProxy.OnUserStarted(ctx)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidOsIVold_OnUserStopped() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-user-stopped",
+		Short: "Call OnUserStopped()",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.os.IVold")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := os2.NewVoldProxy(svc)
+
+			err = svcProxy.OnUserStopped(ctx)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidOsIVold_AddAppIds() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "add-app-ids",
+		Short: "Call AddAppIds(packageNames []string, appIds []int32)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.os.IVold")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := os2.NewVoldProxy(svc)
+
+			flagPackageNamesStr, err := cmd.Flags().GetString("packageNames")
+			if err != nil {
+				return fmt.Errorf("reading flag packageNames: %w", err)
+			}
+			var flagPackageNames []string
+			if flagPackageNamesStr != "" {
+				flagPackageNames = strings.Split(flagPackageNamesStr, ",")
+			}
+
+			flagAppIdsStr, err := cmd.Flags().GetString("appIds")
+			if err != nil {
+				return fmt.Errorf("reading flag appIds: %w", err)
+			}
+			var flagAppIds []int32
+			if flagAppIdsStr != "" {
+				for _, _s := range strings.Split(flagAppIdsStr, ",") {
+					_v, _err := strconv.ParseInt(strings.TrimSpace(_s), 0, 32)
+					if _err != nil {
+						return fmt.Errorf("invalid int32 in appIds: %w", _err)
+					}
+					flagAppIds = append(flagAppIds, int32(_v))
+				}
+			}
+
+			err = svcProxy.AddAppIds(ctx, flagPackageNames, flagAppIds)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("packageNames", "", "packageNames (comma-separated)")
+	_ = cmd.MarkFlagRequired("packageNames")
+	cmd.Flags().String("appIds", "", "appIds (comma-separated int32)")
+	_ = cmd.MarkFlagRequired("appIds")
+
+	return cmd
+}
+
+func newCmdAndroidOsIVold_AddSandboxIds() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "add-sandbox-ids",
+		Short: "Call AddSandboxIds(appIds []int32, sandboxIds []string)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.os.IVold")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := os2.NewVoldProxy(svc)
+
+			flagAppIdsStr, err := cmd.Flags().GetString("appIds")
+			if err != nil {
+				return fmt.Errorf("reading flag appIds: %w", err)
+			}
+			var flagAppIds []int32
+			if flagAppIdsStr != "" {
+				for _, _s := range strings.Split(flagAppIdsStr, ",") {
+					_v, _err := strconv.ParseInt(strings.TrimSpace(_s), 0, 32)
+					if _err != nil {
+						return fmt.Errorf("invalid int32 in appIds: %w", _err)
+					}
+					flagAppIds = append(flagAppIds, int32(_v))
+				}
+			}
+
+			flagSandboxIdsStr, err := cmd.Flags().GetString("sandboxIds")
+			if err != nil {
+				return fmt.Errorf("reading flag sandboxIds: %w", err)
+			}
+			var flagSandboxIds []string
+			if flagSandboxIdsStr != "" {
+				flagSandboxIds = strings.Split(flagSandboxIdsStr, ",")
+			}
+
+			err = svcProxy.AddSandboxIds(ctx, flagAppIds, flagSandboxIds)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("appIds", "", "appIds (comma-separated int32)")
+	_ = cmd.MarkFlagRequired("appIds")
+	cmd.Flags().String("sandboxIds", "", "sandboxIds (comma-separated)")
+	_ = cmd.MarkFlagRequired("sandboxIds")
+
+	return cmd
+}
+
+func newCmdAndroidOsIVold_OnSecureKeyguardStateChanged() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-secure-keyguard-state-changed",
+		Short: "Call OnSecureKeyguardStateChanged(isShowing bool)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.os.IVold")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := os2.NewVoldProxy(svc)
+
+			flagIsShowing, err := cmd.Flags().GetBool("isShowing")
+			if err != nil {
+				return fmt.Errorf("reading flag isShowing: %w", err)
+			}
+
+			err = svcProxy.OnSecureKeyguardStateChanged(ctx, flagIsShowing)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Bool("isShowing", false, "isShowing (bool)")
+	_ = cmd.MarkFlagRequired("isShowing")
+
+	return cmd
+}
+
+func newCmdAndroidOsIVold_Partition() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "partition",
+		Short: "Call Partition(diskId string, partitionType int32, ratio int32)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.os.IVold")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := os2.NewVoldProxy(svc)
+
+			flagDiskId, err := cmd.Flags().GetString("diskId")
+			if err != nil {
+				return fmt.Errorf("reading flag diskId: %w", err)
+			}
+
+			flagPartitionType, err := cmd.Flags().GetInt32("partitionType")
+			if err != nil {
+				return fmt.Errorf("reading flag partitionType: %w", err)
+			}
+
+			flagRatio, err := cmd.Flags().GetInt32("ratio")
+			if err != nil {
+				return fmt.Errorf("reading flag ratio: %w", err)
+			}
+
+			err = svcProxy.Partition(ctx, flagDiskId, flagPartitionType, flagRatio)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("diskId", "", "diskId (string)")
+	_ = cmd.MarkFlagRequired("diskId")
+	cmd.Flags().Int32("partitionType", 0, "partitionType (int32)")
+	_ = cmd.MarkFlagRequired("partitionType")
+	cmd.Flags().Int32("ratio", 0, "ratio (int32)")
+	_ = cmd.MarkFlagRequired("ratio")
+
+	return cmd
+}
+
+func newCmdAndroidOsIVold_ForgetPartition() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "forget-partition",
+		Short: "Call ForgetPartition(partGuid string, fsUuid string)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.os.IVold")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := os2.NewVoldProxy(svc)
+
+			flagPartGuid, err := cmd.Flags().GetString("partGuid")
+			if err != nil {
+				return fmt.Errorf("reading flag partGuid: %w", err)
+			}
+
+			flagFsUuid, err := cmd.Flags().GetString("fsUuid")
+			if err != nil {
+				return fmt.Errorf("reading flag fsUuid: %w", err)
+			}
+
+			err = svcProxy.ForgetPartition(ctx, flagPartGuid, flagFsUuid)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("partGuid", "", "partGuid (string)")
+	_ = cmd.MarkFlagRequired("partGuid")
+	cmd.Flags().String("fsUuid", "", "fsUuid (string)")
+	_ = cmd.MarkFlagRequired("fsUuid")
+
+	return cmd
+}
+
+func newCmdAndroidOsIVold_Mount() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "mount",
+		Short: "Call Mount(volId string, mountFlags int32, mountUserId int32, callback IVoldMountCallback)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.os.IVold")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := os2.NewVoldProxy(svc)
+
+			flagVolId, err := cmd.Flags().GetString("volId")
+			if err != nil {
+				return fmt.Errorf("reading flag volId: %w", err)
+			}
+
+			flagMountFlags, err := cmd.Flags().GetInt32("mountFlags")
+			if err != nil {
+				return fmt.Errorf("reading flag mountFlags: %w", err)
+			}
+
+			flagMountUserId, err := cmd.Flags().GetInt32("mountUserId")
+			if err != nil {
+				return fmt.Errorf("reading flag mountUserId: %w", err)
+			}
+
+			flagCallbackName, err := cmd.Flags().GetString("callback")
+			if err != nil {
+				return fmt.Errorf("reading flag callback: %w", err)
+			}
+			flagCallbackBinder, err := conn.GetService(ctx, flagCallbackName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for callback: %w", flagCallbackName, err)
+			}
+			var flagCallback os2.IVoldMountCallback = os2.NewVoldMountCallbackProxy(flagCallbackBinder)
+
+			err = svcProxy.Mount(ctx, flagVolId, flagMountFlags, flagMountUserId, flagCallback)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("volId", "", "volId (string)")
+	_ = cmd.MarkFlagRequired("volId")
+	cmd.Flags().Int32("mountFlags", 0, "mountFlags (int32)")
+	_ = cmd.MarkFlagRequired("mountFlags")
+	cmd.Flags().Int32("mountUserId", 0, "mountUserId (int32)")
+	_ = cmd.MarkFlagRequired("mountUserId")
+	cmd.Flags().String("callback", "", "callback (service name for IVoldMountCallback)")
+	_ = cmd.MarkFlagRequired("callback")
+
+	return cmd
+}
+
+func newCmdAndroidOsIVold_Unmount() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "unmount",
+		Short: "Call Unmount(volId string)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.os.IVold")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := os2.NewVoldProxy(svc)
+
+			flagVolId, err := cmd.Flags().GetString("volId")
+			if err != nil {
+				return fmt.Errorf("reading flag volId: %w", err)
+			}
+
+			err = svcProxy.Unmount(ctx, flagVolId)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("volId", "", "volId (string)")
+	_ = cmd.MarkFlagRequired("volId")
+
+	return cmd
+}
+
+func newCmdAndroidOsIVold_Format() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "format",
+		Short: "Call Format(volId string, fsType string)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.os.IVold")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := os2.NewVoldProxy(svc)
+
+			flagVolId, err := cmd.Flags().GetString("volId")
+			if err != nil {
+				return fmt.Errorf("reading flag volId: %w", err)
+			}
+
+			flagFsType, err := cmd.Flags().GetString("fsType")
+			if err != nil {
+				return fmt.Errorf("reading flag fsType: %w", err)
+			}
+
+			err = svcProxy.Format(ctx, flagVolId, flagFsType)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("volId", "", "volId (string)")
+	_ = cmd.MarkFlagRequired("volId")
+	cmd.Flags().String("fsType", "", "fsType (string)")
+	_ = cmd.MarkFlagRequired("fsType")
+
+	return cmd
+}
+
+func newCmdAndroidOsIVold_Benchmark() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "benchmark",
+		Short: "Call Benchmark(volId string, listener IVoldTaskListener)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.os.IVold")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := os2.NewVoldProxy(svc)
+
+			flagVolId, err := cmd.Flags().GetString("volId")
+			if err != nil {
+				return fmt.Errorf("reading flag volId: %w", err)
+			}
+
+			flagListenerName, err := cmd.Flags().GetString("listener")
+			if err != nil {
+				return fmt.Errorf("reading flag listener: %w", err)
+			}
+			flagListenerBinder, err := conn.GetService(ctx, flagListenerName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for listener: %w", flagListenerName, err)
+			}
+			var flagListener os2.IVoldTaskListener = os2.NewVoldTaskListenerProxy(flagListenerBinder)
+
+			err = svcProxy.Benchmark(ctx, flagVolId, flagListener)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("volId", "", "volId (string)")
+	_ = cmd.MarkFlagRequired("volId")
+	cmd.Flags().String("listener", "", "listener (service name for IVoldTaskListener)")
+	_ = cmd.MarkFlagRequired("listener")
+
+	return cmd
+}
+
+func newCmdAndroidOsIVold_MoveStorage() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "move-storage",
+		Short: "Call MoveStorage(fromVolId string, toVolId string, listener IVoldTaskListener)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.os.IVold")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := os2.NewVoldProxy(svc)
+
+			flagFromVolId, err := cmd.Flags().GetString("fromVolId")
+			if err != nil {
+				return fmt.Errorf("reading flag fromVolId: %w", err)
+			}
+
+			flagToVolId, err := cmd.Flags().GetString("toVolId")
+			if err != nil {
+				return fmt.Errorf("reading flag toVolId: %w", err)
+			}
+
+			flagListenerName, err := cmd.Flags().GetString("listener")
+			if err != nil {
+				return fmt.Errorf("reading flag listener: %w", err)
+			}
+			flagListenerBinder, err := conn.GetService(ctx, flagListenerName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for listener: %w", flagListenerName, err)
+			}
+			var flagListener os2.IVoldTaskListener = os2.NewVoldTaskListenerProxy(flagListenerBinder)
+
+			err = svcProxy.MoveStorage(ctx, flagFromVolId, flagToVolId, flagListener)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("fromVolId", "", "fromVolId (string)")
+	_ = cmd.MarkFlagRequired("fromVolId")
+	cmd.Flags().String("toVolId", "", "toVolId (string)")
+	_ = cmd.MarkFlagRequired("toVolId")
+	cmd.Flags().String("listener", "", "listener (service name for IVoldTaskListener)")
+	_ = cmd.MarkFlagRequired("listener")
+
+	return cmd
+}
+
+func newCmdAndroidOsIVold_RemountUid() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "remount-uid",
+		Short: "Call RemountUid(uid int32, remountMode int32)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.os.IVold")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := os2.NewVoldProxy(svc)
+
+			flagUid, err := cmd.Flags().GetInt32("uid")
+			if err != nil {
+				return fmt.Errorf("reading flag uid: %w", err)
+			}
+
+			flagRemountMode, err := cmd.Flags().GetInt32("remountMode")
+			if err != nil {
+				return fmt.Errorf("reading flag remountMode: %w", err)
+			}
+
+			err = svcProxy.RemountUid(ctx, flagUid, flagRemountMode)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("uid", 0, "uid (int32)")
+	_ = cmd.MarkFlagRequired("uid")
+	cmd.Flags().Int32("remountMode", 0, "remountMode (int32)")
+	_ = cmd.MarkFlagRequired("remountMode")
+
+	return cmd
+}
+
+func newCmdAndroidOsIVold_RemountAppStorageDirs() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "remount-app-storage-dirs",
+		Short: "Call RemountAppStorageDirs(uid int32, pid int32, packageNames []string)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.os.IVold")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := os2.NewVoldProxy(svc)
+
+			flagUid, err := cmd.Flags().GetInt32("uid")
+			if err != nil {
+				return fmt.Errorf("reading flag uid: %w", err)
+			}
+
+			flagPid, err := cmd.Flags().GetInt32("pid")
+			if err != nil {
+				return fmt.Errorf("reading flag pid: %w", err)
+			}
+
+			flagPackageNamesStr, err := cmd.Flags().GetString("packageNames")
+			if err != nil {
+				return fmt.Errorf("reading flag packageNames: %w", err)
+			}
+			var flagPackageNames []string
+			if flagPackageNamesStr != "" {
+				flagPackageNames = strings.Split(flagPackageNamesStr, ",")
+			}
+
+			err = svcProxy.RemountAppStorageDirs(ctx, flagUid, flagPid, flagPackageNames)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("uid", 0, "uid (int32)")
+	_ = cmd.MarkFlagRequired("uid")
+	cmd.Flags().Int32("pid", 0, "pid (int32)")
+	_ = cmd.MarkFlagRequired("pid")
+	cmd.Flags().String("packageNames", "", "packageNames (comma-separated)")
+	_ = cmd.MarkFlagRequired("packageNames")
+
+	return cmd
+}
+
+func newCmdAndroidOsIVold_UnmountAppStorageDirs() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "unmount-app-storage-dirs",
+		Short: "Call UnmountAppStorageDirs(uid int32, pid int32, packageNames []string)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.os.IVold")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := os2.NewVoldProxy(svc)
+
+			flagUid, err := cmd.Flags().GetInt32("uid")
+			if err != nil {
+				return fmt.Errorf("reading flag uid: %w", err)
+			}
+
+			flagPid, err := cmd.Flags().GetInt32("pid")
+			if err != nil {
+				return fmt.Errorf("reading flag pid: %w", err)
+			}
+
+			flagPackageNamesStr, err := cmd.Flags().GetString("packageNames")
+			if err != nil {
+				return fmt.Errorf("reading flag packageNames: %w", err)
+			}
+			var flagPackageNames []string
+			if flagPackageNamesStr != "" {
+				flagPackageNames = strings.Split(flagPackageNamesStr, ",")
+			}
+
+			err = svcProxy.UnmountAppStorageDirs(ctx, flagUid, flagPid, flagPackageNames)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("uid", 0, "uid (int32)")
+	_ = cmd.MarkFlagRequired("uid")
+	cmd.Flags().Int32("pid", 0, "pid (int32)")
+	_ = cmd.MarkFlagRequired("pid")
+	cmd.Flags().String("packageNames", "", "packageNames (comma-separated)")
+	_ = cmd.MarkFlagRequired("packageNames")
+
+	return cmd
+}
+
+func newCmdAndroidOsIVold_SetupAppDir() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "setup-app-dir",
+		Short: "Call SetupAppDir(path string)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.os.IVold")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := os2.NewVoldProxy(svc)
+
+			flagPath, err := cmd.Flags().GetString("path")
+			if err != nil {
+				return fmt.Errorf("reading flag path: %w", err)
+			}
+
+			err = svcProxy.SetupAppDir(ctx, flagPath)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("path", "", "path (string)")
+	_ = cmd.MarkFlagRequired("path")
+
+	return cmd
+}
+
+func newCmdAndroidOsIVold_FixupAppDir() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "fixup-app-dir",
+		Short: "Call FixupAppDir(path string)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.os.IVold")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := os2.NewVoldProxy(svc)
+
+			flagPath, err := cmd.Flags().GetString("path")
+			if err != nil {
+				return fmt.Errorf("reading flag path: %w", err)
+			}
+
+			err = svcProxy.FixupAppDir(ctx, flagPath)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("path", "", "path (string)")
+	_ = cmd.MarkFlagRequired("path")
+
+	return cmd
+}
+
+func newCmdAndroidOsIVold_EnsureAppDirsCreated() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "ensure-app-dirs-created",
+		Short: "Call EnsureAppDirsCreated(paths []string)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.os.IVold")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := os2.NewVoldProxy(svc)
+
+			flagPathsStr, err := cmd.Flags().GetString("paths")
+			if err != nil {
+				return fmt.Errorf("reading flag paths: %w", err)
+			}
+			var flagPaths []string
+			if flagPathsStr != "" {
+				flagPaths = strings.Split(flagPathsStr, ",")
+			}
+
+			err = svcProxy.EnsureAppDirsCreated(ctx, flagPaths)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("paths", "", "paths (comma-separated)")
+	_ = cmd.MarkFlagRequired("paths")
+
+	return cmd
+}
+
+func newCmdAndroidOsIVold_CreateObb() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "create-obb",
+		Short: "Call CreateObb(sourcePath string, ownerGid int32) -> string",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.os.IVold")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := os2.NewVoldProxy(svc)
+
+			flagSourcePath, err := cmd.Flags().GetString("sourcePath")
+			if err != nil {
+				return fmt.Errorf("reading flag sourcePath: %w", err)
+			}
+
+			flagOwnerGid, err := cmd.Flags().GetInt32("ownerGid")
+			if err != nil {
+				return fmt.Errorf("reading flag ownerGid: %w", err)
+			}
+
+			result, err := svcProxy.CreateObb(ctx, flagSourcePath, flagOwnerGid)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("sourcePath", "", "sourcePath (string)")
+	_ = cmd.MarkFlagRequired("sourcePath")
+	cmd.Flags().Int32("ownerGid", 0, "ownerGid (int32)")
+	_ = cmd.MarkFlagRequired("ownerGid")
+
+	return cmd
+}
+
+func newCmdAndroidOsIVold_DestroyObb() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "destroy-obb",
+		Short: "Call DestroyObb(volId string)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.os.IVold")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := os2.NewVoldProxy(svc)
+
+			flagVolId, err := cmd.Flags().GetString("volId")
+			if err != nil {
+				return fmt.Errorf("reading flag volId: %w", err)
+			}
+
+			err = svcProxy.DestroyObb(ctx, flagVolId)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("volId", "", "volId (string)")
+	_ = cmd.MarkFlagRequired("volId")
+
+	return cmd
+}
+
+func newCmdAndroidOsIVold_Fstrim() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "fstrim",
+		Short: "Call Fstrim(fstrimFlags int32, listener IVoldTaskListener)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.os.IVold")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := os2.NewVoldProxy(svc)
+
+			flagFstrimFlags, err := cmd.Flags().GetInt32("fstrimFlags")
+			if err != nil {
+				return fmt.Errorf("reading flag fstrimFlags: %w", err)
+			}
+
+			flagListenerName, err := cmd.Flags().GetString("listener")
+			if err != nil {
+				return fmt.Errorf("reading flag listener: %w", err)
+			}
+			flagListenerBinder, err := conn.GetService(ctx, flagListenerName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for listener: %w", flagListenerName, err)
+			}
+			var flagListener os2.IVoldTaskListener = os2.NewVoldTaskListenerProxy(flagListenerBinder)
+
+			err = svcProxy.Fstrim(ctx, flagFstrimFlags, flagListener)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("fstrimFlags", 0, "fstrimFlags (int32)")
+	_ = cmd.MarkFlagRequired("fstrimFlags")
+	cmd.Flags().String("listener", "", "listener (service name for IVoldTaskListener)")
+	_ = cmd.MarkFlagRequired("listener")
+
+	return cmd
+}
+
+func newCmdAndroidOsIVold_RunIdleMaint() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "run-idle-maint",
+		Short: "Call RunIdleMaint(needGC bool, listener IVoldTaskListener)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.os.IVold")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := os2.NewVoldProxy(svc)
+
+			flagNeedGC, err := cmd.Flags().GetBool("needGC")
+			if err != nil {
+				return fmt.Errorf("reading flag needGC: %w", err)
+			}
+
+			flagListenerName, err := cmd.Flags().GetString("listener")
+			if err != nil {
+				return fmt.Errorf("reading flag listener: %w", err)
+			}
+			flagListenerBinder, err := conn.GetService(ctx, flagListenerName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for listener: %w", flagListenerName, err)
+			}
+			var flagListener os2.IVoldTaskListener = os2.NewVoldTaskListenerProxy(flagListenerBinder)
+
+			err = svcProxy.RunIdleMaint(ctx, flagNeedGC, flagListener)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Bool("needGC", false, "needGC (bool)")
+	_ = cmd.MarkFlagRequired("needGC")
+	cmd.Flags().String("listener", "", "listener (service name for IVoldTaskListener)")
+	_ = cmd.MarkFlagRequired("listener")
+
+	return cmd
+}
+
+func newCmdAndroidOsIVold_AbortIdleMaint() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "abort-idle-maint",
+		Short: "Call AbortIdleMaint(listener IVoldTaskListener)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.os.IVold")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := os2.NewVoldProxy(svc)
+
+			flagListenerName, err := cmd.Flags().GetString("listener")
+			if err != nil {
+				return fmt.Errorf("reading flag listener: %w", err)
+			}
+			flagListenerBinder, err := conn.GetService(ctx, flagListenerName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for listener: %w", flagListenerName, err)
+			}
+			var flagListener os2.IVoldTaskListener = os2.NewVoldTaskListenerProxy(flagListenerBinder)
+
+			err = svcProxy.AbortIdleMaint(ctx, flagListener)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("listener", "", "listener (service name for IVoldTaskListener)")
+	_ = cmd.MarkFlagRequired("listener")
+
+	return cmd
+}
+
+func newCmdAndroidOsIVold_GetStorageLifeTime() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "get-storage-life-time",
+		Short: "Call GetStorageLifeTime() -> int32",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.os.IVold")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := os2.NewVoldProxy(svc)
+
+			result, err := svcProxy.GetStorageLifeTime(ctx)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidOsIVold_SetGCUrgentPace() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-g-c-urgent-pace",
+		Short: "Call SetGCUrgentPace(neededSegments int32, minSegmentThreshold int32, dirtyReclaimRate float32, reclaimWeight float32, gcPeriod int32, minGCSleepTime int32, targetDirtyRatio int32)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.os.IVold")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := os2.NewVoldProxy(svc)
+
+			flagNeededSegments, err := cmd.Flags().GetInt32("neededSegments")
+			if err != nil {
+				return fmt.Errorf("reading flag neededSegments: %w", err)
+			}
+
+			flagMinSegmentThreshold, err := cmd.Flags().GetInt32("minSegmentThreshold")
+			if err != nil {
+				return fmt.Errorf("reading flag minSegmentThreshold: %w", err)
+			}
+
+			flagDirtyReclaimRate, err := cmd.Flags().GetFloat32("dirtyReclaimRate")
+			if err != nil {
+				return fmt.Errorf("reading flag dirtyReclaimRate: %w", err)
+			}
+
+			flagReclaimWeight, err := cmd.Flags().GetFloat32("reclaimWeight")
+			if err != nil {
+				return fmt.Errorf("reading flag reclaimWeight: %w", err)
+			}
+
+			flagGcPeriod, err := cmd.Flags().GetInt32("gcPeriod")
+			if err != nil {
+				return fmt.Errorf("reading flag gcPeriod: %w", err)
+			}
+
+			flagMinGCSleepTime, err := cmd.Flags().GetInt32("minGCSleepTime")
+			if err != nil {
+				return fmt.Errorf("reading flag minGCSleepTime: %w", err)
+			}
+
+			flagTargetDirtyRatio, err := cmd.Flags().GetInt32("targetDirtyRatio")
+			if err != nil {
+				return fmt.Errorf("reading flag targetDirtyRatio: %w", err)
+			}
+
+			err = svcProxy.SetGCUrgentPace(ctx, flagNeededSegments, flagMinSegmentThreshold, flagDirtyReclaimRate, flagReclaimWeight, flagGcPeriod, flagMinGCSleepTime, flagTargetDirtyRatio)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("neededSegments", 0, "neededSegments (int32)")
+	_ = cmd.MarkFlagRequired("neededSegments")
+	cmd.Flags().Int32("minSegmentThreshold", 0, "minSegmentThreshold (int32)")
+	_ = cmd.MarkFlagRequired("minSegmentThreshold")
+	cmd.Flags().Float32("dirtyReclaimRate", 0, "dirtyReclaimRate (float32)")
+	_ = cmd.MarkFlagRequired("dirtyReclaimRate")
+	cmd.Flags().Float32("reclaimWeight", 0, "reclaimWeight (float32)")
+	_ = cmd.MarkFlagRequired("reclaimWeight")
+	cmd.Flags().Int32("gcPeriod", 0, "gcPeriod (int32)")
+	_ = cmd.MarkFlagRequired("gcPeriod")
+	cmd.Flags().Int32("minGCSleepTime", 0, "minGCSleepTime (int32)")
+	_ = cmd.MarkFlagRequired("minGCSleepTime")
+	cmd.Flags().Int32("targetDirtyRatio", 0, "targetDirtyRatio (int32)")
+	_ = cmd.MarkFlagRequired("targetDirtyRatio")
+
+	return cmd
+}
+
+func newCmdAndroidOsIVold_RefreshLatestWrite() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "refresh-latest-write",
+		Short: "Call RefreshLatestWrite()",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.os.IVold")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := os2.NewVoldProxy(svc)
+
+			err = svcProxy.RefreshLatestWrite(ctx)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidOsIVold_GetWriteAmount() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "get-write-amount",
+		Short: "Call GetWriteAmount() -> int32",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.os.IVold")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := os2.NewVoldProxy(svc)
+
+			result, err := svcProxy.GetWriteAmount(ctx)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidOsIVold_MountAppFuse() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "mount-app-fuse",
+		Short: "Call MountAppFuse(uid int32, mountId int32) -> int32",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.os.IVold")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := os2.NewVoldProxy(svc)
+
+			flagUid, err := cmd.Flags().GetInt32("uid")
+			if err != nil {
+				return fmt.Errorf("reading flag uid: %w", err)
+			}
+
+			flagMountId, err := cmd.Flags().GetInt32("mountId")
+			if err != nil {
+				return fmt.Errorf("reading flag mountId: %w", err)
+			}
+
+			result, err := svcProxy.MountAppFuse(ctx, flagUid, flagMountId)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("uid", 0, "uid (int32)")
+	_ = cmd.MarkFlagRequired("uid")
+	cmd.Flags().Int32("mountId", 0, "mountId (int32)")
+	_ = cmd.MarkFlagRequired("mountId")
+
+	return cmd
+}
+
+func newCmdAndroidOsIVold_UnmountAppFuse() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "unmount-app-fuse",
+		Short: "Call UnmountAppFuse(uid int32, mountId int32)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.os.IVold")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := os2.NewVoldProxy(svc)
+
+			flagUid, err := cmd.Flags().GetInt32("uid")
+			if err != nil {
+				return fmt.Errorf("reading flag uid: %w", err)
+			}
+
+			flagMountId, err := cmd.Flags().GetInt32("mountId")
+			if err != nil {
+				return fmt.Errorf("reading flag mountId: %w", err)
+			}
+
+			err = svcProxy.UnmountAppFuse(ctx, flagUid, flagMountId)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("uid", 0, "uid (int32)")
+	_ = cmd.MarkFlagRequired("uid")
+	cmd.Flags().Int32("mountId", 0, "mountId (int32)")
+	_ = cmd.MarkFlagRequired("mountId")
+
+	return cmd
+}
+
+func newCmdAndroidOsIVold_FbeEnable() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "fbe-enable",
+		Short: "Call FbeEnable()",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.os.IVold")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := os2.NewVoldProxy(svc)
+
+			err = svcProxy.FbeEnable(ctx)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidOsIVold_InitUser0() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "init-user0",
+		Short: "Call InitUser0()",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.os.IVold")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := os2.NewVoldProxy(svc)
+
+			err = svcProxy.InitUser0(ctx)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidOsIVold_MountFstab() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "mount-fstab",
+		Short: "Call MountFstab(blkDevice string, mountPoint string, zonedDevice string)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.os.IVold")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := os2.NewVoldProxy(svc)
+
+			flagBlkDevice, err := cmd.Flags().GetString("blkDevice")
+			if err != nil {
+				return fmt.Errorf("reading flag blkDevice: %w", err)
+			}
+
+			flagMountPoint, err := cmd.Flags().GetString("mountPoint")
+			if err != nil {
+				return fmt.Errorf("reading flag mountPoint: %w", err)
+			}
+
+			flagZonedDevice, err := cmd.Flags().GetString("zonedDevice")
+			if err != nil {
+				return fmt.Errorf("reading flag zonedDevice: %w", err)
+			}
+
+			err = svcProxy.MountFstab(ctx, flagBlkDevice, flagMountPoint, flagZonedDevice)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("blkDevice", "", "blkDevice (string)")
+	_ = cmd.MarkFlagRequired("blkDevice")
+	cmd.Flags().String("mountPoint", "", "mountPoint (string)")
+	_ = cmd.MarkFlagRequired("mountPoint")
+	cmd.Flags().String("zonedDevice", "", "zonedDevice (string)")
+	_ = cmd.MarkFlagRequired("zonedDevice")
+
+	return cmd
+}
+
+func newCmdAndroidOsIVold_EncryptFstab() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "encrypt-fstab",
+		Short: "Call EncryptFstab(blkDevice string, mountPoint string, shouldFormat bool, fsType string, zonedDevice string)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.os.IVold")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := os2.NewVoldProxy(svc)
+
+			flagBlkDevice, err := cmd.Flags().GetString("blkDevice")
+			if err != nil {
+				return fmt.Errorf("reading flag blkDevice: %w", err)
+			}
+
+			flagMountPoint, err := cmd.Flags().GetString("mountPoint")
+			if err != nil {
+				return fmt.Errorf("reading flag mountPoint: %w", err)
+			}
+
+			flagShouldFormat, err := cmd.Flags().GetBool("shouldFormat")
+			if err != nil {
+				return fmt.Errorf("reading flag shouldFormat: %w", err)
+			}
+
+			flagFsType, err := cmd.Flags().GetString("fsType")
+			if err != nil {
+				return fmt.Errorf("reading flag fsType: %w", err)
+			}
+
+			flagZonedDevice, err := cmd.Flags().GetString("zonedDevice")
+			if err != nil {
+				return fmt.Errorf("reading flag zonedDevice: %w", err)
+			}
+
+			err = svcProxy.EncryptFstab(ctx, flagBlkDevice, flagMountPoint, flagShouldFormat, flagFsType, flagZonedDevice)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("blkDevice", "", "blkDevice (string)")
+	_ = cmd.MarkFlagRequired("blkDevice")
+	cmd.Flags().String("mountPoint", "", "mountPoint (string)")
+	_ = cmd.MarkFlagRequired("mountPoint")
+	cmd.Flags().Bool("shouldFormat", false, "shouldFormat (bool)")
+	_ = cmd.MarkFlagRequired("shouldFormat")
+	cmd.Flags().String("fsType", "", "fsType (string)")
+	_ = cmd.MarkFlagRequired("fsType")
+	cmd.Flags().String("zonedDevice", "", "zonedDevice (string)")
+	_ = cmd.MarkFlagRequired("zonedDevice")
+
+	return cmd
+}
+
+func newCmdAndroidOsIVold_SetStorageBindingSeed() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-storage-binding-seed",
+		Short: "Call SetStorageBindingSeed(seed []byte)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.os.IVold")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := os2.NewVoldProxy(svc)
+
+			flagSeedHex, err := cmd.Flags().GetString("seed")
+			if err != nil {
+				return fmt.Errorf("reading flag seed: %w", err)
+			}
+			flagSeed, err := hex.DecodeString(flagSeedHex)
+			if err != nil {
+				return fmt.Errorf("invalid hex for seed: %w", err)
+			}
+
+			err = svcProxy.SetStorageBindingSeed(ctx, flagSeed)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("seed", "", "seed (hex bytes)")
+	_ = cmd.MarkFlagRequired("seed")
+
+	return cmd
+}
+
+func newCmdAndroidOsIVold_CreateUserStorageKeys() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "create-user-storage-keys",
+		Short: "Call CreateUserStorageKeys(ephemeral bool)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.os.IVold")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := os2.NewVoldProxy(svc)
+
+			flagEphemeral, err := cmd.Flags().GetBool("ephemeral")
+			if err != nil {
+				return fmt.Errorf("reading flag ephemeral: %w", err)
+			}
+
+			err = svcProxy.CreateUserStorageKeys(ctx, flagEphemeral)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Bool("ephemeral", false, "ephemeral (bool)")
+	_ = cmd.MarkFlagRequired("ephemeral")
+
+	return cmd
+}
+
+func newCmdAndroidOsIVold_DestroyUserStorageKeys() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "destroy-user-storage-keys",
+		Short: "Call DestroyUserStorageKeys()",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.os.IVold")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := os2.NewVoldProxy(svc)
+
+			err = svcProxy.DestroyUserStorageKeys(ctx)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidOsIVold_SetCeStorageProtection() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-ce-storage-protection",
+		Short: "Call SetCeStorageProtection(secret string)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.os.IVold")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := os2.NewVoldProxy(svc)
+
+			flagSecret, err := cmd.Flags().GetString("secret")
+			if err != nil {
+				return fmt.Errorf("reading flag secret: %w", err)
+			}
+
+			err = svcProxy.SetCeStorageProtection(ctx, flagSecret)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("secret", "", "secret (string)")
+	_ = cmd.MarkFlagRequired("secret")
+
+	return cmd
+}
+
+func newCmdAndroidOsIVold_GetUnlockedUsers() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "get-unlocked-users",
+		Short: "Call GetUnlockedUsers() -> []int32",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.os.IVold")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := os2.NewVoldProxy(svc)
+
+			result, err := svcProxy.GetUnlockedUsers(ctx)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidOsIVold_UnlockCeStorage() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "unlock-ce-storage",
+		Short: "Call UnlockCeStorage(secret string)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.os.IVold")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := os2.NewVoldProxy(svc)
+
+			flagSecret, err := cmd.Flags().GetString("secret")
+			if err != nil {
+				return fmt.Errorf("reading flag secret: %w", err)
+			}
+
+			err = svcProxy.UnlockCeStorage(ctx, flagSecret)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("secret", "", "secret (string)")
+	_ = cmd.MarkFlagRequired("secret")
+
+	return cmd
+}
+
+func newCmdAndroidOsIVold_LockCeStorage() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "lock-ce-storage",
+		Short: "Call LockCeStorage()",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.os.IVold")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := os2.NewVoldProxy(svc)
+
+			err = svcProxy.LockCeStorage(ctx)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidOsIVold_PrepareUserStorage() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "prepare-user-storage",
+		Short: "Call PrepareUserStorage(uuid string, storageFlags int32)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.os.IVold")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := os2.NewVoldProxy(svc)
+
+			flagUuid, err := cmd.Flags().GetString("uuid")
+			if err != nil {
+				return fmt.Errorf("reading flag uuid: %w", err)
+			}
+
+			flagStorageFlags, err := cmd.Flags().GetInt32("storageFlags")
+			if err != nil {
+				return fmt.Errorf("reading flag storageFlags: %w", err)
+			}
+
+			err = svcProxy.PrepareUserStorage(ctx, flagUuid, flagStorageFlags)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("uuid", "", "uuid (string)")
+	_ = cmd.MarkFlagRequired("uuid")
+	cmd.Flags().Int32("storageFlags", 0, "storageFlags (int32)")
+	_ = cmd.MarkFlagRequired("storageFlags")
+
+	return cmd
+}
+
+func newCmdAndroidOsIVold_DestroyUserStorage() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "destroy-user-storage",
+		Short: "Call DestroyUserStorage(uuid string, storageFlags int32)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.os.IVold")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := os2.NewVoldProxy(svc)
+
+			flagUuid, err := cmd.Flags().GetString("uuid")
+			if err != nil {
+				return fmt.Errorf("reading flag uuid: %w", err)
+			}
+
+			flagStorageFlags, err := cmd.Flags().GetInt32("storageFlags")
+			if err != nil {
+				return fmt.Errorf("reading flag storageFlags: %w", err)
+			}
+
+			err = svcProxy.DestroyUserStorage(ctx, flagUuid, flagStorageFlags)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("uuid", "", "uuid (string)")
+	_ = cmd.MarkFlagRequired("uuid")
+	cmd.Flags().Int32("storageFlags", 0, "storageFlags (int32)")
+	_ = cmd.MarkFlagRequired("storageFlags")
+
+	return cmd
+}
+
+func newCmdAndroidOsIVold_PrepareSandboxForApp() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "prepare-sandbox-for-app",
+		Short: "Call PrepareSandboxForApp(packageName string, appId int32, sandboxId string)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.os.IVold")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := os2.NewVoldProxy(svc)
+
+			flagPackageName, err := cmd.Flags().GetString("packageName")
+			if err != nil {
+				return fmt.Errorf("reading flag packageName: %w", err)
+			}
+
+			flagAppId, err := cmd.Flags().GetInt32("appId")
+			if err != nil {
+				return fmt.Errorf("reading flag appId: %w", err)
+			}
+
+			flagSandboxId, err := cmd.Flags().GetString("sandboxId")
+			if err != nil {
+				return fmt.Errorf("reading flag sandboxId: %w", err)
+			}
+
+			err = svcProxy.PrepareSandboxForApp(ctx, flagPackageName, flagAppId, flagSandboxId)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("packageName", "", "packageName (string)")
+	_ = cmd.MarkFlagRequired("packageName")
+	cmd.Flags().Int32("appId", 0, "appId (int32)")
+	_ = cmd.MarkFlagRequired("appId")
+	cmd.Flags().String("sandboxId", "", "sandboxId (string)")
+	_ = cmd.MarkFlagRequired("sandboxId")
+
+	return cmd
+}
+
+func newCmdAndroidOsIVold_DestroySandboxForApp() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "destroy-sandbox-for-app",
+		Short: "Call DestroySandboxForApp(packageName string, sandboxId string)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.os.IVold")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := os2.NewVoldProxy(svc)
+
+			flagPackageName, err := cmd.Flags().GetString("packageName")
+			if err != nil {
+				return fmt.Errorf("reading flag packageName: %w", err)
+			}
+
+			flagSandboxId, err := cmd.Flags().GetString("sandboxId")
+			if err != nil {
+				return fmt.Errorf("reading flag sandboxId: %w", err)
+			}
+
+			err = svcProxy.DestroySandboxForApp(ctx, flagPackageName, flagSandboxId)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("packageName", "", "packageName (string)")
+	_ = cmd.MarkFlagRequired("packageName")
+	cmd.Flags().String("sandboxId", "", "sandboxId (string)")
+	_ = cmd.MarkFlagRequired("sandboxId")
+
+	return cmd
+}
+
+func newCmdAndroidOsIVold_StartCheckpoint() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "start-checkpoint",
+		Short: "Call StartCheckpoint(retry int32)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.os.IVold")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := os2.NewVoldProxy(svc)
+
+			flagRetry, err := cmd.Flags().GetInt32("retry")
+			if err != nil {
+				return fmt.Errorf("reading flag retry: %w", err)
+			}
+
+			err = svcProxy.StartCheckpoint(ctx, flagRetry)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("retry", 0, "retry (int32)")
+	_ = cmd.MarkFlagRequired("retry")
+
+	return cmd
+}
+
+func newCmdAndroidOsIVold_NeedsCheckpoint() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "needs-checkpoint",
+		Short: "Call NeedsCheckpoint() -> bool",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.os.IVold")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := os2.NewVoldProxy(svc)
+
+			result, err := svcProxy.NeedsCheckpoint(ctx)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidOsIVold_NeedsRollback() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "needs-rollback",
+		Short: "Call NeedsRollback() -> bool",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.os.IVold")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := os2.NewVoldProxy(svc)
+
+			result, err := svcProxy.NeedsRollback(ctx)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidOsIVold_IsCheckpointing() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "is-checkpointing",
+		Short: "Call IsCheckpointing() -> bool",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.os.IVold")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := os2.NewVoldProxy(svc)
+
+			result, err := svcProxy.IsCheckpointing(ctx)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidOsIVold_AbortChanges() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "abort-changes",
+		Short: "Call AbortChanges(device string, retry bool)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.os.IVold")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := os2.NewVoldProxy(svc)
+
+			flagDevice, err := cmd.Flags().GetString("device")
+			if err != nil {
+				return fmt.Errorf("reading flag device: %w", err)
+			}
+
+			flagRetry, err := cmd.Flags().GetBool("retry")
+			if err != nil {
+				return fmt.Errorf("reading flag retry: %w", err)
+			}
+
+			err = svcProxy.AbortChanges(ctx, flagDevice, flagRetry)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("device", "", "device (string)")
+	_ = cmd.MarkFlagRequired("device")
+	cmd.Flags().Bool("retry", false, "retry (bool)")
+	_ = cmd.MarkFlagRequired("retry")
+
+	return cmd
+}
+
+func newCmdAndroidOsIVold_CommitChanges() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "commit-changes",
+		Short: "Call CommitChanges()",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.os.IVold")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := os2.NewVoldProxy(svc)
+
+			err = svcProxy.CommitChanges(ctx)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidOsIVold_PrepareCheckpoint() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "prepare-checkpoint",
+		Short: "Call PrepareCheckpoint()",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.os.IVold")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := os2.NewVoldProxy(svc)
+
+			err = svcProxy.PrepareCheckpoint(ctx)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidOsIVold_RestoreCheckpoint() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "restore-checkpoint",
+		Short: "Call RestoreCheckpoint(device string)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.os.IVold")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := os2.NewVoldProxy(svc)
+
+			flagDevice, err := cmd.Flags().GetString("device")
+			if err != nil {
+				return fmt.Errorf("reading flag device: %w", err)
+			}
+
+			err = svcProxy.RestoreCheckpoint(ctx, flagDevice)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("device", "", "device (string)")
+	_ = cmd.MarkFlagRequired("device")
+
+	return cmd
+}
+
+func newCmdAndroidOsIVold_RestoreCheckpointPart() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "restore-checkpoint-part",
+		Short: "Call RestoreCheckpointPart(device string, count int32)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.os.IVold")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := os2.NewVoldProxy(svc)
+
+			flagDevice, err := cmd.Flags().GetString("device")
+			if err != nil {
+				return fmt.Errorf("reading flag device: %w", err)
+			}
+
+			flagCount, err := cmd.Flags().GetInt32("count")
+			if err != nil {
+				return fmt.Errorf("reading flag count: %w", err)
+			}
+
+			err = svcProxy.RestoreCheckpointPart(ctx, flagDevice, flagCount)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("device", "", "device (string)")
+	_ = cmd.MarkFlagRequired("device")
+	cmd.Flags().Int32("count", 0, "count (int32)")
+	_ = cmd.MarkFlagRequired("count")
+
+	return cmd
+}
+
+func newCmdAndroidOsIVold_MarkBootAttempt() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "mark-boot-attempt",
+		Short: "Call MarkBootAttempt()",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.os.IVold")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := os2.NewVoldProxy(svc)
+
+			err = svcProxy.MarkBootAttempt(ctx)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidOsIVold_SupportsCheckpoint() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "supports-checkpoint",
+		Short: "Call SupportsCheckpoint() -> bool",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.os.IVold")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := os2.NewVoldProxy(svc)
+
+			result, err := svcProxy.SupportsCheckpoint(ctx)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidOsIVold_SupportsBlockCheckpoint() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "supports-block-checkpoint",
+		Short: "Call SupportsBlockCheckpoint() -> bool",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.os.IVold")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := os2.NewVoldProxy(svc)
+
+			result, err := svcProxy.SupportsBlockCheckpoint(ctx)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidOsIVold_SupportsFileCheckpoint() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "supports-file-checkpoint",
+		Short: "Call SupportsFileCheckpoint() -> bool",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.os.IVold")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := os2.NewVoldProxy(svc)
+
+			result, err := svcProxy.SupportsFileCheckpoint(ctx)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidOsIVold_ResetCheckpoint() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "reset-checkpoint",
+		Short: "Call ResetCheckpoint()",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.os.IVold")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := os2.NewVoldProxy(svc)
+
+			err = svcProxy.ResetCheckpoint(ctx)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidOsIVold_EarlyBootEnded() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "early-boot-ended",
+		Short: "Call EarlyBootEnded()",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.os.IVold")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := os2.NewVoldProxy(svc)
+
+			err = svcProxy.EarlyBootEnded(ctx)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidOsIVold_CreateStubVolume() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "create-stub-volume",
+		Short: "Call CreateStubVolume(sourcePath string, mountPath string, fsType string, fsUuid string, fsLabel string, flags int32) -> string",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.os.IVold")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := os2.NewVoldProxy(svc)
+
+			flagSourcePath, err := cmd.Flags().GetString("sourcePath")
+			if err != nil {
+				return fmt.Errorf("reading flag sourcePath: %w", err)
+			}
+
+			flagMountPath, err := cmd.Flags().GetString("mountPath")
+			if err != nil {
+				return fmt.Errorf("reading flag mountPath: %w", err)
+			}
+
+			flagFsType, err := cmd.Flags().GetString("fsType")
+			if err != nil {
+				return fmt.Errorf("reading flag fsType: %w", err)
+			}
+
+			flagFsUuid, err := cmd.Flags().GetString("fsUuid")
+			if err != nil {
+				return fmt.Errorf("reading flag fsUuid: %w", err)
+			}
+
+			flagFsLabel, err := cmd.Flags().GetString("fsLabel")
+			if err != nil {
+				return fmt.Errorf("reading flag fsLabel: %w", err)
+			}
+
+			flagFlags, err := cmd.Flags().GetInt32("flags")
+			if err != nil {
+				return fmt.Errorf("reading flag flags: %w", err)
+			}
+
+			result, err := svcProxy.CreateStubVolume(ctx, flagSourcePath, flagMountPath, flagFsType, flagFsUuid, flagFsLabel, flagFlags)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("sourcePath", "", "sourcePath (string)")
+	_ = cmd.MarkFlagRequired("sourcePath")
+	cmd.Flags().String("mountPath", "", "mountPath (string)")
+	_ = cmd.MarkFlagRequired("mountPath")
+	cmd.Flags().String("fsType", "", "fsType (string)")
+	_ = cmd.MarkFlagRequired("fsType")
+	cmd.Flags().String("fsUuid", "", "fsUuid (string)")
+	_ = cmd.MarkFlagRequired("fsUuid")
+	cmd.Flags().String("fsLabel", "", "fsLabel (string)")
+	_ = cmd.MarkFlagRequired("fsLabel")
+	cmd.Flags().Int32("flags", 0, "flags (int32)")
+	_ = cmd.MarkFlagRequired("flags")
+
+	return cmd
+}
+
+func newCmdAndroidOsIVold_DestroyStubVolume() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "destroy-stub-volume",
+		Short: "Call DestroyStubVolume(volId string)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.os.IVold")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := os2.NewVoldProxy(svc)
+
+			flagVolId, err := cmd.Flags().GetString("volId")
+			if err != nil {
+				return fmt.Errorf("reading flag volId: %w", err)
+			}
+
+			err = svcProxy.DestroyStubVolume(ctx, flagVolId)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("volId", "", "volId (string)")
+	_ = cmd.MarkFlagRequired("volId")
+
+	return cmd
+}
+
+func newCmdAndroidOsIVold_OpenAppFuseFile() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "open-app-fuse-file",
+		Short: "Call OpenAppFuseFile(uid int32, mountId int32, fileId int32, flags int32) -> int32",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.os.IVold")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := os2.NewVoldProxy(svc)
+
+			flagUid, err := cmd.Flags().GetInt32("uid")
+			if err != nil {
+				return fmt.Errorf("reading flag uid: %w", err)
+			}
+
+			flagMountId, err := cmd.Flags().GetInt32("mountId")
+			if err != nil {
+				return fmt.Errorf("reading flag mountId: %w", err)
+			}
+
+			flagFileId, err := cmd.Flags().GetInt32("fileId")
+			if err != nil {
+				return fmt.Errorf("reading flag fileId: %w", err)
+			}
+
+			flagFlags, err := cmd.Flags().GetInt32("flags")
+			if err != nil {
+				return fmt.Errorf("reading flag flags: %w", err)
+			}
+
+			result, err := svcProxy.OpenAppFuseFile(ctx, flagUid, flagMountId, flagFileId, flagFlags)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("uid", 0, "uid (int32)")
+	_ = cmd.MarkFlagRequired("uid")
+	cmd.Flags().Int32("mountId", 0, "mountId (int32)")
+	_ = cmd.MarkFlagRequired("mountId")
+	cmd.Flags().Int32("fileId", 0, "fileId (int32)")
+	_ = cmd.MarkFlagRequired("fileId")
+	cmd.Flags().Int32("flags", 0, "flags (int32)")
+	_ = cmd.MarkFlagRequired("flags")
+
+	return cmd
+}
+
+func newCmdAndroidOsIVold_IncFsEnabled() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "inc-fs-enabled",
+		Short: "Call IncFsEnabled() -> bool",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.os.IVold")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := os2.NewVoldProxy(svc)
+
+			result, err := svcProxy.IncFsEnabled(ctx)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidOsIVold_MountIncFs() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "mount-inc-fs",
+		Short: "Call MountIncFs(backingPath string, targetDir string, flags int32, sysfsName string) -> IncrementalFileSystemControlParcel",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.os.IVold")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := os2.NewVoldProxy(svc)
+
+			flagBackingPath, err := cmd.Flags().GetString("backingPath")
+			if err != nil {
+				return fmt.Errorf("reading flag backingPath: %w", err)
+			}
+
+			flagTargetDir, err := cmd.Flags().GetString("targetDir")
+			if err != nil {
+				return fmt.Errorf("reading flag targetDir: %w", err)
+			}
+
+			flagFlags, err := cmd.Flags().GetInt32("flags")
+			if err != nil {
+				return fmt.Errorf("reading flag flags: %w", err)
+			}
+
+			flagSysfsName, err := cmd.Flags().GetString("sysfsName")
+			if err != nil {
+				return fmt.Errorf("reading flag sysfsName: %w", err)
+			}
+
+			result, err := svcProxy.MountIncFs(ctx, flagBackingPath, flagTargetDir, flagFlags, flagSysfsName)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("backingPath", "", "backingPath (string)")
+	_ = cmd.MarkFlagRequired("backingPath")
+	cmd.Flags().String("targetDir", "", "targetDir (string)")
+	_ = cmd.MarkFlagRequired("targetDir")
+	cmd.Flags().Int32("flags", 0, "flags (int32)")
+	_ = cmd.MarkFlagRequired("flags")
+	cmd.Flags().String("sysfsName", "", "sysfsName (string)")
+	_ = cmd.MarkFlagRequired("sysfsName")
+
+	return cmd
+}
+
+func newCmdAndroidOsIVold_UnmountIncFs() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "unmount-inc-fs",
+		Short: "Call UnmountIncFs(dir string)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.os.IVold")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := os2.NewVoldProxy(svc)
+
+			flagDir, err := cmd.Flags().GetString("dir")
+			if err != nil {
+				return fmt.Errorf("reading flag dir: %w", err)
+			}
+
+			err = svcProxy.UnmountIncFs(ctx, flagDir)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("dir", "", "dir (string)")
+	_ = cmd.MarkFlagRequired("dir")
+
+	return cmd
+}
+
+func newCmdAndroidOsIVold_SetIncFsMountOptions() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-inc-fs-mount-options",
+		Short: "Call SetIncFsMountOptions(control IncrementalFileSystemControlParcel, enableReadLogs bool, enableReadTimeouts bool, sysfsName string)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.os.IVold")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := os2.NewVoldProxy(svc)
+
+			var flagControl incremental.IncrementalFileSystemControlParcel
+			flagControl.Cmd, _ = cmd.Flags().GetInt32("control-cmd")
+			flagControl.PendingReads, _ = cmd.Flags().GetInt32("control-pending-reads")
+			flagControl.Log, _ = cmd.Flags().GetInt32("control-log")
+			flagControl.BlocksWritten, _ = cmd.Flags().GetInt32("control-blocks-written")
+
+			flagEnableReadLogs, err := cmd.Flags().GetBool("enableReadLogs")
+			if err != nil {
+				return fmt.Errorf("reading flag enableReadLogs: %w", err)
+			}
+
+			flagEnableReadTimeouts, err := cmd.Flags().GetBool("enableReadTimeouts")
+			if err != nil {
+				return fmt.Errorf("reading flag enableReadTimeouts: %w", err)
+			}
+
+			flagSysfsName, err := cmd.Flags().GetString("sysfsName")
+			if err != nil {
+				return fmt.Errorf("reading flag sysfsName: %w", err)
+			}
+
+			err = svcProxy.SetIncFsMountOptions(ctx, flagControl, flagEnableReadLogs, flagEnableReadTimeouts, flagSysfsName)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("control-cmd", 0, "control.Cmd (int32)")
+	cmd.Flags().Int32("control-pending-reads", 0, "control.PendingReads (int32)")
+	cmd.Flags().Int32("control-log", 0, "control.Log (int32)")
+	cmd.Flags().Int32("control-blocks-written", 0, "control.BlocksWritten (int32)")
+	cmd.Flags().Bool("enableReadLogs", false, "enableReadLogs (bool)")
+	_ = cmd.MarkFlagRequired("enableReadLogs")
+	cmd.Flags().Bool("enableReadTimeouts", false, "enableReadTimeouts (bool)")
+	_ = cmd.MarkFlagRequired("enableReadTimeouts")
+	cmd.Flags().String("sysfsName", "", "sysfsName (string)")
+	_ = cmd.MarkFlagRequired("sysfsName")
+
+	return cmd
+}
+
+func newCmdAndroidOsIVold_BindMount() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "bind-mount",
+		Short: "Call BindMount(sourceDir string, targetDir string)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.os.IVold")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := os2.NewVoldProxy(svc)
+
+			flagSourceDir, err := cmd.Flags().GetString("sourceDir")
+			if err != nil {
+				return fmt.Errorf("reading flag sourceDir: %w", err)
+			}
+
+			flagTargetDir, err := cmd.Flags().GetString("targetDir")
+			if err != nil {
+				return fmt.Errorf("reading flag targetDir: %w", err)
+			}
+
+			err = svcProxy.BindMount(ctx, flagSourceDir, flagTargetDir)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("sourceDir", "", "sourceDir (string)")
+	_ = cmd.MarkFlagRequired("sourceDir")
+	cmd.Flags().String("targetDir", "", "targetDir (string)")
+	_ = cmd.MarkFlagRequired("targetDir")
+
+	return cmd
+}
+
+func newCmdAndroidOsIVold_DestroyDsuMetadataKey() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "destroy-dsu-metadata-key",
+		Short: "Call DestroyDsuMetadataKey(dsuSlot string)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.os.IVold")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := os2.NewVoldProxy(svc)
+
+			flagDsuSlot, err := cmd.Flags().GetString("dsuSlot")
+			if err != nil {
+				return fmt.Errorf("reading flag dsuSlot: %w", err)
+			}
+
+			err = svcProxy.DestroyDsuMetadataKey(ctx, flagDsuSlot)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("dsuSlot", "", "dsuSlot (string)")
+	_ = cmd.MarkFlagRequired("dsuSlot")
+
+	return cmd
+}
+
+func newCmdAndroidOsIVold_GetStorageSize() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "get-storage-size",
+		Short: "Call GetStorageSize() -> int64",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.os.IVold")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := os2.NewVoldProxy(svc)
+
+			result, err := svcProxy.GetStorageSize(ctx)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidOsIVold_GetStorageRemainingLifetime() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "get-storage-remaining-lifetime",
+		Short: "Call GetStorageRemainingLifetime() -> int32",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.os.IVold")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := os2.NewVoldProxy(svc)
+
+			result, err := svcProxy.GetStorageRemainingLifetime(ctx)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidOsIVoldListener() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "android.os.IVoldListener",
+		Short: "android.os.IVoldListener methods",
+	}
+
+	cmd.AddCommand(newCmdAndroidOsIVoldListener_OnDiskCreated())
+	cmd.AddCommand(newCmdAndroidOsIVoldListener_OnDiskScanned())
+	cmd.AddCommand(newCmdAndroidOsIVoldListener_OnDiskMetadataChanged())
+	cmd.AddCommand(newCmdAndroidOsIVoldListener_OnDiskDestroyed())
+	cmd.AddCommand(newCmdAndroidOsIVoldListener_OnVolumeCreated())
+	cmd.AddCommand(newCmdAndroidOsIVoldListener_OnVolumeStateChanged())
+	cmd.AddCommand(newCmdAndroidOsIVoldListener_OnVolumeMetadataChanged())
+	cmd.AddCommand(newCmdAndroidOsIVoldListener_OnVolumePathChanged())
+	cmd.AddCommand(newCmdAndroidOsIVoldListener_OnVolumeInternalPathChanged())
+	cmd.AddCommand(newCmdAndroidOsIVoldListener_OnVolumeDestroyed())
+
+	return cmd
+}
+
+func newCmdAndroidOsIVoldListener_OnDiskCreated() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-disk-created",
+		Short: "Call OnDiskCreated(diskId string, flags int32)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.os.IVoldListener")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := os2.NewVoldListenerProxy(svc)
+
+			flagDiskId, err := cmd.Flags().GetString("diskId")
+			if err != nil {
+				return fmt.Errorf("reading flag diskId: %w", err)
+			}
+
+			flagFlags, err := cmd.Flags().GetInt32("flags")
+			if err != nil {
+				return fmt.Errorf("reading flag flags: %w", err)
+			}
+
+			err = svcProxy.OnDiskCreated(ctx, flagDiskId, flagFlags)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("diskId", "", "diskId (string)")
+	_ = cmd.MarkFlagRequired("diskId")
+	cmd.Flags().Int32("flags", 0, "flags (int32)")
+	_ = cmd.MarkFlagRequired("flags")
+
+	return cmd
+}
+
+func newCmdAndroidOsIVoldListener_OnDiskScanned() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-disk-scanned",
+		Short: "Call OnDiskScanned(diskId string)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.os.IVoldListener")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := os2.NewVoldListenerProxy(svc)
+
+			flagDiskId, err := cmd.Flags().GetString("diskId")
+			if err != nil {
+				return fmt.Errorf("reading flag diskId: %w", err)
+			}
+
+			err = svcProxy.OnDiskScanned(ctx, flagDiskId)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("diskId", "", "diskId (string)")
+	_ = cmd.MarkFlagRequired("diskId")
+
+	return cmd
+}
+
+func newCmdAndroidOsIVoldListener_OnDiskMetadataChanged() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-disk-metadata-changed",
+		Short: "Call OnDiskMetadataChanged(diskId string, sizeBytes int64, label string, sysPath string)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.os.IVoldListener")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := os2.NewVoldListenerProxy(svc)
+
+			flagDiskId, err := cmd.Flags().GetString("diskId")
+			if err != nil {
+				return fmt.Errorf("reading flag diskId: %w", err)
+			}
+
+			flagSizeBytes, err := cmd.Flags().GetInt64("sizeBytes")
+			if err != nil {
+				return fmt.Errorf("reading flag sizeBytes: %w", err)
+			}
+
+			flagLabel, err := cmd.Flags().GetString("label")
+			if err != nil {
+				return fmt.Errorf("reading flag label: %w", err)
+			}
+
+			flagSysPath, err := cmd.Flags().GetString("sysPath")
+			if err != nil {
+				return fmt.Errorf("reading flag sysPath: %w", err)
+			}
+
+			err = svcProxy.OnDiskMetadataChanged(ctx, flagDiskId, flagSizeBytes, flagLabel, flagSysPath)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("diskId", "", "diskId (string)")
+	_ = cmd.MarkFlagRequired("diskId")
+	cmd.Flags().Int64("sizeBytes", 0, "sizeBytes (int64)")
+	_ = cmd.MarkFlagRequired("sizeBytes")
+	cmd.Flags().String("label", "", "label (string)")
+	_ = cmd.MarkFlagRequired("label")
+	cmd.Flags().String("sysPath", "", "sysPath (string)")
+	_ = cmd.MarkFlagRequired("sysPath")
+
+	return cmd
+}
+
+func newCmdAndroidOsIVoldListener_OnDiskDestroyed() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-disk-destroyed",
+		Short: "Call OnDiskDestroyed(diskId string)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.os.IVoldListener")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := os2.NewVoldListenerProxy(svc)
+
+			flagDiskId, err := cmd.Flags().GetString("diskId")
+			if err != nil {
+				return fmt.Errorf("reading flag diskId: %w", err)
+			}
+
+			err = svcProxy.OnDiskDestroyed(ctx, flagDiskId)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("diskId", "", "diskId (string)")
+	_ = cmd.MarkFlagRequired("diskId")
+
+	return cmd
+}
+
+func newCmdAndroidOsIVoldListener_OnVolumeCreated() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-volume-created",
+		Short: "Call OnVolumeCreated(volId string, type_ int32, diskId string, partGuid string)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.os.IVoldListener")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := os2.NewVoldListenerProxy(svc)
+
+			flagVolId, err := cmd.Flags().GetString("volId")
+			if err != nil {
+				return fmt.Errorf("reading flag volId: %w", err)
+			}
+
+			flagType_, err := cmd.Flags().GetInt32("type_")
+			if err != nil {
+				return fmt.Errorf("reading flag type_: %w", err)
+			}
+
+			flagDiskId, err := cmd.Flags().GetString("diskId")
+			if err != nil {
+				return fmt.Errorf("reading flag diskId: %w", err)
+			}
+
+			flagPartGuid, err := cmd.Flags().GetString("partGuid")
+			if err != nil {
+				return fmt.Errorf("reading flag partGuid: %w", err)
+			}
+
+			err = svcProxy.OnVolumeCreated(ctx, flagVolId, flagType_, flagDiskId, flagPartGuid)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("volId", "", "volId (string)")
+	_ = cmd.MarkFlagRequired("volId")
+	cmd.Flags().Int32("type_", 0, "type_ (int32)")
+	_ = cmd.MarkFlagRequired("type_")
+	cmd.Flags().String("diskId", "", "diskId (string)")
+	_ = cmd.MarkFlagRequired("diskId")
+	cmd.Flags().String("partGuid", "", "partGuid (string)")
+	_ = cmd.MarkFlagRequired("partGuid")
+
+	return cmd
+}
+
+func newCmdAndroidOsIVoldListener_OnVolumeStateChanged() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-volume-state-changed",
+		Short: "Call OnVolumeStateChanged(volId string, state int32)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.os.IVoldListener")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := os2.NewVoldListenerProxy(svc)
+
+			flagVolId, err := cmd.Flags().GetString("volId")
+			if err != nil {
+				return fmt.Errorf("reading flag volId: %w", err)
+			}
+
+			flagState, err := cmd.Flags().GetInt32("state")
+			if err != nil {
+				return fmt.Errorf("reading flag state: %w", err)
+			}
+
+			err = svcProxy.OnVolumeStateChanged(ctx, flagVolId, flagState)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("volId", "", "volId (string)")
+	_ = cmd.MarkFlagRequired("volId")
+	cmd.Flags().Int32("state", 0, "state (int32)")
+	_ = cmd.MarkFlagRequired("state")
+
+	return cmd
+}
+
+func newCmdAndroidOsIVoldListener_OnVolumeMetadataChanged() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-volume-metadata-changed",
+		Short: "Call OnVolumeMetadataChanged(volId string, fsType string, fsUuid string, fsLabel string)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.os.IVoldListener")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := os2.NewVoldListenerProxy(svc)
+
+			flagVolId, err := cmd.Flags().GetString("volId")
+			if err != nil {
+				return fmt.Errorf("reading flag volId: %w", err)
+			}
+
+			flagFsType, err := cmd.Flags().GetString("fsType")
+			if err != nil {
+				return fmt.Errorf("reading flag fsType: %w", err)
+			}
+
+			flagFsUuid, err := cmd.Flags().GetString("fsUuid")
+			if err != nil {
+				return fmt.Errorf("reading flag fsUuid: %w", err)
+			}
+
+			flagFsLabel, err := cmd.Flags().GetString("fsLabel")
+			if err != nil {
+				return fmt.Errorf("reading flag fsLabel: %w", err)
+			}
+
+			err = svcProxy.OnVolumeMetadataChanged(ctx, flagVolId, flagFsType, flagFsUuid, flagFsLabel)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("volId", "", "volId (string)")
+	_ = cmd.MarkFlagRequired("volId")
+	cmd.Flags().String("fsType", "", "fsType (string)")
+	_ = cmd.MarkFlagRequired("fsType")
+	cmd.Flags().String("fsUuid", "", "fsUuid (string)")
+	_ = cmd.MarkFlagRequired("fsUuid")
+	cmd.Flags().String("fsLabel", "", "fsLabel (string)")
+	_ = cmd.MarkFlagRequired("fsLabel")
+
+	return cmd
+}
+
+func newCmdAndroidOsIVoldListener_OnVolumePathChanged() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-volume-path-changed",
+		Short: "Call OnVolumePathChanged(volId string, path string)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.os.IVoldListener")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := os2.NewVoldListenerProxy(svc)
+
+			flagVolId, err := cmd.Flags().GetString("volId")
+			if err != nil {
+				return fmt.Errorf("reading flag volId: %w", err)
+			}
+
+			flagPath, err := cmd.Flags().GetString("path")
+			if err != nil {
+				return fmt.Errorf("reading flag path: %w", err)
+			}
+
+			err = svcProxy.OnVolumePathChanged(ctx, flagVolId, flagPath)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("volId", "", "volId (string)")
+	_ = cmd.MarkFlagRequired("volId")
+	cmd.Flags().String("path", "", "path (string)")
+	_ = cmd.MarkFlagRequired("path")
+
+	return cmd
+}
+
+func newCmdAndroidOsIVoldListener_OnVolumeInternalPathChanged() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-volume-internal-path-changed",
+		Short: "Call OnVolumeInternalPathChanged(volId string, internalPath string)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.os.IVoldListener")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := os2.NewVoldListenerProxy(svc)
+
+			flagVolId, err := cmd.Flags().GetString("volId")
+			if err != nil {
+				return fmt.Errorf("reading flag volId: %w", err)
+			}
+
+			flagInternalPath, err := cmd.Flags().GetString("internalPath")
+			if err != nil {
+				return fmt.Errorf("reading flag internalPath: %w", err)
+			}
+
+			err = svcProxy.OnVolumeInternalPathChanged(ctx, flagVolId, flagInternalPath)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("volId", "", "volId (string)")
+	_ = cmd.MarkFlagRequired("volId")
+	cmd.Flags().String("internalPath", "", "internalPath (string)")
+	_ = cmd.MarkFlagRequired("internalPath")
+
+	return cmd
+}
+
+func newCmdAndroidOsIVoldListener_OnVolumeDestroyed() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-volume-destroyed",
+		Short: "Call OnVolumeDestroyed(volId string)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.os.IVoldListener")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := os2.NewVoldListenerProxy(svc)
+
+			flagVolId, err := cmd.Flags().GetString("volId")
+			if err != nil {
+				return fmt.Errorf("reading flag volId: %w", err)
+			}
+
+			err = svcProxy.OnVolumeDestroyed(ctx, flagVolId)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("volId", "", "volId (string)")
+	_ = cmd.MarkFlagRequired("volId")
+
+	return cmd
+}
+
+func newCmdAndroidOsIVoldMountCallback() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "android.os.IVoldMountCallback",
+		Short: "android.os.IVoldMountCallback methods",
+	}
+
+	cmd.AddCommand(newCmdAndroidOsIVoldMountCallback_OnVolumeChecking())
+
+	return cmd
+}
+
+func newCmdAndroidOsIVoldMountCallback_OnVolumeChecking() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-volume-checking",
+		Short: "Call OnVolumeChecking(fuseFd int32, path string, internalPath string) -> bool",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.os.IVoldMountCallback")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := os2.NewVoldMountCallbackProxy(svc)
+
+			flagFuseFd, err := cmd.Flags().GetInt32("fuseFd")
+			if err != nil {
+				return fmt.Errorf("reading flag fuseFd: %w", err)
+			}
+
+			flagPath, err := cmd.Flags().GetString("path")
+			if err != nil {
+				return fmt.Errorf("reading flag path: %w", err)
+			}
+
+			flagInternalPath, err := cmd.Flags().GetString("internalPath")
+			if err != nil {
+				return fmt.Errorf("reading flag internalPath: %w", err)
+			}
+
+			result, err := svcProxy.OnVolumeChecking(ctx, flagFuseFd, flagPath, flagInternalPath)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("fuseFd", 0, "fuseFd (int32)")
+	_ = cmd.MarkFlagRequired("fuseFd")
+	cmd.Flags().String("path", "", "path (string)")
+	_ = cmd.MarkFlagRequired("path")
+	cmd.Flags().String("internalPath", "", "internalPath (string)")
+	_ = cmd.MarkFlagRequired("internalPath")
+
+	return cmd
+}
+
+func newCmdAndroidOsIVoldTaskListener() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "android.os.IVoldTaskListener",
+		Short: "android.os.IVoldTaskListener methods",
+	}
+
+	cmd.AddCommand(newCmdAndroidOsIVoldTaskListener_OnStatus())
+	cmd.AddCommand(newCmdAndroidOsIVoldTaskListener_OnFinished())
+
+	return cmd
+}
+
+func newCmdAndroidOsIVoldTaskListener_OnStatus() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-status",
+		Short: "Call OnStatus(status int32, extras PersistableBundle)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.os.IVoldTaskListener")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := os2.NewVoldTaskListenerProxy(svc)
+
+			flagStatus, err := cmd.Flags().GetInt32("status")
+			if err != nil {
+				return fmt.Errorf("reading flag status: %w", err)
+			}
+
+			var flagExtras os2.PersistableBundle
+
+			err = svcProxy.OnStatus(ctx, flagStatus, flagExtras)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("status", 0, "status (int32)")
+	_ = cmd.MarkFlagRequired("status")
+
+	return cmd
+}
+
+func newCmdAndroidOsIVoldTaskListener_OnFinished() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-finished",
+		Short: "Call OnFinished(status int32, extras PersistableBundle)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.os.IVoldTaskListener")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := os2.NewVoldTaskListenerProxy(svc)
+
+			flagStatus, err := cmd.Flags().GetInt32("status")
+			if err != nil {
+				return fmt.Errorf("reading flag status: %w", err)
+			}
+
+			var flagExtras os2.PersistableBundle
+
+			err = svcProxy.OnFinished(ctx, flagStatus, flagExtras)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("status", 0, "status (int32)")
+	_ = cmd.MarkFlagRequired("status")
 
 	return cmd
 }

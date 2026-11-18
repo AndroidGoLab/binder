@@ -1,6 +1,7 @@
 package storage
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type DeleteOptions struct {
 var _ parcel.Parcelable = (*DeleteOptions)(nil)
 
 func (s *DeleteOptions) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

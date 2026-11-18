@@ -1,6 +1,7 @@
 package graphics
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -16,6 +17,7 @@ type Rect struct {
 var _ parcel.Parcelable = (*Rect)(nil)
 
 func (s *Rect) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.Left)

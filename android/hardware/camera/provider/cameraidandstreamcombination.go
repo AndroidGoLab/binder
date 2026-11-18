@@ -1,6 +1,7 @@
 package provider
 
 import (
+	"context"
 	device "github.com/AndroidGoLab/binder/android/hardware/camera/device"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -15,12 +16,13 @@ type CameraIdAndStreamCombination struct {
 var _ parcel.Parcelable = (*CameraIdAndStreamCombination)(nil)
 
 func (s *CameraIdAndStreamCombination) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteString16(s.CameraId)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.StreamConfiguration.MarshalParcel(p); _err != nil {
+	if _err := s.StreamConfiguration.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 

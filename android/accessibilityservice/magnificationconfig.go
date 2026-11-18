@@ -1,6 +1,7 @@
 package accessibilityservice
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -17,6 +18,7 @@ type MagnificationConfig struct {
 var _ parcel.Parcelable = (*MagnificationConfig)(nil)
 
 func (s *MagnificationConfig) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.Mode)

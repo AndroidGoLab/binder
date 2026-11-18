@@ -1,6 +1,7 @@
 package pm
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -16,6 +17,7 @@ type DataLoaderParamsParcel struct {
 var _ parcel.Parcelable = (*DataLoaderParamsParcel)(nil)
 
 func (s *DataLoaderParamsParcel) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

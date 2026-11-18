@@ -12,82 +12,138 @@ interfaces:
             - name: avSyncHwId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: NativeHandle
+            binding:
+                canonical: android.hardware.common.NativeHandle
+                package: android.hardware.common
+                type: NativeHandle
         - name: createBlockPool
           transaction_code_offset: 1
           params:
             - name: allocator
               type:
                 name: BlockPoolAllocator
+                binding:
+                    canonical: android.hardware.media.c2.IComponent.BlockPoolAllocator
+                    package: android.hardware.media.c2
+                    type: IComponent.BlockPoolAllocator
               direction: in
           return_type:
             name: BlockPool
+            binding:
+                canonical: android.hardware.media.c2.IComponent.BlockPool
+                package: android.hardware.media.c2
+                type: IComponent.BlockPool
         - name: destroyBlockPool
           transaction_code_offset: 2
           params:
             - name: blockPoolId
               type:
                 name: long
+                binding:
+                    canonical: long
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: drain
           transaction_code_offset: 3
           params:
             - name: withEos
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: flush
           transaction_code_offset: 4
           return_type:
             name: WorkBundle
+            binding:
+                canonical: android.hardware.media.c2.WorkBundle
+                package: android.hardware.media.c2
+                type: WorkBundle
         - name: getInterface
           transaction_code_offset: 5
           return_type:
             name: IComponentInterface
+            binding:
+                canonical: android.hardware.media.c2.IComponentInterface
+                package: android.hardware.media.c2
+                type: IComponentInterface
         - name: queue
           transaction_code_offset: 6
           params:
             - name: workBundle
               type:
                 name: WorkBundle
+                binding:
+                    canonical: android.hardware.media.c2.WorkBundle
+                    package: android.hardware.media.c2
+                    type: WorkBundle
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: release
           transaction_code_offset: 7
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: reset
           transaction_code_offset: 8
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: start
           transaction_code_offset: 9
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: stop
           transaction_code_offset: 10
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: connectToInputSurface
           transaction_code_offset: 11
           params:
             - name: inputSurface
               type:
                 name: IInputSurface
+                binding:
+                    canonical: android.hardware.media.c2.IInputSurface
+                    package: android.hardware.media.c2
+                    type: IInputSurface
               direction: in
           return_type:
             name: IInputSurfaceConnection
+            binding:
+                canonical: android.hardware.media.c2.IInputSurfaceConnection
+                package: android.hardware.media.c2
+                type: IInputSurfaceConnection
         - name: asInputSink
           transaction_code_offset: 12
           return_type:
             name: IInputSink
+            binding:
+                canonical: android.hardware.media.c2.IInputSink
+                package: android.hardware.media.c2
+                type: IInputSink
       nested_types:
         - IComponent.BlockPool
         - IComponent.GbAllocator
@@ -102,6 +158,10 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: IConfigurable
+            binding:
+                canonical: android.hardware.media.c2.IConfigurable
+                package: android.hardware.media.c2
+                type: IConfigurable
       annotations:
         - VintfStability
     - name: IComponentListener
@@ -114,52 +174,84 @@ interfaces:
             - name: status
               type:
                 name: Status
+                binding:
+                    canonical: android.hardware.media.c2.Status
+                    package: android.hardware.media.c2
+                    type: Status
               direction: in
             - name: errorCode
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onFramesRendered
           transaction_code_offset: 1
           params:
             - name: renderedFrames
               type:
                 name: RenderedFrame
+                binding:
+                    canonical: android.hardware.media.c2.IComponentListener.RenderedFrame
+                    package: android.hardware.media.c2
+                    type: IComponentListener.RenderedFrame
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onInputBuffersReleased
           transaction_code_offset: 2
           params:
             - name: inputBuffers
               type:
                 name: InputBuffer
+                binding:
+                    canonical: android.hardware.media.c2.IComponentListener.InputBuffer
+                    package: android.hardware.media.c2
+                    type: IComponentListener.InputBuffer
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onTripped
           transaction_code_offset: 3
           params:
             - name: settingResults
               type:
                 name: SettingResult
+                binding:
+                    canonical: android.hardware.media.c2.SettingResult
+                    package: android.hardware.media.c2
+                    type: SettingResult
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onWorkDone
           transaction_code_offset: 4
           params:
             - name: workBundle
               type:
                 name: WorkBundle
+                binding:
+                    canonical: android.hardware.media.c2.WorkBundle
+                    package: android.hardware.media.c2
+                    type: WorkBundle
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       nested_types:
         - IComponentListener.InputBuffer
         - IComponentListener.RenderedFrame
@@ -174,67 +266,119 @@ interfaces:
             - name: src
               type:
                 name: Buffer
+                binding:
+                    canonical: android.hardware.media.c2.Buffer
+                    package: android.hardware.media.c2
+                    type: Buffer
               direction: in
             - name: dst
               type:
                 name: Buffer
+                binding:
+                    canonical: android.hardware.media.c2.Buffer
+                    package: android.hardware.media.c2
+                    type: Buffer
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: createComponent
           transaction_code_offset: 1
           params:
             - name: name
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: listener
               type:
                 name: IComponentListener
+                binding:
+                    canonical: android.hardware.media.c2.IComponentListener
+                    package: android.hardware.media.c2
+                    type: IComponentListener
               direction: in
             - name: pool
               type:
                 name: android.hardware.media.bufferpool2.IClientManager
+                binding:
+                    canonical: android.hardware.media.bufferpool2.IClientManager
+                    package: android.hardware.media.bufferpool2
+                    type: IClientManager
               direction: in
           return_type:
             name: IComponent
+            binding:
+                canonical: android.hardware.media.c2.IComponent
+                package: android.hardware.media.c2
+                type: IComponent
         - name: createInterface
           transaction_code_offset: 2
           params:
             - name: name
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: IComponentInterface
+            binding:
+                canonical: android.hardware.media.c2.IComponentInterface
+                package: android.hardware.media.c2
+                type: IComponentInterface
         - name: getConfigurable
           transaction_code_offset: 3
           return_type:
             name: IConfigurable
+            binding:
+                canonical: android.hardware.media.c2.IConfigurable
+                package: android.hardware.media.c2
+                type: IConfigurable
         - name: getPoolClientManager
           transaction_code_offset: 4
           return_type:
             name: android.hardware.media.bufferpool2.IClientManager
+            binding:
+                canonical: android.hardware.media.bufferpool2.IClientManager
+                package: android.hardware.media.bufferpool2
+                type: IClientManager
         - name: getStructDescriptors
           transaction_code_offset: 5
           params:
             - name: indices
               type:
                 name: int
+                binding:
+                    canonical: int
                 is_array: true
               direction: in
           return_type:
             name: StructDescriptor
+            binding:
+                canonical: android.hardware.media.c2.StructDescriptor
+                package: android.hardware.media.c2
+                type: StructDescriptor
             is_array: true
         - name: listComponents
           transaction_code_offset: 6
           return_type:
             name: ComponentTraits
+            binding:
+                canonical: android.hardware.media.c2.IComponentStore.ComponentTraits
+                package: android.hardware.media.c2
+                type: IComponentStore.ComponentTraits
             is_array: true
         - name: createInputSurface
           transaction_code_offset: 7
           return_type:
             name: IInputSurface
+            binding:
+                canonical: android.hardware.media.c2.IInputSurface
+                package: android.hardware.media.c2
+                type: IInputSurface
       nested_types:
         - IComponentStore.ComponentTraits
       annotations:
@@ -248,48 +392,78 @@ interfaces:
             - name: inParams
               type:
                 name: Params
+                binding:
+                    canonical: android.hardware.media.c2.Params
+                    package: android.hardware.media.c2
+                    type: Params
               direction: in
             - name: mayBlock
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
           return_type:
             name: ConfigResult
+            binding:
+                canonical: android.hardware.media.c2.IConfigurable.ConfigResult
+                package: android.hardware.media.c2
+                type: IConfigurable.ConfigResult
         - name: getId
           transaction_code_offset: 1
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: getName
           transaction_code_offset: 2
           return_type:
             name: String
+            binding:
+                canonical: String
         - name: query
           transaction_code_offset: 3
           params:
             - name: indices
               type:
                 name: int
+                binding:
+                    canonical: int
                 is_array: true
               direction: in
             - name: mayBlock
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
           return_type:
             name: QueryResult
+            binding:
+                canonical: android.hardware.media.c2.IConfigurable.QueryResult
+                package: android.hardware.media.c2
+                type: IConfigurable.QueryResult
         - name: querySupportedParams
           transaction_code_offset: 4
           params:
             - name: start
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: count
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: ParamDescriptor
+            binding:
+                canonical: android.hardware.media.c2.ParamDescriptor
+                package: android.hardware.media.c2
+                type: ParamDescriptor
             is_array: true
         - name: querySupportedValues
           transaction_code_offset: 5
@@ -297,14 +471,24 @@ interfaces:
             - name: inFields
               type:
                 name: FieldSupportedValuesQuery
+                binding:
+                    canonical: android.hardware.media.c2.FieldSupportedValuesQuery
+                    package: android.hardware.media.c2
+                    type: FieldSupportedValuesQuery
                 is_array: true
               direction: in
             - name: mayBlock
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
           return_type:
             name: QuerySupportedValuesResult
+            binding:
+                canonical: android.hardware.media.c2.IConfigurable.QuerySupportedValuesResult
+                package: android.hardware.media.c2
+                type: IConfigurable.QuerySupportedValuesResult
       nested_types:
         - IConfigurable.ConfigResult
         - IConfigurable.QueryResult
@@ -320,22 +504,36 @@ interfaces:
             - name: desc
               type:
                 name: Description
+                binding:
+                    canonical: android.hardware.media.c2.IGraphicBufferAllocator.Description
+                    package: android.hardware.media.c2
+                    type: IGraphicBufferAllocator.Description
               direction: in
           return_type:
             name: Allocation
+            binding:
+                canonical: android.hardware.media.c2.IGraphicBufferAllocator.Allocation
+                package: android.hardware.media.c2
+                type: IGraphicBufferAllocator.Allocation
         - name: deallocate
           transaction_code_offset: 1
           params:
             - name: id
               type:
                 name: long
+                binding:
+                    canonical: long
               direction: in
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: getWaitableFd
           transaction_code_offset: 2
           return_type:
             name: ParcelFileDescriptor
+            binding:
+                canonical: ParcelFileDescriptor
       nested_types:
         - IGraphicBufferAllocator.Allocation
         - IGraphicBufferAllocator.Description
@@ -350,9 +548,15 @@ interfaces:
             - name: workBundle
               type:
                 name: WorkBundle
+                binding:
+                    canonical: android.hardware.media.c2.WorkBundle
+                    package: android.hardware.media.c2
+                    type: WorkBundle
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
     - name: IInputSurface
@@ -362,19 +566,35 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: Surface
+            binding:
+                canonical: android.view.Surface
+                package: android.view
+                type: Surface
         - name: getConfigurable
           transaction_code_offset: 1
           return_type:
             name: IConfigurable
+            binding:
+                canonical: android.hardware.media.c2.IConfigurable
+                package: android.hardware.media.c2
+                type: IConfigurable
         - name: connect
           transaction_code_offset: 2
           params:
             - name: sink
               type:
                 name: IInputSink
+                binding:
+                    canonical: android.hardware.media.c2.IInputSink
+                    package: android.hardware.media.c2
+                    type: IInputSink
               direction: in
           return_type:
             name: IInputSurfaceConnection
+            binding:
+                canonical: android.hardware.media.c2.IInputSurfaceConnection
+                package: android.hardware.media.c2
+                type: IInputSurfaceConnection
       annotations:
         - VintfStability
     - name: IInputSurfaceConnection
@@ -384,10 +604,14 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: signalEndOfStream
           transaction_code_offset: 1
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
     - name: IPooledGraphicBufferAllocator
@@ -399,18 +623,30 @@ interfaces:
             - name: desc
               type:
                 name: Description
+                binding:
+                    canonical: android.hardware.media.c2.IPooledGraphicBufferAllocator.Description
+                    package: android.hardware.media.c2
+                    type: IPooledGraphicBufferAllocator.Description
               direction: in
           return_type:
             name: Allocation
+            binding:
+                canonical: android.hardware.media.c2.IPooledGraphicBufferAllocator.Allocation
+                package: android.hardware.media.c2
+                type: IPooledGraphicBufferAllocator.Allocation
         - name: deallocate
           transaction_code_offset: 1
           params:
             - name: id
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
       nested_types:
         - IPooledGraphicBufferAllocator.Allocation
         - IPooledGraphicBufferAllocator.Description
@@ -422,12 +658,22 @@ parcelables:
         - name: index
           type:
             name: int
+            binding:
+                canonical: int
         - name: meta
           type:
             name: Params
+            binding:
+                canonical: android.hardware.media.c2.Params
+                package: android.hardware.media.c2
+                type: Params
         - name: fence
           type:
             name: NativeHandle
+            binding:
+                canonical: android.hardware.common.NativeHandle
+                package: android.hardware.common
+                type: NativeHandle
       annotations:
         - VintfStability
     - name: Buffer
@@ -435,9 +681,17 @@ parcelables:
         - name: info
           type:
             name: Params
+            binding:
+                canonical: android.hardware.media.c2.Params
+                package: android.hardware.media.c2
+                type: Params
         - name: blocks
           type:
             name: Block
+            binding:
+                canonical: android.hardware.media.c2.Block
+                package: android.hardware.media.c2
+                type: Block
             is_array: true
       annotations:
         - VintfStability
@@ -446,21 +700,39 @@ parcelables:
         - name: fieldId
           type:
             name: FieldId
+            binding:
+                canonical: android.hardware.media.c2.FieldId
+                package: android.hardware.media.c2
+                type: FieldId
         - name: type
           type:
             name: Type
+            binding:
+                canonical: android.hardware.media.c2.FieldDescriptor.Type
+                package: android.hardware.media.c2
+                type: FieldDescriptor.Type
         - name: structIndex
           type:
             name: int
+            binding:
+                canonical: int
         - name: extent
           type:
             name: int
+            binding:
+                canonical: int
         - name: name
           type:
             name: String
+            binding:
+                canonical: String
         - name: namedValues
           type:
             name: NamedValue
+            binding:
+                canonical: android.hardware.media.c2.FieldDescriptor.NamedValue
+                package: android.hardware.media.c2
+                type: FieldDescriptor.NamedValue
             is_array: true
       nested_types:
         - FieldDescriptor.Type
@@ -472,9 +744,13 @@ parcelables:
         - name: name
           type:
             name: String
+            binding:
+                canonical: String
         - name: value
           type:
             name: long
+            binding:
+                canonical: long
       annotations:
         - VintfStability
     - name: FieldId
@@ -482,9 +758,13 @@ parcelables:
         - name: offset
           type:
             name: int
+            binding:
+                canonical: int
         - name: sizeBytes
           type:
             name: int
+            binding:
+                canonical: int
       annotations:
         - VintfStability
     - name: FieldSupportedValuesQuery
@@ -492,9 +772,17 @@ parcelables:
         - name: field
           type:
             name: ParamField
+            binding:
+                canonical: android.hardware.media.c2.ParamField
+                package: android.hardware.media.c2
+                type: ParamField
         - name: type
           type:
             name: Type
+            binding:
+                canonical: android.hardware.media.c2.FieldSupportedValuesQuery.Type
+                package: android.hardware.media.c2
+                type: FieldSupportedValuesQuery.Type
       nested_types:
         - FieldSupportedValuesQuery.Type
       annotations:
@@ -504,9 +792,17 @@ parcelables:
         - name: status
           type:
             name: Status
+            binding:
+                canonical: android.hardware.media.c2.Status
+                package: android.hardware.media.c2
+                type: Status
         - name: values
           type:
             name: FieldSupportedValues
+            binding:
+                canonical: android.hardware.media.c2.FieldSupportedValues
+                package: android.hardware.media.c2
+                type: FieldSupportedValues
       annotations:
         - VintfStability
     - name: FrameData
@@ -514,19 +810,37 @@ parcelables:
         - name: flags
           type:
             name: int
+            binding:
+                canonical: int
         - name: ordinal
           type:
             name: WorkOrdinal
+            binding:
+                canonical: android.hardware.media.c2.WorkOrdinal
+                package: android.hardware.media.c2
+                type: WorkOrdinal
         - name: buffers
           type:
             name: Buffer
+            binding:
+                canonical: android.hardware.media.c2.Buffer
+                package: android.hardware.media.c2
+                type: Buffer
             is_array: true
         - name: configUpdate
           type:
             name: Params
+            binding:
+                canonical: android.hardware.media.c2.Params
+                package: android.hardware.media.c2
+                type: Params
         - name: infoBuffers
           type:
             name: InfoBuffer
+            binding:
+                canonical: android.hardware.media.c2.InfoBuffer
+                package: android.hardware.media.c2
+                type: InfoBuffer
             is_array: true
       constants:
         - name: DROP_FRAME
@@ -551,22 +865,38 @@ parcelables:
         - name: blockPoolId
           type:
             name: long
+            binding:
+                canonical: long
         - name: configurable
           type:
             name: IConfigurable
+            binding:
+                canonical: android.hardware.media.c2.IConfigurable
+                package: android.hardware.media.c2
+                type: IConfigurable
     - name: IComponent.BlockPoolAllocator
       fields:
         - name: allocatorId
           type:
             name: int
+            binding:
+                canonical: int
         - name: gbAllocator
           type:
             name: GbAllocator
+            binding:
+                canonical: android.hardware.media.c2.IComponent.GbAllocator
+                package: android.hardware.media.c2
+                type: IComponent.GbAllocator
           annotations:
             - nullable
         - name: pooledGbAllocator
           type:
             name: PooledGbAllocator
+            binding:
+                canonical: android.hardware.media.c2.IComponent.PooledGbAllocator
+                package: android.hardware.media.c2
+                type: IComponent.PooledGbAllocator
           annotations:
             - nullable
     - name: IComponent.GbAllocator
@@ -574,28 +904,46 @@ parcelables:
         - name: waitableFd
           type:
             name: ParcelFileDescriptor
+            binding:
+                canonical: ParcelFileDescriptor
         - name: igba
           type:
             name: IGraphicBufferAllocator
+            binding:
+                canonical: android.hardware.media.c2.IGraphicBufferAllocator
+                package: android.hardware.media.c2
+                type: IGraphicBufferAllocator
     - name: IComponent.PooledGbAllocator
       fields:
         - name: waitableFd
           type:
             name: ParcelFileDescriptor
+            binding:
+                canonical: ParcelFileDescriptor
         - name: receiverId
           type:
             name: long
+            binding:
+                canonical: long
         - name: ipgba
           type:
             name: IPooledGraphicBufferAllocator
+            binding:
+                canonical: android.hardware.media.c2.IPooledGraphicBufferAllocator
+                package: android.hardware.media.c2
+                type: IPooledGraphicBufferAllocator
     - name: IComponentListener.InputBuffer
       fields:
         - name: frameIndex
           type:
             name: long
+            binding:
+                canonical: long
         - name: arrayIndex
           type:
             name: int
+            binding:
+                canonical: int
       annotations:
         - VintfStability
     - name: IComponentListener.RenderedFrame
@@ -603,12 +951,18 @@ parcelables:
         - name: bufferQueueId
           type:
             name: long
+            binding:
+                canonical: long
         - name: slotId
           type:
             name: int
+            binding:
+                canonical: int
         - name: timestampNs
           type:
             name: long
+            binding:
+                canonical: long
       annotations:
         - VintfStability
     - name: IComponentStore.ComponentTraits
@@ -616,21 +970,37 @@ parcelables:
         - name: name
           type:
             name: String
+            binding:
+                canonical: String
         - name: domain
           type:
             name: Domain
+            binding:
+                canonical: android.hardware.media.c2.IComponentStore.ComponentTraits.Domain
+                package: android.hardware.media.c2
+                type: IComponentStore.ComponentTraits.Domain
         - name: kind
           type:
             name: Kind
+            binding:
+                canonical: android.hardware.media.c2.IComponentStore.ComponentTraits.Kind
+                package: android.hardware.media.c2
+                type: IComponentStore.ComponentTraits.Kind
         - name: rank
           type:
             name: int
+            binding:
+                canonical: int
         - name: mediaType
           type:
             name: String
+            binding:
+                canonical: String
         - name: aliases
           type:
             name: String
+            binding:
+                canonical: String
             is_array: true
       nested_types:
         - IComponentStore.ComponentTraits.Kind
@@ -642,13 +1012,25 @@ parcelables:
         - name: params
           type:
             name: Params
+            binding:
+                canonical: android.hardware.media.c2.Params
+                package: android.hardware.media.c2
+                type: Params
         - name: failures
           type:
             name: SettingResult
+            binding:
+                canonical: android.hardware.media.c2.SettingResult
+                package: android.hardware.media.c2
+                type: SettingResult
             is_array: true
         - name: status
           type:
             name: Status
+            binding:
+                canonical: android.hardware.media.c2.Status
+                package: android.hardware.media.c2
+                type: Status
       annotations:
         - VintfStability
     - name: IConfigurable.QueryResult
@@ -656,9 +1038,17 @@ parcelables:
         - name: params
           type:
             name: Params
+            binding:
+                canonical: android.hardware.media.c2.Params
+                package: android.hardware.media.c2
+                type: Params
         - name: status
           type:
             name: Status
+            binding:
+                canonical: android.hardware.media.c2.Status
+                package: android.hardware.media.c2
+                type: Status
       annotations:
         - VintfStability
     - name: IConfigurable.QuerySupportedValuesResult
@@ -666,10 +1056,18 @@ parcelables:
         - name: values
           type:
             name: FieldSupportedValuesQueryResult
+            binding:
+                canonical: android.hardware.media.c2.FieldSupportedValuesQueryResult
+                package: android.hardware.media.c2
+                type: FieldSupportedValuesQueryResult
             is_array: true
         - name: status
           type:
             name: Status
+            binding:
+                canonical: android.hardware.media.c2.Status
+                package: android.hardware.media.c2
+                type: Status
       annotations:
         - VintfStability
     - name: IGraphicBufferAllocator.Allocation
@@ -677,9 +1075,15 @@ parcelables:
         - name: buffer
           type:
             name: HardwareBuffer
+            binding:
+                canonical: android.hardware.HardwareBuffer
+                package: android.hardware
+                type: HardwareBuffer
         - name: fence
           type:
             name: ParcelFileDescriptor
+            binding:
+                canonical: ParcelFileDescriptor
           annotations:
             - nullable
     - name: IGraphicBufferAllocator.Description
@@ -687,23 +1091,35 @@ parcelables:
         - name: width
           type:
             name: int
+            binding:
+                canonical: int
         - name: height
           type:
             name: int
+            binding:
+                canonical: int
         - name: format
           type:
             name: int
+            binding:
+                canonical: int
         - name: usage
           type:
             name: long
+            binding:
+                canonical: long
     - name: IPooledGraphicBufferAllocator.Allocation
       fields:
         - name: bufferId
           type:
             name: int
+            binding:
+                canonical: int
         - name: fence
           type:
             name: ParcelFileDescriptor
+            binding:
+                canonical: ParcelFileDescriptor
           annotations:
             - nullable
     - name: IPooledGraphicBufferAllocator.Description
@@ -711,23 +1127,37 @@ parcelables:
         - name: widthPixels
           type:
             name: int
+            binding:
+                canonical: int
         - name: heightPixels
           type:
             name: int
+            binding:
+                canonical: int
         - name: format
           type:
             name: int
+            binding:
+                canonical: int
         - name: usage
           type:
             name: long
+            binding:
+                canonical: long
     - name: InfoBuffer
       fields:
         - name: index
           type:
             name: int
+            binding:
+                canonical: int
         - name: buffer
           type:
             name: Buffer
+            binding:
+                canonical: android.hardware.media.c2.Buffer
+                package: android.hardware.media.c2
+                type: Buffer
       annotations:
         - VintfStability
     - name: ParamDescriptor
@@ -735,15 +1165,23 @@ parcelables:
         - name: index
           type:
             name: int
+            binding:
+                canonical: int
         - name: attrib
           type:
             name: int
+            binding:
+                canonical: int
         - name: name
           type:
             name: String
+            binding:
+                canonical: String
         - name: dependencies
           type:
             name: int
+            binding:
+                canonical: int
             is_array: true
       constants:
         - name: ATTRIBUTE_REQUIRED
@@ -774,9 +1212,15 @@ parcelables:
         - name: index
           type:
             name: int
+            binding:
+                canonical: int
         - name: fieldId
           type:
             name: FieldId
+            binding:
+                canonical: android.hardware.media.c2.FieldId
+                package: android.hardware.media.c2
+                type: FieldId
       annotations:
         - VintfStability
     - name: ParamFieldValues
@@ -784,9 +1228,17 @@ parcelables:
         - name: paramOrField
           type:
             name: ParamField
+            binding:
+                canonical: android.hardware.media.c2.ParamField
+                package: android.hardware.media.c2
+                type: ParamField
         - name: values
           type:
             name: FieldSupportedValues
+            binding:
+                canonical: android.hardware.media.c2.FieldSupportedValues
+                package: android.hardware.media.c2
+                type: FieldSupportedValues
             is_array: true
       annotations:
         - VintfStability
@@ -795,6 +1247,8 @@ parcelables:
         - name: params
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
       annotations:
         - VintfStability
@@ -803,12 +1257,24 @@ parcelables:
         - name: failure
           type:
             name: Failure
+            binding:
+                canonical: android.hardware.media.c2.SettingResult.Failure
+                package: android.hardware.media.c2
+                type: SettingResult.Failure
         - name: field
           type:
             name: ParamFieldValues
+            binding:
+                canonical: android.hardware.media.c2.ParamFieldValues
+                package: android.hardware.media.c2
+                type: ParamFieldValues
         - name: conflicts
           type:
             name: ParamFieldValues
+            binding:
+                canonical: android.hardware.media.c2.ParamFieldValues
+                package: android.hardware.media.c2
+                type: ParamFieldValues
             is_array: true
       nested_types:
         - SettingResult.Failure
@@ -819,6 +1285,8 @@ parcelables:
         - name: status
           type:
             name: int
+            binding:
+                canonical: int
       constants:
         - name: OK
           type: int
@@ -869,9 +1337,15 @@ parcelables:
         - name: type
           type:
             name: int
+            binding:
+                canonical: int
         - name: fields
           type:
             name: FieldDescriptor
+            binding:
+                canonical: android.hardware.media.c2.FieldDescriptor
+                package: android.hardware.media.c2
+                type: FieldDescriptor
             is_array: true
       annotations:
         - VintfStability
@@ -880,18 +1354,28 @@ parcelables:
         - name: min
           type:
             name: long
+            binding:
+                canonical: long
         - name: max
           type:
             name: long
+            binding:
+                canonical: long
         - name: step
           type:
             name: long
+            binding:
+                canonical: long
         - name: num
           type:
             name: long
+            binding:
+                canonical: long
         - name: denom
           type:
             name: long
+            binding:
+                canonical: long
       annotations:
         - VintfStability
     - name: Work
@@ -899,20 +1383,36 @@ parcelables:
         - name: chainInfo
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: input
           type:
             name: FrameData
+            binding:
+                canonical: android.hardware.media.c2.FrameData
+                package: android.hardware.media.c2
+                type: FrameData
         - name: worklets
           type:
             name: Worklet
+            binding:
+                canonical: android.hardware.media.c2.Worklet
+                package: android.hardware.media.c2
+                type: Worklet
             is_array: true
         - name: workletsProcessed
           type:
             name: int
+            binding:
+                canonical: int
         - name: result
           type:
             name: Status
+            binding:
+                canonical: android.hardware.media.c2.Status
+                package: android.hardware.media.c2
+                type: Status
       annotations:
         - VintfStability
     - name: WorkBundle
@@ -920,10 +1420,18 @@ parcelables:
         - name: works
           type:
             name: Work
+            binding:
+                canonical: android.hardware.media.c2.Work
+                package: android.hardware.media.c2
+                type: Work
             is_array: true
         - name: baseBlocks
           type:
             name: BaseBlock
+            binding:
+                canonical: android.hardware.media.c2.BaseBlock
+                package: android.hardware.media.c2
+                type: BaseBlock
             is_array: true
       annotations:
         - VintfStability
@@ -932,12 +1440,18 @@ parcelables:
         - name: timestampUs
           type:
             name: long
+            binding:
+                canonical: long
         - name: frameIndex
           type:
             name: long
+            binding:
+                canonical: long
         - name: customOrdinal
           type:
             name: long
+            binding:
+                canonical: long
       annotations:
         - VintfStability
     - name: Worklet
@@ -945,20 +1459,41 @@ parcelables:
         - name: componentId
           type:
             name: int
+            binding:
+                canonical: int
         - name: tunings
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: failures
           type:
             name: SettingResult
+            binding:
+                canonical: android.hardware.media.c2.SettingResult
+                package: android.hardware.media.c2
+                type: SettingResult
             is_array: true
         - name: output
           type:
             name: FrameData
+            binding:
+                canonical: android.hardware.media.c2.FrameData
+                package: android.hardware.media.c2
+                type: FrameData
       annotations:
         - VintfStability
 enums:
+    - name: BaseBlock.Tag
+      backing_type: int
+      values:
+        - name: nativeBlock
+          value: ""
+        - name: hwbBlock
+          value: ""
+        - name: pooledBlock
+          value: ""
     - name: FieldDescriptor.Type
       backing_type: int
       values:
@@ -987,6 +1522,17 @@ enums:
       annotations:
         - VintfStability
         - Backing
+    - name: FieldSupportedValues.Tag
+      backing_type: int
+      values:
+        - name: empty
+          value: ""
+        - name: range
+          value: ""
+        - name: values
+          value: ""
+        - name: flags
+          value: ""
     - name: FieldSupportedValuesQuery.Type
       backing_type: int
       values:
@@ -1055,12 +1601,26 @@ unions:
         - name: nativeBlock
           type:
             name: NativeHandle
+            binding:
+                canonical: android.hardware.common.NativeHandle
+                package: android.hardware.common
+                type: NativeHandle
         - name: hwbBlock
           type:
             name: HardwareBuffer
+            binding:
+                canonical: android.hardware.HardwareBuffer
+                package: android.hardware
+                type: HardwareBuffer
         - name: pooledBlock
           type:
             name: android.hardware.media.bufferpool2.BufferStatusMessage
+            binding:
+                canonical: android.hardware.media.bufferpool2.BufferStatusMessage
+                package: android.hardware.media.bufferpool2
+                type: BufferStatusMessage
+      nested_types:
+        - BaseBlock.Tag
       annotations:
         - VintfStability
     - name: FieldSupportedValues
@@ -1068,16 +1628,28 @@ unions:
         - name: empty
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: range
           type:
             name: ValueRange
+            binding:
+                canonical: android.hardware.media.c2.ValueRange
+                package: android.hardware.media.c2
+                type: ValueRange
         - name: values
           type:
             name: long
+            binding:
+                canonical: long
             is_array: true
         - name: flags
           type:
             name: long
+            binding:
+                canonical: long
             is_array: true
+      nested_types:
+        - FieldSupportedValues.Tag
       annotations:
         - VintfStability

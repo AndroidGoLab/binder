@@ -8,20 +8,28 @@ parcelables:
         - name: uid
           type:
             name: int
+            binding:
+                canonical: int
           default_value: "-1"
         - name: pid
           type:
             name: int
+            binding:
+                canonical: int
           default_value: "-1"
         - name: packageName
           type:
             name: String
+            binding:
+                canonical: String
           annotations:
             - nullable
             - utf8InCpp
         - name: attributionTag
           type:
             name: String
+            binding:
+                canonical: String
           annotations:
             - nullable
             - utf8InCpp

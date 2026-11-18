@@ -12,9 +12,13 @@ interfaces:
             - name: capabilities
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       constants:
         - name: CAPABILITY_LOS_SATS
           type: int
@@ -36,18 +40,30 @@ interfaces:
             - name: corrections
               type:
                 name: MeasurementCorrections
+                binding:
+                    canonical: android.hardware.gnss.measurement_corrections.MeasurementCorrections
+                    package: android.hardware.gnss.measurement_corrections
+                    type: MeasurementCorrections
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setCallback
           transaction_code_offset: 1
           params:
             - name: callback
               type:
                 name: IMeasurementCorrectionsCallback
+                binding:
+                    canonical: android.hardware.gnss.measurement_corrections.IMeasurementCorrectionsCallback
+                    package: android.hardware.gnss.measurement_corrections
+                    type: IMeasurementCorrectionsCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
 parcelables:
@@ -56,34 +72,56 @@ parcelables:
         - name: latitudeDegrees
           type:
             name: double
+            binding:
+                canonical: double
         - name: longitudeDegrees
           type:
             name: double
+            binding:
+                canonical: double
         - name: altitudeMeters
           type:
             name: double
+            binding:
+                canonical: double
         - name: horizontalPositionUncertaintyMeters
           type:
             name: double
+            binding:
+                canonical: double
         - name: verticalPositionUncertaintyMeters
           type:
             name: double
+            binding:
+                canonical: double
         - name: toaGpsNanosecondsOfWeek
           type:
             name: long
+            binding:
+                canonical: long
         - name: satCorrections
           type:
             name: SingleSatCorrection
+            binding:
+                canonical: android.hardware.gnss.measurement_corrections.SingleSatCorrection
+                package: android.hardware.gnss.measurement_corrections
+                type: SingleSatCorrection
             is_array: true
         - name: hasEnvironmentBearing
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: environmentBearingDegrees
           type:
             name: float
+            binding:
+                canonical: float
         - name: environmentBearingUncertaintyDegrees
           type:
             name: float
+            binding:
+                canonical: float
       annotations:
         - VintfStability
     - name: ReflectingPlane
@@ -91,15 +129,23 @@ parcelables:
         - name: latitudeDegrees
           type:
             name: double
+            binding:
+                canonical: double
         - name: longitudeDegrees
           type:
             name: double
+            binding:
+                canonical: double
         - name: altitudeMeters
           type:
             name: double
+            binding:
+                canonical: double
         - name: reflectingPlaneAzimuthDegrees
           type:
             name: double
+            binding:
+                canonical: double
       annotations:
         - VintfStability
     - name: SingleSatCorrection
@@ -107,30 +153,52 @@ parcelables:
         - name: singleSatCorrectionFlags
           type:
             name: int
+            binding:
+                canonical: int
         - name: constellation
           type:
             name: GnssConstellationType
+            binding:
+                canonical: android.hardware.gnss.GnssConstellationType
+                package: android.hardware.gnss
+                type: GnssConstellationType
         - name: svid
           type:
             name: int
+            binding:
+                canonical: int
         - name: carrierFrequencyHz
           type:
             name: long
+            binding:
+                canonical: long
         - name: probSatIsLos
           type:
             name: float
+            binding:
+                canonical: float
         - name: combinedExcessPathLengthMeters
           type:
             name: float
+            binding:
+                canonical: float
         - name: combinedExcessPathLengthUncertaintyMeters
           type:
             name: float
+            binding:
+                canonical: float
         - name: combinedAttenuationDb
           type:
             name: float
+            binding:
+                canonical: float
         - name: excessPathInfos
           type:
             name: ExcessPathInfo
+            binding:
+                canonical: android.hardware.gnss.measurement_corrections.SingleSatCorrection.ExcessPathInfo
+                package: android.hardware.gnss.measurement_corrections
+                type: SingleSatCorrection.ExcessPathInfo
             is_array: true
       constants:
         - name: SINGLE_SAT_CORRECTION_HAS_SAT_IS_LOS_PROBABILITY
@@ -154,18 +222,30 @@ parcelables:
         - name: excessPathInfoFlags
           type:
             name: int
+            binding:
+                canonical: int
         - name: excessPathLengthMeters
           type:
             name: float
+            binding:
+                canonical: float
         - name: excessPathLengthUncertaintyMeters
           type:
             name: float
+            binding:
+                canonical: float
         - name: reflectingPlane
           type:
             name: ReflectingPlane
+            binding:
+                canonical: android.hardware.gnss.measurement_corrections.ReflectingPlane
+                package: android.hardware.gnss.measurement_corrections
+                type: ReflectingPlane
         - name: attenuationDb
           type:
             name: float
+            binding:
+                canonical: float
       constants:
         - name: EXCESS_PATH_INFO_HAS_EXCESS_PATH_LENGTH
           type: int

@@ -1,6 +1,7 @@
 package bluetooth
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -12,6 +13,7 @@ type BufferConstraints struct {
 var _ parcel.Parcelable = (*BufferConstraints)(nil)
 
 func (s *BufferConstraints) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(-1) // null BufferConstraintList

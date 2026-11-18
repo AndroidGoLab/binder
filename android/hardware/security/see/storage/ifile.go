@@ -100,6 +100,7 @@ func (p *FileProxy) Read(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -151,6 +152,7 @@ func (p *FileProxy) Write(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -181,6 +183,7 @@ func (p *FileProxy) GetSize(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 

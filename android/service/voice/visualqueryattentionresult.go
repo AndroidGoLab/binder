@@ -1,6 +1,7 @@
 package voice
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type VisualQueryAttentionResult struct {
 var _ parcel.Parcelable = (*VisualQueryAttentionResult)(nil)
 
 func (s *VisualQueryAttentionResult) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.InteractionIntention)

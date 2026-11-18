@@ -23,7 +23,7 @@ const (
 
 type IApInterfaceEventCallback interface {
 	AsBinder() binder.IBinder
-	OnConnectedClientsChanged(ctx context.Context, client NativeWifiClient, isConnected bool) error
+	OnConnectedClientsChanged(ctx context.Context, client *NativeWifiClient, isConnected bool) error
 	OnSoftApChannelSwitched(ctx context.Context, frequency int32, bandwidth int32) error
 }
 
@@ -56,9 +56,12 @@ var _ IApInterfaceEventCallback = (*ApInterfaceEventCallbackProxy)(nil)
 
 func (p *ApInterfaceEventCallbackProxy) OnConnectedClientsChanged(
 	ctx context.Context,
-	client NativeWifiClient,
+	client *NativeWifiClient,
 	isConnected bool,
 ) error {
+	if client != nil {
+		return fmt.Errorf("android.net.wifi.nl80211.NativeWifiClient client: %w", parcel.ErrIncompleteCodec)
+	}
 	_data := parcel.New()
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIApInterfaceEventCallback)
@@ -68,20 +71,14 @@ func (p *ApInterfaceEventCallbackProxy) OnConnectedClientsChanged(
 		"Z",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		_data.WriteInt32(1)
-		if _err := client.MarshalParcel(_data); _err != nil {
-			return _err
-		}
+		_data.WriteInt32(0)
 		_data.WriteBool(isConnected)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				_data.WriteInt32(1)
-				if _err := client.MarshalParcel(_data); _err != nil {
-					return _err
-				}
+				_data.WriteInt32(0)
 			case 1:
 				_data.WriteBool(isConnected)
 			}
@@ -158,16 +155,14 @@ func (s *ApInterfaceEventCallbackStub) OnTransaction(
 
 	switch code {
 	case TransactionIApInterfaceEventCallbackOnConnectedClientsChanged:
-		var _arg_client NativeWifiClient
+		var _arg_client *NativeWifiClient
 		{
-			_nullInd, _err := _data.ReadInt32()
+			_marker, _err := _data.ReadInt32()
 			if _err != nil {
 				return nil, _err
 			}
-			if _nullInd != 0 {
-				if _err = _arg_client.UnmarshalParcel(_data); _err != nil {
-					return nil, _err
-				}
+			if _marker != 0 {
+				return nil, fmt.Errorf("android.net.wifi.nl80211.NativeWifiClient _arg_client: %w", parcel.ErrIncompleteCodec)
 			}
 		}
 		_arg_isConnected, _err := _data.ReadBool()
@@ -196,7 +191,7 @@ func (s *ApInterfaceEventCallbackStub) OnTransaction(
 // provide to NewApInterfaceEventCallbackStub. It contains only the business methods,
 // without AsBinder (which is provided by the stub itself).
 type IApInterfaceEventCallbackServer interface {
-	OnConnectedClientsChanged(ctx context.Context, client NativeWifiClient, isConnected bool) error
+	OnConnectedClientsChanged(ctx context.Context, client *NativeWifiClient, isConnected bool) error
 	OnSoftApChannelSwitched(ctx context.Context, frequency int32, bandwidth int32) error
 }
 
@@ -211,7 +206,7 @@ func (w *apInterfaceEventCallbackStubWrapper) AsBinder() binder.IBinder {
 
 func (w *apInterfaceEventCallbackStubWrapper) OnConnectedClientsChanged(
 	ctx context.Context,
-	client NativeWifiClient,
+	client *NativeWifiClient,
 	isConnected bool,
 ) error {
 	return w.impl.OnConnectedClientsChanged(ctx, client, isConnected)

@@ -16,9 +16,12 @@ import (
 	"github.com/AndroidGoLab/binder/cmd/bindercli/output"
 	"github.com/spf13/cobra"
 
+	"github.com/AndroidGoLab/binder/android/app/types"
 	"github.com/AndroidGoLab/binder/android/content"
+	types3 "github.com/AndroidGoLab/binder/android/content/pm/types"
+	"github.com/AndroidGoLab/binder/android/media"
 	"github.com/AndroidGoLab/binder/android/media/session"
-	"github.com/AndroidGoLab/binder/android/media/types"
+	types2 "github.com/AndroidGoLab/binder/android/media/types"
 	"github.com/AndroidGoLab/binder/android/net"
 	os2 "github.com/AndroidGoLab/binder/android/os"
 	"github.com/AndroidGoLab/binder/android/view"
@@ -32,6 +35,7 @@ func Register(root *cobra.Command) {
 	root.AddCommand(newCmdAndroidMediaSessionIOnMediaKeyListener())
 	root.AddCommand(newCmdAndroidMediaSessionIOnVolumeKeyLongPressListener())
 	root.AddCommand(newCmdAndroidMediaSessionISession())
+	root.AddCommand(newCmdAndroidMediaSessionISession2TokensListener())
 	root.AddCommand(newCmdAndroidMediaSessionISessionCallback())
 	root.AddCommand(newCmdAndroidMediaSessionISessionController())
 	root.AddCommand(newCmdAndroidMediaSessionISessionControllerCallback())
@@ -357,14 +361,18 @@ func newCmdAndroidMediaSessionISession() *cobra.Command {
 	cmd.AddCommand(newCmdAndroidMediaSessionISession_GetController())
 	cmd.AddCommand(newCmdAndroidMediaSessionISession_SetFlags())
 	cmd.AddCommand(newCmdAndroidMediaSessionISession_SetActive())
+	cmd.AddCommand(newCmdAndroidMediaSessionISession_SetMediaButtonReceiver())
 	cmd.AddCommand(newCmdAndroidMediaSessionISession_SetMediaButtonBroadcastReceiver())
+	cmd.AddCommand(newCmdAndroidMediaSessionISession_SetLaunchPendingIntent())
 	cmd.AddCommand(newCmdAndroidMediaSessionISession_DestroySession())
+	cmd.AddCommand(newCmdAndroidMediaSessionISession_SetMetadata())
 	cmd.AddCommand(newCmdAndroidMediaSessionISession_SetPlaybackState())
 	cmd.AddCommand(newCmdAndroidMediaSessionISession_ResetQueue())
 	cmd.AddCommand(newCmdAndroidMediaSessionISession_GetBinderForSetQueue())
 	cmd.AddCommand(newCmdAndroidMediaSessionISession_SetQueueTitle())
 	cmd.AddCommand(newCmdAndroidMediaSessionISession_SetExtras())
 	cmd.AddCommand(newCmdAndroidMediaSessionISession_SetRatingType())
+	cmd.AddCommand(newCmdAndroidMediaSessionISession_SetPlaybackToLocal())
 	cmd.AddCommand(newCmdAndroidMediaSessionISession_SetPlaybackToRemote())
 	cmd.AddCommand(newCmdAndroidMediaSessionISession_SetCurrentVolume())
 
@@ -566,6 +574,51 @@ func newCmdAndroidMediaSessionISession_SetActive() *cobra.Command {
 	return cmd
 }
 
+func newCmdAndroidMediaSessionISession_SetMediaButtonReceiver() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-media-button-receiver",
+		Short: "Call SetMediaButtonReceiver(mbr PendingIntent)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.media.session.ISession")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := session.NewSessionProxy(svc)
+
+			var flagMbr types.PendingIntent
+
+			err = svcProxy.SetMediaButtonReceiver(ctx, flagMbr)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
 func newCmdAndroidMediaSessionISession_SetMediaButtonBroadcastReceiver() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "set-media-button-broadcast-receiver",
@@ -595,6 +648,51 @@ func newCmdAndroidMediaSessionISession_SetMediaButtonBroadcastReceiver() *cobra.
 			var flagBroadcastReceiver content.ComponentName
 
 			err = svcProxy.SetMediaButtonBroadcastReceiver(ctx, flagBroadcastReceiver)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidMediaSessionISession_SetLaunchPendingIntent() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-launch-pending-intent",
+		Short: "Call SetLaunchPendingIntent(pi PendingIntent)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.media.session.ISession")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := session.NewSessionProxy(svc)
+
+			var flagPi types.PendingIntent
+
+			err = svcProxy.SetLaunchPendingIntent(ctx, flagPi)
 			if err != nil {
 				return err
 			}
@@ -650,6 +748,65 @@ func newCmdAndroidMediaSessionISession_DestroySession() *cobra.Command {
 	}
 
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidMediaSessionISession_SetMetadata() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-metadata",
+		Short: "Call SetMetadata(metadata MediaMetadata, duration int64, metadataDescription string)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.media.session.ISession")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := session.NewSessionProxy(svc)
+
+			var flagMetadata types2.MediaMetadata
+
+			flagDuration, err := cmd.Flags().GetInt64("duration")
+			if err != nil {
+				return fmt.Errorf("reading flag duration: %w", err)
+			}
+
+			flagMetadataDescription, err := cmd.Flags().GetString("metadataDescription")
+			if err != nil {
+				return fmt.Errorf("reading flag metadataDescription: %w", err)
+			}
+
+			err = svcProxy.SetMetadata(ctx, flagMetadata, flagDuration, flagMetadataDescription)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int64("duration", 0, "duration (int64)")
+	_ = cmd.MarkFlagRequired("duration")
+	cmd.Flags().String("metadataDescription", "", "metadataDescription (string)")
+	_ = cmd.MarkFlagRequired("metadataDescription")
 
 	return cmd
 }
@@ -930,10 +1087,55 @@ func newCmdAndroidMediaSessionISession_SetRatingType() *cobra.Command {
 	return cmd
 }
 
+func newCmdAndroidMediaSessionISession_SetPlaybackToLocal() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-playback-to-local",
+		Short: "Call SetPlaybackToLocal(attributes AudioAttributes)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.media.session.ISession")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := session.NewSessionProxy(svc)
+
+			var flagAttributes types2.AudioAttributes
+
+			err = svcProxy.SetPlaybackToLocal(ctx, flagAttributes)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
 func newCmdAndroidMediaSessionISession_SetPlaybackToRemote() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "set-playback-to-remote",
-		Short: "Call SetPlaybackToRemote(control int32, max int32, controlId string)",
+		Short: "Call SetPlaybackToRemote(control int32, max_ int32, controlId string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
 			ctx := context.Background()
 
@@ -961,9 +1163,9 @@ func newCmdAndroidMediaSessionISession_SetPlaybackToRemote() *cobra.Command {
 				return fmt.Errorf("reading flag control: %w", err)
 			}
 
-			flagMax, err := cmd.Flags().GetInt32("max")
+			flagMax_, err := cmd.Flags().GetInt32("max_")
 			if err != nil {
-				return fmt.Errorf("reading flag max: %w", err)
+				return fmt.Errorf("reading flag max_: %w", err)
 			}
 
 			flagControlId, err := cmd.Flags().GetString("controlId")
@@ -971,7 +1173,7 @@ func newCmdAndroidMediaSessionISession_SetPlaybackToRemote() *cobra.Command {
 				return fmt.Errorf("reading flag controlId: %w", err)
 			}
 
-			err = svcProxy.SetPlaybackToRemote(ctx, flagControl, flagMax, flagControlId)
+			err = svcProxy.SetPlaybackToRemote(ctx, flagControl, flagMax_, flagControlId)
 			if err != nil {
 				return err
 			}
@@ -986,8 +1188,8 @@ func newCmdAndroidMediaSessionISession_SetPlaybackToRemote() *cobra.Command {
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 	cmd.Flags().Int32("control", 0, "control (int32)")
 	_ = cmd.MarkFlagRequired("control")
-	cmd.Flags().Int32("max", 0, "max (int32)")
-	_ = cmd.MarkFlagRequired("max")
+	cmd.Flags().Int32("max_", 0, "max_ (int32)")
+	_ = cmd.MarkFlagRequired("max_")
 	cmd.Flags().String("controlId", "", "controlId (string)")
 	_ = cmd.MarkFlagRequired("controlId")
 
@@ -1040,6 +1242,73 @@ func newCmdAndroidMediaSessionISession_SetCurrentVolume() *cobra.Command {
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 	cmd.Flags().Int32("currentVolume", 0, "currentVolume (int32)")
 	_ = cmd.MarkFlagRequired("currentVolume")
+
+	return cmd
+}
+
+func newCmdAndroidMediaSessionISession2TokensListener() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "android.media.session.ISession2TokensListener",
+		Short: "android.media.session.ISession2TokensListener methods",
+	}
+
+	cmd.AddCommand(newCmdAndroidMediaSessionISession2TokensListener_OnSession2TokensChanged())
+
+	return cmd
+}
+
+func newCmdAndroidMediaSessionISession2TokensListener_OnSession2TokensChanged() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-session2-tokens-changed",
+		Short: "Call OnSession2TokensChanged(tokens []Session2Token)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.media.session.ISession2TokensListener")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := session.NewSession2TokensListenerProxy(svc)
+
+			flagTokensJSON, err := cmd.Flags().GetString("tokens")
+			if err != nil {
+				return fmt.Errorf("reading flag tokens: %w", err)
+			}
+			var flagTokens []types2.Session2Token
+			if flagTokensJSON != "" {
+				if err := json.Unmarshal([]byte(flagTokensJSON), &flagTokens); err != nil {
+					return fmt.Errorf("invalid JSON for tokens: %w", err)
+				}
+			}
+
+			err = svcProxy.OnSession2TokensChanged(ctx, flagTokens)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("tokens", "", "tokens (JSON []Session2Token)")
+	_ = cmd.MarkFlagRequired("tokens")
 
 	return cmd
 }
@@ -2417,7 +2686,7 @@ func newCmdAndroidMediaSessionISessionCallback_OnRate() *cobra.Command {
 				return fmt.Errorf("reading flag uid: %w", err)
 			}
 
-			var flagRating types.Rating
+			var flagRating types2.Rating
 
 			err = svcProxy.OnRate(ctx, flagPackageName, flagPid, flagUid, flagRating)
 			if err != nil {
@@ -2762,6 +3031,7 @@ func newCmdAndroidMediaSessionISessionController() *cobra.Command {
 	cmd.AddCommand(newCmdAndroidMediaSessionISessionController_FastForward())
 	cmd.AddCommand(newCmdAndroidMediaSessionISessionController_Rewind())
 	cmd.AddCommand(newCmdAndroidMediaSessionISessionController_SeekTo())
+	cmd.AddCommand(newCmdAndroidMediaSessionISessionController_Rate())
 	cmd.AddCommand(newCmdAndroidMediaSessionISessionController_SetPlaybackSpeed())
 	cmd.AddCommand(newCmdAndroidMediaSessionISessionController_SendCustomAction())
 	cmd.AddCommand(newCmdAndroidMediaSessionISessionController_GetMetadata())
@@ -4248,6 +4518,58 @@ func newCmdAndroidMediaSessionISessionController_SeekTo() *cobra.Command {
 	return cmd
 }
 
+func newCmdAndroidMediaSessionISessionController_Rate() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "rate",
+		Short: "Call Rate(packageName string, rating Rating)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.media.session.ISessionController")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := session.NewSessionControllerProxy(svc)
+
+			flagPackageName, err := cmd.Flags().GetString("packageName")
+			if err != nil {
+				return fmt.Errorf("reading flag packageName: %w", err)
+			}
+
+			var flagRating types2.Rating
+
+			err = svcProxy.Rate(ctx, flagPackageName, flagRating)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("packageName", "", "packageName (string)")
+	_ = cmd.MarkFlagRequired("packageName")
+
+	return cmd
+}
+
 func newCmdAndroidMediaSessionISessionController_SetPlaybackSpeed() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "set-playback-speed",
@@ -4632,6 +4954,7 @@ func newCmdAndroidMediaSessionISessionControllerCallback() *cobra.Command {
 	cmd.AddCommand(newCmdAndroidMediaSessionISessionControllerCallback_OnSessionDestroyed())
 	cmd.AddCommand(newCmdAndroidMediaSessionISessionControllerCallback_OnPlaybackStateChanged())
 	cmd.AddCommand(newCmdAndroidMediaSessionISessionControllerCallback_OnMetadataChanged())
+	cmd.AddCommand(newCmdAndroidMediaSessionISessionControllerCallback_OnQueueChanged())
 	cmd.AddCommand(newCmdAndroidMediaSessionISessionControllerCallback_OnQueueTitleChanged())
 	cmd.AddCommand(newCmdAndroidMediaSessionISessionControllerCallback_OnExtrasChanged())
 	cmd.AddCommand(newCmdAndroidMediaSessionISessionControllerCallback_OnVolumeInfoChanged())
@@ -4805,9 +5128,54 @@ func newCmdAndroidMediaSessionISessionControllerCallback_OnMetadataChanged() *co
 
 			svcProxy := session.NewSessionControllerCallbackProxy(svc)
 
-			var flagMetadata types.MediaMetadata
+			var flagMetadata types2.MediaMetadata
 
 			err = svcProxy.OnMetadataChanged(ctx, flagMetadata)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidMediaSessionISessionControllerCallback_OnQueueChanged() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-queue-changed",
+		Short: "Call OnQueueChanged(queue ParceledListSlice)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.media.session.ISessionControllerCallback")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := session.NewSessionControllerCallbackProxy(svc)
+
+			var flagQueue types3.ParceledListSlice
+
+			err = svcProxy.OnQueueChanged(ctx, flagQueue)
 			if err != nil {
 				return err
 			}
@@ -4983,6 +5351,8 @@ func newCmdAndroidMediaSessionISessionManager() *cobra.Command {
 	cmd.AddCommand(newCmdAndroidMediaSessionISessionManager_RemoveSessionsListener())
 	cmd.AddCommand(newCmdAndroidMediaSessionISessionManager_AddSession2TokensListener())
 	cmd.AddCommand(newCmdAndroidMediaSessionISessionManager_RemoveSession2TokensListener())
+	cmd.AddCommand(newCmdAndroidMediaSessionISessionManager_RegisterRemoteSessionCallback())
+	cmd.AddCommand(newCmdAndroidMediaSessionISessionManager_UnregisterRemoteSessionCallback())
 	cmd.AddCommand(newCmdAndroidMediaSessionISessionManager_IsGlobalPriorityActive())
 	cmd.AddCommand(newCmdAndroidMediaSessionISessionManager_AddOnMediaKeyEventDispatchedListener())
 	cmd.AddCommand(newCmdAndroidMediaSessionISessionManager_RemoveOnMediaKeyEventDispatchedListener())
@@ -5753,6 +6123,116 @@ func newCmdAndroidMediaSessionISessionManager_RemoveSession2TokensListener() *co
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 	cmd.Flags().String("listener", "", "listener (service name for ISession2TokensListener)")
 	_ = cmd.MarkFlagRequired("listener")
+
+	return cmd
+}
+
+func newCmdAndroidMediaSessionISessionManager_RegisterRemoteSessionCallback() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "register-remote-session-callback",
+		Short: "Call RegisterRemoteSessionCallback(rvc IRemoteSessionCallback)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.media.session.ISessionManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := session.NewSessionManagerProxy(svc)
+
+			flagRvcName, err := cmd.Flags().GetString("rvc")
+			if err != nil {
+				return fmt.Errorf("reading flag rvc: %w", err)
+			}
+			flagRvcBinder, err := conn.GetService(ctx, flagRvcName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for rvc: %w", flagRvcName, err)
+			}
+			var flagRvc types2.IRemoteSessionCallback = media.NewRemoteSessionCallbackProxy(flagRvcBinder)
+
+			err = svcProxy.RegisterRemoteSessionCallback(ctx, flagRvc)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("rvc", "", "rvc (service name for IRemoteSessionCallback)")
+	_ = cmd.MarkFlagRequired("rvc")
+
+	return cmd
+}
+
+func newCmdAndroidMediaSessionISessionManager_UnregisterRemoteSessionCallback() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "unregister-remote-session-callback",
+		Short: "Call UnregisterRemoteSessionCallback(rvc IRemoteSessionCallback)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.media.session.ISessionManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := session.NewSessionManagerProxy(svc)
+
+			flagRvcName, err := cmd.Flags().GetString("rvc")
+			if err != nil {
+				return fmt.Errorf("reading flag rvc: %w", err)
+			}
+			flagRvcBinder, err := conn.GetService(ctx, flagRvcName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for rvc: %w", flagRvcName, err)
+			}
+			var flagRvc types2.IRemoteSessionCallback = media.NewRemoteSessionCallbackProxy(flagRvcBinder)
+
+			err = svcProxy.UnregisterRemoteSessionCallback(ctx, flagRvc)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("rvc", "", "rvc (service name for IRemoteSessionCallback)")
+	_ = cmd.MarkFlagRequired("rvc")
 
 	return cmd
 }

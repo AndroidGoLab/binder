@@ -113,6 +113,10 @@ func (p *EuiccCardControllerProxy) GetAllProfiles(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIEuiccCardController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEuiccCardController, MethodIEuiccCardControllerGetAllProfiles)
@@ -124,7 +128,9 @@ func (p *EuiccCardControllerProxy) GetAllProfiles(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteString16(cardId)
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -134,7 +140,9 @@ func (p *EuiccCardControllerProxy) GetAllProfiles(
 			case 1:
 				_data.WriteString16(cardId)
 			case 2:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -156,6 +164,10 @@ func (p *EuiccCardControllerProxy) GetProfile(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIEuiccCardController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEuiccCardController, MethodIEuiccCardControllerGetProfile)
@@ -169,7 +181,9 @@ func (p *EuiccCardControllerProxy) GetProfile(
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteString16(cardId)
 		_data.WriteString16(iccid)
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -181,7 +195,9 @@ func (p *EuiccCardControllerProxy) GetProfile(
 			case 2:
 				_data.WriteString16(iccid)
 			case 3:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -203,6 +219,10 @@ func (p *EuiccCardControllerProxy) GetEnabledProfile(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIEuiccCardController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEuiccCardController, MethodIEuiccCardControllerGetEnabledProfile)
@@ -216,7 +236,9 @@ func (p *EuiccCardControllerProxy) GetEnabledProfile(
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteString16(cardId)
 		_data.WriteInt32(portIndex)
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -228,7 +250,9 @@ func (p *EuiccCardControllerProxy) GetEnabledProfile(
 			case 2:
 				_data.WriteInt32(portIndex)
 			case 3:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -251,6 +275,10 @@ func (p *EuiccCardControllerProxy) DisableProfile(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIEuiccCardController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEuiccCardController, MethodIEuiccCardControllerDisableProfile)
@@ -266,7 +294,9 @@ func (p *EuiccCardControllerProxy) DisableProfile(
 		_data.WriteString16(cardId)
 		_data.WriteString16(iccid)
 		_data.WriteBool(refresh)
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -280,7 +310,9 @@ func (p *EuiccCardControllerProxy) DisableProfile(
 			case 3:
 				_data.WriteBool(refresh)
 			case 4:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -304,6 +336,10 @@ func (p *EuiccCardControllerProxy) SwitchToProfile(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIEuiccCardController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEuiccCardController, MethodIEuiccCardControllerSwitchToProfile)
@@ -321,7 +357,9 @@ func (p *EuiccCardControllerProxy) SwitchToProfile(
 		_data.WriteString16(iccid)
 		_data.WriteInt32(portIndex)
 		_data.WriteBool(refresh)
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -337,7 +375,9 @@ func (p *EuiccCardControllerProxy) SwitchToProfile(
 			case 4:
 				_data.WriteBool(refresh)
 			case 5:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -360,6 +400,10 @@ func (p *EuiccCardControllerProxy) SetNickname(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIEuiccCardController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEuiccCardController, MethodIEuiccCardControllerSetNickname)
@@ -375,7 +419,9 @@ func (p *EuiccCardControllerProxy) SetNickname(
 		_data.WriteString16(cardId)
 		_data.WriteString16(iccid)
 		_data.WriteString16(nickname)
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -389,7 +435,9 @@ func (p *EuiccCardControllerProxy) SetNickname(
 			case 3:
 				_data.WriteString16(nickname)
 			case 4:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -411,6 +459,10 @@ func (p *EuiccCardControllerProxy) DeleteProfile(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIEuiccCardController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEuiccCardController, MethodIEuiccCardControllerDeleteProfile)
@@ -424,7 +476,9 @@ func (p *EuiccCardControllerProxy) DeleteProfile(
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteString16(cardId)
 		_data.WriteString16(iccid)
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -436,7 +490,9 @@ func (p *EuiccCardControllerProxy) DeleteProfile(
 			case 2:
 				_data.WriteString16(iccid)
 			case 3:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -458,6 +514,10 @@ func (p *EuiccCardControllerProxy) ResetMemory(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIEuiccCardController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEuiccCardController, MethodIEuiccCardControllerResetMemory)
@@ -471,7 +531,9 @@ func (p *EuiccCardControllerProxy) ResetMemory(
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteString16(cardId)
 		_data.WriteInt32(options)
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -483,7 +545,9 @@ func (p *EuiccCardControllerProxy) ResetMemory(
 			case 2:
 				_data.WriteInt32(options)
 			case 3:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -504,6 +568,10 @@ func (p *EuiccCardControllerProxy) GetDefaultSmdpAddress(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIEuiccCardController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEuiccCardController, MethodIEuiccCardControllerGetDefaultSmdpAddress)
@@ -515,7 +583,9 @@ func (p *EuiccCardControllerProxy) GetDefaultSmdpAddress(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteString16(cardId)
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -525,7 +595,9 @@ func (p *EuiccCardControllerProxy) GetDefaultSmdpAddress(
 			case 1:
 				_data.WriteString16(cardId)
 			case 2:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -546,6 +618,10 @@ func (p *EuiccCardControllerProxy) GetSmdsAddress(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIEuiccCardController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEuiccCardController, MethodIEuiccCardControllerGetSmdsAddress)
@@ -557,7 +633,9 @@ func (p *EuiccCardControllerProxy) GetSmdsAddress(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteString16(cardId)
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -567,7 +645,9 @@ func (p *EuiccCardControllerProxy) GetSmdsAddress(
 			case 1:
 				_data.WriteString16(cardId)
 			case 2:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -589,6 +669,10 @@ func (p *EuiccCardControllerProxy) SetDefaultSmdpAddress(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIEuiccCardController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEuiccCardController, MethodIEuiccCardControllerSetDefaultSmdpAddress)
@@ -602,7 +686,9 @@ func (p *EuiccCardControllerProxy) SetDefaultSmdpAddress(
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteString16(cardId)
 		_data.WriteString16(address)
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -614,7 +700,9 @@ func (p *EuiccCardControllerProxy) SetDefaultSmdpAddress(
 			case 2:
 				_data.WriteString16(address)
 			case 3:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -635,6 +723,10 @@ func (p *EuiccCardControllerProxy) GetRulesAuthTable(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIEuiccCardController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEuiccCardController, MethodIEuiccCardControllerGetRulesAuthTable)
@@ -646,7 +738,9 @@ func (p *EuiccCardControllerProxy) GetRulesAuthTable(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteString16(cardId)
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -656,7 +750,9 @@ func (p *EuiccCardControllerProxy) GetRulesAuthTable(
 			case 1:
 				_data.WriteString16(cardId)
 			case 2:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -677,6 +773,10 @@ func (p *EuiccCardControllerProxy) GetEuiccChallenge(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIEuiccCardController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEuiccCardController, MethodIEuiccCardControllerGetEuiccChallenge)
@@ -688,7 +788,9 @@ func (p *EuiccCardControllerProxy) GetEuiccChallenge(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteString16(cardId)
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -698,7 +800,9 @@ func (p *EuiccCardControllerProxy) GetEuiccChallenge(
 			case 1:
 				_data.WriteString16(cardId)
 			case 2:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -719,6 +823,10 @@ func (p *EuiccCardControllerProxy) GetEuiccInfo1(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIEuiccCardController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEuiccCardController, MethodIEuiccCardControllerGetEuiccInfo1)
@@ -730,7 +838,9 @@ func (p *EuiccCardControllerProxy) GetEuiccInfo1(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteString16(cardId)
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -740,7 +850,9 @@ func (p *EuiccCardControllerProxy) GetEuiccInfo1(
 			case 1:
 				_data.WriteString16(cardId)
 			case 2:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -761,6 +873,10 @@ func (p *EuiccCardControllerProxy) GetEuiccInfo2(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIEuiccCardController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEuiccCardController, MethodIEuiccCardControllerGetEuiccInfo2)
@@ -772,7 +888,9 @@ func (p *EuiccCardControllerProxy) GetEuiccInfo2(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteString16(cardId)
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -782,7 +900,9 @@ func (p *EuiccCardControllerProxy) GetEuiccInfo2(
 			case 1:
 				_data.WriteString16(cardId)
 			case 2:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -808,6 +928,10 @@ func (p *EuiccCardControllerProxy) AuthenticateServer(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIEuiccCardController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEuiccCardController, MethodIEuiccCardControllerAuthenticateServer)
@@ -829,7 +953,9 @@ func (p *EuiccCardControllerProxy) AuthenticateServer(
 		_data.WriteByteArray(serverSignature1)
 		_data.WriteByteArray(euiccCiPkIdToBeUsed)
 		_data.WriteByteArray(serverCertificatein)
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -849,7 +975,9 @@ func (p *EuiccCardControllerProxy) AuthenticateServer(
 			case 6:
 				_data.WriteByteArray(serverCertificatein)
 			case 7:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -874,6 +1002,10 @@ func (p *EuiccCardControllerProxy) PrepareDownload(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIEuiccCardController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEuiccCardController, MethodIEuiccCardControllerPrepareDownload)
@@ -893,7 +1025,9 @@ func (p *EuiccCardControllerProxy) PrepareDownload(
 		_data.WriteByteArray(smdpSigned2)
 		_data.WriteByteArray(smdpSignature2)
 		_data.WriteByteArray(smdpCertificate)
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -911,7 +1045,9 @@ func (p *EuiccCardControllerProxy) PrepareDownload(
 			case 5:
 				_data.WriteByteArray(smdpCertificate)
 			case 6:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -933,6 +1069,10 @@ func (p *EuiccCardControllerProxy) LoadBoundProfilePackage(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIEuiccCardController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEuiccCardController, MethodIEuiccCardControllerLoadBoundProfilePackage)
@@ -946,7 +1086,9 @@ func (p *EuiccCardControllerProxy) LoadBoundProfilePackage(
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteString16(cardId)
 		_data.WriteByteArray(boundProfilePackage)
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -958,7 +1100,9 @@ func (p *EuiccCardControllerProxy) LoadBoundProfilePackage(
 			case 2:
 				_data.WriteByteArray(boundProfilePackage)
 			case 3:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -981,6 +1125,10 @@ func (p *EuiccCardControllerProxy) CancelSession(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIEuiccCardController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEuiccCardController, MethodIEuiccCardControllerCancelSession)
@@ -996,7 +1144,9 @@ func (p *EuiccCardControllerProxy) CancelSession(
 		_data.WriteString16(cardId)
 		_data.WriteByteArray(transactionId)
 		_data.WriteInt32(reason)
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -1010,7 +1160,9 @@ func (p *EuiccCardControllerProxy) CancelSession(
 			case 3:
 				_data.WriteInt32(reason)
 			case 4:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -1032,6 +1184,10 @@ func (p *EuiccCardControllerProxy) ListNotifications(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIEuiccCardController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEuiccCardController, MethodIEuiccCardControllerListNotifications)
@@ -1045,7 +1201,9 @@ func (p *EuiccCardControllerProxy) ListNotifications(
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteString16(cardId)
 		_data.WriteInt32(events)
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -1057,7 +1215,9 @@ func (p *EuiccCardControllerProxy) ListNotifications(
 			case 2:
 				_data.WriteInt32(events)
 			case 3:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -1079,6 +1239,10 @@ func (p *EuiccCardControllerProxy) RetrieveNotificationList(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIEuiccCardController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEuiccCardController, MethodIEuiccCardControllerRetrieveNotificationList)
@@ -1092,7 +1256,9 @@ func (p *EuiccCardControllerProxy) RetrieveNotificationList(
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteString16(cardId)
 		_data.WriteInt32(events)
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -1104,7 +1270,9 @@ func (p *EuiccCardControllerProxy) RetrieveNotificationList(
 			case 2:
 				_data.WriteInt32(events)
 			case 3:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -1126,6 +1294,10 @@ func (p *EuiccCardControllerProxy) RetrieveNotification(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIEuiccCardController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEuiccCardController, MethodIEuiccCardControllerRetrieveNotification)
@@ -1139,7 +1311,9 @@ func (p *EuiccCardControllerProxy) RetrieveNotification(
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteString16(cardId)
 		_data.WriteInt32(seqNumber)
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -1151,7 +1325,9 @@ func (p *EuiccCardControllerProxy) RetrieveNotification(
 			case 2:
 				_data.WriteInt32(seqNumber)
 			case 3:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -1173,6 +1349,10 @@ func (p *EuiccCardControllerProxy) RemoveNotificationFromList(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIEuiccCardController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEuiccCardController, MethodIEuiccCardControllerRemoveNotificationFromList)
@@ -1186,7 +1366,9 @@ func (p *EuiccCardControllerProxy) RemoveNotificationFromList(
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteString16(cardId)
 		_data.WriteInt32(seqNumber)
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -1198,7 +1380,9 @@ func (p *EuiccCardControllerProxy) RemoveNotificationFromList(
 			case 2:
 				_data.WriteInt32(seqNumber)
 			case 3:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -1245,11 +1429,13 @@ func (s *EuiccCardControllerStub) OnTransaction(
 		}
 		var _arg_callback IGetAllProfilesCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewGetAllProfilesCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewGetAllProfilesCallbackProxy(_callbackBinder)
+			}
 		}
 		_err = s.Impl.GetAllProfiles(ctx, _arg_cardId, _arg_callback)
 		return nil, _err
@@ -1267,11 +1453,13 @@ func (s *EuiccCardControllerStub) OnTransaction(
 		}
 		var _arg_callback IGetProfileCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewGetProfileCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewGetProfileCallbackProxy(_callbackBinder)
+			}
 		}
 		_err = s.Impl.GetProfile(ctx, _arg_cardId, _arg_iccid, _arg_callback)
 		return nil, _err
@@ -1289,11 +1477,13 @@ func (s *EuiccCardControllerStub) OnTransaction(
 		}
 		var _arg_callback IGetProfileCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewGetProfileCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewGetProfileCallbackProxy(_callbackBinder)
+			}
 		}
 		_err = s.Impl.GetEnabledProfile(ctx, _arg_cardId, _arg_portIndex, _arg_callback)
 		return nil, _err
@@ -1315,11 +1505,13 @@ func (s *EuiccCardControllerStub) OnTransaction(
 		}
 		var _arg_callback IDisableProfileCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewDisableProfileCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewDisableProfileCallbackProxy(_callbackBinder)
+			}
 		}
 		_err = s.Impl.DisableProfile(ctx, _arg_cardId, _arg_iccid, _arg_refresh, _arg_callback)
 		return nil, _err
@@ -1345,11 +1537,13 @@ func (s *EuiccCardControllerStub) OnTransaction(
 		}
 		var _arg_callback ISwitchToProfileCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewSwitchToProfileCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewSwitchToProfileCallbackProxy(_callbackBinder)
+			}
 		}
 		_err = s.Impl.SwitchToProfile(ctx, _arg_cardId, _arg_iccid, _arg_portIndex, _arg_refresh, _arg_callback)
 		return nil, _err
@@ -1371,11 +1565,13 @@ func (s *EuiccCardControllerStub) OnTransaction(
 		}
 		var _arg_callback ISetNicknameCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewSetNicknameCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewSetNicknameCallbackProxy(_callbackBinder)
+			}
 		}
 		_err = s.Impl.SetNickname(ctx, _arg_cardId, _arg_iccid, _arg_nickname, _arg_callback)
 		return nil, _err
@@ -1393,11 +1589,13 @@ func (s *EuiccCardControllerStub) OnTransaction(
 		}
 		var _arg_callback IDeleteProfileCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewDeleteProfileCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewDeleteProfileCallbackProxy(_callbackBinder)
+			}
 		}
 		_err = s.Impl.DeleteProfile(ctx, _arg_cardId, _arg_iccid, _arg_callback)
 		return nil, _err
@@ -1415,11 +1613,13 @@ func (s *EuiccCardControllerStub) OnTransaction(
 		}
 		var _arg_callback IResetMemoryCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewResetMemoryCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewResetMemoryCallbackProxy(_callbackBinder)
+			}
 		}
 		_err = s.Impl.ResetMemory(ctx, _arg_cardId, _arg_options, _arg_callback)
 		return nil, _err
@@ -1433,11 +1633,13 @@ func (s *EuiccCardControllerStub) OnTransaction(
 		}
 		var _arg_callback IGetDefaultSmdpAddressCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewGetDefaultSmdpAddressCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewGetDefaultSmdpAddressCallbackProxy(_callbackBinder)
+			}
 		}
 		_err = s.Impl.GetDefaultSmdpAddress(ctx, _arg_cardId, _arg_callback)
 		return nil, _err
@@ -1451,11 +1653,13 @@ func (s *EuiccCardControllerStub) OnTransaction(
 		}
 		var _arg_callback IGetSmdsAddressCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewGetSmdsAddressCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewGetSmdsAddressCallbackProxy(_callbackBinder)
+			}
 		}
 		_err = s.Impl.GetSmdsAddress(ctx, _arg_cardId, _arg_callback)
 		return nil, _err
@@ -1473,11 +1677,13 @@ func (s *EuiccCardControllerStub) OnTransaction(
 		}
 		var _arg_callback ISetDefaultSmdpAddressCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewSetDefaultSmdpAddressCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewSetDefaultSmdpAddressCallbackProxy(_callbackBinder)
+			}
 		}
 		_err = s.Impl.SetDefaultSmdpAddress(ctx, _arg_cardId, _arg_address, _arg_callback)
 		return nil, _err
@@ -1491,11 +1697,13 @@ func (s *EuiccCardControllerStub) OnTransaction(
 		}
 		var _arg_callback IGetRulesAuthTableCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewGetRulesAuthTableCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewGetRulesAuthTableCallbackProxy(_callbackBinder)
+			}
 		}
 		_err = s.Impl.GetRulesAuthTable(ctx, _arg_cardId, _arg_callback)
 		return nil, _err
@@ -1509,11 +1717,13 @@ func (s *EuiccCardControllerStub) OnTransaction(
 		}
 		var _arg_callback IGetEuiccChallengeCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewGetEuiccChallengeCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewGetEuiccChallengeCallbackProxy(_callbackBinder)
+			}
 		}
 		_err = s.Impl.GetEuiccChallenge(ctx, _arg_cardId, _arg_callback)
 		return nil, _err
@@ -1527,11 +1737,13 @@ func (s *EuiccCardControllerStub) OnTransaction(
 		}
 		var _arg_callback IGetEuiccInfo1Callback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewGetEuiccInfo1CallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewGetEuiccInfo1CallbackProxy(_callbackBinder)
+			}
 		}
 		_err = s.Impl.GetEuiccInfo1(ctx, _arg_cardId, _arg_callback)
 		return nil, _err
@@ -1545,11 +1757,13 @@ func (s *EuiccCardControllerStub) OnTransaction(
 		}
 		var _arg_callback IGetEuiccInfo2Callback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewGetEuiccInfo2CallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewGetEuiccInfo2CallbackProxy(_callbackBinder)
+			}
 		}
 		_err = s.Impl.GetEuiccInfo2(ctx, _arg_cardId, _arg_callback)
 		return nil, _err
@@ -1599,11 +1813,13 @@ func (s *EuiccCardControllerStub) OnTransaction(
 		}
 		var _arg_callback IAuthenticateServerCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewAuthenticateServerCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewAuthenticateServerCallbackProxy(_callbackBinder)
+			}
 		}
 		_err = s.Impl.AuthenticateServer(ctx, _arg_cardId, _arg_matchingId, _arg_serverSigned1, _arg_serverSignature1, _arg_euiccCiPkIdToBeUsed, _arg_serverCertificatein, _arg_callback)
 		return nil, _err
@@ -1649,11 +1865,13 @@ func (s *EuiccCardControllerStub) OnTransaction(
 		}
 		var _arg_callback IPrepareDownloadCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewPrepareDownloadCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewPrepareDownloadCallbackProxy(_callbackBinder)
+			}
 		}
 		_err = s.Impl.PrepareDownload(ctx, _arg_cardId, _arg_hashCc, _arg_smdpSigned2, _arg_smdpSignature2, _arg_smdpCertificate, _arg_callback)
 		return nil, _err
@@ -1675,11 +1893,13 @@ func (s *EuiccCardControllerStub) OnTransaction(
 		}
 		var _arg_callback ILoadBoundProfilePackageCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewLoadBoundProfilePackageCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewLoadBoundProfilePackageCallbackProxy(_callbackBinder)
+			}
 		}
 		_err = s.Impl.LoadBoundProfilePackage(ctx, _arg_cardId, _arg_boundProfilePackage, _arg_callback)
 		return nil, _err
@@ -1705,11 +1925,13 @@ func (s *EuiccCardControllerStub) OnTransaction(
 		}
 		var _arg_callback ICancelSessionCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewCancelSessionCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewCancelSessionCallbackProxy(_callbackBinder)
+			}
 		}
 		_err = s.Impl.CancelSession(ctx, _arg_cardId, _arg_transactionId, _arg_reason, _arg_callback)
 		return nil, _err
@@ -1727,11 +1949,13 @@ func (s *EuiccCardControllerStub) OnTransaction(
 		}
 		var _arg_callback IListNotificationsCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewListNotificationsCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewListNotificationsCallbackProxy(_callbackBinder)
+			}
 		}
 		_err = s.Impl.ListNotifications(ctx, _arg_cardId, _arg_events, _arg_callback)
 		return nil, _err
@@ -1749,11 +1973,13 @@ func (s *EuiccCardControllerStub) OnTransaction(
 		}
 		var _arg_callback IRetrieveNotificationListCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewRetrieveNotificationListCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewRetrieveNotificationListCallbackProxy(_callbackBinder)
+			}
 		}
 		_err = s.Impl.RetrieveNotificationList(ctx, _arg_cardId, _arg_events, _arg_callback)
 		return nil, _err
@@ -1771,11 +1997,13 @@ func (s *EuiccCardControllerStub) OnTransaction(
 		}
 		var _arg_callback IRetrieveNotificationCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewRetrieveNotificationCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewRetrieveNotificationCallbackProxy(_callbackBinder)
+			}
 		}
 		_err = s.Impl.RetrieveNotification(ctx, _arg_cardId, _arg_seqNumber, _arg_callback)
 		return nil, _err
@@ -1793,11 +2021,13 @@ func (s *EuiccCardControllerStub) OnTransaction(
 		}
 		var _arg_callback IRemoveNotificationFromListCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewRemoveNotificationFromListCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewRemoveNotificationFromListCallbackProxy(_callbackBinder)
+			}
 		}
 		_err = s.Impl.RemoveNotificationFromList(ctx, _arg_cardId, _arg_seqNumber, _arg_callback)
 		return nil, _err

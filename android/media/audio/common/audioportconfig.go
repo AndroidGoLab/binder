@@ -1,6 +1,7 @@
 package common
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -20,6 +21,7 @@ type AudioPortConfig struct {
 var _ parcel.Parcelable = (*AudioPortConfig)(nil)
 
 func (s *AudioPortConfig) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -29,7 +31,7 @@ func (s *AudioPortConfig) MarshalParcel(
 		p.WriteInt32(0)
 	} else {
 		p.WriteInt32(1)
-		if _err := s.SampleRate.MarshalParcel(p); _err != nil {
+		if _err := s.SampleRate.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	}
@@ -37,7 +39,7 @@ func (s *AudioPortConfig) MarshalParcel(
 		p.WriteInt32(0)
 	} else {
 		p.WriteInt32(1)
-		if _err := s.ChannelMask.MarshalParcel(p); _err != nil {
+		if _err := s.ChannelMask.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	}
@@ -45,7 +47,7 @@ func (s *AudioPortConfig) MarshalParcel(
 		p.WriteInt32(0)
 	} else {
 		p.WriteInt32(1)
-		if _err := s.Format.MarshalParcel(p); _err != nil {
+		if _err := s.Format.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	}
@@ -53,7 +55,7 @@ func (s *AudioPortConfig) MarshalParcel(
 		p.WriteInt32(0)
 	} else {
 		p.WriteInt32(1)
-		if _err := s.Gain.MarshalParcel(p); _err != nil {
+		if _err := s.Gain.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	}
@@ -61,12 +63,12 @@ func (s *AudioPortConfig) MarshalParcel(
 		p.WriteInt32(0)
 	} else {
 		p.WriteInt32(1)
-		if _err := s.Flags.MarshalParcel(p); _err != nil {
+		if _err := s.Flags.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	}
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.Ext.MarshalParcel(p); _err != nil {
+	if _err := s.Ext.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 

@@ -1,6 +1,7 @@
 package types
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -12,16 +13,19 @@ type RemoteCallback struct {
 var _ parcel.Parcelable = (*RemoteCallback)(nil)
 
 func (s *RemoteCallback) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
-	p.WriteNullStrongBinder() // null AsBinder()
+	if _err := p.WriteBinderReference(ctx, parcel.BinderReference{}); _err != nil {
+		return _err
+	}
 	return nil
 }
 
 func (s *RemoteCallback) UnmarshalParcel(
 	p *parcel.Parcel,
 ) error {
-	if _, _, _binderErr := p.ReadNullableStrongBinder(); _binderErr != nil {
+	if _, _binderErr := p.ReadBinderReference(); _binderErr != nil {
 		return _binderErr
 	}
 	return nil

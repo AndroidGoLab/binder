@@ -1,6 +1,7 @@
 package pm
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -12,6 +13,7 @@ type PackageInstallerInstallConstraints struct {
 var _ parcel.Parcelable = (*PackageInstallerInstallConstraints)(nil)
 
 func (s *PackageInstallerInstallConstraints) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

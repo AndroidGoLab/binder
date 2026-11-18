@@ -175,6 +175,30 @@ func TestSmoke_LoudnessCodecUpdatesDispatcherProxy(t *testing.T) {
 		result.Passed, result.Total, result.Panicked, result.Failed)
 }
 
+func TestSmoke_MediaCommunicationServiceProxy(t *testing.T) {
+	mock := testutil.NewMockBinder()
+	proxy := NewMediaCommunicationServiceProxy(mock)
+	result := testutil.SmokeTestAllMethods(t, proxy)
+	t.Logf("MediaCommunicationServiceProxy: %d/%d passed, %d panicked, %d failed",
+		result.Passed, result.Total, result.Panicked, result.Failed)
+}
+
+func TestSmoke_MediaCommunicationServiceCallbackProxy(t *testing.T) {
+	mock := testutil.NewMockBinder()
+	proxy := NewMediaCommunicationServiceCallbackProxy(mock)
+	result := testutil.SmokeTestAllMethods(t, proxy)
+	t.Logf("MediaCommunicationServiceCallbackProxy: %d/%d passed, %d panicked, %d failed",
+		result.Passed, result.Total, result.Panicked, result.Failed)
+}
+
+func TestSmoke_MediaController2Proxy(t *testing.T) {
+	mock := testutil.NewMockBinder()
+	proxy := NewMediaController2Proxy(mock)
+	result := testutil.SmokeTestAllMethods(t, proxy)
+	t.Logf("MediaController2Proxy: %d/%d passed, %d panicked, %d failed",
+		result.Passed, result.Total, result.Panicked, result.Failed)
+}
+
 func TestSmoke_MediaHTTPConnectionProxy(t *testing.T) {
 	mock := testutil.NewMockBinder()
 	proxy := NewMediaHTTPConnectionProxy(mock)
@@ -268,6 +292,22 @@ func TestSmoke_MediaScannerServiceProxy(t *testing.T) {
 	proxy := NewMediaScannerServiceProxy(mock)
 	result := testutil.SmokeTestAllMethods(t, proxy)
 	t.Logf("MediaScannerServiceProxy: %d/%d passed, %d panicked, %d failed",
+		result.Passed, result.Total, result.Panicked, result.Failed)
+}
+
+func TestSmoke_MediaSession2Proxy(t *testing.T) {
+	mock := testutil.NewMockBinder()
+	proxy := NewMediaSession2Proxy(mock)
+	result := testutil.SmokeTestAllMethods(t, proxy)
+	t.Logf("MediaSession2Proxy: %d/%d passed, %d panicked, %d failed",
+		result.Passed, result.Total, result.Panicked, result.Failed)
+}
+
+func TestSmoke_MediaSession2ServiceProxy(t *testing.T) {
+	mock := testutil.NewMockBinder()
+	proxy := NewMediaSession2ServiceProxy(mock)
+	result := testutil.SmokeTestAllMethods(t, proxy)
+	t.Logf("MediaSession2ServiceProxy: %d/%d passed, %d panicked, %d failed",
 		result.Passed, result.Total, result.Panicked, result.Failed)
 }
 

@@ -53,6 +53,10 @@ func (p *AccessibilityEmbeddedConnectionProxy) AssociateEmbeddedHierarchy(
 ) (binder.IBinder, error) {
 	var _result binder.IBinder
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAccessibilityEmbeddedConnection)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccessibilityEmbeddedConnection, MethodIAccessibilityEmbeddedConnectionAssociateEmbeddedHierarchy)
@@ -61,14 +65,18 @@ func (p *AccessibilityEmbeddedConnectionProxy) AssociateEmbeddedHierarchy(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, hostToken, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, hostToken, p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 		_data.WriteInt32(sourceId)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, hostToken, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, hostToken, p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			case 1:
 				_data.WriteInt32(sourceId)
 			}
@@ -85,16 +93,22 @@ func (p *AccessibilityEmbeddedConnectionProxy) AssociateEmbeddedHierarchy(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
 
-	_handle, _err := _reply.ReadStrongBinder()
+	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
 		return _result, _err
 	}
-	_result = binder.NewProxyBinder(p.Remote.Transport(), p.Remote.Identity(), _handle)
+	_result = _binder
+
 	return _result, nil
 }
 
@@ -195,11 +209,11 @@ func (s *AccessibilityEmbeddedConnectionStub) OnTransaction(
 	case TransactionIAccessibilityEmbeddedConnectionAssociateEmbeddedHierarchy:
 		var _arg_hostToken binder.IBinder
 		{
-			_hostTokenHandle, _err := _data.ReadStrongBinder()
+			_hostTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_hostToken = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _hostTokenHandle)
+			_arg_hostToken = _hostTokenBinder
 		}
 		_arg_sourceId, _err := _data.ReadInt32()
 		if _err != nil {
@@ -207,12 +221,25 @@ func (s *AccessibilityEmbeddedConnectionStub) OnTransaction(
 		}
 		_result, _err := s.Impl.AssociateEmbeddedHierarchy(ctx, _arg_hostToken, _arg_sourceId)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		binder.WriteBinderToParcel(ctx, _reply, _result, s.Transport)
+		if _err := binder.WriteBinderToParcel(ctx, _reply, _result, s.Transport); _err != nil {
+			return nil, _err
+		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIAccessibilityEmbeddedConnectionDisassociateEmbeddedHierarchy:
 		_err := s.Impl.DisassociateEmbeddedHierarchy(ctx)

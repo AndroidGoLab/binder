@@ -1,6 +1,7 @@
 package wifi
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -21,6 +22,7 @@ type NanInitiateDataPathRequest struct {
 var _ parcel.Parcelable = (*NanInitiateDataPathRequest)(nil)
 
 func (s *NanInitiateDataPathRequest) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -30,7 +32,7 @@ func (s *NanInitiateDataPathRequest) MarshalParcel(
 	p.WriteInt32(s.Channel)
 	p.WriteString16(s.IfaceName)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.SecurityConfig.MarshalParcel(p); _err != nil {
+	if _err := s.SecurityConfig.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteByteArray(s.AppInfo)

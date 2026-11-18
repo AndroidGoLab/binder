@@ -1,6 +1,7 @@
 package content
 
 import (
+	"context"
 	drawable "github.com/AndroidGoLab/binder/android/graphics/drawable"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -21,14 +22,15 @@ type ClipData struct {
 var _ parcel.Parcelable = (*ClipData)(nil)
 
 func (s *ClipData) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
-	if _err := s.ClipDescription.MarshalParcel(p); _err != nil {
+	if _err := s.ClipDescription.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	if s.Icon != nil {
 		p.WriteInt32(1)
-		if _err := s.Icon.MarshalParcel(p); _err != nil {
+		if _err := s.Icon.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {
@@ -38,11 +40,11 @@ func (s *ClipData) MarshalParcel(
 	for _, _item := range s.Items {
 		parcel.WritePlainCharSequence(p, _item.Text)
 		p.WriteNullableString(_item.HtmlText)
-		p.WriteInt32(0) // null Intent
-		p.WriteInt32(0) // null IntentSender
-		p.WriteInt32(0) // null Uri
-		p.WriteInt32(0) // null ActivityInfo
-		p.WriteInt32(0) // null TextLinks
+		p.WriteInt32(0) // null android.content.Intent
+		p.WriteInt32(0) // null android.content.IntentSender
+		p.WriteInt32(0) // null android.net.Uri
+		p.WriteInt32(0) // null android.content.pm.ActivityInfo
+		p.WriteInt32(0) // null android.view.textclassifier.TextLinks
 	}
 	return nil
 }
@@ -92,7 +94,7 @@ func (s *ClipData) UnmarshalParcel(
 					return _fErr
 				}
 				if _flag != 0 {
-					return nil // non-null Intent: cannot skip
+					return nil // non-null android.content.Intent: cannot skip
 				}
 			}
 			{
@@ -101,7 +103,7 @@ func (s *ClipData) UnmarshalParcel(
 					return _fErr
 				}
 				if _flag != 0 {
-					return nil // non-null IntentSender: cannot skip
+					return nil // non-null android.content.IntentSender: cannot skip
 				}
 			}
 			{
@@ -110,7 +112,7 @@ func (s *ClipData) UnmarshalParcel(
 					return _fErr
 				}
 				if _flag != 0 {
-					return nil // non-null Uri: cannot skip
+					return nil // non-null android.net.Uri: cannot skip
 				}
 			}
 			{
@@ -119,7 +121,7 @@ func (s *ClipData) UnmarshalParcel(
 					return _fErr
 				}
 				if _flag != 0 {
-					return nil // non-null ActivityInfo: cannot skip
+					return nil // non-null android.content.pm.ActivityInfo: cannot skip
 				}
 			}
 			{
@@ -128,7 +130,7 @@ func (s *ClipData) UnmarshalParcel(
 					return _fErr
 				}
 				if _flag != 0 {
-					return nil // non-null TextLinks: cannot skip
+					return nil // non-null android.view.textclassifier.TextLinks: cannot skip
 				}
 			}
 		}

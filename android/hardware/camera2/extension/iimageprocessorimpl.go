@@ -57,11 +57,11 @@ func (p *ImageProcessorImplProxy) OnNextImageAvailable(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := outputConfigId.MarshalParcel(_data); _err != nil {
+		if _err := outputConfigId.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := image.MarshalParcel(_data); _err != nil {
+		if _err := image.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(physicalCameraId)
@@ -71,12 +71,12 @@ func (p *ImageProcessorImplProxy) OnNextImageAvailable(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := outputConfigId.MarshalParcel(_data); _err != nil {
+				if _err := outputConfigId.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := image.MarshalParcel(_data); _err != nil {
+				if _err := image.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:

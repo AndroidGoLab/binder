@@ -48,6 +48,7 @@ func newCmdAndroidHardwareWifiIWifi() *cobra.Command {
 	cmd.AddCommand(newCmdAndroidHardwareWifiIWifi_GetChip())
 	cmd.AddCommand(newCmdAndroidHardwareWifiIWifi_GetChipIds())
 	cmd.AddCommand(newCmdAndroidHardwareWifiIWifi_IsStarted())
+	cmd.AddCommand(newCmdAndroidHardwareWifiIWifi_RegisterEventCallback())
 	cmd.AddCommand(newCmdAndroidHardwareWifiIWifi_Start())
 	cmd.AddCommand(newCmdAndroidHardwareWifiIWifi_Stop())
 
@@ -186,6 +187,61 @@ func newCmdAndroidHardwareWifiIWifi_IsStarted() *cobra.Command {
 	}
 
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidHardwareWifiIWifi_RegisterEventCallback() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "register-event-callback",
+		Short: "Call RegisterEventCallback(callback IWifiEventCallback)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.hardware.wifi.IWifi")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := wifi.NewWifiProxy(svc)
+
+			flagCallbackName, err := cmd.Flags().GetString("callback")
+			if err != nil {
+				return fmt.Errorf("reading flag callback: %w", err)
+			}
+			flagCallbackBinder, err := conn.GetService(ctx, flagCallbackName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for callback: %w", flagCallbackName, err)
+			}
+			var flagCallback wifi.IWifiEventCallback = wifi.NewWifiEventCallbackProxy(flagCallbackBinder)
+
+			err = svcProxy.RegisterEventCallback(ctx, flagCallback)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callback", "", "callback (service name for IWifiEventCallback)")
+	_ = cmd.MarkFlagRequired("callback")
 
 	return cmd
 }
@@ -606,6 +662,7 @@ func newCmdAndroidHardwareWifiIWifiChip() *cobra.Command {
 	cmd.AddCommand(newCmdAndroidHardwareWifiIWifiChip_GetWifiChipCapabilities())
 	cmd.AddCommand(newCmdAndroidHardwareWifiIWifiChip_GetUsableChannels())
 	cmd.AddCommand(newCmdAndroidHardwareWifiIWifiChip_SetAfcChannelAllowance())
+	cmd.AddCommand(newCmdAndroidHardwareWifiIWifiChip_RegisterEventCallback())
 	cmd.AddCommand(newCmdAndroidHardwareWifiIWifiChip_RemoveApIface())
 	cmd.AddCommand(newCmdAndroidHardwareWifiIWifiChip_RemoveIfaceInstanceFromBridgedApIface())
 	cmd.AddCommand(newCmdAndroidHardwareWifiIWifiChip_RemoveNanIface())
@@ -615,13 +672,19 @@ func newCmdAndroidHardwareWifiIWifiChip() *cobra.Command {
 	cmd.AddCommand(newCmdAndroidHardwareWifiIWifiChip_RequestDriverDebugDump())
 	cmd.AddCommand(newCmdAndroidHardwareWifiIWifiChip_RequestFirmwareDebugDump())
 	cmd.AddCommand(newCmdAndroidHardwareWifiIWifiChip_ResetTxPowerScenario())
+	cmd.AddCommand(newCmdAndroidHardwareWifiIWifiChip_SelectTxPowerScenario())
+	cmd.AddCommand(newCmdAndroidHardwareWifiIWifiChip_SetCoexUnsafeChannels())
 	cmd.AddCommand(newCmdAndroidHardwareWifiIWifiChip_SetCountryCode())
+	cmd.AddCommand(newCmdAndroidHardwareWifiIWifiChip_SetLatencyMode())
 	cmd.AddCommand(newCmdAndroidHardwareWifiIWifiChip_SetMultiStaPrimaryConnection())
+	cmd.AddCommand(newCmdAndroidHardwareWifiIWifiChip_SetMultiStaUseCase())
 	cmd.AddCommand(newCmdAndroidHardwareWifiIWifiChip_StartLoggingToDebugRingBuffer())
 	cmd.AddCommand(newCmdAndroidHardwareWifiIWifiChip_StopLoggingToDebugRingBuffer())
 	cmd.AddCommand(newCmdAndroidHardwareWifiIWifiChip_TriggerSubsystemRestart())
 	cmd.AddCommand(newCmdAndroidHardwareWifiIWifiChip_EnableStaChannelForPeerNetwork())
+	cmd.AddCommand(newCmdAndroidHardwareWifiIWifiChip_SetMloMode())
 	cmd.AddCommand(newCmdAndroidHardwareWifiIWifiChip_CreateApOrBridgedApIface())
+	cmd.AddCommand(newCmdAndroidHardwareWifiIWifiChip_SetVoipMode())
 
 	return cmd
 }
@@ -1185,7 +1248,7 @@ func newCmdAndroidHardwareWifiIWifiChip_GetApIfaceNames() *cobra.Command {
 func newCmdAndroidHardwareWifiIWifiChip_GetAvailableModes() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "get-available-modes",
-		Short: "Call GetAvailableModes() -> []ChipMode",
+		Short: "Call GetAvailableModes() -> []IWifiChipChipMode",
 		RunE: func(cmd *cobra.Command, args []string) error {
 			ctx := context.Background()
 
@@ -1929,6 +1992,61 @@ func newCmdAndroidHardwareWifiIWifiChip_SetAfcChannelAllowance() *cobra.Command 
 	return cmd
 }
 
+func newCmdAndroidHardwareWifiIWifiChip_RegisterEventCallback() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "register-event-callback",
+		Short: "Call RegisterEventCallback(callback IWifiChipEventCallback)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.hardware.wifi.IWifiChip")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := wifi.NewWifiChipProxy(svc)
+
+			flagCallbackName, err := cmd.Flags().GetString("callback")
+			if err != nil {
+				return fmt.Errorf("reading flag callback: %w", err)
+			}
+			flagCallbackBinder, err := conn.GetService(ctx, flagCallbackName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for callback: %w", flagCallbackName, err)
+			}
+			var flagCallback wifi.IWifiChipEventCallback = wifi.NewWifiChipEventCallbackProxy(flagCallbackBinder)
+
+			err = svcProxy.RegisterEventCallback(ctx, flagCallback)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callback", "", "callback (service name for IWifiChipEventCallback)")
+	_ = cmd.MarkFlagRequired("callback")
+
+	return cmd
+}
+
 func newCmdAndroidHardwareWifiIWifiChip_RemoveApIface() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "remove-ap-iface",
@@ -2189,7 +2307,7 @@ func newCmdAndroidHardwareWifiIWifiChip_RemoveStaIface() *cobra.Command {
 func newCmdAndroidHardwareWifiIWifiChip_RequestChipDebugInfo() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "request-chip-debug-info",
-		Short: "Call RequestChipDebugInfo() -> ChipDebugInfo",
+		Short: "Call RequestChipDebugInfo() -> IWifiChipChipDebugInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
 			ctx := context.Background()
 
@@ -2358,6 +2476,120 @@ func newCmdAndroidHardwareWifiIWifiChip_ResetTxPowerScenario() *cobra.Command {
 	return cmd
 }
 
+func newCmdAndroidHardwareWifiIWifiChip_SelectTxPowerScenario() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "select-tx-power-scenario",
+		Short: "Call SelectTxPowerScenario(scenario IWifiChipTxPowerScenario)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.hardware.wifi.IWifiChip")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := wifi.NewWifiChipProxy(svc)
+
+			flagScenarioRaw, err := cmd.Flags().GetInt32("scenario")
+			if err != nil {
+				return fmt.Errorf("reading flag scenario: %w", err)
+			}
+			flagScenario := wifi.IWifiChipTxPowerScenario(flagScenarioRaw)
+
+			err = svcProxy.SelectTxPowerScenario(ctx, flagScenario)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("scenario", 0, "scenario (IWifiChipTxPowerScenario enum)")
+	_ = cmd.MarkFlagRequired("scenario")
+
+	return cmd
+}
+
+func newCmdAndroidHardwareWifiIWifiChip_SetCoexUnsafeChannels() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-coex-unsafe-channels",
+		Short: "Call SetCoexUnsafeChannels(unsafeChannels []IWifiChipCoexUnsafeChannel, restrictions int32)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.hardware.wifi.IWifiChip")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := wifi.NewWifiChipProxy(svc)
+
+			flagUnsafeChannelsJSON, err := cmd.Flags().GetString("unsafeChannels")
+			if err != nil {
+				return fmt.Errorf("reading flag unsafeChannels: %w", err)
+			}
+			var flagUnsafeChannels []wifi.IWifiChipCoexUnsafeChannel
+			if flagUnsafeChannelsJSON != "" {
+				if err := json.Unmarshal([]byte(flagUnsafeChannelsJSON), &flagUnsafeChannels); err != nil {
+					return fmt.Errorf("invalid JSON for unsafeChannels: %w", err)
+				}
+			}
+
+			flagRestrictions, err := cmd.Flags().GetInt32("restrictions")
+			if err != nil {
+				return fmt.Errorf("reading flag restrictions: %w", err)
+			}
+
+			err = svcProxy.SetCoexUnsafeChannels(ctx, flagUnsafeChannels, flagRestrictions)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("unsafeChannels", "", "unsafeChannels (JSON []IWifiChipCoexUnsafeChannel)")
+	_ = cmd.MarkFlagRequired("unsafeChannels")
+	cmd.Flags().Int32("restrictions", 0, "restrictions (int32)")
+	_ = cmd.MarkFlagRequired("restrictions")
+
+	return cmd
+}
+
 func newCmdAndroidHardwareWifiIWifiChip_SetCountryCode() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "set-country-code",
@@ -2412,6 +2644,57 @@ func newCmdAndroidHardwareWifiIWifiChip_SetCountryCode() *cobra.Command {
 	return cmd
 }
 
+func newCmdAndroidHardwareWifiIWifiChip_SetLatencyMode() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-latency-mode",
+		Short: "Call SetLatencyMode(mode IWifiChipLatencyMode)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.hardware.wifi.IWifiChip")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := wifi.NewWifiChipProxy(svc)
+
+			flagModeRaw, err := cmd.Flags().GetInt32("mode")
+			if err != nil {
+				return fmt.Errorf("reading flag mode: %w", err)
+			}
+			flagMode := wifi.IWifiChipLatencyMode(flagModeRaw)
+
+			err = svcProxy.SetLatencyMode(ctx, flagMode)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("mode", 0, "mode (IWifiChipLatencyMode enum)")
+	_ = cmd.MarkFlagRequired("mode")
+
+	return cmd
+}
+
 func newCmdAndroidHardwareWifiIWifiChip_SetMultiStaPrimaryConnection() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "set-multi-sta-primary-connection",
@@ -2458,6 +2741,57 @@ func newCmdAndroidHardwareWifiIWifiChip_SetMultiStaPrimaryConnection() *cobra.Co
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 	cmd.Flags().String("ifName", "", "ifName (string)")
 	_ = cmd.MarkFlagRequired("ifName")
+
+	return cmd
+}
+
+func newCmdAndroidHardwareWifiIWifiChip_SetMultiStaUseCase() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-multi-sta-use-case",
+		Short: "Call SetMultiStaUseCase(useCase IWifiChipMultiStaUseCase)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.hardware.wifi.IWifiChip")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := wifi.NewWifiChipProxy(svc)
+
+			flagUseCaseRaw, err := cmd.Flags().GetInt32("useCase")
+			if err != nil {
+				return fmt.Errorf("reading flag useCase: %w", err)
+			}
+			flagUseCase := wifi.IWifiChipMultiStaUseCase(flagUseCaseRaw)
+
+			err = svcProxy.SetMultiStaUseCase(ctx, flagUseCase)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("useCase", 0, "useCase (IWifiChipMultiStaUseCase enum)")
+	_ = cmd.MarkFlagRequired("useCase")
 
 	return cmd
 }
@@ -2670,6 +3004,57 @@ func newCmdAndroidHardwareWifiIWifiChip_EnableStaChannelForPeerNetwork() *cobra.
 	return cmd
 }
 
+func newCmdAndroidHardwareWifiIWifiChip_SetMloMode() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-mlo-mode",
+		Short: "Call SetMloMode(mode IWifiChipChipMloMode)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.hardware.wifi.IWifiChip")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := wifi.NewWifiChipProxy(svc)
+
+			flagModeRaw, err := cmd.Flags().GetInt32("mode")
+			if err != nil {
+				return fmt.Errorf("reading flag mode: %w", err)
+			}
+			flagMode := wifi.IWifiChipChipMloMode(flagModeRaw)
+
+			err = svcProxy.SetMloMode(ctx, flagMode)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("mode", 0, "mode (IWifiChipChipMloMode enum)")
+	_ = cmd.MarkFlagRequired("mode")
+
+	return cmd
+}
+
 func newCmdAndroidHardwareWifiIWifiChip_CreateApOrBridgedApIface() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "create-ap-or-bridged-ap-iface",
@@ -2734,6 +3119,57 @@ func newCmdAndroidHardwareWifiIWifiChip_CreateApOrBridgedApIface() *cobra.Comman
 	return cmd
 }
 
+func newCmdAndroidHardwareWifiIWifiChip_SetVoipMode() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-voip-mode",
+		Short: "Call SetVoipMode(mode IWifiChipVoipMode)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.hardware.wifi.IWifiChip")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := wifi.NewWifiChipProxy(svc)
+
+			flagModeRaw, err := cmd.Flags().GetInt32("mode")
+			if err != nil {
+				return fmt.Errorf("reading flag mode: %w", err)
+			}
+			flagMode := wifi.IWifiChipVoipMode(flagModeRaw)
+
+			err = svcProxy.SetVoipMode(ctx, flagMode)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("mode", 0, "mode (IWifiChipVoipMode enum)")
+	_ = cmd.MarkFlagRequired("mode")
+
+	return cmd
+}
+
 func newCmdAndroidHardwareWifiIWifiChipEventCallback() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "android.hardware.wifi.IWifiChipEventCallback",
@@ -2746,6 +3182,7 @@ func newCmdAndroidHardwareWifiIWifiChipEventCallback() *cobra.Command {
 	cmd.AddCommand(newCmdAndroidHardwareWifiIWifiChipEventCallback_OnDebugRingBufferDataAvailable())
 	cmd.AddCommand(newCmdAndroidHardwareWifiIWifiChipEventCallback_OnIfaceAdded())
 	cmd.AddCommand(newCmdAndroidHardwareWifiIWifiChipEventCallback_OnIfaceRemoved())
+	cmd.AddCommand(newCmdAndroidHardwareWifiIWifiChipEventCallback_OnRadioModeChange())
 
 	return cmd
 }
@@ -3096,6 +3533,62 @@ func newCmdAndroidHardwareWifiIWifiChipEventCallback_OnIfaceRemoved() *cobra.Com
 	return cmd
 }
 
+func newCmdAndroidHardwareWifiIWifiChipEventCallback_OnRadioModeChange() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-radio-mode-change",
+		Short: "Call OnRadioModeChange(radioModeInfos []IWifiChipEventCallbackRadioModeInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.hardware.wifi.IWifiChipEventCallback")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := wifi.NewWifiChipEventCallbackProxy(svc)
+
+			flagRadioModeInfosJSON, err := cmd.Flags().GetString("radioModeInfos")
+			if err != nil {
+				return fmt.Errorf("reading flag radioModeInfos: %w", err)
+			}
+			var flagRadioModeInfos []wifi.IWifiChipEventCallbackRadioModeInfo
+			if flagRadioModeInfosJSON != "" {
+				if err := json.Unmarshal([]byte(flagRadioModeInfosJSON), &flagRadioModeInfos); err != nil {
+					return fmt.Errorf("invalid JSON for radioModeInfos: %w", err)
+				}
+			}
+
+			err = svcProxy.OnRadioModeChange(ctx, flagRadioModeInfos)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("radioModeInfos", "", "radioModeInfos (JSON []IWifiChipEventCallbackRadioModeInfo)")
+	_ = cmd.MarkFlagRequired("radioModeInfos")
+
+	return cmd
+}
+
 func newCmdAndroidHardwareWifiIWifiEventCallback() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "android.hardware.wifi.IWifiEventCallback",
@@ -3312,6 +3805,7 @@ func newCmdAndroidHardwareWifiIWifiNanIface() *cobra.Command {
 	cmd.AddCommand(newCmdAndroidHardwareWifiIWifiNanIface_EnableRequest())
 	cmd.AddCommand(newCmdAndroidHardwareWifiIWifiNanIface_GetCapabilitiesRequest())
 	cmd.AddCommand(newCmdAndroidHardwareWifiIWifiNanIface_InitiateDataPathRequest())
+	cmd.AddCommand(newCmdAndroidHardwareWifiIWifiNanIface_RegisterEventCallback())
 	cmd.AddCommand(newCmdAndroidHardwareWifiIWifiNanIface_RespondToDataPathIndicationRequest())
 	cmd.AddCommand(newCmdAndroidHardwareWifiIWifiNanIface_StartPublishRequest())
 	cmd.AddCommand(newCmdAndroidHardwareWifiIWifiNanIface_StartSubscribeRequest())
@@ -3988,6 +4482,61 @@ func newCmdAndroidHardwareWifiIWifiNanIface_InitiateDataPathRequest() *cobra.Com
 	cmd.Flags().String("msg-app-info", "", "msg.AppInfo (hex bytes)")
 	cmd.Flags().String("msg-service-name-out-of-band", "", "msg.ServiceNameOutOfBand (hex bytes)")
 	cmd.Flags().Uint8("msg-discovery-session-id", 0, "msg.DiscoverySessionId (byte)")
+
+	return cmd
+}
+
+func newCmdAndroidHardwareWifiIWifiNanIface_RegisterEventCallback() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "register-event-callback",
+		Short: "Call RegisterEventCallback(callback IWifiNanIfaceEventCallback)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.hardware.wifi.IWifiNanIface")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := wifi.NewWifiNanIfaceProxy(svc)
+
+			flagCallbackName, err := cmd.Flags().GetString("callback")
+			if err != nil {
+				return fmt.Errorf("reading flag callback: %w", err)
+			}
+			flagCallbackBinder, err := conn.GetService(ctx, flagCallbackName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for callback: %w", flagCallbackName, err)
+			}
+			var flagCallback wifi.IWifiNanIfaceEventCallback = wifi.NewWifiNanIfaceEventCallbackProxy(flagCallbackBinder)
+
+			err = svcProxy.RegisterEventCallback(ctx, flagCallback)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callback", "", "callback (service name for IWifiNanIfaceEventCallback)")
+	_ = cmd.MarkFlagRequired("callback")
 
 	return cmd
 }
@@ -7830,6 +8379,7 @@ func newCmdAndroidHardwareWifiIWifiRttController() *cobra.Command {
 	cmd.AddCommand(newCmdAndroidHardwareWifiIWifiRttController_GetResponderInfo())
 	cmd.AddCommand(newCmdAndroidHardwareWifiIWifiRttController_RangeCancel())
 	cmd.AddCommand(newCmdAndroidHardwareWifiIWifiRttController_RangeRequest())
+	cmd.AddCommand(newCmdAndroidHardwareWifiIWifiRttController_RegisterEventCallback())
 	cmd.AddCommand(newCmdAndroidHardwareWifiIWifiRttController_SetLci())
 	cmd.AddCommand(newCmdAndroidHardwareWifiIWifiRttController_SetLcr())
 
@@ -8219,6 +8769,61 @@ func newCmdAndroidHardwareWifiIWifiRttController_RangeRequest() *cobra.Command {
 	_ = cmd.MarkFlagRequired("cmdId")
 	cmd.Flags().String("rttConfigs", "", "rttConfigs (JSON []RttConfig)")
 	_ = cmd.MarkFlagRequired("rttConfigs")
+
+	return cmd
+}
+
+func newCmdAndroidHardwareWifiIWifiRttController_RegisterEventCallback() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "register-event-callback",
+		Short: "Call RegisterEventCallback(callback IWifiRttControllerEventCallback)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.hardware.wifi.IWifiRttController")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := wifi.NewWifiRttControllerProxy(svc)
+
+			flagCallbackName, err := cmd.Flags().GetString("callback")
+			if err != nil {
+				return fmt.Errorf("reading flag callback: %w", err)
+			}
+			flagCallbackBinder, err := conn.GetService(ctx, flagCallbackName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for callback: %w", flagCallbackName, err)
+			}
+			var flagCallback wifi.IWifiRttControllerEventCallback = wifi.NewWifiRttControllerEventCallbackProxy(flagCallbackBinder)
+
+			err = svcProxy.RegisterEventCallback(ctx, flagCallback)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callback", "", "callback (service name for IWifiRttControllerEventCallback)")
+	_ = cmd.MarkFlagRequired("callback")
 
 	return cmd
 }
@@ -10296,8 +10901,10 @@ func newCmdAndroidHardwareWifiIWifiStaIfaceEventCallback() *cobra.Command {
 	cmd.AddCommand(newCmdAndroidHardwareWifiIWifiStaIfaceEventCallback_OnBackgroundScanFailure())
 	cmd.AddCommand(newCmdAndroidHardwareWifiIWifiStaIfaceEventCallback_OnBackgroundScanResults())
 	cmd.AddCommand(newCmdAndroidHardwareWifiIWifiStaIfaceEventCallback_OnRssiThresholdBreached())
+	cmd.AddCommand(newCmdAndroidHardwareWifiIWifiStaIfaceEventCallback_OnTwtFailure())
 	cmd.AddCommand(newCmdAndroidHardwareWifiIWifiStaIfaceEventCallback_OnTwtSessionCreate())
 	cmd.AddCommand(newCmdAndroidHardwareWifiIWifiStaIfaceEventCallback_OnTwtSessionUpdate())
+	cmd.AddCommand(newCmdAndroidHardwareWifiIWifiStaIfaceEventCallback_OnTwtSessionTeardown())
 	cmd.AddCommand(newCmdAndroidHardwareWifiIWifiStaIfaceEventCallback_OnTwtSessionStats())
 	cmd.AddCommand(newCmdAndroidHardwareWifiIWifiStaIfaceEventCallback_OnTwtSessionSuspend())
 	cmd.AddCommand(newCmdAndroidHardwareWifiIWifiStaIfaceEventCallback_OnTwtSessionResume())
@@ -10577,6 +11184,64 @@ func newCmdAndroidHardwareWifiIWifiStaIfaceEventCallback_OnRssiThresholdBreached
 	return cmd
 }
 
+func newCmdAndroidHardwareWifiIWifiStaIfaceEventCallback_OnTwtFailure() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-twt-failure",
+		Short: "Call OnTwtFailure(cmdId int32, error_ IWifiStaIfaceEventCallbackTwtErrorCode)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.hardware.wifi.IWifiStaIfaceEventCallback")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := wifi.NewWifiStaIfaceEventCallbackProxy(svc)
+
+			flagCmdId, err := cmd.Flags().GetInt32("cmdId")
+			if err != nil {
+				return fmt.Errorf("reading flag cmdId: %w", err)
+			}
+
+			flagError_Raw, err := cmd.Flags().GetInt32("error_")
+			if err != nil {
+				return fmt.Errorf("reading flag error_: %w", err)
+			}
+			flagError_ := wifi.IWifiStaIfaceEventCallbackTwtErrorCode(flagError_Raw)
+
+			err = svcProxy.OnTwtFailure(ctx, flagCmdId, flagError_)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("cmdId", 0, "cmdId (int32)")
+	_ = cmd.MarkFlagRequired("cmdId")
+	cmd.Flags().Int32("error_", 0, "error_ (IWifiStaIfaceEventCallbackTwtErrorCode enum)")
+	_ = cmd.MarkFlagRequired("error_")
+
+	return cmd
+}
+
 func newCmdAndroidHardwareWifiIWifiStaIfaceEventCallback_OnTwtSessionCreate() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "on-twt-session-create",
@@ -10613,11 +11278,8 @@ func newCmdAndroidHardwareWifiIWifiStaIfaceEventCallback_OnTwtSessionCreate() *c
 			flagTwtSession.MloLinkId, _ = cmd.Flags().GetInt32("twtSession-mlo-link-id")
 			flagTwtSession.WakeDurationUs, _ = cmd.Flags().GetInt32("twtSession-wake-duration-us")
 			flagTwtSession.WakeIntervalUs, _ = cmd.Flags().GetInt64("twtSession-wake-interval-us")
-			if _twtSession_negotiation_type, _ := cmd.Flags().GetString("twtSession-negotiation-type"); _twtSession_negotiation_type != "" {
-				if _err := json.Unmarshal([]byte(_twtSession_negotiation_type), &flagTwtSession.NegotiationType); _err != nil {
-					return fmt.Errorf("invalid JSON for twtSession-negotiation-type: %w", _err)
-				}
-			}
+			_twtSession_negotiation_type, _ := cmd.Flags().GetInt32("twtSession-negotiation-type")
+			flagTwtSession.NegotiationType = wifi.TwtSessionTwtNegotiationType(_twtSession_negotiation_type)
 			flagTwtSession.IsTriggerEnabled, _ = cmd.Flags().GetBool("twtSession-is-trigger-enabled")
 			flagTwtSession.IsAnnounced, _ = cmd.Flags().GetBool("twtSession-is-announced")
 			flagTwtSession.IsImplicit, _ = cmd.Flags().GetBool("twtSession-is-implicit")
@@ -10645,7 +11307,7 @@ func newCmdAndroidHardwareWifiIWifiStaIfaceEventCallback_OnTwtSessionCreate() *c
 	cmd.Flags().Int32("twtSession-mlo-link-id", 0, "twtSession.MloLinkId (int32)")
 	cmd.Flags().Int32("twtSession-wake-duration-us", 0, "twtSession.WakeDurationUs (int32)")
 	cmd.Flags().Int64("twtSession-wake-interval-us", 0, "twtSession.WakeIntervalUs (int64)")
-	cmd.Flags().String("twtSession-negotiation-type", "", "twtSession.NegotiationType (JSON)")
+	cmd.Flags().Int32("twtSession-negotiation-type", 0, "twtSession.NegotiationType (enum)")
 	cmd.Flags().Bool("twtSession-is-trigger-enabled", false, "twtSession.IsTriggerEnabled (bool)")
 	cmd.Flags().Bool("twtSession-is-announced", false, "twtSession.IsAnnounced (bool)")
 	cmd.Flags().Bool("twtSession-is-implicit", false, "twtSession.IsImplicit (bool)")
@@ -10693,11 +11355,8 @@ func newCmdAndroidHardwareWifiIWifiStaIfaceEventCallback_OnTwtSessionUpdate() *c
 			flagTwtSession.MloLinkId, _ = cmd.Flags().GetInt32("twtSession-mlo-link-id")
 			flagTwtSession.WakeDurationUs, _ = cmd.Flags().GetInt32("twtSession-wake-duration-us")
 			flagTwtSession.WakeIntervalUs, _ = cmd.Flags().GetInt64("twtSession-wake-interval-us")
-			if _twtSession_negotiation_type, _ := cmd.Flags().GetString("twtSession-negotiation-type"); _twtSession_negotiation_type != "" {
-				if _err := json.Unmarshal([]byte(_twtSession_negotiation_type), &flagTwtSession.NegotiationType); _err != nil {
-					return fmt.Errorf("invalid JSON for twtSession-negotiation-type: %w", _err)
-				}
-			}
+			_twtSession_negotiation_type, _ := cmd.Flags().GetInt32("twtSession-negotiation-type")
+			flagTwtSession.NegotiationType = wifi.TwtSessionTwtNegotiationType(_twtSession_negotiation_type)
 			flagTwtSession.IsTriggerEnabled, _ = cmd.Flags().GetBool("twtSession-is-trigger-enabled")
 			flagTwtSession.IsAnnounced, _ = cmd.Flags().GetBool("twtSession-is-announced")
 			flagTwtSession.IsImplicit, _ = cmd.Flags().GetBool("twtSession-is-implicit")
@@ -10725,7 +11384,7 @@ func newCmdAndroidHardwareWifiIWifiStaIfaceEventCallback_OnTwtSessionUpdate() *c
 	cmd.Flags().Int32("twtSession-mlo-link-id", 0, "twtSession.MloLinkId (int32)")
 	cmd.Flags().Int32("twtSession-wake-duration-us", 0, "twtSession.WakeDurationUs (int32)")
 	cmd.Flags().Int64("twtSession-wake-interval-us", 0, "twtSession.WakeIntervalUs (int64)")
-	cmd.Flags().String("twtSession-negotiation-type", "", "twtSession.NegotiationType (JSON)")
+	cmd.Flags().Int32("twtSession-negotiation-type", 0, "twtSession.NegotiationType (enum)")
 	cmd.Flags().Bool("twtSession-is-trigger-enabled", false, "twtSession.IsTriggerEnabled (bool)")
 	cmd.Flags().Bool("twtSession-is-announced", false, "twtSession.IsAnnounced (bool)")
 	cmd.Flags().Bool("twtSession-is-implicit", false, "twtSession.IsImplicit (bool)")
@@ -10733,6 +11392,71 @@ func newCmdAndroidHardwareWifiIWifiStaIfaceEventCallback_OnTwtSessionUpdate() *c
 	cmd.Flags().Bool("twtSession-is-updatable", false, "twtSession.IsUpdatable (bool)")
 	cmd.Flags().Bool("twtSession-is-suspendable", false, "twtSession.IsSuspendable (bool)")
 	cmd.Flags().Bool("twtSession-is-responder-pm-mode-enabled", false, "twtSession.IsResponderPmModeEnabled (bool)")
+
+	return cmd
+}
+
+func newCmdAndroidHardwareWifiIWifiStaIfaceEventCallback_OnTwtSessionTeardown() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-twt-session-teardown",
+		Short: "Call OnTwtSessionTeardown(cmdId int32, twtSessionId int32, reasonCode IWifiStaIfaceEventCallbackTwtTeardownReasonCode)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.hardware.wifi.IWifiStaIfaceEventCallback")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := wifi.NewWifiStaIfaceEventCallbackProxy(svc)
+
+			flagCmdId, err := cmd.Flags().GetInt32("cmdId")
+			if err != nil {
+				return fmt.Errorf("reading flag cmdId: %w", err)
+			}
+
+			flagTwtSessionId, err := cmd.Flags().GetInt32("twtSessionId")
+			if err != nil {
+				return fmt.Errorf("reading flag twtSessionId: %w", err)
+			}
+
+			flagReasonCodeRaw, err := cmd.Flags().GetInt32("reasonCode")
+			if err != nil {
+				return fmt.Errorf("reading flag reasonCode: %w", err)
+			}
+			flagReasonCode := wifi.IWifiStaIfaceEventCallbackTwtTeardownReasonCode(flagReasonCodeRaw)
+
+			err = svcProxy.OnTwtSessionTeardown(ctx, flagCmdId, flagTwtSessionId, flagReasonCode)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("cmdId", 0, "cmdId (int32)")
+	_ = cmd.MarkFlagRequired("cmdId")
+	cmd.Flags().Int32("twtSessionId", 0, "twtSessionId (int32)")
+	_ = cmd.MarkFlagRequired("twtSessionId")
+	cmd.Flags().Int32("reasonCode", 0, "reasonCode (IWifiStaIfaceEventCallbackTwtTeardownReasonCode enum)")
+	_ = cmd.MarkFlagRequired("reasonCode")
 
 	return cmd
 }

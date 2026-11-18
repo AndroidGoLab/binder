@@ -1,6 +1,7 @@
 package telephony
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -12,6 +13,7 @@ type DomainSelectionServiceSelectionAttributes struct {
 var _ parcel.Parcelable = (*DomainSelectionServiceSelectionAttributes)(nil)
 
 func (s *DomainSelectionServiceSelectionAttributes) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

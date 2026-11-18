@@ -10,44 +10,74 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: "off"
           transaction_code_offset: 1
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: "on"
           transaction_code_offset: 2
           params:
             - name: timeoutMs
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: callback
               type:
                 name: IVibratorCallback
+                binding:
+                    canonical: android.hardware.vibrator.IVibratorCallback
+                    package: android.hardware.vibrator
+                    type: IVibratorCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: perform
           transaction_code_offset: 3
           params:
             - name: effect
               type:
                 name: Effect
+                binding:
+                    canonical: android.hardware.vibrator.Effect
+                    package: android.hardware.vibrator
+                    type: Effect
               direction: in
             - name: strength
               type:
                 name: EffectStrength
+                binding:
+                    canonical: android.hardware.vibrator.EffectStrength
+                    package: android.hardware.vibrator
+                    type: EffectStrength
               direction: in
             - name: callback
               type:
                 name: IVibratorCallback
+                binding:
+                    canonical: android.hardware.vibrator.IVibratorCallback
+                    package: android.hardware.vibrator
+                    type: IVibratorCallback
               direction: in
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: getSupportedEffects
           transaction_code_offset: 4
           return_type:
             name: Effect
+            binding:
+                canonical: android.hardware.vibrator.Effect
+                package: android.hardware.vibrator
+                type: Effect
             is_array: true
         - name: setAmplitude
           transaction_code_offset: 5
@@ -55,30 +85,46 @@ interfaces:
             - name: amplitude
               type:
                 name: float
+                binding:
+                    canonical: float
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setExternalControl
           transaction_code_offset: 6
           params:
             - name: enabled
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getCompositionDelayMax
           transaction_code_offset: 7
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: getCompositionSizeMax
           transaction_code_offset: 8
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: getSupportedPrimitives
           transaction_code_offset: 9
           return_type:
             name: CompositePrimitive
+            binding:
+                canonical: android.hardware.vibrator.CompositePrimitive
+                package: android.hardware.vibrator
+                type: CompositePrimitive
             is_array: true
         - name: getPrimitiveDuration
           transaction_code_offset: 10
@@ -86,26 +132,46 @@ interfaces:
             - name: primitive
               type:
                 name: CompositePrimitive
+                binding:
+                    canonical: android.hardware.vibrator.CompositePrimitive
+                    package: android.hardware.vibrator
+                    type: CompositePrimitive
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: compose
           transaction_code_offset: 11
           params:
             - name: composite
               type:
                 name: CompositeEffect
+                binding:
+                    canonical: android.hardware.vibrator.CompositeEffect
+                    package: android.hardware.vibrator
+                    type: CompositeEffect
                 is_array: true
               direction: in
             - name: callback
               type:
                 name: IVibratorCallback
+                binding:
+                    canonical: android.hardware.vibrator.IVibratorCallback
+                    package: android.hardware.vibrator
+                    type: IVibratorCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getSupportedAlwaysOnEffects
           transaction_code_offset: 12
           return_type:
             name: Effect
+            binding:
+                canonical: android.hardware.vibrator.Effect
+                package: android.hardware.vibrator
+                type: Effect
             is_array: true
         - name: alwaysOnEnable
           transaction_code_offset: 13
@@ -113,59 +179,93 @@ interfaces:
             - name: id
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: effect
               type:
                 name: Effect
+                binding:
+                    canonical: android.hardware.vibrator.Effect
+                    package: android.hardware.vibrator
+                    type: Effect
               direction: in
             - name: strength
               type:
                 name: EffectStrength
+                binding:
+                    canonical: android.hardware.vibrator.EffectStrength
+                    package: android.hardware.vibrator
+                    type: EffectStrength
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: alwaysOnDisable
           transaction_code_offset: 14
           params:
             - name: id
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getResonantFrequency
           transaction_code_offset: 15
           return_type:
             name: float
+            binding:
+                canonical: float
         - name: getQFactor
           transaction_code_offset: 16
           return_type:
             name: float
+            binding:
+                canonical: float
         - name: getFrequencyResolution
           transaction_code_offset: 17
           return_type:
             name: float
+            binding:
+                canonical: float
         - name: getFrequencyMinimum
           transaction_code_offset: 18
           return_type:
             name: float
+            binding:
+                canonical: float
         - name: getBandwidthAmplitudeMap
           transaction_code_offset: 19
           return_type:
             name: float
+            binding:
+                canonical: float
             is_array: true
         - name: getPwlePrimitiveDurationMax
           transaction_code_offset: 20
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: getPwleCompositionSizeMax
           transaction_code_offset: 21
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: getSupportedBraking
           transaction_code_offset: 22
           return_type:
             name: Braking
+            binding:
+                canonical: android.hardware.vibrator.Braking
+                package: android.hardware.vibrator
+                type: Braking
             is_array: true
         - name: composePwle
           transaction_code_offset: 23
@@ -173,14 +273,24 @@ interfaces:
             - name: composite
               type:
                 name: PrimitivePwle
+                binding:
+                    canonical: android.hardware.vibrator.PrimitivePwle
+                    package: android.hardware.vibrator
+                    type: PrimitivePwle
                 is_array: true
               direction: in
             - name: callback
               type:
                 name: IVibratorCallback
+                binding:
+                    canonical: android.hardware.vibrator.IVibratorCallback
+                    package: android.hardware.vibrator
+                    type: IVibratorCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       constants:
         - name: CAP_ON_CALLBACK
           type: int
@@ -225,6 +335,8 @@ interfaces:
           oneway: true
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
     - name: IVibratorManager
@@ -234,10 +346,14 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: getVibratorIds
           transaction_code_offset: 1
           return_type:
             name: int
+            binding:
+                canonical: int
             is_array: true
         - name: getVibrator
           transaction_code_offset: 2
@@ -245,32 +361,50 @@ interfaces:
             - name: vibratorId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: IVibrator
+            binding:
+                canonical: android.hardware.vibrator.IVibrator
+                package: android.hardware.vibrator
+                type: IVibrator
         - name: prepareSynced
           transaction_code_offset: 3
           params:
             - name: vibratorIds
               type:
                 name: int
+                binding:
+                    canonical: int
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: triggerSynced
           transaction_code_offset: 4
           params:
             - name: callback
               type:
                 name: IVibratorCallback
+                binding:
+                    canonical: android.hardware.vibrator.IVibratorCallback
+                    package: android.hardware.vibrator
+                    type: IVibratorCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: cancelSynced
           transaction_code_offset: 5
           return_type:
             name: void
+            binding:
+                canonical: void
       constants:
         - name: CAP_SYNC
           type: int
@@ -304,18 +438,28 @@ parcelables:
         - name: startAmplitude
           type:
             name: float
+            binding:
+                canonical: float
         - name: startFrequency
           type:
             name: float
+            binding:
+                canonical: float
         - name: endAmplitude
           type:
             name: float
+            binding:
+                canonical: float
         - name: endFrequency
           type:
             name: float
+            binding:
+                canonical: float
         - name: duration
           type:
             name: int
+            binding:
+                canonical: int
       annotations:
         - VintfStability
     - name: BrakingPwle
@@ -323,9 +467,15 @@ parcelables:
         - name: braking
           type:
             name: Braking
+            binding:
+                canonical: android.hardware.vibrator.Braking
+                package: android.hardware.vibrator
+                type: Braking
         - name: duration
           type:
             name: int
+            binding:
+                canonical: int
       annotations:
         - VintfStability
     - name: CompositeEffect
@@ -333,13 +483,21 @@ parcelables:
         - name: delayMs
           type:
             name: int
+            binding:
+                canonical: int
         - name: primitive
           type:
             name: CompositePrimitive
+            binding:
+                canonical: android.hardware.vibrator.CompositePrimitive
+                package: android.hardware.vibrator
+                type: CompositePrimitive
           default_value: CompositePrimitive.NOOP
         - name: scale
           type:
             name: float
+            binding:
+                canonical: float
       annotations:
         - VintfStability
 enums:
@@ -439,14 +597,31 @@ enums:
       annotations:
         - VintfStability
         - Backing
+    - name: PrimitivePwle.Tag
+      backing_type: int
+      values:
+        - name: active
+          value: ""
+        - name: braking
+          value: ""
 unions:
     - name: PrimitivePwle
       fields:
         - name: active
           type:
             name: ActivePwle
+            binding:
+                canonical: android.hardware.vibrator.ActivePwle
+                package: android.hardware.vibrator
+                type: ActivePwle
         - name: braking
           type:
             name: BrakingPwle
+            binding:
+                canonical: android.hardware.vibrator.BrakingPwle
+                package: android.hardware.vibrator
+                type: BrakingPwle
+      nested_types:
+        - PrimitivePwle.Tag
       annotations:
         - VintfStability

@@ -1,6 +1,7 @@
 package data
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -33,6 +34,7 @@ const (
 var _ parcel.Parcelable = (*QosFilter)(nil)
 
 func (s *QosFilter) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -56,7 +58,7 @@ func (s *QosFilter) MarshalParcel(
 		p.WriteInt32(0)
 	} else {
 		p.WriteInt32(1)
-		if _err := s.LocalPort.MarshalParcel(p); _err != nil {
+		if _err := s.LocalPort.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	}
@@ -64,21 +66,21 @@ func (s *QosFilter) MarshalParcel(
 		p.WriteInt32(0)
 	} else {
 		p.WriteInt32(1)
-		if _err := s.RemotePort.MarshalParcel(p); _err != nil {
+		if _err := s.RemotePort.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	}
 	p.WritePaddedByte(s.Protocol)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.Tos.MarshalParcel(p); _err != nil {
+	if _err := s.Tos.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.FlowLabel.MarshalParcel(p); _err != nil {
+	if _err := s.FlowLabel.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.Spi.MarshalParcel(p); _err != nil {
+	if _err := s.Spi.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WritePaddedByte(s.Direction)

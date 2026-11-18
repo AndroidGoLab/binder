@@ -86,6 +86,7 @@ func (p *AppClipsServiceProxy) CanLaunchCaptureContentActivityForNote(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -132,6 +133,7 @@ func (p *AppClipsServiceProxy) CanLaunchCaptureContentActivityForNoteInternal(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 

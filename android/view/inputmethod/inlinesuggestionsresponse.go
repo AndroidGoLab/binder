@@ -1,6 +1,7 @@
 package inputmethod
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -12,6 +13,7 @@ type InlineSuggestionsResponse struct {
 var _ parcel.Parcelable = (*InlineSuggestionsResponse)(nil)
 
 func (s *InlineSuggestionsResponse) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(-1) // null InlineSuggestions

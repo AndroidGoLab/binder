@@ -1,6 +1,7 @@
 package window
 
 import (
+	"context"
 	types "github.com/AndroidGoLab/binder/android/content/types"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -23,10 +24,11 @@ type TaskSnapshot struct {
 var _ parcel.Parcelable = (*TaskSnapshot)(nil)
 
 func (s *TaskSnapshot) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt64(s.Id)
-	if _err := s.ComponentName.MarshalParcel(p); _err != nil {
+	if _err := s.ComponentName.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(0) // null Snapshot

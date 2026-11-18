@@ -539,6 +539,7 @@ func (p *SupplicantStaNetworkProxy) GetAuthAlg(
 		return _result, _err
 	}
 	_result = AuthAlgMask(_raw)
+
 	return _result, nil
 }
 
@@ -569,6 +570,7 @@ func (p *SupplicantStaNetworkProxy) GetBssid(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -599,6 +601,7 @@ func (p *SupplicantStaNetworkProxy) GetEapAltSubjectMatch(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -629,6 +632,7 @@ func (p *SupplicantStaNetworkProxy) GetEapAnonymousIdentity(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -659,6 +663,7 @@ func (p *SupplicantStaNetworkProxy) GetEapCACert(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -689,6 +694,7 @@ func (p *SupplicantStaNetworkProxy) GetEapCAPath(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -719,6 +725,7 @@ func (p *SupplicantStaNetworkProxy) GetEapClientCert(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -749,6 +756,7 @@ func (p *SupplicantStaNetworkProxy) GetEapDomainSuffixMatch(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -779,6 +787,7 @@ func (p *SupplicantStaNetworkProxy) GetEapEngine(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -809,6 +818,7 @@ func (p *SupplicantStaNetworkProxy) GetEapEngineId(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -839,6 +849,7 @@ func (p *SupplicantStaNetworkProxy) GetEapIdentity(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -870,6 +881,7 @@ func (p *SupplicantStaNetworkProxy) GetEapMethod(
 		return _result, _err
 	}
 	_result = EapMethod(_raw)
+
 	return _result, nil
 }
 
@@ -900,6 +912,7 @@ func (p *SupplicantStaNetworkProxy) GetEapPassword(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -931,6 +944,7 @@ func (p *SupplicantStaNetworkProxy) GetEapPhase2Method(
 		return _result, _err
 	}
 	_result = EapPhase2Method(_raw)
+
 	return _result, nil
 }
 
@@ -961,6 +975,7 @@ func (p *SupplicantStaNetworkProxy) GetEapPrivateKeyId(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -991,6 +1006,7 @@ func (p *SupplicantStaNetworkProxy) GetEapSubjectMatch(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1021,6 +1037,7 @@ func (p *SupplicantStaNetworkProxy) GetEdmg(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1052,6 +1069,7 @@ func (p *SupplicantStaNetworkProxy) GetGroupCipher(
 		return _result, _err
 	}
 	_result = GroupCipherMask(_raw)
+
 	return _result, nil
 }
 
@@ -1083,6 +1101,7 @@ func (p *SupplicantStaNetworkProxy) GetGroupMgmtCipher(
 		return _result, _err
 	}
 	_result = GroupMgmtCipherMask(_raw)
+
 	return _result, nil
 }
 
@@ -1113,6 +1132,7 @@ func (p *SupplicantStaNetworkProxy) GetId(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1143,6 +1163,7 @@ func (p *SupplicantStaNetworkProxy) GetIdStr(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1173,6 +1194,7 @@ func (p *SupplicantStaNetworkProxy) GetInterfaceName(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1204,6 +1226,7 @@ func (p *SupplicantStaNetworkProxy) GetKeyMgmt(
 		return _result, _err
 	}
 	_result = KeyMgmtMask(_raw)
+
 	return _result, nil
 }
 
@@ -1235,6 +1258,7 @@ func (p *SupplicantStaNetworkProxy) GetOcsp(
 		return _result, _err
 	}
 	_result = OcspType(_raw)
+
 	return _result, nil
 }
 
@@ -1266,6 +1290,7 @@ func (p *SupplicantStaNetworkProxy) GetPairwiseCipher(
 		return _result, _err
 	}
 	_result = PairwiseCipherMask(_raw)
+
 	return _result, nil
 }
 
@@ -1297,6 +1322,7 @@ func (p *SupplicantStaNetworkProxy) GetProto(
 		return _result, _err
 	}
 	_result = ProtoMask(_raw)
+
 	return _result, nil
 }
 
@@ -1327,6 +1353,7 @@ func (p *SupplicantStaNetworkProxy) GetPsk(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1357,6 +1384,7 @@ func (p *SupplicantStaNetworkProxy) GetPskPassphrase(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1387,6 +1415,7 @@ func (p *SupplicantStaNetworkProxy) GetRequirePmf(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1417,6 +1446,7 @@ func (p *SupplicantStaNetworkProxy) GetSaePassword(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1447,6 +1477,7 @@ func (p *SupplicantStaNetworkProxy) GetSaePasswordId(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1477,6 +1508,7 @@ func (p *SupplicantStaNetworkProxy) GetScanSsid(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1507,6 +1539,7 @@ func (p *SupplicantStaNetworkProxy) GetSsid(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1538,6 +1571,7 @@ func (p *SupplicantStaNetworkProxy) GetType(
 		return _result, _err
 	}
 	_result = IfaceType(_raw)
+
 	return _result, nil
 }
 
@@ -1568,6 +1602,7 @@ func (p *SupplicantStaNetworkProxy) GetWapiCertSuite(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1614,6 +1649,7 @@ func (p *SupplicantStaNetworkProxy) GetWepKey(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1644,6 +1680,7 @@ func (p *SupplicantStaNetworkProxy) GetWepTxKeyIdx(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1674,6 +1711,7 @@ func (p *SupplicantStaNetworkProxy) GetWpsNfcConfigurationToken(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1682,6 +1720,10 @@ func (p *SupplicantStaNetworkProxy) RegisterCallback(
 	callback ISupplicantStaNetworkCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISupplicantStaNetwork)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISupplicantStaNetwork, MethodISupplicantStaNetworkRegisterCallback)
@@ -1689,13 +1731,17 @@ func (p *SupplicantStaNetworkProxy) RegisterCallback(
 		"Landroid/hardware/wifi/supplicant/ISupplicantStaNetworkCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -1710,6 +1756,11 @@ func (p *SupplicantStaNetworkProxy) RegisterCallback(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1832,7 +1883,7 @@ func (p *SupplicantStaNetworkProxy) SendNetworkEapSimGsmAuthResponse(
 			_data.WriteInt32(int32(len(params)))
 			for _, _item := range params {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1848,7 +1899,7 @@ func (p *SupplicantStaNetworkProxy) SendNetworkEapSimGsmAuthResponse(
 					_data.WriteInt32(int32(len(params)))
 					for _, _item := range params {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -1913,7 +1964,7 @@ func (p *SupplicantStaNetworkProxy) SendNetworkEapSimUmtsAuthResponse(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := params.MarshalParcel(_data); _err != nil {
+		if _err := params.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -1922,7 +1973,7 @@ func (p *SupplicantStaNetworkProxy) SendNetworkEapSimUmtsAuthResponse(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := params.MarshalParcel(_data); _err != nil {
+				if _err := params.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -2083,7 +2134,7 @@ func (p *SupplicantStaNetworkProxy) SetDppKeys(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := keys.MarshalParcel(_data); _err != nil {
+		if _err := keys.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -2092,7 +2143,7 @@ func (p *SupplicantStaNetworkProxy) SetDppKeys(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := keys.MarshalParcel(_data); _err != nil {
+				if _err := keys.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -3846,7 +3897,7 @@ func (p *SupplicantStaNetworkProxy) SetVendorData(
 			_data.WriteInt32(int32(len(vendorData)))
 			for _, _item := range vendorData {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -3862,7 +3913,7 @@ func (p *SupplicantStaNetworkProxy) SetVendorData(
 					_data.WriteInt32(int32(len(vendorData)))
 					for _, _item := range vendorData {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -4356,19 +4407,32 @@ func (s *SupplicantStaNetworkStub) OnTransaction(
 	case TransactionISupplicantStaNetworkRegisterCallback:
 		var _arg_callback ISupplicantStaNetworkCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewSupplicantStaNetworkCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewSupplicantStaNetworkCallbackProxy(_callbackBinder)
+			}
 		}
 		_err := s.Impl.RegisterCallback(ctx, _arg_callback)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionISupplicantStaNetworkSelect:
 		_err := s.Impl.Select(ctx)

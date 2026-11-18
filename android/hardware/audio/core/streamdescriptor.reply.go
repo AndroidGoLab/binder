@@ -1,6 +1,7 @@
 package core
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -19,17 +20,18 @@ type StreamDescriptorReply struct {
 var _ parcel.Parcelable = (*StreamDescriptorReply)(nil)
 
 func (s *StreamDescriptorReply) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(s.Status)
 	p.WriteInt32(s.FmqByteCount)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.Observable.MarshalParcel(p); _err != nil {
+	if _err := s.Observable.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.Hardware.MarshalParcel(p); _err != nil {
+	if _err := s.Hardware.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(s.LatencyMs)

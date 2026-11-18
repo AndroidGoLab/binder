@@ -3,12 +3,11 @@ package aidl
 import (
 	"context"
 	"fmt"
-	net "github.com/AndroidGoLab/binder/android/net"
-	telephony "github.com/AndroidGoLab/binder/android/telephony"
+	netTypes "github.com/AndroidGoLab/binder/android/net/types"
 	ims "github.com/AndroidGoLab/binder/android/telephony/ims"
 	"github.com/AndroidGoLab/binder/binder"
 	internal "github.com/AndroidGoLab/binder/com/android/ims/internal_"
-	internalTelephony "github.com/AndroidGoLab/binder/com/android/internal_/telephony"
+	types "github.com/AndroidGoLab/binder/com/android/internal_/telephony/types"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -72,14 +71,14 @@ type IImsRcsController interface {
 	AsBinder() binder.IBinder
 	RegisterImsRegistrationCallback(ctx context.Context, subId int32, c IImsRegistrationCallback) error
 	UnregisterImsRegistrationCallback(ctx context.Context, subId int32, c IImsRegistrationCallback) error
-	GetImsRcsRegistrationState(ctx context.Context, subId int32, consumer telephony.IIntegerConsumer) error
-	GetImsRcsRegistrationTransportType(ctx context.Context, subId int32, consumer telephony.IIntegerConsumer) error
+	GetImsRcsRegistrationState(ctx context.Context, subId int32, consumer types.IIntegerConsumer) error
+	GetImsRcsRegistrationTransportType(ctx context.Context, subId int32, consumer types.IIntegerConsumer) error
 	RegisterRcsAvailabilityCallback(ctx context.Context, subId int32, c IImsCapabilityCallback) error
 	UnregisterRcsAvailabilityCallback(ctx context.Context, subId int32, c IImsCapabilityCallback) error
 	IsCapable(ctx context.Context, subId int32, capability int32, radioTech int32) (bool, error)
 	IsAvailable(ctx context.Context, subId int32, capability int32, radioTech int32) (bool, error)
-	RequestCapabilities(ctx context.Context, subId int32, contactNumbers []net.Uri, c IRcsUceControllerCallback) error
-	RequestAvailability(ctx context.Context, subId int32, contactNumber net.Uri, c IRcsUceControllerCallback) error
+	RequestCapabilities(ctx context.Context, subId int32, contactNumbers []netTypes.Uri, c IRcsUceControllerCallback) error
+	RequestAvailability(ctx context.Context, subId int32, contactNumber netTypes.Uri, c IRcsUceControllerCallback) error
 	GetUcePublishState(ctx context.Context, subId int32) (int32, error)
 	IsUceSettingEnabled(ctx context.Context, subId int32) (bool, error)
 	SetUceSettingEnabled(ctx context.Context, subId int32, isEnabled bool) error
@@ -89,8 +88,8 @@ type IImsRcsController interface {
 	CreateSipDelegate(ctx context.Context, subId int32, request ims.DelegateRequest, packageName string, delegateState ISipDelegateConnectionStateCallback, delegateMessage ISipDelegateMessageCallback) error
 	DestroySipDelegate(ctx context.Context, subId int32, connection ISipDelegate, reason int32) error
 	TriggerNetworkRegistration(ctx context.Context, subId int32, connection ISipDelegate, sipCode int32, sipReason string) error
-	RegisterSipDialogStateCallback(ctx context.Context, subId int32, cb internalTelephony.ISipDialogStateCallback) error
-	UnregisterSipDialogStateCallback(ctx context.Context, subId int32, cb internalTelephony.ISipDialogStateCallback) error
+	RegisterSipDialogStateCallback(ctx context.Context, subId int32, cb types.ISipDialogStateCallback) error
+	UnregisterSipDialogStateCallback(ctx context.Context, subId int32, cb types.ISipDialogStateCallback) error
 	RegisterRcsFeatureCallback(ctx context.Context, slotId int32, callback internal.IImsServiceFeatureCallback) error
 	UnregisterImsFeatureCallback(ctx context.Context, callback internal.IImsServiceFeatureCallback) error
 }
@@ -117,6 +116,10 @@ func (p *ImsRcsControllerProxy) RegisterImsRegistrationCallback(
 	c IImsRegistrationCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImsRcsController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsRcsController, MethodIImsRcsControllerRegisterImsRegistrationCallback)
@@ -126,7 +129,9 @@ func (p *ImsRcsControllerProxy) RegisterImsRegistrationCallback(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(subId)
-		binder.WriteBinderToParcel(ctx, _data, c.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(c), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -134,7 +139,9 @@ func (p *ImsRcsControllerProxy) RegisterImsRegistrationCallback(
 			case 0:
 				_data.WriteInt32(subId)
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, c.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(c), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -149,6 +156,11 @@ func (p *ImsRcsControllerProxy) RegisterImsRegistrationCallback(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -163,6 +175,10 @@ func (p *ImsRcsControllerProxy) UnregisterImsRegistrationCallback(
 	c IImsRegistrationCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImsRcsController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsRcsController, MethodIImsRcsControllerUnregisterImsRegistrationCallback)
@@ -172,7 +188,9 @@ func (p *ImsRcsControllerProxy) UnregisterImsRegistrationCallback(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(subId)
-		binder.WriteBinderToParcel(ctx, _data, c.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(c), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -180,7 +198,9 @@ func (p *ImsRcsControllerProxy) UnregisterImsRegistrationCallback(
 			case 0:
 				_data.WriteInt32(subId)
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, c.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(c), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -195,6 +215,11 @@ func (p *ImsRcsControllerProxy) UnregisterImsRegistrationCallback(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -206,19 +231,25 @@ func (p *ImsRcsControllerProxy) UnregisterImsRegistrationCallback(
 func (p *ImsRcsControllerProxy) GetImsRcsRegistrationState(
 	ctx context.Context,
 	subId int32,
-	consumer telephony.IIntegerConsumer,
+	consumer types.IIntegerConsumer,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImsRcsController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsRcsController, MethodIImsRcsControllerGetImsRcsRegistrationState)
 	_compiledDescs := []string{
 		"I",
-		"Landroid/telephony/IIntegerConsumer;",
+		"Lcom/android/internal/telephony/IIntegerConsumer;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(subId)
-		binder.WriteBinderToParcel(ctx, _data, consumer.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(consumer), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -226,7 +257,9 @@ func (p *ImsRcsControllerProxy) GetImsRcsRegistrationState(
 			case 0:
 				_data.WriteInt32(subId)
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, consumer.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(consumer), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -241,6 +274,11 @@ func (p *ImsRcsControllerProxy) GetImsRcsRegistrationState(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -252,19 +290,25 @@ func (p *ImsRcsControllerProxy) GetImsRcsRegistrationState(
 func (p *ImsRcsControllerProxy) GetImsRcsRegistrationTransportType(
 	ctx context.Context,
 	subId int32,
-	consumer telephony.IIntegerConsumer,
+	consumer types.IIntegerConsumer,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImsRcsController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsRcsController, MethodIImsRcsControllerGetImsRcsRegistrationTransportType)
 	_compiledDescs := []string{
 		"I",
-		"Landroid/telephony/IIntegerConsumer;",
+		"Lcom/android/internal/telephony/IIntegerConsumer;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(subId)
-		binder.WriteBinderToParcel(ctx, _data, consumer.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(consumer), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -272,7 +316,9 @@ func (p *ImsRcsControllerProxy) GetImsRcsRegistrationTransportType(
 			case 0:
 				_data.WriteInt32(subId)
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, consumer.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(consumer), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -287,6 +333,11 @@ func (p *ImsRcsControllerProxy) GetImsRcsRegistrationTransportType(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -301,6 +352,10 @@ func (p *ImsRcsControllerProxy) RegisterRcsAvailabilityCallback(
 	c IImsCapabilityCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImsRcsController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsRcsController, MethodIImsRcsControllerRegisterRcsAvailabilityCallback)
@@ -310,7 +365,9 @@ func (p *ImsRcsControllerProxy) RegisterRcsAvailabilityCallback(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(subId)
-		binder.WriteBinderToParcel(ctx, _data, c.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(c), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -318,7 +375,9 @@ func (p *ImsRcsControllerProxy) RegisterRcsAvailabilityCallback(
 			case 0:
 				_data.WriteInt32(subId)
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, c.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(c), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -333,6 +392,11 @@ func (p *ImsRcsControllerProxy) RegisterRcsAvailabilityCallback(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -347,6 +411,10 @@ func (p *ImsRcsControllerProxy) UnregisterRcsAvailabilityCallback(
 	c IImsCapabilityCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImsRcsController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsRcsController, MethodIImsRcsControllerUnregisterRcsAvailabilityCallback)
@@ -356,7 +424,9 @@ func (p *ImsRcsControllerProxy) UnregisterRcsAvailabilityCallback(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(subId)
-		binder.WriteBinderToParcel(ctx, _data, c.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(c), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -364,7 +434,9 @@ func (p *ImsRcsControllerProxy) UnregisterRcsAvailabilityCallback(
 			case 0:
 				_data.WriteInt32(subId)
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, c.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(c), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -379,6 +451,11 @@ func (p *ImsRcsControllerProxy) UnregisterRcsAvailabilityCallback(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -440,6 +517,7 @@ func (p *ImsRcsControllerProxy) IsCapable(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -496,17 +574,22 @@ func (p *ImsRcsControllerProxy) IsAvailable(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
 func (p *ImsRcsControllerProxy) RequestCapabilities(
 	ctx context.Context,
 	subId int32,
-	contactNumbers []net.Uri,
+	contactNumbers []netTypes.Uri,
 	c IRcsUceControllerCallback,
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImsRcsController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsRcsController, MethodIImsRcsControllerRequestCapabilities)
@@ -527,12 +610,14 @@ func (p *ImsRcsControllerProxy) RequestCapabilities(
 			_data.WriteInt32(int32(len(contactNumbers)))
 			for _, _item := range contactNumbers {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
 		}
-		binder.WriteBinderToParcel(ctx, _data, c.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(c), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -550,13 +635,15 @@ func (p *ImsRcsControllerProxy) RequestCapabilities(
 					_data.WriteInt32(int32(len(contactNumbers)))
 					for _, _item := range contactNumbers {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
 				}
 			case 4:
-				binder.WriteBinderToParcel(ctx, _data, c.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(c), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -571,6 +658,11 @@ func (p *ImsRcsControllerProxy) RequestCapabilities(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -582,11 +674,15 @@ func (p *ImsRcsControllerProxy) RequestCapabilities(
 func (p *ImsRcsControllerProxy) RequestAvailability(
 	ctx context.Context,
 	subId int32,
-	contactNumber net.Uri,
+	contactNumber netTypes.Uri,
 	c IRcsUceControllerCallback,
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImsRcsController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsRcsController, MethodIImsRcsControllerRequestAvailability)
@@ -602,10 +698,12 @@ func (p *ImsRcsControllerProxy) RequestAvailability(
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteString16(_identity.AttributionTag)
 		_data.WriteInt32(1)
-		if _err := contactNumber.MarshalParcel(_data); _err != nil {
+		if _err := contactNumber.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		binder.WriteBinderToParcel(ctx, _data, c.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(c), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -618,11 +716,13 @@ func (p *ImsRcsControllerProxy) RequestAvailability(
 				_data.WriteString16(_identity.AttributionTag)
 			case 3:
 				_data.WriteInt32(1)
-				if _err := contactNumber.MarshalParcel(_data); _err != nil {
+				if _err := contactNumber.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 4:
-				binder.WriteBinderToParcel(ctx, _data, c.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(c), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -637,6 +737,11 @@ func (p *ImsRcsControllerProxy) RequestAvailability(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -688,6 +793,7 @@ func (p *ImsRcsControllerProxy) GetUcePublishState(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -743,6 +849,7 @@ func (p *ImsRcsControllerProxy) IsUceSettingEnabled(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -798,6 +905,10 @@ func (p *ImsRcsControllerProxy) RegisterUcePublishStateCallback(
 	c IRcsUcePublishStateCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImsRcsController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsRcsController, MethodIImsRcsControllerRegisterUcePublishStateCallback)
@@ -807,7 +918,9 @@ func (p *ImsRcsControllerProxy) RegisterUcePublishStateCallback(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(subId)
-		binder.WriteBinderToParcel(ctx, _data, c.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(c), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -815,7 +928,9 @@ func (p *ImsRcsControllerProxy) RegisterUcePublishStateCallback(
 			case 0:
 				_data.WriteInt32(subId)
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, c.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(c), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -830,6 +945,11 @@ func (p *ImsRcsControllerProxy) RegisterUcePublishStateCallback(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -844,6 +964,10 @@ func (p *ImsRcsControllerProxy) UnregisterUcePublishStateCallback(
 	c IRcsUcePublishStateCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImsRcsController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsRcsController, MethodIImsRcsControllerUnregisterUcePublishStateCallback)
@@ -853,7 +977,9 @@ func (p *ImsRcsControllerProxy) UnregisterUcePublishStateCallback(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(subId)
-		binder.WriteBinderToParcel(ctx, _data, c.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(c), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -861,7 +987,9 @@ func (p *ImsRcsControllerProxy) UnregisterUcePublishStateCallback(
 			case 0:
 				_data.WriteInt32(subId)
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, c.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(c), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -876,6 +1004,11 @@ func (p *ImsRcsControllerProxy) UnregisterUcePublishStateCallback(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -927,6 +1060,7 @@ func (p *ImsRcsControllerProxy) IsSipDelegateSupported(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -939,6 +1073,10 @@ func (p *ImsRcsControllerProxy) CreateSipDelegate(
 	delegateMessage ISipDelegateMessageCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImsRcsController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsRcsController, MethodIImsRcsControllerCreateSipDelegate)
@@ -952,12 +1090,16 @@ func (p *ImsRcsControllerProxy) CreateSipDelegate(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(subId)
 		_data.WriteInt32(1)
-		if _err := request.MarshalParcel(_data); _err != nil {
+		if _err := request.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(packageName)
-		binder.WriteBinderToParcel(ctx, _data, delegateState.AsBinder(), p.Remote.Transport())
-		binder.WriteBinderToParcel(ctx, _data, delegateMessage.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(delegateState), p.Remote.Transport()); _err != nil {
+			return _err
+		}
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(delegateMessage), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -966,15 +1108,19 @@ func (p *ImsRcsControllerProxy) CreateSipDelegate(
 				_data.WriteInt32(subId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := request.MarshalParcel(_data); _err != nil {
+				if _err := request.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
 				_data.WriteString16(packageName)
 			case 3:
-				binder.WriteBinderToParcel(ctx, _data, delegateState.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(delegateState), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 4:
-				binder.WriteBinderToParcel(ctx, _data, delegateMessage.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(delegateMessage), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -989,6 +1135,11 @@ func (p *ImsRcsControllerProxy) CreateSipDelegate(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1004,6 +1155,10 @@ func (p *ImsRcsControllerProxy) DestroySipDelegate(
 	reason int32,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImsRcsController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsRcsController, MethodIImsRcsControllerDestroySipDelegate)
@@ -1014,7 +1169,9 @@ func (p *ImsRcsControllerProxy) DestroySipDelegate(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(subId)
-		binder.WriteBinderToParcel(ctx, _data, connection.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(connection), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(reason)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
@@ -1023,7 +1180,9 @@ func (p *ImsRcsControllerProxy) DestroySipDelegate(
 			case 0:
 				_data.WriteInt32(subId)
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, connection.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(connection), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 2:
 				_data.WriteInt32(reason)
 			}
@@ -1040,6 +1199,11 @@ func (p *ImsRcsControllerProxy) DestroySipDelegate(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1056,6 +1220,10 @@ func (p *ImsRcsControllerProxy) TriggerNetworkRegistration(
 	sipReason string,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImsRcsController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsRcsController, MethodIImsRcsControllerTriggerNetworkRegistration)
@@ -1067,7 +1235,9 @@ func (p *ImsRcsControllerProxy) TriggerNetworkRegistration(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(subId)
-		binder.WriteBinderToParcel(ctx, _data, connection.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(connection), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(sipCode)
 		_data.WriteString16(sipReason)
 	} else {
@@ -1077,7 +1247,9 @@ func (p *ImsRcsControllerProxy) TriggerNetworkRegistration(
 			case 0:
 				_data.WriteInt32(subId)
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, connection.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(connection), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 2:
 				_data.WriteInt32(sipCode)
 			case 3:
@@ -1096,6 +1268,11 @@ func (p *ImsRcsControllerProxy) TriggerNetworkRegistration(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1107,9 +1284,13 @@ func (p *ImsRcsControllerProxy) TriggerNetworkRegistration(
 func (p *ImsRcsControllerProxy) RegisterSipDialogStateCallback(
 	ctx context.Context,
 	subId int32,
-	cb internalTelephony.ISipDialogStateCallback,
+	cb types.ISipDialogStateCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImsRcsController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsRcsController, MethodIImsRcsControllerRegisterSipDialogStateCallback)
@@ -1119,7 +1300,9 @@ func (p *ImsRcsControllerProxy) RegisterSipDialogStateCallback(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(subId)
-		binder.WriteBinderToParcel(ctx, _data, cb.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(cb), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -1127,7 +1310,9 @@ func (p *ImsRcsControllerProxy) RegisterSipDialogStateCallback(
 			case 0:
 				_data.WriteInt32(subId)
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, cb.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(cb), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -1142,6 +1327,11 @@ func (p *ImsRcsControllerProxy) RegisterSipDialogStateCallback(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1153,9 +1343,13 @@ func (p *ImsRcsControllerProxy) RegisterSipDialogStateCallback(
 func (p *ImsRcsControllerProxy) UnregisterSipDialogStateCallback(
 	ctx context.Context,
 	subId int32,
-	cb internalTelephony.ISipDialogStateCallback,
+	cb types.ISipDialogStateCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImsRcsController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsRcsController, MethodIImsRcsControllerUnregisterSipDialogStateCallback)
@@ -1165,7 +1359,9 @@ func (p *ImsRcsControllerProxy) UnregisterSipDialogStateCallback(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(subId)
-		binder.WriteBinderToParcel(ctx, _data, cb.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(cb), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -1173,7 +1369,9 @@ func (p *ImsRcsControllerProxy) UnregisterSipDialogStateCallback(
 			case 0:
 				_data.WriteInt32(subId)
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, cb.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(cb), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -1188,6 +1386,11 @@ func (p *ImsRcsControllerProxy) UnregisterSipDialogStateCallback(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1202,6 +1405,10 @@ func (p *ImsRcsControllerProxy) RegisterRcsFeatureCallback(
 	callback internal.IImsServiceFeatureCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImsRcsController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsRcsController, MethodIImsRcsControllerRegisterRcsFeatureCallback)
@@ -1211,7 +1418,9 @@ func (p *ImsRcsControllerProxy) RegisterRcsFeatureCallback(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(slotId)
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -1219,7 +1428,9 @@ func (p *ImsRcsControllerProxy) RegisterRcsFeatureCallback(
 			case 0:
 				_data.WriteInt32(slotId)
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -1234,6 +1445,11 @@ func (p *ImsRcsControllerProxy) RegisterRcsFeatureCallback(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1247,6 +1463,10 @@ func (p *ImsRcsControllerProxy) UnregisterImsFeatureCallback(
 	callback internal.IImsServiceFeatureCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImsRcsController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsRcsController, MethodIImsRcsControllerUnregisterImsFeatureCallback)
@@ -1254,13 +1474,17 @@ func (p *ImsRcsControllerProxy) UnregisterImsFeatureCallback(
 		"Lcom/android/ims/internal/IImsServiceFeatureCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -1275,6 +1499,11 @@ func (p *ImsRcsControllerProxy) UnregisterImsFeatureCallback(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1313,19 +1542,32 @@ func (s *ImsRcsControllerStub) OnTransaction(
 		}
 		var _arg_c IImsRegistrationCallback
 		{
-			_cHandle, _err := _data.ReadStrongBinder()
+			_cBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_c = NewImsRegistrationCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _cHandle))
+			if _cBinder != nil {
+				_arg_c = NewImsRegistrationCallbackProxy(_cBinder)
+			}
 		}
 		_err = s.Impl.RegisterImsRegistrationCallback(ctx, _arg_subId, _arg_c)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIImsRcsControllerUnregisterImsRegistrationCallback:
 		_arg_subId, _err := _data.ReadInt32()
@@ -1334,61 +1576,100 @@ func (s *ImsRcsControllerStub) OnTransaction(
 		}
 		var _arg_c IImsRegistrationCallback
 		{
-			_cHandle, _err := _data.ReadStrongBinder()
+			_cBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_c = NewImsRegistrationCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _cHandle))
+			if _cBinder != nil {
+				_arg_c = NewImsRegistrationCallbackProxy(_cBinder)
+			}
 		}
 		_err = s.Impl.UnregisterImsRegistrationCallback(ctx, _arg_subId, _arg_c)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIImsRcsControllerGetImsRcsRegistrationState:
 		_arg_subId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		var _arg_consumer telephony.IIntegerConsumer
+		var _arg_consumer types.IIntegerConsumer
 		{
-			_consumerHandle, _err := _data.ReadStrongBinder()
+			_consumerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_consumer = telephony.NewIntegerConsumerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _consumerHandle))
+			if _consumerBinder != nil {
+				_arg_consumer = types.NewIntegerConsumerProxy(_consumerBinder)
+			}
 		}
 		_err = s.Impl.GetImsRcsRegistrationState(ctx, _arg_subId, _arg_consumer)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIImsRcsControllerGetImsRcsRegistrationTransportType:
 		_arg_subId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		var _arg_consumer telephony.IIntegerConsumer
+		var _arg_consumer types.IIntegerConsumer
 		{
-			_consumerHandle, _err := _data.ReadStrongBinder()
+			_consumerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_consumer = telephony.NewIntegerConsumerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _consumerHandle))
+			if _consumerBinder != nil {
+				_arg_consumer = types.NewIntegerConsumerProxy(_consumerBinder)
+			}
 		}
 		_err = s.Impl.GetImsRcsRegistrationTransportType(ctx, _arg_subId, _arg_consumer)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIImsRcsControllerRegisterRcsAvailabilityCallback:
 		_arg_subId, _err := _data.ReadInt32()
@@ -1397,19 +1678,32 @@ func (s *ImsRcsControllerStub) OnTransaction(
 		}
 		var _arg_c IImsCapabilityCallback
 		{
-			_cHandle, _err := _data.ReadStrongBinder()
+			_cBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_c = NewImsCapabilityCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _cHandle))
+			if _cBinder != nil {
+				_arg_c = NewImsCapabilityCallbackProxy(_cBinder)
+			}
 		}
 		_err = s.Impl.RegisterRcsAvailabilityCallback(ctx, _arg_subId, _arg_c)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIImsRcsControllerUnregisterRcsAvailabilityCallback:
 		_arg_subId, _err := _data.ReadInt32()
@@ -1418,19 +1712,32 @@ func (s *ImsRcsControllerStub) OnTransaction(
 		}
 		var _arg_c IImsCapabilityCallback
 		{
-			_cHandle, _err := _data.ReadStrongBinder()
+			_cBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_c = NewImsCapabilityCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _cHandle))
+			if _cBinder != nil {
+				_arg_c = NewImsCapabilityCallbackProxy(_cBinder)
+			}
 		}
 		_err = s.Impl.UnregisterRcsAvailabilityCallback(ctx, _arg_subId, _arg_c)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIImsRcsControllerIsCapable:
 		_arg_subId, _err := _data.ReadInt32()
@@ -1487,7 +1794,7 @@ func (s *ImsRcsControllerStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		var _arg_contactNumbers []net.Uri
+		var _arg_contactNumbers []netTypes.Uri
 		{
 			_count, _err := _data.ReadInt32()
 			if _err != nil {
@@ -1497,7 +1804,7 @@ func (s *ImsRcsControllerStub) OnTransaction(
 				return nil, fmt.Errorf("array count too large: %d", _count)
 			}
 			if _count >= 0 {
-				_arg_contactNumbers = make([]net.Uri, _count)
+				_arg_contactNumbers = make([]netTypes.Uri, _count)
 				for _i := int32(0); _i < _count; _i++ {
 					if _, _err = _data.ReadInt32(); _err != nil {
 						return nil, _err
@@ -1510,19 +1817,32 @@ func (s *ImsRcsControllerStub) OnTransaction(
 		}
 		var _arg_c IRcsUceControllerCallback
 		{
-			_cHandle, _err := _data.ReadStrongBinder()
+			_cBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_c = NewRcsUceControllerCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _cHandle))
+			if _cBinder != nil {
+				_arg_c = NewRcsUceControllerCallbackProxy(_cBinder)
+			}
 		}
 		_err = s.Impl.RequestCapabilities(ctx, _arg_subId, _arg_contactNumbers, _arg_c)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIImsRcsControllerRequestAvailability:
 		_arg_subId, _err := _data.ReadInt32()
@@ -1535,7 +1855,7 @@ func (s *ImsRcsControllerStub) OnTransaction(
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
-		var _arg_contactNumber net.Uri
+		var _arg_contactNumber netTypes.Uri
 		{
 			_nullInd, _err := _data.ReadInt32()
 			if _err != nil {
@@ -1549,19 +1869,32 @@ func (s *ImsRcsControllerStub) OnTransaction(
 		}
 		var _arg_c IRcsUceControllerCallback
 		{
-			_cHandle, _err := _data.ReadStrongBinder()
+			_cBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_c = NewRcsUceControllerCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _cHandle))
+			if _cBinder != nil {
+				_arg_c = NewRcsUceControllerCallbackProxy(_cBinder)
+			}
 		}
 		_err = s.Impl.RequestAvailability(ctx, _arg_subId, _arg_contactNumber, _arg_c)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIImsRcsControllerGetUcePublishState:
 		_arg_subId, _err := _data.ReadInt32()
@@ -1621,19 +1954,32 @@ func (s *ImsRcsControllerStub) OnTransaction(
 		}
 		var _arg_c IRcsUcePublishStateCallback
 		{
-			_cHandle, _err := _data.ReadStrongBinder()
+			_cBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_c = NewRcsUcePublishStateCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _cHandle))
+			if _cBinder != nil {
+				_arg_c = NewRcsUcePublishStateCallbackProxy(_cBinder)
+			}
 		}
 		_err = s.Impl.RegisterUcePublishStateCallback(ctx, _arg_subId, _arg_c)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIImsRcsControllerUnregisterUcePublishStateCallback:
 		_arg_subId, _err := _data.ReadInt32()
@@ -1642,19 +1988,32 @@ func (s *ImsRcsControllerStub) OnTransaction(
 		}
 		var _arg_c IRcsUcePublishStateCallback
 		{
-			_cHandle, _err := _data.ReadStrongBinder()
+			_cBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_c = NewRcsUcePublishStateCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _cHandle))
+			if _cBinder != nil {
+				_arg_c = NewRcsUcePublishStateCallbackProxy(_cBinder)
+			}
 		}
 		_err = s.Impl.UnregisterUcePublishStateCallback(ctx, _arg_subId, _arg_c)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIImsRcsControllerIsSipDelegateSupported:
 		_arg_subId, _err := _data.ReadInt32()
@@ -1693,27 +2052,42 @@ func (s *ImsRcsControllerStub) OnTransaction(
 		}
 		var _arg_delegateState ISipDelegateConnectionStateCallback
 		{
-			_delegateStateHandle, _err := _data.ReadStrongBinder()
+			_delegateStateBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_delegateState = NewSipDelegateConnectionStateCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _delegateStateHandle))
+			if _delegateStateBinder != nil {
+				_arg_delegateState = NewSipDelegateConnectionStateCallbackProxy(_delegateStateBinder)
+			}
 		}
 		var _arg_delegateMessage ISipDelegateMessageCallback
 		{
-			_delegateMessageHandle, _err := _data.ReadStrongBinder()
+			_delegateMessageBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_delegateMessage = NewSipDelegateMessageCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _delegateMessageHandle))
+			if _delegateMessageBinder != nil {
+				_arg_delegateMessage = NewSipDelegateMessageCallbackProxy(_delegateMessageBinder)
+			}
 		}
 		_err = s.Impl.CreateSipDelegate(ctx, _arg_subId, _arg_request, _arg_packageName, _arg_delegateState, _arg_delegateMessage)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIImsRcsControllerDestroySipDelegate:
 		_arg_subId, _err := _data.ReadInt32()
@@ -1722,11 +2096,13 @@ func (s *ImsRcsControllerStub) OnTransaction(
 		}
 		var _arg_connection ISipDelegate
 		{
-			_connectionHandle, _err := _data.ReadStrongBinder()
+			_connectionBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_connection = NewSipDelegateProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _connectionHandle))
+			if _connectionBinder != nil {
+				_arg_connection = NewSipDelegateProxy(_connectionBinder)
+			}
 		}
 		_arg_reason, _err := _data.ReadInt32()
 		if _err != nil {
@@ -1734,11 +2110,22 @@ func (s *ImsRcsControllerStub) OnTransaction(
 		}
 		_err = s.Impl.DestroySipDelegate(ctx, _arg_subId, _arg_connection, _arg_reason)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIImsRcsControllerTriggerNetworkRegistration:
 		_arg_subId, _err := _data.ReadInt32()
@@ -1747,11 +2134,13 @@ func (s *ImsRcsControllerStub) OnTransaction(
 		}
 		var _arg_connection ISipDelegate
 		{
-			_connectionHandle, _err := _data.ReadStrongBinder()
+			_connectionBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_connection = NewSipDelegateProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _connectionHandle))
+			if _connectionBinder != nil {
+				_arg_connection = NewSipDelegateProxy(_connectionBinder)
+			}
 		}
 		_arg_sipCode, _err := _data.ReadInt32()
 		if _err != nil {
@@ -1763,53 +2152,90 @@ func (s *ImsRcsControllerStub) OnTransaction(
 		}
 		_err = s.Impl.TriggerNetworkRegistration(ctx, _arg_subId, _arg_connection, _arg_sipCode, _arg_sipReason)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIImsRcsControllerRegisterSipDialogStateCallback:
 		_arg_subId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		var _arg_cb internalTelephony.ISipDialogStateCallback
+		var _arg_cb types.ISipDialogStateCallback
 		{
-			_cbHandle, _err := _data.ReadStrongBinder()
+			_cbBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_cb = internalTelephony.NewSipDialogStateCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _cbHandle))
+			if _cbBinder != nil {
+				_arg_cb = types.NewSipDialogStateCallbackProxy(_cbBinder)
+			}
 		}
 		_err = s.Impl.RegisterSipDialogStateCallback(ctx, _arg_subId, _arg_cb)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIImsRcsControllerUnregisterSipDialogStateCallback:
 		_arg_subId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		var _arg_cb internalTelephony.ISipDialogStateCallback
+		var _arg_cb types.ISipDialogStateCallback
 		{
-			_cbHandle, _err := _data.ReadStrongBinder()
+			_cbBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_cb = internalTelephony.NewSipDialogStateCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _cbHandle))
+			if _cbBinder != nil {
+				_arg_cb = types.NewSipDialogStateCallbackProxy(_cbBinder)
+			}
 		}
 		_err = s.Impl.UnregisterSipDialogStateCallback(ctx, _arg_subId, _arg_cb)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIImsRcsControllerRegisterRcsFeatureCallback:
 		_arg_slotId, _err := _data.ReadInt32()
@@ -1818,36 +2244,62 @@ func (s *ImsRcsControllerStub) OnTransaction(
 		}
 		var _arg_callback internal.IImsServiceFeatureCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = internal.NewImsServiceFeatureCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = internal.NewImsServiceFeatureCallbackProxy(_callbackBinder)
+			}
 		}
 		_err = s.Impl.RegisterRcsFeatureCallback(ctx, _arg_slotId, _arg_callback)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIImsRcsControllerUnregisterImsFeatureCallback:
 		var _arg_callback internal.IImsServiceFeatureCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = internal.NewImsServiceFeatureCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = internal.NewImsServiceFeatureCallbackProxy(_callbackBinder)
+			}
 		}
 		_err := s.Impl.UnregisterImsFeatureCallback(ctx, _arg_callback)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)
@@ -1860,14 +2312,14 @@ func (s *ImsRcsControllerStub) OnTransaction(
 type IImsRcsControllerServer interface {
 	RegisterImsRegistrationCallback(ctx context.Context, subId int32, c IImsRegistrationCallback) error
 	UnregisterImsRegistrationCallback(ctx context.Context, subId int32, c IImsRegistrationCallback) error
-	GetImsRcsRegistrationState(ctx context.Context, subId int32, consumer telephony.IIntegerConsumer) error
-	GetImsRcsRegistrationTransportType(ctx context.Context, subId int32, consumer telephony.IIntegerConsumer) error
+	GetImsRcsRegistrationState(ctx context.Context, subId int32, consumer types.IIntegerConsumer) error
+	GetImsRcsRegistrationTransportType(ctx context.Context, subId int32, consumer types.IIntegerConsumer) error
 	RegisterRcsAvailabilityCallback(ctx context.Context, subId int32, c IImsCapabilityCallback) error
 	UnregisterRcsAvailabilityCallback(ctx context.Context, subId int32, c IImsCapabilityCallback) error
 	IsCapable(ctx context.Context, subId int32, capability int32, radioTech int32) (bool, error)
 	IsAvailable(ctx context.Context, subId int32, capability int32, radioTech int32) (bool, error)
-	RequestCapabilities(ctx context.Context, subId int32, contactNumbers []net.Uri, c IRcsUceControllerCallback) error
-	RequestAvailability(ctx context.Context, subId int32, contactNumber net.Uri, c IRcsUceControllerCallback) error
+	RequestCapabilities(ctx context.Context, subId int32, contactNumbers []netTypes.Uri, c IRcsUceControllerCallback) error
+	RequestAvailability(ctx context.Context, subId int32, contactNumber netTypes.Uri, c IRcsUceControllerCallback) error
 	GetUcePublishState(ctx context.Context, subId int32) (int32, error)
 	IsUceSettingEnabled(ctx context.Context, subId int32) (bool, error)
 	SetUceSettingEnabled(ctx context.Context, subId int32, isEnabled bool) error
@@ -1877,8 +2329,8 @@ type IImsRcsControllerServer interface {
 	CreateSipDelegate(ctx context.Context, subId int32, request ims.DelegateRequest, packageName string, delegateState ISipDelegateConnectionStateCallback, delegateMessage ISipDelegateMessageCallback) error
 	DestroySipDelegate(ctx context.Context, subId int32, connection ISipDelegate, reason int32) error
 	TriggerNetworkRegistration(ctx context.Context, subId int32, connection ISipDelegate, sipCode int32, sipReason string) error
-	RegisterSipDialogStateCallback(ctx context.Context, subId int32, cb internalTelephony.ISipDialogStateCallback) error
-	UnregisterSipDialogStateCallback(ctx context.Context, subId int32, cb internalTelephony.ISipDialogStateCallback) error
+	RegisterSipDialogStateCallback(ctx context.Context, subId int32, cb types.ISipDialogStateCallback) error
+	UnregisterSipDialogStateCallback(ctx context.Context, subId int32, cb types.ISipDialogStateCallback) error
 	RegisterRcsFeatureCallback(ctx context.Context, slotId int32, callback internal.IImsServiceFeatureCallback) error
 	UnregisterImsFeatureCallback(ctx context.Context, callback internal.IImsServiceFeatureCallback) error
 }
@@ -1911,7 +2363,7 @@ func (w *imsRcsControllerStubWrapper) UnregisterImsRegistrationCallback(
 func (w *imsRcsControllerStubWrapper) GetImsRcsRegistrationState(
 	ctx context.Context,
 	subId int32,
-	consumer telephony.IIntegerConsumer,
+	consumer types.IIntegerConsumer,
 ) error {
 	return w.impl.GetImsRcsRegistrationState(ctx, subId, consumer)
 }
@@ -1919,7 +2371,7 @@ func (w *imsRcsControllerStubWrapper) GetImsRcsRegistrationState(
 func (w *imsRcsControllerStubWrapper) GetImsRcsRegistrationTransportType(
 	ctx context.Context,
 	subId int32,
-	consumer telephony.IIntegerConsumer,
+	consumer types.IIntegerConsumer,
 ) error {
 	return w.impl.GetImsRcsRegistrationTransportType(ctx, subId, consumer)
 }
@@ -1961,7 +2413,7 @@ func (w *imsRcsControllerStubWrapper) IsAvailable(
 func (w *imsRcsControllerStubWrapper) RequestCapabilities(
 	ctx context.Context,
 	subId int32,
-	contactNumbers []net.Uri,
+	contactNumbers []netTypes.Uri,
 	c IRcsUceControllerCallback,
 ) error {
 	return w.impl.RequestCapabilities(ctx, subId, contactNumbers, c)
@@ -1970,7 +2422,7 @@ func (w *imsRcsControllerStubWrapper) RequestCapabilities(
 func (w *imsRcsControllerStubWrapper) RequestAvailability(
 	ctx context.Context,
 	subId int32,
-	contactNumber net.Uri,
+	contactNumber netTypes.Uri,
 	c IRcsUceControllerCallback,
 ) error {
 	return w.impl.RequestAvailability(ctx, subId, contactNumber, c)
@@ -2054,7 +2506,7 @@ func (w *imsRcsControllerStubWrapper) TriggerNetworkRegistration(
 func (w *imsRcsControllerStubWrapper) RegisterSipDialogStateCallback(
 	ctx context.Context,
 	subId int32,
-	cb internalTelephony.ISipDialogStateCallback,
+	cb types.ISipDialogStateCallback,
 ) error {
 	return w.impl.RegisterSipDialogStateCallback(ctx, subId, cb)
 }
@@ -2062,7 +2514,7 @@ func (w *imsRcsControllerStubWrapper) RegisterSipDialogStateCallback(
 func (w *imsRcsControllerStubWrapper) UnregisterSipDialogStateCallback(
 	ctx context.Context,
 	subId int32,
-	cb internalTelephony.ISipDialogStateCallback,
+	cb types.ISipDialogStateCallback,
 ) error {
 	return w.impl.UnregisterSipDialogStateCallback(ctx, subId, cb)
 }

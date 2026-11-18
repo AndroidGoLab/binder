@@ -1,6 +1,7 @@
 package inputmethod
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -12,6 +13,7 @@ type ParcelableHandwritingGesture struct {
 var _ parcel.Parcelable = (*ParcelableHandwritingGesture)(nil)
 
 func (s *ParcelableHandwritingGesture) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(0)  // placeholder GetGestureType()

@@ -13,15 +13,23 @@ interfaces:
             - name: gameServiceController
               type:
                 name: IGameServiceController
+                binding:
+                    canonical: android.service.games.IGameServiceController
+                    package: android.service.games
+                    type: IGameServiceController
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - RequiresNoPermission
         - name: disconnected
           transaction_code_offset: 1
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - RequiresNoPermission
         - name: gameStarted
@@ -30,9 +38,15 @@ interfaces:
             - name: gameStartedEvent
               type:
                 name: GameStartedEvent
+                binding:
+                    canonical: android.service.games.GameStartedEvent
+                    package: android.service.games
+                    type: GameStartedEvent
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - RequiresNoPermission
     - name: IGameServiceController
@@ -45,8 +59,12 @@ interfaces:
             - name: taskId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
     - name: IGameSession
@@ -57,6 +75,8 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - RequiresNoPermission
         - name: onTransientSystemBarVisibilityFromRevealGestureChanged
@@ -65,8 +85,12 @@ interfaces:
             - name: visibleDueToGesture
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - RequiresNoPermission
         - name: onTaskFocusChanged
@@ -75,8 +99,12 @@ interfaces:
             - name: focused
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - RequiresNoPermission
     - name: IGameSessionController
@@ -89,12 +117,20 @@ interfaces:
             - name: taskId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: gameScreenshotResultFuture
               type:
                 name: AndroidFuture
+                binding:
+                    canonical: com.android.internal.infra.AndroidFuture
+                    package: com.android.internal.infra
+                    type: AndroidFuture
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: restartGame
@@ -103,9 +139,13 @@ interfaces:
             - name: taskId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
     - name: IGameSessionService
@@ -118,21 +158,39 @@ interfaces:
             - name: gameSessionController
               type:
                 name: IGameSessionController
+                binding:
+                    canonical: android.service.games.IGameSessionController
+                    package: android.service.games
+                    type: IGameSessionController
               direction: in
             - name: createGameSessionRequest
               type:
                 name: CreateGameSessionRequest
+                binding:
+                    canonical: android.service.games.CreateGameSessionRequest
+                    package: android.service.games
+                    type: CreateGameSessionRequest
               direction: in
             - name: gameSessionViewHostConfiguration
               type:
                 name: GameSessionViewHostConfiguration
+                binding:
+                    canonical: android.service.games.GameSessionViewHostConfiguration
+                    package: android.service.games
+                    type: GameSessionViewHostConfiguration
               direction: in
             - name: createGameSessionResultFuture
               type:
                 name: AndroidFuture
+                binding:
+                    canonical: com.android.internal.infra.AndroidFuture
+                    package: com.android.internal.infra
+                    type: AndroidFuture
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - RequiresNoPermission
 parcelables:

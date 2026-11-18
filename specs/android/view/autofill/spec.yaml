@@ -12,91 +12,161 @@ interfaces:
             - name: id
               type:
                 name: AutofillId
+                binding:
+                    canonical: android.view.autofill.AutofillId
+                    package: android.view.autofill
+                    type: AutofillId
               direction: in
           return_type:
             name: Rect
+            binding:
+                canonical: android.graphics.Rect
+                package: android.graphics
+                type: Rect
         - name: getViewNodeParcelable
           transaction_code_offset: 1
           params:
             - name: id
               type:
                 name: AutofillId
+                binding:
+                    canonical: android.view.autofill.AutofillId
+                    package: android.view.autofill
+                    type: AutofillId
               direction: in
           return_type:
             name: AssistStructure.ViewNodeParcelable
+            binding:
+                canonical: android.app.assist.AssistStructure.ViewNodeParcelable
+                package: android.app.assist
+                type: AssistStructure.ViewNodeParcelable
         - name: autofill
           transaction_code_offset: 2
           params:
             - name: sessionId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: ids
               type:
                 name: List
+                binding:
+                    canonical: List
                 type_args:
                     - name: AutofillId
+                      binding:
+                        canonical: android.view.autofill.AutofillId
+                        package: android.view.autofill
+                        type: AutofillId
               direction: in
             - name: values
               type:
                 name: List
+                binding:
+                    canonical: List
                 type_args:
                     - name: AutofillValue
+                      binding:
+                        canonical: android.view.autofill.AutofillValue
+                        package: android.view.autofill
+                        type: AutofillValue
               direction: in
             - name: hideHighlight
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: requestShowFillUi
           transaction_code_offset: 3
           params:
             - name: sessionId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: id
               type:
                 name: AutofillId
+                binding:
+                    canonical: android.view.autofill.AutofillId
+                    package: android.view.autofill
+                    type: AutofillId
               direction: in
             - name: width
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: height
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: anchorBounds
               type:
                 name: Rect
+                binding:
+                    canonical: android.graphics.Rect
+                    package: android.graphics
+                    type: Rect
               direction: in
             - name: presenter
               type:
                 name: IAutofillWindowPresenter
+                binding:
+                    canonical: android.view.autofill.IAutofillWindowPresenter
+                    package: android.view.autofill
+                    type: IAutofillWindowPresenter
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: requestHideFillUi
           transaction_code_offset: 4
           params:
             - name: sessionId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: id
               type:
                 name: AutofillId
+                binding:
+                    canonical: android.view.autofill.AutofillId
+                    package: android.view.autofill
+                    type: AutofillId
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: requestAutofill
           transaction_code_offset: 5
           params:
             - name: sessionId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: id
               type:
                 name: AutofillId
+                binding:
+                    canonical: android.view.autofill.AutofillId
+                    package: android.view.autofill
+                    type: AutofillId
               direction: in
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
     - name: IAutoFillManager
       descriptor: android.view.autofill.IAutoFillManager
       oneway: true
@@ -107,338 +177,568 @@ interfaces:
             - name: client
               type:
                 name: IAutoFillManagerClient
+                binding:
+                    canonical: android.view.autofill.IAutoFillManagerClient
+                    package: android.view.autofill
+                    type: IAutoFillManagerClient
               direction: in
             - name: componentName
               type:
                 name: ComponentName
+                binding:
+                    canonical: android.content.ComponentName
+                    package: android.content
+                    type: ComponentName
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: result
               type:
                 name: IResultReceiver
+                binding:
+                    canonical: com.android.internal.os.IResultReceiver
+                    package: com.android.internal.os
+                    type: IResultReceiver
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: removeClient
           transaction_code_offset: 1
           params:
             - name: client
               type:
                 name: IAutoFillManagerClient
+                binding:
+                    canonical: android.view.autofill.IAutoFillManagerClient
+                    package: android.view.autofill
+                    type: IAutoFillManagerClient
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: startSession
           transaction_code_offset: 2
           params:
             - name: activityToken
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
             - name: appCallback
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
               direction: in
             - name: autoFillId
               type:
                 name: AutofillId
+                binding:
+                    canonical: android.view.autofill.AutofillId
+                    package: android.view.autofill
+                    type: AutofillId
               direction: in
             - name: bounds
               type:
                 name: Rect
+                binding:
+                    canonical: android.graphics.Rect
+                    package: android.graphics
+                    type: Rect
               direction: in
             - name: value
               type:
                 name: AutofillValue
+                binding:
+                    canonical: android.view.autofill.AutofillValue
+                    package: android.view.autofill
+                    type: AutofillValue
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: hasCallback
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: flags
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: componentName
               type:
                 name: ComponentName
+                binding:
+                    canonical: android.content.ComponentName
+                    package: android.content
+                    type: ComponentName
               direction: in
             - name: compatMode
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: result
               type:
                 name: IResultReceiver
+                binding:
+                    canonical: com.android.internal.os.IResultReceiver
+                    package: com.android.internal.os
+                    type: IResultReceiver
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getFillEventHistory
           transaction_code_offset: 3
           params:
             - name: result
               type:
                 name: IResultReceiver
+                binding:
+                    canonical: com.android.internal.os.IResultReceiver
+                    package: com.android.internal.os
+                    type: IResultReceiver
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: restoreSession
           transaction_code_offset: 4
           params:
             - name: sessionId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: activityToken
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
               direction: in
             - name: appCallback
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
               direction: in
             - name: result
               type:
                 name: IResultReceiver
+                binding:
+                    canonical: com.android.internal.os.IResultReceiver
+                    package: com.android.internal.os
+                    type: IResultReceiver
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: updateSession
           transaction_code_offset: 5
           params:
             - name: sessionId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: id
               type:
                 name: AutofillId
+                binding:
+                    canonical: android.view.autofill.AutofillId
+                    package: android.view.autofill
+                    type: AutofillId
               direction: in
             - name: bounds
               type:
                 name: Rect
+                binding:
+                    canonical: android.graphics.Rect
+                    package: android.graphics
+                    type: Rect
               direction: in
             - name: value
               type:
                 name: AutofillValue
+                binding:
+                    canonical: android.view.autofill.AutofillValue
+                    package: android.view.autofill
+                    type: AutofillValue
               direction: in
             - name: action
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: flags
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setAutofillFailure
           transaction_code_offset: 6
           params:
             - name: sessionId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: ids
               type:
                 name: List
+                binding:
+                    canonical: List
                 type_args:
                     - name: AutofillId
+                      binding:
+                        canonical: android.view.autofill.AutofillId
+                        package: android.view.autofill
+                        type: AutofillId
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: finishSession
           transaction_code_offset: 7
           params:
             - name: sessionId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: commitReason
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: cancelSession
           transaction_code_offset: 8
           params:
             - name: sessionId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setAuthenticationResult
           transaction_code_offset: 9
           params:
             - name: data
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
             - name: sessionId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: authenticationId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setHasCallback
           transaction_code_offset: 10
           params:
             - name: sessionId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: hasIt
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: disableOwnedAutofillServices
           transaction_code_offset: 11
           params:
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: isServiceSupported
           transaction_code_offset: 12
           params:
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: result
               type:
                 name: IResultReceiver
+                binding:
+                    canonical: com.android.internal.os.IResultReceiver
+                    package: com.android.internal.os
+                    type: IResultReceiver
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: isServiceEnabled
           transaction_code_offset: 13
           params:
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: result
               type:
                 name: IResultReceiver
+                binding:
+                    canonical: com.android.internal.os.IResultReceiver
+                    package: com.android.internal.os
+                    type: IResultReceiver
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onPendingSaveUi
           transaction_code_offset: 14
           params:
             - name: operation
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: token
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getUserData
           transaction_code_offset: 15
           params:
             - name: result
               type:
                 name: IResultReceiver
+                binding:
+                    canonical: com.android.internal.os.IResultReceiver
+                    package: com.android.internal.os
+                    type: IResultReceiver
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getUserDataId
           transaction_code_offset: 16
           params:
             - name: result
               type:
                 name: IResultReceiver
+                binding:
+                    canonical: com.android.internal.os.IResultReceiver
+                    package: com.android.internal.os
+                    type: IResultReceiver
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setUserData
           transaction_code_offset: 17
           params:
             - name: userData
               type:
                 name: UserData
+                binding:
+                    canonical: android.service.autofill.UserData
+                    package: android.service.autofill
+                    type: UserData
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: isFieldClassificationEnabled
           transaction_code_offset: 18
           params:
             - name: result
               type:
                 name: IResultReceiver
+                binding:
+                    canonical: com.android.internal.os.IResultReceiver
+                    package: com.android.internal.os
+                    type: IResultReceiver
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getAutofillServiceComponentName
           transaction_code_offset: 19
           params:
             - name: result
               type:
                 name: IResultReceiver
+                binding:
+                    canonical: com.android.internal.os.IResultReceiver
+                    package: com.android.internal.os
+                    type: IResultReceiver
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getAvailableFieldClassificationAlgorithms
           transaction_code_offset: 20
           params:
             - name: result
               type:
                 name: IResultReceiver
+                binding:
+                    canonical: com.android.internal.os.IResultReceiver
+                    package: com.android.internal.os
+                    type: IResultReceiver
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getDefaultFieldClassificationAlgorithm
           transaction_code_offset: 21
           params:
             - name: result
               type:
                 name: IResultReceiver
+                binding:
+                    canonical: com.android.internal.os.IResultReceiver
+                    package: com.android.internal.os
+                    type: IResultReceiver
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setAugmentedAutofillWhitelist
           transaction_code_offset: 22
           params:
             - name: packages
               type:
                 name: List
+                binding:
+                    canonical: List
                 type_args:
                     - name: String
+                      binding:
+                        canonical: String
               direction: in
             - name: activities
               type:
                 name: List
+                binding:
+                    canonical: List
                 type_args:
                     - name: ComponentName
+                      binding:
+                        canonical: android.content.ComponentName
+                        package: android.content
+                        type: ComponentName
               direction: in
             - name: result
               type:
                 name: IResultReceiver
+                binding:
+                    canonical: com.android.internal.os.IResultReceiver
+                    package: com.android.internal.os
+                    type: IResultReceiver
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IAutoFillManagerClient
       descriptor: android.view.autofill.IAutoFillManagerClient
       oneway: true
@@ -449,319 +749,541 @@ interfaces:
             - name: flags
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: autofill
           transaction_code_offset: 1
           params:
             - name: sessionId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: ids
               type:
                 name: List
+                binding:
+                    canonical: List
                 type_args:
                     - name: AutofillId
+                      binding:
+                        canonical: android.view.autofill.AutofillId
+                        package: android.view.autofill
+                        type: AutofillId
               direction: in
             - name: values
               type:
                 name: List
+                binding:
+                    canonical: List
                 type_args:
                     - name: AutofillValue
+                      binding:
+                        canonical: android.view.autofill.AutofillValue
+                        package: android.view.autofill
+                        type: AutofillValue
               direction: in
             - name: hideHighlight
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onGetCredentialResponse
           transaction_code_offset: 2
           params:
             - name: sessionId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: id
               type:
                 name: AutofillId
+                binding:
+                    canonical: android.view.autofill.AutofillId
+                    package: android.view.autofill
+                    type: AutofillId
               direction: in
             - name: response
               type:
                 name: GetCredentialResponse
+                binding:
+                    canonical: android.credentials.GetCredentialResponse
+                    package: android.credentials
+                    type: GetCredentialResponse
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onGetCredentialException
           transaction_code_offset: 3
           params:
             - name: sessionId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: id
               type:
                 name: AutofillId
+                binding:
+                    canonical: android.view.autofill.AutofillId
+                    package: android.view.autofill
+                    type: AutofillId
               direction: in
             - name: errorType
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: errorMsg
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: autofillContent
           transaction_code_offset: 4
           params:
             - name: sessionId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: id
               type:
                 name: AutofillId
+                binding:
+                    canonical: android.view.autofill.AutofillId
+                    package: android.view.autofill
+                    type: AutofillId
               direction: in
             - name: content
               type:
                 name: ClipData
+                binding:
+                    canonical: android.content.ClipData
+                    package: android.content
+                    type: ClipData
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: authenticate
           transaction_code_offset: 5
           params:
             - name: sessionId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: authenticationId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: intent
               type:
                 name: IntentSender
+                binding:
+                    canonical: android.content.IntentSender
+                    package: android.content
+                    type: IntentSender
               direction: in
             - name: fillInIntent
               type:
                 name: Intent
+                binding:
+                    canonical: android.content.Intent
+                    package: android.content
+                    type: Intent
               direction: in
             - name: authenticateInline
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setTrackedViews
           transaction_code_offset: 6
           params:
             - name: sessionId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: savableIds
               type:
                 name: AutofillId
+                binding:
+                    canonical: android.view.autofill.AutofillId
+                    package: android.view.autofill
+                    type: AutofillId
                 is_array: true
                 is_nullable: true
               direction: in
             - name: saveOnAllViewsInvisible
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: saveOnFinish
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: fillableIds
               type:
                 name: AutofillId
+                binding:
+                    canonical: android.view.autofill.AutofillId
+                    package: android.view.autofill
+                    type: AutofillId
                 is_array: true
                 is_nullable: true
               direction: in
             - name: saveTriggerId
               type:
                 name: AutofillId
+                binding:
+                    canonical: android.view.autofill.AutofillId
+                    package: android.view.autofill
+                    type: AutofillId
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: requestShowFillUi
           transaction_code_offset: 7
           params:
             - name: sessionId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: id
               type:
                 name: AutofillId
+                binding:
+                    canonical: android.view.autofill.AutofillId
+                    package: android.view.autofill
+                    type: AutofillId
               direction: in
             - name: width
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: height
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: anchorBounds
               type:
                 name: Rect
+                binding:
+                    canonical: android.graphics.Rect
+                    package: android.graphics
+                    type: Rect
               direction: in
             - name: presenter
               type:
                 name: IAutofillWindowPresenter
+                binding:
+                    canonical: android.view.autofill.IAutofillWindowPresenter
+                    package: android.view.autofill
+                    type: IAutofillWindowPresenter
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: requestHideFillUi
           transaction_code_offset: 8
           params:
             - name: sessionId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: id
               type:
                 name: AutofillId
+                binding:
+                    canonical: android.view.autofill.AutofillId
+                    package: android.view.autofill
+                    type: AutofillId
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: requestHideFillUiWhenDestroyed
           transaction_code_offset: 9
           params:
             - name: sessionId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: id
               type:
                 name: AutofillId
+                binding:
+                    canonical: android.view.autofill.AutofillId
+                    package: android.view.autofill
+                    type: AutofillId
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: notifyNoFillUi
           transaction_code_offset: 10
           params:
             - name: sessionId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: id
               type:
                 name: AutofillId
+                binding:
+                    canonical: android.view.autofill.AutofillId
+                    package: android.view.autofill
+                    type: AutofillId
               direction: in
             - name: sessionFinishedState
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: notifyFillUiShown
           transaction_code_offset: 11
           params:
             - name: sessionId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: id
               type:
                 name: AutofillId
+                binding:
+                    canonical: android.view.autofill.AutofillId
+                    package: android.view.autofill
+                    type: AutofillId
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: notifyFillUiHidden
           transaction_code_offset: 12
           params:
             - name: sessionId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: id
               type:
                 name: AutofillId
+                binding:
+                    canonical: android.view.autofill.AutofillId
+                    package: android.view.autofill
+                    type: AutofillId
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: dispatchUnhandledKey
           transaction_code_offset: 13
           params:
             - name: sessionId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: id
               type:
                 name: AutofillId
+                binding:
+                    canonical: android.view.autofill.AutofillId
+                    package: android.view.autofill
+                    type: AutofillId
               direction: in
             - name: keyEvent
               type:
                 name: KeyEvent
+                binding:
+                    canonical: android.view.KeyEvent
+                    package: android.view
+                    type: KeyEvent
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: startIntentSender
           transaction_code_offset: 14
           params:
             - name: intentSender
               type:
                 name: IntentSender
+                binding:
+                    canonical: android.content.IntentSender
+                    package: android.content
+                    type: IntentSender
               direction: in
             - name: intent
               type:
                 name: Intent
+                binding:
+                    canonical: android.content.Intent
+                    package: android.content
+                    type: Intent
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setSaveUiState
           transaction_code_offset: 15
           params:
             - name: sessionId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: shown
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setSessionFinished
           transaction_code_offset: 16
           params:
             - name: newState
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: autofillableIds
               type:
                 name: List
+                binding:
+                    canonical: List
                 type_args:
                     - name: AutofillId
+                      binding:
+                        canonical: android.view.autofill.AutofillId
+                        package: android.view.autofill
+                        type: AutofillId
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getAugmentedAutofillClient
           transaction_code_offset: 17
           params:
             - name: result
               type:
                 name: IResultReceiver
+                binding:
+                    canonical: com.android.internal.os.IResultReceiver
+                    package: com.android.internal.os
+                    type: IResultReceiver
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: notifyDisableAutofill
           transaction_code_offset: 18
           params:
             - name: disableDuration
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: componentName
               type:
                 name: ComponentName
+                binding:
+                    canonical: android.content.ComponentName
+                    package: android.content
+                    type: ComponentName
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: requestShowSoftInput
           transaction_code_offset: 19
           params:
             - name: id
               type:
                 name: AutofillId
+                binding:
+                    canonical: android.view.autofill.AutofillId
+                    package: android.view.autofill
+                    type: AutofillId
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: notifyFillDialogTriggerIds
           transaction_code_offset: 20
           params:
             - name: ids
               type:
                 name: List
+                binding:
+                    canonical: List
                 type_args:
                     - name: AutofillId
+                      binding:
+                        canonical: android.view.autofill.AutofillId
+                        package: android.view.autofill
+                        type: AutofillId
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IAutofillWindowPresenter
       descriptor: android.view.autofill.IAutofillWindowPresenter
       oneway: true
@@ -772,28 +1294,48 @@ interfaces:
             - name: p
               type:
                 name: WindowManager.LayoutParams
+                binding:
+                    canonical: android.view.WindowManager.LayoutParams
+                    package: android.view
+                    type: WindowManager.LayoutParams
               direction: in
             - name: transitionEpicenter
               type:
                 name: Rect
+                binding:
+                    canonical: android.graphics.Rect
+                    package: android.graphics
+                    type: Rect
               direction: in
             - name: fitsSystemWindows
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: layoutDirection
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: hide
           transaction_code_offset: 1
           params:
             - name: transitionEpicenter
               type:
                 name: Rect
+                binding:
+                    canonical: android.graphics.Rect
+                    package: android.graphics
+                    type: Rect
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
 parcelables:
     - name: AutofillId
       java_wire_format:

@@ -71,7 +71,7 @@ func (p *ConfigurableProxy) Config(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := inParams.MarshalParcel(_data); _err != nil {
+		if _err := inParams.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteBool(mayBlock)
@@ -81,7 +81,7 @@ func (p *ConfigurableProxy) Config(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := inParams.MarshalParcel(_data); _err != nil {
+				if _err := inParams.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -114,6 +114,7 @@ func (p *ConfigurableProxy) Config(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -144,6 +145,7 @@ func (p *ConfigurableProxy) GetId(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -174,6 +176,7 @@ func (p *ConfigurableProxy) GetName(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -244,6 +247,7 @@ func (p *ConfigurableProxy) Query(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -313,6 +317,7 @@ func (p *ConfigurableProxy) QuerySupportedParams(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -337,7 +342,7 @@ func (p *ConfigurableProxy) QuerySupportedValues(
 			_data.WriteInt32(int32(len(inFields)))
 			for _, _item := range inFields {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -354,7 +359,7 @@ func (p *ConfigurableProxy) QuerySupportedValues(
 					_data.WriteInt32(int32(len(inFields)))
 					for _, _item := range inFields {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _result, _err
 						}
 					}
@@ -389,6 +394,7 @@ func (p *ConfigurableProxy) QuerySupportedValues(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -440,7 +446,7 @@ func (s *ConfigurableStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -496,7 +502,7 @@ func (s *ConfigurableStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -522,7 +528,7 @@ func (s *ConfigurableStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -562,7 +568,7 @@ func (s *ConfigurableStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil

@@ -10,55 +10,79 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: initialize
           transaction_code_offset: 1
           params:
             - name: callback
               type:
                 name: IBluetoothHciCallbacks
+                binding:
+                    canonical: android.hardware.bluetooth.IBluetoothHciCallbacks
+                    package: android.hardware.bluetooth
+                    type: IBluetoothHciCallbacks
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: sendAclData
           transaction_code_offset: 2
           params:
             - name: data
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: sendHciCommand
           transaction_code_offset: 3
           params:
             - name: command
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: sendIsoData
           transaction_code_offset: 4
           params:
             - name: data
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: sendScoData
           transaction_code_offset: 5
           params:
             - name: data
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
     - name: IBluetoothHciCallbacks
@@ -70,49 +94,71 @@ interfaces:
             - name: data
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: hciEventReceived
           transaction_code_offset: 1
           params:
             - name: event
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: initializationComplete
           transaction_code_offset: 2
           params:
             - name: status
               type:
                 name: Status
+                binding:
+                    canonical: android.hardware.bluetooth.Status
+                    package: android.hardware.bluetooth
+                    type: Status
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: isoDataReceived
           transaction_code_offset: 3
           params:
             - name: data
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: scoDataReceived
           transaction_code_offset: 4
           params:
             - name: data
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
 enums:

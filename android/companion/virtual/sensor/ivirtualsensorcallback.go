@@ -58,6 +58,10 @@ func (p *VirtualSensorCallbackProxy) OnConfigurationChanged(
 	batchReportLatencyMicros int32,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIVirtualSensorCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVirtualSensorCallback, MethodIVirtualSensorCallbackOnConfigurationChanged)
@@ -69,7 +73,7 @@ func (p *VirtualSensorCallbackProxy) OnConfigurationChanged(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := sensor.MarshalParcel(_data); _err != nil {
+		if _err := sensor.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteBool(enabled)
@@ -81,7 +85,7 @@ func (p *VirtualSensorCallbackProxy) OnConfigurationChanged(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := sensor.MarshalParcel(_data); _err != nil {
+				if _err := sensor.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -119,7 +123,7 @@ func (p *VirtualSensorCallbackProxy) OnDirectChannelCreated(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(channelHandle)
 		_data.WriteInt32(1)
-		if _err := sharedMemory.MarshalParcel(_data); _err != nil {
+		if _err := sharedMemory.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -130,7 +134,7 @@ func (p *VirtualSensorCallbackProxy) OnDirectChannelCreated(
 				_data.WriteInt32(channelHandle)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := sharedMemory.MarshalParcel(_data); _err != nil {
+				if _err := sharedMemory.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -186,6 +190,10 @@ func (p *VirtualSensorCallbackProxy) OnDirectChannelConfigured(
 	reportToken int32,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIVirtualSensorCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVirtualSensorCallback, MethodIVirtualSensorCallbackOnDirectChannelConfigured)
@@ -198,7 +206,7 @@ func (p *VirtualSensorCallbackProxy) OnDirectChannelConfigured(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(channelHandle)
 		_data.WriteInt32(1)
-		if _err := sensor.MarshalParcel(_data); _err != nil {
+		if _err := sensor.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(rateLevel)
@@ -211,7 +219,7 @@ func (p *VirtualSensorCallbackProxy) OnDirectChannelConfigured(
 				_data.WriteInt32(channelHandle)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := sensor.MarshalParcel(_data); _err != nil {
+				if _err := sensor.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:

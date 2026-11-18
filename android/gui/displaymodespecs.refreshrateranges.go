@@ -1,6 +1,7 @@
 package gui
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,15 +15,16 @@ type DisplayModeSpecsRefreshRateRanges struct {
 var _ parcel.Parcelable = (*DisplayModeSpecsRefreshRateRanges)(nil)
 
 func (s *DisplayModeSpecsRefreshRateRanges) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.Physical.MarshalParcel(p); _err != nil {
+	if _err := s.Physical.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.Render.MarshalParcel(p); _err != nil {
+	if _err := s.Render.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 

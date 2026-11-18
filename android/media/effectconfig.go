@@ -1,6 +1,7 @@
 package media
 
 import (
+	"context"
 	common "github.com/AndroidGoLab/binder/android/media/audio/common"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -16,15 +17,16 @@ type EffectConfig struct {
 var _ parcel.Parcelable = (*EffectConfig)(nil)
 
 func (s *EffectConfig) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.InputCfg.MarshalParcel(p); _err != nil {
+	if _err := s.InputCfg.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.OutputCfg.MarshalParcel(p); _err != nil {
+	if _err := s.OutputCfg.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteBool(s.IsOnInputStream)

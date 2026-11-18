@@ -10,73 +10,129 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: SessionInitiationInfo
+            binding:
+                canonical: android.hardware.security.authgraph.SessionInitiationInfo
+                package: android.hardware.security.authgraph
+                type: SessionInitiationInfo
         - name: init
           transaction_code_offset: 1
           params:
             - name: peerPubKey
               type:
                 name: PubKey
+                binding:
+                    canonical: android.hardware.security.authgraph.PubKey
+                    package: android.hardware.security.authgraph
+                    type: PubKey
               direction: in
             - name: peerId
               type:
                 name: Identity
+                binding:
+                    canonical: android.hardware.security.authgraph.Identity
+                    package: android.hardware.security.authgraph
+                    type: Identity
               direction: in
             - name: peerNonce
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: peerVersion
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: KeInitResult
+            binding:
+                canonical: android.hardware.security.authgraph.KeInitResult
+                package: android.hardware.security.authgraph
+                type: KeInitResult
         - name: finish
           transaction_code_offset: 2
           params:
             - name: peerPubKey
               type:
                 name: PubKey
+                binding:
+                    canonical: android.hardware.security.authgraph.PubKey
+                    package: android.hardware.security.authgraph
+                    type: PubKey
               direction: in
             - name: peerId
               type:
                 name: Identity
+                binding:
+                    canonical: android.hardware.security.authgraph.Identity
+                    package: android.hardware.security.authgraph
+                    type: Identity
               direction: in
             - name: peerSignature
               type:
                 name: SessionIdSignature
+                binding:
+                    canonical: android.hardware.security.authgraph.SessionIdSignature
+                    package: android.hardware.security.authgraph
+                    type: SessionIdSignature
               direction: in
             - name: peerNonce
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: peerVersion
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: ownKey
               type:
                 name: Key
+                binding:
+                    canonical: android.hardware.security.authgraph.Key
+                    package: android.hardware.security.authgraph
+                    type: Key
               direction: in
           return_type:
             name: SessionInfo
+            binding:
+                canonical: android.hardware.security.authgraph.SessionInfo
+                package: android.hardware.security.authgraph
+                type: SessionInfo
         - name: authenticationComplete
           transaction_code_offset: 3
           params:
             - name: peerSignature
               type:
                 name: SessionIdSignature
+                binding:
+                    canonical: android.hardware.security.authgraph.SessionIdSignature
+                    package: android.hardware.security.authgraph
+                    type: SessionIdSignature
               direction: in
             - name: sharedKeys
               type:
                 name: Arc
+                binding:
+                    canonical: android.hardware.security.authgraph.Arc
+                    package: android.hardware.security.authgraph
+                    type: Arc
                 is_array: true
                 fixed_size: "2"
               direction: in
           return_type:
             name: Arc
+            binding:
+                canonical: android.hardware.security.authgraph.Arc
+                package: android.hardware.security.authgraph
+                type: Arc
             is_array: true
             fixed_size: "2"
       annotations:
@@ -87,6 +143,8 @@ parcelables:
         - name: arc
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
       annotations:
         - VintfStability
@@ -96,6 +154,8 @@ parcelables:
         - name: identity
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
       annotations:
         - VintfStability
@@ -105,9 +165,17 @@ parcelables:
         - name: sessionInitiationInfo
           type:
             name: SessionInitiationInfo
+            binding:
+                canonical: android.hardware.security.authgraph.SessionInitiationInfo
+                package: android.hardware.security.authgraph
+                type: SessionInitiationInfo
         - name: sessionInfo
           type:
             name: SessionInfo
+            binding:
+                canonical: android.hardware.security.authgraph.SessionInfo
+                package: android.hardware.security.authgraph
+                type: SessionInfo
       annotations:
         - VintfStability
         - RustDerive
@@ -116,11 +184,19 @@ parcelables:
         - name: pubKey
           type:
             name: PubKey
+            binding:
+                canonical: android.hardware.security.authgraph.PubKey
+                package: android.hardware.security.authgraph
+                type: PubKey
           annotations:
             - nullable
         - name: arcFromPBK
           type:
             name: Arc
+            binding:
+                canonical: android.hardware.security.authgraph.Arc
+                package: android.hardware.security.authgraph
+                type: Arc
           annotations:
             - nullable
       annotations:
@@ -131,6 +207,8 @@ parcelables:
         - name: plainPubKey
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
       annotations:
         - VintfStability
@@ -140,6 +218,8 @@ parcelables:
         - name: signature
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
       annotations:
         - VintfStability
@@ -149,15 +229,25 @@ parcelables:
         - name: sharedKeys
           type:
             name: Arc
+            binding:
+                canonical: android.hardware.security.authgraph.Arc
+                package: android.hardware.security.authgraph
+                type: Arc
             is_array: true
             fixed_size: "2"
         - name: sessionId
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: signature
           type:
             name: SessionIdSignature
+            binding:
+                canonical: android.hardware.security.authgraph.SessionIdSignature
+                package: android.hardware.security.authgraph
+                type: SessionIdSignature
       annotations:
         - VintfStability
         - RustDerive
@@ -166,16 +256,28 @@ parcelables:
         - name: key
           type:
             name: Key
+            binding:
+                canonical: android.hardware.security.authgraph.Key
+                package: android.hardware.security.authgraph
+                type: Key
         - name: identity
           type:
             name: Identity
+            binding:
+                canonical: android.hardware.security.authgraph.Identity
+                package: android.hardware.security.authgraph
+                type: Identity
         - name: nonce
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: version
           type:
             name: int
+            binding:
+                canonical: int
       annotations:
         - VintfStability
         - RustDerive
@@ -184,6 +286,8 @@ parcelables:
         - name: signedPubKey
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
       annotations:
         - VintfStability
@@ -219,15 +323,32 @@ enums:
       annotations:
         - VintfStability
         - Backing
+    - name: PubKey.Tag
+      backing_type: int
+      values:
+        - name: plainKey
+          value: ""
+        - name: signedKey
+          value: ""
 unions:
     - name: PubKey
       fields:
         - name: plainKey
           type:
             name: PlainPubKey
+            binding:
+                canonical: android.hardware.security.authgraph.PlainPubKey
+                package: android.hardware.security.authgraph
+                type: PlainPubKey
         - name: signedKey
           type:
             name: SignedPubKey
+            binding:
+                canonical: android.hardware.security.authgraph.SignedPubKey
+                package: android.hardware.security.authgraph
+                type: SignedPubKey
+      nested_types:
+        - PubKey.Tag
       annotations:
         - VintfStability
         - RustDerive

@@ -87,6 +87,7 @@ func (p *CarPowerPolicyServerProxy) GetCurrentPowerPolicy(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -133,6 +134,7 @@ func (p *CarPowerPolicyServerProxy) GetPowerComponentState(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -142,6 +144,10 @@ func (p *CarPowerPolicyServerProxy) RegisterPowerPolicyChangeCallback(
 	filter CarPowerPolicyFilter,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorICarPowerPolicyServer)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICarPowerPolicyServer, MethodICarPowerPolicyServerRegisterPowerPolicyChangeCallback)
@@ -150,9 +156,11 @@ func (p *CarPowerPolicyServerProxy) RegisterPowerPolicyChangeCallback(
 		"Landroid/frameworks/automotive/powerpolicy/CarPowerPolicyFilter;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(1)
-		if _err := filter.MarshalParcel(_data); _err != nil {
+		if _err := filter.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -160,10 +168,12 @@ func (p *CarPowerPolicyServerProxy) RegisterPowerPolicyChangeCallback(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := filter.MarshalParcel(_data); _err != nil {
+				if _err := filter.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -180,6 +190,11 @@ func (p *CarPowerPolicyServerProxy) RegisterPowerPolicyChangeCallback(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -193,6 +208,10 @@ func (p *CarPowerPolicyServerProxy) UnregisterPowerPolicyChangeCallback(
 	callback ICarPowerPolicyChangeCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorICarPowerPolicyServer)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICarPowerPolicyServer, MethodICarPowerPolicyServerUnregisterPowerPolicyChangeCallback)
@@ -200,13 +219,17 @@ func (p *CarPowerPolicyServerProxy) UnregisterPowerPolicyChangeCallback(
 		"Landroid/frameworks/automotive/powerpolicy/ICarPowerPolicyChangeCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -221,6 +244,11 @@ func (p *CarPowerPolicyServerProxy) UnregisterPowerPolicyChangeCallback(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -343,7 +371,7 @@ func (s *CarPowerPolicyServerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -365,11 +393,13 @@ func (s *CarPowerPolicyServerStub) OnTransaction(
 	case TransactionICarPowerPolicyServerRegisterPowerPolicyChangeCallback:
 		var _arg_callback ICarPowerPolicyChangeCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewCarPowerPolicyChangeCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewCarPowerPolicyChangeCallbackProxy(_callbackBinder)
+			}
 		}
 		var _arg_filter CarPowerPolicyFilter
 		{
@@ -385,28 +415,52 @@ func (s *CarPowerPolicyServerStub) OnTransaction(
 		}
 		_err := s.Impl.RegisterPowerPolicyChangeCallback(ctx, _arg_callback, _arg_filter)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionICarPowerPolicyServerUnregisterPowerPolicyChangeCallback:
 		var _arg_callback ICarPowerPolicyChangeCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewCarPowerPolicyChangeCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewCarPowerPolicyChangeCallbackProxy(_callbackBinder)
+			}
 		}
 		_err := s.Impl.UnregisterPowerPolicyChangeCallback(ctx, _arg_callback)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionICarPowerPolicyServerApplyPowerPolicy:
 		_arg_policyId, _err := _data.ReadString16()

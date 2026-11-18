@@ -1,6 +1,7 @@
 package tts
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,6 +16,7 @@ type Voice struct {
 var _ parcel.Parcelable = (*Voice)(nil)
 
 func (s *Voice) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteString16(s.Name)

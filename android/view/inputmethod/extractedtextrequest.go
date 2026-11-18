@@ -1,6 +1,7 @@
 package inputmethod
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -16,6 +17,7 @@ type ExtractedTextRequest struct {
 var _ parcel.Parcelable = (*ExtractedTextRequest)(nil)
 
 func (s *ExtractedTextRequest) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.Token)

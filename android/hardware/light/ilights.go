@@ -59,7 +59,7 @@ func (p *LightsProxy) SetLightState(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(id)
 		_data.WriteInt32(1)
-		if _err := state.MarshalParcel(_data); _err != nil {
+		if _err := state.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -70,7 +70,7 @@ func (p *LightsProxy) SetLightState(
 				_data.WriteInt32(id)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := state.MarshalParcel(_data); _err != nil {
+				if _err := state.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -140,6 +140,7 @@ func (p *LightsProxy) GetLights(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -205,7 +206,7 @@ func (s *LightsStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}

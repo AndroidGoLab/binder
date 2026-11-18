@@ -1,6 +1,7 @@
 package assist
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -12,6 +13,7 @@ type AssistContent struct {
 var _ parcel.Parcelable = (*AssistContent)(nil)
 
 func (s *AssistContent) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

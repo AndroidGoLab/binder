@@ -1,6 +1,7 @@
 package telephony
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -13,11 +14,12 @@ type BarringInfo struct {
 var _ parcel.Parcelable = (*BarringInfo)(nil)
 
 func (s *BarringInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	if s.CellIdentity != nil {
 		p.WriteInt32(1)
-		if _err := s.CellIdentity.MarshalParcel(p); _err != nil {
+		if _err := s.CellIdentity.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {

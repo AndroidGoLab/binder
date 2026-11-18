@@ -59,6 +59,10 @@ func (p *SoundTriggerCallbackProxy) OnRecognition(
 	captureSession int32,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISoundTriggerCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISoundTriggerCallback, MethodISoundTriggerCallbackOnRecognition)
@@ -70,7 +74,7 @@ func (p *SoundTriggerCallbackProxy) OnRecognition(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(modelHandle)
 		_data.WriteInt32(1)
-		if _err := event.MarshalParcel(_data); _err != nil {
+		if _err := event.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(captureSession)
@@ -82,7 +86,7 @@ func (p *SoundTriggerCallbackProxy) OnRecognition(
 				_data.WriteInt32(modelHandle)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := event.MarshalParcel(_data); _err != nil {
+				if _err := event.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
@@ -107,6 +111,10 @@ func (p *SoundTriggerCallbackProxy) OnPhraseRecognition(
 	captureSession int32,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISoundTriggerCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISoundTriggerCallback, MethodISoundTriggerCallbackOnPhraseRecognition)
@@ -118,7 +126,7 @@ func (p *SoundTriggerCallbackProxy) OnPhraseRecognition(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(modelHandle)
 		_data.WriteInt32(1)
-		if _err := event.MarshalParcel(_data); _err != nil {
+		if _err := event.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(captureSession)
@@ -130,7 +138,7 @@ func (p *SoundTriggerCallbackProxy) OnPhraseRecognition(
 				_data.WriteInt32(modelHandle)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := event.MarshalParcel(_data); _err != nil {
+				if _err := event.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:

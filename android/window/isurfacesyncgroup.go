@@ -50,6 +50,10 @@ func (p *SurfaceSyncGroupProxy) OnAddedToSyncGroup(
 ) (bool, error) {
 	var _result bool
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISurfaceSyncGroup)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISurfaceSyncGroup, MethodISurfaceSyncGroupOnAddedToSyncGroup)
@@ -58,14 +62,18 @@ func (p *SurfaceSyncGroupProxy) OnAddedToSyncGroup(
 		"Z",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, parentSyncGroupToken, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, parentSyncGroupToken, p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 		_data.WriteBool(parentSyncGroupMerge)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, parentSyncGroupToken, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, parentSyncGroupToken, p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			case 1:
 				_data.WriteBool(parentSyncGroupMerge)
 			}
@@ -82,6 +90,11 @@ func (p *SurfaceSyncGroupProxy) OnAddedToSyncGroup(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -91,6 +104,7 @@ func (p *SurfaceSyncGroupProxy) OnAddedToSyncGroup(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -101,6 +115,10 @@ func (p *SurfaceSyncGroupProxy) AddToSync(
 ) (bool, error) {
 	var _result bool
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISurfaceSyncGroup)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISurfaceSyncGroup, MethodISurfaceSyncGroupAddToSync)
@@ -109,14 +127,18 @@ func (p *SurfaceSyncGroupProxy) AddToSync(
 		"Z",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, surfaceSyncGroup.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(surfaceSyncGroup), p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 		_data.WriteBool(parentSyncGroupMerge)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, surfaceSyncGroup.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(surfaceSyncGroup), p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			case 1:
 				_data.WriteBool(parentSyncGroupMerge)
 			}
@@ -133,6 +155,11 @@ func (p *SurfaceSyncGroupProxy) AddToSync(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -142,6 +169,7 @@ func (p *SurfaceSyncGroupProxy) AddToSync(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -171,11 +199,11 @@ func (s *SurfaceSyncGroupStub) OnTransaction(
 	case TransactionISurfaceSyncGroupOnAddedToSyncGroup:
 		var _arg_parentSyncGroupToken binder.IBinder
 		{
-			_parentSyncGroupTokenHandle, _err := _data.ReadStrongBinder()
+			_parentSyncGroupTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_parentSyncGroupToken = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _parentSyncGroupTokenHandle)
+			_arg_parentSyncGroupToken = _parentSyncGroupTokenBinder
 		}
 		_arg_parentSyncGroupMerge, _err := _data.ReadBool()
 		if _err != nil {
@@ -183,21 +211,34 @@ func (s *SurfaceSyncGroupStub) OnTransaction(
 		}
 		_result, _err := s.Impl.OnAddedToSyncGroup(ctx, _arg_parentSyncGroupToken, _arg_parentSyncGroupMerge)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteBool(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionISurfaceSyncGroupAddToSync:
 		var _arg_surfaceSyncGroup ISurfaceSyncGroup
 		{
-			_surfaceSyncGroupHandle, _err := _data.ReadStrongBinder()
+			_surfaceSyncGroupBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_surfaceSyncGroup = NewSurfaceSyncGroupProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _surfaceSyncGroupHandle))
+			if _surfaceSyncGroupBinder != nil {
+				_arg_surfaceSyncGroup = NewSurfaceSyncGroupProxy(_surfaceSyncGroupBinder)
+			}
 		}
 		_arg_parentSyncGroupMerge, _err := _data.ReadBool()
 		if _err != nil {
@@ -205,12 +246,23 @@ func (s *SurfaceSyncGroupStub) OnTransaction(
 		}
 		_result, _err := s.Impl.AddToSync(ctx, _arg_surfaceSyncGroup, _arg_parentSyncGroupMerge)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteBool(_result)
+		_replyOwned = false
 		return _reply, nil
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

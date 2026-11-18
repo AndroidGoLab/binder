@@ -70,7 +70,7 @@ func (p *AppWidgetHostProxy) UpdateAppWidget(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(appWidgetId)
 		_data.WriteInt32(1)
-		if _err := views.MarshalParcel(_data); _err != nil {
+		if _err := views.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -81,7 +81,7 @@ func (p *AppWidgetHostProxy) UpdateAppWidget(
 				_data.WriteInt32(appWidgetId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := views.MarshalParcel(_data); _err != nil {
+				if _err := views.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -113,7 +113,7 @@ func (p *AppWidgetHostProxy) ProviderChanged(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(appWidgetId)
 		_data.WriteInt32(1)
-		if _err := info.MarshalParcel(_data); _err != nil {
+		if _err := info.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -124,7 +124,7 @@ func (p *AppWidgetHostProxy) ProviderChanged(
 				_data.WriteInt32(appWidgetId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := info.MarshalParcel(_data); _err != nil {
+				if _err := info.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}

@@ -1,6 +1,7 @@
 package evs
 
 import (
+	"context"
 	common "github.com/AndroidGoLab/binder/android/hardware/graphics/common"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -18,12 +19,13 @@ type Histogram struct {
 var _ parcel.Parcelable = (*Histogram)(nil)
 
 func (s *Histogram) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(int32(s.Channel))
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.Roi.MarshalParcel(p); _err != nil {
+	if _err := s.Roi.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(s.Size)

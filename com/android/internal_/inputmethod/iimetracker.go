@@ -132,6 +132,7 @@ func (p *ImeTrackerProxy) OnStart(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -141,6 +142,10 @@ func (p *ImeTrackerProxy) OnProgress(
 	phase int32,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImeTracker)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImeTracker, MethodIImeTrackerOnProgress)
@@ -149,14 +154,18 @@ func (p *ImeTrackerProxy) OnProgress(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, binder_, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder_, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(phase)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, binder_, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder_, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(phase)
 			}
@@ -182,12 +191,12 @@ func (p *ImeTrackerProxy) OnFailed(
 	_data.WriteInterfaceToken(DescriptorIImeTracker)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImeTracker, MethodIImeTrackerOnFailed)
 	_compiledDescs := []string{
-		"LImeTracker/Token;",
+		"Landroid/view/inputmethod/ImeTracker$Token;",
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := statsToken.MarshalParcel(_data); _err != nil {
+		if _err := statsToken.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(phase)
@@ -197,7 +206,7 @@ func (p *ImeTrackerProxy) OnFailed(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := statsToken.MarshalParcel(_data); _err != nil {
+				if _err := statsToken.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -225,12 +234,12 @@ func (p *ImeTrackerProxy) OnCancelled(
 	_data.WriteInterfaceToken(DescriptorIImeTracker)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImeTracker, MethodIImeTrackerOnCancelled)
 	_compiledDescs := []string{
-		"LImeTracker/Token;",
+		"Landroid/view/inputmethod/ImeTracker$Token;",
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := statsToken.MarshalParcel(_data); _err != nil {
+		if _err := statsToken.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(phase)
@@ -240,7 +249,7 @@ func (p *ImeTrackerProxy) OnCancelled(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := statsToken.MarshalParcel(_data); _err != nil {
+				if _err := statsToken.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -267,11 +276,11 @@ func (p *ImeTrackerProxy) OnShown(
 	_data.WriteInterfaceToken(DescriptorIImeTracker)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImeTracker, MethodIImeTrackerOnShown)
 	_compiledDescs := []string{
-		"LImeTracker/Token;",
+		"Landroid/view/inputmethod/ImeTracker$Token;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := statsToken.MarshalParcel(_data); _err != nil {
+		if _err := statsToken.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -280,7 +289,7 @@ func (p *ImeTrackerProxy) OnShown(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := statsToken.MarshalParcel(_data); _err != nil {
+				if _err := statsToken.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -305,11 +314,11 @@ func (p *ImeTrackerProxy) OnHidden(
 	_data.WriteInterfaceToken(DescriptorIImeTracker)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImeTracker, MethodIImeTrackerOnHidden)
 	_compiledDescs := []string{
-		"LImeTracker/Token;",
+		"Landroid/view/inputmethod/ImeTracker$Token;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := statsToken.MarshalParcel(_data); _err != nil {
+		if _err := statsToken.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -318,7 +327,7 @@ func (p *ImeTrackerProxy) OnHidden(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := statsToken.MarshalParcel(_data); _err != nil {
+				if _err := statsToken.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -361,6 +370,7 @@ func (p *ImeTrackerProxy) HasPendingImeVisibilityRequests(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -420,18 +430,18 @@ func (s *ImeTrackerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
 	case TransactionIImeTrackerOnProgress:
 		var _arg_binder_ binder.IBinder
 		{
-			_binderHandle, _err := _data.ReadStrongBinder()
+			_binderBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_binder_ = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _binderHandle)
+			_arg_binder_ = _binderBinder
 		}
 		_arg_phase, _err := _data.ReadInt32()
 		if _err != nil {

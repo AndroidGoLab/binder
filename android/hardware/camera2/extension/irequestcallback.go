@@ -125,7 +125,7 @@ func (p *RequestCallbackProxy) OnCaptureProgressed(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(requestId)
 		_data.WriteInt32(1)
-		if _err := partialResult.MarshalParcel(_data); _err != nil {
+		if _err := partialResult.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -136,7 +136,7 @@ func (p *RequestCallbackProxy) OnCaptureProgressed(
 				_data.WriteInt32(requestId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := partialResult.MarshalParcel(_data); _err != nil {
+				if _err := partialResult.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -177,7 +177,7 @@ func (p *RequestCallbackProxy) OnCaptureCompleted(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(requestId)
 		_data.WriteInt32(1)
-		if _err := totalCaptureResult.MarshalParcel(_data); _err != nil {
+		if _err := totalCaptureResult.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -188,7 +188,7 @@ func (p *RequestCallbackProxy) OnCaptureCompleted(
 				_data.WriteInt32(requestId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := totalCaptureResult.MarshalParcel(_data); _err != nil {
+				if _err := totalCaptureResult.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -229,7 +229,7 @@ func (p *RequestCallbackProxy) OnCaptureFailed(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(requestId)
 		_data.WriteInt32(1)
-		if _err := captureFailure.MarshalParcel(_data); _err != nil {
+		if _err := captureFailure.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -240,7 +240,7 @@ func (p *RequestCallbackProxy) OnCaptureFailed(
 				_data.WriteInt32(requestId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := captureFailure.MarshalParcel(_data); _err != nil {
+				if _err := captureFailure.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}

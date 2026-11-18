@@ -71,6 +71,10 @@ func (p *CallDiagnosticServiceProxy) SetAdapter(
 	adapter ICallDiagnosticServiceAdapter,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorICallDiagnosticService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICallDiagnosticService, MethodICallDiagnosticServiceSetAdapter)
@@ -78,13 +82,17 @@ func (p *CallDiagnosticServiceProxy) SetAdapter(
 		"Lcom/android/internal/telecom/ICallDiagnosticServiceAdapter;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, adapter.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(adapter), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, adapter.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(adapter), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -103,6 +111,10 @@ func (p *CallDiagnosticServiceProxy) InitializeDiagnosticCall(
 	call androidTelecom.ParcelableCall,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorICallDiagnosticService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICallDiagnosticService, MethodICallDiagnosticServiceInitializeDiagnosticCall)
@@ -111,7 +123,7 @@ func (p *CallDiagnosticServiceProxy) InitializeDiagnosticCall(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := call.MarshalParcel(_data); _err != nil {
+		if _err := call.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -120,7 +132,7 @@ func (p *CallDiagnosticServiceProxy) InitializeDiagnosticCall(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := call.MarshalParcel(_data); _err != nil {
+				if _err := call.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -141,6 +153,10 @@ func (p *CallDiagnosticServiceProxy) UpdateCall(
 	call androidTelecom.ParcelableCall,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorICallDiagnosticService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICallDiagnosticService, MethodICallDiagnosticServiceUpdateCall)
@@ -149,7 +165,7 @@ func (p *CallDiagnosticServiceProxy) UpdateCall(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := call.MarshalParcel(_data); _err != nil {
+		if _err := call.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -158,7 +174,7 @@ func (p *CallDiagnosticServiceProxy) UpdateCall(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := call.MarshalParcel(_data); _err != nil {
+				if _err := call.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -187,7 +203,7 @@ func (p *CallDiagnosticServiceProxy) UpdateCallAudioState(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := callAudioState.MarshalParcel(_data); _err != nil {
+		if _err := callAudioState.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -196,7 +212,7 @@ func (p *CallDiagnosticServiceProxy) UpdateCallAudioState(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := callAudioState.MarshalParcel(_data); _err != nil {
+				if _err := callAudioState.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -297,12 +313,12 @@ func (p *CallDiagnosticServiceProxy) CallQualityChanged(
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICallDiagnosticService, MethodICallDiagnosticServiceCallQualityChanged)
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
-		"Landroid/hardware/radio/ims/media/CallQuality;",
+		"Landroid/telephony/CallQuality;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callId)
 		_data.WriteInt32(1)
-		if _err := callQuality.MarshalParcel(_data); _err != nil {
+		if _err := callQuality.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -313,7 +329,7 @@ func (p *CallDiagnosticServiceProxy) CallQualityChanged(
 				_data.WriteString16(callId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := callQuality.MarshalParcel(_data); _err != nil {
+				if _err := callQuality.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -342,7 +358,7 @@ func (p *CallDiagnosticServiceProxy) ReceiveBluetoothCallQualityReport(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := qualityReport.MarshalParcel(_data); _err != nil {
+		if _err := qualityReport.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -351,7 +367,7 @@ func (p *CallDiagnosticServiceProxy) ReceiveBluetoothCallQualityReport(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := qualityReport.MarshalParcel(_data); _err != nil {
+				if _err := qualityReport.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -373,6 +389,10 @@ func (p *CallDiagnosticServiceProxy) NotifyCallDisconnected(
 	disconnectCause androidTelecom.DisconnectCause,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorICallDiagnosticService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICallDiagnosticService, MethodICallDiagnosticServiceNotifyCallDisconnected)
@@ -383,7 +403,7 @@ func (p *CallDiagnosticServiceProxy) NotifyCallDisconnected(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callId)
 		_data.WriteInt32(1)
-		if _err := disconnectCause.MarshalParcel(_data); _err != nil {
+		if _err := disconnectCause.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -394,7 +414,7 @@ func (p *CallDiagnosticServiceProxy) NotifyCallDisconnected(
 				_data.WriteString16(callId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := disconnectCause.MarshalParcel(_data); _err != nil {
+				if _err := disconnectCause.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -436,11 +456,13 @@ func (s *CallDiagnosticServiceStub) OnTransaction(
 	case TransactionICallDiagnosticServiceSetAdapter:
 		var _arg_adapter ICallDiagnosticServiceAdapter
 		{
-			_adapterHandle, _err := _data.ReadStrongBinder()
+			_adapterBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_adapter = NewCallDiagnosticServiceAdapterProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _adapterHandle))
+			if _adapterBinder != nil {
+				_arg_adapter = NewCallDiagnosticServiceAdapterProxy(_adapterBinder)
+			}
 		}
 		_err := s.Impl.SetAdapter(ctx, _arg_adapter)
 		return nil, _err

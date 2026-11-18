@@ -12,27 +12,41 @@ interfaces:
             - name: callback
               type:
                 name: IThreadChipCallback
+                binding:
+                    canonical: android.hardware.threadnetwork.IThreadChipCallback
+                    package: android.hardware.threadnetwork
+                    type: IThreadChipCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: close
           transaction_code_offset: 1
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: hardwareReset
           transaction_code_offset: 2
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: sendSpinelFrame
           transaction_code_offset: 3
           params:
             - name: frame
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       constants:
         - name: ERROR_FAILED
           type: int
@@ -55,9 +69,13 @@ interfaces:
             - name: frame
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability

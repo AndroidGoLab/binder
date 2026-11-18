@@ -1,6 +1,7 @@
 package storage
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -24,13 +25,14 @@ type VolumeInfo struct {
 var _ parcel.Parcelable = (*VolumeInfo)(nil)
 
 func (s *VolumeInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteString(s.Id)
 	p.WriteInt32(s.Type)
 	if s.Disk != nil {
 		p.WriteInt32(1)
-		if _err := s.Disk.MarshalParcel(p); _err != nil {
+		if _err := s.Disk.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {

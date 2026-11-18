@@ -12,32 +12,54 @@ interfaces:
             - name: dataList
               type:
                 name: CarData
+                binding:
+                    canonical: android.frameworks.automotive.telemetry.CarData
+                    package: android.frameworks.automotive.telemetry
+                    type: CarData
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: addCallback
           transaction_code_offset: 1
           params:
             - name: config
               type:
                 name: CallbackConfig
+                binding:
+                    canonical: android.frameworks.automotive.telemetry.CallbackConfig
+                    package: android.frameworks.automotive.telemetry
+                    type: CallbackConfig
               direction: in
             - name: callback
               type:
                 name: ICarTelemetryCallback
+                binding:
+                    canonical: android.frameworks.automotive.telemetry.ICarTelemetryCallback
+                    package: android.frameworks.automotive.telemetry
+                    type: ICarTelemetryCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: removeCallback
           transaction_code_offset: 2
           params:
             - name: callback
               type:
                 name: ICarTelemetryCallback
+                binding:
+                    canonical: android.frameworks.automotive.telemetry.ICarTelemetryCallback
+                    package: android.frameworks.automotive.telemetry
+                    type: ICarTelemetryCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
     - name: ICarTelemetryCallback
@@ -49,10 +71,14 @@ interfaces:
             - name: ids
               type:
                 name: int
+                binding:
+                    canonical: int
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
 parcelables:
@@ -61,6 +87,8 @@ parcelables:
         - name: carDataIds
           type:
             name: int
+            binding:
+                canonical: int
             is_array: true
       annotations:
         - VintfStability
@@ -69,9 +97,13 @@ parcelables:
         - name: id
           type:
             name: int
+            binding:
+                canonical: int
         - name: content
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
       annotations:
         - VintfStability

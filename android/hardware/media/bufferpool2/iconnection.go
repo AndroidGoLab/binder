@@ -53,7 +53,7 @@ func (p *ConnectionProxy) Fetch(
 	_data.WriteInterfaceToken(DescriptorIConnection)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIConnection, MethodIConnectionFetch)
 	_compiledDescs := []string{
-		"[Landroid/hardware/media/bufferpool2/IConnection/FetchInfo;",
+		"[Landroid/hardware/media/bufferpool2/IConnection$FetchInfo;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if fetchInfos == nil {
@@ -62,7 +62,7 @@ func (p *ConnectionProxy) Fetch(
 			_data.WriteInt32(int32(len(fetchInfos)))
 			for _, _item := range fetchInfos {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -78,7 +78,7 @@ func (p *ConnectionProxy) Fetch(
 					_data.WriteInt32(int32(len(fetchInfos)))
 					for _, _item := range fetchInfos {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _result, _err
 						}
 					}
@@ -124,6 +124,7 @@ func (p *ConnectionProxy) Fetch(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -210,7 +211,7 @@ func (s *ConnectionStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}

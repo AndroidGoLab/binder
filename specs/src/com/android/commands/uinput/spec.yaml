@@ -8,18 +8,30 @@ parcelables:
         - name: value
           type:
             name: int
+            binding:
+                canonical: int
         - name: minimum
           type:
             name: int
+            binding:
+                canonical: int
         - name: maximum
           type:
             name: int
+            binding:
+                canonical: int
         - name: fuzz
           type:
             name: int
+            binding:
+                canonical: int
         - name: flat
           type:
             name: int
+            binding:
+                canonical: int
         - name: resolution
           type:
             name: int
+            binding:
+                canonical: int

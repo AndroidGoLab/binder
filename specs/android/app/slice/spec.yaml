@@ -13,9 +13,15 @@ interfaces:
             - name: s
               type:
                 name: Slice
+                binding:
+                    canonical: android.app.slice.Slice
+                    package: android.app.slice
+                    type: Slice
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: ISliceManager
       descriptor: android.app.slice.ISliceManager
       methods:
@@ -25,57 +31,95 @@ interfaces:
             - name: pkg
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: uri
               type:
                 name: Uri
+                binding:
+                    canonical: android.net.Uri
+                    package: android.net
+                    type: Uri
               direction: in
             - name: specs
               type:
                 name: SliceSpec
+                binding:
+                    canonical: android.app.slice.SliceSpec
+                    package: android.app.slice
+                    type: SliceSpec
                 is_array: true
               direction: in
             - name: token
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: unpinSlice
           transaction_code_offset: 1
           params:
             - name: pkg
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: uri
               type:
                 name: Uri
+                binding:
+                    canonical: android.net.Uri
+                    package: android.net
+                    type: Uri
               direction: in
             - name: token
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: hasSliceAccess
           transaction_code_offset: 2
           params:
             - name: pkg
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: getPinnedSpecs
           transaction_code_offset: 3
           params:
             - name: uri
               type:
                 name: Uri
+                binding:
+                    canonical: android.net.Uri
+                    package: android.net
+                    type: Uri
               direction: in
             - name: pkg
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: SliceSpec
+            binding:
+                canonical: android.app.slice.SliceSpec
+                package: android.app.slice
+                type: SliceSpec
             is_array: true
         - name: getPinnedSlices
           transaction_code_offset: 4
@@ -83,8 +127,14 @@ interfaces:
             - name: pkg
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: Uri
+            binding:
+                canonical: android.net.Uri
+                package: android.net
+                type: Uri
             is_array: true
         - name: getBackupPayload
           transaction_code_offset: 5
@@ -92,8 +142,12 @@ interfaces:
             - name: user
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: applyRestore
           transaction_code_offset: 6
@@ -101,84 +155,136 @@ interfaces:
             - name: payload
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: user
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: grantSlicePermission
           transaction_code_offset: 7
           params:
             - name: callingPkg
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: toPkg
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: uri
               type:
                 name: Uri
+                binding:
+                    canonical: android.net.Uri
+                    package: android.net
+                    type: Uri
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: revokeSlicePermission
           transaction_code_offset: 8
           params:
             - name: callingPkg
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: toPkg
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: uri
               type:
                 name: Uri
+                binding:
+                    canonical: android.net.Uri
+                    package: android.net
+                    type: Uri
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: checkSlicePermission
           transaction_code_offset: 9
           params:
             - name: uri
               type:
                 name: Uri
+                binding:
+                    canonical: android.net.Uri
+                    package: android.net
+                    type: Uri
               direction: in
             - name: callingPkg
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: pid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: autoGrantPermissions
               type:
                 name: String
+                binding:
+                    canonical: String
                 is_array: true
               direction: in
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: grantPermissionFromUser
           transaction_code_offset: 10
           params:
             - name: uri
               type:
                 name: Uri
+                binding:
+                    canonical: android.net.Uri
+                    package: android.net
+                    type: Uri
               direction: in
             - name: pkg
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: callingPkg
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: allSlices
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
 parcelables:
     - name: Slice
       java_wire_format:

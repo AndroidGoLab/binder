@@ -1,6 +1,7 @@
 package appwidget
 
 import (
+	"context"
 	types "github.com/AndroidGoLab/binder/android/content/pm/types"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -35,6 +36,7 @@ type AppWidgetProviderInfo struct {
 var _ parcel.Parcelable = (*AppWidgetProviderInfo)(nil)
 
 func (s *AppWidgetProviderInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(0) // null Provider
@@ -59,7 +61,7 @@ func (s *AppWidgetProviderInfo) MarshalParcel(
 	p.WriteInt32(s.WidgetCategory)
 	if s.ProviderInfo != nil {
 		p.WriteInt32(1)
-		if _err := s.ProviderInfo.MarshalParcel(p); _err != nil {
+		if _err := s.ProviderInfo.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {

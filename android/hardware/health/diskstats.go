@@ -1,6 +1,7 @@
 package health
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -23,6 +24,7 @@ type DiskStats struct {
 var _ parcel.Parcelable = (*DiskStats)(nil)
 
 func (s *DiskStats) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

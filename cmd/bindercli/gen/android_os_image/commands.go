@@ -15,6 +15,7 @@ import (
 	"github.com/AndroidGoLab/binder/cmd/bindercli/output"
 	"github.com/spf13/cobra"
 
+	"github.com/AndroidGoLab/binder/android/gsi"
 	"github.com/AndroidGoLab/binder/android/os/image"
 )
 
@@ -42,6 +43,7 @@ func newCmdAndroidOsImageIDynamicSystemService() *cobra.Command {
 	cmd.AddCommand(newCmdAndroidOsImageIDynamicSystemService_SetEnable())
 	cmd.AddCommand(newCmdAndroidOsImageIDynamicSystemService_SetAshmem())
 	cmd.AddCommand(newCmdAndroidOsImageIDynamicSystemService_SubmitFromAshmem())
+	cmd.AddCommand(newCmdAndroidOsImageIDynamicSystemService_GetAvbPublicKey())
 	cmd.AddCommand(newCmdAndroidOsImageIDynamicSystemService_SuggestScratchSize())
 	cmd.AddCommand(newCmdAndroidOsImageIDynamicSystemService_GetActiveDsuSlot())
 
@@ -666,6 +668,50 @@ func newCmdAndroidOsImageIDynamicSystemService_SubmitFromAshmem() *cobra.Command
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 	cmd.Flags().Int64("bytes", 0, "bytes (int64)")
 	_ = cmd.MarkFlagRequired("bytes")
+
+	return cmd
+}
+
+func newCmdAndroidOsImageIDynamicSystemService_GetAvbPublicKey() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "get-avb-public-key",
+		Short: "Call GetAvbPublicKey(dst AvbPublicKey) -> bool",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.os.image.IDynamicSystemService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := image.NewDynamicSystemServiceProxy(svc)
+
+			var flagDst gsi.AvbPublicKey
+			result, err := svcProxy.GetAvbPublicKey(ctx, flagDst)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 
 	return cmd
 }

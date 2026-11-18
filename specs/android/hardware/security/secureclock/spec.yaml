@@ -12,9 +12,15 @@ interfaces:
             - name: challenge
               type:
                 name: long
+                binding:
+                    canonical: long
               direction: in
           return_type:
             name: TimeStampToken
+            binding:
+                canonical: android.hardware.security.secureclock.TimeStampToken
+                package: android.hardware.security.secureclock
+                type: TimeStampToken
       constants:
         - name: TIME_STAMP_MAC_LABEL
           type: String
@@ -27,12 +33,20 @@ parcelables:
         - name: challenge
           type:
             name: long
+            binding:
+                canonical: long
         - name: timestamp
           type:
             name: Timestamp
+            binding:
+                canonical: android.hardware.security.secureclock.Timestamp
+                package: android.hardware.security.secureclock
+                type: Timestamp
         - name: mac
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
       annotations:
         - VintfStability
@@ -42,6 +56,8 @@ parcelables:
         - name: milliSeconds
           type:
             name: long
+            binding:
+                canonical: long
       annotations:
         - VintfStability
         - RustDerive

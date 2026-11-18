@@ -1,6 +1,7 @@
 package authgraph
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,15 +15,16 @@ type KeInitResult struct {
 var _ parcel.Parcelable = (*KeInitResult)(nil)
 
 func (s *KeInitResult) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.SessionInitiationInfo.MarshalParcel(p); _err != nil {
+	if _err := s.SessionInitiationInfo.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.SessionInfo.MarshalParcel(p); _err != nil {
+	if _err := s.SessionInfo.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 

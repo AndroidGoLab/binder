@@ -59,7 +59,7 @@ func (p *ContextHubCallbackProxy) OnMessageReceipt(
 		_data.WriteInt32(hubId)
 		_data.WriteInt32(nanoAppId)
 		_data.WriteInt32(1)
-		if _err := msg.MarshalParcel(_data); _err != nil {
+		if _err := msg.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -72,7 +72,7 @@ func (p *ContextHubCallbackProxy) OnMessageReceipt(
 				_data.WriteInt32(nanoAppId)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := msg.MarshalParcel(_data); _err != nil {
+				if _err := msg.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}

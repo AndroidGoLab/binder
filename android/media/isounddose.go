@@ -123,7 +123,7 @@ func (p *SoundDoseProxy) ResetCsd(
 			_data.WriteInt32(int32(len(records)))
 			for _, _item := range records {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -141,7 +141,7 @@ func (p *SoundDoseProxy) ResetCsd(
 					_data.WriteInt32(int32(len(records)))
 					for _, _item := range records {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -237,7 +237,7 @@ func (p *SoundDoseProxy) InitCachedAudioDeviceCategories(
 	_data.WriteInterfaceToken(DescriptorISoundDose)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISoundDose, MethodISoundDoseInitCachedAudioDeviceCategories)
 	_compiledDescs := []string{
-		"[Landroid/media/ISoundDose/AudioDeviceCategory;",
+		"[Landroid/media/ISoundDose$AudioDeviceCategory;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if audioDevices == nil {
@@ -246,7 +246,7 @@ func (p *SoundDoseProxy) InitCachedAudioDeviceCategories(
 			_data.WriteInt32(int32(len(audioDevices)))
 			for _, _item := range audioDevices {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -262,7 +262,7 @@ func (p *SoundDoseProxy) InitCachedAudioDeviceCategories(
 					_data.WriteInt32(int32(len(audioDevices)))
 					for _, _item := range audioDevices {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -289,11 +289,11 @@ func (p *SoundDoseProxy) SetAudioDeviceCategory(
 	_data.WriteInterfaceToken(DescriptorISoundDose)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISoundDose, MethodISoundDoseSetAudioDeviceCategory)
 	_compiledDescs := []string{
-		"Landroid/media/ISoundDose/AudioDeviceCategory;",
+		"Landroid/media/ISoundDose$AudioDeviceCategory;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := audioDevice.MarshalParcel(_data); _err != nil {
+		if _err := audioDevice.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -302,7 +302,7 @@ func (p *SoundDoseProxy) SetAudioDeviceCategory(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := audioDevice.MarshalParcel(_data); _err != nil {
+				if _err := audioDevice.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -345,6 +345,7 @@ func (p *SoundDoseProxy) GetOutputRs2UpperBound(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -375,6 +376,7 @@ func (p *SoundDoseProxy) GetCsd(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -405,6 +407,7 @@ func (p *SoundDoseProxy) IsSoundDoseHalSupported(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 

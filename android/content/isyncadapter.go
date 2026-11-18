@@ -53,6 +53,10 @@ func (p *SyncAdapterProxy) OnUnsyncableAccount(
 	cb ISyncAdapterUnsyncableAccountCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISyncAdapter)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISyncAdapter, MethodISyncAdapterOnUnsyncableAccount)
@@ -60,13 +64,17 @@ func (p *SyncAdapterProxy) OnUnsyncableAccount(
 		"Landroid/content/ISyncAdapterUnsyncableAccountCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, cb.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(cb), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, cb.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(cb), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -88,6 +96,10 @@ func (p *SyncAdapterProxy) StartSync(
 	extras os.Bundle,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISyncAdapter)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISyncAdapter, MethodISyncAdapterStartSync)
@@ -98,14 +110,16 @@ func (p *SyncAdapterProxy) StartSync(
 		"Landroid/os/Bundle;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, syncContext.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(syncContext), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteString16(authority)
 		_data.WriteInt32(1)
-		if _err := account.MarshalParcel(_data); _err != nil {
+		if _err := account.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := extras.MarshalParcel(_data); _err != nil {
+		if _err := extras.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -113,17 +127,19 @@ func (p *SyncAdapterProxy) StartSync(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, syncContext.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(syncContext), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteString16(authority)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := account.MarshalParcel(_data); _err != nil {
+				if _err := account.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 3:
 				_data.WriteInt32(1)
-				if _err := extras.MarshalParcel(_data); _err != nil {
+				if _err := extras.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -144,6 +160,10 @@ func (p *SyncAdapterProxy) CancelSync(
 	syncContext ISyncContext,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISyncAdapter)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISyncAdapter, MethodISyncAdapterCancelSync)
@@ -151,13 +171,17 @@ func (p *SyncAdapterProxy) CancelSync(
 		"Landroid/content/ISyncContext;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, syncContext.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(syncContext), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, syncContext.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(syncContext), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -197,22 +221,26 @@ func (s *SyncAdapterStub) OnTransaction(
 	case TransactionISyncAdapterOnUnsyncableAccount:
 		var _arg_cb ISyncAdapterUnsyncableAccountCallback
 		{
-			_cbHandle, _err := _data.ReadStrongBinder()
+			_cbBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_cb = NewSyncAdapterUnsyncableAccountCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _cbHandle))
+			if _cbBinder != nil {
+				_arg_cb = NewSyncAdapterUnsyncableAccountCallbackProxy(_cbBinder)
+			}
 		}
 		_err := s.Impl.OnUnsyncableAccount(ctx, _arg_cb)
 		return nil, _err
 	case TransactionISyncAdapterStartSync:
 		var _arg_syncContext ISyncContext
 		{
-			_syncContextHandle, _err := _data.ReadStrongBinder()
+			_syncContextBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_syncContext = NewSyncContextProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _syncContextHandle))
+			if _syncContextBinder != nil {
+				_arg_syncContext = NewSyncContextProxy(_syncContextBinder)
+			}
 		}
 		_arg_authority, _err := _data.ReadString16()
 		if _err != nil {
@@ -247,11 +275,13 @@ func (s *SyncAdapterStub) OnTransaction(
 	case TransactionISyncAdapterCancelSync:
 		var _arg_syncContext ISyncContext
 		{
-			_syncContextHandle, _err := _data.ReadStrongBinder()
+			_syncContextBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_syncContext = NewSyncContextProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _syncContextHandle))
+			if _syncContextBinder != nil {
+				_arg_syncContext = NewSyncContextProxy(_syncContextBinder)
+			}
 		}
 		_err := s.Impl.CancelSync(ctx, _arg_syncContext)
 		return nil, _err

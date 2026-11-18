@@ -50,6 +50,10 @@ func (p *SyncServiceAdapterProxy) StartSync(
 	extras os.Bundle,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISyncServiceAdapter)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISyncServiceAdapter, MethodISyncServiceAdapterStartSync)
@@ -58,9 +62,11 @@ func (p *SyncServiceAdapterProxy) StartSync(
 		"Landroid/os/Bundle;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, syncContext.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(syncContext), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(1)
-		if _err := extras.MarshalParcel(_data); _err != nil {
+		if _err := extras.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -68,10 +74,12 @@ func (p *SyncServiceAdapterProxy) StartSync(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, syncContext.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(syncContext), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := extras.MarshalParcel(_data); _err != nil {
+				if _err := extras.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -92,6 +100,10 @@ func (p *SyncServiceAdapterProxy) CancelSync(
 	syncContext ISyncContext,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISyncServiceAdapter)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISyncServiceAdapter, MethodISyncServiceAdapterCancelSync)
@@ -99,13 +111,17 @@ func (p *SyncServiceAdapterProxy) CancelSync(
 		"Landroid/content/ISyncContext;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, syncContext.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(syncContext), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, syncContext.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(syncContext), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -145,11 +161,13 @@ func (s *SyncServiceAdapterStub) OnTransaction(
 	case TransactionISyncServiceAdapterStartSync:
 		var _arg_syncContext ISyncContext
 		{
-			_syncContextHandle, _err := _data.ReadStrongBinder()
+			_syncContextBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_syncContext = NewSyncContextProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _syncContextHandle))
+			if _syncContextBinder != nil {
+				_arg_syncContext = NewSyncContextProxy(_syncContextBinder)
+			}
 		}
 		var _arg_extras os.Bundle
 		{
@@ -168,11 +186,13 @@ func (s *SyncServiceAdapterStub) OnTransaction(
 	case TransactionISyncServiceAdapterCancelSync:
 		var _arg_syncContext ISyncContext
 		{
-			_syncContextHandle, _err := _data.ReadStrongBinder()
+			_syncContextBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_syncContext = NewSyncContextProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _syncContextHandle))
+			if _syncContextBinder != nil {
+				_arg_syncContext = NewSyncContextProxy(_syncContextBinder)
+			}
 		}
 		_err := s.Impl.CancelSync(ctx, _arg_syncContext)
 		return nil, _err

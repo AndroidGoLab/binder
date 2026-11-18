@@ -1,6 +1,7 @@
 package supplicant
 
 import (
+	"context"
 	common "github.com/AndroidGoLab/binder/android/hardware/wifi/common"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -16,6 +17,7 @@ type P2pGoNegotiationReqEventParams struct {
 var _ parcel.Parcelable = (*P2pGoNegotiationReqEventParams)(nil)
 
 func (s *P2pGoNegotiationReqEventParams) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -27,7 +29,7 @@ func (s *P2pGoNegotiationReqEventParams) MarshalParcel(
 		p.WriteInt32(int32(len(s.VendorData)))
 		for _, _item := range s.VendorData {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}

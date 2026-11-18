@@ -1,6 +1,7 @@
 package timedetector
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -12,6 +13,7 @@ type ManualTimeSuggestion struct {
 var _ parcel.Parcelable = (*ManualTimeSuggestion)(nil)
 
 func (s *ManualTimeSuggestion) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

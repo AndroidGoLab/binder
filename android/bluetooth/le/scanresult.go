@@ -1,6 +1,7 @@
 package le
 
 import (
+	"context"
 	types "github.com/AndroidGoLab/binder/android/bluetooth/types"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -22,11 +23,12 @@ type ScanResult struct {
 var _ parcel.Parcelable = (*ScanResult)(nil)
 
 func (s *ScanResult) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	if s.Device != nil {
 		p.WriteInt32(1)
-		if _err := s.Device.MarshalParcel(p); _err != nil {
+		if _err := s.Device.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {

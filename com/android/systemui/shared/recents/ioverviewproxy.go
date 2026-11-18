@@ -100,7 +100,7 @@ func (p *OverviewProxyProxy) OnActiveNavBarRegionChanges(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := activeRegion.MarshalParcel(_data); _err != nil {
+		if _err := activeRegion.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -109,7 +109,7 @@ func (p *OverviewProxyProxy) OnActiveNavBarRegionChanges(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := activeRegion.MarshalParcel(_data); _err != nil {
+				if _err := activeRegion.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -138,7 +138,7 @@ func (p *OverviewProxyProxy) OnInitialize(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := params.MarshalParcel(_data); _err != nil {
+		if _err := params.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -147,7 +147,7 @@ func (p *OverviewProxyProxy) OnInitialize(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := params.MarshalParcel(_data); _err != nil {
+				if _err := params.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}

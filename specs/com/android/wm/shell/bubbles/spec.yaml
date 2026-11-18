@@ -13,9 +13,15 @@ interfaces:
             - name: listener
               type:
                 name: IBubblesListener
+                binding:
+                    canonical: com.android.wm.shell.bubbles.IBubblesListener
+                    package: com.android.wm.shell.bubbles
+                    type: IBubblesListener
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: unregisterBubbleListener
           transaction_code_offset: 1
           oneway: true
@@ -23,9 +29,15 @@ interfaces:
             - name: listener
               type:
                 name: IBubblesListener
+                binding:
+                    canonical: com.android.wm.shell.bubbles.IBubblesListener
+                    package: com.android.wm.shell.bubbles
+                    type: IBubblesListener
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: showBubble
           transaction_code_offset: 2
           oneway: true
@@ -33,13 +45,21 @@ interfaces:
             - name: key
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: bubbleBarBounds
               type:
                 name: Rect
+                binding:
+                    canonical: android.graphics.Rect
+                    package: android.graphics
+                    type: Rect
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: removeBubble
           transaction_code_offset: 3
           oneway: true
@@ -47,19 +67,27 @@ interfaces:
             - name: key
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: removeAllBubbles
           transaction_code_offset: 4
           oneway: true
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: collapseBubbles
           transaction_code_offset: 5
           oneway: true
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onBubbleDrag
           transaction_code_offset: 6
           oneway: true
@@ -67,13 +95,19 @@ interfaces:
             - name: key
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: isBeingDragged
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: showUserEducation
           transaction_code_offset: 7
           oneway: true
@@ -81,13 +115,19 @@ interfaces:
             - name: positionX
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: positionY
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IBubblesListener
       descriptor: com.android.wm.shell.bubbles.IBubblesListener
       oneway: true
@@ -98,6 +138,12 @@ interfaces:
             - name: update
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void

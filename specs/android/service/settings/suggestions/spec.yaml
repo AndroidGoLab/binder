@@ -10,26 +10,44 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: List
+            binding:
+                canonical: List
             type_args:
                 - name: Suggestion
+                  binding:
+                    canonical: android.service.settings.suggestions.Suggestion
+                    package: android.service.settings.suggestions
+                    type: Suggestion
         - name: dismissSuggestion
           transaction_code_offset: 1
           params:
             - name: suggestion
               type:
                 name: Suggestion
+                binding:
+                    canonical: android.service.settings.suggestions.Suggestion
+                    package: android.service.settings.suggestions
+                    type: Suggestion
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: launchSuggestion
           transaction_code_offset: 2
           params:
             - name: suggestion
               type:
                 name: Suggestion
+                binding:
+                    canonical: android.service.settings.suggestions.Suggestion
+                    package: android.service.settings.suggestions
+                    type: Suggestion
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
 parcelables:
     - name: Suggestion
       java_wire_format:

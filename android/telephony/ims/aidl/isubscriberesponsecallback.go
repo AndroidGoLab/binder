@@ -98,7 +98,7 @@ func (p *SubscribeResponseCallbackProxy) OnNetworkResponse(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := detail.MarshalParcel(_data); _err != nil {
+		if _err := detail.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -107,7 +107,7 @@ func (p *SubscribeResponseCallbackProxy) OnNetworkResponse(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := detail.MarshalParcel(_data); _err != nil {
+				if _err := detail.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -187,7 +187,7 @@ func (p *SubscribeResponseCallbackProxy) OnResourceTerminated(
 			_data.WriteInt32(int32(len(uriTerminatedReason)))
 			for _, _item := range uriTerminatedReason {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -203,7 +203,7 @@ func (p *SubscribeResponseCallbackProxy) OnResourceTerminated(
 					_data.WriteInt32(int32(len(uriTerminatedReason)))
 					for _, _item := range uriTerminatedReason {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}

@@ -1,6 +1,7 @@
 package params
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -25,6 +26,7 @@ type OutputConfiguration struct {
 var _ parcel.Parcelable = (*OutputConfiguration)(nil)
 
 func (s *OutputConfiguration) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.Rotation)

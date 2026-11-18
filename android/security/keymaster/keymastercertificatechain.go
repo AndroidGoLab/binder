@@ -1,6 +1,7 @@
 package keymaster
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -12,6 +13,7 @@ type KeymasterCertificateChain struct {
 var _ parcel.Parcelable = (*KeymasterCertificateChain)(nil)
 
 func (s *KeymasterCertificateChain) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(0)

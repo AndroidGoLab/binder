@@ -65,6 +65,10 @@ func (p *CarrierMessagingServiceProxy) FilterSms(
 	callback ICarrierMessagingCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorICarrierMessagingService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICarrierMessagingService, MethodICarrierMessagingServiceFilterSms)
@@ -77,20 +81,22 @@ func (p *CarrierMessagingServiceProxy) FilterSms(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := pdu.MarshalParcel(_data); _err != nil {
+		if _err := pdu.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(format)
 		_data.WriteInt32(destPort)
 		_data.WriteInt32(subId)
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := pdu.MarshalParcel(_data); _err != nil {
+				if _err := pdu.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -100,7 +106,9 @@ func (p *CarrierMessagingServiceProxy) FilterSms(
 			case 3:
 				_data.WriteInt32(subId)
 			case 4:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -123,6 +131,10 @@ func (p *CarrierMessagingServiceProxy) SendTextSms(
 	callback ICarrierMessagingCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorICarrierMessagingService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICarrierMessagingService, MethodICarrierMessagingServiceSendTextSms)
@@ -138,7 +150,9 @@ func (p *CarrierMessagingServiceProxy) SendTextSms(
 		_data.WriteInt32(subId)
 		_data.WriteString16(destAddress)
 		_data.WriteInt32(sendSmsFlag)
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -152,7 +166,9 @@ func (p *CarrierMessagingServiceProxy) SendTextSms(
 			case 3:
 				_data.WriteInt32(sendSmsFlag)
 			case 4:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -176,6 +192,10 @@ func (p *CarrierMessagingServiceProxy) SendDataSms(
 	callback ICarrierMessagingCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorICarrierMessagingService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICarrierMessagingService, MethodICarrierMessagingServiceSendDataSms)
@@ -193,7 +213,9 @@ func (p *CarrierMessagingServiceProxy) SendDataSms(
 		_data.WriteString16(destAddress)
 		_data.WriteInt32(destPort)
 		_data.WriteInt32(sendSmsFlag)
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -209,7 +231,9 @@ func (p *CarrierMessagingServiceProxy) SendDataSms(
 			case 4:
 				_data.WriteInt32(sendSmsFlag)
 			case 5:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -232,6 +256,10 @@ func (p *CarrierMessagingServiceProxy) SendMultipartTextSms(
 	callback ICarrierMessagingCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorICarrierMessagingService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICarrierMessagingService, MethodICarrierMessagingServiceSendMultipartTextSms)
@@ -254,7 +282,9 @@ func (p *CarrierMessagingServiceProxy) SendMultipartTextSms(
 		_data.WriteInt32(subId)
 		_data.WriteString16(destAddress)
 		_data.WriteInt32(sendSmsFlag)
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -275,7 +305,9 @@ func (p *CarrierMessagingServiceProxy) SendMultipartTextSms(
 			case 3:
 				_data.WriteInt32(sendSmsFlag)
 			case 4:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -297,6 +329,10 @@ func (p *CarrierMessagingServiceProxy) SendMms(
 	callback ICarrierMessagingCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorICarrierMessagingService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICarrierMessagingService, MethodICarrierMessagingServiceSendMms)
@@ -308,33 +344,37 @@ func (p *CarrierMessagingServiceProxy) SendMms(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := pduUri.MarshalParcel(_data); _err != nil {
+		if _err := pduUri.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(subId)
 		_data.WriteInt32(1)
-		if _err := location.MarshalParcel(_data); _err != nil {
+		if _err := location.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := pduUri.MarshalParcel(_data); _err != nil {
+				if _err := pduUri.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteInt32(subId)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := location.MarshalParcel(_data); _err != nil {
+				if _err := location.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 3:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -356,6 +396,10 @@ func (p *CarrierMessagingServiceProxy) DownloadMms(
 	callback ICarrierMessagingCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorICarrierMessagingService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICarrierMessagingService, MethodICarrierMessagingServiceDownloadMms)
@@ -367,33 +411,37 @@ func (p *CarrierMessagingServiceProxy) DownloadMms(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := pduUri.MarshalParcel(_data); _err != nil {
+		if _err := pduUri.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(subId)
 		_data.WriteInt32(1)
-		if _err := location.MarshalParcel(_data); _err != nil {
+		if _err := location.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := pduUri.MarshalParcel(_data); _err != nil {
+				if _err := pduUri.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteInt32(subId)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := location.MarshalParcel(_data); _err != nil {
+				if _err := location.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 3:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -457,11 +505,13 @@ func (s *CarrierMessagingServiceStub) OnTransaction(
 		}
 		var _arg_callback ICarrierMessagingCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewCarrierMessagingCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewCarrierMessagingCallbackProxy(_callbackBinder)
+			}
 		}
 		_err = s.Impl.FilterSms(ctx, _arg_pdu, _arg_format, _arg_destPort, _arg_subId, _arg_callback)
 		return nil, _err
@@ -484,11 +534,13 @@ func (s *CarrierMessagingServiceStub) OnTransaction(
 		}
 		var _arg_callback ICarrierMessagingCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewCarrierMessagingCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewCarrierMessagingCallbackProxy(_callbackBinder)
+			}
 		}
 		_err = s.Impl.SendTextSms(ctx, _arg_text, _arg_subId, _arg_destAddress, _arg_sendSmsFlag, _arg_callback)
 		return nil, _err
@@ -519,11 +571,13 @@ func (s *CarrierMessagingServiceStub) OnTransaction(
 		}
 		var _arg_callback ICarrierMessagingCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewCarrierMessagingCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewCarrierMessagingCallbackProxy(_callbackBinder)
+			}
 		}
 		_err = s.Impl.SendDataSms(ctx, _arg_data, _arg_subId, _arg_destAddress, _arg_destPort, _arg_sendSmsFlag, _arg_callback)
 		return nil, _err
@@ -561,11 +615,13 @@ func (s *CarrierMessagingServiceStub) OnTransaction(
 		}
 		var _arg_callback ICarrierMessagingCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewCarrierMessagingCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewCarrierMessagingCallbackProxy(_callbackBinder)
+			}
 		}
 		_err = s.Impl.SendMultipartTextSms(ctx, _arg_parts, _arg_subId, _arg_destAddress, _arg_sendSmsFlag, _arg_callback)
 		return nil, _err
@@ -600,11 +656,13 @@ func (s *CarrierMessagingServiceStub) OnTransaction(
 		}
 		var _arg_callback ICarrierMessagingCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewCarrierMessagingCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewCarrierMessagingCallbackProxy(_callbackBinder)
+			}
 		}
 		_err = s.Impl.SendMms(ctx, _arg_pduUri, _arg_subId, _arg_location, _arg_callback)
 		return nil, _err
@@ -639,11 +697,13 @@ func (s *CarrierMessagingServiceStub) OnTransaction(
 		}
 		var _arg_callback ICarrierMessagingCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewCarrierMessagingCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewCarrierMessagingCallbackProxy(_callbackBinder)
+			}
 		}
 		_err = s.Impl.DownloadMms(ctx, _arg_pduUri, _arg_subId, _arg_location, _arg_callback)
 		return nil, _err

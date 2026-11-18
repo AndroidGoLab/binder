@@ -13,9 +13,15 @@ interfaces:
             - name: ntnSignalStrength
               type:
                 name: NtnSignalStrength
+                binding:
+                    canonical: android.telephony.satellite.NtnSignalStrength
+                    package: android.telephony.satellite
+                    type: NtnSignalStrength
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: ISatelliteCapabilitiesCallback
       descriptor: android.telephony.satellite.ISatelliteCapabilitiesCallback
       oneway: true
@@ -26,9 +32,15 @@ interfaces:
             - name: capabilities
               type:
                 name: SatelliteCapabilities
+                binding:
+                    canonical: android.telephony.satellite.SatelliteCapabilities
+                    package: android.telephony.satellite
+                    type: SatelliteCapabilities
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: ISatelliteCommunicationAllowedStateCallback
       descriptor: android.telephony.satellite.ISatelliteCommunicationAllowedStateCallback
       oneway: true
@@ -39,9 +51,13 @@ interfaces:
             - name: isAllowed
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: ISatelliteDatagramCallback
       descriptor: android.telephony.satellite.ISatelliteDatagramCallback
       oneway: true
@@ -52,18 +68,32 @@ interfaces:
             - name: datagramId
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: datagram
               type:
                 name: SatelliteDatagram
+                binding:
+                    canonical: android.telephony.satellite.SatelliteDatagram
+                    package: android.telephony.satellite
+                    type: SatelliteDatagram
               direction: in
             - name: pendingCount
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: callback
               type:
                 name: IVoidConsumer
+                binding:
+                    canonical: com.android.internal.telephony.IVoidConsumer
+                    package: com.android.internal.telephony
+                    type: IVoidConsumer
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: ISatelliteModemStateCallback
       descriptor: android.telephony.satellite.ISatelliteModemStateCallback
       oneway: true
@@ -74,9 +104,13 @@ interfaces:
             - name: state
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: ISatelliteProvisionStateCallback
       descriptor: android.telephony.satellite.ISatelliteProvisionStateCallback
       oneway: true
@@ -87,9 +121,13 @@ interfaces:
             - name: provisioned
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: ISatelliteSupportedStateCallback
       descriptor: android.telephony.satellite.ISatelliteSupportedStateCallback
       oneway: true
@@ -100,9 +138,13 @@ interfaces:
             - name: supported
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: ISatelliteTransmissionUpdateCallback
       descriptor: android.telephony.satellite.ISatelliteTransmissionUpdateCallback
       oneway: true
@@ -113,40 +155,64 @@ interfaces:
             - name: datagramType
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: state
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: sendPendingCount
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: errorCode
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onReceiveDatagramStateChanged
           transaction_code_offset: 1
           params:
             - name: state
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: receivePendingCount
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: errorCode
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onSatellitePositionChanged
           transaction_code_offset: 2
           params:
             - name: pointingInfo
               type:
                 name: PointingInfo
+                binding:
+                    canonical: android.telephony.satellite.PointingInfo
+                    package: android.telephony.satellite
+                    type: PointingInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
 parcelables:
     - name: AntennaDirection
       java_wire_format:

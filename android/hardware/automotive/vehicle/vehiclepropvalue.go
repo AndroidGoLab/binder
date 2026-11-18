@@ -1,6 +1,7 @@
 package vehicle
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -17,6 +18,7 @@ type VehiclePropValue struct {
 var _ parcel.Parcelable = (*VehiclePropValue)(nil)
 
 func (s *VehiclePropValue) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -25,7 +27,7 @@ func (s *VehiclePropValue) MarshalParcel(
 	p.WriteInt32(s.Prop)
 	p.WriteInt32(int32(s.Status))
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.Value.MarshalParcel(p); _err != nil {
+	if _err := s.Value.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 

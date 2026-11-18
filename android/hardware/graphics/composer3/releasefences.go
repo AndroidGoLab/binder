@@ -1,6 +1,7 @@
 package composer3
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type ReleaseFences struct {
 var _ parcel.Parcelable = (*ReleaseFences)(nil)
 
 func (s *ReleaseFences) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -24,7 +26,7 @@ func (s *ReleaseFences) MarshalParcel(
 		p.WriteInt32(int32(len(s.Layers)))
 		for _, _item := range s.Layers {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}

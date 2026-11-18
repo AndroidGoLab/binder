@@ -899,7 +899,7 @@ func (p *BatteryStatsProxy) GetBatteryUsageStats(
 			_data.WriteInt32(int32(len(queries)))
 			for _, _item := range queries {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -915,7 +915,7 @@ func (p *BatteryStatsProxy) GetBatteryUsageStats(
 					_data.WriteInt32(int32(len(queries)))
 					for _, _item := range queries {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _result, _err
 						}
 					}
@@ -961,6 +961,7 @@ func (p *BatteryStatsProxy) GetBatteryUsageStats(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -991,6 +992,7 @@ func (p *BatteryStatsProxy) IsCharging(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1021,6 +1023,7 @@ func (p *BatteryStatsProxy) ComputeBatteryTimeRemaining(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1051,6 +1054,7 @@ func (p *BatteryStatsProxy) ComputeChargeTimeRemaining(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1081,6 +1085,7 @@ func (p *BatteryStatsProxy) ComputeBatteryScreenOffRealtimeMs(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1111,6 +1116,7 @@ func (p *BatteryStatsProxy) GetScreenOffDischargeMah(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1504,7 +1510,7 @@ func (p *BatteryStatsProxy) NoteStartWakelockFromSource(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := ws.MarshalParcel(_data); _err != nil {
+		if _err := ws.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(pid)
@@ -1518,7 +1524,7 @@ func (p *BatteryStatsProxy) NoteStartWakelockFromSource(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := ws.MarshalParcel(_data); _err != nil {
+				if _err := ws.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -1586,7 +1592,7 @@ func (p *BatteryStatsProxy) NoteChangeWakelockFromSource(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := ws.MarshalParcel(_data); _err != nil {
+		if _err := ws.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(pid)
@@ -1594,7 +1600,7 @@ func (p *BatteryStatsProxy) NoteChangeWakelockFromSource(
 		_data.WriteString16(histyoryName)
 		_data.WriteInt32(type_)
 		_data.WriteInt32(1)
-		if _err := newWs.MarshalParcel(_data); _err != nil {
+		if _err := newWs.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(newPid)
@@ -1608,7 +1614,7 @@ func (p *BatteryStatsProxy) NoteChangeWakelockFromSource(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := ws.MarshalParcel(_data); _err != nil {
+				if _err := ws.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -1621,7 +1627,7 @@ func (p *BatteryStatsProxy) NoteChangeWakelockFromSource(
 				_data.WriteInt32(type_)
 			case 5:
 				_data.WriteInt32(1)
-				if _err := newWs.MarshalParcel(_data); _err != nil {
+				if _err := newWs.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 6:
@@ -1677,7 +1683,7 @@ func (p *BatteryStatsProxy) NoteStopWakelockFromSource(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := ws.MarshalParcel(_data); _err != nil {
+		if _err := ws.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(pid)
@@ -1690,7 +1696,7 @@ func (p *BatteryStatsProxy) NoteStopWakelockFromSource(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := ws.MarshalParcel(_data); _err != nil {
+				if _err := ws.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -1793,7 +1799,7 @@ func (p *BatteryStatsProxy) NoteLongPartialWakelockStartFromSource(
 		_data.WriteString16(name)
 		_data.WriteString16(historyName)
 		_data.WriteInt32(1)
-		if _err := workSource.MarshalParcel(_data); _err != nil {
+		if _err := workSource.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -1806,7 +1812,7 @@ func (p *BatteryStatsProxy) NoteLongPartialWakelockStartFromSource(
 				_data.WriteString16(historyName)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := workSource.MarshalParcel(_data); _err != nil {
+				if _err := workSource.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1901,7 +1907,7 @@ func (p *BatteryStatsProxy) NoteLongPartialWakelockFinishFromSource(
 		_data.WriteString16(name)
 		_data.WriteString16(historyName)
 		_data.WriteInt32(1)
-		if _err := workSource.MarshalParcel(_data); _err != nil {
+		if _err := workSource.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -1914,7 +1920,7 @@ func (p *BatteryStatsProxy) NoteLongPartialWakelockFinishFromSource(
 				_data.WriteString16(historyName)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := workSource.MarshalParcel(_data); _err != nil {
+				if _err := workSource.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -2041,11 +2047,11 @@ func (p *BatteryStatsProxy) NoteGpsChanged(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := oldSource.MarshalParcel(_data); _err != nil {
+		if _err := oldSource.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := newSource.MarshalParcel(_data); _err != nil {
+		if _err := newSource.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -2054,12 +2060,12 @@ func (p *BatteryStatsProxy) NoteGpsChanged(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := oldSource.MarshalParcel(_data); _err != nil {
+				if _err := oldSource.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := newSource.MarshalParcel(_data); _err != nil {
+				if _err := newSource.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -2496,11 +2502,11 @@ func (p *BatteryStatsProxy) NotePhoneSignalStrength(
 	_data.WriteInterfaceToken(DescriptorIBatteryStats)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBatteryStats, MethodIBatteryStatsNotePhoneSignalStrength)
 	_compiledDescs := []string{
-		"Landroid/hardware/radio/network/SignalStrength;",
+		"Landroid/telephony/SignalStrength;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := signalStrength.MarshalParcel(_data); _err != nil {
+		if _err := signalStrength.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -2509,7 +2515,7 @@ func (p *BatteryStatsProxy) NotePhoneSignalStrength(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := signalStrength.MarshalParcel(_data); _err != nil {
+				if _err := signalStrength.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -2699,7 +2705,7 @@ func (p *BatteryStatsProxy) NoteWifiRunning(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := ws.MarshalParcel(_data); _err != nil {
+		if _err := ws.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -2708,7 +2714,7 @@ func (p *BatteryStatsProxy) NoteWifiRunning(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := ws.MarshalParcel(_data); _err != nil {
+				if _err := ws.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -2748,11 +2754,11 @@ func (p *BatteryStatsProxy) NoteWifiRunningChanged(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := oldWs.MarshalParcel(_data); _err != nil {
+		if _err := oldWs.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := newWs.MarshalParcel(_data); _err != nil {
+		if _err := newWs.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -2761,12 +2767,12 @@ func (p *BatteryStatsProxy) NoteWifiRunningChanged(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := oldWs.MarshalParcel(_data); _err != nil {
+				if _err := oldWs.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := newWs.MarshalParcel(_data); _err != nil {
+				if _err := newWs.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -2804,7 +2810,7 @@ func (p *BatteryStatsProxy) NoteWifiStopped(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := ws.MarshalParcel(_data); _err != nil {
+		if _err := ws.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -2813,7 +2819,7 @@ func (p *BatteryStatsProxy) NoteWifiStopped(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := ws.MarshalParcel(_data); _err != nil {
+				if _err := ws.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -3230,7 +3236,7 @@ func (p *BatteryStatsProxy) NoteFullWifiLockAcquiredFromSource(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := ws.MarshalParcel(_data); _err != nil {
+		if _err := ws.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -3239,7 +3245,7 @@ func (p *BatteryStatsProxy) NoteFullWifiLockAcquiredFromSource(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := ws.MarshalParcel(_data); _err != nil {
+				if _err := ws.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -3277,7 +3283,7 @@ func (p *BatteryStatsProxy) NoteFullWifiLockReleasedFromSource(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := ws.MarshalParcel(_data); _err != nil {
+		if _err := ws.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -3286,7 +3292,7 @@ func (p *BatteryStatsProxy) NoteFullWifiLockReleasedFromSource(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := ws.MarshalParcel(_data); _err != nil {
+				if _err := ws.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -3324,7 +3330,7 @@ func (p *BatteryStatsProxy) NoteWifiScanStartedFromSource(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := ws.MarshalParcel(_data); _err != nil {
+		if _err := ws.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -3333,7 +3339,7 @@ func (p *BatteryStatsProxy) NoteWifiScanStartedFromSource(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := ws.MarshalParcel(_data); _err != nil {
+				if _err := ws.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -3371,7 +3377,7 @@ func (p *BatteryStatsProxy) NoteWifiScanStoppedFromSource(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := ws.MarshalParcel(_data); _err != nil {
+		if _err := ws.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -3380,7 +3386,7 @@ func (p *BatteryStatsProxy) NoteWifiScanStoppedFromSource(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := ws.MarshalParcel(_data); _err != nil {
+				if _err := ws.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -3420,7 +3426,7 @@ func (p *BatteryStatsProxy) NoteWifiBatchedScanStartedFromSource(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := ws.MarshalParcel(_data); _err != nil {
+		if _err := ws.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(csph)
@@ -3430,7 +3436,7 @@ func (p *BatteryStatsProxy) NoteWifiBatchedScanStartedFromSource(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := ws.MarshalParcel(_data); _err != nil {
+				if _err := ws.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -3470,7 +3476,7 @@ func (p *BatteryStatsProxy) NoteWifiBatchedScanStoppedFromSource(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := ws.MarshalParcel(_data); _err != nil {
+		if _err := ws.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -3479,7 +3485,7 @@ func (p *BatteryStatsProxy) NoteWifiBatchedScanStoppedFromSource(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := ws.MarshalParcel(_data); _err != nil {
+				if _err := ws.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -3799,6 +3805,7 @@ func (p *BatteryStatsProxy) GetAwakeTimeBattery(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -3829,6 +3836,7 @@ func (p *BatteryStatsProxy) GetAwakeTimePlugged(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -3847,7 +3855,7 @@ func (p *BatteryStatsProxy) NoteBleScanStarted(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := ws.MarshalParcel(_data); _err != nil {
+		if _err := ws.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteBool(isUnoptimized)
@@ -3857,7 +3865,7 @@ func (p *BatteryStatsProxy) NoteBleScanStarted(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := ws.MarshalParcel(_data); _err != nil {
+				if _err := ws.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -3899,7 +3907,7 @@ func (p *BatteryStatsProxy) NoteBleScanStopped(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := ws.MarshalParcel(_data); _err != nil {
+		if _err := ws.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteBool(isUnoptimized)
@@ -3909,7 +3917,7 @@ func (p *BatteryStatsProxy) NoteBleScanStopped(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := ws.MarshalParcel(_data); _err != nil {
+				if _err := ws.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -3976,7 +3984,7 @@ func (p *BatteryStatsProxy) NoteBleScanResults(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := ws.MarshalParcel(_data); _err != nil {
+		if _err := ws.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(numNewResults)
@@ -3986,7 +3994,7 @@ func (p *BatteryStatsProxy) NoteBleScanResults(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := ws.MarshalParcel(_data); _err != nil {
+				if _err := ws.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -4045,6 +4053,7 @@ func (p *BatteryStatsProxy) GetCellularBatteryStats(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -4080,6 +4089,7 @@ func (p *BatteryStatsProxy) GetWifiBatteryStats(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -4115,6 +4125,7 @@ func (p *BatteryStatsProxy) GetGpsBatteryStats(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -4150,6 +4161,7 @@ func (p *BatteryStatsProxy) GetWakeLockStats(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -4185,6 +4197,7 @@ func (p *BatteryStatsProxy) GetBluetoothBatteryStats(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -4236,6 +4249,7 @@ func (p *BatteryStatsProxy) TakeUidSnapshot(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -4314,6 +4328,7 @@ func (p *BatteryStatsProxy) TakeUidSnapshots(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -4330,7 +4345,7 @@ func (p *BatteryStatsProxy) NoteBluetoothControllerActivity(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := info.MarshalParcel(_data); _err != nil {
+		if _err := info.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -4339,7 +4354,7 @@ func (p *BatteryStatsProxy) NoteBluetoothControllerActivity(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := info.MarshalParcel(_data); _err != nil {
+				if _err := info.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -4368,7 +4383,7 @@ func (p *BatteryStatsProxy) NoteModemControllerActivity(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := info.MarshalParcel(_data); _err != nil {
+		if _err := info.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -4377,7 +4392,7 @@ func (p *BatteryStatsProxy) NoteModemControllerActivity(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := info.MarshalParcel(_data); _err != nil {
+				if _err := info.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -4406,7 +4421,7 @@ func (p *BatteryStatsProxy) NoteWifiControllerActivity(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := info.MarshalParcel(_data); _err != nil {
+		if _err := info.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -4415,7 +4430,7 @@ func (p *BatteryStatsProxy) NoteWifiControllerActivity(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := info.MarshalParcel(_data); _err != nil {
+				if _err := info.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -4474,6 +4489,7 @@ func (p *BatteryStatsProxy) SetChargingStateUpdateDelayMillis(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -4911,7 +4927,7 @@ func (s *BatteryStatsStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -6226,7 +6242,7 @@ func (s *BatteryStatsStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -6239,7 +6255,7 @@ func (s *BatteryStatsStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -6252,7 +6268,7 @@ func (s *BatteryStatsStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -6265,7 +6281,7 @@ func (s *BatteryStatsStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -6278,7 +6294,7 @@ func (s *BatteryStatsStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -6295,7 +6311,7 @@ func (s *BatteryStatsStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -6332,7 +6348,7 @@ func (s *BatteryStatsStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}

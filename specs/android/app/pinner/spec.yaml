@@ -10,8 +10,14 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: List
+            binding:
+                canonical: List
             type_args:
                 - name: PinnedFileStat
+                  binding:
+                    canonical: android.app.pinner.PinnedFileStat
+                    package: android.app.pinner
+                    type: PinnedFileStat
           annotations:
             - EnforcePermission
 parcelables:

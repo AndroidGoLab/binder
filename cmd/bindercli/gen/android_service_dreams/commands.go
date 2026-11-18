@@ -19,6 +19,7 @@ import (
 	"github.com/AndroidGoLab/binder/android/content"
 	os2 "github.com/AndroidGoLab/binder/android/os"
 	"github.com/AndroidGoLab/binder/android/service/dreams"
+	"github.com/AndroidGoLab/binder/android/view"
 )
 
 // Register adds all generated commands for this AIDL package to root.
@@ -1010,8 +1011,80 @@ func newCmdAndroidServiceDreamsIDreamOverlayClient() *cobra.Command {
 		Short: "android.service.dreams.IDreamOverlayClient methods",
 	}
 
+	cmd.AddCommand(newCmdAndroidServiceDreamsIDreamOverlayClient_StartDream())
 	cmd.AddCommand(newCmdAndroidServiceDreamsIDreamOverlayClient_WakeUp())
 	cmd.AddCommand(newCmdAndroidServiceDreamsIDreamOverlayClient_EndDream())
+
+	return cmd
+}
+
+func newCmdAndroidServiceDreamsIDreamOverlayClient_StartDream() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "start-dream",
+		Short: "Call StartDream(params WindowManagerLayoutParams, callback IDreamOverlayCallback, dreamComponent string, shouldShowComplications bool)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.service.dreams.IDreamOverlayClient")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := dreams.NewDreamOverlayClientProxy(svc)
+
+			var flagParams view.WindowManagerLayoutParams
+
+			flagCallbackName, err := cmd.Flags().GetString("callback")
+			if err != nil {
+				return fmt.Errorf("reading flag callback: %w", err)
+			}
+			flagCallbackBinder, err := conn.GetService(ctx, flagCallbackName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for callback: %w", flagCallbackName, err)
+			}
+			var flagCallback dreams.IDreamOverlayCallback = dreams.NewDreamOverlayCallbackProxy(flagCallbackBinder)
+
+			flagDreamComponent, err := cmd.Flags().GetString("dreamComponent")
+			if err != nil {
+				return fmt.Errorf("reading flag dreamComponent: %w", err)
+			}
+
+			flagShouldShowComplications, err := cmd.Flags().GetBool("shouldShowComplications")
+			if err != nil {
+				return fmt.Errorf("reading flag shouldShowComplications: %w", err)
+			}
+
+			err = svcProxy.StartDream(ctx, flagParams, flagCallback, flagDreamComponent, flagShouldShowComplications)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callback", "", "callback (service name for IDreamOverlayCallback)")
+	_ = cmd.MarkFlagRequired("callback")
+	cmd.Flags().String("dreamComponent", "", "dreamComponent (string)")
+	_ = cmd.MarkFlagRequired("dreamComponent")
+	cmd.Flags().Bool("shouldShowComplications", false, "shouldShowComplications (bool)")
+	_ = cmd.MarkFlagRequired("shouldShowComplications")
 
 	return cmd
 }

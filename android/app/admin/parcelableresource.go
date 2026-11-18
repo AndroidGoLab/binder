@@ -1,6 +1,7 @@
 package admin
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -16,6 +17,7 @@ type ParcelableResource struct {
 var _ parcel.Parcelable = (*ParcelableResource)(nil)
 
 func (s *ParcelableResource) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.ResourceId)

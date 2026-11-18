@@ -7,6 +7,7 @@ package android_media_tv_tuner
 import (
 	"context"
 	"encoding/hex"
+	"encoding/json"
 	"fmt"
 	"os"
 	"strconv"
@@ -19,6 +20,7 @@ import (
 	"github.com/spf13/cobra"
 
 	"github.com/AndroidGoLab/binder/android/hardware/common"
+	tuner2 "github.com/AndroidGoLab/binder/android/hardware/tv/tuner"
 	"github.com/AndroidGoLab/binder/android/media/tv/tuner"
 )
 
@@ -27,8 +29,11 @@ func Register(root *cobra.Command) {
 	root.AddCommand(newCmdAndroidMediaTvTunerITunerDemux())
 	root.AddCommand(newCmdAndroidMediaTvTunerITunerDescrambler())
 	root.AddCommand(newCmdAndroidMediaTvTunerITunerDvr())
+	root.AddCommand(newCmdAndroidMediaTvTunerITunerDvrCallback())
 	root.AddCommand(newCmdAndroidMediaTvTunerITunerFilter())
+	root.AddCommand(newCmdAndroidMediaTvTunerITunerFilterCallback())
 	root.AddCommand(newCmdAndroidMediaTvTunerITunerFrontend())
+	root.AddCommand(newCmdAndroidMediaTvTunerITunerFrontendCallback())
 	root.AddCommand(newCmdAndroidMediaTvTunerITunerLnb())
 	root.AddCommand(newCmdAndroidMediaTvTunerITunerLnbCallback())
 	root.AddCommand(newCmdAndroidMediaTvTunerITunerService())
@@ -43,9 +48,11 @@ func newCmdAndroidMediaTvTunerITunerDemux() *cobra.Command {
 
 	cmd.AddCommand(newCmdAndroidMediaTvTunerITunerDemux_SetFrontendDataSource())
 	cmd.AddCommand(newCmdAndroidMediaTvTunerITunerDemux_SetFrontendDataSourceById())
+	cmd.AddCommand(newCmdAndroidMediaTvTunerITunerDemux_OpenFilter())
 	cmd.AddCommand(newCmdAndroidMediaTvTunerITunerDemux_OpenTimeFilter())
 	cmd.AddCommand(newCmdAndroidMediaTvTunerITunerDemux_GetAvSyncHwId())
 	cmd.AddCommand(newCmdAndroidMediaTvTunerITunerDemux_GetAvSyncTime())
+	cmd.AddCommand(newCmdAndroidMediaTvTunerITunerDemux_OpenDvr())
 	cmd.AddCommand(newCmdAndroidMediaTvTunerITunerDemux_ConnectCiCam())
 	cmd.AddCommand(newCmdAndroidMediaTvTunerITunerDemux_DisconnectCiCam())
 	cmd.AddCommand(newCmdAndroidMediaTvTunerITunerDemux_Close())
@@ -154,6 +161,91 @@ func newCmdAndroidMediaTvTunerITunerDemux_SetFrontendDataSourceById() *cobra.Com
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 	cmd.Flags().Int32("frontendId", 0, "frontendId (int32)")
 	_ = cmd.MarkFlagRequired("frontendId")
+
+	return cmd
+}
+
+func newCmdAndroidMediaTvTunerITunerDemux_OpenFilter() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "open-filter",
+		Short: "Call OpenFilter(type_ DemuxFilterType, bufferSize int32, cb ITunerFilterCallback) -> ITunerFilter",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.media.tv.tuner.ITunerDemux")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := tuner.NewTunerDemuxProxy(svc)
+
+			var flagType_ tuner2.DemuxFilterType
+			_type__main_type, _ := cmd.Flags().GetInt32("type_-main-type")
+			flagType_.MainType = tuner2.DemuxFilterMainType(_type__main_type)
+			_type__sub_type_tag, _ := cmd.Flags().GetInt32("type_-sub-type-tag")
+			flagType_.SubType.Tag = tuner2.DemuxFilterSubTypeTag(_type__sub_type_tag)
+			_type__sub_type_ts_filter_type, _ := cmd.Flags().GetInt32("type_-sub-type-ts-filter-type")
+			flagType_.SubType.TsFilterType = tuner2.DemuxTsFilterType(_type__sub_type_ts_filter_type)
+			_type__sub_type_mmtp_filter_type, _ := cmd.Flags().GetInt32("type_-sub-type-mmtp-filter-type")
+			flagType_.SubType.MmtpFilterType = tuner2.DemuxMmtpFilterType(_type__sub_type_mmtp_filter_type)
+			_type__sub_type_ip_filter_type, _ := cmd.Flags().GetInt32("type_-sub-type-ip-filter-type")
+			flagType_.SubType.IpFilterType = tuner2.DemuxIpFilterType(_type__sub_type_ip_filter_type)
+			_type__sub_type_tlv_filter_type, _ := cmd.Flags().GetInt32("type_-sub-type-tlv-filter-type")
+			flagType_.SubType.TlvFilterType = tuner2.DemuxTlvFilterType(_type__sub_type_tlv_filter_type)
+			_type__sub_type_alp_filter_type, _ := cmd.Flags().GetInt32("type_-sub-type-alp-filter-type")
+			flagType_.SubType.AlpFilterType = tuner2.DemuxAlpFilterType(_type__sub_type_alp_filter_type)
+
+			flagBufferSize, err := cmd.Flags().GetInt32("bufferSize")
+			if err != nil {
+				return fmt.Errorf("reading flag bufferSize: %w", err)
+			}
+
+			flagCbName, err := cmd.Flags().GetString("cb")
+			if err != nil {
+				return fmt.Errorf("reading flag cb: %w", err)
+			}
+			flagCbBinder, err := conn.GetService(ctx, flagCbName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for cb: %w", flagCbName, err)
+			}
+			var flagCb tuner.ITunerFilterCallback = tuner.NewTunerFilterCallbackProxy(flagCbBinder)
+
+			result, err := svcProxy.OpenFilter(ctx, flagType_, flagBufferSize, flagCb)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("type_-main-type", 0, "type_.MainType (enum)")
+	cmd.Flags().Int32("type_-sub-type-tag", 0, "type_-sub-type.Tag (enum)")
+	cmd.Flags().Int32("type_-sub-type-ts-filter-type", 0, "type_-sub-type.TsFilterType (enum)")
+	cmd.Flags().Int32("type_-sub-type-mmtp-filter-type", 0, "type_-sub-type.MmtpFilterType (enum)")
+	cmd.Flags().Int32("type_-sub-type-ip-filter-type", 0, "type_-sub-type.IpFilterType (enum)")
+	cmd.Flags().Int32("type_-sub-type-tlv-filter-type", 0, "type_-sub-type.TlvFilterType (enum)")
+	cmd.Flags().Int32("type_-sub-type-alp-filter-type", 0, "type_-sub-type.AlpFilterType (enum)")
+	cmd.Flags().Int32("bufferSize", 0, "bufferSize (int32)")
+	_ = cmd.MarkFlagRequired("bufferSize")
+	cmd.Flags().String("cb", "", "cb (service name for ITunerFilterCallback)")
+	_ = cmd.MarkFlagRequired("cb")
 
 	return cmd
 }
@@ -306,6 +398,76 @@ func newCmdAndroidMediaTvTunerITunerDemux_GetAvSyncTime() *cobra.Command {
 	return cmd
 }
 
+func newCmdAndroidMediaTvTunerITunerDemux_OpenDvr() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "open-dvr",
+		Short: "Call OpenDvr(dvbType DvrType, bufferSize int32, cb ITunerDvrCallback) -> ITunerDvr",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.media.tv.tuner.ITunerDemux")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := tuner.NewTunerDemuxProxy(svc)
+
+			flagDvbTypeRaw, err := cmd.Flags().GetInt32("dvbType")
+			if err != nil {
+				return fmt.Errorf("reading flag dvbType: %w", err)
+			}
+			flagDvbType := tuner2.DvrType(flagDvbTypeRaw)
+
+			flagBufferSize, err := cmd.Flags().GetInt32("bufferSize")
+			if err != nil {
+				return fmt.Errorf("reading flag bufferSize: %w", err)
+			}
+
+			flagCbName, err := cmd.Flags().GetString("cb")
+			if err != nil {
+				return fmt.Errorf("reading flag cb: %w", err)
+			}
+			flagCbBinder, err := conn.GetService(ctx, flagCbName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for cb: %w", flagCbName, err)
+			}
+			var flagCb tuner.ITunerDvrCallback = tuner.NewTunerDvrCallbackProxy(flagCbBinder)
+
+			result, err := svcProxy.OpenDvr(ctx, flagDvbType, flagBufferSize, flagCb)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("dvbType", 0, "dvbType (DvrType enum)")
+	_ = cmd.MarkFlagRequired("dvbType")
+	cmd.Flags().Int32("bufferSize", 0, "bufferSize (int32)")
+	_ = cmd.MarkFlagRequired("bufferSize")
+	cmd.Flags().String("cb", "", "cb (service name for ITunerDvrCallback)")
+	_ = cmd.MarkFlagRequired("cb")
+
+	return cmd
+}
+
 func newCmdAndroidMediaTvTunerITunerDemux_ConnectCiCam() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "connect-ci-cam",
@@ -450,6 +612,8 @@ func newCmdAndroidMediaTvTunerITunerDescrambler() *cobra.Command {
 
 	cmd.AddCommand(newCmdAndroidMediaTvTunerITunerDescrambler_SetDemuxSource())
 	cmd.AddCommand(newCmdAndroidMediaTvTunerITunerDescrambler_SetKeyToken())
+	cmd.AddCommand(newCmdAndroidMediaTvTunerITunerDescrambler_AddPid())
+	cmd.AddCommand(newCmdAndroidMediaTvTunerITunerDescrambler_RemovePid())
 	cmd.AddCommand(newCmdAndroidMediaTvTunerITunerDescrambler_Close())
 
 	return cmd
@@ -564,6 +728,134 @@ func newCmdAndroidMediaTvTunerITunerDescrambler_SetKeyToken() *cobra.Command {
 	return cmd
 }
 
+func newCmdAndroidMediaTvTunerITunerDescrambler_AddPid() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "add-pid",
+		Short: "Call AddPid(pid DemuxPid, optionalSourceFilter ITunerFilter)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.media.tv.tuner.ITunerDescrambler")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := tuner.NewTunerDescramblerProxy(svc)
+
+			var flagPid tuner2.DemuxPid
+			_pid_tag, _ := cmd.Flags().GetInt32("pid-tag")
+			flagPid.Tag = tuner2.DemuxPidTag(_pid_tag)
+			flagPid.TPid, _ = cmd.Flags().GetInt32("pid-t-pid")
+			flagPid.MmtpPid, _ = cmd.Flags().GetInt32("pid-mmtp-pid")
+
+			flagOptionalSourceFilterName, err := cmd.Flags().GetString("optionalSourceFilter")
+			if err != nil {
+				return fmt.Errorf("reading flag optionalSourceFilter: %w", err)
+			}
+			flagOptionalSourceFilterBinder, err := conn.GetService(ctx, flagOptionalSourceFilterName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for optionalSourceFilter: %w", flagOptionalSourceFilterName, err)
+			}
+			var flagOptionalSourceFilter tuner.ITunerFilter = tuner.NewTunerFilterProxy(flagOptionalSourceFilterBinder)
+
+			err = svcProxy.AddPid(ctx, flagPid, flagOptionalSourceFilter)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("pid-tag", 0, "pid.Tag (enum)")
+	cmd.Flags().Int32("pid-t-pid", 0, "pid.TPid (int32)")
+	cmd.Flags().Int32("pid-mmtp-pid", 0, "pid.MmtpPid (int32)")
+	cmd.Flags().String("optionalSourceFilter", "", "optionalSourceFilter (service name for ITunerFilter)")
+	_ = cmd.MarkFlagRequired("optionalSourceFilter")
+
+	return cmd
+}
+
+func newCmdAndroidMediaTvTunerITunerDescrambler_RemovePid() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "remove-pid",
+		Short: "Call RemovePid(pid DemuxPid, optionalSourceFilter ITunerFilter)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.media.tv.tuner.ITunerDescrambler")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := tuner.NewTunerDescramblerProxy(svc)
+
+			var flagPid tuner2.DemuxPid
+			_pid_tag, _ := cmd.Flags().GetInt32("pid-tag")
+			flagPid.Tag = tuner2.DemuxPidTag(_pid_tag)
+			flagPid.TPid, _ = cmd.Flags().GetInt32("pid-t-pid")
+			flagPid.MmtpPid, _ = cmd.Flags().GetInt32("pid-mmtp-pid")
+
+			flagOptionalSourceFilterName, err := cmd.Flags().GetString("optionalSourceFilter")
+			if err != nil {
+				return fmt.Errorf("reading flag optionalSourceFilter: %w", err)
+			}
+			flagOptionalSourceFilterBinder, err := conn.GetService(ctx, flagOptionalSourceFilterName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for optionalSourceFilter: %w", flagOptionalSourceFilterName, err)
+			}
+			var flagOptionalSourceFilter tuner.ITunerFilter = tuner.NewTunerFilterProxy(flagOptionalSourceFilterBinder)
+
+			err = svcProxy.RemovePid(ctx, flagPid, flagOptionalSourceFilter)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("pid-tag", 0, "pid.Tag (enum)")
+	cmd.Flags().Int32("pid-t-pid", 0, "pid.TPid (int32)")
+	cmd.Flags().Int32("pid-mmtp-pid", 0, "pid.MmtpPid (int32)")
+	cmd.Flags().String("optionalSourceFilter", "", "optionalSourceFilter (service name for ITunerFilter)")
+	_ = cmd.MarkFlagRequired("optionalSourceFilter")
+
+	return cmd
+}
+
 func newCmdAndroidMediaTvTunerITunerDescrambler_Close() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "close",
@@ -614,6 +906,7 @@ func newCmdAndroidMediaTvTunerITunerDvr() *cobra.Command {
 	}
 
 	cmd.AddCommand(newCmdAndroidMediaTvTunerITunerDvr_GetQueueDesc())
+	cmd.AddCommand(newCmdAndroidMediaTvTunerITunerDvr_Configure())
 	cmd.AddCommand(newCmdAndroidMediaTvTunerITunerDvr_AttachFilter())
 	cmd.AddCommand(newCmdAndroidMediaTvTunerITunerDvr_DetachFilter())
 	cmd.AddCommand(newCmdAndroidMediaTvTunerITunerDvr_Start())
@@ -664,6 +957,76 @@ func newCmdAndroidMediaTvTunerITunerDvr_GetQueueDesc() *cobra.Command {
 	}
 
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidMediaTvTunerITunerDvr_Configure() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "configure",
+		Short: "Call Configure(settings DvrSettings)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.media.tv.tuner.ITunerDvr")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := tuner.NewTunerDvrProxy(svc)
+
+			var flagSettings tuner2.DvrSettings
+			_settings_tag, _ := cmd.Flags().GetInt32("settings-tag")
+			flagSettings.Tag = tuner2.DvrSettingsTag(_settings_tag)
+			flagSettings.Record.StatusMask, _ = cmd.Flags().GetInt32("settings-record-status-mask")
+			flagSettings.Record.LowThreshold, _ = cmd.Flags().GetInt64("settings-record-low-threshold")
+			flagSettings.Record.HighThreshold, _ = cmd.Flags().GetInt64("settings-record-high-threshold")
+			_settings_record_data_format, _ := cmd.Flags().GetInt32("settings-record-data-format")
+			flagSettings.Record.DataFormat = tuner2.DataFormat(_settings_record_data_format)
+			flagSettings.Record.PacketSize, _ = cmd.Flags().GetInt64("settings-record-packet-size")
+			flagSettings.Playback.StatusMask, _ = cmd.Flags().GetInt32("settings-playback-status-mask")
+			flagSettings.Playback.LowThreshold, _ = cmd.Flags().GetInt64("settings-playback-low-threshold")
+			flagSettings.Playback.HighThreshold, _ = cmd.Flags().GetInt64("settings-playback-high-threshold")
+			_settings_playback_data_format, _ := cmd.Flags().GetInt32("settings-playback-data-format")
+			flagSettings.Playback.DataFormat = tuner2.DataFormat(_settings_playback_data_format)
+			flagSettings.Playback.PacketSize, _ = cmd.Flags().GetInt64("settings-playback-packet-size")
+
+			err = svcProxy.Configure(ctx, flagSettings)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("settings-tag", 0, "settings.Tag (enum)")
+	cmd.Flags().Int32("settings-record-status-mask", 0, "settings-record.StatusMask (int32)")
+	cmd.Flags().Int64("settings-record-low-threshold", 0, "settings-record.LowThreshold (int64)")
+	cmd.Flags().Int64("settings-record-high-threshold", 0, "settings-record.HighThreshold (int64)")
+	cmd.Flags().Int32("settings-record-data-format", 0, "settings-record.DataFormat (enum)")
+	cmd.Flags().Int64("settings-record-packet-size", 0, "settings-record.PacketSize (int64)")
+	cmd.Flags().Int32("settings-playback-status-mask", 0, "settings-playback.StatusMask (int32)")
+	cmd.Flags().Int64("settings-playback-low-threshold", 0, "settings-playback.LowThreshold (int64)")
+	cmd.Flags().Int64("settings-playback-high-threshold", 0, "settings-playback.HighThreshold (int64)")
+	cmd.Flags().Int32("settings-playback-data-format", 0, "settings-playback.DataFormat (enum)")
+	cmd.Flags().Int64("settings-playback-packet-size", 0, "settings-playback.PacketSize (int64)")
 
 	return cmd
 }
@@ -1000,6 +1363,120 @@ func newCmdAndroidMediaTvTunerITunerDvr_SetStatusCheckIntervalHint() *cobra.Comm
 	return cmd
 }
 
+func newCmdAndroidMediaTvTunerITunerDvrCallback() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "android.media.tv.tuner.ITunerDvrCallback",
+		Short: "android.media.tv.tuner.ITunerDvrCallback methods",
+	}
+
+	cmd.AddCommand(newCmdAndroidMediaTvTunerITunerDvrCallback_OnRecordStatus())
+	cmd.AddCommand(newCmdAndroidMediaTvTunerITunerDvrCallback_OnPlaybackStatus())
+
+	return cmd
+}
+
+func newCmdAndroidMediaTvTunerITunerDvrCallback_OnRecordStatus() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-record-status",
+		Short: "Call OnRecordStatus(status RecordStatus)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.media.tv.tuner.ITunerDvrCallback")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := tuner.NewTunerDvrCallbackProxy(svc)
+
+			flagStatusRaw, err := cmd.Flags().GetInt32("status")
+			if err != nil {
+				return fmt.Errorf("reading flag status: %w", err)
+			}
+			flagStatus := tuner2.RecordStatus(flagStatusRaw)
+
+			err = svcProxy.OnRecordStatus(ctx, flagStatus)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("status", 0, "status (RecordStatus enum)")
+	_ = cmd.MarkFlagRequired("status")
+
+	return cmd
+}
+
+func newCmdAndroidMediaTvTunerITunerDvrCallback_OnPlaybackStatus() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-playback-status",
+		Short: "Call OnPlaybackStatus(status PlaybackStatus)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.media.tv.tuner.ITunerDvrCallback")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := tuner.NewTunerDvrCallbackProxy(svc)
+
+			flagStatusRaw, err := cmd.Flags().GetInt32("status")
+			if err != nil {
+				return fmt.Errorf("reading flag status: %w", err)
+			}
+			flagStatus := tuner2.PlaybackStatus(flagStatusRaw)
+
+			err = svcProxy.OnPlaybackStatus(ctx, flagStatus)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("status", 0, "status (PlaybackStatus enum)")
+	_ = cmd.MarkFlagRequired("status")
+
+	return cmd
+}
+
 func newCmdAndroidMediaTvTunerITunerFilter() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "android.media.tv.tuner.ITunerFilter",
@@ -1009,8 +1486,10 @@ func newCmdAndroidMediaTvTunerITunerFilter() *cobra.Command {
 	cmd.AddCommand(newCmdAndroidMediaTvTunerITunerFilter_GetId())
 	cmd.AddCommand(newCmdAndroidMediaTvTunerITunerFilter_GetId64Bit())
 	cmd.AddCommand(newCmdAndroidMediaTvTunerITunerFilter_GetQueueDesc())
+	cmd.AddCommand(newCmdAndroidMediaTvTunerITunerFilter_Configure())
 	cmd.AddCommand(newCmdAndroidMediaTvTunerITunerFilter_ConfigureMonitorEvent())
 	cmd.AddCommand(newCmdAndroidMediaTvTunerITunerFilter_ConfigureIpFilterContextId())
+	cmd.AddCommand(newCmdAndroidMediaTvTunerITunerFilter_ConfigureAvStreamType())
 	cmd.AddCommand(newCmdAndroidMediaTvTunerITunerFilter_GetAvSharedHandle())
 	cmd.AddCommand(newCmdAndroidMediaTvTunerITunerFilter_ReleaseAvHandle())
 	cmd.AddCommand(newCmdAndroidMediaTvTunerITunerFilter_SetDataSource())
@@ -1021,6 +1500,7 @@ func newCmdAndroidMediaTvTunerITunerFilter() *cobra.Command {
 	cmd.AddCommand(newCmdAndroidMediaTvTunerITunerFilter_AcquireSharedFilterToken())
 	cmd.AddCommand(newCmdAndroidMediaTvTunerITunerFilter_FreeSharedFilterToken())
 	cmd.AddCommand(newCmdAndroidMediaTvTunerITunerFilter_GetFilterType())
+	cmd.AddCommand(newCmdAndroidMediaTvTunerITunerFilter_SetDelayHint())
 
 	return cmd
 }
@@ -1154,6 +1634,250 @@ func newCmdAndroidMediaTvTunerITunerFilter_GetQueueDesc() *cobra.Command {
 	return cmd
 }
 
+func newCmdAndroidMediaTvTunerITunerFilter_Configure() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "configure",
+		Short: "Call Configure(settings DemuxFilterSettings)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.media.tv.tuner.ITunerFilter")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := tuner.NewTunerFilterProxy(svc)
+
+			var flagSettings tuner2.DemuxFilterSettings
+			_settings_tag, _ := cmd.Flags().GetInt32("settings-tag")
+			flagSettings.Tag = tuner2.DemuxFilterSettingsTag(_settings_tag)
+			flagSettings.Ts.Tpid, _ = cmd.Flags().GetInt32("settings-ts-tpid")
+			_settings_ts_filter_settings_tag, _ := cmd.Flags().GetInt32("settings-ts-filter-settings-tag")
+			flagSettings.Ts.FilterSettings.Tag = tuner2.DemuxTsFilterSettingsFilterSettingsTag(_settings_ts_filter_settings_tag)
+			flagSettings.Ts.FilterSettings.Noinit, _ = cmd.Flags().GetBool("settings-ts-filter-settings-noinit")
+			if _settings_ts_filter_settings_section_condition, _ := cmd.Flags().GetString("settings-ts-filter-settings-section-condition"); _settings_ts_filter_settings_section_condition != "" {
+				if _err := json.Unmarshal([]byte(_settings_ts_filter_settings_section_condition), &flagSettings.Ts.FilterSettings.Section.Condition); _err != nil {
+					return fmt.Errorf("invalid JSON for settings-ts-filter-settings-section-condition: %w", _err)
+				}
+			}
+			flagSettings.Ts.FilterSettings.Section.IsCheckCrc, _ = cmd.Flags().GetBool("settings-ts-filter-settings-section-is-check-crc")
+			flagSettings.Ts.FilterSettings.Section.IsRepeat, _ = cmd.Flags().GetBool("settings-ts-filter-settings-section-is-repeat")
+			flagSettings.Ts.FilterSettings.Section.IsRaw, _ = cmd.Flags().GetBool("settings-ts-filter-settings-section-is-raw")
+			flagSettings.Ts.FilterSettings.Section.BitWidthOfLengthField, _ = cmd.Flags().GetInt32("settings-ts-filter-settings-section-bit-width-of-length-field")
+			flagSettings.Ts.FilterSettings.Av.IsPassthrough, _ = cmd.Flags().GetBool("settings-ts-filter-settings-av-is-passthrough")
+			flagSettings.Ts.FilterSettings.Av.IsSecureMemory, _ = cmd.Flags().GetBool("settings-ts-filter-settings-av-is-secure-memory")
+			flagSettings.Ts.FilterSettings.PesData.StreamId, _ = cmd.Flags().GetInt32("settings-ts-filter-settings-pes-data-stream-id")
+			flagSettings.Ts.FilterSettings.PesData.IsRaw, _ = cmd.Flags().GetBool("settings-ts-filter-settings-pes-data-is-raw")
+			flagSettings.Ts.FilterSettings.Record.TsIndexMask, _ = cmd.Flags().GetInt32("settings-ts-filter-settings-record-ts-index-mask")
+			_settings_ts_filter_settings_record_sc_index_type, _ := cmd.Flags().GetInt32("settings-ts-filter-settings-record-sc-index-type")
+			flagSettings.Ts.FilterSettings.Record.ScIndexType = tuner2.DemuxRecordScIndexType(_settings_ts_filter_settings_record_sc_index_type)
+			if _settings_ts_filter_settings_record_sc_index_mask, _ := cmd.Flags().GetString("settings-ts-filter-settings-record-sc-index-mask"); _settings_ts_filter_settings_record_sc_index_mask != "" {
+				if _err := json.Unmarshal([]byte(_settings_ts_filter_settings_record_sc_index_mask), &flagSettings.Ts.FilterSettings.Record.ScIndexMask); _err != nil {
+					return fmt.Errorf("invalid JSON for settings-ts-filter-settings-record-sc-index-mask: %w", _err)
+				}
+			}
+			flagSettings.Mmtp.MmtpPid, _ = cmd.Flags().GetInt32("settings-mmtp-mmtp-pid")
+			_settings_mmtp_filter_settings_tag, _ := cmd.Flags().GetInt32("settings-mmtp-filter-settings-tag")
+			flagSettings.Mmtp.FilterSettings.Tag = tuner2.DemuxMmtpFilterSettingsFilterSettingsTag(_settings_mmtp_filter_settings_tag)
+			flagSettings.Mmtp.FilterSettings.Noinit, _ = cmd.Flags().GetBool("settings-mmtp-filter-settings-noinit")
+			if _settings_mmtp_filter_settings_section_condition, _ := cmd.Flags().GetString("settings-mmtp-filter-settings-section-condition"); _settings_mmtp_filter_settings_section_condition != "" {
+				if _err := json.Unmarshal([]byte(_settings_mmtp_filter_settings_section_condition), &flagSettings.Mmtp.FilterSettings.Section.Condition); _err != nil {
+					return fmt.Errorf("invalid JSON for settings-mmtp-filter-settings-section-condition: %w", _err)
+				}
+			}
+			flagSettings.Mmtp.FilterSettings.Section.IsCheckCrc, _ = cmd.Flags().GetBool("settings-mmtp-filter-settings-section-is-check-crc")
+			flagSettings.Mmtp.FilterSettings.Section.IsRepeat, _ = cmd.Flags().GetBool("settings-mmtp-filter-settings-section-is-repeat")
+			flagSettings.Mmtp.FilterSettings.Section.IsRaw, _ = cmd.Flags().GetBool("settings-mmtp-filter-settings-section-is-raw")
+			flagSettings.Mmtp.FilterSettings.Section.BitWidthOfLengthField, _ = cmd.Flags().GetInt32("settings-mmtp-filter-settings-section-bit-width-of-length-field")
+			flagSettings.Mmtp.FilterSettings.Av.IsPassthrough, _ = cmd.Flags().GetBool("settings-mmtp-filter-settings-av-is-passthrough")
+			flagSettings.Mmtp.FilterSettings.Av.IsSecureMemory, _ = cmd.Flags().GetBool("settings-mmtp-filter-settings-av-is-secure-memory")
+			flagSettings.Mmtp.FilterSettings.PesData.StreamId, _ = cmd.Flags().GetInt32("settings-mmtp-filter-settings-pes-data-stream-id")
+			flagSettings.Mmtp.FilterSettings.PesData.IsRaw, _ = cmd.Flags().GetBool("settings-mmtp-filter-settings-pes-data-is-raw")
+			flagSettings.Mmtp.FilterSettings.Record.TsIndexMask, _ = cmd.Flags().GetInt32("settings-mmtp-filter-settings-record-ts-index-mask")
+			_settings_mmtp_filter_settings_record_sc_index_type, _ := cmd.Flags().GetInt32("settings-mmtp-filter-settings-record-sc-index-type")
+			flagSettings.Mmtp.FilterSettings.Record.ScIndexType = tuner2.DemuxRecordScIndexType(_settings_mmtp_filter_settings_record_sc_index_type)
+			if _settings_mmtp_filter_settings_record_sc_index_mask, _ := cmd.Flags().GetString("settings-mmtp-filter-settings-record-sc-index-mask"); _settings_mmtp_filter_settings_record_sc_index_mask != "" {
+				if _err := json.Unmarshal([]byte(_settings_mmtp_filter_settings_record_sc_index_mask), &flagSettings.Mmtp.FilterSettings.Record.ScIndexMask); _err != nil {
+					return fmt.Errorf("invalid JSON for settings-mmtp-filter-settings-record-sc-index-mask: %w", _err)
+				}
+			}
+			flagSettings.Mmtp.FilterSettings.Download.UseDownloadId, _ = cmd.Flags().GetBool("settings-mmtp-filter-settings-download-use-download-id")
+			flagSettings.Mmtp.FilterSettings.Download.DownloadId, _ = cmd.Flags().GetInt32("settings-mmtp-filter-settings-download-download-id")
+			_settings_ip_ip_addr_src_ip_address_tag, _ := cmd.Flags().GetInt32("settings-ip-ip-addr-src-ip-address-tag")
+			flagSettings.Ip.IpAddr.SrcIpAddress.Tag = tuner2.DemuxIpAddressIpAddressTag(_settings_ip_ip_addr_src_ip_address_tag)
+			if _settings_ip_ip_addr_src_ip_address_v4, _ := cmd.Flags().GetString("settings-ip-ip-addr-src-ip-address-v4"); _settings_ip_ip_addr_src_ip_address_v4 != "" {
+				_decoded, _err := hex.DecodeString(_settings_ip_ip_addr_src_ip_address_v4)
+				if _err != nil {
+					return fmt.Errorf("invalid hex for settings-ip-ip-addr-src-ip-address-v4: %w", _err)
+				}
+				flagSettings.Ip.IpAddr.SrcIpAddress.V4 = _decoded
+			}
+			if _settings_ip_ip_addr_src_ip_address_v6, _ := cmd.Flags().GetString("settings-ip-ip-addr-src-ip-address-v6"); _settings_ip_ip_addr_src_ip_address_v6 != "" {
+				_decoded, _err := hex.DecodeString(_settings_ip_ip_addr_src_ip_address_v6)
+				if _err != nil {
+					return fmt.Errorf("invalid hex for settings-ip-ip-addr-src-ip-address-v6: %w", _err)
+				}
+				flagSettings.Ip.IpAddr.SrcIpAddress.V6 = _decoded
+			}
+			_settings_ip_ip_addr_dst_ip_address_tag, _ := cmd.Flags().GetInt32("settings-ip-ip-addr-dst-ip-address-tag")
+			flagSettings.Ip.IpAddr.DstIpAddress.Tag = tuner2.DemuxIpAddressIpAddressTag(_settings_ip_ip_addr_dst_ip_address_tag)
+			if _settings_ip_ip_addr_dst_ip_address_v4, _ := cmd.Flags().GetString("settings-ip-ip-addr-dst-ip-address-v4"); _settings_ip_ip_addr_dst_ip_address_v4 != "" {
+				_decoded, _err := hex.DecodeString(_settings_ip_ip_addr_dst_ip_address_v4)
+				if _err != nil {
+					return fmt.Errorf("invalid hex for settings-ip-ip-addr-dst-ip-address-v4: %w", _err)
+				}
+				flagSettings.Ip.IpAddr.DstIpAddress.V4 = _decoded
+			}
+			if _settings_ip_ip_addr_dst_ip_address_v6, _ := cmd.Flags().GetString("settings-ip-ip-addr-dst-ip-address-v6"); _settings_ip_ip_addr_dst_ip_address_v6 != "" {
+				_decoded, _err := hex.DecodeString(_settings_ip_ip_addr_dst_ip_address_v6)
+				if _err != nil {
+					return fmt.Errorf("invalid hex for settings-ip-ip-addr-dst-ip-address-v6: %w", _err)
+				}
+				flagSettings.Ip.IpAddr.DstIpAddress.V6 = _decoded
+			}
+			flagSettings.Ip.IpAddr.SrcPort, _ = cmd.Flags().GetInt32("settings-ip-ip-addr-src-port")
+			flagSettings.Ip.IpAddr.DstPort, _ = cmd.Flags().GetInt32("settings-ip-ip-addr-dst-port")
+			_settings_ip_filter_settings_tag, _ := cmd.Flags().GetInt32("settings-ip-filter-settings-tag")
+			flagSettings.Ip.FilterSettings.Tag = tuner2.DemuxIpFilterSettingsFilterSettingsTag(_settings_ip_filter_settings_tag)
+			flagSettings.Ip.FilterSettings.Noinit, _ = cmd.Flags().GetBool("settings-ip-filter-settings-noinit")
+			if _settings_ip_filter_settings_section_condition, _ := cmd.Flags().GetString("settings-ip-filter-settings-section-condition"); _settings_ip_filter_settings_section_condition != "" {
+				if _err := json.Unmarshal([]byte(_settings_ip_filter_settings_section_condition), &flagSettings.Ip.FilterSettings.Section.Condition); _err != nil {
+					return fmt.Errorf("invalid JSON for settings-ip-filter-settings-section-condition: %w", _err)
+				}
+			}
+			flagSettings.Ip.FilterSettings.Section.IsCheckCrc, _ = cmd.Flags().GetBool("settings-ip-filter-settings-section-is-check-crc")
+			flagSettings.Ip.FilterSettings.Section.IsRepeat, _ = cmd.Flags().GetBool("settings-ip-filter-settings-section-is-repeat")
+			flagSettings.Ip.FilterSettings.Section.IsRaw, _ = cmd.Flags().GetBool("settings-ip-filter-settings-section-is-raw")
+			flagSettings.Ip.FilterSettings.Section.BitWidthOfLengthField, _ = cmd.Flags().GetInt32("settings-ip-filter-settings-section-bit-width-of-length-field")
+			flagSettings.Ip.FilterSettings.BPassthrough, _ = cmd.Flags().GetBool("settings-ip-filter-settings-b-passthrough")
+			flagSettings.Tlv.PacketType, _ = cmd.Flags().GetInt32("settings-tlv-packet-type")
+			flagSettings.Tlv.IsCompressedIpPacket, _ = cmd.Flags().GetBool("settings-tlv-is-compressed-ip-packet")
+			_settings_tlv_filter_settings_tag, _ := cmd.Flags().GetInt32("settings-tlv-filter-settings-tag")
+			flagSettings.Tlv.FilterSettings.Tag = tuner2.DemuxTlvFilterSettingsFilterSettingsTag(_settings_tlv_filter_settings_tag)
+			flagSettings.Tlv.FilterSettings.Noinit, _ = cmd.Flags().GetBool("settings-tlv-filter-settings-noinit")
+			if _settings_tlv_filter_settings_section_condition, _ := cmd.Flags().GetString("settings-tlv-filter-settings-section-condition"); _settings_tlv_filter_settings_section_condition != "" {
+				if _err := json.Unmarshal([]byte(_settings_tlv_filter_settings_section_condition), &flagSettings.Tlv.FilterSettings.Section.Condition); _err != nil {
+					return fmt.Errorf("invalid JSON for settings-tlv-filter-settings-section-condition: %w", _err)
+				}
+			}
+			flagSettings.Tlv.FilterSettings.Section.IsCheckCrc, _ = cmd.Flags().GetBool("settings-tlv-filter-settings-section-is-check-crc")
+			flagSettings.Tlv.FilterSettings.Section.IsRepeat, _ = cmd.Flags().GetBool("settings-tlv-filter-settings-section-is-repeat")
+			flagSettings.Tlv.FilterSettings.Section.IsRaw, _ = cmd.Flags().GetBool("settings-tlv-filter-settings-section-is-raw")
+			flagSettings.Tlv.FilterSettings.Section.BitWidthOfLengthField, _ = cmd.Flags().GetInt32("settings-tlv-filter-settings-section-bit-width-of-length-field")
+			flagSettings.Tlv.FilterSettings.BPassthrough, _ = cmd.Flags().GetBool("settings-tlv-filter-settings-b-passthrough")
+			flagSettings.Alp.PacketType, _ = cmd.Flags().GetInt32("settings-alp-packet-type")
+			_settings_alp_length_type, _ := cmd.Flags().GetInt32("settings-alp-length-type")
+			flagSettings.Alp.LengthType = tuner2.DemuxAlpLengthType(_settings_alp_length_type)
+			_settings_alp_filter_settings_tag, _ := cmd.Flags().GetInt32("settings-alp-filter-settings-tag")
+			flagSettings.Alp.FilterSettings.Tag = tuner2.DemuxAlpFilterSettingsFilterSettingsTag(_settings_alp_filter_settings_tag)
+			flagSettings.Alp.FilterSettings.Noinit, _ = cmd.Flags().GetBool("settings-alp-filter-settings-noinit")
+			if _settings_alp_filter_settings_section_condition, _ := cmd.Flags().GetString("settings-alp-filter-settings-section-condition"); _settings_alp_filter_settings_section_condition != "" {
+				if _err := json.Unmarshal([]byte(_settings_alp_filter_settings_section_condition), &flagSettings.Alp.FilterSettings.Section.Condition); _err != nil {
+					return fmt.Errorf("invalid JSON for settings-alp-filter-settings-section-condition: %w", _err)
+				}
+			}
+			flagSettings.Alp.FilterSettings.Section.IsCheckCrc, _ = cmd.Flags().GetBool("settings-alp-filter-settings-section-is-check-crc")
+			flagSettings.Alp.FilterSettings.Section.IsRepeat, _ = cmd.Flags().GetBool("settings-alp-filter-settings-section-is-repeat")
+			flagSettings.Alp.FilterSettings.Section.IsRaw, _ = cmd.Flags().GetBool("settings-alp-filter-settings-section-is-raw")
+			flagSettings.Alp.FilterSettings.Section.BitWidthOfLengthField, _ = cmd.Flags().GetInt32("settings-alp-filter-settings-section-bit-width-of-length-field")
+
+			err = svcProxy.Configure(ctx, flagSettings)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("settings-tag", 0, "settings.Tag (enum)")
+	cmd.Flags().Int32("settings-ts-tpid", 0, "settings-ts.Tpid (int32)")
+	cmd.Flags().Int32("settings-ts-filter-settings-tag", 0, "settings-ts-filter-settings.Tag (enum)")
+	cmd.Flags().Bool("settings-ts-filter-settings-noinit", false, "settings-ts-filter-settings.Noinit (bool)")
+	cmd.Flags().String("settings-ts-filter-settings-section-condition", "", "settings-ts-filter-settings-section-condition (JSON)")
+	cmd.Flags().Bool("settings-ts-filter-settings-section-is-check-crc", false, "settings-ts-filter-settings-section.IsCheckCrc (bool)")
+	cmd.Flags().Bool("settings-ts-filter-settings-section-is-repeat", false, "settings-ts-filter-settings-section.IsRepeat (bool)")
+	cmd.Flags().Bool("settings-ts-filter-settings-section-is-raw", false, "settings-ts-filter-settings-section.IsRaw (bool)")
+	cmd.Flags().Int32("settings-ts-filter-settings-section-bit-width-of-length-field", 0, "settings-ts-filter-settings-section.BitWidthOfLengthField (int32)")
+	cmd.Flags().Bool("settings-ts-filter-settings-av-is-passthrough", false, "settings-ts-filter-settings-av.IsPassthrough (bool)")
+	cmd.Flags().Bool("settings-ts-filter-settings-av-is-secure-memory", false, "settings-ts-filter-settings-av.IsSecureMemory (bool)")
+	cmd.Flags().Int32("settings-ts-filter-settings-pes-data-stream-id", 0, "settings-ts-filter-settings-pes-data.StreamId (int32)")
+	cmd.Flags().Bool("settings-ts-filter-settings-pes-data-is-raw", false, "settings-ts-filter-settings-pes-data.IsRaw (bool)")
+	cmd.Flags().Int32("settings-ts-filter-settings-record-ts-index-mask", 0, "settings-ts-filter-settings-record.TsIndexMask (int32)")
+	cmd.Flags().Int32("settings-ts-filter-settings-record-sc-index-type", 0, "settings-ts-filter-settings-record.ScIndexType (enum)")
+	cmd.Flags().String("settings-ts-filter-settings-record-sc-index-mask", "", "settings-ts-filter-settings-record-sc-index-mask (JSON)")
+	cmd.Flags().Int32("settings-mmtp-mmtp-pid", 0, "settings-mmtp.MmtpPid (int32)")
+	cmd.Flags().Int32("settings-mmtp-filter-settings-tag", 0, "settings-mmtp-filter-settings.Tag (enum)")
+	cmd.Flags().Bool("settings-mmtp-filter-settings-noinit", false, "settings-mmtp-filter-settings.Noinit (bool)")
+	cmd.Flags().String("settings-mmtp-filter-settings-section-condition", "", "settings-mmtp-filter-settings-section-condition (JSON)")
+	cmd.Flags().Bool("settings-mmtp-filter-settings-section-is-check-crc", false, "settings-mmtp-filter-settings-section.IsCheckCrc (bool)")
+	cmd.Flags().Bool("settings-mmtp-filter-settings-section-is-repeat", false, "settings-mmtp-filter-settings-section.IsRepeat (bool)")
+	cmd.Flags().Bool("settings-mmtp-filter-settings-section-is-raw", false, "settings-mmtp-filter-settings-section.IsRaw (bool)")
+	cmd.Flags().Int32("settings-mmtp-filter-settings-section-bit-width-of-length-field", 0, "settings-mmtp-filter-settings-section.BitWidthOfLengthField (int32)")
+	cmd.Flags().Bool("settings-mmtp-filter-settings-av-is-passthrough", false, "settings-mmtp-filter-settings-av.IsPassthrough (bool)")
+	cmd.Flags().Bool("settings-mmtp-filter-settings-av-is-secure-memory", false, "settings-mmtp-filter-settings-av.IsSecureMemory (bool)")
+	cmd.Flags().Int32("settings-mmtp-filter-settings-pes-data-stream-id", 0, "settings-mmtp-filter-settings-pes-data.StreamId (int32)")
+	cmd.Flags().Bool("settings-mmtp-filter-settings-pes-data-is-raw", false, "settings-mmtp-filter-settings-pes-data.IsRaw (bool)")
+	cmd.Flags().Int32("settings-mmtp-filter-settings-record-ts-index-mask", 0, "settings-mmtp-filter-settings-record.TsIndexMask (int32)")
+	cmd.Flags().Int32("settings-mmtp-filter-settings-record-sc-index-type", 0, "settings-mmtp-filter-settings-record.ScIndexType (enum)")
+	cmd.Flags().String("settings-mmtp-filter-settings-record-sc-index-mask", "", "settings-mmtp-filter-settings-record-sc-index-mask (JSON)")
+	cmd.Flags().Bool("settings-mmtp-filter-settings-download-use-download-id", false, "settings-mmtp-filter-settings-download.UseDownloadId (bool)")
+	cmd.Flags().Int32("settings-mmtp-filter-settings-download-download-id", 0, "settings-mmtp-filter-settings-download.DownloadId (int32)")
+	cmd.Flags().Int32("settings-ip-ip-addr-src-ip-address-tag", 0, "settings-ip-ip-addr-src-ip-address.Tag (enum)")
+	cmd.Flags().String("settings-ip-ip-addr-src-ip-address-v4", "", "settings-ip-ip-addr-src-ip-address.V4 (hex bytes)")
+	cmd.Flags().String("settings-ip-ip-addr-src-ip-address-v6", "", "settings-ip-ip-addr-src-ip-address.V6 (hex bytes)")
+	cmd.Flags().Int32("settings-ip-ip-addr-dst-ip-address-tag", 0, "settings-ip-ip-addr-dst-ip-address.Tag (enum)")
+	cmd.Flags().String("settings-ip-ip-addr-dst-ip-address-v4", "", "settings-ip-ip-addr-dst-ip-address.V4 (hex bytes)")
+	cmd.Flags().String("settings-ip-ip-addr-dst-ip-address-v6", "", "settings-ip-ip-addr-dst-ip-address.V6 (hex bytes)")
+	cmd.Flags().Int32("settings-ip-ip-addr-src-port", 0, "settings-ip-ip-addr.SrcPort (int32)")
+	cmd.Flags().Int32("settings-ip-ip-addr-dst-port", 0, "settings-ip-ip-addr.DstPort (int32)")
+	cmd.Flags().Int32("settings-ip-filter-settings-tag", 0, "settings-ip-filter-settings.Tag (enum)")
+	cmd.Flags().Bool("settings-ip-filter-settings-noinit", false, "settings-ip-filter-settings.Noinit (bool)")
+	cmd.Flags().String("settings-ip-filter-settings-section-condition", "", "settings-ip-filter-settings-section-condition (JSON)")
+	cmd.Flags().Bool("settings-ip-filter-settings-section-is-check-crc", false, "settings-ip-filter-settings-section.IsCheckCrc (bool)")
+	cmd.Flags().Bool("settings-ip-filter-settings-section-is-repeat", false, "settings-ip-filter-settings-section.IsRepeat (bool)")
+	cmd.Flags().Bool("settings-ip-filter-settings-section-is-raw", false, "settings-ip-filter-settings-section.IsRaw (bool)")
+	cmd.Flags().Int32("settings-ip-filter-settings-section-bit-width-of-length-field", 0, "settings-ip-filter-settings-section.BitWidthOfLengthField (int32)")
+	cmd.Flags().Bool("settings-ip-filter-settings-b-passthrough", false, "settings-ip-filter-settings.BPassthrough (bool)")
+	cmd.Flags().Int32("settings-tlv-packet-type", 0, "settings-tlv.PacketType (int32)")
+	cmd.Flags().Bool("settings-tlv-is-compressed-ip-packet", false, "settings-tlv.IsCompressedIpPacket (bool)")
+	cmd.Flags().Int32("settings-tlv-filter-settings-tag", 0, "settings-tlv-filter-settings.Tag (enum)")
+	cmd.Flags().Bool("settings-tlv-filter-settings-noinit", false, "settings-tlv-filter-settings.Noinit (bool)")
+	cmd.Flags().String("settings-tlv-filter-settings-section-condition", "", "settings-tlv-filter-settings-section-condition (JSON)")
+	cmd.Flags().Bool("settings-tlv-filter-settings-section-is-check-crc", false, "settings-tlv-filter-settings-section.IsCheckCrc (bool)")
+	cmd.Flags().Bool("settings-tlv-filter-settings-section-is-repeat", false, "settings-tlv-filter-settings-section.IsRepeat (bool)")
+	cmd.Flags().Bool("settings-tlv-filter-settings-section-is-raw", false, "settings-tlv-filter-settings-section.IsRaw (bool)")
+	cmd.Flags().Int32("settings-tlv-filter-settings-section-bit-width-of-length-field", 0, "settings-tlv-filter-settings-section.BitWidthOfLengthField (int32)")
+	cmd.Flags().Bool("settings-tlv-filter-settings-b-passthrough", false, "settings-tlv-filter-settings.BPassthrough (bool)")
+	cmd.Flags().Int32("settings-alp-packet-type", 0, "settings-alp.PacketType (int32)")
+	cmd.Flags().Int32("settings-alp-length-type", 0, "settings-alp.LengthType (enum)")
+	cmd.Flags().Int32("settings-alp-filter-settings-tag", 0, "settings-alp-filter-settings.Tag (enum)")
+	cmd.Flags().Bool("settings-alp-filter-settings-noinit", false, "settings-alp-filter-settings.Noinit (bool)")
+	cmd.Flags().String("settings-alp-filter-settings-section-condition", "", "settings-alp-filter-settings-section-condition (JSON)")
+	cmd.Flags().Bool("settings-alp-filter-settings-section-is-check-crc", false, "settings-alp-filter-settings-section.IsCheckCrc (bool)")
+	cmd.Flags().Bool("settings-alp-filter-settings-section-is-repeat", false, "settings-alp-filter-settings-section.IsRepeat (bool)")
+	cmd.Flags().Bool("settings-alp-filter-settings-section-is-raw", false, "settings-alp-filter-settings-section.IsRaw (bool)")
+	cmd.Flags().Int32("settings-alp-filter-settings-section-bit-width-of-length-field", 0, "settings-alp-filter-settings-section.BitWidthOfLengthField (int32)")
+
+	return cmd
+}
+
 func newCmdAndroidMediaTvTunerITunerFilter_ConfigureMonitorEvent() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "configure-monitor-event",
@@ -1250,6 +1974,60 @@ func newCmdAndroidMediaTvTunerITunerFilter_ConfigureIpFilterContextId() *cobra.C
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 	cmd.Flags().Int32("cid", 0, "cid (int32)")
 	_ = cmd.MarkFlagRequired("cid")
+
+	return cmd
+}
+
+func newCmdAndroidMediaTvTunerITunerFilter_ConfigureAvStreamType() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "configure-av-stream-type",
+		Short: "Call ConfigureAvStreamType(avStreamType AvStreamType)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.media.tv.tuner.ITunerFilter")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := tuner.NewTunerFilterProxy(svc)
+
+			var flagAvStreamType tuner2.AvStreamType
+			_avStreamType_tag, _ := cmd.Flags().GetInt32("avStreamType-tag")
+			flagAvStreamType.Tag = tuner2.AvStreamTypeTag(_avStreamType_tag)
+			_avStreamType_video, _ := cmd.Flags().GetInt32("avStreamType-video")
+			flagAvStreamType.Video = tuner2.VideoStreamType(_avStreamType_video)
+			_avStreamType_audio, _ := cmd.Flags().GetInt32("avStreamType-audio")
+			flagAvStreamType.Audio = tuner2.AudioStreamType(_avStreamType_audio)
+
+			err = svcProxy.ConfigureAvStreamType(ctx, flagAvStreamType)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("avStreamType-tag", 0, "avStreamType.Tag (enum)")
+	cmd.Flags().Int32("avStreamType-video", 0, "avStreamType.Video (enum)")
+	cmd.Flags().Int32("avStreamType-audio", 0, "avStreamType.Audio (enum)")
 
 	return cmd
 }
@@ -1733,21 +2511,603 @@ func newCmdAndroidMediaTvTunerITunerFilter_GetFilterType() *cobra.Command {
 	return cmd
 }
 
+func newCmdAndroidMediaTvTunerITunerFilter_SetDelayHint() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-delay-hint",
+		Short: "Call SetDelayHint(hint FilterDelayHint)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.media.tv.tuner.ITunerFilter")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := tuner.NewTunerFilterProxy(svc)
+
+			var flagHint tuner2.FilterDelayHint
+			_hint_hint_type, _ := cmd.Flags().GetInt32("hint-hint-type")
+			flagHint.HintType = tuner2.FilterDelayHintType(_hint_hint_type)
+			flagHint.HintValue, _ = cmd.Flags().GetInt32("hint-hint-value")
+
+			err = svcProxy.SetDelayHint(ctx, flagHint)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("hint-hint-type", 0, "hint.HintType (enum)")
+	cmd.Flags().Int32("hint-hint-value", 0, "hint.HintValue (int32)")
+
+	return cmd
+}
+
+func newCmdAndroidMediaTvTunerITunerFilterCallback() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "android.media.tv.tuner.ITunerFilterCallback",
+		Short: "android.media.tv.tuner.ITunerFilterCallback methods",
+	}
+
+	cmd.AddCommand(newCmdAndroidMediaTvTunerITunerFilterCallback_OnFilterStatus())
+	cmd.AddCommand(newCmdAndroidMediaTvTunerITunerFilterCallback_OnFilterEvent())
+
+	return cmd
+}
+
+func newCmdAndroidMediaTvTunerITunerFilterCallback_OnFilterStatus() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-filter-status",
+		Short: "Call OnFilterStatus(status DemuxFilterStatus)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.media.tv.tuner.ITunerFilterCallback")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := tuner.NewTunerFilterCallbackProxy(svc)
+
+			flagStatusRaw, err := cmd.Flags().GetInt32("status")
+			if err != nil {
+				return fmt.Errorf("reading flag status: %w", err)
+			}
+			flagStatus := tuner2.DemuxFilterStatus(flagStatusRaw)
+
+			err = svcProxy.OnFilterStatus(ctx, flagStatus)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("status", 0, "status (DemuxFilterStatus enum)")
+	_ = cmd.MarkFlagRequired("status")
+
+	return cmd
+}
+
+func newCmdAndroidMediaTvTunerITunerFilterCallback_OnFilterEvent() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-filter-event",
+		Short: "Call OnFilterEvent(events []DemuxFilterEvent)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.media.tv.tuner.ITunerFilterCallback")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := tuner.NewTunerFilterCallbackProxy(svc)
+
+			flagEventsJSON, err := cmd.Flags().GetString("events")
+			if err != nil {
+				return fmt.Errorf("reading flag events: %w", err)
+			}
+			var flagEvents []tuner2.DemuxFilterEvent
+			if flagEventsJSON != "" {
+				if err := json.Unmarshal([]byte(flagEventsJSON), &flagEvents); err != nil {
+					return fmt.Errorf("invalid JSON for events: %w", err)
+				}
+			}
+
+			err = svcProxy.OnFilterEvent(ctx, flagEvents)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("events", "", "events (JSON []DemuxFilterEvent)")
+	_ = cmd.MarkFlagRequired("events")
+
+	return cmd
+}
+
 func newCmdAndroidMediaTvTunerITunerFrontend() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "android.media.tv.tuner.ITunerFrontend",
 		Short: "android.media.tv.tuner.ITunerFrontend methods",
 	}
 
+	cmd.AddCommand(newCmdAndroidMediaTvTunerITunerFrontend_SetCallback())
+	cmd.AddCommand(newCmdAndroidMediaTvTunerITunerFrontend_Tune())
 	cmd.AddCommand(newCmdAndroidMediaTvTunerITunerFrontend_StopTune())
+	cmd.AddCommand(newCmdAndroidMediaTvTunerITunerFrontend_Scan())
 	cmd.AddCommand(newCmdAndroidMediaTvTunerITunerFrontend_StopScan())
 	cmd.AddCommand(newCmdAndroidMediaTvTunerITunerFrontend_SetLnb())
 	cmd.AddCommand(newCmdAndroidMediaTvTunerITunerFrontend_LinkCiCamToFrontend())
 	cmd.AddCommand(newCmdAndroidMediaTvTunerITunerFrontend_UnlinkCiCamToFrontend())
 	cmd.AddCommand(newCmdAndroidMediaTvTunerITunerFrontend_Close())
+	cmd.AddCommand(newCmdAndroidMediaTvTunerITunerFrontend_GetStatus())
 	cmd.AddCommand(newCmdAndroidMediaTvTunerITunerFrontend_GetFrontendId())
 	cmd.AddCommand(newCmdAndroidMediaTvTunerITunerFrontend_GetHardwareInfo())
 	cmd.AddCommand(newCmdAndroidMediaTvTunerITunerFrontend_RemoveOutputPid())
+	cmd.AddCommand(newCmdAndroidMediaTvTunerITunerFrontend_GetFrontendStatusReadiness())
+
+	return cmd
+}
+
+func newCmdAndroidMediaTvTunerITunerFrontend_SetCallback() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-callback",
+		Short: "Call SetCallback(tunerFrontendCallback ITunerFrontendCallback)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.media.tv.tuner.ITunerFrontend")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := tuner.NewTunerFrontendProxy(svc)
+
+			flagTunerFrontendCallbackName, err := cmd.Flags().GetString("tunerFrontendCallback")
+			if err != nil {
+				return fmt.Errorf("reading flag tunerFrontendCallback: %w", err)
+			}
+			flagTunerFrontendCallbackBinder, err := conn.GetService(ctx, flagTunerFrontendCallbackName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for tunerFrontendCallback: %w", flagTunerFrontendCallbackName, err)
+			}
+			var flagTunerFrontendCallback tuner.ITunerFrontendCallback = tuner.NewTunerFrontendCallbackProxy(flagTunerFrontendCallbackBinder)
+
+			err = svcProxy.SetCallback(ctx, flagTunerFrontendCallback)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("tunerFrontendCallback", "", "tunerFrontendCallback (service name for ITunerFrontendCallback)")
+	_ = cmd.MarkFlagRequired("tunerFrontendCallback")
+
+	return cmd
+}
+
+func newCmdAndroidMediaTvTunerITunerFrontend_Tune() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "tune",
+		Short: "Call Tune(settings FrontendSettings)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.media.tv.tuner.ITunerFrontend")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := tuner.NewTunerFrontendProxy(svc)
+
+			var flagSettings tuner2.FrontendSettings
+			_settings_tag, _ := cmd.Flags().GetInt32("settings-tag")
+			flagSettings.Tag = tuner2.FrontendSettingsTag(_settings_tag)
+			flagSettings.Analog.Frequency, _ = cmd.Flags().GetInt64("settings-analog-frequency")
+			flagSettings.Analog.EndFrequency, _ = cmd.Flags().GetInt64("settings-analog-end-frequency")
+			_settings_analog_inversion, _ := cmd.Flags().GetInt32("settings-analog-inversion")
+			flagSettings.Analog.Inversion = tuner2.FrontendSpectralInversion(_settings_analog_inversion)
+			_settings_analog_type, _ := cmd.Flags().GetInt32("settings-analog-type")
+			flagSettings.Analog.Type = tuner2.FrontendAnalogType(_settings_analog_type)
+			_settings_analog_aft_flag, _ := cmd.Flags().GetInt32("settings-analog-aft-flag")
+			flagSettings.Analog.AftFlag = tuner2.FrontendAnalogAftFlag(_settings_analog_aft_flag)
+			_settings_analog_sif_standard, _ := cmd.Flags().GetInt32("settings-analog-sif-standard")
+			flagSettings.Analog.SifStandard = tuner2.FrontendAnalogSifStandard(_settings_analog_sif_standard)
+			flagSettings.Atsc.Frequency, _ = cmd.Flags().GetInt64("settings-atsc-frequency")
+			flagSettings.Atsc.EndFrequency, _ = cmd.Flags().GetInt64("settings-atsc-end-frequency")
+			_settings_atsc_inversion, _ := cmd.Flags().GetInt32("settings-atsc-inversion")
+			flagSettings.Atsc.Inversion = tuner2.FrontendSpectralInversion(_settings_atsc_inversion)
+			_settings_atsc_modulation, _ := cmd.Flags().GetInt32("settings-atsc-modulation")
+			flagSettings.Atsc.Modulation = tuner2.FrontendAtscModulation(_settings_atsc_modulation)
+			flagSettings.Atsc3.Frequency, _ = cmd.Flags().GetInt64("settings-atsc3-frequency")
+			flagSettings.Atsc3.EndFrequency, _ = cmd.Flags().GetInt64("settings-atsc3-end-frequency")
+			_settings_atsc3_bandwidth, _ := cmd.Flags().GetInt32("settings-atsc3-bandwidth")
+			flagSettings.Atsc3.Bandwidth = tuner2.FrontendAtsc3Bandwidth(_settings_atsc3_bandwidth)
+			_settings_atsc3_inversion, _ := cmd.Flags().GetInt32("settings-atsc3-inversion")
+			flagSettings.Atsc3.Inversion = tuner2.FrontendSpectralInversion(_settings_atsc3_inversion)
+			_settings_atsc3_demod_output_format, _ := cmd.Flags().GetInt32("settings-atsc3-demod-output-format")
+			flagSettings.Atsc3.DemodOutputFormat = tuner2.FrontendAtsc3DemodOutputFormat(_settings_atsc3_demod_output_format)
+			if _settings_atsc3_plp_settings, _ := cmd.Flags().GetString("settings-atsc3-plp-settings"); _settings_atsc3_plp_settings != "" {
+				if _err := json.Unmarshal([]byte(_settings_atsc3_plp_settings), &flagSettings.Atsc3.PlpSettings); _err != nil {
+					return fmt.Errorf("invalid JSON for settings-atsc3-plp-settings: %w", _err)
+				}
+			}
+			flagSettings.Dvbs.Frequency, _ = cmd.Flags().GetInt64("settings-dvbs-frequency")
+			flagSettings.Dvbs.EndFrequency, _ = cmd.Flags().GetInt64("settings-dvbs-end-frequency")
+			_settings_dvbs_inversion, _ := cmd.Flags().GetInt32("settings-dvbs-inversion")
+			flagSettings.Dvbs.Inversion = tuner2.FrontendSpectralInversion(_settings_dvbs_inversion)
+			_settings_dvbs_modulation, _ := cmd.Flags().GetInt32("settings-dvbs-modulation")
+			flagSettings.Dvbs.Modulation = tuner2.FrontendDvbsModulation(_settings_dvbs_modulation)
+			_settings_dvbs_coderate_fec, _ := cmd.Flags().GetInt32("settings-dvbs-coderate-fec")
+			flagSettings.Dvbs.Coderate.Fec = tuner2.FrontendInnerFec(_settings_dvbs_coderate_fec)
+			flagSettings.Dvbs.Coderate.IsLinear, _ = cmd.Flags().GetBool("settings-dvbs-coderate-is-linear")
+			flagSettings.Dvbs.Coderate.IsShortFrames, _ = cmd.Flags().GetBool("settings-dvbs-coderate-is-short-frames")
+			flagSettings.Dvbs.Coderate.BitsPer1000Symbol, _ = cmd.Flags().GetInt32("settings-dvbs-coderate-bits-per1000-symbol")
+			flagSettings.Dvbs.SymbolRate, _ = cmd.Flags().GetInt32("settings-dvbs-symbol-rate")
+			_settings_dvbs_rolloff, _ := cmd.Flags().GetInt32("settings-dvbs-rolloff")
+			flagSettings.Dvbs.Rolloff = tuner2.FrontendDvbsRolloff(_settings_dvbs_rolloff)
+			_settings_dvbs_pilot, _ := cmd.Flags().GetInt32("settings-dvbs-pilot")
+			flagSettings.Dvbs.Pilot = tuner2.FrontendDvbsPilot(_settings_dvbs_pilot)
+			flagSettings.Dvbs.InputStreamId, _ = cmd.Flags().GetInt32("settings-dvbs-input-stream-id")
+			_settings_dvbs_standard, _ := cmd.Flags().GetInt32("settings-dvbs-standard")
+			flagSettings.Dvbs.Standard = tuner2.FrontendDvbsStandard(_settings_dvbs_standard)
+			_settings_dvbs_vcm_mode, _ := cmd.Flags().GetInt32("settings-dvbs-vcm-mode")
+			flagSettings.Dvbs.VcmMode = tuner2.FrontendDvbsVcmMode(_settings_dvbs_vcm_mode)
+			_settings_dvbs_scan_type, _ := cmd.Flags().GetInt32("settings-dvbs-scan-type")
+			flagSettings.Dvbs.ScanType = tuner2.FrontendDvbsScanType(_settings_dvbs_scan_type)
+			flagSettings.Dvbs.IsDiseqcRxMessage, _ = cmd.Flags().GetBool("settings-dvbs-is-diseqc-rx-message")
+			flagSettings.Dvbc.Frequency, _ = cmd.Flags().GetInt64("settings-dvbc-frequency")
+			flagSettings.Dvbc.EndFrequency, _ = cmd.Flags().GetInt64("settings-dvbc-end-frequency")
+			_settings_dvbc_modulation, _ := cmd.Flags().GetInt32("settings-dvbc-modulation")
+			flagSettings.Dvbc.Modulation = tuner2.FrontendDvbcModulation(_settings_dvbc_modulation)
+			_settings_dvbc_fec, _ := cmd.Flags().GetInt32("settings-dvbc-fec")
+			flagSettings.Dvbc.Fec = tuner2.FrontendInnerFec(_settings_dvbc_fec)
+			flagSettings.Dvbc.SymbolRate, _ = cmd.Flags().GetInt32("settings-dvbc-symbol-rate")
+			_settings_dvbc_outer_fec, _ := cmd.Flags().GetInt32("settings-dvbc-outer-fec")
+			flagSettings.Dvbc.OuterFec = tuner2.FrontendDvbcOuterFec(_settings_dvbc_outer_fec)
+			_settings_dvbc_annex, _ := cmd.Flags().GetInt32("settings-dvbc-annex")
+			flagSettings.Dvbc.Annex = tuner2.FrontendDvbcAnnex(_settings_dvbc_annex)
+			_settings_dvbc_inversion, _ := cmd.Flags().GetInt32("settings-dvbc-inversion")
+			flagSettings.Dvbc.Inversion = tuner2.FrontendSpectralInversion(_settings_dvbc_inversion)
+			_settings_dvbc_interleave_mode, _ := cmd.Flags().GetInt32("settings-dvbc-interleave-mode")
+			flagSettings.Dvbc.InterleaveMode = tuner2.FrontendCableTimeInterleaveMode(_settings_dvbc_interleave_mode)
+			_settings_dvbc_bandwidth, _ := cmd.Flags().GetInt32("settings-dvbc-bandwidth")
+			flagSettings.Dvbc.Bandwidth = tuner2.FrontendDvbcBandwidth(_settings_dvbc_bandwidth)
+			flagSettings.Dvbt.Frequency, _ = cmd.Flags().GetInt64("settings-dvbt-frequency")
+			flagSettings.Dvbt.EndFrequency, _ = cmd.Flags().GetInt64("settings-dvbt-end-frequency")
+			_settings_dvbt_inversion, _ := cmd.Flags().GetInt32("settings-dvbt-inversion")
+			flagSettings.Dvbt.Inversion = tuner2.FrontendSpectralInversion(_settings_dvbt_inversion)
+			_settings_dvbt_transmission_mode, _ := cmd.Flags().GetInt32("settings-dvbt-transmission-mode")
+			flagSettings.Dvbt.TransmissionMode = tuner2.FrontendDvbtTransmissionMode(_settings_dvbt_transmission_mode)
+			_settings_dvbt_bandwidth, _ := cmd.Flags().GetInt32("settings-dvbt-bandwidth")
+			flagSettings.Dvbt.Bandwidth = tuner2.FrontendDvbtBandwidth(_settings_dvbt_bandwidth)
+			_settings_dvbt_constellation, _ := cmd.Flags().GetInt32("settings-dvbt-constellation")
+			flagSettings.Dvbt.Constellation = tuner2.FrontendDvbtConstellation(_settings_dvbt_constellation)
+			_settings_dvbt_hierarchy, _ := cmd.Flags().GetInt32("settings-dvbt-hierarchy")
+			flagSettings.Dvbt.Hierarchy = tuner2.FrontendDvbtHierarchy(_settings_dvbt_hierarchy)
+			_settings_dvbt_hp_coderate, _ := cmd.Flags().GetInt32("settings-dvbt-hp-coderate")
+			flagSettings.Dvbt.HpCoderate = tuner2.FrontendDvbtCoderate(_settings_dvbt_hp_coderate)
+			_settings_dvbt_lp_coderate, _ := cmd.Flags().GetInt32("settings-dvbt-lp-coderate")
+			flagSettings.Dvbt.LpCoderate = tuner2.FrontendDvbtCoderate(_settings_dvbt_lp_coderate)
+			_settings_dvbt_guard_interval, _ := cmd.Flags().GetInt32("settings-dvbt-guard-interval")
+			flagSettings.Dvbt.GuardInterval = tuner2.FrontendDvbtGuardInterval(_settings_dvbt_guard_interval)
+			flagSettings.Dvbt.IsHighPriority, _ = cmd.Flags().GetBool("settings-dvbt-is-high-priority")
+			_settings_dvbt_standard, _ := cmd.Flags().GetInt32("settings-dvbt-standard")
+			flagSettings.Dvbt.Standard = tuner2.FrontendDvbtStandard(_settings_dvbt_standard)
+			flagSettings.Dvbt.IsMiso, _ = cmd.Flags().GetBool("settings-dvbt-is-miso")
+			_settings_dvbt_plp_mode, _ := cmd.Flags().GetInt32("settings-dvbt-plp-mode")
+			flagSettings.Dvbt.PlpMode = tuner2.FrontendDvbtPlpMode(_settings_dvbt_plp_mode)
+			flagSettings.Dvbt.PlpId, _ = cmd.Flags().GetInt32("settings-dvbt-plp-id")
+			flagSettings.Dvbt.PlpGroupId, _ = cmd.Flags().GetInt32("settings-dvbt-plp-group-id")
+			flagSettings.Isdbs.Frequency, _ = cmd.Flags().GetInt64("settings-isdbs-frequency")
+			flagSettings.Isdbs.EndFrequency, _ = cmd.Flags().GetInt64("settings-isdbs-end-frequency")
+			flagSettings.Isdbs.StreamId, _ = cmd.Flags().GetInt32("settings-isdbs-stream-id")
+			_settings_isdbs_stream_id_type, _ := cmd.Flags().GetInt32("settings-isdbs-stream-id-type")
+			flagSettings.Isdbs.StreamIdType = tuner2.FrontendIsdbsStreamIdType(_settings_isdbs_stream_id_type)
+			_settings_isdbs_modulation, _ := cmd.Flags().GetInt32("settings-isdbs-modulation")
+			flagSettings.Isdbs.Modulation = tuner2.FrontendIsdbsModulation(_settings_isdbs_modulation)
+			_settings_isdbs_coderate, _ := cmd.Flags().GetInt32("settings-isdbs-coderate")
+			flagSettings.Isdbs.Coderate = tuner2.FrontendIsdbsCoderate(_settings_isdbs_coderate)
+			flagSettings.Isdbs.SymbolRate, _ = cmd.Flags().GetInt32("settings-isdbs-symbol-rate")
+			_settings_isdbs_rolloff, _ := cmd.Flags().GetInt32("settings-isdbs-rolloff")
+			flagSettings.Isdbs.Rolloff = tuner2.FrontendIsdbsRolloff(_settings_isdbs_rolloff)
+			flagSettings.Isdbs3.Frequency, _ = cmd.Flags().GetInt64("settings-isdbs3-frequency")
+			flagSettings.Isdbs3.EndFrequency, _ = cmd.Flags().GetInt64("settings-isdbs3-end-frequency")
+			flagSettings.Isdbs3.StreamId, _ = cmd.Flags().GetInt32("settings-isdbs3-stream-id")
+			_settings_isdbs3_stream_id_type, _ := cmd.Flags().GetInt32("settings-isdbs3-stream-id-type")
+			flagSettings.Isdbs3.StreamIdType = tuner2.FrontendIsdbsStreamIdType(_settings_isdbs3_stream_id_type)
+			_settings_isdbs3_modulation, _ := cmd.Flags().GetInt32("settings-isdbs3-modulation")
+			flagSettings.Isdbs3.Modulation = tuner2.FrontendIsdbs3Modulation(_settings_isdbs3_modulation)
+			_settings_isdbs3_coderate, _ := cmd.Flags().GetInt32("settings-isdbs3-coderate")
+			flagSettings.Isdbs3.Coderate = tuner2.FrontendIsdbs3Coderate(_settings_isdbs3_coderate)
+			flagSettings.Isdbs3.SymbolRate, _ = cmd.Flags().GetInt32("settings-isdbs3-symbol-rate")
+			_settings_isdbs3_rolloff, _ := cmd.Flags().GetInt32("settings-isdbs3-rolloff")
+			flagSettings.Isdbs3.Rolloff = tuner2.FrontendIsdbs3Rolloff(_settings_isdbs3_rolloff)
+			flagSettings.Isdbt.Frequency, _ = cmd.Flags().GetInt64("settings-isdbt-frequency")
+			flagSettings.Isdbt.EndFrequency, _ = cmd.Flags().GetInt64("settings-isdbt-end-frequency")
+			_settings_isdbt_inversion, _ := cmd.Flags().GetInt32("settings-isdbt-inversion")
+			flagSettings.Isdbt.Inversion = tuner2.FrontendSpectralInversion(_settings_isdbt_inversion)
+			_settings_isdbt_bandwidth, _ := cmd.Flags().GetInt32("settings-isdbt-bandwidth")
+			flagSettings.Isdbt.Bandwidth = tuner2.FrontendIsdbtBandwidth(_settings_isdbt_bandwidth)
+			_settings_isdbt_mode, _ := cmd.Flags().GetInt32("settings-isdbt-mode")
+			flagSettings.Isdbt.Mode = tuner2.FrontendIsdbtMode(_settings_isdbt_mode)
+			_settings_isdbt_guard_interval, _ := cmd.Flags().GetInt32("settings-isdbt-guard-interval")
+			flagSettings.Isdbt.GuardInterval = tuner2.FrontendIsdbtGuardInterval(_settings_isdbt_guard_interval)
+			flagSettings.Isdbt.ServiceAreaId, _ = cmd.Flags().GetInt32("settings-isdbt-service-area-id")
+			_settings_isdbt_partial_reception_flag, _ := cmd.Flags().GetInt32("settings-isdbt-partial-reception-flag")
+			flagSettings.Isdbt.PartialReceptionFlag = tuner2.FrontendIsdbtPartialReceptionFlag(_settings_isdbt_partial_reception_flag)
+			if _settings_isdbt_layer_settings, _ := cmd.Flags().GetString("settings-isdbt-layer-settings"); _settings_isdbt_layer_settings != "" {
+				if _err := json.Unmarshal([]byte(_settings_isdbt_layer_settings), &flagSettings.Isdbt.LayerSettings); _err != nil {
+					return fmt.Errorf("invalid JSON for settings-isdbt-layer-settings: %w", _err)
+				}
+			}
+			flagSettings.Dtmb.Frequency, _ = cmd.Flags().GetInt64("settings-dtmb-frequency")
+			flagSettings.Dtmb.EndFrequency, _ = cmd.Flags().GetInt64("settings-dtmb-end-frequency")
+			_settings_dtmb_inversion, _ := cmd.Flags().GetInt32("settings-dtmb-inversion")
+			flagSettings.Dtmb.Inversion = tuner2.FrontendSpectralInversion(_settings_dtmb_inversion)
+			_settings_dtmb_transmission_mode, _ := cmd.Flags().GetInt32("settings-dtmb-transmission-mode")
+			flagSettings.Dtmb.TransmissionMode = tuner2.FrontendDtmbTransmissionMode(_settings_dtmb_transmission_mode)
+			_settings_dtmb_bandwidth, _ := cmd.Flags().GetInt32("settings-dtmb-bandwidth")
+			flagSettings.Dtmb.Bandwidth = tuner2.FrontendDtmbBandwidth(_settings_dtmb_bandwidth)
+			_settings_dtmb_modulation, _ := cmd.Flags().GetInt32("settings-dtmb-modulation")
+			flagSettings.Dtmb.Modulation = tuner2.FrontendDtmbModulation(_settings_dtmb_modulation)
+			_settings_dtmb_code_rate, _ := cmd.Flags().GetInt32("settings-dtmb-code-rate")
+			flagSettings.Dtmb.CodeRate = tuner2.FrontendDtmbCodeRate(_settings_dtmb_code_rate)
+			_settings_dtmb_guard_interval, _ := cmd.Flags().GetInt32("settings-dtmb-guard-interval")
+			flagSettings.Dtmb.GuardInterval = tuner2.FrontendDtmbGuardInterval(_settings_dtmb_guard_interval)
+			_settings_dtmb_interleave_mode, _ := cmd.Flags().GetInt32("settings-dtmb-interleave-mode")
+			flagSettings.Dtmb.InterleaveMode = tuner2.FrontendDtmbTimeInterleaveMode(_settings_dtmb_interleave_mode)
+			_settings_iptv_protocol, _ := cmd.Flags().GetInt32("settings-iptv-protocol")
+			flagSettings.Iptv.Protocol = tuner2.FrontendIptvSettingsProtocol(_settings_iptv_protocol)
+			_settings_iptv_fec_type, _ := cmd.Flags().GetInt32("settings-iptv-fec-type")
+			flagSettings.Iptv.Fec.Type = tuner2.FrontendIptvSettingsFecType(_settings_iptv_fec_type)
+			flagSettings.Iptv.Fec.FecColNum, _ = cmd.Flags().GetInt32("settings-iptv-fec-fec-col-num")
+			flagSettings.Iptv.Fec.FecRowNum, _ = cmd.Flags().GetInt32("settings-iptv-fec-fec-row-num")
+			_settings_iptv_igmp, _ := cmd.Flags().GetInt32("settings-iptv-igmp")
+			flagSettings.Iptv.Igmp = tuner2.FrontendIptvSettingsIgmp(_settings_iptv_igmp)
+			flagSettings.Iptv.Bitrate, _ = cmd.Flags().GetInt64("settings-iptv-bitrate")
+			_settings_iptv_ip_addr_src_ip_address_tag, _ := cmd.Flags().GetInt32("settings-iptv-ip-addr-src-ip-address-tag")
+			flagSettings.Iptv.IpAddr.SrcIpAddress.Tag = tuner2.DemuxIpAddressIpAddressTag(_settings_iptv_ip_addr_src_ip_address_tag)
+			if _settings_iptv_ip_addr_src_ip_address_v4, _ := cmd.Flags().GetString("settings-iptv-ip-addr-src-ip-address-v4"); _settings_iptv_ip_addr_src_ip_address_v4 != "" {
+				_decoded, _err := hex.DecodeString(_settings_iptv_ip_addr_src_ip_address_v4)
+				if _err != nil {
+					return fmt.Errorf("invalid hex for settings-iptv-ip-addr-src-ip-address-v4: %w", _err)
+				}
+				flagSettings.Iptv.IpAddr.SrcIpAddress.V4 = _decoded
+			}
+			if _settings_iptv_ip_addr_src_ip_address_v6, _ := cmd.Flags().GetString("settings-iptv-ip-addr-src-ip-address-v6"); _settings_iptv_ip_addr_src_ip_address_v6 != "" {
+				_decoded, _err := hex.DecodeString(_settings_iptv_ip_addr_src_ip_address_v6)
+				if _err != nil {
+					return fmt.Errorf("invalid hex for settings-iptv-ip-addr-src-ip-address-v6: %w", _err)
+				}
+				flagSettings.Iptv.IpAddr.SrcIpAddress.V6 = _decoded
+			}
+			_settings_iptv_ip_addr_dst_ip_address_tag, _ := cmd.Flags().GetInt32("settings-iptv-ip-addr-dst-ip-address-tag")
+			flagSettings.Iptv.IpAddr.DstIpAddress.Tag = tuner2.DemuxIpAddressIpAddressTag(_settings_iptv_ip_addr_dst_ip_address_tag)
+			if _settings_iptv_ip_addr_dst_ip_address_v4, _ := cmd.Flags().GetString("settings-iptv-ip-addr-dst-ip-address-v4"); _settings_iptv_ip_addr_dst_ip_address_v4 != "" {
+				_decoded, _err := hex.DecodeString(_settings_iptv_ip_addr_dst_ip_address_v4)
+				if _err != nil {
+					return fmt.Errorf("invalid hex for settings-iptv-ip-addr-dst-ip-address-v4: %w", _err)
+				}
+				flagSettings.Iptv.IpAddr.DstIpAddress.V4 = _decoded
+			}
+			if _settings_iptv_ip_addr_dst_ip_address_v6, _ := cmd.Flags().GetString("settings-iptv-ip-addr-dst-ip-address-v6"); _settings_iptv_ip_addr_dst_ip_address_v6 != "" {
+				_decoded, _err := hex.DecodeString(_settings_iptv_ip_addr_dst_ip_address_v6)
+				if _err != nil {
+					return fmt.Errorf("invalid hex for settings-iptv-ip-addr-dst-ip-address-v6: %w", _err)
+				}
+				flagSettings.Iptv.IpAddr.DstIpAddress.V6 = _decoded
+			}
+			flagSettings.Iptv.IpAddr.SrcPort, _ = cmd.Flags().GetInt32("settings-iptv-ip-addr-src-port")
+			flagSettings.Iptv.IpAddr.DstPort, _ = cmd.Flags().GetInt32("settings-iptv-ip-addr-dst-port")
+			flagSettings.Iptv.ContentUrl, _ = cmd.Flags().GetString("settings-iptv-content-url")
+
+			err = svcProxy.Tune(ctx, flagSettings)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("settings-tag", 0, "settings.Tag (enum)")
+	cmd.Flags().Int64("settings-analog-frequency", 0, "settings-analog.Frequency (int64)")
+	cmd.Flags().Int64("settings-analog-end-frequency", 0, "settings-analog.EndFrequency (int64)")
+	cmd.Flags().Int32("settings-analog-inversion", 0, "settings-analog.Inversion (enum)")
+	cmd.Flags().Int32("settings-analog-type", 0, "settings-analog.Type (enum)")
+	cmd.Flags().Int32("settings-analog-aft-flag", 0, "settings-analog.AftFlag (enum)")
+	cmd.Flags().Int32("settings-analog-sif-standard", 0, "settings-analog.SifStandard (enum)")
+	cmd.Flags().Int64("settings-atsc-frequency", 0, "settings-atsc.Frequency (int64)")
+	cmd.Flags().Int64("settings-atsc-end-frequency", 0, "settings-atsc.EndFrequency (int64)")
+	cmd.Flags().Int32("settings-atsc-inversion", 0, "settings-atsc.Inversion (enum)")
+	cmd.Flags().Int32("settings-atsc-modulation", 0, "settings-atsc.Modulation (enum)")
+	cmd.Flags().Int64("settings-atsc3-frequency", 0, "settings-atsc3.Frequency (int64)")
+	cmd.Flags().Int64("settings-atsc3-end-frequency", 0, "settings-atsc3.EndFrequency (int64)")
+	cmd.Flags().Int32("settings-atsc3-bandwidth", 0, "settings-atsc3.Bandwidth (enum)")
+	cmd.Flags().Int32("settings-atsc3-inversion", 0, "settings-atsc3.Inversion (enum)")
+	cmd.Flags().Int32("settings-atsc3-demod-output-format", 0, "settings-atsc3.DemodOutputFormat (enum)")
+	cmd.Flags().String("settings-atsc3-plp-settings", "", "settings-atsc3.PlpSettings (JSON)")
+	cmd.Flags().Int64("settings-dvbs-frequency", 0, "settings-dvbs.Frequency (int64)")
+	cmd.Flags().Int64("settings-dvbs-end-frequency", 0, "settings-dvbs.EndFrequency (int64)")
+	cmd.Flags().Int32("settings-dvbs-inversion", 0, "settings-dvbs.Inversion (enum)")
+	cmd.Flags().Int32("settings-dvbs-modulation", 0, "settings-dvbs.Modulation (enum)")
+	cmd.Flags().Int32("settings-dvbs-coderate-fec", 0, "settings-dvbs-coderate.Fec (enum)")
+	cmd.Flags().Bool("settings-dvbs-coderate-is-linear", false, "settings-dvbs-coderate.IsLinear (bool)")
+	cmd.Flags().Bool("settings-dvbs-coderate-is-short-frames", false, "settings-dvbs-coderate.IsShortFrames (bool)")
+	cmd.Flags().Int32("settings-dvbs-coderate-bits-per1000-symbol", 0, "settings-dvbs-coderate.BitsPer1000Symbol (int32)")
+	cmd.Flags().Int32("settings-dvbs-symbol-rate", 0, "settings-dvbs.SymbolRate (int32)")
+	cmd.Flags().Int32("settings-dvbs-rolloff", 0, "settings-dvbs.Rolloff (enum)")
+	cmd.Flags().Int32("settings-dvbs-pilot", 0, "settings-dvbs.Pilot (enum)")
+	cmd.Flags().Int32("settings-dvbs-input-stream-id", 0, "settings-dvbs.InputStreamId (int32)")
+	cmd.Flags().Int32("settings-dvbs-standard", 0, "settings-dvbs.Standard (enum)")
+	cmd.Flags().Int32("settings-dvbs-vcm-mode", 0, "settings-dvbs.VcmMode (enum)")
+	cmd.Flags().Int32("settings-dvbs-scan-type", 0, "settings-dvbs.ScanType (enum)")
+	cmd.Flags().Bool("settings-dvbs-is-diseqc-rx-message", false, "settings-dvbs.IsDiseqcRxMessage (bool)")
+	cmd.Flags().Int64("settings-dvbc-frequency", 0, "settings-dvbc.Frequency (int64)")
+	cmd.Flags().Int64("settings-dvbc-end-frequency", 0, "settings-dvbc.EndFrequency (int64)")
+	cmd.Flags().Int32("settings-dvbc-modulation", 0, "settings-dvbc.Modulation (enum)")
+	cmd.Flags().Int32("settings-dvbc-fec", 0, "settings-dvbc.Fec (enum)")
+	cmd.Flags().Int32("settings-dvbc-symbol-rate", 0, "settings-dvbc.SymbolRate (int32)")
+	cmd.Flags().Int32("settings-dvbc-outer-fec", 0, "settings-dvbc.OuterFec (enum)")
+	cmd.Flags().Int32("settings-dvbc-annex", 0, "settings-dvbc.Annex (enum)")
+	cmd.Flags().Int32("settings-dvbc-inversion", 0, "settings-dvbc.Inversion (enum)")
+	cmd.Flags().Int32("settings-dvbc-interleave-mode", 0, "settings-dvbc.InterleaveMode (enum)")
+	cmd.Flags().Int32("settings-dvbc-bandwidth", 0, "settings-dvbc.Bandwidth (enum)")
+	cmd.Flags().Int64("settings-dvbt-frequency", 0, "settings-dvbt.Frequency (int64)")
+	cmd.Flags().Int64("settings-dvbt-end-frequency", 0, "settings-dvbt.EndFrequency (int64)")
+	cmd.Flags().Int32("settings-dvbt-inversion", 0, "settings-dvbt.Inversion (enum)")
+	cmd.Flags().Int32("settings-dvbt-transmission-mode", 0, "settings-dvbt.TransmissionMode (enum)")
+	cmd.Flags().Int32("settings-dvbt-bandwidth", 0, "settings-dvbt.Bandwidth (enum)")
+	cmd.Flags().Int32("settings-dvbt-constellation", 0, "settings-dvbt.Constellation (enum)")
+	cmd.Flags().Int32("settings-dvbt-hierarchy", 0, "settings-dvbt.Hierarchy (enum)")
+	cmd.Flags().Int32("settings-dvbt-hp-coderate", 0, "settings-dvbt.HpCoderate (enum)")
+	cmd.Flags().Int32("settings-dvbt-lp-coderate", 0, "settings-dvbt.LpCoderate (enum)")
+	cmd.Flags().Int32("settings-dvbt-guard-interval", 0, "settings-dvbt.GuardInterval (enum)")
+	cmd.Flags().Bool("settings-dvbt-is-high-priority", false, "settings-dvbt.IsHighPriority (bool)")
+	cmd.Flags().Int32("settings-dvbt-standard", 0, "settings-dvbt.Standard (enum)")
+	cmd.Flags().Bool("settings-dvbt-is-miso", false, "settings-dvbt.IsMiso (bool)")
+	cmd.Flags().Int32("settings-dvbt-plp-mode", 0, "settings-dvbt.PlpMode (enum)")
+	cmd.Flags().Int32("settings-dvbt-plp-id", 0, "settings-dvbt.PlpId (int32)")
+	cmd.Flags().Int32("settings-dvbt-plp-group-id", 0, "settings-dvbt.PlpGroupId (int32)")
+	cmd.Flags().Int64("settings-isdbs-frequency", 0, "settings-isdbs.Frequency (int64)")
+	cmd.Flags().Int64("settings-isdbs-end-frequency", 0, "settings-isdbs.EndFrequency (int64)")
+	cmd.Flags().Int32("settings-isdbs-stream-id", 0, "settings-isdbs.StreamId (int32)")
+	cmd.Flags().Int32("settings-isdbs-stream-id-type", 0, "settings-isdbs.StreamIdType (enum)")
+	cmd.Flags().Int32("settings-isdbs-modulation", 0, "settings-isdbs.Modulation (enum)")
+	cmd.Flags().Int32("settings-isdbs-coderate", 0, "settings-isdbs.Coderate (enum)")
+	cmd.Flags().Int32("settings-isdbs-symbol-rate", 0, "settings-isdbs.SymbolRate (int32)")
+	cmd.Flags().Int32("settings-isdbs-rolloff", 0, "settings-isdbs.Rolloff (enum)")
+	cmd.Flags().Int64("settings-isdbs3-frequency", 0, "settings-isdbs3.Frequency (int64)")
+	cmd.Flags().Int64("settings-isdbs3-end-frequency", 0, "settings-isdbs3.EndFrequency (int64)")
+	cmd.Flags().Int32("settings-isdbs3-stream-id", 0, "settings-isdbs3.StreamId (int32)")
+	cmd.Flags().Int32("settings-isdbs3-stream-id-type", 0, "settings-isdbs3.StreamIdType (enum)")
+	cmd.Flags().Int32("settings-isdbs3-modulation", 0, "settings-isdbs3.Modulation (enum)")
+	cmd.Flags().Int32("settings-isdbs3-coderate", 0, "settings-isdbs3.Coderate (enum)")
+	cmd.Flags().Int32("settings-isdbs3-symbol-rate", 0, "settings-isdbs3.SymbolRate (int32)")
+	cmd.Flags().Int32("settings-isdbs3-rolloff", 0, "settings-isdbs3.Rolloff (enum)")
+	cmd.Flags().Int64("settings-isdbt-frequency", 0, "settings-isdbt.Frequency (int64)")
+	cmd.Flags().Int64("settings-isdbt-end-frequency", 0, "settings-isdbt.EndFrequency (int64)")
+	cmd.Flags().Int32("settings-isdbt-inversion", 0, "settings-isdbt.Inversion (enum)")
+	cmd.Flags().Int32("settings-isdbt-bandwidth", 0, "settings-isdbt.Bandwidth (enum)")
+	cmd.Flags().Int32("settings-isdbt-mode", 0, "settings-isdbt.Mode (enum)")
+	cmd.Flags().Int32("settings-isdbt-guard-interval", 0, "settings-isdbt.GuardInterval (enum)")
+	cmd.Flags().Int32("settings-isdbt-service-area-id", 0, "settings-isdbt.ServiceAreaId (int32)")
+	cmd.Flags().Int32("settings-isdbt-partial-reception-flag", 0, "settings-isdbt.PartialReceptionFlag (enum)")
+	cmd.Flags().String("settings-isdbt-layer-settings", "", "settings-isdbt.LayerSettings (JSON)")
+	cmd.Flags().Int64("settings-dtmb-frequency", 0, "settings-dtmb.Frequency (int64)")
+	cmd.Flags().Int64("settings-dtmb-end-frequency", 0, "settings-dtmb.EndFrequency (int64)")
+	cmd.Flags().Int32("settings-dtmb-inversion", 0, "settings-dtmb.Inversion (enum)")
+	cmd.Flags().Int32("settings-dtmb-transmission-mode", 0, "settings-dtmb.TransmissionMode (enum)")
+	cmd.Flags().Int32("settings-dtmb-bandwidth", 0, "settings-dtmb.Bandwidth (enum)")
+	cmd.Flags().Int32("settings-dtmb-modulation", 0, "settings-dtmb.Modulation (enum)")
+	cmd.Flags().Int32("settings-dtmb-code-rate", 0, "settings-dtmb.CodeRate (enum)")
+	cmd.Flags().Int32("settings-dtmb-guard-interval", 0, "settings-dtmb.GuardInterval (enum)")
+	cmd.Flags().Int32("settings-dtmb-interleave-mode", 0, "settings-dtmb.InterleaveMode (enum)")
+	cmd.Flags().Int32("settings-iptv-protocol", 0, "settings-iptv.Protocol (enum)")
+	cmd.Flags().Int32("settings-iptv-fec-type", 0, "settings-iptv-fec.Type (enum)")
+	cmd.Flags().Int32("settings-iptv-fec-fec-col-num", 0, "settings-iptv-fec.FecColNum (int32)")
+	cmd.Flags().Int32("settings-iptv-fec-fec-row-num", 0, "settings-iptv-fec.FecRowNum (int32)")
+	cmd.Flags().Int32("settings-iptv-igmp", 0, "settings-iptv.Igmp (enum)")
+	cmd.Flags().Int64("settings-iptv-bitrate", 0, "settings-iptv.Bitrate (int64)")
+	cmd.Flags().Int32("settings-iptv-ip-addr-src-ip-address-tag", 0, "settings-iptv-ip-addr-src-ip-address.Tag (enum)")
+	cmd.Flags().String("settings-iptv-ip-addr-src-ip-address-v4", "", "settings-iptv-ip-addr-src-ip-address.V4 (hex bytes)")
+	cmd.Flags().String("settings-iptv-ip-addr-src-ip-address-v6", "", "settings-iptv-ip-addr-src-ip-address.V6 (hex bytes)")
+	cmd.Flags().Int32("settings-iptv-ip-addr-dst-ip-address-tag", 0, "settings-iptv-ip-addr-dst-ip-address.Tag (enum)")
+	cmd.Flags().String("settings-iptv-ip-addr-dst-ip-address-v4", "", "settings-iptv-ip-addr-dst-ip-address.V4 (hex bytes)")
+	cmd.Flags().String("settings-iptv-ip-addr-dst-ip-address-v6", "", "settings-iptv-ip-addr-dst-ip-address.V6 (hex bytes)")
+	cmd.Flags().Int32("settings-iptv-ip-addr-src-port", 0, "settings-iptv-ip-addr.SrcPort (int32)")
+	cmd.Flags().Int32("settings-iptv-ip-addr-dst-port", 0, "settings-iptv-ip-addr.DstPort (int32)")
+	cmd.Flags().String("settings-iptv-content-url", "", "settings-iptv.ContentUrl (string)")
 
 	return cmd
 }
@@ -1791,6 +3151,367 @@ func newCmdAndroidMediaTvTunerITunerFrontend_StopTune() *cobra.Command {
 	}
 
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidMediaTvTunerITunerFrontend_Scan() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "scan",
+		Short: "Call Scan(settings FrontendSettings, frontendScanType FrontendScanType)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.media.tv.tuner.ITunerFrontend")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := tuner.NewTunerFrontendProxy(svc)
+
+			var flagSettings tuner2.FrontendSettings
+			_settings_tag, _ := cmd.Flags().GetInt32("settings-tag")
+			flagSettings.Tag = tuner2.FrontendSettingsTag(_settings_tag)
+			flagSettings.Analog.Frequency, _ = cmd.Flags().GetInt64("settings-analog-frequency")
+			flagSettings.Analog.EndFrequency, _ = cmd.Flags().GetInt64("settings-analog-end-frequency")
+			_settings_analog_inversion, _ := cmd.Flags().GetInt32("settings-analog-inversion")
+			flagSettings.Analog.Inversion = tuner2.FrontendSpectralInversion(_settings_analog_inversion)
+			_settings_analog_type, _ := cmd.Flags().GetInt32("settings-analog-type")
+			flagSettings.Analog.Type = tuner2.FrontendAnalogType(_settings_analog_type)
+			_settings_analog_aft_flag, _ := cmd.Flags().GetInt32("settings-analog-aft-flag")
+			flagSettings.Analog.AftFlag = tuner2.FrontendAnalogAftFlag(_settings_analog_aft_flag)
+			_settings_analog_sif_standard, _ := cmd.Flags().GetInt32("settings-analog-sif-standard")
+			flagSettings.Analog.SifStandard = tuner2.FrontendAnalogSifStandard(_settings_analog_sif_standard)
+			flagSettings.Atsc.Frequency, _ = cmd.Flags().GetInt64("settings-atsc-frequency")
+			flagSettings.Atsc.EndFrequency, _ = cmd.Flags().GetInt64("settings-atsc-end-frequency")
+			_settings_atsc_inversion, _ := cmd.Flags().GetInt32("settings-atsc-inversion")
+			flagSettings.Atsc.Inversion = tuner2.FrontendSpectralInversion(_settings_atsc_inversion)
+			_settings_atsc_modulation, _ := cmd.Flags().GetInt32("settings-atsc-modulation")
+			flagSettings.Atsc.Modulation = tuner2.FrontendAtscModulation(_settings_atsc_modulation)
+			flagSettings.Atsc3.Frequency, _ = cmd.Flags().GetInt64("settings-atsc3-frequency")
+			flagSettings.Atsc3.EndFrequency, _ = cmd.Flags().GetInt64("settings-atsc3-end-frequency")
+			_settings_atsc3_bandwidth, _ := cmd.Flags().GetInt32("settings-atsc3-bandwidth")
+			flagSettings.Atsc3.Bandwidth = tuner2.FrontendAtsc3Bandwidth(_settings_atsc3_bandwidth)
+			_settings_atsc3_inversion, _ := cmd.Flags().GetInt32("settings-atsc3-inversion")
+			flagSettings.Atsc3.Inversion = tuner2.FrontendSpectralInversion(_settings_atsc3_inversion)
+			_settings_atsc3_demod_output_format, _ := cmd.Flags().GetInt32("settings-atsc3-demod-output-format")
+			flagSettings.Atsc3.DemodOutputFormat = tuner2.FrontendAtsc3DemodOutputFormat(_settings_atsc3_demod_output_format)
+			if _settings_atsc3_plp_settings, _ := cmd.Flags().GetString("settings-atsc3-plp-settings"); _settings_atsc3_plp_settings != "" {
+				if _err := json.Unmarshal([]byte(_settings_atsc3_plp_settings), &flagSettings.Atsc3.PlpSettings); _err != nil {
+					return fmt.Errorf("invalid JSON for settings-atsc3-plp-settings: %w", _err)
+				}
+			}
+			flagSettings.Dvbs.Frequency, _ = cmd.Flags().GetInt64("settings-dvbs-frequency")
+			flagSettings.Dvbs.EndFrequency, _ = cmd.Flags().GetInt64("settings-dvbs-end-frequency")
+			_settings_dvbs_inversion, _ := cmd.Flags().GetInt32("settings-dvbs-inversion")
+			flagSettings.Dvbs.Inversion = tuner2.FrontendSpectralInversion(_settings_dvbs_inversion)
+			_settings_dvbs_modulation, _ := cmd.Flags().GetInt32("settings-dvbs-modulation")
+			flagSettings.Dvbs.Modulation = tuner2.FrontendDvbsModulation(_settings_dvbs_modulation)
+			_settings_dvbs_coderate_fec, _ := cmd.Flags().GetInt32("settings-dvbs-coderate-fec")
+			flagSettings.Dvbs.Coderate.Fec = tuner2.FrontendInnerFec(_settings_dvbs_coderate_fec)
+			flagSettings.Dvbs.Coderate.IsLinear, _ = cmd.Flags().GetBool("settings-dvbs-coderate-is-linear")
+			flagSettings.Dvbs.Coderate.IsShortFrames, _ = cmd.Flags().GetBool("settings-dvbs-coderate-is-short-frames")
+			flagSettings.Dvbs.Coderate.BitsPer1000Symbol, _ = cmd.Flags().GetInt32("settings-dvbs-coderate-bits-per1000-symbol")
+			flagSettings.Dvbs.SymbolRate, _ = cmd.Flags().GetInt32("settings-dvbs-symbol-rate")
+			_settings_dvbs_rolloff, _ := cmd.Flags().GetInt32("settings-dvbs-rolloff")
+			flagSettings.Dvbs.Rolloff = tuner2.FrontendDvbsRolloff(_settings_dvbs_rolloff)
+			_settings_dvbs_pilot, _ := cmd.Flags().GetInt32("settings-dvbs-pilot")
+			flagSettings.Dvbs.Pilot = tuner2.FrontendDvbsPilot(_settings_dvbs_pilot)
+			flagSettings.Dvbs.InputStreamId, _ = cmd.Flags().GetInt32("settings-dvbs-input-stream-id")
+			_settings_dvbs_standard, _ := cmd.Flags().GetInt32("settings-dvbs-standard")
+			flagSettings.Dvbs.Standard = tuner2.FrontendDvbsStandard(_settings_dvbs_standard)
+			_settings_dvbs_vcm_mode, _ := cmd.Flags().GetInt32("settings-dvbs-vcm-mode")
+			flagSettings.Dvbs.VcmMode = tuner2.FrontendDvbsVcmMode(_settings_dvbs_vcm_mode)
+			_settings_dvbs_scan_type, _ := cmd.Flags().GetInt32("settings-dvbs-scan-type")
+			flagSettings.Dvbs.ScanType = tuner2.FrontendDvbsScanType(_settings_dvbs_scan_type)
+			flagSettings.Dvbs.IsDiseqcRxMessage, _ = cmd.Flags().GetBool("settings-dvbs-is-diseqc-rx-message")
+			flagSettings.Dvbc.Frequency, _ = cmd.Flags().GetInt64("settings-dvbc-frequency")
+			flagSettings.Dvbc.EndFrequency, _ = cmd.Flags().GetInt64("settings-dvbc-end-frequency")
+			_settings_dvbc_modulation, _ := cmd.Flags().GetInt32("settings-dvbc-modulation")
+			flagSettings.Dvbc.Modulation = tuner2.FrontendDvbcModulation(_settings_dvbc_modulation)
+			_settings_dvbc_fec, _ := cmd.Flags().GetInt32("settings-dvbc-fec")
+			flagSettings.Dvbc.Fec = tuner2.FrontendInnerFec(_settings_dvbc_fec)
+			flagSettings.Dvbc.SymbolRate, _ = cmd.Flags().GetInt32("settings-dvbc-symbol-rate")
+			_settings_dvbc_outer_fec, _ := cmd.Flags().GetInt32("settings-dvbc-outer-fec")
+			flagSettings.Dvbc.OuterFec = tuner2.FrontendDvbcOuterFec(_settings_dvbc_outer_fec)
+			_settings_dvbc_annex, _ := cmd.Flags().GetInt32("settings-dvbc-annex")
+			flagSettings.Dvbc.Annex = tuner2.FrontendDvbcAnnex(_settings_dvbc_annex)
+			_settings_dvbc_inversion, _ := cmd.Flags().GetInt32("settings-dvbc-inversion")
+			flagSettings.Dvbc.Inversion = tuner2.FrontendSpectralInversion(_settings_dvbc_inversion)
+			_settings_dvbc_interleave_mode, _ := cmd.Flags().GetInt32("settings-dvbc-interleave-mode")
+			flagSettings.Dvbc.InterleaveMode = tuner2.FrontendCableTimeInterleaveMode(_settings_dvbc_interleave_mode)
+			_settings_dvbc_bandwidth, _ := cmd.Flags().GetInt32("settings-dvbc-bandwidth")
+			flagSettings.Dvbc.Bandwidth = tuner2.FrontendDvbcBandwidth(_settings_dvbc_bandwidth)
+			flagSettings.Dvbt.Frequency, _ = cmd.Flags().GetInt64("settings-dvbt-frequency")
+			flagSettings.Dvbt.EndFrequency, _ = cmd.Flags().GetInt64("settings-dvbt-end-frequency")
+			_settings_dvbt_inversion, _ := cmd.Flags().GetInt32("settings-dvbt-inversion")
+			flagSettings.Dvbt.Inversion = tuner2.FrontendSpectralInversion(_settings_dvbt_inversion)
+			_settings_dvbt_transmission_mode, _ := cmd.Flags().GetInt32("settings-dvbt-transmission-mode")
+			flagSettings.Dvbt.TransmissionMode = tuner2.FrontendDvbtTransmissionMode(_settings_dvbt_transmission_mode)
+			_settings_dvbt_bandwidth, _ := cmd.Flags().GetInt32("settings-dvbt-bandwidth")
+			flagSettings.Dvbt.Bandwidth = tuner2.FrontendDvbtBandwidth(_settings_dvbt_bandwidth)
+			_settings_dvbt_constellation, _ := cmd.Flags().GetInt32("settings-dvbt-constellation")
+			flagSettings.Dvbt.Constellation = tuner2.FrontendDvbtConstellation(_settings_dvbt_constellation)
+			_settings_dvbt_hierarchy, _ := cmd.Flags().GetInt32("settings-dvbt-hierarchy")
+			flagSettings.Dvbt.Hierarchy = tuner2.FrontendDvbtHierarchy(_settings_dvbt_hierarchy)
+			_settings_dvbt_hp_coderate, _ := cmd.Flags().GetInt32("settings-dvbt-hp-coderate")
+			flagSettings.Dvbt.HpCoderate = tuner2.FrontendDvbtCoderate(_settings_dvbt_hp_coderate)
+			_settings_dvbt_lp_coderate, _ := cmd.Flags().GetInt32("settings-dvbt-lp-coderate")
+			flagSettings.Dvbt.LpCoderate = tuner2.FrontendDvbtCoderate(_settings_dvbt_lp_coderate)
+			_settings_dvbt_guard_interval, _ := cmd.Flags().GetInt32("settings-dvbt-guard-interval")
+			flagSettings.Dvbt.GuardInterval = tuner2.FrontendDvbtGuardInterval(_settings_dvbt_guard_interval)
+			flagSettings.Dvbt.IsHighPriority, _ = cmd.Flags().GetBool("settings-dvbt-is-high-priority")
+			_settings_dvbt_standard, _ := cmd.Flags().GetInt32("settings-dvbt-standard")
+			flagSettings.Dvbt.Standard = tuner2.FrontendDvbtStandard(_settings_dvbt_standard)
+			flagSettings.Dvbt.IsMiso, _ = cmd.Flags().GetBool("settings-dvbt-is-miso")
+			_settings_dvbt_plp_mode, _ := cmd.Flags().GetInt32("settings-dvbt-plp-mode")
+			flagSettings.Dvbt.PlpMode = tuner2.FrontendDvbtPlpMode(_settings_dvbt_plp_mode)
+			flagSettings.Dvbt.PlpId, _ = cmd.Flags().GetInt32("settings-dvbt-plp-id")
+			flagSettings.Dvbt.PlpGroupId, _ = cmd.Flags().GetInt32("settings-dvbt-plp-group-id")
+			flagSettings.Isdbs.Frequency, _ = cmd.Flags().GetInt64("settings-isdbs-frequency")
+			flagSettings.Isdbs.EndFrequency, _ = cmd.Flags().GetInt64("settings-isdbs-end-frequency")
+			flagSettings.Isdbs.StreamId, _ = cmd.Flags().GetInt32("settings-isdbs-stream-id")
+			_settings_isdbs_stream_id_type, _ := cmd.Flags().GetInt32("settings-isdbs-stream-id-type")
+			flagSettings.Isdbs.StreamIdType = tuner2.FrontendIsdbsStreamIdType(_settings_isdbs_stream_id_type)
+			_settings_isdbs_modulation, _ := cmd.Flags().GetInt32("settings-isdbs-modulation")
+			flagSettings.Isdbs.Modulation = tuner2.FrontendIsdbsModulation(_settings_isdbs_modulation)
+			_settings_isdbs_coderate, _ := cmd.Flags().GetInt32("settings-isdbs-coderate")
+			flagSettings.Isdbs.Coderate = tuner2.FrontendIsdbsCoderate(_settings_isdbs_coderate)
+			flagSettings.Isdbs.SymbolRate, _ = cmd.Flags().GetInt32("settings-isdbs-symbol-rate")
+			_settings_isdbs_rolloff, _ := cmd.Flags().GetInt32("settings-isdbs-rolloff")
+			flagSettings.Isdbs.Rolloff = tuner2.FrontendIsdbsRolloff(_settings_isdbs_rolloff)
+			flagSettings.Isdbs3.Frequency, _ = cmd.Flags().GetInt64("settings-isdbs3-frequency")
+			flagSettings.Isdbs3.EndFrequency, _ = cmd.Flags().GetInt64("settings-isdbs3-end-frequency")
+			flagSettings.Isdbs3.StreamId, _ = cmd.Flags().GetInt32("settings-isdbs3-stream-id")
+			_settings_isdbs3_stream_id_type, _ := cmd.Flags().GetInt32("settings-isdbs3-stream-id-type")
+			flagSettings.Isdbs3.StreamIdType = tuner2.FrontendIsdbsStreamIdType(_settings_isdbs3_stream_id_type)
+			_settings_isdbs3_modulation, _ := cmd.Flags().GetInt32("settings-isdbs3-modulation")
+			flagSettings.Isdbs3.Modulation = tuner2.FrontendIsdbs3Modulation(_settings_isdbs3_modulation)
+			_settings_isdbs3_coderate, _ := cmd.Flags().GetInt32("settings-isdbs3-coderate")
+			flagSettings.Isdbs3.Coderate = tuner2.FrontendIsdbs3Coderate(_settings_isdbs3_coderate)
+			flagSettings.Isdbs3.SymbolRate, _ = cmd.Flags().GetInt32("settings-isdbs3-symbol-rate")
+			_settings_isdbs3_rolloff, _ := cmd.Flags().GetInt32("settings-isdbs3-rolloff")
+			flagSettings.Isdbs3.Rolloff = tuner2.FrontendIsdbs3Rolloff(_settings_isdbs3_rolloff)
+			flagSettings.Isdbt.Frequency, _ = cmd.Flags().GetInt64("settings-isdbt-frequency")
+			flagSettings.Isdbt.EndFrequency, _ = cmd.Flags().GetInt64("settings-isdbt-end-frequency")
+			_settings_isdbt_inversion, _ := cmd.Flags().GetInt32("settings-isdbt-inversion")
+			flagSettings.Isdbt.Inversion = tuner2.FrontendSpectralInversion(_settings_isdbt_inversion)
+			_settings_isdbt_bandwidth, _ := cmd.Flags().GetInt32("settings-isdbt-bandwidth")
+			flagSettings.Isdbt.Bandwidth = tuner2.FrontendIsdbtBandwidth(_settings_isdbt_bandwidth)
+			_settings_isdbt_mode, _ := cmd.Flags().GetInt32("settings-isdbt-mode")
+			flagSettings.Isdbt.Mode = tuner2.FrontendIsdbtMode(_settings_isdbt_mode)
+			_settings_isdbt_guard_interval, _ := cmd.Flags().GetInt32("settings-isdbt-guard-interval")
+			flagSettings.Isdbt.GuardInterval = tuner2.FrontendIsdbtGuardInterval(_settings_isdbt_guard_interval)
+			flagSettings.Isdbt.ServiceAreaId, _ = cmd.Flags().GetInt32("settings-isdbt-service-area-id")
+			_settings_isdbt_partial_reception_flag, _ := cmd.Flags().GetInt32("settings-isdbt-partial-reception-flag")
+			flagSettings.Isdbt.PartialReceptionFlag = tuner2.FrontendIsdbtPartialReceptionFlag(_settings_isdbt_partial_reception_flag)
+			if _settings_isdbt_layer_settings, _ := cmd.Flags().GetString("settings-isdbt-layer-settings"); _settings_isdbt_layer_settings != "" {
+				if _err := json.Unmarshal([]byte(_settings_isdbt_layer_settings), &flagSettings.Isdbt.LayerSettings); _err != nil {
+					return fmt.Errorf("invalid JSON for settings-isdbt-layer-settings: %w", _err)
+				}
+			}
+			flagSettings.Dtmb.Frequency, _ = cmd.Flags().GetInt64("settings-dtmb-frequency")
+			flagSettings.Dtmb.EndFrequency, _ = cmd.Flags().GetInt64("settings-dtmb-end-frequency")
+			_settings_dtmb_inversion, _ := cmd.Flags().GetInt32("settings-dtmb-inversion")
+			flagSettings.Dtmb.Inversion = tuner2.FrontendSpectralInversion(_settings_dtmb_inversion)
+			_settings_dtmb_transmission_mode, _ := cmd.Flags().GetInt32("settings-dtmb-transmission-mode")
+			flagSettings.Dtmb.TransmissionMode = tuner2.FrontendDtmbTransmissionMode(_settings_dtmb_transmission_mode)
+			_settings_dtmb_bandwidth, _ := cmd.Flags().GetInt32("settings-dtmb-bandwidth")
+			flagSettings.Dtmb.Bandwidth = tuner2.FrontendDtmbBandwidth(_settings_dtmb_bandwidth)
+			_settings_dtmb_modulation, _ := cmd.Flags().GetInt32("settings-dtmb-modulation")
+			flagSettings.Dtmb.Modulation = tuner2.FrontendDtmbModulation(_settings_dtmb_modulation)
+			_settings_dtmb_code_rate, _ := cmd.Flags().GetInt32("settings-dtmb-code-rate")
+			flagSettings.Dtmb.CodeRate = tuner2.FrontendDtmbCodeRate(_settings_dtmb_code_rate)
+			_settings_dtmb_guard_interval, _ := cmd.Flags().GetInt32("settings-dtmb-guard-interval")
+			flagSettings.Dtmb.GuardInterval = tuner2.FrontendDtmbGuardInterval(_settings_dtmb_guard_interval)
+			_settings_dtmb_interleave_mode, _ := cmd.Flags().GetInt32("settings-dtmb-interleave-mode")
+			flagSettings.Dtmb.InterleaveMode = tuner2.FrontendDtmbTimeInterleaveMode(_settings_dtmb_interleave_mode)
+			_settings_iptv_protocol, _ := cmd.Flags().GetInt32("settings-iptv-protocol")
+			flagSettings.Iptv.Protocol = tuner2.FrontendIptvSettingsProtocol(_settings_iptv_protocol)
+			_settings_iptv_fec_type, _ := cmd.Flags().GetInt32("settings-iptv-fec-type")
+			flagSettings.Iptv.Fec.Type = tuner2.FrontendIptvSettingsFecType(_settings_iptv_fec_type)
+			flagSettings.Iptv.Fec.FecColNum, _ = cmd.Flags().GetInt32("settings-iptv-fec-fec-col-num")
+			flagSettings.Iptv.Fec.FecRowNum, _ = cmd.Flags().GetInt32("settings-iptv-fec-fec-row-num")
+			_settings_iptv_igmp, _ := cmd.Flags().GetInt32("settings-iptv-igmp")
+			flagSettings.Iptv.Igmp = tuner2.FrontendIptvSettingsIgmp(_settings_iptv_igmp)
+			flagSettings.Iptv.Bitrate, _ = cmd.Flags().GetInt64("settings-iptv-bitrate")
+			_settings_iptv_ip_addr_src_ip_address_tag, _ := cmd.Flags().GetInt32("settings-iptv-ip-addr-src-ip-address-tag")
+			flagSettings.Iptv.IpAddr.SrcIpAddress.Tag = tuner2.DemuxIpAddressIpAddressTag(_settings_iptv_ip_addr_src_ip_address_tag)
+			if _settings_iptv_ip_addr_src_ip_address_v4, _ := cmd.Flags().GetString("settings-iptv-ip-addr-src-ip-address-v4"); _settings_iptv_ip_addr_src_ip_address_v4 != "" {
+				_decoded, _err := hex.DecodeString(_settings_iptv_ip_addr_src_ip_address_v4)
+				if _err != nil {
+					return fmt.Errorf("invalid hex for settings-iptv-ip-addr-src-ip-address-v4: %w", _err)
+				}
+				flagSettings.Iptv.IpAddr.SrcIpAddress.V4 = _decoded
+			}
+			if _settings_iptv_ip_addr_src_ip_address_v6, _ := cmd.Flags().GetString("settings-iptv-ip-addr-src-ip-address-v6"); _settings_iptv_ip_addr_src_ip_address_v6 != "" {
+				_decoded, _err := hex.DecodeString(_settings_iptv_ip_addr_src_ip_address_v6)
+				if _err != nil {
+					return fmt.Errorf("invalid hex for settings-iptv-ip-addr-src-ip-address-v6: %w", _err)
+				}
+				flagSettings.Iptv.IpAddr.SrcIpAddress.V6 = _decoded
+			}
+			_settings_iptv_ip_addr_dst_ip_address_tag, _ := cmd.Flags().GetInt32("settings-iptv-ip-addr-dst-ip-address-tag")
+			flagSettings.Iptv.IpAddr.DstIpAddress.Tag = tuner2.DemuxIpAddressIpAddressTag(_settings_iptv_ip_addr_dst_ip_address_tag)
+			if _settings_iptv_ip_addr_dst_ip_address_v4, _ := cmd.Flags().GetString("settings-iptv-ip-addr-dst-ip-address-v4"); _settings_iptv_ip_addr_dst_ip_address_v4 != "" {
+				_decoded, _err := hex.DecodeString(_settings_iptv_ip_addr_dst_ip_address_v4)
+				if _err != nil {
+					return fmt.Errorf("invalid hex for settings-iptv-ip-addr-dst-ip-address-v4: %w", _err)
+				}
+				flagSettings.Iptv.IpAddr.DstIpAddress.V4 = _decoded
+			}
+			if _settings_iptv_ip_addr_dst_ip_address_v6, _ := cmd.Flags().GetString("settings-iptv-ip-addr-dst-ip-address-v6"); _settings_iptv_ip_addr_dst_ip_address_v6 != "" {
+				_decoded, _err := hex.DecodeString(_settings_iptv_ip_addr_dst_ip_address_v6)
+				if _err != nil {
+					return fmt.Errorf("invalid hex for settings-iptv-ip-addr-dst-ip-address-v6: %w", _err)
+				}
+				flagSettings.Iptv.IpAddr.DstIpAddress.V6 = _decoded
+			}
+			flagSettings.Iptv.IpAddr.SrcPort, _ = cmd.Flags().GetInt32("settings-iptv-ip-addr-src-port")
+			flagSettings.Iptv.IpAddr.DstPort, _ = cmd.Flags().GetInt32("settings-iptv-ip-addr-dst-port")
+			flagSettings.Iptv.ContentUrl, _ = cmd.Flags().GetString("settings-iptv-content-url")
+
+			flagFrontendScanTypeRaw, err := cmd.Flags().GetInt32("frontendScanType")
+			if err != nil {
+				return fmt.Errorf("reading flag frontendScanType: %w", err)
+			}
+			flagFrontendScanType := tuner2.FrontendScanType(flagFrontendScanTypeRaw)
+
+			err = svcProxy.Scan(ctx, flagSettings, flagFrontendScanType)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("settings-tag", 0, "settings.Tag (enum)")
+	cmd.Flags().Int64("settings-analog-frequency", 0, "settings-analog.Frequency (int64)")
+	cmd.Flags().Int64("settings-analog-end-frequency", 0, "settings-analog.EndFrequency (int64)")
+	cmd.Flags().Int32("settings-analog-inversion", 0, "settings-analog.Inversion (enum)")
+	cmd.Flags().Int32("settings-analog-type", 0, "settings-analog.Type (enum)")
+	cmd.Flags().Int32("settings-analog-aft-flag", 0, "settings-analog.AftFlag (enum)")
+	cmd.Flags().Int32("settings-analog-sif-standard", 0, "settings-analog.SifStandard (enum)")
+	cmd.Flags().Int64("settings-atsc-frequency", 0, "settings-atsc.Frequency (int64)")
+	cmd.Flags().Int64("settings-atsc-end-frequency", 0, "settings-atsc.EndFrequency (int64)")
+	cmd.Flags().Int32("settings-atsc-inversion", 0, "settings-atsc.Inversion (enum)")
+	cmd.Flags().Int32("settings-atsc-modulation", 0, "settings-atsc.Modulation (enum)")
+	cmd.Flags().Int64("settings-atsc3-frequency", 0, "settings-atsc3.Frequency (int64)")
+	cmd.Flags().Int64("settings-atsc3-end-frequency", 0, "settings-atsc3.EndFrequency (int64)")
+	cmd.Flags().Int32("settings-atsc3-bandwidth", 0, "settings-atsc3.Bandwidth (enum)")
+	cmd.Flags().Int32("settings-atsc3-inversion", 0, "settings-atsc3.Inversion (enum)")
+	cmd.Flags().Int32("settings-atsc3-demod-output-format", 0, "settings-atsc3.DemodOutputFormat (enum)")
+	cmd.Flags().String("settings-atsc3-plp-settings", "", "settings-atsc3.PlpSettings (JSON)")
+	cmd.Flags().Int64("settings-dvbs-frequency", 0, "settings-dvbs.Frequency (int64)")
+	cmd.Flags().Int64("settings-dvbs-end-frequency", 0, "settings-dvbs.EndFrequency (int64)")
+	cmd.Flags().Int32("settings-dvbs-inversion", 0, "settings-dvbs.Inversion (enum)")
+	cmd.Flags().Int32("settings-dvbs-modulation", 0, "settings-dvbs.Modulation (enum)")
+	cmd.Flags().Int32("settings-dvbs-coderate-fec", 0, "settings-dvbs-coderate.Fec (enum)")
+	cmd.Flags().Bool("settings-dvbs-coderate-is-linear", false, "settings-dvbs-coderate.IsLinear (bool)")
+	cmd.Flags().Bool("settings-dvbs-coderate-is-short-frames", false, "settings-dvbs-coderate.IsShortFrames (bool)")
+	cmd.Flags().Int32("settings-dvbs-coderate-bits-per1000-symbol", 0, "settings-dvbs-coderate.BitsPer1000Symbol (int32)")
+	cmd.Flags().Int32("settings-dvbs-symbol-rate", 0, "settings-dvbs.SymbolRate (int32)")
+	cmd.Flags().Int32("settings-dvbs-rolloff", 0, "settings-dvbs.Rolloff (enum)")
+	cmd.Flags().Int32("settings-dvbs-pilot", 0, "settings-dvbs.Pilot (enum)")
+	cmd.Flags().Int32("settings-dvbs-input-stream-id", 0, "settings-dvbs.InputStreamId (int32)")
+	cmd.Flags().Int32("settings-dvbs-standard", 0, "settings-dvbs.Standard (enum)")
+	cmd.Flags().Int32("settings-dvbs-vcm-mode", 0, "settings-dvbs.VcmMode (enum)")
+	cmd.Flags().Int32("settings-dvbs-scan-type", 0, "settings-dvbs.ScanType (enum)")
+	cmd.Flags().Bool("settings-dvbs-is-diseqc-rx-message", false, "settings-dvbs.IsDiseqcRxMessage (bool)")
+	cmd.Flags().Int64("settings-dvbc-frequency", 0, "settings-dvbc.Frequency (int64)")
+	cmd.Flags().Int64("settings-dvbc-end-frequency", 0, "settings-dvbc.EndFrequency (int64)")
+	cmd.Flags().Int32("settings-dvbc-modulation", 0, "settings-dvbc.Modulation (enum)")
+	cmd.Flags().Int32("settings-dvbc-fec", 0, "settings-dvbc.Fec (enum)")
+	cmd.Flags().Int32("settings-dvbc-symbol-rate", 0, "settings-dvbc.SymbolRate (int32)")
+	cmd.Flags().Int32("settings-dvbc-outer-fec", 0, "settings-dvbc.OuterFec (enum)")
+	cmd.Flags().Int32("settings-dvbc-annex", 0, "settings-dvbc.Annex (enum)")
+	cmd.Flags().Int32("settings-dvbc-inversion", 0, "settings-dvbc.Inversion (enum)")
+	cmd.Flags().Int32("settings-dvbc-interleave-mode", 0, "settings-dvbc.InterleaveMode (enum)")
+	cmd.Flags().Int32("settings-dvbc-bandwidth", 0, "settings-dvbc.Bandwidth (enum)")
+	cmd.Flags().Int64("settings-dvbt-frequency", 0, "settings-dvbt.Frequency (int64)")
+	cmd.Flags().Int64("settings-dvbt-end-frequency", 0, "settings-dvbt.EndFrequency (int64)")
+	cmd.Flags().Int32("settings-dvbt-inversion", 0, "settings-dvbt.Inversion (enum)")
+	cmd.Flags().Int32("settings-dvbt-transmission-mode", 0, "settings-dvbt.TransmissionMode (enum)")
+	cmd.Flags().Int32("settings-dvbt-bandwidth", 0, "settings-dvbt.Bandwidth (enum)")
+	cmd.Flags().Int32("settings-dvbt-constellation", 0, "settings-dvbt.Constellation (enum)")
+	cmd.Flags().Int32("settings-dvbt-hierarchy", 0, "settings-dvbt.Hierarchy (enum)")
+	cmd.Flags().Int32("settings-dvbt-hp-coderate", 0, "settings-dvbt.HpCoderate (enum)")
+	cmd.Flags().Int32("settings-dvbt-lp-coderate", 0, "settings-dvbt.LpCoderate (enum)")
+	cmd.Flags().Int32("settings-dvbt-guard-interval", 0, "settings-dvbt.GuardInterval (enum)")
+	cmd.Flags().Bool("settings-dvbt-is-high-priority", false, "settings-dvbt.IsHighPriority (bool)")
+	cmd.Flags().Int32("settings-dvbt-standard", 0, "settings-dvbt.Standard (enum)")
+	cmd.Flags().Bool("settings-dvbt-is-miso", false, "settings-dvbt.IsMiso (bool)")
+	cmd.Flags().Int32("settings-dvbt-plp-mode", 0, "settings-dvbt.PlpMode (enum)")
+	cmd.Flags().Int32("settings-dvbt-plp-id", 0, "settings-dvbt.PlpId (int32)")
+	cmd.Flags().Int32("settings-dvbt-plp-group-id", 0, "settings-dvbt.PlpGroupId (int32)")
+	cmd.Flags().Int64("settings-isdbs-frequency", 0, "settings-isdbs.Frequency (int64)")
+	cmd.Flags().Int64("settings-isdbs-end-frequency", 0, "settings-isdbs.EndFrequency (int64)")
+	cmd.Flags().Int32("settings-isdbs-stream-id", 0, "settings-isdbs.StreamId (int32)")
+	cmd.Flags().Int32("settings-isdbs-stream-id-type", 0, "settings-isdbs.StreamIdType (enum)")
+	cmd.Flags().Int32("settings-isdbs-modulation", 0, "settings-isdbs.Modulation (enum)")
+	cmd.Flags().Int32("settings-isdbs-coderate", 0, "settings-isdbs.Coderate (enum)")
+	cmd.Flags().Int32("settings-isdbs-symbol-rate", 0, "settings-isdbs.SymbolRate (int32)")
+	cmd.Flags().Int32("settings-isdbs-rolloff", 0, "settings-isdbs.Rolloff (enum)")
+	cmd.Flags().Int64("settings-isdbs3-frequency", 0, "settings-isdbs3.Frequency (int64)")
+	cmd.Flags().Int64("settings-isdbs3-end-frequency", 0, "settings-isdbs3.EndFrequency (int64)")
+	cmd.Flags().Int32("settings-isdbs3-stream-id", 0, "settings-isdbs3.StreamId (int32)")
+	cmd.Flags().Int32("settings-isdbs3-stream-id-type", 0, "settings-isdbs3.StreamIdType (enum)")
+	cmd.Flags().Int32("settings-isdbs3-modulation", 0, "settings-isdbs3.Modulation (enum)")
+	cmd.Flags().Int32("settings-isdbs3-coderate", 0, "settings-isdbs3.Coderate (enum)")
+	cmd.Flags().Int32("settings-isdbs3-symbol-rate", 0, "settings-isdbs3.SymbolRate (int32)")
+	cmd.Flags().Int32("settings-isdbs3-rolloff", 0, "settings-isdbs3.Rolloff (enum)")
+	cmd.Flags().Int64("settings-isdbt-frequency", 0, "settings-isdbt.Frequency (int64)")
+	cmd.Flags().Int64("settings-isdbt-end-frequency", 0, "settings-isdbt.EndFrequency (int64)")
+	cmd.Flags().Int32("settings-isdbt-inversion", 0, "settings-isdbt.Inversion (enum)")
+	cmd.Flags().Int32("settings-isdbt-bandwidth", 0, "settings-isdbt.Bandwidth (enum)")
+	cmd.Flags().Int32("settings-isdbt-mode", 0, "settings-isdbt.Mode (enum)")
+	cmd.Flags().Int32("settings-isdbt-guard-interval", 0, "settings-isdbt.GuardInterval (enum)")
+	cmd.Flags().Int32("settings-isdbt-service-area-id", 0, "settings-isdbt.ServiceAreaId (int32)")
+	cmd.Flags().Int32("settings-isdbt-partial-reception-flag", 0, "settings-isdbt.PartialReceptionFlag (enum)")
+	cmd.Flags().String("settings-isdbt-layer-settings", "", "settings-isdbt.LayerSettings (JSON)")
+	cmd.Flags().Int64("settings-dtmb-frequency", 0, "settings-dtmb.Frequency (int64)")
+	cmd.Flags().Int64("settings-dtmb-end-frequency", 0, "settings-dtmb.EndFrequency (int64)")
+	cmd.Flags().Int32("settings-dtmb-inversion", 0, "settings-dtmb.Inversion (enum)")
+	cmd.Flags().Int32("settings-dtmb-transmission-mode", 0, "settings-dtmb.TransmissionMode (enum)")
+	cmd.Flags().Int32("settings-dtmb-bandwidth", 0, "settings-dtmb.Bandwidth (enum)")
+	cmd.Flags().Int32("settings-dtmb-modulation", 0, "settings-dtmb.Modulation (enum)")
+	cmd.Flags().Int32("settings-dtmb-code-rate", 0, "settings-dtmb.CodeRate (enum)")
+	cmd.Flags().Int32("settings-dtmb-guard-interval", 0, "settings-dtmb.GuardInterval (enum)")
+	cmd.Flags().Int32("settings-dtmb-interleave-mode", 0, "settings-dtmb.InterleaveMode (enum)")
+	cmd.Flags().Int32("settings-iptv-protocol", 0, "settings-iptv.Protocol (enum)")
+	cmd.Flags().Int32("settings-iptv-fec-type", 0, "settings-iptv-fec.Type (enum)")
+	cmd.Flags().Int32("settings-iptv-fec-fec-col-num", 0, "settings-iptv-fec.FecColNum (int32)")
+	cmd.Flags().Int32("settings-iptv-fec-fec-row-num", 0, "settings-iptv-fec.FecRowNum (int32)")
+	cmd.Flags().Int32("settings-iptv-igmp", 0, "settings-iptv.Igmp (enum)")
+	cmd.Flags().Int64("settings-iptv-bitrate", 0, "settings-iptv.Bitrate (int64)")
+	cmd.Flags().Int32("settings-iptv-ip-addr-src-ip-address-tag", 0, "settings-iptv-ip-addr-src-ip-address.Tag (enum)")
+	cmd.Flags().String("settings-iptv-ip-addr-src-ip-address-v4", "", "settings-iptv-ip-addr-src-ip-address.V4 (hex bytes)")
+	cmd.Flags().String("settings-iptv-ip-addr-src-ip-address-v6", "", "settings-iptv-ip-addr-src-ip-address.V6 (hex bytes)")
+	cmd.Flags().Int32("settings-iptv-ip-addr-dst-ip-address-tag", 0, "settings-iptv-ip-addr-dst-ip-address.Tag (enum)")
+	cmd.Flags().String("settings-iptv-ip-addr-dst-ip-address-v4", "", "settings-iptv-ip-addr-dst-ip-address.V4 (hex bytes)")
+	cmd.Flags().String("settings-iptv-ip-addr-dst-ip-address-v6", "", "settings-iptv-ip-addr-dst-ip-address.V6 (hex bytes)")
+	cmd.Flags().Int32("settings-iptv-ip-addr-src-port", 0, "settings-iptv-ip-addr.SrcPort (int32)")
+	cmd.Flags().Int32("settings-iptv-ip-addr-dst-port", 0, "settings-iptv-ip-addr.DstPort (int32)")
+	cmd.Flags().String("settings-iptv-content-url", "", "settings-iptv.ContentUrl (string)")
+	cmd.Flags().Int32("frontendScanType", 0, "frontendScanType (FrontendScanType enum)")
+	_ = cmd.MarkFlagRequired("frontendScanType")
 
 	return cmd
 }
@@ -2036,6 +3757,62 @@ func newCmdAndroidMediaTvTunerITunerFrontend_Close() *cobra.Command {
 	return cmd
 }
 
+func newCmdAndroidMediaTvTunerITunerFrontend_GetStatus() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "get-status",
+		Short: "Call GetStatus(statusTypes []FrontendStatusType) -> []FrontendStatus",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.media.tv.tuner.ITunerFrontend")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := tuner.NewTunerFrontendProxy(svc)
+
+			flagStatusTypesJSON, err := cmd.Flags().GetString("statusTypes")
+			if err != nil {
+				return fmt.Errorf("reading flag statusTypes: %w", err)
+			}
+			var flagStatusTypes []tuner2.FrontendStatusType
+			if flagStatusTypesJSON != "" {
+				if err := json.Unmarshal([]byte(flagStatusTypesJSON), &flagStatusTypes); err != nil {
+					return fmt.Errorf("invalid JSON for statusTypes: %w", err)
+				}
+			}
+
+			result, err := svcProxy.GetStatus(ctx, flagStatusTypes)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("statusTypes", "", "statusTypes (JSON []FrontendStatusType)")
+	_ = cmd.MarkFlagRequired("statusTypes")
+
+	return cmd
+}
+
 func newCmdAndroidMediaTvTunerITunerFrontend_GetFrontendId() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "get-frontend-id",
@@ -2172,6 +3949,306 @@ func newCmdAndroidMediaTvTunerITunerFrontend_RemoveOutputPid() *cobra.Command {
 	return cmd
 }
 
+func newCmdAndroidMediaTvTunerITunerFrontend_GetFrontendStatusReadiness() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "get-frontend-status-readiness",
+		Short: "Call GetFrontendStatusReadiness(statusTypes []FrontendStatusType) -> []FrontendStatusReadiness",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.media.tv.tuner.ITunerFrontend")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := tuner.NewTunerFrontendProxy(svc)
+
+			flagStatusTypesJSON, err := cmd.Flags().GetString("statusTypes")
+			if err != nil {
+				return fmt.Errorf("reading flag statusTypes: %w", err)
+			}
+			var flagStatusTypes []tuner2.FrontendStatusType
+			if flagStatusTypesJSON != "" {
+				if err := json.Unmarshal([]byte(flagStatusTypesJSON), &flagStatusTypes); err != nil {
+					return fmt.Errorf("invalid JSON for statusTypes: %w", err)
+				}
+			}
+
+			result, err := svcProxy.GetFrontendStatusReadiness(ctx, flagStatusTypes)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("statusTypes", "", "statusTypes (JSON []FrontendStatusType)")
+	_ = cmd.MarkFlagRequired("statusTypes")
+
+	return cmd
+}
+
+func newCmdAndroidMediaTvTunerITunerFrontendCallback() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "android.media.tv.tuner.ITunerFrontendCallback",
+		Short: "android.media.tv.tuner.ITunerFrontendCallback methods",
+	}
+
+	cmd.AddCommand(newCmdAndroidMediaTvTunerITunerFrontendCallback_OnEvent())
+	cmd.AddCommand(newCmdAndroidMediaTvTunerITunerFrontendCallback_OnScanMessage())
+
+	return cmd
+}
+
+func newCmdAndroidMediaTvTunerITunerFrontendCallback_OnEvent() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-event",
+		Short: "Call OnEvent(frontendEventType FrontendEventType)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.media.tv.tuner.ITunerFrontendCallback")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := tuner.NewTunerFrontendCallbackProxy(svc)
+
+			flagFrontendEventTypeRaw, err := cmd.Flags().GetInt32("frontendEventType")
+			if err != nil {
+				return fmt.Errorf("reading flag frontendEventType: %w", err)
+			}
+			flagFrontendEventType := tuner2.FrontendEventType(flagFrontendEventTypeRaw)
+
+			err = svcProxy.OnEvent(ctx, flagFrontendEventType)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("frontendEventType", 0, "frontendEventType (FrontendEventType enum)")
+	_ = cmd.MarkFlagRequired("frontendEventType")
+
+	return cmd
+}
+
+func newCmdAndroidMediaTvTunerITunerFrontendCallback_OnScanMessage() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-scan-message",
+		Short: "Call OnScanMessage(messageType FrontendScanMessageType, message FrontendScanMessage)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.media.tv.tuner.ITunerFrontendCallback")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := tuner.NewTunerFrontendCallbackProxy(svc)
+
+			flagMessageTypeRaw, err := cmd.Flags().GetInt32("messageType")
+			if err != nil {
+				return fmt.Errorf("reading flag messageType: %w", err)
+			}
+			flagMessageType := tuner2.FrontendScanMessageType(flagMessageTypeRaw)
+
+			var flagMessage tuner2.FrontendScanMessage
+			_message_tag, _ := cmd.Flags().GetInt32("message-tag")
+			flagMessage.Tag = tuner2.FrontendScanMessageTag(_message_tag)
+			flagMessage.IsLocked, _ = cmd.Flags().GetBool("message-is-locked")
+			flagMessage.IsEnd, _ = cmd.Flags().GetBool("message-is-end")
+			flagMessage.ProgressPercent, _ = cmd.Flags().GetInt32("message-progress-percent")
+			if _message_frequencies, _ := cmd.Flags().GetString("message-frequencies"); _message_frequencies != "" {
+				for _, _s := range strings.Split(_message_frequencies, ",") {
+					_v, _err := strconv.ParseInt(strings.TrimSpace(_s), 0, 64)
+					if _err != nil {
+						return fmt.Errorf("invalid int64 in message-frequencies: %w", _err)
+					}
+					flagMessage.Frequencies = append(flagMessage.Frequencies, int64(_v))
+				}
+			}
+			if _message_symbol_rates, _ := cmd.Flags().GetString("message-symbol-rates"); _message_symbol_rates != "" {
+				for _, _s := range strings.Split(_message_symbol_rates, ",") {
+					_v, _err := strconv.ParseInt(strings.TrimSpace(_s), 0, 32)
+					if _err != nil {
+						return fmt.Errorf("invalid int32 in message-symbol-rates: %w", _err)
+					}
+					flagMessage.SymbolRates = append(flagMessage.SymbolRates, int32(_v))
+				}
+			}
+			_message_hierarchy, _ := cmd.Flags().GetInt32("message-hierarchy")
+			flagMessage.Hierarchy = tuner2.FrontendDvbtHierarchy(_message_hierarchy)
+			_message_analog_type, _ := cmd.Flags().GetInt32("message-analog-type")
+			flagMessage.AnalogType = tuner2.FrontendAnalogType(_message_analog_type)
+			if _message_plp_ids, _ := cmd.Flags().GetString("message-plp-ids"); _message_plp_ids != "" {
+				for _, _s := range strings.Split(_message_plp_ids, ",") {
+					_v, _err := strconv.ParseInt(strings.TrimSpace(_s), 0, 32)
+					if _err != nil {
+						return fmt.Errorf("invalid int32 in message-plp-ids: %w", _err)
+					}
+					flagMessage.PlpIds = append(flagMessage.PlpIds, int32(_v))
+				}
+			}
+			if _message_group_ids, _ := cmd.Flags().GetString("message-group-ids"); _message_group_ids != "" {
+				for _, _s := range strings.Split(_message_group_ids, ",") {
+					_v, _err := strconv.ParseInt(strings.TrimSpace(_s), 0, 32)
+					if _err != nil {
+						return fmt.Errorf("invalid int32 in message-group-ids: %w", _err)
+					}
+					flagMessage.GroupIds = append(flagMessage.GroupIds, int32(_v))
+				}
+			}
+			if _message_input_stream_ids, _ := cmd.Flags().GetString("message-input-stream-ids"); _message_input_stream_ids != "" {
+				for _, _s := range strings.Split(_message_input_stream_ids, ",") {
+					_v, _err := strconv.ParseInt(strings.TrimSpace(_s), 0, 32)
+					if _err != nil {
+						return fmt.Errorf("invalid int32 in message-input-stream-ids: %w", _err)
+					}
+					flagMessage.InputStreamIds = append(flagMessage.InputStreamIds, int32(_v))
+				}
+			}
+			_message_std_tag, _ := cmd.Flags().GetInt32("message-std-tag")
+			flagMessage.Std.Tag = tuner2.FrontendScanMessageStandardTag(_message_std_tag)
+			_message_std_s_std, _ := cmd.Flags().GetInt32("message-std-s-std")
+			flagMessage.Std.SStd = tuner2.FrontendDvbsStandard(_message_std_s_std)
+			_message_std_t_std, _ := cmd.Flags().GetInt32("message-std-t-std")
+			flagMessage.Std.TStd = tuner2.FrontendDvbtStandard(_message_std_t_std)
+			_message_std_sif_std, _ := cmd.Flags().GetInt32("message-std-sif-std")
+			flagMessage.Std.SifStd = tuner2.FrontendAnalogSifStandard(_message_std_sif_std)
+			if _message_atsc3_plp_infos, _ := cmd.Flags().GetString("message-atsc3-plp-infos"); _message_atsc3_plp_infos != "" {
+				if _err := json.Unmarshal([]byte(_message_atsc3_plp_infos), &flagMessage.Atsc3PlpInfos); _err != nil {
+					return fmt.Errorf("invalid JSON for message-atsc3-plp-infos: %w", _err)
+				}
+			}
+			_message_modulation_tag, _ := cmd.Flags().GetInt32("message-modulation-tag")
+			flagMessage.Modulation.Tag = tuner2.FrontendModulationTag(_message_modulation_tag)
+			_message_modulation_dvbc, _ := cmd.Flags().GetInt32("message-modulation-dvbc")
+			flagMessage.Modulation.Dvbc = tuner2.FrontendDvbcModulation(_message_modulation_dvbc)
+			_message_modulation_dvbs, _ := cmd.Flags().GetInt32("message-modulation-dvbs")
+			flagMessage.Modulation.Dvbs = tuner2.FrontendDvbsModulation(_message_modulation_dvbs)
+			_message_modulation_dvbt, _ := cmd.Flags().GetInt32("message-modulation-dvbt")
+			flagMessage.Modulation.Dvbt = tuner2.FrontendDvbtConstellation(_message_modulation_dvbt)
+			_message_modulation_isdbs, _ := cmd.Flags().GetInt32("message-modulation-isdbs")
+			flagMessage.Modulation.Isdbs = tuner2.FrontendIsdbsModulation(_message_modulation_isdbs)
+			_message_modulation_isdbs3, _ := cmd.Flags().GetInt32("message-modulation-isdbs3")
+			flagMessage.Modulation.Isdbs3 = tuner2.FrontendIsdbs3Modulation(_message_modulation_isdbs3)
+			_message_modulation_isdbt, _ := cmd.Flags().GetInt32("message-modulation-isdbt")
+			flagMessage.Modulation.Isdbt = tuner2.FrontendIsdbtModulation(_message_modulation_isdbt)
+			_message_modulation_atsc, _ := cmd.Flags().GetInt32("message-modulation-atsc")
+			flagMessage.Modulation.Atsc = tuner2.FrontendAtscModulation(_message_modulation_atsc)
+			_message_modulation_atsc3, _ := cmd.Flags().GetInt32("message-modulation-atsc3")
+			flagMessage.Modulation.Atsc3 = tuner2.FrontendAtsc3Modulation(_message_modulation_atsc3)
+			_message_modulation_dtmb, _ := cmd.Flags().GetInt32("message-modulation-dtmb")
+			flagMessage.Modulation.Dtmb = tuner2.FrontendDtmbModulation(_message_modulation_dtmb)
+			_message_annex, _ := cmd.Flags().GetInt32("message-annex")
+			flagMessage.Annex = tuner2.FrontendDvbcAnnex(_message_annex)
+			flagMessage.IsHighPriority, _ = cmd.Flags().GetBool("message-is-high-priority")
+			if _message_dvbt_cell_ids, _ := cmd.Flags().GetString("message-dvbt-cell-ids"); _message_dvbt_cell_ids != "" {
+				for _, _s := range strings.Split(_message_dvbt_cell_ids, ",") {
+					_v, _err := strconv.ParseInt(strings.TrimSpace(_s), 0, 32)
+					if _err != nil {
+						return fmt.Errorf("invalid int32 in message-dvbt-cell-ids: %w", _err)
+					}
+					flagMessage.DvbtCellIds = append(flagMessage.DvbtCellIds, int32(_v))
+				}
+			}
+
+			err = svcProxy.OnScanMessage(ctx, flagMessageType, flagMessage)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("messageType", 0, "messageType (FrontendScanMessageType enum)")
+	_ = cmd.MarkFlagRequired("messageType")
+	cmd.Flags().Int32("message-tag", 0, "message.Tag (enum)")
+	cmd.Flags().Bool("message-is-locked", false, "message.IsLocked (bool)")
+	cmd.Flags().Bool("message-is-end", false, "message.IsEnd (bool)")
+	cmd.Flags().Int32("message-progress-percent", 0, "message.ProgressPercent (int32)")
+	cmd.Flags().String("message-frequencies", "", "message.Frequencies (comma-separated int64)")
+	cmd.Flags().String("message-symbol-rates", "", "message.SymbolRates (comma-separated int32)")
+	cmd.Flags().Int32("message-hierarchy", 0, "message.Hierarchy (enum)")
+	cmd.Flags().Int32("message-analog-type", 0, "message.AnalogType (enum)")
+	cmd.Flags().String("message-plp-ids", "", "message.PlpIds (comma-separated int32)")
+	cmd.Flags().String("message-group-ids", "", "message.GroupIds (comma-separated int32)")
+	cmd.Flags().String("message-input-stream-ids", "", "message.InputStreamIds (comma-separated int32)")
+	cmd.Flags().Int32("message-std-tag", 0, "message-std.Tag (enum)")
+	cmd.Flags().Int32("message-std-s-std", 0, "message-std.SStd (enum)")
+	cmd.Flags().Int32("message-std-t-std", 0, "message-std.TStd (enum)")
+	cmd.Flags().Int32("message-std-sif-std", 0, "message-std.SifStd (enum)")
+	cmd.Flags().String("message-atsc3-plp-infos", "", "message.Atsc3PlpInfos (JSON)")
+	cmd.Flags().Int32("message-modulation-tag", 0, "message-modulation.Tag (enum)")
+	cmd.Flags().Int32("message-modulation-dvbc", 0, "message-modulation.Dvbc (enum)")
+	cmd.Flags().Int32("message-modulation-dvbs", 0, "message-modulation.Dvbs (enum)")
+	cmd.Flags().Int32("message-modulation-dvbt", 0, "message-modulation.Dvbt (enum)")
+	cmd.Flags().Int32("message-modulation-isdbs", 0, "message-modulation.Isdbs (enum)")
+	cmd.Flags().Int32("message-modulation-isdbs3", 0, "message-modulation.Isdbs3 (enum)")
+	cmd.Flags().Int32("message-modulation-isdbt", 0, "message-modulation.Isdbt (enum)")
+	cmd.Flags().Int32("message-modulation-atsc", 0, "message-modulation.Atsc (enum)")
+	cmd.Flags().Int32("message-modulation-atsc3", 0, "message-modulation.Atsc3 (enum)")
+	cmd.Flags().Int32("message-modulation-dtmb", 0, "message-modulation.Dtmb (enum)")
+	cmd.Flags().Int32("message-annex", 0, "message.Annex (enum)")
+	cmd.Flags().Bool("message-is-high-priority", false, "message.IsHighPriority (bool)")
+	cmd.Flags().String("message-dvbt-cell-ids", "", "message.DvbtCellIds (comma-separated int32)")
+
+	return cmd
+}
+
 func newCmdAndroidMediaTvTunerITunerLnb() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "android.media.tv.tuner.ITunerLnb",
@@ -2179,6 +4256,9 @@ func newCmdAndroidMediaTvTunerITunerLnb() *cobra.Command {
 	}
 
 	cmd.AddCommand(newCmdAndroidMediaTvTunerITunerLnb_SetCallback())
+	cmd.AddCommand(newCmdAndroidMediaTvTunerITunerLnb_SetVoltage())
+	cmd.AddCommand(newCmdAndroidMediaTvTunerITunerLnb_SetTone())
+	cmd.AddCommand(newCmdAndroidMediaTvTunerITunerLnb_SetSatellitePosition())
 	cmd.AddCommand(newCmdAndroidMediaTvTunerITunerLnb_SendDiseqcMessage())
 	cmd.AddCommand(newCmdAndroidMediaTvTunerITunerLnb_Close())
 
@@ -2236,6 +4316,159 @@ func newCmdAndroidMediaTvTunerITunerLnb_SetCallback() *cobra.Command {
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 	cmd.Flags().String("tunerLnbCallback", "", "tunerLnbCallback (service name for ITunerLnbCallback)")
 	_ = cmd.MarkFlagRequired("tunerLnbCallback")
+
+	return cmd
+}
+
+func newCmdAndroidMediaTvTunerITunerLnb_SetVoltage() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-voltage",
+		Short: "Call SetVoltage(voltage LnbVoltage)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.media.tv.tuner.ITunerLnb")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := tuner.NewTunerLnbProxy(svc)
+
+			flagVoltageRaw, err := cmd.Flags().GetInt32("voltage")
+			if err != nil {
+				return fmt.Errorf("reading flag voltage: %w", err)
+			}
+			flagVoltage := tuner2.LnbVoltage(flagVoltageRaw)
+
+			err = svcProxy.SetVoltage(ctx, flagVoltage)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("voltage", 0, "voltage (LnbVoltage enum)")
+	_ = cmd.MarkFlagRequired("voltage")
+
+	return cmd
+}
+
+func newCmdAndroidMediaTvTunerITunerLnb_SetTone() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-tone",
+		Short: "Call SetTone(tone LnbTone)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.media.tv.tuner.ITunerLnb")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := tuner.NewTunerLnbProxy(svc)
+
+			flagToneRaw, err := cmd.Flags().GetInt32("tone")
+			if err != nil {
+				return fmt.Errorf("reading flag tone: %w", err)
+			}
+			flagTone := tuner2.LnbTone(flagToneRaw)
+
+			err = svcProxy.SetTone(ctx, flagTone)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("tone", 0, "tone (LnbTone enum)")
+	_ = cmd.MarkFlagRequired("tone")
+
+	return cmd
+}
+
+func newCmdAndroidMediaTvTunerITunerLnb_SetSatellitePosition() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-satellite-position",
+		Short: "Call SetSatellitePosition(position LnbPosition)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.media.tv.tuner.ITunerLnb")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := tuner.NewTunerLnbProxy(svc)
+
+			flagPositionRaw, err := cmd.Flags().GetInt32("position")
+			if err != nil {
+				return fmt.Errorf("reading flag position: %w", err)
+			}
+			flagPosition := tuner2.LnbPosition(flagPositionRaw)
+
+			err = svcProxy.SetSatellitePosition(ctx, flagPosition)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("position", 0, "position (LnbPosition enum)")
+	_ = cmd.MarkFlagRequired("position")
 
 	return cmd
 }
@@ -2343,7 +4576,59 @@ func newCmdAndroidMediaTvTunerITunerLnbCallback() *cobra.Command {
 		Short: "android.media.tv.tuner.ITunerLnbCallback methods",
 	}
 
+	cmd.AddCommand(newCmdAndroidMediaTvTunerITunerLnbCallback_OnEvent())
 	cmd.AddCommand(newCmdAndroidMediaTvTunerITunerLnbCallback_OnDiseqcMessage())
+
+	return cmd
+}
+
+func newCmdAndroidMediaTvTunerITunerLnbCallback_OnEvent() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-event",
+		Short: "Call OnEvent(lnbEventType LnbEventType)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.media.tv.tuner.ITunerLnbCallback")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := tuner.NewTunerLnbCallbackProxy(svc)
+
+			flagLnbEventTypeRaw, err := cmd.Flags().GetInt32("lnbEventType")
+			if err != nil {
+				return fmt.Errorf("reading flag lnbEventType: %w", err)
+			}
+			flagLnbEventType := tuner2.LnbEventType(flagLnbEventTypeRaw)
+
+			err = svcProxy.OnEvent(ctx, flagLnbEventType)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("lnbEventType", 0, "lnbEventType (LnbEventType enum)")
+	_ = cmd.MarkFlagRequired("lnbEventType")
 
 	return cmd
 }
@@ -2422,6 +4707,8 @@ func newCmdAndroidMediaTvTunerITunerService() *cobra.Command {
 	cmd.AddCommand(newCmdAndroidMediaTvTunerITunerService_OpenSharedFilter())
 	cmd.AddCommand(newCmdAndroidMediaTvTunerITunerService_IsLnaSupported())
 	cmd.AddCommand(newCmdAndroidMediaTvTunerITunerService_SetLna())
+	cmd.AddCommand(newCmdAndroidMediaTvTunerITunerService_SetMaxNumberOfFrontends())
+	cmd.AddCommand(newCmdAndroidMediaTvTunerITunerService_GetMaxNumberOfFrontends())
 
 	return cmd
 }
@@ -3100,6 +5387,115 @@ func newCmdAndroidMediaTvTunerITunerService_SetLna() *cobra.Command {
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 	cmd.Flags().Bool("bEnable", false, "bEnable (bool)")
 	_ = cmd.MarkFlagRequired("bEnable")
+
+	return cmd
+}
+
+func newCmdAndroidMediaTvTunerITunerService_SetMaxNumberOfFrontends() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-max-number-of-frontends",
+		Short: "Call SetMaxNumberOfFrontends(frontendType FrontendType, maxNumber int32)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.media.tv.tuner.ITunerService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := tuner.NewTunerServiceProxy(svc)
+
+			flagFrontendTypeRaw, err := cmd.Flags().GetInt32("frontendType")
+			if err != nil {
+				return fmt.Errorf("reading flag frontendType: %w", err)
+			}
+			flagFrontendType := tuner2.FrontendType(flagFrontendTypeRaw)
+
+			flagMaxNumber, err := cmd.Flags().GetInt32("maxNumber")
+			if err != nil {
+				return fmt.Errorf("reading flag maxNumber: %w", err)
+			}
+
+			err = svcProxy.SetMaxNumberOfFrontends(ctx, flagFrontendType, flagMaxNumber)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("frontendType", 0, "frontendType (FrontendType enum)")
+	_ = cmd.MarkFlagRequired("frontendType")
+	cmd.Flags().Int32("maxNumber", 0, "maxNumber (int32)")
+	_ = cmd.MarkFlagRequired("maxNumber")
+
+	return cmd
+}
+
+func newCmdAndroidMediaTvTunerITunerService_GetMaxNumberOfFrontends() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "get-max-number-of-frontends",
+		Short: "Call GetMaxNumberOfFrontends(frontendType FrontendType) -> int32",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.media.tv.tuner.ITunerService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := tuner.NewTunerServiceProxy(svc)
+
+			flagFrontendTypeRaw, err := cmd.Flags().GetInt32("frontendType")
+			if err != nil {
+				return fmt.Errorf("reading flag frontendType: %w", err)
+			}
+			flagFrontendType := tuner2.FrontendType(flagFrontendTypeRaw)
+
+			result, err := svcProxy.GetMaxNumberOfFrontends(ctx, flagFrontendType)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("frontendType", 0, "frontendType (FrontendType enum)")
+	_ = cmd.MarkFlagRequired("frontendType")
 
 	return cmd
 }

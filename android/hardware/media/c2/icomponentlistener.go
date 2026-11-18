@@ -67,7 +67,7 @@ func (p *ComponentListenerProxy) OnError(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := status.MarshalParcel(_data); _err != nil {
+		if _err := status.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(errorCode)
@@ -77,7 +77,7 @@ func (p *ComponentListenerProxy) OnError(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := status.MarshalParcel(_data); _err != nil {
+				if _err := status.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -104,7 +104,7 @@ func (p *ComponentListenerProxy) OnFramesRendered(
 	_data.WriteInterfaceToken(DescriptorIComponentListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIComponentListener, MethodIComponentListenerOnFramesRendered)
 	_compiledDescs := []string{
-		"[Landroid/hardware/media/c2/IComponentListener/RenderedFrame;",
+		"[Landroid/hardware/media/c2/IComponentListener$RenderedFrame;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if renderedFrames == nil {
@@ -113,7 +113,7 @@ func (p *ComponentListenerProxy) OnFramesRendered(
 			_data.WriteInt32(int32(len(renderedFrames)))
 			for _, _item := range renderedFrames {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -129,7 +129,7 @@ func (p *ComponentListenerProxy) OnFramesRendered(
 					_data.WriteInt32(int32(len(renderedFrames)))
 					for _, _item := range renderedFrames {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -156,7 +156,7 @@ func (p *ComponentListenerProxy) OnInputBuffersReleased(
 	_data.WriteInterfaceToken(DescriptorIComponentListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIComponentListener, MethodIComponentListenerOnInputBuffersReleased)
 	_compiledDescs := []string{
-		"[Landroid/hardware/media/c2/IComponentListener/InputBuffer;",
+		"[Landroid/hardware/media/c2/IComponentListener$InputBuffer;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if inputBuffers == nil {
@@ -165,7 +165,7 @@ func (p *ComponentListenerProxy) OnInputBuffersReleased(
 			_data.WriteInt32(int32(len(inputBuffers)))
 			for _, _item := range inputBuffers {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -181,7 +181,7 @@ func (p *ComponentListenerProxy) OnInputBuffersReleased(
 					_data.WriteInt32(int32(len(inputBuffers)))
 					for _, _item := range inputBuffers {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -217,7 +217,7 @@ func (p *ComponentListenerProxy) OnTripped(
 			_data.WriteInt32(int32(len(settingResults)))
 			for _, _item := range settingResults {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -233,7 +233,7 @@ func (p *ComponentListenerProxy) OnTripped(
 					_data.WriteInt32(int32(len(settingResults)))
 					for _, _item := range settingResults {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -264,7 +264,7 @@ func (p *ComponentListenerProxy) OnWorkDone(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := workBundle.MarshalParcel(_data); _err != nil {
+		if _err := workBundle.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -273,7 +273,7 @@ func (p *ComponentListenerProxy) OnWorkDone(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := workBundle.MarshalParcel(_data); _err != nil {
+				if _err := workBundle.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}

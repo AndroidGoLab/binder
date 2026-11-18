@@ -1,6 +1,7 @@
 package vibrator
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,6 +16,7 @@ type CompositeEffect struct {
 var _ parcel.Parcelable = (*CompositeEffect)(nil)
 
 func (s *CompositeEffect) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

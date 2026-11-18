@@ -37,6 +37,10 @@ var submoduleNames = []string{
 	"system-netd",
 	"system-connectivity-wificond",
 	"packages-modules-bluetooth",
+	"packages-modules-connectivity",
+	"packages-modules-media",
+	"system-vold",
+	"system-gsid",
 }
 
 type searchPathsFlag []string
@@ -89,9 +93,9 @@ func main() {
 		searchPaths,
 		positionalFiles,
 		typeCorrectionInput{
-			Corrections: corrections,
-			Root: *corpusRoot,
-			Version: *corpusVersion,
+			Corrections:     corrections,
+			Root:            *corpusRoot,
+			Version:         *corpusVersion,
 			BaselineVersion: *baselineCorpusVersion,
 		},
 	); err != nil {
@@ -702,6 +706,17 @@ func discoverAIDLFiles(
 		err error,
 	) error {
 		if err != nil {
+			return nil
+		}
+
+		relative, relErr := filepath.Rel(rootDir, path)
+		if relErr != nil {
+			return relErr
+		}
+		if !spec.ProductionSource(relative) {
+			if info.IsDir() {
+				return filepath.SkipDir
+			}
 			return nil
 		}
 

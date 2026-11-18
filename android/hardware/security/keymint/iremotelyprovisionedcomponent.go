@@ -90,6 +90,7 @@ func (p *RemotelyProvisionedComponentProxy) GetHardwareInfo(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -132,6 +133,11 @@ func (p *RemotelyProvisionedComponentProxy) GenerateEcdsaP256KeyPair(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+
+	_result, _err = _reply.ReadByteArray()
+	if _err != nil {
+		return _result, _err
+	}
 	{
 		_nullInd, _err := _reply.ReadInt32()
 		if _err != nil {
@@ -144,10 +150,6 @@ func (p *RemotelyProvisionedComponentProxy) GenerateEcdsaP256KeyPair(
 		}
 	}
 
-	_result, _err = _reply.ReadByteArray()
-	if _err != nil {
-		return _result, _err
-	}
 	return _result, nil
 }
 
@@ -179,7 +181,7 @@ func (p *RemotelyProvisionedComponentProxy) GenerateCertificateRequest(
 			_data.WriteInt32(int32(len(keysToSign)))
 			for _, _item := range keysToSign {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -199,7 +201,7 @@ func (p *RemotelyProvisionedComponentProxy) GenerateCertificateRequest(
 					_data.WriteInt32(int32(len(keysToSign)))
 					for _, _item := range keysToSign {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _result, _err
 						}
 					}
@@ -226,6 +228,11 @@ func (p *RemotelyProvisionedComponentProxy) GenerateCertificateRequest(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+
+	_result, _err = _reply.ReadByteArray()
+	if _err != nil {
+		return _result, _err
+	}
 	{
 		_nullInd, _err := _reply.ReadInt32()
 		if _err != nil {
@@ -249,10 +256,6 @@ func (p *RemotelyProvisionedComponentProxy) GenerateCertificateRequest(
 		}
 	}
 
-	_result, _err = _reply.ReadByteArray()
-	if _err != nil {
-		return _result, _err
-	}
 	return _result, nil
 }
 
@@ -277,7 +280,7 @@ func (p *RemotelyProvisionedComponentProxy) GenerateCertificateRequestV2(
 			_data.WriteInt32(int32(len(keysToSign)))
 			for _, _item := range keysToSign {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -294,7 +297,7 @@ func (p *RemotelyProvisionedComponentProxy) GenerateCertificateRequestV2(
 					_data.WriteInt32(int32(len(keysToSign)))
 					for _, _item := range keysToSign {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _result, _err
 						}
 					}
@@ -324,6 +327,7 @@ func (p *RemotelyProvisionedComponentProxy) GenerateCertificateRequestV2(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -359,7 +363,7 @@ func (s *RemotelyProvisionedComponentStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -378,7 +382,7 @@ func (s *RemotelyProvisionedComponentStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteByteArray(_result)
 		_reply.WriteInt32(1)
-		if _err := _arg_macedPublicKey.MarshalParcel(_reply); _err != nil {
+		if _err := _arg_macedPublicKey.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -435,11 +439,11 @@ func (s *RemotelyProvisionedComponentStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteByteArray(_result)
 		_reply.WriteInt32(1)
-		if _err := _arg_deviceInfo.MarshalParcel(_reply); _err != nil {
+		if _err := _arg_deviceInfo.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		_reply.WriteInt32(1)
-		if _err := _arg_protectedData.MarshalParcel(_reply); _err != nil {
+		if _err := _arg_protectedData.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil

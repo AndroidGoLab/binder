@@ -1,6 +1,7 @@
 package media
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -19,6 +20,7 @@ type VolumeInfo struct {
 var _ parcel.Parcelable = (*VolumeInfo)(nil)
 
 func (s *VolumeInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteBool(s.UsesStreamType)

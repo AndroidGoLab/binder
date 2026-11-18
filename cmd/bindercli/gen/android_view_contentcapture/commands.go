@@ -16,15 +16,82 @@ import (
 	"github.com/spf13/cobra"
 
 	"github.com/AndroidGoLab/binder/android/content"
+	"github.com/AndroidGoLab/binder/android/content/pm/types"
 	"github.com/AndroidGoLab/binder/android/view/contentcapture"
 	os2 "github.com/AndroidGoLab/binder/com/android/internal_/os"
 )
 
 // Register adds all generated commands for this AIDL package to root.
 func Register(root *cobra.Command) {
+	root.AddCommand(newCmdAndroidViewContentcaptureIContentCaptureDirectManager())
 	root.AddCommand(newCmdAndroidViewContentcaptureIContentCaptureManager())
 	root.AddCommand(newCmdAndroidViewContentcaptureIContentCaptureOptionsCallback())
 	root.AddCommand(newCmdAndroidViewContentcaptureIDataShareWriteAdapter())
+}
+
+func newCmdAndroidViewContentcaptureIContentCaptureDirectManager() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "android.view.contentcapture.IContentCaptureDirectManager",
+		Short: "android.view.contentcapture.IContentCaptureDirectManager methods",
+	}
+
+	cmd.AddCommand(newCmdAndroidViewContentcaptureIContentCaptureDirectManager_SendEvents())
+
+	return cmd
+}
+
+func newCmdAndroidViewContentcaptureIContentCaptureDirectManager_SendEvents() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "send-events",
+		Short: "Call SendEvents(events ParceledListSlice, reason int32, options ContentCaptureOptions)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.view.contentcapture.IContentCaptureDirectManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := contentcapture.NewContentCaptureDirectManagerProxy(svc)
+
+			var flagEvents types.ParceledListSlice
+
+			flagReason, err := cmd.Flags().GetInt32("reason")
+			if err != nil {
+				return fmt.Errorf("reading flag reason: %w", err)
+			}
+
+			var flagOptions content.ContentCaptureOptions
+
+			err = svcProxy.SendEvents(ctx, flagEvents, flagReason, flagOptions)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("reason", 0, "reason (int32)")
+	_ = cmd.MarkFlagRequired("reason")
+
+	return cmd
 }
 
 func newCmdAndroidViewContentcaptureIContentCaptureManager() *cobra.Command {
@@ -45,6 +112,7 @@ func newCmdAndroidViewContentcaptureIContentCaptureManager() *cobra.Command {
 	cmd.AddCommand(newCmdAndroidViewContentcaptureIContentCaptureManager_SetTemporaryService())
 	cmd.AddCommand(newCmdAndroidViewContentcaptureIContentCaptureManager_SetDefaultServiceEnabled())
 	cmd.AddCommand(newCmdAndroidViewContentcaptureIContentCaptureManager_RegisterContentCaptureOptionsCallback())
+	cmd.AddCommand(newCmdAndroidViewContentcaptureIContentCaptureManager_OnLoginDetected())
 
 	return cmd
 }
@@ -729,6 +797,51 @@ func newCmdAndroidViewContentcaptureIContentCaptureManager_RegisterContentCaptur
 	_ = cmd.MarkFlagRequired("packageName")
 	cmd.Flags().String("callback", "", "callback (service name for IContentCaptureOptionsCallback)")
 	_ = cmd.MarkFlagRequired("callback")
+
+	return cmd
+}
+
+func newCmdAndroidViewContentcaptureIContentCaptureManager_OnLoginDetected() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-login-detected",
+		Short: "Call OnLoginDetected(events ParceledListSlice)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.view.contentcapture.IContentCaptureManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := contentcapture.NewContentCaptureManagerProxy(svc)
+
+			var flagEvents types.ParceledListSlice
+
+			err = svcProxy.OnLoginDetected(ctx, flagEvents)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 
 	return cmd
 }

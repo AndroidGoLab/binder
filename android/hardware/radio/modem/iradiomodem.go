@@ -447,7 +447,7 @@ func (p *RadioModemProxy) NvWriteItem(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(serial)
 		_data.WriteInt32(1)
-		if _err := item.MarshalParcel(_data); _err != nil {
+		if _err := item.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -458,7 +458,7 @@ func (p *RadioModemProxy) NvWriteItem(
 				_data.WriteInt32(serial)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := item.MarshalParcel(_data); _err != nil {
+				if _err := item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -580,7 +580,7 @@ func (p *RadioModemProxy) SetRadioCapability(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(serial)
 		_data.WriteInt32(1)
-		if _err := rc.MarshalParcel(_data); _err != nil {
+		if _err := rc.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -591,7 +591,7 @@ func (p *RadioModemProxy) SetRadioCapability(
 				_data.WriteInt32(serial)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := rc.MarshalParcel(_data); _err != nil {
+				if _err := rc.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -660,6 +660,10 @@ func (p *RadioModemProxy) SetResponseFunctions(
 	radioModemIndication IRadioModemIndication,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIRadioModem)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRadioModem, MethodIRadioModemSetResponseFunctions)
@@ -668,16 +672,24 @@ func (p *RadioModemProxy) SetResponseFunctions(
 		"Landroid/hardware/radio/modem/IRadioModemIndication;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, radioModemResponse.AsBinder(), p.Remote.Transport())
-		binder.WriteBinderToParcel(ctx, _data, radioModemIndication.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(radioModemResponse), p.Remote.Transport()); _err != nil {
+			return _err
+		}
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(radioModemIndication), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, radioModemResponse.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(radioModemResponse), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, radioModemIndication.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(radioModemIndication), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -924,19 +936,23 @@ func (s *RadioModemStub) OnTransaction(
 	case TransactionIRadioModemSetResponseFunctions:
 		var _arg_radioModemResponse IRadioModemResponse
 		{
-			_radioModemResponseHandle, _err := _data.ReadStrongBinder()
+			_radioModemResponseBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_radioModemResponse = NewRadioModemResponseProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _radioModemResponseHandle))
+			if _radioModemResponseBinder != nil {
+				_arg_radioModemResponse = NewRadioModemResponseProxy(_radioModemResponseBinder)
+			}
 		}
 		var _arg_radioModemIndication IRadioModemIndication
 		{
-			_radioModemIndicationHandle, _err := _data.ReadStrongBinder()
+			_radioModemIndicationBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_radioModemIndication = NewRadioModemIndicationProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _radioModemIndicationHandle))
+			if _radioModemIndicationBinder != nil {
+				_arg_radioModemIndication = NewRadioModemIndicationProxy(_radioModemIndicationBinder)
+			}
 		}
 		_err := s.Impl.SetResponseFunctions(ctx, _arg_radioModemResponse, _arg_radioModemIndication)
 		return nil, _err

@@ -1,6 +1,7 @@
 package os
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -20,6 +21,7 @@ type ReconcileSdkDataArgs struct {
 var _ parcel.Parcelable = (*ReconcileSdkDataArgs)(nil)
 
 func (s *ReconcileSdkDataArgs) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

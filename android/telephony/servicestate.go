@@ -1,6 +1,7 @@
 package telephony
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -33,6 +34,7 @@ type ServiceState struct {
 var _ parcel.Parcelable = (*ServiceState)(nil)
 
 func (s *ServiceState) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.VoiceRegState)

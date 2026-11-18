@@ -1,6 +1,7 @@
 package ir
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type ConsumerIrFreqRange struct {
 var _ parcel.Parcelable = (*ConsumerIrFreqRange)(nil)
 
 func (s *ConsumerIrFreqRange) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

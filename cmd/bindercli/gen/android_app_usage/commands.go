@@ -17,6 +17,7 @@ import (
 	"github.com/AndroidGoLab/binder/cmd/bindercli/output"
 	"github.com/spf13/cobra"
 
+	"github.com/AndroidGoLab/binder/android/app"
 	"github.com/AndroidGoLab/binder/android/app/usage"
 	"github.com/AndroidGoLab/binder/android/content/pm"
 	os2 "github.com/AndroidGoLab/binder/android/os"
@@ -832,8 +833,11 @@ func newCmdAndroidAppUsageIUsageStatsManager() *cobra.Command {
 	cmd.AddCommand(newCmdAndroidAppUsageIUsageStatsManager_GetAppMinStandbyBucket())
 	cmd.AddCommand(newCmdAndroidAppUsageIUsageStatsManager_SetEstimatedLaunchTime())
 	cmd.AddCommand(newCmdAndroidAppUsageIUsageStatsManager_SetEstimatedLaunchTimes())
+	cmd.AddCommand(newCmdAndroidAppUsageIUsageStatsManager_RegisterAppUsageObserver())
 	cmd.AddCommand(newCmdAndroidAppUsageIUsageStatsManager_UnregisterAppUsageObserver())
+	cmd.AddCommand(newCmdAndroidAppUsageIUsageStatsManager_RegisterUsageSessionObserver())
 	cmd.AddCommand(newCmdAndroidAppUsageIUsageStatsManager_UnregisterUsageSessionObserver())
+	cmd.AddCommand(newCmdAndroidAppUsageIUsageStatsManager_RegisterAppUsageLimitObserver())
 	cmd.AddCommand(newCmdAndroidAppUsageIUsageStatsManager_UnregisterAppUsageLimitObserver())
 	cmd.AddCommand(newCmdAndroidAppUsageIUsageStatsManager_ReportUsageStart())
 	cmd.AddCommand(newCmdAndroidAppUsageIUsageStatsManager_ReportPastUsageStart())
@@ -1939,6 +1943,76 @@ func newCmdAndroidAppUsageIUsageStatsManager_SetEstimatedLaunchTimes() *cobra.Co
 	return cmd
 }
 
+func newCmdAndroidAppUsageIUsageStatsManager_RegisterAppUsageObserver() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "register-app-usage-observer",
+		Short: "Call RegisterAppUsageObserver(observerId int32, packages []string, timeLimitMs int64, callback PendingIntent)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.app.usage.IUsageStatsManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := usage.NewUsageStatsManagerProxy(svc)
+
+			flagObserverId, err := cmd.Flags().GetInt32("observerId")
+			if err != nil {
+				return fmt.Errorf("reading flag observerId: %w", err)
+			}
+
+			flagPackagesStr, err := cmd.Flags().GetString("packages")
+			if err != nil {
+				return fmt.Errorf("reading flag packages: %w", err)
+			}
+			var flagPackages []string
+			if flagPackagesStr != "" {
+				flagPackages = strings.Split(flagPackagesStr, ",")
+			}
+
+			flagTimeLimitMs, err := cmd.Flags().GetInt64("timeLimitMs")
+			if err != nil {
+				return fmt.Errorf("reading flag timeLimitMs: %w", err)
+			}
+
+			var flagCallback app.PendingIntent
+
+			err = svcProxy.RegisterAppUsageObserver(ctx, flagObserverId, flagPackages, flagTimeLimitMs, flagCallback)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("observerId", 0, "observerId (int32)")
+	_ = cmd.MarkFlagRequired("observerId")
+	cmd.Flags().String("packages", "", "packages (comma-separated)")
+	_ = cmd.MarkFlagRequired("packages")
+	cmd.Flags().Int64("timeLimitMs", 0, "timeLimitMs (int64)")
+	_ = cmd.MarkFlagRequired("timeLimitMs")
+
+	return cmd
+}
+
 func newCmdAndroidAppUsageIUsageStatsManager_UnregisterAppUsageObserver() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "unregister-app-usage-observer",
@@ -1989,6 +2063,85 @@ func newCmdAndroidAppUsageIUsageStatsManager_UnregisterAppUsageObserver() *cobra
 	return cmd
 }
 
+func newCmdAndroidAppUsageIUsageStatsManager_RegisterUsageSessionObserver() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "register-usage-session-observer",
+		Short: "Call RegisterUsageSessionObserver(sessionObserverId int32, observed []string, timeLimitMs int64, sessionThresholdTimeMs int64, limitReachedCallbackIntent PendingIntent, sessionEndCallbackIntent PendingIntent)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.app.usage.IUsageStatsManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := usage.NewUsageStatsManagerProxy(svc)
+
+			flagSessionObserverId, err := cmd.Flags().GetInt32("sessionObserverId")
+			if err != nil {
+				return fmt.Errorf("reading flag sessionObserverId: %w", err)
+			}
+
+			flagObservedStr, err := cmd.Flags().GetString("observed")
+			if err != nil {
+				return fmt.Errorf("reading flag observed: %w", err)
+			}
+			var flagObserved []string
+			if flagObservedStr != "" {
+				flagObserved = strings.Split(flagObservedStr, ",")
+			}
+
+			flagTimeLimitMs, err := cmd.Flags().GetInt64("timeLimitMs")
+			if err != nil {
+				return fmt.Errorf("reading flag timeLimitMs: %w", err)
+			}
+
+			flagSessionThresholdTimeMs, err := cmd.Flags().GetInt64("sessionThresholdTimeMs")
+			if err != nil {
+				return fmt.Errorf("reading flag sessionThresholdTimeMs: %w", err)
+			}
+
+			var flagLimitReachedCallbackIntent app.PendingIntent
+
+			var flagSessionEndCallbackIntent app.PendingIntent
+
+			err = svcProxy.RegisterUsageSessionObserver(ctx, flagSessionObserverId, flagObserved, flagTimeLimitMs, flagSessionThresholdTimeMs, flagLimitReachedCallbackIntent, flagSessionEndCallbackIntent)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("sessionObserverId", 0, "sessionObserverId (int32)")
+	_ = cmd.MarkFlagRequired("sessionObserverId")
+	cmd.Flags().String("observed", "", "observed (comma-separated)")
+	_ = cmd.MarkFlagRequired("observed")
+	cmd.Flags().Int64("timeLimitMs", 0, "timeLimitMs (int64)")
+	_ = cmd.MarkFlagRequired("timeLimitMs")
+	cmd.Flags().Int64("sessionThresholdTimeMs", 0, "sessionThresholdTimeMs (int64)")
+	_ = cmd.MarkFlagRequired("sessionThresholdTimeMs")
+
+	return cmd
+}
+
 func newCmdAndroidAppUsageIUsageStatsManager_UnregisterUsageSessionObserver() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "unregister-usage-session-observer",
@@ -2035,6 +2188,83 @@ func newCmdAndroidAppUsageIUsageStatsManager_UnregisterUsageSessionObserver() *c
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 	cmd.Flags().Int32("sessionObserverId", 0, "sessionObserverId (int32)")
 	_ = cmd.MarkFlagRequired("sessionObserverId")
+
+	return cmd
+}
+
+func newCmdAndroidAppUsageIUsageStatsManager_RegisterAppUsageLimitObserver() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "register-app-usage-limit-observer",
+		Short: "Call RegisterAppUsageLimitObserver(observerId int32, packages []string, timeLimitMs int64, timeUsedMs int64, callback PendingIntent)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.app.usage.IUsageStatsManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := usage.NewUsageStatsManagerProxy(svc)
+
+			flagObserverId, err := cmd.Flags().GetInt32("observerId")
+			if err != nil {
+				return fmt.Errorf("reading flag observerId: %w", err)
+			}
+
+			flagPackagesStr, err := cmd.Flags().GetString("packages")
+			if err != nil {
+				return fmt.Errorf("reading flag packages: %w", err)
+			}
+			var flagPackages []string
+			if flagPackagesStr != "" {
+				flagPackages = strings.Split(flagPackagesStr, ",")
+			}
+
+			flagTimeLimitMs, err := cmd.Flags().GetInt64("timeLimitMs")
+			if err != nil {
+				return fmt.Errorf("reading flag timeLimitMs: %w", err)
+			}
+
+			flagTimeUsedMs, err := cmd.Flags().GetInt64("timeUsedMs")
+			if err != nil {
+				return fmt.Errorf("reading flag timeUsedMs: %w", err)
+			}
+
+			var flagCallback app.PendingIntent
+
+			err = svcProxy.RegisterAppUsageLimitObserver(ctx, flagObserverId, flagPackages, flagTimeLimitMs, flagTimeUsedMs, flagCallback)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("observerId", 0, "observerId (int32)")
+	_ = cmd.MarkFlagRequired("observerId")
+	cmd.Flags().String("packages", "", "packages (comma-separated)")
+	_ = cmd.MarkFlagRequired("packages")
+	cmd.Flags().Int64("timeLimitMs", 0, "timeLimitMs (int64)")
+	_ = cmd.MarkFlagRequired("timeLimitMs")
+	cmd.Flags().Int64("timeUsedMs", 0, "timeUsedMs (int64)")
+	_ = cmd.MarkFlagRequired("timeUsedMs")
 
 	return cmd
 }

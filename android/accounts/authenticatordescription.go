@@ -1,6 +1,7 @@
 package accounts
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -18,6 +19,7 @@ type AuthenticatorDescription struct {
 var _ parcel.Parcelable = (*AuthenticatorDescription)(nil)
 
 func (s *AuthenticatorDescription) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteString16(s.Type)

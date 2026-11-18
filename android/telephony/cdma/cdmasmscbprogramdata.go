@@ -1,6 +1,7 @@
 package cdma
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -18,6 +19,7 @@ type CdmaSmsCbProgramData struct {
 var _ parcel.Parcelable = (*CdmaSmsCbProgramData)(nil)
 
 func (s *CdmaSmsCbProgramData) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.Operation)

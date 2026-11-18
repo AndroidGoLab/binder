@@ -1,6 +1,7 @@
 package effect
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type ParameterVolumeStereo struct {
 var _ parcel.Parcelable = (*ParameterVolumeStereo)(nil)
 
 func (s *ParameterVolumeStereo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

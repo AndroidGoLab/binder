@@ -1,6 +1,7 @@
 package stub
 
 import (
+	"context"
 	satellite "github.com/AndroidGoLab/binder/android/telephony/satellite"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -18,6 +19,7 @@ type SatelliteCapabilities struct {
 var _ parcel.Parcelable = (*SatelliteCapabilities)(nil)
 
 func (s *SatelliteCapabilities) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -45,7 +47,7 @@ func (s *SatelliteCapabilities) MarshalParcel(
 		p.WriteInt32(int32(len(s.AntennaPositionValues)))
 		for _, _item := range s.AntennaPositionValues {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}

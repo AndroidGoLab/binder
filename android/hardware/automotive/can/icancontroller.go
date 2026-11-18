@@ -90,6 +90,7 @@ func (p *CanControllerProxy) GetSupportedInterfaceTypes(
 			_result[_i] = InterfaceType(_raw)
 		}
 	}
+
 	return _result, nil
 }
 
@@ -136,6 +137,7 @@ func (p *CanControllerProxy) GetInterfaceName(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -153,7 +155,7 @@ func (p *CanControllerProxy) UpBus(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := config.MarshalParcel(_data); _err != nil {
+		if _err := config.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -162,7 +164,7 @@ func (p *CanControllerProxy) UpBus(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := config.MarshalParcel(_data); _err != nil {
+				if _err := config.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -188,6 +190,7 @@ func (p *CanControllerProxy) UpBus(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 

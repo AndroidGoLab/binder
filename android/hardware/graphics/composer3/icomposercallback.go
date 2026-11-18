@@ -230,7 +230,7 @@ func (p *ComposerCallbackProxy) OnVsyncPeriodTimingChanged(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(display)
 		_data.WriteInt32(1)
-		if _err := updatedTimeline.MarshalParcel(_data); _err != nil {
+		if _err := updatedTimeline.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -241,7 +241,7 @@ func (p *ComposerCallbackProxy) OnVsyncPeriodTimingChanged(
 				_data.WriteInt64(display)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := updatedTimeline.MarshalParcel(_data); _err != nil {
+				if _err := updatedTimeline.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -302,7 +302,7 @@ func (p *ComposerCallbackProxy) OnRefreshRateChangedDebug(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := data.MarshalParcel(_data); _err != nil {
+		if _err := data.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -311,7 +311,7 @@ func (p *ComposerCallbackProxy) OnRefreshRateChangedDebug(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := data.MarshalParcel(_data); _err != nil {
+				if _err := data.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}

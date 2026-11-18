@@ -1,6 +1,7 @@
 package utils
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -12,6 +13,7 @@ type ConcurrentCameraIdCombination struct {
 var _ parcel.Parcelable = (*ConcurrentCameraIdCombination)(nil)
 
 func (s *ConcurrentCameraIdCombination) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(0) // placeholder Size()

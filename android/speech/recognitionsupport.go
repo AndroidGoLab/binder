@@ -1,6 +1,7 @@
 package speech
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -16,6 +17,7 @@ type RecognitionSupport struct {
 var _ parcel.Parcelable = (*RecognitionSupport)(nil)
 
 func (s *RecognitionSupport) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteStringList(s.InstalledOnDeviceLanguages)

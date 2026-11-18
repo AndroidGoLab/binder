@@ -1,6 +1,7 @@
 package domain
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type DomainOwner struct {
 var _ parcel.Parcelable = (*DomainOwner)(nil)
 
 func (s *DomainOwner) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.Flg)

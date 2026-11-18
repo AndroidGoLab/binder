@@ -53,7 +53,7 @@ func (p *SpatializerHeadTrackingCallbackProxy) OnHeadTrackingModeChanged(
 	_data.WriteInterfaceToken(DescriptorISpatializerHeadTrackingCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISpatializerHeadTrackingCallback, MethodISpatializerHeadTrackingCallbackOnHeadTrackingModeChanged)
 	_compiledDescs := []string{
-		"LHeadTracking/Mode;",
+		"B",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WritePaddedByte(byte(mode))

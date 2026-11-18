@@ -69,7 +69,7 @@ func (p *CommandReceiverProxy) SendCommand(
 		_data.WriteString16(targetPackage)
 		_data.WriteInt32(flags)
 		_data.WriteInt32(1)
-		if _err := bundle.MarshalParcel(_data); _err != nil {
+		if _err := bundle.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -88,7 +88,7 @@ func (p *CommandReceiverProxy) SendCommand(
 				_data.WriteInt32(flags)
 			case 5:
 				_data.WriteInt32(1)
-				if _err := bundle.MarshalParcel(_data); _err != nil {
+				if _err := bundle.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}

@@ -4,7 +4,7 @@ import (
 	"context"
 	"fmt"
 	appContentsuggestions "github.com/AndroidGoLab/binder/android/app/contentsuggestions"
-	common "github.com/AndroidGoLab/binder/android/hardware/graphics/common"
+	hardware "github.com/AndroidGoLab/binder/android/hardware"
 	os "github.com/AndroidGoLab/binder/android/os"
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/parcel"
@@ -30,7 +30,7 @@ const (
 
 type IContentSuggestionsService interface {
 	AsBinder() binder.IBinder
-	ProvideContextImage(ctx context.Context, taskId int32, contextImage common.HardwareBuffer, colorSpaceId int32, imageContextRequestExtras os.Bundle) error
+	ProvideContextImage(ctx context.Context, taskId int32, contextImage hardware.HardwareBuffer, colorSpaceId int32, imageContextRequestExtras os.Bundle) error
 	SuggestContentSelections(ctx context.Context, request appContentsuggestions.SelectionsRequest, callback appContentsuggestions.ISelectionsCallback) error
 	ClassifyContentSelections(ctx context.Context, request appContentsuggestions.ClassificationsRequest, callback appContentsuggestions.IClassificationsCallback) error
 	NotifyInteraction(ctx context.Context, requestId string, interaction os.Bundle) error
@@ -55,7 +55,7 @@ var _ IContentSuggestionsService = (*ContentSuggestionsServiceProxy)(nil)
 func (p *ContentSuggestionsServiceProxy) ProvideContextImage(
 	ctx context.Context,
 	taskId int32,
-	contextImage common.HardwareBuffer,
+	contextImage hardware.HardwareBuffer,
 	colorSpaceId int32,
 	imageContextRequestExtras os.Bundle,
 ) error {
@@ -65,19 +65,19 @@ func (p *ContentSuggestionsServiceProxy) ProvideContextImage(
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentSuggestionsService, MethodIContentSuggestionsServiceProvideContextImage)
 	_compiledDescs := []string{
 		"I",
-		"Landroid/hardware/graphics/common/HardwareBuffer;",
+		"Landroid/hardware/HardwareBuffer;",
 		"I",
 		"Landroid/os/Bundle;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(taskId)
 		_data.WriteInt32(1)
-		if _err := contextImage.MarshalParcel(_data); _err != nil {
+		if _err := contextImage.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(colorSpaceId)
 		_data.WriteInt32(1)
-		if _err := imageContextRequestExtras.MarshalParcel(_data); _err != nil {
+		if _err := imageContextRequestExtras.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -88,14 +88,14 @@ func (p *ContentSuggestionsServiceProxy) ProvideContextImage(
 				_data.WriteInt32(taskId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := contextImage.MarshalParcel(_data); _err != nil {
+				if _err := contextImage.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
 				_data.WriteInt32(colorSpaceId)
 			case 3:
 				_data.WriteInt32(1)
-				if _err := imageContextRequestExtras.MarshalParcel(_data); _err != nil {
+				if _err := imageContextRequestExtras.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -117,6 +117,10 @@ func (p *ContentSuggestionsServiceProxy) SuggestContentSelections(
 	callback appContentsuggestions.ISelectionsCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIContentSuggestionsService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentSuggestionsService, MethodIContentSuggestionsServiceSuggestContentSelections)
@@ -126,21 +130,25 @@ func (p *ContentSuggestionsServiceProxy) SuggestContentSelections(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := request.MarshalParcel(_data); _err != nil {
+		if _err := request.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := request.MarshalParcel(_data); _err != nil {
+				if _err := request.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -160,6 +168,10 @@ func (p *ContentSuggestionsServiceProxy) ClassifyContentSelections(
 	callback appContentsuggestions.IClassificationsCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIContentSuggestionsService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentSuggestionsService, MethodIContentSuggestionsServiceClassifyContentSelections)
@@ -169,21 +181,25 @@ func (p *ContentSuggestionsServiceProxy) ClassifyContentSelections(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := request.MarshalParcel(_data); _err != nil {
+		if _err := request.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := request.MarshalParcel(_data); _err != nil {
+				if _err := request.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -213,7 +229,7 @@ func (p *ContentSuggestionsServiceProxy) NotifyInteraction(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(requestId)
 		_data.WriteInt32(1)
-		if _err := interaction.MarshalParcel(_data); _err != nil {
+		if _err := interaction.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -224,7 +240,7 @@ func (p *ContentSuggestionsServiceProxy) NotifyInteraction(
 				_data.WriteString16(requestId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := interaction.MarshalParcel(_data); _err != nil {
+				if _err := interaction.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -268,7 +284,7 @@ func (s *ContentSuggestionsServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		var _arg_contextImage common.HardwareBuffer
+		var _arg_contextImage hardware.HardwareBuffer
 		{
 			_nullInd, _err := _data.ReadInt32()
 			if _err != nil {
@@ -313,11 +329,13 @@ func (s *ContentSuggestionsServiceStub) OnTransaction(
 		}
 		var _arg_callback appContentsuggestions.ISelectionsCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = appContentsuggestions.NewSelectionsCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = appContentsuggestions.NewSelectionsCallbackProxy(_callbackBinder)
+			}
 		}
 		_err := s.Impl.SuggestContentSelections(ctx, _arg_request, _arg_callback)
 		return nil, _err
@@ -336,11 +354,13 @@ func (s *ContentSuggestionsServiceStub) OnTransaction(
 		}
 		var _arg_callback appContentsuggestions.IClassificationsCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = appContentsuggestions.NewClassificationsCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = appContentsuggestions.NewClassificationsCallbackProxy(_callbackBinder)
+			}
 		}
 		_err := s.Impl.ClassifyContentSelections(ctx, _arg_request, _arg_callback)
 		return nil, _err
@@ -372,7 +392,7 @@ func (s *ContentSuggestionsServiceStub) OnTransaction(
 // provide to NewContentSuggestionsServiceStub. It contains only the business methods,
 // without AsBinder (which is provided by the stub itself).
 type IContentSuggestionsServiceServer interface {
-	ProvideContextImage(ctx context.Context, taskId int32, contextImage common.HardwareBuffer, colorSpaceId int32, imageContextRequestExtras os.Bundle) error
+	ProvideContextImage(ctx context.Context, taskId int32, contextImage hardware.HardwareBuffer, colorSpaceId int32, imageContextRequestExtras os.Bundle) error
 	SuggestContentSelections(ctx context.Context, request appContentsuggestions.SelectionsRequest, callback appContentsuggestions.ISelectionsCallback) error
 	ClassifyContentSelections(ctx context.Context, request appContentsuggestions.ClassificationsRequest, callback appContentsuggestions.IClassificationsCallback) error
 	NotifyInteraction(ctx context.Context, requestId string, interaction os.Bundle) error
@@ -390,7 +410,7 @@ func (w *contentSuggestionsServiceStubWrapper) AsBinder() binder.IBinder {
 func (w *contentSuggestionsServiceStubWrapper) ProvideContextImage(
 	ctx context.Context,
 	taskId int32,
-	contextImage common.HardwareBuffer,
+	contextImage hardware.HardwareBuffer,
 	colorSpaceId int32,
 	imageContextRequestExtras os.Bundle,
 ) error {

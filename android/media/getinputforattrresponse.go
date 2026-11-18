@@ -1,6 +1,7 @@
 package media
 
 import (
+	"context"
 	common "github.com/AndroidGoLab/binder/android/media/audio/common"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -17,6 +18,7 @@ type GetInputForAttrResponse struct {
 var _ parcel.Parcelable = (*GetInputForAttrResponse)(nil)
 
 func (s *GetInputForAttrResponse) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -24,7 +26,7 @@ func (s *GetInputForAttrResponse) MarshalParcel(
 	p.WriteInt32(s.SelectedDeviceId)
 	p.WriteInt32(s.PortId)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.Config.MarshalParcel(p); _err != nil {
+	if _err := s.Config.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 

@@ -1993,8 +1993,60 @@ func newCmdAndroidHardwareBiometricsIBiometricContextListener() *cobra.Command {
 		Short: "android.hardware.biometrics.IBiometricContextListener methods",
 	}
 
+	cmd.AddCommand(newCmdAndroidHardwareBiometricsIBiometricContextListener_OnFoldChanged())
 	cmd.AddCommand(newCmdAndroidHardwareBiometricsIBiometricContextListener_OnDisplayStateChanged())
 	cmd.AddCommand(newCmdAndroidHardwareBiometricsIBiometricContextListener_OnHardwareIgnoreTouchesChanged())
+
+	return cmd
+}
+
+func newCmdAndroidHardwareBiometricsIBiometricContextListener_OnFoldChanged() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-fold-changed",
+		Short: "Call OnFoldChanged(FoldState IBiometricContextListenerFoldState)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.hardware.biometrics.IBiometricContextListener")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := biometrics.NewBiometricContextListenerProxy(svc)
+
+			flagFoldStateRaw, err := cmd.Flags().GetInt32("FoldState")
+			if err != nil {
+				return fmt.Errorf("reading flag FoldState: %w", err)
+			}
+			flagFoldState := biometrics.IBiometricContextListenerFoldState(flagFoldStateRaw)
+
+			err = svcProxy.OnFoldChanged(ctx, flagFoldState)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("FoldState", 0, "FoldState (IBiometricContextListenerFoldState enum)")
+	_ = cmd.MarkFlagRequired("FoldState")
 
 	return cmd
 }

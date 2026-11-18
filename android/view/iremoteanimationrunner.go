@@ -52,6 +52,10 @@ func (p *RemoteAnimationRunnerProxy) OnAnimationStart(
 	finishedCallback IRemoteAnimationFinishedCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIRemoteAnimationRunner)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRemoteAnimationRunner, MethodIRemoteAnimationRunnerOnAnimationStart)
@@ -70,7 +74,7 @@ func (p *RemoteAnimationRunnerProxy) OnAnimationStart(
 			_data.WriteInt32(int32(len(apps)))
 			for _, _item := range apps {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -81,7 +85,7 @@ func (p *RemoteAnimationRunnerProxy) OnAnimationStart(
 			_data.WriteInt32(int32(len(wallpapers)))
 			for _, _item := range wallpapers {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -92,12 +96,14 @@ func (p *RemoteAnimationRunnerProxy) OnAnimationStart(
 			_data.WriteInt32(int32(len(nonApps)))
 			for _, _item := range nonApps {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
 		}
-		binder.WriteBinderToParcel(ctx, _data, finishedCallback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(finishedCallback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -111,7 +117,7 @@ func (p *RemoteAnimationRunnerProxy) OnAnimationStart(
 					_data.WriteInt32(int32(len(apps)))
 					for _, _item := range apps {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -123,7 +129,7 @@ func (p *RemoteAnimationRunnerProxy) OnAnimationStart(
 					_data.WriteInt32(int32(len(wallpapers)))
 					for _, _item := range wallpapers {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -135,13 +141,15 @@ func (p *RemoteAnimationRunnerProxy) OnAnimationStart(
 					_data.WriteInt32(int32(len(nonApps)))
 					for _, _item := range nonApps {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
 				}
 			case 4:
-				binder.WriteBinderToParcel(ctx, _data, finishedCallback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(finishedCallback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -264,11 +272,13 @@ func (s *RemoteAnimationRunnerStub) OnTransaction(
 		}
 		var _arg_finishedCallback IRemoteAnimationFinishedCallback
 		{
-			_finishedCallbackHandle, _err := _data.ReadStrongBinder()
+			_finishedCallbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_finishedCallback = NewRemoteAnimationFinishedCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _finishedCallbackHandle))
+			if _finishedCallbackBinder != nil {
+				_arg_finishedCallback = NewRemoteAnimationFinishedCallbackProxy(_finishedCallbackBinder)
+			}
 		}
 		_err = s.Impl.OnAnimationStart(ctx, _arg_transit, _arg_apps, _arg_wallpapers, _arg_nonApps, _arg_finishedCallback)
 		return nil, _err

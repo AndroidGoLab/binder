@@ -1,6 +1,7 @@
 package gnss
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -76,13 +77,14 @@ const (
 var _ parcel.Parcelable = (*GnssMeasurement)(nil)
 
 func (s *GnssMeasurement) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(s.Flags)
 	p.WriteInt32(s.Svid)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.SignalType.MarshalParcel(p); _err != nil {
+	if _err := s.SignalType.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteFloat64(s.TimeOffsetNs)
@@ -107,7 +109,7 @@ func (s *GnssMeasurement) MarshalParcel(
 	p.WriteFloat64(s.SatelliteInterSignalBiasNs)
 	p.WriteFloat64(s.SatelliteInterSignalBiasUncertaintyNs)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.SatellitePvt.MarshalParcel(p); _err != nil {
+	if _err := s.SatellitePvt.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	if s.CorrelationVectors == nil {
@@ -116,7 +118,7 @@ func (s *GnssMeasurement) MarshalParcel(
 		p.WriteInt32(int32(len(s.CorrelationVectors)))
 		for _, _item := range s.CorrelationVectors {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}

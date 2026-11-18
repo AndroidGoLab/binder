@@ -15,6 +15,7 @@ import (
 	"github.com/AndroidGoLab/binder/cmd/bindercli/output"
 	"github.com/spf13/cobra"
 
+	os2 "github.com/AndroidGoLab/binder/android/os"
 	"github.com/AndroidGoLab/binder/android/service/euicc"
 	euicc2 "github.com/AndroidGoLab/binder/android/telephony/euicc"
 )
@@ -223,6 +224,8 @@ func newCmdAndroidServiceEuiccIEuiccService() *cobra.Command {
 		Short: "android.service.euicc.IEuiccService methods",
 	}
 
+	cmd.AddCommand(newCmdAndroidServiceEuiccIEuiccService_DownloadSubscription())
+	cmd.AddCommand(newCmdAndroidServiceEuiccIEuiccService_GetDownloadableSubscriptionMetadata())
 	cmd.AddCommand(newCmdAndroidServiceEuiccIEuiccService_GetEid())
 	cmd.AddCommand(newCmdAndroidServiceEuiccIEuiccService_GetOtaStatus())
 	cmd.AddCommand(newCmdAndroidServiceEuiccIEuiccService_StartOtaIfNecessary())
@@ -237,6 +240,178 @@ func newCmdAndroidServiceEuiccIEuiccService() *cobra.Command {
 	cmd.AddCommand(newCmdAndroidServiceEuiccIEuiccService_RetainSubscriptionsForFactoryReset())
 	cmd.AddCommand(newCmdAndroidServiceEuiccIEuiccService_Dump())
 	cmd.AddCommand(newCmdAndroidServiceEuiccIEuiccService_GetAvailableMemoryInBytes())
+
+	return cmd
+}
+
+func newCmdAndroidServiceEuiccIEuiccService_DownloadSubscription() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "download-subscription",
+		Short: "Call DownloadSubscription(slotId int32, portIndex int32, subscription DownloadableSubscription, switchAfterDownload bool, forceDeactivateSim bool, resolvedBundle Bundle, callback IDownloadSubscriptionCallback)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.service.euicc.IEuiccService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := euicc.NewEuiccServiceProxy(svc)
+
+			flagSlotId, err := cmd.Flags().GetInt32("slotId")
+			if err != nil {
+				return fmt.Errorf("reading flag slotId: %w", err)
+			}
+
+			flagPortIndex, err := cmd.Flags().GetInt32("portIndex")
+			if err != nil {
+				return fmt.Errorf("reading flag portIndex: %w", err)
+			}
+
+			var flagSubscription euicc2.DownloadableSubscription
+
+			flagSwitchAfterDownload, err := cmd.Flags().GetBool("switchAfterDownload")
+			if err != nil {
+				return fmt.Errorf("reading flag switchAfterDownload: %w", err)
+			}
+
+			flagForceDeactivateSim, err := cmd.Flags().GetBool("forceDeactivateSim")
+			if err != nil {
+				return fmt.Errorf("reading flag forceDeactivateSim: %w", err)
+			}
+
+			var flagResolvedBundle os2.Bundle
+
+			flagCallbackName, err := cmd.Flags().GetString("callback")
+			if err != nil {
+				return fmt.Errorf("reading flag callback: %w", err)
+			}
+			flagCallbackBinder, err := conn.GetService(ctx, flagCallbackName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for callback: %w", flagCallbackName, err)
+			}
+			var flagCallback euicc.IDownloadSubscriptionCallback = euicc.NewDownloadSubscriptionCallbackProxy(flagCallbackBinder)
+
+			err = svcProxy.DownloadSubscription(ctx, flagSlotId, flagPortIndex, flagSubscription, flagSwitchAfterDownload, flagForceDeactivateSim, flagResolvedBundle, flagCallback)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("slotId", 0, "slotId (int32)")
+	_ = cmd.MarkFlagRequired("slotId")
+	cmd.Flags().Int32("portIndex", 0, "portIndex (int32)")
+	_ = cmd.MarkFlagRequired("portIndex")
+	cmd.Flags().Bool("switchAfterDownload", false, "switchAfterDownload (bool)")
+	_ = cmd.MarkFlagRequired("switchAfterDownload")
+	cmd.Flags().Bool("forceDeactivateSim", false, "forceDeactivateSim (bool)")
+	_ = cmd.MarkFlagRequired("forceDeactivateSim")
+	cmd.Flags().String("callback", "", "callback (service name for IDownloadSubscriptionCallback)")
+	_ = cmd.MarkFlagRequired("callback")
+
+	return cmd
+}
+
+func newCmdAndroidServiceEuiccIEuiccService_GetDownloadableSubscriptionMetadata() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "get-downloadable-subscription-metadata",
+		Short: "Call GetDownloadableSubscriptionMetadata(slotId int32, portIndex int32, subscription DownloadableSubscription, switchAfterDownload bool, forceDeactivateSim bool, callback IGetDownloadableSubscriptionMetadataCallback)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.service.euicc.IEuiccService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := euicc.NewEuiccServiceProxy(svc)
+
+			flagSlotId, err := cmd.Flags().GetInt32("slotId")
+			if err != nil {
+				return fmt.Errorf("reading flag slotId: %w", err)
+			}
+
+			flagPortIndex, err := cmd.Flags().GetInt32("portIndex")
+			if err != nil {
+				return fmt.Errorf("reading flag portIndex: %w", err)
+			}
+
+			var flagSubscription euicc2.DownloadableSubscription
+
+			flagSwitchAfterDownload, err := cmd.Flags().GetBool("switchAfterDownload")
+			if err != nil {
+				return fmt.Errorf("reading flag switchAfterDownload: %w", err)
+			}
+
+			flagForceDeactivateSim, err := cmd.Flags().GetBool("forceDeactivateSim")
+			if err != nil {
+				return fmt.Errorf("reading flag forceDeactivateSim: %w", err)
+			}
+
+			flagCallbackName, err := cmd.Flags().GetString("callback")
+			if err != nil {
+				return fmt.Errorf("reading flag callback: %w", err)
+			}
+			flagCallbackBinder, err := conn.GetService(ctx, flagCallbackName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for callback: %w", flagCallbackName, err)
+			}
+			var flagCallback euicc.IGetDownloadableSubscriptionMetadataCallback = euicc.NewGetDownloadableSubscriptionMetadataCallbackProxy(flagCallbackBinder)
+
+			err = svcProxy.GetDownloadableSubscriptionMetadata(ctx, flagSlotId, flagPortIndex, flagSubscription, flagSwitchAfterDownload, flagForceDeactivateSim, flagCallback)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("slotId", 0, "slotId (int32)")
+	_ = cmd.MarkFlagRequired("slotId")
+	cmd.Flags().Int32("portIndex", 0, "portIndex (int32)")
+	_ = cmd.MarkFlagRequired("portIndex")
+	cmd.Flags().Bool("switchAfterDownload", false, "switchAfterDownload (bool)")
+	_ = cmd.MarkFlagRequired("switchAfterDownload")
+	cmd.Flags().Bool("forceDeactivateSim", false, "forceDeactivateSim (bool)")
+	_ = cmd.MarkFlagRequired("forceDeactivateSim")
+	cmd.Flags().String("callback", "", "callback (service name for IGetDownloadableSubscriptionMetadataCallback)")
+	_ = cmd.MarkFlagRequired("callback")
 
 	return cmd
 }

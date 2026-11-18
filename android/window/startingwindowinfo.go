@@ -1,6 +1,7 @@
 package window
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -17,6 +18,7 @@ type StartingWindowInfo struct {
 var _ parcel.Parcelable = (*StartingWindowInfo)(nil)
 
 func (s *StartingWindowInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(0) // null TaskInfo
@@ -29,16 +31,18 @@ func (s *StartingWindowInfo) MarshalParcel(
 	p.WriteBool(s.IsKeyguardOccluded)
 	if s.TaskSnapshot != nil {
 		p.WriteInt32(1)
-		if _err := s.TaskSnapshot.MarshalParcel(p); _err != nil {
+		if _err := s.TaskSnapshot.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {
 		p.WriteInt32(0)
 	}
 	p.WriteInt32(s.RequestedVisibleTypes)
-	p.WriteNullStrongBinder() // null AppToken
-	p.WriteInt32(-1)          // null WindowlessStartingSurfaceCallback
-	p.WriteInt32(0)           // null RootSurface
+	if _err := p.WriteBinderReference(ctx, parcel.BinderReference{}); _err != nil {
+		return _err
+	}
+	p.WriteInt32(-1) // null WindowlessStartingSurfaceCallback
+	p.WriteInt32(0)  // null RootSurface
 	return nil
 }
 
@@ -119,7 +123,7 @@ func (s *StartingWindowInfo) UnmarshalParcel(
 	if _err != nil {
 		return _err
 	}
-	if _, _, _binderErr := p.ReadNullableStrongBinder(); _binderErr != nil {
+	if _, _binderErr := p.ReadBinderReference(); _binderErr != nil {
 		return _binderErr
 	}
 	return nil // opaque WindowlessStartingSurfaceCallback: cannot skip without known wire format

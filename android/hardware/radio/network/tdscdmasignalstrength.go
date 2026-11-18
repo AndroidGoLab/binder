@@ -1,6 +1,7 @@
 package network
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,6 +16,7 @@ type TdscdmaSignalStrength struct {
 var _ parcel.Parcelable = (*TdscdmaSignalStrength)(nil)
 
 func (s *TdscdmaSignalStrength) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

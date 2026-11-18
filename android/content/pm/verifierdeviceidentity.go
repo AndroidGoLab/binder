@@ -1,6 +1,7 @@
 package pm
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -13,6 +14,7 @@ type VerifierDeviceIdentity struct {
 var _ parcel.Parcelable = (*VerifierDeviceIdentity)(nil)
 
 func (s *VerifierDeviceIdentity) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt64(s.Identity)

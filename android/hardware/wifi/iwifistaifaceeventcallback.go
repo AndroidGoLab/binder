@@ -89,7 +89,7 @@ func (p *WifiStaIfaceEventCallbackProxy) OnBackgroundFullScanResult(
 		_data.WriteInt32(cmdId)
 		_data.WriteInt32(bucketsScanned)
 		_data.WriteInt32(1)
-		if _err := result.MarshalParcel(_data); _err != nil {
+		if _err := result.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -102,7 +102,7 @@ func (p *WifiStaIfaceEventCallbackProxy) OnBackgroundFullScanResult(
 				_data.WriteInt32(bucketsScanned)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := result.MarshalParcel(_data); _err != nil {
+				if _err := result.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -171,7 +171,7 @@ func (p *WifiStaIfaceEventCallbackProxy) OnBackgroundScanResults(
 			_data.WriteInt32(int32(len(scanDatas)))
 			for _, _item := range scanDatas {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -189,7 +189,7 @@ func (p *WifiStaIfaceEventCallbackProxy) OnBackgroundScanResults(
 					_data.WriteInt32(int32(len(scanDatas)))
 					for _, _item := range scanDatas {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -302,7 +302,7 @@ func (p *WifiStaIfaceEventCallbackProxy) OnTwtSessionCreate(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(cmdId)
 		_data.WriteInt32(1)
-		if _err := twtSession.MarshalParcel(_data); _err != nil {
+		if _err := twtSession.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -313,7 +313,7 @@ func (p *WifiStaIfaceEventCallbackProxy) OnTwtSessionCreate(
 				_data.WriteInt32(cmdId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := twtSession.MarshalParcel(_data); _err != nil {
+				if _err := twtSession.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -345,7 +345,7 @@ func (p *WifiStaIfaceEventCallbackProxy) OnTwtSessionUpdate(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(cmdId)
 		_data.WriteInt32(1)
-		if _err := twtSession.MarshalParcel(_data); _err != nil {
+		if _err := twtSession.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -356,7 +356,7 @@ func (p *WifiStaIfaceEventCallbackProxy) OnTwtSessionUpdate(
 				_data.WriteInt32(cmdId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := twtSession.MarshalParcel(_data); _err != nil {
+				if _err := twtSession.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -433,7 +433,7 @@ func (p *WifiStaIfaceEventCallbackProxy) OnTwtSessionStats(
 		_data.WriteInt32(cmdId)
 		_data.WriteInt32(twtSessionId)
 		_data.WriteInt32(1)
-		if _err := twtSessionStats.MarshalParcel(_data); _err != nil {
+		if _err := twtSessionStats.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -446,7 +446,7 @@ func (p *WifiStaIfaceEventCallbackProxy) OnTwtSessionStats(
 				_data.WriteInt32(twtSessionId)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := twtSessionStats.MarshalParcel(_data); _err != nil {
+				if _err := twtSessionStats.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}

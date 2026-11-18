@@ -12,93 +12,145 @@ interfaces:
             - name: addr
               type:
                 name: CecLogicalAddress
+                binding:
+                    canonical: android.hardware.tv.hdmi.cec.CecLogicalAddress
+                    package: android.hardware.tv.hdmi.cec
+                    type: CecLogicalAddress
               direction: in
           return_type:
             name: Result
+            binding:
+                canonical: android.hardware.tv.hdmi.cec.Result
+                package: android.hardware.tv.hdmi.cec
+                type: Result
         - name: clearLogicalAddress
           transaction_code_offset: 1
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: enableAudioReturnChannel
           transaction_code_offset: 2
           params:
             - name: portId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: enable
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getCecVersion
           transaction_code_offset: 3
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: getPhysicalAddress
           transaction_code_offset: 4
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: getVendorId
           transaction_code_offset: 5
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: sendMessage
           transaction_code_offset: 6
           params:
             - name: message
               type:
                 name: CecMessage
+                binding:
+                    canonical: android.hardware.tv.hdmi.cec.CecMessage
+                    package: android.hardware.tv.hdmi.cec
+                    type: CecMessage
               direction: in
           return_type:
             name: SendMessageResult
+            binding:
+                canonical: android.hardware.tv.hdmi.cec.SendMessageResult
+                package: android.hardware.tv.hdmi.cec
+                type: SendMessageResult
         - name: setCallback
           transaction_code_offset: 7
           params:
             - name: callback
               type:
                 name: IHdmiCecCallback
+                binding:
+                    canonical: android.hardware.tv.hdmi.cec.IHdmiCecCallback
+                    package: android.hardware.tv.hdmi.cec
+                    type: IHdmiCecCallback
                 is_nullable: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setLanguage
           transaction_code_offset: 8
           params:
             - name: language
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: enableWakeupByOtp
           transaction_code_offset: 9
           params:
             - name: value
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: enableCec
           transaction_code_offset: 10
           params:
             - name: value
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: enableSystemCecControl
           transaction_code_offset: 11
           params:
             - name: value
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
     - name: IHdmiCecCallback
@@ -111,9 +163,15 @@ interfaces:
             - name: message
               type:
                 name: CecMessage
+                binding:
+                    canonical: android.hardware.tv.hdmi.cec.CecMessage
+                    package: android.hardware.tv.hdmi.cec
+                    type: CecMessage
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
 parcelables:
@@ -122,12 +180,22 @@ parcelables:
         - name: initiator
           type:
             name: CecLogicalAddress
+            binding:
+                canonical: android.hardware.tv.hdmi.cec.CecLogicalAddress
+                package: android.hardware.tv.hdmi.cec
+                type: CecLogicalAddress
         - name: destination
           type:
             name: CecLogicalAddress
+            binding:
+                canonical: android.hardware.tv.hdmi.cec.CecLogicalAddress
+                package: android.hardware.tv.hdmi.cec
+                type: CecLogicalAddress
         - name: body
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
       constants:
         - name: MAX_MESSAGE_BODY_LENGTH

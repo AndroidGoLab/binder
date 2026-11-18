@@ -1,6 +1,7 @@
 package soundtrigger
 
 import (
+	"context"
 	common "github.com/AndroidGoLab/binder/android/media/audio/common"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -22,6 +23,7 @@ type RecognitionEvent struct {
 var _ parcel.Parcelable = (*RecognitionEvent)(nil)
 
 func (s *RecognitionEvent) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -35,7 +37,7 @@ func (s *RecognitionEvent) MarshalParcel(
 		p.WriteInt32(0)
 	} else {
 		p.WriteInt32(1)
-		if _err := s.AudioConfig.MarshalParcel(p); _err != nil {
+		if _err := s.AudioConfig.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	}

@@ -1,6 +1,7 @@
 package admin
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -22,6 +23,7 @@ type PasswordMetrics struct {
 var _ parcel.Parcelable = (*PasswordMetrics)(nil)
 
 func (s *PasswordMetrics) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.CredType)

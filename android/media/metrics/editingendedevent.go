@@ -1,6 +1,7 @@
 package metrics
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -19,6 +20,7 @@ type EditingEndedEvent struct {
 var _ parcel.Parcelable = (*EditingEndedEvent)(nil)
 
 func (s *EditingEndedEvent) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.FinalState)

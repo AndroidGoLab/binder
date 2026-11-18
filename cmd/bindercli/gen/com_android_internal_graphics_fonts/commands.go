@@ -6,6 +6,8 @@ package com_android_internal_graphics_fonts
 
 import (
 	"context"
+	"encoding/json"
+	"fmt"
 	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
@@ -14,6 +16,7 @@ import (
 	"github.com/AndroidGoLab/binder/cmd/bindercli/output"
 	"github.com/spf13/cobra"
 
+	fonts2 "github.com/AndroidGoLab/binder/android/graphics/fonts"
 	"github.com/AndroidGoLab/binder/com/android/internal_/graphics/fonts"
 )
 
@@ -29,6 +32,7 @@ func newCmdComAndroidInternalGraphicsFontsIFontManager() *cobra.Command {
 	}
 
 	cmd.AddCommand(newCmdComAndroidInternalGraphicsFontsIFontManager_GetFontConfig())
+	cmd.AddCommand(newCmdComAndroidInternalGraphicsFontsIFontManager_UpdateFontFamily())
 
 	return cmd
 }
@@ -72,6 +76,69 @@ func newCmdComAndroidInternalGraphicsFontsIFontManager_GetFontConfig() *cobra.Co
 	}
 
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalGraphicsFontsIFontManager_UpdateFontFamily() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "update-font-family",
+		Short: "Call UpdateFontFamily(request []FontUpdateRequest, baseVersion int32) -> int32",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.graphics.fonts.IFontManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := fonts.NewFontManagerProxy(svc)
+
+			flagRequestJSON, err := cmd.Flags().GetString("request")
+			if err != nil {
+				return fmt.Errorf("reading flag request: %w", err)
+			}
+			var flagRequest []fonts2.FontUpdateRequest
+			if flagRequestJSON != "" {
+				if err := json.Unmarshal([]byte(flagRequestJSON), &flagRequest); err != nil {
+					return fmt.Errorf("invalid JSON for request: %w", err)
+				}
+			}
+
+			flagBaseVersion, err := cmd.Flags().GetInt32("baseVersion")
+			if err != nil {
+				return fmt.Errorf("reading flag baseVersion: %w", err)
+			}
+
+			result, err := svcProxy.UpdateFontFamily(ctx, flagRequest, flagBaseVersion)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("request", "", "request (JSON []FontUpdateRequest)")
+	_ = cmd.MarkFlagRequired("request")
+	cmd.Flags().Int32("baseVersion", 0, "baseVersion (int32)")
+	_ = cmd.MarkFlagRequired("baseVersion")
 
 	return cmd
 }

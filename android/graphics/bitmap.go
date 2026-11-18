@@ -1,6 +1,7 @@
 package graphics
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -12,6 +13,7 @@ type Bitmap struct {
 var _ parcel.Parcelable = (*Bitmap)(nil)
 
 func (s *Bitmap) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(0) // null True

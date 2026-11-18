@@ -59,6 +59,10 @@ func (p *RestoreSessionProxy) GetAvailableRestoreSets(
 ) (int32, error) {
 	var _result int32
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIRestoreSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRestoreSession, MethodIRestoreSessionGetAvailableRestoreSets)
@@ -67,16 +71,24 @@ func (p *RestoreSessionProxy) GetAvailableRestoreSets(
 		"Landroid/app/backup/IBackupManagerMonitor;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, observer.AsBinder(), p.Remote.Transport())
-		binder.WriteBinderToParcel(ctx, _data, monitor.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(observer), p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(monitor), p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, observer.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(observer), p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, monitor.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(monitor), p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -91,6 +103,11 @@ func (p *RestoreSessionProxy) GetAvailableRestoreSets(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -100,6 +117,7 @@ func (p *RestoreSessionProxy) GetAvailableRestoreSets(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -111,6 +129,10 @@ func (p *RestoreSessionProxy) RestoreAll(
 ) (int32, error) {
 	var _result int32
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIRestoreSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRestoreSession, MethodIRestoreSessionRestoreAll)
@@ -121,8 +143,12 @@ func (p *RestoreSessionProxy) RestoreAll(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(token)
-		binder.WriteBinderToParcel(ctx, _data, observer.AsBinder(), p.Remote.Transport())
-		binder.WriteBinderToParcel(ctx, _data, monitor.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(observer), p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(monitor), p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -130,9 +156,13 @@ func (p *RestoreSessionProxy) RestoreAll(
 			case 0:
 				_data.WriteInt64(token)
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, observer.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(observer), p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			case 2:
-				binder.WriteBinderToParcel(ctx, _data, monitor.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(monitor), p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -147,6 +177,11 @@ func (p *RestoreSessionProxy) RestoreAll(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -156,6 +191,7 @@ func (p *RestoreSessionProxy) RestoreAll(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -168,6 +204,10 @@ func (p *RestoreSessionProxy) RestorePackages(
 ) (int32, error) {
 	var _result int32
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIRestoreSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRestoreSession, MethodIRestoreSessionRestorePackages)
@@ -179,7 +219,9 @@ func (p *RestoreSessionProxy) RestorePackages(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(token)
-		binder.WriteBinderToParcel(ctx, _data, observer.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(observer), p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 		if packages == nil {
 			_data.WriteInt32(-1)
 		} else {
@@ -188,7 +230,9 @@ func (p *RestoreSessionProxy) RestorePackages(
 				_data.WriteString16(_item)
 			}
 		}
-		binder.WriteBinderToParcel(ctx, _data, monitor.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(monitor), p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -196,7 +240,9 @@ func (p *RestoreSessionProxy) RestorePackages(
 			case 0:
 				_data.WriteInt64(token)
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, observer.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(observer), p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			case 2:
 				if packages == nil {
 					_data.WriteInt32(-1)
@@ -207,7 +253,9 @@ func (p *RestoreSessionProxy) RestorePackages(
 					}
 				}
 			case 3:
-				binder.WriteBinderToParcel(ctx, _data, monitor.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(monitor), p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -222,6 +270,11 @@ func (p *RestoreSessionProxy) RestorePackages(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -231,6 +284,7 @@ func (p *RestoreSessionProxy) RestorePackages(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -242,6 +296,10 @@ func (p *RestoreSessionProxy) RestorePackage(
 ) (int32, error) {
 	var _result int32
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIRestoreSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRestoreSession, MethodIRestoreSessionRestorePackage)
@@ -252,8 +310,12 @@ func (p *RestoreSessionProxy) RestorePackage(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
-		binder.WriteBinderToParcel(ctx, _data, observer.AsBinder(), p.Remote.Transport())
-		binder.WriteBinderToParcel(ctx, _data, monitor.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(observer), p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(monitor), p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -261,9 +323,13 @@ func (p *RestoreSessionProxy) RestorePackage(
 			case 0:
 				_data.WriteString16(packageName)
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, observer.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(observer), p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			case 2:
-				binder.WriteBinderToParcel(ctx, _data, monitor.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(monitor), p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -278,6 +344,11 @@ func (p *RestoreSessionProxy) RestorePackage(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -287,6 +358,7 @@ func (p *RestoreSessionProxy) RestorePackage(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -341,28 +413,43 @@ func (s *RestoreSessionStub) OnTransaction(
 	case TransactionIRestoreSessionGetAvailableRestoreSets:
 		var _arg_observer IRestoreObserver
 		{
-			_observerHandle, _err := _data.ReadStrongBinder()
+			_observerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_observer = NewRestoreObserverProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _observerHandle))
+			if _observerBinder != nil {
+				_arg_observer = NewRestoreObserverProxy(_observerBinder)
+			}
 		}
 		var _arg_monitor IBackupManagerMonitor
 		{
-			_monitorHandle, _err := _data.ReadStrongBinder()
+			_monitorBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_monitor = NewBackupManagerMonitorProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _monitorHandle))
+			if _monitorBinder != nil {
+				_arg_monitor = NewBackupManagerMonitorProxy(_monitorBinder)
+			}
 		}
 		_result, _err := s.Impl.GetAvailableRestoreSets(ctx, _arg_observer, _arg_monitor)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIRestoreSessionRestoreAll:
 		_arg_token, _err := _data.ReadInt64()
@@ -371,28 +458,43 @@ func (s *RestoreSessionStub) OnTransaction(
 		}
 		var _arg_observer IRestoreObserver
 		{
-			_observerHandle, _err := _data.ReadStrongBinder()
+			_observerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_observer = NewRestoreObserverProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _observerHandle))
+			if _observerBinder != nil {
+				_arg_observer = NewRestoreObserverProxy(_observerBinder)
+			}
 		}
 		var _arg_monitor IBackupManagerMonitor
 		{
-			_monitorHandle, _err := _data.ReadStrongBinder()
+			_monitorBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_monitor = NewBackupManagerMonitorProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _monitorHandle))
+			if _monitorBinder != nil {
+				_arg_monitor = NewBackupManagerMonitorProxy(_monitorBinder)
+			}
 		}
 		_result, _err := s.Impl.RestoreAll(ctx, _arg_token, _arg_observer, _arg_monitor)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIRestoreSessionRestorePackages:
 		_arg_token, _err := _data.ReadInt64()
@@ -401,11 +503,13 @@ func (s *RestoreSessionStub) OnTransaction(
 		}
 		var _arg_observer IRestoreObserver
 		{
-			_observerHandle, _err := _data.ReadStrongBinder()
+			_observerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_observer = NewRestoreObserverProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _observerHandle))
+			if _observerBinder != nil {
+				_arg_observer = NewRestoreObserverProxy(_observerBinder)
+			}
 		}
 		var _arg_packages []string
 		{
@@ -428,20 +532,33 @@ func (s *RestoreSessionStub) OnTransaction(
 		}
 		var _arg_monitor IBackupManagerMonitor
 		{
-			_monitorHandle, _err := _data.ReadStrongBinder()
+			_monitorBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_monitor = NewBackupManagerMonitorProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _monitorHandle))
+			if _monitorBinder != nil {
+				_arg_monitor = NewBackupManagerMonitorProxy(_monitorBinder)
+			}
 		}
 		_result, _err := s.Impl.RestorePackages(ctx, _arg_token, _arg_observer, _arg_packages, _arg_monitor)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIRestoreSessionRestorePackage:
 		_arg_packageName, _err := _data.ReadString16()
@@ -450,28 +567,43 @@ func (s *RestoreSessionStub) OnTransaction(
 		}
 		var _arg_observer IRestoreObserver
 		{
-			_observerHandle, _err := _data.ReadStrongBinder()
+			_observerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_observer = NewRestoreObserverProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _observerHandle))
+			if _observerBinder != nil {
+				_arg_observer = NewRestoreObserverProxy(_observerBinder)
+			}
 		}
 		var _arg_monitor IBackupManagerMonitor
 		{
-			_monitorHandle, _err := _data.ReadStrongBinder()
+			_monitorBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_monitor = NewBackupManagerMonitorProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _monitorHandle))
+			if _monitorBinder != nil {
+				_arg_monitor = NewBackupManagerMonitorProxy(_monitorBinder)
+			}
 		}
 		_result, _err := s.Impl.RestorePackage(ctx, _arg_packageName, _arg_observer, _arg_monitor)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIRestoreSessionEndRestoreSession:
 		_err := s.Impl.EndRestoreSession(ctx)

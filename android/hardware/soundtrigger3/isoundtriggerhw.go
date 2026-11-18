@@ -3,8 +3,6 @@ package soundtrigger3
 import (
 	"context"
 	"fmt"
-	broadcastradio "github.com/AndroidGoLab/binder/android/hardware/broadcastradio"
-	hardwareSoundtrigger "github.com/AndroidGoLab/binder/android/hardware/soundtrigger"
 	soundtrigger "github.com/AndroidGoLab/binder/android/media/soundtrigger"
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/parcel"
@@ -44,12 +42,12 @@ const (
 
 type ISoundTriggerHw interface {
 	AsBinder() binder.IBinder
-	GetProperties(ctx context.Context) (broadcastradio.Properties, error)
+	GetProperties(ctx context.Context) (soundtrigger.Properties, error)
 	RegisterGlobalCallback(ctx context.Context, callback ISoundTriggerHwGlobalCallback) error
 	LoadSoundModel(ctx context.Context, soundModel soundtrigger.SoundModel, callback ISoundTriggerHwCallback) (int32, error)
 	LoadPhraseSoundModel(ctx context.Context, soundModel soundtrigger.PhraseSoundModel, callback ISoundTriggerHwCallback) (int32, error)
 	UnloadSoundModel(ctx context.Context, modelHandle int32) error
-	StartRecognition(ctx context.Context, modelHandle int32, deviceHandle int32, ioHandle int32, config hardwareSoundtrigger.SoundTriggerRecognitionConfig) error
+	StartRecognition(ctx context.Context, modelHandle int32, deviceHandle int32, ioHandle int32, config soundtrigger.RecognitionConfig) error
 	StopRecognition(ctx context.Context, modelHandle int32) error
 	ForceRecognitionEvent(ctx context.Context, modelHandle int32) error
 	QueryParameter(ctx context.Context, modelHandle int32, modelParam soundtrigger.ModelParameter) (soundtrigger.ModelParameterRange, error)
@@ -75,8 +73,8 @@ var _ ISoundTriggerHw = (*SoundTriggerHwProxy)(nil)
 
 func (p *SoundTriggerHwProxy) GetProperties(
 	ctx context.Context,
-) (broadcastradio.Properties, error) {
-	var _result broadcastradio.Properties
+) (soundtrigger.Properties, error) {
+	var _result soundtrigger.Properties
 	_data := parcel.New()
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISoundTriggerHw)
@@ -105,6 +103,7 @@ func (p *SoundTriggerHwProxy) GetProperties(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -113,6 +112,10 @@ func (p *SoundTriggerHwProxy) RegisterGlobalCallback(
 	callback ISoundTriggerHwGlobalCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISoundTriggerHw)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISoundTriggerHw, MethodISoundTriggerHwRegisterGlobalCallback)
@@ -120,13 +123,17 @@ func (p *SoundTriggerHwProxy) RegisterGlobalCallback(
 		"Landroid/hardware/soundtrigger3/ISoundTriggerHwGlobalCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -141,6 +148,11 @@ func (p *SoundTriggerHwProxy) RegisterGlobalCallback(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -156,6 +168,10 @@ func (p *SoundTriggerHwProxy) LoadSoundModel(
 ) (int32, error) {
 	var _result int32
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISoundTriggerHw)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISoundTriggerHw, MethodISoundTriggerHwLoadSoundModel)
@@ -165,21 +181,25 @@ func (p *SoundTriggerHwProxy) LoadSoundModel(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := soundModel.MarshalParcel(_data); _err != nil {
+		if _err := soundModel.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := soundModel.MarshalParcel(_data); _err != nil {
+				if _err := soundModel.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -194,6 +214,11 @@ func (p *SoundTriggerHwProxy) LoadSoundModel(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -203,6 +228,7 @@ func (p *SoundTriggerHwProxy) LoadSoundModel(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -213,6 +239,10 @@ func (p *SoundTriggerHwProxy) LoadPhraseSoundModel(
 ) (int32, error) {
 	var _result int32
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISoundTriggerHw)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISoundTriggerHw, MethodISoundTriggerHwLoadPhraseSoundModel)
@@ -222,21 +252,25 @@ func (p *SoundTriggerHwProxy) LoadPhraseSoundModel(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := soundModel.MarshalParcel(_data); _err != nil {
+		if _err := soundModel.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := soundModel.MarshalParcel(_data); _err != nil {
+				if _err := soundModel.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -251,6 +285,11 @@ func (p *SoundTriggerHwProxy) LoadPhraseSoundModel(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -260,6 +299,7 @@ func (p *SoundTriggerHwProxy) LoadPhraseSoundModel(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -309,7 +349,7 @@ func (p *SoundTriggerHwProxy) StartRecognition(
 	modelHandle int32,
 	deviceHandle int32,
 	ioHandle int32,
-	config hardwareSoundtrigger.SoundTriggerRecognitionConfig,
+	config soundtrigger.RecognitionConfig,
 ) error {
 	_data := parcel.New()
 	defer _data.Recycle()
@@ -326,7 +366,7 @@ func (p *SoundTriggerHwProxy) StartRecognition(
 		_data.WriteInt32(deviceHandle)
 		_data.WriteInt32(ioHandle)
 		_data.WriteInt32(1)
-		if _err := config.MarshalParcel(_data); _err != nil {
+		if _err := config.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -341,7 +381,7 @@ func (p *SoundTriggerHwProxy) StartRecognition(
 				_data.WriteInt32(ioHandle)
 			case 3:
 				_data.WriteInt32(1)
-				if _err := config.MarshalParcel(_data); _err != nil {
+				if _err := config.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -501,6 +541,7 @@ func (p *SoundTriggerHwProxy) QueryParameter(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -552,6 +593,7 @@ func (p *SoundTriggerHwProxy) GetParameter(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -638,26 +680,39 @@ func (s *SoundTriggerHwStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
 	case TransactionISoundTriggerHwRegisterGlobalCallback:
 		var _arg_callback ISoundTriggerHwGlobalCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewSoundTriggerHwGlobalCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewSoundTriggerHwGlobalCallbackProxy(_callbackBinder)
+			}
 		}
 		_err := s.Impl.RegisterGlobalCallback(ctx, _arg_callback)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionISoundTriggerHwLoadSoundModel:
 		var _arg_soundModel soundtrigger.SoundModel
@@ -674,20 +729,33 @@ func (s *SoundTriggerHwStub) OnTransaction(
 		}
 		var _arg_callback ISoundTriggerHwCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewSoundTriggerHwCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewSoundTriggerHwCallbackProxy(_callbackBinder)
+			}
 		}
 		_result, _err := s.Impl.LoadSoundModel(ctx, _arg_soundModel, _arg_callback)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionISoundTriggerHwLoadPhraseSoundModel:
 		var _arg_soundModel soundtrigger.PhraseSoundModel
@@ -704,20 +772,33 @@ func (s *SoundTriggerHwStub) OnTransaction(
 		}
 		var _arg_callback ISoundTriggerHwCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewSoundTriggerHwCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewSoundTriggerHwCallbackProxy(_callbackBinder)
+			}
 		}
 		_result, _err := s.Impl.LoadPhraseSoundModel(ctx, _arg_soundModel, _arg_callback)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionISoundTriggerHwUnloadSoundModel:
 		_arg_modelHandle, _err := _data.ReadInt32()
@@ -745,7 +826,7 @@ func (s *SoundTriggerHwStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		var _arg_config hardwareSoundtrigger.SoundTriggerRecognitionConfig
+		var _arg_config soundtrigger.RecognitionConfig
 		{
 			_nullInd, _err := _data.ReadInt32()
 			if _err != nil {
@@ -809,7 +890,7 @@ func (s *SoundTriggerHwStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -863,12 +944,12 @@ func (s *SoundTriggerHwStub) OnTransaction(
 // provide to NewSoundTriggerHwStub. It contains only the business methods,
 // without AsBinder (which is provided by the stub itself).
 type ISoundTriggerHwServer interface {
-	GetProperties(ctx context.Context) (broadcastradio.Properties, error)
+	GetProperties(ctx context.Context) (soundtrigger.Properties, error)
 	RegisterGlobalCallback(ctx context.Context, callback ISoundTriggerHwGlobalCallback) error
 	LoadSoundModel(ctx context.Context, soundModel soundtrigger.SoundModel, callback ISoundTriggerHwCallback) (int32, error)
 	LoadPhraseSoundModel(ctx context.Context, soundModel soundtrigger.PhraseSoundModel, callback ISoundTriggerHwCallback) (int32, error)
 	UnloadSoundModel(ctx context.Context, modelHandle int32) error
-	StartRecognition(ctx context.Context, modelHandle int32, deviceHandle int32, ioHandle int32, config hardwareSoundtrigger.SoundTriggerRecognitionConfig) error
+	StartRecognition(ctx context.Context, modelHandle int32, deviceHandle int32, ioHandle int32, config soundtrigger.RecognitionConfig) error
 	StopRecognition(ctx context.Context, modelHandle int32) error
 	ForceRecognitionEvent(ctx context.Context, modelHandle int32) error
 	QueryParameter(ctx context.Context, modelHandle int32, modelParam soundtrigger.ModelParameter) (soundtrigger.ModelParameterRange, error)
@@ -887,7 +968,7 @@ func (w *soundTriggerHwStubWrapper) AsBinder() binder.IBinder {
 
 func (w *soundTriggerHwStubWrapper) GetProperties(
 	ctx context.Context,
-) (broadcastradio.Properties, error) {
+) (soundtrigger.Properties, error) {
 	return w.impl.GetProperties(ctx)
 }
 
@@ -926,7 +1007,7 @@ func (w *soundTriggerHwStubWrapper) StartRecognition(
 	modelHandle int32,
 	deviceHandle int32,
 	ioHandle int32,
-	config hardwareSoundtrigger.SoundTriggerRecognitionConfig,
+	config soundtrigger.RecognitionConfig,
 ) error {
 	return w.impl.StartRecognition(ctx, modelHandle, deviceHandle, ioHandle, config)
 }

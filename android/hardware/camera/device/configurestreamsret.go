@@ -1,6 +1,7 @@
 package device
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -13,6 +14,7 @@ type ConfigureStreamsRet struct {
 var _ parcel.Parcelable = (*ConfigureStreamsRet)(nil)
 
 func (s *ConfigureStreamsRet) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -22,7 +24,7 @@ func (s *ConfigureStreamsRet) MarshalParcel(
 		p.WriteInt32(int32(len(s.HalStreams)))
 		for _, _item := range s.HalStreams {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}

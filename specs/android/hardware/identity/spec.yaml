@@ -10,11 +10,15 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: createEphemeralKeyPair
           transaction_code_offset: 1
           return_type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: setReaderEphemeralPublicKey
           transaction_code_offset: 2
@@ -22,89 +26,129 @@ interfaces:
             - name: publicKey
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: createAuthChallenge
           transaction_code_offset: 3
           return_type:
             name: long
+            binding:
+                canonical: long
         - name: startRetrieval
           transaction_code_offset: 4
           params:
             - name: accessControlProfiles
               type:
                 name: SecureAccessControlProfile
+                binding:
+                    canonical: android.hardware.identity.SecureAccessControlProfile
+                    package: android.hardware.identity
+                    type: SecureAccessControlProfile
                 is_array: true
               direction: in
             - name: authToken
               type:
                 name: HardwareAuthToken
+                binding:
+                    canonical: android.hardware.keymaster.HardwareAuthToken
+                    package: android.hardware.keymaster
+                    type: HardwareAuthToken
               direction: in
             - name: itemsRequest
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: signingKeyBlob
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: sessionTranscript
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: readerSignature
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: requestCounts
               type:
                 name: int
+                binding:
+                    canonical: int
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: startRetrieveEntryValue
           transaction_code_offset: 5
           params:
             - name: nameSpace
               type:
                 name: String
+                binding:
+                    canonical: String
                 annotations:
                     - utf8InCpp
               direction: in
             - name: name
               type:
                 name: String
+                binding:
+                    canonical: String
                 annotations:
                     - utf8InCpp
               direction: in
             - name: entrySize
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: accessControlProfileIds
               type:
                 name: int
+                binding:
+                    canonical: int
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: retrieveEntryValue
           transaction_code_offset: 6
           params:
             - name: encryptedContent
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: finishRetrieval
           transaction_code_offset: 7
@@ -112,15 +156,21 @@ interfaces:
             - name: mac
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: out
             - name: deviceNameSpaces
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: out
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - SuppressWarnings
         - name: generateSigningKeyPair
@@ -129,10 +179,16 @@ interfaces:
             - name: signingKeyBlob
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: out
           return_type:
             name: Certificate
+            binding:
+                canonical: android.hardware.identity.Certificate
+                package: android.hardware.identity
+                type: Certificate
           annotations:
             - SuppressWarnings
         - name: setRequestedNamespaces
@@ -141,29 +197,45 @@ interfaces:
             - name: requestNamespaces
               type:
                 name: RequestNamespace
+                binding:
+                    canonical: android.hardware.identity.RequestNamespace
+                    package: android.hardware.identity
+                    type: RequestNamespace
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setVerificationToken
           transaction_code_offset: 10
           params:
             - name: verificationToken
               type:
                 name: VerificationToken
+                binding:
+                    canonical: android.hardware.keymaster.VerificationToken
+                    package: android.hardware.keymaster
+                    type: VerificationToken
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: deleteCredentialWithChallenge
           transaction_code_offset: 11
           params:
             - name: challenge
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: proveOwnership
           transaction_code_offset: 12
@@ -171,35 +243,51 @@ interfaces:
             - name: challenge
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: updateCredential
           transaction_code_offset: 13
           return_type:
             name: IWritableIdentityCredential
+            binding:
+                canonical: android.hardware.identity.IWritableIdentityCredential
+                package: android.hardware.identity
+                type: IWritableIdentityCredential
         - name: finishRetrievalWithSignature
           transaction_code_offset: 14
           params:
             - name: mac
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: out
             - name: deviceNameSpaces
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: out
             - name: ecdsaSignature
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: out
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - SuppressWarnings
       annotations:
@@ -211,48 +299,82 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: HardwareInformation
+            binding:
+                canonical: android.hardware.identity.HardwareInformation
+                package: android.hardware.identity
+                type: HardwareInformation
         - name: createCredential
           transaction_code_offset: 1
           params:
             - name: docType
               type:
                 name: String
+                binding:
+                    canonical: String
                 annotations:
                     - utf8InCpp
               direction: in
             - name: testCredential
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
           return_type:
             name: IWritableIdentityCredential
+            binding:
+                canonical: android.hardware.identity.IWritableIdentityCredential
+                package: android.hardware.identity
+                type: IWritableIdentityCredential
         - name: getCredential
           transaction_code_offset: 2
           params:
             - name: cipherSuite
               type:
                 name: CipherSuite
+                binding:
+                    canonical: android.hardware.identity.CipherSuite
+                    package: android.hardware.identity
+                    type: CipherSuite
               direction: in
             - name: credentialData
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: IIdentityCredential
+            binding:
+                canonical: android.hardware.identity.IIdentityCredential
+                package: android.hardware.identity
+                type: IIdentityCredential
         - name: createPresentationSession
           transaction_code_offset: 3
           params:
             - name: cipherSuite
               type:
                 name: CipherSuite
+                binding:
+                    canonical: android.hardware.identity.CipherSuite
+                    package: android.hardware.identity
+                    type: CipherSuite
               direction: in
           return_type:
             name: IPresentationSession
+            binding:
+                canonical: android.hardware.identity.IPresentationSession
+                package: android.hardware.identity
+                type: IPresentationSession
         - name: getRemotelyProvisionedComponent
           transaction_code_offset: 4
           return_type:
             name: IRemotelyProvisionedComponent
+            binding:
+                canonical: android.hardware.security.keymint.IRemotelyProvisionedComponent
+                package: android.hardware.security.keymint
+                type: IRemotelyProvisionedComponent
       constants:
         - name: STATUS_OK
           type: int
@@ -302,41 +424,59 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: getAuthChallenge
           transaction_code_offset: 1
           return_type:
             name: long
+            binding:
+                canonical: long
         - name: setReaderEphemeralPublicKey
           transaction_code_offset: 2
           params:
             - name: publicKey
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setSessionTranscript
           transaction_code_offset: 3
           params:
             - name: sessionTranscript
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getCredential
           transaction_code_offset: 4
           params:
             - name: credentialData
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: IIdentityCredential
+            binding:
+                canonical: android.hardware.identity.IIdentityCredential
+                package: android.hardware.identity
+                type: IIdentityCredential
       annotations:
         - VintfStability
     - name: IWritableIdentityCredential
@@ -348,15 +488,23 @@ interfaces:
             - name: attestationApplicationId
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: attestationChallenge
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: Certificate
+            binding:
+                canonical: android.hardware.identity.Certificate
+                package: android.hardware.identity
+                type: Certificate
             is_array: true
         - name: startPersonalization
           transaction_code_offset: 1
@@ -364,75 +512,111 @@ interfaces:
             - name: accessControlProfileCount
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: entryCounts
               type:
                 name: int
+                binding:
+                    canonical: int
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: addAccessControlProfile
           transaction_code_offset: 2
           params:
             - name: id
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: readerCertificate
               type:
                 name: Certificate
+                binding:
+                    canonical: android.hardware.identity.Certificate
+                    package: android.hardware.identity
+                    type: Certificate
               direction: in
             - name: userAuthenticationRequired
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
             - name: timeoutMillis
               type:
                 name: long
+                binding:
+                    canonical: long
               direction: in
             - name: secureUserId
               type:
                 name: long
+                binding:
+                    canonical: long
               direction: in
           return_type:
             name: SecureAccessControlProfile
+            binding:
+                canonical: android.hardware.identity.SecureAccessControlProfile
+                package: android.hardware.identity
+                type: SecureAccessControlProfile
         - name: beginAddEntry
           transaction_code_offset: 3
           params:
             - name: accessControlProfileIds
               type:
                 name: int
+                binding:
+                    canonical: int
                 is_array: true
               direction: in
             - name: nameSpace
               type:
                 name: String
+                binding:
+                    canonical: String
                 annotations:
                     - utf8InCpp
               direction: in
             - name: name
               type:
                 name: String
+                binding:
+                    canonical: String
                 annotations:
                     - utf8InCpp
               direction: in
             - name: entrySize
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: addEntryValue
           transaction_code_offset: 4
           params:
             - name: content
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: finishAddingEntries
           transaction_code_offset: 5
@@ -440,15 +624,21 @@ interfaces:
             - name: credentialData
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: out
             - name: proofOfProvisioningSignature
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: out
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - SuppressWarnings
         - name: setExpectedProofOfProvisioningSize
@@ -457,24 +647,34 @@ interfaces:
             - name: expectedProofOfProvisioningSize
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setRemotelyProvisionedAttestationKey
           transaction_code_offset: 7
           params:
             - name: attestationKeyBlob
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: attestationCertificate
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
 parcelables:
@@ -483,6 +683,8 @@ parcelables:
         - name: encodedCertificate
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
       annotations:
         - VintfStability
@@ -491,28 +693,40 @@ parcelables:
         - name: credentialStoreName
           type:
             name: String
+            binding:
+                canonical: String
           annotations:
             - utf8InCpp
         - name: credentialStoreAuthorName
           type:
             name: String
+            binding:
+                canonical: String
           annotations:
             - utf8InCpp
         - name: dataChunkSize
           type:
             name: int
+            binding:
+                canonical: int
         - name: isDirectAccess
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: supportedDocTypes
           type:
             name: String
+            binding:
+                canonical: String
             is_array: true
           annotations:
             - utf8InCpp
         - name: isRemoteKeyProvisioningSupported
           type:
             name: boolean
+            binding:
+                canonical: boolean
           default_value: "false"
       annotations:
         - VintfStability
@@ -521,14 +735,20 @@ parcelables:
         - name: name
           type:
             name: String
+            binding:
+                canonical: String
           annotations:
             - utf8InCpp
         - name: size
           type:
             name: long
+            binding:
+                canonical: long
         - name: accessControlProfileIds
           type:
             name: int
+            binding:
+                canonical: int
             is_array: true
       annotations:
         - VintfStability
@@ -537,11 +757,17 @@ parcelables:
         - name: namespaceName
           type:
             name: String
+            binding:
+                canonical: String
           annotations:
             - utf8InCpp
         - name: items
           type:
             name: RequestDataItem
+            binding:
+                canonical: android.hardware.identity.RequestDataItem
+                package: android.hardware.identity
+                type: RequestDataItem
             is_array: true
       annotations:
         - VintfStability
@@ -550,21 +776,35 @@ parcelables:
         - name: id
           type:
             name: int
+            binding:
+                canonical: int
         - name: readerCertificate
           type:
             name: Certificate
+            binding:
+                canonical: android.hardware.identity.Certificate
+                package: android.hardware.identity
+                type: Certificate
         - name: userAuthenticationRequired
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: timeoutMillis
           type:
             name: long
+            binding:
+                canonical: long
         - name: secureUserId
           type:
             name: long
+            binding:
+                canonical: long
         - name: mac
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
       annotations:
         - VintfStability

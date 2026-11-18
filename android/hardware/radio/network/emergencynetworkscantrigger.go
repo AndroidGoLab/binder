@@ -1,6 +1,7 @@
 package network
 
 import (
+	"context"
 	radio "github.com/AndroidGoLab/binder/android/hardware/radio"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -15,6 +16,7 @@ type EmergencyNetworkScanTrigger struct {
 var _ parcel.Parcelable = (*EmergencyNetworkScanTrigger)(nil)
 
 func (s *EmergencyNetworkScanTrigger) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

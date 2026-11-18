@@ -127,6 +127,7 @@ func (p *LegacyPermissionManagerProxy) CheckDeviceIdentifierAccess(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -193,6 +194,7 @@ func (p *LegacyPermissionManagerProxy) CheckPhoneNumberAccess(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 

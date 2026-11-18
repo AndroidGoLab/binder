@@ -1,6 +1,7 @@
 package contexthub
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -16,6 +17,7 @@ type HostEndpointInfo struct {
 var _ parcel.Parcelable = (*HostEndpointInfo)(nil)
 
 func (s *HostEndpointInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

@@ -1,6 +1,7 @@
 package telephony
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -25,6 +26,7 @@ type NetworkRegistrationInfo struct {
 var _ parcel.Parcelable = (*NetworkRegistrationInfo)(nil)
 
 func (s *NetworkRegistrationInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.Domain)
@@ -38,7 +40,7 @@ func (s *NetworkRegistrationInfo) MarshalParcel(
 	p.WriteInt32(-1) // null AvailableServices
 	if s.CellIdentity != nil {
 		p.WriteInt32(1)
-		if _err := s.CellIdentity.MarshalParcel(p); _err != nil {
+		if _err := s.CellIdentity.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {

@@ -13,24 +13,38 @@ interfaces:
             - name: cancellation
               type:
                 name: ICancellationSignal
+                binding:
+                    canonical: android.os.ICancellationSignal
+                    package: android.os
+                    type: ICancellationSignal
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onSuccess
           transaction_code_offset: 1
           params:
             - name: recommendedRotation
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onFailure
           transaction_code_offset: 2
           params:
             - name: error
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IRotationResolverService
       descriptor: android.service.rotationresolver.IRotationResolverService
       oneway: true
@@ -41,12 +55,22 @@ interfaces:
             - name: callback
               type:
                 name: IRotationResolverCallback
+                binding:
+                    canonical: android.service.rotationresolver.IRotationResolverCallback
+                    package: android.service.rotationresolver
+                    type: IRotationResolverCallback
             - name: request
               type:
                 name: RotationResolutionRequest
+                binding:
+                    canonical: android.service.rotationresolver.RotationResolutionRequest
+                    package: android.service.rotationresolver
+                    type: RotationResolutionRequest
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
 parcelables:
     - name: RotationResolutionRequest
       java_wire_format:

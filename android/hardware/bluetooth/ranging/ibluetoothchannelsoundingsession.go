@@ -97,6 +97,7 @@ func (p *BluetoothChannelSoundingSessionProxy) GetVendorSpecificReplies(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -141,6 +142,7 @@ func (p *BluetoothChannelSoundingSessionProxy) GetSupportedResultTypes(
 			_result[_i] = ResultType(_raw)
 		}
 	}
+
 	return _result, nil
 }
 
@@ -171,6 +173,7 @@ func (p *BluetoothChannelSoundingSessionProxy) IsAbortedProcedureRequired(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -187,7 +190,7 @@ func (p *BluetoothChannelSoundingSessionProxy) WriteRawData(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := rawData.MarshalParcel(_data); _err != nil {
+		if _err := rawData.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -196,7 +199,7 @@ func (p *BluetoothChannelSoundingSessionProxy) WriteRawData(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := rawData.MarshalParcel(_data); _err != nil {
+				if _err := rawData.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -299,7 +302,7 @@ func (s *BluetoothChannelSoundingSessionStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}

@@ -1,6 +1,7 @@
 package accessibilityservice
 
 import (
+	"context"
 	pmTypes "github.com/AndroidGoLab/binder/android/content/pm/types"
 	types "github.com/AndroidGoLab/binder/android/content/types"
 	"github.com/AndroidGoLab/binder/parcel"
@@ -36,6 +37,7 @@ type AccessibilityServiceInfo struct {
 var _ parcel.Parcelable = (*AccessibilityServiceInfo)(nil)
 
 func (s *AccessibilityServiceInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.EventTypes)
@@ -48,7 +50,7 @@ func (s *AccessibilityServiceInfo) MarshalParcel(
 	p.WriteBool(s.Crashed)
 	if s.ComponentName != nil {
 		p.WriteInt32(1)
-		if _err := s.ComponentName.MarshalParcel(p); _err != nil {
+		if _err := s.ComponentName.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {
@@ -56,7 +58,7 @@ func (s *AccessibilityServiceInfo) MarshalParcel(
 	}
 	if s.ResolveInfo != nil {
 		p.WriteInt32(1)
-		if _err := s.ResolveInfo.MarshalParcel(p); _err != nil {
+		if _err := s.ResolveInfo.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {

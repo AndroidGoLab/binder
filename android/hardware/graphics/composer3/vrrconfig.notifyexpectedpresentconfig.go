@@ -1,6 +1,7 @@
 package composer3
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type VrrConfigNotifyExpectedPresentConfig struct {
 var _ parcel.Parcelable = (*VrrConfigNotifyExpectedPresentConfig)(nil)
 
 func (s *VrrConfigNotifyExpectedPresentConfig) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

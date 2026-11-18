@@ -50,6 +50,10 @@ func (p *TimeZoneProviderProxy) StartUpdates(
 	eventFilteringAgeThresholdMillis int64,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITimeZoneProvider)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITimeZoneProvider, MethodITimeZoneProviderStartUpdates)
@@ -59,7 +63,9 @@ func (p *TimeZoneProviderProxy) StartUpdates(
 		"J",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, manager.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(manager), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt64(initializationTimeoutMillis)
 		_data.WriteInt64(eventFilteringAgeThresholdMillis)
 	} else {
@@ -67,7 +73,9 @@ func (p *TimeZoneProviderProxy) StartUpdates(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, manager.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(manager), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt64(initializationTimeoutMillis)
 			case 2:
@@ -127,11 +135,13 @@ func (s *TimeZoneProviderStub) OnTransaction(
 	case TransactionITimeZoneProviderStartUpdates:
 		var _arg_manager ITimeZoneProviderManager
 		{
-			_managerHandle, _err := _data.ReadStrongBinder()
+			_managerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_manager = NewTimeZoneProviderManagerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _managerHandle))
+			if _managerBinder != nil {
+				_arg_manager = NewTimeZoneProviderManagerProxy(_managerBinder)
+			}
 		}
 		_arg_initializationTimeoutMillis, _err := _data.ReadInt64()
 		if _err != nil {

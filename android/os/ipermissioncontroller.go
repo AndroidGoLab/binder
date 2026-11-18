@@ -105,6 +105,7 @@ func (p *PermissionControllerProxy) CheckPermission(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -161,6 +162,7 @@ func (p *PermissionControllerProxy) NoteOp(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -220,6 +222,7 @@ func (p *PermissionControllerProxy) GetPackagesForUid(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -266,6 +269,7 @@ func (p *PermissionControllerProxy) IsRuntimePermission(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -317,6 +321,7 @@ func (p *PermissionControllerProxy) GetPackageUid(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 

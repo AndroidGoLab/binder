@@ -4,7 +4,7 @@ import (
 	"context"
 	"fmt"
 	graphics "github.com/AndroidGoLab/binder/android/graphics"
-	common "github.com/AndroidGoLab/binder/android/hardware/graphics/common"
+	hardware "github.com/AndroidGoLab/binder/android/hardware"
 	os "github.com/AndroidGoLab/binder/android/os"
 	viewDisplayhash "github.com/AndroidGoLab/binder/android/view/displayhash"
 	"github.com/AndroidGoLab/binder/binder"
@@ -31,7 +31,7 @@ const (
 
 type IDisplayHashingService interface {
 	AsBinder() binder.IBinder
-	GenerateDisplayHash(ctx context.Context, salt []byte, buffer common.HardwareBuffer, bounds graphics.Rect, hashAlgorithm string, callback os.RemoteCallback) error
+	GenerateDisplayHash(ctx context.Context, salt []byte, buffer hardware.HardwareBuffer, bounds graphics.Rect, hashAlgorithm string, callback os.RemoteCallback) error
 	VerifyDisplayHash(ctx context.Context, salt []byte, displayHash viewDisplayhash.DisplayHash, callback os.RemoteCallback) error
 	GetDisplayHashAlgorithms(ctx context.Context, callback os.RemoteCallback) error
 	GetIntervalBetweenRequestsMillis(ctx context.Context, callback os.RemoteCallback) error
@@ -56,18 +56,22 @@ var _ IDisplayHashingService = (*DisplayHashingServiceProxy)(nil)
 func (p *DisplayHashingServiceProxy) GenerateDisplayHash(
 	ctx context.Context,
 	salt []byte,
-	buffer common.HardwareBuffer,
+	buffer hardware.HardwareBuffer,
 	bounds graphics.Rect,
 	hashAlgorithm string,
 	callback os.RemoteCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIDisplayHashingService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDisplayHashingService, MethodIDisplayHashingServiceGenerateDisplayHash)
 	_compiledDescs := []string{
 		"[B",
-		"Landroid/hardware/graphics/common/HardwareBuffer;",
+		"Landroid/hardware/HardwareBuffer;",
 		"Landroid/graphics/Rect;",
 		"Ljava/lang/String;",
 		"Landroid/os/RemoteCallback;",
@@ -75,16 +79,16 @@ func (p *DisplayHashingServiceProxy) GenerateDisplayHash(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteByteArray(salt)
 		_data.WriteInt32(1)
-		if _err := buffer.MarshalParcel(_data); _err != nil {
+		if _err := buffer.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := bounds.MarshalParcel(_data); _err != nil {
+		if _err := bounds.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(hashAlgorithm)
 		_data.WriteInt32(1)
-		if _err := callback.MarshalParcel(_data); _err != nil {
+		if _err := callback.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -95,19 +99,19 @@ func (p *DisplayHashingServiceProxy) GenerateDisplayHash(
 				_data.WriteByteArray(salt)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := buffer.MarshalParcel(_data); _err != nil {
+				if _err := buffer.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
 				_data.WriteInt32(1)
-				if _err := bounds.MarshalParcel(_data); _err != nil {
+				if _err := bounds.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 3:
 				_data.WriteString16(hashAlgorithm)
 			case 4:
 				_data.WriteInt32(1)
-				if _err := callback.MarshalParcel(_data); _err != nil {
+				if _err := callback.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -130,6 +134,10 @@ func (p *DisplayHashingServiceProxy) VerifyDisplayHash(
 	callback os.RemoteCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIDisplayHashingService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDisplayHashingService, MethodIDisplayHashingServiceVerifyDisplayHash)
@@ -141,11 +149,11 @@ func (p *DisplayHashingServiceProxy) VerifyDisplayHash(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteByteArray(salt)
 		_data.WriteInt32(1)
-		if _err := displayHash.MarshalParcel(_data); _err != nil {
+		if _err := displayHash.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := callback.MarshalParcel(_data); _err != nil {
+		if _err := callback.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -156,12 +164,12 @@ func (p *DisplayHashingServiceProxy) VerifyDisplayHash(
 				_data.WriteByteArray(salt)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := displayHash.MarshalParcel(_data); _err != nil {
+				if _err := displayHash.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
 				_data.WriteInt32(1)
-				if _err := callback.MarshalParcel(_data); _err != nil {
+				if _err := callback.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -182,6 +190,10 @@ func (p *DisplayHashingServiceProxy) GetDisplayHashAlgorithms(
 	callback os.RemoteCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIDisplayHashingService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDisplayHashingService, MethodIDisplayHashingServiceGetDisplayHashAlgorithms)
@@ -190,7 +202,7 @@ func (p *DisplayHashingServiceProxy) GetDisplayHashAlgorithms(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := callback.MarshalParcel(_data); _err != nil {
+		if _err := callback.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -199,7 +211,7 @@ func (p *DisplayHashingServiceProxy) GetDisplayHashAlgorithms(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := callback.MarshalParcel(_data); _err != nil {
+				if _err := callback.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -220,6 +232,10 @@ func (p *DisplayHashingServiceProxy) GetIntervalBetweenRequestsMillis(
 	callback os.RemoteCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIDisplayHashingService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDisplayHashingService, MethodIDisplayHashingServiceGetIntervalBetweenRequestsMillis)
@@ -228,7 +244,7 @@ func (p *DisplayHashingServiceProxy) GetIntervalBetweenRequestsMillis(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := callback.MarshalParcel(_data); _err != nil {
+		if _err := callback.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -237,7 +253,7 @@ func (p *DisplayHashingServiceProxy) GetIntervalBetweenRequestsMillis(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := callback.MarshalParcel(_data); _err != nil {
+				if _err := callback.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -285,7 +301,7 @@ func (s *DisplayHashingServiceStub) OnTransaction(
 			}
 			_arg_salt = _bytes
 		}
-		var _arg_buffer common.HardwareBuffer
+		var _arg_buffer hardware.HardwareBuffer
 		{
 			_nullInd, _err := _data.ReadInt32()
 			if _err != nil {
@@ -401,7 +417,7 @@ func (s *DisplayHashingServiceStub) OnTransaction(
 // provide to NewDisplayHashingServiceStub. It contains only the business methods,
 // without AsBinder (which is provided by the stub itself).
 type IDisplayHashingServiceServer interface {
-	GenerateDisplayHash(ctx context.Context, salt []byte, buffer common.HardwareBuffer, bounds graphics.Rect, hashAlgorithm string, callback os.RemoteCallback) error
+	GenerateDisplayHash(ctx context.Context, salt []byte, buffer hardware.HardwareBuffer, bounds graphics.Rect, hashAlgorithm string, callback os.RemoteCallback) error
 	VerifyDisplayHash(ctx context.Context, salt []byte, displayHash viewDisplayhash.DisplayHash, callback os.RemoteCallback) error
 	GetDisplayHashAlgorithms(ctx context.Context, callback os.RemoteCallback) error
 	GetIntervalBetweenRequestsMillis(ctx context.Context, callback os.RemoteCallback) error
@@ -419,7 +435,7 @@ func (w *displayHashingServiceStubWrapper) AsBinder() binder.IBinder {
 func (w *displayHashingServiceStubWrapper) GenerateDisplayHash(
 	ctx context.Context,
 	salt []byte,
-	buffer common.HardwareBuffer,
+	buffer hardware.HardwareBuffer,
 	bounds graphics.Rect,
 	hashAlgorithm string,
 	callback os.RemoteCallback,

@@ -1,6 +1,7 @@
 package net
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -13,6 +14,7 @@ type InterfaceConfiguration struct {
 var _ parcel.Parcelable = (*InterfaceConfiguration)(nil)
 
 func (s *InterfaceConfiguration) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteString16(s.HwAddr)

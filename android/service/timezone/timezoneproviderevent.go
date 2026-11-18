@@ -1,6 +1,7 @@
 package timezone
 
 import (
+	"context"
 	suggestions "github.com/AndroidGoLab/binder/android/service/settings/suggestions"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -18,13 +19,14 @@ type TimeZoneProviderEvent struct {
 var _ parcel.Parcelable = (*TimeZoneProviderEvent)(nil)
 
 func (s *TimeZoneProviderEvent) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.Type)
 	p.WriteInt64(s.CreationElapsedMillis)
 	if s.Suggestion != nil {
 		p.WriteInt32(1)
-		if _err := s.Suggestion.MarshalParcel(p); _err != nil {
+		if _err := s.Suggestion.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {
@@ -33,7 +35,7 @@ func (s *TimeZoneProviderEvent) MarshalParcel(
 	p.WriteString(s.FailureCause)
 	if s.TimeZoneProviderStatus != nil {
 		p.WriteInt32(1)
-		if _err := s.TimeZoneProviderStatus.MarshalParcel(p); _err != nil {
+		if _err := s.TimeZoneProviderStatus.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {

@@ -1,6 +1,7 @@
 package tuner
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -19,6 +20,7 @@ type AudioPreselection struct {
 var _ parcel.Parcelable = (*AudioPreselection)(nil)
 
 func (s *AudioPreselection) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -29,7 +31,7 @@ func (s *AudioPreselection) MarshalParcel(
 		p.WriteInt32(int32(len(s.Labels)))
 		for _, _item := range s.Labels {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}

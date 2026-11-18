@@ -16,8 +16,10 @@ import (
 	"github.com/AndroidGoLab/binder/cmd/bindercli/output"
 	"github.com/spf13/cobra"
 
+	"errors"
 	"github.com/AndroidGoLab/binder/android/net/wifi/sharedconnectivity/app"
 	"github.com/AndroidGoLab/binder/android/net/wifi/sharedconnectivity/service"
+	"github.com/AndroidGoLab/binder/parcel"
 )
 
 // Register adds all generated commands for this AIDL package to root.
@@ -101,7 +103,7 @@ func newCmdAndroidNetWifiSharedconnectivityServiceISharedConnectivityCallback_On
 func newCmdAndroidNetWifiSharedconnectivityServiceISharedConnectivityCallback_OnHotspotNetworkConnectionStatusChanged() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "on-hotspot-network-connection-status-changed",
-		Short: "Call OnHotspotNetworkConnectionStatusChanged(status HotspotNetworkConnectionStatus)",
+		Short: "Call OnHotspotNetworkConnectionStatusChanged(status *HotspotNetworkConnectionStatus)",
 		RunE: func(cmd *cobra.Command, args []string) error {
 			ctx := context.Background()
 
@@ -124,8 +126,7 @@ func newCmdAndroidNetWifiSharedconnectivityServiceISharedConnectivityCallback_On
 
 			svcProxy := service.NewSharedConnectivityCallbackProxy(svc)
 
-			var flagStatus app.HotspotNetworkConnectionStatus
-
+			var flagStatus *app.HotspotNetworkConnectionStatus
 			err = svcProxy.OnHotspotNetworkConnectionStatusChanged(ctx, flagStatus)
 			if err != nil {
 				return err
@@ -202,7 +203,7 @@ func newCmdAndroidNetWifiSharedconnectivityServiceISharedConnectivityCallback_On
 func newCmdAndroidNetWifiSharedconnectivityServiceISharedConnectivityCallback_OnKnownNetworkConnectionStatusChanged() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "on-known-network-connection-status-changed",
-		Short: "Call OnKnownNetworkConnectionStatusChanged(status KnownNetworkConnectionStatus)",
+		Short: "Call OnKnownNetworkConnectionStatusChanged(status *KnownNetworkConnectionStatus)",
 		RunE: func(cmd *cobra.Command, args []string) error {
 			ctx := context.Background()
 
@@ -225,8 +226,7 @@ func newCmdAndroidNetWifiSharedconnectivityServiceISharedConnectivityCallback_On
 
 			svcProxy := service.NewSharedConnectivityCallbackProxy(svc)
 
-			var flagStatus app.KnownNetworkConnectionStatus
-
+			var flagStatus *app.KnownNetworkConnectionStatus
 			err = svcProxy.OnKnownNetworkConnectionStatusChanged(ctx, flagStatus)
 			if err != nil {
 				return err
@@ -247,7 +247,7 @@ func newCmdAndroidNetWifiSharedconnectivityServiceISharedConnectivityCallback_On
 func newCmdAndroidNetWifiSharedconnectivityServiceISharedConnectivityCallback_OnSharedConnectivitySettingsChanged() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "on-shared-connectivity-settings-changed",
-		Short: "Call OnSharedConnectivitySettingsChanged(state SharedConnectivitySettingsState)",
+		Short: "Call OnSharedConnectivitySettingsChanged(state *SharedConnectivitySettingsState)",
 		RunE: func(cmd *cobra.Command, args []string) error {
 			ctx := context.Background()
 
@@ -270,8 +270,7 @@ func newCmdAndroidNetWifiSharedconnectivityServiceISharedConnectivityCallback_On
 
 			svcProxy := service.NewSharedConnectivityCallbackProxy(svc)
 
-			var flagState app.SharedConnectivitySettingsState
-
+			var flagState *app.SharedConnectivitySettingsState
 			err = svcProxy.OnSharedConnectivitySettingsChanged(ctx, flagState)
 			if err != nil {
 				return err
@@ -466,7 +465,7 @@ func newCmdAndroidNetWifiSharedconnectivityServiceISharedConnectivityService_Unr
 func newCmdAndroidNetWifiSharedconnectivityServiceISharedConnectivityService_ConnectHotspotNetwork() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "connect-hotspot-network",
-		Short: "Call ConnectHotspotNetwork(network HotspotNetwork)",
+		Short: "Call ConnectHotspotNetwork(network *HotspotNetwork)",
 		RunE: func(cmd *cobra.Command, args []string) error {
 			ctx := context.Background()
 
@@ -489,8 +488,7 @@ func newCmdAndroidNetWifiSharedconnectivityServiceISharedConnectivityService_Con
 
 			svcProxy := service.NewSharedConnectivityServiceProxy(svc)
 
-			var flagNetwork app.HotspotNetwork
-
+			var flagNetwork *app.HotspotNetwork
 			err = svcProxy.ConnectHotspotNetwork(ctx, flagNetwork)
 			if err != nil {
 				return err
@@ -511,7 +509,7 @@ func newCmdAndroidNetWifiSharedconnectivityServiceISharedConnectivityService_Con
 func newCmdAndroidNetWifiSharedconnectivityServiceISharedConnectivityService_DisconnectHotspotNetwork() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "disconnect-hotspot-network",
-		Short: "Call DisconnectHotspotNetwork(network HotspotNetwork)",
+		Short: "Call DisconnectHotspotNetwork(network *HotspotNetwork)",
 		RunE: func(cmd *cobra.Command, args []string) error {
 			ctx := context.Background()
 
@@ -534,8 +532,7 @@ func newCmdAndroidNetWifiSharedconnectivityServiceISharedConnectivityService_Dis
 
 			svcProxy := service.NewSharedConnectivityServiceProxy(svc)
 
-			var flagNetwork app.HotspotNetwork
-
+			var flagNetwork *app.HotspotNetwork
 			err = svcProxy.DisconnectHotspotNetwork(ctx, flagNetwork)
 			if err != nil {
 				return err
@@ -556,7 +553,7 @@ func newCmdAndroidNetWifiSharedconnectivityServiceISharedConnectivityService_Dis
 func newCmdAndroidNetWifiSharedconnectivityServiceISharedConnectivityService_ConnectKnownNetwork() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "connect-known-network",
-		Short: "Call ConnectKnownNetwork(network KnownNetwork)",
+		Short: "Call ConnectKnownNetwork(network *KnownNetwork)",
 		RunE: func(cmd *cobra.Command, args []string) error {
 			ctx := context.Background()
 
@@ -579,8 +576,7 @@ func newCmdAndroidNetWifiSharedconnectivityServiceISharedConnectivityService_Con
 
 			svcProxy := service.NewSharedConnectivityServiceProxy(svc)
 
-			var flagNetwork app.KnownNetwork
-
+			var flagNetwork *app.KnownNetwork
 			err = svcProxy.ConnectKnownNetwork(ctx, flagNetwork)
 			if err != nil {
 				return err
@@ -601,7 +597,7 @@ func newCmdAndroidNetWifiSharedconnectivityServiceISharedConnectivityService_Con
 func newCmdAndroidNetWifiSharedconnectivityServiceISharedConnectivityService_ForgetKnownNetwork() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "forget-known-network",
-		Short: "Call ForgetKnownNetwork(network KnownNetwork)",
+		Short: "Call ForgetKnownNetwork(network *KnownNetwork)",
 		RunE: func(cmd *cobra.Command, args []string) error {
 			ctx := context.Background()
 
@@ -624,8 +620,7 @@ func newCmdAndroidNetWifiSharedconnectivityServiceISharedConnectivityService_For
 
 			svcProxy := service.NewSharedConnectivityServiceProxy(svc)
 
-			var flagNetwork app.KnownNetwork
-
+			var flagNetwork *app.KnownNetwork
 			err = svcProxy.ForgetKnownNetwork(ctx, flagNetwork)
 			if err != nil {
 				return err
@@ -646,7 +641,7 @@ func newCmdAndroidNetWifiSharedconnectivityServiceISharedConnectivityService_For
 func newCmdAndroidNetWifiSharedconnectivityServiceISharedConnectivityService_GetHotspotNetworks() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "get-hotspot-networks",
-		Short: "Call GetHotspotNetworks() -> []HotspotNetwork",
+		Short: "Call GetHotspotNetworks() -> []*HotspotNetwork",
 		RunE: func(cmd *cobra.Command, args []string) error {
 			ctx := context.Background()
 
@@ -689,7 +684,7 @@ func newCmdAndroidNetWifiSharedconnectivityServiceISharedConnectivityService_Get
 func newCmdAndroidNetWifiSharedconnectivityServiceISharedConnectivityService_GetKnownNetworks() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "get-known-networks",
-		Short: "Call GetKnownNetworks() -> []KnownNetwork",
+		Short: "Call GetKnownNetworks() -> []*KnownNetwork",
 		RunE: func(cmd *cobra.Command, args []string) error {
 			ctx := context.Background()
 
@@ -732,7 +727,7 @@ func newCmdAndroidNetWifiSharedconnectivityServiceISharedConnectivityService_Get
 func newCmdAndroidNetWifiSharedconnectivityServiceISharedConnectivityService_GetSettingsState() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "get-settings-state",
-		Short: "Call GetSettingsState() -> SharedConnectivitySettingsState",
+		Short: "Call GetSettingsState() -> *SharedConnectivitySettingsState",
 		RunE: func(cmd *cobra.Command, args []string) error {
 			ctx := context.Background()
 
@@ -755,14 +750,15 @@ func newCmdAndroidNetWifiSharedconnectivityServiceISharedConnectivityService_Get
 
 			svcProxy := service.NewSharedConnectivityServiceProxy(svc)
 
-			result, err := svcProxy.GetSettingsState(ctx)
-			if err != nil {
+			_, err = svcProxy.GetSettingsState(ctx)
+			present := errors.Is(err, parcel.ErrIncompleteResult)
+			if err != nil && !present {
 				return err
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
 			f := output.NewFormatter(mode, os.Stdout)
-			f.Value("result", result)
+			f.Value("present", present)
 			return nil
 		},
 	}
@@ -775,7 +771,7 @@ func newCmdAndroidNetWifiSharedconnectivityServiceISharedConnectivityService_Get
 func newCmdAndroidNetWifiSharedconnectivityServiceISharedConnectivityService_GetHotspotNetworkConnectionStatus() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "get-hotspot-network-connection-status",
-		Short: "Call GetHotspotNetworkConnectionStatus() -> HotspotNetworkConnectionStatus",
+		Short: "Call GetHotspotNetworkConnectionStatus() -> *HotspotNetworkConnectionStatus",
 		RunE: func(cmd *cobra.Command, args []string) error {
 			ctx := context.Background()
 
@@ -798,14 +794,15 @@ func newCmdAndroidNetWifiSharedconnectivityServiceISharedConnectivityService_Get
 
 			svcProxy := service.NewSharedConnectivityServiceProxy(svc)
 
-			result, err := svcProxy.GetHotspotNetworkConnectionStatus(ctx)
-			if err != nil {
+			_, err = svcProxy.GetHotspotNetworkConnectionStatus(ctx)
+			present := errors.Is(err, parcel.ErrIncompleteResult)
+			if err != nil && !present {
 				return err
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
 			f := output.NewFormatter(mode, os.Stdout)
-			f.Value("result", result)
+			f.Value("present", present)
 			return nil
 		},
 	}
@@ -818,7 +815,7 @@ func newCmdAndroidNetWifiSharedconnectivityServiceISharedConnectivityService_Get
 func newCmdAndroidNetWifiSharedconnectivityServiceISharedConnectivityService_GetKnownNetworkConnectionStatus() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "get-known-network-connection-status",
-		Short: "Call GetKnownNetworkConnectionStatus() -> KnownNetworkConnectionStatus",
+		Short: "Call GetKnownNetworkConnectionStatus() -> *KnownNetworkConnectionStatus",
 		RunE: func(cmd *cobra.Command, args []string) error {
 			ctx := context.Background()
 
@@ -841,14 +838,15 @@ func newCmdAndroidNetWifiSharedconnectivityServiceISharedConnectivityService_Get
 
 			svcProxy := service.NewSharedConnectivityServiceProxy(svc)
 
-			result, err := svcProxy.GetKnownNetworkConnectionStatus(ctx)
-			if err != nil {
+			_, err = svcProxy.GetKnownNetworkConnectionStatus(ctx)
+			present := errors.Is(err, parcel.ErrIncompleteResult)
+			if err != nil && !present {
 				return err
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
 			f := output.NewFormatter(mode, os.Stdout)
-			f.Value("result", result)
+			f.Value("present", present)
 			return nil
 		},
 	}

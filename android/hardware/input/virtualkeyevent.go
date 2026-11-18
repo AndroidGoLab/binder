@@ -1,6 +1,7 @@
 package input
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,6 +16,7 @@ type VirtualKeyEvent struct {
 var _ parcel.Parcelable = (*VirtualKeyEvent)(nil)
 
 func (s *VirtualKeyEvent) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.Action)

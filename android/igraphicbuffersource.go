@@ -76,6 +76,10 @@ func (p *GraphicBufferSourceProxy) Configure(
 	dataSpace int32,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIGraphicBufferSource)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGraphicBufferSource, MethodIGraphicBufferSourceConfigure)
@@ -84,14 +88,18 @@ func (p *GraphicBufferSourceProxy) Configure(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, omxNode.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(omxNode), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(dataSpace)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, omxNode.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(omxNode), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(dataSpace)
 			}
@@ -108,6 +116,11 @@ func (p *GraphicBufferSourceProxy) Configure(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -399,6 +412,7 @@ func (p *GraphicBufferSourceProxy) GetStopTimeOffsetUs(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -535,11 +549,13 @@ func (s *GraphicBufferSourceStub) OnTransaction(
 	case TransactionIGraphicBufferSourceConfigure:
 		var _arg_omxNode IOMXNode
 		{
-			_omxNodeHandle, _err := _data.ReadStrongBinder()
+			_omxNodeBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_omxNode = NewOMXNodeProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _omxNodeHandle))
+			if _omxNodeBinder != nil {
+				_arg_omxNode = NewOMXNodeProxy(_omxNodeBinder)
+			}
 		}
 		_arg_dataSpace, _err := _data.ReadInt32()
 		if _err != nil {
@@ -547,11 +563,22 @@ func (s *GraphicBufferSourceStub) OnTransaction(
 		}
 		_err = s.Impl.Configure(ctx, _arg_omxNode, _arg_dataSpace)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIGraphicBufferSourceSetSuspend:
 		_arg_suspend, _err := _data.ReadBool()

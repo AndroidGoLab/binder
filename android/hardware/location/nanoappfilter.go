@@ -1,6 +1,7 @@
 package location
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -16,6 +17,7 @@ type NanoAppFilter struct {
 var _ parcel.Parcelable = (*NanoAppFilter)(nil)
 
 func (s *NanoAppFilter) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt64(s.AppId)

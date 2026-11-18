@@ -1,6 +1,7 @@
 package location
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,6 +16,7 @@ type GnssAutomaticGainControl struct {
 var _ parcel.Parcelable = (*GnssAutomaticGainControl)(nil)
 
 func (s *GnssAutomaticGainControl) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteFloat64(s.LevelDb)

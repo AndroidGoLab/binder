@@ -62,12 +62,12 @@ func (p *InstrumentationWatcherProxy) InstrumentationStatus(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := name.MarshalParcel(_data); _err != nil {
+		if _err := name.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(resultCode)
 		_data.WriteInt32(1)
-		if _err := results.MarshalParcel(_data); _err != nil {
+		if _err := results.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -76,14 +76,14 @@ func (p *InstrumentationWatcherProxy) InstrumentationStatus(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := name.MarshalParcel(_data); _err != nil {
+				if _err := name.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteInt32(resultCode)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := results.MarshalParcel(_data); _err != nil {
+				if _err := results.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -125,12 +125,12 @@ func (p *InstrumentationWatcherProxy) InstrumentationFinished(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := name.MarshalParcel(_data); _err != nil {
+		if _err := name.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(resultCode)
 		_data.WriteInt32(1)
-		if _err := results.MarshalParcel(_data); _err != nil {
+		if _err := results.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -139,14 +139,14 @@ func (p *InstrumentationWatcherProxy) InstrumentationFinished(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := name.MarshalParcel(_data); _err != nil {
+				if _err := name.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteInt32(resultCode)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := results.MarshalParcel(_data); _err != nil {
+				if _err := results.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}

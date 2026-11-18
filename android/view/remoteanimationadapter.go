@@ -1,6 +1,7 @@
 package view
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,6 +16,7 @@ type RemoteAnimationAdapter struct {
 var _ parcel.Parcelable = (*RemoteAnimationAdapter)(nil)
 
 func (s *RemoteAnimationAdapter) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(-1) // null Runner

@@ -1,6 +1,7 @@
 package bluetooth
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,6 +16,7 @@ type BluetoothSinkAudioPolicy struct {
 var _ parcel.Parcelable = (*BluetoothSinkAudioPolicy)(nil)
 
 func (s *BluetoothSinkAudioPolicy) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.CallEstablishPolicy)

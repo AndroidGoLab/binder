@@ -1,6 +1,7 @@
 package autofill
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,12 +15,13 @@ type ConvertCredentialResponse struct {
 var _ parcel.Parcelable = (*ConvertCredentialResponse)(nil)
 
 func (s *ConvertCredentialResponse) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.Flg)
 	if s.Dataset != nil {
 		p.WriteInt32(1)
-		if _err := s.Dataset.MarshalParcel(p); _err != nil {
+		if _err := s.Dataset.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {

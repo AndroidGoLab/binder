@@ -1,6 +1,7 @@
 package textclassifier
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,6 +16,7 @@ type SystemTextClassifierMetadata struct {
 var _ parcel.Parcelable = (*SystemTextClassifierMetadata)(nil)
 
 func (s *SystemTextClassifierMetadata) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteString16(s.CallingPackageName)

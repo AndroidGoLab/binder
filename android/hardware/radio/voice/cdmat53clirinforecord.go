@@ -1,6 +1,7 @@
 package voice
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -13,6 +14,7 @@ type CdmaT53ClirInfoRecord struct {
 var _ parcel.Parcelable = (*CdmaT53ClirInfoRecord)(nil)
 
 func (s *CdmaT53ClirInfoRecord) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

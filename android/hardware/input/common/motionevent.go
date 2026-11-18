@@ -1,6 +1,7 @@
 package common
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -31,6 +32,7 @@ type MotionEvent struct {
 var _ parcel.Parcelable = (*MotionEvent)(nil)
 
 func (s *MotionEvent) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -55,7 +57,7 @@ func (s *MotionEvent) MarshalParcel(
 		p.WriteInt32(int32(len(s.PointerProperties)))
 		for _, _item := range s.PointerProperties {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}
@@ -66,7 +68,7 @@ func (s *MotionEvent) MarshalParcel(
 		p.WriteInt32(int32(len(s.PointerCoords)))
 		for _, _item := range s.PointerCoords {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}
@@ -78,7 +80,7 @@ func (s *MotionEvent) MarshalParcel(
 		p.WriteInt32(int32(len(s.Frames)))
 		for _, _item := range s.Frames {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}

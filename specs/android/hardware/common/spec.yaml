@@ -8,9 +8,13 @@ parcelables:
         - name: fd
           type:
             name: ParcelFileDescriptor
+            binding:
+                canonical: ParcelFileDescriptor
         - name: size
           type:
             name: long
+            binding:
+                canonical: long
       annotations:
         - VintfStability
     - name: MappableFile
@@ -18,15 +22,23 @@ parcelables:
         - name: length
           type:
             name: long
+            binding:
+                canonical: long
         - name: prot
           type:
             name: int
+            binding:
+                canonical: int
         - name: fd
           type:
             name: ParcelFileDescriptor
+            binding:
+                canonical: ParcelFileDescriptor
         - name: offset
           type:
             name: long
+            binding:
+                canonical: long
       annotations:
         - VintfStability
     - name: NativeHandle
@@ -34,10 +46,14 @@ parcelables:
         - name: fds
           type:
             name: ParcelFileDescriptor
+            binding:
+                canonical: ParcelFileDescriptor
             is_array: true
         - name: ints
           type:
             name: int
+            binding:
+                canonical: int
             is_array: true
       annotations:
         - VintfStability

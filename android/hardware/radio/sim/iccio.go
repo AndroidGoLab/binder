@@ -1,6 +1,7 @@
 package sim
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -21,6 +22,7 @@ type IccIo struct {
 var _ parcel.Parcelable = (*IccIo)(nil)
 
 func (s *IccIo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

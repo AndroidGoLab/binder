@@ -1154,6 +1154,10 @@ func (p *RadioNetworkProxy) SetResponseFunctions(
 	radioNetworkIndication IRadioNetworkIndication,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIRadioNetwork)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRadioNetwork, MethodIRadioNetworkSetResponseFunctions)
@@ -1162,16 +1166,24 @@ func (p *RadioNetworkProxy) SetResponseFunctions(
 		"Landroid/hardware/radio/network/IRadioNetworkIndication;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, radioNetworkResponse.AsBinder(), p.Remote.Transport())
-		binder.WriteBinderToParcel(ctx, _data, radioNetworkIndication.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(radioNetworkResponse), p.Remote.Transport()); _err != nil {
+			return _err
+		}
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(radioNetworkIndication), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, radioNetworkResponse.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(radioNetworkResponse), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, radioNetworkIndication.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(radioNetworkIndication), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -1206,7 +1218,7 @@ func (p *RadioNetworkProxy) SetSignalStrengthReportingCriteria(
 			_data.WriteInt32(int32(len(signalThresholdInfos)))
 			for _, _item := range signalThresholdInfos {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1224,7 +1236,7 @@ func (p *RadioNetworkProxy) SetSignalStrengthReportingCriteria(
 					_data.WriteInt32(int32(len(signalThresholdInfos)))
 					for _, _item := range signalThresholdInfos {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -1303,7 +1315,7 @@ func (p *RadioNetworkProxy) SetSystemSelectionChannels(
 			_data.WriteInt32(int32(len(specifiers)))
 			for _, _item := range specifiers {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1323,7 +1335,7 @@ func (p *RadioNetworkProxy) SetSystemSelectionChannels(
 					_data.WriteInt32(int32(len(specifiers)))
 					for _, _item := range specifiers {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -1357,7 +1369,7 @@ func (p *RadioNetworkProxy) StartNetworkScan(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(serial)
 		_data.WriteInt32(1)
-		if _err := request.MarshalParcel(_data); _err != nil {
+		if _err := request.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -1368,7 +1380,7 @@ func (p *RadioNetworkProxy) StartNetworkScan(
 				_data.WriteInt32(serial)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := request.MarshalParcel(_data); _err != nil {
+				if _err := request.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1575,7 +1587,7 @@ func (p *RadioNetworkProxy) TriggerEmergencyNetworkScan(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(serial)
 		_data.WriteInt32(1)
-		if _err := request.MarshalParcel(_data); _err != nil {
+		if _err := request.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -1586,7 +1598,7 @@ func (p *RadioNetworkProxy) TriggerEmergencyNetworkScan(
 				_data.WriteInt32(serial)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := request.MarshalParcel(_data); _err != nil {
+				if _err := request.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -2265,19 +2277,23 @@ func (s *RadioNetworkStub) OnTransaction(
 	case TransactionIRadioNetworkSetResponseFunctions:
 		var _arg_radioNetworkResponse IRadioNetworkResponse
 		{
-			_radioNetworkResponseHandle, _err := _data.ReadStrongBinder()
+			_radioNetworkResponseBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_radioNetworkResponse = NewRadioNetworkResponseProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _radioNetworkResponseHandle))
+			if _radioNetworkResponseBinder != nil {
+				_arg_radioNetworkResponse = NewRadioNetworkResponseProxy(_radioNetworkResponseBinder)
+			}
 		}
 		var _arg_radioNetworkIndication IRadioNetworkIndication
 		{
-			_radioNetworkIndicationHandle, _err := _data.ReadStrongBinder()
+			_radioNetworkIndicationBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_radioNetworkIndication = NewRadioNetworkIndicationProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _radioNetworkIndicationHandle))
+			if _radioNetworkIndicationBinder != nil {
+				_arg_radioNetworkIndication = NewRadioNetworkIndicationProxy(_radioNetworkIndicationBinder)
+			}
 		}
 		_err := s.Impl.SetResponseFunctions(ctx, _arg_radioNetworkResponse, _arg_radioNetworkIndication)
 		return nil, _err

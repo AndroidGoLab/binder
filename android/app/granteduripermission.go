@@ -1,6 +1,7 @@
 package app
 
 import (
+	"context"
 	types "github.com/AndroidGoLab/binder/android/net/types"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -15,11 +16,12 @@ type GrantedUriPermission struct {
 var _ parcel.Parcelable = (*GrantedUriPermission)(nil)
 
 func (s *GrantedUriPermission) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	if s.Uri != nil {
 		p.WriteInt32(1)
-		if _err := s.Uri.MarshalParcel(p); _err != nil {
+		if _err := s.Uri.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {

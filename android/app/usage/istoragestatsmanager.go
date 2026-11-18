@@ -125,6 +125,7 @@ func (p *StorageStatsManagerProxy) IsQuotaSupported(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -176,6 +177,7 @@ func (p *StorageStatsManagerProxy) IsReservedSupported(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -227,6 +229,7 @@ func (p *StorageStatsManagerProxy) GetTotalBytes(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -278,6 +281,7 @@ func (p *StorageStatsManagerProxy) GetFreeBytes(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -329,6 +333,7 @@ func (p *StorageStatsManagerProxy) GetCacheBytes(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -385,6 +390,7 @@ func (p *StorageStatsManagerProxy) GetCacheQuotaBytes(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -450,6 +456,7 @@ func (p *StorageStatsManagerProxy) QueryStatsForPackage(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -511,6 +518,7 @@ func (p *StorageStatsManagerProxy) QueryStatsForUid(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -571,6 +579,7 @@ func (p *StorageStatsManagerProxy) QueryStatsForUser(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -631,6 +640,7 @@ func (p *StorageStatsManagerProxy) QueryExternalStatsForUser(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -696,6 +706,7 @@ func (p *StorageStatsManagerProxy) QueryCratesForPackage(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -757,6 +768,7 @@ func (p *StorageStatsManagerProxy) QueryCratesForUid(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -817,6 +829,7 @@ func (p *StorageStatsManagerProxy) QueryCratesForUser(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -972,7 +985,7 @@ func (s *StorageStatsManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -996,7 +1009,7 @@ func (s *StorageStatsManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -1019,7 +1032,7 @@ func (s *StorageStatsManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -1042,7 +1055,7 @@ func (s *StorageStatsManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -1069,7 +1082,7 @@ func (s *StorageStatsManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -1093,7 +1106,7 @@ func (s *StorageStatsManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -1116,7 +1129,7 @@ func (s *StorageStatsManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil

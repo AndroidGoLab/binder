@@ -12,76 +12,130 @@ interfaces:
             - name: callback
               type:
                 name: IHealthInfoCallback
+                binding:
+                    canonical: android.hardware.health.IHealthInfoCallback
+                    package: android.hardware.health
+                    type: IHealthInfoCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: unregisterCallback
           transaction_code_offset: 1
           params:
             - name: callback
               type:
                 name: IHealthInfoCallback
+                binding:
+                    canonical: android.hardware.health.IHealthInfoCallback
+                    package: android.hardware.health
+                    type: IHealthInfoCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: update
           transaction_code_offset: 2
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getChargeCounterUah
           transaction_code_offset: 3
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: getCurrentNowMicroamps
           transaction_code_offset: 4
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: getCurrentAverageMicroamps
           transaction_code_offset: 5
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: getCapacity
           transaction_code_offset: 6
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: getEnergyCounterNwh
           transaction_code_offset: 7
           return_type:
             name: long
+            binding:
+                canonical: long
         - name: getChargeStatus
           transaction_code_offset: 8
           return_type:
             name: BatteryStatus
+            binding:
+                canonical: android.hardware.health.BatteryStatus
+                package: android.hardware.health
+                type: BatteryStatus
         - name: getStorageInfo
           transaction_code_offset: 9
           return_type:
             name: StorageInfo
+            binding:
+                canonical: android.hardware.health.StorageInfo
+                package: android.hardware.health
+                type: StorageInfo
             is_array: true
         - name: getDiskStats
           transaction_code_offset: 10
           return_type:
             name: DiskStats
+            binding:
+                canonical: android.hardware.health.DiskStats
+                package: android.hardware.health
+                type: DiskStats
             is_array: true
         - name: getHealthInfo
           transaction_code_offset: 11
           return_type:
             name: HealthInfo
+            binding:
+                canonical: android.hardware.health.HealthInfo
+                package: android.hardware.health
+                type: HealthInfo
         - name: setChargingPolicy
           transaction_code_offset: 12
           params:
             - name: in_value
               type:
                 name: BatteryChargingPolicy
+                binding:
+                    canonical: android.hardware.health.BatteryChargingPolicy
+                    package: android.hardware.health
+                    type: BatteryChargingPolicy
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getChargingPolicy
           transaction_code_offset: 13
           return_type:
             name: BatteryChargingPolicy
+            binding:
+                canonical: android.hardware.health.BatteryChargingPolicy
+                package: android.hardware.health
+                type: BatteryChargingPolicy
         - name: getBatteryHealthData
           transaction_code_offset: 14
           return_type:
             name: BatteryHealthData
+            binding:
+                canonical: android.hardware.health.BatteryHealthData
+                package: android.hardware.health
+                type: BatteryHealthData
       constants:
         - name: STATUS_UNKNOWN
           type: int
@@ -101,9 +155,15 @@ interfaces:
             - name: info
               type:
                 name: HealthInfo
+                binding:
+                    canonical: android.hardware.health.HealthInfo
+                    package: android.hardware.health
+                    type: HealthInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
 parcelables:
@@ -112,20 +172,32 @@ parcelables:
         - name: batteryManufacturingDateSeconds
           type:
             name: long
+            binding:
+                canonical: long
         - name: batteryFirstUsageSeconds
           type:
             name: long
+            binding:
+                canonical: long
         - name: batteryStateOfHealth
           type:
             name: long
+            binding:
+                canonical: long
         - name: batterySerialNumber
           type:
             name: String
+            binding:
+                canonical: String
           annotations:
             - nullable
         - name: batteryPartStatus
           type:
             name: BatteryPartStatus
+            binding:
+                canonical: android.hardware.health.BatteryPartStatus
+                package: android.hardware.health
+                type: BatteryPartStatus
           default_value: BatteryPartStatus.UNSUPPORTED
       annotations:
         - VintfStability
@@ -134,36 +206,58 @@ parcelables:
         - name: reads
           type:
             name: long
+            binding:
+                canonical: long
         - name: readMerges
           type:
             name: long
+            binding:
+                canonical: long
         - name: readSectors
           type:
             name: long
+            binding:
+                canonical: long
         - name: readTicks
           type:
             name: long
+            binding:
+                canonical: long
         - name: writes
           type:
             name: long
+            binding:
+                canonical: long
         - name: writeMerges
           type:
             name: long
+            binding:
+                canonical: long
         - name: writeSectors
           type:
             name: long
+            binding:
+                canonical: long
         - name: writeTicks
           type:
             name: long
+            binding:
+                canonical: long
         - name: ioInFlight
           type:
             name: long
+            binding:
+                canonical: long
         - name: ioTicks
           type:
             name: long
+            binding:
+                canonical: long
         - name: ioInQueue
           type:
             name: long
+            binding:
+                canonical: long
       annotations:
         - VintfStability
     - name: HealthInfo
@@ -171,83 +265,151 @@ parcelables:
         - name: chargerAcOnline
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: chargerUsbOnline
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: chargerWirelessOnline
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: chargerDockOnline
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: maxChargingCurrentMicroamps
           type:
             name: int
+            binding:
+                canonical: int
         - name: maxChargingVoltageMicrovolts
           type:
             name: int
+            binding:
+                canonical: int
         - name: batteryStatus
           type:
             name: android.hardware.health.BatteryStatus
+            binding:
+                canonical: android.hardware.health.BatteryStatus
+                package: android.hardware.health
+                type: BatteryStatus
         - name: batteryHealth
           type:
             name: android.hardware.health.BatteryHealth
+            binding:
+                canonical: android.hardware.health.BatteryHealth
+                package: android.hardware.health
+                type: BatteryHealth
         - name: batteryPresent
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: batteryLevel
           type:
             name: int
+            binding:
+                canonical: int
         - name: batteryVoltageMillivolts
           type:
             name: int
+            binding:
+                canonical: int
         - name: batteryTemperatureTenthsCelsius
           type:
             name: int
+            binding:
+                canonical: int
         - name: batteryCurrentMicroamps
           type:
             name: int
+            binding:
+                canonical: int
         - name: batteryCycleCount
           type:
             name: int
+            binding:
+                canonical: int
         - name: batteryFullChargeUah
           type:
             name: int
+            binding:
+                canonical: int
         - name: batteryChargeCounterUah
           type:
             name: int
+            binding:
+                canonical: int
         - name: batteryTechnology
           type:
             name: String
+            binding:
+                canonical: String
         - name: batteryCurrentAverageMicroamps
           type:
             name: int
+            binding:
+                canonical: int
         - name: diskStats
           type:
             name: DiskStats
+            binding:
+                canonical: android.hardware.health.DiskStats
+                package: android.hardware.health
+                type: DiskStats
             is_array: true
         - name: storageInfos
           type:
             name: StorageInfo
+            binding:
+                canonical: android.hardware.health.StorageInfo
+                package: android.hardware.health
+                type: StorageInfo
             is_array: true
         - name: batteryCapacityLevel
           type:
             name: BatteryCapacityLevel
+            binding:
+                canonical: android.hardware.health.BatteryCapacityLevel
+                package: android.hardware.health
+                type: BatteryCapacityLevel
         - name: batteryChargeTimeToFullNowSeconds
           type:
             name: long
+            binding:
+                canonical: long
         - name: batteryFullChargeDesignCapacityUah
           type:
             name: int
+            binding:
+                canonical: int
         - name: chargingState
           type:
             name: BatteryChargingState
+            binding:
+                canonical: android.hardware.health.BatteryChargingState
+                package: android.hardware.health
+                type: BatteryChargingState
         - name: chargingPolicy
           type:
             name: BatteryChargingPolicy
+            binding:
+                canonical: android.hardware.health.BatteryChargingPolicy
+                package: android.hardware.health
+                type: BatteryChargingPolicy
         - name: batteryHealthData
           type:
             name: BatteryHealthData
+            binding:
+                canonical: android.hardware.health.BatteryHealthData
+                package: android.hardware.health
+                type: BatteryHealthData
           annotations:
             - nullable
       constants:
@@ -261,15 +423,23 @@ parcelables:
         - name: eol
           type:
             name: int
+            binding:
+                canonical: int
         - name: lifetimeA
           type:
             name: int
+            binding:
+                canonical: int
         - name: lifetimeB
           type:
             name: int
+            binding:
+                canonical: int
         - name: version
           type:
             name: String
+            binding:
+                canonical: String
       annotations:
         - VintfStability
 enums:

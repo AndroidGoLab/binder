@@ -3,7 +3,7 @@ package telephony
 import (
 	"context"
 	"fmt"
-	content "github.com/AndroidGoLab/binder/android/content"
+	types "github.com/AndroidGoLab/binder/android/content/types"
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -28,7 +28,7 @@ const (
 
 type IWapPushManager interface {
 	AsBinder() binder.IBinder
-	ProcessMessage(ctx context.Context, app_id string, content_type string, intent content.Intent) (int32, error)
+	ProcessMessage(ctx context.Context, app_id string, content_type string, intent types.Intent) (int32, error)
 	AddPackage(ctx context.Context, x_app_id string, content_type string, package_name string, class_name string, app_type int32, need_signature bool, further_processing bool) (bool, error)
 	UpdatePackage(ctx context.Context, x_app_id string, content_type string, package_name string, class_name string, app_type int32, need_signature bool, further_processing bool) (bool, error)
 	DeletePackage(ctx context.Context, x_app_id string, content_type string, package_name string, class_name string) (bool, error)
@@ -54,10 +54,14 @@ func (p *WapPushManagerProxy) ProcessMessage(
 	ctx context.Context,
 	app_id string,
 	content_type string,
-	intent content.Intent,
+	intent types.Intent,
 ) (int32, error) {
 	var _result int32
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWapPushManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWapPushManager, MethodIWapPushManagerProcessMessage)
@@ -70,7 +74,7 @@ func (p *WapPushManagerProxy) ProcessMessage(
 		_data.WriteString16(app_id)
 		_data.WriteString16(content_type)
 		_data.WriteInt32(1)
-		if _err := intent.MarshalParcel(_data); _err != nil {
+		if _err := intent.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -83,7 +87,7 @@ func (p *WapPushManagerProxy) ProcessMessage(
 				_data.WriteString16(content_type)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := intent.MarshalParcel(_data); _err != nil {
+				if _err := intent.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -100,6 +104,11 @@ func (p *WapPushManagerProxy) ProcessMessage(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -109,6 +118,7 @@ func (p *WapPushManagerProxy) ProcessMessage(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -185,6 +195,7 @@ func (p *WapPushManagerProxy) AddPackage(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -261,6 +272,7 @@ func (p *WapPushManagerProxy) UpdatePackage(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -322,6 +334,7 @@ func (p *WapPushManagerProxy) DeletePackage(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -357,7 +370,7 @@ func (s *WapPushManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		var _arg_intent content.Intent
+		var _arg_intent types.Intent
 		{
 			_nullInd, _err := _data.ReadInt32()
 			if _err != nil {
@@ -371,12 +384,23 @@ func (s *WapPushManagerStub) OnTransaction(
 		}
 		_result, _err := s.Impl.ProcessMessage(ctx, _arg_app_id, _arg_content_type, _arg_intent)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIWapPushManagerAddPackage:
 		_arg_x_app_id, _err := _data.ReadString16()
@@ -489,7 +513,7 @@ func (s *WapPushManagerStub) OnTransaction(
 // provide to NewWapPushManagerStub. It contains only the business methods,
 // without AsBinder (which is provided by the stub itself).
 type IWapPushManagerServer interface {
-	ProcessMessage(ctx context.Context, app_id string, content_type string, intent content.Intent) (int32, error)
+	ProcessMessage(ctx context.Context, app_id string, content_type string, intent types.Intent) (int32, error)
 	AddPackage(ctx context.Context, x_app_id string, content_type string, package_name string, class_name string, app_type int32, need_signature bool, further_processing bool) (bool, error)
 	UpdatePackage(ctx context.Context, x_app_id string, content_type string, package_name string, class_name string, app_type int32, need_signature bool, further_processing bool) (bool, error)
 	DeletePackage(ctx context.Context, x_app_id string, content_type string, package_name string, class_name string) (bool, error)
@@ -508,7 +532,7 @@ func (w *wapPushManagerStubWrapper) ProcessMessage(
 	ctx context.Context,
 	app_id string,
 	content_type string,
-	intent content.Intent,
+	intent types.Intent,
 ) (int32, error) {
 	return w.impl.ProcessMessage(ctx, app_id, content_type, intent)
 }

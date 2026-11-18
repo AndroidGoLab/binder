@@ -110,6 +110,7 @@ func (p *OptionsServiceProxy) GetVersion(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -121,6 +122,10 @@ func (p *OptionsServiceProxy) AddListener(
 ) (common.StatusCode, error) {
 	var _result common.StatusCode
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIOptionsService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOptionsService, MethodIOptionsServiceAddListener)
@@ -131,9 +136,11 @@ func (p *OptionsServiceProxy) AddListener(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(optionsServiceHandle)
-		binder.WriteBinderToParcel(ctx, _data, optionsListener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(optionsListener), p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 		_data.WriteInt32(1)
-		if _err := optionsServiceListenerHdl.MarshalParcel(_data); _err != nil {
+		if _err := optionsServiceListenerHdl.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -143,10 +150,12 @@ func (p *OptionsServiceProxy) AddListener(
 			case 0:
 				_data.WriteInt32(optionsServiceHandle)
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, optionsListener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(optionsListener), p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			case 2:
 				_data.WriteInt32(1)
-				if _err := optionsServiceListenerHdl.MarshalParcel(_data); _err != nil {
+				if _err := optionsServiceListenerHdl.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -163,9 +172,24 @@ func (p *OptionsServiceProxy) AddListener(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
+	}
+
+	_nullIndicator, _err := _reply.ReadInt32()
+	if _err != nil {
+		return _result, _err
+	}
+	if _nullIndicator != 0 {
+		if _err = _result.UnmarshalParcel(_reply); _err != nil {
+			return _result, _err
+		}
 	}
 	{
 		_nullInd, _err := _reply.ReadInt32()
@@ -179,15 +203,6 @@ func (p *OptionsServiceProxy) AddListener(
 		}
 	}
 
-	_nullIndicator, _err := _reply.ReadInt32()
-	if _err != nil {
-		return _result, _err
-	}
-	if _nullIndicator != 0 {
-		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
-		}
-	}
 	return _result, nil
 }
 
@@ -208,7 +223,7 @@ func (p *OptionsServiceProxy) RemoveListener(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(optionsServiceHandle)
 		_data.WriteInt32(1)
-		if _err := optionsServiceListenerHdl.MarshalParcel(_data); _err != nil {
+		if _err := optionsServiceListenerHdl.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -219,7 +234,7 @@ func (p *OptionsServiceProxy) RemoveListener(
 				_data.WriteInt32(optionsServiceHandle)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := optionsServiceListenerHdl.MarshalParcel(_data); _err != nil {
+				if _err := optionsServiceListenerHdl.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -250,6 +265,7 @@ func (p *OptionsServiceProxy) RemoveListener(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -272,7 +288,7 @@ func (p *OptionsServiceProxy) SetMyInfo(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(optionsServiceHandle)
 		_data.WriteInt32(1)
-		if _err := capInfo.MarshalParcel(_data); _err != nil {
+		if _err := capInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(reqUserData)
@@ -284,7 +300,7 @@ func (p *OptionsServiceProxy) SetMyInfo(
 				_data.WriteInt32(optionsServiceHandle)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := capInfo.MarshalParcel(_data); _err != nil {
+				if _err := capInfo.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 2:
@@ -317,6 +333,7 @@ func (p *OptionsServiceProxy) SetMyInfo(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -373,6 +390,7 @@ func (p *OptionsServiceProxy) GetMyInfo(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -434,6 +452,7 @@ func (p *OptionsServiceProxy) GetContactCap(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -509,6 +528,7 @@ func (p *OptionsServiceProxy) GetContactListCap(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -540,7 +560,7 @@ func (p *OptionsServiceProxy) ResponseIncomingOptions(
 		_data.WriteInt32(sipResponseCode)
 		_data.WriteString16(reasonPhrase)
 		_data.WriteInt32(1)
-		if _err := capInfo.MarshalParcel(_data); _err != nil {
+		if _err := capInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteBool(bContactInBL)
@@ -558,7 +578,7 @@ func (p *OptionsServiceProxy) ResponseIncomingOptions(
 				_data.WriteString16(reasonPhrase)
 			case 4:
 				_data.WriteInt32(1)
-				if _err := capInfo.MarshalParcel(_data); _err != nil {
+				if _err := capInfo.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 5:
@@ -591,6 +611,7 @@ func (p *OptionsServiceProxy) ResponseIncomingOptions(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -630,7 +651,7 @@ func (s *OptionsServiceStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -641,11 +662,13 @@ func (s *OptionsServiceStub) OnTransaction(
 		}
 		var _arg_optionsListener IOptionsListener
 		{
-			_optionsListenerHandle, _err := _data.ReadStrongBinder()
+			_optionsListenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_optionsListener = NewOptionsListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _optionsListenerHandle))
+			if _optionsListenerBinder != nil {
+				_arg_optionsListener = NewOptionsListenerProxy(_optionsListenerBinder)
+			}
 		}
 		var _arg_optionsServiceListenerHdl common.UceLong
 		{
@@ -661,19 +684,30 @@ func (s *OptionsServiceStub) OnTransaction(
 		}
 		_result, _err := s.Impl.AddListener(ctx, _arg_optionsServiceHandle, _arg_optionsListener, _arg_optionsServiceListenerHdl)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		_reply.WriteInt32(1)
-		if _err := _arg_optionsServiceListenerHdl.MarshalParcel(_reply); _err != nil {
+		if _err := _arg_optionsServiceListenerHdl.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIOptionsServiceRemoveListener:
 		_arg_optionsServiceHandle, _err := _data.ReadInt32()
@@ -700,7 +734,7 @@ func (s *OptionsServiceStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -733,7 +767,7 @@ func (s *OptionsServiceStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -754,7 +788,7 @@ func (s *OptionsServiceStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -779,7 +813,7 @@ func (s *OptionsServiceStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -819,7 +853,7 @@ func (s *OptionsServiceStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -864,7 +898,7 @@ func (s *OptionsServiceStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil

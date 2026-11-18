@@ -43,7 +43,7 @@ const (
 
 type IRecentsAnimationController interface {
 	AsBinder() binder.IBinder
-	ScreenshotTask(ctx context.Context, taskId int32) (WindowManagerTaskSnapshot, error)
+	ScreenshotTask(ctx context.Context, taskId int32) (window.TaskSnapshot, error)
 	SetFinishTaskTransaction(ctx context.Context, taskId int32, finishTransaction window.PictureInPictureSurfaceTransaction, overlay SurfaceControl) error
 	Finish(ctx context.Context, moveHomeToTop bool, sendUserLeaveHint bool, finishCb os.IResultReceiver) error
 	SetInputConsumerEnabled(ctx context.Context, enabled bool) error
@@ -75,8 +75,8 @@ var _ IRecentsAnimationController = (*RecentsAnimationControllerProxy)(nil)
 func (p *RecentsAnimationControllerProxy) ScreenshotTask(
 	ctx context.Context,
 	taskId int32,
-) (WindowManagerTaskSnapshot, error) {
-	var _result WindowManagerTaskSnapshot
+) (window.TaskSnapshot, error) {
+	var _result window.TaskSnapshot
 	_data := parcel.New()
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIRecentsAnimationController)
@@ -120,6 +120,7 @@ func (p *RecentsAnimationControllerProxy) ScreenshotTask(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -141,11 +142,11 @@ func (p *RecentsAnimationControllerProxy) SetFinishTaskTransaction(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(taskId)
 		_data.WriteInt32(1)
-		if _err := finishTransaction.MarshalParcel(_data); _err != nil {
+		if _err := finishTransaction.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := overlay.MarshalParcel(_data); _err != nil {
+		if _err := overlay.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -156,12 +157,12 @@ func (p *RecentsAnimationControllerProxy) SetFinishTaskTransaction(
 				_data.WriteInt32(taskId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := finishTransaction.MarshalParcel(_data); _err != nil {
+				if _err := finishTransaction.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
 				_data.WriteInt32(1)
-				if _err := overlay.MarshalParcel(_data); _err != nil {
+				if _err := overlay.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -193,6 +194,10 @@ func (p *RecentsAnimationControllerProxy) Finish(
 	finishCb os.IResultReceiver,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIRecentsAnimationController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRecentsAnimationController, MethodIRecentsAnimationControllerFinish)
@@ -204,7 +209,9 @@ func (p *RecentsAnimationControllerProxy) Finish(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(moveHomeToTop)
 		_data.WriteBool(sendUserLeaveHint)
-		binder.WriteBinderToParcel(ctx, _data, finishCb.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(finishCb), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -214,7 +221,9 @@ func (p *RecentsAnimationControllerProxy) Finish(
 			case 1:
 				_data.WriteBool(sendUserLeaveHint)
 			case 2:
-				binder.WriteBinderToParcel(ctx, _data, finishCb.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(finishCb), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -229,6 +238,11 @@ func (p *RecentsAnimationControllerProxy) Finish(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -474,6 +488,7 @@ func (p *RecentsAnimationControllerProxy) RemoveTask(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -595,7 +610,7 @@ func (s *RecentsAnimationControllerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -647,19 +662,32 @@ func (s *RecentsAnimationControllerStub) OnTransaction(
 		}
 		var _arg_finishCb os.IResultReceiver
 		{
-			_finishCbHandle, _err := _data.ReadStrongBinder()
+			_finishCbBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_finishCb = os.NewResultReceiverProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _finishCbHandle))
+			if _finishCbBinder != nil {
+				_arg_finishCb = os.NewResultReceiverProxy(_finishCbBinder)
+			}
 		}
 		_err = s.Impl.Finish(ctx, _arg_moveHomeToTop, _arg_sendUserLeaveHint, _arg_finishCb)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIRecentsAnimationControllerSetInputConsumerEnabled:
 		_arg_enabled, _err := _data.ReadBool()
@@ -775,7 +803,7 @@ func (s *RecentsAnimationControllerStub) OnTransaction(
 // provide to NewRecentsAnimationControllerStub. It contains only the business methods,
 // without AsBinder (which is provided by the stub itself).
 type IRecentsAnimationControllerServer interface {
-	ScreenshotTask(ctx context.Context, taskId int32) (WindowManagerTaskSnapshot, error)
+	ScreenshotTask(ctx context.Context, taskId int32) (window.TaskSnapshot, error)
 	SetFinishTaskTransaction(ctx context.Context, taskId int32, finishTransaction window.PictureInPictureSurfaceTransaction, overlay SurfaceControl) error
 	Finish(ctx context.Context, moveHomeToTop bool, sendUserLeaveHint bool, finishCb os.IResultReceiver) error
 	SetInputConsumerEnabled(ctx context.Context, enabled bool) error
@@ -800,7 +828,7 @@ func (w *recentsAnimationControllerStubWrapper) AsBinder() binder.IBinder {
 func (w *recentsAnimationControllerStubWrapper) ScreenshotTask(
 	ctx context.Context,
 	taskId int32,
-) (WindowManagerTaskSnapshot, error) {
+) (window.TaskSnapshot, error) {
 	return w.impl.ScreenshotTask(ctx, taskId)
 }
 

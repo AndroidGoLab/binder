@@ -3,7 +3,7 @@ package location
 import (
 	"context"
 	"fmt"
-	hardwareLocation "github.com/AndroidGoLab/binder/android/hardware/location"
+	types "github.com/AndroidGoLab/binder/android/hardware/location/types"
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -22,7 +22,7 @@ const (
 
 type IGeofenceProvider interface {
 	AsBinder() binder.IBinder
-	SetGeofenceHardware(ctx context.Context, proxy hardwareLocation.IGeofenceHardware) error
+	SetGeofenceHardware(ctx context.Context, proxy types.IGeofenceHardware) error
 }
 
 type GeofenceProviderProxy struct {
@@ -43,9 +43,13 @@ var _ IGeofenceProvider = (*GeofenceProviderProxy)(nil)
 
 func (p *GeofenceProviderProxy) SetGeofenceHardware(
 	ctx context.Context,
-	proxy hardwareLocation.IGeofenceHardware,
+	proxy types.IGeofenceHardware,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIGeofenceProvider)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGeofenceProvider, MethodIGeofenceProviderSetGeofenceHardware)
@@ -53,13 +57,17 @@ func (p *GeofenceProviderProxy) SetGeofenceHardware(
 		"Landroid/hardware/location/IGeofenceHardware;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, proxy.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(proxy), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, proxy.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(proxy), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -97,13 +105,15 @@ func (s *GeofenceProviderStub) OnTransaction(
 
 	switch code {
 	case TransactionIGeofenceProviderSetGeofenceHardware:
-		var _arg_proxy hardwareLocation.IGeofenceHardware
+		var _arg_proxy types.IGeofenceHardware
 		{
-			_proxyHandle, _err := _data.ReadStrongBinder()
+			_proxyBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_proxy = hardwareLocation.NewGeofenceHardwareProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _proxyHandle))
+			if _proxyBinder != nil {
+				_arg_proxy = types.NewGeofenceHardwareProxy(_proxyBinder)
+			}
 		}
 		_err := s.Impl.SetGeofenceHardware(ctx, _arg_proxy)
 		return nil, _err
@@ -116,7 +126,7 @@ func (s *GeofenceProviderStub) OnTransaction(
 // provide to NewGeofenceProviderStub. It contains only the business methods,
 // without AsBinder (which is provided by the stub itself).
 type IGeofenceProviderServer interface {
-	SetGeofenceHardware(ctx context.Context, proxy hardwareLocation.IGeofenceHardware) error
+	SetGeofenceHardware(ctx context.Context, proxy types.IGeofenceHardware) error
 }
 
 type geofenceProviderStubWrapper struct {
@@ -130,7 +140,7 @@ func (w *geofenceProviderStubWrapper) AsBinder() binder.IBinder {
 
 func (w *geofenceProviderStubWrapper) SetGeofenceHardware(
 	ctx context.Context,
-	proxy hardwareLocation.IGeofenceHardware,
+	proxy types.IGeofenceHardware,
 ) error {
 	return w.impl.SetGeofenceHardware(ctx, proxy)
 }

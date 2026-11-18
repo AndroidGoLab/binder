@@ -1,6 +1,7 @@
 package app
 
 import (
+	"context"
 	types "github.com/AndroidGoLab/binder/android/content/types"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -17,6 +18,7 @@ type ResultInfo struct {
 var _ parcel.Parcelable = (*ResultInfo)(nil)
 
 func (s *ResultInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteString16(s.ResultWho)
@@ -24,13 +26,15 @@ func (s *ResultInfo) MarshalParcel(
 	p.WriteInt32(s.ResultCode)
 	if s.Data != nil {
 		p.WriteInt32(1)
-		if _err := s.Data.MarshalParcel(p); _err != nil {
+		if _err := s.Data.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {
 		p.WriteInt32(0)
 	}
-	p.WriteNullStrongBinder() // null CallerToken
+	if _err := p.WriteBinderReference(ctx, parcel.BinderReference{}); _err != nil {
+		return _err
+	}
 	return nil
 }
 
@@ -62,7 +66,7 @@ func (s *ResultInfo) UnmarshalParcel(
 			}
 		}
 	}
-	if _, _, _binderErr := p.ReadNullableStrongBinder(); _binderErr != nil {
+	if _, _binderErr := p.ReadBinderReference(); _binderErr != nil {
 		return _binderErr
 	}
 	return nil

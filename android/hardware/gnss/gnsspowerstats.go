@@ -1,6 +1,7 @@
 package gnss
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -19,11 +20,12 @@ type GnssPowerStats struct {
 var _ parcel.Parcelable = (*GnssPowerStats)(nil)
 
 func (s *GnssPowerStats) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.ElapsedRealtime.MarshalParcel(p); _err != nil {
+	if _err := s.ElapsedRealtime.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteFloat64(s.TotalEnergyMilliJoule)

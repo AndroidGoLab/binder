@@ -1,6 +1,7 @@
 package net
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -13,9 +14,10 @@ type ScoredNetwork struct {
 var _ parcel.Parcelable = (*ScoredNetwork)(nil)
 
 func (s *ScoredNetwork) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
-	if _err := s.NetworkKey.MarshalParcel(p); _err != nil {
+	if _err := s.NetworkKey.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(0)  // placeholder (byte)1

@@ -1,6 +1,7 @@
 package telecom
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -12,6 +13,7 @@ type ConnectionCallFilteringCompletionInfo struct {
 var _ parcel.Parcelable = (*ConnectionCallFilteringCompletionInfo)(nil)
 
 func (s *ConnectionCallFilteringCompletionInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

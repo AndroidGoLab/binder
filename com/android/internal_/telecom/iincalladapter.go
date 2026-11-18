@@ -195,7 +195,7 @@ func (p *InCallAdapterProxy) DeflectCall(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callId)
 		_data.WriteInt32(1)
-		if _err := address.MarshalParcel(_data); _err != nil {
+		if _err := address.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -206,7 +206,7 @@ func (p *InCallAdapterProxy) DeflectCall(
 				_data.WriteString16(callId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := address.MarshalParcel(_data); _err != nil {
+				if _err := address.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -319,7 +319,7 @@ func (p *InCallAdapterProxy) TransferCall(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callId)
 		_data.WriteInt32(1)
-		if _err := targetNumber.MarshalParcel(_data); _err != nil {
+		if _err := targetNumber.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteBool(isConfirmationRequired)
@@ -331,7 +331,7 @@ func (p *InCallAdapterProxy) TransferCall(
 				_data.WriteString16(callId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := targetNumber.MarshalParcel(_data); _err != nil {
+				if _err := targetNumber.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
@@ -557,6 +557,10 @@ func (p *InCallAdapterProxy) RequestCallEndpointChange(
 	callback os.ResultReceiver,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInCallAdapter)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInCallAdapter, MethodIInCallAdapterRequestCallEndpointChange)
@@ -566,11 +570,11 @@ func (p *InCallAdapterProxy) RequestCallEndpointChange(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := endpoint.MarshalParcel(_data); _err != nil {
+		if _err := endpoint.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := callback.MarshalParcel(_data); _err != nil {
+		if _err := callback.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -579,12 +583,12 @@ func (p *InCallAdapterProxy) RequestCallEndpointChange(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := endpoint.MarshalParcel(_data); _err != nil {
+				if _err := endpoint.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := callback.MarshalParcel(_data); _err != nil {
+				if _err := callback.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -793,7 +797,7 @@ func (p *InCallAdapterProxy) PhoneAccountSelected(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callId)
 		_data.WriteInt32(1)
-		if _err := accountHandle.MarshalParcel(_data); _err != nil {
+		if _err := accountHandle.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteBool(setDefault)
@@ -805,7 +809,7 @@ func (p *InCallAdapterProxy) PhoneAccountSelected(
 				_data.WriteString16(callId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := accountHandle.MarshalParcel(_data); _err != nil {
+				if _err := accountHandle.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
@@ -977,7 +981,7 @@ func (p *InCallAdapterProxy) AddConferenceParticipants(
 			_data.WriteInt32(int32(len(participants)))
 			for _, _item := range participants {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -995,7 +999,7 @@ func (p *InCallAdapterProxy) AddConferenceParticipants(
 					_data.WriteInt32(int32(len(participants)))
 					for _, _item := range participants {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -1115,7 +1119,7 @@ func (p *InCallAdapterProxy) SendCallEvent(
 		_data.WriteString16(event)
 		_data.WriteInt32(targetSdkVer)
 		_data.WriteInt32(1)
-		if _err := extras.MarshalParcel(_data); _err != nil {
+		if _err := extras.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -1130,7 +1134,7 @@ func (p *InCallAdapterProxy) SendCallEvent(
 				_data.WriteInt32(targetSdkVer)
 			case 3:
 				_data.WriteInt32(1)
-				if _err := extras.MarshalParcel(_data); _err != nil {
+				if _err := extras.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1162,7 +1166,7 @@ func (p *InCallAdapterProxy) PutExtras(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callId)
 		_data.WriteInt32(1)
-		if _err := extras.MarshalParcel(_data); _err != nil {
+		if _err := extras.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -1173,7 +1177,7 @@ func (p *InCallAdapterProxy) PutExtras(
 				_data.WriteString16(callId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := extras.MarshalParcel(_data); _err != nil {
+				if _err := extras.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1403,12 +1407,12 @@ func (p *InCallAdapterProxy) HandoverTo(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callId)
 		_data.WriteInt32(1)
-		if _err := destAcct.MarshalParcel(_data); _err != nil {
+		if _err := destAcct.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(videoState)
 		_data.WriteInt32(1)
-		if _err := extras.MarshalParcel(_data); _err != nil {
+		if _err := extras.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -1419,14 +1423,14 @@ func (p *InCallAdapterProxy) HandoverTo(
 				_data.WriteString16(callId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := destAcct.MarshalParcel(_data); _err != nil {
+				if _err := destAcct.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
 				_data.WriteInt32(videoState)
 			case 3:
 				_data.WriteInt32(1)
-				if _err := extras.MarshalParcel(_data); _err != nil {
+				if _err := extras.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}

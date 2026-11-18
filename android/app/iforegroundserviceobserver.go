@@ -48,6 +48,10 @@ func (p *ForegroundServiceObserverProxy) OnForegroundStateChanged(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIForegroundServiceObserver)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIForegroundServiceObserver, MethodIForegroundServiceObserverOnForegroundStateChanged)
@@ -58,7 +62,9 @@ func (p *ForegroundServiceObserverProxy) OnForegroundStateChanged(
 		"Z",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, serviceToken, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, serviceToken, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteString16(packageName)
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteBool(isForeground)
@@ -67,7 +73,9 @@ func (p *ForegroundServiceObserverProxy) OnForegroundStateChanged(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, serviceToken, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, serviceToken, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteString16(packageName)
 			case 2:
@@ -113,11 +121,11 @@ func (s *ForegroundServiceObserverStub) OnTransaction(
 	case TransactionIForegroundServiceObserverOnForegroundStateChanged:
 		var _arg_serviceToken binder.IBinder
 		{
-			_serviceTokenHandle, _err := _data.ReadStrongBinder()
+			_serviceTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_serviceToken = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _serviceTokenHandle)
+			_arg_serviceToken = _serviceTokenBinder
 		}
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {

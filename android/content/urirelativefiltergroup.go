@@ -1,6 +1,7 @@
 package content
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -13,6 +14,7 @@ type UriRelativeFilterGroup struct {
 var _ parcel.Parcelable = (*UriRelativeFilterGroup)(nil)
 
 func (s *UriRelativeFilterGroup) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.Action)

@@ -66,6 +66,10 @@ func (p *NfcAdapterExtrasProxy) Open(
 ) (os.Bundle, error) {
 	var _result os.Bundle
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorINfcAdapterExtras)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINfcAdapterExtras, MethodINfcAdapterExtrasOpen)
@@ -75,7 +79,9 @@ func (p *NfcAdapterExtrasProxy) Open(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(pkg)
-		binder.WriteBinderToParcel(ctx, _data, b, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, b, p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -83,7 +89,9 @@ func (p *NfcAdapterExtrasProxy) Open(
 			case 0:
 				_data.WriteString16(pkg)
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, b, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, b, p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -98,6 +106,11 @@ func (p *NfcAdapterExtrasProxy) Open(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -112,6 +125,7 @@ func (p *NfcAdapterExtrasProxy) Open(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -122,6 +136,10 @@ func (p *NfcAdapterExtrasProxy) Close(
 ) (os.Bundle, error) {
 	var _result os.Bundle
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorINfcAdapterExtras)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINfcAdapterExtras, MethodINfcAdapterExtrasClose)
@@ -131,7 +149,9 @@ func (p *NfcAdapterExtrasProxy) Close(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(pkg)
-		binder.WriteBinderToParcel(ctx, _data, b, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, b, p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -139,7 +159,9 @@ func (p *NfcAdapterExtrasProxy) Close(
 			case 0:
 				_data.WriteString16(pkg)
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, b, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, b, p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -154,6 +176,11 @@ func (p *NfcAdapterExtrasProxy) Close(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -168,6 +195,7 @@ func (p *NfcAdapterExtrasProxy) Close(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -224,6 +252,7 @@ func (p *NfcAdapterExtrasProxy) Transceive(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -270,6 +299,7 @@ func (p *NfcAdapterExtrasProxy) GetCardEmulationRoute(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -408,6 +438,7 @@ func (p *NfcAdapterExtrasProxy) GetDriverName(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -441,23 +472,34 @@ func (s *NfcAdapterExtrasStub) OnTransaction(
 		}
 		var _arg_b binder.IBinder
 		{
-			_bHandle, _err := _data.ReadStrongBinder()
+			_bBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_b = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _bHandle)
+			_arg_b = _bBinder
 		}
 		_result, _err := s.Impl.Open(ctx, _arg_pkg, _arg_b)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionINfcAdapterExtrasClose:
 		_arg_pkg, _err := _data.ReadString16()
@@ -466,23 +508,34 @@ func (s *NfcAdapterExtrasStub) OnTransaction(
 		}
 		var _arg_b binder.IBinder
 		{
-			_bHandle, _err := _data.ReadStrongBinder()
+			_bBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_b = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _bHandle)
+			_arg_b = _bBinder
 		}
 		_result, _err := s.Impl.Close(ctx, _arg_pkg, _arg_b)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionINfcAdapterExtrasTransceive:
 		_arg_pkg, _err := _data.ReadString16()
@@ -505,7 +558,7 @@ func (s *NfcAdapterExtrasStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil

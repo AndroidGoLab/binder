@@ -1,6 +1,7 @@
 package hardware
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -32,6 +33,7 @@ type CameraSessionStats struct {
 var _ parcel.Parcelable = (*CameraSessionStats)(nil)
 
 func (s *CameraSessionStats) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteString16(s.CameraId)
@@ -54,7 +56,7 @@ func (s *CameraSessionStats) MarshalParcel(
 	p.WriteBool(s.UsedUltraWide)
 	p.WriteBool(s.UsedZoomOverride)
 	p.WriteInt32(s.SessionIndex)
-	if _err := s.CameraExtensionSessionStats.MarshalParcel(p); _err != nil {
+	if _err := s.CameraExtensionSessionStats.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	return nil

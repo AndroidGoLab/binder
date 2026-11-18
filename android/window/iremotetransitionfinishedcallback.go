@@ -47,20 +47,24 @@ func (p *RemoteTransitionFinishedCallbackProxy) OnTransitionFinished(
 	sct types.SurfaceControlTransaction,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIRemoteTransitionFinishedCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRemoteTransitionFinishedCallback, MethodIRemoteTransitionFinishedCallbackOnTransitionFinished)
 	_compiledDescs := []string{
 		"Landroid/window/WindowContainerTransaction;",
-		"LSurfaceControl/Transaction;",
+		"Landroid/view/SurfaceControl$Transaction;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := wct.MarshalParcel(_data); _err != nil {
+		if _err := wct.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := sct.MarshalParcel(_data); _err != nil {
+		if _err := sct.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -69,12 +73,12 @@ func (p *RemoteTransitionFinishedCallbackProxy) OnTransitionFinished(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := wct.MarshalParcel(_data); _err != nil {
+				if _err := wct.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := sct.MarshalParcel(_data); _err != nil {
+				if _err := sct.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -91,6 +95,11 @@ func (p *RemoteTransitionFinishedCallbackProxy) OnTransitionFinished(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -149,11 +158,22 @@ func (s *RemoteTransitionFinishedCallbackStub) OnTransaction(
 		}
 		_err := s.Impl.OnTransitionFinished(ctx, _arg_wct, _arg_sct)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

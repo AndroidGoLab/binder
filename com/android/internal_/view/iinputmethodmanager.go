@@ -150,6 +150,10 @@ func (p *InputMethodManagerProxy) AddClient(
 	untrustedDisplayId int32,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInputMethodManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerAddClient)
@@ -159,17 +163,25 @@ func (p *InputMethodManagerProxy) AddClient(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, client.AsBinder(), p.Remote.Transport())
-		binder.WriteBinderToParcel(ctx, _data, inputmethod.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
+			return _err
+		}
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(inputmethod), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(untrustedDisplayId)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, client.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, inputmethod.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(inputmethod), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 2:
 				_data.WriteInt32(untrustedDisplayId)
 			}
@@ -186,6 +198,11 @@ func (p *InputMethodManagerProxy) AddClient(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -200,6 +217,10 @@ func (p *InputMethodManagerProxy) GetCurrentInputMethodInfoAsUser(
 	var _result viewInputmethod.InputMethodInfo
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInputMethodManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerGetCurrentInputMethodInfoAsUser)
@@ -228,6 +249,11 @@ func (p *InputMethodManagerProxy) GetCurrentInputMethodInfoAsUser(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -242,6 +268,7 @@ func (p *InputMethodManagerProxy) GetCurrentInputMethodInfoAsUser(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -252,6 +279,10 @@ func (p *InputMethodManagerProxy) GetInputMethodList(
 	var _result []viewInputmethod.InputMethodInfo
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInputMethodManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerGetInputMethodList)
@@ -284,6 +315,11 @@ func (p *InputMethodManagerProxy) GetInputMethodList(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -311,6 +347,7 @@ func (p *InputMethodManagerProxy) GetInputMethodList(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -320,6 +357,10 @@ func (p *InputMethodManagerProxy) GetEnabledInputMethodList(
 	var _result []viewInputmethod.InputMethodInfo
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInputMethodManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerGetEnabledInputMethodList)
@@ -348,6 +389,11 @@ func (p *InputMethodManagerProxy) GetEnabledInputMethodList(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -375,6 +421,7 @@ func (p *InputMethodManagerProxy) GetEnabledInputMethodList(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -386,6 +433,10 @@ func (p *InputMethodManagerProxy) GetEnabledInputMethodSubtypeList(
 	var _result []viewInputmethod.InputMethodSubtype
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInputMethodManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerGetEnabledInputMethodSubtypeList)
@@ -422,6 +473,11 @@ func (p *InputMethodManagerProxy) GetEnabledInputMethodSubtypeList(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -449,6 +505,7 @@ func (p *InputMethodManagerProxy) GetEnabledInputMethodSubtypeList(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -458,6 +515,10 @@ func (p *InputMethodManagerProxy) GetLastInputMethodSubtype(
 	var _result viewInputmethod.InputMethodSubtype
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInputMethodManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerGetLastInputMethodSubtype)
@@ -486,6 +547,11 @@ func (p *InputMethodManagerProxy) GetLastInputMethodSubtype(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -500,6 +566,7 @@ func (p *InputMethodManagerProxy) GetLastInputMethodSubtype(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -515,30 +582,38 @@ func (p *InputMethodManagerProxy) ShowSoftInput(
 ) (bool, error) {
 	var _result bool
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInputMethodManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerShowSoftInput)
 	_compiledDescs := []string{
 		"Lcom/android/internal/inputmethod/IInputMethodClient;",
 		"Landroid/os/IBinder;",
-		"LImeTracker/Token;",
+		"Landroid/view/inputmethod/ImeTracker$Token;",
 		"I",
 		"I",
 		"Landroid/os/ResultReceiver;",
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, client.AsBinder(), p.Remote.Transport())
-		binder.WriteBinderToParcel(ctx, _data, windowToken, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
+		if _err := binder.WriteBinderToParcel(ctx, _data, windowToken, p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 		_data.WriteInt32(1)
-		if _err := statsToken.MarshalParcel(_data); _err != nil {
+		if _err := statsToken.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(flags)
 		_data.WriteInt32(lastClickToolType)
 		if resultReceiver != nil {
 			_data.WriteInt32(1)
-			if _err := (*resultReceiver).MarshalParcel(_data); _err != nil {
+			if _err := (*resultReceiver).MarshalParcel(ctx, _data); _err != nil {
 				return _result, _err
 			}
 		} else {
@@ -550,12 +625,16 @@ func (p *InputMethodManagerProxy) ShowSoftInput(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, client.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, windowToken, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, windowToken, p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			case 2:
 				_data.WriteInt32(1)
-				if _err := statsToken.MarshalParcel(_data); _err != nil {
+				if _err := statsToken.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 3:
@@ -565,7 +644,7 @@ func (p *InputMethodManagerProxy) ShowSoftInput(
 			case 5:
 				if resultReceiver != nil {
 					_data.WriteInt32(1)
-					if _err := (*resultReceiver).MarshalParcel(_data); _err != nil {
+					if _err := (*resultReceiver).MarshalParcel(ctx, _data); _err != nil {
 						return _result, _err
 					}
 				} else {
@@ -587,6 +666,11 @@ func (p *InputMethodManagerProxy) ShowSoftInput(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -596,6 +680,7 @@ func (p *InputMethodManagerProxy) ShowSoftInput(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -610,28 +695,36 @@ func (p *InputMethodManagerProxy) HideSoftInput(
 ) (bool, error) {
 	var _result bool
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInputMethodManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerHideSoftInput)
 	_compiledDescs := []string{
 		"Lcom/android/internal/inputmethod/IInputMethodClient;",
 		"Landroid/os/IBinder;",
-		"LImeTracker/Token;",
+		"Landroid/view/inputmethod/ImeTracker$Token;",
 		"I",
 		"Landroid/os/ResultReceiver;",
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, client.AsBinder(), p.Remote.Transport())
-		binder.WriteBinderToParcel(ctx, _data, windowToken, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
+		if _err := binder.WriteBinderToParcel(ctx, _data, windowToken, p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 		_data.WriteInt32(1)
-		if _err := statsToken.MarshalParcel(_data); _err != nil {
+		if _err := statsToken.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(flags)
 		if resultReceiver != nil {
 			_data.WriteInt32(1)
-			if _err := (*resultReceiver).MarshalParcel(_data); _err != nil {
+			if _err := (*resultReceiver).MarshalParcel(ctx, _data); _err != nil {
 				return _result, _err
 			}
 		} else {
@@ -643,12 +736,16 @@ func (p *InputMethodManagerProxy) HideSoftInput(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, client.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, windowToken, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, windowToken, p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			case 2:
 				_data.WriteInt32(1)
-				if _err := statsToken.MarshalParcel(_data); _err != nil {
+				if _err := statsToken.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 3:
@@ -656,7 +753,7 @@ func (p *InputMethodManagerProxy) HideSoftInput(
 			case 4:
 				if resultReceiver != nil {
 					_data.WriteInt32(1)
-					if _err := (*resultReceiver).MarshalParcel(_data); _err != nil {
+					if _err := (*resultReceiver).MarshalParcel(ctx, _data); _err != nil {
 						return _result, _err
 					}
 				} else {
@@ -678,6 +775,11 @@ func (p *InputMethodManagerProxy) HideSoftInput(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -687,6 +789,7 @@ func (p *InputMethodManagerProxy) HideSoftInput(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -732,6 +835,10 @@ func (p *InputMethodManagerProxy) StartInputOrWindowGainedFocus(
 	var _result internalInputmethod.InputBindResult
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInputMethodManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerStartInputOrWindowGainedFocus)
@@ -751,25 +858,33 @@ func (p *InputMethodManagerProxy) StartInputOrWindowGainedFocus(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(startInputReason)
-		binder.WriteBinderToParcel(ctx, _data, client.AsBinder(), p.Remote.Transport())
-		binder.WriteBinderToParcel(ctx, _data, windowToken, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
+		if _err := binder.WriteBinderToParcel(ctx, _data, windowToken, p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 		_data.WriteInt32(startInputFlags)
 		_data.WriteInt32(softInputMode)
 		_data.WriteInt32(windowFlags)
 		if editorInfo != nil {
 			_data.WriteInt32(1)
-			if _err := (*editorInfo).MarshalParcel(_data); _err != nil {
+			if _err := (*editorInfo).MarshalParcel(ctx, _data); _err != nil {
 				return _result, _err
 			}
 		} else {
 			_data.WriteInt32(-1)
 		}
-		binder.WriteBinderToParcel(ctx, _data, inputConnection.AsBinder(), p.Remote.Transport())
-		binder.WriteBinderToParcel(ctx, _data, remoteAccessibilityInputConnection.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(inputConnection), p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(remoteAccessibilityInputConnection), p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 		_data.WriteInt32(unverifiedTargetSdkVersion)
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt32(1)
-		if _err := imeDispatcher.MarshalParcel(_data); _err != nil {
+		if _err := imeDispatcher.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -779,9 +894,13 @@ func (p *InputMethodManagerProxy) StartInputOrWindowGainedFocus(
 			case 0:
 				_data.WriteInt32(startInputReason)
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, client.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			case 2:
-				binder.WriteBinderToParcel(ctx, _data, windowToken, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, windowToken, p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			case 3:
 				_data.WriteInt32(startInputFlags)
 			case 4:
@@ -791,23 +910,27 @@ func (p *InputMethodManagerProxy) StartInputOrWindowGainedFocus(
 			case 6:
 				if editorInfo != nil {
 					_data.WriteInt32(1)
-					if _err := (*editorInfo).MarshalParcel(_data); _err != nil {
+					if _err := (*editorInfo).MarshalParcel(ctx, _data); _err != nil {
 						return _result, _err
 					}
 				} else {
 					_data.WriteInt32(-1)
 				}
 			case 7:
-				binder.WriteBinderToParcel(ctx, _data, inputConnection.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(inputConnection), p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			case 8:
-				binder.WriteBinderToParcel(ctx, _data, remoteAccessibilityInputConnection.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(remoteAccessibilityInputConnection), p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			case 9:
 				_data.WriteInt32(unverifiedTargetSdkVersion)
 			case 10:
 				_data.WriteInt32(_identity.UserID)
 			case 11:
 				_data.WriteInt32(1)
-				if _err := imeDispatcher.MarshalParcel(_data); _err != nil {
+				if _err := imeDispatcher.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -824,6 +947,11 @@ func (p *InputMethodManagerProxy) StartInputOrWindowGainedFocus(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -838,6 +966,7 @@ func (p *InputMethodManagerProxy) StartInputOrWindowGainedFocus(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -858,6 +987,10 @@ func (p *InputMethodManagerProxy) StartInputOrWindowGainedFocusAsync(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInputMethodManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerStartInputOrWindowGainedFocusAsync)
@@ -878,25 +1011,33 @@ func (p *InputMethodManagerProxy) StartInputOrWindowGainedFocusAsync(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(startInputReason)
-		binder.WriteBinderToParcel(ctx, _data, client.AsBinder(), p.Remote.Transport())
-		binder.WriteBinderToParcel(ctx, _data, windowToken, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
+			return _err
+		}
+		if _err := binder.WriteBinderToParcel(ctx, _data, windowToken, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(startInputFlags)
 		_data.WriteInt32(softInputMode)
 		_data.WriteInt32(windowFlags)
 		if editorInfo != nil {
 			_data.WriteInt32(1)
-			if _err := (*editorInfo).MarshalParcel(_data); _err != nil {
+			if _err := (*editorInfo).MarshalParcel(ctx, _data); _err != nil {
 				return _err
 			}
 		} else {
 			_data.WriteInt32(-1)
 		}
-		binder.WriteBinderToParcel(ctx, _data, inputConnection.AsBinder(), p.Remote.Transport())
-		binder.WriteBinderToParcel(ctx, _data, remoteAccessibilityInputConnection.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(inputConnection), p.Remote.Transport()); _err != nil {
+			return _err
+		}
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(remoteAccessibilityInputConnection), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(unverifiedTargetSdkVersion)
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt32(1)
-		if _err := imeDispatcher.MarshalParcel(_data); _err != nil {
+		if _err := imeDispatcher.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(startInputSeq)
@@ -907,9 +1048,13 @@ func (p *InputMethodManagerProxy) StartInputOrWindowGainedFocusAsync(
 			case 0:
 				_data.WriteInt32(startInputReason)
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, client.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 2:
-				binder.WriteBinderToParcel(ctx, _data, windowToken, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, windowToken, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 3:
 				_data.WriteInt32(startInputFlags)
 			case 4:
@@ -919,23 +1064,27 @@ func (p *InputMethodManagerProxy) StartInputOrWindowGainedFocusAsync(
 			case 6:
 				if editorInfo != nil {
 					_data.WriteInt32(1)
-					if _err := (*editorInfo).MarshalParcel(_data); _err != nil {
+					if _err := (*editorInfo).MarshalParcel(ctx, _data); _err != nil {
 						return _err
 					}
 				} else {
 					_data.WriteInt32(-1)
 				}
 			case 7:
-				binder.WriteBinderToParcel(ctx, _data, inputConnection.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(inputConnection), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 8:
-				binder.WriteBinderToParcel(ctx, _data, remoteAccessibilityInputConnection.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(remoteAccessibilityInputConnection), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 9:
 				_data.WriteInt32(unverifiedTargetSdkVersion)
 			case 10:
 				_data.WriteInt32(_identity.UserID)
 			case 11:
 				_data.WriteInt32(1)
-				if _err := imeDispatcher.MarshalParcel(_data); _err != nil {
+				if _err := imeDispatcher.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 12:
@@ -954,6 +1103,11 @@ func (p *InputMethodManagerProxy) StartInputOrWindowGainedFocusAsync(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -968,6 +1122,10 @@ func (p *InputMethodManagerProxy) ShowInputMethodPickerFromClient(
 	auxiliarySubtypeMode int32,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInputMethodManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerShowInputMethodPickerFromClient)
@@ -976,14 +1134,18 @@ func (p *InputMethodManagerProxy) ShowInputMethodPickerFromClient(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, client.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(auxiliarySubtypeMode)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, client.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(auxiliarySubtypeMode)
 			}
@@ -1000,6 +1162,11 @@ func (p *InputMethodManagerProxy) ShowInputMethodPickerFromClient(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1081,6 +1248,7 @@ func (p *InputMethodManagerProxy) IsInputMethodPickerShownForTest(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1090,6 +1258,10 @@ func (p *InputMethodManagerProxy) GetCurrentInputMethodSubtype(
 	var _result viewInputmethod.InputMethodSubtype
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInputMethodManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerGetCurrentInputMethodSubtype)
@@ -1118,6 +1290,11 @@ func (p *InputMethodManagerProxy) GetCurrentInputMethodSubtype(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1132,6 +1309,7 @@ func (p *InputMethodManagerProxy) GetCurrentInputMethodSubtype(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1142,6 +1320,10 @@ func (p *InputMethodManagerProxy) SetAdditionalInputMethodSubtypes(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInputMethodManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerSetAdditionalInputMethodSubtypes)
@@ -1158,7 +1340,7 @@ func (p *InputMethodManagerProxy) SetAdditionalInputMethodSubtypes(
 			_data.WriteInt32(int32(len(subtypes)))
 			for _, _item := range subtypes {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1177,7 +1359,7 @@ func (p *InputMethodManagerProxy) SetAdditionalInputMethodSubtypes(
 					_data.WriteInt32(int32(len(subtypes)))
 					for _, _item := range subtypes {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -1198,6 +1380,11 @@ func (p *InputMethodManagerProxy) SetAdditionalInputMethodSubtypes(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1277,6 +1464,10 @@ func (p *InputMethodManagerProxy) GetInputMethodWindowVisibleHeight(
 ) (int32, error) {
 	var _result int32
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInputMethodManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerGetInputMethodWindowVisibleHeight)
@@ -1284,13 +1475,17 @@ func (p *InputMethodManagerProxy) GetInputMethodWindowVisibleHeight(
 		"Lcom/android/internal/inputmethod/IInputMethodClient;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, client.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, client.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -1305,6 +1500,11 @@ func (p *InputMethodManagerProxy) GetInputMethodWindowVisibleHeight(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1314,6 +1514,7 @@ func (p *InputMethodManagerProxy) GetInputMethodWindowVisibleHeight(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1323,6 +1524,10 @@ func (p *InputMethodManagerProxy) ReportPerceptibleAsync(
 	perceptible bool,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInputMethodManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerReportPerceptibleAsync)
@@ -1331,14 +1536,18 @@ func (p *InputMethodManagerProxy) ReportPerceptibleAsync(
 		"Z",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, windowToken, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, windowToken, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteBool(perceptible)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, windowToken, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, windowToken, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteBool(perceptible)
 			}
@@ -1384,6 +1593,10 @@ func (p *InputMethodManagerProxy) RemoveImeSurfaceFromWindowAsync(
 	windowToken binder.IBinder,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInputMethodManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerRemoveImeSurfaceFromWindowAsync)
@@ -1391,13 +1604,17 @@ func (p *InputMethodManagerProxy) RemoveImeSurfaceFromWindowAsync(
 		"Landroid/os/IBinder;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, windowToken, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, windowToken, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, windowToken, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, windowToken, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -1489,6 +1706,7 @@ func (p *InputMethodManagerProxy) IsImeTraceEnabled(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1547,6 +1765,10 @@ func (p *InputMethodManagerProxy) StartStylusHandwriting(
 	client internalInputmethod.IInputMethodClient,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInputMethodManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerStartStylusHandwriting)
@@ -1554,13 +1776,17 @@ func (p *InputMethodManagerProxy) StartStylusHandwriting(
 		"Lcom/android/internal/inputmethod/IInputMethodClient;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, client.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, client.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -1575,6 +1801,11 @@ func (p *InputMethodManagerProxy) StartStylusHandwriting(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1593,6 +1824,10 @@ func (p *InputMethodManagerProxy) StartConnectionlessStylusHandwriting(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInputMethodManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerStartConnectionlessStylusHandwriting)
@@ -1605,26 +1840,32 @@ func (p *InputMethodManagerProxy) StartConnectionlessStylusHandwriting(
 		"Lcom/android/internal/inputmethod/IConnectionlessHandwritingCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, client.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt32(1)
-		if _err := cursorAnchorInfo.MarshalParcel(_data); _err != nil {
+		if _err := cursorAnchorInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(delegatePackageName)
 		_data.WriteString16(delegatorPackageName)
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, client.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(_identity.UserID)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := cursorAnchorInfo.MarshalParcel(_data); _err != nil {
+				if _err := cursorAnchorInfo.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 3:
@@ -1632,7 +1873,9 @@ func (p *InputMethodManagerProxy) StartConnectionlessStylusHandwriting(
 			case 4:
 				_data.WriteString16(delegatorPackageName)
 			case 5:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -1654,6 +1897,10 @@ func (p *InputMethodManagerProxy) PrepareStylusHandwritingDelegation(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInputMethodManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerPrepareStylusHandwritingDelegation)
@@ -1664,7 +1911,9 @@ func (p *InputMethodManagerProxy) PrepareStylusHandwritingDelegation(
 		"Ljava/lang/String;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, client.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteString16(delegatePackageName)
 		_data.WriteString16(delegatorPackageName)
@@ -1673,7 +1922,9 @@ func (p *InputMethodManagerProxy) PrepareStylusHandwritingDelegation(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, client.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(_identity.UserID)
 			case 2:
@@ -1694,6 +1945,11 @@ func (p *InputMethodManagerProxy) PrepareStylusHandwritingDelegation(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1712,6 +1968,10 @@ func (p *InputMethodManagerProxy) AcceptStylusHandwritingDelegation(
 	var _result bool
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInputMethodManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerAcceptStylusHandwritingDelegation)
@@ -1723,7 +1983,9 @@ func (p *InputMethodManagerProxy) AcceptStylusHandwritingDelegation(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, client.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteString16(delegatePackageName)
 		_data.WriteString16(delegatorPackageName)
@@ -1733,7 +1995,9 @@ func (p *InputMethodManagerProxy) AcceptStylusHandwritingDelegation(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, client.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			case 1:
 				_data.WriteInt32(_identity.UserID)
 			case 2:
@@ -1756,6 +2020,11 @@ func (p *InputMethodManagerProxy) AcceptStylusHandwritingDelegation(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1765,6 +2034,7 @@ func (p *InputMethodManagerProxy) AcceptStylusHandwritingDelegation(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1778,6 +2048,10 @@ func (p *InputMethodManagerProxy) AcceptStylusHandwritingDelegationAsync(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInputMethodManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerAcceptStylusHandwritingDelegationAsync)
@@ -1790,18 +2064,24 @@ func (p *InputMethodManagerProxy) AcceptStylusHandwritingDelegationAsync(
 		"Lcom/android/internal/inputmethod/IBooleanListener;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, client.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteString16(delegatePackageName)
 		_data.WriteString16(delegatorPackageName)
 		_data.WriteInt32(flags)
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, client.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(_identity.UserID)
 			case 2:
@@ -1811,7 +2091,9 @@ func (p *InputMethodManagerProxy) AcceptStylusHandwritingDelegationAsync(
 			case 4:
 				_data.WriteInt32(flags)
 			case 5:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -1873,6 +2155,7 @@ func (p *InputMethodManagerProxy) IsStylusHandwritingAvailableAsUser(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1881,6 +2164,10 @@ func (p *InputMethodManagerProxy) AddVirtualStylusIdForTestSession(
 	client internalInputmethod.IInputMethodClient,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInputMethodManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerAddVirtualStylusIdForTestSession)
@@ -1888,13 +2175,17 @@ func (p *InputMethodManagerProxy) AddVirtualStylusIdForTestSession(
 		"Lcom/android/internal/inputmethod/IInputMethodClient;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, client.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, client.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -1909,6 +2200,11 @@ func (p *InputMethodManagerProxy) AddVirtualStylusIdForTestSession(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1923,6 +2219,10 @@ func (p *InputMethodManagerProxy) SetStylusWindowIdleTimeoutForTest(
 	timeout int64,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInputMethodManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputMethodManager, MethodIInputMethodManagerSetStylusWindowIdleTimeoutForTest)
@@ -1931,14 +2231,18 @@ func (p *InputMethodManagerProxy) SetStylusWindowIdleTimeoutForTest(
 		"J",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, client.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt64(timeout)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, client.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt64(timeout)
 			}
@@ -1955,6 +2259,11 @@ func (p *InputMethodManagerProxy) SetStylusWindowIdleTimeoutForTest(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1968,6 +2277,10 @@ func (p *InputMethodManagerProxy) GetImeTrackerService(
 ) (internalInputmethod.IImeTracker, error) {
 	var _result internalInputmethod.IImeTracker
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInputMethodManager)
 
@@ -1981,16 +2294,24 @@ func (p *InputMethodManagerProxy) GetImeTrackerService(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
 
-	_handle, _err := _reply.ReadStrongBinder()
+	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
 		return _result, _err
 	}
-	_result = internalInputmethod.NewImeTrackerProxy(binder.NewProxyBinder(p.Remote.Transport(), p.Remote.Identity(), _handle))
+	if _binder != nil {
+		_result = internalInputmethod.NewImeTrackerProxy(_binder)
+	}
+
 	return _result, nil
 }
 
@@ -2020,19 +2341,23 @@ func (s *InputMethodManagerStub) OnTransaction(
 	case TransactionIInputMethodManagerAddClient:
 		var _arg_client internalInputmethod.IInputMethodClient
 		{
-			_clientHandle, _err := _data.ReadStrongBinder()
+			_clientBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_client = internalInputmethod.NewInputMethodClientProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _clientHandle))
+			if _clientBinder != nil {
+				_arg_client = internalInputmethod.NewInputMethodClientProxy(_clientBinder)
+			}
 		}
 		var _arg_inputmethod internalInputmethod.IRemoteInputConnection
 		{
-			_inputmethodHandle, _err := _data.ReadStrongBinder()
+			_inputmethodBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_inputmethod = internalInputmethod.NewRemoteInputConnectionProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _inputmethodHandle))
+			if _inputmethodBinder != nil {
+				_arg_inputmethod = internalInputmethod.NewRemoteInputConnectionProxy(_inputmethodBinder)
+			}
 		}
 		_arg_untrustedDisplayId, _err := _data.ReadInt32()
 		if _err != nil {
@@ -2040,11 +2365,22 @@ func (s *InputMethodManagerStub) OnTransaction(
 		}
 		_err = s.Impl.AddClient(ctx, _arg_client, _arg_inputmethod, _arg_untrustedDisplayId)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIInputMethodManagerGetCurrentInputMethodInfoAsUser:
 		if _, _err := _data.ReadInt32(); _err != nil {
@@ -2052,15 +2388,26 @@ func (s *InputMethodManagerStub) OnTransaction(
 		}
 		_result, _err := s.Impl.GetCurrentInputMethodInfoAsUser(ctx)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIInputMethodManagerGetInputMethodList:
 		if _, _err := _data.ReadInt32(); _err != nil {
@@ -2072,8 +2419,18 @@ func (s *InputMethodManagerStub) OnTransaction(
 		}
 		_result, _err := s.Impl.GetInputMethodList(ctx, _arg_directBootAwareness)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
@@ -2083,11 +2440,12 @@ func (s *InputMethodManagerStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIInputMethodManagerGetEnabledInputMethodList:
 		if _, _err := _data.ReadInt32(); _err != nil {
@@ -2095,8 +2453,18 @@ func (s *InputMethodManagerStub) OnTransaction(
 		}
 		_result, _err := s.Impl.GetEnabledInputMethodList(ctx)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
@@ -2106,11 +2474,12 @@ func (s *InputMethodManagerStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIInputMethodManagerGetEnabledInputMethodSubtypeList:
 		_arg_imiId, _err := _data.ReadString16()
@@ -2126,8 +2495,18 @@ func (s *InputMethodManagerStub) OnTransaction(
 		}
 		_result, _err := s.Impl.GetEnabledInputMethodSubtypeList(ctx, _arg_imiId, _arg_allowsImplicitlyEnabledSubtypes)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
@@ -2137,11 +2516,12 @@ func (s *InputMethodManagerStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIInputMethodManagerGetLastInputMethodSubtype:
 		if _, _err := _data.ReadInt32(); _err != nil {
@@ -2149,32 +2529,45 @@ func (s *InputMethodManagerStub) OnTransaction(
 		}
 		_result, _err := s.Impl.GetLastInputMethodSubtype(ctx)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIInputMethodManagerShowSoftInput:
 		var _arg_client internalInputmethod.IInputMethodClient
 		{
-			_clientHandle, _err := _data.ReadStrongBinder()
+			_clientBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_client = internalInputmethod.NewInputMethodClientProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _clientHandle))
+			if _clientBinder != nil {
+				_arg_client = internalInputmethod.NewInputMethodClientProxy(_clientBinder)
+			}
 		}
 		var _arg_windowToken binder.IBinder
 		{
-			_windowTokenHandle, _err := _data.ReadStrongBinder()
+			_windowTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_windowToken = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _windowTokenHandle)
+			_arg_windowToken = _windowTokenBinder
 		}
 		var _arg_statsToken viewInputmethod.ImeTrackerToken
 		{
@@ -2215,29 +2608,42 @@ func (s *InputMethodManagerStub) OnTransaction(
 		}
 		_result, _err := s.Impl.ShowSoftInput(ctx, _arg_client, _arg_windowToken, _arg_statsToken, _arg_flags, _arg_lastClickToolType, _arg_resultReceiver, _arg_reason)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteBool(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIInputMethodManagerHideSoftInput:
 		var _arg_client internalInputmethod.IInputMethodClient
 		{
-			_clientHandle, _err := _data.ReadStrongBinder()
+			_clientBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_client = internalInputmethod.NewInputMethodClientProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _clientHandle))
+			if _clientBinder != nil {
+				_arg_client = internalInputmethod.NewInputMethodClientProxy(_clientBinder)
+			}
 		}
 		var _arg_windowToken binder.IBinder
 		{
-			_windowTokenHandle, _err := _data.ReadStrongBinder()
+			_windowTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_windowToken = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _windowTokenHandle)
+			_arg_windowToken = _windowTokenBinder
 		}
 		var _arg_statsToken viewInputmethod.ImeTrackerToken
 		{
@@ -2274,12 +2680,23 @@ func (s *InputMethodManagerStub) OnTransaction(
 		}
 		_result, _err := s.Impl.HideSoftInput(ctx, _arg_client, _arg_windowToken, _arg_statsToken, _arg_flags, _arg_resultReceiver, _arg_reason)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteBool(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIInputMethodManagerHideSoftInputFromServerForTest:
 		_err := s.Impl.HideSoftInputFromServerForTest(ctx)
@@ -2297,19 +2714,21 @@ func (s *InputMethodManagerStub) OnTransaction(
 		}
 		var _arg_client internalInputmethod.IInputMethodClient
 		{
-			_clientHandle, _err := _data.ReadStrongBinder()
+			_clientBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_client = internalInputmethod.NewInputMethodClientProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _clientHandle))
+			if _clientBinder != nil {
+				_arg_client = internalInputmethod.NewInputMethodClientProxy(_clientBinder)
+			}
 		}
 		var _arg_windowToken binder.IBinder
 		{
-			_windowTokenHandle, _err := _data.ReadStrongBinder()
+			_windowTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_windowToken = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _windowTokenHandle)
+			_arg_windowToken = _windowTokenBinder
 		}
 		_arg_startInputFlags, _err := _data.ReadInt32()
 		if _err != nil {
@@ -2338,19 +2757,23 @@ func (s *InputMethodManagerStub) OnTransaction(
 		}
 		var _arg_inputConnection internalInputmethod.IRemoteInputConnection
 		{
-			_inputConnectionHandle, _err := _data.ReadStrongBinder()
+			_inputConnectionBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_inputConnection = internalInputmethod.NewRemoteInputConnectionProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _inputConnectionHandle))
+			if _inputConnectionBinder != nil {
+				_arg_inputConnection = internalInputmethod.NewRemoteInputConnectionProxy(_inputConnectionBinder)
+			}
 		}
 		var _arg_remoteAccessibilityInputConnection internalInputmethod.IRemoteAccessibilityInputConnection
 		{
-			_remoteAccessibilityInputConnectionHandle, _err := _data.ReadStrongBinder()
+			_remoteAccessibilityInputConnectionBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_remoteAccessibilityInputConnection = internalInputmethod.NewRemoteAccessibilityInputConnectionProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _remoteAccessibilityInputConnectionHandle))
+			if _remoteAccessibilityInputConnectionBinder != nil {
+				_arg_remoteAccessibilityInputConnection = internalInputmethod.NewRemoteAccessibilityInputConnectionProxy(_remoteAccessibilityInputConnectionBinder)
+			}
 		}
 		_arg_unverifiedTargetSdkVersion, _err := _data.ReadInt32()
 		if _err != nil {
@@ -2373,15 +2796,26 @@ func (s *InputMethodManagerStub) OnTransaction(
 		}
 		_result, _err := s.Impl.StartInputOrWindowGainedFocus(ctx, _arg_startInputReason, _arg_client, _arg_windowToken, _arg_startInputFlags, _arg_softInputMode, _arg_windowFlags, _arg_editorInfo, _arg_inputConnection, _arg_remoteAccessibilityInputConnection, _arg_unverifiedTargetSdkVersion, _arg_imeDispatcher)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIInputMethodManagerStartInputOrWindowGainedFocusAsync:
 		_arg_startInputReason, _err := _data.ReadInt32()
@@ -2390,19 +2824,21 @@ func (s *InputMethodManagerStub) OnTransaction(
 		}
 		var _arg_client internalInputmethod.IInputMethodClient
 		{
-			_clientHandle, _err := _data.ReadStrongBinder()
+			_clientBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_client = internalInputmethod.NewInputMethodClientProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _clientHandle))
+			if _clientBinder != nil {
+				_arg_client = internalInputmethod.NewInputMethodClientProxy(_clientBinder)
+			}
 		}
 		var _arg_windowToken binder.IBinder
 		{
-			_windowTokenHandle, _err := _data.ReadStrongBinder()
+			_windowTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_windowToken = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _windowTokenHandle)
+			_arg_windowToken = _windowTokenBinder
 		}
 		_arg_startInputFlags, _err := _data.ReadInt32()
 		if _err != nil {
@@ -2431,19 +2867,23 @@ func (s *InputMethodManagerStub) OnTransaction(
 		}
 		var _arg_inputConnection internalInputmethod.IRemoteInputConnection
 		{
-			_inputConnectionHandle, _err := _data.ReadStrongBinder()
+			_inputConnectionBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_inputConnection = internalInputmethod.NewRemoteInputConnectionProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _inputConnectionHandle))
+			if _inputConnectionBinder != nil {
+				_arg_inputConnection = internalInputmethod.NewRemoteInputConnectionProxy(_inputConnectionBinder)
+			}
 		}
 		var _arg_remoteAccessibilityInputConnection internalInputmethod.IRemoteAccessibilityInputConnection
 		{
-			_remoteAccessibilityInputConnectionHandle, _err := _data.ReadStrongBinder()
+			_remoteAccessibilityInputConnectionBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_remoteAccessibilityInputConnection = internalInputmethod.NewRemoteAccessibilityInputConnectionProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _remoteAccessibilityInputConnectionHandle))
+			if _remoteAccessibilityInputConnectionBinder != nil {
+				_arg_remoteAccessibilityInputConnection = internalInputmethod.NewRemoteAccessibilityInputConnectionProxy(_remoteAccessibilityInputConnectionBinder)
+			}
 		}
 		_arg_unverifiedTargetSdkVersion, _err := _data.ReadInt32()
 		if _err != nil {
@@ -2470,20 +2910,33 @@ func (s *InputMethodManagerStub) OnTransaction(
 		}
 		_err = s.Impl.StartInputOrWindowGainedFocusAsync(ctx, _arg_startInputReason, _arg_client, _arg_windowToken, _arg_startInputFlags, _arg_softInputMode, _arg_windowFlags, _arg_editorInfo, _arg_inputConnection, _arg_remoteAccessibilityInputConnection, _arg_unverifiedTargetSdkVersion, _arg_imeDispatcher, _arg_startInputSeq)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIInputMethodManagerShowInputMethodPickerFromClient:
 		var _arg_client internalInputmethod.IInputMethodClient
 		{
-			_clientHandle, _err := _data.ReadStrongBinder()
+			_clientBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_client = internalInputmethod.NewInputMethodClientProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _clientHandle))
+			if _clientBinder != nil {
+				_arg_client = internalInputmethod.NewInputMethodClientProxy(_clientBinder)
+			}
 		}
 		_arg_auxiliarySubtypeMode, _err := _data.ReadInt32()
 		if _err != nil {
@@ -2491,11 +2944,22 @@ func (s *InputMethodManagerStub) OnTransaction(
 		}
 		_err = s.Impl.ShowInputMethodPickerFromClient(ctx, _arg_client, _arg_auxiliarySubtypeMode)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIInputMethodManagerShowInputMethodPickerFromSystem:
 		_arg_auxiliarySubtypeMode, _err := _data.ReadInt32()
@@ -2530,15 +2994,26 @@ func (s *InputMethodManagerStub) OnTransaction(
 		}
 		_result, _err := s.Impl.GetCurrentInputMethodSubtype(ctx)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIInputMethodManagerSetAdditionalInputMethodSubtypes:
 		_arg_id, _err := _data.ReadString16()
@@ -2571,11 +3046,22 @@ func (s *InputMethodManagerStub) OnTransaction(
 		}
 		_err = s.Impl.SetAdditionalInputMethodSubtypes(ctx, _arg_id, _arg_subtypes)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIInputMethodManagerSetExplicitlyEnabledInputMethodSubtypes:
 		_arg_imeId, _err := _data.ReadString16()
@@ -2615,29 +3101,42 @@ func (s *InputMethodManagerStub) OnTransaction(
 	case TransactionIInputMethodManagerGetInputMethodWindowVisibleHeight:
 		var _arg_client internalInputmethod.IInputMethodClient
 		{
-			_clientHandle, _err := _data.ReadStrongBinder()
+			_clientBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_client = internalInputmethod.NewInputMethodClientProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _clientHandle))
+			if _clientBinder != nil {
+				_arg_client = internalInputmethod.NewInputMethodClientProxy(_clientBinder)
+			}
 		}
 		_result, _err := s.Impl.GetInputMethodWindowVisibleHeight(ctx, _arg_client)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIInputMethodManagerReportPerceptibleAsync:
 		var _arg_windowToken binder.IBinder
 		{
-			_windowTokenHandle, _err := _data.ReadStrongBinder()
+			_windowTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_windowToken = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _windowTokenHandle)
+			_arg_windowToken = _windowTokenBinder
 		}
 		_arg_perceptible, _err := _data.ReadBool()
 		if _err != nil {
@@ -2657,11 +3156,11 @@ func (s *InputMethodManagerStub) OnTransaction(
 	case TransactionIInputMethodManagerRemoveImeSurfaceFromWindowAsync:
 		var _arg_windowToken binder.IBinder
 		{
-			_windowTokenHandle, _err := _data.ReadStrongBinder()
+			_windowTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_windowToken = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _windowTokenHandle)
+			_arg_windowToken = _windowTokenBinder
 		}
 		_err := s.Impl.RemoveImeSurfaceFromWindowAsync(ctx, _arg_windowToken)
 		return nil, _err
@@ -2721,28 +3220,43 @@ func (s *InputMethodManagerStub) OnTransaction(
 	case TransactionIInputMethodManagerStartStylusHandwriting:
 		var _arg_client internalInputmethod.IInputMethodClient
 		{
-			_clientHandle, _err := _data.ReadStrongBinder()
+			_clientBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_client = internalInputmethod.NewInputMethodClientProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _clientHandle))
+			if _clientBinder != nil {
+				_arg_client = internalInputmethod.NewInputMethodClientProxy(_clientBinder)
+			}
 		}
 		_err := s.Impl.StartStylusHandwriting(ctx, _arg_client)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIInputMethodManagerStartConnectionlessStylusHandwriting:
 		var _arg_client internalInputmethod.IInputMethodClient
 		{
-			_clientHandle, _err := _data.ReadStrongBinder()
+			_clientBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_client = internalInputmethod.NewInputMethodClientProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _clientHandle))
+			if _clientBinder != nil {
+				_arg_client = internalInputmethod.NewInputMethodClientProxy(_clientBinder)
+			}
 		}
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
@@ -2769,22 +3283,26 @@ func (s *InputMethodManagerStub) OnTransaction(
 		}
 		var _arg_callback internalInputmethod.IConnectionlessHandwritingCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = internalInputmethod.NewConnectionlessHandwritingCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = internalInputmethod.NewConnectionlessHandwritingCallbackProxy(_callbackBinder)
+			}
 		}
 		_err = s.Impl.StartConnectionlessStylusHandwriting(ctx, _arg_client, _arg_cursorAnchorInfo, _arg_delegatePackageName, _arg_delegatorPackageName, _arg_callback)
 		return nil, _err
 	case TransactionIInputMethodManagerPrepareStylusHandwritingDelegation:
 		var _arg_client internalInputmethod.IInputMethodClient
 		{
-			_clientHandle, _err := _data.ReadStrongBinder()
+			_clientBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_client = internalInputmethod.NewInputMethodClientProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _clientHandle))
+			if _clientBinder != nil {
+				_arg_client = internalInputmethod.NewInputMethodClientProxy(_clientBinder)
+			}
 		}
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
@@ -2799,20 +3317,33 @@ func (s *InputMethodManagerStub) OnTransaction(
 		}
 		_err = s.Impl.PrepareStylusHandwritingDelegation(ctx, _arg_client, _arg_delegatePackageName, _arg_delegatorPackageName)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIInputMethodManagerAcceptStylusHandwritingDelegation:
 		var _arg_client internalInputmethod.IInputMethodClient
 		{
-			_clientHandle, _err := _data.ReadStrongBinder()
+			_clientBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_client = internalInputmethod.NewInputMethodClientProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _clientHandle))
+			if _clientBinder != nil {
+				_arg_client = internalInputmethod.NewInputMethodClientProxy(_clientBinder)
+			}
 		}
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
@@ -2831,21 +3362,34 @@ func (s *InputMethodManagerStub) OnTransaction(
 		}
 		_result, _err := s.Impl.AcceptStylusHandwritingDelegation(ctx, _arg_client, _arg_delegatePackageName, _arg_delegatorPackageName, _arg_flags)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteBool(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIInputMethodManagerAcceptStylusHandwritingDelegationAsync:
 		var _arg_client internalInputmethod.IInputMethodClient
 		{
-			_clientHandle, _err := _data.ReadStrongBinder()
+			_clientBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_client = internalInputmethod.NewInputMethodClientProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _clientHandle))
+			if _clientBinder != nil {
+				_arg_client = internalInputmethod.NewInputMethodClientProxy(_clientBinder)
+			}
 		}
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
@@ -2864,11 +3408,13 @@ func (s *InputMethodManagerStub) OnTransaction(
 		}
 		var _arg_callback internalInputmethod.IBooleanListener
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = internalInputmethod.NewBooleanListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = internalInputmethod.NewBooleanListenerProxy(_callbackBinder)
+			}
 		}
 		_err = s.Impl.AcceptStylusHandwritingDelegationAsync(ctx, _arg_client, _arg_delegatePackageName, _arg_delegatorPackageName, _arg_flags, _arg_callback)
 		return nil, _err
@@ -2892,28 +3438,43 @@ func (s *InputMethodManagerStub) OnTransaction(
 	case TransactionIInputMethodManagerAddVirtualStylusIdForTestSession:
 		var _arg_client internalInputmethod.IInputMethodClient
 		{
-			_clientHandle, _err := _data.ReadStrongBinder()
+			_clientBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_client = internalInputmethod.NewInputMethodClientProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _clientHandle))
+			if _clientBinder != nil {
+				_arg_client = internalInputmethod.NewInputMethodClientProxy(_clientBinder)
+			}
 		}
 		_err := s.Impl.AddVirtualStylusIdForTestSession(ctx, _arg_client)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIInputMethodManagerSetStylusWindowIdleTimeoutForTest:
 		var _arg_client internalInputmethod.IInputMethodClient
 		{
-			_clientHandle, _err := _data.ReadStrongBinder()
+			_clientBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_client = internalInputmethod.NewInputMethodClientProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _clientHandle))
+			if _clientBinder != nil {
+				_arg_client = internalInputmethod.NewInputMethodClientProxy(_clientBinder)
+			}
 		}
 		_arg_timeout, _err := _data.ReadInt64()
 		if _err != nil {
@@ -2921,21 +3482,45 @@ func (s *InputMethodManagerStub) OnTransaction(
 		}
 		_err = s.Impl.SetStylusWindowIdleTimeoutForTest(ctx, _arg_client, _arg_timeout)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIInputMethodManagerGetImeTrackerService:
 		_result, _err := s.Impl.GetImeTrackerService(ctx)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		binder.WriteBinderToParcel(ctx, _reply, _result.AsBinder(), s.Transport)
+		if _err := binder.WriteBinderToParcel(ctx, _reply, binder.InterfaceBinder(_result), s.Transport); _err != nil {
+			return nil, _err
+		}
+		_replyOwned = false
 		return _reply, nil
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

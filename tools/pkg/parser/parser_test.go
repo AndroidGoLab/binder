@@ -235,6 +235,26 @@ union MyUnion {
 	assert.False(t, boolLit.Value)
 }
 
+// TestUnionTagFollowsFieldOrder verifies the AIDL-derived discriminator type.
+//
+// Example: a fixed-size union exposes byte-backed Tag values in field order.
+func TestUnionTagFollowsFieldOrder(t *testing.T) {
+	t.Parallel()
+	doc, err := Parse("test.aidl", []byte("package example; @FixedSize union Choice { int first; int second; }"))
+	require.NoError(t, err)
+	require.Len(t, doc.Definitions, 1)
+	choice, ok := doc.Definitions[0].(*UnionDecl)
+	require.True(t, ok)
+	require.Len(t, choice.NestedTypes, 1)
+	tag, ok := choice.NestedTypes[0].(*EnumDecl)
+	require.True(t, ok)
+	require.Equal(t, "Tag", tag.EnumName)
+	require.Equal(t, "byte", tag.BackingType.Name)
+	require.Len(t, tag.Enumerators, 2)
+	require.Equal(t, "first", tag.Enumerators[0].Name)
+	require.Equal(t, "second", tag.Enumerators[1].Name)
+}
+
 func TestParseAnnotationWithParams(t *testing.T) {
 	src := `@Backing(type="byte")
 enum Status { OK = 0 }`

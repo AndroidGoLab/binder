@@ -13,24 +13,40 @@ interfaces:
             - name: response
               type:
                 name: IAccountAuthenticatorResponse
+                binding:
+                    canonical: android.accounts.IAccountAuthenticatorResponse
+                    package: android.accounts
+                    type: IAccountAuthenticatorResponse
               direction: in
             - name: accountType
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: authTokenType
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: requiredFeatures
               type:
                 name: String
+                binding:
+                    canonical: String
                 is_array: true
               direction: in
             - name: options
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
             - UnsupportedAppUsage
@@ -40,17 +56,31 @@ interfaces:
             - name: response
               type:
                 name: IAccountAuthenticatorResponse
+                binding:
+                    canonical: android.accounts.IAccountAuthenticatorResponse
+                    package: android.accounts
+                    type: IAccountAuthenticatorResponse
               direction: in
             - name: account
               type:
                 name: Account
+                binding:
+                    canonical: android.accounts.Account
+                    package: android.accounts
+                    type: Account
               direction: in
             - name: options
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
             - UnsupportedAppUsage
@@ -60,20 +90,36 @@ interfaces:
             - name: response
               type:
                 name: IAccountAuthenticatorResponse
+                binding:
+                    canonical: android.accounts.IAccountAuthenticatorResponse
+                    package: android.accounts
+                    type: IAccountAuthenticatorResponse
               direction: in
             - name: account
               type:
                 name: Account
+                binding:
+                    canonical: android.accounts.Account
+                    package: android.accounts
+                    type: Account
               direction: in
             - name: authTokenType
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: options
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
             - UnsupportedAppUsage
@@ -83,12 +129,20 @@ interfaces:
             - name: response
               type:
                 name: IAccountAuthenticatorResponse
+                binding:
+                    canonical: android.accounts.IAccountAuthenticatorResponse
+                    package: android.accounts
+                    type: IAccountAuthenticatorResponse
               direction: in
             - name: authTokenType
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
             - UnsupportedAppUsage
@@ -98,20 +152,36 @@ interfaces:
             - name: response
               type:
                 name: IAccountAuthenticatorResponse
+                binding:
+                    canonical: android.accounts.IAccountAuthenticatorResponse
+                    package: android.accounts
+                    type: IAccountAuthenticatorResponse
               direction: in
             - name: account
               type:
                 name: Account
+                binding:
+                    canonical: android.accounts.Account
+                    package: android.accounts
+                    type: Account
               direction: in
             - name: authTokenType
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: options
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
             - UnsupportedAppUsage
@@ -121,12 +191,20 @@ interfaces:
             - name: response
               type:
                 name: IAccountAuthenticatorResponse
+                binding:
+                    canonical: android.accounts.IAccountAuthenticatorResponse
+                    package: android.accounts
+                    type: IAccountAuthenticatorResponse
               direction: in
             - name: accountType
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
             - UnsupportedAppUsage
@@ -136,18 +214,30 @@ interfaces:
             - name: response
               type:
                 name: IAccountAuthenticatorResponse
+                binding:
+                    canonical: android.accounts.IAccountAuthenticatorResponse
+                    package: android.accounts
+                    type: IAccountAuthenticatorResponse
               direction: in
             - name: account
               type:
                 name: Account
+                binding:
+                    canonical: android.accounts.Account
+                    package: android.accounts
+                    type: Account
               direction: in
             - name: features
               type:
                 name: String
+                binding:
+                    canonical: String
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
             - UnsupportedAppUsage
@@ -157,13 +247,23 @@ interfaces:
             - name: response
               type:
                 name: IAccountAuthenticatorResponse
+                binding:
+                    canonical: android.accounts.IAccountAuthenticatorResponse
+                    package: android.accounts
+                    type: IAccountAuthenticatorResponse
               direction: in
             - name: account
               type:
                 name: Account
+                binding:
+                    canonical: android.accounts.Account
+                    package: android.accounts
+                    type: Account
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
             - UnsupportedAppUsage
@@ -173,13 +273,23 @@ interfaces:
             - name: response
               type:
                 name: IAccountAuthenticatorResponse
+                binding:
+                    canonical: android.accounts.IAccountAuthenticatorResponse
+                    package: android.accounts
+                    type: IAccountAuthenticatorResponse
               direction: in
             - name: account
               type:
                 name: Account
+                binding:
+                    canonical: android.accounts.Account
+                    package: android.accounts
+                    type: Account
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: addAccountFromCredentials
@@ -188,17 +298,31 @@ interfaces:
             - name: response
               type:
                 name: IAccountAuthenticatorResponse
+                binding:
+                    canonical: android.accounts.IAccountAuthenticatorResponse
+                    package: android.accounts
+                    type: IAccountAuthenticatorResponse
               direction: in
             - name: account
               type:
                 name: Account
+                binding:
+                    canonical: android.accounts.Account
+                    package: android.accounts
+                    type: Account
               direction: in
             - name: accountCredentials
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: startAddAccountSession
@@ -207,24 +331,40 @@ interfaces:
             - name: response
               type:
                 name: IAccountAuthenticatorResponse
+                binding:
+                    canonical: android.accounts.IAccountAuthenticatorResponse
+                    package: android.accounts
+                    type: IAccountAuthenticatorResponse
               direction: in
             - name: accountType
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: authTokenType
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: requiredFeatures
               type:
                 name: String
+                binding:
+                    canonical: String
                 is_array: true
               direction: in
             - name: options
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: startUpdateCredentialsSession
@@ -233,20 +373,36 @@ interfaces:
             - name: response
               type:
                 name: IAccountAuthenticatorResponse
+                binding:
+                    canonical: android.accounts.IAccountAuthenticatorResponse
+                    package: android.accounts
+                    type: IAccountAuthenticatorResponse
               direction: in
             - name: account
               type:
                 name: Account
+                binding:
+                    canonical: android.accounts.Account
+                    package: android.accounts
+                    type: Account
               direction: in
             - name: authTokenType
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: options
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: finishSession
@@ -255,16 +411,28 @@ interfaces:
             - name: response
               type:
                 name: IAccountAuthenticatorResponse
+                binding:
+                    canonical: android.accounts.IAccountAuthenticatorResponse
+                    package: android.accounts
+                    type: IAccountAuthenticatorResponse
               direction: in
             - name: accountType
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: sessionBundle
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: isCredentialsUpdateSuggested
@@ -273,16 +441,28 @@ interfaces:
             - name: response
               type:
                 name: IAccountAuthenticatorResponse
+                binding:
+                    canonical: android.accounts.IAccountAuthenticatorResponse
+                    package: android.accounts
+                    type: IAccountAuthenticatorResponse
               direction: in
             - name: account
               type:
                 name: Account
+                binding:
+                    canonical: android.accounts.Account
+                    package: android.accounts
+                    type: Account
               direction: in
             - name: statusToken
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
     - name: IAccountAuthenticatorResponse
@@ -295,15 +475,23 @@ interfaces:
             - name: value
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - UnsupportedAppUsage
         - name: onRequestContinued
           transaction_code_offset: 1
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - UnsupportedAppUsage
         - name: onError
@@ -312,11 +500,17 @@ interfaces:
             - name: errorCode
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: errorMessage
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - UnsupportedAppUsage
     - name: IAccountManager
@@ -328,29 +522,49 @@ interfaces:
             - name: account
               type:
                 name: Account
+                binding:
+                    canonical: android.accounts.Account
+                    package: android.accounts
+                    type: Account
               direction: in
           return_type:
             name: String
+            binding:
+                canonical: String
         - name: getUserData
           transaction_code_offset: 1
           params:
             - name: account
               type:
                 name: Account
+                binding:
+                    canonical: android.accounts.Account
+                    package: android.accounts
+                    type: Account
               direction: in
             - name: key
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: String
+            binding:
+                canonical: String
         - name: getAuthenticatorTypes
           transaction_code_offset: 2
           params:
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: AuthenticatorDescription
+            binding:
+                canonical: android.accounts.AuthenticatorDescription
+                package: android.accounts
+                type: AuthenticatorDescription
             is_array: true
         - name: getAccountsForPackage
           transaction_code_offset: 3
@@ -358,14 +572,24 @@ interfaces:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: opPackageName
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: Account
+            binding:
+                canonical: android.accounts.Account
+                package: android.accounts
+                type: Account
             is_array: true
         - name: getAccountsByTypeForPackage
           transaction_code_offset: 4
@@ -373,14 +597,24 @@ interfaces:
             - name: type
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: opPackageName
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: Account
+            binding:
+                canonical: android.accounts.Account
+                package: android.accounts
+                type: Account
             is_array: true
         - name: getAccountsAsUser
           transaction_code_offset: 5
@@ -388,14 +622,24 @@ interfaces:
             - name: accountType
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: opPackageName
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: Account
+            binding:
+                canonical: android.accounts.Account
+                package: android.accounts
+                type: Account
             is_array: true
         - name: hasFeatures
           transaction_code_offset: 6
@@ -403,537 +647,909 @@ interfaces:
             - name: response
               type:
                 name: IAccountManagerResponse
+                binding:
+                    canonical: android.accounts.IAccountManagerResponse
+                    package: android.accounts
+                    type: IAccountManagerResponse
               direction: in
             - name: account
               type:
                 name: Account
+                binding:
+                    canonical: android.accounts.Account
+                    package: android.accounts
+                    type: Account
               direction: in
             - name: features
               type:
                 name: String
+                binding:
+                    canonical: String
                 is_array: true
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: opPackageName
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getAccountByTypeAndFeatures
           transaction_code_offset: 7
           params:
             - name: response
               type:
                 name: IAccountManagerResponse
+                binding:
+                    canonical: android.accounts.IAccountManagerResponse
+                    package: android.accounts
+                    type: IAccountManagerResponse
               direction: in
             - name: accountType
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: features
               type:
                 name: String
+                binding:
+                    canonical: String
                 is_array: true
               direction: in
             - name: opPackageName
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getAccountsByFeatures
           transaction_code_offset: 8
           params:
             - name: response
               type:
                 name: IAccountManagerResponse
+                binding:
+                    canonical: android.accounts.IAccountManagerResponse
+                    package: android.accounts
+                    type: IAccountManagerResponse
               direction: in
             - name: accountType
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: features
               type:
                 name: String
+                binding:
+                    canonical: String
                 is_array: true
               direction: in
             - name: opPackageName
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: addAccountExplicitly
           transaction_code_offset: 9
           params:
             - name: account
               type:
                 name: Account
+                binding:
+                    canonical: android.accounts.Account
+                    package: android.accounts
+                    type: Account
               direction: in
             - name: password
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: extras
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
             - name: opPackageName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: removeAccountAsUser
           transaction_code_offset: 10
           params:
             - name: response
               type:
                 name: IAccountManagerResponse
+                binding:
+                    canonical: android.accounts.IAccountManagerResponse
+                    package: android.accounts
+                    type: IAccountManagerResponse
               direction: in
             - name: account
               type:
                 name: Account
+                binding:
+                    canonical: android.accounts.Account
+                    package: android.accounts
+                    type: Account
               direction: in
             - name: expectActivityLaunch
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: removeAccountExplicitly
           transaction_code_offset: 11
           params:
             - name: account
               type:
                 name: Account
+                binding:
+                    canonical: android.accounts.Account
+                    package: android.accounts
+                    type: Account
               direction: in
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: copyAccountToUser
           transaction_code_offset: 12
           params:
             - name: response
               type:
                 name: IAccountManagerResponse
+                binding:
+                    canonical: android.accounts.IAccountManagerResponse
+                    package: android.accounts
+                    type: IAccountManagerResponse
               direction: in
             - name: account
               type:
                 name: Account
+                binding:
+                    canonical: android.accounts.Account
+                    package: android.accounts
+                    type: Account
               direction: in
             - name: userFrom
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: userTo
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: invalidateAuthToken
           transaction_code_offset: 13
           params:
             - name: accountType
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: authToken
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: peekAuthToken
           transaction_code_offset: 14
           params:
             - name: account
               type:
                 name: Account
+                binding:
+                    canonical: android.accounts.Account
+                    package: android.accounts
+                    type: Account
               direction: in
             - name: authTokenType
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: String
+            binding:
+                canonical: String
         - name: setAuthToken
           transaction_code_offset: 15
           params:
             - name: account
               type:
                 name: Account
+                binding:
+                    canonical: android.accounts.Account
+                    package: android.accounts
+                    type: Account
               direction: in
             - name: authTokenType
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: authToken
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setPassword
           transaction_code_offset: 16
           params:
             - name: account
               type:
                 name: Account
+                binding:
+                    canonical: android.accounts.Account
+                    package: android.accounts
+                    type: Account
               direction: in
             - name: password
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: clearPassword
           transaction_code_offset: 17
           params:
             - name: account
               type:
                 name: Account
+                binding:
+                    canonical: android.accounts.Account
+                    package: android.accounts
+                    type: Account
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setUserData
           transaction_code_offset: 18
           params:
             - name: account
               type:
                 name: Account
+                binding:
+                    canonical: android.accounts.Account
+                    package: android.accounts
+                    type: Account
               direction: in
             - name: key
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: value
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: updateAppPermission
           transaction_code_offset: 19
           params:
             - name: account
               type:
                 name: Account
+                binding:
+                    canonical: android.accounts.Account
+                    package: android.accounts
+                    type: Account
               direction: in
             - name: authTokenType
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: value
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getAuthToken
           transaction_code_offset: 20
           params:
             - name: response
               type:
                 name: IAccountManagerResponse
+                binding:
+                    canonical: android.accounts.IAccountManagerResponse
+                    package: android.accounts
+                    type: IAccountManagerResponse
               direction: in
             - name: account
               type:
                 name: Account
+                binding:
+                    canonical: android.accounts.Account
+                    package: android.accounts
+                    type: Account
               direction: in
             - name: authTokenType
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: notifyOnAuthFailure
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: expectActivityLaunch
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: options
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: addAccount
           transaction_code_offset: 21
           params:
             - name: response
               type:
                 name: IAccountManagerResponse
+                binding:
+                    canonical: android.accounts.IAccountManagerResponse
+                    package: android.accounts
+                    type: IAccountManagerResponse
               direction: in
             - name: accountType
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: authTokenType
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: requiredFeatures
               type:
                 name: String
+                binding:
+                    canonical: String
                 is_array: true
               direction: in
             - name: expectActivityLaunch
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: options
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: addAccountAsUser
           transaction_code_offset: 22
           params:
             - name: response
               type:
                 name: IAccountManagerResponse
+                binding:
+                    canonical: android.accounts.IAccountManagerResponse
+                    package: android.accounts
+                    type: IAccountManagerResponse
               direction: in
             - name: accountType
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: authTokenType
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: requiredFeatures
               type:
                 name: String
+                binding:
+                    canonical: String
                 is_array: true
               direction: in
             - name: expectActivityLaunch
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: options
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: updateCredentials
           transaction_code_offset: 23
           params:
             - name: response
               type:
                 name: IAccountManagerResponse
+                binding:
+                    canonical: android.accounts.IAccountManagerResponse
+                    package: android.accounts
+                    type: IAccountManagerResponse
               direction: in
             - name: account
               type:
                 name: Account
+                binding:
+                    canonical: android.accounts.Account
+                    package: android.accounts
+                    type: Account
               direction: in
             - name: authTokenType
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: expectActivityLaunch
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: options
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: editProperties
           transaction_code_offset: 24
           params:
             - name: response
               type:
                 name: IAccountManagerResponse
+                binding:
+                    canonical: android.accounts.IAccountManagerResponse
+                    package: android.accounts
+                    type: IAccountManagerResponse
               direction: in
             - name: accountType
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: expectActivityLaunch
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: confirmCredentialsAsUser
           transaction_code_offset: 25
           params:
             - name: response
               type:
                 name: IAccountManagerResponse
+                binding:
+                    canonical: android.accounts.IAccountManagerResponse
+                    package: android.accounts
+                    type: IAccountManagerResponse
               direction: in
             - name: account
               type:
                 name: Account
+                binding:
+                    canonical: android.accounts.Account
+                    package: android.accounts
+                    type: Account
               direction: in
             - name: options
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
             - name: expectActivityLaunch
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: accountAuthenticated
           transaction_code_offset: 26
           params:
             - name: account
               type:
                 name: Account
+                binding:
+                    canonical: android.accounts.Account
+                    package: android.accounts
+                    type: Account
               direction: in
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: getAuthTokenLabel
           transaction_code_offset: 27
           params:
             - name: response
               type:
                 name: IAccountManagerResponse
+                binding:
+                    canonical: android.accounts.IAccountManagerResponse
+                    package: android.accounts
+                    type: IAccountManagerResponse
               direction: in
             - name: accountType
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: authTokenType
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: addSharedAccountsFromParentUser
           transaction_code_offset: 28
           params:
             - name: parentUserId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: opPackageName
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: renameAccount
           transaction_code_offset: 29
           params:
             - name: response
               type:
                 name: IAccountManagerResponse
+                binding:
+                    canonical: android.accounts.IAccountManagerResponse
+                    package: android.accounts
+                    type: IAccountManagerResponse
               direction: in
             - name: accountToRename
               type:
                 name: Account
+                binding:
+                    canonical: android.accounts.Account
+                    package: android.accounts
+                    type: Account
               direction: in
             - name: newName
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getPreviousName
           transaction_code_offset: 30
           params:
             - name: account
               type:
                 name: Account
+                binding:
+                    canonical: android.accounts.Account
+                    package: android.accounts
+                    type: Account
               direction: in
           return_type:
             name: String
+            binding:
+                canonical: String
         - name: startAddAccountSession
           transaction_code_offset: 31
           params:
             - name: response
               type:
                 name: IAccountManagerResponse
+                binding:
+                    canonical: android.accounts.IAccountManagerResponse
+                    package: android.accounts
+                    type: IAccountManagerResponse
               direction: in
             - name: accountType
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: authTokenType
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: requiredFeatures
               type:
                 name: String
+                binding:
+                    canonical: String
                 is_array: true
               direction: in
             - name: expectActivityLaunch
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: options
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: startUpdateCredentialsSession
           transaction_code_offset: 32
           params:
             - name: response
               type:
                 name: IAccountManagerResponse
+                binding:
+                    canonical: android.accounts.IAccountManagerResponse
+                    package: android.accounts
+                    type: IAccountManagerResponse
               direction: in
             - name: account
               type:
                 name: Account
+                binding:
+                    canonical: android.accounts.Account
+                    package: android.accounts
+                    type: Account
               direction: in
             - name: authTokenType
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: expectActivityLaunch
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: options
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: finishSessionAsUser
           transaction_code_offset: 33
           params:
             - name: response
               type:
                 name: IAccountManagerResponse
+                binding:
+                    canonical: android.accounts.IAccountManagerResponse
+                    package: android.accounts
+                    type: IAccountManagerResponse
               direction: in
             - name: sessionBundle
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
             - name: expectActivityLaunch
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: appInfo
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: someUserHasAccount
           transaction_code_offset: 34
           params:
             - name: account
               type:
                 name: Account
+                binding:
+                    canonical: android.accounts.Account
+                    package: android.accounts
+                    type: Account
               direction: in
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: isCredentialsUpdateSuggested
           transaction_code_offset: 35
           params:
             - name: response
               type:
                 name: IAccountManagerResponse
+                binding:
+                    canonical: android.accounts.IAccountManagerResponse
+                    package: android.accounts
+                    type: IAccountManagerResponse
               direction: in
             - name: account
               type:
                 name: Account
+                binding:
+                    canonical: android.accounts.Account
+                    package: android.accounts
+                    type: Account
               direction: in
             - name: statusToken
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getPackagesAndVisibilityForAccount
           transaction_code_offset: 36
           params:
             - name: account
               type:
                 name: Account
+                binding:
+                    canonical: android.accounts.Account
+                    package: android.accounts
+                    type: Account
               direction: in
           return_type:
             name: Map
+            binding:
+                canonical: Map
           annotations:
             - SuppressWarnings
         - name: addAccountExplicitlyWithVisibility
@@ -942,24 +1558,40 @@ interfaces:
             - name: account
               type:
                 name: Account
+                binding:
+                    canonical: android.accounts.Account
+                    package: android.accounts
+                    type: Account
               direction: in
             - name: password
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: extras
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
             - name: visibility
               type:
                 name: Map
+                binding:
+                    canonical: Map
               direction: in
             - name: opPackageName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
           annotations:
             - SuppressWarnings
         - name: setAccountVisibility
@@ -968,42 +1600,66 @@ interfaces:
             - name: a
               type:
                 name: Account
+                binding:
+                    canonical: android.accounts.Account
+                    package: android.accounts
+                    type: Account
               direction: in
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: newVisibility
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: getAccountVisibility
           transaction_code_offset: 39
           params:
             - name: a
               type:
                 name: Account
+                binding:
+                    canonical: android.accounts.Account
+                    package: android.accounts
+                    type: Account
               direction: in
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: getAccountsAndVisibilityForPackage
           transaction_code_offset: 40
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: accountType
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: Map
+            binding:
+                canonical: Map
           annotations:
             - SuppressWarnings
         - name: registerAccountListener
@@ -1012,66 +1668,108 @@ interfaces:
             - name: accountTypes
               type:
                 name: String
+                binding:
+                    canonical: String
                 is_array: true
               direction: in
             - name: opPackageName
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: unregisterAccountListener
           transaction_code_offset: 42
           params:
             - name: accountTypes
               type:
                 name: String
+                binding:
+                    canonical: String
                 is_array: true
               direction: in
             - name: opPackageName
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: hasAccountAccess
           transaction_code_offset: 43
           params:
             - name: account
               type:
                 name: Account
+                binding:
+                    canonical: android.accounts.Account
+                    package: android.accounts
+                    type: Account
               direction: in
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: userHandle
               type:
                 name: UserHandle
+                binding:
+                    canonical: android.os.UserHandle
+                    package: android.os
+                    type: UserHandle
               direction: in
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: createRequestAccountAccessIntentSenderAsUser
           transaction_code_offset: 44
           params:
             - name: account
               type:
                 name: Account
+                binding:
+                    canonical: android.accounts.Account
+                    package: android.accounts
+                    type: Account
               direction: in
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: userHandle
               type:
                 name: UserHandle
+                binding:
+                    canonical: android.os.UserHandle
+                    package: android.os
+                    type: UserHandle
               direction: in
           return_type:
             name: IntentSender
+            binding:
+                canonical: android.content.IntentSender
+                package: android.content
+                type: IntentSender
         - name: onAccountAccessed
           transaction_code_offset: 45
           params:
             - name: token
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IAccountManagerResponse
       descriptor: android.accounts.IAccountManagerResponse
       oneway: true
@@ -1082,9 +1780,15 @@ interfaces:
             - name: value
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - UnsupportedAppUsage
         - name: onError
@@ -1093,11 +1797,17 @@ interfaces:
             - name: errorCode
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: errorMessage
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - UnsupportedAppUsage
 parcelables:

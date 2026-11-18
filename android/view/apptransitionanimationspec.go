@@ -1,6 +1,7 @@
 package view
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -13,6 +14,7 @@ type AppTransitionAnimationSpec struct {
 var _ parcel.Parcelable = (*AppTransitionAnimationSpec)(nil)
 
 func (s *AppTransitionAnimationSpec) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.TaskId)

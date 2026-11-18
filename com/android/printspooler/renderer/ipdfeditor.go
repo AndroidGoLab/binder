@@ -96,6 +96,7 @@ func (p *PdfEditorProxy) OpenDocument(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -117,7 +118,7 @@ func (p *PdfEditorProxy) RemovePages(
 			_data.WriteInt32(int32(len(pages)))
 			for _, _item := range pages {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -133,7 +134,7 @@ func (p *PdfEditorProxy) RemovePages(
 					_data.WriteInt32(int32(len(pages)))
 					for _, _item := range pages {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -173,7 +174,7 @@ func (p *PdfEditorProxy) ApplyPrintAttributes(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := attributes.MarshalParcel(_data); _err != nil {
+		if _err := attributes.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -182,7 +183,7 @@ func (p *PdfEditorProxy) ApplyPrintAttributes(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := attributes.MarshalParcel(_data); _err != nil {
+				if _err := attributes.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}

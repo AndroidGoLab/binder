@@ -1,6 +1,7 @@
 package resolver
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -17,6 +18,7 @@ type ResolverTarget struct {
 var _ parcel.Parcelable = (*ResolverTarget)(nil)
 
 func (s *ResolverTarget) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteFloat32(s.RecencyScore)

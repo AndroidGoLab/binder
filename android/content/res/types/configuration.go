@@ -1,6 +1,7 @@
 package types
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -36,6 +37,7 @@ type Configuration struct {
 var _ parcel.Parcelable = (*Configuration)(nil)
 
 func (s *Configuration) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteFloat32(s.FontScale)

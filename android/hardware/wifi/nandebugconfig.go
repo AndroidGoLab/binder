@@ -1,6 +1,7 @@
 package wifi
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -29,6 +30,7 @@ type NanDebugConfig struct {
 var _ parcel.Parcelable = (*NanDebugConfig)(nil)
 
 func (s *NanDebugConfig) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

@@ -72,11 +72,11 @@ func (p *RecentTasksListenerProxy) OnRunningTaskAppeared(
 	_data.WriteInterfaceToken(DescriptorIRecentTasksListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRecentTasksListener, MethodIRecentTasksListenerOnRunningTaskAppeared)
 	_compiledDescs := []string{
-		"Landroid/app/ActivityManager/RunningTaskInfo;",
+		"Landroid/app/ActivityManager$RunningTaskInfo;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := taskInfo.MarshalParcel(_data); _err != nil {
+		if _err := taskInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -85,7 +85,7 @@ func (p *RecentTasksListenerProxy) OnRunningTaskAppeared(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := taskInfo.MarshalParcel(_data); _err != nil {
+				if _err := taskInfo.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -110,11 +110,11 @@ func (p *RecentTasksListenerProxy) OnRunningTaskVanished(
 	_data.WriteInterfaceToken(DescriptorIRecentTasksListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRecentTasksListener, MethodIRecentTasksListenerOnRunningTaskVanished)
 	_compiledDescs := []string{
-		"Landroid/app/ActivityManager/RunningTaskInfo;",
+		"Landroid/app/ActivityManager$RunningTaskInfo;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := taskInfo.MarshalParcel(_data); _err != nil {
+		if _err := taskInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -123,7 +123,7 @@ func (p *RecentTasksListenerProxy) OnRunningTaskVanished(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := taskInfo.MarshalParcel(_data); _err != nil {
+				if _err := taskInfo.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}

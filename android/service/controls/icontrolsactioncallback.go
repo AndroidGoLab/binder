@@ -47,6 +47,10 @@ func (p *ControlsActionCallbackProxy) Accept(
 	response int32,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIControlsActionCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIControlsActionCallback, MethodIControlsActionCallbackAccept)
@@ -56,7 +60,9 @@ func (p *ControlsActionCallbackProxy) Accept(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteString16(controlId)
 		_data.WriteInt32(response)
 	} else {
@@ -64,7 +70,9 @@ func (p *ControlsActionCallbackProxy) Accept(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteString16(controlId)
 			case 2:
@@ -108,11 +116,11 @@ func (s *ControlsActionCallbackStub) OnTransaction(
 	case TransactionIControlsActionCallbackAccept:
 		var _arg_token binder.IBinder
 		{
-			_tokenHandle, _err := _data.ReadStrongBinder()
+			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_token = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _tokenHandle)
+			_arg_token = _tokenBinder
 		}
 		_arg_controlId, _err := _data.ReadString16()
 		if _err != nil {

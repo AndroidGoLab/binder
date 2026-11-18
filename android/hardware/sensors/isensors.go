@@ -237,6 +237,7 @@ func (p *SensorsProxy) ConfigDirectReport(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -326,6 +327,7 @@ func (p *SensorsProxy) GetSensorsList(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -336,6 +338,10 @@ func (p *SensorsProxy) Initialize(
 	sensorsCallback ISensorsCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISensors)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISensors, MethodISensorsInitialize)
@@ -346,30 +352,34 @@ func (p *SensorsProxy) Initialize(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := eventQueueDescriptor.MarshalParcel(_data); _err != nil {
+		if _err := eventQueueDescriptor.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := wakeLockDescriptor.MarshalParcel(_data); _err != nil {
+		if _err := wakeLockDescriptor.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		binder.WriteBinderToParcel(ctx, _data, sensorsCallback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(sensorsCallback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := eventQueueDescriptor.MarshalParcel(_data); _err != nil {
+				if _err := eventQueueDescriptor.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := wakeLockDescriptor.MarshalParcel(_data); _err != nil {
+				if _err := wakeLockDescriptor.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
-				binder.WriteBinderToParcel(ctx, _data, sensorsCallback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(sensorsCallback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -384,6 +394,11 @@ func (p *SensorsProxy) Initialize(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -405,7 +420,7 @@ func (p *SensorsProxy) InjectSensorData(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := event.MarshalParcel(_data); _err != nil {
+		if _err := event.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -414,7 +429,7 @@ func (p *SensorsProxy) InjectSensorData(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := event.MarshalParcel(_data); _err != nil {
+				if _err := event.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -449,11 +464,11 @@ func (p *SensorsProxy) RegisterDirectChannel(
 	_data.WriteInterfaceToken(DescriptorISensors)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISensors, MethodISensorsRegisterDirectChannel)
 	_compiledDescs := []string{
-		"Landroid/hardware/sensors/ISensors/SharedMemInfo;",
+		"Landroid/hardware/sensors/ISensors$SharedMemInfo;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := mem.MarshalParcel(_data); _err != nil {
+		if _err := mem.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -462,7 +477,7 @@ func (p *SensorsProxy) RegisterDirectChannel(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := mem.MarshalParcel(_data); _err != nil {
+				if _err := mem.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -488,6 +503,7 @@ func (p *SensorsProxy) RegisterDirectChannel(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -684,7 +700,7 @@ func (s *SensorsStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -717,19 +733,32 @@ func (s *SensorsStub) OnTransaction(
 		}
 		var _arg_sensorsCallback ISensorsCallback
 		{
-			_sensorsCallbackHandle, _err := _data.ReadStrongBinder()
+			_sensorsCallbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_sensorsCallback = NewSensorsCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _sensorsCallbackHandle))
+			if _sensorsCallbackBinder != nil {
+				_arg_sensorsCallback = NewSensorsCallbackProxy(_sensorsCallbackBinder)
+			}
 		}
 		_err := s.Impl.Initialize(ctx, _arg_eventQueueDescriptor, _arg_wakeLockDescriptor, _arg_sensorsCallback)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionISensorsInjectSensorData:
 		var _arg_event Event

@@ -1,6 +1,7 @@
 package statusbar
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -16,6 +17,7 @@ type NotificationVisibility struct {
 var _ parcel.Parcelable = (*NotificationVisibility)(nil)
 
 func (s *NotificationVisibility) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteString16(s.Key)

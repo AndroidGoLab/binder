@@ -1,6 +1,7 @@
 package neuralnetworks
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -18,11 +19,12 @@ type Model struct {
 var _ parcel.Parcelable = (*Model)(nil)
 
 func (s *Model) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.Main.MarshalParcel(p); _err != nil {
+	if _err := s.Main.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	if s.Referenced == nil {
@@ -31,7 +33,7 @@ func (s *Model) MarshalParcel(
 		p.WriteInt32(int32(len(s.Referenced)))
 		for _, _item := range s.Referenced {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}
@@ -43,7 +45,7 @@ func (s *Model) MarshalParcel(
 		p.WriteInt32(int32(len(s.Pools)))
 		for _, _item := range s.Pools {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}
@@ -55,7 +57,7 @@ func (s *Model) MarshalParcel(
 		p.WriteInt32(int32(len(s.ExtensionNameToPrefix)))
 		for _, _item := range s.ExtensionNameToPrefix {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}

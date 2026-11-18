@@ -1,6 +1,7 @@
 package soundtrigger
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -12,6 +13,7 @@ type SoundTriggerKeyphraseSoundModel struct {
 var _ parcel.Parcelable = (*SoundTriggerKeyphraseSoundModel)(nil)
 
 func (s *SoundTriggerKeyphraseSoundModel) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

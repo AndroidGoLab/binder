@@ -1,6 +1,7 @@
 package sounddose
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type ISoundDoseIHalSoundDoseCallbackMelRecord struct {
 var _ parcel.Parcelable = (*ISoundDoseIHalSoundDoseCallbackMelRecord)(nil)
 
 func (s *ISoundDoseIHalSoundDoseCallbackMelRecord) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

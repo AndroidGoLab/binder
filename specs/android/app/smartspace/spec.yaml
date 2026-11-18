@@ -13,9 +13,15 @@ interfaces:
             - name: result
               type:
                 name: ParceledListSlice
+                binding:
+                    canonical: android.content.pm.ParceledListSlice
+                    package: android.content.pm
+                    type: ParceledListSlice
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: ISmartspaceManager
       descriptor: android.app.smartspace.ISmartspaceManager
       oneway: true
@@ -26,74 +32,128 @@ interfaces:
             - name: config
               type:
                 name: SmartspaceConfig
+                binding:
+                    canonical: android.app.smartspace.SmartspaceConfig
+                    package: android.app.smartspace
+                    type: SmartspaceConfig
               direction: in
             - name: sessionId
               type:
                 name: SmartspaceSessionId
+                binding:
+                    canonical: android.app.smartspace.SmartspaceSessionId
+                    package: android.app.smartspace
+                    type: SmartspaceSessionId
               direction: in
             - name: token
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: notifySmartspaceEvent
           transaction_code_offset: 1
           params:
             - name: sessionId
               type:
                 name: SmartspaceSessionId
+                binding:
+                    canonical: android.app.smartspace.SmartspaceSessionId
+                    package: android.app.smartspace
+                    type: SmartspaceSessionId
               direction: in
             - name: event
               type:
                 name: SmartspaceTargetEvent
+                binding:
+                    canonical: android.app.smartspace.SmartspaceTargetEvent
+                    package: android.app.smartspace
+                    type: SmartspaceTargetEvent
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: requestSmartspaceUpdate
           transaction_code_offset: 2
           params:
             - name: sessionId
               type:
                 name: SmartspaceSessionId
+                binding:
+                    canonical: android.app.smartspace.SmartspaceSessionId
+                    package: android.app.smartspace
+                    type: SmartspaceSessionId
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: registerSmartspaceUpdates
           transaction_code_offset: 3
           params:
             - name: sessionId
               type:
                 name: SmartspaceSessionId
+                binding:
+                    canonical: android.app.smartspace.SmartspaceSessionId
+                    package: android.app.smartspace
+                    type: SmartspaceSessionId
               direction: in
             - name: callback
               type:
                 name: ISmartspaceCallback
+                binding:
+                    canonical: android.app.smartspace.ISmartspaceCallback
+                    package: android.app.smartspace
+                    type: ISmartspaceCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: unregisterSmartspaceUpdates
           transaction_code_offset: 4
           params:
             - name: sessionId
               type:
                 name: SmartspaceSessionId
+                binding:
+                    canonical: android.app.smartspace.SmartspaceSessionId
+                    package: android.app.smartspace
+                    type: SmartspaceSessionId
               direction: in
             - name: callback
               type:
                 name: ISmartspaceCallback
+                binding:
+                    canonical: android.app.smartspace.ISmartspaceCallback
+                    package: android.app.smartspace
+                    type: ISmartspaceCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: destroySmartspaceSession
           transaction_code_offset: 5
           params:
             - name: sessionId
               type:
                 name: SmartspaceSessionId
+                binding:
+                    canonical: android.app.smartspace.SmartspaceSessionId
+                    package: android.app.smartspace
+                    type: SmartspaceSessionId
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
 parcelables:
     - name: SmartspaceConfig
       java_wire_format:

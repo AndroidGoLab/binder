@@ -80,6 +80,10 @@ func (p *SessionProcessorImplProxy) InitSession(
 ) (CameraSessionConfig, error) {
 	var _result CameraSessionConfig
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISessionProcessorImpl)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISessionProcessorImpl, MethodISessionProcessorImplInitSession)
@@ -92,7 +96,9 @@ func (p *SessionProcessorImplProxy) InitSession(
 		"Landroid/hardware/camera2/extension/OutputSurface;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 		_data.WriteString16(cameraId)
 		if charsMap == nil {
 			_data.WriteInt32(-1)
@@ -101,21 +107,21 @@ func (p *SessionProcessorImplProxy) InitSession(
 			for _k, _v := range charsMap {
 				_data.WriteString16(_k)
 				_data.WriteInt32(1)
-				if _err := _v.MarshalParcel(_data); _err != nil {
+				if _err := _v.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
 		}
 		_data.WriteInt32(1)
-		if _err := previewSurface.MarshalParcel(_data); _err != nil {
+		if _err := previewSurface.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(1)
-		if _err := imageCaptureSurface.MarshalParcel(_data); _err != nil {
+		if _err := imageCaptureSurface.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(1)
-		if _err := postviewSurface.MarshalParcel(_data); _err != nil {
+		if _err := postviewSurface.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -123,7 +129,9 @@ func (p *SessionProcessorImplProxy) InitSession(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			case 1:
 				_data.WriteString16(cameraId)
 			case 2:
@@ -134,24 +142,24 @@ func (p *SessionProcessorImplProxy) InitSession(
 					for _k, _v := range charsMap {
 						_data.WriteString16(_k)
 						_data.WriteInt32(1)
-						if _err := _v.MarshalParcel(_data); _err != nil {
+						if _err := _v.MarshalParcel(ctx, _data); _err != nil {
 							return _result, _err
 						}
 					}
 				}
 			case 3:
 				_data.WriteInt32(1)
-				if _err := previewSurface.MarshalParcel(_data); _err != nil {
+				if _err := previewSurface.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 4:
 				_data.WriteInt32(1)
-				if _err := imageCaptureSurface.MarshalParcel(_data); _err != nil {
+				if _err := imageCaptureSurface.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 5:
 				_data.WriteInt32(1)
-				if _err := postviewSurface.MarshalParcel(_data); _err != nil {
+				if _err := postviewSurface.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -168,6 +176,11 @@ func (p *SessionProcessorImplProxy) InitSession(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -182,6 +195,7 @@ func (p *SessionProcessorImplProxy) InitSession(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -190,6 +204,10 @@ func (p *SessionProcessorImplProxy) DeInitSession(
 	token binder.IBinder,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISessionProcessorImpl)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISessionProcessorImpl, MethodISessionProcessorImplDeInitSession)
@@ -197,13 +215,17 @@ func (p *SessionProcessorImplProxy) DeInitSession(
 		"Landroid/os/IBinder;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -218,6 +240,11 @@ func (p *SessionProcessorImplProxy) DeInitSession(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -232,6 +259,10 @@ func (p *SessionProcessorImplProxy) OnCaptureSessionStart(
 	statsKey string,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISessionProcessorImpl)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISessionProcessorImpl, MethodISessionProcessorImplOnCaptureSessionStart)
@@ -240,14 +271,18 @@ func (p *SessionProcessorImplProxy) OnCaptureSessionStart(
 		"Ljava/lang/String;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, requestProcessor.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(requestProcessor), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteString16(statsKey)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, requestProcessor.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(requestProcessor), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteString16(statsKey)
 			}
@@ -264,6 +299,11 @@ func (p *SessionProcessorImplProxy) OnCaptureSessionStart(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -303,6 +343,10 @@ func (p *SessionProcessorImplProxy) StartRepeating(
 ) (int32, error) {
 	var _result int32
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISessionProcessorImpl)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISessionProcessorImpl, MethodISessionProcessorImplStartRepeating)
@@ -310,13 +354,17 @@ func (p *SessionProcessorImplProxy) StartRepeating(
 		"Landroid/hardware/camera2/extension/ICaptureCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -331,6 +379,11 @@ func (p *SessionProcessorImplProxy) StartRepeating(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -340,6 +393,7 @@ func (p *SessionProcessorImplProxy) StartRepeating(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -375,6 +429,10 @@ func (p *SessionProcessorImplProxy) StartCapture(
 ) (int32, error) {
 	var _result int32
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISessionProcessorImpl)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISessionProcessorImpl, MethodISessionProcessorImplStartCapture)
@@ -383,14 +441,18 @@ func (p *SessionProcessorImplProxy) StartCapture(
 		"Z",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 		_data.WriteBool(isPostviewRequested)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			case 1:
 				_data.WriteBool(isPostviewRequested)
 			}
@@ -407,6 +469,11 @@ func (p *SessionProcessorImplProxy) StartCapture(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -416,6 +483,7 @@ func (p *SessionProcessorImplProxy) StartCapture(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -428,11 +496,11 @@ func (p *SessionProcessorImplProxy) SetParameters(
 	_data.WriteInterfaceToken(DescriptorISessionProcessorImpl)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISessionProcessorImpl, MethodISessionProcessorImplSetParameters)
 	_compiledDescs := []string{
-		"Landroid/hardware/camera/device/CaptureRequest;",
+		"Landroid/hardware/camera2/CaptureRequest;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := captureRequest.MarshalParcel(_data); _err != nil {
+		if _err := captureRequest.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -441,7 +509,7 @@ func (p *SessionProcessorImplProxy) SetParameters(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := captureRequest.MarshalParcel(_data); _err != nil {
+				if _err := captureRequest.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -473,30 +541,38 @@ func (p *SessionProcessorImplProxy) StartTrigger(
 ) (int32, error) {
 	var _result int32
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISessionProcessorImpl)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISessionProcessorImpl, MethodISessionProcessorImplStartTrigger)
 	_compiledDescs := []string{
-		"Landroid/hardware/camera/device/CaptureRequest;",
+		"Landroid/hardware/camera2/CaptureRequest;",
 		"Landroid/hardware/camera2/extension/ICaptureCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := captureRequest.MarshalParcel(_data); _err != nil {
+		if _err := captureRequest.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := captureRequest.MarshalParcel(_data); _err != nil {
+				if _err := captureRequest.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -511,6 +587,11 @@ func (p *SessionProcessorImplProxy) StartTrigger(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -520,6 +601,7 @@ func (p *SessionProcessorImplProxy) StartTrigger(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -555,6 +637,7 @@ func (p *SessionProcessorImplProxy) GetRealtimeCaptureLatency(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -584,11 +667,11 @@ func (s *SessionProcessorImplStub) OnTransaction(
 	case TransactionISessionProcessorImplInitSession:
 		var _arg_token binder.IBinder
 		{
-			_tokenHandle, _err := _data.ReadStrongBinder()
+			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_token = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _tokenHandle)
+			_arg_token = _tokenBinder
 		}
 		_arg_cameraId, _err := _data.ReadString16()
 		if _err != nil {
@@ -656,41 +739,65 @@ func (s *SessionProcessorImplStub) OnTransaction(
 		}
 		_result, _err := s.Impl.InitSession(ctx, _arg_token, _arg_cameraId, _arg_charsMap, _arg_previewSurface, _arg_imageCaptureSurface, _arg_postviewSurface)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionISessionProcessorImplDeInitSession:
 		var _arg_token binder.IBinder
 		{
-			_tokenHandle, _err := _data.ReadStrongBinder()
+			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_token = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _tokenHandle)
+			_arg_token = _tokenBinder
 		}
 		_err := s.Impl.DeInitSession(ctx, _arg_token)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionISessionProcessorImplOnCaptureSessionStart:
 		var _arg_requestProcessor IRequestProcessorImpl
 		{
-			_requestProcessorHandle, _err := _data.ReadStrongBinder()
+			_requestProcessorBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_requestProcessor = NewRequestProcessorImplProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _requestProcessorHandle))
+			if _requestProcessorBinder != nil {
+				_arg_requestProcessor = NewRequestProcessorImplProxy(_requestProcessorBinder)
+			}
 		}
 		_arg_statsKey, _err := _data.ReadString16()
 		if _err != nil {
@@ -698,11 +805,22 @@ func (s *SessionProcessorImplStub) OnTransaction(
 		}
 		_err = s.Impl.OnCaptureSessionStart(ctx, _arg_requestProcessor, _arg_statsKey)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionISessionProcessorImplOnCaptureSessionEnd:
 		_err := s.Impl.OnCaptureSessionEnd(ctx)
@@ -716,20 +834,33 @@ func (s *SessionProcessorImplStub) OnTransaction(
 	case TransactionISessionProcessorImplStartRepeating:
 		var _arg_callback ICaptureCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewCaptureCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewCaptureCallbackProxy(_callbackBinder)
+			}
 		}
 		_result, _err := s.Impl.StartRepeating(ctx, _arg_callback)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionISessionProcessorImplStopRepeating:
 		_err := s.Impl.StopRepeating(ctx)
@@ -743,11 +874,13 @@ func (s *SessionProcessorImplStub) OnTransaction(
 	case TransactionISessionProcessorImplStartCapture:
 		var _arg_callback ICaptureCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewCaptureCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewCaptureCallbackProxy(_callbackBinder)
+			}
 		}
 		_arg_isPostviewRequested, _err := _data.ReadBool()
 		if _err != nil {
@@ -755,12 +888,23 @@ func (s *SessionProcessorImplStub) OnTransaction(
 		}
 		_result, _err := s.Impl.StartCapture(ctx, _arg_callback, _arg_isPostviewRequested)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionISessionProcessorImplSetParameters:
 		var _arg_captureRequest camera2.CaptureRequest
@@ -798,20 +942,33 @@ func (s *SessionProcessorImplStub) OnTransaction(
 		}
 		var _arg_callback ICaptureCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewCaptureCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewCaptureCallbackProxy(_callbackBinder)
+			}
 		}
 		_result, _err := s.Impl.StartTrigger(ctx, _arg_captureRequest, _arg_callback)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionISessionProcessorImplGetRealtimeCaptureLatency:
 		_result, _err := s.Impl.GetRealtimeCaptureLatency(ctx)
@@ -822,7 +979,7 @@ func (s *SessionProcessorImplStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil

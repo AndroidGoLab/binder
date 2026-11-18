@@ -1,6 +1,7 @@
 package messaging
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -21,12 +22,13 @@ const (
 var _ parcel.Parcelable = (*CdmaSmsWriteArgs)(nil)
 
 func (s *CdmaSmsWriteArgs) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(s.Status)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.Message.MarshalParcel(p); _err != nil {
+	if _err := s.Message.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 

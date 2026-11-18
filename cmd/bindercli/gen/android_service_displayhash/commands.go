@@ -6,6 +6,8 @@ package android_service_displayhash
 
 import (
 	"context"
+	"encoding/hex"
+	"fmt"
 	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
@@ -14,8 +16,11 @@ import (
 	"github.com/AndroidGoLab/binder/cmd/bindercli/output"
 	"github.com/spf13/cobra"
 
+	"github.com/AndroidGoLab/binder/android/graphics"
+	"github.com/AndroidGoLab/binder/android/hardware"
 	os2 "github.com/AndroidGoLab/binder/android/os"
 	"github.com/AndroidGoLab/binder/android/service/displayhash"
+	displayhash2 "github.com/AndroidGoLab/binder/android/view/displayhash"
 )
 
 // Register adds all generated commands for this AIDL package to root.
@@ -29,8 +34,135 @@ func newCmdAndroidServiceDisplayhashIDisplayHashingService() *cobra.Command {
 		Short: "android.service.displayhash.IDisplayHashingService methods",
 	}
 
+	cmd.AddCommand(newCmdAndroidServiceDisplayhashIDisplayHashingService_GenerateDisplayHash())
+	cmd.AddCommand(newCmdAndroidServiceDisplayhashIDisplayHashingService_VerifyDisplayHash())
 	cmd.AddCommand(newCmdAndroidServiceDisplayhashIDisplayHashingService_GetDisplayHashAlgorithms())
 	cmd.AddCommand(newCmdAndroidServiceDisplayhashIDisplayHashingService_GetIntervalBetweenRequestsMillis())
+
+	return cmd
+}
+
+func newCmdAndroidServiceDisplayhashIDisplayHashingService_GenerateDisplayHash() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "generate-display-hash",
+		Short: "Call GenerateDisplayHash(salt []byte, buffer HardwareBuffer, bounds Rect, hashAlgorithm string, callback RemoteCallback)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.service.displayhash.IDisplayHashingService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := displayhash.NewDisplayHashingServiceProxy(svc)
+
+			flagSaltHex, err := cmd.Flags().GetString("salt")
+			if err != nil {
+				return fmt.Errorf("reading flag salt: %w", err)
+			}
+			flagSalt, err := hex.DecodeString(flagSaltHex)
+			if err != nil {
+				return fmt.Errorf("invalid hex for salt: %w", err)
+			}
+
+			var flagBuffer hardware.HardwareBuffer
+
+			var flagBounds graphics.Rect
+
+			flagHashAlgorithm, err := cmd.Flags().GetString("hashAlgorithm")
+			if err != nil {
+				return fmt.Errorf("reading flag hashAlgorithm: %w", err)
+			}
+
+			var flagCallback os2.RemoteCallback
+
+			err = svcProxy.GenerateDisplayHash(ctx, flagSalt, flagBuffer, flagBounds, flagHashAlgorithm, flagCallback)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("salt", "", "salt (hex bytes)")
+	_ = cmd.MarkFlagRequired("salt")
+	cmd.Flags().String("hashAlgorithm", "", "hashAlgorithm (string)")
+	_ = cmd.MarkFlagRequired("hashAlgorithm")
+
+	return cmd
+}
+
+func newCmdAndroidServiceDisplayhashIDisplayHashingService_VerifyDisplayHash() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "verify-display-hash",
+		Short: "Call VerifyDisplayHash(salt []byte, displayHash DisplayHash, callback RemoteCallback)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.service.displayhash.IDisplayHashingService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := displayhash.NewDisplayHashingServiceProxy(svc)
+
+			flagSaltHex, err := cmd.Flags().GetString("salt")
+			if err != nil {
+				return fmt.Errorf("reading flag salt: %w", err)
+			}
+			flagSalt, err := hex.DecodeString(flagSaltHex)
+			if err != nil {
+				return fmt.Errorf("invalid hex for salt: %w", err)
+			}
+
+			var flagDisplayHash displayhash2.DisplayHash
+
+			var flagCallback os2.RemoteCallback
+
+			err = svcProxy.VerifyDisplayHash(ctx, flagSalt, flagDisplayHash, flagCallback)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("salt", "", "salt (hex bytes)")
+	_ = cmd.MarkFlagRequired("salt")
 
 	return cmd
 }

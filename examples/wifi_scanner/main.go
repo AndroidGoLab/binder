@@ -5,8 +5,8 @@
 // scan results. Also queries available channels and PHY capabilities.
 //
 // Note: Requires root or appropriate SELinux permissions to interact
-// with wificond. The scan results structure is empty in generated code
-// (NativeScanResult fields not yet mapped), so only the count is shown.
+// with wificond. A non-null scan result whose NativeScanResult layout
+// is unsupported is reported as a decoding error rather than counted.
 //
 // Build:
 //

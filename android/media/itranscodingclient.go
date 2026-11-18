@@ -70,7 +70,7 @@ func (p *TranscodingClientProxy) SubmitRequest(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := request.MarshalParcel(_data); _err != nil {
+		if _err := request.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -79,7 +79,7 @@ func (p *TranscodingClientProxy) SubmitRequest(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := request.MarshalParcel(_data); _err != nil {
+				if _err := request.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -100,6 +100,11 @@ func (p *TranscodingClientProxy) SubmitRequest(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+
+	_result, _err = _reply.ReadBool()
+	if _err != nil {
+		return _result, _err
+	}
 	{
 		_nullInd, _err := _reply.ReadInt32()
 		if _err != nil {
@@ -112,10 +117,6 @@ func (p *TranscodingClientProxy) SubmitRequest(
 		}
 	}
 
-	_result, _err = _reply.ReadBool()
-	if _err != nil {
-		return _result, _err
-	}
 	return _result, nil
 }
 
@@ -162,6 +163,7 @@ func (p *TranscodingClientProxy) CancelSession(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -204,6 +206,11 @@ func (p *TranscodingClientProxy) GetSessionWithId(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+
+	_result, _err = _reply.ReadBool()
+	if _err != nil {
+		return _result, _err
+	}
 	{
 		_nullInd, _err := _reply.ReadInt32()
 		if _err != nil {
@@ -216,10 +223,6 @@ func (p *TranscodingClientProxy) GetSessionWithId(
 		}
 	}
 
-	_result, _err = _reply.ReadBool()
-	if _err != nil {
-		return _result, _err
-	}
 	return _result, nil
 }
 
@@ -271,6 +274,7 @@ func (p *TranscodingClientProxy) AddClientUid(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -330,6 +334,7 @@ func (p *TranscodingClientProxy) GetClientUids(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -404,7 +409,7 @@ func (s *TranscodingClientStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteBool(_result)
 		_reply.WriteInt32(1)
-		if _err := _arg_session.MarshalParcel(_reply); _err != nil {
+		if _err := _arg_session.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -437,7 +442,7 @@ func (s *TranscodingClientStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteBool(_result)
 		_reply.WriteInt32(1)
-		if _err := _arg_session.MarshalParcel(_reply); _err != nil {
+		if _err := _arg_session.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil

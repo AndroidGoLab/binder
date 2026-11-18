@@ -95,6 +95,10 @@ func (p *AutoFillServiceProxy) OnFillRequest(
 	callback IFillCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAutoFillService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAutoFillService, MethodIAutoFillServiceOnFillRequest)
@@ -104,21 +108,25 @@ func (p *AutoFillServiceProxy) OnFillRequest(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := request.MarshalParcel(_data); _err != nil {
+		if _err := request.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := request.MarshalParcel(_data); _err != nil {
+				if _err := request.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -139,6 +147,10 @@ func (p *AutoFillServiceProxy) OnFillCredentialRequest(
 	client types.IAutoFillManagerClient,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAutoFillService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAutoFillService, MethodIAutoFillServiceOnFillCredentialRequest)
@@ -149,24 +161,32 @@ func (p *AutoFillServiceProxy) OnFillCredentialRequest(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := request.MarshalParcel(_data); _err != nil {
+		if _err := request.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
-		// WARNING: param client (type types.IAutoFillManagerClient) cannot be serialized — type not resolved
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := request.MarshalParcel(_data); _err != nil {
+				if _err := request.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 2:
-				// WARNING: param client (type types.IAutoFillManagerClient) cannot be serialized — type not resolved
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -186,6 +206,10 @@ func (p *AutoFillServiceProxy) OnSaveRequest(
 	callback ISaveCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAutoFillService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAutoFillService, MethodIAutoFillServiceOnSaveRequest)
@@ -195,21 +219,25 @@ func (p *AutoFillServiceProxy) OnSaveRequest(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := request.MarshalParcel(_data); _err != nil {
+		if _err := request.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := request.MarshalParcel(_data); _err != nil {
+				if _err := request.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -228,6 +256,10 @@ func (p *AutoFillServiceProxy) OnSavedPasswordCountRequest(
 	receiver os.IResultReceiver,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAutoFillService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAutoFillService, MethodIAutoFillServiceOnSavedPasswordCountRequest)
@@ -235,13 +267,17 @@ func (p *AutoFillServiceProxy) OnSavedPasswordCountRequest(
 		"Lcom/android/internal/os/IResultReceiver;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, receiver.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(receiver), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, receiver.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(receiver), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -261,6 +297,10 @@ func (p *AutoFillServiceProxy) OnConvertCredentialRequest(
 	convertCredentialCallback IConvertCredentialCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAutoFillService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAutoFillService, MethodIAutoFillServiceOnConvertCredentialRequest)
@@ -270,21 +310,25 @@ func (p *AutoFillServiceProxy) OnConvertCredentialRequest(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := convertCredentialRequest.MarshalParcel(_data); _err != nil {
+		if _err := convertCredentialRequest.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		binder.WriteBinderToParcel(ctx, _data, convertCredentialCallback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(convertCredentialCallback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := convertCredentialRequest.MarshalParcel(_data); _err != nil {
+				if _err := convertCredentialRequest.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, convertCredentialCallback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(convertCredentialCallback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -343,11 +387,13 @@ func (s *AutoFillServiceStub) OnTransaction(
 		}
 		var _arg_callback IFillCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewFillCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewFillCallbackProxy(_callbackBinder)
+			}
 		}
 		_err := s.Impl.OnFillRequest(ctx, _arg_request, _arg_callback)
 		return nil, _err
@@ -366,13 +412,24 @@ func (s *AutoFillServiceStub) OnTransaction(
 		}
 		var _arg_callback IFillCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewFillCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewFillCallbackProxy(_callbackBinder)
+			}
 		}
 		var _arg_client types.IAutoFillManagerClient
+		{
+			_clientBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
+			if _err != nil {
+				return nil, _err
+			}
+			if _clientBinder != nil {
+				_arg_client = types.NewAutoFillManagerClientProxy(_clientBinder)
+			}
+		}
 		_err := s.Impl.OnFillCredentialRequest(ctx, _arg_request, _arg_callback, _arg_client)
 		return nil, _err
 	case TransactionIAutoFillServiceOnSaveRequest:
@@ -390,22 +447,26 @@ func (s *AutoFillServiceStub) OnTransaction(
 		}
 		var _arg_callback ISaveCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewSaveCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewSaveCallbackProxy(_callbackBinder)
+			}
 		}
 		_err := s.Impl.OnSaveRequest(ctx, _arg_request, _arg_callback)
 		return nil, _err
 	case TransactionIAutoFillServiceOnSavedPasswordCountRequest:
 		var _arg_receiver os.IResultReceiver
 		{
-			_receiverHandle, _err := _data.ReadStrongBinder()
+			_receiverBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_receiver = os.NewResultReceiverProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _receiverHandle))
+			if _receiverBinder != nil {
+				_arg_receiver = os.NewResultReceiverProxy(_receiverBinder)
+			}
 		}
 		_err := s.Impl.OnSavedPasswordCountRequest(ctx, _arg_receiver)
 		return nil, _err
@@ -424,11 +485,13 @@ func (s *AutoFillServiceStub) OnTransaction(
 		}
 		var _arg_convertCredentialCallback IConvertCredentialCallback
 		{
-			_convertCredentialCallbackHandle, _err := _data.ReadStrongBinder()
+			_convertCredentialCallbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_convertCredentialCallback = NewConvertCredentialCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _convertCredentialCallbackHandle))
+			if _convertCredentialCallbackBinder != nil {
+				_arg_convertCredentialCallback = NewConvertCredentialCallbackProxy(_convertCredentialCallbackBinder)
+			}
 		}
 		_err := s.Impl.OnConvertCredentialRequest(ctx, _arg_convertCredentialRequest, _arg_convertCredentialCallback)
 		return nil, _err

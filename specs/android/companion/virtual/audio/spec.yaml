@@ -13,22 +13,38 @@ interfaces:
             - name: configs
               type:
                 name: List
+                binding:
+                    canonical: List
                 type_args:
                     - name: AudioPlaybackConfiguration
+                      binding:
+                        canonical: android.media.AudioPlaybackConfiguration
+                        package: android.media
+                        type: AudioPlaybackConfiguration
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onRecordingConfigChanged
           transaction_code_offset: 1
           params:
             - name: configs
               type:
                 name: List
+                binding:
+                    canonical: List
                 type_args:
                     - name: AudioRecordingConfiguration
+                      binding:
+                        canonical: android.media.AudioRecordingConfiguration
+                        package: android.media
+                        type: AudioRecordingConfiguration
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IAudioRoutingCallback
       descriptor: android.companion.virtual.audio.IAudioRoutingCallback
       oneway: true
@@ -39,7 +55,11 @@ interfaces:
             - name: appUids
               type:
                 name: int
+                binding:
+                    canonical: int
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void

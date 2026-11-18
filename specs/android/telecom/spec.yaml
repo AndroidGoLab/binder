@@ -128,7 +128,6 @@ parcelables:
           write_method: delegate
         - name: Uri
           write_method: delegate
-    - name: Logging.Session.Info
     - name: ParcelableCall
       java_wire_format:
         - name: Id

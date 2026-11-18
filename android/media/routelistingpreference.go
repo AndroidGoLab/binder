@@ -1,6 +1,7 @@
 package media
 
 import (
+	"context"
 	types "github.com/AndroidGoLab/binder/android/content/types"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -15,11 +16,12 @@ type RouteListingPreference struct {
 var _ parcel.Parcelable = (*RouteListingPreference)(nil)
 
 func (s *RouteListingPreference) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(-1) // null Items
 	p.WriteBool(s.UseSystemOrdering)
-	if _err := s.ComponentName.MarshalParcel(p); _err != nil {
+	if _err := s.ComponentName.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	return nil

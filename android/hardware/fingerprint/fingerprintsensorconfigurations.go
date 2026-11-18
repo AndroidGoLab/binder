@@ -1,6 +1,7 @@
 package fingerprint
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -12,6 +13,7 @@ type FingerprintSensorConfigurations struct {
 var _ parcel.Parcelable = (*FingerprintSensorConfigurations)(nil)
 
 func (s *FingerprintSensorConfigurations) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(0)  // placeholder (byte)(mResetLockoutRequiresHardwareAuthToken?1:0)

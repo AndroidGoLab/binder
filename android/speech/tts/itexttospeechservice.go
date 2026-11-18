@@ -94,6 +94,10 @@ func (p *TextToSpeechServiceProxy) Speak(
 ) (int32, error) {
 	var _result int32
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITextToSpeechService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITextToSpeechService, MethodITextToSpeechServiceSpeak)
@@ -105,11 +109,13 @@ func (p *TextToSpeechServiceProxy) Speak(
 		"Ljava/lang/String;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, callingInstance, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, callingInstance, p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 		_data.WriteString16(text)
 		_data.WriteInt32(queueMode)
 		_data.WriteInt32(1)
-		if _err := params.MarshalParcel(_data); _err != nil {
+		if _err := params.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(utteranceId)
@@ -118,14 +124,16 @@ func (p *TextToSpeechServiceProxy) Speak(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, callingInstance, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, callingInstance, p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			case 1:
 				_data.WriteString16(text)
 			case 2:
 				_data.WriteInt32(queueMode)
 			case 3:
 				_data.WriteInt32(1)
-				if _err := params.MarshalParcel(_data); _err != nil {
+				if _err := params.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 4:
@@ -144,6 +152,11 @@ func (p *TextToSpeechServiceProxy) Speak(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -153,6 +166,7 @@ func (p *TextToSpeechServiceProxy) Speak(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -166,6 +180,10 @@ func (p *TextToSpeechServiceProxy) SynthesizeToFileDescriptor(
 ) (int32, error) {
 	var _result int32
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITextToSpeechService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITextToSpeechService, MethodITextToSpeechServiceSynthesizeToFileDescriptor)
@@ -177,11 +195,13 @@ func (p *TextToSpeechServiceProxy) SynthesizeToFileDescriptor(
 		"Ljava/lang/String;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, callingInstance, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, callingInstance, p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 		_data.WriteString16(text)
 		_data.WriteParcelFileDescriptor(fileDescriptor)
 		_data.WriteInt32(1)
-		if _err := params.MarshalParcel(_data); _err != nil {
+		if _err := params.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(utteranceId)
@@ -190,14 +210,16 @@ func (p *TextToSpeechServiceProxy) SynthesizeToFileDescriptor(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, callingInstance, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, callingInstance, p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			case 1:
 				_data.WriteString16(text)
 			case 2:
 				_data.WriteParcelFileDescriptor(fileDescriptor)
 			case 3:
 				_data.WriteInt32(1)
-				if _err := params.MarshalParcel(_data); _err != nil {
+				if _err := params.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 4:
@@ -216,6 +238,11 @@ func (p *TextToSpeechServiceProxy) SynthesizeToFileDescriptor(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -225,6 +252,7 @@ func (p *TextToSpeechServiceProxy) SynthesizeToFileDescriptor(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -238,6 +266,10 @@ func (p *TextToSpeechServiceProxy) PlayAudio(
 ) (int32, error) {
 	var _result int32
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITextToSpeechService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITextToSpeechService, MethodITextToSpeechServicePlayAudio)
@@ -249,14 +281,16 @@ func (p *TextToSpeechServiceProxy) PlayAudio(
 		"Ljava/lang/String;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, callingInstance, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, callingInstance, p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 		_data.WriteInt32(1)
-		if _err := audioUri.MarshalParcel(_data); _err != nil {
+		if _err := audioUri.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(queueMode)
 		_data.WriteInt32(1)
-		if _err := params.MarshalParcel(_data); _err != nil {
+		if _err := params.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(utteranceId)
@@ -265,17 +299,19 @@ func (p *TextToSpeechServiceProxy) PlayAudio(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, callingInstance, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, callingInstance, p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := audioUri.MarshalParcel(_data); _err != nil {
+				if _err := audioUri.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 2:
 				_data.WriteInt32(queueMode)
 			case 3:
 				_data.WriteInt32(1)
-				if _err := params.MarshalParcel(_data); _err != nil {
+				if _err := params.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 4:
@@ -294,6 +330,11 @@ func (p *TextToSpeechServiceProxy) PlayAudio(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -303,6 +344,7 @@ func (p *TextToSpeechServiceProxy) PlayAudio(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -315,6 +357,10 @@ func (p *TextToSpeechServiceProxy) PlaySilence(
 ) (int32, error) {
 	var _result int32
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITextToSpeechService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITextToSpeechService, MethodITextToSpeechServicePlaySilence)
@@ -325,7 +371,9 @@ func (p *TextToSpeechServiceProxy) PlaySilence(
 		"Ljava/lang/String;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, callingInstance, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, callingInstance, p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 		_data.WriteInt64(duration)
 		_data.WriteInt32(queueMode)
 		_data.WriteString16(utteranceId)
@@ -334,7 +382,9 @@ func (p *TextToSpeechServiceProxy) PlaySilence(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, callingInstance, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, callingInstance, p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			case 1:
 				_data.WriteInt64(duration)
 			case 2:
@@ -355,6 +405,11 @@ func (p *TextToSpeechServiceProxy) PlaySilence(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -364,6 +419,7 @@ func (p *TextToSpeechServiceProxy) PlaySilence(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -394,6 +450,7 @@ func (p *TextToSpeechServiceProxy) IsSpeaking(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -403,6 +460,10 @@ func (p *TextToSpeechServiceProxy) Stop(
 ) (int32, error) {
 	var _result int32
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITextToSpeechService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITextToSpeechService, MethodITextToSpeechServiceStop)
@@ -410,13 +471,17 @@ func (p *TextToSpeechServiceProxy) Stop(
 		"Landroid/os/IBinder;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, callingInstance, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, callingInstance, p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, callingInstance, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, callingInstance, p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -431,6 +496,11 @@ func (p *TextToSpeechServiceProxy) Stop(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -440,6 +510,7 @@ func (p *TextToSpeechServiceProxy) Stop(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -483,6 +554,7 @@ func (p *TextToSpeechServiceProxy) GetLanguage(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -526,6 +598,7 @@ func (p *TextToSpeechServiceProxy) GetClientDefaultLanguage(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -582,6 +655,7 @@ func (p *TextToSpeechServiceProxy) IsLanguageAvailable(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -651,6 +725,7 @@ func (p *TextToSpeechServiceProxy) GetFeaturesForLanguage(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -663,6 +738,10 @@ func (p *TextToSpeechServiceProxy) LoadLanguage(
 ) (int32, error) {
 	var _result int32
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITextToSpeechService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITextToSpeechService, MethodITextToSpeechServiceLoadLanguage)
@@ -673,7 +752,9 @@ func (p *TextToSpeechServiceProxy) LoadLanguage(
 		"Ljava/lang/String;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, caller, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, caller, p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 		_data.WriteString16(lang)
 		_data.WriteString16(country)
 		_data.WriteString16(variant)
@@ -682,7 +763,9 @@ func (p *TextToSpeechServiceProxy) LoadLanguage(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, caller, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, caller, p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			case 1:
 				_data.WriteString16(lang)
 			case 2:
@@ -703,6 +786,11 @@ func (p *TextToSpeechServiceProxy) LoadLanguage(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -712,6 +800,7 @@ func (p *TextToSpeechServiceProxy) LoadLanguage(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -721,6 +810,10 @@ func (p *TextToSpeechServiceProxy) SetCallback(
 	cb ITextToSpeechCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITextToSpeechService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITextToSpeechService, MethodITextToSpeechServiceSetCallback)
@@ -729,16 +822,24 @@ func (p *TextToSpeechServiceProxy) SetCallback(
 		"Landroid/speech/tts/ITextToSpeechCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, caller, p.Remote.Transport())
-		binder.WriteBinderToParcel(ctx, _data, cb.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, caller, p.Remote.Transport()); _err != nil {
+			return _err
+		}
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(cb), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, caller, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, caller, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, cb.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(cb), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -753,6 +854,11 @@ func (p *TextToSpeechServiceProxy) SetCallback(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -806,6 +912,7 @@ func (p *TextToSpeechServiceProxy) GetVoices(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -816,6 +923,10 @@ func (p *TextToSpeechServiceProxy) LoadVoice(
 ) (int32, error) {
 	var _result int32
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITextToSpeechService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITextToSpeechService, MethodITextToSpeechServiceLoadVoice)
@@ -824,14 +935,18 @@ func (p *TextToSpeechServiceProxy) LoadVoice(
 		"Ljava/lang/String;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, caller, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, caller, p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 		_data.WriteString16(voiceName)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, caller, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, caller, p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			case 1:
 				_data.WriteString16(voiceName)
 			}
@@ -848,6 +963,11 @@ func (p *TextToSpeechServiceProxy) LoadVoice(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -857,6 +977,7 @@ func (p *TextToSpeechServiceProxy) LoadVoice(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -913,6 +1034,7 @@ func (p *TextToSpeechServiceProxy) GetDefaultVoiceNameFor(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -942,11 +1064,11 @@ func (s *TextToSpeechServiceStub) OnTransaction(
 	case TransactionITextToSpeechServiceSpeak:
 		var _arg_callingInstance binder.IBinder
 		{
-			_callingInstanceHandle, _err := _data.ReadStrongBinder()
+			_callingInstanceBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callingInstance = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callingInstanceHandle)
+			_arg_callingInstance = _callingInstanceBinder
 		}
 		_arg_text, _err := _data.ReadString16()
 		if _err != nil {
@@ -974,21 +1096,32 @@ func (s *TextToSpeechServiceStub) OnTransaction(
 		}
 		_result, _err := s.Impl.Speak(ctx, _arg_callingInstance, _arg_text, _arg_queueMode, _arg_params, _arg_utteranceId)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionITextToSpeechServiceSynthesizeToFileDescriptor:
 		var _arg_callingInstance binder.IBinder
 		{
-			_callingInstanceHandle, _err := _data.ReadStrongBinder()
+			_callingInstanceBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callingInstance = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callingInstanceHandle)
+			_arg_callingInstance = _callingInstanceBinder
 		}
 		_arg_text, _err := _data.ReadString16()
 		if _err != nil {
@@ -1016,21 +1149,32 @@ func (s *TextToSpeechServiceStub) OnTransaction(
 		}
 		_result, _err := s.Impl.SynthesizeToFileDescriptor(ctx, _arg_callingInstance, _arg_text, _arg_fileDescriptor, _arg_params, _arg_utteranceId)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionITextToSpeechServicePlayAudio:
 		var _arg_callingInstance binder.IBinder
 		{
-			_callingInstanceHandle, _err := _data.ReadStrongBinder()
+			_callingInstanceBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callingInstance = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callingInstanceHandle)
+			_arg_callingInstance = _callingInstanceBinder
 		}
 		var _arg_audioUri net.Uri
 		{
@@ -1066,21 +1210,32 @@ func (s *TextToSpeechServiceStub) OnTransaction(
 		}
 		_result, _err := s.Impl.PlayAudio(ctx, _arg_callingInstance, _arg_audioUri, _arg_queueMode, _arg_params, _arg_utteranceId)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionITextToSpeechServicePlaySilence:
 		var _arg_callingInstance binder.IBinder
 		{
-			_callingInstanceHandle, _err := _data.ReadStrongBinder()
+			_callingInstanceBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callingInstance = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callingInstanceHandle)
+			_arg_callingInstance = _callingInstanceBinder
 		}
 		_arg_duration, _err := _data.ReadInt64()
 		if _err != nil {
@@ -1096,12 +1251,23 @@ func (s *TextToSpeechServiceStub) OnTransaction(
 		}
 		_result, _err := s.Impl.PlaySilence(ctx, _arg_callingInstance, _arg_duration, _arg_queueMode, _arg_utteranceId)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionITextToSpeechServiceIsSpeaking:
 		_result, _err := s.Impl.IsSpeaking(ctx)
@@ -1116,20 +1282,31 @@ func (s *TextToSpeechServiceStub) OnTransaction(
 	case TransactionITextToSpeechServiceStop:
 		var _arg_callingInstance binder.IBinder
 		{
-			_callingInstanceHandle, _err := _data.ReadStrongBinder()
+			_callingInstanceBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callingInstance = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callingInstanceHandle)
+			_arg_callingInstance = _callingInstanceBinder
 		}
 		_result, _err := s.Impl.Stop(ctx, _arg_callingInstance)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionITextToSpeechServiceGetLanguage:
 		_result, _err := s.Impl.GetLanguage(ctx)
@@ -1219,11 +1396,11 @@ func (s *TextToSpeechServiceStub) OnTransaction(
 	case TransactionITextToSpeechServiceLoadLanguage:
 		var _arg_caller binder.IBinder
 		{
-			_callerHandle, _err := _data.ReadStrongBinder()
+			_callerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_caller = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callerHandle)
+			_arg_caller = _callerBinder
 		}
 		_arg_lang, _err := _data.ReadString16()
 		if _err != nil {
@@ -1239,37 +1416,61 @@ func (s *TextToSpeechServiceStub) OnTransaction(
 		}
 		_result, _err := s.Impl.LoadLanguage(ctx, _arg_caller, _arg_lang, _arg_country, _arg_variant)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionITextToSpeechServiceSetCallback:
 		var _arg_caller binder.IBinder
 		{
-			_callerHandle, _err := _data.ReadStrongBinder()
+			_callerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_caller = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callerHandle)
+			_arg_caller = _callerBinder
 		}
 		var _arg_cb ITextToSpeechCallback
 		{
-			_cbHandle, _err := _data.ReadStrongBinder()
+			_cbBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_cb = NewTextToSpeechCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _cbHandle))
+			if _cbBinder != nil {
+				_arg_cb = NewTextToSpeechCallbackProxy(_cbBinder)
+			}
 		}
 		_err := s.Impl.SetCallback(ctx, _arg_caller, _arg_cb)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionITextToSpeechServiceGetVoices:
 		_result, _err := s.Impl.GetVoices(ctx)
@@ -1285,7 +1486,7 @@ func (s *TextToSpeechServiceStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -1294,11 +1495,11 @@ func (s *TextToSpeechServiceStub) OnTransaction(
 	case TransactionITextToSpeechServiceLoadVoice:
 		var _arg_caller binder.IBinder
 		{
-			_callerHandle, _err := _data.ReadStrongBinder()
+			_callerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_caller = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callerHandle)
+			_arg_caller = _callerBinder
 		}
 		_arg_voiceName, _err := _data.ReadString16()
 		if _err != nil {
@@ -1306,12 +1507,23 @@ func (s *TextToSpeechServiceStub) OnTransaction(
 		}
 		_result, _err := s.Impl.LoadVoice(ctx, _arg_caller, _arg_voiceName)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionITextToSpeechServiceGetDefaultVoiceNameFor:
 		_arg_lang, _err := _data.ReadString16()

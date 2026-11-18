@@ -11,14 +11,20 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onDismissSucceeded
           transaction_code_offset: 1
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onDismissCancelled
           transaction_code_offset: 2
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IKeyguardDrawnCallback
       descriptor: com.android.internal.policy.IKeyguardDrawnCallback
       oneway: true
@@ -27,6 +33,8 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IKeyguardExitCallback
       descriptor: com.android.internal.policy.IKeyguardExitCallback
       oneway: true
@@ -37,8 +45,12 @@ interfaces:
             - name: success
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IKeyguardLockedStateListener
       descriptor: com.android.internal.policy.IKeyguardLockedStateListener
       oneway: true
@@ -49,8 +61,12 @@ interfaces:
             - name: isKeyguardLocked
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IKeyguardService
       descriptor: com.android.internal.policy.IKeyguardService
       oneway: true
@@ -61,123 +77,195 @@ interfaces:
             - name: isOccluded
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: animate
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: addStateMonitorCallback
           transaction_code_offset: 1
           params:
             - name: callback
               type:
                 name: IKeyguardStateCallback
+                binding:
+                    canonical: com.android.internal.policy.IKeyguardStateCallback
+                    package: com.android.internal.policy
+                    type: IKeyguardStateCallback
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: verifyUnlock
           transaction_code_offset: 2
           params:
             - name: callback
               type:
                 name: IKeyguardExitCallback
+                binding:
+                    canonical: com.android.internal.policy.IKeyguardExitCallback
+                    package: com.android.internal.policy
+                    type: IKeyguardExitCallback
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: dismiss
           transaction_code_offset: 3
           params:
             - name: callback
               type:
                 name: IKeyguardDismissCallback
+                binding:
+                    canonical: com.android.internal.policy.IKeyguardDismissCallback
+                    package: com.android.internal.policy
+                    type: IKeyguardDismissCallback
             - name: message
               type:
                 name: CharSequence
+                binding:
+                    canonical: CharSequence
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onDreamingStarted
           transaction_code_offset: 4
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onDreamingStopped
           transaction_code_offset: 5
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onStartedGoingToSleep
           transaction_code_offset: 6
           params:
             - name: pmSleepReason
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onFinishedGoingToSleep
           transaction_code_offset: 7
           params:
             - name: pmSleepReason
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: cameraGestureTriggered
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onStartedWakingUp
           transaction_code_offset: 8
           params:
             - name: pmWakeReason
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: cameraGestureTriggered
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onFinishedWakingUp
           transaction_code_offset: 9
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onScreenTurningOn
           transaction_code_offset: 10
           params:
             - name: callback
               type:
                 name: IKeyguardDrawnCallback
+                binding:
+                    canonical: com.android.internal.policy.IKeyguardDrawnCallback
+                    package: com.android.internal.policy
+                    type: IKeyguardDrawnCallback
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onScreenTurnedOn
           transaction_code_offset: 11
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onScreenTurningOff
           transaction_code_offset: 12
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onScreenTurnedOff
           transaction_code_offset: 13
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setKeyguardEnabled
           transaction_code_offset: 14
           params:
             - name: enabled
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - UnsupportedAppUsage
         - name: onSystemReady
           transaction_code_offset: 15
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: doKeyguardTimeout
           transaction_code_offset: 16
           params:
             - name: options
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - UnsupportedAppUsage
         - name: setSwitchingUser
@@ -186,56 +274,86 @@ interfaces:
             - name: switching
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setCurrentUser
           transaction_code_offset: 18
           params:
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onBootCompleted
           transaction_code_offset: 19
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: startKeyguardExitAnimation
           transaction_code_offset: 20
           params:
             - name: startTime
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: fadeoutDuration
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onShortPowerPressedGoHome
           transaction_code_offset: 21
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: dismissKeyguardToLaunch
           transaction_code_offset: 22
           params:
             - name: intentToLaunch
               type:
                 name: Intent
+                binding:
+                    canonical: android.content.Intent
+                    package: android.content
+                    type: Intent
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onSystemKeyPressed
           transaction_code_offset: 23
           params:
             - name: keycode
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: showDismissibleKeyguard
           transaction_code_offset: 24
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IKeyguardStateCallback
       descriptor: com.android.internal.policy.IKeyguardStateCallback
       methods:
@@ -245,35 +363,53 @@ interfaces:
             - name: showing
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onSimSecureStateChanged
           transaction_code_offset: 1
           params:
             - name: simSecure
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onInputRestrictedStateChanged
           transaction_code_offset: 2
           params:
             - name: inputRestricted
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onTrustedChanged
           transaction_code_offset: 3
           params:
             - name: trusted
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IShortcutService
       descriptor: com.android.internal.policy.IShortcutService
       oneway: true
@@ -284,5 +420,9 @@ interfaces:
             - name: shortcutCode
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: void
+            binding:
+                canonical: void

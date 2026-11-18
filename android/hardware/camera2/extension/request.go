@@ -1,6 +1,7 @@
 package extension
 
 import (
+	"context"
 	impl "github.com/AndroidGoLab/binder/android/hardware/camera2/impl"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -17,6 +18,7 @@ type Request struct {
 var _ parcel.Parcelable = (*Request)(nil)
 
 func (s *Request) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -26,13 +28,13 @@ func (s *Request) MarshalParcel(
 		p.WriteInt32(int32(len(s.TargetOutputConfigIds)))
 		for _, _item := range s.TargetOutputConfigIds {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}
 	}
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.Parameters.MarshalParcel(p); _err != nil {
+	if _err := s.Parameters.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(s.TemplateId)

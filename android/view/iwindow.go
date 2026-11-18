@@ -3,12 +3,12 @@ package view
 import (
 	"context"
 	"fmt"
-	os "github.com/AndroidGoLab/binder/android/os"
+	osTypes "github.com/AndroidGoLab/binder/android/os/types"
 	util "github.com/AndroidGoLab/binder/android/util"
 	inputmethod "github.com/AndroidGoLab/binder/android/view/inputmethod"
 	window "github.com/AndroidGoLab/binder/android/window"
 	"github.com/AndroidGoLab/binder/binder"
-	internalOs "github.com/AndroidGoLab/binder/com/android/internal_/os"
+	os "github.com/AndroidGoLab/binder/com/android/internal_/os"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -66,11 +66,11 @@ type IWindow interface {
 	DispatchGetNewSurface(ctx context.Context) error
 	CloseSystemDialogs(ctx context.Context, reason string) error
 	DispatchWallpaperOffsets(ctx context.Context, x float32, y float32, xStep float32, yStep float32, zoom float32, sync bool) error
-	DispatchWallpaperCommand(ctx context.Context, action string, x int32, y int32, z int32, extras os.Bundle, sync bool) error
+	DispatchWallpaperCommand(ctx context.Context, action string, x int32, y int32, z int32, extras osTypes.Bundle, sync bool) error
 	DispatchDragEvent(ctx context.Context, event DragEvent) error
 	UpdatePointerIcon(ctx context.Context, x float32, y float32) error
 	DispatchWindowShown(ctx context.Context) error
-	RequestAppKeyboardShortcuts(ctx context.Context, receiver internalOs.IResultReceiver, deviceId int32) error
+	RequestAppKeyboardShortcuts(ctx context.Context, receiver os.IResultReceiver, deviceId int32) error
 	RequestScrollCapture(ctx context.Context, callbacks IScrollCaptureResponseListener) error
 }
 
@@ -161,16 +161,16 @@ func (p *WindowProxy) Resized(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := frames.MarshalParcel(_data); _err != nil {
+		if _err := frames.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteBool(reportDraw)
 		_data.WriteInt32(1)
-		if _err := newMergedConfiguration.MarshalParcel(_data); _err != nil {
+		if _err := newMergedConfiguration.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := insetsState.MarshalParcel(_data); _err != nil {
+		if _err := insetsState.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteBool(forceLayout)
@@ -184,19 +184,19 @@ func (p *WindowProxy) Resized(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := frames.MarshalParcel(_data); _err != nil {
+				if _err := frames.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteBool(reportDraw)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := newMergedConfiguration.MarshalParcel(_data); _err != nil {
+				if _err := newMergedConfiguration.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 3:
 				_data.WriteInt32(1)
-				if _err := insetsState.MarshalParcel(_data); _err != nil {
+				if _err := insetsState.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 4:
@@ -237,7 +237,7 @@ func (p *WindowProxy) InsetsControlChanged(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := insetsState.MarshalParcel(_data); _err != nil {
+		if _err := insetsState.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		if activeControls == nil {
@@ -246,7 +246,7 @@ func (p *WindowProxy) InsetsControlChanged(
 			_data.WriteInt32(int32(len(activeControls)))
 			for _, _item := range activeControls {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -257,7 +257,7 @@ func (p *WindowProxy) InsetsControlChanged(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := insetsState.MarshalParcel(_data); _err != nil {
+				if _err := insetsState.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -267,7 +267,7 @@ func (p *WindowProxy) InsetsControlChanged(
 					_data.WriteInt32(int32(len(activeControls)))
 					for _, _item := range activeControls {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -298,14 +298,14 @@ func (p *WindowProxy) ShowInsets(
 	_compiledDescs := []string{
 		"I",
 		"Z",
-		"LImeTracker/Token;",
+		"Landroid/view/inputmethod/ImeTracker$Token;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(types)
 		_data.WriteBool(fromIme)
 		if statsToken != nil {
 			_data.WriteInt32(1)
-			if _err := (*statsToken).MarshalParcel(_data); _err != nil {
+			if _err := (*statsToken).MarshalParcel(ctx, _data); _err != nil {
 				return _err
 			}
 		} else {
@@ -322,7 +322,7 @@ func (p *WindowProxy) ShowInsets(
 			case 2:
 				if statsToken != nil {
 					_data.WriteInt32(1)
-					if _err := (*statsToken).MarshalParcel(_data); _err != nil {
+					if _err := (*statsToken).MarshalParcel(ctx, _data); _err != nil {
 						return _err
 					}
 				} else {
@@ -354,14 +354,14 @@ func (p *WindowProxy) HideInsets(
 	_compiledDescs := []string{
 		"I",
 		"Z",
-		"LImeTracker/Token;",
+		"Landroid/view/inputmethod/ImeTracker$Token;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(types)
 		_data.WriteBool(fromIme)
 		if statsToken != nil {
 			_data.WriteInt32(1)
-			if _err := (*statsToken).MarshalParcel(_data); _err != nil {
+			if _err := (*statsToken).MarshalParcel(ctx, _data); _err != nil {
 				return _err
 			}
 		} else {
@@ -378,7 +378,7 @@ func (p *WindowProxy) HideInsets(
 			case 2:
 				if statsToken != nil {
 					_data.WriteInt32(1)
-					if _err := (*statsToken).MarshalParcel(_data); _err != nil {
+					if _err := (*statsToken).MarshalParcel(ctx, _data); _err != nil {
 						return _err
 					}
 				} else {
@@ -577,7 +577,7 @@ func (p *WindowProxy) DispatchWallpaperCommand(
 	x int32,
 	y int32,
 	z int32,
-	extras os.Bundle,
+	extras osTypes.Bundle,
 	sync bool,
 ) error {
 	_data := parcel.New()
@@ -598,7 +598,7 @@ func (p *WindowProxy) DispatchWallpaperCommand(
 		_data.WriteInt32(y)
 		_data.WriteInt32(z)
 		_data.WriteInt32(1)
-		if _err := extras.MarshalParcel(_data); _err != nil {
+		if _err := extras.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteBool(sync)
@@ -616,7 +616,7 @@ func (p *WindowProxy) DispatchWallpaperCommand(
 				_data.WriteInt32(z)
 			case 4:
 				_data.WriteInt32(1)
-				if _err := extras.MarshalParcel(_data); _err != nil {
+				if _err := extras.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 5:
@@ -647,7 +647,7 @@ func (p *WindowProxy) DispatchDragEvent(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := event.MarshalParcel(_data); _err != nil {
+		if _err := event.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -656,7 +656,7 @@ func (p *WindowProxy) DispatchDragEvent(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := event.MarshalParcel(_data); _err != nil {
+				if _err := event.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -727,10 +727,14 @@ func (p *WindowProxy) DispatchWindowShown(
 
 func (p *WindowProxy) RequestAppKeyboardShortcuts(
 	ctx context.Context,
-	receiver internalOs.IResultReceiver,
+	receiver os.IResultReceiver,
 	deviceId int32,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWindow)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindow, MethodIWindowRequestAppKeyboardShortcuts)
@@ -739,14 +743,18 @@ func (p *WindowProxy) RequestAppKeyboardShortcuts(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, receiver.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(receiver), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(deviceId)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, receiver.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(receiver), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(deviceId)
 			}
@@ -767,6 +775,10 @@ func (p *WindowProxy) RequestScrollCapture(
 	callbacks IScrollCaptureResponseListener,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWindow)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindow, MethodIWindowRequestScrollCapture)
@@ -774,13 +786,17 @@ func (p *WindowProxy) RequestScrollCapture(
 		"Landroid/view/IScrollCaptureResponseListener;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, callbacks.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callbacks), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, callbacks.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callbacks), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -1051,7 +1067,7 @@ func (s *WindowStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		var _arg_extras os.Bundle
+		var _arg_extras osTypes.Bundle
 		{
 			_nullInd, _err := _data.ReadInt32()
 			if _err != nil {
@@ -1099,13 +1115,15 @@ func (s *WindowStub) OnTransaction(
 		_err := s.Impl.DispatchWindowShown(ctx)
 		return nil, _err
 	case TransactionIWindowRequestAppKeyboardShortcuts:
-		var _arg_receiver internalOs.IResultReceiver
+		var _arg_receiver os.IResultReceiver
 		{
-			_receiverHandle, _err := _data.ReadStrongBinder()
+			_receiverBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_receiver = internalOs.NewResultReceiverProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _receiverHandle))
+			if _receiverBinder != nil {
+				_arg_receiver = os.NewResultReceiverProxy(_receiverBinder)
+			}
 		}
 		_arg_deviceId, _err := _data.ReadInt32()
 		if _err != nil {
@@ -1116,11 +1134,13 @@ func (s *WindowStub) OnTransaction(
 	case TransactionIWindowRequestScrollCapture:
 		var _arg_callbacks IScrollCaptureResponseListener
 		{
-			_callbacksHandle, _err := _data.ReadStrongBinder()
+			_callbacksBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callbacks = NewScrollCaptureResponseListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbacksHandle))
+			if _callbacksBinder != nil {
+				_arg_callbacks = NewScrollCaptureResponseListenerProxy(_callbacksBinder)
+			}
 		}
 		_err := s.Impl.RequestScrollCapture(ctx, _arg_callbacks)
 		return nil, _err
@@ -1143,11 +1163,11 @@ type IWindowServer interface {
 	DispatchGetNewSurface(ctx context.Context) error
 	CloseSystemDialogs(ctx context.Context, reason string) error
 	DispatchWallpaperOffsets(ctx context.Context, x float32, y float32, xStep float32, yStep float32, zoom float32, sync bool) error
-	DispatchWallpaperCommand(ctx context.Context, action string, x int32, y int32, z int32, extras os.Bundle, sync bool) error
+	DispatchWallpaperCommand(ctx context.Context, action string, x int32, y int32, z int32, extras osTypes.Bundle, sync bool) error
 	DispatchDragEvent(ctx context.Context, event DragEvent) error
 	UpdatePointerIcon(ctx context.Context, x float32, y float32) error
 	DispatchWindowShown(ctx context.Context) error
-	RequestAppKeyboardShortcuts(ctx context.Context, receiver internalOs.IResultReceiver, deviceId int32) error
+	RequestAppKeyboardShortcuts(ctx context.Context, receiver os.IResultReceiver, deviceId int32) error
 	RequestScrollCapture(ctx context.Context, callbacks IScrollCaptureResponseListener) error
 }
 
@@ -1256,7 +1276,7 @@ func (w *windowStubWrapper) DispatchWallpaperCommand(
 	x int32,
 	y int32,
 	z int32,
-	extras os.Bundle,
+	extras osTypes.Bundle,
 	sync bool,
 ) error {
 	return w.impl.DispatchWallpaperCommand(ctx, action, x, y, z, extras, sync)
@@ -1285,7 +1305,7 @@ func (w *windowStubWrapper) DispatchWindowShown(
 
 func (w *windowStubWrapper) RequestAppKeyboardShortcuts(
 	ctx context.Context,
-	receiver internalOs.IResultReceiver,
+	receiver os.IResultReceiver,
 	deviceId int32,
 ) error {
 	return w.impl.RequestAppKeyboardShortcuts(ctx, receiver, deviceId)

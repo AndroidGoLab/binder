@@ -65,7 +65,7 @@ func (p *MediaRoute2ProviderServiceCallbackProxy) NotifyProviderUpdated(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := providerInfo.MarshalParcel(_data); _err != nil {
+		if _err := providerInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -74,7 +74,7 @@ func (p *MediaRoute2ProviderServiceCallbackProxy) NotifyProviderUpdated(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := providerInfo.MarshalParcel(_data); _err != nil {
+				if _err := providerInfo.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -106,7 +106,7 @@ func (p *MediaRoute2ProviderServiceCallbackProxy) NotifySessionCreated(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(requestId)
 		_data.WriteInt32(1)
-		if _err := sessionInfo.MarshalParcel(_data); _err != nil {
+		if _err := sessionInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -117,7 +117,7 @@ func (p *MediaRoute2ProviderServiceCallbackProxy) NotifySessionCreated(
 				_data.WriteInt64(requestId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := sessionInfo.MarshalParcel(_data); _err != nil {
+				if _err := sessionInfo.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -151,7 +151,7 @@ func (p *MediaRoute2ProviderServiceCallbackProxy) NotifySessionsUpdated(
 			_data.WriteInt32(int32(len(sessionInfo)))
 			for _, _item := range sessionInfo {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -167,7 +167,7 @@ func (p *MediaRoute2ProviderServiceCallbackProxy) NotifySessionsUpdated(
 					_data.WriteInt32(int32(len(sessionInfo)))
 					for _, _item := range sessionInfo {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -198,7 +198,7 @@ func (p *MediaRoute2ProviderServiceCallbackProxy) NotifySessionReleased(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := sessionInfo.MarshalParcel(_data); _err != nil {
+		if _err := sessionInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -207,7 +207,7 @@ func (p *MediaRoute2ProviderServiceCallbackProxy) NotifySessionReleased(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := sessionInfo.MarshalParcel(_data); _err != nil {
+				if _err := sessionInfo.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}

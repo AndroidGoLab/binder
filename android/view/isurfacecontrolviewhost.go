@@ -68,7 +68,7 @@ func (p *SurfaceControlViewHostProxy) OnConfigurationChanged(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := newConfig.MarshalParcel(_data); _err != nil {
+		if _err := newConfig.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -77,7 +77,7 @@ func (p *SurfaceControlViewHostProxy) OnConfigurationChanged(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := newConfig.MarshalParcel(_data); _err != nil {
+				if _err := newConfig.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -124,11 +124,11 @@ func (p *SurfaceControlViewHostProxy) OnInsetsChanged(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := state.MarshalParcel(_data); _err != nil {
+		if _err := state.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := insetFrame.MarshalParcel(_data); _err != nil {
+		if _err := insetFrame.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -137,12 +137,12 @@ func (p *SurfaceControlViewHostProxy) OnInsetsChanged(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := state.MarshalParcel(_data); _err != nil {
+				if _err := state.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := insetFrame.MarshalParcel(_data); _err != nil {
+				if _err := insetFrame.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -163,6 +163,10 @@ func (p *SurfaceControlViewHostProxy) GetSurfaceSyncGroup(
 ) (window.ISurfaceSyncGroup, error) {
 	var _result window.ISurfaceSyncGroup
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISurfaceControlViewHost)
 
@@ -176,16 +180,24 @@ func (p *SurfaceControlViewHostProxy) GetSurfaceSyncGroup(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
 
-	_handle, _err := _reply.ReadStrongBinder()
+	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
 		return _result, _err
 	}
-	_result = window.NewSurfaceSyncGroupProxy(binder.NewProxyBinder(p.Remote.Transport(), p.Remote.Identity(), _handle))
+	if _binder != nil {
+		_result = window.NewSurfaceSyncGroupProxy(_binder)
+	}
+
 	return _result, nil
 }
 
@@ -194,6 +206,10 @@ func (p *SurfaceControlViewHostProxy) AttachParentInterface(
 	parentInterface ISurfaceControlViewHostParent,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISurfaceControlViewHost)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISurfaceControlViewHost, MethodISurfaceControlViewHostAttachParentInterface)
@@ -201,13 +217,17 @@ func (p *SurfaceControlViewHostProxy) AttachParentInterface(
 		"Landroid/view/ISurfaceControlViewHostParent;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, parentInterface.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(parentInterface), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, parentInterface.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(parentInterface), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -292,21 +312,36 @@ func (s *SurfaceControlViewHostStub) OnTransaction(
 	case TransactionISurfaceControlViewHostGetSurfaceSyncGroup:
 		_result, _err := s.Impl.GetSurfaceSyncGroup(ctx)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		binder.WriteBinderToParcel(ctx, _reply, _result.AsBinder(), s.Transport)
+		if _err := binder.WriteBinderToParcel(ctx, _reply, binder.InterfaceBinder(_result), s.Transport); _err != nil {
+			return nil, _err
+		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionISurfaceControlViewHostAttachParentInterface:
 		var _arg_parentInterface ISurfaceControlViewHostParent
 		{
-			_parentInterfaceHandle, _err := _data.ReadStrongBinder()
+			_parentInterfaceBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_parentInterface = NewSurfaceControlViewHostParentProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _parentInterfaceHandle))
+			if _parentInterfaceBinder != nil {
+				_arg_parentInterface = NewSurfaceControlViewHostParentProxy(_parentInterfaceBinder)
+			}
 		}
 		_err := s.Impl.AttachParentInterface(ctx, _arg_parentInterface)
 		return nil, _err

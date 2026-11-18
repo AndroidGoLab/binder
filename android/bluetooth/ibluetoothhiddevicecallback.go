@@ -73,7 +73,7 @@ func (p *BluetoothHidDeviceCallbackProxy) OnAppStatusChanged(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := device.MarshalParcel(_data); _err != nil {
+		if _err := device.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteBool(registered)
@@ -83,7 +83,7 @@ func (p *BluetoothHidDeviceCallbackProxy) OnAppStatusChanged(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := device.MarshalParcel(_data); _err != nil {
+				if _err := device.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -125,7 +125,7 @@ func (p *BluetoothHidDeviceCallbackProxy) OnConnectionStateChanged(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := device.MarshalParcel(_data); _err != nil {
+		if _err := device.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(state)
@@ -135,7 +135,7 @@ func (p *BluetoothHidDeviceCallbackProxy) OnConnectionStateChanged(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := device.MarshalParcel(_data); _err != nil {
+				if _err := device.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -181,7 +181,7 @@ func (p *BluetoothHidDeviceCallbackProxy) OnGetReport(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := device.MarshalParcel(_data); _err != nil {
+		if _err := device.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WritePaddedByte(type_)
@@ -193,7 +193,7 @@ func (p *BluetoothHidDeviceCallbackProxy) OnGetReport(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := device.MarshalParcel(_data); _err != nil {
+				if _err := device.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -243,7 +243,7 @@ func (p *BluetoothHidDeviceCallbackProxy) OnSetReport(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := device.MarshalParcel(_data); _err != nil {
+		if _err := device.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WritePaddedByte(type_)
@@ -255,7 +255,7 @@ func (p *BluetoothHidDeviceCallbackProxy) OnSetReport(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := device.MarshalParcel(_data); _err != nil {
+				if _err := device.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -301,7 +301,7 @@ func (p *BluetoothHidDeviceCallbackProxy) OnSetProtocol(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := device.MarshalParcel(_data); _err != nil {
+		if _err := device.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WritePaddedByte(protocol)
@@ -311,7 +311,7 @@ func (p *BluetoothHidDeviceCallbackProxy) OnSetProtocol(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := device.MarshalParcel(_data); _err != nil {
+				if _err := device.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -355,7 +355,7 @@ func (p *BluetoothHidDeviceCallbackProxy) OnInterruptData(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := device.MarshalParcel(_data); _err != nil {
+		if _err := device.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WritePaddedByte(reportId)
@@ -366,7 +366,7 @@ func (p *BluetoothHidDeviceCallbackProxy) OnInterruptData(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := device.MarshalParcel(_data); _err != nil {
+				if _err := device.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -408,7 +408,7 @@ func (p *BluetoothHidDeviceCallbackProxy) OnVirtualCableUnplug(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := device.MarshalParcel(_data); _err != nil {
+		if _err := device.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -417,7 +417,7 @@ func (p *BluetoothHidDeviceCallbackProxy) OnVirtualCableUnplug(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := device.MarshalParcel(_data); _err != nil {
+				if _err := device.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}

@@ -23,6 +23,7 @@ import (
 // Register adds all generated commands for this AIDL package to root.
 func Register(root *cobra.Command) {
 	root.AddCommand(newCmdComAndroidServerInputflingerIInputFilter())
+	root.AddCommand(newCmdComAndroidServerInputflingerIInputFlingerRust())
 	root.AddCommand(newCmdComAndroidServerInputflingerIInputThread())
 }
 
@@ -259,6 +260,72 @@ func newCmdComAndroidServerInputflingerIInputFilter_NotifyConfigurationChanged()
 	cmd.Flags().Int64("config-bounce-keys-threshold-ns", 0, "config.BounceKeysThresholdNs (int64)")
 	cmd.Flags().Bool("config-sticky-keys-enabled", false, "config.StickyKeysEnabled (bool)")
 	cmd.Flags().Int64("config-slow-keys-threshold-ns", 0, "config.SlowKeysThresholdNs (int64)")
+
+	return cmd
+}
+
+func newCmdComAndroidServerInputflingerIInputFlingerRust() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "com.android.server.inputflinger.IInputFlingerRust",
+		Short: "com.android.server.inputflinger.IInputFlingerRust methods",
+	}
+
+	cmd.AddCommand(newCmdComAndroidServerInputflingerIInputFlingerRust_CreateInputFilter())
+
+	return cmd
+}
+
+func newCmdComAndroidServerInputflingerIInputFlingerRust_CreateInputFilter() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "create-input-filter",
+		Short: "Call CreateInputFilter(callbacks IInputFilterIInputFilterCallbacks) -> IInputFilter",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.server.inputflinger.IInputFlingerRust")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := inputflinger.NewInputFlingerRustProxy(svc)
+
+			flagCallbacksName, err := cmd.Flags().GetString("callbacks")
+			if err != nil {
+				return fmt.Errorf("reading flag callbacks: %w", err)
+			}
+			flagCallbacksBinder, err := conn.GetService(ctx, flagCallbacksName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for callbacks: %w", flagCallbacksName, err)
+			}
+			var flagCallbacks inputflinger.IInputFilterIInputFilterCallbacks = inputflinger.NewInputFilterIInputFilterCallbacksProxy(flagCallbacksBinder)
+
+			result, err := svcProxy.CreateInputFilter(ctx, flagCallbacks)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callbacks", "", "callbacks (service name for IInputFilterIInputFilterCallbacks)")
+	_ = cmd.MarkFlagRequired("callbacks")
 
 	return cmd
 }

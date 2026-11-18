@@ -12,9 +12,15 @@ interfaces:
             - name: session
               type:
                 name: MediaSession.Token
+                binding:
+                    canonical: android.media.session.MediaSession.Token
+                    package: android.media.session
+                    type: MediaSession.Token
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IPlayerService
       descriptor: com.android.onemedia.IPlayerService
       methods:
@@ -22,46 +28,80 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: MediaSession.Token
+            binding:
+                canonical: android.media.session.MediaSession.Token
+                package: android.media.session
+                type: MediaSession.Token
         - name: registerCallback
           transaction_code_offset: 1
           params:
             - name: cb
               type:
                 name: IPlayerCallback
+                binding:
+                    canonical: com.android.onemedia.IPlayerCallback
+                    package: com.android.onemedia
+                    type: IPlayerCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: unregisterCallback
           transaction_code_offset: 2
           params:
             - name: cb
               type:
                 name: IPlayerCallback
+                binding:
+                    canonical: com.android.onemedia.IPlayerCallback
+                    package: com.android.onemedia
+                    type: IPlayerCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: sendRequest
           transaction_code_offset: 3
           params:
             - name: action
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: params
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
             - name: cb
               type:
                 name: IRequestCallback
+                binding:
+                    canonical: com.android.onemedia.playback.IRequestCallback
+                    package: com.android.onemedia.playback
+                    type: IRequestCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setIcon
           transaction_code_offset: 4
           params:
             - name: icon
               type:
                 name: Bitmap
+                binding:
+                    canonical: android.graphics.Bitmap
+                    package: android.graphics
+                    type: Bitmap
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void

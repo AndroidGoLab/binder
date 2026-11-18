@@ -1,6 +1,7 @@
 package sim
 
 import (
+	"context"
 	config "github.com/AndroidGoLab/binder/android/hardware/radio/config"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -31,6 +32,7 @@ const (
 var _ parcel.Parcelable = (*CardStatus)(nil)
 
 func (s *CardStatus) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -45,7 +47,7 @@ func (s *CardStatus) MarshalParcel(
 		p.WriteInt32(int32(len(s.Applications)))
 		for _, _item := range s.Applications {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}
@@ -54,7 +56,7 @@ func (s *CardStatus) MarshalParcel(
 	p.WriteString16(s.Iccid)
 	p.WriteString16(s.Eid)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.SlotMap.MarshalParcel(p); _err != nil {
+	if _err := s.SlotMap.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(int32(s.SupportedMepMode))

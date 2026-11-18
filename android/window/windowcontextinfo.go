@@ -1,6 +1,7 @@
 package window
 
 import (
+	"context"
 	types "github.com/AndroidGoLab/binder/android/content/res/types"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -15,11 +16,12 @@ type WindowContextInfo struct {
 var _ parcel.Parcelable = (*WindowContextInfo)(nil)
 
 func (s *WindowContextInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	if s.Configuration != nil {
 		p.WriteInt32(1)
-		if _err := s.Configuration.MarshalParcel(p); _err != nil {
+		if _err := s.Configuration.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {

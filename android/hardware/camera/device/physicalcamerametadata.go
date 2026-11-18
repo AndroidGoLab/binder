@@ -1,6 +1,7 @@
 package device
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,13 +16,14 @@ type PhysicalCameraMetadata struct {
 var _ parcel.Parcelable = (*PhysicalCameraMetadata)(nil)
 
 func (s *PhysicalCameraMetadata) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt64(s.FmqMetadataSize)
 	p.WriteString16(s.PhysicalCameraId)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.Metadata.MarshalParcel(p); _err != nil {
+	if _err := s.Metadata.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 

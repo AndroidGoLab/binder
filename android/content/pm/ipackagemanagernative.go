@@ -155,6 +155,7 @@ func (p *PackageManagerNativeProxy) GetNamesForUids(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -201,6 +202,7 @@ func (p *PackageManagerNativeProxy) GetInstallerForPackage(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -247,6 +249,7 @@ func (p *PackageManagerNativeProxy) GetVersionCodeForPackage(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -320,6 +323,7 @@ func (p *PackageManagerNativeProxy) IsAudioPlaybackCaptureAllowed(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -366,6 +370,7 @@ func (p *PackageManagerNativeProxy) GetLocationFlags(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -412,6 +417,7 @@ func (p *PackageManagerNativeProxy) GetTargetSdkVersionForPackage(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -442,6 +448,7 @@ func (p *PackageManagerNativeProxy) GetModuleMetadataPackageName(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -493,6 +500,7 @@ func (p *PackageManagerNativeProxy) HasSha256SigningCertificate(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -539,6 +547,7 @@ func (p *PackageManagerNativeProxy) IsPackageDebuggable(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -590,6 +599,7 @@ func (p *PackageManagerNativeProxy) HasSystemFeature(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -598,6 +608,10 @@ func (p *PackageManagerNativeProxy) RegisterStagedApexObserver(
 	observer IStagedApexObserver,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPackageManagerNative)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPackageManagerNative, MethodIPackageManagerNativeRegisterStagedApexObserver)
@@ -605,13 +619,17 @@ func (p *PackageManagerNativeProxy) RegisterStagedApexObserver(
 		"Landroid/content/pm/IStagedApexObserver;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, observer.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(observer), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, observer.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(observer), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -626,6 +644,11 @@ func (p *PackageManagerNativeProxy) RegisterStagedApexObserver(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -639,6 +662,10 @@ func (p *PackageManagerNativeProxy) UnregisterStagedApexObserver(
 	observer IStagedApexObserver,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPackageManagerNative)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPackageManagerNative, MethodIPackageManagerNativeUnregisterStagedApexObserver)
@@ -646,13 +673,17 @@ func (p *PackageManagerNativeProxy) UnregisterStagedApexObserver(
 		"Landroid/content/pm/IStagedApexObserver;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, observer.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(observer), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, observer.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(observer), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -667,6 +698,11 @@ func (p *PackageManagerNativeProxy) UnregisterStagedApexObserver(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -715,6 +751,7 @@ func (p *PackageManagerNativeProxy) GetStagedApexModuleNames(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -766,6 +803,7 @@ func (p *PackageManagerNativeProxy) GetStagedApexInfo(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -987,36 +1025,62 @@ func (s *PackageManagerNativeStub) OnTransaction(
 	case TransactionIPackageManagerNativeRegisterStagedApexObserver:
 		var _arg_observer IStagedApexObserver
 		{
-			_observerHandle, _err := _data.ReadStrongBinder()
+			_observerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_observer = NewStagedApexObserverProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _observerHandle))
+			if _observerBinder != nil {
+				_arg_observer = NewStagedApexObserverProxy(_observerBinder)
+			}
 		}
 		_err := s.Impl.RegisterStagedApexObserver(ctx, _arg_observer)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIPackageManagerNativeUnregisterStagedApexObserver:
 		var _arg_observer IStagedApexObserver
 		{
-			_observerHandle, _err := _data.ReadStrongBinder()
+			_observerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_observer = NewStagedApexObserverProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _observerHandle))
+			if _observerBinder != nil {
+				_arg_observer = NewStagedApexObserverProxy(_observerBinder)
+			}
 		}
 		_err := s.Impl.UnregisterStagedApexObserver(ctx, _arg_observer)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIPackageManagerNativeGetStagedApexModuleNames:
 		_result, _err := s.Impl.GetStagedApexModuleNames(ctx)
@@ -1048,7 +1112,7 @@ func (s *PackageManagerNativeStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil

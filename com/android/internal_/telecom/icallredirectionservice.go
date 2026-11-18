@@ -53,6 +53,10 @@ func (p *CallRedirectionServiceProxy) PlaceCall(
 	allowInteractiveResponse bool,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorICallRedirectionService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICallRedirectionService, MethodICallRedirectionServicePlaceCall)
@@ -63,13 +67,15 @@ func (p *CallRedirectionServiceProxy) PlaceCall(
 		"Z",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, adapter.AsBinder(), p.Remote.Transport())
-		_data.WriteInt32(1)
-		if _err := handle.MarshalParcel(_data); _err != nil {
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(adapter), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := initialPhoneAccount.MarshalParcel(_data); _err != nil {
+		if _err := handle.MarshalParcel(ctx, _data); _err != nil {
+			return _err
+		}
+		_data.WriteInt32(1)
+		if _err := initialPhoneAccount.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteBool(allowInteractiveResponse)
@@ -78,15 +84,17 @@ func (p *CallRedirectionServiceProxy) PlaceCall(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, adapter.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(adapter), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := handle.MarshalParcel(_data); _err != nil {
+				if _err := handle.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
 				_data.WriteInt32(1)
-				if _err := initialPhoneAccount.MarshalParcel(_data); _err != nil {
+				if _err := initialPhoneAccount.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 3:
@@ -146,11 +154,13 @@ func (s *CallRedirectionServiceStub) OnTransaction(
 	case TransactionICallRedirectionServicePlaceCall:
 		var _arg_adapter ICallRedirectionAdapter
 		{
-			_adapterHandle, _err := _data.ReadStrongBinder()
+			_adapterBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_adapter = NewCallRedirectionAdapterProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _adapterHandle))
+			if _adapterBinder != nil {
+				_arg_adapter = NewCallRedirectionAdapterProxy(_adapterBinder)
+			}
 		}
 		var _arg_handle net.Uri
 		{

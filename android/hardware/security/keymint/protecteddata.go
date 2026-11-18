@@ -1,6 +1,7 @@
 package keymint
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -13,6 +14,7 @@ type ProtectedData struct {
 var _ parcel.Parcelable = (*ProtectedData)(nil)
 
 func (s *ProtectedData) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

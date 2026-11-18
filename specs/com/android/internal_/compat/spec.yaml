@@ -12,11 +12,19 @@ interfaces:
             - name: changeId
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: OverrideAllowedState
+            binding:
+                canonical: com.android.internal.compat.OverrideAllowedState
+                package: com.android.internal.compat
+                type: OverrideAllowedState
     - name: IPlatformCompat
       descriptor: com.android.internal.compat.IPlatformCompat
       methods:
@@ -26,12 +34,20 @@ interfaces:
             - name: changeId
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: appInfo
               type:
                 name: ApplicationInfo
+                binding:
+                    canonical: android.content.pm.ApplicationInfo
+                    package: android.content.pm
+                    type: ApplicationInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: reportChangeByPackageName
@@ -40,15 +56,23 @@ interfaces:
             - name: changeId
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: reportChangeByUid
@@ -57,11 +81,17 @@ interfaces:
             - name: changeId
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: isChangeEnabled
@@ -70,12 +100,20 @@ interfaces:
             - name: changeId
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: appInfo
               type:
                 name: ApplicationInfo
+                binding:
+                    canonical: android.content.pm.ApplicationInfo
+                    package: android.content.pm
+                    type: ApplicationInfo
               direction: in
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
           annotations:
             - EnforcePermission
         - name: isChangeEnabledByPackageName
@@ -84,15 +122,23 @@ interfaces:
             - name: changeId
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
           annotations:
             - EnforcePermission
         - name: isChangeEnabledByUid
@@ -101,11 +147,17 @@ interfaces:
             - name: changeId
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
           annotations:
             - EnforcePermission
         - name: setOverrides
@@ -114,13 +166,21 @@ interfaces:
             - name: overrides
               type:
                 name: CompatibilityChangeConfig
+                binding:
+                    canonical: com.android.internal.compat.CompatibilityChangeConfig
+                    package: com.android.internal.compat
+                    type: CompatibilityChangeConfig
               direction: in
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: putAllOverridesOnReleaseBuilds
@@ -129,9 +189,15 @@ interfaces:
             - name: overridesByPackage
               type:
                 name: CompatibilityOverridesByPackageConfig
+                binding:
+                    canonical: com.android.internal.compat.CompatibilityOverridesByPackageConfig
+                    package: com.android.internal.compat
+                    type: CompatibilityOverridesByPackageConfig
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: putOverridesOnReleaseBuilds
@@ -140,13 +206,21 @@ interfaces:
             - name: overrides
               type:
                 name: CompatibilityOverrideConfig
+                binding:
+                    canonical: com.android.internal.compat.CompatibilityOverrideConfig
+                    package: com.android.internal.compat
+                    type: CompatibilityOverrideConfig
               direction: in
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: setOverridesForTest
@@ -155,13 +229,21 @@ interfaces:
             - name: overrides
               type:
                 name: CompatibilityChangeConfig
+                binding:
+                    canonical: com.android.internal.compat.CompatibilityChangeConfig
+                    package: com.android.internal.compat
+                    type: CompatibilityChangeConfig
               direction: in
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: clearOverride
@@ -170,11 +252,17 @@ interfaces:
             - name: changeId
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
           annotations:
             - EnforcePermission
         - name: clearOverrideForTest
@@ -183,11 +271,17 @@ interfaces:
             - name: changeId
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
           annotations:
             - EnforcePermission
         - name: removeAllOverridesOnReleaseBuilds
@@ -196,9 +290,15 @@ interfaces:
             - name: overridesToRemoveByPackage
               type:
                 name: CompatibilityOverridesToRemoveByPackageConfig
+                binding:
+                    canonical: com.android.internal.compat.CompatibilityOverridesToRemoveByPackageConfig
+                    package: com.android.internal.compat
+                    type: CompatibilityOverridesToRemoveByPackageConfig
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: removeOverridesOnReleaseBuilds
@@ -207,13 +307,21 @@ interfaces:
             - name: overridesToRemove
               type:
                 name: CompatibilityOverridesToRemoveConfig
+                binding:
+                    canonical: com.android.internal.compat.CompatibilityOverridesToRemoveConfig
+                    package: com.android.internal.compat
+                    type: CompatibilityOverridesToRemoveConfig
               direction: in
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: enableTargetSdkChanges
@@ -222,12 +330,18 @@ interfaces:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: targetSdkVersion
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: int
+            binding:
+                canonical: int
           annotations:
             - EnforcePermission
         - name: disableTargetSdkChanges
@@ -236,12 +350,18 @@ interfaces:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: targetSdkVersion
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: int
+            binding:
+                canonical: int
           annotations:
             - EnforcePermission
         - name: clearOverrides
@@ -250,9 +370,13 @@ interfaces:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: clearOverridesForTest
@@ -261,9 +385,13 @@ interfaces:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: getAppConfig
@@ -272,15 +400,27 @@ interfaces:
             - name: appInfo
               type:
                 name: ApplicationInfo
+                binding:
+                    canonical: android.content.pm.ApplicationInfo
+                    package: android.content.pm
+                    type: ApplicationInfo
               direction: in
           return_type:
             name: CompatibilityChangeConfig
+            binding:
+                canonical: com.android.internal.compat.CompatibilityChangeConfig
+                package: com.android.internal.compat
+                type: CompatibilityChangeConfig
           annotations:
             - EnforcePermission
         - name: listAllChanges
           transaction_code_offset: 19
           return_type:
             name: CompatibilityChangeInfo
+            binding:
+                canonical: com.android.internal.compat.CompatibilityChangeInfo
+                package: com.android.internal.compat
+                type: CompatibilityChangeInfo
             is_array: true
           annotations:
             - EnforcePermission
@@ -288,6 +428,10 @@ interfaces:
           transaction_code_offset: 20
           return_type:
             name: CompatibilityChangeInfo
+            binding:
+                canonical: com.android.internal.compat.CompatibilityChangeInfo
+                package: com.android.internal.compat
+                type: CompatibilityChangeInfo
             is_array: true
           annotations:
             - RequiresNoPermission
@@ -295,6 +439,10 @@ interfaces:
           transaction_code_offset: 21
           return_type:
             name: IOverrideValidator
+            binding:
+                canonical: com.android.internal.compat.IOverrideValidator
+                package: com.android.internal.compat
+                type: IOverrideValidator
           annotations:
             - RequiresNoPermission
     - name: IPlatformCompatNative
@@ -306,54 +454,82 @@ interfaces:
             - name: changeId
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
               annotations:
                 - utf8InCpp
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: reportChangeByUid
           transaction_code_offset: 1
           params:
             - name: changeId
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: isChangeEnabledByPackageName
           transaction_code_offset: 2
           params:
             - name: changeId
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
               annotations:
                 - utf8InCpp
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: isChangeEnabledByUid
           transaction_code_offset: 3
           params:
             - name: changeId
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
 parcelables:
     - name: CompatibilityChangeConfig
       java_wire_format:

@@ -15,7 +15,9 @@ import (
 	"github.com/AndroidGoLab/binder/cmd/bindercli/output"
 	"github.com/spf13/cobra"
 
+	"errors"
 	"github.com/AndroidGoLab/binder/com/android/systemui/screenshot/appclips"
+	"github.com/AndroidGoLab/binder/parcel"
 )
 
 // Register adds all generated commands for this AIDL package to root.
@@ -37,7 +39,7 @@ func newCmdComAndroidSystemuiScreenshotAppclipsIAppClipsScreenshotHelperService(
 func newCmdComAndroidSystemuiScreenshotAppclipsIAppClipsScreenshotHelperService_TakeScreenshot() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "take-screenshot",
-		Short: "Call TakeScreenshot(displayId int32) -> ScreenshotHardwareBufferInternal",
+		Short: "Call TakeScreenshot(displayId int32) -> *ScreenshotHardwareBufferInternal",
 		RunE: func(cmd *cobra.Command, args []string) error {
 			ctx := context.Background()
 
@@ -65,14 +67,15 @@ func newCmdComAndroidSystemuiScreenshotAppclipsIAppClipsScreenshotHelperService_
 				return fmt.Errorf("reading flag displayId: %w", err)
 			}
 
-			result, err := svcProxy.TakeScreenshot(ctx, flagDisplayId)
-			if err != nil {
+			_, err = svcProxy.TakeScreenshot(ctx, flagDisplayId)
+			present := errors.Is(err, parcel.ErrIncompleteResult)
+			if err != nil && !present {
 				return err
 			}
 
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
 			f := output.NewFormatter(mode, os.Stdout)
-			f.Value("result", result)
+			f.Value("present", present)
 			return nil
 		},
 	}

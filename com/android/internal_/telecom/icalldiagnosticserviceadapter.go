@@ -56,6 +56,10 @@ func (p *CallDiagnosticServiceAdapterProxy) DisplayDiagnosticMessage(
 	message string,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorICallDiagnosticServiceAdapter)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICallDiagnosticServiceAdapter, MethodICallDiagnosticServiceAdapterDisplayDiagnosticMessage)
@@ -176,6 +180,10 @@ func (p *CallDiagnosticServiceAdapterProxy) OverrideDisconnectMessage(
 	message string,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorICallDiagnosticServiceAdapter)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICallDiagnosticServiceAdapter, MethodICallDiagnosticServiceAdapterOverrideDisconnectMessage)

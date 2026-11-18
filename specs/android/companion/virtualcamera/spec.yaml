@@ -13,41 +13,67 @@ interfaces:
             - name: streamId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: surface
               type:
                 name: Surface
+                binding:
+                    canonical: android.view.Surface
+                    package: android.view
+                    type: Surface
               direction: in
             - name: width
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: height
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: pixelFormat
               type:
                 name: Format
+                binding:
+                    canonical: android.companion.virtualcamera.Format
+                    package: android.companion.virtualcamera
+                    type: Format
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onProcessCaptureRequest
           transaction_code_offset: 1
           params:
             - name: streamId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: frameId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onStreamClosed
           transaction_code_offset: 2
           params:
             - name: streamId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IVirtualCameraService
       descriptor: android.companion.virtualcamera.IVirtualCameraService
       methods:
@@ -57,63 +83,105 @@ interfaces:
             - name: token
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
               direction: in
             - name: configuration
               type:
                 name: VirtualCameraConfiguration
+                binding:
+                    canonical: android.companion.virtualcamera.VirtualCameraConfiguration
+                    package: android.companion.virtualcamera
+                    type: VirtualCameraConfiguration
               direction: in
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: unregisterCamera
           transaction_code_offset: 1
           params:
             - name: token
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getCameraId
           transaction_code_offset: 2
           params:
             - name: token
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
               direction: in
           return_type:
             name: int
+            binding:
+                canonical: int
 parcelables:
     - name: SupportedStreamConfiguration
       fields:
         - name: width
           type:
             name: int
+            binding:
+                canonical: int
         - name: height
           type:
             name: int
+            binding:
+                canonical: int
         - name: pixelFormat
           type:
             name: Format
+            binding:
+                canonical: android.companion.virtualcamera.Format
+                package: android.companion.virtualcamera
+                type: Format
           default_value: Format.UNKNOWN
         - name: maxFps
           type:
             name: int
+            binding:
+                canonical: int
     - name: VirtualCameraConfiguration
       fields:
         - name: supportedStreamConfigs
           type:
             name: SupportedStreamConfiguration
+            binding:
+                canonical: android.companion.virtualcamera.SupportedStreamConfiguration
+                package: android.companion.virtualcamera
+                type: SupportedStreamConfiguration
             is_array: true
         - name: virtualCameraCallback
           type:
             name: IVirtualCameraCallback
+            binding:
+                canonical: android.companion.virtualcamera.IVirtualCameraCallback
+                package: android.companion.virtualcamera
+                type: IVirtualCameraCallback
         - name: sensorOrientation
           type:
             name: SensorOrientation
+            binding:
+                canonical: android.companion.virtualcamera.SensorOrientation
+                package: android.companion.virtualcamera
+                type: SensorOrientation
           default_value: SensorOrientation.ORIENTATION_0
         - name: lensFacing
           type:
             name: LensFacing
+            binding:
+                canonical: android.companion.virtualcamera.LensFacing
+                package: android.companion.virtualcamera
+                type: LensFacing
 enums:
     - name: Format
       backing_type: int

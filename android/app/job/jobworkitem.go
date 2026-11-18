@@ -1,6 +1,7 @@
 package job
 
 import (
+	"context"
 	content "github.com/AndroidGoLab/binder/android/content"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -19,11 +20,12 @@ type JobWorkItem struct {
 var _ parcel.Parcelable = (*JobWorkItem)(nil)
 
 func (s *JobWorkItem) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	if s.Intent != nil {
 		p.WriteInt32(1)
-		if _err := s.Intent.MarshalParcel(p); _err != nil {
+		if _err := s.Intent.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {

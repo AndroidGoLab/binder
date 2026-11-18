@@ -12,16 +12,24 @@ interfaces:
             - name: activityToken
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: takeTransient
           transaction_code_offset: 1
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: release
           transaction_code_offset: 2
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IInputMethodManager
       descriptor: com.android.internal.view.IInputMethodManager
       methods:
@@ -31,24 +39,42 @@ interfaces:
             - name: client
               type:
                 name: IInputMethodClient
+                binding:
+                    canonical: com.android.internal.inputmethod.IInputMethodClient
+                    package: com.android.internal.inputmethod
+                    type: IInputMethodClient
               direction: in
             - name: inputmethod
               type:
                 name: IRemoteInputConnection
+                binding:
+                    canonical: com.android.internal.inputmethod.IRemoteInputConnection
+                    package: com.android.internal.inputmethod
+                    type: IRemoteInputConnection
               direction: in
             - name: untrustedDisplayId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getCurrentInputMethodInfoAsUser
           transaction_code_offset: 1
           params:
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: InputMethodInfo
+            binding:
+                canonical: android.view.inputmethod.InputMethodInfo
+                package: android.view.inputmethod
+                type: InputMethodInfo
           annotations:
             - JavaPassthrough
         - name: getInputMethodList
@@ -57,13 +83,23 @@ interfaces:
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: directBootAwareness
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: List
+            binding:
+                canonical: List
             type_args:
                 - name: InputMethodInfo
+                  binding:
+                    canonical: android.view.inputmethod.InputMethodInfo
+                    package: android.view.inputmethod
+                    type: InputMethodInfo
           annotations:
             - JavaPassthrough
         - name: getEnabledInputMethodList
@@ -72,10 +108,18 @@ interfaces:
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: List
+            binding:
+                canonical: List
             type_args:
                 - name: InputMethodInfo
+                  binding:
+                    canonical: android.view.inputmethod.InputMethodInfo
+                    package: android.view.inputmethod
+                    type: InputMethodInfo
           annotations:
             - JavaPassthrough
         - name: getEnabledInputMethodSubtypeList
@@ -84,18 +128,30 @@ interfaces:
             - name: imiId
               type:
                 name: String
+                binding:
+                    canonical: String
                 is_nullable: true
               direction: in
             - name: allowsImplicitlyEnabledSubtypes
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: List
+            binding:
+                canonical: List
             type_args:
                 - name: InputMethodSubtype
+                  binding:
+                    canonical: android.view.inputmethod.InputMethodSubtype
+                    package: android.view.inputmethod
+                    type: InputMethodSubtype
           annotations:
             - JavaPassthrough
         - name: getLastInputMethodSubtype
@@ -104,8 +160,14 @@ interfaces:
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: InputMethodSubtype
+            binding:
+                canonical: android.view.inputmethod.InputMethodSubtype
+                package: android.view.inputmethod
+                type: InputMethodSubtype
           annotations:
             - JavaPassthrough
         - name: showSoftInput
@@ -114,65 +176,109 @@ interfaces:
             - name: client
               type:
                 name: IInputMethodClient
+                binding:
+                    canonical: com.android.internal.inputmethod.IInputMethodClient
+                    package: com.android.internal.inputmethod
+                    type: IInputMethodClient
               direction: in
             - name: windowToken
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
               annotations:
                 - nullable
             - name: statsToken
               type:
                 name: ImeTracker.Token
+                binding:
+                    canonical: android.view.inputmethod.ImeTracker.Token
+                    package: android.view.inputmethod
+                    type: ImeTracker.Token
               direction: in
             - name: flags
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: lastClickToolType
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: resultReceiver
               type:
                 name: ResultReceiver
+                binding:
+                    canonical: android.os.ResultReceiver
+                    package: android.os
+                    type: ResultReceiver
                 is_nullable: true
               direction: in
             - name: reason
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: hideSoftInput
           transaction_code_offset: 7
           params:
             - name: client
               type:
                 name: IInputMethodClient
+                binding:
+                    canonical: com.android.internal.inputmethod.IInputMethodClient
+                    package: com.android.internal.inputmethod
+                    type: IInputMethodClient
               direction: in
             - name: windowToken
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
               annotations:
                 - nullable
             - name: statsToken
               type:
                 name: ImeTracker.Token
+                binding:
+                    canonical: android.view.inputmethod.ImeTracker.Token
+                    package: android.view.inputmethod
+                    type: ImeTracker.Token
               direction: in
             - name: flags
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: resultReceiver
               type:
                 name: ResultReceiver
+                binding:
+                    canonical: android.os.ResultReceiver
+                    package: android.os
+                    type: ResultReceiver
                 is_nullable: true
               direction: in
             - name: reason
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: hideSoftInputFromServerForTest
           transaction_code_offset: 8
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
             - JavaPassthrough
@@ -182,51 +288,89 @@ interfaces:
             - name: startInputReason
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: client
               type:
                 name: IInputMethodClient
+                binding:
+                    canonical: com.android.internal.inputmethod.IInputMethodClient
+                    package: com.android.internal.inputmethod
+                    type: IInputMethodClient
               direction: in
             - name: windowToken
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
                 is_nullable: true
               direction: in
             - name: startInputFlags
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: softInputMode
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: windowFlags
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: editorInfo
               type:
                 name: EditorInfo
+                binding:
+                    canonical: android.view.inputmethod.EditorInfo
+                    package: android.view.inputmethod
+                    type: EditorInfo
                 is_nullable: true
               direction: in
             - name: inputConnection
               type:
                 name: IRemoteInputConnection
+                binding:
+                    canonical: com.android.internal.inputmethod.IRemoteInputConnection
+                    package: com.android.internal.inputmethod
+                    type: IRemoteInputConnection
                 is_nullable: true
               direction: in
             - name: remoteAccessibilityInputConnection
               type:
                 name: IRemoteAccessibilityInputConnection
+                binding:
+                    canonical: com.android.internal.inputmethod.IRemoteAccessibilityInputConnection
+                    package: com.android.internal.inputmethod
+                    type: IRemoteAccessibilityInputConnection
                 is_nullable: true
               direction: in
             - name: unverifiedTargetSdkVersion
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: imeDispatcher
               type:
                 name: ImeOnBackInvokedDispatcher
+                binding:
+                    canonical: android.window.ImeOnBackInvokedDispatcher
+                    package: android.window
+                    type: ImeOnBackInvokedDispatcher
               direction: in
           return_type:
             name: InputBindResult
+            binding:
+                canonical: com.android.internal.inputmethod.InputBindResult
+                package: com.android.internal.inputmethod
+                type: InputBindResult
           annotations:
             - JavaPassthrough
         - name: startInputOrWindowGainedFocusAsync
@@ -235,54 +379,92 @@ interfaces:
             - name: startInputReason
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: client
               type:
                 name: IInputMethodClient
+                binding:
+                    canonical: com.android.internal.inputmethod.IInputMethodClient
+                    package: com.android.internal.inputmethod
+                    type: IInputMethodClient
               direction: in
             - name: windowToken
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
                 is_nullable: true
               direction: in
             - name: startInputFlags
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: softInputMode
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: windowFlags
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: editorInfo
               type:
                 name: EditorInfo
+                binding:
+                    canonical: android.view.inputmethod.EditorInfo
+                    package: android.view.inputmethod
+                    type: EditorInfo
                 is_nullable: true
               direction: in
             - name: inputConnection
               type:
                 name: IRemoteInputConnection
+                binding:
+                    canonical: com.android.internal.inputmethod.IRemoteInputConnection
+                    package: com.android.internal.inputmethod
+                    type: IRemoteInputConnection
                 is_nullable: true
               direction: in
             - name: remoteAccessibilityInputConnection
               type:
                 name: IRemoteAccessibilityInputConnection
+                binding:
+                    canonical: com.android.internal.inputmethod.IRemoteAccessibilityInputConnection
+                    package: com.android.internal.inputmethod
+                    type: IRemoteAccessibilityInputConnection
                 is_nullable: true
               direction: in
             - name: unverifiedTargetSdkVersion
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: imeDispatcher
               type:
                 name: ImeOnBackInvokedDispatcher
+                binding:
+                    canonical: android.window.ImeOnBackInvokedDispatcher
+                    package: android.window
+                    type: ImeOnBackInvokedDispatcher
               direction: in
             - name: startInputSeq
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - JavaPassthrough
         - name: showInputMethodPickerFromClient
@@ -291,23 +473,37 @@ interfaces:
             - name: client
               type:
                 name: IInputMethodClient
+                binding:
+                    canonical: com.android.internal.inputmethod.IInputMethodClient
+                    package: com.android.internal.inputmethod
+                    type: IInputMethodClient
               direction: in
             - name: auxiliarySubtypeMode
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: showInputMethodPickerFromSystem
           transaction_code_offset: 12
           params:
             - name: auxiliarySubtypeMode
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: displayId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
             - JavaPassthrough
@@ -315,6 +511,8 @@ interfaces:
           transaction_code_offset: 13
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
           annotations:
             - EnforcePermission
             - JavaPassthrough
@@ -324,8 +522,14 @@ interfaces:
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: InputMethodSubtype
+            binding:
+                canonical: android.view.inputmethod.InputMethodSubtype
+                package: android.view.inputmethod
+                type: InputMethodSubtype
           annotations:
             - JavaPassthrough
             - nullable
@@ -335,16 +539,26 @@ interfaces:
             - name: id
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: subtypes
               type:
                 name: InputMethodSubtype
+                binding:
+                    canonical: android.view.inputmethod.InputMethodSubtype
+                    package: android.view.inputmethod
+                    type: InputMethodSubtype
                 is_array: true
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - JavaPassthrough
         - name: setExplicitlyEnabledInputMethodSubtypes
@@ -353,16 +567,24 @@ interfaces:
             - name: imeId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: subtypeHashCodes
               type:
                 name: int
+                binding:
+                    canonical: int
                 is_array: true
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - JavaPassthrough
         - name: getInputMethodWindowVisibleHeight
@@ -371,9 +593,15 @@ interfaces:
             - name: client
               type:
                 name: IInputMethodClient
+                binding:
+                    canonical: com.android.internal.inputmethod.IInputMethodClient
+                    package: com.android.internal.inputmethod
+                    type: IInputMethodClient
               direction: in
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: reportPerceptibleAsync
           transaction_code_offset: 18
           oneway: true
@@ -381,16 +609,24 @@ interfaces:
             - name: windowToken
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
               direction: in
             - name: perceptible
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: removeImeSurface
           transaction_code_offset: 19
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
             - JavaPassthrough
@@ -401,37 +637,53 @@ interfaces:
             - name: windowToken
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: startProtoDump
           transaction_code_offset: 21
           params:
             - name: protoDump
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: source
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: where
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - JavaPassthrough
         - name: isImeTraceEnabled
           transaction_code_offset: 22
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
           annotations:
             - JavaPassthrough
         - name: startImeTrace
           transaction_code_offset: 23
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
             - JavaPassthrough
@@ -439,6 +691,8 @@ interfaces:
           transaction_code_offset: 24
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
             - JavaPassthrough
@@ -448,9 +702,15 @@ interfaces:
             - name: client
               type:
                 name: IInputMethodClient
+                binding:
+                    canonical: com.android.internal.inputmethod.IInputMethodClient
+                    package: com.android.internal.inputmethod
+                    type: IInputMethodClient
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: startConnectionlessStylusHandwriting
           transaction_code_offset: 26
           oneway: true
@@ -458,73 +718,119 @@ interfaces:
             - name: client
               type:
                 name: IInputMethodClient
+                binding:
+                    canonical: com.android.internal.inputmethod.IInputMethodClient
+                    package: com.android.internal.inputmethod
+                    type: IInputMethodClient
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: cursorAnchorInfo
               type:
                 name: CursorAnchorInfo
+                binding:
+                    canonical: android.view.inputmethod.CursorAnchorInfo
+                    package: android.view.inputmethod
+                    type: CursorAnchorInfo
               direction: in
             - name: delegatePackageName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: delegatorPackageName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: callback
               type:
                 name: IConnectionlessHandwritingCallback
+                binding:
+                    canonical: com.android.internal.inputmethod.IConnectionlessHandwritingCallback
+                    package: com.android.internal.inputmethod
+                    type: IConnectionlessHandwritingCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: prepareStylusHandwritingDelegation
           transaction_code_offset: 27
           params:
             - name: client
               type:
                 name: IInputMethodClient
+                binding:
+                    canonical: com.android.internal.inputmethod.IInputMethodClient
+                    package: com.android.internal.inputmethod
+                    type: IInputMethodClient
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: delegatePackageName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: delegatorPackageName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: acceptStylusHandwritingDelegation
           transaction_code_offset: 28
           params:
             - name: client
               type:
                 name: IInputMethodClient
+                binding:
+                    canonical: com.android.internal.inputmethod.IInputMethodClient
+                    package: com.android.internal.inputmethod
+                    type: IInputMethodClient
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: delegatePackageName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: delegatorPackageName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: flags
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: acceptStylusHandwritingDelegationAsync
           transaction_code_offset: 29
           oneway: true
@@ -532,39 +838,63 @@ interfaces:
             - name: client
               type:
                 name: IInputMethodClient
+                binding:
+                    canonical: com.android.internal.inputmethod.IInputMethodClient
+                    package: com.android.internal.inputmethod
+                    type: IInputMethodClient
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: delegatePackageName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: delegatorPackageName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: flags
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: callback
               type:
                 name: IBooleanListener
+                binding:
+                    canonical: com.android.internal.inputmethod.IBooleanListener
+                    package: com.android.internal.inputmethod
+                    type: IBooleanListener
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: isStylusHandwritingAvailableAsUser
           transaction_code_offset: 30
           params:
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: connectionless
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
           annotations:
             - JavaPassthrough
         - name: addVirtualStylusIdForTestSession
@@ -573,9 +903,15 @@ interfaces:
             - name: client
               type:
                 name: IInputMethodClient
+                binding:
+                    canonical: com.android.internal.inputmethod.IInputMethodClient
+                    package: com.android.internal.inputmethod
+                    type: IInputMethodClient
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
             - JavaPassthrough
@@ -585,12 +921,20 @@ interfaces:
             - name: client
               type:
                 name: IInputMethodClient
+                binding:
+                    canonical: com.android.internal.inputmethod.IInputMethodClient
+                    package: com.android.internal.inputmethod
+                    type: IInputMethodClient
               direction: in
             - name: timeout
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
             - JavaPassthrough
@@ -598,6 +942,10 @@ interfaces:
           transaction_code_offset: 33
           return_type:
             name: IImeTracker
+            binding:
+                canonical: com.android.internal.inputmethod.IImeTracker
+                package: com.android.internal.inputmethod
+                type: IImeTracker
 parcelables:
     - name: AppearanceRegion
       java_wire_format:

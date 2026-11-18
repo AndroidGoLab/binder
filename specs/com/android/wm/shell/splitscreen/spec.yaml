@@ -13,9 +13,15 @@ interfaces:
             - name: listener
               type:
                 name: ISplitScreenListener
+                binding:
+                    canonical: com.android.wm.shell.splitscreen.ISplitScreenListener
+                    package: com.android.wm.shell.splitscreen
+                    type: ISplitScreenListener
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: unregisterSplitScreenListener
           transaction_code_offset: 1
           oneway: true
@@ -23,9 +29,15 @@ interfaces:
             - name: listener
               type:
                 name: ISplitScreenListener
+                binding:
+                    canonical: com.android.wm.shell.splitscreen.ISplitScreenListener
+                    package: com.android.wm.shell.splitscreen
+                    type: ISplitScreenListener
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: registerSplitSelectListener
           transaction_code_offset: 19
           oneway: true
@@ -33,9 +45,15 @@ interfaces:
             - name: listener
               type:
                 name: ISplitSelectListener
+                binding:
+                    canonical: com.android.wm.shell.splitscreen.ISplitSelectListener
+                    package: com.android.wm.shell.splitscreen
+                    type: ISplitSelectListener
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: unregisterSplitSelectListener
           transaction_code_offset: 20
           oneway: true
@@ -43,9 +61,15 @@ interfaces:
             - name: listener
               type:
                 name: ISplitSelectListener
+                binding:
+                    canonical: com.android.wm.shell.splitscreen.ISplitSelectListener
+                    package: com.android.wm.shell.splitscreen
+                    type: ISplitSelectListener
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: removeFromSideStage
           transaction_code_offset: 3
           oneway: true
@@ -53,8 +77,12 @@ interfaces:
             - name: taskId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: exitSplitScreen
           transaction_code_offset: 4
           oneway: true
@@ -62,8 +90,12 @@ interfaces:
             - name: toTopTaskId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: exitSplitScreenOnHide
           transaction_code_offset: 5
           oneway: true
@@ -71,8 +103,12 @@ interfaces:
             - name: exitSplitScreenOnHide
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: startTask
           transaction_code_offset: 6
           oneway: true
@@ -80,15 +116,25 @@ interfaces:
             - name: taskId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: position
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: options
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: startShortcut
           transaction_code_offset: 7
           oneway: true
@@ -96,26 +142,46 @@ interfaces:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: shortcutId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: position
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: options
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
             - name: user
               type:
                 name: UserHandle
+                binding:
+                    canonical: android.os.UserHandle
+                    package: android.os
+                    type: UserHandle
               direction: in
             - name: instanceId
               type:
                 name: InstanceId
+                binding:
+                    canonical: com.android.internal.logging.InstanceId
+                    package: com.android.internal.logging
+                    type: InstanceId
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: startIntent
           transaction_code_offset: 8
           oneway: true
@@ -123,27 +189,49 @@ interfaces:
             - name: intent
               type:
                 name: PendingIntent
+                binding:
+                    canonical: android.app.PendingIntent
+                    package: android.app
+                    type: PendingIntent
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: fillInIntent
               type:
                 name: Intent
+                binding:
+                    canonical: android.content.Intent
+                    package: android.content
+                    type: Intent
               direction: in
             - name: position
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: options
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
             - name: instanceId
               type:
                 name: InstanceId
+                binding:
+                    canonical: com.android.internal.logging.InstanceId
+                    package: com.android.internal.logging
+                    type: InstanceId
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: startTasks
           transaction_code_offset: 9
           oneway: true
@@ -151,33 +239,59 @@ interfaces:
             - name: taskId1
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: options1
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
             - name: taskId2
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: options2
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
             - name: splitPosition
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: snapPosition
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: remoteTransition
               type:
                 name: RemoteTransition
+                binding:
+                    canonical: android.window.RemoteTransition
+                    package: android.window
+                    type: RemoteTransition
               direction: in
             - name: instanceId
               type:
                 name: InstanceId
+                binding:
+                    canonical: com.android.internal.logging.InstanceId
+                    package: com.android.internal.logging
+                    type: InstanceId
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: startIntentAndTask
           transaction_code_offset: 15
           oneway: true
@@ -185,37 +299,67 @@ interfaces:
             - name: pendingIntent
               type:
                 name: PendingIntent
+                binding:
+                    canonical: android.app.PendingIntent
+                    package: android.app
+                    type: PendingIntent
               direction: in
             - name: userId1
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: options1
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
             - name: taskId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: options2
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
             - name: sidePosition
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: snapPosition
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: remoteTransition
               type:
                 name: RemoteTransition
+                binding:
+                    canonical: android.window.RemoteTransition
+                    package: android.window
+                    type: RemoteTransition
               direction: in
             - name: instanceId
               type:
                 name: InstanceId
+                binding:
+                    canonical: com.android.internal.logging.InstanceId
+                    package: com.android.internal.logging
+                    type: InstanceId
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: startShortcutAndTask
           transaction_code_offset: 16
           oneway: true
@@ -223,34 +367,62 @@ interfaces:
             - name: shortcutInfo
               type:
                 name: ShortcutInfo
+                binding:
+                    canonical: android.content.pm.ShortcutInfo
+                    package: android.content.pm
+                    type: ShortcutInfo
               direction: in
             - name: options1
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
             - name: taskId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: options2
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
             - name: splitPosition
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: snapPosition
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: remoteTransition
               type:
                 name: RemoteTransition
+                binding:
+                    canonical: android.window.RemoteTransition
+                    package: android.window
+                    type: RemoteTransition
               direction: in
             - name: instanceId
               type:
                 name: InstanceId
+                binding:
+                    canonical: com.android.internal.logging.InstanceId
+                    package: com.android.internal.logging
+                    type: InstanceId
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: startTasksWithLegacyTransition
           transaction_code_offset: 10
           oneway: true
@@ -258,33 +430,59 @@ interfaces:
             - name: taskId1
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: options1
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
             - name: taskId2
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: options2
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
             - name: splitPosition
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: snapPosition
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: adapter
               type:
                 name: RemoteAnimationAdapter
+                binding:
+                    canonical: android.view.RemoteAnimationAdapter
+                    package: android.view
+                    type: RemoteAnimationAdapter
               direction: in
             - name: instanceId
               type:
                 name: InstanceId
+                binding:
+                    canonical: com.android.internal.logging.InstanceId
+                    package: com.android.internal.logging
+                    type: InstanceId
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: startIntentAndTaskWithLegacyTransition
           transaction_code_offset: 11
           oneway: true
@@ -292,37 +490,67 @@ interfaces:
             - name: pendingIntent
               type:
                 name: PendingIntent
+                binding:
+                    canonical: android.app.PendingIntent
+                    package: android.app
+                    type: PendingIntent
               direction: in
             - name: userId1
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: options1
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
             - name: taskId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: options2
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
             - name: splitPosition
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: snapPosition
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: adapter
               type:
                 name: RemoteAnimationAdapter
+                binding:
+                    canonical: android.view.RemoteAnimationAdapter
+                    package: android.view
+                    type: RemoteAnimationAdapter
               direction: in
             - name: instanceId
               type:
                 name: InstanceId
+                binding:
+                    canonical: com.android.internal.logging.InstanceId
+                    package: com.android.internal.logging
+                    type: InstanceId
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: startShortcutAndTaskWithLegacyTransition
           transaction_code_offset: 14
           oneway: true
@@ -330,34 +558,62 @@ interfaces:
             - name: shortcutInfo
               type:
                 name: ShortcutInfo
+                binding:
+                    canonical: android.content.pm.ShortcutInfo
+                    package: android.content.pm
+                    type: ShortcutInfo
               direction: in
             - name: options1
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
             - name: taskId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: options2
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
             - name: splitPosition
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: snapPosition
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: adapter
               type:
                 name: RemoteAnimationAdapter
+                binding:
+                    canonical: android.view.RemoteAnimationAdapter
+                    package: android.view
+                    type: RemoteAnimationAdapter
               direction: in
             - name: instanceId
               type:
                 name: InstanceId
+                binding:
+                    canonical: com.android.internal.logging.InstanceId
+                    package: com.android.internal.logging
+                    type: InstanceId
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: startIntentsWithLegacyTransition
           transaction_code_offset: 17
           oneway: true
@@ -365,49 +621,91 @@ interfaces:
             - name: pendingIntent1
               type:
                 name: PendingIntent
+                binding:
+                    canonical: android.app.PendingIntent
+                    package: android.app
+                    type: PendingIntent
               direction: in
             - name: userId1
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: shortcutInfo1
               type:
                 name: ShortcutInfo
+                binding:
+                    canonical: android.content.pm.ShortcutInfo
+                    package: android.content.pm
+                    type: ShortcutInfo
               direction: in
             - name: options1
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
             - name: pendingIntent2
               type:
                 name: PendingIntent
+                binding:
+                    canonical: android.app.PendingIntent
+                    package: android.app
+                    type: PendingIntent
               direction: in
             - name: userId2
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: shortcutInfo2
               type:
                 name: ShortcutInfo
+                binding:
+                    canonical: android.content.pm.ShortcutInfo
+                    package: android.content.pm
+                    type: ShortcutInfo
               direction: in
             - name: options2
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
             - name: splitPosition
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: snapPosition
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: adapter
               type:
                 name: RemoteAnimationAdapter
+                binding:
+                    canonical: android.view.RemoteAnimationAdapter
+                    package: android.view
+                    type: RemoteAnimationAdapter
               direction: in
             - name: instanceId
               type:
                 name: InstanceId
+                binding:
+                    canonical: com.android.internal.logging.InstanceId
+                    package: com.android.internal.logging
+                    type: InstanceId
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: startIntents
           transaction_code_offset: 18
           oneway: true
@@ -415,59 +713,109 @@ interfaces:
             - name: pendingIntent1
               type:
                 name: PendingIntent
+                binding:
+                    canonical: android.app.PendingIntent
+                    package: android.app
+                    type: PendingIntent
               direction: in
             - name: userId1
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: shortcutInfo1
               type:
                 name: ShortcutInfo
+                binding:
+                    canonical: android.content.pm.ShortcutInfo
+                    package: android.content.pm
+                    type: ShortcutInfo
               direction: in
             - name: options1
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
             - name: pendingIntent2
               type:
                 name: PendingIntent
+                binding:
+                    canonical: android.app.PendingIntent
+                    package: android.app
+                    type: PendingIntent
               direction: in
             - name: userId2
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: shortcutInfo2
               type:
                 name: ShortcutInfo
+                binding:
+                    canonical: android.content.pm.ShortcutInfo
+                    package: android.content.pm
+                    type: ShortcutInfo
               direction: in
             - name: options2
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
             - name: splitPosition
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: snapPosition
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: remoteTransition
               type:
                 name: RemoteTransition
+                binding:
+                    canonical: android.window.RemoteTransition
+                    package: android.window
+                    type: RemoteTransition
               direction: in
             - name: instanceId
               type:
                 name: InstanceId
+                binding:
+                    canonical: com.android.internal.logging.InstanceId
+                    package: com.android.internal.logging
+                    type: InstanceId
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onGoingToRecentsLegacy
           transaction_code_offset: 12
           params:
             - name: appTargets
               type:
                 name: RemoteAnimationTarget
+                binding:
+                    canonical: android.view.RemoteAnimationTarget
+                    package: android.view
+                    type: RemoteAnimationTarget
                 is_array: true
               direction: in
           return_type:
             name: RemoteAnimationTarget
+            binding:
+                canonical: android.view.RemoteAnimationTarget
+                package: android.view
+                type: RemoteAnimationTarget
             is_array: true
         - name: onStartingSplitLegacy
           transaction_code_offset: 13
@@ -475,16 +823,26 @@ interfaces:
             - name: appTargets
               type:
                 name: RemoteAnimationTarget
+                binding:
+                    canonical: android.view.RemoteAnimationTarget
+                    package: android.view
+                    type: RemoteAnimationTarget
                 is_array: true
               direction: in
           return_type:
             name: RemoteAnimationTarget
+            binding:
+                canonical: android.view.RemoteAnimationTarget
+                package: android.view
+                type: RemoteAnimationTarget
             is_array: true
         - name: switchSplitPosition
           transaction_code_offset: 21
           oneway: true
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: ISplitScreenListener
       descriptor: com.android.wm.shell.splitscreen.ISplitScreenListener
       oneway: true
@@ -495,25 +853,39 @@ interfaces:
             - name: stage
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: position
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onTaskStageChanged
           transaction_code_offset: 1
           params:
             - name: taskId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: stage
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: visible
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: ISplitSelectListener
       descriptor: com.android.wm.shell.splitscreen.ISplitSelectListener
       methods:
@@ -523,13 +895,25 @@ interfaces:
             - name: taskInfo
               type:
                 name: RunningTaskInfo
+                binding:
+                    canonical: android.app.ActivityManager.RunningTaskInfo
+                    package: android.app
+                    type: ActivityManager.RunningTaskInfo
               direction: in
             - name: splitPosition
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: taskBounds
               type:
                 name: Rect
+                binding:
+                    canonical: android.graphics.Rect
+                    package: android.graphics
+                    type: Rect
               direction: in
           return_type:
             name: boolean
+            binding:
+                canonical: boolean

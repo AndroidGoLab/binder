@@ -46,6 +46,10 @@ func (p *RemoteProvisioningProxy) GetRegistration(
 	callback IGetRegistrationCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIRemoteProvisioning)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRemoteProvisioning, MethodIRemoteProvisioningGetRegistration)
@@ -55,7 +59,9 @@ func (p *RemoteProvisioningProxy) GetRegistration(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(irpcName)
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -63,7 +69,9 @@ func (p *RemoteProvisioningProxy) GetRegistration(
 			case 0:
 				_data.WriteString16(irpcName)
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -107,11 +115,13 @@ func (s *RemoteProvisioningStub) OnTransaction(
 		}
 		var _arg_callback IGetRegistrationCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewGetRegistrationCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewGetRegistrationCallbackProxy(_callbackBinder)
+			}
 		}
 		_err = s.Impl.GetRegistration(ctx, _arg_irpcName, _arg_callback)
 		return nil, _err

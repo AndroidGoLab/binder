@@ -56,6 +56,10 @@ func (p *PowerStatsServiceProxy) GetSupportedPowerMonitors(
 	resultReceiver ResultReceiver,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPowerStatsService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPowerStatsService, MethodIPowerStatsServiceGetSupportedPowerMonitors)
@@ -64,7 +68,7 @@ func (p *PowerStatsServiceProxy) GetSupportedPowerMonitors(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := resultReceiver.MarshalParcel(_data); _err != nil {
+		if _err := resultReceiver.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -73,7 +77,7 @@ func (p *PowerStatsServiceProxy) GetSupportedPowerMonitors(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := resultReceiver.MarshalParcel(_data); _err != nil {
+				if _err := resultReceiver.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -95,6 +99,10 @@ func (p *PowerStatsServiceProxy) GetPowerMonitorReadings(
 	resultReceiver ResultReceiver,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPowerStatsService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPowerStatsService, MethodIPowerStatsServiceGetPowerMonitorReadings)
@@ -112,7 +120,7 @@ func (p *PowerStatsServiceProxy) GetPowerMonitorReadings(
 			}
 		}
 		_data.WriteInt32(1)
-		if _err := resultReceiver.MarshalParcel(_data); _err != nil {
+		if _err := resultReceiver.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -130,7 +138,7 @@ func (p *PowerStatsServiceProxy) GetPowerMonitorReadings(
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := resultReceiver.MarshalParcel(_data); _err != nil {
+				if _err := resultReceiver.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}

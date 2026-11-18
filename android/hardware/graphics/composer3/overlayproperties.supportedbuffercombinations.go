@@ -1,6 +1,7 @@
 package composer3
 
 import (
+	"context"
 	common "github.com/AndroidGoLab/binder/android/hardware/graphics/common"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -17,6 +18,7 @@ type OverlayPropertiesSupportedBufferCombinations struct {
 var _ parcel.Parcelable = (*OverlayPropertiesSupportedBufferCombinations)(nil)
 
 func (s *OverlayPropertiesSupportedBufferCombinations) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

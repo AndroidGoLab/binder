@@ -1,6 +1,7 @@
 package net
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -38,6 +39,7 @@ type VpnProfile struct {
 var _ parcel.Parcelable = (*VpnProfile)(nil)
 
 func (s *VpnProfile) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteString16(s.Key)

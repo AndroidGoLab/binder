@@ -1,6 +1,7 @@
 package c2
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,12 +16,13 @@ type SettingResult struct {
 var _ parcel.Parcelable = (*SettingResult)(nil)
 
 func (s *SettingResult) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(int32(s.Failure))
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.Field.MarshalParcel(p); _err != nil {
+	if _err := s.Field.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	if s.Conflicts == nil {
@@ -29,7 +31,7 @@ func (s *SettingResult) MarshalParcel(
 		p.WriteInt32(int32(len(s.Conflicts)))
 		for _, _item := range s.Conflicts {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}

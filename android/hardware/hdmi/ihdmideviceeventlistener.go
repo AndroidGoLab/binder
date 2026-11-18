@@ -55,7 +55,7 @@ func (p *HdmiDeviceEventListenerProxy) OnStatusChanged(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := deviceInfo.MarshalParcel(_data); _err != nil {
+		if _err := deviceInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(status)
@@ -65,7 +65,7 @@ func (p *HdmiDeviceEventListenerProxy) OnStatusChanged(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := deviceInfo.MarshalParcel(_data); _err != nil {
+				if _err := deviceInfo.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:

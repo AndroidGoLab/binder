@@ -49,6 +49,10 @@ func (p *ResolverRankerServiceProxy) Predict(
 	result IResolverRankerResult,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIResolverRankerService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIResolverRankerService, MethodIResolverRankerServicePredict)
@@ -63,12 +67,14 @@ func (p *ResolverRankerServiceProxy) Predict(
 			_data.WriteInt32(int32(len(targets)))
 			for _, _item := range targets {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
 		}
-		binder.WriteBinderToParcel(ctx, _data, result.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(result), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -80,13 +86,15 @@ func (p *ResolverRankerServiceProxy) Predict(
 					_data.WriteInt32(int32(len(targets)))
 					for _, _item := range targets {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
 				}
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, result.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(result), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -120,7 +128,7 @@ func (p *ResolverRankerServiceProxy) Train(
 			_data.WriteInt32(int32(len(targets)))
 			for _, _item := range targets {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -137,7 +145,7 @@ func (p *ResolverRankerServiceProxy) Train(
 					_data.WriteInt32(int32(len(targets)))
 					for _, _item := range targets {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -204,11 +212,13 @@ func (s *ResolverRankerServiceStub) OnTransaction(
 		}
 		var _arg_result IResolverRankerResult
 		{
-			_resultHandle, _err := _data.ReadStrongBinder()
+			_resultBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_result = NewResolverRankerResultProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _resultHandle))
+			if _resultBinder != nil {
+				_arg_result = NewResolverRankerResultProxy(_resultBinder)
+			}
 		}
 		_err := s.Impl.Predict(ctx, _arg_targets, _arg_result)
 		return nil, _err

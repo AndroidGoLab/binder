@@ -1,6 +1,7 @@
 package c2
 
 import (
+	"context"
 	common "github.com/AndroidGoLab/binder/android/hardware/common"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -16,16 +17,17 @@ type Block struct {
 var _ parcel.Parcelable = (*Block)(nil)
 
 func (s *Block) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(s.Index)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.Meta.MarshalParcel(p); _err != nil {
+	if _err := s.Meta.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.Fence.MarshalParcel(p); _err != nil {
+	if _err := s.Fence.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 

@@ -118,6 +118,10 @@ func (p *AugmentedAutofillServiceProxy) OnFillRequest(
 	callback IFillCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAugmentedAutofillService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAugmentedAutofillService, MethodIAugmentedAutofillServiceOnFillRequest)
@@ -134,26 +138,30 @@ func (p *AugmentedAutofillServiceProxy) OnFillRequest(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(sessionId)
-		binder.WriteBinderToParcel(ctx, _data, autofillManagerClient, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, autofillManagerClient, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(taskId)
 		_data.WriteInt32(1)
-		if _err := activityComponent.MarshalParcel(_data); _err != nil {
+		if _err := activityComponent.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := focusedId.MarshalParcel(_data); _err != nil {
+		if _err := focusedId.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := focusedValue.MarshalParcel(_data); _err != nil {
+		if _err := focusedValue.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt64(requestTime)
 		_data.WriteInt32(1)
-		if _err := inlineSuggestionsRequest.MarshalParcel(_data); _err != nil {
+		if _err := inlineSuggestionsRequest.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -161,33 +169,37 @@ func (p *AugmentedAutofillServiceProxy) OnFillRequest(
 			case 0:
 				_data.WriteInt32(sessionId)
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, autofillManagerClient, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, autofillManagerClient, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 2:
 				_data.WriteInt32(taskId)
 			case 3:
 				_data.WriteInt32(1)
-				if _err := activityComponent.MarshalParcel(_data); _err != nil {
+				if _err := activityComponent.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 4:
 				_data.WriteInt32(1)
-				if _err := focusedId.MarshalParcel(_data); _err != nil {
+				if _err := focusedId.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 5:
 				_data.WriteInt32(1)
-				if _err := focusedValue.MarshalParcel(_data); _err != nil {
+				if _err := focusedValue.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 6:
 				_data.WriteInt64(requestTime)
 			case 7:
 				_data.WriteInt32(1)
-				if _err := inlineSuggestionsRequest.MarshalParcel(_data); _err != nil {
+				if _err := inlineSuggestionsRequest.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 8:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -261,11 +273,11 @@ func (s *AugmentedAutofillServiceStub) OnTransaction(
 		}
 		var _arg_autofillManagerClient binder.IBinder
 		{
-			_autofillManagerClientHandle, _err := _data.ReadStrongBinder()
+			_autofillManagerClientBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_autofillManagerClient = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _autofillManagerClientHandle)
+			_arg_autofillManagerClient = _autofillManagerClientBinder
 		}
 		_arg_taskId, _err := _data.ReadInt32()
 		if _err != nil {
@@ -325,11 +337,13 @@ func (s *AugmentedAutofillServiceStub) OnTransaction(
 		}
 		var _arg_callback IFillCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewFillCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewFillCallbackProxy(_callbackBinder)
+			}
 		}
 		_err = s.Impl.OnFillRequest(ctx, _arg_sessionId, _arg_autofillManagerClient, _arg_taskId, _arg_activityComponent, _arg_focusedId, _arg_focusedValue, _arg_requestTime, _arg_inlineSuggestionsRequest, _arg_callback)
 		return nil, _err

@@ -1,6 +1,7 @@
 package window
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -17,6 +18,7 @@ type TransitionRequestInfo struct {
 var _ parcel.Parcelable = (*TransitionRequestInfo)(nil)
 
 func (s *TransitionRequestInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.Flg)
@@ -25,7 +27,7 @@ func (s *TransitionRequestInfo) MarshalParcel(
 	p.WriteInt32(0) // null PipTask
 	if s.RemoteTransition != nil {
 		p.WriteInt32(1)
-		if _err := s.RemoteTransition.MarshalParcel(p); _err != nil {
+		if _err := s.RemoteTransition.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {

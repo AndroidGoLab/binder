@@ -81,6 +81,10 @@ func (p *TvInputServiceProxy) RegisterCallback(
 	callback ITvInputServiceCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInputService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInputService, MethodITvInputServiceRegisterCallback)
@@ -88,13 +92,17 @@ func (p *TvInputServiceProxy) RegisterCallback(
 		"Landroid/media/tv/ITvInputServiceCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -113,6 +121,10 @@ func (p *TvInputServiceProxy) UnregisterCallback(
 	callback ITvInputServiceCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInputService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInputService, MethodITvInputServiceUnregisterCallback)
@@ -120,13 +132,17 @@ func (p *TvInputServiceProxy) UnregisterCallback(
 		"Landroid/media/tv/ITvInputServiceCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -149,6 +165,10 @@ func (p *TvInputServiceProxy) CreateSession(
 	tvAppAttributionSource content.AttributionSource,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInputService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInputService, MethodITvInputServiceCreateSession)
@@ -161,14 +181,16 @@ func (p *TvInputServiceProxy) CreateSession(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := channel.MarshalParcel(_data); _err != nil {
+		if _err := channel.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteString16(inputId)
 		_data.WriteString16(sessionId)
 		_data.WriteInt32(1)
-		if _err := tvAppAttributionSource.MarshalParcel(_data); _err != nil {
+		if _err := tvAppAttributionSource.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -177,18 +199,20 @@ func (p *TvInputServiceProxy) CreateSession(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := channel.MarshalParcel(_data); _err != nil {
+				if _err := channel.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 2:
 				_data.WriteString16(inputId)
 			case 3:
 				_data.WriteString16(sessionId)
 			case 4:
 				_data.WriteInt32(1)
-				if _err := tvAppAttributionSource.MarshalParcel(_data); _err != nil {
+				if _err := tvAppAttributionSource.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -211,6 +235,10 @@ func (p *TvInputServiceProxy) CreateRecordingSession(
 	sessionId string,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInputService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInputService, MethodITvInputServiceCreateRecordingSession)
@@ -220,7 +248,9 @@ func (p *TvInputServiceProxy) CreateRecordingSession(
 		"Ljava/lang/String;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteString16(inputId)
 		_data.WriteString16(sessionId)
 	} else {
@@ -228,7 +258,9 @@ func (p *TvInputServiceProxy) CreateRecordingSession(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteString16(inputId)
 			case 2:
@@ -286,6 +318,7 @@ func (p *TvInputServiceProxy) GetAvailableExtensionInterfaceNames(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -295,6 +328,10 @@ func (p *TvInputServiceProxy) GetExtensionInterface(
 ) (binder.IBinder, error) {
 	var _result binder.IBinder
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInputService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInputService, MethodITvInputServiceGetExtensionInterface)
@@ -323,16 +360,22 @@ func (p *TvInputServiceProxy) GetExtensionInterface(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
 
-	_handle, _err := _reply.ReadStrongBinder()
+	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
 		return _result, _err
 	}
-	_result = binder.NewProxyBinder(p.Remote.Transport(), p.Remote.Identity(), _handle)
+	_result = _binder
+
 	return _result, nil
 }
 
@@ -379,6 +422,7 @@ func (p *TvInputServiceProxy) GetExtensionInterfacePermission(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -395,7 +439,7 @@ func (p *TvInputServiceProxy) NotifyHardwareAdded(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := hardwareInfo.MarshalParcel(_data); _err != nil {
+		if _err := hardwareInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -404,7 +448,7 @@ func (p *TvInputServiceProxy) NotifyHardwareAdded(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := hardwareInfo.MarshalParcel(_data); _err != nil {
+				if _err := hardwareInfo.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -433,7 +477,7 @@ func (p *TvInputServiceProxy) NotifyHardwareRemoved(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := hardwareInfo.MarshalParcel(_data); _err != nil {
+		if _err := hardwareInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -442,7 +486,7 @@ func (p *TvInputServiceProxy) NotifyHardwareRemoved(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := hardwareInfo.MarshalParcel(_data); _err != nil {
+				if _err := hardwareInfo.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -471,7 +515,7 @@ func (p *TvInputServiceProxy) NotifyHdmiDeviceAdded(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := deviceInfo.MarshalParcel(_data); _err != nil {
+		if _err := deviceInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -480,7 +524,7 @@ func (p *TvInputServiceProxy) NotifyHdmiDeviceAdded(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := deviceInfo.MarshalParcel(_data); _err != nil {
+				if _err := deviceInfo.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -509,7 +553,7 @@ func (p *TvInputServiceProxy) NotifyHdmiDeviceRemoved(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := deviceInfo.MarshalParcel(_data); _err != nil {
+		if _err := deviceInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -518,7 +562,7 @@ func (p *TvInputServiceProxy) NotifyHdmiDeviceRemoved(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := deviceInfo.MarshalParcel(_data); _err != nil {
+				if _err := deviceInfo.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -547,7 +591,7 @@ func (p *TvInputServiceProxy) NotifyHdmiDeviceUpdated(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := deviceInfo.MarshalParcel(_data); _err != nil {
+		if _err := deviceInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -556,7 +600,7 @@ func (p *TvInputServiceProxy) NotifyHdmiDeviceUpdated(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := deviceInfo.MarshalParcel(_data); _err != nil {
+				if _err := deviceInfo.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -598,22 +642,26 @@ func (s *TvInputServiceStub) OnTransaction(
 	case TransactionITvInputServiceRegisterCallback:
 		var _arg_callback ITvInputServiceCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewTvInputServiceCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewTvInputServiceCallbackProxy(_callbackBinder)
+			}
 		}
 		_err := s.Impl.RegisterCallback(ctx, _arg_callback)
 		return nil, _err
 	case TransactionITvInputServiceUnregisterCallback:
 		var _arg_callback ITvInputServiceCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewTvInputServiceCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewTvInputServiceCallbackProxy(_callbackBinder)
+			}
 		}
 		_err := s.Impl.UnregisterCallback(ctx, _arg_callback)
 		return nil, _err
@@ -632,11 +680,13 @@ func (s *TvInputServiceStub) OnTransaction(
 		}
 		var _arg_callback ITvInputSessionCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewTvInputSessionCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewTvInputSessionCallbackProxy(_callbackBinder)
+			}
 		}
 		_arg_inputId, _err := _data.ReadString16()
 		if _err != nil {
@@ -663,11 +713,13 @@ func (s *TvInputServiceStub) OnTransaction(
 	case TransactionITvInputServiceCreateRecordingSession:
 		var _arg_callback ITvInputSessionCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewTvInputSessionCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewTvInputSessionCallbackProxy(_callbackBinder)
+			}
 		}
 		_arg_inputId, _err := _data.ReadString16()
 		if _err != nil {
@@ -703,12 +755,25 @@ func (s *TvInputServiceStub) OnTransaction(
 		}
 		_result, _err := s.Impl.GetExtensionInterface(ctx, _arg_name)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		binder.WriteBinderToParcel(ctx, _reply, _result, s.Transport)
+		if _err := binder.WriteBinderToParcel(ctx, _reply, _result, s.Transport); _err != nil {
+			return nil, _err
+		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionITvInputServiceGetExtensionInterfacePermission:
 		_arg_name, _err := _data.ReadString16()

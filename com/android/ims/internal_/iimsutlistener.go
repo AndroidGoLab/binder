@@ -3,7 +3,7 @@ package internal
 import (
 	"context"
 	"fmt"
-	os "github.com/AndroidGoLab/binder/android/os"
+	types "github.com/AndroidGoLab/binder/android/os/types"
 	ims "github.com/AndroidGoLab/binder/android/telephony/ims"
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/parcel"
@@ -41,7 +41,7 @@ type IImsUtListener interface {
 	AsBinder() binder.IBinder
 	UtConfigurationUpdated(ctx context.Context, ut IImsUt, id int32) error
 	UtConfigurationUpdateFailed(ctx context.Context, ut IImsUt, id int32, error_ ims.ImsReasonInfo) error
-	UtConfigurationQueried(ctx context.Context, ut IImsUt, id int32, ssInfo os.Bundle) error
+	UtConfigurationQueried(ctx context.Context, ut IImsUt, id int32, ssInfo types.Bundle) error
 	UtConfigurationQueryFailed(ctx context.Context, ut IImsUt, id int32, error_ ims.ImsReasonInfo) error
 	LineIdentificationSupplementaryServiceResponse(ctx context.Context, id int32, config ims.ImsSsInfo) error
 	UtConfigurationCallBarringQueried(ctx context.Context, ut IImsUt, id int32, cbInfo []ims.ImsSsInfo) error
@@ -72,6 +72,10 @@ func (p *ImsUtListenerProxy) UtConfigurationUpdated(
 	id int32,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImsUtListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsUtListener, MethodIImsUtListenerUtConfigurationUpdated)
@@ -80,14 +84,18 @@ func (p *ImsUtListenerProxy) UtConfigurationUpdated(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, ut.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(ut), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(id)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, ut.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(ut), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(id)
 			}
@@ -110,6 +118,10 @@ func (p *ImsUtListenerProxy) UtConfigurationUpdateFailed(
 	error_ ims.ImsReasonInfo,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImsUtListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsUtListener, MethodIImsUtListenerUtConfigurationUpdateFailed)
@@ -119,10 +131,12 @@ func (p *ImsUtListenerProxy) UtConfigurationUpdateFailed(
 		"Landroid/telephony/ims/ImsReasonInfo;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, ut.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(ut), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(id)
 		_data.WriteInt32(1)
-		if _err := error_.MarshalParcel(_data); _err != nil {
+		if _err := error_.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -130,12 +144,14 @@ func (p *ImsUtListenerProxy) UtConfigurationUpdateFailed(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, ut.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(ut), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(id)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := error_.MarshalParcel(_data); _err != nil {
+				if _err := error_.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -155,9 +171,13 @@ func (p *ImsUtListenerProxy) UtConfigurationQueried(
 	ctx context.Context,
 	ut IImsUt,
 	id int32,
-	ssInfo os.Bundle,
+	ssInfo types.Bundle,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImsUtListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsUtListener, MethodIImsUtListenerUtConfigurationQueried)
@@ -167,10 +187,12 @@ func (p *ImsUtListenerProxy) UtConfigurationQueried(
 		"Landroid/os/Bundle;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, ut.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(ut), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(id)
 		_data.WriteInt32(1)
-		if _err := ssInfo.MarshalParcel(_data); _err != nil {
+		if _err := ssInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -178,12 +200,14 @@ func (p *ImsUtListenerProxy) UtConfigurationQueried(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, ut.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(ut), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(id)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := ssInfo.MarshalParcel(_data); _err != nil {
+				if _err := ssInfo.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -206,6 +230,10 @@ func (p *ImsUtListenerProxy) UtConfigurationQueryFailed(
 	error_ ims.ImsReasonInfo,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImsUtListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsUtListener, MethodIImsUtListenerUtConfigurationQueryFailed)
@@ -215,10 +243,12 @@ func (p *ImsUtListenerProxy) UtConfigurationQueryFailed(
 		"Landroid/telephony/ims/ImsReasonInfo;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, ut.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(ut), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(id)
 		_data.WriteInt32(1)
-		if _err := error_.MarshalParcel(_data); _err != nil {
+		if _err := error_.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -226,12 +256,14 @@ func (p *ImsUtListenerProxy) UtConfigurationQueryFailed(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, ut.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(ut), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(id)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := error_.MarshalParcel(_data); _err != nil {
+				if _err := error_.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -263,7 +295,7 @@ func (p *ImsUtListenerProxy) LineIdentificationSupplementaryServiceResponse(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(id)
 		_data.WriteInt32(1)
-		if _err := config.MarshalParcel(_data); _err != nil {
+		if _err := config.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -274,7 +306,7 @@ func (p *ImsUtListenerProxy) LineIdentificationSupplementaryServiceResponse(
 				_data.WriteInt32(id)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := config.MarshalParcel(_data); _err != nil {
+				if _err := config.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -297,6 +329,10 @@ func (p *ImsUtListenerProxy) UtConfigurationCallBarringQueried(
 	cbInfo []ims.ImsSsInfo,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImsUtListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsUtListener, MethodIImsUtListenerUtConfigurationCallBarringQueried)
@@ -306,7 +342,9 @@ func (p *ImsUtListenerProxy) UtConfigurationCallBarringQueried(
 		"[Landroid/telephony/ims/ImsSsInfo;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, ut.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(ut), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(id)
 		if cbInfo == nil {
 			_data.WriteInt32(-1)
@@ -314,7 +352,7 @@ func (p *ImsUtListenerProxy) UtConfigurationCallBarringQueried(
 			_data.WriteInt32(int32(len(cbInfo)))
 			for _, _item := range cbInfo {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -324,7 +362,9 @@ func (p *ImsUtListenerProxy) UtConfigurationCallBarringQueried(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, ut.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(ut), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(id)
 			case 2:
@@ -334,7 +374,7 @@ func (p *ImsUtListenerProxy) UtConfigurationCallBarringQueried(
 					_data.WriteInt32(int32(len(cbInfo)))
 					for _, _item := range cbInfo {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -359,6 +399,10 @@ func (p *ImsUtListenerProxy) UtConfigurationCallForwardQueried(
 	cfInfo []ims.ImsCallForwardInfo,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImsUtListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsUtListener, MethodIImsUtListenerUtConfigurationCallForwardQueried)
@@ -368,7 +412,9 @@ func (p *ImsUtListenerProxy) UtConfigurationCallForwardQueried(
 		"[Landroid/telephony/ims/ImsCallForwardInfo;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, ut.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(ut), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(id)
 		if cfInfo == nil {
 			_data.WriteInt32(-1)
@@ -376,7 +422,7 @@ func (p *ImsUtListenerProxy) UtConfigurationCallForwardQueried(
 			_data.WriteInt32(int32(len(cfInfo)))
 			for _, _item := range cfInfo {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -386,7 +432,9 @@ func (p *ImsUtListenerProxy) UtConfigurationCallForwardQueried(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, ut.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(ut), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(id)
 			case 2:
@@ -396,7 +444,7 @@ func (p *ImsUtListenerProxy) UtConfigurationCallForwardQueried(
 					_data.WriteInt32(int32(len(cfInfo)))
 					for _, _item := range cfInfo {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -421,6 +469,10 @@ func (p *ImsUtListenerProxy) UtConfigurationCallWaitingQueried(
 	cwInfo []ims.ImsSsInfo,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImsUtListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsUtListener, MethodIImsUtListenerUtConfigurationCallWaitingQueried)
@@ -430,7 +482,9 @@ func (p *ImsUtListenerProxy) UtConfigurationCallWaitingQueried(
 		"[Landroid/telephony/ims/ImsSsInfo;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, ut.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(ut), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(id)
 		if cwInfo == nil {
 			_data.WriteInt32(-1)
@@ -438,7 +492,7 @@ func (p *ImsUtListenerProxy) UtConfigurationCallWaitingQueried(
 			_data.WriteInt32(int32(len(cwInfo)))
 			for _, _item := range cwInfo {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -448,7 +502,9 @@ func (p *ImsUtListenerProxy) UtConfigurationCallWaitingQueried(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, ut.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(ut), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(id)
 			case 2:
@@ -458,7 +514,7 @@ func (p *ImsUtListenerProxy) UtConfigurationCallWaitingQueried(
 					_data.WriteInt32(int32(len(cwInfo)))
 					for _, _item := range cwInfo {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -489,7 +545,7 @@ func (p *ImsUtListenerProxy) OnSupplementaryServiceIndication(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := ssData.MarshalParcel(_data); _err != nil {
+		if _err := ssData.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -498,7 +554,7 @@ func (p *ImsUtListenerProxy) OnSupplementaryServiceIndication(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := ssData.MarshalParcel(_data); _err != nil {
+				if _err := ssData.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -540,11 +596,13 @@ func (s *ImsUtListenerStub) OnTransaction(
 	case TransactionIImsUtListenerUtConfigurationUpdated:
 		var _arg_ut IImsUt
 		{
-			_utHandle, _err := _data.ReadStrongBinder()
+			_utBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_ut = NewImsUtProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _utHandle))
+			if _utBinder != nil {
+				_arg_ut = NewImsUtProxy(_utBinder)
+			}
 		}
 		_arg_id, _err := _data.ReadInt32()
 		if _err != nil {
@@ -555,11 +613,13 @@ func (s *ImsUtListenerStub) OnTransaction(
 	case TransactionIImsUtListenerUtConfigurationUpdateFailed:
 		var _arg_ut IImsUt
 		{
-			_utHandle, _err := _data.ReadStrongBinder()
+			_utBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_ut = NewImsUtProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _utHandle))
+			if _utBinder != nil {
+				_arg_ut = NewImsUtProxy(_utBinder)
+			}
 		}
 		_arg_id, _err := _data.ReadInt32()
 		if _err != nil {
@@ -582,17 +642,19 @@ func (s *ImsUtListenerStub) OnTransaction(
 	case TransactionIImsUtListenerUtConfigurationQueried:
 		var _arg_ut IImsUt
 		{
-			_utHandle, _err := _data.ReadStrongBinder()
+			_utBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_ut = NewImsUtProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _utHandle))
+			if _utBinder != nil {
+				_arg_ut = NewImsUtProxy(_utBinder)
+			}
 		}
 		_arg_id, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		var _arg_ssInfo os.Bundle
+		var _arg_ssInfo types.Bundle
 		{
 			_nullInd, _err := _data.ReadInt32()
 			if _err != nil {
@@ -609,11 +671,13 @@ func (s *ImsUtListenerStub) OnTransaction(
 	case TransactionIImsUtListenerUtConfigurationQueryFailed:
 		var _arg_ut IImsUt
 		{
-			_utHandle, _err := _data.ReadStrongBinder()
+			_utBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_ut = NewImsUtProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _utHandle))
+			if _utBinder != nil {
+				_arg_ut = NewImsUtProxy(_utBinder)
+			}
 		}
 		_arg_id, _err := _data.ReadInt32()
 		if _err != nil {
@@ -655,11 +719,13 @@ func (s *ImsUtListenerStub) OnTransaction(
 	case TransactionIImsUtListenerUtConfigurationCallBarringQueried:
 		var _arg_ut IImsUt
 		{
-			_utHandle, _err := _data.ReadStrongBinder()
+			_utBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_ut = NewImsUtProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _utHandle))
+			if _utBinder != nil {
+				_arg_ut = NewImsUtProxy(_utBinder)
+			}
 		}
 		_arg_id, _err := _data.ReadInt32()
 		if _err != nil {
@@ -691,11 +757,13 @@ func (s *ImsUtListenerStub) OnTransaction(
 	case TransactionIImsUtListenerUtConfigurationCallForwardQueried:
 		var _arg_ut IImsUt
 		{
-			_utHandle, _err := _data.ReadStrongBinder()
+			_utBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_ut = NewImsUtProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _utHandle))
+			if _utBinder != nil {
+				_arg_ut = NewImsUtProxy(_utBinder)
+			}
 		}
 		_arg_id, _err := _data.ReadInt32()
 		if _err != nil {
@@ -727,11 +795,13 @@ func (s *ImsUtListenerStub) OnTransaction(
 	case TransactionIImsUtListenerUtConfigurationCallWaitingQueried:
 		var _arg_ut IImsUt
 		{
-			_utHandle, _err := _data.ReadStrongBinder()
+			_utBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_ut = NewImsUtProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _utHandle))
+			if _utBinder != nil {
+				_arg_ut = NewImsUtProxy(_utBinder)
+			}
 		}
 		_arg_id, _err := _data.ReadInt32()
 		if _err != nil {
@@ -786,7 +856,7 @@ func (s *ImsUtListenerStub) OnTransaction(
 type IImsUtListenerServer interface {
 	UtConfigurationUpdated(ctx context.Context, ut IImsUt, id int32) error
 	UtConfigurationUpdateFailed(ctx context.Context, ut IImsUt, id int32, error_ ims.ImsReasonInfo) error
-	UtConfigurationQueried(ctx context.Context, ut IImsUt, id int32, ssInfo os.Bundle) error
+	UtConfigurationQueried(ctx context.Context, ut IImsUt, id int32, ssInfo types.Bundle) error
 	UtConfigurationQueryFailed(ctx context.Context, ut IImsUt, id int32, error_ ims.ImsReasonInfo) error
 	LineIdentificationSupplementaryServiceResponse(ctx context.Context, id int32, config ims.ImsSsInfo) error
 	UtConfigurationCallBarringQueried(ctx context.Context, ut IImsUt, id int32, cbInfo []ims.ImsSsInfo) error
@@ -825,7 +895,7 @@ func (w *imsUtListenerStubWrapper) UtConfigurationQueried(
 	ctx context.Context,
 	ut IImsUt,
 	id int32,
-	ssInfo os.Bundle,
+	ssInfo types.Bundle,
 ) error {
 	return w.impl.UtConfigurationQueried(ctx, ut, id, ssInfo)
 }

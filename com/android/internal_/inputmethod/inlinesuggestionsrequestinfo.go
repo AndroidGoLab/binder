@@ -1,6 +1,7 @@
 package inputmethod
 
 import (
+	"context"
 	types "github.com/AndroidGoLab/binder/android/content/types"
 	autofillTypes "github.com/AndroidGoLab/binder/android/view/autofill/types"
 	"github.com/AndroidGoLab/binder/parcel"
@@ -16,11 +17,12 @@ type InlineSuggestionsRequestInfo struct {
 var _ parcel.Parcelable = (*InlineSuggestionsRequestInfo)(nil)
 
 func (s *InlineSuggestionsRequestInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	if s.ComponentName != nil {
 		p.WriteInt32(1)
-		if _err := s.ComponentName.MarshalParcel(p); _err != nil {
+		if _err := s.ComponentName.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {
@@ -28,7 +30,7 @@ func (s *InlineSuggestionsRequestInfo) MarshalParcel(
 	}
 	if s.AutofillId != nil {
 		p.WriteInt32(1)
-		if _err := s.AutofillId.MarshalParcel(p); _err != nil {
+		if _err := s.AutofillId.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {

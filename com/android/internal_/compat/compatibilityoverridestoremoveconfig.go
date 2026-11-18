@@ -1,6 +1,7 @@
 package compat
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -12,6 +13,7 @@ type CompatibilityOverridesToRemoveConfig struct {
 var _ parcel.Parcelable = (*CompatibilityOverridesToRemoveConfig)(nil)
 
 func (s *CompatibilityOverridesToRemoveConfig) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(0) // placeholder Size()

@@ -1,6 +1,7 @@
 package wifi
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type StaApfPacketFilterCapabilities struct {
 var _ parcel.Parcelable = (*StaApfPacketFilterCapabilities)(nil)
 
 func (s *StaApfPacketFilterCapabilities) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

@@ -1,6 +1,7 @@
 package hdmi
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,6 +16,7 @@ type HdmiDeviceInfo struct {
 var _ parcel.Parcelable = (*HdmiDeviceInfo)(nil)
 
 func (s *HdmiDeviceInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.HdmiDeviceType)

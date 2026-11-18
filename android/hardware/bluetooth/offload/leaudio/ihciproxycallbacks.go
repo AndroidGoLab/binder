@@ -62,7 +62,7 @@ func (p *HciProxyCallbacksProxy) StartStream(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(handle)
 		_data.WriteInt32(1)
-		if _err := configuration.MarshalParcel(_data); _err != nil {
+		if _err := configuration.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -73,7 +73,7 @@ func (p *HciProxyCallbacksProxy) StartStream(
 				_data.WriteInt32(handle)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := configuration.MarshalParcel(_data); _err != nil {
+				if _err := configuration.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}

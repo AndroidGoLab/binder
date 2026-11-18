@@ -1,6 +1,7 @@
 package inputmethod
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type DeleteRangeGesture struct {
 var _ parcel.Parcelable = (*DeleteRangeGesture)(nil)
 
 func (s *DeleteRangeGesture) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteString(s.FallbackText)

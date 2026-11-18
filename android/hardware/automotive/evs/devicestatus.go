@@ -1,6 +1,7 @@
 package evs
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type DeviceStatus struct {
 var _ parcel.Parcelable = (*DeviceStatus)(nil)
 
 func (s *DeviceStatus) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

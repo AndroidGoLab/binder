@@ -1,6 +1,7 @@
 package tuner
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,13 +16,14 @@ type DemuxTlvFilterSettings struct {
 var _ parcel.Parcelable = (*DemuxTlvFilterSettings)(nil)
 
 func (s *DemuxTlvFilterSettings) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(s.PacketType)
 	p.WriteBool(s.IsCompressedIpPacket)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.FilterSettings.MarshalParcel(p); _err != nil {
+	if _err := s.FilterSettings.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 

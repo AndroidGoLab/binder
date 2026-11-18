@@ -1,6 +1,7 @@
 package usb
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -17,6 +18,7 @@ type DisplayPortAltModeInfo struct {
 var _ parcel.Parcelable = (*DisplayPortAltModeInfo)(nil)
 
 func (s *DisplayPortAltModeInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.PartnerSinkStatus)

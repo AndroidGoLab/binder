@@ -12,20 +12,28 @@ interfaces:
             - name: aadInput
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: update
           transaction_code_offset: 1
           params:
             - name: input
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
           annotations:
             - nullable
@@ -35,17 +43,23 @@ interfaces:
             - name: input
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
                 is_nullable: true
               direction: in
             - name: signature
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
                 is_nullable: true
               direction: in
           return_type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
           annotations:
             - nullable
@@ -53,6 +67,8 @@ interfaces:
           transaction_code_offset: 3
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
         - SensitiveData
@@ -65,121 +81,211 @@ interfaces:
             - name: key
               type:
                 name: KeyDescriptor
+                binding:
+                    canonical: android.system.keystore2.KeyDescriptor
+                    package: android.system.keystore2
+                    type: KeyDescriptor
               direction: in
             - name: operationParameters
               type:
                 name: KeyParameter
+                binding:
+                    canonical: android.hardware.security.keymint.KeyParameter
+                    package: android.hardware.security.keymint
+                    type: KeyParameter
                 is_array: true
               direction: in
             - name: forced
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
           return_type:
             name: CreateOperationResponse
+            binding:
+                canonical: android.system.keystore2.CreateOperationResponse
+                package: android.system.keystore2
+                type: CreateOperationResponse
         - name: generateKey
           transaction_code_offset: 1
           params:
             - name: key
               type:
                 name: KeyDescriptor
+                binding:
+                    canonical: android.system.keystore2.KeyDescriptor
+                    package: android.system.keystore2
+                    type: KeyDescriptor
               direction: in
             - name: attestationKey
               type:
                 name: KeyDescriptor
+                binding:
+                    canonical: android.system.keystore2.KeyDescriptor
+                    package: android.system.keystore2
+                    type: KeyDescriptor
                 is_nullable: true
               direction: in
             - name: params
               type:
                 name: KeyParameter
+                binding:
+                    canonical: android.hardware.security.keymint.KeyParameter
+                    package: android.hardware.security.keymint
+                    type: KeyParameter
                 is_array: true
               direction: in
             - name: flags
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: entropy
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: KeyMetadata
+            binding:
+                canonical: android.system.keystore2.KeyMetadata
+                package: android.system.keystore2
+                type: KeyMetadata
         - name: importKey
           transaction_code_offset: 2
           params:
             - name: key
               type:
                 name: KeyDescriptor
+                binding:
+                    canonical: android.system.keystore2.KeyDescriptor
+                    package: android.system.keystore2
+                    type: KeyDescriptor
               direction: in
             - name: attestationKey
               type:
                 name: KeyDescriptor
+                binding:
+                    canonical: android.system.keystore2.KeyDescriptor
+                    package: android.system.keystore2
+                    type: KeyDescriptor
                 is_nullable: true
               direction: in
             - name: params
               type:
                 name: KeyParameter
+                binding:
+                    canonical: android.hardware.security.keymint.KeyParameter
+                    package: android.hardware.security.keymint
+                    type: KeyParameter
                 is_array: true
               direction: in
             - name: flags
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: keyData
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: KeyMetadata
+            binding:
+                canonical: android.system.keystore2.KeyMetadata
+                package: android.system.keystore2
+                type: KeyMetadata
         - name: importWrappedKey
           transaction_code_offset: 3
           params:
             - name: key
               type:
                 name: KeyDescriptor
+                binding:
+                    canonical: android.system.keystore2.KeyDescriptor
+                    package: android.system.keystore2
+                    type: KeyDescriptor
               direction: in
             - name: wrappingKey
               type:
                 name: KeyDescriptor
+                binding:
+                    canonical: android.system.keystore2.KeyDescriptor
+                    package: android.system.keystore2
+                    type: KeyDescriptor
               direction: in
             - name: maskingKey
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
                 is_nullable: true
               direction: in
             - name: params
               type:
                 name: KeyParameter
+                binding:
+                    canonical: android.hardware.security.keymint.KeyParameter
+                    package: android.hardware.security.keymint
+                    type: KeyParameter
                 is_array: true
               direction: in
             - name: authenticators
               type:
                 name: AuthenticatorSpec
+                binding:
+                    canonical: android.system.keystore2.AuthenticatorSpec
+                    package: android.system.keystore2
+                    type: AuthenticatorSpec
                 is_array: true
               direction: in
           return_type:
             name: KeyMetadata
+            binding:
+                canonical: android.system.keystore2.KeyMetadata
+                package: android.system.keystore2
+                type: KeyMetadata
         - name: convertStorageKeyToEphemeral
           transaction_code_offset: 4
           params:
             - name: storageKey
               type:
                 name: KeyDescriptor
+                binding:
+                    canonical: android.system.keystore2.KeyDescriptor
+                    package: android.system.keystore2
+                    type: KeyDescriptor
               direction: in
           return_type:
             name: EphemeralStorageKeyResponse
+            binding:
+                canonical: android.system.keystore2.EphemeralStorageKeyResponse
+                package: android.system.keystore2
+                type: EphemeralStorageKeyResponse
         - name: deleteKey
           transaction_code_offset: 5
           params:
             - name: key
               type:
                 name: KeyDescriptor
+                binding:
+                    canonical: android.system.keystore2.KeyDescriptor
+                    package: android.system.keystore2
+                    type: KeyDescriptor
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       constants:
         - name: KEY_FLAG_AUTH_BOUND_WITHOUT_CRYPTOGRAPHIC_LSKF_BINDING
           type: int
@@ -196,52 +302,88 @@ interfaces:
             - name: securityLevel
               type:
                 name: SecurityLevel
+                binding:
+                    canonical: android.hardware.security.keymint.SecurityLevel
+                    package: android.hardware.security.keymint
+                    type: SecurityLevel
               direction: in
           return_type:
             name: IKeystoreSecurityLevel
+            binding:
+                canonical: android.system.keystore2.IKeystoreSecurityLevel
+                package: android.system.keystore2
+                type: IKeystoreSecurityLevel
         - name: getKeyEntry
           transaction_code_offset: 1
           params:
             - name: key
               type:
                 name: KeyDescriptor
+                binding:
+                    canonical: android.system.keystore2.KeyDescriptor
+                    package: android.system.keystore2
+                    type: KeyDescriptor
               direction: in
           return_type:
             name: KeyEntryResponse
+            binding:
+                canonical: android.system.keystore2.KeyEntryResponse
+                package: android.system.keystore2
+                type: KeyEntryResponse
         - name: updateSubcomponent
           transaction_code_offset: 2
           params:
             - name: key
               type:
                 name: KeyDescriptor
+                binding:
+                    canonical: android.system.keystore2.KeyDescriptor
+                    package: android.system.keystore2
+                    type: KeyDescriptor
               direction: in
             - name: publicCert
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
                 is_nullable: true
               direction: in
             - name: certificateChain
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
                 is_nullable: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: listEntries
           transaction_code_offset: 3
           params:
             - name: domain
               type:
                 name: Domain
+                binding:
+                    canonical: android.system.keystore2.Domain
+                    package: android.system.keystore2
+                    type: Domain
               direction: in
             - name: nspace
               type:
                 name: long
+                binding:
+                    canonical: long
               direction: in
           return_type:
             name: KeyDescriptor
+            binding:
+                canonical: android.system.keystore2.KeyDescriptor
+                package: android.system.keystore2
+                type: KeyDescriptor
             is_array: true
         - name: deleteKey
           transaction_code_offset: 4
@@ -249,70 +391,116 @@ interfaces:
             - name: key
               type:
                 name: KeyDescriptor
+                binding:
+                    canonical: android.system.keystore2.KeyDescriptor
+                    package: android.system.keystore2
+                    type: KeyDescriptor
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: grant
           transaction_code_offset: 5
           params:
             - name: key
               type:
                 name: KeyDescriptor
+                binding:
+                    canonical: android.system.keystore2.KeyDescriptor
+                    package: android.system.keystore2
+                    type: KeyDescriptor
               direction: in
             - name: granteeUid
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: accessVector
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: KeyDescriptor
+            binding:
+                canonical: android.system.keystore2.KeyDescriptor
+                package: android.system.keystore2
+                type: KeyDescriptor
         - name: ungrant
           transaction_code_offset: 6
           params:
             - name: key
               type:
                 name: KeyDescriptor
+                binding:
+                    canonical: android.system.keystore2.KeyDescriptor
+                    package: android.system.keystore2
+                    type: KeyDescriptor
               direction: in
             - name: granteeUid
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getNumberOfEntries
           transaction_code_offset: 7
           params:
             - name: domain
               type:
                 name: Domain
+                binding:
+                    canonical: android.system.keystore2.Domain
+                    package: android.system.keystore2
+                    type: Domain
               direction: in
             - name: nspace
               type:
                 name: long
+                binding:
+                    canonical: long
               direction: in
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: listEntriesBatched
           transaction_code_offset: 8
           params:
             - name: domain
               type:
                 name: Domain
+                binding:
+                    canonical: android.system.keystore2.Domain
+                    package: android.system.keystore2
+                    type: Domain
               direction: in
             - name: nspace
               type:
                 name: long
+                binding:
+                    canonical: long
               direction: in
             - name: startingPastAlias
               type:
                 name: String
+                binding:
+                    canonical: String
                 is_nullable: true
               direction: in
           return_type:
             name: KeyDescriptor
+            binding:
+                canonical: android.system.keystore2.KeyDescriptor
+                package: android.system.keystore2
+                type: KeyDescriptor
             is_array: true
       annotations:
         - VintfStability
@@ -322,10 +510,16 @@ parcelables:
         - name: authenticatorType
           type:
             name: HardwareAuthenticatorType
+            binding:
+                canonical: android.hardware.security.keymint.HardwareAuthenticatorType
+                package: android.hardware.security.keymint
+                type: HardwareAuthenticatorType
           default_value: HardwareAuthenticatorType.NONE
         - name: authenticatorId
           type:
             name: long
+            binding:
+                canonical: long
       annotations:
         - VintfStability
     - name: Authorization
@@ -333,10 +527,18 @@ parcelables:
         - name: securityLevel
           type:
             name: SecurityLevel
+            binding:
+                canonical: android.hardware.security.keymint.SecurityLevel
+                package: android.hardware.security.keymint
+                type: SecurityLevel
           default_value: SecurityLevel.SOFTWARE
         - name: keyParameter
           type:
             name: KeyParameter
+            binding:
+                canonical: android.hardware.security.keymint.KeyParameter
+                package: android.hardware.security.keymint
+                type: KeyParameter
       annotations:
         - VintfStability
     - name: CreateOperationResponse
@@ -344,19 +546,33 @@ parcelables:
         - name: iOperation
           type:
             name: IKeystoreOperation
+            binding:
+                canonical: android.system.keystore2.IKeystoreOperation
+                package: android.system.keystore2
+                type: IKeystoreOperation
         - name: operationChallenge
           type:
             name: OperationChallenge
+            binding:
+                canonical: android.system.keystore2.OperationChallenge
+                package: android.system.keystore2
+                type: OperationChallenge
           annotations:
             - nullable
         - name: parameters
           type:
             name: KeyParameters
+            binding:
+                canonical: android.system.keystore2.KeyParameters
+                package: android.system.keystore2
+                type: KeyParameters
           annotations:
             - nullable
         - name: upgradedBlob
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
           annotations:
             - nullable
@@ -367,10 +583,14 @@ parcelables:
         - name: ephemeralKey
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: upgradedBlob
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
           annotations:
             - nullable
@@ -381,18 +601,28 @@ parcelables:
         - name: domain
           type:
             name: Domain
+            binding:
+                canonical: android.system.keystore2.Domain
+                package: android.system.keystore2
+                type: Domain
           default_value: Domain.APP
         - name: nspace
           type:
             name: long
+            binding:
+                canonical: long
         - name: alias
           type:
             name: String
+            binding:
+                canonical: String
           annotations:
             - nullable
         - name: blob
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
           annotations:
             - nullable
@@ -404,11 +634,19 @@ parcelables:
         - name: iSecurityLevel
           type:
             name: IKeystoreSecurityLevel
+            binding:
+                canonical: android.system.keystore2.IKeystoreSecurityLevel
+                package: android.system.keystore2
+                type: IKeystoreSecurityLevel
           annotations:
             - nullable
         - name: metadata
           type:
             name: KeyMetadata
+            binding:
+                canonical: android.system.keystore2.KeyMetadata
+                package: android.system.keystore2
+                type: KeyMetadata
       annotations:
         - VintfStability
     - name: KeyMetadata
@@ -416,29 +654,47 @@ parcelables:
         - name: key
           type:
             name: KeyDescriptor
+            binding:
+                canonical: android.system.keystore2.KeyDescriptor
+                package: android.system.keystore2
+                type: KeyDescriptor
         - name: keySecurityLevel
           type:
             name: SecurityLevel
+            binding:
+                canonical: android.hardware.security.keymint.SecurityLevel
+                package: android.hardware.security.keymint
+                type: SecurityLevel
           default_value: SecurityLevel.SOFTWARE
         - name: authorizations
           type:
             name: Authorization
+            binding:
+                canonical: android.system.keystore2.Authorization
+                package: android.system.keystore2
+                type: Authorization
             is_array: true
         - name: certificate
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
           annotations:
             - nullable
         - name: certificateChain
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
           annotations:
             - nullable
         - name: modificationTimeMs
           type:
             name: long
+            binding:
+                canonical: long
       annotations:
         - VintfStability
     - name: KeyParameters
@@ -446,6 +702,10 @@ parcelables:
         - name: keyParameter
           type:
             name: KeyParameter
+            binding:
+                canonical: android.hardware.security.keymint.KeyParameter
+                package: android.hardware.security.keymint
+                type: KeyParameter
             is_array: true
       annotations:
         - VintfStability
@@ -454,6 +714,8 @@ parcelables:
         - name: challenge
           type:
             name: long
+            binding:
+                canonical: long
       annotations:
         - VintfStability
 enums:

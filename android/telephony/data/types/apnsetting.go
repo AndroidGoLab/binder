@@ -1,6 +1,7 @@
 package types
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -45,6 +46,7 @@ type ApnSetting struct {
 var _ parcel.Parcelable = (*ApnSetting)(nil)
 
 func (s *ApnSetting) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.Id)

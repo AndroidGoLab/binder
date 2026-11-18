@@ -1,6 +1,7 @@
 package display
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type HdrConversionMode struct {
 var _ parcel.Parcelable = (*HdrConversionMode)(nil)
 
 func (s *HdrConversionMode) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.ConversionMode)

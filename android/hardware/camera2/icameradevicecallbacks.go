@@ -86,7 +86,7 @@ func (p *CameraDeviceCallbacksProxy) OnDeviceError(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(errorCode)
 		_data.WriteInt32(1)
-		if _err := resultExtras.MarshalParcel(_data); _err != nil {
+		if _err := resultExtras.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -97,7 +97,7 @@ func (p *CameraDeviceCallbacksProxy) OnDeviceError(
 				_data.WriteInt32(errorCode)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := resultExtras.MarshalParcel(_data); _err != nil {
+				if _err := resultExtras.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -144,7 +144,7 @@ func (p *CameraDeviceCallbacksProxy) OnCaptureStarted(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := resultExtras.MarshalParcel(_data); _err != nil {
+		if _err := resultExtras.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt64(timestamp)
@@ -154,7 +154,7 @@ func (p *CameraDeviceCallbacksProxy) OnCaptureStarted(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := resultExtras.MarshalParcel(_data); _err != nil {
+				if _err := resultExtras.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -185,15 +185,15 @@ func (p *CameraDeviceCallbacksProxy) OnResultReceived(
 	_compiledDescs := []string{
 		"Landroid/hardware/camera2/impl/CameraMetadataNative;",
 		"Landroid/hardware/camera2/impl/CaptureResultExtras;",
-		"[Landroid/frameworks/cameraservice/device/PhysicalCaptureResultInfo;",
+		"[Landroid/hardware/camera2/impl/PhysicalCaptureResultInfo;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := result.MarshalParcel(_data); _err != nil {
+		if _err := result.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := resultExtras.MarshalParcel(_data); _err != nil {
+		if _err := resultExtras.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		if physicalCaptureResultInfos == nil {
@@ -202,7 +202,7 @@ func (p *CameraDeviceCallbacksProxy) OnResultReceived(
 			_data.WriteInt32(int32(len(physicalCaptureResultInfos)))
 			for _, _item := range physicalCaptureResultInfos {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -213,12 +213,12 @@ func (p *CameraDeviceCallbacksProxy) OnResultReceived(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := result.MarshalParcel(_data); _err != nil {
+				if _err := result.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := resultExtras.MarshalParcel(_data); _err != nil {
+				if _err := resultExtras.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
@@ -228,7 +228,7 @@ func (p *CameraDeviceCallbacksProxy) OnResultReceived(
 					_data.WriteInt32(int32(len(physicalCaptureResultInfos)))
 					for _, _item := range physicalCaptureResultInfos {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}

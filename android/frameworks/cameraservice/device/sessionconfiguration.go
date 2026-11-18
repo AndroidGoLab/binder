@@ -1,6 +1,7 @@
 package device
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -17,6 +18,7 @@ type SessionConfiguration struct {
 var _ parcel.Parcelable = (*SessionConfiguration)(nil)
 
 func (s *SessionConfiguration) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -26,7 +28,7 @@ func (s *SessionConfiguration) MarshalParcel(
 		p.WriteInt32(int32(len(s.OutputStreams)))
 		for _, _item := range s.OutputStreams {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}

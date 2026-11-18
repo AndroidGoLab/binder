@@ -3,7 +3,7 @@ package location
 import (
 	"context"
 	"fmt"
-	hardwareLocation "github.com/AndroidGoLab/binder/android/hardware/location"
+	types "github.com/AndroidGoLab/binder/android/hardware/location/types"
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -33,7 +33,7 @@ const (
 type IFusedGeofenceHardware interface {
 	AsBinder() binder.IBinder
 	IsSupported(ctx context.Context) (bool, error)
-	AddGeofences(ctx context.Context, geofenceRequestsArray []hardwareLocation.GeofenceHardwareRequestParcelable) error
+	AddGeofences(ctx context.Context, geofenceRequestsArray []types.GeofenceHardwareRequestParcelable) error
 	RemoveGeofences(ctx context.Context, geofenceIds []int32) error
 	PauseMonitoringGeofence(ctx context.Context, geofenceId int32) error
 	ResumeMonitoringGeofence(ctx context.Context, geofenceId int32, monitorTransitions int32) error
@@ -83,12 +83,13 @@ func (p *FusedGeofenceHardwareProxy) IsSupported(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
 func (p *FusedGeofenceHardwareProxy) AddGeofences(
 	ctx context.Context,
-	geofenceRequestsArray []hardwareLocation.GeofenceHardwareRequestParcelable,
+	geofenceRequestsArray []types.GeofenceHardwareRequestParcelable,
 ) error {
 	_data := parcel.New()
 	defer _data.Recycle()
@@ -104,7 +105,7 @@ func (p *FusedGeofenceHardwareProxy) AddGeofences(
 			_data.WriteInt32(int32(len(geofenceRequestsArray)))
 			for _, _item := range geofenceRequestsArray {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -120,7 +121,7 @@ func (p *FusedGeofenceHardwareProxy) AddGeofences(
 					_data.WriteInt32(int32(len(geofenceRequestsArray)))
 					for _, _item := range geofenceRequestsArray {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -389,7 +390,7 @@ func (s *FusedGeofenceHardwareStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIFusedGeofenceHardwareAddGeofences:
-		var _arg_geofenceRequestsArray []hardwareLocation.GeofenceHardwareRequestParcelable
+		var _arg_geofenceRequestsArray []types.GeofenceHardwareRequestParcelable
 		{
 			_count, _err := _data.ReadInt32()
 			if _err != nil {
@@ -399,7 +400,7 @@ func (s *FusedGeofenceHardwareStub) OnTransaction(
 				return nil, fmt.Errorf("array count too large: %d", _count)
 			}
 			if _count >= 0 {
-				_arg_geofenceRequestsArray = make([]hardwareLocation.GeofenceHardwareRequestParcelable, _count)
+				_arg_geofenceRequestsArray = make([]types.GeofenceHardwareRequestParcelable, _count)
 				for _i := int32(0); _i < _count; _i++ {
 					if _, _err = _data.ReadInt32(); _err != nil {
 						return nil, _err
@@ -519,7 +520,7 @@ func (s *FusedGeofenceHardwareStub) OnTransaction(
 // without AsBinder (which is provided by the stub itself).
 type IFusedGeofenceHardwareServer interface {
 	IsSupported(ctx context.Context) (bool, error)
-	AddGeofences(ctx context.Context, geofenceRequestsArray []hardwareLocation.GeofenceHardwareRequestParcelable) error
+	AddGeofences(ctx context.Context, geofenceRequestsArray []types.GeofenceHardwareRequestParcelable) error
 	RemoveGeofences(ctx context.Context, geofenceIds []int32) error
 	PauseMonitoringGeofence(ctx context.Context, geofenceId int32) error
 	ResumeMonitoringGeofence(ctx context.Context, geofenceId int32, monitorTransitions int32) error
@@ -543,7 +544,7 @@ func (w *fusedGeofenceHardwareStubWrapper) IsSupported(
 
 func (w *fusedGeofenceHardwareStubWrapper) AddGeofences(
 	ctx context.Context,
-	geofenceRequestsArray []hardwareLocation.GeofenceHardwareRequestParcelable,
+	geofenceRequestsArray []types.GeofenceHardwareRequestParcelable,
 ) error {
 	return w.impl.AddGeofences(ctx, geofenceRequestsArray)
 }

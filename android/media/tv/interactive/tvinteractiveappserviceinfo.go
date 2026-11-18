@@ -1,6 +1,7 @@
 package interactive
 
 import (
+	"context"
 	pm "github.com/AndroidGoLab/binder/android/content/pm"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -17,9 +18,10 @@ type TvInteractiveAppServiceInfo struct {
 var _ parcel.Parcelable = (*TvInteractiveAppServiceInfo)(nil)
 
 func (s *TvInteractiveAppServiceInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
-	if _err := s.Service.MarshalParcel(p); _err != nil {
+	if _err := s.Service.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteString16(s.Id)

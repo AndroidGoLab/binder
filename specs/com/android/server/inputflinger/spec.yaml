@@ -10,34 +10,54 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: notifyKey
           transaction_code_offset: 1
           params:
             - name: event
               type:
                 name: KeyEvent
+                binding:
+                    canonical: com.android.server.inputflinger.KeyEvent
+                    package: com.android.server.inputflinger
+                    type: KeyEvent
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: notifyInputDevicesChanged
           transaction_code_offset: 2
           params:
             - name: deviceInfos
               type:
                 name: DeviceInfo
+                binding:
+                    canonical: com.android.server.inputflinger.DeviceInfo
+                    package: com.android.server.inputflinger
+                    type: DeviceInfo
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: notifyConfigurationChanged
           transaction_code_offset: 3
           params:
             - name: config
               type:
                 name: InputFilterConfiguration
+                binding:
+                    canonical: com.android.server.inputflinger.InputFilterConfiguration
+                    package: com.android.server.inputflinger
+                    type: InputFilterConfiguration
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       nested_types:
         - IInputFilter.IInputFilterCallbacks
     - name: IInputFilter.IInputFilterCallbacks
@@ -49,29 +69,49 @@ interfaces:
             - name: event
               type:
                 name: KeyEvent
+                binding:
+                    canonical: com.android.server.inputflinger.KeyEvent
+                    package: com.android.server.inputflinger
+                    type: KeyEvent
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onModifierStateChanged
           transaction_code_offset: 1
           params:
             - name: modifierState
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: lockedModifierState
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: createInputFilterThread
           transaction_code_offset: 2
           params:
             - name: callback
               type:
                 name: IInputThreadCallback
+                binding:
+                    canonical: com.android.server.inputflinger.IInputThread.IInputThreadCallback
+                    package: com.android.server.inputflinger
+                    type: IInputThread.IInputThreadCallback
               direction: in
           return_type:
             name: IInputThread
+            binding:
+                canonical: com.android.server.inputflinger.IInputThread
+                package: com.android.server.inputflinger
+                type: IInputThread
     - name: IInputFlingerRust
       descriptor: com.android.server.inputflinger.IInputFlingerRust
       methods:
@@ -81,8 +121,16 @@ interfaces:
             - name: callbacks
               type:
                 name: IInputFilterCallbacks
+                binding:
+                    canonical: com.android.server.inputflinger.IInputFilter.IInputFilterCallbacks
+                    package: com.android.server.inputflinger
+                    type: IInputFilter.IInputFilterCallbacks
           return_type:
             name: IInputFilter
+            binding:
+                canonical: com.android.server.inputflinger.IInputFilter
+                package: com.android.server.inputflinger
+                type: IInputFilter
       nested_types:
         - IInputFlingerRust.IInputFlingerRustBootstrapCallback
     - name: IInputFlingerRust.IInputFlingerRustBootstrapCallback
@@ -94,9 +142,15 @@ interfaces:
             - name: inputFlingerRust
               type:
                 name: IInputFlingerRust
+                binding:
+                    canonical: com.android.server.inputflinger.IInputFlingerRust
+                    package: com.android.server.inputflinger
+                    type: IInputFlingerRust
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IInputThread
       descriptor: com.android.server.inputflinger.IInputThread
       methods:
@@ -104,6 +158,8 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: void
+            binding:
+                canonical: void
       nested_types:
         - IInputThread.IInputThreadCallback
     - name: IInputThread.IInputThreadCallback
@@ -113,67 +169,109 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: void
+            binding:
+                canonical: void
 parcelables:
     - name: DeviceInfo
       fields:
         - name: deviceId
           type:
             name: int
+            binding:
+                canonical: int
         - name: external
           type:
             name: boolean
+            binding:
+                canonical: boolean
     - name: InputFilterConfiguration
       fields:
         - name: bounceKeysThresholdNs
           type:
             name: long
+            binding:
+                canonical: long
         - name: stickyKeysEnabled
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: slowKeysThresholdNs
           type:
             name: long
+            binding:
+                canonical: long
     - name: KeyEvent
       fields:
         - name: id
           type:
             name: int
+            binding:
+                canonical: int
         - name: deviceId
           type:
             name: int
+            binding:
+                canonical: int
         - name: downTime
           type:
             name: long
+            binding:
+                canonical: long
         - name: readTime
           type:
             name: long
+            binding:
+                canonical: long
         - name: eventTime
           type:
             name: long
+            binding:
+                canonical: long
         - name: source
           type:
             name: Source
+            binding:
+                canonical: android.hardware.input.common.Source
+                package: android.hardware.input.common
+                type: Source
         - name: displayId
           type:
             name: int
+            binding:
+                canonical: int
         - name: policyFlags
           type:
             name: int
+            binding:
+                canonical: int
         - name: action
           type:
             name: KeyEventAction
+            binding:
+                canonical: com.android.server.inputflinger.KeyEventAction
+                package: com.android.server.inputflinger
+                type: KeyEventAction
         - name: flags
           type:
             name: int
+            binding:
+                canonical: int
         - name: keyCode
           type:
             name: int
+            binding:
+                canonical: int
         - name: scanCode
           type:
             name: int
+            binding:
+                canonical: int
         - name: metaState
           type:
             name: int
+            binding:
+                canonical: int
       annotations:
         - RustDerive
 enums:

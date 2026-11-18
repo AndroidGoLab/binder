@@ -13,9 +13,13 @@ interfaces:
             - name: attributionTag
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IMusicRecognitionManager
       descriptor: android.media.musicrecognition.IMusicRecognitionManager
       methods:
@@ -25,13 +29,21 @@ interfaces:
             - name: recognitionRequest
               type:
                 name: RecognitionRequest
+                binding:
+                    canonical: android.media.musicrecognition.RecognitionRequest
+                    package: android.media.musicrecognition
+                    type: RecognitionRequest
               direction: in
             - name: callback
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IMusicRecognitionManagerCallback
       descriptor: android.media.musicrecognition.IMusicRecognitionManagerCallback
       oneway: true
@@ -42,25 +54,41 @@ interfaces:
             - name: result
               type:
                 name: MediaMetadata
+                binding:
+                    canonical: android.media.MediaMetadata
+                    package: android.media
+                    type: MediaMetadata
               direction: in
             - name: extras
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onRecognitionFailed
           transaction_code_offset: 1
           params:
             - name: failureCode
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onAudioStreamClosed
           transaction_code_offset: 2
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IMusicRecognitionService
       descriptor: android.media.musicrecognition.IMusicRecognitionService
       oneway: true
@@ -71,26 +99,44 @@ interfaces:
             - name: fd
               type:
                 name: ParcelFileDescriptor
+                binding:
+                    canonical: ParcelFileDescriptor
               direction: in
             - name: audioFormat
               type:
                 name: AudioFormat
+                binding:
+                    canonical: android.media.AudioFormat
+                    package: android.media
+                    type: AudioFormat
               direction: in
             - name: callback
               type:
                 name: IMusicRecognitionServiceCallback
+                binding:
+                    canonical: android.media.musicrecognition.IMusicRecognitionServiceCallback
+                    package: android.media.musicrecognition
+                    type: IMusicRecognitionServiceCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getAttributionTag
           transaction_code_offset: 1
           params:
             - name: callback
               type:
                 name: IMusicRecognitionAttributionTagCallback
+                binding:
+                    canonical: android.media.musicrecognition.IMusicRecognitionAttributionTagCallback
+                    package: android.media.musicrecognition
+                    type: IMusicRecognitionAttributionTagCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IMusicRecognitionServiceCallback
       descriptor: android.media.musicrecognition.IMusicRecognitionServiceCallback
       oneway: true
@@ -101,21 +147,35 @@ interfaces:
             - name: result
               type:
                 name: MediaMetadata
+                binding:
+                    canonical: android.media.MediaMetadata
+                    package: android.media
+                    type: MediaMetadata
               direction: in
             - name: extras
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onRecognitionFailed
           transaction_code_offset: 1
           params:
             - name: failureCode
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
 parcelables:
     - name: RecognitionRequest
       java_wire_format:

@@ -1,6 +1,7 @@
 package effect
 
 import (
+	"context"
 	fmq "github.com/AndroidGoLab/binder/android/hardware/common/fmq"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -16,19 +17,20 @@ type IEffectOpenEffectReturn struct {
 var _ parcel.Parcelable = (*IEffectOpenEffectReturn)(nil)
 
 func (s *IEffectOpenEffectReturn) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.StatusMQ.MarshalParcel(p); _err != nil {
+	if _err := s.StatusMQ.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.InputDataMQ.MarshalParcel(p); _err != nil {
+	if _err := s.InputDataMQ.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.OutputDataMQ.MarshalParcel(p); _err != nil {
+	if _err := s.OutputDataMQ.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 

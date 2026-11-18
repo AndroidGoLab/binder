@@ -55,16 +55,16 @@ func (p *CallScreeningAdapterProxy) OnScreeningResponse(
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
 		"Landroid/content/ComponentName;",
-		"LCallScreeningService/ParcelableCallResponse;",
+		"Landroid/telecom/CallScreeningService$ParcelableCallResponse;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callId)
 		_data.WriteInt32(1)
-		if _err := componentName.MarshalParcel(_data); _err != nil {
+		if _err := componentName.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := response.MarshalParcel(_data); _err != nil {
+		if _err := response.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -75,12 +75,12 @@ func (p *CallScreeningAdapterProxy) OnScreeningResponse(
 				_data.WriteString16(callId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := componentName.MarshalParcel(_data); _err != nil {
+				if _err := componentName.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
 				_data.WriteInt32(1)
-				if _err := response.MarshalParcel(_data); _err != nil {
+				if _err := response.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}

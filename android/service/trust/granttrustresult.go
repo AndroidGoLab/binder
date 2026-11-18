@@ -1,6 +1,7 @@
 package trust
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -13,6 +14,7 @@ type GrantTrustResult struct {
 var _ parcel.Parcelable = (*GrantTrustResult)(nil)
 
 func (s *GrantTrustResult) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.Status)

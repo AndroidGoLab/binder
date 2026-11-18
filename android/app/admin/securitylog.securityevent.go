@@ -1,6 +1,7 @@
 package admin
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -12,6 +13,7 @@ type SecurityLogSecurityEvent struct {
 var _ parcel.Parcelable = (*SecurityLogSecurityEvent)(nil)
 
 func (s *SecurityLogSecurityEvent) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

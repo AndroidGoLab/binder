@@ -12,75 +12,121 @@ interfaces:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: setHibernatingForUser
           transaction_code_offset: 1
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: isHibernating
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: isHibernatingGlobally
           transaction_code_offset: 2
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: setHibernatingGlobally
           transaction_code_offset: 3
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: isHibernating
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getHibernatingPackagesForUser
           transaction_code_offset: 4
           params:
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: List
+            binding:
+                canonical: List
             type_args:
                 - name: String
+                  binding:
+                    canonical: String
         - name: getHibernationStatsForUser
           transaction_code_offset: 5
           params:
             - name: packageNames
               type:
                 name: List
+                binding:
+                    canonical: List
                 type_args:
                     - name: String
+                      binding:
+                        canonical: String
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: Map
+            binding:
+                canonical: Map
             type_args:
                 - name: String
+                  binding:
+                    canonical: String
                 - name: HibernationStats
+                  binding:
+                    canonical: android.apphibernation.HibernationStats
+                    package: android.apphibernation
+                    type: HibernationStats
         - name: isOatArtifactDeletionEnabled
           transaction_code_offset: 6
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
           annotations:
             - JavaPassthrough
 parcelables:

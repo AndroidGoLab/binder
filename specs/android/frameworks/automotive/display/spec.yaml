@@ -10,6 +10,8 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: long
+            binding:
+                canonical: long
             is_array: true
         - name: getDisplayInfo
           transaction_code_offset: 1
@@ -17,45 +19,71 @@ interfaces:
             - name: id
               type:
                 name: long
+                binding:
+                    canonical: long
               direction: in
           return_type:
             name: DisplayDesc
+            binding:
+                canonical: android.frameworks.automotive.display.DisplayDesc
+                package: android.frameworks.automotive.display
+                type: DisplayDesc
         - name: getHGraphicBufferProducer
           transaction_code_offset: 2
           params:
             - name: id
               type:
                 name: long
+                binding:
+                    canonical: long
               direction: in
           return_type:
             name: NativeHandle
+            binding:
+                canonical: android.hardware.common.NativeHandle
+                package: android.hardware.common
+                type: NativeHandle
         - name: hideWindow
           transaction_code_offset: 3
           params:
             - name: id
               type:
                 name: long
+                binding:
+                    canonical: long
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: showWindow
           transaction_code_offset: 4
           params:
             - name: id
               type:
                 name: long
+                binding:
+                    canonical: long
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getSurface
           transaction_code_offset: 5
           params:
             - name: id
               type:
                 name: long
+                binding:
+                    canonical: long
               direction: in
           return_type:
             name: Surface
+            binding:
+                canonical: android.view.Surface
+                package: android.view
+                type: Surface
       annotations:
         - VintfStability
 parcelables:
@@ -64,15 +92,25 @@ parcelables:
         - name: width
           type:
             name: int
+            binding:
+                canonical: int
         - name: height
           type:
             name: int
+            binding:
+                canonical: int
         - name: layer
           type:
             name: long
+            binding:
+                canonical: long
         - name: orientation
           type:
             name: Rotation
+            binding:
+                canonical: android.frameworks.automotive.display.Rotation
+                package: android.frameworks.automotive.display
+                type: Rotation
       annotations:
         - VintfStability
 enums:

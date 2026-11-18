@@ -15,6 +15,7 @@ import (
 	"github.com/AndroidGoLab/binder/cmd/bindercli/output"
 	"github.com/spf13/cobra"
 
+	ondeviceintelligence2 "github.com/AndroidGoLab/binder/android/app/ondeviceintelligence"
 	os2 "github.com/AndroidGoLab/binder/android/os"
 	"github.com/AndroidGoLab/binder/android/service/ondeviceintelligence"
 	"github.com/AndroidGoLab/binder/com/android/internal_/infra"
@@ -36,7 +37,12 @@ func newCmdAndroidServiceOndeviceintelligenceIOnDeviceIntelligenceService() *cob
 	}
 
 	cmd.AddCommand(newCmdAndroidServiceOndeviceintelligenceIOnDeviceIntelligenceService_GetVersion())
+	cmd.AddCommand(newCmdAndroidServiceOndeviceintelligenceIOnDeviceIntelligenceService_GetFeature())
+	cmd.AddCommand(newCmdAndroidServiceOndeviceintelligenceIOnDeviceIntelligenceService_ListFeatures())
+	cmd.AddCommand(newCmdAndroidServiceOndeviceintelligenceIOnDeviceIntelligenceService_GetFeatureDetails())
 	cmd.AddCommand(newCmdAndroidServiceOndeviceintelligenceIOnDeviceIntelligenceService_GetReadOnlyFileDescriptor())
+	cmd.AddCommand(newCmdAndroidServiceOndeviceintelligenceIOnDeviceIntelligenceService_GetReadOnlyFeatureFileDescriptorMap())
+	cmd.AddCommand(newCmdAndroidServiceOndeviceintelligenceIOnDeviceIntelligenceService_RequestFeatureDownload())
 	cmd.AddCommand(newCmdAndroidServiceOndeviceintelligenceIOnDeviceIntelligenceService_RegisterRemoteServices())
 
 	return cmd
@@ -83,6 +89,180 @@ func newCmdAndroidServiceOndeviceintelligenceIOnDeviceIntelligenceService_GetVer
 	}
 
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidServiceOndeviceintelligenceIOnDeviceIntelligenceService_GetFeature() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "get-feature",
+		Short: "Call GetFeature(featureId int32, featureCallback IFeatureCallback)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.service.ondeviceintelligence.IOnDeviceIntelligenceService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := ondeviceintelligence.NewOnDeviceIntelligenceServiceProxy(svc)
+
+			flagFeatureId, err := cmd.Flags().GetInt32("featureId")
+			if err != nil {
+				return fmt.Errorf("reading flag featureId: %w", err)
+			}
+
+			flagFeatureCallbackName, err := cmd.Flags().GetString("featureCallback")
+			if err != nil {
+				return fmt.Errorf("reading flag featureCallback: %w", err)
+			}
+			flagFeatureCallbackBinder, err := conn.GetService(ctx, flagFeatureCallbackName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for featureCallback: %w", flagFeatureCallbackName, err)
+			}
+			var flagFeatureCallback ondeviceintelligence2.IFeatureCallback = ondeviceintelligence2.NewFeatureCallbackProxy(flagFeatureCallbackBinder)
+
+			err = svcProxy.GetFeature(ctx, flagFeatureId, flagFeatureCallback)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("featureId", 0, "featureId (int32)")
+	_ = cmd.MarkFlagRequired("featureId")
+	cmd.Flags().String("featureCallback", "", "featureCallback (service name for IFeatureCallback)")
+	_ = cmd.MarkFlagRequired("featureCallback")
+
+	return cmd
+}
+
+func newCmdAndroidServiceOndeviceintelligenceIOnDeviceIntelligenceService_ListFeatures() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "list-features",
+		Short: "Call ListFeatures(listFeaturesCallback IListFeaturesCallback)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.service.ondeviceintelligence.IOnDeviceIntelligenceService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := ondeviceintelligence.NewOnDeviceIntelligenceServiceProxy(svc)
+
+			flagListFeaturesCallbackName, err := cmd.Flags().GetString("listFeaturesCallback")
+			if err != nil {
+				return fmt.Errorf("reading flag listFeaturesCallback: %w", err)
+			}
+			flagListFeaturesCallbackBinder, err := conn.GetService(ctx, flagListFeaturesCallbackName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for listFeaturesCallback: %w", flagListFeaturesCallbackName, err)
+			}
+			var flagListFeaturesCallback ondeviceintelligence2.IListFeaturesCallback = ondeviceintelligence2.NewListFeaturesCallbackProxy(flagListFeaturesCallbackBinder)
+
+			err = svcProxy.ListFeatures(ctx, flagListFeaturesCallback)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("listFeaturesCallback", "", "listFeaturesCallback (service name for IListFeaturesCallback)")
+	_ = cmd.MarkFlagRequired("listFeaturesCallback")
+
+	return cmd
+}
+
+func newCmdAndroidServiceOndeviceintelligenceIOnDeviceIntelligenceService_GetFeatureDetails() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "get-feature-details",
+		Short: "Call GetFeatureDetails(feature Feature, featureDetailsCallback IFeatureDetailsCallback)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.service.ondeviceintelligence.IOnDeviceIntelligenceService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := ondeviceintelligence.NewOnDeviceIntelligenceServiceProxy(svc)
+
+			var flagFeature ondeviceintelligence2.Feature
+
+			flagFeatureDetailsCallbackName, err := cmd.Flags().GetString("featureDetailsCallback")
+			if err != nil {
+				return fmt.Errorf("reading flag featureDetailsCallback: %w", err)
+			}
+			flagFeatureDetailsCallbackBinder, err := conn.GetService(ctx, flagFeatureDetailsCallbackName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for featureDetailsCallback: %w", flagFeatureDetailsCallbackName, err)
+			}
+			var flagFeatureDetailsCallback ondeviceintelligence2.IFeatureDetailsCallback = ondeviceintelligence2.NewFeatureDetailsCallbackProxy(flagFeatureDetailsCallbackBinder)
+
+			err = svcProxy.GetFeatureDetails(ctx, flagFeature, flagFeatureDetailsCallback)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("featureDetailsCallback", "", "featureDetailsCallback (service name for IFeatureDetailsCallback)")
+	_ = cmd.MarkFlagRequired("featureDetailsCallback")
 
 	return cmd
 }
@@ -135,6 +315,122 @@ func newCmdAndroidServiceOndeviceintelligenceIOnDeviceIntelligenceService_GetRea
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 	cmd.Flags().String("fileName", "", "fileName (string)")
 	_ = cmd.MarkFlagRequired("fileName")
+
+	return cmd
+}
+
+func newCmdAndroidServiceOndeviceintelligenceIOnDeviceIntelligenceService_GetReadOnlyFeatureFileDescriptorMap() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "get-read-only-feature-file-descriptor-map",
+		Short: "Call GetReadOnlyFeatureFileDescriptorMap(feature Feature, remoteCallback RemoteCallback)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.service.ondeviceintelligence.IOnDeviceIntelligenceService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := ondeviceintelligence.NewOnDeviceIntelligenceServiceProxy(svc)
+
+			var flagFeature ondeviceintelligence2.Feature
+
+			var flagRemoteCallback os2.RemoteCallback
+
+			err = svcProxy.GetReadOnlyFeatureFileDescriptorMap(ctx, flagFeature, flagRemoteCallback)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidServiceOndeviceintelligenceIOnDeviceIntelligenceService_RequestFeatureDownload() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "request-feature-download",
+		Short: "Call RequestFeatureDownload(feature Feature, cancellationSignal ICancellationSignal, downloadCallback IDownloadCallback)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.service.ondeviceintelligence.IOnDeviceIntelligenceService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := ondeviceintelligence.NewOnDeviceIntelligenceServiceProxy(svc)
+
+			var flagFeature ondeviceintelligence2.Feature
+
+			flagCancellationSignalName, err := cmd.Flags().GetString("cancellationSignal")
+			if err != nil {
+				return fmt.Errorf("reading flag cancellationSignal: %w", err)
+			}
+			flagCancellationSignalBinder, err := conn.GetService(ctx, flagCancellationSignalName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for cancellationSignal: %w", flagCancellationSignalName, err)
+			}
+			var flagCancellationSignal os2.ICancellationSignal = os2.NewCancellationSignalProxy(flagCancellationSignalBinder)
+
+			flagDownloadCallbackName, err := cmd.Flags().GetString("downloadCallback")
+			if err != nil {
+				return fmt.Errorf("reading flag downloadCallback: %w", err)
+			}
+			flagDownloadCallbackBinder, err := conn.GetService(ctx, flagDownloadCallbackName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for downloadCallback: %w", flagDownloadCallbackName, err)
+			}
+			var flagDownloadCallback ondeviceintelligence2.IDownloadCallback = ondeviceintelligence2.NewDownloadCallbackProxy(flagDownloadCallbackBinder)
+
+			err = svcProxy.RequestFeatureDownload(ctx, flagFeature, flagCancellationSignal, flagDownloadCallback)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("cancellationSignal", "", "cancellationSignal (service name for ICancellationSignal)")
+	_ = cmd.MarkFlagRequired("cancellationSignal")
+	cmd.Flags().String("downloadCallback", "", "downloadCallback (service name for IDownloadCallback)")
+	_ = cmd.MarkFlagRequired("downloadCallback")
 
 	return cmd
 }
@@ -201,6 +497,9 @@ func newCmdAndroidServiceOndeviceintelligenceIOnDeviceTrustedInferenceService() 
 	}
 
 	cmd.AddCommand(newCmdAndroidServiceOndeviceintelligenceIOnDeviceTrustedInferenceService_RegisterRemoteStorageService())
+	cmd.AddCommand(newCmdAndroidServiceOndeviceintelligenceIOnDeviceTrustedInferenceService_RequestTokenCount())
+	cmd.AddCommand(newCmdAndroidServiceOndeviceintelligenceIOnDeviceTrustedInferenceService_ProcessRequest())
+	cmd.AddCommand(newCmdAndroidServiceOndeviceintelligenceIOnDeviceTrustedInferenceService_ProcessRequestStreaming())
 	cmd.AddCommand(newCmdAndroidServiceOndeviceintelligenceIOnDeviceTrustedInferenceService_UpdateProcessingState())
 
 	return cmd
@@ -257,6 +556,257 @@ func newCmdAndroidServiceOndeviceintelligenceIOnDeviceTrustedInferenceService_Re
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 	cmd.Flags().String("storageService", "", "storageService (service name for IRemoteStorageService)")
 	_ = cmd.MarkFlagRequired("storageService")
+
+	return cmd
+}
+
+func newCmdAndroidServiceOndeviceintelligenceIOnDeviceTrustedInferenceService_RequestTokenCount() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "request-token-count",
+		Short: "Call RequestTokenCount(feature Feature, request Content, cancellationSignal ICancellationSignal, tokenCountCallback ITokenCountCallback)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.service.ondeviceintelligence.IOnDeviceTrustedInferenceService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := ondeviceintelligence.NewOnDeviceTrustedInferenceServiceProxy(svc)
+
+			var flagFeature ondeviceintelligence2.Feature
+
+			var flagRequest ondeviceintelligence2.Content
+
+			flagCancellationSignalName, err := cmd.Flags().GetString("cancellationSignal")
+			if err != nil {
+				return fmt.Errorf("reading flag cancellationSignal: %w", err)
+			}
+			flagCancellationSignalBinder, err := conn.GetService(ctx, flagCancellationSignalName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for cancellationSignal: %w", flagCancellationSignalName, err)
+			}
+			var flagCancellationSignal os2.ICancellationSignal = os2.NewCancellationSignalProxy(flagCancellationSignalBinder)
+
+			flagTokenCountCallbackName, err := cmd.Flags().GetString("tokenCountCallback")
+			if err != nil {
+				return fmt.Errorf("reading flag tokenCountCallback: %w", err)
+			}
+			flagTokenCountCallbackBinder, err := conn.GetService(ctx, flagTokenCountCallbackName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for tokenCountCallback: %w", flagTokenCountCallbackName, err)
+			}
+			var flagTokenCountCallback ondeviceintelligence2.ITokenCountCallback = ondeviceintelligence2.NewTokenCountCallbackProxy(flagTokenCountCallbackBinder)
+
+			err = svcProxy.RequestTokenCount(ctx, flagFeature, flagRequest, flagCancellationSignal, flagTokenCountCallback)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("cancellationSignal", "", "cancellationSignal (service name for ICancellationSignal)")
+	_ = cmd.MarkFlagRequired("cancellationSignal")
+	cmd.Flags().String("tokenCountCallback", "", "tokenCountCallback (service name for ITokenCountCallback)")
+	_ = cmd.MarkFlagRequired("tokenCountCallback")
+
+	return cmd
+}
+
+func newCmdAndroidServiceOndeviceintelligenceIOnDeviceTrustedInferenceService_ProcessRequest() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "process-request",
+		Short: "Call ProcessRequest(feature Feature, request Content, requestType int32, cancellationSignal ICancellationSignal, processingSignal IProcessingSignal, callback IResponseCallback)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.service.ondeviceintelligence.IOnDeviceTrustedInferenceService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := ondeviceintelligence.NewOnDeviceTrustedInferenceServiceProxy(svc)
+
+			var flagFeature ondeviceintelligence2.Feature
+
+			var flagRequest ondeviceintelligence2.Content
+
+			flagRequestType, err := cmd.Flags().GetInt32("requestType")
+			if err != nil {
+				return fmt.Errorf("reading flag requestType: %w", err)
+			}
+
+			flagCancellationSignalName, err := cmd.Flags().GetString("cancellationSignal")
+			if err != nil {
+				return fmt.Errorf("reading flag cancellationSignal: %w", err)
+			}
+			flagCancellationSignalBinder, err := conn.GetService(ctx, flagCancellationSignalName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for cancellationSignal: %w", flagCancellationSignalName, err)
+			}
+			var flagCancellationSignal os2.ICancellationSignal = os2.NewCancellationSignalProxy(flagCancellationSignalBinder)
+
+			flagProcessingSignalName, err := cmd.Flags().GetString("processingSignal")
+			if err != nil {
+				return fmt.Errorf("reading flag processingSignal: %w", err)
+			}
+			flagProcessingSignalBinder, err := conn.GetService(ctx, flagProcessingSignalName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for processingSignal: %w", flagProcessingSignalName, err)
+			}
+			var flagProcessingSignal ondeviceintelligence2.IProcessingSignal = ondeviceintelligence2.NewProcessingSignalProxy(flagProcessingSignalBinder)
+
+			flagCallbackName, err := cmd.Flags().GetString("callback")
+			if err != nil {
+				return fmt.Errorf("reading flag callback: %w", err)
+			}
+			flagCallbackBinder, err := conn.GetService(ctx, flagCallbackName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for callback: %w", flagCallbackName, err)
+			}
+			var flagCallback ondeviceintelligence2.IResponseCallback = ondeviceintelligence2.NewResponseCallbackProxy(flagCallbackBinder)
+
+			err = svcProxy.ProcessRequest(ctx, flagFeature, flagRequest, flagRequestType, flagCancellationSignal, flagProcessingSignal, flagCallback)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("requestType", 0, "requestType (int32)")
+	_ = cmd.MarkFlagRequired("requestType")
+	cmd.Flags().String("cancellationSignal", "", "cancellationSignal (service name for ICancellationSignal)")
+	_ = cmd.MarkFlagRequired("cancellationSignal")
+	cmd.Flags().String("processingSignal", "", "processingSignal (service name for IProcessingSignal)")
+	_ = cmd.MarkFlagRequired("processingSignal")
+	cmd.Flags().String("callback", "", "callback (service name for IResponseCallback)")
+	_ = cmd.MarkFlagRequired("callback")
+
+	return cmd
+}
+
+func newCmdAndroidServiceOndeviceintelligenceIOnDeviceTrustedInferenceService_ProcessRequestStreaming() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "process-request-streaming",
+		Short: "Call ProcessRequestStreaming(feature Feature, request Content, requestType int32, cancellationSignal ICancellationSignal, processingSignal IProcessingSignal, callback IStreamingResponseCallback)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.service.ondeviceintelligence.IOnDeviceTrustedInferenceService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := ondeviceintelligence.NewOnDeviceTrustedInferenceServiceProxy(svc)
+
+			var flagFeature ondeviceintelligence2.Feature
+
+			var flagRequest ondeviceintelligence2.Content
+
+			flagRequestType, err := cmd.Flags().GetInt32("requestType")
+			if err != nil {
+				return fmt.Errorf("reading flag requestType: %w", err)
+			}
+
+			flagCancellationSignalName, err := cmd.Flags().GetString("cancellationSignal")
+			if err != nil {
+				return fmt.Errorf("reading flag cancellationSignal: %w", err)
+			}
+			flagCancellationSignalBinder, err := conn.GetService(ctx, flagCancellationSignalName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for cancellationSignal: %w", flagCancellationSignalName, err)
+			}
+			var flagCancellationSignal os2.ICancellationSignal = os2.NewCancellationSignalProxy(flagCancellationSignalBinder)
+
+			flagProcessingSignalName, err := cmd.Flags().GetString("processingSignal")
+			if err != nil {
+				return fmt.Errorf("reading flag processingSignal: %w", err)
+			}
+			flagProcessingSignalBinder, err := conn.GetService(ctx, flagProcessingSignalName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for processingSignal: %w", flagProcessingSignalName, err)
+			}
+			var flagProcessingSignal ondeviceintelligence2.IProcessingSignal = ondeviceintelligence2.NewProcessingSignalProxy(flagProcessingSignalBinder)
+
+			flagCallbackName, err := cmd.Flags().GetString("callback")
+			if err != nil {
+				return fmt.Errorf("reading flag callback: %w", err)
+			}
+			flagCallbackBinder, err := conn.GetService(ctx, flagCallbackName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for callback: %w", flagCallbackName, err)
+			}
+			var flagCallback ondeviceintelligence2.IStreamingResponseCallback = ondeviceintelligence2.NewStreamingResponseCallbackProxy(flagCallbackBinder)
+
+			err = svcProxy.ProcessRequestStreaming(ctx, flagFeature, flagRequest, flagRequestType, flagCancellationSignal, flagProcessingSignal, flagCallback)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("requestType", 0, "requestType (int32)")
+	_ = cmd.MarkFlagRequired("requestType")
+	cmd.Flags().String("cancellationSignal", "", "cancellationSignal (service name for ICancellationSignal)")
+	_ = cmd.MarkFlagRequired("cancellationSignal")
+	cmd.Flags().String("processingSignal", "", "processingSignal (service name for IProcessingSignal)")
+	_ = cmd.MarkFlagRequired("processingSignal")
+	cmd.Flags().String("callback", "", "callback (service name for IStreamingResponseCallback)")
+	_ = cmd.MarkFlagRequired("callback")
 
 	return cmd
 }
@@ -507,6 +1057,7 @@ func newCmdAndroidServiceOndeviceintelligenceIRemoteStorageService() *cobra.Comm
 	}
 
 	cmd.AddCommand(newCmdAndroidServiceOndeviceintelligenceIRemoteStorageService_GetReadOnlyFileDescriptor())
+	cmd.AddCommand(newCmdAndroidServiceOndeviceintelligenceIRemoteStorageService_GetReadOnlyFeatureFileDescriptorMap())
 
 	return cmd
 }
@@ -559,6 +1110,53 @@ func newCmdAndroidServiceOndeviceintelligenceIRemoteStorageService_GetReadOnlyFi
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 	cmd.Flags().String("filePath", "", "filePath (string)")
 	_ = cmd.MarkFlagRequired("filePath")
+
+	return cmd
+}
+
+func newCmdAndroidServiceOndeviceintelligenceIRemoteStorageService_GetReadOnlyFeatureFileDescriptorMap() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "get-read-only-feature-file-descriptor-map",
+		Short: "Call GetReadOnlyFeatureFileDescriptorMap(feature Feature, remoteCallback RemoteCallback)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.service.ondeviceintelligence.IRemoteStorageService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := ondeviceintelligence.NewRemoteStorageServiceProxy(svc)
+
+			var flagFeature ondeviceintelligence2.Feature
+
+			var flagRemoteCallback os2.RemoteCallback
+
+			err = svcProxy.GetReadOnlyFeatureFileDescriptorMap(ctx, flagFeature, flagRemoteCallback)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 
 	return cmd
 }

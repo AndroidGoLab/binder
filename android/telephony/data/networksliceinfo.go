@@ -1,6 +1,7 @@
 package data
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -17,6 +18,7 @@ type NetworkSliceInfo struct {
 var _ parcel.Parcelable = (*NetworkSliceInfo)(nil)
 
 func (s *NetworkSliceInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.SliceServiceType)

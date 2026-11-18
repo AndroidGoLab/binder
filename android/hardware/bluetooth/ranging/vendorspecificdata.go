@@ -1,6 +1,7 @@
 package ranging
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type VendorSpecificData struct {
 var _ parcel.Parcelable = (*VendorSpecificData)(nil)
 
 func (s *VendorSpecificData) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

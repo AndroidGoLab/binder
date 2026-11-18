@@ -1,6 +1,7 @@
 package media
 
 import (
+	"context"
 	common "github.com/AndroidGoLab/binder/android/media/audio/common"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -16,12 +17,13 @@ type GetOutputForAttrResponse struct {
 	IsSpatialized    bool
 	ConfigBase       common.AudioConfigBase
 	IsBitPerfect     bool
-	Attr             AudioAttributes
+	Attr             common.AudioAttributes
 }
 
 var _ parcel.Parcelable = (*GetOutputForAttrResponse)(nil)
 
 func (s *GetOutputForAttrResponse) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -39,12 +41,12 @@ func (s *GetOutputForAttrResponse) MarshalParcel(
 	}
 	p.WriteBool(s.IsSpatialized)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.ConfigBase.MarshalParcel(p); _err != nil {
+	if _err := s.ConfigBase.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteBool(s.IsBitPerfect)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.Attr.MarshalParcel(p); _err != nil {
+	if _err := s.Attr.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 

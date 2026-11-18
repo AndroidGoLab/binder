@@ -17,7 +17,6 @@ import (
 	"github.com/AndroidGoLab/binder/cmd/bindercli/output"
 	"github.com/spf13/cobra"
 
-	"github.com/AndroidGoLab/binder/android/hardware/drm"
 	"github.com/AndroidGoLab/binder/android/hardware/security/keymint"
 	"github.com/AndroidGoLab/binder/android/system/keystore2"
 )
@@ -856,7 +855,7 @@ func newCmdAndroidSystemKeystore2IKeystoreService_GetSecurityLevel() *cobra.Comm
 			if err != nil {
 				return fmt.Errorf("reading flag securityLevel: %w", err)
 			}
-			flagSecurityLevel := drm.SecurityLevel(flagSecurityLevelRaw)
+			flagSecurityLevel := keymint.SecurityLevel(flagSecurityLevelRaw)
 
 			result, err := svcProxy.GetSecurityLevel(ctx, flagSecurityLevel)
 			if err != nil {

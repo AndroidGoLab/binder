@@ -6,6 +6,7 @@ package android_printservice
 
 import (
 	"context"
+	"encoding/json"
 	"fmt"
 	"os"
 
@@ -16,6 +17,8 @@ import (
 	"github.com/spf13/cobra"
 
 	"github.com/AndroidGoLab/binder/android/content/pm"
+	"github.com/AndroidGoLab/binder/android/graphics/drawable"
+	"github.com/AndroidGoLab/binder/android/print/types"
 	"github.com/AndroidGoLab/binder/android/printservice"
 )
 
@@ -32,8 +35,15 @@ func newCmdAndroidPrintserviceIPrintService() *cobra.Command {
 	}
 
 	cmd.AddCommand(newCmdAndroidPrintserviceIPrintService_SetClient())
+	cmd.AddCommand(newCmdAndroidPrintserviceIPrintService_RequestCancelPrintJob())
+	cmd.AddCommand(newCmdAndroidPrintserviceIPrintService_OnPrintJobQueued())
 	cmd.AddCommand(newCmdAndroidPrintserviceIPrintService_CreatePrinterDiscoverySession())
+	cmd.AddCommand(newCmdAndroidPrintserviceIPrintService_StartPrinterDiscovery())
 	cmd.AddCommand(newCmdAndroidPrintserviceIPrintService_StopPrinterDiscovery())
+	cmd.AddCommand(newCmdAndroidPrintserviceIPrintService_ValidatePrinters())
+	cmd.AddCommand(newCmdAndroidPrintserviceIPrintService_StartPrinterStateTracking())
+	cmd.AddCommand(newCmdAndroidPrintserviceIPrintService_RequestCustomPrinterIcon())
+	cmd.AddCommand(newCmdAndroidPrintserviceIPrintService_StopPrinterStateTracking())
 	cmd.AddCommand(newCmdAndroidPrintserviceIPrintService_DestroyPrinterDiscoverySession())
 
 	return cmd
@@ -94,6 +104,96 @@ func newCmdAndroidPrintserviceIPrintService_SetClient() *cobra.Command {
 	return cmd
 }
 
+func newCmdAndroidPrintserviceIPrintService_RequestCancelPrintJob() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "request-cancel-print-job",
+		Short: "Call RequestCancelPrintJob(printJobInfo PrintJobInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.printservice.IPrintService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := printservice.NewPrintServiceProxy(svc)
+
+			var flagPrintJobInfo types.PrintJobInfo
+
+			err = svcProxy.RequestCancelPrintJob(ctx, flagPrintJobInfo)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidPrintserviceIPrintService_OnPrintJobQueued() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-print-job-queued",
+		Short: "Call OnPrintJobQueued(printJobInfo PrintJobInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.printservice.IPrintService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := printservice.NewPrintServiceProxy(svc)
+
+			var flagPrintJobInfo types.PrintJobInfo
+
+			err = svcProxy.OnPrintJobQueued(ctx, flagPrintJobInfo)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
 func newCmdAndroidPrintserviceIPrintService_CreatePrinterDiscoverySession() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "create-printer-discovery-session",
@@ -137,6 +237,62 @@ func newCmdAndroidPrintserviceIPrintService_CreatePrinterDiscoverySession() *cob
 	return cmd
 }
 
+func newCmdAndroidPrintserviceIPrintService_StartPrinterDiscovery() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "start-printer-discovery",
+		Short: "Call StartPrinterDiscovery(priorityList []PrinterId)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.printservice.IPrintService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := printservice.NewPrintServiceProxy(svc)
+
+			flagPriorityListJSON, err := cmd.Flags().GetString("priorityList")
+			if err != nil {
+				return fmt.Errorf("reading flag priorityList: %w", err)
+			}
+			var flagPriorityList []types.PrinterId
+			if flagPriorityListJSON != "" {
+				if err := json.Unmarshal([]byte(flagPriorityListJSON), &flagPriorityList); err != nil {
+					return fmt.Errorf("invalid JSON for priorityList: %w", err)
+				}
+			}
+
+			err = svcProxy.StartPrinterDiscovery(ctx, flagPriorityList)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("priorityList", "", "priorityList (JSON []PrinterId)")
+	_ = cmd.MarkFlagRequired("priorityList")
+
+	return cmd
+}
+
 func newCmdAndroidPrintserviceIPrintService_StopPrinterDiscovery() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "stop-printer-discovery",
@@ -164,6 +320,197 @@ func newCmdAndroidPrintserviceIPrintService_StopPrinterDiscovery() *cobra.Comman
 			svcProxy := printservice.NewPrintServiceProxy(svc)
 
 			err = svcProxy.StopPrinterDiscovery(ctx)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidPrintserviceIPrintService_ValidatePrinters() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "validate-printers",
+		Short: "Call ValidatePrinters(printerIds []PrinterId)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.printservice.IPrintService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := printservice.NewPrintServiceProxy(svc)
+
+			flagPrinterIdsJSON, err := cmd.Flags().GetString("printerIds")
+			if err != nil {
+				return fmt.Errorf("reading flag printerIds: %w", err)
+			}
+			var flagPrinterIds []types.PrinterId
+			if flagPrinterIdsJSON != "" {
+				if err := json.Unmarshal([]byte(flagPrinterIdsJSON), &flagPrinterIds); err != nil {
+					return fmt.Errorf("invalid JSON for printerIds: %w", err)
+				}
+			}
+
+			err = svcProxy.ValidatePrinters(ctx, flagPrinterIds)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("printerIds", "", "printerIds (JSON []PrinterId)")
+	_ = cmd.MarkFlagRequired("printerIds")
+
+	return cmd
+}
+
+func newCmdAndroidPrintserviceIPrintService_StartPrinterStateTracking() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "start-printer-state-tracking",
+		Short: "Call StartPrinterStateTracking(printerId PrinterId)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.printservice.IPrintService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := printservice.NewPrintServiceProxy(svc)
+
+			var flagPrinterId types.PrinterId
+
+			err = svcProxy.StartPrinterStateTracking(ctx, flagPrinterId)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidPrintserviceIPrintService_RequestCustomPrinterIcon() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "request-custom-printer-icon",
+		Short: "Call RequestCustomPrinterIcon(printerId PrinterId)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.printservice.IPrintService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := printservice.NewPrintServiceProxy(svc)
+
+			var flagPrinterId types.PrinterId
+
+			err = svcProxy.RequestCustomPrinterIcon(ctx, flagPrinterId)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidPrintserviceIPrintService_StopPrinterStateTracking() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "stop-printer-state-tracking",
+		Short: "Call StopPrinterStateTracking(printerId PrinterId)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.printservice.IPrintService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := printservice.NewPrintServiceProxy(svc)
+
+			var flagPrinterId types.PrinterId
+
+			err = svcProxy.StopPrinterStateTracking(ctx, flagPrinterId)
 			if err != nil {
 				return err
 			}
@@ -230,8 +577,16 @@ func newCmdAndroidPrintserviceIPrintServiceClient() *cobra.Command {
 	}
 
 	cmd.AddCommand(newCmdAndroidPrintserviceIPrintServiceClient_GetPrintJobInfos())
+	cmd.AddCommand(newCmdAndroidPrintserviceIPrintServiceClient_GetPrintJobInfo())
+	cmd.AddCommand(newCmdAndroidPrintserviceIPrintServiceClient_SetPrintJobState())
+	cmd.AddCommand(newCmdAndroidPrintserviceIPrintServiceClient_SetPrintJobTag())
+	cmd.AddCommand(newCmdAndroidPrintserviceIPrintServiceClient_WritePrintJobData())
+	cmd.AddCommand(newCmdAndroidPrintserviceIPrintServiceClient_SetProgress())
+	cmd.AddCommand(newCmdAndroidPrintserviceIPrintServiceClient_SetStatus())
+	cmd.AddCommand(newCmdAndroidPrintserviceIPrintServiceClient_SetStatusRes())
 	cmd.AddCommand(newCmdAndroidPrintserviceIPrintServiceClient_OnPrintersAdded())
 	cmd.AddCommand(newCmdAndroidPrintserviceIPrintServiceClient_OnPrintersRemoved())
+	cmd.AddCommand(newCmdAndroidPrintserviceIPrintServiceClient_OnCustomPrinterIconLoaded())
 
 	return cmd
 }
@@ -275,6 +630,377 @@ func newCmdAndroidPrintserviceIPrintServiceClient_GetPrintJobInfos() *cobra.Comm
 	}
 
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidPrintserviceIPrintServiceClient_GetPrintJobInfo() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "get-print-job-info",
+		Short: "Call GetPrintJobInfo(printJobId PrintJobId) -> PrintJobInfo",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.printservice.IPrintServiceClient")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := printservice.NewPrintServiceClientProxy(svc)
+
+			var flagPrintJobId types.PrintJobId
+
+			result, err := svcProxy.GetPrintJobInfo(ctx, flagPrintJobId)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidPrintserviceIPrintServiceClient_SetPrintJobState() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-print-job-state",
+		Short: "Call SetPrintJobState(printJobId PrintJobId, state int32, error_ string) -> bool",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.printservice.IPrintServiceClient")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := printservice.NewPrintServiceClientProxy(svc)
+
+			var flagPrintJobId types.PrintJobId
+
+			flagState, err := cmd.Flags().GetInt32("state")
+			if err != nil {
+				return fmt.Errorf("reading flag state: %w", err)
+			}
+
+			flagError_, err := cmd.Flags().GetString("error_")
+			if err != nil {
+				return fmt.Errorf("reading flag error_: %w", err)
+			}
+
+			result, err := svcProxy.SetPrintJobState(ctx, flagPrintJobId, flagState, flagError_)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("state", 0, "state (int32)")
+	_ = cmd.MarkFlagRequired("state")
+	cmd.Flags().String("error_", "", "error_ (string)")
+	_ = cmd.MarkFlagRequired("error_")
+
+	return cmd
+}
+
+func newCmdAndroidPrintserviceIPrintServiceClient_SetPrintJobTag() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-print-job-tag",
+		Short: "Call SetPrintJobTag(printJobId PrintJobId, tag string) -> bool",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.printservice.IPrintServiceClient")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := printservice.NewPrintServiceClientProxy(svc)
+
+			var flagPrintJobId types.PrintJobId
+
+			flagTag, err := cmd.Flags().GetString("tag")
+			if err != nil {
+				return fmt.Errorf("reading flag tag: %w", err)
+			}
+
+			result, err := svcProxy.SetPrintJobTag(ctx, flagPrintJobId, flagTag)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("tag", "", "tag (string)")
+	_ = cmd.MarkFlagRequired("tag")
+
+	return cmd
+}
+
+func newCmdAndroidPrintserviceIPrintServiceClient_WritePrintJobData() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "write-print-job-data",
+		Short: "Call WritePrintJobData(fd int32, printJobId PrintJobId)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.printservice.IPrintServiceClient")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := printservice.NewPrintServiceClientProxy(svc)
+
+			flagFd, err := cmd.Flags().GetInt32("fd")
+			if err != nil {
+				return fmt.Errorf("reading flag fd: %w", err)
+			}
+
+			var flagPrintJobId types.PrintJobId
+
+			err = svcProxy.WritePrintJobData(ctx, flagFd, flagPrintJobId)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("fd", 0, "fd (int32)")
+	_ = cmd.MarkFlagRequired("fd")
+
+	return cmd
+}
+
+func newCmdAndroidPrintserviceIPrintServiceClient_SetProgress() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-progress",
+		Short: "Call SetProgress(printJobId PrintJobId, progress float32)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.printservice.IPrintServiceClient")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := printservice.NewPrintServiceClientProxy(svc)
+
+			var flagPrintJobId types.PrintJobId
+
+			flagProgress, err := cmd.Flags().GetFloat32("progress")
+			if err != nil {
+				return fmt.Errorf("reading flag progress: %w", err)
+			}
+
+			err = svcProxy.SetProgress(ctx, flagPrintJobId, flagProgress)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Float32("progress", 0, "progress (float32)")
+	_ = cmd.MarkFlagRequired("progress")
+
+	return cmd
+}
+
+func newCmdAndroidPrintserviceIPrintServiceClient_SetStatus() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-status",
+		Short: "Call SetStatus(printJobId PrintJobId, status string)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.printservice.IPrintServiceClient")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := printservice.NewPrintServiceClientProxy(svc)
+
+			var flagPrintJobId types.PrintJobId
+
+			flagStatus, err := cmd.Flags().GetString("status")
+			if err != nil {
+				return fmt.Errorf("reading flag status: %w", err)
+			}
+
+			err = svcProxy.SetStatus(ctx, flagPrintJobId, flagStatus)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("status", "", "status (string)")
+	_ = cmd.MarkFlagRequired("status")
+
+	return cmd
+}
+
+func newCmdAndroidPrintserviceIPrintServiceClient_SetStatusRes() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-status-res",
+		Short: "Call SetStatusRes(printJobId PrintJobId, status int32, appPackageName string)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.printservice.IPrintServiceClient")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := printservice.NewPrintServiceClientProxy(svc)
+
+			var flagPrintJobId types.PrintJobId
+
+			flagStatus, err := cmd.Flags().GetInt32("status")
+			if err != nil {
+				return fmt.Errorf("reading flag status: %w", err)
+			}
+
+			flagAppPackageName, err := cmd.Flags().GetString("appPackageName")
+			if err != nil {
+				return fmt.Errorf("reading flag appPackageName: %w", err)
+			}
+
+			err = svcProxy.SetStatusRes(ctx, flagPrintJobId, flagStatus, flagAppPackageName)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("status", 0, "status (int32)")
+	_ = cmd.MarkFlagRequired("status")
+	cmd.Flags().String("appPackageName", "", "appPackageName (string)")
+	_ = cmd.MarkFlagRequired("appPackageName")
 
 	return cmd
 }
@@ -353,6 +1079,53 @@ func newCmdAndroidPrintserviceIPrintServiceClient_OnPrintersRemoved() *cobra.Com
 			var flagPrinterIds pm.ParceledListSlice
 
 			err = svcProxy.OnPrintersRemoved(ctx, flagPrinterIds)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidPrintserviceIPrintServiceClient_OnCustomPrinterIconLoaded() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-custom-printer-icon-loaded",
+		Short: "Call OnCustomPrinterIconLoaded(printerId PrinterId, icon Icon)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.printservice.IPrintServiceClient")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := printservice.NewPrintServiceClientProxy(svc)
+
+			var flagPrinterId types.PrinterId
+
+			var flagIcon drawable.Icon
+
+			err = svcProxy.OnCustomPrinterIconLoaded(ctx, flagPrinterId, flagIcon)
 			if err != nil {
 				return err
 			}

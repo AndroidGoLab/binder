@@ -1,6 +1,7 @@
 package admin
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -13,6 +14,7 @@ type PackagePolicy struct {
 var _ parcel.Parcelable = (*PackagePolicy)(nil)
 
 func (s *PackagePolicy) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.PolicyType)

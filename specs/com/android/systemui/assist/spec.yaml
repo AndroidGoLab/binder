@@ -11,3 +11,5 @@ interfaces:
           oneway: true
           return_type:
             name: void
+            binding:
+                canonical: void

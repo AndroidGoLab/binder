@@ -149,7 +149,7 @@ func (p *StorageEventListenerProxy) OnVolumeStateChanged(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := vol.MarshalParcel(_data); _err != nil {
+		if _err := vol.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(oldState)
@@ -160,7 +160,7 @@ func (p *StorageEventListenerProxy) OnVolumeStateChanged(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := vol.MarshalParcel(_data); _err != nil {
+				if _err := vol.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -193,7 +193,7 @@ func (p *StorageEventListenerProxy) OnVolumeRecordChanged(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := rec.MarshalParcel(_data); _err != nil {
+		if _err := rec.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -202,7 +202,7 @@ func (p *StorageEventListenerProxy) OnVolumeRecordChanged(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := rec.MarshalParcel(_data); _err != nil {
+				if _err := rec.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -265,7 +265,7 @@ func (p *StorageEventListenerProxy) OnDiskScanned(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := disk.MarshalParcel(_data); _err != nil {
+		if _err := disk.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(volumeCount)
@@ -275,7 +275,7 @@ func (p *StorageEventListenerProxy) OnDiskScanned(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := disk.MarshalParcel(_data); _err != nil {
+				if _err := disk.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -306,7 +306,7 @@ func (p *StorageEventListenerProxy) OnDiskDestroyed(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := disk.MarshalParcel(_data); _err != nil {
+		if _err := disk.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -315,7 +315,7 @@ func (p *StorageEventListenerProxy) OnDiskDestroyed(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := disk.MarshalParcel(_data); _err != nil {
+				if _err := disk.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}

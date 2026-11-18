@@ -12,17 +12,29 @@ interfaces:
             - name: id
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: state
               type:
                 name: HwLightState
+                binding:
+                    canonical: android.hardware.light.HwLightState
+                    package: android.hardware.light
+                    type: HwLightState
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getLights
           transaction_code_offset: 1
           return_type:
             name: HwLight
+            binding:
+                canonical: android.hardware.light.HwLight
+                package: android.hardware.light
+                type: HwLight
             is_array: true
       annotations:
         - VintfStability
@@ -32,12 +44,20 @@ parcelables:
         - name: id
           type:
             name: int
+            binding:
+                canonical: int
         - name: ordinal
           type:
             name: int
+            binding:
+                canonical: int
         - name: type
           type:
             name: LightType
+            binding:
+                canonical: android.hardware.light.LightType
+                package: android.hardware.light
+                type: LightType
       annotations:
         - RustDerive
         - VintfStability
@@ -46,18 +66,32 @@ parcelables:
         - name: color
           type:
             name: int
+            binding:
+                canonical: int
         - name: flashMode
           type:
             name: FlashMode
+            binding:
+                canonical: android.hardware.light.FlashMode
+                package: android.hardware.light
+                type: FlashMode
         - name: flashOnMs
           type:
             name: int
+            binding:
+                canonical: int
         - name: flashOffMs
           type:
             name: int
+            binding:
+                canonical: int
         - name: brightnessMode
           type:
             name: BrightnessMode
+            binding:
+                canonical: android.hardware.light.BrightnessMode
+                package: android.hardware.light
+                type: BrightnessMode
       annotations:
         - RustDerive
         - VintfStability

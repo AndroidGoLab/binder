@@ -163,11 +163,11 @@ func (p *SupplicantStaIfaceCallbackProxy) OnAnqpQueryDone(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteByteArray(bssid)
 		_data.WriteInt32(1)
-		if _err := data.MarshalParcel(_data); _err != nil {
+		if _err := data.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := hs20Data.MarshalParcel(_data); _err != nil {
+		if _err := hs20Data.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -178,12 +178,12 @@ func (p *SupplicantStaIfaceCallbackProxy) OnAnqpQueryDone(
 				_data.WriteByteArray(bssid)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := data.MarshalParcel(_data); _err != nil {
+				if _err := data.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
 				_data.WriteInt32(1)
-				if _err := hs20Data.MarshalParcel(_data); _err != nil {
+				if _err := hs20Data.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -212,7 +212,7 @@ func (p *SupplicantStaIfaceCallbackProxy) OnAssociationRejected(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := assocRejectData.MarshalParcel(_data); _err != nil {
+		if _err := assocRejectData.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -221,7 +221,7 @@ func (p *SupplicantStaIfaceCallbackProxy) OnAssociationRejected(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := assocRejectData.MarshalParcel(_data); _err != nil {
+				if _err := assocRejectData.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -324,7 +324,7 @@ func (p *SupplicantStaIfaceCallbackProxy) OnBssTmHandlingDone(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := tmData.MarshalParcel(_data); _err != nil {
+		if _err := tmData.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -333,7 +333,7 @@ func (p *SupplicantStaIfaceCallbackProxy) OnBssTmHandlingDone(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := tmData.MarshalParcel(_data); _err != nil {
+				if _err := tmData.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -578,7 +578,7 @@ func (p *SupplicantStaIfaceCallbackProxy) OnDppSuccessConfigReceived(
 		_data.WriteByteArray(psk)
 		_data.WriteInt32(int32(securityAkm))
 		_data.WriteInt32(1)
-		if _err := dppConnectionKeys.MarshalParcel(_data); _err != nil {
+		if _err := dppConnectionKeys.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -595,7 +595,7 @@ func (p *SupplicantStaIfaceCallbackProxy) OnDppSuccessConfigReceived(
 				_data.WriteInt32(int32(securityAkm))
 			case 4:
 				_data.WriteInt32(1)
-				if _err := dppConnectionKeys.MarshalParcel(_data); _err != nil {
+				if _err := dppConnectionKeys.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1192,7 +1192,7 @@ func (p *SupplicantStaIfaceCallbackProxy) OnQosPolicyRequest(
 			_data.WriteInt32(int32(len(qosPolicyData)))
 			for _, _item := range qosPolicyData {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1210,7 +1210,7 @@ func (p *SupplicantStaIfaceCallbackProxy) OnQosPolicyRequest(
 					_data.WriteInt32(int32(len(qosPolicyData)))
 					for _, _item := range qosPolicyData {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -1273,7 +1273,7 @@ func (p *SupplicantStaIfaceCallbackProxy) OnDppConfigReceived(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := configData.MarshalParcel(_data); _err != nil {
+		if _err := configData.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -1282,7 +1282,7 @@ func (p *SupplicantStaIfaceCallbackProxy) OnDppConfigReceived(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := configData.MarshalParcel(_data); _err != nil {
+				if _err := configData.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1375,7 +1375,7 @@ func (p *SupplicantStaIfaceCallbackProxy) OnSupplicantStateChanged(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := stateChangeData.MarshalParcel(_data); _err != nil {
+		if _err := stateChangeData.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -1384,7 +1384,7 @@ func (p *SupplicantStaIfaceCallbackProxy) OnSupplicantStateChanged(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := stateChangeData.MarshalParcel(_data); _err != nil {
+				if _err := stateChangeData.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1418,7 +1418,7 @@ func (p *SupplicantStaIfaceCallbackProxy) OnQosPolicyResponseForScs(
 			_data.WriteInt32(int32(len(qosPolicyScsResponseStatus)))
 			for _, _item := range qosPolicyScsResponseStatus {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1434,7 +1434,7 @@ func (p *SupplicantStaIfaceCallbackProxy) OnQosPolicyResponseForScs(
 					_data.WriteInt32(int32(len(qosPolicyScsResponseStatus)))
 					for _, _item := range qosPolicyScsResponseStatus {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -1465,7 +1465,7 @@ func (p *SupplicantStaIfaceCallbackProxy) OnPmkSaCacheAdded(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := pmkSaData.MarshalParcel(_data); _err != nil {
+		if _err := pmkSaData.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -1474,7 +1474,7 @@ func (p *SupplicantStaIfaceCallbackProxy) OnPmkSaCacheAdded(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := pmkSaData.MarshalParcel(_data); _err != nil {
+				if _err := pmkSaData.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}

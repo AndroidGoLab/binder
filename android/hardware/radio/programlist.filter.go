@@ -1,6 +1,7 @@
 package radio
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -12,6 +13,7 @@ type ProgramListFilter struct {
 var _ parcel.Parcelable = (*ProgramListFilter)(nil)
 
 func (s *ProgramListFilter) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

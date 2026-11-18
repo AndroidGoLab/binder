@@ -1,6 +1,7 @@
 package window
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -12,6 +13,7 @@ type TaskAppearedInfo struct {
 var _ parcel.Parcelable = (*TaskAppearedInfo)(nil)
 
 func (s *TaskAppearedInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(0) // null TaskInfo

@@ -57,7 +57,7 @@ func (p *PrinterDiscoveryObserverProxy) OnPrintersAdded(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := printers.MarshalParcel(_data); _err != nil {
+		if _err := printers.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -66,7 +66,7 @@ func (p *PrinterDiscoveryObserverProxy) OnPrintersAdded(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := printers.MarshalParcel(_data); _err != nil {
+				if _err := printers.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -95,7 +95,7 @@ func (p *PrinterDiscoveryObserverProxy) OnPrintersRemoved(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := printerIds.MarshalParcel(_data); _err != nil {
+		if _err := printerIds.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -104,7 +104,7 @@ func (p *PrinterDiscoveryObserverProxy) OnPrintersRemoved(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := printerIds.MarshalParcel(_data); _err != nil {
+				if _err := printerIds.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}

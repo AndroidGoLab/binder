@@ -13,13 +13,21 @@ interfaces:
             - name: portId
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: DisplayPortAltModeInfo
               type:
                 name: DisplayPortAltModeInfo
+                binding:
+                    canonical: android.hardware.usb.DisplayPortAltModeInfo
+                    package: android.hardware.usb
+                    type: DisplayPortAltModeInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IUsb
       descriptor: android.hardware.usb.IUsb
       oneway: true
@@ -30,103 +38,159 @@ interfaces:
             - name: portName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: enable
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
             - name: transactionId
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: enableUsbData
           transaction_code_offset: 1
           params:
             - name: portName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: enable
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: transactionId
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: enableUsbDataWhileDocked
           transaction_code_offset: 2
           params:
             - name: portName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: transactionId
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: queryPortStatus
           transaction_code_offset: 3
           params:
             - name: transactionId
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setCallback
           transaction_code_offset: 4
           params:
             - name: callback
               type:
                 name: IUsbCallback
+                binding:
+                    canonical: android.hardware.usb.IUsbCallback
+                    package: android.hardware.usb
+                    type: IUsbCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: switchRole
           transaction_code_offset: 5
           params:
             - name: portName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: role
               type:
                 name: PortRole
+                binding:
+                    canonical: android.hardware.usb.PortRole
+                    package: android.hardware.usb
+                    type: PortRole
               direction: in
             - name: transactionId
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: limitPowerTransfer
           transaction_code_offset: 6
           params:
             - name: portName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: limit
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: transactionId
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: resetUsbPort
           transaction_code_offset: 7
           params:
             - name: portName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: transactionId
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
     - name: IUsbCallback
@@ -139,139 +203,229 @@ interfaces:
             - name: currentPortStatus
               type:
                 name: PortStatus
+                binding:
+                    canonical: android.hardware.usb.PortStatus
+                    package: android.hardware.usb
+                    type: PortStatus
                 is_array: true
               direction: in
             - name: retval
               type:
                 name: Status
+                binding:
+                    canonical: android.hardware.usb.Status
+                    package: android.hardware.usb
+                    type: Status
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: notifyRoleSwitchStatus
           transaction_code_offset: 1
           params:
             - name: portName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: newRole
               type:
                 name: PortRole
+                binding:
+                    canonical: android.hardware.usb.PortRole
+                    package: android.hardware.usb
+                    type: PortRole
               direction: in
             - name: retval
               type:
                 name: Status
+                binding:
+                    canonical: android.hardware.usb.Status
+                    package: android.hardware.usb
+                    type: Status
               direction: in
             - name: transactionId
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: notifyEnableUsbDataStatus
           transaction_code_offset: 2
           params:
             - name: portName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: enable
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: retval
               type:
                 name: Status
+                binding:
+                    canonical: android.hardware.usb.Status
+                    package: android.hardware.usb
+                    type: Status
               direction: in
             - name: transactionId
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: notifyEnableUsbDataWhileDockedStatus
           transaction_code_offset: 3
           params:
             - name: portName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: retval
               type:
                 name: Status
+                binding:
+                    canonical: android.hardware.usb.Status
+                    package: android.hardware.usb
+                    type: Status
               direction: in
             - name: transactionId
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: notifyContaminantEnabledStatus
           transaction_code_offset: 4
           params:
             - name: portName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: enable
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: retval
               type:
                 name: Status
+                binding:
+                    canonical: android.hardware.usb.Status
+                    package: android.hardware.usb
+                    type: Status
               direction: in
             - name: transactionId
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: notifyQueryPortStatus
           transaction_code_offset: 5
           params:
             - name: portName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: retval
               type:
                 name: Status
+                binding:
+                    canonical: android.hardware.usb.Status
+                    package: android.hardware.usb
+                    type: Status
               direction: in
             - name: transactionId
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: notifyLimitPowerTransferStatus
           transaction_code_offset: 6
           params:
             - name: portName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: limit
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: retval
               type:
                 name: Status
+                binding:
+                    canonical: android.hardware.usb.Status
+                    package: android.hardware.usb
+                    type: Status
               direction: in
             - name: transactionId
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: notifyResetUsbPortStatus
           transaction_code_offset: 7
           params:
             - name: portName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: retval
               type:
                 name: Status
+                binding:
+                    canonical: android.hardware.usb.Status
+                    package: android.hardware.usb
+                    type: Status
               direction: in
             - name: transactionId
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
     - name: IUsbManager
@@ -283,203 +437,341 @@ interfaces:
             - name: devices
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: out
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: openDevice
           transaction_code_offset: 1
           params:
             - name: deviceName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: ParcelFileDescriptor
+            binding:
+                canonical: ParcelFileDescriptor
         - name: getCurrentAccessory
           transaction_code_offset: 2
           return_type:
             name: UsbAccessory
+            binding:
+                canonical: android.hardware.usb.UsbAccessory
+                package: android.hardware.usb
+                type: UsbAccessory
         - name: openAccessory
           transaction_code_offset: 3
           params:
             - name: accessory
               type:
                 name: UsbAccessory
+                binding:
+                    canonical: android.hardware.usb.UsbAccessory
+                    package: android.hardware.usb
+                    type: UsbAccessory
               direction: in
           return_type:
             name: ParcelFileDescriptor
+            binding:
+                canonical: ParcelFileDescriptor
         - name: setDevicePackage
           transaction_code_offset: 4
           params:
             - name: device
               type:
                 name: UsbDevice
+                binding:
+                    canonical: android.hardware.usb.UsbDevice
+                    package: android.hardware.usb
+                    type: UsbDevice
               direction: in
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setAccessoryPackage
           transaction_code_offset: 5
           params:
             - name: accessory
               type:
                 name: UsbAccessory
+                binding:
+                    canonical: android.hardware.usb.UsbAccessory
+                    package: android.hardware.usb
+                    type: UsbAccessory
               direction: in
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: addDevicePackagesToPreferenceDenied
           transaction_code_offset: 6
           params:
             - name: device
               type:
                 name: UsbDevice
+                binding:
+                    canonical: android.hardware.usb.UsbDevice
+                    package: android.hardware.usb
+                    type: UsbDevice
               direction: in
             - name: packageNames
               type:
                 name: String
+                binding:
+                    canonical: String
                 is_array: true
               direction: in
             - name: user
               type:
                 name: UserHandle
+                binding:
+                    canonical: android.os.UserHandle
+                    package: android.os
+                    type: UserHandle
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: addAccessoryPackagesToPreferenceDenied
           transaction_code_offset: 7
           params:
             - name: accessory
               type:
                 name: UsbAccessory
+                binding:
+                    canonical: android.hardware.usb.UsbAccessory
+                    package: android.hardware.usb
+                    type: UsbAccessory
               direction: in
             - name: packageNames
               type:
                 name: String
+                binding:
+                    canonical: String
                 is_array: true
               direction: in
             - name: user
               type:
                 name: UserHandle
+                binding:
+                    canonical: android.os.UserHandle
+                    package: android.os
+                    type: UserHandle
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: removeDevicePackagesFromPreferenceDenied
           transaction_code_offset: 8
           params:
             - name: device
               type:
                 name: UsbDevice
+                binding:
+                    canonical: android.hardware.usb.UsbDevice
+                    package: android.hardware.usb
+                    type: UsbDevice
               direction: in
             - name: packageNames
               type:
                 name: String
+                binding:
+                    canonical: String
                 is_array: true
               direction: in
             - name: user
               type:
                 name: UserHandle
+                binding:
+                    canonical: android.os.UserHandle
+                    package: android.os
+                    type: UserHandle
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: removeAccessoryPackagesFromPreferenceDenied
           transaction_code_offset: 9
           params:
             - name: device
               type:
                 name: UsbAccessory
+                binding:
+                    canonical: android.hardware.usb.UsbAccessory
+                    package: android.hardware.usb
+                    type: UsbAccessory
               direction: in
             - name: packageNames
               type:
                 name: String
+                binding:
+                    canonical: String
                 is_array: true
               direction: in
             - name: user
               type:
                 name: UserHandle
+                binding:
+                    canonical: android.os.UserHandle
+                    package: android.os
+                    type: UserHandle
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setDevicePersistentPermission
           transaction_code_offset: 10
           params:
             - name: device
               type:
                 name: UsbDevice
+                binding:
+                    canonical: android.hardware.usb.UsbDevice
+                    package: android.hardware.usb
+                    type: UsbDevice
               direction: in
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: user
               type:
                 name: UserHandle
+                binding:
+                    canonical: android.os.UserHandle
+                    package: android.os
+                    type: UserHandle
               direction: in
             - name: shouldBeGranted
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setAccessoryPersistentPermission
           transaction_code_offset: 11
           params:
             - name: accessory
               type:
                 name: UsbAccessory
+                binding:
+                    canonical: android.hardware.usb.UsbAccessory
+                    package: android.hardware.usb
+                    type: UsbAccessory
               direction: in
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: user
               type:
                 name: UserHandle
+                binding:
+                    canonical: android.os.UserHandle
+                    package: android.os
+                    type: UserHandle
               direction: in
             - name: shouldBeGranted
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: hasDevicePermission
           transaction_code_offset: 12
           params:
             - name: device
               type:
                 name: UsbDevice
+                binding:
+                    canonical: android.hardware.usb.UsbDevice
+                    package: android.hardware.usb
+                    type: UsbDevice
               direction: in
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: hasDevicePermissionWithIdentity
           transaction_code_offset: 13
           params:
             - name: device
               type:
                 name: UsbDevice
+                binding:
+                    canonical: android.hardware.usb.UsbDevice
+                    package: android.hardware.usb
+                    type: UsbDevice
               direction: in
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: pid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
           annotations:
             - EnforcePermission
             - JavaPassthrough
@@ -489,24 +781,40 @@ interfaces:
             - name: accessory
               type:
                 name: UsbAccessory
+                binding:
+                    canonical: android.hardware.usb.UsbAccessory
+                    package: android.hardware.usb
+                    type: UsbAccessory
               direction: in
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: hasAccessoryPermissionWithIdentity
           transaction_code_offset: 15
           params:
             - name: accessory
               type:
                 name: UsbAccessory
+                binding:
+                    canonical: android.hardware.usb.UsbAccessory
+                    package: android.hardware.usb
+                    type: UsbAccessory
               direction: in
             - name: pid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
           annotations:
             - EnforcePermission
             - JavaPassthrough
@@ -516,44 +824,76 @@ interfaces:
             - name: device
               type:
                 name: UsbDevice
+                binding:
+                    canonical: android.hardware.usb.UsbDevice
+                    package: android.hardware.usb
+                    type: UsbDevice
               direction: in
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: pi
               type:
                 name: PendingIntent
+                binding:
+                    canonical: android.app.PendingIntent
+                    package: android.app
+                    type: PendingIntent
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: requestAccessoryPermission
           transaction_code_offset: 17
           params:
             - name: accessory
               type:
                 name: UsbAccessory
+                binding:
+                    canonical: android.hardware.usb.UsbAccessory
+                    package: android.hardware.usb
+                    type: UsbAccessory
               direction: in
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: pi
               type:
                 name: PendingIntent
+                binding:
+                    canonical: android.app.PendingIntent
+                    package: android.app
+                    type: PendingIntent
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: grantDevicePermission
           transaction_code_offset: 18
           params:
             - name: device
               type:
                 name: UsbDevice
+                binding:
+                    canonical: android.hardware.usb.UsbDevice
+                    package: android.hardware.usb
+                    type: UsbDevice
               direction: in
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: grantAccessoryPermission
@@ -562,12 +902,20 @@ interfaces:
             - name: accessory
               type:
                 name: UsbAccessory
+                binding:
+                    canonical: android.hardware.usb.UsbAccessory
+                    package: android.hardware.usb
+                    type: UsbAccessory
               direction: in
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: hasDefaults
@@ -576,41 +924,63 @@ interfaces:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: clearDefaults
           transaction_code_offset: 21
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: isFunctionEnabled
           transaction_code_offset: 22
           params:
             - name: function
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: setCurrentFunctions
           transaction_code_offset: 23
           params:
             - name: functions
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: operationId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: setCurrentFunction
@@ -619,30 +989,44 @@ interfaces:
             - name: function
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: usbDataUnlocked
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: operationId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getCurrentFunctions
           transaction_code_offset: 25
           return_type:
             name: long
+            binding:
+                canonical: long
           annotations:
             - EnforcePermission
         - name: getCurrentUsbSpeed
           transaction_code_offset: 26
           return_type:
             name: int
+            binding:
+                canonical: int
           annotations:
             - EnforcePermission
         - name: getGadgetHalVersion
           transaction_code_offset: 27
           return_type:
             name: int
+            binding:
+                canonical: int
           annotations:
             - EnforcePermission
         - name: setScreenUnlockedFunctions
@@ -651,20 +1035,28 @@ interfaces:
             - name: functions
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: getScreenUnlockedFunctions
           transaction_code_offset: 29
           return_type:
             name: long
+            binding:
+                canonical: long
           annotations:
             - EnforcePermission
         - name: resetUsbGadget
           transaction_code_offset: 30
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: resetUsbPort
@@ -673,55 +1065,89 @@ interfaces:
             - name: portId
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: operationId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: callback
               type:
                 name: IUsbOperationInternal
+                binding:
+                    canonical: android.hardware.usb.IUsbOperationInternal
+                    package: android.hardware.usb
+                    type: IUsbOperationInternal
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: enableUsbData
           transaction_code_offset: 32
           params:
             - name: portId
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: enable
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: operationId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: callback
               type:
                 name: IUsbOperationInternal
+                binding:
+                    canonical: android.hardware.usb.IUsbOperationInternal
+                    package: android.hardware.usb
+                    type: IUsbOperationInternal
               direction: in
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: enableUsbDataWhileDocked
           transaction_code_offset: 33
           params:
             - name: portId
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: operationId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: callback
               type:
                 name: IUsbOperationInternal
+                binding:
+                    canonical: android.hardware.usb.IUsbOperationInternal
+                    package: android.hardware.usb
+                    type: IUsbOperationInternal
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getUsbHalVersion
           transaction_code_offset: 34
           return_type:
             name: int
+            binding:
+                canonical: int
           annotations:
             - EnforcePermission
         - name: getControlFd
@@ -730,16 +1156,26 @@ interfaces:
             - name: function
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: ParcelFileDescriptor
+            binding:
+                canonical: ParcelFileDescriptor
           annotations:
             - EnforcePermission
         - name: getPorts
           transaction_code_offset: 36
           return_type:
             name: List
+            binding:
+                canonical: List
             type_args:
                 - name: ParcelableUsbPort
+                  binding:
+                    canonical: android.hardware.usb.ParcelableUsbPort
+                    package: android.hardware.usb
+                    type: ParcelableUsbPort
           annotations:
             - EnforcePermission
         - name: getPortStatus
@@ -748,18 +1184,28 @@ interfaces:
             - name: portId
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: UsbPortStatus
+            binding:
+                canonical: android.hardware.usb.UsbPortStatus
+                package: android.hardware.usb
+                type: UsbPortStatus
         - name: isModeChangeSupported
           transaction_code_offset: 38
           params:
             - name: portId
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
           annotations:
             - EnforcePermission
         - name: setPortRoles
@@ -768,55 +1214,87 @@ interfaces:
             - name: portId
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: powerRole
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: dataRole
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: enableLimitPowerTransfer
           transaction_code_offset: 40
           params:
             - name: portId
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: limit
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: operationId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: callback
               type:
                 name: IUsbOperationInternal
+                binding:
+                    canonical: android.hardware.usb.IUsbOperationInternal
+                    package: android.hardware.usb
+                    type: IUsbOperationInternal
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: enableContaminantDetection
           transaction_code_offset: 41
           params:
             - name: portId
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: enable
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setUsbDeviceConnectionHandler
           transaction_code_offset: 42
           params:
             - name: usbDeviceConnectionHandler
               type:
                 name: ComponentName
+                binding:
+                    canonical: android.content.ComponentName
+                    package: android.content
+                    type: ComponentName
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: registerForDisplayPortEvents
@@ -825,8 +1303,14 @@ interfaces:
             - name: listener
               type:
                 name: IDisplayPortAltModeInfoListener
+                binding:
+                    canonical: android.hardware.usb.IDisplayPortAltModeInfoListener
+                    package: android.hardware.usb
+                    type: IDisplayPortAltModeInfoListener
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
           annotations:
             - JavaPassthrough
         - name: unregisterForDisplayPortEvents
@@ -835,8 +1319,14 @@ interfaces:
             - name: listener
               type:
                 name: IDisplayPortAltModeInfoListener
+                binding:
+                    canonical: android.hardware.usb.IDisplayPortAltModeInfoListener
+                    package: android.hardware.usb
+                    type: IDisplayPortAltModeInfoListener
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - JavaPassthrough
     - name: IUsbOperationInternal
@@ -849,9 +1339,13 @@ interfaces:
             - name: status
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IUsbSerialReader
       descriptor: android.hardware.usb.IUsbSerialReader
       methods:
@@ -861,30 +1355,52 @@ interfaces:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: String
+            binding:
+                canonical: String
 parcelables:
     - name: AltModeData.DisplayPortAltModeData
       fields:
         - name: partnerSinkStatus
           type:
             name: DisplayPortAltModeStatus
+            binding:
+                canonical: android.hardware.usb.DisplayPortAltModeStatus
+                package: android.hardware.usb
+                type: DisplayPortAltModeStatus
           default_value: DisplayPortAltModeStatus.UNKNOWN
         - name: cableStatus
           type:
             name: DisplayPortAltModeStatus
+            binding:
+                canonical: android.hardware.usb.DisplayPortAltModeStatus
+                package: android.hardware.usb
+                type: DisplayPortAltModeStatus
           default_value: DisplayPortAltModeStatus.UNKNOWN
         - name: pinAssignment
           type:
             name: DisplayPortAltModePinAssignment
+            binding:
+                canonical: android.hardware.usb.DisplayPortAltModePinAssignment
+                package: android.hardware.usb
+                type: DisplayPortAltModePinAssignment
           default_value: DisplayPortAltModePinAssignment.NONE
         - name: hpd
           type:
             name: boolean
+            binding:
+                canonical: boolean
           default_value: "false"
         - name: linkTrainingStatus
           type:
             name: LinkTrainingStatus
+            binding:
+                canonical: android.hardware.usb.LinkTrainingStatus
+                package: android.hardware.usb
+                type: LinkTrainingStatus
           default_value: LinkTrainingStatus.UNKNOWN
       annotations:
         - VintfStability
@@ -921,75 +1437,139 @@ parcelables:
         - name: portName
           type:
             name: String
+            binding:
+                canonical: String
         - name: currentDataRole
           type:
             name: PortDataRole
+            binding:
+                canonical: android.hardware.usb.PortDataRole
+                package: android.hardware.usb
+                type: PortDataRole
           default_value: PortDataRole.NONE
         - name: currentPowerRole
           type:
             name: PortPowerRole
+            binding:
+                canonical: android.hardware.usb.PortPowerRole
+                package: android.hardware.usb
+                type: PortPowerRole
           default_value: PortPowerRole.NONE
         - name: currentMode
           type:
             name: PortMode
+            binding:
+                canonical: android.hardware.usb.PortMode
+                package: android.hardware.usb
+                type: PortMode
           default_value: PortMode.NONE
         - name: canChangeMode
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: canChangeDataRole
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: canChangePowerRole
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: supportedModes
           type:
             name: PortMode
+            binding:
+                canonical: android.hardware.usb.PortMode
+                package: android.hardware.usb
+                type: PortMode
             is_array: true
         - name: supportedContaminantProtectionModes
           type:
             name: ContaminantProtectionMode
+            binding:
+                canonical: android.hardware.usb.ContaminantProtectionMode
+                package: android.hardware.usb
+                type: ContaminantProtectionMode
             is_array: true
         - name: supportsEnableContaminantPresenceProtection
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: contaminantProtectionStatus
           type:
             name: ContaminantProtectionStatus
+            binding:
+                canonical: android.hardware.usb.ContaminantProtectionStatus
+                package: android.hardware.usb
+                type: ContaminantProtectionStatus
           default_value: ContaminantProtectionStatus.NONE
         - name: supportsEnableContaminantPresenceDetection
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: contaminantDetectionStatus
           type:
             name: ContaminantDetectionStatus
+            binding:
+                canonical: android.hardware.usb.ContaminantDetectionStatus
+                package: android.hardware.usb
+                type: ContaminantDetectionStatus
           default_value: ContaminantDetectionStatus.NOT_SUPPORTED
         - name: usbDataStatus
           type:
             name: UsbDataStatus
+            binding:
+                canonical: android.hardware.usb.UsbDataStatus
+                package: android.hardware.usb
+                type: UsbDataStatus
             is_array: true
         - name: powerTransferLimited
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: powerBrickStatus
           type:
             name: PowerBrickStatus
+            binding:
+                canonical: android.hardware.usb.PowerBrickStatus
+                package: android.hardware.usb
+                type: PowerBrickStatus
         - name: supportsComplianceWarnings
           type:
             name: boolean
+            binding:
+                canonical: boolean
           default_value: "false"
         - name: complianceWarnings
           type:
             name: ComplianceWarning
+            binding:
+                canonical: android.hardware.usb.ComplianceWarning
+                package: android.hardware.usb
+                type: ComplianceWarning
             is_array: true
           default_value: '{}'
         - name: plugOrientation
           type:
             name: PlugOrientation
+            binding:
+                canonical: android.hardware.usb.PlugOrientation
+                package: android.hardware.usb
+                type: PlugOrientation
           default_value: PlugOrientation.UNKNOWN
         - name: supportedAltModes
           type:
             name: AltModeData
+            binding:
+                canonical: android.hardware.usb.AltModeData
+                package: android.hardware.usb
+                type: AltModeData
             is_array: true
           default_value: '{}'
       annotations:
@@ -1096,6 +1676,11 @@ parcelables:
           write_method: bool
           condition: mDisplayPortAltModeInfo==null
 enums:
+    - name: AltModeData.Tag
+      backing_type: int
+      values:
+        - name: displayPortAltModeData
+          value: ""
     - name: ComplianceWarning
       backing_type: int
       values:
@@ -1262,6 +1847,15 @@ enums:
           value: "2"
       annotations:
         - VintfStability
+    - name: PortRole.Tag
+      backing_type: int
+      values:
+        - name: powerRole
+          value: ""
+        - name: dataRole
+          value: ""
+        - name: mode
+          value: ""
     - name: PowerBrickStatus
       backing_type: ""
       values:
@@ -1318,8 +1912,13 @@ unions:
         - name: displayPortAltModeData
           type:
             name: DisplayPortAltModeData
+            binding:
+                canonical: android.hardware.usb.AltModeData.DisplayPortAltModeData
+                package: android.hardware.usb
+                type: AltModeData.DisplayPortAltModeData
       nested_types:
         - AltModeData.DisplayPortAltModeData
+        - AltModeData.Tag
       annotations:
         - VintfStability
     - name: PortRole
@@ -1327,12 +1926,26 @@ unions:
         - name: powerRole
           type:
             name: PortPowerRole
+            binding:
+                canonical: android.hardware.usb.PortPowerRole
+                package: android.hardware.usb
+                type: PortPowerRole
           default_value: PortPowerRole.NONE
         - name: dataRole
           type:
             name: PortDataRole
+            binding:
+                canonical: android.hardware.usb.PortDataRole
+                package: android.hardware.usb
+                type: PortDataRole
         - name: mode
           type:
             name: PortMode
+            binding:
+                canonical: android.hardware.usb.PortMode
+                package: android.hardware.usb
+                type: PortMode
+      nested_types:
+        - PortRole.Tag
       annotations:
         - VintfStability

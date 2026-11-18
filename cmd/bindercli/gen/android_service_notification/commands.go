@@ -17,6 +17,7 @@ import (
 	"github.com/AndroidGoLab/binder/cmd/bindercli/output"
 	"github.com/spf13/cobra"
 
+	"github.com/AndroidGoLab/binder/android/app/types"
 	"github.com/AndroidGoLab/binder/android/net"
 	os2 "github.com/AndroidGoLab/binder/android/os"
 	"github.com/AndroidGoLab/binder/android/service/notification"
@@ -256,6 +257,9 @@ func newCmdAndroidServiceNotificationINotificationListener() *cobra.Command {
 	cmd.AddCommand(newCmdAndroidServiceNotificationINotificationListener_OnNotificationRankingUpdate())
 	cmd.AddCommand(newCmdAndroidServiceNotificationINotificationListener_OnListenerHintsChanged())
 	cmd.AddCommand(newCmdAndroidServiceNotificationINotificationListener_OnInterruptionFilterChanged())
+	cmd.AddCommand(newCmdAndroidServiceNotificationINotificationListener_OnNotificationChannelModification())
+	cmd.AddCommand(newCmdAndroidServiceNotificationINotificationListener_OnNotificationChannelGroupModification())
+	cmd.AddCommand(newCmdAndroidServiceNotificationINotificationListener_OnNotificationEnqueuedWithChannel())
 	cmd.AddCommand(newCmdAndroidServiceNotificationINotificationListener_OnNotificationSnoozedUntilContext())
 	cmd.AddCommand(newCmdAndroidServiceNotificationINotificationListener_OnNotificationsSeen())
 	cmd.AddCommand(newCmdAndroidServiceNotificationINotificationListener_OnPanelRevealed())
@@ -264,6 +268,7 @@ func newCmdAndroidServiceNotificationINotificationListener() *cobra.Command {
 	cmd.AddCommand(newCmdAndroidServiceNotificationINotificationListener_OnNotificationExpansionChanged())
 	cmd.AddCommand(newCmdAndroidServiceNotificationINotificationListener_OnNotificationDirectReply())
 	cmd.AddCommand(newCmdAndroidServiceNotificationINotificationListener_OnSuggestedReplySent())
+	cmd.AddCommand(newCmdAndroidServiceNotificationINotificationListener_OnActionClicked())
 	cmd.AddCommand(newCmdAndroidServiceNotificationINotificationListener_OnNotificationClicked())
 	cmd.AddCommand(newCmdAndroidServiceNotificationINotificationListener_OnAllowedAdjustmentsChanged())
 	cmd.AddCommand(newCmdAndroidServiceNotificationINotificationListener_OnNotificationFeedbackReceived())
@@ -630,6 +635,187 @@ func newCmdAndroidServiceNotificationINotificationListener_OnInterruptionFilterC
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 	cmd.Flags().Int32("interruptionFilter", 0, "interruptionFilter (int32)")
 	_ = cmd.MarkFlagRequired("interruptionFilter")
+
+	return cmd
+}
+
+func newCmdAndroidServiceNotificationINotificationListener_OnNotificationChannelModification() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-notification-channel-modification",
+		Short: "Call OnNotificationChannelModification(pkgName string, user UserHandle, channel NotificationChannel, modificationType int32)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.service.notification.INotificationListener")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := notification.NewNotificationListenerProxy(svc)
+
+			flagPkgName, err := cmd.Flags().GetString("pkgName")
+			if err != nil {
+				return fmt.Errorf("reading flag pkgName: %w", err)
+			}
+
+			var flagUser os2.UserHandle
+
+			var flagChannel types.NotificationChannel
+
+			flagModificationType, err := cmd.Flags().GetInt32("modificationType")
+			if err != nil {
+				return fmt.Errorf("reading flag modificationType: %w", err)
+			}
+
+			err = svcProxy.OnNotificationChannelModification(ctx, flagPkgName, flagUser, flagChannel, flagModificationType)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("pkgName", "", "pkgName (string)")
+	_ = cmd.MarkFlagRequired("pkgName")
+	cmd.Flags().Int32("modificationType", 0, "modificationType (int32)")
+	_ = cmd.MarkFlagRequired("modificationType")
+
+	return cmd
+}
+
+func newCmdAndroidServiceNotificationINotificationListener_OnNotificationChannelGroupModification() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-notification-channel-group-modification",
+		Short: "Call OnNotificationChannelGroupModification(pkgName string, user UserHandle, group NotificationChannelGroup, modificationType int32)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.service.notification.INotificationListener")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := notification.NewNotificationListenerProxy(svc)
+
+			flagPkgName, err := cmd.Flags().GetString("pkgName")
+			if err != nil {
+				return fmt.Errorf("reading flag pkgName: %w", err)
+			}
+
+			var flagUser os2.UserHandle
+
+			var flagGroup types.NotificationChannelGroup
+
+			flagModificationType, err := cmd.Flags().GetInt32("modificationType")
+			if err != nil {
+				return fmt.Errorf("reading flag modificationType: %w", err)
+			}
+
+			err = svcProxy.OnNotificationChannelGroupModification(ctx, flagPkgName, flagUser, flagGroup, flagModificationType)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("pkgName", "", "pkgName (string)")
+	_ = cmd.MarkFlagRequired("pkgName")
+	cmd.Flags().Int32("modificationType", 0, "modificationType (int32)")
+	_ = cmd.MarkFlagRequired("modificationType")
+
+	return cmd
+}
+
+func newCmdAndroidServiceNotificationINotificationListener_OnNotificationEnqueuedWithChannel() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-notification-enqueued-with-channel",
+		Short: "Call OnNotificationEnqueuedWithChannel(notificationHolder IStatusBarNotificationHolder, channel NotificationChannel, update NotificationRankingUpdate)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.service.notification.INotificationListener")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := notification.NewNotificationListenerProxy(svc)
+
+			flagNotificationHolderName, err := cmd.Flags().GetString("notificationHolder")
+			if err != nil {
+				return fmt.Errorf("reading flag notificationHolder: %w", err)
+			}
+			flagNotificationHolderBinder, err := conn.GetService(ctx, flagNotificationHolderName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for notificationHolder: %w", flagNotificationHolderName, err)
+			}
+			var flagNotificationHolder notification.IStatusBarNotificationHolder = notification.NewStatusBarNotificationHolderProxy(flagNotificationHolderBinder)
+
+			var flagChannel types.NotificationChannel
+
+			var flagUpdate notification.NotificationRankingUpdate
+
+			err = svcProxy.OnNotificationEnqueuedWithChannel(ctx, flagNotificationHolder, flagChannel, flagUpdate)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("notificationHolder", "", "notificationHolder (service name for IStatusBarNotificationHolder)")
+	_ = cmd.MarkFlagRequired("notificationHolder")
 
 	return cmd
 }
@@ -1072,6 +1258,65 @@ func newCmdAndroidServiceNotificationINotificationListener_OnSuggestedReplySent(
 	_ = cmd.MarkFlagRequired("key")
 	cmd.Flags().String("reply", "", "reply (string)")
 	_ = cmd.MarkFlagRequired("reply")
+	cmd.Flags().Int32("source", 0, "source (int32)")
+	_ = cmd.MarkFlagRequired("source")
+
+	return cmd
+}
+
+func newCmdAndroidServiceNotificationINotificationListener_OnActionClicked() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-action-clicked",
+		Short: "Call OnActionClicked(key string, action NotificationAction, source int32)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.service.notification.INotificationListener")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := notification.NewNotificationListenerProxy(svc)
+
+			flagKey, err := cmd.Flags().GetString("key")
+			if err != nil {
+				return fmt.Errorf("reading flag key: %w", err)
+			}
+
+			var flagAction types.NotificationAction
+
+			flagSource, err := cmd.Flags().GetInt32("source")
+			if err != nil {
+				return fmt.Errorf("reading flag source: %w", err)
+			}
+
+			err = svcProxy.OnActionClicked(ctx, flagKey, flagAction, flagSource)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("key", "", "key (string)")
+	_ = cmd.MarkFlagRequired("key")
 	cmd.Flags().Int32("source", 0, "source (int32)")
 	_ = cmd.MarkFlagRequired("source")
 

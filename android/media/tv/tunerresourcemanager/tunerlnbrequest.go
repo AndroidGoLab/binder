@@ -1,6 +1,7 @@
 package tunerresourcemanager
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -13,6 +14,7 @@ type TunerLnbRequest struct {
 var _ parcel.Parcelable = (*TunerLnbRequest)(nil)
 
 func (s *TunerLnbRequest) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

@@ -268,6 +268,10 @@ func (p *JobCallbackProxy) DequeueWork(
 ) (JobWorkItem, error) {
 	var _result JobWorkItem
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIJobCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIJobCallback, MethodIJobCallbackDequeueWork)
@@ -296,6 +300,11 @@ func (p *JobCallbackProxy) DequeueWork(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -310,6 +319,7 @@ func (p *JobCallbackProxy) DequeueWork(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -361,6 +371,7 @@ func (p *JobCallbackProxy) CompleteWork(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -418,6 +429,10 @@ func (p *JobCallbackProxy) UpdateEstimatedNetworkBytes(
 	uploadBytes int64,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIJobCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIJobCallback, MethodIJobCallbackUpdateEstimatedNetworkBytes)
@@ -430,7 +445,7 @@ func (p *JobCallbackProxy) UpdateEstimatedNetworkBytes(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(jobId)
 		_data.WriteInt32(1)
-		if _err := item.MarshalParcel(_data); _err != nil {
+		if _err := item.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt64(downloadBytes)
@@ -443,7 +458,7 @@ func (p *JobCallbackProxy) UpdateEstimatedNetworkBytes(
 				_data.WriteInt32(jobId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := item.MarshalParcel(_data); _err != nil {
+				if _err := item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
@@ -464,6 +479,11 @@ func (p *JobCallbackProxy) UpdateEstimatedNetworkBytes(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -480,6 +500,10 @@ func (p *JobCallbackProxy) UpdateTransferredNetworkBytes(
 	transferredUploadBytes int64,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIJobCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIJobCallback, MethodIJobCallbackUpdateTransferredNetworkBytes)
@@ -492,7 +516,7 @@ func (p *JobCallbackProxy) UpdateTransferredNetworkBytes(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(jobId)
 		_data.WriteInt32(1)
-		if _err := item.MarshalParcel(_data); _err != nil {
+		if _err := item.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt64(transferredDownloadBytes)
@@ -505,7 +529,7 @@ func (p *JobCallbackProxy) UpdateTransferredNetworkBytes(
 				_data.WriteInt32(jobId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := item.MarshalParcel(_data); _err != nil {
+				if _err := item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
@@ -526,6 +550,11 @@ func (p *JobCallbackProxy) UpdateTransferredNetworkBytes(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -542,6 +571,10 @@ func (p *JobCallbackProxy) SetNotification(
 	jobEndNotificationPolicy int32,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIJobCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIJobCallback, MethodIJobCallbackSetNotification)
@@ -555,7 +588,7 @@ func (p *JobCallbackProxy) SetNotification(
 		_data.WriteInt32(jobId)
 		_data.WriteInt32(notificationId)
 		_data.WriteInt32(1)
-		if _err := notification.MarshalParcel(_data); _err != nil {
+		if _err := notification.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(jobEndNotificationPolicy)
@@ -569,7 +602,7 @@ func (p *JobCallbackProxy) SetNotification(
 				_data.WriteInt32(notificationId)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := notification.MarshalParcel(_data); _err != nil {
+				if _err := notification.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 3:
@@ -588,6 +621,11 @@ func (p *JobCallbackProxy) SetNotification(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -702,15 +740,26 @@ func (s *JobCallbackStub) OnTransaction(
 		}
 		_result, _err := s.Impl.DequeueWork(ctx, _arg_jobId)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIJobCallbackCompleteWork:
 		_arg_jobId, _err := _data.ReadInt32()
@@ -774,11 +823,22 @@ func (s *JobCallbackStub) OnTransaction(
 		}
 		_err = s.Impl.UpdateEstimatedNetworkBytes(ctx, _arg_jobId, _arg_item, _arg_downloadBytes, _arg_uploadBytes)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIJobCallbackUpdateTransferredNetworkBytes:
 		_arg_jobId, _err := _data.ReadInt32()
@@ -807,11 +867,22 @@ func (s *JobCallbackStub) OnTransaction(
 		}
 		_err = s.Impl.UpdateTransferredNetworkBytes(ctx, _arg_jobId, _arg_item, _arg_transferredDownloadBytes, _arg_transferredUploadBytes)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIJobCallbackSetNotification:
 		_arg_jobId, _err := _data.ReadInt32()
@@ -840,11 +911,22 @@ func (s *JobCallbackStub) OnTransaction(
 		}
 		_err = s.Impl.SetNotification(ctx, _arg_jobId, _arg_notificationId, _arg_notification, _arg_jobEndNotificationPolicy)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

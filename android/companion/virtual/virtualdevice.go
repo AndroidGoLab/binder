@@ -1,6 +1,7 @@
 package virtual
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,9 +16,12 @@ type VirtualDevice struct {
 var _ parcel.Parcelable = (*VirtualDevice)(nil)
 
 func (s *VirtualDevice) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
-	p.WriteNullStrongBinder() // null AsBinder()
+	if _err := p.WriteBinderReference(ctx, parcel.BinderReference{}); _err != nil {
+		return _err
+	}
 	p.WriteInt32(s.Id)
 	p.WriteString(s.PersistentId)
 	p.WriteString(s.Name)
@@ -29,7 +33,7 @@ func (s *VirtualDevice) UnmarshalParcel(
 	p *parcel.Parcel,
 ) error {
 	var _err error
-	if _, _, _binderErr := p.ReadNullableStrongBinder(); _binderErr != nil {
+	if _, _binderErr := p.ReadBinderReference(); _binderErr != nil {
 		return _binderErr
 	}
 	s.Id, _err = p.ReadInt32()

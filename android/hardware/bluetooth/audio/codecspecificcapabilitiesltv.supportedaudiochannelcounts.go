@@ -1,6 +1,7 @@
 package audio
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -24,6 +25,7 @@ const (
 var _ parcel.Parcelable = (*CodecSpecificCapabilitiesLtvSupportedAudioChannelCounts)(nil)
 
 func (s *CodecSpecificCapabilitiesLtvSupportedAudioChannelCounts) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

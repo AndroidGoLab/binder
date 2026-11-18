@@ -102,6 +102,10 @@ func (p *ImageCaptureExtenderImplProxy) OnInit(
 	cameraCharacteristics impl.CameraMetadataNative,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImageCaptureExtenderImpl)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplOnInit)
@@ -111,10 +115,12 @@ func (p *ImageCaptureExtenderImplProxy) OnInit(
 		"Landroid/hardware/camera2/impl/CameraMetadataNative;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteString16(cameraId)
 		_data.WriteInt32(1)
-		if _err := cameraCharacteristics.MarshalParcel(_data); _err != nil {
+		if _err := cameraCharacteristics.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -122,12 +128,14 @@ func (p *ImageCaptureExtenderImplProxy) OnInit(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteString16(cameraId)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := cameraCharacteristics.MarshalParcel(_data); _err != nil {
+				if _err := cameraCharacteristics.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -144,6 +152,11 @@ func (p *ImageCaptureExtenderImplProxy) OnInit(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -157,6 +170,10 @@ func (p *ImageCaptureExtenderImplProxy) OnDeInit(
 	token binder.IBinder,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImageCaptureExtenderImpl)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImageCaptureExtenderImpl, MethodIImageCaptureExtenderImplOnDeInit)
@@ -164,13 +181,17 @@ func (p *ImageCaptureExtenderImplProxy) OnDeInit(
 		"Landroid/os/IBinder;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -185,6 +206,11 @@ func (p *ImageCaptureExtenderImplProxy) OnDeInit(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -225,6 +251,7 @@ func (p *ImageCaptureExtenderImplProxy) OnPresetSession(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -260,6 +287,7 @@ func (p *ImageCaptureExtenderImplProxy) OnEnableSession(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -295,6 +323,7 @@ func (p *ImageCaptureExtenderImplProxy) OnDisableSession(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -325,6 +354,7 @@ func (p *ImageCaptureExtenderImplProxy) GetSessionType(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -345,7 +375,7 @@ func (p *ImageCaptureExtenderImplProxy) IsExtensionAvailable(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(cameraId)
 		_data.WriteInt32(1)
-		if _err := chars.MarshalParcel(_data); _err != nil {
+		if _err := chars.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -356,7 +386,7 @@ func (p *ImageCaptureExtenderImplProxy) IsExtensionAvailable(
 				_data.WriteString16(cameraId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := chars.MarshalParcel(_data); _err != nil {
+				if _err := chars.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -382,6 +412,7 @@ func (p *ImageCaptureExtenderImplProxy) IsExtensionAvailable(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -401,7 +432,7 @@ func (p *ImageCaptureExtenderImplProxy) Init(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(cameraId)
 		_data.WriteInt32(1)
-		if _err := chars.MarshalParcel(_data); _err != nil {
+		if _err := chars.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -412,7 +443,7 @@ func (p *ImageCaptureExtenderImplProxy) Init(
 				_data.WriteString16(cameraId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := chars.MarshalParcel(_data); _err != nil {
+				if _err := chars.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -442,6 +473,10 @@ func (p *ImageCaptureExtenderImplProxy) GetCaptureProcessor(
 ) (ICaptureProcessorImpl, error) {
 	var _result ICaptureProcessorImpl
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImageCaptureExtenderImpl)
 
@@ -455,16 +490,24 @@ func (p *ImageCaptureExtenderImplProxy) GetCaptureProcessor(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
 
-	_handle, _err := _reply.ReadStrongBinder()
+	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
 		return _result, _err
 	}
-	_result = NewCaptureProcessorImplProxy(binder.NewProxyBinder(p.Remote.Transport(), p.Remote.Identity(), _handle))
+	if _binder != nil {
+		_result = NewCaptureProcessorImplProxy(_binder)
+	}
+
 	return _result, nil
 }
 
@@ -513,6 +556,7 @@ func (p *ImageCaptureExtenderImplProxy) GetCaptureStages(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -543,6 +587,7 @@ func (p *ImageCaptureExtenderImplProxy) GetMaxCaptureStage(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -591,6 +636,7 @@ func (p *ImageCaptureExtenderImplProxy) GetSupportedResolutions(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -608,7 +654,7 @@ func (p *ImageCaptureExtenderImplProxy) GetSupportedPostviewResolutions(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := captureSize.MarshalParcel(_data); _err != nil {
+		if _err := captureSize.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -617,7 +663,7 @@ func (p *ImageCaptureExtenderImplProxy) GetSupportedPostviewResolutions(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := captureSize.MarshalParcel(_data); _err != nil {
+				if _err := captureSize.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -661,6 +707,7 @@ func (p *ImageCaptureExtenderImplProxy) GetSupportedPostviewResolutions(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -678,7 +725,7 @@ func (p *ImageCaptureExtenderImplProxy) GetEstimatedCaptureLatencyRange(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := outputSize.MarshalParcel(_data); _err != nil {
+		if _err := outputSize.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -687,7 +734,7 @@ func (p *ImageCaptureExtenderImplProxy) GetEstimatedCaptureLatencyRange(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := outputSize.MarshalParcel(_data); _err != nil {
+				if _err := outputSize.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -718,6 +765,7 @@ func (p *ImageCaptureExtenderImplProxy) GetEstimatedCaptureLatencyRange(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -753,6 +801,7 @@ func (p *ImageCaptureExtenderImplProxy) GetAvailableCaptureRequestKeys(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -788,6 +837,7 @@ func (p *ImageCaptureExtenderImplProxy) GetAvailableCaptureResultKeys(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -818,6 +868,7 @@ func (p *ImageCaptureExtenderImplProxy) IsCaptureProcessProgressAvailable(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -853,6 +904,7 @@ func (p *ImageCaptureExtenderImplProxy) GetRealtimeCaptureLatency(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -883,6 +935,7 @@ func (p *ImageCaptureExtenderImplProxy) IsPostviewAvailable(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -912,11 +965,11 @@ func (s *ImageCaptureExtenderImplStub) OnTransaction(
 	case TransactionIImageCaptureExtenderImplOnInit:
 		var _arg_token binder.IBinder
 		{
-			_tokenHandle, _err := _data.ReadStrongBinder()
+			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_token = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _tokenHandle)
+			_arg_token = _tokenBinder
 		}
 		_arg_cameraId, _err := _data.ReadString16()
 		if _err != nil {
@@ -936,28 +989,50 @@ func (s *ImageCaptureExtenderImplStub) OnTransaction(
 		}
 		_err = s.Impl.OnInit(ctx, _arg_token, _arg_cameraId, _arg_cameraCharacteristics)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIImageCaptureExtenderImplOnDeInit:
 		var _arg_token binder.IBinder
 		{
-			_tokenHandle, _err := _data.ReadStrongBinder()
+			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_token = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _tokenHandle)
+			_arg_token = _tokenBinder
 		}
 		_err := s.Impl.OnDeInit(ctx, _arg_token)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIImageCaptureExtenderImplOnPresetSession:
 		_result, _err := s.Impl.OnPresetSession(ctx)
@@ -968,7 +1043,7 @@ func (s *ImageCaptureExtenderImplStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -981,7 +1056,7 @@ func (s *ImageCaptureExtenderImplStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -994,7 +1069,7 @@ func (s *ImageCaptureExtenderImplStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -1062,12 +1137,25 @@ func (s *ImageCaptureExtenderImplStub) OnTransaction(
 	case TransactionIImageCaptureExtenderImplGetCaptureProcessor:
 		_result, _err := s.Impl.GetCaptureProcessor(ctx)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		binder.WriteBinderToParcel(ctx, _reply, _result.AsBinder(), s.Transport)
+		if _err := binder.WriteBinderToParcel(ctx, _reply, binder.InterfaceBinder(_result), s.Transport); _err != nil {
+			return nil, _err
+		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIImageCaptureExtenderImplGetCaptureStages:
 		_result, _err := s.Impl.GetCaptureStages(ctx)
@@ -1083,7 +1171,7 @@ func (s *ImageCaptureExtenderImplStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -1113,7 +1201,7 @@ func (s *ImageCaptureExtenderImplStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -1145,7 +1233,7 @@ func (s *ImageCaptureExtenderImplStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -1172,7 +1260,7 @@ func (s *ImageCaptureExtenderImplStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -1185,7 +1273,7 @@ func (s *ImageCaptureExtenderImplStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -1198,7 +1286,7 @@ func (s *ImageCaptureExtenderImplStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -1221,7 +1309,7 @@ func (s *ImageCaptureExtenderImplStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil

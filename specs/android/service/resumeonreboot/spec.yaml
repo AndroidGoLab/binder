@@ -13,18 +13,28 @@ interfaces:
             - name: unwrappedBlob
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: lifeTimeInMillis
               type:
                 name: long
+                binding:
+                    canonical: long
               direction: in
             - name: resultCallback
               type:
                 name: RemoteCallback
+                binding:
+                    canonical: android.os.RemoteCallback
+                    package: android.os
+                    type: RemoteCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: unwrap
           transaction_code_offset: 1
           oneway: true
@@ -32,11 +42,19 @@ interfaces:
             - name: wrappedBlob
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: resultCallback
               type:
                 name: RemoteCallback
+                binding:
+                    canonical: android.os.RemoteCallback
+                    package: android.os
+                    type: RemoteCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void

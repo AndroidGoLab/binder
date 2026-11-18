@@ -1,6 +1,7 @@
 package widget
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -12,6 +13,7 @@ type RemoteViewsDrawInstructions struct {
 var _ parcel.Parcelable = (*RemoteViewsDrawInstructions)(nil)
 
 func (s *RemoteViewsDrawInstructions) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

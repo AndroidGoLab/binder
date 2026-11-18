@@ -83,6 +83,10 @@ func (p *AlarmManagerProxy) Set(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAlarmManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAlarmManager, MethodIAlarmManagerSet)
@@ -97,7 +101,7 @@ func (p *AlarmManagerProxy) Set(
 		"Landroid/app/IAlarmListener;",
 		"Ljava/lang/String;",
 		"Landroid/os/WorkSource;",
-		"LAlarmManager/AlarmClockInfo;",
+		"Landroid/app/AlarmManager$AlarmClockInfo;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(_identity.PackageName)
@@ -107,17 +111,19 @@ func (p *AlarmManagerProxy) Set(
 		_data.WriteInt64(interval)
 		_data.WriteInt32(flags)
 		_data.WriteInt32(1)
-		if _err := operation.MarshalParcel(_data); _err != nil {
+		if _err := operation.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteString16(listenerTag)
 		_data.WriteInt32(1)
-		if _err := workSource.MarshalParcel(_data); _err != nil {
+		if _err := workSource.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := alarmClock.MarshalParcel(_data); _err != nil {
+		if _err := alarmClock.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -138,21 +144,23 @@ func (p *AlarmManagerProxy) Set(
 				_data.WriteInt32(flags)
 			case 6:
 				_data.WriteInt32(1)
-				if _err := operation.MarshalParcel(_data); _err != nil {
+				if _err := operation.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 7:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 8:
 				_data.WriteString16(listenerTag)
 			case 9:
 				_data.WriteInt32(1)
-				if _err := workSource.MarshalParcel(_data); _err != nil {
+				if _err := workSource.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 10:
 				_data.WriteInt32(1)
-				if _err := alarmClock.MarshalParcel(_data); _err != nil {
+				if _err := alarmClock.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -169,6 +177,11 @@ func (p *AlarmManagerProxy) Set(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -220,6 +233,7 @@ func (p *AlarmManagerProxy) SetTime(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -270,6 +284,10 @@ func (p *AlarmManagerProxy) Remove(
 	listener IAlarmListener,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAlarmManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAlarmManager, MethodIAlarmManagerRemove)
@@ -279,21 +297,25 @@ func (p *AlarmManagerProxy) Remove(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := operation.MarshalParcel(_data); _err != nil {
+		if _err := operation.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := operation.MarshalParcel(_data); _err != nil {
+				if _err := operation.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -308,6 +330,11 @@ func (p *AlarmManagerProxy) Remove(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -384,6 +411,7 @@ func (p *AlarmManagerProxy) GetNextWakeFromIdleTime(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -435,6 +463,7 @@ func (p *AlarmManagerProxy) GetNextAlarmClock(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -481,6 +510,7 @@ func (p *AlarmManagerProxy) CanScheduleExactAlarms(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -532,6 +562,7 @@ func (p *AlarmManagerProxy) HasScheduleExactAlarm(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -562,6 +593,7 @@ func (p *AlarmManagerProxy) GetConfigVersion(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -626,11 +658,13 @@ func (s *AlarmManagerStub) OnTransaction(
 		}
 		var _arg_listener IAlarmListener
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = NewAlarmListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = NewAlarmListenerProxy(_listenerBinder)
+			}
 		}
 		_arg_listenerTag, _err := _data.ReadString16()
 		if _err != nil {
@@ -662,11 +696,22 @@ func (s *AlarmManagerStub) OnTransaction(
 		}
 		_err = s.Impl.Set(ctx, _arg_type_, _arg_triggerAtTime, _arg_windowLength, _arg_interval, _arg_flags, _arg_operation, _arg_listener, _arg_listenerTag, _arg_workSource, _arg_alarmClock)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIAlarmManagerSetTime:
 		_arg_millis, _err := _data.ReadInt64()
@@ -710,19 +755,32 @@ func (s *AlarmManagerStub) OnTransaction(
 		}
 		var _arg_listener IAlarmListener
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = NewAlarmListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = NewAlarmListenerProxy(_listenerBinder)
+			}
 		}
 		_err := s.Impl.Remove(ctx, _arg_operation, _arg_listener)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIAlarmManagerRemoveAll:
 		_arg_packageName, _err := _data.ReadString16()
@@ -759,7 +817,7 @@ func (s *AlarmManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil

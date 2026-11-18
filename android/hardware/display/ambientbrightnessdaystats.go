@@ -1,6 +1,7 @@
 package display
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -12,6 +13,7 @@ type AmbientBrightnessDayStats struct {
 var _ parcel.Parcelable = (*AmbientBrightnessDayStats)(nil)
 
 func (s *AmbientBrightnessDayStats) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteString16("") // placeholder ToString()

@@ -1,6 +1,7 @@
 package media
 
 import (
+	"context"
 	common "github.com/AndroidGoLab/binder/android/media/audio/common"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -23,22 +24,23 @@ type AudioIoDescriptor struct {
 var _ parcel.Parcelable = (*AudioIoDescriptor)(nil)
 
 func (s *AudioIoDescriptor) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(s.IoHandle)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.Patch.MarshalParcel(p); _err != nil {
+	if _err := s.Patch.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteBool(s.IsInput)
 	p.WriteInt32(s.SamplingRate)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.Format.MarshalParcel(p); _err != nil {
+	if _err := s.Format.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.ChannelMask.MarshalParcel(p); _err != nil {
+	if _err := s.ChannelMask.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt64(s.FrameCount)

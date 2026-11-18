@@ -91,6 +91,10 @@ func (p *UserSwitchObserverProxy) OnUserSwitching(
 	reply os.IRemoteCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIUserSwitchObserver)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUserSwitchObserver, MethodIUserSwitchObserverOnUserSwitching)
@@ -100,7 +104,9 @@ func (p *UserSwitchObserverProxy) OnUserSwitching(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(newUserId)
-		binder.WriteBinderToParcel(ctx, _data, reply.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(reply), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -108,7 +114,9 @@ func (p *UserSwitchObserverProxy) OnUserSwitching(
 			case 0:
 				_data.WriteInt32(newUserId)
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, reply.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(reply), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -255,11 +263,13 @@ func (s *UserSwitchObserverStub) OnTransaction(
 		}
 		var _arg_reply os.IRemoteCallback
 		{
-			_replyHandle, _err := _data.ReadStrongBinder()
+			_replyBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_reply = os.NewRemoteCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _replyHandle))
+			if _replyBinder != nil {
+				_arg_reply = os.NewRemoteCallbackProxy(_replyBinder)
+			}
 		}
 		_err = s.Impl.OnUserSwitching(ctx, _arg_newUserId, _arg_reply)
 		return nil, _err

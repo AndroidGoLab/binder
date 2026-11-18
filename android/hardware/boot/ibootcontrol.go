@@ -102,6 +102,7 @@ func (p *BootControlProxy) GetActiveBootSlot(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -132,6 +133,7 @@ func (p *BootControlProxy) GetCurrentSlot(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -162,6 +164,7 @@ func (p *BootControlProxy) GetNumberSlots(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -193,6 +196,7 @@ func (p *BootControlProxy) GetSnapshotMergeStatus(
 		return _result, _err
 	}
 	_result = MergeStatus(_raw)
+
 	return _result, nil
 }
 
@@ -239,6 +243,7 @@ func (p *BootControlProxy) GetSuffix(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -285,6 +290,7 @@ func (p *BootControlProxy) IsSlotBootable(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -331,6 +337,7 @@ func (p *BootControlProxy) IsSlotMarkedSuccessful(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 

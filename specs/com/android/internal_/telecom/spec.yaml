@@ -13,122 +13,206 @@ interfaces:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: callback
               type:
                 name: ResultReceiver
+                binding:
+                    canonical: android.os.ResultReceiver
+                    package: android.os
+                    type: ResultReceiver
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: answer
           transaction_code_offset: 1
           params:
             - name: videoState
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: callback
               type:
                 name: ResultReceiver
+                binding:
+                    canonical: android.os.ResultReceiver
+                    package: android.os
+                    type: ResultReceiver
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setInactive
           transaction_code_offset: 2
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: callback
               type:
                 name: ResultReceiver
+                binding:
+                    canonical: android.os.ResultReceiver
+                    package: android.os
+                    type: ResultReceiver
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: disconnect
           transaction_code_offset: 3
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: disconnectCause
               type:
                 name: DisconnectCause
+                binding:
+                    canonical: android.telecom.DisconnectCause
+                    package: android.telecom
+                    type: DisconnectCause
               direction: in
             - name: callback
               type:
                 name: ResultReceiver
+                binding:
+                    canonical: android.os.ResultReceiver
+                    package: android.os
+                    type: ResultReceiver
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: startCallStreaming
           transaction_code_offset: 4
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: callback
               type:
                 name: ResultReceiver
+                binding:
+                    canonical: android.os.ResultReceiver
+                    package: android.os
+                    type: ResultReceiver
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: requestCallEndpointChange
           transaction_code_offset: 5
           params:
             - name: callEndpoint
               type:
                 name: CallEndpoint
+                binding:
+                    canonical: android.telecom.CallEndpoint
+                    package: android.telecom
+                    type: CallEndpoint
               direction: in
             - name: callback
               type:
                 name: ResultReceiver
+                binding:
+                    canonical: android.os.ResultReceiver
+                    package: android.os
+                    type: ResultReceiver
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setMuteState
           transaction_code_offset: 6
           params:
             - name: isMuted
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: callback
               type:
                 name: ResultReceiver
+                binding:
+                    canonical: android.os.ResultReceiver
+                    package: android.os
+                    type: ResultReceiver
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: sendEvent
           transaction_code_offset: 7
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: event
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: extras
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: requestVideoState
           transaction_code_offset: 8
           params:
             - name: videoState
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: callback
               type:
                 name: ResultReceiver
+                binding:
+                    canonical: android.os.ResultReceiver
+                    package: android.os
+                    type: ResultReceiver
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: ICallDiagnosticService
       descriptor: com.android.internal.telecom.ICallDiagnosticService
       oneway: true
@@ -139,95 +223,153 @@ interfaces:
             - name: adapter
               type:
                 name: ICallDiagnosticServiceAdapter
+                binding:
+                    canonical: com.android.internal.telecom.ICallDiagnosticServiceAdapter
+                    package: com.android.internal.telecom
+                    type: ICallDiagnosticServiceAdapter
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: initializeDiagnosticCall
           transaction_code_offset: 1
           params:
             - name: call
               type:
                 name: ParcelableCall
+                binding:
+                    canonical: android.telecom.ParcelableCall
+                    package: android.telecom
+                    type: ParcelableCall
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: updateCall
           transaction_code_offset: 2
           params:
             - name: call
               type:
                 name: ParcelableCall
+                binding:
+                    canonical: android.telecom.ParcelableCall
+                    package: android.telecom
+                    type: ParcelableCall
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: updateCallAudioState
           transaction_code_offset: 3
           params:
             - name: callAudioState
               type:
                 name: CallAudioState
+                binding:
+                    canonical: android.telecom.CallAudioState
+                    package: android.telecom
+                    type: CallAudioState
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: removeDiagnosticCall
           transaction_code_offset: 4
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: receiveDeviceToDeviceMessage
           transaction_code_offset: 5
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: message
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: value
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: callQualityChanged
           transaction_code_offset: 6
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: callQuality
               type:
                 name: CallQuality
+                binding:
+                    canonical: android.telephony.CallQuality
+                    package: android.telephony
+                    type: CallQuality
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: receiveBluetoothCallQualityReport
           transaction_code_offset: 7
           params:
             - name: qualityReport
               type:
                 name: BluetoothCallQualityReport
+                binding:
+                    canonical: android.telecom.BluetoothCallQualityReport
+                    package: android.telecom
+                    type: BluetoothCallQualityReport
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: notifyCallDisconnected
           transaction_code_offset: 8
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: disconnectCause
               type:
                 name: DisconnectCause
+                binding:
+                    canonical: android.telecom.DisconnectCause
+                    package: android.telecom
+                    type: DisconnectCause
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: ICallDiagnosticServiceAdapter
       descriptor: com.android.internal.telecom.ICallDiagnosticServiceAdapter
       oneway: true
@@ -238,56 +380,84 @@ interfaces:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: messageId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: message
               type:
                 name: CharSequence
+                binding:
+                    canonical: CharSequence
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: clearDiagnosticMessage
           transaction_code_offset: 1
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: messageId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: sendDeviceToDeviceMessage
           transaction_code_offset: 2
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: message
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: value
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: overrideDisconnectMessage
           transaction_code_offset: 3
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: message
               type:
                 name: CharSequence
+                binding:
+                    canonical: CharSequence
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: ICallEventCallback
       descriptor: com.android.internal.telecom.ICallEventCallback
       oneway: true
@@ -298,168 +468,278 @@ interfaces:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: resultCode
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: callControl
               type:
                 name: ICallControl
+                binding:
+                    canonical: com.android.internal.telecom.ICallControl
+                    package: com.android.internal.telecom
+                    type: ICallControl
               direction: in
             - name: exception
               type:
                 name: CallException
+                binding:
+                    canonical: android.telecom.CallException
+                    package: android.telecom
+                    type: CallException
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onSetActive
           transaction_code_offset: 1
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: callback
               type:
                 name: ResultReceiver
+                binding:
+                    canonical: android.os.ResultReceiver
+                    package: android.os
+                    type: ResultReceiver
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onSetInactive
           transaction_code_offset: 2
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: callback
               type:
                 name: ResultReceiver
+                binding:
+                    canonical: android.os.ResultReceiver
+                    package: android.os
+                    type: ResultReceiver
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onAnswer
           transaction_code_offset: 3
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: videoState
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: callback
               type:
                 name: ResultReceiver
+                binding:
+                    canonical: android.os.ResultReceiver
+                    package: android.os
+                    type: ResultReceiver
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onDisconnect
           transaction_code_offset: 4
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: cause
               type:
                 name: DisconnectCause
+                binding:
+                    canonical: android.telecom.DisconnectCause
+                    package: android.telecom
+                    type: DisconnectCause
               direction: in
             - name: callback
               type:
                 name: ResultReceiver
+                binding:
+                    canonical: android.os.ResultReceiver
+                    package: android.os
+                    type: ResultReceiver
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onCallStreamingStarted
           transaction_code_offset: 5
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: callback
               type:
                 name: ResultReceiver
+                binding:
+                    canonical: android.os.ResultReceiver
+                    package: android.os
+                    type: ResultReceiver
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onCallStreamingFailed
           transaction_code_offset: 6
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: reason
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onCallEndpointChanged
           transaction_code_offset: 7
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: endpoint
               type:
                 name: CallEndpoint
+                binding:
+                    canonical: android.telecom.CallEndpoint
+                    package: android.telecom
+                    type: CallEndpoint
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onAvailableCallEndpointsChanged
           transaction_code_offset: 8
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: endpoint
               type:
                 name: List
+                binding:
+                    canonical: List
                 type_args:
                     - name: CallEndpoint
+                      binding:
+                        canonical: android.telecom.CallEndpoint
+                        package: android.telecom
+                        type: CallEndpoint
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onMuteStateChanged
           transaction_code_offset: 9
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: isMuted
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onVideoStateChanged
           transaction_code_offset: 10
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: videoState
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onEvent
           transaction_code_offset: 11
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: event
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: extras
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: removeCallFromTransactionalServiceWrapper
           transaction_code_offset: 12
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: ICallRedirectionAdapter
       descriptor: com.android.internal.telecom.ICallRedirectionAdapter
       oneway: true
@@ -468,26 +748,42 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: placeCallUnmodified
           transaction_code_offset: 1
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: redirectCall
           transaction_code_offset: 2
           params:
             - name: handle
               type:
                 name: Uri
+                binding:
+                    canonical: android.net.Uri
+                    package: android.net
+                    type: Uri
               direction: in
             - name: targetPhoneAccount
               type:
                 name: PhoneAccountHandle
+                binding:
+                    canonical: android.telecom.PhoneAccountHandle
+                    package: android.telecom
+                    type: PhoneAccountHandle
               direction: in
             - name: confirmFirst
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: ICallRedirectionService
       descriptor: com.android.internal.telecom.ICallRedirectionService
       oneway: true
@@ -498,24 +794,42 @@ interfaces:
             - name: adapter
               type:
                 name: ICallRedirectionAdapter
+                binding:
+                    canonical: com.android.internal.telecom.ICallRedirectionAdapter
+                    package: com.android.internal.telecom
+                    type: ICallRedirectionAdapter
               direction: in
             - name: handle
               type:
                 name: Uri
+                binding:
+                    canonical: android.net.Uri
+                    package: android.net
+                    type: Uri
               direction: in
             - name: initialPhoneAccount
               type:
                 name: PhoneAccountHandle
+                binding:
+                    canonical: android.telecom.PhoneAccountHandle
+                    package: android.telecom
+                    type: PhoneAccountHandle
               direction: in
             - name: allowInteractiveResponse
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: notifyTimeout
           transaction_code_offset: 1
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: ICallScreeningAdapter
       descriptor: com.android.internal.telecom.ICallScreeningAdapter
       oneway: true
@@ -526,16 +840,28 @@ interfaces:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: componentName
               type:
                 name: ComponentName
+                binding:
+                    canonical: android.content.ComponentName
+                    package: android.content
+                    type: ComponentName
               direction: in
             - name: response
               type:
                 name: CallScreeningService.ParcelableCallResponse
+                binding:
+                    canonical: android.telecom.CallScreeningService.ParcelableCallResponse
+                    package: android.telecom
+                    type: CallScreeningService.ParcelableCallResponse
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: ICallScreeningService
       descriptor: com.android.internal.telecom.ICallScreeningService
       oneway: true
@@ -546,13 +872,23 @@ interfaces:
             - name: adapter
               type:
                 name: ICallScreeningAdapter
+                binding:
+                    canonical: com.android.internal.telecom.ICallScreeningAdapter
+                    package: com.android.internal.telecom
+                    type: ICallScreeningAdapter
               direction: in
             - name: call
               type:
                 name: ParcelableCall
+                binding:
+                    canonical: android.telecom.ParcelableCall
+                    package: android.telecom
+                    type: ParcelableCall
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: ICallStreamingService
       descriptor: com.android.internal.telecom.ICallStreamingService
       oneway: true
@@ -563,30 +899,48 @@ interfaces:
             - name: streamingCallAdapter
               type:
                 name: IStreamingCallAdapter
+                binding:
+                    canonical: com.android.internal.telecom.IStreamingCallAdapter
+                    package: com.android.internal.telecom
+                    type: IStreamingCallAdapter
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onCallStreamingStarted
           transaction_code_offset: 1
           params:
             - name: call
               type:
                 name: StreamingCall
+                binding:
+                    canonical: android.telecom.StreamingCall
+                    package: android.telecom
+                    type: StreamingCall
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onCallStreamingStopped
           transaction_code_offset: 2
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onCallStreamingStateChanged
           transaction_code_offset: 3
           params:
             - name: state
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IConnectionService
       descriptor: com.android.internal.telecom.IConnectionService
       oneway: true
@@ -597,697 +951,1187 @@ interfaces:
             - name: adapter
               type:
                 name: IConnectionServiceAdapter
+                binding:
+                    canonical: com.android.internal.telecom.IConnectionServiceAdapter
+                    package: com.android.internal.telecom
+                    type: IConnectionServiceAdapter
               direction: in
             - name: sessionInfo
               type:
                 name: Session.Info
+                binding:
+                    canonical: android.telecom.Logging.Session.Info
+                    package: android.telecom.Logging
+                    type: Session.Info
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: removeConnectionServiceAdapter
           transaction_code_offset: 1
           params:
             - name: adapter
               type:
                 name: IConnectionServiceAdapter
+                binding:
+                    canonical: com.android.internal.telecom.IConnectionServiceAdapter
+                    package: com.android.internal.telecom
+                    type: IConnectionServiceAdapter
               direction: in
             - name: sessionInfo
               type:
                 name: Session.Info
+                binding:
+                    canonical: android.telecom.Logging.Session.Info
+                    package: android.telecom.Logging
+                    type: Session.Info
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: createConnection
           transaction_code_offset: 2
           params:
             - name: connectionManagerPhoneAccount
               type:
                 name: PhoneAccountHandle
+                binding:
+                    canonical: android.telecom.PhoneAccountHandle
+                    package: android.telecom
+                    type: PhoneAccountHandle
               direction: in
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: request
               type:
                 name: ConnectionRequest
+                binding:
+                    canonical: android.telecom.ConnectionRequest
+                    package: android.telecom
+                    type: ConnectionRequest
               direction: in
             - name: isIncoming
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: isUnknown
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: sessionInfo
               type:
                 name: Session.Info
+                binding:
+                    canonical: android.telecom.Logging.Session.Info
+                    package: android.telecom.Logging
+                    type: Session.Info
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: createConnectionComplete
           transaction_code_offset: 3
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: sessionInfo
               type:
                 name: Session.Info
+                binding:
+                    canonical: android.telecom.Logging.Session.Info
+                    package: android.telecom.Logging
+                    type: Session.Info
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: createConnectionFailed
           transaction_code_offset: 4
           params:
             - name: connectionManagerPhoneAccount
               type:
                 name: PhoneAccountHandle
+                binding:
+                    canonical: android.telecom.PhoneAccountHandle
+                    package: android.telecom
+                    type: PhoneAccountHandle
               direction: in
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: request
               type:
                 name: ConnectionRequest
+                binding:
+                    canonical: android.telecom.ConnectionRequest
+                    package: android.telecom
+                    type: ConnectionRequest
               direction: in
             - name: isIncoming
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: sessionInfo
               type:
                 name: Session.Info
+                binding:
+                    canonical: android.telecom.Logging.Session.Info
+                    package: android.telecom.Logging
+                    type: Session.Info
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: createConference
           transaction_code_offset: 5
           params:
             - name: connectionManagerPhoneAccount
               type:
                 name: PhoneAccountHandle
+                binding:
+                    canonical: android.telecom.PhoneAccountHandle
+                    package: android.telecom
+                    type: PhoneAccountHandle
               direction: in
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: request
               type:
                 name: ConnectionRequest
+                binding:
+                    canonical: android.telecom.ConnectionRequest
+                    package: android.telecom
+                    type: ConnectionRequest
               direction: in
             - name: isIncoming
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: isUnknown
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: sessionInfo
               type:
                 name: Session.Info
+                binding:
+                    canonical: android.telecom.Logging.Session.Info
+                    package: android.telecom.Logging
+                    type: Session.Info
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: createConferenceComplete
           transaction_code_offset: 6
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: sessionInfo
               type:
                 name: Session.Info
+                binding:
+                    canonical: android.telecom.Logging.Session.Info
+                    package: android.telecom.Logging
+                    type: Session.Info
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: createConferenceFailed
           transaction_code_offset: 7
           params:
             - name: connectionManagerPhoneAccount
               type:
                 name: PhoneAccountHandle
+                binding:
+                    canonical: android.telecom.PhoneAccountHandle
+                    package: android.telecom
+                    type: PhoneAccountHandle
               direction: in
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: request
               type:
                 name: ConnectionRequest
+                binding:
+                    canonical: android.telecom.ConnectionRequest
+                    package: android.telecom
+                    type: ConnectionRequest
               direction: in
             - name: isIncoming
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: sessionInfo
               type:
                 name: Session.Info
+                binding:
+                    canonical: android.telecom.Logging.Session.Info
+                    package: android.telecom.Logging
+                    type: Session.Info
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: abort
           transaction_code_offset: 8
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: sessionInfo
               type:
                 name: Session.Info
+                binding:
+                    canonical: android.telecom.Logging.Session.Info
+                    package: android.telecom.Logging
+                    type: Session.Info
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: answerVideo
           transaction_code_offset: 9
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: videoState
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: sessionInfo
               type:
                 name: Session.Info
+                binding:
+                    canonical: android.telecom.Logging.Session.Info
+                    package: android.telecom.Logging
+                    type: Session.Info
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: answer
           transaction_code_offset: 10
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: sessionInfo
               type:
                 name: Session.Info
+                binding:
+                    canonical: android.telecom.Logging.Session.Info
+                    package: android.telecom.Logging
+                    type: Session.Info
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: deflect
           transaction_code_offset: 11
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: address
               type:
                 name: Uri
+                binding:
+                    canonical: android.net.Uri
+                    package: android.net
+                    type: Uri
               direction: in
             - name: sessionInfo
               type:
                 name: Session.Info
+                binding:
+                    canonical: android.telecom.Logging.Session.Info
+                    package: android.telecom.Logging
+                    type: Session.Info
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: reject
           transaction_code_offset: 12
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: sessionInfo
               type:
                 name: Session.Info
+                binding:
+                    canonical: android.telecom.Logging.Session.Info
+                    package: android.telecom.Logging
+                    type: Session.Info
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: rejectWithReason
           transaction_code_offset: 13
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: rejectReason
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: sessionInfo
               type:
                 name: Session.Info
+                binding:
+                    canonical: android.telecom.Logging.Session.Info
+                    package: android.telecom.Logging
+                    type: Session.Info
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: rejectWithMessage
           transaction_code_offset: 14
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: message
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: sessionInfo
               type:
                 name: Session.Info
+                binding:
+                    canonical: android.telecom.Logging.Session.Info
+                    package: android.telecom.Logging
+                    type: Session.Info
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: transfer
           transaction_code_offset: 15
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: number
               type:
                 name: Uri
+                binding:
+                    canonical: android.net.Uri
+                    package: android.net
+                    type: Uri
               direction: in
             - name: isConfirmationRequired
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: sessionInfo
               type:
                 name: Session.Info
+                binding:
+                    canonical: android.telecom.Logging.Session.Info
+                    package: android.telecom.Logging
+                    type: Session.Info
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: consultativeTransfer
           transaction_code_offset: 16
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: otherCallId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: sessionInfo
               type:
                 name: Session.Info
+                binding:
+                    canonical: android.telecom.Logging.Session.Info
+                    package: android.telecom.Logging
+                    type: Session.Info
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: disconnect
           transaction_code_offset: 17
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: sessionInfo
               type:
                 name: Session.Info
+                binding:
+                    canonical: android.telecom.Logging.Session.Info
+                    package: android.telecom.Logging
+                    type: Session.Info
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: silence
           transaction_code_offset: 18
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: sessionInfo
               type:
                 name: Session.Info
+                binding:
+                    canonical: android.telecom.Logging.Session.Info
+                    package: android.telecom.Logging
+                    type: Session.Info
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: hold
           transaction_code_offset: 19
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: sessionInfo
               type:
                 name: Session.Info
+                binding:
+                    canonical: android.telecom.Logging.Session.Info
+                    package: android.telecom.Logging
+                    type: Session.Info
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: unhold
           transaction_code_offset: 20
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: sessionInfo
               type:
                 name: Session.Info
+                binding:
+                    canonical: android.telecom.Logging.Session.Info
+                    package: android.telecom.Logging
+                    type: Session.Info
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onCallAudioStateChanged
           transaction_code_offset: 21
           params:
             - name: activeCallId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: callAudioState
               type:
                 name: CallAudioState
+                binding:
+                    canonical: android.telecom.CallAudioState
+                    package: android.telecom
+                    type: CallAudioState
               direction: in
             - name: sessionInfo
               type:
                 name: Session.Info
+                binding:
+                    canonical: android.telecom.Logging.Session.Info
+                    package: android.telecom.Logging
+                    type: Session.Info
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onCallEndpointChanged
           transaction_code_offset: 22
           params:
             - name: activeCallId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: callEndpoint
               type:
                 name: CallEndpoint
+                binding:
+                    canonical: android.telecom.CallEndpoint
+                    package: android.telecom
+                    type: CallEndpoint
               direction: in
             - name: sessionInfo
               type:
                 name: Session.Info
+                binding:
+                    canonical: android.telecom.Logging.Session.Info
+                    package: android.telecom.Logging
+                    type: Session.Info
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onAvailableCallEndpointsChanged
           transaction_code_offset: 23
           params:
             - name: activeCallId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: availableCallEndpoints
               type:
                 name: List
+                binding:
+                    canonical: List
                 type_args:
                     - name: CallEndpoint
+                      binding:
+                        canonical: android.telecom.CallEndpoint
+                        package: android.telecom
+                        type: CallEndpoint
               direction: in
             - name: sessionInfo
               type:
                 name: Session.Info
+                binding:
+                    canonical: android.telecom.Logging.Session.Info
+                    package: android.telecom.Logging
+                    type: Session.Info
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onMuteStateChanged
           transaction_code_offset: 24
           params:
             - name: activeCallId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: isMuted
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: sessionInfo
               type:
                 name: Session.Info
+                binding:
+                    canonical: android.telecom.Logging.Session.Info
+                    package: android.telecom.Logging
+                    type: Session.Info
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: playDtmfTone
           transaction_code_offset: 25
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: digit
               type:
                 name: char
+                binding:
+                    canonical: char
             - name: sessionInfo
               type:
                 name: Session.Info
+                binding:
+                    canonical: android.telecom.Logging.Session.Info
+                    package: android.telecom.Logging
+                    type: Session.Info
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: stopDtmfTone
           transaction_code_offset: 26
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: sessionInfo
               type:
                 name: Session.Info
+                binding:
+                    canonical: android.telecom.Logging.Session.Info
+                    package: android.telecom.Logging
+                    type: Session.Info
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: conference
           transaction_code_offset: 27
           params:
             - name: conferenceCallId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: sessionInfo
               type:
                 name: Session.Info
+                binding:
+                    canonical: android.telecom.Logging.Session.Info
+                    package: android.telecom.Logging
+                    type: Session.Info
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: splitFromConference
           transaction_code_offset: 28
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: sessionInfo
               type:
                 name: Session.Info
+                binding:
+                    canonical: android.telecom.Logging.Session.Info
+                    package: android.telecom.Logging
+                    type: Session.Info
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: mergeConference
           transaction_code_offset: 29
           params:
             - name: conferenceCallId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: sessionInfo
               type:
                 name: Session.Info
+                binding:
+                    canonical: android.telecom.Logging.Session.Info
+                    package: android.telecom.Logging
+                    type: Session.Info
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: swapConference
           transaction_code_offset: 30
           params:
             - name: conferenceCallId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: sessionInfo
               type:
                 name: Session.Info
+                binding:
+                    canonical: android.telecom.Logging.Session.Info
+                    package: android.telecom.Logging
+                    type: Session.Info
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: addConferenceParticipants
           transaction_code_offset: 31
           params:
             - name: CallId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: participants
               type:
                 name: List
+                binding:
+                    canonical: List
                 type_args:
                     - name: Uri
+                      binding:
+                        canonical: android.net.Uri
+                        package: android.net
+                        type: Uri
               direction: in
             - name: sessionInfo
               type:
                 name: Session.Info
+                binding:
+                    canonical: android.telecom.Logging.Session.Info
+                    package: android.telecom.Logging
+                    type: Session.Info
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onPostDialContinue
           transaction_code_offset: 32
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: proceed
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: sessionInfo
               type:
                 name: Session.Info
+                binding:
+                    canonical: android.telecom.Logging.Session.Info
+                    package: android.telecom.Logging
+                    type: Session.Info
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: pullExternalCall
           transaction_code_offset: 33
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: sessionInfo
               type:
                 name: Session.Info
+                binding:
+                    canonical: android.telecom.Logging.Session.Info
+                    package: android.telecom.Logging
+                    type: Session.Info
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: sendCallEvent
           transaction_code_offset: 34
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: event
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: extras
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
             - name: sessionInfo
               type:
                 name: Session.Info
+                binding:
+                    canonical: android.telecom.Logging.Session.Info
+                    package: android.telecom.Logging
+                    type: Session.Info
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onCallFilteringCompleted
           transaction_code_offset: 35
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: completionInfo
               type:
                 name: Connection.CallFilteringCompletionInfo
+                binding:
+                    canonical: android.telecom.Connection.CallFilteringCompletionInfo
+                    package: android.telecom
+                    type: Connection.CallFilteringCompletionInfo
               direction: in
             - name: sessionInfo
               type:
                 name: Session.Info
+                binding:
+                    canonical: android.telecom.Logging.Session.Info
+                    package: android.telecom.Logging
+                    type: Session.Info
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onExtrasChanged
           transaction_code_offset: 36
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: extras
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
             - name: sessionInfo
               type:
                 name: Session.Info
+                binding:
+                    canonical: android.telecom.Logging.Session.Info
+                    package: android.telecom.Logging
+                    type: Session.Info
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: startRtt
           transaction_code_offset: 37
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: fromInCall
               type:
                 name: ParcelFileDescriptor
+                binding:
+                    canonical: ParcelFileDescriptor
               direction: in
             - name: toInCall
               type:
                 name: ParcelFileDescriptor
+                binding:
+                    canonical: ParcelFileDescriptor
               direction: in
             - name: sessionInfo
               type:
                 name: Session.Info
+                binding:
+                    canonical: android.telecom.Logging.Session.Info
+                    package: android.telecom.Logging
+                    type: Session.Info
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: stopRtt
           transaction_code_offset: 38
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: sessionInfo
               type:
                 name: Session.Info
+                binding:
+                    canonical: android.telecom.Logging.Session.Info
+                    package: android.telecom.Logging
+                    type: Session.Info
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: respondToRttUpgradeRequest
           transaction_code_offset: 39
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: fromInCall
               type:
                 name: ParcelFileDescriptor
+                binding:
+                    canonical: ParcelFileDescriptor
               direction: in
             - name: toInCall
               type:
                 name: ParcelFileDescriptor
+                binding:
+                    canonical: ParcelFileDescriptor
               direction: in
             - name: sessionInfo
               type:
                 name: Session.Info
+                binding:
+                    canonical: android.telecom.Logging.Session.Info
+                    package: android.telecom.Logging
+                    type: Session.Info
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: connectionServiceFocusLost
           transaction_code_offset: 40
           params:
             - name: sessionInfo
               type:
                 name: Session.Info
+                binding:
+                    canonical: android.telecom.Logging.Session.Info
+                    package: android.telecom.Logging
+                    type: Session.Info
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: connectionServiceFocusGained
           transaction_code_offset: 41
           params:
             - name: sessionInfo
               type:
                 name: Session.Info
+                binding:
+                    canonical: android.telecom.Logging.Session.Info
+                    package: android.telecom.Logging
+                    type: Session.Info
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: handoverFailed
           transaction_code_offset: 42
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: request
               type:
                 name: ConnectionRequest
+                binding:
+                    canonical: android.telecom.ConnectionRequest
+                    package: android.telecom
+                    type: ConnectionRequest
               direction: in
             - name: error
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: sessionInfo
               type:
                 name: Session.Info
+                binding:
+                    canonical: android.telecom.Logging.Session.Info
+                    package: android.telecom.Logging
+                    type: Session.Info
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: handoverComplete
           transaction_code_offset: 43
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: sessionInfo
               type:
                 name: Session.Info
+                binding:
+                    canonical: android.telecom.Logging.Session.Info
+                    package: android.telecom.Logging
+                    type: Session.Info
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onUsingAlternativeUi
           transaction_code_offset: 44
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: isUsingAlternativeUi
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: sessionInfo
               type:
                 name: Session.Info
+                binding:
+                    canonical: android.telecom.Logging.Session.Info
+                    package: android.telecom.Logging
+                    type: Session.Info
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onTrackedByNonUiService
           transaction_code_offset: 45
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: isTracked
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: sessionInfo
               type:
                 name: Session.Info
+                binding:
+                    canonical: android.telecom.Logging.Session.Info
+                    package: android.telecom.Logging
+                    type: Session.Info
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IConnectionServiceAdapter
       descriptor: com.android.internal.telecom.IConnectionServiceAdapter
       oneway: true
@@ -1298,624 +2142,1064 @@ interfaces:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: request
               type:
                 name: ConnectionRequest
+                binding:
+                    canonical: android.telecom.ConnectionRequest
+                    package: android.telecom
+                    type: ConnectionRequest
               direction: in
             - name: connection
               type:
                 name: ParcelableConnection
+                binding:
+                    canonical: android.telecom.ParcelableConnection
+                    package: android.telecom
+                    type: ParcelableConnection
               direction: in
             - name: sessionInfo
               type:
                 name: Session.Info
+                binding:
+                    canonical: android.telecom.Logging.Session.Info
+                    package: android.telecom.Logging
+                    type: Session.Info
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: handleCreateConferenceComplete
           transaction_code_offset: 1
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: request
               type:
                 name: ConnectionRequest
+                binding:
+                    canonical: android.telecom.ConnectionRequest
+                    package: android.telecom
+                    type: ConnectionRequest
               direction: in
             - name: connection
               type:
                 name: ParcelableConference
+                binding:
+                    canonical: android.telecom.ParcelableConference
+                    package: android.telecom
+                    type: ParcelableConference
               direction: in
             - name: sessionInfo
               type:
                 name: Session.Info
+                binding:
+                    canonical: android.telecom.Logging.Session.Info
+                    package: android.telecom.Logging
+                    type: Session.Info
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setActive
           transaction_code_offset: 2
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: sessionInfo
               type:
                 name: Session.Info
+                binding:
+                    canonical: android.telecom.Logging.Session.Info
+                    package: android.telecom.Logging
+                    type: Session.Info
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setRinging
           transaction_code_offset: 3
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: sessionInfo
               type:
                 name: Session.Info
+                binding:
+                    canonical: android.telecom.Logging.Session.Info
+                    package: android.telecom.Logging
+                    type: Session.Info
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setDialing
           transaction_code_offset: 4
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: sessionInfo
               type:
                 name: Session.Info
+                binding:
+                    canonical: android.telecom.Logging.Session.Info
+                    package: android.telecom.Logging
+                    type: Session.Info
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setPulling
           transaction_code_offset: 5
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: sessionInfo
               type:
                 name: Session.Info
+                binding:
+                    canonical: android.telecom.Logging.Session.Info
+                    package: android.telecom.Logging
+                    type: Session.Info
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setDisconnected
           transaction_code_offset: 6
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: disconnectCause
               type:
                 name: DisconnectCause
+                binding:
+                    canonical: android.telecom.DisconnectCause
+                    package: android.telecom
+                    type: DisconnectCause
               direction: in
             - name: sessionInfo
               type:
                 name: Session.Info
+                binding:
+                    canonical: android.telecom.Logging.Session.Info
+                    package: android.telecom.Logging
+                    type: Session.Info
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setOnHold
           transaction_code_offset: 7
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: sessionInfo
               type:
                 name: Session.Info
+                binding:
+                    canonical: android.telecom.Logging.Session.Info
+                    package: android.telecom.Logging
+                    type: Session.Info
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setRingbackRequested
           transaction_code_offset: 8
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: ringing
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: sessionInfo
               type:
                 name: Session.Info
+                binding:
+                    canonical: android.telecom.Logging.Session.Info
+                    package: android.telecom.Logging
+                    type: Session.Info
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setConnectionCapabilities
           transaction_code_offset: 9
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: connectionCapabilities
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: sessionInfo
               type:
                 name: Session.Info
+                binding:
+                    canonical: android.telecom.Logging.Session.Info
+                    package: android.telecom.Logging
+                    type: Session.Info
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setConnectionProperties
           transaction_code_offset: 10
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: connectionProperties
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: sessionInfo
               type:
                 name: Session.Info
+                binding:
+                    canonical: android.telecom.Logging.Session.Info
+                    package: android.telecom.Logging
+                    type: Session.Info
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setIsConferenced
           transaction_code_offset: 11
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: conferenceCallId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: sessionInfo
               type:
                 name: Session.Info
+                binding:
+                    canonical: android.telecom.Logging.Session.Info
+                    package: android.telecom.Logging
+                    type: Session.Info
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setConferenceMergeFailed
           transaction_code_offset: 12
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: sessionInfo
               type:
                 name: Session.Info
+                binding:
+                    canonical: android.telecom.Logging.Session.Info
+                    package: android.telecom.Logging
+                    type: Session.Info
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: addConferenceCall
           transaction_code_offset: 13
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: conference
               type:
                 name: ParcelableConference
+                binding:
+                    canonical: android.telecom.ParcelableConference
+                    package: android.telecom
+                    type: ParcelableConference
               direction: in
             - name: sessionInfo
               type:
                 name: Session.Info
+                binding:
+                    canonical: android.telecom.Logging.Session.Info
+                    package: android.telecom.Logging
+                    type: Session.Info
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: removeCall
           transaction_code_offset: 14
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: sessionInfo
               type:
                 name: Session.Info
+                binding:
+                    canonical: android.telecom.Logging.Session.Info
+                    package: android.telecom.Logging
+                    type: Session.Info
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onPostDialWait
           transaction_code_offset: 15
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: remaining
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: sessionInfo
               type:
                 name: Session.Info
+                binding:
+                    canonical: android.telecom.Logging.Session.Info
+                    package: android.telecom.Logging
+                    type: Session.Info
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onPostDialChar
           transaction_code_offset: 16
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: nextChar
               type:
                 name: char
+                binding:
+                    canonical: char
             - name: sessionInfo
               type:
                 name: Session.Info
+                binding:
+                    canonical: android.telecom.Logging.Session.Info
+                    package: android.telecom.Logging
+                    type: Session.Info
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: queryRemoteConnectionServices
           transaction_code_offset: 17
           params:
             - name: callback
               type:
                 name: RemoteServiceCallback
+                binding:
+                    canonical: com.android.internal.telecom.RemoteServiceCallback
+                    package: com.android.internal.telecom
+                    type: RemoteServiceCallback
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: sessionInfo
               type:
                 name: Session.Info
+                binding:
+                    canonical: android.telecom.Logging.Session.Info
+                    package: android.telecom.Logging
+                    type: Session.Info
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setVideoProvider
           transaction_code_offset: 18
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: videoProvider
               type:
                 name: IVideoProvider
+                binding:
+                    canonical: com.android.internal.telecom.IVideoProvider
+                    package: com.android.internal.telecom
+                    type: IVideoProvider
             - name: sessionInfo
               type:
                 name: Session.Info
+                binding:
+                    canonical: android.telecom.Logging.Session.Info
+                    package: android.telecom.Logging
+                    type: Session.Info
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setVideoState
           transaction_code_offset: 19
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: videoState
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: sessionInfo
               type:
                 name: Session.Info
+                binding:
+                    canonical: android.telecom.Logging.Session.Info
+                    package: android.telecom.Logging
+                    type: Session.Info
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setIsVoipAudioMode
           transaction_code_offset: 20
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: isVoip
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: sessionInfo
               type:
                 name: Session.Info
+                binding:
+                    canonical: android.telecom.Logging.Session.Info
+                    package: android.telecom.Logging
+                    type: Session.Info
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setStatusHints
           transaction_code_offset: 21
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: statusHints
               type:
                 name: StatusHints
+                binding:
+                    canonical: android.telecom.StatusHints
+                    package: android.telecom
+                    type: StatusHints
               direction: in
             - name: sessionInfo
               type:
                 name: Session.Info
+                binding:
+                    canonical: android.telecom.Logging.Session.Info
+                    package: android.telecom.Logging
+                    type: Session.Info
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setAddress
           transaction_code_offset: 22
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: address
               type:
                 name: Uri
+                binding:
+                    canonical: android.net.Uri
+                    package: android.net
+                    type: Uri
               direction: in
             - name: presentation
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: sessionInfo
               type:
                 name: Session.Info
+                binding:
+                    canonical: android.telecom.Logging.Session.Info
+                    package: android.telecom.Logging
+                    type: Session.Info
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setCallerDisplayName
           transaction_code_offset: 23
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: callerDisplayName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: presentation
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: sessionInfo
               type:
                 name: Session.Info
+                binding:
+                    canonical: android.telecom.Logging.Session.Info
+                    package: android.telecom.Logging
+                    type: Session.Info
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setConferenceableConnections
           transaction_code_offset: 24
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: conferenceableCallIds
               type:
                 name: List
+                binding:
+                    canonical: List
                 type_args:
                     - name: String
+                      binding:
+                        canonical: String
               direction: in
             - name: sessionInfo
               type:
                 name: Session.Info
+                binding:
+                    canonical: android.telecom.Logging.Session.Info
+                    package: android.telecom.Logging
+                    type: Session.Info
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: addExistingConnection
           transaction_code_offset: 25
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: connection
               type:
                 name: ParcelableConnection
+                binding:
+                    canonical: android.telecom.ParcelableConnection
+                    package: android.telecom
+                    type: ParcelableConnection
               direction: in
             - name: sessionInfo
               type:
                 name: Session.Info
+                binding:
+                    canonical: android.telecom.Logging.Session.Info
+                    package: android.telecom.Logging
+                    type: Session.Info
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: putExtras
           transaction_code_offset: 26
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: extras
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
             - name: sessionInfo
               type:
                 name: Session.Info
+                binding:
+                    canonical: android.telecom.Logging.Session.Info
+                    package: android.telecom.Logging
+                    type: Session.Info
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: removeExtras
           transaction_code_offset: 27
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: keys
               type:
                 name: List
+                binding:
+                    canonical: List
                 type_args:
                     - name: String
+                      binding:
+                        canonical: String
               direction: in
             - name: sessionInfo
               type:
                 name: Session.Info
+                binding:
+                    canonical: android.telecom.Logging.Session.Info
+                    package: android.telecom.Logging
+                    type: Session.Info
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setAudioRoute
           transaction_code_offset: 28
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: audioRoute
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: bluetoothAddress
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: sessionInfo
               type:
                 name: Session.Info
+                binding:
+                    canonical: android.telecom.Logging.Session.Info
+                    package: android.telecom.Logging
+                    type: Session.Info
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: requestCallEndpointChange
           transaction_code_offset: 29
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: endpoint
               type:
                 name: CallEndpoint
+                binding:
+                    canonical: android.telecom.CallEndpoint
+                    package: android.telecom
+                    type: CallEndpoint
               direction: in
             - name: callback
               type:
                 name: ResultReceiver
+                binding:
+                    canonical: android.os.ResultReceiver
+                    package: android.os
+                    type: ResultReceiver
               direction: in
             - name: sessionInfo
               type:
                 name: Session.Info
+                binding:
+                    canonical: android.telecom.Logging.Session.Info
+                    package: android.telecom.Logging
+                    type: Session.Info
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onConnectionEvent
           transaction_code_offset: 30
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: event
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: extras
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
             - name: sessionInfo
               type:
                 name: Session.Info
+                binding:
+                    canonical: android.telecom.Logging.Session.Info
+                    package: android.telecom.Logging
+                    type: Session.Info
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onRttInitiationSuccess
           transaction_code_offset: 31
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: sessionInfo
               type:
                 name: Session.Info
+                binding:
+                    canonical: android.telecom.Logging.Session.Info
+                    package: android.telecom.Logging
+                    type: Session.Info
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onRttInitiationFailure
           transaction_code_offset: 32
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: reason
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: sessionInfo
               type:
                 name: Session.Info
+                binding:
+                    canonical: android.telecom.Logging.Session.Info
+                    package: android.telecom.Logging
+                    type: Session.Info
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onRttSessionRemotelyTerminated
           transaction_code_offset: 33
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: sessionInfo
               type:
                 name: Session.Info
+                binding:
+                    canonical: android.telecom.Logging.Session.Info
+                    package: android.telecom.Logging
+                    type: Session.Info
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onRemoteRttRequest
           transaction_code_offset: 34
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: sessionInfo
               type:
                 name: Session.Info
+                binding:
+                    canonical: android.telecom.Logging.Session.Info
+                    package: android.telecom.Logging
+                    type: Session.Info
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onPhoneAccountChanged
           transaction_code_offset: 35
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: pHandle
               type:
                 name: PhoneAccountHandle
+                binding:
+                    canonical: android.telecom.PhoneAccountHandle
+                    package: android.telecom
+                    type: PhoneAccountHandle
               direction: in
             - name: sessionInfo
               type:
                 name: Session.Info
+                binding:
+                    canonical: android.telecom.Logging.Session.Info
+                    package: android.telecom.Logging
+                    type: Session.Info
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onConnectionServiceFocusReleased
           transaction_code_offset: 36
           params:
             - name: sessionInfo
               type:
                 name: Session.Info
+                binding:
+                    canonical: android.telecom.Logging.Session.Info
+                    package: android.telecom.Logging
+                    type: Session.Info
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: resetConnectionTime
           transaction_code_offset: 37
           params:
             - name: callIdi
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: sessionInfo
               type:
                 name: Session.Info
+                binding:
+                    canonical: android.telecom.Logging.Session.Info
+                    package: android.telecom.Logging
+                    type: Session.Info
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setConferenceState
           transaction_code_offset: 38
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: isConference
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: sessionInfo
               type:
                 name: Session.Info
+                binding:
+                    canonical: android.telecom.Logging.Session.Info
+                    package: android.telecom.Logging
+                    type: Session.Info
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setCallDirection
           transaction_code_offset: 39
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: direction
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: sessionInfo
               type:
                 name: Session.Info
+                binding:
+                    canonical: android.telecom.Logging.Session.Info
+                    package: android.telecom.Logging
+                    type: Session.Info
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: queryLocation
           transaction_code_offset: 40
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: timeoutMillis
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: provider
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: callback
               type:
                 name: ResultReceiver
+                binding:
+                    canonical: android.os.ResultReceiver
+                    package: android.os
+                    type: ResultReceiver
               direction: in
             - name: sessionInfo
               type:
                 name: Session.Info
+                binding:
+                    canonical: android.telecom.Logging.Session.Info
+                    package: android.telecom.Logging
+                    type: Session.Info
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IDeviceIdleControllerAdapter
       descriptor: com.android.internal.telecom.IDeviceIdleControllerAdapter
       methods:
@@ -1925,17 +3209,27 @@ interfaces:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: duration
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: userHandle
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: reason
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IInCallAdapter
       descriptor: com.android.internal.telecom.IInCallAdapter
       oneway: true
@@ -1946,367 +3240,581 @@ interfaces:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: videoState
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: deflectCall
           transaction_code_offset: 1
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: address
               type:
                 name: Uri
+                binding:
+                    canonical: android.net.Uri
+                    package: android.net
+                    type: Uri
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: rejectCall
           transaction_code_offset: 2
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: rejectWithMessage
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: textMessage
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: rejectCallWithReason
           transaction_code_offset: 3
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: rejectReason
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: transferCall
           transaction_code_offset: 4
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: targetNumber
               type:
                 name: Uri
+                binding:
+                    canonical: android.net.Uri
+                    package: android.net
+                    type: Uri
               direction: in
             - name: isConfirmationRequired
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: consultativeTransfer
           transaction_code_offset: 5
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: otherCallId
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: disconnectCall
           transaction_code_offset: 6
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: holdCall
           transaction_code_offset: 7
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: unholdCall
           transaction_code_offset: 8
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: mute
           transaction_code_offset: 9
           params:
             - name: shouldMute
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setAudioRoute
           transaction_code_offset: 10
           params:
             - name: route
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: bluetoothAddress
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: requestCallEndpointChange
           transaction_code_offset: 11
           params:
             - name: endpoint
               type:
                 name: CallEndpoint
+                binding:
+                    canonical: android.telecom.CallEndpoint
+                    package: android.telecom
+                    type: CallEndpoint
               direction: in
             - name: callback
               type:
                 name: ResultReceiver
+                binding:
+                    canonical: android.os.ResultReceiver
+                    package: android.os
+                    type: ResultReceiver
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: enterBackgroundAudioProcessing
           transaction_code_offset: 12
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: exitBackgroundAudioProcessing
           transaction_code_offset: 13
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: shouldRing
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: playDtmfTone
           transaction_code_offset: 14
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: digit
               type:
                 name: char
+                binding:
+                    canonical: char
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: stopDtmfTone
           transaction_code_offset: 15
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: postDialContinue
           transaction_code_offset: 16
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: proceed
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: phoneAccountSelected
           transaction_code_offset: 17
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: accountHandle
               type:
                 name: PhoneAccountHandle
+                binding:
+                    canonical: android.telecom.PhoneAccountHandle
+                    package: android.telecom
+                    type: PhoneAccountHandle
               direction: in
             - name: setDefault
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: conference
           transaction_code_offset: 18
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: otherCallId
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: splitFromConference
           transaction_code_offset: 19
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: mergeConference
           transaction_code_offset: 20
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: swapConference
           transaction_code_offset: 21
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: addConferenceParticipants
           transaction_code_offset: 22
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: participants
               type:
                 name: List
+                binding:
+                    canonical: List
                 type_args:
                     - name: Uri
+                      binding:
+                        canonical: android.net.Uri
+                        package: android.net
+                        type: Uri
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: turnOnProximitySensor
           transaction_code_offset: 23
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: turnOffProximitySensor
           transaction_code_offset: 24
           params:
             - name: screenOnImmediately
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: pullExternalCall
           transaction_code_offset: 25
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: sendCallEvent
           transaction_code_offset: 26
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: event
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: targetSdkVer
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: extras
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: putExtras
           transaction_code_offset: 27
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: extras
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: removeExtras
           transaction_code_offset: 28
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: keys
               type:
                 name: List
+                binding:
+                    canonical: List
                 type_args:
                     - name: String
+                      binding:
+                        canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: sendRttRequest
           transaction_code_offset: 29
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: respondToRttRequest
           transaction_code_offset: 30
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: id
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: accept
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: stopRtt
           transaction_code_offset: 31
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setRttMode
           transaction_code_offset: 32
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: mode
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: handoverTo
           transaction_code_offset: 33
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: destAcct
               type:
                 name: PhoneAccountHandle
+                binding:
+                    canonical: android.telecom.PhoneAccountHandle
+                    package: android.telecom
+                    type: PhoneAccountHandle
               direction: in
             - name: videoState
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: extras
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IInCallService
       descriptor: com.android.internal.telecom.IInCallService
       oneway: true
@@ -2317,162 +3825,258 @@ interfaces:
             - name: inCallAdapter
               type:
                 name: IInCallAdapter
+                binding:
+                    canonical: com.android.internal.telecom.IInCallAdapter
+                    package: com.android.internal.telecom
+                    type: IInCallAdapter
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: addCall
           transaction_code_offset: 1
           params:
             - name: call
               type:
                 name: ParcelableCall
+                binding:
+                    canonical: android.telecom.ParcelableCall
+                    package: android.telecom
+                    type: ParcelableCall
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: updateCall
           transaction_code_offset: 2
           params:
             - name: call
               type:
                 name: ParcelableCall
+                binding:
+                    canonical: android.telecom.ParcelableCall
+                    package: android.telecom
+                    type: ParcelableCall
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setPostDial
           transaction_code_offset: 3
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: remaining
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setPostDialWait
           transaction_code_offset: 4
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: remaining
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onCallAudioStateChanged
           transaction_code_offset: 5
           params:
             - name: callAudioState
               type:
                 name: CallAudioState
+                binding:
+                    canonical: android.telecom.CallAudioState
+                    package: android.telecom
+                    type: CallAudioState
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onCallEndpointChanged
           transaction_code_offset: 6
           params:
             - name: callEndpoint
               type:
                 name: CallEndpoint
+                binding:
+                    canonical: android.telecom.CallEndpoint
+                    package: android.telecom
+                    type: CallEndpoint
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onAvailableCallEndpointsChanged
           transaction_code_offset: 7
           params:
             - name: availableCallEndpoints
               type:
                 name: List
+                binding:
+                    canonical: List
                 type_args:
                     - name: CallEndpoint
+                      binding:
+                        canonical: android.telecom.CallEndpoint
+                        package: android.telecom
+                        type: CallEndpoint
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onMuteStateChanged
           transaction_code_offset: 8
           params:
             - name: isMuted
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: bringToForeground
           transaction_code_offset: 9
           params:
             - name: showDialpad
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onCanAddCallChanged
           transaction_code_offset: 10
           params:
             - name: canAddCall
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: silenceRinger
           transaction_code_offset: 11
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onConnectionEvent
           transaction_code_offset: 12
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: event
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: extras
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onRttUpgradeRequest
           transaction_code_offset: 13
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: id
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onRttInitiationFailure
           transaction_code_offset: 14
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: reason
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onHandoverFailed
           transaction_code_offset: 15
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: error
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onHandoverComplete
           transaction_code_offset: 16
           params:
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IInternalServiceRetriever
       descriptor: com.android.internal.telecom.IInternalServiceRetriever
       methods:
@@ -2480,6 +4084,10 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: IDeviceIdleControllerAdapter
+            binding:
+                canonical: com.android.internal.telecom.IDeviceIdleControllerAdapter
+                package: com.android.internal.telecom
+                type: IDeviceIdleControllerAdapter
     - name: IPhoneAccountSuggestionCallback
       descriptor: com.android.internal.telecom.IPhoneAccountSuggestionCallback
       oneway: true
@@ -2490,15 +4098,25 @@ interfaces:
             - name: number
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: suggestions
               type:
                 name: List
+                binding:
+                    canonical: List
                 type_args:
                     - name: PhoneAccountSuggestion
+                      binding:
+                        canonical: android.telecom.PhoneAccountSuggestion
+                        package: android.telecom
+                        type: PhoneAccountSuggestion
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IPhoneAccountSuggestionService
       descriptor: com.android.internal.telecom.IPhoneAccountSuggestionService
       oneway: true
@@ -2509,13 +4127,21 @@ interfaces:
             - name: callback
               type:
                 name: IPhoneAccountSuggestionCallback
+                binding:
+                    canonical: com.android.internal.telecom.IPhoneAccountSuggestionCallback
+                    package: com.android.internal.telecom
+                    type: IPhoneAccountSuggestionCallback
               direction: in
             - name: number
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IStreamingCallAdapter
       descriptor: com.android.internal.telecom.IStreamingCallAdapter
       oneway: true
@@ -2526,8 +4152,12 @@ interfaces:
             - name: state
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: ITelecomLoader
       descriptor: com.android.internal.telecom.ITelecomLoader
       methods:
@@ -2537,8 +4167,16 @@ interfaces:
             - name: retriever
               type:
                 name: IInternalServiceRetriever
+                binding:
+                    canonical: com.android.internal.telecom.IInternalServiceRetriever
+                    package: com.android.internal.telecom
+                    type: IInternalServiceRetriever
           return_type:
             name: ITelecomService
+            binding:
+                canonical: com.android.internal.telecom.ITelecomService
+                package: com.android.internal.telecom
+                type: ITelecomService
     - name: ITelecomService
       descriptor: com.android.internal.telecom.ITelecomService
       methods:
@@ -2548,341 +4186,587 @@ interfaces:
             - name: showDialpad
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: callingFeatureId
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getDefaultOutgoingPhoneAccount
           transaction_code_offset: 1
           params:
             - name: uriScheme
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: callingFeatureId
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: PhoneAccountHandle
+            binding:
+                canonical: android.telecom.PhoneAccountHandle
+                package: android.telecom
+                type: PhoneAccountHandle
         - name: getUserSelectedOutgoingPhoneAccount
           transaction_code_offset: 2
           params:
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: PhoneAccountHandle
+            binding:
+                canonical: android.telecom.PhoneAccountHandle
+                package: android.telecom
+                type: PhoneAccountHandle
         - name: setUserSelectedOutgoingPhoneAccount
           transaction_code_offset: 3
           params:
             - name: account
               type:
                 name: PhoneAccountHandle
+                binding:
+                    canonical: android.telecom.PhoneAccountHandle
+                    package: android.telecom
+                    type: PhoneAccountHandle
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getCallCapablePhoneAccounts
           transaction_code_offset: 4
           params:
             - name: includeDisabledAccounts
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: callingFeatureId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: acrossProfiles
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: ParceledListSlice
+            binding:
+                canonical: android.content.pm.ParceledListSlice
+                package: android.content.pm
+                type: ParceledListSlice
             type_args:
                 - name: PhoneAccountHandle
+                  binding:
+                    canonical: android.telecom.PhoneAccountHandle
+                    package: android.telecom
+                    type: PhoneAccountHandle
         - name: getSelfManagedPhoneAccounts
           transaction_code_offset: 5
           params:
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: callingFeatureId
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: ParceledListSlice
+            binding:
+                canonical: android.content.pm.ParceledListSlice
+                package: android.content.pm
+                type: ParceledListSlice
             type_args:
                 - name: PhoneAccountHandle
+                  binding:
+                    canonical: android.telecom.PhoneAccountHandle
+                    package: android.telecom
+                    type: PhoneAccountHandle
         - name: getOwnSelfManagedPhoneAccounts
           transaction_code_offset: 6
           params:
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: callingFeatureId
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: ParceledListSlice
+            binding:
+                canonical: android.content.pm.ParceledListSlice
+                package: android.content.pm
+                type: ParceledListSlice
             type_args:
                 - name: PhoneAccountHandle
+                  binding:
+                    canonical: android.telecom.PhoneAccountHandle
+                    package: android.telecom
+                    type: PhoneAccountHandle
         - name: getPhoneAccountsSupportingScheme
           transaction_code_offset: 7
           params:
             - name: uriScheme
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: ParceledListSlice
+            binding:
+                canonical: android.content.pm.ParceledListSlice
+                package: android.content.pm
+                type: ParceledListSlice
             type_args:
                 - name: PhoneAccountHandle
+                  binding:
+                    canonical: android.telecom.PhoneAccountHandle
+                    package: android.telecom
+                    type: PhoneAccountHandle
         - name: getPhoneAccountsForPackage
           transaction_code_offset: 8
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: ParceledListSlice
+            binding:
+                canonical: android.content.pm.ParceledListSlice
+                package: android.content.pm
+                type: ParceledListSlice
             type_args:
                 - name: PhoneAccountHandle
+                  binding:
+                    canonical: android.telecom.PhoneAccountHandle
+                    package: android.telecom
+                    type: PhoneAccountHandle
         - name: getPhoneAccount
           transaction_code_offset: 9
           params:
             - name: account
               type:
                 name: PhoneAccountHandle
+                binding:
+                    canonical: android.telecom.PhoneAccountHandle
+                    package: android.telecom
+                    type: PhoneAccountHandle
               direction: in
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: PhoneAccount
+            binding:
+                canonical: android.telecom.PhoneAccount
+                package: android.telecom
+                type: PhoneAccount
         - name: getRegisteredPhoneAccounts
           transaction_code_offset: 10
           params:
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: callingFeatureId
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: ParceledListSlice
+            binding:
+                canonical: android.content.pm.ParceledListSlice
+                package: android.content.pm
+                type: ParceledListSlice
             type_args:
                 - name: PhoneAccount
+                  binding:
+                    canonical: android.telecom.PhoneAccount
+                    package: android.telecom
+                    type: PhoneAccount
         - name: getAllPhoneAccountsCount
           transaction_code_offset: 11
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: getAllPhoneAccounts
           transaction_code_offset: 12
           return_type:
             name: ParceledListSlice
+            binding:
+                canonical: android.content.pm.ParceledListSlice
+                package: android.content.pm
+                type: ParceledListSlice
             type_args:
                 - name: PhoneAccount
+                  binding:
+                    canonical: android.telecom.PhoneAccount
+                    package: android.telecom
+                    type: PhoneAccount
         - name: getAllPhoneAccountHandles
           transaction_code_offset: 13
           return_type:
             name: ParceledListSlice
+            binding:
+                canonical: android.content.pm.ParceledListSlice
+                package: android.content.pm
+                type: ParceledListSlice
             type_args:
                 - name: PhoneAccountHandle
+                  binding:
+                    canonical: android.telecom.PhoneAccountHandle
+                    package: android.telecom
+                    type: PhoneAccountHandle
         - name: getSimCallManager
           transaction_code_offset: 14
           params:
             - name: subId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: PhoneAccountHandle
+            binding:
+                canonical: android.telecom.PhoneAccountHandle
+                package: android.telecom
+                type: PhoneAccountHandle
         - name: getSimCallManagerForUser
           transaction_code_offset: 15
           params:
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: PhoneAccountHandle
+            binding:
+                canonical: android.telecom.PhoneAccountHandle
+                package: android.telecom
+                type: PhoneAccountHandle
         - name: registerPhoneAccount
           transaction_code_offset: 16
           params:
             - name: metadata
               type:
                 name: PhoneAccount
+                binding:
+                    canonical: android.telecom.PhoneAccount
+                    package: android.telecom
+                    type: PhoneAccount
               direction: in
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: unregisterPhoneAccount
           transaction_code_offset: 17
           params:
             - name: account
               type:
                 name: PhoneAccountHandle
+                binding:
+                    canonical: android.telecom.PhoneAccountHandle
+                    package: android.telecom
+                    type: PhoneAccountHandle
               direction: in
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: clearAccounts
           transaction_code_offset: 18
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: isVoiceMailNumber
           transaction_code_offset: 19
           params:
             - name: accountHandle
               type:
                 name: PhoneAccountHandle
+                binding:
+                    canonical: android.telecom.PhoneAccountHandle
+                    package: android.telecom
+                    type: PhoneAccountHandle
               direction: in
             - name: number
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: callingFeatureId
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: getVoiceMailNumber
           transaction_code_offset: 20
           params:
             - name: accountHandle
               type:
                 name: PhoneAccountHandle
+                binding:
+                    canonical: android.telecom.PhoneAccountHandle
+                    package: android.telecom
+                    type: PhoneAccountHandle
               direction: in
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: callingFeatureId
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: String
+            binding:
+                canonical: String
         - name: getLine1Number
           transaction_code_offset: 21
           params:
             - name: accountHandle
               type:
                 name: PhoneAccountHandle
+                binding:
+                    canonical: android.telecom.PhoneAccountHandle
+                    package: android.telecom
+                    type: PhoneAccountHandle
               direction: in
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: callingFeatureId
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: String
+            binding:
+                canonical: String
         - name: getDefaultPhoneApp
           transaction_code_offset: 22
           return_type:
             name: ComponentName
+            binding:
+                canonical: android.content.ComponentName
+                package: android.content
+                type: ComponentName
         - name: getDefaultDialerPackage
           transaction_code_offset: 23
           params:
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: String
+            binding:
+                canonical: String
         - name: getDefaultDialerPackageForUser
           transaction_code_offset: 24
           params:
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: String
+            binding:
+                canonical: String
         - name: getSystemDialerPackage
           transaction_code_offset: 25
           params:
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: String
+            binding:
+                canonical: String
         - name: dumpCallAnalytics
           transaction_code_offset: 26
           return_type:
             name: TelecomAnalytics
+            binding:
+                canonical: android.telecom.TelecomAnalytics
+                package: android.telecom
+                type: TelecomAnalytics
         - name: silenceRinger
           transaction_code_offset: 27
           params:
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: isInCall
           transaction_code_offset: 28
           params:
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: callingFeatureId
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: hasManageOngoingCallsPermission
           transaction_code_offset: 29
           params:
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: isInManagedCall
           transaction_code_offset: 30
           params:
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: callingFeatureId
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: isRinging
           transaction_code_offset: 31
           params:
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: getCallState
           transaction_code_offset: 32
           return_type:
             name: int
+            binding:
+                canonical: int
           annotations:
             - UnsupportedAppUsage
         - name: getCallStateUsingPackage
@@ -2891,431 +4775,699 @@ interfaces:
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: callingFeatureId
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: endCall
           transaction_code_offset: 34
           params:
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: acceptRingingCall
           transaction_code_offset: 35
           params:
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: acceptRingingCallWithVideoState
           transaction_code_offset: 36
           params:
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: videoState
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: cancelMissedCallsNotification
           transaction_code_offset: 37
           params:
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: handlePinMmi
           transaction_code_offset: 38
           params:
             - name: dialString
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: handlePinMmiForPhoneAccount
           transaction_code_offset: 39
           params:
             - name: accountHandle
               type:
                 name: PhoneAccountHandle
+                binding:
+                    canonical: android.telecom.PhoneAccountHandle
+                    package: android.telecom
+                    type: PhoneAccountHandle
               direction: in
             - name: dialString
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: getAdnUriForPhoneAccount
           transaction_code_offset: 40
           params:
             - name: accountHandle
               type:
                 name: PhoneAccountHandle
+                binding:
+                    canonical: android.telecom.PhoneAccountHandle
+                    package: android.telecom
+                    type: PhoneAccountHandle
               direction: in
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: Uri
+            binding:
+                canonical: android.net.Uri
+                package: android.net
+                type: Uri
         - name: isTtySupported
           transaction_code_offset: 41
           params:
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: callingFeatureId
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: getCurrentTtyMode
           transaction_code_offset: 42
           params:
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: callingFeatureId
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: addNewIncomingCall
           transaction_code_offset: 43
           params:
             - name: phoneAccount
               type:
                 name: PhoneAccountHandle
+                binding:
+                    canonical: android.telecom.PhoneAccountHandle
+                    package: android.telecom
+                    type: PhoneAccountHandle
               direction: in
             - name: extras
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: addNewIncomingConference
           transaction_code_offset: 44
           params:
             - name: phoneAccount
               type:
                 name: PhoneAccountHandle
+                binding:
+                    canonical: android.telecom.PhoneAccountHandle
+                    package: android.telecom
+                    type: PhoneAccountHandle
               direction: in
             - name: extras
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: addNewUnknownCall
           transaction_code_offset: 45
           params:
             - name: phoneAccount
               type:
                 name: PhoneAccountHandle
+                binding:
+                    canonical: android.telecom.PhoneAccountHandle
+                    package: android.telecom
+                    type: PhoneAccountHandle
               direction: in
             - name: extras
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: startConference
           transaction_code_offset: 46
           params:
             - name: participants
               type:
                 name: List
+                binding:
+                    canonical: List
                 type_args:
                     - name: Uri
+                      binding:
+                        canonical: android.net.Uri
+                        package: android.net
+                        type: Uri
               direction: in
             - name: extras
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: placeCall
           transaction_code_offset: 47
           params:
             - name: handle
               type:
                 name: Uri
+                binding:
+                    canonical: android.net.Uri
+                    package: android.net
+                    type: Uri
               direction: in
             - name: extras
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: callingFeatureId
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: enablePhoneAccount
           transaction_code_offset: 48
           params:
             - name: accountHandle
               type:
                 name: PhoneAccountHandle
+                binding:
+                    canonical: android.telecom.PhoneAccountHandle
+                    package: android.telecom
+                    type: PhoneAccountHandle
               direction: in
             - name: isEnabled
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: setDefaultDialer
           transaction_code_offset: 49
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: stopBlockSuppression
           transaction_code_offset: 50
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: createManageBlockedNumbersIntent
           transaction_code_offset: 51
           params:
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: Intent
+            binding:
+                canonical: android.content.Intent
+                package: android.content
+                type: Intent
         - name: createLaunchEmergencyDialerIntent
           transaction_code_offset: 52
           params:
             - name: number
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: Intent
+            binding:
+                canonical: android.content.Intent
+                package: android.content
+                type: Intent
         - name: isIncomingCallPermitted
           transaction_code_offset: 53
           params:
             - name: phoneAccountHandle
               type:
                 name: PhoneAccountHandle
+                binding:
+                    canonical: android.telecom.PhoneAccountHandle
+                    package: android.telecom
+                    type: PhoneAccountHandle
               direction: in
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: isOutgoingCallPermitted
           transaction_code_offset: 54
           params:
             - name: phoneAccountHandle
               type:
                 name: PhoneAccountHandle
+                binding:
+                    canonical: android.telecom.PhoneAccountHandle
+                    package: android.telecom
+                    type: PhoneAccountHandle
               direction: in
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: waitOnHandlers
           transaction_code_offset: 55
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: acceptHandover
           transaction_code_offset: 56
           params:
             - name: srcAddr
               type:
                 name: Uri
+                binding:
+                    canonical: android.net.Uri
+                    package: android.net
+                    type: Uri
               direction: in
             - name: videoState
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: destAcct
               type:
                 name: PhoneAccountHandle
+                binding:
+                    canonical: android.telecom.PhoneAccountHandle
+                    package: android.telecom
+                    type: PhoneAccountHandle
               direction: in
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setTestEmergencyPhoneAccountPackageNameFilter
           transaction_code_offset: 57
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: isInEmergencyCall
           transaction_code_offset: 58
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: handleCallIntent
           transaction_code_offset: 59
           params:
             - name: intent
               type:
                 name: Intent
+                binding:
+                    canonical: android.content.Intent
+                    package: android.content
+                    type: Intent
               direction: in
             - name: callingPackageProxy
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: cleanupStuckCalls
           transaction_code_offset: 60
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: cleanupOrphanPhoneAccounts
           transaction_code_offset: 61
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: isNonUiInCallServiceBound
           transaction_code_offset: 62
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: resetCarMode
           transaction_code_offset: 63
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setTestDefaultCallRedirectionApp
           transaction_code_offset: 64
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: requestLogMark
           transaction_code_offset: 65
           params:
             - name: message
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setTestPhoneAcctSuggestionComponent
           transaction_code_offset: 66
           params:
             - name: flattenedComponentName
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setTestDefaultCallScreeningApp
           transaction_code_offset: 67
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: addOrRemoveTestCallCompanionApp
           transaction_code_offset: 68
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: isAdded
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setSystemDialer
           transaction_code_offset: 69
           params:
             - name: testComponentName
               type:
                 name: ComponentName
+                binding:
+                    canonical: android.content.ComponentName
+                    package: android.content
+                    type: ComponentName
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setTestDefaultDialer
           transaction_code_offset: 70
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setTestCallDiagnosticService
           transaction_code_offset: 71
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: isInSelfManagedCall
           transaction_code_offset: 72
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: userHandle
               type:
                 name: UserHandle
+                binding:
+                    canonical: android.os.UserHandle
+                    package: android.os
+                    type: UserHandle
               direction: in
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: detectForAllUsers
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: addCall
           transaction_code_offset: 73
           params:
             - name: callAttributes
               type:
                 name: CallAttributes
+                binding:
+                    canonical: android.telecom.CallAttributes
+                    package: android.telecom
+                    type: CallAttributes
               direction: in
             - name: callback
               type:
                 name: ICallEventCallback
+                binding:
+                    canonical: com.android.internal.telecom.ICallEventCallback
+                    package: com.android.internal.telecom
+                    type: ICallEventCallback
               direction: in
             - name: callId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IVideoCallback
       descriptor: com.android.internal.telecom.IVideoCallback
       oneway: true
@@ -3326,69 +5478,111 @@ interfaces:
             - name: videoProfile
               type:
                 name: VideoProfile
+                binding:
+                    canonical: android.telecom.VideoProfile
+                    package: android.telecom
+                    type: VideoProfile
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: receiveSessionModifyResponse
           transaction_code_offset: 1
           params:
             - name: status
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: requestedProfile
               type:
                 name: VideoProfile
+                binding:
+                    canonical: android.telecom.VideoProfile
+                    package: android.telecom
+                    type: VideoProfile
               direction: in
             - name: responseProfile
               type:
                 name: VideoProfile
+                binding:
+                    canonical: android.telecom.VideoProfile
+                    package: android.telecom
+                    type: VideoProfile
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: handleCallSessionEvent
           transaction_code_offset: 2
           params:
             - name: event
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: changePeerDimensions
           transaction_code_offset: 3
           params:
             - name: width
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: height
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: changeCallDataUsage
           transaction_code_offset: 4
           params:
             - name: dataUsage
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: changeCameraCapabilities
           transaction_code_offset: 5
           params:
             - name: cameraCapabilities
               type:
                 name: VideoProfile.CameraCapabilities
+                binding:
+                    canonical: android.telecom.VideoProfile.CameraCapabilities
+                    package: android.telecom
+                    type: VideoProfile.CameraCapabilities
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: changeVideoQuality
           transaction_code_offset: 6
           params:
             - name: videoQuality
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IVideoProvider
       descriptor: com.android.internal.telecom.IVideoProvider
       oneway: true
@@ -3399,104 +5593,166 @@ interfaces:
             - name: videoCallbackBinder
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: removeVideoCallback
           transaction_code_offset: 1
           params:
             - name: videoCallbackBinder
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setCamera
           transaction_code_offset: 2
           params:
             - name: cameraId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: mCallingPackageName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: targetSdkVersion
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setPreviewSurface
           transaction_code_offset: 3
           params:
             - name: surface
               type:
                 name: Surface
+                binding:
+                    canonical: android.view.Surface
+                    package: android.view
+                    type: Surface
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setDisplaySurface
           transaction_code_offset: 4
           params:
             - name: surface
               type:
                 name: Surface
+                binding:
+                    canonical: android.view.Surface
+                    package: android.view
+                    type: Surface
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setDeviceOrientation
           transaction_code_offset: 5
           params:
             - name: rotation
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setZoom
           transaction_code_offset: 6
           params:
             - name: value
               type:
                 name: float
+                binding:
+                    canonical: float
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: sendSessionModifyRequest
           transaction_code_offset: 7
           params:
             - name: fromProfile
               type:
                 name: VideoProfile
+                binding:
+                    canonical: android.telecom.VideoProfile
+                    package: android.telecom
+                    type: VideoProfile
               direction: in
             - name: toProfile
               type:
                 name: VideoProfile
+                binding:
+                    canonical: android.telecom.VideoProfile
+                    package: android.telecom
+                    type: VideoProfile
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: sendSessionModifyResponse
           transaction_code_offset: 8
           params:
             - name: responseProfile
               type:
                 name: VideoProfile
+                binding:
+                    canonical: android.telecom.VideoProfile
+                    package: android.telecom
+                    type: VideoProfile
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: requestCameraCapabilities
           transaction_code_offset: 9
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: requestCallDataUsage
           transaction_code_offset: 10
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setPauseImage
           transaction_code_offset: 11
           params:
             - name: uri
               type:
                 name: Uri
+                binding:
+                    canonical: android.net.Uri
+                    package: android.net
+                    type: Uri
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: RemoteServiceCallback
       descriptor: com.android.internal.telecom.RemoteServiceCallback
       oneway: true
@@ -3505,20 +5761,34 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onResult
           transaction_code_offset: 1
           params:
             - name: components
               type:
                 name: List
+                binding:
+                    canonical: List
                 type_args:
                     - name: ComponentName
+                      binding:
+                        canonical: android.content.ComponentName
+                        package: android.content
+                        type: ComponentName
               direction: in
             - name: callServices
               type:
                 name: List
+                binding:
+                    canonical: List
                 type_args:
                     - name: IBinder
+                      binding:
+                        canonical: IBinder
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void

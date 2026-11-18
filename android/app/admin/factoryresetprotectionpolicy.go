@@ -1,6 +1,7 @@
 package admin
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type FactoryResetProtectionPolicy struct {
 var _ parcel.Parcelable = (*FactoryResetProtectionPolicy)(nil)
 
 func (s *FactoryResetProtectionPolicy) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.AccountsCount)

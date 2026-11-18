@@ -13,50 +13,78 @@ interfaces:
             - name: recognitionEvent
               type:
                 name: SoundTrigger.KeyphraseRecognitionEvent
+                binding:
+                    canonical: android.hardware.soundtrigger.SoundTrigger.KeyphraseRecognitionEvent
+                    package: android.hardware.soundtrigger
+                    type: SoundTrigger.KeyphraseRecognitionEvent
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onGenericSoundTriggerDetected
           transaction_code_offset: 1
           params:
             - name: recognitionEvent
               type:
                 name: SoundTrigger.GenericRecognitionEvent
+                binding:
+                    canonical: android.hardware.soundtrigger.SoundTrigger.GenericRecognitionEvent
+                    package: android.hardware.soundtrigger
+                    type: SoundTrigger.GenericRecognitionEvent
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onRecognitionPaused
           transaction_code_offset: 2
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onRecognitionResumed
           transaction_code_offset: 3
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onPreempted
           transaction_code_offset: 4
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onModuleDied
           transaction_code_offset: 5
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onResumeFailed
           transaction_code_offset: 6
           params:
             - name: status
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onPauseFailed
           transaction_code_offset: 7
           params:
             - name: status
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
 parcelables:
     - name: KeyphraseMetadata
       java_wire_format:

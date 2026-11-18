@@ -1,6 +1,7 @@
 package autofill
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -12,6 +13,7 @@ type FieldClassificationAlgorithmInfo struct {
 var _ parcel.Parcelable = (*FieldClassificationAlgorithmInfo)(nil)
 
 func (s *FieldClassificationAlgorithmInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

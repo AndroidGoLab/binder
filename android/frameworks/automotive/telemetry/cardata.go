@@ -1,6 +1,7 @@
 package telemetry
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type CarData struct {
 var _ parcel.Parcelable = (*CarData)(nil)
 
 func (s *CarData) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

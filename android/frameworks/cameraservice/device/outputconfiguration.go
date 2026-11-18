@@ -1,6 +1,7 @@
 package device
 
 import (
+	"context"
 	common "github.com/AndroidGoLab/binder/android/hardware/common"
 	view "github.com/AndroidGoLab/binder/android/view"
 	"github.com/AndroidGoLab/binder/parcel"
@@ -22,6 +23,7 @@ type OutputConfiguration struct {
 var _ parcel.Parcelable = (*OutputConfiguration)(nil)
 
 func (s *OutputConfiguration) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -31,7 +33,7 @@ func (s *OutputConfiguration) MarshalParcel(
 		p.WriteInt32(int32(len(s.WindowHandles)))
 		for _, _item := range s.WindowHandles {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}
@@ -48,7 +50,7 @@ func (s *OutputConfiguration) MarshalParcel(
 		p.WriteInt32(int32(len(s.Surfaces)))
 		for _, _item := range s.Surfaces {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}

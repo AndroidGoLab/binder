@@ -7,6 +7,7 @@ package android_os_incremental
 import (
 	"context"
 	"encoding/hex"
+	"encoding/json"
 	"fmt"
 	"os"
 
@@ -16,6 +17,8 @@ import (
 	"github.com/AndroidGoLab/binder/cmd/bindercli/output"
 	"github.com/spf13/cobra"
 
+	"github.com/AndroidGoLab/binder/android/content/pm"
+	"github.com/AndroidGoLab/binder/android/content/pm/types"
 	"github.com/AndroidGoLab/binder/android/os/incremental"
 )
 
@@ -34,7 +37,9 @@ func newCmdAndroidOsIncrementalIIncrementalService() *cobra.Command {
 	}
 
 	cmd.AddCommand(newCmdAndroidOsIncrementalIIncrementalService_OpenStorage())
+	cmd.AddCommand(newCmdAndroidOsIncrementalIIncrementalService_CreateStorage())
 	cmd.AddCommand(newCmdAndroidOsIncrementalIIncrementalService_CreateLinkedStorage())
+	cmd.AddCommand(newCmdAndroidOsIncrementalIIncrementalService_StartLoading())
 	cmd.AddCommand(newCmdAndroidOsIncrementalIIncrementalService_OnInstallationComplete())
 	cmd.AddCommand(newCmdAndroidOsIncrementalIIncrementalService_MakeBindMount())
 	cmd.AddCommand(newCmdAndroidOsIncrementalIIncrementalService_DeleteBindMount())
@@ -110,6 +115,65 @@ func newCmdAndroidOsIncrementalIIncrementalService_OpenStorage() *cobra.Command 
 	return cmd
 }
 
+func newCmdAndroidOsIncrementalIIncrementalService_CreateStorage() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "create-storage",
+		Short: "Call CreateStorage(path string, params DataLoaderParamsParcel, createMode int32) -> int32",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.os.incremental.IIncrementalService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := incremental.NewIncrementalServiceProxy(svc)
+
+			flagPath, err := cmd.Flags().GetString("path")
+			if err != nil {
+				return fmt.Errorf("reading flag path: %w", err)
+			}
+
+			var flagParams types.DataLoaderParamsParcel
+
+			flagCreateMode, err := cmd.Flags().GetInt32("createMode")
+			if err != nil {
+				return fmt.Errorf("reading flag createMode: %w", err)
+			}
+
+			result, err := svcProxy.CreateStorage(ctx, flagPath, flagParams, flagCreateMode)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("path", "", "path (string)")
+	_ = cmd.MarkFlagRequired("path")
+	cmd.Flags().Int32("createMode", 0, "createMode (int32)")
+	_ = cmd.MarkFlagRequired("createMode")
+
+	return cmd
+}
+
 func newCmdAndroidOsIncrementalIIncrementalService_CreateLinkedStorage() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "create-linked-storage",
@@ -170,6 +234,103 @@ func newCmdAndroidOsIncrementalIIncrementalService_CreateLinkedStorage() *cobra.
 	_ = cmd.MarkFlagRequired("otherStorageId")
 	cmd.Flags().Int32("createMode", 0, "createMode (int32)")
 	_ = cmd.MarkFlagRequired("createMode")
+
+	return cmd
+}
+
+func newCmdAndroidOsIncrementalIIncrementalService_StartLoading() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "start-loading",
+		Short: "Call StartLoading(storageId int32, params DataLoaderParamsParcel, statusListener IDataLoaderStatusListener, healthCheckParams StorageHealthCheckParams, healthListener IStorageHealthListener, perUidReadTimeouts []PerUidReadTimeouts) -> bool",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.os.incremental.IIncrementalService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := incremental.NewIncrementalServiceProxy(svc)
+
+			flagStorageId, err := cmd.Flags().GetInt32("storageId")
+			if err != nil {
+				return fmt.Errorf("reading flag storageId: %w", err)
+			}
+
+			var flagParams types.DataLoaderParamsParcel
+
+			flagStatusListenerName, err := cmd.Flags().GetString("statusListener")
+			if err != nil {
+				return fmt.Errorf("reading flag statusListener: %w", err)
+			}
+			flagStatusListenerBinder, err := conn.GetService(ctx, flagStatusListenerName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for statusListener: %w", flagStatusListenerName, err)
+			}
+			var flagStatusListener types.IDataLoaderStatusListener = pm.NewDataLoaderStatusListenerProxy(flagStatusListenerBinder)
+
+			var flagHealthCheckParams incremental.StorageHealthCheckParams
+			flagHealthCheckParams.BlockedTimeoutMs, _ = cmd.Flags().GetInt32("healthCheckParams-blocked-timeout-ms")
+			flagHealthCheckParams.UnhealthyTimeoutMs, _ = cmd.Flags().GetInt32("healthCheckParams-unhealthy-timeout-ms")
+			flagHealthCheckParams.UnhealthyMonitoringMs, _ = cmd.Flags().GetInt32("healthCheckParams-unhealthy-monitoring-ms")
+
+			flagHealthListenerName, err := cmd.Flags().GetString("healthListener")
+			if err != nil {
+				return fmt.Errorf("reading flag healthListener: %w", err)
+			}
+			flagHealthListenerBinder, err := conn.GetService(ctx, flagHealthListenerName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for healthListener: %w", flagHealthListenerName, err)
+			}
+			var flagHealthListener incremental.IStorageHealthListener = incremental.NewStorageHealthListenerProxy(flagHealthListenerBinder)
+
+			flagPerUidReadTimeoutsJSON, err := cmd.Flags().GetString("perUidReadTimeouts")
+			if err != nil {
+				return fmt.Errorf("reading flag perUidReadTimeouts: %w", err)
+			}
+			var flagPerUidReadTimeouts []incremental.PerUidReadTimeouts
+			if flagPerUidReadTimeoutsJSON != "" {
+				if err := json.Unmarshal([]byte(flagPerUidReadTimeoutsJSON), &flagPerUidReadTimeouts); err != nil {
+					return fmt.Errorf("invalid JSON for perUidReadTimeouts: %w", err)
+				}
+			}
+
+			result, err := svcProxy.StartLoading(ctx, flagStorageId, flagParams, flagStatusListener, flagHealthCheckParams, flagHealthListener, flagPerUidReadTimeouts)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("storageId", 0, "storageId (int32)")
+	_ = cmd.MarkFlagRequired("storageId")
+	cmd.Flags().String("statusListener", "", "statusListener (service name for IDataLoaderStatusListener)")
+	_ = cmd.MarkFlagRequired("statusListener")
+	cmd.Flags().Int32("healthCheckParams-blocked-timeout-ms", 0, "healthCheckParams.BlockedTimeoutMs (int32)")
+	cmd.Flags().Int32("healthCheckParams-unhealthy-timeout-ms", 0, "healthCheckParams.UnhealthyTimeoutMs (int32)")
+	cmd.Flags().Int32("healthCheckParams-unhealthy-monitoring-ms", 0, "healthCheckParams.UnhealthyMonitoringMs (int32)")
+	cmd.Flags().String("healthListener", "", "healthListener (service name for IStorageHealthListener)")
+	_ = cmd.MarkFlagRequired("healthListener")
+	cmd.Flags().String("perUidReadTimeouts", "", "perUidReadTimeouts (JSON []PerUidReadTimeouts)")
+	_ = cmd.MarkFlagRequired("perUidReadTimeouts")
 
 	return cmd
 }

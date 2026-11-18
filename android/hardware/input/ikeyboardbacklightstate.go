@@ -1,6 +1,7 @@
 package input
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type IKeyboardBacklightState struct {
 var _ parcel.Parcelable = (*IKeyboardBacklightState)(nil)
 
 func (s *IKeyboardBacklightState) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

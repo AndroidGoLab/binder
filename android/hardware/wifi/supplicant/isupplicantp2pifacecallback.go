@@ -904,7 +904,7 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnGroupStartedWithParams(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := groupStartedEventParams.MarshalParcel(_data); _err != nil {
+		if _err := groupStartedEventParams.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -913,7 +913,7 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnGroupStartedWithParams(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := groupStartedEventParams.MarshalParcel(_data); _err != nil {
+				if _err := groupStartedEventParams.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -942,7 +942,7 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnPeerClientJoined(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := clientJoinedEventParams.MarshalParcel(_data); _err != nil {
+		if _err := clientJoinedEventParams.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -951,7 +951,7 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnPeerClientJoined(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := clientJoinedEventParams.MarshalParcel(_data); _err != nil {
+				if _err := clientJoinedEventParams.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -980,7 +980,7 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnPeerClientDisconnected(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := clientDisconnectedEventParams.MarshalParcel(_data); _err != nil {
+		if _err := clientDisconnectedEventParams.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -989,7 +989,7 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnPeerClientDisconnected(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := clientDisconnectedEventParams.MarshalParcel(_data); _err != nil {
+				if _err := clientDisconnectedEventParams.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1018,7 +1018,7 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnProvisionDiscoveryCompletedEvent(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := provisionDiscoveryCompletedEventParams.MarshalParcel(_data); _err != nil {
+		if _err := provisionDiscoveryCompletedEventParams.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -1027,7 +1027,7 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnProvisionDiscoveryCompletedEvent(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := provisionDiscoveryCompletedEventParams.MarshalParcel(_data); _err != nil {
+				if _err := provisionDiscoveryCompletedEventParams.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1056,7 +1056,7 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnDeviceFoundWithParams(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := deviceFoundEventParams.MarshalParcel(_data); _err != nil {
+		if _err := deviceFoundEventParams.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -1065,7 +1065,7 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnDeviceFoundWithParams(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := deviceFoundEventParams.MarshalParcel(_data); _err != nil {
+				if _err := deviceFoundEventParams.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1094,7 +1094,7 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnGoNegotiationRequestWithParams(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := params.MarshalParcel(_data); _err != nil {
+		if _err := params.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -1103,7 +1103,7 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnGoNegotiationRequestWithParams(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := params.MarshalParcel(_data); _err != nil {
+				if _err := params.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1132,7 +1132,7 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnInvitationReceivedWithParams(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := params.MarshalParcel(_data); _err != nil {
+		if _err := params.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -1141,7 +1141,7 @@ func (p *SupplicantP2pIfaceCallbackProxy) OnInvitationReceivedWithParams(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := params.MarshalParcel(_data); _err != nil {
+				if _err := params.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}

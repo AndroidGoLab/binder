@@ -133,6 +133,7 @@ func (p *KeystoreOperationProxy) Update(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -184,6 +185,7 @@ func (p *KeystoreOperationProxy) Finish(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 

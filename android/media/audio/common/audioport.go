@@ -1,6 +1,7 @@
 package common
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -19,6 +20,7 @@ type AudioPort struct {
 var _ parcel.Parcelable = (*AudioPort)(nil)
 
 func (s *AudioPort) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -30,13 +32,13 @@ func (s *AudioPort) MarshalParcel(
 		p.WriteInt32(int32(len(s.Profiles)))
 		for _, _item := range s.Profiles {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}
 	}
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.Flags.MarshalParcel(p); _err != nil {
+	if _err := s.Flags.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	if s.ExtraAudioDescriptors == nil {
@@ -45,7 +47,7 @@ func (s *AudioPort) MarshalParcel(
 		p.WriteInt32(int32(len(s.ExtraAudioDescriptors)))
 		for _, _item := range s.ExtraAudioDescriptors {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}
@@ -56,13 +58,13 @@ func (s *AudioPort) MarshalParcel(
 		p.WriteInt32(int32(len(s.Gains)))
 		for _, _item := range s.Gains {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}
 	}
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.Ext.MarshalParcel(p); _err != nil {
+	if _err := s.Ext.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 

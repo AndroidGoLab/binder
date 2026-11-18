@@ -1,6 +1,7 @@
 package musicrecognition
 
 import (
+	"context"
 	media "github.com/AndroidGoLab/binder/android/media"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -17,11 +18,12 @@ type RecognitionRequest struct {
 var _ parcel.Parcelable = (*RecognitionRequest)(nil)
 
 func (s *RecognitionRequest) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	if s.AudioFormat != nil {
 		p.WriteInt32(1)
-		if _err := s.AudioFormat.MarshalParcel(p); _err != nil {
+		if _err := s.AudioFormat.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {

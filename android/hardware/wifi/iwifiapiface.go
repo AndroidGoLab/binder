@@ -82,6 +82,7 @@ func (p *WifiApIfaceProxy) GetName(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -125,6 +126,7 @@ func (p *WifiApIfaceProxy) GetBridgedInstances(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -155,6 +157,7 @@ func (p *WifiApIfaceProxy) GetFactoryMacAddress(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 

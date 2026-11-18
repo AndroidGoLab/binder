@@ -75,7 +75,7 @@ type IVpnManager interface {
 	EstablishVpn(ctx context.Context, config internalNet.VpnConfig) (int32, error)
 	AddVpnAddress(ctx context.Context, address string, prefixLength int32) (bool, error)
 	RemoveVpnAddress(ctx context.Context, address string, prefixLength int32) (bool, error)
-	SetUnderlyingNetworksForVpn(ctx context.Context, networks []any) (bool, error)
+	SetUnderlyingNetworksForVpn(ctx context.Context, networks []Network) (bool, error)
 	ProvisionVpnProfile(ctx context.Context, profile internalNet.VpnProfile, packageName string) (bool, error)
 	DeleteVpnProfile(ctx context.Context, packageName string) error
 	StartVpnProfile(ctx context.Context, packageName string) (string, error)
@@ -166,6 +166,7 @@ func (p *VpnManagerProxy) PrepareVpn(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -234,7 +235,7 @@ func (p *VpnManagerProxy) EstablishVpn(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := config.MarshalParcel(_data); _err != nil {
+		if _err := config.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -243,7 +244,7 @@ func (p *VpnManagerProxy) EstablishVpn(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := config.MarshalParcel(_data); _err != nil {
+				if _err := config.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -269,6 +270,7 @@ func (p *VpnManagerProxy) EstablishVpn(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -320,6 +322,7 @@ func (p *VpnManagerProxy) AddVpnAddress(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -371,21 +374,52 @@ func (p *VpnManagerProxy) RemoveVpnAddress(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
 func (p *VpnManagerProxy) SetUnderlyingNetworksForVpn(
 	ctx context.Context,
-	networks []any,
+	networks []Network,
 ) (bool, error) {
 	var _result bool
 	_data := parcel.New()
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIVpnManager)
-	if networks == nil {
-		_data.WriteInt32(-1)
+	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVpnManager, MethodIVpnManagerSetUnderlyingNetworksForVpn)
+	_compiledDescs := []string{
+		"[Landroid/net/Network;",
+	}
+	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+		if networks == nil {
+			_data.WriteInt32(-1)
+		} else {
+			_data.WriteInt32(int32(len(networks)))
+			for _, _item := range networks {
+				_data.WriteInt32(1)
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
+					return _result, _err
+				}
+			}
+		}
 	} else {
-		_data.WriteInt32(int32(len(networks)))
+		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _, _pi := range _paramMap {
+			switch _pi {
+			case 0:
+				if networks == nil {
+					_data.WriteInt32(-1)
+				} else {
+					_data.WriteInt32(int32(len(networks)))
+					for _, _item := range networks {
+						_data.WriteInt32(1)
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
+							return _result, _err
+						}
+					}
+				}
+			}
+		}
 	}
 
 	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIVpnManager, MethodIVpnManagerSetUnderlyingNetworksForVpn)
@@ -407,6 +441,7 @@ func (p *VpnManagerProxy) SetUnderlyingNetworksForVpn(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -426,7 +461,7 @@ func (p *VpnManagerProxy) ProvisionVpnProfile(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := profile.MarshalParcel(_data); _err != nil {
+		if _err := profile.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(packageName)
@@ -436,7 +471,7 @@ func (p *VpnManagerProxy) ProvisionVpnProfile(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := profile.MarshalParcel(_data); _err != nil {
+				if _err := profile.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -464,6 +499,7 @@ func (p *VpnManagerProxy) ProvisionVpnProfile(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -551,6 +587,7 @@ func (p *VpnManagerProxy) StartVpnProfile(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -643,6 +680,7 @@ func (p *VpnManagerProxy) GetProvisionedVpnProfileState(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -713,6 +751,7 @@ func (p *VpnManagerProxy) SetAppExclusionList(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -777,6 +816,7 @@ func (p *VpnManagerProxy) GetAppExclusionList(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -828,6 +868,7 @@ func (p *VpnManagerProxy) IsAlwaysOnVpnPackageSupported(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -903,6 +944,7 @@ func (p *VpnManagerProxy) SetAlwaysOnVpnPackage(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -949,6 +991,7 @@ func (p *VpnManagerProxy) GetAlwaysOnVpnPackage(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -995,6 +1038,7 @@ func (p *VpnManagerProxy) IsVpnLockdownEnabled(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1054,6 +1098,7 @@ func (p *VpnManagerProxy) GetVpnLockdownAllowlist(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1084,6 +1129,7 @@ func (p *VpnManagerProxy) IsCallerCurrentAlwaysOnVpnApp(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1114,6 +1160,7 @@ func (p *VpnManagerProxy) IsCallerCurrentAlwaysOnVpnLockdownApp(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1130,7 +1177,7 @@ func (p *VpnManagerProxy) StartLegacyVpn(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := profile.MarshalParcel(_data); _err != nil {
+		if _err := profile.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -1139,7 +1186,7 @@ func (p *VpnManagerProxy) StartLegacyVpn(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := profile.MarshalParcel(_data); _err != nil {
+				if _err := profile.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1170,6 +1217,10 @@ func (p *VpnManagerProxy) GetLegacyVpnInfo(
 	var _result internalNet.LegacyVpnInfo
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIVpnManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVpnManager, MethodIVpnManagerGetLegacyVpnInfo)
@@ -1198,6 +1249,11 @@ func (p *VpnManagerProxy) GetLegacyVpnInfo(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1212,6 +1268,7 @@ func (p *VpnManagerProxy) GetLegacyVpnInfo(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1242,6 +1299,7 @@ func (p *VpnManagerProxy) UpdateLockdownVpn(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1293,6 +1351,7 @@ func (p *VpnManagerProxy) GetVpnConfig(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1444,7 +1503,7 @@ func (s *VpnManagerStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIVpnManagerSetUnderlyingNetworksForVpn:
-		var _arg_networks []any
+		var _arg_networks []Network
 		{
 			_count, _err := _data.ReadInt32()
 			if _err != nil {
@@ -1454,7 +1513,15 @@ func (s *VpnManagerStub) OnTransaction(
 				return nil, fmt.Errorf("array count too large: %d", _count)
 			}
 			if _count >= 0 {
-				_arg_networks = make([]any, _count)
+				_arg_networks = make([]Network, _count)
+				for _i := int32(0); _i < _count; _i++ {
+					if _, _err = _data.ReadInt32(); _err != nil {
+						return nil, _err
+					}
+					if _err = _arg_networks[_i].UnmarshalParcel(_data); _err != nil {
+						return nil, _err
+					}
+				}
 			}
 		}
 		_result, _err := s.Impl.SetUnderlyingNetworksForVpn(ctx, _arg_networks)
@@ -1545,7 +1612,7 @@ func (s *VpnManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -1759,15 +1826,26 @@ func (s *VpnManagerStub) OnTransaction(
 		}
 		_result, _err := s.Impl.GetLegacyVpnInfo(ctx)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIVpnManagerUpdateLockdownVpn:
 		_result, _err := s.Impl.UpdateLockdownVpn(ctx)
@@ -1791,7 +1869,7 @@ func (s *VpnManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -1818,7 +1896,7 @@ type IVpnManagerServer interface {
 	EstablishVpn(ctx context.Context, config internalNet.VpnConfig) (int32, error)
 	AddVpnAddress(ctx context.Context, address string, prefixLength int32) (bool, error)
 	RemoveVpnAddress(ctx context.Context, address string, prefixLength int32) (bool, error)
-	SetUnderlyingNetworksForVpn(ctx context.Context, networks []any) (bool, error)
+	SetUnderlyingNetworksForVpn(ctx context.Context, networks []Network) (bool, error)
 	ProvisionVpnProfile(ctx context.Context, profile internalNet.VpnProfile, packageName string) (bool, error)
 	DeleteVpnProfile(ctx context.Context, packageName string) error
 	StartVpnProfile(ctx context.Context, packageName string) (string, error)
@@ -1890,7 +1968,7 @@ func (w *vpnManagerStubWrapper) RemoveVpnAddress(
 
 func (w *vpnManagerStubWrapper) SetUnderlyingNetworksForVpn(
 	ctx context.Context,
-	networks []any,
+	networks []Network,
 ) (bool, error) {
 	return w.impl.SetUnderlyingNetworksForVpn(ctx, networks)
 }

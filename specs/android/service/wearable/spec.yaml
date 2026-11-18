@@ -13,164 +13,274 @@ interfaces:
             - name: parcelFileDescriptor
               type:
                 name: ParcelFileDescriptor
+                binding:
+                    canonical: ParcelFileDescriptor
               direction: in
             - name: callback
               type:
                 name: RemoteCallback
+                binding:
+                    canonical: android.os.RemoteCallback
+                    package: android.os
+                    type: RemoteCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: provideDataStream
           transaction_code_offset: 1
           params:
             - name: parcelFileDescriptor
               type:
                 name: ParcelFileDescriptor
+                binding:
+                    canonical: ParcelFileDescriptor
               direction: in
             - name: callback
               type:
                 name: RemoteCallback
+                binding:
+                    canonical: android.os.RemoteCallback
+                    package: android.os
+                    type: RemoteCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: provideData
           transaction_code_offset: 2
           params:
             - name: data
               type:
                 name: PersistableBundle
+                binding:
+                    canonical: android.os.PersistableBundle
+                    package: android.os
+                    type: PersistableBundle
               direction: in
             - name: sharedMemory
               type:
                 name: SharedMemory
+                binding:
+                    canonical: android.os.SharedMemory
+                    package: android.os
+                    type: SharedMemory
               direction: in
             - name: callback
               type:
                 name: RemoteCallback
+                binding:
+                    canonical: android.os.RemoteCallback
+                    package: android.os
+                    type: RemoteCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: registerDataRequestObserver
           transaction_code_offset: 3
           params:
             - name: dataType
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: dataRequestCallback
               type:
                 name: RemoteCallback
+                binding:
+                    canonical: android.os.RemoteCallback
+                    package: android.os
+                    type: RemoteCallback
               direction: in
             - name: dataRequestObserverId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: statusCallback
               type:
                 name: RemoteCallback
+                binding:
+                    canonical: android.os.RemoteCallback
+                    package: android.os
+                    type: RemoteCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: unregisterDataRequestObserver
           transaction_code_offset: 4
           params:
             - name: dataType
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: dataRequestObserverId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: statusCallback
               type:
                 name: RemoteCallback
+                binding:
+                    canonical: android.os.RemoteCallback
+                    package: android.os
+                    type: RemoteCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: startHotwordRecognition
           transaction_code_offset: 5
           params:
             - name: wearableHotwordCallback
               type:
                 name: RemoteCallback
+                binding:
+                    canonical: android.os.RemoteCallback
+                    package: android.os
+                    type: RemoteCallback
               direction: in
             - name: statusCallback
               type:
                 name: RemoteCallback
+                binding:
+                    canonical: android.os.RemoteCallback
+                    package: android.os
+                    type: RemoteCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: stopHotwordRecognition
           transaction_code_offset: 6
           params:
             - name: statusCallback
               type:
                 name: RemoteCallback
+                binding:
+                    canonical: android.os.RemoteCallback
+                    package: android.os
+                    type: RemoteCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onValidatedByHotwordDetectionService
           transaction_code_offset: 7
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: stopActiveHotwordAudio
           transaction_code_offset: 8
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: startDetection
           transaction_code_offset: 9
           params:
             - name: request
               type:
                 name: AmbientContextEventRequest
+                binding:
+                    canonical: android.app.ambientcontext.AmbientContextEventRequest
+                    package: android.app.ambientcontext
+                    type: AmbientContextEventRequest
               direction: in
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: detectionResultCallback
               type:
                 name: RemoteCallback
+                binding:
+                    canonical: android.os.RemoteCallback
+                    package: android.os
+                    type: RemoteCallback
               direction: in
             - name: statusCallback
               type:
                 name: RemoteCallback
+                binding:
+                    canonical: android.os.RemoteCallback
+                    package: android.os
+                    type: RemoteCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: stopDetection
           transaction_code_offset: 10
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: queryServiceStatus
           transaction_code_offset: 11
           params:
             - name: eventTypes
               type:
                 name: int
+                binding:
+                    canonical: int
                 is_array: true
               direction: in
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: callback
               type:
                 name: RemoteCallback
+                binding:
+                    canonical: android.os.RemoteCallback
+                    package: android.os
+                    type: RemoteCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: killProcess
           transaction_code_offset: 12
           return_type:
             name: void
+            binding:
+                canonical: void

@@ -1,6 +1,7 @@
 package audio
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -16,18 +17,19 @@ type IBluetoothAudioProviderLeAudioAseQosConfigurationRequirement struct {
 var _ parcel.Parcelable = (*IBluetoothAudioProviderLeAudioAseQosConfigurationRequirement)(nil)
 
 func (s *IBluetoothAudioProviderLeAudioAseQosConfigurationRequirement) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.AudioContext.MarshalParcel(p); _err != nil {
+	if _err := s.AudioContext.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	if s.SinkAseQosRequirement == nil {
 		p.WriteInt32(0)
 	} else {
 		p.WriteInt32(1)
-		if _err := s.SinkAseQosRequirement.MarshalParcel(p); _err != nil {
+		if _err := s.SinkAseQosRequirement.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	}
@@ -35,7 +37,7 @@ func (s *IBluetoothAudioProviderLeAudioAseQosConfigurationRequirement) MarshalPa
 		p.WriteInt32(0)
 	} else {
 		p.WriteInt32(1)
-		if _err := s.SourceAseQosRequirement.MarshalParcel(p); _err != nil {
+		if _err := s.SourceAseQosRequirement.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	}
@@ -43,7 +45,7 @@ func (s *IBluetoothAudioProviderLeAudioAseQosConfigurationRequirement) MarshalPa
 		p.WriteInt32(0)
 	} else {
 		p.WriteInt32(1)
-		if _err := s.Flags.MarshalParcel(p); _err != nil {
+		if _err := s.Flags.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	}

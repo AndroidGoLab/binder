@@ -1,6 +1,7 @@
 package messaging
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -18,6 +19,7 @@ type CdmaSmsMessage struct {
 var _ parcel.Parcelable = (*CdmaSmsMessage)(nil)
 
 func (s *CdmaSmsMessage) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -25,11 +27,11 @@ func (s *CdmaSmsMessage) MarshalParcel(
 	p.WriteBool(s.IsServicePresent)
 	p.WriteInt32(s.ServiceCategory)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.Address.MarshalParcel(p); _err != nil {
+	if _err := s.Address.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.SubAddress.MarshalParcel(p); _err != nil {
+	if _err := s.SubAddress.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteByteArray(s.BearerData)

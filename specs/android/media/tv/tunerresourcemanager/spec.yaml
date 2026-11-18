@@ -10,6 +10,8 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: ITunerResourceManager
       descriptor: android.media.tv.tunerresourcemanager.ITunerResourceManager
       methods:
@@ -19,468 +21,710 @@ interfaces:
             - name: profile
               type:
                 name: ResourceClientProfile
+                binding:
+                    canonical: android.media.tv.tunerresourcemanager.ResourceClientProfile
+                    package: android.media.tv.tunerresourcemanager
+                    type: ResourceClientProfile
               direction: in
             - name: listener
               type:
                 name: IResourcesReclaimListener
+                binding:
+                    canonical: android.media.tv.tunerresourcemanager.IResourcesReclaimListener
+                    package: android.media.tv.tunerresourcemanager
+                    type: IResourcesReclaimListener
             - name: clientId
               type:
                 name: int
+                binding:
+                    canonical: int
                 is_array: true
               direction: out
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: unregisterClientProfile
           transaction_code_offset: 1
           params:
             - name: clientId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: updateClientPriority
           transaction_code_offset: 2
           params:
             - name: clientId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: priority
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: niceValue
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: hasUnusedFrontend
           transaction_code_offset: 3
           params:
             - name: frontendType
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: isLowestPriority
           transaction_code_offset: 4
           params:
             - name: clientId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: frontendType
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: setFrontendInfoList
           transaction_code_offset: 5
           params:
             - name: infos
               type:
                 name: TunerFrontendInfo
+                binding:
+                    canonical: android.media.tv.tunerresourcemanager.TunerFrontendInfo
+                    package: android.media.tv.tunerresourcemanager
+                    type: TunerFrontendInfo
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: updateCasInfo
           transaction_code_offset: 6
           params:
             - name: casSystemId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: maxSessionNum
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setDemuxInfoList
           transaction_code_offset: 7
           params:
             - name: infos
               type:
                 name: TunerDemuxInfo
+                binding:
+                    canonical: android.media.tv.tunerresourcemanager.TunerDemuxInfo
+                    package: android.media.tv.tunerresourcemanager
+                    type: TunerDemuxInfo
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setLnbInfoList
           transaction_code_offset: 8
           params:
             - name: lnbIds
               type:
                 name: int
+                binding:
+                    canonical: int
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: requestFrontend
           transaction_code_offset: 9
           params:
             - name: request
               type:
                 name: TunerFrontendRequest
+                binding:
+                    canonical: android.media.tv.tunerresourcemanager.TunerFrontendRequest
+                    package: android.media.tv.tunerresourcemanager
+                    type: TunerFrontendRequest
               direction: in
             - name: frontendHandle
               type:
                 name: int
+                binding:
+                    canonical: int
                 is_array: true
               direction: out
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: setMaxNumberOfFrontends
           transaction_code_offset: 10
           params:
             - name: frontendType
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: maxNum
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: getMaxNumberOfFrontends
           transaction_code_offset: 11
           params:
             - name: frontendType
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: shareFrontend
           transaction_code_offset: 12
           params:
             - name: selfClientId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: targetClientId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: transferOwner
           transaction_code_offset: 13
           params:
             - name: resourceType
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: currentOwnerId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: newOwnerId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: requestDemux
           transaction_code_offset: 14
           params:
             - name: request
               type:
                 name: TunerDemuxRequest
+                binding:
+                    canonical: android.media.tv.tunerresourcemanager.TunerDemuxRequest
+                    package: android.media.tv.tunerresourcemanager
+                    type: TunerDemuxRequest
               direction: in
             - name: demuxHandle
               type:
                 name: int
+                binding:
+                    canonical: int
                 is_array: true
               direction: out
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: requestDescrambler
           transaction_code_offset: 15
           params:
             - name: request
               type:
                 name: TunerDescramblerRequest
+                binding:
+                    canonical: android.media.tv.tunerresourcemanager.TunerDescramblerRequest
+                    package: android.media.tv.tunerresourcemanager
+                    type: TunerDescramblerRequest
               direction: in
             - name: descramblerHandle
               type:
                 name: int
+                binding:
+                    canonical: int
                 is_array: true
               direction: out
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: requestCasSession
           transaction_code_offset: 16
           params:
             - name: request
               type:
                 name: CasSessionRequest
+                binding:
+                    canonical: android.media.tv.tunerresourcemanager.CasSessionRequest
+                    package: android.media.tv.tunerresourcemanager
+                    type: CasSessionRequest
               direction: in
             - name: casSessionHandle
               type:
                 name: int
+                binding:
+                    canonical: int
                 is_array: true
               direction: out
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: requestCiCam
           transaction_code_offset: 17
           params:
             - name: request
               type:
                 name: TunerCiCamRequest
+                binding:
+                    canonical: android.media.tv.tunerresourcemanager.TunerCiCamRequest
+                    package: android.media.tv.tunerresourcemanager
+                    type: TunerCiCamRequest
               direction: in
             - name: ciCamHandle
               type:
                 name: int
+                binding:
+                    canonical: int
                 is_array: true
               direction: out
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: requestLnb
           transaction_code_offset: 18
           params:
             - name: request
               type:
                 name: TunerLnbRequest
+                binding:
+                    canonical: android.media.tv.tunerresourcemanager.TunerLnbRequest
+                    package: android.media.tv.tunerresourcemanager
+                    type: TunerLnbRequest
               direction: in
             - name: lnbHandle
               type:
                 name: int
+                binding:
+                    canonical: int
                 is_array: true
               direction: out
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: releaseFrontend
           transaction_code_offset: 19
           params:
             - name: frontendHandle
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: clientId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: releaseDemux
           transaction_code_offset: 20
           params:
             - name: demuxHandle
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: clientId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: releaseDescrambler
           transaction_code_offset: 21
           params:
             - name: descramblerHandle
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: clientId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: releaseCasSession
           transaction_code_offset: 22
           params:
             - name: casSessionHandle
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: clientId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: releaseCiCam
           transaction_code_offset: 23
           params:
             - name: ciCamHandle
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: clientId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: releaseLnb
           transaction_code_offset: 24
           params:
             - name: lnbHandle
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: clientId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: isHigherPriority
           transaction_code_offset: 25
           params:
             - name: challengerProfile
               type:
                 name: ResourceClientProfile
+                binding:
+                    canonical: android.media.tv.tunerresourcemanager.ResourceClientProfile
+                    package: android.media.tv.tunerresourcemanager
+                    type: ResourceClientProfile
               direction: in
             - name: holderProfile
               type:
                 name: ResourceClientProfile
+                binding:
+                    canonical: android.media.tv.tunerresourcemanager.ResourceClientProfile
+                    package: android.media.tv.tunerresourcemanager
+                    type: ResourceClientProfile
               direction: in
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: storeResourceMap
           transaction_code_offset: 26
           params:
             - name: resourceType
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: clearResourceMap
           transaction_code_offset: 27
           params:
             - name: resourceType
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: restoreResourceMap
           transaction_code_offset: 28
           params:
             - name: resourceType
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: acquireLock
           transaction_code_offset: 29
           params:
             - name: clientId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: clientThreadId
               type:
                 name: long
+                binding:
+                    canonical: long
               direction: in
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: releaseLock
           transaction_code_offset: 30
           params:
             - name: clientId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: getClientPriority
           transaction_code_offset: 31
           params:
             - name: useCase
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: pid
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: getConfigPriority
           transaction_code_offset: 32
           params:
             - name: useCase
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: isForeground
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: int
+            binding:
+                canonical: int
 parcelables:
     - name: CasSessionRequest
       fields:
         - name: clientId
           type:
             name: int
+            binding:
+                canonical: int
         - name: casSystemId
           type:
             name: int
+            binding:
+                canonical: int
     - name: ResourceClientProfile
       fields:
         - name: tvInputSessionId
           type:
             name: String
+            binding:
+                canonical: String
         - name: useCase
           type:
             name: int
+            binding:
+                canonical: int
     - name: TunerCiCamRequest
       fields:
         - name: clientId
           type:
             name: int
+            binding:
+                canonical: int
         - name: ciCamId
           type:
             name: int
+            binding:
+                canonical: int
     - name: TunerDemuxInfo
       fields:
         - name: handle
           type:
             name: int
+            binding:
+                canonical: int
         - name: filterTypes
           type:
             name: int
+            binding:
+                canonical: int
     - name: TunerDemuxRequest
       fields:
         - name: clientId
           type:
             name: int
+            binding:
+                canonical: int
         - name: desiredFilterTypes
           type:
             name: int
+            binding:
+                canonical: int
     - name: TunerDescramblerRequest
       fields:
         - name: clientId
           type:
             name: int
+            binding:
+                canonical: int
     - name: TunerFrontendInfo
       fields:
         - name: handle
           type:
             name: int
+            binding:
+                canonical: int
         - name: type
           type:
             name: int
+            binding:
+                canonical: int
         - name: exclusiveGroupId
           type:
             name: int
+            binding:
+                canonical: int
     - name: TunerFrontendRequest
       fields:
         - name: clientId
           type:
             name: int
+            binding:
+                canonical: int
         - name: frontendType
           type:
             name: int
+            binding:
+                canonical: int
         - name: desiredId
           type:
             name: int
+            binding:
+                canonical: int
           default_value: DEFAULT_DESIRED_ID
       constants:
         - name: DEFAULT_DESIRED_ID
@@ -491,3 +735,5 @@ parcelables:
         - name: clientId
           type:
             name: int
+            binding:
+                canonical: int

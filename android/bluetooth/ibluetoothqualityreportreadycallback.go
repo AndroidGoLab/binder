@@ -57,11 +57,11 @@ func (p *BluetoothQualityReportReadyCallbackProxy) OnBluetoothQualityReportReady
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := device.MarshalParcel(_data); _err != nil {
+		if _err := device.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := bluetoothQualityReport.MarshalParcel(_data); _err != nil {
+		if _err := bluetoothQualityReport.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(status)
@@ -71,12 +71,12 @@ func (p *BluetoothQualityReportReadyCallbackProxy) OnBluetoothQualityReportReady
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := device.MarshalParcel(_data); _err != nil {
+				if _err := device.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := bluetoothQualityReport.MarshalParcel(_data); _err != nil {
+				if _err := bluetoothQualityReport.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:

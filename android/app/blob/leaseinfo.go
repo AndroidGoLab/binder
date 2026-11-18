@@ -1,6 +1,7 @@
 package blob
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,6 +16,7 @@ type LeaseInfo struct {
 var _ parcel.Parcelable = (*LeaseInfo)(nil)
 
 func (s *LeaseInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteString16(s.PackageName)

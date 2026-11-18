@@ -1,6 +1,7 @@
 package identity
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -18,12 +19,13 @@ type SecureAccessControlProfile struct {
 var _ parcel.Parcelable = (*SecureAccessControlProfile)(nil)
 
 func (s *SecureAccessControlProfile) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(s.Id)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.ReaderCertificate.MarshalParcel(p); _err != nil {
+	if _err := s.ReaderCertificate.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteBool(s.UserAuthenticationRequired)

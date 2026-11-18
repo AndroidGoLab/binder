@@ -13,9 +13,13 @@ interfaces:
             - name: enabled
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IVrListener
       descriptor: android.service.vr.IVrListener
       oneway: true
@@ -26,15 +30,25 @@ interfaces:
             - name: component
               type:
                 name: ComponentName
+                binding:
+                    canonical: android.content.ComponentName
+                    package: android.content
+                    type: ComponentName
               direction: in
             - name: running2dInVr
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: pid
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IVrManager
       descriptor: android.service.vr.IVrManager
       methods:
@@ -44,68 +58,108 @@ interfaces:
             - name: cb
               type:
                 name: IVrStateCallbacks
+                binding:
+                    canonical: android.service.vr.IVrStateCallbacks
+                    package: android.service.vr
+                    type: IVrStateCallbacks
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: unregisterListener
           transaction_code_offset: 1
           params:
             - name: cb
               type:
                 name: IVrStateCallbacks
+                binding:
+                    canonical: android.service.vr.IVrStateCallbacks
+                    package: android.service.vr
+                    type: IVrStateCallbacks
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: registerPersistentVrStateListener
           transaction_code_offset: 2
           params:
             - name: cb
               type:
                 name: IPersistentVrStateCallbacks
+                binding:
+                    canonical: android.service.vr.IPersistentVrStateCallbacks
+                    package: android.service.vr
+                    type: IPersistentVrStateCallbacks
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: unregisterPersistentVrStateListener
           transaction_code_offset: 3
           params:
             - name: cb
               type:
                 name: IPersistentVrStateCallbacks
+                binding:
+                    canonical: android.service.vr.IPersistentVrStateCallbacks
+                    package: android.service.vr
+                    type: IPersistentVrStateCallbacks
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getVrModeState
           transaction_code_offset: 4
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
           annotations:
             - UnsupportedAppUsage
         - name: getPersistentVrModeEnabled
           transaction_code_offset: 5
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: setPersistentVrModeEnabled
           transaction_code_offset: 6
           params:
             - name: enabled
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setVr2dDisplayProperties
           transaction_code_offset: 7
           params:
             - name: vr2dDisplayProperties
               type:
                 name: Vr2dDisplayProperties
+                binding:
+                    canonical: android.app.Vr2dDisplayProperties
+                    package: android.app
+                    type: Vr2dDisplayProperties
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getVr2dDisplayId
           transaction_code_offset: 8
           return_type:
             name: int
+            binding:
+                canonical: int
           annotations:
             - UnsupportedAppUsage
         - name: setAndBindCompositor
@@ -114,17 +168,25 @@ interfaces:
             - name: componentName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setStandbyEnabled
           transaction_code_offset: 10
           params:
             - name: standby
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IVrStateCallbacks
       descriptor: android.service.vr.IVrStateCallbacks
       oneway: true
@@ -135,6 +197,10 @@ interfaces:
             - name: enabled
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void

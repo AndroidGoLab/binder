@@ -9,3 +9,18 @@ import (
 type IApplicationThread interface {
 	AsBinder() binder.IBinder
 }
+type ApplicationThreadProxy struct {
+	Remote binder.IBinder
+}
+
+func NewApplicationThreadProxy(
+	remote binder.IBinder,
+) *ApplicationThreadProxy {
+	return &ApplicationThreadProxy{Remote: remote}
+}
+
+func (p *ApplicationThreadProxy) AsBinder() binder.IBinder {
+	return p.Remote
+}
+
+var _ IApplicationThread = (*ApplicationThreadProxy)(nil)

@@ -1,6 +1,7 @@
 package altitude
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,6 +16,7 @@ type AddMslAltitudeToLocationResponse struct {
 var _ parcel.Parcelable = (*AddMslAltitudeToLocationResponse)(nil)
 
 func (s *AddMslAltitudeToLocationResponse) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

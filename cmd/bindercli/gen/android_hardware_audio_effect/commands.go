@@ -20,7 +20,6 @@ import (
 	"github.com/spf13/cobra"
 
 	"github.com/AndroidGoLab/binder/android/hardware/audio/effect"
-	"github.com/AndroidGoLab/binder/android/hardware/tv/tuner"
 	"github.com/AndroidGoLab/binder/android/media/audio/common"
 )
 
@@ -51,7 +50,7 @@ func newCmdAndroidHardwareAudioEffectIEffect() *cobra.Command {
 func newCmdAndroidHardwareAudioEffectIEffect_Open() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "open",
-		Short: "Call Open(common ParameterCommon, specific *ParameterSpecific) -> OpenEffectReturn",
+		Short: "Call Open(common ParameterCommon, specific *ParameterSpecific) -> IEffectOpenEffectReturn",
 		RunE: func(cmd *cobra.Command, args []string) error {
 			ctx := context.Background()
 
@@ -78,6 +77,8 @@ func newCmdAndroidHardwareAudioEffectIEffect_Open() *cobra.Command {
 			flagCommon.Session, _ = cmd.Flags().GetInt32("common-session")
 			flagCommon.IoHandle, _ = cmd.Flags().GetInt32("common-io-handle")
 			flagCommon.Input.Base.SampleRate, _ = cmd.Flags().GetInt32("common-input-base-sample-rate")
+			_common_input_base_channel_mask_tag, _ := cmd.Flags().GetInt32("common-input-base-channel-mask-tag")
+			flagCommon.Input.Base.ChannelMask.Tag = common.AudioChannelLayoutTag(_common_input_base_channel_mask_tag)
 			flagCommon.Input.Base.ChannelMask.None, _ = cmd.Flags().GetInt32("common-input-base-channel-mask-none")
 			flagCommon.Input.Base.ChannelMask.Invalid, _ = cmd.Flags().GetInt32("common-input-base-channel-mask-invalid")
 			flagCommon.Input.Base.ChannelMask.IndexMask, _ = cmd.Flags().GetInt32("common-input-base-channel-mask-index-mask")
@@ -115,6 +116,8 @@ func newCmdAndroidHardwareAudioEffectIEffect_Open() *cobra.Command {
 			flagCommon.Input.OffloadInfo.SyncId, _ = cmd.Flags().GetInt32("common-input-offload-info-sync-id")
 			flagCommon.Input.FrameCount, _ = cmd.Flags().GetInt64("common-input-frame-count")
 			flagCommon.Output.Base.SampleRate, _ = cmd.Flags().GetInt32("common-output-base-sample-rate")
+			_common_output_base_channel_mask_tag, _ := cmd.Flags().GetInt32("common-output-base-channel-mask-tag")
+			flagCommon.Output.Base.ChannelMask.Tag = common.AudioChannelLayoutTag(_common_output_base_channel_mask_tag)
 			flagCommon.Output.Base.ChannelMask.None, _ = cmd.Flags().GetInt32("common-output-base-channel-mask-none")
 			flagCommon.Output.Base.ChannelMask.Invalid, _ = cmd.Flags().GetInt32("common-output-base-channel-mask-invalid")
 			flagCommon.Output.Base.ChannelMask.IndexMask, _ = cmd.Flags().GetInt32("common-output-base-channel-mask-index-mask")
@@ -153,11 +156,15 @@ func newCmdAndroidHardwareAudioEffectIEffect_Open() *cobra.Command {
 			flagCommon.Output.FrameCount, _ = cmd.Flags().GetInt64("common-output-frame-count")
 
 			var flagSpecificVal effect.ParameterSpecific
+			_specific_tag, _ := cmd.Flags().GetInt32("specific-tag")
+			flagSpecificVal.Tag = effect.ParameterSpecificTag(_specific_tag)
 			if _specific_vendor_effect_extension, _ := cmd.Flags().GetString("specific-vendor-effect-extension"); _specific_vendor_effect_extension != "" {
 				if _err := json.Unmarshal([]byte(_specific_vendor_effect_extension), &flagSpecificVal.VendorEffect.Extension); _err != nil {
 					return fmt.Errorf("invalid JSON for specific-vendor-effect-extension: %w", _err)
 				}
 			}
+			_specific_acoustic_echo_canceler_tag, _ := cmd.Flags().GetInt32("specific-acoustic-echo-canceler-tag")
+			flagSpecificVal.AcousticEchoCanceler.Tag = effect.AcousticEchoCancelerTag(_specific_acoustic_echo_canceler_tag)
 			if _specific_acoustic_echo_canceler_vendor_extension, _ := cmd.Flags().GetString("specific-acoustic-echo-canceler-vendor-extension"); _specific_acoustic_echo_canceler_vendor_extension != "" {
 				if _err := json.Unmarshal([]byte(_specific_acoustic_echo_canceler_vendor_extension), &flagSpecificVal.AcousticEchoCanceler.Vendor.Extension); _err != nil {
 					return fmt.Errorf("invalid JSON for specific-acoustic-echo-canceler-vendor-extension: %w", _err)
@@ -165,6 +172,8 @@ func newCmdAndroidHardwareAudioEffectIEffect_Open() *cobra.Command {
 			}
 			flagSpecificVal.AcousticEchoCanceler.EchoDelayUs, _ = cmd.Flags().GetInt32("specific-acoustic-echo-canceler-echo-delay-us")
 			flagSpecificVal.AcousticEchoCanceler.MobileMode, _ = cmd.Flags().GetBool("specific-acoustic-echo-canceler-mobile-mode")
+			_specific_automatic_gain_control_v1_tag, _ := cmd.Flags().GetInt32("specific-automatic-gain-control-v1-tag")
+			flagSpecificVal.AutomaticGainControlV1.Tag = effect.AutomaticGainControlV1Tag(_specific_automatic_gain_control_v1_tag)
 			if _specific_automatic_gain_control_v1_vendor_extension, _ := cmd.Flags().GetString("specific-automatic-gain-control-v1-vendor-extension"); _specific_automatic_gain_control_v1_vendor_extension != "" {
 				if _err := json.Unmarshal([]byte(_specific_automatic_gain_control_v1_vendor_extension), &flagSpecificVal.AutomaticGainControlV1.Vendor.Extension); _err != nil {
 					return fmt.Errorf("invalid JSON for specific-automatic-gain-control-v1-vendor-extension: %w", _err)
@@ -173,44 +182,51 @@ func newCmdAndroidHardwareAudioEffectIEffect_Open() *cobra.Command {
 			flagSpecificVal.AutomaticGainControlV1.TargetPeakLevelDbFs, _ = cmd.Flags().GetInt32("specific-automatic-gain-control-v1-target-peak-level-db-fs")
 			flagSpecificVal.AutomaticGainControlV1.MaxCompressionGainDb, _ = cmd.Flags().GetInt32("specific-automatic-gain-control-v1-max-compression-gain-db")
 			flagSpecificVal.AutomaticGainControlV1.EnableLimiter, _ = cmd.Flags().GetBool("specific-automatic-gain-control-v1-enable-limiter")
+			_specific_automatic_gain_control_v2_tag, _ := cmd.Flags().GetInt32("specific-automatic-gain-control-v2-tag")
+			flagSpecificVal.AutomaticGainControlV2.Tag = effect.AutomaticGainControlV2Tag(_specific_automatic_gain_control_v2_tag)
 			if _specific_automatic_gain_control_v2_vendor_extension, _ := cmd.Flags().GetString("specific-automatic-gain-control-v2-vendor-extension"); _specific_automatic_gain_control_v2_vendor_extension != "" {
 				if _err := json.Unmarshal([]byte(_specific_automatic_gain_control_v2_vendor_extension), &flagSpecificVal.AutomaticGainControlV2.Vendor.Extension); _err != nil {
 					return fmt.Errorf("invalid JSON for specific-automatic-gain-control-v2-vendor-extension: %w", _err)
 				}
 			}
 			flagSpecificVal.AutomaticGainControlV2.FixedDigitalGainMb, _ = cmd.Flags().GetInt32("specific-automatic-gain-control-v2-fixed-digital-gain-mb")
-			if _specific_automatic_gain_control_v2_level_estimator, _ := cmd.Flags().GetString("specific-automatic-gain-control-v2-level-estimator"); _specific_automatic_gain_control_v2_level_estimator != "" {
-				if _err := json.Unmarshal([]byte(_specific_automatic_gain_control_v2_level_estimator), &flagSpecificVal.AutomaticGainControlV2.LevelEstimator); _err != nil {
-					return fmt.Errorf("invalid JSON for specific-automatic-gain-control-v2-level-estimator: %w", _err)
-				}
-			}
+			_specific_automatic_gain_control_v2_level_estimator, _ := cmd.Flags().GetInt32("specific-automatic-gain-control-v2-level-estimator")
+			flagSpecificVal.AutomaticGainControlV2.LevelEstimator = effect.AutomaticGainControlV2LevelEstimator(_specific_automatic_gain_control_v2_level_estimator)
 			flagSpecificVal.AutomaticGainControlV2.SaturationMarginMb, _ = cmd.Flags().GetInt32("specific-automatic-gain-control-v2-saturation-margin-mb")
+			_specific_bass_boost_tag, _ := cmd.Flags().GetInt32("specific-bass-boost-tag")
+			flagSpecificVal.BassBoost.Tag = effect.BassBoostTag(_specific_bass_boost_tag)
 			if _specific_bass_boost_vendor_extension, _ := cmd.Flags().GetString("specific-bass-boost-vendor-extension"); _specific_bass_boost_vendor_extension != "" {
 				if _err := json.Unmarshal([]byte(_specific_bass_boost_vendor_extension), &flagSpecificVal.BassBoost.Vendor.Extension); _err != nil {
 					return fmt.Errorf("invalid JSON for specific-bass-boost-vendor-extension: %w", _err)
 				}
 			}
 			flagSpecificVal.BassBoost.StrengthPm, _ = cmd.Flags().GetInt32("specific-bass-boost-strength-pm")
+			_specific_downmix_tag, _ := cmd.Flags().GetInt32("specific-downmix-tag")
+			flagSpecificVal.Downmix.Tag = effect.DownmixTag(_specific_downmix_tag)
 			if _specific_downmix_vendor_extension, _ := cmd.Flags().GetString("specific-downmix-vendor-extension"); _specific_downmix_vendor_extension != "" {
 				if _err := json.Unmarshal([]byte(_specific_downmix_vendor_extension), &flagSpecificVal.Downmix.Vendor.Extension); _err != nil {
 					return fmt.Errorf("invalid JSON for specific-downmix-vendor-extension: %w", _err)
 				}
 			}
-			if _specific_downmix_type, _ := cmd.Flags().GetString("specific-downmix-type"); _specific_downmix_type != "" {
-				if _err := json.Unmarshal([]byte(_specific_downmix_type), &flagSpecificVal.Downmix.Type); _err != nil {
-					return fmt.Errorf("invalid JSON for specific-downmix-type: %w", _err)
-				}
-			}
+			_specific_downmix_type, _ := cmd.Flags().GetInt32("specific-downmix-type")
+			flagSpecificVal.Downmix.Type = effect.DownmixType(_specific_downmix_type)
+			_specific_dynamics_processing_tag, _ := cmd.Flags().GetInt32("specific-dynamics-processing-tag")
+			flagSpecificVal.DynamicsProcessing.Tag = effect.DynamicsProcessingTag(_specific_dynamics_processing_tag)
 			if _specific_dynamics_processing_vendor_extension, _ := cmd.Flags().GetString("specific-dynamics-processing-vendor-extension"); _specific_dynamics_processing_vendor_extension != "" {
 				if _err := json.Unmarshal([]byte(_specific_dynamics_processing_vendor_extension), &flagSpecificVal.DynamicsProcessing.Vendor.Extension); _err != nil {
 					return fmt.Errorf("invalid JSON for specific-dynamics-processing-vendor-extension: %w", _err)
 				}
 			}
-			if _specific_dynamics_processing_engine_architecture, _ := cmd.Flags().GetString("specific-dynamics-processing-engine-architecture"); _specific_dynamics_processing_engine_architecture != "" {
-				if _err := json.Unmarshal([]byte(_specific_dynamics_processing_engine_architecture), &flagSpecificVal.DynamicsProcessing.EngineArchitecture); _err != nil {
-					return fmt.Errorf("invalid JSON for specific-dynamics-processing-engine-architecture: %w", _err)
-				}
-			}
+			_specific_dynamics_processing_engine_architecture_resolution_preference, _ := cmd.Flags().GetInt32("specific-dynamics-processing-engine-architecture-resolution-preference")
+			flagSpecificVal.DynamicsProcessing.EngineArchitecture.ResolutionPreference = effect.DynamicsProcessingResolutionPreference(_specific_dynamics_processing_engine_architecture_resolution_preference)
+			flagSpecificVal.DynamicsProcessing.EngineArchitecture.PreferredProcessingDurationMs, _ = cmd.Flags().GetFloat32("specific-dynamics-processing-engine-architecture-preferred-processing-duration-ms")
+			flagSpecificVal.DynamicsProcessing.EngineArchitecture.PreEqStage.InUse, _ = cmd.Flags().GetBool("specific-dynamics-processing-engine-architecture-pre-eq-stage-in-use")
+			flagSpecificVal.DynamicsProcessing.EngineArchitecture.PreEqStage.BandCount, _ = cmd.Flags().GetInt32("specific-dynamics-processing-engine-architecture-pre-eq-stage-band-count")
+			flagSpecificVal.DynamicsProcessing.EngineArchitecture.PostEqStage.InUse, _ = cmd.Flags().GetBool("specific-dynamics-processing-engine-architecture-post-eq-stage-in-use")
+			flagSpecificVal.DynamicsProcessing.EngineArchitecture.PostEqStage.BandCount, _ = cmd.Flags().GetInt32("specific-dynamics-processing-engine-architecture-post-eq-stage-band-count")
+			flagSpecificVal.DynamicsProcessing.EngineArchitecture.MbcStage.InUse, _ = cmd.Flags().GetBool("specific-dynamics-processing-engine-architecture-mbc-stage-in-use")
+			flagSpecificVal.DynamicsProcessing.EngineArchitecture.MbcStage.BandCount, _ = cmd.Flags().GetInt32("specific-dynamics-processing-engine-architecture-mbc-stage-band-count")
+			flagSpecificVal.DynamicsProcessing.EngineArchitecture.LimiterInUse, _ = cmd.Flags().GetBool("specific-dynamics-processing-engine-architecture-limiter-in-use")
 			if _specific_dynamics_processing_pre_eq, _ := cmd.Flags().GetString("specific-dynamics-processing-pre-eq"); _specific_dynamics_processing_pre_eq != "" {
 				if _err := json.Unmarshal([]byte(_specific_dynamics_processing_pre_eq), &flagSpecificVal.DynamicsProcessing.PreEq); _err != nil {
 					return fmt.Errorf("invalid JSON for specific-dynamics-processing-pre-eq: %w", _err)
@@ -251,6 +267,8 @@ func newCmdAndroidHardwareAudioEffectIEffect_Open() *cobra.Command {
 					return fmt.Errorf("invalid JSON for specific-dynamics-processing-input-gain: %w", _err)
 				}
 			}
+			_specific_environmental_reverb_tag, _ := cmd.Flags().GetInt32("specific-environmental-reverb-tag")
+			flagSpecificVal.EnvironmentalReverb.Tag = effect.EnvironmentalReverbTag(_specific_environmental_reverb_tag)
 			if _specific_environmental_reverb_vendor_extension, _ := cmd.Flags().GetString("specific-environmental-reverb-vendor-extension"); _specific_environmental_reverb_vendor_extension != "" {
 				if _err := json.Unmarshal([]byte(_specific_environmental_reverb_vendor_extension), &flagSpecificVal.EnvironmentalReverb.Vendor.Extension); _err != nil {
 					return fmt.Errorf("invalid JSON for specific-environmental-reverb-vendor-extension: %w", _err)
@@ -267,6 +285,8 @@ func newCmdAndroidHardwareAudioEffectIEffect_Open() *cobra.Command {
 			flagSpecificVal.EnvironmentalReverb.DiffusionPm, _ = cmd.Flags().GetInt32("specific-environmental-reverb-diffusion-pm")
 			flagSpecificVal.EnvironmentalReverb.DensityPm, _ = cmd.Flags().GetInt32("specific-environmental-reverb-density-pm")
 			flagSpecificVal.EnvironmentalReverb.Bypass, _ = cmd.Flags().GetBool("specific-environmental-reverb-bypass")
+			_specific_equalizer_tag, _ := cmd.Flags().GetInt32("specific-equalizer-tag")
+			flagSpecificVal.Equalizer.Tag = effect.EqualizerTag(_specific_equalizer_tag)
 			if _specific_equalizer_vendor_extension, _ := cmd.Flags().GetString("specific-equalizer-vendor-extension"); _specific_equalizer_vendor_extension != "" {
 				if _err := json.Unmarshal([]byte(_specific_equalizer_vendor_extension), &flagSpecificVal.Equalizer.Vendor.Extension); _err != nil {
 					return fmt.Errorf("invalid JSON for specific-equalizer-vendor-extension: %w", _err)
@@ -297,6 +317,8 @@ func newCmdAndroidHardwareAudioEffectIEffect_Open() *cobra.Command {
 					return fmt.Errorf("invalid JSON for specific-equalizer-presets: %w", _err)
 				}
 			}
+			_specific_haptic_generator_tag, _ := cmd.Flags().GetInt32("specific-haptic-generator-tag")
+			flagSpecificVal.HapticGenerator.Tag = effect.HapticGeneratorTag(_specific_haptic_generator_tag)
 			if _specific_haptic_generator_vendor_extension, _ := cmd.Flags().GetString("specific-haptic-generator-vendor-extension"); _specific_haptic_generator_vendor_extension != "" {
 				if _err := json.Unmarshal([]byte(_specific_haptic_generator_vendor_extension), &flagSpecificVal.HapticGenerator.Vendor.Extension); _err != nil {
 					return fmt.Errorf("invalid JSON for specific-haptic-generator-vendor-extension: %w", _err)
@@ -307,32 +329,30 @@ func newCmdAndroidHardwareAudioEffectIEffect_Open() *cobra.Command {
 					return fmt.Errorf("invalid JSON for specific-haptic-generator-haptic-scales: %w", _err)
 				}
 			}
-			if _specific_haptic_generator_vibrator_info, _ := cmd.Flags().GetString("specific-haptic-generator-vibrator-info"); _specific_haptic_generator_vibrator_info != "" {
-				if _err := json.Unmarshal([]byte(_specific_haptic_generator_vibrator_info), &flagSpecificVal.HapticGenerator.VibratorInfo); _err != nil {
-					return fmt.Errorf("invalid JSON for specific-haptic-generator-vibrator-info: %w", _err)
-				}
-			}
+			flagSpecificVal.HapticGenerator.VibratorInfo.ResonantFrequencyHz, _ = cmd.Flags().GetFloat32("specific-haptic-generator-vibrator-info-resonant-frequency-hz")
+			flagSpecificVal.HapticGenerator.VibratorInfo.QFactor, _ = cmd.Flags().GetFloat32("specific-haptic-generator-vibrator-info-q-factor")
+			flagSpecificVal.HapticGenerator.VibratorInfo.MaxAmplitude, _ = cmd.Flags().GetFloat32("specific-haptic-generator-vibrator-info-max-amplitude")
+			_specific_loudness_enhancer_tag, _ := cmd.Flags().GetInt32("specific-loudness-enhancer-tag")
+			flagSpecificVal.LoudnessEnhancer.Tag = effect.LoudnessEnhancerTag(_specific_loudness_enhancer_tag)
 			if _specific_loudness_enhancer_vendor_extension, _ := cmd.Flags().GetString("specific-loudness-enhancer-vendor-extension"); _specific_loudness_enhancer_vendor_extension != "" {
 				if _err := json.Unmarshal([]byte(_specific_loudness_enhancer_vendor_extension), &flagSpecificVal.LoudnessEnhancer.Vendor.Extension); _err != nil {
 					return fmt.Errorf("invalid JSON for specific-loudness-enhancer-vendor-extension: %w", _err)
 				}
 			}
 			flagSpecificVal.LoudnessEnhancer.GainMb, _ = cmd.Flags().GetInt32("specific-loudness-enhancer-gain-mb")
+			_specific_noise_suppression_tag, _ := cmd.Flags().GetInt32("specific-noise-suppression-tag")
+			flagSpecificVal.NoiseSuppression.Tag = effect.NoiseSuppressionTag(_specific_noise_suppression_tag)
 			if _specific_noise_suppression_vendor_extension, _ := cmd.Flags().GetString("specific-noise-suppression-vendor-extension"); _specific_noise_suppression_vendor_extension != "" {
 				if _err := json.Unmarshal([]byte(_specific_noise_suppression_vendor_extension), &flagSpecificVal.NoiseSuppression.Vendor.Extension); _err != nil {
 					return fmt.Errorf("invalid JSON for specific-noise-suppression-vendor-extension: %w", _err)
 				}
 			}
-			if _specific_noise_suppression_level, _ := cmd.Flags().GetString("specific-noise-suppression-level"); _specific_noise_suppression_level != "" {
-				if _err := json.Unmarshal([]byte(_specific_noise_suppression_level), &flagSpecificVal.NoiseSuppression.Level); _err != nil {
-					return fmt.Errorf("invalid JSON for specific-noise-suppression-level: %w", _err)
-				}
-			}
-			if _specific_noise_suppression_type, _ := cmd.Flags().GetString("specific-noise-suppression-type"); _specific_noise_suppression_type != "" {
-				if _err := json.Unmarshal([]byte(_specific_noise_suppression_type), &flagSpecificVal.NoiseSuppression.Type); _err != nil {
-					return fmt.Errorf("invalid JSON for specific-noise-suppression-type: %w", _err)
-				}
-			}
+			_specific_noise_suppression_level, _ := cmd.Flags().GetInt32("specific-noise-suppression-level")
+			flagSpecificVal.NoiseSuppression.Level = effect.NoiseSuppressionLevel(_specific_noise_suppression_level)
+			_specific_noise_suppression_type, _ := cmd.Flags().GetInt32("specific-noise-suppression-type")
+			flagSpecificVal.NoiseSuppression.Type = effect.NoiseSuppressionType(_specific_noise_suppression_type)
+			_specific_preset_reverb_tag, _ := cmd.Flags().GetInt32("specific-preset-reverb-tag")
+			flagSpecificVal.PresetReverb.Tag = effect.PresetReverbTag(_specific_preset_reverb_tag)
 			if _specific_preset_reverb_vendor_extension, _ := cmd.Flags().GetString("specific-preset-reverb-vendor-extension"); _specific_preset_reverb_vendor_extension != "" {
 				if _err := json.Unmarshal([]byte(_specific_preset_reverb_vendor_extension), &flagSpecificVal.PresetReverb.Vendor.Extension); _err != nil {
 					return fmt.Errorf("invalid JSON for specific-preset-reverb-vendor-extension: %w", _err)
@@ -343,11 +363,10 @@ func newCmdAndroidHardwareAudioEffectIEffect_Open() *cobra.Command {
 					return fmt.Errorf("invalid JSON for specific-preset-reverb-supported-presets: %w", _err)
 				}
 			}
-			if _specific_preset_reverb_preset, _ := cmd.Flags().GetString("specific-preset-reverb-preset"); _specific_preset_reverb_preset != "" {
-				if _err := json.Unmarshal([]byte(_specific_preset_reverb_preset), &flagSpecificVal.PresetReverb.Preset); _err != nil {
-					return fmt.Errorf("invalid JSON for specific-preset-reverb-preset: %w", _err)
-				}
-			}
+			_specific_preset_reverb_preset, _ := cmd.Flags().GetInt32("specific-preset-reverb-preset")
+			flagSpecificVal.PresetReverb.Preset = effect.PresetReverbPresets(_specific_preset_reverb_preset)
+			_specific_virtualizer_tag, _ := cmd.Flags().GetInt32("specific-virtualizer-tag")
+			flagSpecificVal.Virtualizer.Tag = effect.VirtualizerTag(_specific_virtualizer_tag)
 			if _specific_virtualizer_vendor_extension, _ := cmd.Flags().GetString("specific-virtualizer-vendor-extension"); _specific_virtualizer_vendor_extension != "" {
 				if _err := json.Unmarshal([]byte(_specific_virtualizer_vendor_extension), &flagSpecificVal.Virtualizer.Vendor.Extension); _err != nil {
 					return fmt.Errorf("invalid JSON for specific-virtualizer-vendor-extension: %w", _err)
@@ -362,21 +381,24 @@ func newCmdAndroidHardwareAudioEffectIEffect_Open() *cobra.Command {
 			_specific_virtualizer_device_type, _ := cmd.Flags().GetInt32("specific-virtualizer-device-type")
 			flagSpecificVal.Virtualizer.Device.Type = common.AudioDeviceType(_specific_virtualizer_device_type)
 			flagSpecificVal.Virtualizer.Device.Connection, _ = cmd.Flags().GetString("specific-virtualizer-device-connection")
-			if _specific_visualizer_id, _ := cmd.Flags().GetString("specific-visualizer-id"); _specific_visualizer_id != "" {
-				if _err := json.Unmarshal([]byte(_specific_visualizer_id), &flagSpecificVal.Visualizer.Id); _err != nil {
-					return fmt.Errorf("invalid JSON for specific-visualizer-id: %w", _err)
+			_specific_visualizer_tag, _ := cmd.Flags().GetInt32("specific-visualizer-tag")
+			flagSpecificVal.Visualizer.Tag = effect.VisualizerTag(_specific_visualizer_tag)
+			_specific_visualizer_id_tag, _ := cmd.Flags().GetInt32("specific-visualizer-id-tag")
+			flagSpecificVal.Visualizer.Id.Tag = effect.VisualizerIdTag(_specific_visualizer_id_tag)
+			if _specific_visualizer_id_vendor_extension_tag_extension, _ := cmd.Flags().GetString("specific-visualizer-id-vendor-extension-tag-extension"); _specific_visualizer_id_vendor_extension_tag_extension != "" {
+				if _err := json.Unmarshal([]byte(_specific_visualizer_id_vendor_extension_tag_extension), &flagSpecificVal.Visualizer.Id.VendorExtensionTag.Extension); _err != nil {
+					return fmt.Errorf("invalid JSON for specific-visualizer-id-vendor-extension-tag-extension: %w", _err)
 				}
 			}
+			_specific_visualizer_id_common_tag, _ := cmd.Flags().GetInt32("specific-visualizer-id-common-tag")
+			flagSpecificVal.Visualizer.Id.CommonTag = effect.VisualizerTag(_specific_visualizer_id_common_tag)
 			if _specific_visualizer_vendor_extension, _ := cmd.Flags().GetString("specific-visualizer-vendor-extension"); _specific_visualizer_vendor_extension != "" {
 				if _err := json.Unmarshal([]byte(_specific_visualizer_vendor_extension), &flagSpecificVal.Visualizer.Vendor.Extension); _err != nil {
 					return fmt.Errorf("invalid JSON for specific-visualizer-vendor-extension: %w", _err)
 				}
 			}
-			if _specific_visualizer_measurement, _ := cmd.Flags().GetString("specific-visualizer-measurement"); _specific_visualizer_measurement != "" {
-				if _err := json.Unmarshal([]byte(_specific_visualizer_measurement), &flagSpecificVal.Visualizer.Measurement); _err != nil {
-					return fmt.Errorf("invalid JSON for specific-visualizer-measurement: %w", _err)
-				}
-			}
+			flagSpecificVal.Visualizer.Measurement.Rms, _ = cmd.Flags().GetInt32("specific-visualizer-measurement-rms")
+			flagSpecificVal.Visualizer.Measurement.Peak, _ = cmd.Flags().GetInt32("specific-visualizer-measurement-peak")
 			if _specific_visualizer_capture_sample_buffer, _ := cmd.Flags().GetString("specific-visualizer-capture-sample-buffer"); _specific_visualizer_capture_sample_buffer != "" {
 				_decoded, _err := hex.DecodeString(_specific_visualizer_capture_sample_buffer)
 				if _err != nil {
@@ -386,16 +408,12 @@ func newCmdAndroidHardwareAudioEffectIEffect_Open() *cobra.Command {
 			}
 			flagSpecificVal.Visualizer.LatencyMs, _ = cmd.Flags().GetInt32("specific-visualizer-latency-ms")
 			flagSpecificVal.Visualizer.CaptureSamples, _ = cmd.Flags().GetInt32("specific-visualizer-capture-samples")
-			if _specific_visualizer_scaling_mode, _ := cmd.Flags().GetString("specific-visualizer-scaling-mode"); _specific_visualizer_scaling_mode != "" {
-				if _err := json.Unmarshal([]byte(_specific_visualizer_scaling_mode), &flagSpecificVal.Visualizer.ScalingMode); _err != nil {
-					return fmt.Errorf("invalid JSON for specific-visualizer-scaling-mode: %w", _err)
-				}
-			}
-			if _specific_visualizer_measurement_mode, _ := cmd.Flags().GetString("specific-visualizer-measurement-mode"); _specific_visualizer_measurement_mode != "" {
-				if _err := json.Unmarshal([]byte(_specific_visualizer_measurement_mode), &flagSpecificVal.Visualizer.MeasurementMode); _err != nil {
-					return fmt.Errorf("invalid JSON for specific-visualizer-measurement-mode: %w", _err)
-				}
-			}
+			_specific_visualizer_scaling_mode, _ := cmd.Flags().GetInt32("specific-visualizer-scaling-mode")
+			flagSpecificVal.Visualizer.ScalingMode = effect.VisualizerScalingMode(_specific_visualizer_scaling_mode)
+			_specific_visualizer_measurement_mode, _ := cmd.Flags().GetInt32("specific-visualizer-measurement-mode")
+			flagSpecificVal.Visualizer.MeasurementMode = effect.VisualizerMeasurementMode(_specific_visualizer_measurement_mode)
+			_specific_volume_tag, _ := cmd.Flags().GetInt32("specific-volume-tag")
+			flagSpecificVal.Volume.Tag = effect.VolumeTag(_specific_volume_tag)
 			if _specific_volume_vendor_extension, _ := cmd.Flags().GetString("specific-volume-vendor-extension"); _specific_volume_vendor_extension != "" {
 				if _err := json.Unmarshal([]byte(_specific_volume_vendor_extension), &flagSpecificVal.Volume.Vendor.Extension); _err != nil {
 					return fmt.Errorf("invalid JSON for specific-volume-vendor-extension: %w", _err)
@@ -403,6 +421,8 @@ func newCmdAndroidHardwareAudioEffectIEffect_Open() *cobra.Command {
 			}
 			flagSpecificVal.Volume.LevelDb, _ = cmd.Flags().GetInt32("specific-volume-level-db")
 			flagSpecificVal.Volume.Mute, _ = cmd.Flags().GetBool("specific-volume-mute")
+			_specific_spatializer_tag, _ := cmd.Flags().GetInt32("specific-spatializer-tag")
+			flagSpecificVal.Spatializer.Tag = effect.SpatializerTag(_specific_spatializer_tag)
 			if _specific_spatializer_vendor_extension, _ := cmd.Flags().GetString("specific-spatializer-vendor-extension"); _specific_spatializer_vendor_extension != "" {
 				if _err := json.Unmarshal([]byte(_specific_spatializer_vendor_extension), &flagSpecificVal.Spatializer.Vendor.Extension); _err != nil {
 					return fmt.Errorf("invalid JSON for specific-spatializer-vendor-extension: %w", _err)
@@ -422,6 +442,8 @@ func newCmdAndroidHardwareAudioEffectIEffect_Open() *cobra.Command {
 			flagSpecificVal.Spatializer.HeadTrackingMode = common.HeadTrackingMode(_specific_spatializer_head_tracking_mode)
 			_specific_spatializer_head_tracking_connection_mode, _ := cmd.Flags().GetInt32("specific-spatializer-head-tracking-connection-mode")
 			flagSpecificVal.Spatializer.HeadTrackingConnectionMode = common.HeadTrackingConnectionMode(_specific_spatializer_head_tracking_connection_mode)
+			_specific_spatializer_head_tracking_sensor_data_tag, _ := cmd.Flags().GetInt32("specific-spatializer-head-tracking-sensor-data-tag")
+			flagSpecificVal.Spatializer.HeadTrackingSensorData.Tag = common.HeadTrackingSensorDataTag(_specific_spatializer_head_tracking_sensor_data_tag)
 			if _specific_spatializer_head_tracking_sensor_data_head_to_stage, _ := cmd.Flags().GetString("specific-spatializer-head-tracking-sensor-data-head-to-stage"); _specific_spatializer_head_tracking_sensor_data_head_to_stage != "" {
 				for _, _s := range strings.Split(_specific_spatializer_head_tracking_sensor_data_head_to_stage, ",") {
 					_v, _err := strconv.ParseFloat(strings.TrimSpace(_s), 32)
@@ -449,6 +471,7 @@ func newCmdAndroidHardwareAudioEffectIEffect_Open() *cobra.Command {
 	cmd.Flags().Int32("common-session", 0, "common.Session (int32)")
 	cmd.Flags().Int32("common-io-handle", 0, "common.IoHandle (int32)")
 	cmd.Flags().Int32("common-input-base-sample-rate", 0, "common-input-base.SampleRate (int32)")
+	cmd.Flags().Int32("common-input-base-channel-mask-tag", 0, "common-input-base-channel-mask.Tag (enum)")
 	cmd.Flags().Int32("common-input-base-channel-mask-none", 0, "common-input-base-channel-mask.None (int32)")
 	cmd.Flags().Int32("common-input-base-channel-mask-invalid", 0, "common-input-base-channel-mask.Invalid (int32)")
 	cmd.Flags().Int32("common-input-base-channel-mask-index-mask", 0, "common-input-base-channel-mask.IndexMask (int32)")
@@ -473,6 +496,7 @@ func newCmdAndroidHardwareAudioEffectIEffect_Open() *cobra.Command {
 	cmd.Flags().Int32("common-input-offload-info-sync-id", 0, "common-input-offload-info.SyncId (int32)")
 	cmd.Flags().Int64("common-input-frame-count", 0, "common-input.FrameCount (int64)")
 	cmd.Flags().Int32("common-output-base-sample-rate", 0, "common-output-base.SampleRate (int32)")
+	cmd.Flags().Int32("common-output-base-channel-mask-tag", 0, "common-output-base-channel-mask.Tag (enum)")
 	cmd.Flags().Int32("common-output-base-channel-mask-none", 0, "common-output-base-channel-mask.None (int32)")
 	cmd.Flags().Int32("common-output-base-channel-mask-invalid", 0, "common-output-base-channel-mask.Invalid (int32)")
 	cmd.Flags().Int32("common-output-base-channel-mask-index-mask", 0, "common-output-base-channel-mask.IndexMask (int32)")
@@ -496,24 +520,39 @@ func newCmdAndroidHardwareAudioEffectIEffect_Open() *cobra.Command {
 	cmd.Flags().Int32("common-output-offload-info-content-id", 0, "common-output-offload-info.ContentId (int32)")
 	cmd.Flags().Int32("common-output-offload-info-sync-id", 0, "common-output-offload-info.SyncId (int32)")
 	cmd.Flags().Int64("common-output-frame-count", 0, "common-output.FrameCount (int64)")
+	cmd.Flags().Int32("specific-tag", 0, "specific.Tag (enum)")
 	cmd.Flags().String("specific-vendor-effect-extension", "", "specific-vendor-effect.Extension (JSON)")
+	cmd.Flags().Int32("specific-acoustic-echo-canceler-tag", 0, "specific-acoustic-echo-canceler.Tag (enum)")
 	cmd.Flags().String("specific-acoustic-echo-canceler-vendor-extension", "", "specific-acoustic-echo-canceler-vendor.Extension (JSON)")
 	cmd.Flags().Int32("specific-acoustic-echo-canceler-echo-delay-us", 0, "specific-acoustic-echo-canceler.EchoDelayUs (int32)")
 	cmd.Flags().Bool("specific-acoustic-echo-canceler-mobile-mode", false, "specific-acoustic-echo-canceler.MobileMode (bool)")
+	cmd.Flags().Int32("specific-automatic-gain-control-v1-tag", 0, "specific-automatic-gain-control-v1.Tag (enum)")
 	cmd.Flags().String("specific-automatic-gain-control-v1-vendor-extension", "", "specific-automatic-gain-control-v1-vendor.Extension (JSON)")
 	cmd.Flags().Int32("specific-automatic-gain-control-v1-target-peak-level-db-fs", 0, "specific-automatic-gain-control-v1.TargetPeakLevelDbFs (int32)")
 	cmd.Flags().Int32("specific-automatic-gain-control-v1-max-compression-gain-db", 0, "specific-automatic-gain-control-v1.MaxCompressionGainDb (int32)")
 	cmd.Flags().Bool("specific-automatic-gain-control-v1-enable-limiter", false, "specific-automatic-gain-control-v1.EnableLimiter (bool)")
+	cmd.Flags().Int32("specific-automatic-gain-control-v2-tag", 0, "specific-automatic-gain-control-v2.Tag (enum)")
 	cmd.Flags().String("specific-automatic-gain-control-v2-vendor-extension", "", "specific-automatic-gain-control-v2-vendor.Extension (JSON)")
 	cmd.Flags().Int32("specific-automatic-gain-control-v2-fixed-digital-gain-mb", 0, "specific-automatic-gain-control-v2.FixedDigitalGainMb (int32)")
-	cmd.Flags().String("specific-automatic-gain-control-v2-level-estimator", "", "specific-automatic-gain-control-v2.LevelEstimator (JSON)")
+	cmd.Flags().Int32("specific-automatic-gain-control-v2-level-estimator", 0, "specific-automatic-gain-control-v2.LevelEstimator (enum)")
 	cmd.Flags().Int32("specific-automatic-gain-control-v2-saturation-margin-mb", 0, "specific-automatic-gain-control-v2.SaturationMarginMb (int32)")
+	cmd.Flags().Int32("specific-bass-boost-tag", 0, "specific-bass-boost.Tag (enum)")
 	cmd.Flags().String("specific-bass-boost-vendor-extension", "", "specific-bass-boost-vendor.Extension (JSON)")
 	cmd.Flags().Int32("specific-bass-boost-strength-pm", 0, "specific-bass-boost.StrengthPm (int32)")
+	cmd.Flags().Int32("specific-downmix-tag", 0, "specific-downmix.Tag (enum)")
 	cmd.Flags().String("specific-downmix-vendor-extension", "", "specific-downmix-vendor.Extension (JSON)")
-	cmd.Flags().String("specific-downmix-type", "", "specific-downmix.Type (JSON)")
+	cmd.Flags().Int32("specific-downmix-type", 0, "specific-downmix.Type (enum)")
+	cmd.Flags().Int32("specific-dynamics-processing-tag", 0, "specific-dynamics-processing.Tag (enum)")
 	cmd.Flags().String("specific-dynamics-processing-vendor-extension", "", "specific-dynamics-processing-vendor.Extension (JSON)")
-	cmd.Flags().String("specific-dynamics-processing-engine-architecture", "", "specific-dynamics-processing.EngineArchitecture (JSON)")
+	cmd.Flags().Int32("specific-dynamics-processing-engine-architecture-resolution-preference", 0, "specific-dynamics-processing-engine-architecture.ResolutionPreference (enum)")
+	cmd.Flags().Float32("specific-dynamics-processing-engine-architecture-preferred-processing-duration-ms", 0, "specific-dynamics-processing-engine-architecture.PreferredProcessingDurationMs (float32)")
+	cmd.Flags().Bool("specific-dynamics-processing-engine-architecture-pre-eq-stage-in-use", false, "specific-dynamics-processing-engine-architecture-pre-eq-stage.InUse (bool)")
+	cmd.Flags().Int32("specific-dynamics-processing-engine-architecture-pre-eq-stage-band-count", 0, "specific-dynamics-processing-engine-architecture-pre-eq-stage.BandCount (int32)")
+	cmd.Flags().Bool("specific-dynamics-processing-engine-architecture-post-eq-stage-in-use", false, "specific-dynamics-processing-engine-architecture-post-eq-stage.InUse (bool)")
+	cmd.Flags().Int32("specific-dynamics-processing-engine-architecture-post-eq-stage-band-count", 0, "specific-dynamics-processing-engine-architecture-post-eq-stage.BandCount (int32)")
+	cmd.Flags().Bool("specific-dynamics-processing-engine-architecture-mbc-stage-in-use", false, "specific-dynamics-processing-engine-architecture-mbc-stage.InUse (bool)")
+	cmd.Flags().Int32("specific-dynamics-processing-engine-architecture-mbc-stage-band-count", 0, "specific-dynamics-processing-engine-architecture-mbc-stage.BandCount (int32)")
+	cmd.Flags().Bool("specific-dynamics-processing-engine-architecture-limiter-in-use", false, "specific-dynamics-processing-engine-architecture.LimiterInUse (bool)")
 	cmd.Flags().String("specific-dynamics-processing-pre-eq", "", "specific-dynamics-processing.PreEq (JSON)")
 	cmd.Flags().String("specific-dynamics-processing-post-eq", "", "specific-dynamics-processing.PostEq (JSON)")
 	cmd.Flags().String("specific-dynamics-processing-pre-eq-band", "", "specific-dynamics-processing.PreEqBand (JSON)")
@@ -522,6 +561,7 @@ func newCmdAndroidHardwareAudioEffectIEffect_Open() *cobra.Command {
 	cmd.Flags().String("specific-dynamics-processing-mbc-band", "", "specific-dynamics-processing.MbcBand (JSON)")
 	cmd.Flags().String("specific-dynamics-processing-limiter", "", "specific-dynamics-processing.Limiter (JSON)")
 	cmd.Flags().String("specific-dynamics-processing-input-gain", "", "specific-dynamics-processing.InputGain (JSON)")
+	cmd.Flags().Int32("specific-environmental-reverb-tag", 0, "specific-environmental-reverb.Tag (enum)")
 	cmd.Flags().String("specific-environmental-reverb-vendor-extension", "", "specific-environmental-reverb-vendor.Extension (JSON)")
 	cmd.Flags().Int32("specific-environmental-reverb-room-level-mb", 0, "specific-environmental-reverb.RoomLevelMb (int32)")
 	cmd.Flags().Int32("specific-environmental-reverb-room-hf-level-mb", 0, "specific-environmental-reverb.RoomHfLevelMb (int32)")
@@ -534,39 +574,53 @@ func newCmdAndroidHardwareAudioEffectIEffect_Open() *cobra.Command {
 	cmd.Flags().Int32("specific-environmental-reverb-diffusion-pm", 0, "specific-environmental-reverb.DiffusionPm (int32)")
 	cmd.Flags().Int32("specific-environmental-reverb-density-pm", 0, "specific-environmental-reverb.DensityPm (int32)")
 	cmd.Flags().Bool("specific-environmental-reverb-bypass", false, "specific-environmental-reverb.Bypass (bool)")
+	cmd.Flags().Int32("specific-equalizer-tag", 0, "specific-equalizer.Tag (enum)")
 	cmd.Flags().String("specific-equalizer-vendor-extension", "", "specific-equalizer-vendor.Extension (JSON)")
 	cmd.Flags().String("specific-equalizer-band-levels", "", "specific-equalizer.BandLevels (JSON)")
 	cmd.Flags().Int32("specific-equalizer-preset", 0, "specific-equalizer.Preset (int32)")
 	cmd.Flags().String("specific-equalizer-center-freq-mh", "", "specific-equalizer.CenterFreqMh (comma-separated int32)")
 	cmd.Flags().String("specific-equalizer-band-frequencies", "", "specific-equalizer.BandFrequencies (JSON)")
 	cmd.Flags().String("specific-equalizer-presets", "", "specific-equalizer.Presets (JSON)")
+	cmd.Flags().Int32("specific-haptic-generator-tag", 0, "specific-haptic-generator.Tag (enum)")
 	cmd.Flags().String("specific-haptic-generator-vendor-extension", "", "specific-haptic-generator-vendor.Extension (JSON)")
 	cmd.Flags().String("specific-haptic-generator-haptic-scales", "", "specific-haptic-generator.HapticScales (JSON)")
-	cmd.Flags().String("specific-haptic-generator-vibrator-info", "", "specific-haptic-generator.VibratorInfo (JSON)")
+	cmd.Flags().Float32("specific-haptic-generator-vibrator-info-resonant-frequency-hz", 0, "specific-haptic-generator-vibrator-info.ResonantFrequencyHz (float32)")
+	cmd.Flags().Float32("specific-haptic-generator-vibrator-info-q-factor", 0, "specific-haptic-generator-vibrator-info.QFactor (float32)")
+	cmd.Flags().Float32("specific-haptic-generator-vibrator-info-max-amplitude", 0, "specific-haptic-generator-vibrator-info.MaxAmplitude (float32)")
+	cmd.Flags().Int32("specific-loudness-enhancer-tag", 0, "specific-loudness-enhancer.Tag (enum)")
 	cmd.Flags().String("specific-loudness-enhancer-vendor-extension", "", "specific-loudness-enhancer-vendor.Extension (JSON)")
 	cmd.Flags().Int32("specific-loudness-enhancer-gain-mb", 0, "specific-loudness-enhancer.GainMb (int32)")
+	cmd.Flags().Int32("specific-noise-suppression-tag", 0, "specific-noise-suppression.Tag (enum)")
 	cmd.Flags().String("specific-noise-suppression-vendor-extension", "", "specific-noise-suppression-vendor.Extension (JSON)")
-	cmd.Flags().String("specific-noise-suppression-level", "", "specific-noise-suppression.Level (JSON)")
-	cmd.Flags().String("specific-noise-suppression-type", "", "specific-noise-suppression.Type (JSON)")
+	cmd.Flags().Int32("specific-noise-suppression-level", 0, "specific-noise-suppression.Level (enum)")
+	cmd.Flags().Int32("specific-noise-suppression-type", 0, "specific-noise-suppression.Type (enum)")
+	cmd.Flags().Int32("specific-preset-reverb-tag", 0, "specific-preset-reverb.Tag (enum)")
 	cmd.Flags().String("specific-preset-reverb-vendor-extension", "", "specific-preset-reverb-vendor.Extension (JSON)")
 	cmd.Flags().String("specific-preset-reverb-supported-presets", "", "specific-preset-reverb.SupportedPresets (JSON)")
-	cmd.Flags().String("specific-preset-reverb-preset", "", "specific-preset-reverb.Preset (JSON)")
+	cmd.Flags().Int32("specific-preset-reverb-preset", 0, "specific-preset-reverb.Preset (enum)")
+	cmd.Flags().Int32("specific-virtualizer-tag", 0, "specific-virtualizer.Tag (enum)")
 	cmd.Flags().String("specific-virtualizer-vendor-extension", "", "specific-virtualizer-vendor.Extension (JSON)")
 	cmd.Flags().Int32("specific-virtualizer-strength-pm", 0, "specific-virtualizer.StrengthPm (int32)")
 	cmd.Flags().String("specific-virtualizer-speaker-angles", "", "specific-virtualizer.SpeakerAngles (JSON)")
 	cmd.Flags().Int32("specific-virtualizer-device-type", 0, "specific-virtualizer-device.Type (enum)")
 	cmd.Flags().String("specific-virtualizer-device-connection", "", "specific-virtualizer-device.Connection (string)")
-	cmd.Flags().String("specific-visualizer-id", "", "specific-visualizer.Id (JSON)")
+	cmd.Flags().Int32("specific-visualizer-tag", 0, "specific-visualizer.Tag (enum)")
+	cmd.Flags().Int32("specific-visualizer-id-tag", 0, "specific-visualizer-id.Tag (enum)")
+	cmd.Flags().String("specific-visualizer-id-vendor-extension-tag-extension", "", "specific-visualizer-id-vendor-extension-tag.Extension (JSON)")
+	cmd.Flags().Int32("specific-visualizer-id-common-tag", 0, "specific-visualizer-id.CommonTag (enum)")
 	cmd.Flags().String("specific-visualizer-vendor-extension", "", "specific-visualizer-vendor.Extension (JSON)")
-	cmd.Flags().String("specific-visualizer-measurement", "", "specific-visualizer.Measurement (JSON)")
+	cmd.Flags().Int32("specific-visualizer-measurement-rms", 0, "specific-visualizer-measurement.Rms (int32)")
+	cmd.Flags().Int32("specific-visualizer-measurement-peak", 0, "specific-visualizer-measurement.Peak (int32)")
 	cmd.Flags().String("specific-visualizer-capture-sample-buffer", "", "specific-visualizer.CaptureSampleBuffer (hex bytes)")
 	cmd.Flags().Int32("specific-visualizer-latency-ms", 0, "specific-visualizer.LatencyMs (int32)")
 	cmd.Flags().Int32("specific-visualizer-capture-samples", 0, "specific-visualizer.CaptureSamples (int32)")
-	cmd.Flags().String("specific-visualizer-scaling-mode", "", "specific-visualizer.ScalingMode (JSON)")
-	cmd.Flags().String("specific-visualizer-measurement-mode", "", "specific-visualizer.MeasurementMode (JSON)")
+	cmd.Flags().Int32("specific-visualizer-scaling-mode", 0, "specific-visualizer.ScalingMode (enum)")
+	cmd.Flags().Int32("specific-visualizer-measurement-mode", 0, "specific-visualizer.MeasurementMode (enum)")
+	cmd.Flags().Int32("specific-volume-tag", 0, "specific-volume.Tag (enum)")
 	cmd.Flags().String("specific-volume-vendor-extension", "", "specific-volume-vendor.Extension (JSON)")
 	cmd.Flags().Int32("specific-volume-level-db", 0, "specific-volume.LevelDb (int32)")
 	cmd.Flags().Bool("specific-volume-mute", false, "specific-volume.Mute (bool)")
+	cmd.Flags().Int32("specific-spatializer-tag", 0, "specific-spatializer.Tag (enum)")
 	cmd.Flags().String("specific-spatializer-vendor-extension", "", "specific-spatializer-vendor.Extension (JSON)")
 	cmd.Flags().String("specific-spatializer-supported-channel-layout", "", "specific-spatializer.SupportedChannelLayout (JSON)")
 	cmd.Flags().Int32("specific-spatializer-spatialization-level", 0, "specific-spatializer.SpatializationLevel (enum)")
@@ -574,6 +628,7 @@ func newCmdAndroidHardwareAudioEffectIEffect_Open() *cobra.Command {
 	cmd.Flags().Int32("specific-spatializer-head-tracking-sensor-id", 0, "specific-spatializer.HeadTrackingSensorId (int32)")
 	cmd.Flags().Int32("specific-spatializer-head-tracking-mode", 0, "specific-spatializer.HeadTrackingMode (enum)")
 	cmd.Flags().Int32("specific-spatializer-head-tracking-connection-mode", 0, "specific-spatializer.HeadTrackingConnectionMode (enum)")
+	cmd.Flags().Int32("specific-spatializer-head-tracking-sensor-data-tag", 0, "specific-spatializer-head-tracking-sensor-data.Tag (enum)")
 	cmd.Flags().String("specific-spatializer-head-tracking-sensor-data-head-to-stage", "", "specific-spatializer-head-tracking-sensor-data.HeadToStage (comma-separated float32)")
 
 	return cmd
@@ -786,11 +841,72 @@ func newCmdAndroidHardwareAudioEffectIEffect_SetParameter() *cobra.Command {
 			svcProxy := effect.NewEffectProxy(svc)
 
 			var flagParam effect.Parameter
-			if _param_common, _ := cmd.Flags().GetString("param-common"); _param_common != "" {
-				if _err := json.Unmarshal([]byte(_param_common), &flagParam.Common); _err != nil {
-					return fmt.Errorf("invalid JSON for param-common: %w", _err)
+			_param_tag, _ := cmd.Flags().GetInt32("param-tag")
+			flagParam.Tag = effect.ParameterTag(_param_tag)
+			flagParam.Common.Session, _ = cmd.Flags().GetInt32("param-common-session")
+			flagParam.Common.IoHandle, _ = cmd.Flags().GetInt32("param-common-io-handle")
+			flagParam.Common.Input.Base.SampleRate, _ = cmd.Flags().GetInt32("param-common-input-base-sample-rate")
+			if _param_common_input_base_channel_mask, _ := cmd.Flags().GetString("param-common-input-base-channel-mask"); _param_common_input_base_channel_mask != "" {
+				if _err := json.Unmarshal([]byte(_param_common_input_base_channel_mask), &flagParam.Common.Input.Base.ChannelMask); _err != nil {
+					return fmt.Errorf("invalid JSON for param-common-input-base-channel-mask: %w", _err)
 				}
 			}
+			if _param_common_input_base_format, _ := cmd.Flags().GetString("param-common-input-base-format"); _param_common_input_base_format != "" {
+				if _err := json.Unmarshal([]byte(_param_common_input_base_format), &flagParam.Common.Input.Base.Format); _err != nil {
+					return fmt.Errorf("invalid JSON for param-common-input-base-format: %w", _err)
+				}
+			}
+			if _param_common_input_offload_info_base, _ := cmd.Flags().GetString("param-common-input-offload-info-base"); _param_common_input_offload_info_base != "" {
+				if _err := json.Unmarshal([]byte(_param_common_input_offload_info_base), &flagParam.Common.Input.OffloadInfo.Base); _err != nil {
+					return fmt.Errorf("invalid JSON for param-common-input-offload-info-base: %w", _err)
+				}
+			}
+			_param_common_input_offload_info_stream_type, _ := cmd.Flags().GetInt32("param-common-input-offload-info-stream-type")
+			flagParam.Common.Input.OffloadInfo.StreamType = common.AudioStreamType(_param_common_input_offload_info_stream_type)
+			flagParam.Common.Input.OffloadInfo.BitRatePerSecond, _ = cmd.Flags().GetInt32("param-common-input-offload-info-bit-rate-per-second")
+			flagParam.Common.Input.OffloadInfo.DurationUs, _ = cmd.Flags().GetInt64("param-common-input-offload-info-duration-us")
+			flagParam.Common.Input.OffloadInfo.HasVideo, _ = cmd.Flags().GetBool("param-common-input-offload-info-has-video")
+			flagParam.Common.Input.OffloadInfo.IsStreaming, _ = cmd.Flags().GetBool("param-common-input-offload-info-is-streaming")
+			flagParam.Common.Input.OffloadInfo.BitWidth, _ = cmd.Flags().GetInt32("param-common-input-offload-info-bit-width")
+			flagParam.Common.Input.OffloadInfo.OffloadBufferSize, _ = cmd.Flags().GetInt32("param-common-input-offload-info-offload-buffer-size")
+			_param_common_input_offload_info_usage, _ := cmd.Flags().GetInt32("param-common-input-offload-info-usage")
+			flagParam.Common.Input.OffloadInfo.Usage = common.AudioUsage(_param_common_input_offload_info_usage)
+			_param_common_input_offload_info_encapsulation_mode, _ := cmd.Flags().GetInt32("param-common-input-offload-info-encapsulation-mode")
+			flagParam.Common.Input.OffloadInfo.EncapsulationMode = common.AudioEncapsulationMode(_param_common_input_offload_info_encapsulation_mode)
+			flagParam.Common.Input.OffloadInfo.ContentId, _ = cmd.Flags().GetInt32("param-common-input-offload-info-content-id")
+			flagParam.Common.Input.OffloadInfo.SyncId, _ = cmd.Flags().GetInt32("param-common-input-offload-info-sync-id")
+			flagParam.Common.Input.FrameCount, _ = cmd.Flags().GetInt64("param-common-input-frame-count")
+			flagParam.Common.Output.Base.SampleRate, _ = cmd.Flags().GetInt32("param-common-output-base-sample-rate")
+			if _param_common_output_base_channel_mask, _ := cmd.Flags().GetString("param-common-output-base-channel-mask"); _param_common_output_base_channel_mask != "" {
+				if _err := json.Unmarshal([]byte(_param_common_output_base_channel_mask), &flagParam.Common.Output.Base.ChannelMask); _err != nil {
+					return fmt.Errorf("invalid JSON for param-common-output-base-channel-mask: %w", _err)
+				}
+			}
+			if _param_common_output_base_format, _ := cmd.Flags().GetString("param-common-output-base-format"); _param_common_output_base_format != "" {
+				if _err := json.Unmarshal([]byte(_param_common_output_base_format), &flagParam.Common.Output.Base.Format); _err != nil {
+					return fmt.Errorf("invalid JSON for param-common-output-base-format: %w", _err)
+				}
+			}
+			if _param_common_output_offload_info_base, _ := cmd.Flags().GetString("param-common-output-offload-info-base"); _param_common_output_offload_info_base != "" {
+				if _err := json.Unmarshal([]byte(_param_common_output_offload_info_base), &flagParam.Common.Output.OffloadInfo.Base); _err != nil {
+					return fmt.Errorf("invalid JSON for param-common-output-offload-info-base: %w", _err)
+				}
+			}
+			_param_common_output_offload_info_stream_type, _ := cmd.Flags().GetInt32("param-common-output-offload-info-stream-type")
+			flagParam.Common.Output.OffloadInfo.StreamType = common.AudioStreamType(_param_common_output_offload_info_stream_type)
+			flagParam.Common.Output.OffloadInfo.BitRatePerSecond, _ = cmd.Flags().GetInt32("param-common-output-offload-info-bit-rate-per-second")
+			flagParam.Common.Output.OffloadInfo.DurationUs, _ = cmd.Flags().GetInt64("param-common-output-offload-info-duration-us")
+			flagParam.Common.Output.OffloadInfo.HasVideo, _ = cmd.Flags().GetBool("param-common-output-offload-info-has-video")
+			flagParam.Common.Output.OffloadInfo.IsStreaming, _ = cmd.Flags().GetBool("param-common-output-offload-info-is-streaming")
+			flagParam.Common.Output.OffloadInfo.BitWidth, _ = cmd.Flags().GetInt32("param-common-output-offload-info-bit-width")
+			flagParam.Common.Output.OffloadInfo.OffloadBufferSize, _ = cmd.Flags().GetInt32("param-common-output-offload-info-offload-buffer-size")
+			_param_common_output_offload_info_usage, _ := cmd.Flags().GetInt32("param-common-output-offload-info-usage")
+			flagParam.Common.Output.OffloadInfo.Usage = common.AudioUsage(_param_common_output_offload_info_usage)
+			_param_common_output_offload_info_encapsulation_mode, _ := cmd.Flags().GetInt32("param-common-output-offload-info-encapsulation-mode")
+			flagParam.Common.Output.OffloadInfo.EncapsulationMode = common.AudioEncapsulationMode(_param_common_output_offload_info_encapsulation_mode)
+			flagParam.Common.Output.OffloadInfo.ContentId, _ = cmd.Flags().GetInt32("param-common-output-offload-info-content-id")
+			flagParam.Common.Output.OffloadInfo.SyncId, _ = cmd.Flags().GetInt32("param-common-output-offload-info-sync-id")
+			flagParam.Common.Output.FrameCount, _ = cmd.Flags().GetInt64("param-common-output-frame-count")
 			if _param_device_description, _ := cmd.Flags().GetString("param-device-description"); _param_device_description != "" {
 				if _err := json.Unmarshal([]byte(_param_device_description), &flagParam.DeviceDescription); _err != nil {
 					return fmt.Errorf("invalid JSON for param-device-description: %w", _err)
@@ -801,14 +917,312 @@ func newCmdAndroidHardwareAudioEffectIEffect_SetParameter() *cobra.Command {
 			_param_source, _ := cmd.Flags().GetInt32("param-source")
 			flagParam.Source = common.AudioSource(_param_source)
 			flagParam.Offload, _ = cmd.Flags().GetBool("param-offload")
-			if _param_volume_stereo, _ := cmd.Flags().GetString("param-volume-stereo"); _param_volume_stereo != "" {
-				if _err := json.Unmarshal([]byte(_param_volume_stereo), &flagParam.VolumeStereo); _err != nil {
-					return fmt.Errorf("invalid JSON for param-volume-stereo: %w", _err)
+			flagParam.VolumeStereo.Left, _ = cmd.Flags().GetFloat32("param-volume-stereo-left")
+			flagParam.VolumeStereo.Right, _ = cmd.Flags().GetFloat32("param-volume-stereo-right")
+			_param_specific_tag, _ := cmd.Flags().GetInt32("param-specific-tag")
+			flagParam.Specific.Tag = effect.ParameterSpecificTag(_param_specific_tag)
+			if _param_specific_vendor_effect_extension, _ := cmd.Flags().GetString("param-specific-vendor-effect-extension"); _param_specific_vendor_effect_extension != "" {
+				if _err := json.Unmarshal([]byte(_param_specific_vendor_effect_extension), &flagParam.Specific.VendorEffect.Extension); _err != nil {
+					return fmt.Errorf("invalid JSON for param-specific-vendor-effect-extension: %w", _err)
 				}
 			}
-			if _param_specific, _ := cmd.Flags().GetString("param-specific"); _param_specific != "" {
-				if _err := json.Unmarshal([]byte(_param_specific), &flagParam.Specific); _err != nil {
-					return fmt.Errorf("invalid JSON for param-specific: %w", _err)
+			_param_specific_acoustic_echo_canceler_tag, _ := cmd.Flags().GetInt32("param-specific-acoustic-echo-canceler-tag")
+			flagParam.Specific.AcousticEchoCanceler.Tag = effect.AcousticEchoCancelerTag(_param_specific_acoustic_echo_canceler_tag)
+			if _param_specific_acoustic_echo_canceler_vendor_extension, _ := cmd.Flags().GetString("param-specific-acoustic-echo-canceler-vendor-extension"); _param_specific_acoustic_echo_canceler_vendor_extension != "" {
+				if _err := json.Unmarshal([]byte(_param_specific_acoustic_echo_canceler_vendor_extension), &flagParam.Specific.AcousticEchoCanceler.Vendor.Extension); _err != nil {
+					return fmt.Errorf("invalid JSON for param-specific-acoustic-echo-canceler-vendor-extension: %w", _err)
+				}
+			}
+			flagParam.Specific.AcousticEchoCanceler.EchoDelayUs, _ = cmd.Flags().GetInt32("param-specific-acoustic-echo-canceler-echo-delay-us")
+			flagParam.Specific.AcousticEchoCanceler.MobileMode, _ = cmd.Flags().GetBool("param-specific-acoustic-echo-canceler-mobile-mode")
+			_param_specific_automatic_gain_control_v1_tag, _ := cmd.Flags().GetInt32("param-specific-automatic-gain-control-v1-tag")
+			flagParam.Specific.AutomaticGainControlV1.Tag = effect.AutomaticGainControlV1Tag(_param_specific_automatic_gain_control_v1_tag)
+			if _param_specific_automatic_gain_control_v1_vendor_extension, _ := cmd.Flags().GetString("param-specific-automatic-gain-control-v1-vendor-extension"); _param_specific_automatic_gain_control_v1_vendor_extension != "" {
+				if _err := json.Unmarshal([]byte(_param_specific_automatic_gain_control_v1_vendor_extension), &flagParam.Specific.AutomaticGainControlV1.Vendor.Extension); _err != nil {
+					return fmt.Errorf("invalid JSON for param-specific-automatic-gain-control-v1-vendor-extension: %w", _err)
+				}
+			}
+			flagParam.Specific.AutomaticGainControlV1.TargetPeakLevelDbFs, _ = cmd.Flags().GetInt32("param-specific-automatic-gain-control-v1-target-peak-level-db-fs")
+			flagParam.Specific.AutomaticGainControlV1.MaxCompressionGainDb, _ = cmd.Flags().GetInt32("param-specific-automatic-gain-control-v1-max-compression-gain-db")
+			flagParam.Specific.AutomaticGainControlV1.EnableLimiter, _ = cmd.Flags().GetBool("param-specific-automatic-gain-control-v1-enable-limiter")
+			_param_specific_automatic_gain_control_v2_tag, _ := cmd.Flags().GetInt32("param-specific-automatic-gain-control-v2-tag")
+			flagParam.Specific.AutomaticGainControlV2.Tag = effect.AutomaticGainControlV2Tag(_param_specific_automatic_gain_control_v2_tag)
+			if _param_specific_automatic_gain_control_v2_vendor_extension, _ := cmd.Flags().GetString("param-specific-automatic-gain-control-v2-vendor-extension"); _param_specific_automatic_gain_control_v2_vendor_extension != "" {
+				if _err := json.Unmarshal([]byte(_param_specific_automatic_gain_control_v2_vendor_extension), &flagParam.Specific.AutomaticGainControlV2.Vendor.Extension); _err != nil {
+					return fmt.Errorf("invalid JSON for param-specific-automatic-gain-control-v2-vendor-extension: %w", _err)
+				}
+			}
+			flagParam.Specific.AutomaticGainControlV2.FixedDigitalGainMb, _ = cmd.Flags().GetInt32("param-specific-automatic-gain-control-v2-fixed-digital-gain-mb")
+			_param_specific_automatic_gain_control_v2_level_estimator, _ := cmd.Flags().GetInt32("param-specific-automatic-gain-control-v2-level-estimator")
+			flagParam.Specific.AutomaticGainControlV2.LevelEstimator = effect.AutomaticGainControlV2LevelEstimator(_param_specific_automatic_gain_control_v2_level_estimator)
+			flagParam.Specific.AutomaticGainControlV2.SaturationMarginMb, _ = cmd.Flags().GetInt32("param-specific-automatic-gain-control-v2-saturation-margin-mb")
+			_param_specific_bass_boost_tag, _ := cmd.Flags().GetInt32("param-specific-bass-boost-tag")
+			flagParam.Specific.BassBoost.Tag = effect.BassBoostTag(_param_specific_bass_boost_tag)
+			if _param_specific_bass_boost_vendor_extension, _ := cmd.Flags().GetString("param-specific-bass-boost-vendor-extension"); _param_specific_bass_boost_vendor_extension != "" {
+				if _err := json.Unmarshal([]byte(_param_specific_bass_boost_vendor_extension), &flagParam.Specific.BassBoost.Vendor.Extension); _err != nil {
+					return fmt.Errorf("invalid JSON for param-specific-bass-boost-vendor-extension: %w", _err)
+				}
+			}
+			flagParam.Specific.BassBoost.StrengthPm, _ = cmd.Flags().GetInt32("param-specific-bass-boost-strength-pm")
+			_param_specific_downmix_tag, _ := cmd.Flags().GetInt32("param-specific-downmix-tag")
+			flagParam.Specific.Downmix.Tag = effect.DownmixTag(_param_specific_downmix_tag)
+			if _param_specific_downmix_vendor_extension, _ := cmd.Flags().GetString("param-specific-downmix-vendor-extension"); _param_specific_downmix_vendor_extension != "" {
+				if _err := json.Unmarshal([]byte(_param_specific_downmix_vendor_extension), &flagParam.Specific.Downmix.Vendor.Extension); _err != nil {
+					return fmt.Errorf("invalid JSON for param-specific-downmix-vendor-extension: %w", _err)
+				}
+			}
+			_param_specific_downmix_type, _ := cmd.Flags().GetInt32("param-specific-downmix-type")
+			flagParam.Specific.Downmix.Type = effect.DownmixType(_param_specific_downmix_type)
+			_param_specific_dynamics_processing_tag, _ := cmd.Flags().GetInt32("param-specific-dynamics-processing-tag")
+			flagParam.Specific.DynamicsProcessing.Tag = effect.DynamicsProcessingTag(_param_specific_dynamics_processing_tag)
+			if _param_specific_dynamics_processing_vendor_extension, _ := cmd.Flags().GetString("param-specific-dynamics-processing-vendor-extension"); _param_specific_dynamics_processing_vendor_extension != "" {
+				if _err := json.Unmarshal([]byte(_param_specific_dynamics_processing_vendor_extension), &flagParam.Specific.DynamicsProcessing.Vendor.Extension); _err != nil {
+					return fmt.Errorf("invalid JSON for param-specific-dynamics-processing-vendor-extension: %w", _err)
+				}
+			}
+			_param_specific_dynamics_processing_engine_architecture_resolution_preference, _ := cmd.Flags().GetInt32("param-specific-dynamics-processing-engine-architecture-resolution-preference")
+			flagParam.Specific.DynamicsProcessing.EngineArchitecture.ResolutionPreference = effect.DynamicsProcessingResolutionPreference(_param_specific_dynamics_processing_engine_architecture_resolution_preference)
+			flagParam.Specific.DynamicsProcessing.EngineArchitecture.PreferredProcessingDurationMs, _ = cmd.Flags().GetFloat32("param-specific-dynamics-processing-engine-architecture-preferred-processing-duration-ms")
+			if _param_specific_dynamics_processing_engine_architecture_pre_eq_stage, _ := cmd.Flags().GetString("param-specific-dynamics-processing-engine-architecture-pre-eq-stage"); _param_specific_dynamics_processing_engine_architecture_pre_eq_stage != "" {
+				if _err := json.Unmarshal([]byte(_param_specific_dynamics_processing_engine_architecture_pre_eq_stage), &flagParam.Specific.DynamicsProcessing.EngineArchitecture.PreEqStage); _err != nil {
+					return fmt.Errorf("invalid JSON for param-specific-dynamics-processing-engine-architecture-pre-eq-stage: %w", _err)
+				}
+			}
+			if _param_specific_dynamics_processing_engine_architecture_post_eq_stage, _ := cmd.Flags().GetString("param-specific-dynamics-processing-engine-architecture-post-eq-stage"); _param_specific_dynamics_processing_engine_architecture_post_eq_stage != "" {
+				if _err := json.Unmarshal([]byte(_param_specific_dynamics_processing_engine_architecture_post_eq_stage), &flagParam.Specific.DynamicsProcessing.EngineArchitecture.PostEqStage); _err != nil {
+					return fmt.Errorf("invalid JSON for param-specific-dynamics-processing-engine-architecture-post-eq-stage: %w", _err)
+				}
+			}
+			if _param_specific_dynamics_processing_engine_architecture_mbc_stage, _ := cmd.Flags().GetString("param-specific-dynamics-processing-engine-architecture-mbc-stage"); _param_specific_dynamics_processing_engine_architecture_mbc_stage != "" {
+				if _err := json.Unmarshal([]byte(_param_specific_dynamics_processing_engine_architecture_mbc_stage), &flagParam.Specific.DynamicsProcessing.EngineArchitecture.MbcStage); _err != nil {
+					return fmt.Errorf("invalid JSON for param-specific-dynamics-processing-engine-architecture-mbc-stage: %w", _err)
+				}
+			}
+			flagParam.Specific.DynamicsProcessing.EngineArchitecture.LimiterInUse, _ = cmd.Flags().GetBool("param-specific-dynamics-processing-engine-architecture-limiter-in-use")
+			if _param_specific_dynamics_processing_pre_eq, _ := cmd.Flags().GetString("param-specific-dynamics-processing-pre-eq"); _param_specific_dynamics_processing_pre_eq != "" {
+				if _err := json.Unmarshal([]byte(_param_specific_dynamics_processing_pre_eq), &flagParam.Specific.DynamicsProcessing.PreEq); _err != nil {
+					return fmt.Errorf("invalid JSON for param-specific-dynamics-processing-pre-eq: %w", _err)
+				}
+			}
+			if _param_specific_dynamics_processing_post_eq, _ := cmd.Flags().GetString("param-specific-dynamics-processing-post-eq"); _param_specific_dynamics_processing_post_eq != "" {
+				if _err := json.Unmarshal([]byte(_param_specific_dynamics_processing_post_eq), &flagParam.Specific.DynamicsProcessing.PostEq); _err != nil {
+					return fmt.Errorf("invalid JSON for param-specific-dynamics-processing-post-eq: %w", _err)
+				}
+			}
+			if _param_specific_dynamics_processing_pre_eq_band, _ := cmd.Flags().GetString("param-specific-dynamics-processing-pre-eq-band"); _param_specific_dynamics_processing_pre_eq_band != "" {
+				if _err := json.Unmarshal([]byte(_param_specific_dynamics_processing_pre_eq_band), &flagParam.Specific.DynamicsProcessing.PreEqBand); _err != nil {
+					return fmt.Errorf("invalid JSON for param-specific-dynamics-processing-pre-eq-band: %w", _err)
+				}
+			}
+			if _param_specific_dynamics_processing_post_eq_band, _ := cmd.Flags().GetString("param-specific-dynamics-processing-post-eq-band"); _param_specific_dynamics_processing_post_eq_band != "" {
+				if _err := json.Unmarshal([]byte(_param_specific_dynamics_processing_post_eq_band), &flagParam.Specific.DynamicsProcessing.PostEqBand); _err != nil {
+					return fmt.Errorf("invalid JSON for param-specific-dynamics-processing-post-eq-band: %w", _err)
+				}
+			}
+			if _param_specific_dynamics_processing_mbc, _ := cmd.Flags().GetString("param-specific-dynamics-processing-mbc"); _param_specific_dynamics_processing_mbc != "" {
+				if _err := json.Unmarshal([]byte(_param_specific_dynamics_processing_mbc), &flagParam.Specific.DynamicsProcessing.Mbc); _err != nil {
+					return fmt.Errorf("invalid JSON for param-specific-dynamics-processing-mbc: %w", _err)
+				}
+			}
+			if _param_specific_dynamics_processing_mbc_band, _ := cmd.Flags().GetString("param-specific-dynamics-processing-mbc-band"); _param_specific_dynamics_processing_mbc_band != "" {
+				if _err := json.Unmarshal([]byte(_param_specific_dynamics_processing_mbc_band), &flagParam.Specific.DynamicsProcessing.MbcBand); _err != nil {
+					return fmt.Errorf("invalid JSON for param-specific-dynamics-processing-mbc-band: %w", _err)
+				}
+			}
+			if _param_specific_dynamics_processing_limiter, _ := cmd.Flags().GetString("param-specific-dynamics-processing-limiter"); _param_specific_dynamics_processing_limiter != "" {
+				if _err := json.Unmarshal([]byte(_param_specific_dynamics_processing_limiter), &flagParam.Specific.DynamicsProcessing.Limiter); _err != nil {
+					return fmt.Errorf("invalid JSON for param-specific-dynamics-processing-limiter: %w", _err)
+				}
+			}
+			if _param_specific_dynamics_processing_input_gain, _ := cmd.Flags().GetString("param-specific-dynamics-processing-input-gain"); _param_specific_dynamics_processing_input_gain != "" {
+				if _err := json.Unmarshal([]byte(_param_specific_dynamics_processing_input_gain), &flagParam.Specific.DynamicsProcessing.InputGain); _err != nil {
+					return fmt.Errorf("invalid JSON for param-specific-dynamics-processing-input-gain: %w", _err)
+				}
+			}
+			_param_specific_environmental_reverb_tag, _ := cmd.Flags().GetInt32("param-specific-environmental-reverb-tag")
+			flagParam.Specific.EnvironmentalReverb.Tag = effect.EnvironmentalReverbTag(_param_specific_environmental_reverb_tag)
+			if _param_specific_environmental_reverb_vendor_extension, _ := cmd.Flags().GetString("param-specific-environmental-reverb-vendor-extension"); _param_specific_environmental_reverb_vendor_extension != "" {
+				if _err := json.Unmarshal([]byte(_param_specific_environmental_reverb_vendor_extension), &flagParam.Specific.EnvironmentalReverb.Vendor.Extension); _err != nil {
+					return fmt.Errorf("invalid JSON for param-specific-environmental-reverb-vendor-extension: %w", _err)
+				}
+			}
+			flagParam.Specific.EnvironmentalReverb.RoomLevelMb, _ = cmd.Flags().GetInt32("param-specific-environmental-reverb-room-level-mb")
+			flagParam.Specific.EnvironmentalReverb.RoomHfLevelMb, _ = cmd.Flags().GetInt32("param-specific-environmental-reverb-room-hf-level-mb")
+			flagParam.Specific.EnvironmentalReverb.DecayTimeMs, _ = cmd.Flags().GetInt32("param-specific-environmental-reverb-decay-time-ms")
+			flagParam.Specific.EnvironmentalReverb.DecayHfRatioPm, _ = cmd.Flags().GetInt32("param-specific-environmental-reverb-decay-hf-ratio-pm")
+			flagParam.Specific.EnvironmentalReverb.ReflectionsLevelMb, _ = cmd.Flags().GetInt32("param-specific-environmental-reverb-reflections-level-mb")
+			flagParam.Specific.EnvironmentalReverb.ReflectionsDelayMs, _ = cmd.Flags().GetInt32("param-specific-environmental-reverb-reflections-delay-ms")
+			flagParam.Specific.EnvironmentalReverb.LevelMb, _ = cmd.Flags().GetInt32("param-specific-environmental-reverb-level-mb")
+			flagParam.Specific.EnvironmentalReverb.DelayMs, _ = cmd.Flags().GetInt32("param-specific-environmental-reverb-delay-ms")
+			flagParam.Specific.EnvironmentalReverb.DiffusionPm, _ = cmd.Flags().GetInt32("param-specific-environmental-reverb-diffusion-pm")
+			flagParam.Specific.EnvironmentalReverb.DensityPm, _ = cmd.Flags().GetInt32("param-specific-environmental-reverb-density-pm")
+			flagParam.Specific.EnvironmentalReverb.Bypass, _ = cmd.Flags().GetBool("param-specific-environmental-reverb-bypass")
+			_param_specific_equalizer_tag, _ := cmd.Flags().GetInt32("param-specific-equalizer-tag")
+			flagParam.Specific.Equalizer.Tag = effect.EqualizerTag(_param_specific_equalizer_tag)
+			if _param_specific_equalizer_vendor_extension, _ := cmd.Flags().GetString("param-specific-equalizer-vendor-extension"); _param_specific_equalizer_vendor_extension != "" {
+				if _err := json.Unmarshal([]byte(_param_specific_equalizer_vendor_extension), &flagParam.Specific.Equalizer.Vendor.Extension); _err != nil {
+					return fmt.Errorf("invalid JSON for param-specific-equalizer-vendor-extension: %w", _err)
+				}
+			}
+			if _param_specific_equalizer_band_levels, _ := cmd.Flags().GetString("param-specific-equalizer-band-levels"); _param_specific_equalizer_band_levels != "" {
+				if _err := json.Unmarshal([]byte(_param_specific_equalizer_band_levels), &flagParam.Specific.Equalizer.BandLevels); _err != nil {
+					return fmt.Errorf("invalid JSON for param-specific-equalizer-band-levels: %w", _err)
+				}
+			}
+			flagParam.Specific.Equalizer.Preset, _ = cmd.Flags().GetInt32("param-specific-equalizer-preset")
+			if _param_specific_equalizer_center_freq_mh, _ := cmd.Flags().GetString("param-specific-equalizer-center-freq-mh"); _param_specific_equalizer_center_freq_mh != "" {
+				for _, _s := range strings.Split(_param_specific_equalizer_center_freq_mh, ",") {
+					_v, _err := strconv.ParseInt(strings.TrimSpace(_s), 0, 32)
+					if _err != nil {
+						return fmt.Errorf("invalid int32 in param-specific-equalizer-center-freq-mh: %w", _err)
+					}
+					flagParam.Specific.Equalizer.CenterFreqMh = append(flagParam.Specific.Equalizer.CenterFreqMh, int32(_v))
+				}
+			}
+			if _param_specific_equalizer_band_frequencies, _ := cmd.Flags().GetString("param-specific-equalizer-band-frequencies"); _param_specific_equalizer_band_frequencies != "" {
+				if _err := json.Unmarshal([]byte(_param_specific_equalizer_band_frequencies), &flagParam.Specific.Equalizer.BandFrequencies); _err != nil {
+					return fmt.Errorf("invalid JSON for param-specific-equalizer-band-frequencies: %w", _err)
+				}
+			}
+			if _param_specific_equalizer_presets, _ := cmd.Flags().GetString("param-specific-equalizer-presets"); _param_specific_equalizer_presets != "" {
+				if _err := json.Unmarshal([]byte(_param_specific_equalizer_presets), &flagParam.Specific.Equalizer.Presets); _err != nil {
+					return fmt.Errorf("invalid JSON for param-specific-equalizer-presets: %w", _err)
+				}
+			}
+			_param_specific_haptic_generator_tag, _ := cmd.Flags().GetInt32("param-specific-haptic-generator-tag")
+			flagParam.Specific.HapticGenerator.Tag = effect.HapticGeneratorTag(_param_specific_haptic_generator_tag)
+			if _param_specific_haptic_generator_vendor_extension, _ := cmd.Flags().GetString("param-specific-haptic-generator-vendor-extension"); _param_specific_haptic_generator_vendor_extension != "" {
+				if _err := json.Unmarshal([]byte(_param_specific_haptic_generator_vendor_extension), &flagParam.Specific.HapticGenerator.Vendor.Extension); _err != nil {
+					return fmt.Errorf("invalid JSON for param-specific-haptic-generator-vendor-extension: %w", _err)
+				}
+			}
+			if _param_specific_haptic_generator_haptic_scales, _ := cmd.Flags().GetString("param-specific-haptic-generator-haptic-scales"); _param_specific_haptic_generator_haptic_scales != "" {
+				if _err := json.Unmarshal([]byte(_param_specific_haptic_generator_haptic_scales), &flagParam.Specific.HapticGenerator.HapticScales); _err != nil {
+					return fmt.Errorf("invalid JSON for param-specific-haptic-generator-haptic-scales: %w", _err)
+				}
+			}
+			flagParam.Specific.HapticGenerator.VibratorInfo.ResonantFrequencyHz, _ = cmd.Flags().GetFloat32("param-specific-haptic-generator-vibrator-info-resonant-frequency-hz")
+			flagParam.Specific.HapticGenerator.VibratorInfo.QFactor, _ = cmd.Flags().GetFloat32("param-specific-haptic-generator-vibrator-info-q-factor")
+			flagParam.Specific.HapticGenerator.VibratorInfo.MaxAmplitude, _ = cmd.Flags().GetFloat32("param-specific-haptic-generator-vibrator-info-max-amplitude")
+			_param_specific_loudness_enhancer_tag, _ := cmd.Flags().GetInt32("param-specific-loudness-enhancer-tag")
+			flagParam.Specific.LoudnessEnhancer.Tag = effect.LoudnessEnhancerTag(_param_specific_loudness_enhancer_tag)
+			if _param_specific_loudness_enhancer_vendor_extension, _ := cmd.Flags().GetString("param-specific-loudness-enhancer-vendor-extension"); _param_specific_loudness_enhancer_vendor_extension != "" {
+				if _err := json.Unmarshal([]byte(_param_specific_loudness_enhancer_vendor_extension), &flagParam.Specific.LoudnessEnhancer.Vendor.Extension); _err != nil {
+					return fmt.Errorf("invalid JSON for param-specific-loudness-enhancer-vendor-extension: %w", _err)
+				}
+			}
+			flagParam.Specific.LoudnessEnhancer.GainMb, _ = cmd.Flags().GetInt32("param-specific-loudness-enhancer-gain-mb")
+			_param_specific_noise_suppression_tag, _ := cmd.Flags().GetInt32("param-specific-noise-suppression-tag")
+			flagParam.Specific.NoiseSuppression.Tag = effect.NoiseSuppressionTag(_param_specific_noise_suppression_tag)
+			if _param_specific_noise_suppression_vendor_extension, _ := cmd.Flags().GetString("param-specific-noise-suppression-vendor-extension"); _param_specific_noise_suppression_vendor_extension != "" {
+				if _err := json.Unmarshal([]byte(_param_specific_noise_suppression_vendor_extension), &flagParam.Specific.NoiseSuppression.Vendor.Extension); _err != nil {
+					return fmt.Errorf("invalid JSON for param-specific-noise-suppression-vendor-extension: %w", _err)
+				}
+			}
+			_param_specific_noise_suppression_level, _ := cmd.Flags().GetInt32("param-specific-noise-suppression-level")
+			flagParam.Specific.NoiseSuppression.Level = effect.NoiseSuppressionLevel(_param_specific_noise_suppression_level)
+			_param_specific_noise_suppression_type, _ := cmd.Flags().GetInt32("param-specific-noise-suppression-type")
+			flagParam.Specific.NoiseSuppression.Type = effect.NoiseSuppressionType(_param_specific_noise_suppression_type)
+			_param_specific_preset_reverb_tag, _ := cmd.Flags().GetInt32("param-specific-preset-reverb-tag")
+			flagParam.Specific.PresetReverb.Tag = effect.PresetReverbTag(_param_specific_preset_reverb_tag)
+			if _param_specific_preset_reverb_vendor_extension, _ := cmd.Flags().GetString("param-specific-preset-reverb-vendor-extension"); _param_specific_preset_reverb_vendor_extension != "" {
+				if _err := json.Unmarshal([]byte(_param_specific_preset_reverb_vendor_extension), &flagParam.Specific.PresetReverb.Vendor.Extension); _err != nil {
+					return fmt.Errorf("invalid JSON for param-specific-preset-reverb-vendor-extension: %w", _err)
+				}
+			}
+			if _param_specific_preset_reverb_supported_presets, _ := cmd.Flags().GetString("param-specific-preset-reverb-supported-presets"); _param_specific_preset_reverb_supported_presets != "" {
+				if _err := json.Unmarshal([]byte(_param_specific_preset_reverb_supported_presets), &flagParam.Specific.PresetReverb.SupportedPresets); _err != nil {
+					return fmt.Errorf("invalid JSON for param-specific-preset-reverb-supported-presets: %w", _err)
+				}
+			}
+			_param_specific_preset_reverb_preset, _ := cmd.Flags().GetInt32("param-specific-preset-reverb-preset")
+			flagParam.Specific.PresetReverb.Preset = effect.PresetReverbPresets(_param_specific_preset_reverb_preset)
+			_param_specific_virtualizer_tag, _ := cmd.Flags().GetInt32("param-specific-virtualizer-tag")
+			flagParam.Specific.Virtualizer.Tag = effect.VirtualizerTag(_param_specific_virtualizer_tag)
+			if _param_specific_virtualizer_vendor_extension, _ := cmd.Flags().GetString("param-specific-virtualizer-vendor-extension"); _param_specific_virtualizer_vendor_extension != "" {
+				if _err := json.Unmarshal([]byte(_param_specific_virtualizer_vendor_extension), &flagParam.Specific.Virtualizer.Vendor.Extension); _err != nil {
+					return fmt.Errorf("invalid JSON for param-specific-virtualizer-vendor-extension: %w", _err)
+				}
+			}
+			flagParam.Specific.Virtualizer.StrengthPm, _ = cmd.Flags().GetInt32("param-specific-virtualizer-strength-pm")
+			if _param_specific_virtualizer_speaker_angles, _ := cmd.Flags().GetString("param-specific-virtualizer-speaker-angles"); _param_specific_virtualizer_speaker_angles != "" {
+				if _err := json.Unmarshal([]byte(_param_specific_virtualizer_speaker_angles), &flagParam.Specific.Virtualizer.SpeakerAngles); _err != nil {
+					return fmt.Errorf("invalid JSON for param-specific-virtualizer-speaker-angles: %w", _err)
+				}
+			}
+			_param_specific_virtualizer_device_type, _ := cmd.Flags().GetInt32("param-specific-virtualizer-device-type")
+			flagParam.Specific.Virtualizer.Device.Type = common.AudioDeviceType(_param_specific_virtualizer_device_type)
+			flagParam.Specific.Virtualizer.Device.Connection, _ = cmd.Flags().GetString("param-specific-virtualizer-device-connection")
+			_param_specific_visualizer_tag, _ := cmd.Flags().GetInt32("param-specific-visualizer-tag")
+			flagParam.Specific.Visualizer.Tag = effect.VisualizerTag(_param_specific_visualizer_tag)
+			_param_specific_visualizer_id_tag, _ := cmd.Flags().GetInt32("param-specific-visualizer-id-tag")
+			flagParam.Specific.Visualizer.Id.Tag = effect.VisualizerIdTag(_param_specific_visualizer_id_tag)
+			if _param_specific_visualizer_id_vendor_extension_tag, _ := cmd.Flags().GetString("param-specific-visualizer-id-vendor-extension-tag"); _param_specific_visualizer_id_vendor_extension_tag != "" {
+				if _err := json.Unmarshal([]byte(_param_specific_visualizer_id_vendor_extension_tag), &flagParam.Specific.Visualizer.Id.VendorExtensionTag); _err != nil {
+					return fmt.Errorf("invalid JSON for param-specific-visualizer-id-vendor-extension-tag: %w", _err)
+				}
+			}
+			_param_specific_visualizer_id_common_tag, _ := cmd.Flags().GetInt32("param-specific-visualizer-id-common-tag")
+			flagParam.Specific.Visualizer.Id.CommonTag = effect.VisualizerTag(_param_specific_visualizer_id_common_tag)
+			if _param_specific_visualizer_vendor_extension, _ := cmd.Flags().GetString("param-specific-visualizer-vendor-extension"); _param_specific_visualizer_vendor_extension != "" {
+				if _err := json.Unmarshal([]byte(_param_specific_visualizer_vendor_extension), &flagParam.Specific.Visualizer.Vendor.Extension); _err != nil {
+					return fmt.Errorf("invalid JSON for param-specific-visualizer-vendor-extension: %w", _err)
+				}
+			}
+			flagParam.Specific.Visualizer.Measurement.Rms, _ = cmd.Flags().GetInt32("param-specific-visualizer-measurement-rms")
+			flagParam.Specific.Visualizer.Measurement.Peak, _ = cmd.Flags().GetInt32("param-specific-visualizer-measurement-peak")
+			if _param_specific_visualizer_capture_sample_buffer, _ := cmd.Flags().GetString("param-specific-visualizer-capture-sample-buffer"); _param_specific_visualizer_capture_sample_buffer != "" {
+				_decoded, _err := hex.DecodeString(_param_specific_visualizer_capture_sample_buffer)
+				if _err != nil {
+					return fmt.Errorf("invalid hex for param-specific-visualizer-capture-sample-buffer: %w", _err)
+				}
+				flagParam.Specific.Visualizer.CaptureSampleBuffer = _decoded
+			}
+			flagParam.Specific.Visualizer.LatencyMs, _ = cmd.Flags().GetInt32("param-specific-visualizer-latency-ms")
+			flagParam.Specific.Visualizer.CaptureSamples, _ = cmd.Flags().GetInt32("param-specific-visualizer-capture-samples")
+			_param_specific_visualizer_scaling_mode, _ := cmd.Flags().GetInt32("param-specific-visualizer-scaling-mode")
+			flagParam.Specific.Visualizer.ScalingMode = effect.VisualizerScalingMode(_param_specific_visualizer_scaling_mode)
+			_param_specific_visualizer_measurement_mode, _ := cmd.Flags().GetInt32("param-specific-visualizer-measurement-mode")
+			flagParam.Specific.Visualizer.MeasurementMode = effect.VisualizerMeasurementMode(_param_specific_visualizer_measurement_mode)
+			_param_specific_volume_tag, _ := cmd.Flags().GetInt32("param-specific-volume-tag")
+			flagParam.Specific.Volume.Tag = effect.VolumeTag(_param_specific_volume_tag)
+			if _param_specific_volume_vendor_extension, _ := cmd.Flags().GetString("param-specific-volume-vendor-extension"); _param_specific_volume_vendor_extension != "" {
+				if _err := json.Unmarshal([]byte(_param_specific_volume_vendor_extension), &flagParam.Specific.Volume.Vendor.Extension); _err != nil {
+					return fmt.Errorf("invalid JSON for param-specific-volume-vendor-extension: %w", _err)
+				}
+			}
+			flagParam.Specific.Volume.LevelDb, _ = cmd.Flags().GetInt32("param-specific-volume-level-db")
+			flagParam.Specific.Volume.Mute, _ = cmd.Flags().GetBool("param-specific-volume-mute")
+			_param_specific_spatializer_tag, _ := cmd.Flags().GetInt32("param-specific-spatializer-tag")
+			flagParam.Specific.Spatializer.Tag = effect.SpatializerTag(_param_specific_spatializer_tag)
+			if _param_specific_spatializer_vendor_extension, _ := cmd.Flags().GetString("param-specific-spatializer-vendor-extension"); _param_specific_spatializer_vendor_extension != "" {
+				if _err := json.Unmarshal([]byte(_param_specific_spatializer_vendor_extension), &flagParam.Specific.Spatializer.Vendor.Extension); _err != nil {
+					return fmt.Errorf("invalid JSON for param-specific-spatializer-vendor-extension: %w", _err)
+				}
+			}
+			if _param_specific_spatializer_supported_channel_layout, _ := cmd.Flags().GetString("param-specific-spatializer-supported-channel-layout"); _param_specific_spatializer_supported_channel_layout != "" {
+				if _err := json.Unmarshal([]byte(_param_specific_spatializer_supported_channel_layout), &flagParam.Specific.Spatializer.SupportedChannelLayout); _err != nil {
+					return fmt.Errorf("invalid JSON for param-specific-spatializer-supported-channel-layout: %w", _err)
+				}
+			}
+			_param_specific_spatializer_spatialization_level, _ := cmd.Flags().GetInt32("param-specific-spatializer-spatialization-level")
+			flagParam.Specific.Spatializer.SpatializationLevel = common.SpatializationLevel(_param_specific_spatializer_spatialization_level)
+			_param_specific_spatializer_spatialization_mode, _ := cmd.Flags().GetInt32("param-specific-spatializer-spatialization-mode")
+			flagParam.Specific.Spatializer.SpatializationMode = common.SpatializationMode(_param_specific_spatializer_spatialization_mode)
+			flagParam.Specific.Spatializer.HeadTrackingSensorId, _ = cmd.Flags().GetInt32("param-specific-spatializer-head-tracking-sensor-id")
+			_param_specific_spatializer_head_tracking_mode, _ := cmd.Flags().GetInt32("param-specific-spatializer-head-tracking-mode")
+			flagParam.Specific.Spatializer.HeadTrackingMode = common.HeadTrackingMode(_param_specific_spatializer_head_tracking_mode)
+			_param_specific_spatializer_head_tracking_connection_mode, _ := cmd.Flags().GetInt32("param-specific-spatializer-head-tracking-connection-mode")
+			flagParam.Specific.Spatializer.HeadTrackingConnectionMode = common.HeadTrackingConnectionMode(_param_specific_spatializer_head_tracking_connection_mode)
+			_param_specific_spatializer_head_tracking_sensor_data_tag, _ := cmd.Flags().GetInt32("param-specific-spatializer-head-tracking-sensor-data-tag")
+			flagParam.Specific.Spatializer.HeadTrackingSensorData.Tag = common.HeadTrackingSensorDataTag(_param_specific_spatializer_head_tracking_sensor_data_tag)
+			if _param_specific_spatializer_head_tracking_sensor_data_head_to_stage, _ := cmd.Flags().GetString("param-specific-spatializer-head-tracking-sensor-data-head-to-stage"); _param_specific_spatializer_head_tracking_sensor_data_head_to_stage != "" {
+				for _, _s := range strings.Split(_param_specific_spatializer_head_tracking_sensor_data_head_to_stage, ",") {
+					_v, _err := strconv.ParseFloat(strings.TrimSpace(_s), 32)
+					if _err != nil {
+						return fmt.Errorf("invalid float32 in param-specific-spatializer-head-tracking-sensor-data-head-to-stage: %w", _err)
+					}
+					flagParam.Specific.Spatializer.HeadTrackingSensorData.HeadToStage = append(flagParam.Specific.Spatializer.HeadTrackingSensorData.HeadToStage, float32(_v))
 				}
 			}
 			if _param_sink_metadata_tracks, _ := cmd.Flags().GetString("param-sink-metadata-tracks"); _param_sink_metadata_tracks != "" {
@@ -835,13 +1249,154 @@ func newCmdAndroidHardwareAudioEffectIEffect_SetParameter() *cobra.Command {
 	}
 
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
-	cmd.Flags().String("param-common", "", "param.Common (JSON)")
+	cmd.Flags().Int32("param-tag", 0, "param.Tag (enum)")
+	cmd.Flags().Int32("param-common-session", 0, "param-common.Session (int32)")
+	cmd.Flags().Int32("param-common-io-handle", 0, "param-common.IoHandle (int32)")
+	cmd.Flags().Int32("param-common-input-base-sample-rate", 0, "param-common-input-base.SampleRate (int32)")
+	cmd.Flags().String("param-common-input-base-channel-mask", "", "param-common-input-base-channel-mask (JSON)")
+	cmd.Flags().String("param-common-input-base-format", "", "param-common-input-base-format (JSON)")
+	cmd.Flags().String("param-common-input-offload-info-base", "", "param-common-input-offload-info-base (JSON)")
+	cmd.Flags().Int32("param-common-input-offload-info-stream-type", 0, "param-common-input-offload-info.StreamType (enum)")
+	cmd.Flags().Int32("param-common-input-offload-info-bit-rate-per-second", 0, "param-common-input-offload-info.BitRatePerSecond (int32)")
+	cmd.Flags().Int64("param-common-input-offload-info-duration-us", 0, "param-common-input-offload-info.DurationUs (int64)")
+	cmd.Flags().Bool("param-common-input-offload-info-has-video", false, "param-common-input-offload-info.HasVideo (bool)")
+	cmd.Flags().Bool("param-common-input-offload-info-is-streaming", false, "param-common-input-offload-info.IsStreaming (bool)")
+	cmd.Flags().Int32("param-common-input-offload-info-bit-width", 0, "param-common-input-offload-info.BitWidth (int32)")
+	cmd.Flags().Int32("param-common-input-offload-info-offload-buffer-size", 0, "param-common-input-offload-info.OffloadBufferSize (int32)")
+	cmd.Flags().Int32("param-common-input-offload-info-usage", 0, "param-common-input-offload-info.Usage (enum)")
+	cmd.Flags().Int32("param-common-input-offload-info-encapsulation-mode", 0, "param-common-input-offload-info.EncapsulationMode (enum)")
+	cmd.Flags().Int32("param-common-input-offload-info-content-id", 0, "param-common-input-offload-info.ContentId (int32)")
+	cmd.Flags().Int32("param-common-input-offload-info-sync-id", 0, "param-common-input-offload-info.SyncId (int32)")
+	cmd.Flags().Int64("param-common-input-frame-count", 0, "param-common-input.FrameCount (int64)")
+	cmd.Flags().Int32("param-common-output-base-sample-rate", 0, "param-common-output-base.SampleRate (int32)")
+	cmd.Flags().String("param-common-output-base-channel-mask", "", "param-common-output-base-channel-mask (JSON)")
+	cmd.Flags().String("param-common-output-base-format", "", "param-common-output-base-format (JSON)")
+	cmd.Flags().String("param-common-output-offload-info-base", "", "param-common-output-offload-info-base (JSON)")
+	cmd.Flags().Int32("param-common-output-offload-info-stream-type", 0, "param-common-output-offload-info.StreamType (enum)")
+	cmd.Flags().Int32("param-common-output-offload-info-bit-rate-per-second", 0, "param-common-output-offload-info.BitRatePerSecond (int32)")
+	cmd.Flags().Int64("param-common-output-offload-info-duration-us", 0, "param-common-output-offload-info.DurationUs (int64)")
+	cmd.Flags().Bool("param-common-output-offload-info-has-video", false, "param-common-output-offload-info.HasVideo (bool)")
+	cmd.Flags().Bool("param-common-output-offload-info-is-streaming", false, "param-common-output-offload-info.IsStreaming (bool)")
+	cmd.Flags().Int32("param-common-output-offload-info-bit-width", 0, "param-common-output-offload-info.BitWidth (int32)")
+	cmd.Flags().Int32("param-common-output-offload-info-offload-buffer-size", 0, "param-common-output-offload-info.OffloadBufferSize (int32)")
+	cmd.Flags().Int32("param-common-output-offload-info-usage", 0, "param-common-output-offload-info.Usage (enum)")
+	cmd.Flags().Int32("param-common-output-offload-info-encapsulation-mode", 0, "param-common-output-offload-info.EncapsulationMode (enum)")
+	cmd.Flags().Int32("param-common-output-offload-info-content-id", 0, "param-common-output-offload-info.ContentId (int32)")
+	cmd.Flags().Int32("param-common-output-offload-info-sync-id", 0, "param-common-output-offload-info.SyncId (int32)")
+	cmd.Flags().Int64("param-common-output-frame-count", 0, "param-common-output.FrameCount (int64)")
 	cmd.Flags().String("param-device-description", "", "param.DeviceDescription (JSON)")
 	cmd.Flags().Int32("param-mode", 0, "param.Mode (enum)")
 	cmd.Flags().Int32("param-source", 0, "param.Source (enum)")
 	cmd.Flags().Bool("param-offload", false, "param.Offload (bool)")
-	cmd.Flags().String("param-volume-stereo", "", "param.VolumeStereo (JSON)")
-	cmd.Flags().String("param-specific", "", "param.Specific (JSON)")
+	cmd.Flags().Float32("param-volume-stereo-left", 0, "param-volume-stereo.Left (float32)")
+	cmd.Flags().Float32("param-volume-stereo-right", 0, "param-volume-stereo.Right (float32)")
+	cmd.Flags().Int32("param-specific-tag", 0, "param-specific.Tag (enum)")
+	cmd.Flags().String("param-specific-vendor-effect-extension", "", "param-specific-vendor-effect.Extension (JSON)")
+	cmd.Flags().Int32("param-specific-acoustic-echo-canceler-tag", 0, "param-specific-acoustic-echo-canceler.Tag (enum)")
+	cmd.Flags().String("param-specific-acoustic-echo-canceler-vendor-extension", "", "param-specific-acoustic-echo-canceler-vendor.Extension (JSON)")
+	cmd.Flags().Int32("param-specific-acoustic-echo-canceler-echo-delay-us", 0, "param-specific-acoustic-echo-canceler.EchoDelayUs (int32)")
+	cmd.Flags().Bool("param-specific-acoustic-echo-canceler-mobile-mode", false, "param-specific-acoustic-echo-canceler.MobileMode (bool)")
+	cmd.Flags().Int32("param-specific-automatic-gain-control-v1-tag", 0, "param-specific-automatic-gain-control-v1.Tag (enum)")
+	cmd.Flags().String("param-specific-automatic-gain-control-v1-vendor-extension", "", "param-specific-automatic-gain-control-v1-vendor.Extension (JSON)")
+	cmd.Flags().Int32("param-specific-automatic-gain-control-v1-target-peak-level-db-fs", 0, "param-specific-automatic-gain-control-v1.TargetPeakLevelDbFs (int32)")
+	cmd.Flags().Int32("param-specific-automatic-gain-control-v1-max-compression-gain-db", 0, "param-specific-automatic-gain-control-v1.MaxCompressionGainDb (int32)")
+	cmd.Flags().Bool("param-specific-automatic-gain-control-v1-enable-limiter", false, "param-specific-automatic-gain-control-v1.EnableLimiter (bool)")
+	cmd.Flags().Int32("param-specific-automatic-gain-control-v2-tag", 0, "param-specific-automatic-gain-control-v2.Tag (enum)")
+	cmd.Flags().String("param-specific-automatic-gain-control-v2-vendor-extension", "", "param-specific-automatic-gain-control-v2-vendor.Extension (JSON)")
+	cmd.Flags().Int32("param-specific-automatic-gain-control-v2-fixed-digital-gain-mb", 0, "param-specific-automatic-gain-control-v2.FixedDigitalGainMb (int32)")
+	cmd.Flags().Int32("param-specific-automatic-gain-control-v2-level-estimator", 0, "param-specific-automatic-gain-control-v2.LevelEstimator (enum)")
+	cmd.Flags().Int32("param-specific-automatic-gain-control-v2-saturation-margin-mb", 0, "param-specific-automatic-gain-control-v2.SaturationMarginMb (int32)")
+	cmd.Flags().Int32("param-specific-bass-boost-tag", 0, "param-specific-bass-boost.Tag (enum)")
+	cmd.Flags().String("param-specific-bass-boost-vendor-extension", "", "param-specific-bass-boost-vendor.Extension (JSON)")
+	cmd.Flags().Int32("param-specific-bass-boost-strength-pm", 0, "param-specific-bass-boost.StrengthPm (int32)")
+	cmd.Flags().Int32("param-specific-downmix-tag", 0, "param-specific-downmix.Tag (enum)")
+	cmd.Flags().String("param-specific-downmix-vendor-extension", "", "param-specific-downmix-vendor.Extension (JSON)")
+	cmd.Flags().Int32("param-specific-downmix-type", 0, "param-specific-downmix.Type (enum)")
+	cmd.Flags().Int32("param-specific-dynamics-processing-tag", 0, "param-specific-dynamics-processing.Tag (enum)")
+	cmd.Flags().String("param-specific-dynamics-processing-vendor-extension", "", "param-specific-dynamics-processing-vendor.Extension (JSON)")
+	cmd.Flags().Int32("param-specific-dynamics-processing-engine-architecture-resolution-preference", 0, "param-specific-dynamics-processing-engine-architecture.ResolutionPreference (enum)")
+	cmd.Flags().Float32("param-specific-dynamics-processing-engine-architecture-preferred-processing-duration-ms", 0, "param-specific-dynamics-processing-engine-architecture.PreferredProcessingDurationMs (float32)")
+	cmd.Flags().String("param-specific-dynamics-processing-engine-architecture-pre-eq-stage", "", "param-specific-dynamics-processing-engine-architecture-pre-eq-stage (JSON)")
+	cmd.Flags().String("param-specific-dynamics-processing-engine-architecture-post-eq-stage", "", "param-specific-dynamics-processing-engine-architecture-post-eq-stage (JSON)")
+	cmd.Flags().String("param-specific-dynamics-processing-engine-architecture-mbc-stage", "", "param-specific-dynamics-processing-engine-architecture-mbc-stage (JSON)")
+	cmd.Flags().Bool("param-specific-dynamics-processing-engine-architecture-limiter-in-use", false, "param-specific-dynamics-processing-engine-architecture.LimiterInUse (bool)")
+	cmd.Flags().String("param-specific-dynamics-processing-pre-eq", "", "param-specific-dynamics-processing.PreEq (JSON)")
+	cmd.Flags().String("param-specific-dynamics-processing-post-eq", "", "param-specific-dynamics-processing.PostEq (JSON)")
+	cmd.Flags().String("param-specific-dynamics-processing-pre-eq-band", "", "param-specific-dynamics-processing.PreEqBand (JSON)")
+	cmd.Flags().String("param-specific-dynamics-processing-post-eq-band", "", "param-specific-dynamics-processing.PostEqBand (JSON)")
+	cmd.Flags().String("param-specific-dynamics-processing-mbc", "", "param-specific-dynamics-processing.Mbc (JSON)")
+	cmd.Flags().String("param-specific-dynamics-processing-mbc-band", "", "param-specific-dynamics-processing.MbcBand (JSON)")
+	cmd.Flags().String("param-specific-dynamics-processing-limiter", "", "param-specific-dynamics-processing.Limiter (JSON)")
+	cmd.Flags().String("param-specific-dynamics-processing-input-gain", "", "param-specific-dynamics-processing.InputGain (JSON)")
+	cmd.Flags().Int32("param-specific-environmental-reverb-tag", 0, "param-specific-environmental-reverb.Tag (enum)")
+	cmd.Flags().String("param-specific-environmental-reverb-vendor-extension", "", "param-specific-environmental-reverb-vendor.Extension (JSON)")
+	cmd.Flags().Int32("param-specific-environmental-reverb-room-level-mb", 0, "param-specific-environmental-reverb.RoomLevelMb (int32)")
+	cmd.Flags().Int32("param-specific-environmental-reverb-room-hf-level-mb", 0, "param-specific-environmental-reverb.RoomHfLevelMb (int32)")
+	cmd.Flags().Int32("param-specific-environmental-reverb-decay-time-ms", 0, "param-specific-environmental-reverb.DecayTimeMs (int32)")
+	cmd.Flags().Int32("param-specific-environmental-reverb-decay-hf-ratio-pm", 0, "param-specific-environmental-reverb.DecayHfRatioPm (int32)")
+	cmd.Flags().Int32("param-specific-environmental-reverb-reflections-level-mb", 0, "param-specific-environmental-reverb.ReflectionsLevelMb (int32)")
+	cmd.Flags().Int32("param-specific-environmental-reverb-reflections-delay-ms", 0, "param-specific-environmental-reverb.ReflectionsDelayMs (int32)")
+	cmd.Flags().Int32("param-specific-environmental-reverb-level-mb", 0, "param-specific-environmental-reverb.LevelMb (int32)")
+	cmd.Flags().Int32("param-specific-environmental-reverb-delay-ms", 0, "param-specific-environmental-reverb.DelayMs (int32)")
+	cmd.Flags().Int32("param-specific-environmental-reverb-diffusion-pm", 0, "param-specific-environmental-reverb.DiffusionPm (int32)")
+	cmd.Flags().Int32("param-specific-environmental-reverb-density-pm", 0, "param-specific-environmental-reverb.DensityPm (int32)")
+	cmd.Flags().Bool("param-specific-environmental-reverb-bypass", false, "param-specific-environmental-reverb.Bypass (bool)")
+	cmd.Flags().Int32("param-specific-equalizer-tag", 0, "param-specific-equalizer.Tag (enum)")
+	cmd.Flags().String("param-specific-equalizer-vendor-extension", "", "param-specific-equalizer-vendor.Extension (JSON)")
+	cmd.Flags().String("param-specific-equalizer-band-levels", "", "param-specific-equalizer.BandLevels (JSON)")
+	cmd.Flags().Int32("param-specific-equalizer-preset", 0, "param-specific-equalizer.Preset (int32)")
+	cmd.Flags().String("param-specific-equalizer-center-freq-mh", "", "param-specific-equalizer.CenterFreqMh (comma-separated int32)")
+	cmd.Flags().String("param-specific-equalizer-band-frequencies", "", "param-specific-equalizer.BandFrequencies (JSON)")
+	cmd.Flags().String("param-specific-equalizer-presets", "", "param-specific-equalizer.Presets (JSON)")
+	cmd.Flags().Int32("param-specific-haptic-generator-tag", 0, "param-specific-haptic-generator.Tag (enum)")
+	cmd.Flags().String("param-specific-haptic-generator-vendor-extension", "", "param-specific-haptic-generator-vendor.Extension (JSON)")
+	cmd.Flags().String("param-specific-haptic-generator-haptic-scales", "", "param-specific-haptic-generator.HapticScales (JSON)")
+	cmd.Flags().Float32("param-specific-haptic-generator-vibrator-info-resonant-frequency-hz", 0, "param-specific-haptic-generator-vibrator-info.ResonantFrequencyHz (float32)")
+	cmd.Flags().Float32("param-specific-haptic-generator-vibrator-info-q-factor", 0, "param-specific-haptic-generator-vibrator-info.QFactor (float32)")
+	cmd.Flags().Float32("param-specific-haptic-generator-vibrator-info-max-amplitude", 0, "param-specific-haptic-generator-vibrator-info.MaxAmplitude (float32)")
+	cmd.Flags().Int32("param-specific-loudness-enhancer-tag", 0, "param-specific-loudness-enhancer.Tag (enum)")
+	cmd.Flags().String("param-specific-loudness-enhancer-vendor-extension", "", "param-specific-loudness-enhancer-vendor.Extension (JSON)")
+	cmd.Flags().Int32("param-specific-loudness-enhancer-gain-mb", 0, "param-specific-loudness-enhancer.GainMb (int32)")
+	cmd.Flags().Int32("param-specific-noise-suppression-tag", 0, "param-specific-noise-suppression.Tag (enum)")
+	cmd.Flags().String("param-specific-noise-suppression-vendor-extension", "", "param-specific-noise-suppression-vendor.Extension (JSON)")
+	cmd.Flags().Int32("param-specific-noise-suppression-level", 0, "param-specific-noise-suppression.Level (enum)")
+	cmd.Flags().Int32("param-specific-noise-suppression-type", 0, "param-specific-noise-suppression.Type (enum)")
+	cmd.Flags().Int32("param-specific-preset-reverb-tag", 0, "param-specific-preset-reverb.Tag (enum)")
+	cmd.Flags().String("param-specific-preset-reverb-vendor-extension", "", "param-specific-preset-reverb-vendor.Extension (JSON)")
+	cmd.Flags().String("param-specific-preset-reverb-supported-presets", "", "param-specific-preset-reverb.SupportedPresets (JSON)")
+	cmd.Flags().Int32("param-specific-preset-reverb-preset", 0, "param-specific-preset-reverb.Preset (enum)")
+	cmd.Flags().Int32("param-specific-virtualizer-tag", 0, "param-specific-virtualizer.Tag (enum)")
+	cmd.Flags().String("param-specific-virtualizer-vendor-extension", "", "param-specific-virtualizer-vendor.Extension (JSON)")
+	cmd.Flags().Int32("param-specific-virtualizer-strength-pm", 0, "param-specific-virtualizer.StrengthPm (int32)")
+	cmd.Flags().String("param-specific-virtualizer-speaker-angles", "", "param-specific-virtualizer.SpeakerAngles (JSON)")
+	cmd.Flags().Int32("param-specific-virtualizer-device-type", 0, "param-specific-virtualizer-device.Type (enum)")
+	cmd.Flags().String("param-specific-virtualizer-device-connection", "", "param-specific-virtualizer-device.Connection (string)")
+	cmd.Flags().Int32("param-specific-visualizer-tag", 0, "param-specific-visualizer.Tag (enum)")
+	cmd.Flags().Int32("param-specific-visualizer-id-tag", 0, "param-specific-visualizer-id.Tag (enum)")
+	cmd.Flags().String("param-specific-visualizer-id-vendor-extension-tag", "", "param-specific-visualizer-id-vendor-extension-tag (JSON)")
+	cmd.Flags().Int32("param-specific-visualizer-id-common-tag", 0, "param-specific-visualizer-id.CommonTag (enum)")
+	cmd.Flags().String("param-specific-visualizer-vendor-extension", "", "param-specific-visualizer-vendor.Extension (JSON)")
+	cmd.Flags().Int32("param-specific-visualizer-measurement-rms", 0, "param-specific-visualizer-measurement.Rms (int32)")
+	cmd.Flags().Int32("param-specific-visualizer-measurement-peak", 0, "param-specific-visualizer-measurement.Peak (int32)")
+	cmd.Flags().String("param-specific-visualizer-capture-sample-buffer", "", "param-specific-visualizer.CaptureSampleBuffer (hex bytes)")
+	cmd.Flags().Int32("param-specific-visualizer-latency-ms", 0, "param-specific-visualizer.LatencyMs (int32)")
+	cmd.Flags().Int32("param-specific-visualizer-capture-samples", 0, "param-specific-visualizer.CaptureSamples (int32)")
+	cmd.Flags().Int32("param-specific-visualizer-scaling-mode", 0, "param-specific-visualizer.ScalingMode (enum)")
+	cmd.Flags().Int32("param-specific-visualizer-measurement-mode", 0, "param-specific-visualizer.MeasurementMode (enum)")
+	cmd.Flags().Int32("param-specific-volume-tag", 0, "param-specific-volume.Tag (enum)")
+	cmd.Flags().String("param-specific-volume-vendor-extension", "", "param-specific-volume-vendor.Extension (JSON)")
+	cmd.Flags().Int32("param-specific-volume-level-db", 0, "param-specific-volume.LevelDb (int32)")
+	cmd.Flags().Bool("param-specific-volume-mute", false, "param-specific-volume.Mute (bool)")
+	cmd.Flags().Int32("param-specific-spatializer-tag", 0, "param-specific-spatializer.Tag (enum)")
+	cmd.Flags().String("param-specific-spatializer-vendor-extension", "", "param-specific-spatializer-vendor.Extension (JSON)")
+	cmd.Flags().String("param-specific-spatializer-supported-channel-layout", "", "param-specific-spatializer.SupportedChannelLayout (JSON)")
+	cmd.Flags().Int32("param-specific-spatializer-spatialization-level", 0, "param-specific-spatializer.SpatializationLevel (enum)")
+	cmd.Flags().Int32("param-specific-spatializer-spatialization-mode", 0, "param-specific-spatializer.SpatializationMode (enum)")
+	cmd.Flags().Int32("param-specific-spatializer-head-tracking-sensor-id", 0, "param-specific-spatializer.HeadTrackingSensorId (int32)")
+	cmd.Flags().Int32("param-specific-spatializer-head-tracking-mode", 0, "param-specific-spatializer.HeadTrackingMode (enum)")
+	cmd.Flags().Int32("param-specific-spatializer-head-tracking-connection-mode", 0, "param-specific-spatializer.HeadTrackingConnectionMode (enum)")
+	cmd.Flags().Int32("param-specific-spatializer-head-tracking-sensor-data-tag", 0, "param-specific-spatializer-head-tracking-sensor-data.Tag (enum)")
+	cmd.Flags().String("param-specific-spatializer-head-tracking-sensor-data-head-to-stage", "", "param-specific-spatializer-head-tracking-sensor-data.HeadToStage (comma-separated float32)")
 	cmd.Flags().String("param-sink-metadata-tracks", "", "param-sink-metadata.Tracks (JSON)")
 	cmd.Flags().String("param-source-metadata-tracks", "", "param-source-metadata.Tracks (JSON)")
 
@@ -875,181 +1430,169 @@ func newCmdAndroidHardwareAudioEffectIEffect_GetParameter() *cobra.Command {
 			svcProxy := effect.NewEffectProxy(svc)
 
 			var flagParamId effect.ParameterId
+			_paramId_tag, _ := cmd.Flags().GetInt32("paramId-tag")
+			flagParamId.Tag = effect.ParameterIdTag(_paramId_tag)
 			if _paramId_vendor_effect_tag_extension, _ := cmd.Flags().GetString("paramId-vendor-effect-tag-extension"); _paramId_vendor_effect_tag_extension != "" {
 				if _err := json.Unmarshal([]byte(_paramId_vendor_effect_tag_extension), &flagParamId.VendorEffectTag.Extension); _err != nil {
 					return fmt.Errorf("invalid JSON for paramId-vendor-effect-tag-extension: %w", _err)
 				}
 			}
+			_paramId_acoustic_echo_canceler_tag_tag, _ := cmd.Flags().GetInt32("paramId-acoustic-echo-canceler-tag-tag")
+			flagParamId.AcousticEchoCancelerTag.Tag = effect.AcousticEchoCancelerIdTag(_paramId_acoustic_echo_canceler_tag_tag)
 			if _paramId_acoustic_echo_canceler_tag_vendor_extension_tag_extension, _ := cmd.Flags().GetString("paramId-acoustic-echo-canceler-tag-vendor-extension-tag-extension"); _paramId_acoustic_echo_canceler_tag_vendor_extension_tag_extension != "" {
 				if _err := json.Unmarshal([]byte(_paramId_acoustic_echo_canceler_tag_vendor_extension_tag_extension), &flagParamId.AcousticEchoCancelerTag.VendorExtensionTag.Extension); _err != nil {
 					return fmt.Errorf("invalid JSON for paramId-acoustic-echo-canceler-tag-vendor-extension-tag-extension: %w", _err)
 				}
 			}
-			if _paramId_acoustic_echo_canceler_tag_common_tag, _ := cmd.Flags().GetString("paramId-acoustic-echo-canceler-tag-common-tag"); _paramId_acoustic_echo_canceler_tag_common_tag != "" {
-				if _err := json.Unmarshal([]byte(_paramId_acoustic_echo_canceler_tag_common_tag), &flagParamId.AcousticEchoCancelerTag.CommonTag); _err != nil {
-					return fmt.Errorf("invalid JSON for paramId-acoustic-echo-canceler-tag-common-tag: %w", _err)
-				}
-			}
+			_paramId_acoustic_echo_canceler_tag_common_tag, _ := cmd.Flags().GetInt32("paramId-acoustic-echo-canceler-tag-common-tag")
+			flagParamId.AcousticEchoCancelerTag.CommonTag = effect.AcousticEchoCancelerTag(_paramId_acoustic_echo_canceler_tag_common_tag)
+			_paramId_automatic_gain_control_v1_tag_tag, _ := cmd.Flags().GetInt32("paramId-automatic-gain-control-v1-tag-tag")
+			flagParamId.AutomaticGainControlV1Tag.Tag = effect.AutomaticGainControlV1IdTag(_paramId_automatic_gain_control_v1_tag_tag)
 			if _paramId_automatic_gain_control_v1_tag_vendor_extension_tag_extension, _ := cmd.Flags().GetString("paramId-automatic-gain-control-v1-tag-vendor-extension-tag-extension"); _paramId_automatic_gain_control_v1_tag_vendor_extension_tag_extension != "" {
 				if _err := json.Unmarshal([]byte(_paramId_automatic_gain_control_v1_tag_vendor_extension_tag_extension), &flagParamId.AutomaticGainControlV1Tag.VendorExtensionTag.Extension); _err != nil {
 					return fmt.Errorf("invalid JSON for paramId-automatic-gain-control-v1-tag-vendor-extension-tag-extension: %w", _err)
 				}
 			}
-			if _paramId_automatic_gain_control_v1_tag_common_tag, _ := cmd.Flags().GetString("paramId-automatic-gain-control-v1-tag-common-tag"); _paramId_automatic_gain_control_v1_tag_common_tag != "" {
-				if _err := json.Unmarshal([]byte(_paramId_automatic_gain_control_v1_tag_common_tag), &flagParamId.AutomaticGainControlV1Tag.CommonTag); _err != nil {
-					return fmt.Errorf("invalid JSON for paramId-automatic-gain-control-v1-tag-common-tag: %w", _err)
-				}
-			}
+			_paramId_automatic_gain_control_v1_tag_common_tag, _ := cmd.Flags().GetInt32("paramId-automatic-gain-control-v1-tag-common-tag")
+			flagParamId.AutomaticGainControlV1Tag.CommonTag = effect.AutomaticGainControlV1Tag(_paramId_automatic_gain_control_v1_tag_common_tag)
+			_paramId_automatic_gain_control_v2_tag_tag, _ := cmd.Flags().GetInt32("paramId-automatic-gain-control-v2-tag-tag")
+			flagParamId.AutomaticGainControlV2Tag.Tag = effect.AutomaticGainControlV2IdTag(_paramId_automatic_gain_control_v2_tag_tag)
 			if _paramId_automatic_gain_control_v2_tag_vendor_extension_tag_extension, _ := cmd.Flags().GetString("paramId-automatic-gain-control-v2-tag-vendor-extension-tag-extension"); _paramId_automatic_gain_control_v2_tag_vendor_extension_tag_extension != "" {
 				if _err := json.Unmarshal([]byte(_paramId_automatic_gain_control_v2_tag_vendor_extension_tag_extension), &flagParamId.AutomaticGainControlV2Tag.VendorExtensionTag.Extension); _err != nil {
 					return fmt.Errorf("invalid JSON for paramId-automatic-gain-control-v2-tag-vendor-extension-tag-extension: %w", _err)
 				}
 			}
-			if _paramId_automatic_gain_control_v2_tag_common_tag, _ := cmd.Flags().GetString("paramId-automatic-gain-control-v2-tag-common-tag"); _paramId_automatic_gain_control_v2_tag_common_tag != "" {
-				if _err := json.Unmarshal([]byte(_paramId_automatic_gain_control_v2_tag_common_tag), &flagParamId.AutomaticGainControlV2Tag.CommonTag); _err != nil {
-					return fmt.Errorf("invalid JSON for paramId-automatic-gain-control-v2-tag-common-tag: %w", _err)
-				}
-			}
+			_paramId_automatic_gain_control_v2_tag_common_tag, _ := cmd.Flags().GetInt32("paramId-automatic-gain-control-v2-tag-common-tag")
+			flagParamId.AutomaticGainControlV2Tag.CommonTag = effect.AutomaticGainControlV2Tag(_paramId_automatic_gain_control_v2_tag_common_tag)
+			_paramId_bass_boost_tag_tag, _ := cmd.Flags().GetInt32("paramId-bass-boost-tag-tag")
+			flagParamId.BassBoostTag.Tag = effect.BassBoostIdTag(_paramId_bass_boost_tag_tag)
 			if _paramId_bass_boost_tag_vendor_extension_tag_extension, _ := cmd.Flags().GetString("paramId-bass-boost-tag-vendor-extension-tag-extension"); _paramId_bass_boost_tag_vendor_extension_tag_extension != "" {
 				if _err := json.Unmarshal([]byte(_paramId_bass_boost_tag_vendor_extension_tag_extension), &flagParamId.BassBoostTag.VendorExtensionTag.Extension); _err != nil {
 					return fmt.Errorf("invalid JSON for paramId-bass-boost-tag-vendor-extension-tag-extension: %w", _err)
 				}
 			}
-			if _paramId_bass_boost_tag_common_tag, _ := cmd.Flags().GetString("paramId-bass-boost-tag-common-tag"); _paramId_bass_boost_tag_common_tag != "" {
-				if _err := json.Unmarshal([]byte(_paramId_bass_boost_tag_common_tag), &flagParamId.BassBoostTag.CommonTag); _err != nil {
-					return fmt.Errorf("invalid JSON for paramId-bass-boost-tag-common-tag: %w", _err)
-				}
-			}
+			_paramId_bass_boost_tag_common_tag, _ := cmd.Flags().GetInt32("paramId-bass-boost-tag-common-tag")
+			flagParamId.BassBoostTag.CommonTag = effect.BassBoostTag(_paramId_bass_boost_tag_common_tag)
+			_paramId_downmix_tag_tag, _ := cmd.Flags().GetInt32("paramId-downmix-tag-tag")
+			flagParamId.DownmixTag.Tag = effect.DownmixIdTag(_paramId_downmix_tag_tag)
 			if _paramId_downmix_tag_vendor_extension_tag_extension, _ := cmd.Flags().GetString("paramId-downmix-tag-vendor-extension-tag-extension"); _paramId_downmix_tag_vendor_extension_tag_extension != "" {
 				if _err := json.Unmarshal([]byte(_paramId_downmix_tag_vendor_extension_tag_extension), &flagParamId.DownmixTag.VendorExtensionTag.Extension); _err != nil {
 					return fmt.Errorf("invalid JSON for paramId-downmix-tag-vendor-extension-tag-extension: %w", _err)
 				}
 			}
-			if _paramId_downmix_tag_common_tag, _ := cmd.Flags().GetString("paramId-downmix-tag-common-tag"); _paramId_downmix_tag_common_tag != "" {
-				if _err := json.Unmarshal([]byte(_paramId_downmix_tag_common_tag), &flagParamId.DownmixTag.CommonTag); _err != nil {
-					return fmt.Errorf("invalid JSON for paramId-downmix-tag-common-tag: %w", _err)
-				}
-			}
+			_paramId_downmix_tag_common_tag, _ := cmd.Flags().GetInt32("paramId-downmix-tag-common-tag")
+			flagParamId.DownmixTag.CommonTag = effect.DownmixTag(_paramId_downmix_tag_common_tag)
+			_paramId_dynamics_processing_tag_tag, _ := cmd.Flags().GetInt32("paramId-dynamics-processing-tag-tag")
+			flagParamId.DynamicsProcessingTag.Tag = effect.DynamicsProcessingIdTag(_paramId_dynamics_processing_tag_tag)
 			if _paramId_dynamics_processing_tag_vendor_extension_tag_extension, _ := cmd.Flags().GetString("paramId-dynamics-processing-tag-vendor-extension-tag-extension"); _paramId_dynamics_processing_tag_vendor_extension_tag_extension != "" {
 				if _err := json.Unmarshal([]byte(_paramId_dynamics_processing_tag_vendor_extension_tag_extension), &flagParamId.DynamicsProcessingTag.VendorExtensionTag.Extension); _err != nil {
 					return fmt.Errorf("invalid JSON for paramId-dynamics-processing-tag-vendor-extension-tag-extension: %w", _err)
 				}
 			}
-			if _paramId_dynamics_processing_tag_common_tag, _ := cmd.Flags().GetString("paramId-dynamics-processing-tag-common-tag"); _paramId_dynamics_processing_tag_common_tag != "" {
-				if _err := json.Unmarshal([]byte(_paramId_dynamics_processing_tag_common_tag), &flagParamId.DynamicsProcessingTag.CommonTag); _err != nil {
-					return fmt.Errorf("invalid JSON for paramId-dynamics-processing-tag-common-tag: %w", _err)
-				}
-			}
+			_paramId_dynamics_processing_tag_common_tag, _ := cmd.Flags().GetInt32("paramId-dynamics-processing-tag-common-tag")
+			flagParamId.DynamicsProcessingTag.CommonTag = effect.DynamicsProcessingTag(_paramId_dynamics_processing_tag_common_tag)
+			_paramId_environmental_reverb_tag_tag, _ := cmd.Flags().GetInt32("paramId-environmental-reverb-tag-tag")
+			flagParamId.EnvironmentalReverbTag.Tag = effect.EnvironmentalReverbIdTag(_paramId_environmental_reverb_tag_tag)
 			if _paramId_environmental_reverb_tag_vendor_extension_tag_extension, _ := cmd.Flags().GetString("paramId-environmental-reverb-tag-vendor-extension-tag-extension"); _paramId_environmental_reverb_tag_vendor_extension_tag_extension != "" {
 				if _err := json.Unmarshal([]byte(_paramId_environmental_reverb_tag_vendor_extension_tag_extension), &flagParamId.EnvironmentalReverbTag.VendorExtensionTag.Extension); _err != nil {
 					return fmt.Errorf("invalid JSON for paramId-environmental-reverb-tag-vendor-extension-tag-extension: %w", _err)
 				}
 			}
-			if _paramId_environmental_reverb_tag_common_tag, _ := cmd.Flags().GetString("paramId-environmental-reverb-tag-common-tag"); _paramId_environmental_reverb_tag_common_tag != "" {
-				if _err := json.Unmarshal([]byte(_paramId_environmental_reverb_tag_common_tag), &flagParamId.EnvironmentalReverbTag.CommonTag); _err != nil {
-					return fmt.Errorf("invalid JSON for paramId-environmental-reverb-tag-common-tag: %w", _err)
-				}
-			}
+			_paramId_environmental_reverb_tag_common_tag, _ := cmd.Flags().GetInt32("paramId-environmental-reverb-tag-common-tag")
+			flagParamId.EnvironmentalReverbTag.CommonTag = effect.EnvironmentalReverbTag(_paramId_environmental_reverb_tag_common_tag)
+			_paramId_equalizer_tag_tag, _ := cmd.Flags().GetInt32("paramId-equalizer-tag-tag")
+			flagParamId.EqualizerTag.Tag = effect.EqualizerIdTag(_paramId_equalizer_tag_tag)
 			if _paramId_equalizer_tag_vendor_extension_tag_extension, _ := cmd.Flags().GetString("paramId-equalizer-tag-vendor-extension-tag-extension"); _paramId_equalizer_tag_vendor_extension_tag_extension != "" {
 				if _err := json.Unmarshal([]byte(_paramId_equalizer_tag_vendor_extension_tag_extension), &flagParamId.EqualizerTag.VendorExtensionTag.Extension); _err != nil {
 					return fmt.Errorf("invalid JSON for paramId-equalizer-tag-vendor-extension-tag-extension: %w", _err)
 				}
 			}
-			if _paramId_equalizer_tag_common_tag, _ := cmd.Flags().GetString("paramId-equalizer-tag-common-tag"); _paramId_equalizer_tag_common_tag != "" {
-				if _err := json.Unmarshal([]byte(_paramId_equalizer_tag_common_tag), &flagParamId.EqualizerTag.CommonTag); _err != nil {
-					return fmt.Errorf("invalid JSON for paramId-equalizer-tag-common-tag: %w", _err)
-				}
-			}
+			_paramId_equalizer_tag_common_tag, _ := cmd.Flags().GetInt32("paramId-equalizer-tag-common-tag")
+			flagParamId.EqualizerTag.CommonTag = effect.EqualizerTag(_paramId_equalizer_tag_common_tag)
+			_paramId_haptic_generator_tag_tag, _ := cmd.Flags().GetInt32("paramId-haptic-generator-tag-tag")
+			flagParamId.HapticGeneratorTag.Tag = effect.HapticGeneratorIdTag(_paramId_haptic_generator_tag_tag)
 			if _paramId_haptic_generator_tag_vendor_extension_tag_extension, _ := cmd.Flags().GetString("paramId-haptic-generator-tag-vendor-extension-tag-extension"); _paramId_haptic_generator_tag_vendor_extension_tag_extension != "" {
 				if _err := json.Unmarshal([]byte(_paramId_haptic_generator_tag_vendor_extension_tag_extension), &flagParamId.HapticGeneratorTag.VendorExtensionTag.Extension); _err != nil {
 					return fmt.Errorf("invalid JSON for paramId-haptic-generator-tag-vendor-extension-tag-extension: %w", _err)
 				}
 			}
-			if _paramId_haptic_generator_tag_common_tag, _ := cmd.Flags().GetString("paramId-haptic-generator-tag-common-tag"); _paramId_haptic_generator_tag_common_tag != "" {
-				if _err := json.Unmarshal([]byte(_paramId_haptic_generator_tag_common_tag), &flagParamId.HapticGeneratorTag.CommonTag); _err != nil {
-					return fmt.Errorf("invalid JSON for paramId-haptic-generator-tag-common-tag: %w", _err)
-				}
-			}
+			_paramId_haptic_generator_tag_common_tag, _ := cmd.Flags().GetInt32("paramId-haptic-generator-tag-common-tag")
+			flagParamId.HapticGeneratorTag.CommonTag = effect.HapticGeneratorTag(_paramId_haptic_generator_tag_common_tag)
+			_paramId_loudness_enhancer_tag_tag, _ := cmd.Flags().GetInt32("paramId-loudness-enhancer-tag-tag")
+			flagParamId.LoudnessEnhancerTag.Tag = effect.LoudnessEnhancerIdTag(_paramId_loudness_enhancer_tag_tag)
 			if _paramId_loudness_enhancer_tag_vendor_extension_tag_extension, _ := cmd.Flags().GetString("paramId-loudness-enhancer-tag-vendor-extension-tag-extension"); _paramId_loudness_enhancer_tag_vendor_extension_tag_extension != "" {
 				if _err := json.Unmarshal([]byte(_paramId_loudness_enhancer_tag_vendor_extension_tag_extension), &flagParamId.LoudnessEnhancerTag.VendorExtensionTag.Extension); _err != nil {
 					return fmt.Errorf("invalid JSON for paramId-loudness-enhancer-tag-vendor-extension-tag-extension: %w", _err)
 				}
 			}
-			if _paramId_loudness_enhancer_tag_common_tag, _ := cmd.Flags().GetString("paramId-loudness-enhancer-tag-common-tag"); _paramId_loudness_enhancer_tag_common_tag != "" {
-				if _err := json.Unmarshal([]byte(_paramId_loudness_enhancer_tag_common_tag), &flagParamId.LoudnessEnhancerTag.CommonTag); _err != nil {
-					return fmt.Errorf("invalid JSON for paramId-loudness-enhancer-tag-common-tag: %w", _err)
-				}
-			}
+			_paramId_loudness_enhancer_tag_common_tag, _ := cmd.Flags().GetInt32("paramId-loudness-enhancer-tag-common-tag")
+			flagParamId.LoudnessEnhancerTag.CommonTag = effect.LoudnessEnhancerTag(_paramId_loudness_enhancer_tag_common_tag)
+			_paramId_noise_suppression_tag_tag, _ := cmd.Flags().GetInt32("paramId-noise-suppression-tag-tag")
+			flagParamId.NoiseSuppressionTag.Tag = effect.NoiseSuppressionIdTag(_paramId_noise_suppression_tag_tag)
 			if _paramId_noise_suppression_tag_vendor_extension_tag_extension, _ := cmd.Flags().GetString("paramId-noise-suppression-tag-vendor-extension-tag-extension"); _paramId_noise_suppression_tag_vendor_extension_tag_extension != "" {
 				if _err := json.Unmarshal([]byte(_paramId_noise_suppression_tag_vendor_extension_tag_extension), &flagParamId.NoiseSuppressionTag.VendorExtensionTag.Extension); _err != nil {
 					return fmt.Errorf("invalid JSON for paramId-noise-suppression-tag-vendor-extension-tag-extension: %w", _err)
 				}
 			}
-			if _paramId_noise_suppression_tag_common_tag, _ := cmd.Flags().GetString("paramId-noise-suppression-tag-common-tag"); _paramId_noise_suppression_tag_common_tag != "" {
-				if _err := json.Unmarshal([]byte(_paramId_noise_suppression_tag_common_tag), &flagParamId.NoiseSuppressionTag.CommonTag); _err != nil {
-					return fmt.Errorf("invalid JSON for paramId-noise-suppression-tag-common-tag: %w", _err)
-				}
-			}
+			_paramId_noise_suppression_tag_common_tag, _ := cmd.Flags().GetInt32("paramId-noise-suppression-tag-common-tag")
+			flagParamId.NoiseSuppressionTag.CommonTag = effect.NoiseSuppressionTag(_paramId_noise_suppression_tag_common_tag)
+			_paramId_preset_reverb_tag_tag, _ := cmd.Flags().GetInt32("paramId-preset-reverb-tag-tag")
+			flagParamId.PresetReverbTag.Tag = effect.PresetReverbIdTag(_paramId_preset_reverb_tag_tag)
 			if _paramId_preset_reverb_tag_vendor_extension_tag_extension, _ := cmd.Flags().GetString("paramId-preset-reverb-tag-vendor-extension-tag-extension"); _paramId_preset_reverb_tag_vendor_extension_tag_extension != "" {
 				if _err := json.Unmarshal([]byte(_paramId_preset_reverb_tag_vendor_extension_tag_extension), &flagParamId.PresetReverbTag.VendorExtensionTag.Extension); _err != nil {
 					return fmt.Errorf("invalid JSON for paramId-preset-reverb-tag-vendor-extension-tag-extension: %w", _err)
 				}
 			}
-			if _paramId_preset_reverb_tag_common_tag, _ := cmd.Flags().GetString("paramId-preset-reverb-tag-common-tag"); _paramId_preset_reverb_tag_common_tag != "" {
-				if _err := json.Unmarshal([]byte(_paramId_preset_reverb_tag_common_tag), &flagParamId.PresetReverbTag.CommonTag); _err != nil {
-					return fmt.Errorf("invalid JSON for paramId-preset-reverb-tag-common-tag: %w", _err)
-				}
-			}
+			_paramId_preset_reverb_tag_common_tag, _ := cmd.Flags().GetInt32("paramId-preset-reverb-tag-common-tag")
+			flagParamId.PresetReverbTag.CommonTag = effect.PresetReverbTag(_paramId_preset_reverb_tag_common_tag)
+			_paramId_virtualizer_tag_tag, _ := cmd.Flags().GetInt32("paramId-virtualizer-tag-tag")
+			flagParamId.VirtualizerTag.Tag = effect.VirtualizerIdTag(_paramId_virtualizer_tag_tag)
 			if _paramId_virtualizer_tag_vendor_extension_tag_extension, _ := cmd.Flags().GetString("paramId-virtualizer-tag-vendor-extension-tag-extension"); _paramId_virtualizer_tag_vendor_extension_tag_extension != "" {
 				if _err := json.Unmarshal([]byte(_paramId_virtualizer_tag_vendor_extension_tag_extension), &flagParamId.VirtualizerTag.VendorExtensionTag.Extension); _err != nil {
 					return fmt.Errorf("invalid JSON for paramId-virtualizer-tag-vendor-extension-tag-extension: %w", _err)
 				}
 			}
-			if _paramId_virtualizer_tag_common_tag, _ := cmd.Flags().GetString("paramId-virtualizer-tag-common-tag"); _paramId_virtualizer_tag_common_tag != "" {
-				if _err := json.Unmarshal([]byte(_paramId_virtualizer_tag_common_tag), &flagParamId.VirtualizerTag.CommonTag); _err != nil {
-					return fmt.Errorf("invalid JSON for paramId-virtualizer-tag-common-tag: %w", _err)
-				}
-			}
-			if _paramId_virtualizer_tag_speaker_angles_payload, _ := cmd.Flags().GetString("paramId-virtualizer-tag-speaker-angles-payload"); _paramId_virtualizer_tag_speaker_angles_payload != "" {
-				if _err := json.Unmarshal([]byte(_paramId_virtualizer_tag_speaker_angles_payload), &flagParamId.VirtualizerTag.SpeakerAnglesPayload); _err != nil {
-					return fmt.Errorf("invalid JSON for paramId-virtualizer-tag-speaker-angles-payload: %w", _err)
-				}
-			}
+			_paramId_virtualizer_tag_common_tag, _ := cmd.Flags().GetInt32("paramId-virtualizer-tag-common-tag")
+			flagParamId.VirtualizerTag.CommonTag = effect.VirtualizerTag(_paramId_virtualizer_tag_common_tag)
+			_paramId_virtualizer_tag_speaker_angles_payload_layout_tag, _ := cmd.Flags().GetInt32("paramId-virtualizer-tag-speaker-angles-payload-layout-tag")
+			flagParamId.VirtualizerTag.SpeakerAnglesPayload.Layout.Tag = common.AudioChannelLayoutTag(_paramId_virtualizer_tag_speaker_angles_payload_layout_tag)
+			flagParamId.VirtualizerTag.SpeakerAnglesPayload.Layout.None, _ = cmd.Flags().GetInt32("paramId-virtualizer-tag-speaker-angles-payload-layout-none")
+			flagParamId.VirtualizerTag.SpeakerAnglesPayload.Layout.Invalid, _ = cmd.Flags().GetInt32("paramId-virtualizer-tag-speaker-angles-payload-layout-invalid")
+			flagParamId.VirtualizerTag.SpeakerAnglesPayload.Layout.IndexMask, _ = cmd.Flags().GetInt32("paramId-virtualizer-tag-speaker-angles-payload-layout-index-mask")
+			flagParamId.VirtualizerTag.SpeakerAnglesPayload.Layout.LayoutMask, _ = cmd.Flags().GetInt32("paramId-virtualizer-tag-speaker-angles-payload-layout-layout-mask")
+			flagParamId.VirtualizerTag.SpeakerAnglesPayload.Layout.VoiceMask, _ = cmd.Flags().GetInt32("paramId-virtualizer-tag-speaker-angles-payload-layout-voice-mask")
+			_paramId_virtualizer_tag_speaker_angles_payload_device_type, _ := cmd.Flags().GetInt32("paramId-virtualizer-tag-speaker-angles-payload-device-type")
+			flagParamId.VirtualizerTag.SpeakerAnglesPayload.Device.Type = common.AudioDeviceType(_paramId_virtualizer_tag_speaker_angles_payload_device_type)
+			flagParamId.VirtualizerTag.SpeakerAnglesPayload.Device.Connection, _ = cmd.Flags().GetString("paramId-virtualizer-tag-speaker-angles-payload-device-connection")
+			_paramId_visualizer_tag_tag, _ := cmd.Flags().GetInt32("paramId-visualizer-tag-tag")
+			flagParamId.VisualizerTag.Tag = effect.VisualizerIdTag(_paramId_visualizer_tag_tag)
 			if _paramId_visualizer_tag_vendor_extension_tag_extension, _ := cmd.Flags().GetString("paramId-visualizer-tag-vendor-extension-tag-extension"); _paramId_visualizer_tag_vendor_extension_tag_extension != "" {
 				if _err := json.Unmarshal([]byte(_paramId_visualizer_tag_vendor_extension_tag_extension), &flagParamId.VisualizerTag.VendorExtensionTag.Extension); _err != nil {
 					return fmt.Errorf("invalid JSON for paramId-visualizer-tag-vendor-extension-tag-extension: %w", _err)
 				}
 			}
-			if _paramId_visualizer_tag_common_tag, _ := cmd.Flags().GetString("paramId-visualizer-tag-common-tag"); _paramId_visualizer_tag_common_tag != "" {
-				if _err := json.Unmarshal([]byte(_paramId_visualizer_tag_common_tag), &flagParamId.VisualizerTag.CommonTag); _err != nil {
-					return fmt.Errorf("invalid JSON for paramId-visualizer-tag-common-tag: %w", _err)
-				}
-			}
+			_paramId_visualizer_tag_common_tag, _ := cmd.Flags().GetInt32("paramId-visualizer-tag-common-tag")
+			flagParamId.VisualizerTag.CommonTag = effect.VisualizerTag(_paramId_visualizer_tag_common_tag)
+			_paramId_volume_tag_tag, _ := cmd.Flags().GetInt32("paramId-volume-tag-tag")
+			flagParamId.VolumeTag.Tag = effect.VolumeIdTag(_paramId_volume_tag_tag)
 			if _paramId_volume_tag_vendor_extension_tag_extension, _ := cmd.Flags().GetString("paramId-volume-tag-vendor-extension-tag-extension"); _paramId_volume_tag_vendor_extension_tag_extension != "" {
 				if _err := json.Unmarshal([]byte(_paramId_volume_tag_vendor_extension_tag_extension), &flagParamId.VolumeTag.VendorExtensionTag.Extension); _err != nil {
 					return fmt.Errorf("invalid JSON for paramId-volume-tag-vendor-extension-tag-extension: %w", _err)
 				}
 			}
-			if _paramId_volume_tag_common_tag, _ := cmd.Flags().GetString("paramId-volume-tag-common-tag"); _paramId_volume_tag_common_tag != "" {
-				if _err := json.Unmarshal([]byte(_paramId_volume_tag_common_tag), &flagParamId.VolumeTag.CommonTag); _err != nil {
-					return fmt.Errorf("invalid JSON for paramId-volume-tag-common-tag: %w", _err)
-				}
-			}
-			if _paramId_common_tag, _ := cmd.Flags().GetString("paramId-common-tag"); _paramId_common_tag != "" {
-				if _err := json.Unmarshal([]byte(_paramId_common_tag), &flagParamId.CommonTag); _err != nil {
-					return fmt.Errorf("invalid JSON for paramId-common-tag: %w", _err)
-				}
-			}
+			_paramId_volume_tag_common_tag, _ := cmd.Flags().GetInt32("paramId-volume-tag-common-tag")
+			flagParamId.VolumeTag.CommonTag = effect.VolumeTag(_paramId_volume_tag_common_tag)
+			_paramId_common_tag, _ := cmd.Flags().GetInt32("paramId-common-tag")
+			flagParamId.CommonTag = effect.ParameterTag(_paramId_common_tag)
+			_paramId_spatializer_tag_tag, _ := cmd.Flags().GetInt32("paramId-spatializer-tag-tag")
+			flagParamId.SpatializerTag.Tag = effect.SpatializerIdTag(_paramId_spatializer_tag_tag)
 			if _paramId_spatializer_tag_vendor_extension_tag_extension, _ := cmd.Flags().GetString("paramId-spatializer-tag-vendor-extension-tag-extension"); _paramId_spatializer_tag_vendor_extension_tag_extension != "" {
 				if _err := json.Unmarshal([]byte(_paramId_spatializer_tag_vendor_extension_tag_extension), &flagParamId.SpatializerTag.VendorExtensionTag.Extension); _err != nil {
 					return fmt.Errorf("invalid JSON for paramId-spatializer-tag-vendor-extension-tag-extension: %w", _err)
 				}
 			}
-			if _paramId_spatializer_tag_common_tag, _ := cmd.Flags().GetString("paramId-spatializer-tag-common-tag"); _paramId_spatializer_tag_common_tag != "" {
-				if _err := json.Unmarshal([]byte(_paramId_spatializer_tag_common_tag), &flagParamId.SpatializerTag.CommonTag); _err != nil {
-					return fmt.Errorf("invalid JSON for paramId-spatializer-tag-common-tag: %w", _err)
-				}
-			}
+			_paramId_spatializer_tag_common_tag, _ := cmd.Flags().GetInt32("paramId-spatializer-tag-common-tag")
+			flagParamId.SpatializerTag.CommonTag = effect.SpatializerTag(_paramId_spatializer_tag_common_tag)
 
 			result, err := svcProxy.GetParameter(ctx, flagParamId)
 			if err != nil {
@@ -1064,41 +1607,65 @@ func newCmdAndroidHardwareAudioEffectIEffect_GetParameter() *cobra.Command {
 	}
 
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("paramId-tag", 0, "paramId.Tag (enum)")
 	cmd.Flags().String("paramId-vendor-effect-tag-extension", "", "paramId-vendor-effect-tag.Extension (JSON)")
+	cmd.Flags().Int32("paramId-acoustic-echo-canceler-tag-tag", 0, "paramId-acoustic-echo-canceler-tag.Tag (enum)")
 	cmd.Flags().String("paramId-acoustic-echo-canceler-tag-vendor-extension-tag-extension", "", "paramId-acoustic-echo-canceler-tag-vendor-extension-tag.Extension (JSON)")
-	cmd.Flags().String("paramId-acoustic-echo-canceler-tag-common-tag", "", "paramId-acoustic-echo-canceler-tag.CommonTag (JSON)")
+	cmd.Flags().Int32("paramId-acoustic-echo-canceler-tag-common-tag", 0, "paramId-acoustic-echo-canceler-tag.CommonTag (enum)")
+	cmd.Flags().Int32("paramId-automatic-gain-control-v1-tag-tag", 0, "paramId-automatic-gain-control-v1-tag.Tag (enum)")
 	cmd.Flags().String("paramId-automatic-gain-control-v1-tag-vendor-extension-tag-extension", "", "paramId-automatic-gain-control-v1-tag-vendor-extension-tag.Extension (JSON)")
-	cmd.Flags().String("paramId-automatic-gain-control-v1-tag-common-tag", "", "paramId-automatic-gain-control-v1-tag.CommonTag (JSON)")
+	cmd.Flags().Int32("paramId-automatic-gain-control-v1-tag-common-tag", 0, "paramId-automatic-gain-control-v1-tag.CommonTag (enum)")
+	cmd.Flags().Int32("paramId-automatic-gain-control-v2-tag-tag", 0, "paramId-automatic-gain-control-v2-tag.Tag (enum)")
 	cmd.Flags().String("paramId-automatic-gain-control-v2-tag-vendor-extension-tag-extension", "", "paramId-automatic-gain-control-v2-tag-vendor-extension-tag.Extension (JSON)")
-	cmd.Flags().String("paramId-automatic-gain-control-v2-tag-common-tag", "", "paramId-automatic-gain-control-v2-tag.CommonTag (JSON)")
+	cmd.Flags().Int32("paramId-automatic-gain-control-v2-tag-common-tag", 0, "paramId-automatic-gain-control-v2-tag.CommonTag (enum)")
+	cmd.Flags().Int32("paramId-bass-boost-tag-tag", 0, "paramId-bass-boost-tag.Tag (enum)")
 	cmd.Flags().String("paramId-bass-boost-tag-vendor-extension-tag-extension", "", "paramId-bass-boost-tag-vendor-extension-tag.Extension (JSON)")
-	cmd.Flags().String("paramId-bass-boost-tag-common-tag", "", "paramId-bass-boost-tag.CommonTag (JSON)")
+	cmd.Flags().Int32("paramId-bass-boost-tag-common-tag", 0, "paramId-bass-boost-tag.CommonTag (enum)")
+	cmd.Flags().Int32("paramId-downmix-tag-tag", 0, "paramId-downmix-tag.Tag (enum)")
 	cmd.Flags().String("paramId-downmix-tag-vendor-extension-tag-extension", "", "paramId-downmix-tag-vendor-extension-tag.Extension (JSON)")
-	cmd.Flags().String("paramId-downmix-tag-common-tag", "", "paramId-downmix-tag.CommonTag (JSON)")
+	cmd.Flags().Int32("paramId-downmix-tag-common-tag", 0, "paramId-downmix-tag.CommonTag (enum)")
+	cmd.Flags().Int32("paramId-dynamics-processing-tag-tag", 0, "paramId-dynamics-processing-tag.Tag (enum)")
 	cmd.Flags().String("paramId-dynamics-processing-tag-vendor-extension-tag-extension", "", "paramId-dynamics-processing-tag-vendor-extension-tag.Extension (JSON)")
-	cmd.Flags().String("paramId-dynamics-processing-tag-common-tag", "", "paramId-dynamics-processing-tag.CommonTag (JSON)")
+	cmd.Flags().Int32("paramId-dynamics-processing-tag-common-tag", 0, "paramId-dynamics-processing-tag.CommonTag (enum)")
+	cmd.Flags().Int32("paramId-environmental-reverb-tag-tag", 0, "paramId-environmental-reverb-tag.Tag (enum)")
 	cmd.Flags().String("paramId-environmental-reverb-tag-vendor-extension-tag-extension", "", "paramId-environmental-reverb-tag-vendor-extension-tag.Extension (JSON)")
-	cmd.Flags().String("paramId-environmental-reverb-tag-common-tag", "", "paramId-environmental-reverb-tag.CommonTag (JSON)")
+	cmd.Flags().Int32("paramId-environmental-reverb-tag-common-tag", 0, "paramId-environmental-reverb-tag.CommonTag (enum)")
+	cmd.Flags().Int32("paramId-equalizer-tag-tag", 0, "paramId-equalizer-tag.Tag (enum)")
 	cmd.Flags().String("paramId-equalizer-tag-vendor-extension-tag-extension", "", "paramId-equalizer-tag-vendor-extension-tag.Extension (JSON)")
-	cmd.Flags().String("paramId-equalizer-tag-common-tag", "", "paramId-equalizer-tag.CommonTag (JSON)")
+	cmd.Flags().Int32("paramId-equalizer-tag-common-tag", 0, "paramId-equalizer-tag.CommonTag (enum)")
+	cmd.Flags().Int32("paramId-haptic-generator-tag-tag", 0, "paramId-haptic-generator-tag.Tag (enum)")
 	cmd.Flags().String("paramId-haptic-generator-tag-vendor-extension-tag-extension", "", "paramId-haptic-generator-tag-vendor-extension-tag.Extension (JSON)")
-	cmd.Flags().String("paramId-haptic-generator-tag-common-tag", "", "paramId-haptic-generator-tag.CommonTag (JSON)")
+	cmd.Flags().Int32("paramId-haptic-generator-tag-common-tag", 0, "paramId-haptic-generator-tag.CommonTag (enum)")
+	cmd.Flags().Int32("paramId-loudness-enhancer-tag-tag", 0, "paramId-loudness-enhancer-tag.Tag (enum)")
 	cmd.Flags().String("paramId-loudness-enhancer-tag-vendor-extension-tag-extension", "", "paramId-loudness-enhancer-tag-vendor-extension-tag.Extension (JSON)")
-	cmd.Flags().String("paramId-loudness-enhancer-tag-common-tag", "", "paramId-loudness-enhancer-tag.CommonTag (JSON)")
+	cmd.Flags().Int32("paramId-loudness-enhancer-tag-common-tag", 0, "paramId-loudness-enhancer-tag.CommonTag (enum)")
+	cmd.Flags().Int32("paramId-noise-suppression-tag-tag", 0, "paramId-noise-suppression-tag.Tag (enum)")
 	cmd.Flags().String("paramId-noise-suppression-tag-vendor-extension-tag-extension", "", "paramId-noise-suppression-tag-vendor-extension-tag.Extension (JSON)")
-	cmd.Flags().String("paramId-noise-suppression-tag-common-tag", "", "paramId-noise-suppression-tag.CommonTag (JSON)")
+	cmd.Flags().Int32("paramId-noise-suppression-tag-common-tag", 0, "paramId-noise-suppression-tag.CommonTag (enum)")
+	cmd.Flags().Int32("paramId-preset-reverb-tag-tag", 0, "paramId-preset-reverb-tag.Tag (enum)")
 	cmd.Flags().String("paramId-preset-reverb-tag-vendor-extension-tag-extension", "", "paramId-preset-reverb-tag-vendor-extension-tag.Extension (JSON)")
-	cmd.Flags().String("paramId-preset-reverb-tag-common-tag", "", "paramId-preset-reverb-tag.CommonTag (JSON)")
+	cmd.Flags().Int32("paramId-preset-reverb-tag-common-tag", 0, "paramId-preset-reverb-tag.CommonTag (enum)")
+	cmd.Flags().Int32("paramId-virtualizer-tag-tag", 0, "paramId-virtualizer-tag.Tag (enum)")
 	cmd.Flags().String("paramId-virtualizer-tag-vendor-extension-tag-extension", "", "paramId-virtualizer-tag-vendor-extension-tag.Extension (JSON)")
-	cmd.Flags().String("paramId-virtualizer-tag-common-tag", "", "paramId-virtualizer-tag.CommonTag (JSON)")
-	cmd.Flags().String("paramId-virtualizer-tag-speaker-angles-payload", "", "paramId-virtualizer-tag.SpeakerAnglesPayload (JSON)")
+	cmd.Flags().Int32("paramId-virtualizer-tag-common-tag", 0, "paramId-virtualizer-tag.CommonTag (enum)")
+	cmd.Flags().Int32("paramId-virtualizer-tag-speaker-angles-payload-layout-tag", 0, "paramId-virtualizer-tag-speaker-angles-payload-layout.Tag (enum)")
+	cmd.Flags().Int32("paramId-virtualizer-tag-speaker-angles-payload-layout-none", 0, "paramId-virtualizer-tag-speaker-angles-payload-layout.None (int32)")
+	cmd.Flags().Int32("paramId-virtualizer-tag-speaker-angles-payload-layout-invalid", 0, "paramId-virtualizer-tag-speaker-angles-payload-layout.Invalid (int32)")
+	cmd.Flags().Int32("paramId-virtualizer-tag-speaker-angles-payload-layout-index-mask", 0, "paramId-virtualizer-tag-speaker-angles-payload-layout.IndexMask (int32)")
+	cmd.Flags().Int32("paramId-virtualizer-tag-speaker-angles-payload-layout-layout-mask", 0, "paramId-virtualizer-tag-speaker-angles-payload-layout.LayoutMask (int32)")
+	cmd.Flags().Int32("paramId-virtualizer-tag-speaker-angles-payload-layout-voice-mask", 0, "paramId-virtualizer-tag-speaker-angles-payload-layout.VoiceMask (int32)")
+	cmd.Flags().Int32("paramId-virtualizer-tag-speaker-angles-payload-device-type", 0, "paramId-virtualizer-tag-speaker-angles-payload-device.Type (enum)")
+	cmd.Flags().String("paramId-virtualizer-tag-speaker-angles-payload-device-connection", "", "paramId-virtualizer-tag-speaker-angles-payload-device.Connection (string)")
+	cmd.Flags().Int32("paramId-visualizer-tag-tag", 0, "paramId-visualizer-tag.Tag (enum)")
 	cmd.Flags().String("paramId-visualizer-tag-vendor-extension-tag-extension", "", "paramId-visualizer-tag-vendor-extension-tag.Extension (JSON)")
-	cmd.Flags().String("paramId-visualizer-tag-common-tag", "", "paramId-visualizer-tag.CommonTag (JSON)")
+	cmd.Flags().Int32("paramId-visualizer-tag-common-tag", 0, "paramId-visualizer-tag.CommonTag (enum)")
+	cmd.Flags().Int32("paramId-volume-tag-tag", 0, "paramId-volume-tag.Tag (enum)")
 	cmd.Flags().String("paramId-volume-tag-vendor-extension-tag-extension", "", "paramId-volume-tag-vendor-extension-tag.Extension (JSON)")
-	cmd.Flags().String("paramId-volume-tag-common-tag", "", "paramId-volume-tag.CommonTag (JSON)")
-	cmd.Flags().String("paramId-common-tag", "", "paramId.CommonTag (JSON)")
+	cmd.Flags().Int32("paramId-volume-tag-common-tag", 0, "paramId-volume-tag.CommonTag (enum)")
+	cmd.Flags().Int32("paramId-common-tag", 0, "paramId.CommonTag (enum)")
+	cmd.Flags().Int32("paramId-spatializer-tag-tag", 0, "paramId-spatializer-tag.Tag (enum)")
 	cmd.Flags().String("paramId-spatializer-tag-vendor-extension-tag-extension", "", "paramId-spatializer-tag-vendor-extension-tag.Extension (JSON)")
-	cmd.Flags().String("paramId-spatializer-tag-common-tag", "", "paramId-spatializer-tag.CommonTag (JSON)")
+	cmd.Flags().Int32("paramId-spatializer-tag-common-tag", 0, "paramId-spatializer-tag.CommonTag (enum)")
 
 	return cmd
 }
@@ -1106,7 +1673,7 @@ func newCmdAndroidHardwareAudioEffectIEffect_GetParameter() *cobra.Command {
 func newCmdAndroidHardwareAudioEffectIEffect_Reopen() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "reopen",
-		Short: "Call Reopen() -> OpenEffectReturn",
+		Short: "Call Reopen() -> IEffectOpenEffectReturn",
 		RunE: func(cmd *cobra.Command, args []string) error {
 			ctx := context.Background()
 
@@ -1287,8 +1854,10 @@ func newCmdAndroidHardwareAudioEffectIFactory_QueryProcessing() *cobra.Command {
 			svcProxy := effect.NewFactoryProxy(svc)
 
 			var flagType_Val effect.ProcessingType
+			_type__tag, _ := cmd.Flags().GetInt32("type_-tag")
+			flagType_Val.Tag = effect.ProcessingTypeTag(_type__tag)
 			_type__stream_type, _ := cmd.Flags().GetInt32("type_-stream-type")
-			flagType_Val.StreamType = tuner.AudioStreamType(_type__stream_type)
+			flagType_Val.StreamType = common.AudioStreamType(_type__stream_type)
 			_type__source, _ := cmd.Flags().GetInt32("type_-source")
 			flagType_Val.Source = common.AudioSource(_type__source)
 			flagType_ := &flagType_Val
@@ -1306,6 +1875,7 @@ func newCmdAndroidHardwareAudioEffectIFactory_QueryProcessing() *cobra.Command {
 	}
 
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("type_-tag", 0, "type_.Tag (enum)")
 	cmd.Flags().Int32("type_-stream-type", 0, "type_.StreamType (enum)")
 	cmd.Flags().Int32("type_-source", 0, "type_.Source (enum)")
 

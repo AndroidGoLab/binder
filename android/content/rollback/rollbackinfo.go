@@ -1,6 +1,7 @@
 package rollback
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -16,6 +17,7 @@ type RollbackInfo struct {
 var _ parcel.Parcelable = (*RollbackInfo)(nil)
 
 func (s *RollbackInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.RollbackId)

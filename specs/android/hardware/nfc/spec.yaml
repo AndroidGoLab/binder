@@ -12,61 +12,95 @@ interfaces:
             - name: clientCallback
               type:
                 name: INfcClientCallback
+                binding:
+                    canonical: android.hardware.nfc.INfcClientCallback
+                    package: android.hardware.nfc
+                    type: INfcClientCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: close
           transaction_code_offset: 1
           params:
             - name: type
               type:
                 name: NfcCloseType
+                binding:
+                    canonical: android.hardware.nfc.NfcCloseType
+                    package: android.hardware.nfc
+                    type: NfcCloseType
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: coreInitialized
           transaction_code_offset: 2
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: factoryReset
           transaction_code_offset: 3
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getConfig
           transaction_code_offset: 4
           return_type:
             name: NfcConfig
+            binding:
+                canonical: android.hardware.nfc.NfcConfig
+                package: android.hardware.nfc
+                type: NfcConfig
         - name: powerCycle
           transaction_code_offset: 5
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: preDiscover
           transaction_code_offset: 6
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: write
           transaction_code_offset: 7
           params:
             - name: data
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: setEnableVerboseLogging
           transaction_code_offset: 8
           params:
             - name: enable
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: isVerboseLoggingEnabled
           transaction_code_offset: 9
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
       annotations:
         - VintfStability
     - name: INfcClientCallback
@@ -78,23 +112,37 @@ interfaces:
             - name: data
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: sendEvent
           transaction_code_offset: 1
           params:
             - name: event
               type:
                 name: NfcEvent
+                binding:
+                    canonical: android.hardware.nfc.NfcEvent
+                    package: android.hardware.nfc
+                    type: NfcEvent
               direction: in
             - name: status
               type:
                 name: NfcStatus
+                binding:
+                    canonical: android.hardware.nfc.NfcStatus
+                    package: android.hardware.nfc
+                    type: NfcStatus
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
 parcelables:
@@ -103,51 +151,85 @@ parcelables:
         - name: nfaPollBailOutMode
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: presenceCheckAlgorithm
           type:
             name: PresenceCheckAlgorithm
+            binding:
+                canonical: android.hardware.nfc.PresenceCheckAlgorithm
+                package: android.hardware.nfc
+                type: PresenceCheckAlgorithm
         - name: nfaProprietaryCfg
           type:
             name: ProtocolDiscoveryConfig
+            binding:
+                canonical: android.hardware.nfc.ProtocolDiscoveryConfig
+                package: android.hardware.nfc
+                type: ProtocolDiscoveryConfig
         - name: defaultOffHostRoute
           type:
             name: byte
+            binding:
+                canonical: byte
         - name: defaultOffHostRouteFelica
           type:
             name: byte
+            binding:
+                canonical: byte
         - name: defaultSystemCodeRoute
           type:
             name: byte
+            binding:
+                canonical: byte
         - name: defaultSystemCodePowerState
           type:
             name: byte
+            binding:
+                canonical: byte
         - name: defaultRoute
           type:
             name: byte
+            binding:
+                canonical: byte
         - name: offHostESEPipeId
           type:
             name: byte
+            binding:
+                canonical: byte
         - name: offHostSIMPipeId
           type:
             name: byte
+            binding:
+                canonical: byte
         - name: maxIsoDepTransceiveLength
           type:
             name: int
+            binding:
+                canonical: int
         - name: hostAllowlist
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: offHostRouteUicc
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: offHostRouteEse
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: defaultIsoDepRoute
           type:
             name: byte
+            binding:
+                canonical: byte
       annotations:
         - VintfStability
     - name: ProtocolDiscoveryConfig
@@ -155,30 +237,48 @@ parcelables:
         - name: protocol18092Active
           type:
             name: byte
+            binding:
+                canonical: byte
         - name: protocolBPrime
           type:
             name: byte
+            binding:
+                canonical: byte
         - name: protocolDual
           type:
             name: byte
+            binding:
+                canonical: byte
         - name: protocol15693
           type:
             name: byte
+            binding:
+                canonical: byte
         - name: protocolKovio
           type:
             name: byte
+            binding:
+                canonical: byte
         - name: protocolMifare
           type:
             name: byte
+            binding:
+                canonical: byte
         - name: discoveryPollKovio
           type:
             name: byte
+            binding:
+                canonical: byte
         - name: discoveryPollBPrime
           type:
             name: byte
+            binding:
+                canonical: byte
         - name: discoveryListenBPrime
           type:
             name: byte
+            binding:
+                canonical: byte
       annotations:
         - VintfStability
 enums:

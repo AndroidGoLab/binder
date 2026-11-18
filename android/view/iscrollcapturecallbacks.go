@@ -79,7 +79,7 @@ func (p *ScrollCaptureCallbacksProxy) OnImageRequestCompleted(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(flags)
 		_data.WriteInt32(1)
-		if _err := capturedArea.MarshalParcel(_data); _err != nil {
+		if _err := capturedArea.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -90,7 +90,7 @@ func (p *ScrollCaptureCallbacksProxy) OnImageRequestCompleted(
 				_data.WriteInt32(flags)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := capturedArea.MarshalParcel(_data); _err != nil {
+				if _err := capturedArea.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}

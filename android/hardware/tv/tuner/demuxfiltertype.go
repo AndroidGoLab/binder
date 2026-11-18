@@ -1,6 +1,7 @@
 package tuner
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,12 +15,13 @@ type DemuxFilterType struct {
 var _ parcel.Parcelable = (*DemuxFilterType)(nil)
 
 func (s *DemuxFilterType) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(int32(s.MainType))
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.SubType.MarshalParcel(p); _err != nil {
+	if _err := s.SubType.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 

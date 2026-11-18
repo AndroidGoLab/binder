@@ -1,6 +1,7 @@
 package vehicle
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -16,6 +17,7 @@ type SwitchUserResponse struct {
 var _ parcel.Parcelable = (*SwitchUserResponse)(nil)
 
 func (s *SwitchUserResponse) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

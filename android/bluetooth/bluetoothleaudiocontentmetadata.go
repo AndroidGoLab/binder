@@ -1,6 +1,7 @@
 package bluetooth
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -12,6 +13,7 @@ type BluetoothLeAudioContentMetadata struct {
 var _ parcel.Parcelable = (*BluetoothLeAudioContentMetadata)(nil)
 
 func (s *BluetoothLeAudioContentMetadata) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(-1) // null Out

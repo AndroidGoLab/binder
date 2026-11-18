@@ -3773,7 +3773,7 @@ func newCmdAndroidPermissionIPermissionManager_CheckUidPermission() *cobra.Comma
 func newCmdAndroidPermissionIPermissionManager_GetAllPermissionStates() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "get-all-permission-states",
-		Short: "Call GetAllPermissionStates(packageName string, persistentDeviceId string) -> map[string]PermissionState",
+		Short: "Call GetAllPermissionStates(packageName string, persistentDeviceId string) -> map[string]PermissionManagerPermissionState",
 		RunE: func(cmd *cobra.Command, args []string) error {
 			ctx := context.Background()
 

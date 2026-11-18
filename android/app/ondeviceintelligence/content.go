@@ -1,6 +1,7 @@
 package ondeviceintelligence
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -12,6 +13,7 @@ type Content struct {
 var _ parcel.Parcelable = (*Content)(nil)
 
 func (s *Content) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(-1) // null Data

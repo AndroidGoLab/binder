@@ -1,6 +1,7 @@
 package browse
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -12,6 +13,7 @@ type MediaBrowserMediaItem struct {
 var _ parcel.Parcelable = (*MediaBrowserMediaItem)(nil)
 
 func (s *MediaBrowserMediaItem) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

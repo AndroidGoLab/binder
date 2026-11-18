@@ -114,7 +114,7 @@ func (p *PowerHintSessionProxy) ReportActualWorkDuration(
 			_data.WriteInt32(int32(len(durations)))
 			for _, _item := range durations {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -130,7 +130,7 @@ func (p *PowerHintSessionProxy) ReportActualWorkDuration(
 					_data.WriteInt32(int32(len(durations)))
 					for _, _item := range durations {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -352,6 +352,7 @@ func (p *PowerHintSessionProxy) GetSessionConfig(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -475,7 +476,7 @@ func (s *PowerHintSessionStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil

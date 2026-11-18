@@ -1,6 +1,7 @@
 package bluetooth
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -13,6 +14,7 @@ type BluetoothLeBroadcastSettings struct {
 var _ parcel.Parcelable = (*BluetoothLeBroadcastSettings)(nil)
 
 func (s *BluetoothLeBroadcastSettings) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteBool(s.IsPublicBroadcast)

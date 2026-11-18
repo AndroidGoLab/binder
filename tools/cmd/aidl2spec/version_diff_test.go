@@ -8,6 +8,7 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
+
 // bindTestTypes supplies identities for the legacy fixtures in this file.
 //
 // Example: a fixture named Item denotes the canonical identity Item.
@@ -22,7 +23,11 @@ func bindTestTypes(params []spec.ParamSpec) {
 // Example: a List<Item> fixture binds both List and Item.
 func bindTestType(ref *spec.TypeRef) {
 	if ref.Binding == nil {
-		ref.Binding = &parser.TypeBinding{Canonical: ref.Name}
+		identity := parser.BuiltinTypeIdentity(ref.Name)
+		if identity == "" {
+			identity = "fixture." + ref.Name
+		}
+		ref.Binding = &parser.TypeBinding{Canonical: identity}
 	}
 	for i := range ref.TypeArgs {
 		bindTestType(&ref.TypeArgs[i])
@@ -54,7 +59,6 @@ func paramsChanged(old, new []spec.ParamSpec) bool {
 	}
 	return changed
 }
-
 
 // TestVersionDiffCanonicalTypes compares semantic identities recursively.
 //
@@ -121,9 +125,9 @@ func TestDiffMethodParams_TrailingAddition(t *testing.T) {
 
 	result := diffMethodParams(oldMethod, newMethod, 34, 36)
 	require.Len(t, result, 5)
-	assert.Equal(t, 0, result[0].MinAPILevel)  // appId: present in both
+	assert.Equal(t, 0, result[0].MinAPILevel) // appId: present in both
 	assert.Equal(t, 0, result[0].MaxAPILevel)
-	assert.Equal(t, 0, result[3].MinAPILevel)  // transport: present in both
+	assert.Equal(t, 0, result[3].MinAPILevel) // transport: present in both
 	assert.Equal(t, 0, result[3].MaxAPILevel)
 	assert.Equal(t, 36, result[4].MinAPILevel) // attributionSource: added in 36
 	assert.Equal(t, 0, result[4].MaxAPILevel)

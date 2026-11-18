@@ -1,6 +1,7 @@
 package projection
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type MediaProjectionConfig struct {
 var _ parcel.Parcelable = (*MediaProjectionConfig)(nil)
 
 func (s *MediaProjectionConfig) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.DisplayToCapture)

@@ -60,7 +60,7 @@ func (p *CallNotificationEventCallbackProxy) OnCallNotificationPosted(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(1)
-		if _err := userHandle.MarshalParcel(_data); _err != nil {
+		if _err := userHandle.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -71,7 +71,7 @@ func (p *CallNotificationEventCallbackProxy) OnCallNotificationPosted(
 				_data.WriteString16(packageName)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := userHandle.MarshalParcel(_data); _err != nil {
+				if _err := userHandle.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -103,7 +103,7 @@ func (p *CallNotificationEventCallbackProxy) OnCallNotificationRemoved(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(1)
-		if _err := userHandle.MarshalParcel(_data); _err != nil {
+		if _err := userHandle.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -114,7 +114,7 @@ func (p *CallNotificationEventCallbackProxy) OnCallNotificationRemoved(
 				_data.WriteString16(packageName)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := userHandle.MarshalParcel(_data); _err != nil {
+				if _err := userHandle.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}

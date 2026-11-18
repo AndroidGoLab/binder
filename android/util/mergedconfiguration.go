@@ -1,6 +1,7 @@
 package util
 
 import (
+	"context"
 	types "github.com/AndroidGoLab/binder/android/content/res/types"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -16,15 +17,16 @@ type MergedConfiguration struct {
 var _ parcel.Parcelable = (*MergedConfiguration)(nil)
 
 func (s *MergedConfiguration) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
-	if _err := s.GlobalConfig.MarshalParcel(p); _err != nil {
+	if _err := s.GlobalConfig.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
-	if _err := s.OverrideConfig.MarshalParcel(p); _err != nil {
+	if _err := s.OverrideConfig.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
-	if _err := s.MergedConfig.MarshalParcel(p); _err != nil {
+	if _err := s.MergedConfig.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	return nil

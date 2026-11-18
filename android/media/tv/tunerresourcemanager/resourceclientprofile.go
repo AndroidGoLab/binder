@@ -1,6 +1,7 @@
 package tunerresourcemanager
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type ResourceClientProfile struct {
 var _ parcel.Parcelable = (*ResourceClientProfile)(nil)
 
 func (s *ResourceClientProfile) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

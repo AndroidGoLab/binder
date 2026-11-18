@@ -3,7 +3,6 @@ package soundtrigger3
 import (
 	"context"
 	"fmt"
-	hardwareSoundtrigger "github.com/AndroidGoLab/binder/android/hardware/soundtrigger"
 	soundtrigger "github.com/AndroidGoLab/binder/android/media/soundtrigger"
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/parcel"
@@ -29,7 +28,7 @@ type ISoundTriggerHwCallback interface {
 	AsBinder() binder.IBinder
 	ModelUnloaded(ctx context.Context, model int32) error
 	PhraseRecognitionCallback(ctx context.Context, model int32, event soundtrigger.PhraseRecognitionEvent) error
-	RecognitionCallback(ctx context.Context, model int32, event hardwareSoundtrigger.SoundTriggerRecognitionEvent) error
+	RecognitionCallback(ctx context.Context, model int32, event soundtrigger.RecognitionEvent) error
 }
 
 type SoundTriggerHwCallbackProxy struct {
@@ -105,7 +104,7 @@ func (p *SoundTriggerHwCallbackProxy) PhraseRecognitionCallback(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(model)
 		_data.WriteInt32(1)
-		if _err := event.MarshalParcel(_data); _err != nil {
+		if _err := event.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -116,7 +115,7 @@ func (p *SoundTriggerHwCallbackProxy) PhraseRecognitionCallback(
 				_data.WriteInt32(model)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := event.MarshalParcel(_data); _err != nil {
+				if _err := event.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -144,7 +143,7 @@ func (p *SoundTriggerHwCallbackProxy) PhraseRecognitionCallback(
 func (p *SoundTriggerHwCallbackProxy) RecognitionCallback(
 	ctx context.Context,
 	model int32,
-	event hardwareSoundtrigger.SoundTriggerRecognitionEvent,
+	event soundtrigger.RecognitionEvent,
 ) error {
 	_data := parcel.New()
 	defer _data.Recycle()
@@ -157,7 +156,7 @@ func (p *SoundTriggerHwCallbackProxy) RecognitionCallback(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(model)
 		_data.WriteInt32(1)
-		if _err := event.MarshalParcel(_data); _err != nil {
+		if _err := event.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -168,7 +167,7 @@ func (p *SoundTriggerHwCallbackProxy) RecognitionCallback(
 				_data.WriteInt32(model)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := event.MarshalParcel(_data); _err != nil {
+				if _err := event.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -259,7 +258,7 @@ func (s *SoundTriggerHwCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		var _arg_event hardwareSoundtrigger.SoundTriggerRecognitionEvent
+		var _arg_event soundtrigger.RecognitionEvent
 		{
 			_nullInd, _err := _data.ReadInt32()
 			if _err != nil {
@@ -290,7 +289,7 @@ func (s *SoundTriggerHwCallbackStub) OnTransaction(
 type ISoundTriggerHwCallbackServer interface {
 	ModelUnloaded(ctx context.Context, model int32) error
 	PhraseRecognitionCallback(ctx context.Context, model int32, event soundtrigger.PhraseRecognitionEvent) error
-	RecognitionCallback(ctx context.Context, model int32, event hardwareSoundtrigger.SoundTriggerRecognitionEvent) error
+	RecognitionCallback(ctx context.Context, model int32, event soundtrigger.RecognitionEvent) error
 }
 
 type soundTriggerHwCallbackStubWrapper struct {
@@ -320,7 +319,7 @@ func (w *soundTriggerHwCallbackStubWrapper) PhraseRecognitionCallback(
 func (w *soundTriggerHwCallbackStubWrapper) RecognitionCallback(
 	ctx context.Context,
 	model int32,
-	event hardwareSoundtrigger.SoundTriggerRecognitionEvent,
+	event soundtrigger.RecognitionEvent,
 ) error {
 	return w.impl.RecognitionCallback(ctx, model, event)
 }

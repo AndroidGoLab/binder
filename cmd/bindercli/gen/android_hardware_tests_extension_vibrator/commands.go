@@ -16,6 +16,7 @@ import (
 	"github.com/spf13/cobra"
 
 	"github.com/AndroidGoLab/binder/android/hardware/tests/extension/vibrator"
+	vibrator2 "github.com/AndroidGoLab/binder/android/hardware/vibrator"
 )
 
 // Register adds all generated commands for this AIDL package to root.
@@ -31,6 +32,7 @@ func newCmdAndroidHardwareTestsExtensionVibratorICustomVibrator() *cobra.Command
 
 	cmd.AddCommand(newCmdAndroidHardwareTestsExtensionVibratorICustomVibrator_GetVendorCapabilities())
 	cmd.AddCommand(newCmdAndroidHardwareTestsExtensionVibratorICustomVibrator_SetDirectionality())
+	cmd.AddCommand(newCmdAndroidHardwareTestsExtensionVibratorICustomVibrator_Perform())
 
 	return cmd
 }
@@ -125,6 +127,69 @@ func newCmdAndroidHardwareTestsExtensionVibratorICustomVibrator_SetDirectionalit
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 	cmd.Flags().Int32("directionality", 0, "directionality (Directionality enum)")
 	_ = cmd.MarkFlagRequired("directionality")
+
+	return cmd
+}
+
+func newCmdAndroidHardwareTestsExtensionVibratorICustomVibrator_Perform() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "perform",
+		Short: "Call Perform(effect VendorEffect, callback IVibratorCallback) -> int32",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.hardware.tests.extension.vibrator.ICustomVibrator")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := vibrator.NewCustomVibratorProxy(svc)
+
+			flagEffectRaw, err := cmd.Flags().GetInt32("effect")
+			if err != nil {
+				return fmt.Errorf("reading flag effect: %w", err)
+			}
+			flagEffect := vibrator.VendorEffect(flagEffectRaw)
+
+			flagCallbackName, err := cmd.Flags().GetString("callback")
+			if err != nil {
+				return fmt.Errorf("reading flag callback: %w", err)
+			}
+			flagCallbackBinder, err := conn.GetService(ctx, flagCallbackName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for callback: %w", flagCallbackName, err)
+			}
+			var flagCallback vibrator2.IVibratorCallback = vibrator2.NewVibratorCallbackProxy(flagCallbackBinder)
+
+			result, err := svcProxy.Perform(ctx, flagEffect, flagCallback)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("effect", 0, "effect (VendorEffect enum)")
+	_ = cmd.MarkFlagRequired("effect")
+	cmd.Flags().String("callback", "", "callback (service name for IVibratorCallback)")
+	_ = cmd.MarkFlagRequired("callback")
 
 	return cmd
 }

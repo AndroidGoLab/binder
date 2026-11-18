@@ -13,9 +13,15 @@ interfaces:
             - name: listener
               type:
                 name: IRecentTasksListener
+                binding:
+                    canonical: com.android.wm.shell.recents.IRecentTasksListener
+                    package: com.android.wm.shell.recents
+                    type: IRecentTasksListener
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: unregisterRecentTasksListener
           transaction_code_offset: 1
           oneway: true
@@ -23,23 +29,39 @@ interfaces:
             - name: listener
               type:
                 name: IRecentTasksListener
+                binding:
+                    canonical: com.android.wm.shell.recents.IRecentTasksListener
+                    package: com.android.wm.shell.recents
+                    type: IRecentTasksListener
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getRecentTasks
           transaction_code_offset: 2
           params:
             - name: maxNum
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: flags
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: GroupedRecentTaskInfo
+            binding:
+                canonical: com.android.wm.shell.util.GroupedRecentTaskInfo
+                package: com.android.wm.shell.util
+                type: GroupedRecentTaskInfo
             is_array: true
         - name: getRunningTasks
           transaction_code_offset: 3
@@ -47,8 +69,14 @@ interfaces:
             - name: maxNum
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: RunningTaskInfo
+            binding:
+                canonical: android.app.ActivityManager.RunningTaskInfo
+                package: android.app
+                type: ActivityManager.RunningTaskInfo
             is_array: true
         - name: startRecentsTransition
           transaction_code_offset: 4
@@ -57,23 +85,45 @@ interfaces:
             - name: intent
               type:
                 name: PendingIntent
+                binding:
+                    canonical: android.app.PendingIntent
+                    package: android.app
+                    type: PendingIntent
               direction: in
             - name: fillIn
               type:
                 name: Intent
+                binding:
+                    canonical: android.content.Intent
+                    package: android.content
+                    type: Intent
               direction: in
             - name: options
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
             - name: appThread
               type:
                 name: IApplicationThread
+                binding:
+                    canonical: android.app.IApplicationThread
+                    package: android.app
+                    type: IApplicationThread
             - name: listener
               type:
                 name: IRecentsAnimationRunner
+                binding:
+                    canonical: android.view.IRecentsAnimationRunner
+                    package: android.view
+                    type: IRecentsAnimationRunner
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IRecentTasksListener
       descriptor: com.android.wm.shell.recents.IRecentTasksListener
       oneway: true
@@ -82,21 +132,35 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onRunningTaskAppeared
           transaction_code_offset: 1
           params:
             - name: taskInfo
               type:
                 name: RunningTaskInfo
+                binding:
+                    canonical: android.app.ActivityManager.RunningTaskInfo
+                    package: android.app
+                    type: ActivityManager.RunningTaskInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onRunningTaskVanished
           transaction_code_offset: 2
           params:
             - name: taskInfo
               type:
                 name: RunningTaskInfo
+                binding:
+                    canonical: android.app.ActivityManager.RunningTaskInfo
+                    package: android.app
+                    type: ActivityManager.RunningTaskInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void

@@ -1,6 +1,7 @@
 package composer3
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -24,6 +25,7 @@ type DisplayCommand struct {
 var _ parcel.Parcelable = (*DisplayCommand)(nil)
 
 func (s *DisplayCommand) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -34,7 +36,7 @@ func (s *DisplayCommand) MarshalParcel(
 		p.WriteInt32(int32(len(s.Layers)))
 		for _, _item := range s.Layers {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}
@@ -51,7 +53,7 @@ func (s *DisplayCommand) MarshalParcel(
 		p.WriteInt32(0)
 	} else {
 		p.WriteInt32(1)
-		if _err := s.Brightness.MarshalParcel(p); _err != nil {
+		if _err := s.Brightness.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	}
@@ -59,7 +61,7 @@ func (s *DisplayCommand) MarshalParcel(
 		p.WriteInt32(0)
 	} else {
 		p.WriteInt32(1)
-		if _err := s.ClientTarget.MarshalParcel(p); _err != nil {
+		if _err := s.ClientTarget.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	}
@@ -67,7 +69,7 @@ func (s *DisplayCommand) MarshalParcel(
 		p.WriteInt32(0)
 	} else {
 		p.WriteInt32(1)
-		if _err := s.VirtualDisplayOutputBuffer.MarshalParcel(p); _err != nil {
+		if _err := s.VirtualDisplayOutputBuffer.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	}
@@ -75,7 +77,7 @@ func (s *DisplayCommand) MarshalParcel(
 		p.WriteInt32(0)
 	} else {
 		p.WriteInt32(1)
-		if _err := s.ExpectedPresentTime.MarshalParcel(p); _err != nil {
+		if _err := s.ExpectedPresentTime.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	}

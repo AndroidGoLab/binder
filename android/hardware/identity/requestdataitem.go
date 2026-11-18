@@ -1,6 +1,7 @@
 package identity
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,6 +16,7 @@ type RequestDataItem struct {
 var _ parcel.Parcelable = (*RequestDataItem)(nil)
 
 func (s *RequestDataItem) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

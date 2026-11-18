@@ -15,8 +15,8 @@ import (
 	"github.com/AndroidGoLab/binder/cmd/bindercli/output"
 	"github.com/spf13/cobra"
 
-	"github.com/AndroidGoLab/binder/android/content"
-	os2 "github.com/AndroidGoLab/binder/android/os"
+	types2 "github.com/AndroidGoLab/binder/android/content/types"
+	"github.com/AndroidGoLab/binder/android/os/types"
 	"github.com/AndroidGoLab/binder/com/android/internal_/policy"
 )
 
@@ -1209,7 +1209,7 @@ func newCmdComAndroidInternalPolicyIKeyguardService_DoKeyguardTimeout() *cobra.C
 
 			svcProxy := policy.NewKeyguardServiceProxy(svc)
 
-			var flagOptions os2.Bundle
+			var flagOptions types.Bundle
 
 			err = svcProxy.DoKeyguardTimeout(ctx, flagOptions)
 			if err != nil {
@@ -1490,7 +1490,7 @@ func newCmdComAndroidInternalPolicyIKeyguardService_DismissKeyguardToLaunch() *c
 
 			svcProxy := policy.NewKeyguardServiceProxy(svc)
 
-			var flagIntentToLaunch content.Intent
+			var flagIntentToLaunch types2.Intent
 
 			err = svcProxy.DismissKeyguardToLaunch(ctx, flagIntentToLaunch)
 			if err != nil {

@@ -601,6 +601,7 @@ func newCmdAndroidMediaTvAdITvAdManager() *cobra.Command {
 
 	cmd.AddCommand(newCmdAndroidMediaTvAdITvAdManager_GetTvAdServiceList())
 	cmd.AddCommand(newCmdAndroidMediaTvAdITvAdManager_SendAppLinkCommand())
+	cmd.AddCommand(newCmdAndroidMediaTvAdITvAdManager_CreateSession())
 	cmd.AddCommand(newCmdAndroidMediaTvAdITvAdManager_ReleaseSession())
 	cmd.AddCommand(newCmdAndroidMediaTvAdITvAdManager_StartAdService())
 	cmd.AddCommand(newCmdAndroidMediaTvAdITvAdManager_StopAdService())
@@ -614,6 +615,8 @@ func newCmdAndroidMediaTvAdITvAdManager() *cobra.Command {
 	cmd.AddCommand(newCmdAndroidMediaTvAdITvAdManager_SendSigningResult())
 	cmd.AddCommand(newCmdAndroidMediaTvAdITvAdManager_NotifyError())
 	cmd.AddCommand(newCmdAndroidMediaTvAdITvAdManager_NotifyTvMessage())
+	cmd.AddCommand(newCmdAndroidMediaTvAdITvAdManager_RegisterCallback())
+	cmd.AddCommand(newCmdAndroidMediaTvAdITvAdManager_UnregisterCallback())
 	cmd.AddCommand(newCmdAndroidMediaTvAdITvAdManager_CreateMediaView())
 	cmd.AddCommand(newCmdAndroidMediaTvAdITvAdManager_RelayoutMediaView())
 	cmd.AddCommand(newCmdAndroidMediaTvAdITvAdManager_RemoveMediaView())
@@ -713,6 +716,82 @@ func newCmdAndroidMediaTvAdITvAdManager_SendAppLinkCommand() *cobra.Command {
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 	cmd.Flags().String("serviceId", "", "serviceId (string)")
 	_ = cmd.MarkFlagRequired("serviceId")
+
+	return cmd
+}
+
+func newCmdAndroidMediaTvAdITvAdManager_CreateSession() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "create-session",
+		Short: "Call CreateSession(client ITvAdClient, serviceId string, type_ string, seq int32)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.media.tv.ad.ITvAdManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := ad.NewTvAdManagerProxy(svc)
+
+			flagClientName, err := cmd.Flags().GetString("client")
+			if err != nil {
+				return fmt.Errorf("reading flag client: %w", err)
+			}
+			flagClientBinder, err := conn.GetService(ctx, flagClientName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for client: %w", flagClientName, err)
+			}
+			var flagClient ad.ITvAdClient = ad.NewTvAdClientProxy(flagClientBinder)
+
+			flagServiceId, err := cmd.Flags().GetString("serviceId")
+			if err != nil {
+				return fmt.Errorf("reading flag serviceId: %w", err)
+			}
+
+			flagType_, err := cmd.Flags().GetString("type_")
+			if err != nil {
+				return fmt.Errorf("reading flag type_: %w", err)
+			}
+
+			flagSeq, err := cmd.Flags().GetInt32("seq")
+			if err != nil {
+				return fmt.Errorf("reading flag seq: %w", err)
+			}
+
+			err = svcProxy.CreateSession(ctx, flagClient, flagServiceId, flagType_, flagSeq)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("client", "", "client (service name for ITvAdClient)")
+	_ = cmd.MarkFlagRequired("client")
+	cmd.Flags().String("serviceId", "", "serviceId (string)")
+	_ = cmd.MarkFlagRequired("serviceId")
+	cmd.Flags().String("type_", "", "type_ (string)")
+	_ = cmd.MarkFlagRequired("type_")
+	cmd.Flags().Int32("seq", 0, "seq (int32)")
+	_ = cmd.MarkFlagRequired("seq")
 
 	return cmd
 }
@@ -1498,6 +1577,116 @@ func newCmdAndroidMediaTvAdITvAdManager_NotifyTvMessage() *cobra.Command {
 	_ = cmd.MarkFlagRequired("sessionToken")
 	cmd.Flags().Int32("type_", 0, "type_ (int32)")
 	_ = cmd.MarkFlagRequired("type_")
+
+	return cmd
+}
+
+func newCmdAndroidMediaTvAdITvAdManager_RegisterCallback() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "register-callback",
+		Short: "Call RegisterCallback(callback ITvAdManagerCallback)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.media.tv.ad.ITvAdManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := ad.NewTvAdManagerProxy(svc)
+
+			flagCallbackName, err := cmd.Flags().GetString("callback")
+			if err != nil {
+				return fmt.Errorf("reading flag callback: %w", err)
+			}
+			flagCallbackBinder, err := conn.GetService(ctx, flagCallbackName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for callback: %w", flagCallbackName, err)
+			}
+			var flagCallback ad.ITvAdManagerCallback = ad.NewTvAdManagerCallbackProxy(flagCallbackBinder)
+
+			err = svcProxy.RegisterCallback(ctx, flagCallback)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callback", "", "callback (service name for ITvAdManagerCallback)")
+	_ = cmd.MarkFlagRequired("callback")
+
+	return cmd
+}
+
+func newCmdAndroidMediaTvAdITvAdManager_UnregisterCallback() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "unregister-callback",
+		Short: "Call UnregisterCallback(callback ITvAdManagerCallback)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.media.tv.ad.ITvAdManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := ad.NewTvAdManagerProxy(svc)
+
+			flagCallbackName, err := cmd.Flags().GetString("callback")
+			if err != nil {
+				return fmt.Errorf("reading flag callback: %w", err)
+			}
+			flagCallbackBinder, err := conn.GetService(ctx, flagCallbackName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for callback: %w", flagCallbackName, err)
+			}
+			var flagCallback ad.ITvAdManagerCallback = ad.NewTvAdManagerCallbackProxy(flagCallbackBinder)
+
+			err = svcProxy.UnregisterCallback(ctx, flagCallback)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callback", "", "callback (service name for ITvAdManagerCallback)")
+	_ = cmd.MarkFlagRequired("callback")
 
 	return cmd
 }

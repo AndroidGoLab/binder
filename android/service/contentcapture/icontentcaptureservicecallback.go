@@ -79,7 +79,7 @@ func (p *ContentCaptureServiceCallbackProxy) SetContentCaptureWhitelist(
 			_data.WriteInt32(int32(len(activities)))
 			for _, _item := range activities {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -104,7 +104,7 @@ func (p *ContentCaptureServiceCallbackProxy) SetContentCaptureWhitelist(
 					_data.WriteInt32(int32(len(activities)))
 					for _, _item := range activities {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -143,7 +143,7 @@ func (p *ContentCaptureServiceCallbackProxy) SetContentCaptureConditions(
 			_data.WriteInt32(int32(len(conditions)))
 			for _, _item := range conditions {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -161,7 +161,7 @@ func (p *ContentCaptureServiceCallbackProxy) SetContentCaptureConditions(
 					_data.WriteInt32(int32(len(conditions)))
 					for _, _item := range conditions {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -217,15 +217,15 @@ func (p *ContentCaptureServiceCallbackProxy) WriteSessionFlush(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(sessionId)
 		_data.WriteInt32(1)
-		if _err := app.MarshalParcel(_data); _err != nil {
+		if _err := app.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := flushMetrics.MarshalParcel(_data); _err != nil {
+		if _err := flushMetrics.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := options.MarshalParcel(_data); _err != nil {
+		if _err := options.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(flushReason)
@@ -237,17 +237,17 @@ func (p *ContentCaptureServiceCallbackProxy) WriteSessionFlush(
 				_data.WriteInt32(sessionId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := app.MarshalParcel(_data); _err != nil {
+				if _err := app.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
 				_data.WriteInt32(1)
-				if _err := flushMetrics.MarshalParcel(_data); _err != nil {
+				if _err := flushMetrics.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 3:
 				_data.WriteInt32(1)
-				if _err := options.MarshalParcel(_data); _err != nil {
+				if _err := options.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 4:

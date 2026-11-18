@@ -1,6 +1,7 @@
 package audio
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -13,6 +14,7 @@ type CodecSpecificConfigurationLtvOctetsPerCodecFrame struct {
 var _ parcel.Parcelable = (*CodecSpecificConfigurationLtvOctetsPerCodecFrame)(nil)
 
 func (s *CodecSpecificConfigurationLtvOctetsPerCodecFrame) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

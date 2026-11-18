@@ -62,7 +62,7 @@ func (p *PhoneAccountSuggestionCallbackProxy) SuggestPhoneAccounts(
 			_data.WriteInt32(int32(len(suggestions)))
 			for _, _item := range suggestions {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -80,7 +80,7 @@ func (p *PhoneAccountSuggestionCallbackProxy) SuggestPhoneAccounts(
 					_data.WriteInt32(int32(len(suggestions)))
 					for _, _item := range suggestions {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}

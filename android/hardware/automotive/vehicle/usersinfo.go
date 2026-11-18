@@ -1,6 +1,7 @@
 package vehicle
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,11 +16,12 @@ type UsersInfo struct {
 var _ parcel.Parcelable = (*UsersInfo)(nil)
 
 func (s *UsersInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.CurrentUser.MarshalParcel(p); _err != nil {
+	if _err := s.CurrentUser.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(s.NumberUsers)
@@ -29,7 +31,7 @@ func (s *UsersInfo) MarshalParcel(
 		p.WriteInt32(int32(len(s.ExistingUsers)))
 		for _, _item := range s.ExistingUsers {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}

@@ -12,13 +12,23 @@ interfaces:
             - name: intent
               type:
                 name: Intent
+                binding:
+                    canonical: android.content.Intent
+                    package: android.content
+                    type: Intent
               direction: in
             - name: bundle
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IOnDoneCallback
       descriptor: com.android.systemui.screenshot.IOnDoneCallback
       methods:
@@ -28,8 +38,12 @@ interfaces:
             - name: success
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IScreenshotProxy
       descriptor: com.android.systemui.screenshot.IScreenshotProxy
       methods:
@@ -37,11 +51,19 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: dismissKeyguard
           transaction_code_offset: 1
           params:
             - name: callback
               type:
                 name: IOnDoneCallback
+                binding:
+                    canonical: com.android.systemui.screenshot.IOnDoneCallback
+                    package: com.android.systemui.screenshot
+                    type: IOnDoneCallback
           return_type:
             name: void
+            binding:
+                canonical: void

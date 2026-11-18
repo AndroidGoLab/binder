@@ -1,6 +1,7 @@
 package assist
 
 import (
+	"context"
 	types "github.com/AndroidGoLab/binder/android/content/types"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -16,14 +17,17 @@ type AssistStructure struct {
 var _ parcel.Parcelable = (*AssistStructure)(nil)
 
 func (s *AssistStructure) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.TaskId)
-	if _err := s.ComponentName.MarshalParcel(p); _err != nil {
+	if _err := s.ComponentName.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteBool(s.IsHomeActivity)
-	p.WriteNullStrongBinder() // null SendChannel
+	if _err := p.WriteBinderReference(ctx, parcel.BinderReference{}); _err != nil {
+		return _err
+	}
 	return nil
 }
 
@@ -42,7 +46,7 @@ func (s *AssistStructure) UnmarshalParcel(
 	if _err != nil {
 		return _err
 	}
-	if _, _, _binderErr := p.ReadNullableStrongBinder(); _binderErr != nil {
+	if _, _binderErr := p.ReadBinderReference(); _binderErr != nil {
 		return _binderErr
 	}
 	return nil

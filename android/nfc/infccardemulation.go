@@ -118,7 +118,7 @@ func (p *NfcCardEmulationProxy) IsDefaultServiceForCategory(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt32(1)
-		if _err := service.MarshalParcel(_data); _err != nil {
+		if _err := service.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(category)
@@ -130,7 +130,7 @@ func (p *NfcCardEmulationProxy) IsDefaultServiceForCategory(
 				_data.WriteInt32(_identity.UserID)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := service.MarshalParcel(_data); _err != nil {
+				if _err := service.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 2:
@@ -158,6 +158,7 @@ func (p *NfcCardEmulationProxy) IsDefaultServiceForCategory(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -180,7 +181,7 @@ func (p *NfcCardEmulationProxy) IsDefaultServiceForAid(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt32(1)
-		if _err := service.MarshalParcel(_data); _err != nil {
+		if _err := service.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(aid)
@@ -192,7 +193,7 @@ func (p *NfcCardEmulationProxy) IsDefaultServiceForAid(
 				_data.WriteInt32(_identity.UserID)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := service.MarshalParcel(_data); _err != nil {
+				if _err := service.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 2:
@@ -220,6 +221,7 @@ func (p *NfcCardEmulationProxy) IsDefaultServiceForAid(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -242,7 +244,7 @@ func (p *NfcCardEmulationProxy) SetDefaultServiceForCategory(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt32(1)
-		if _err := service.MarshalParcel(_data); _err != nil {
+		if _err := service.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(category)
@@ -254,7 +256,7 @@ func (p *NfcCardEmulationProxy) SetDefaultServiceForCategory(
 				_data.WriteInt32(_identity.UserID)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := service.MarshalParcel(_data); _err != nil {
+				if _err := service.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 2:
@@ -282,6 +284,7 @@ func (p *NfcCardEmulationProxy) SetDefaultServiceForCategory(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -302,7 +305,7 @@ func (p *NfcCardEmulationProxy) SetDefaultForNextTap(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt32(1)
-		if _err := service.MarshalParcel(_data); _err != nil {
+		if _err := service.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -313,7 +316,7 @@ func (p *NfcCardEmulationProxy) SetDefaultForNextTap(
 				_data.WriteInt32(_identity.UserID)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := service.MarshalParcel(_data); _err != nil {
+				if _err := service.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -339,6 +342,7 @@ func (p *NfcCardEmulationProxy) SetDefaultForNextTap(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -361,7 +365,7 @@ func (p *NfcCardEmulationProxy) SetShouldDefaultToObserveModeForService(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt32(1)
-		if _err := service.MarshalParcel(_data); _err != nil {
+		if _err := service.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteBool(enable)
@@ -373,7 +377,7 @@ func (p *NfcCardEmulationProxy) SetShouldDefaultToObserveModeForService(
 				_data.WriteInt32(_identity.UserID)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := service.MarshalParcel(_data); _err != nil {
+				if _err := service.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 2:
@@ -401,6 +405,7 @@ func (p *NfcCardEmulationProxy) SetShouldDefaultToObserveModeForService(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -423,11 +428,11 @@ func (p *NfcCardEmulationProxy) RegisterAidGroupForService(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt32(1)
-		if _err := service.MarshalParcel(_data); _err != nil {
+		if _err := service.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(1)
-		if _err := aidGroup.MarshalParcel(_data); _err != nil {
+		if _err := aidGroup.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -438,12 +443,12 @@ func (p *NfcCardEmulationProxy) RegisterAidGroupForService(
 				_data.WriteInt32(_identity.UserID)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := service.MarshalParcel(_data); _err != nil {
+				if _err := service.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 2:
 				_data.WriteInt32(1)
-				if _err := aidGroup.MarshalParcel(_data); _err != nil {
+				if _err := aidGroup.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -469,6 +474,7 @@ func (p *NfcCardEmulationProxy) RegisterAidGroupForService(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -493,7 +499,7 @@ func (p *NfcCardEmulationProxy) RegisterPollingLoopFilterForService(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt32(1)
-		if _err := service.MarshalParcel(_data); _err != nil {
+		if _err := service.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(pollingLoopFilter)
@@ -506,7 +512,7 @@ func (p *NfcCardEmulationProxy) RegisterPollingLoopFilterForService(
 				_data.WriteInt32(_identity.UserID)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := service.MarshalParcel(_data); _err != nil {
+				if _err := service.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 2:
@@ -536,6 +542,7 @@ func (p *NfcCardEmulationProxy) RegisterPollingLoopFilterForService(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -558,7 +565,7 @@ func (p *NfcCardEmulationProxy) SetOffHostForService(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt32(1)
-		if _err := service.MarshalParcel(_data); _err != nil {
+		if _err := service.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(offHostSecureElement)
@@ -570,7 +577,7 @@ func (p *NfcCardEmulationProxy) SetOffHostForService(
 				_data.WriteInt32(_identity.UserID)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := service.MarshalParcel(_data); _err != nil {
+				if _err := service.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 2:
@@ -598,6 +605,7 @@ func (p *NfcCardEmulationProxy) SetOffHostForService(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -618,7 +626,7 @@ func (p *NfcCardEmulationProxy) UnsetOffHostForService(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt32(1)
-		if _err := service.MarshalParcel(_data); _err != nil {
+		if _err := service.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -629,7 +637,7 @@ func (p *NfcCardEmulationProxy) UnsetOffHostForService(
 				_data.WriteInt32(_identity.UserID)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := service.MarshalParcel(_data); _err != nil {
+				if _err := service.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -655,6 +663,7 @@ func (p *NfcCardEmulationProxy) UnsetOffHostForService(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -677,7 +686,7 @@ func (p *NfcCardEmulationProxy) GetAidGroupForService(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt32(1)
-		if _err := service.MarshalParcel(_data); _err != nil {
+		if _err := service.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(category)
@@ -689,7 +698,7 @@ func (p *NfcCardEmulationProxy) GetAidGroupForService(
 				_data.WriteInt32(_identity.UserID)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := service.MarshalParcel(_data); _err != nil {
+				if _err := service.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 2:
@@ -722,6 +731,7 @@ func (p *NfcCardEmulationProxy) GetAidGroupForService(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -744,7 +754,7 @@ func (p *NfcCardEmulationProxy) RemoveAidGroupForService(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt32(1)
-		if _err := service.MarshalParcel(_data); _err != nil {
+		if _err := service.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(category)
@@ -756,7 +766,7 @@ func (p *NfcCardEmulationProxy) RemoveAidGroupForService(
 				_data.WriteInt32(_identity.UserID)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := service.MarshalParcel(_data); _err != nil {
+				if _err := service.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 2:
@@ -784,6 +794,7 @@ func (p *NfcCardEmulationProxy) RemoveAidGroupForService(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -794,6 +805,10 @@ func (p *NfcCardEmulationProxy) GetServices(
 	var _result []cardemulation.ApduServiceInfo
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorINfcCardEmulation)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINfcCardEmulation, MethodINfcCardEmulationGetServices)
@@ -826,6 +841,11 @@ func (p *NfcCardEmulationProxy) GetServices(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -853,6 +873,7 @@ func (p *NfcCardEmulationProxy) GetServices(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -870,7 +891,7 @@ func (p *NfcCardEmulationProxy) SetPreferredService(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := service.MarshalParcel(_data); _err != nil {
+		if _err := service.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -879,7 +900,7 @@ func (p *NfcCardEmulationProxy) SetPreferredService(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := service.MarshalParcel(_data); _err != nil {
+				if _err := service.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -905,6 +926,7 @@ func (p *NfcCardEmulationProxy) SetPreferredService(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -935,6 +957,7 @@ func (p *NfcCardEmulationProxy) UnsetPreferredService(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -965,6 +988,7 @@ func (p *NfcCardEmulationProxy) SupportsAidPrefixRegistration(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -974,6 +998,10 @@ func (p *NfcCardEmulationProxy) GetPreferredPaymentService(
 	var _result cardemulation.ApduServiceInfo
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorINfcCardEmulation)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINfcCardEmulation, MethodINfcCardEmulationGetPreferredPaymentService)
@@ -1002,6 +1030,11 @@ func (p *NfcCardEmulationProxy) GetPreferredPaymentService(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1016,6 +1049,7 @@ func (p *NfcCardEmulationProxy) GetPreferredPaymentService(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1038,7 +1072,7 @@ func (p *NfcCardEmulationProxy) SetServiceEnabledForCategoryOther(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt32(1)
-		if _err := app.MarshalParcel(_data); _err != nil {
+		if _err := app.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteBool(status)
@@ -1050,7 +1084,7 @@ func (p *NfcCardEmulationProxy) SetServiceEnabledForCategoryOther(
 				_data.WriteInt32(_identity.UserID)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := app.MarshalParcel(_data); _err != nil {
+				if _err := app.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 2:
@@ -1078,6 +1112,7 @@ func (p *NfcCardEmulationProxy) SetServiceEnabledForCategoryOther(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1108,6 +1143,7 @@ func (p *NfcCardEmulationProxy) IsDefaultPaymentRegistered(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1164,6 +1200,7 @@ func (p *NfcCardEmulationProxy) OverrideRoutingTable(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1210,6 +1247,7 @@ func (p *NfcCardEmulationProxy) RecoverRoutingTable(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1529,7 +1567,7 @@ func (s *NfcCardEmulationStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -1572,8 +1610,18 @@ func (s *NfcCardEmulationStub) OnTransaction(
 		}
 		_result, _err := s.Impl.GetServices(ctx, _arg_category)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
@@ -1583,11 +1631,12 @@ func (s *NfcCardEmulationStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionINfcCardEmulationSetPreferredService:
 		var _arg_service content.ComponentName
@@ -1637,15 +1686,26 @@ func (s *NfcCardEmulationStub) OnTransaction(
 		}
 		_result, _err := s.Impl.GetPreferredPaymentService(ctx)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionINfcCardEmulationSetServiceEnabledForCategoryOther:
 		if _, _err := _data.ReadInt32(); _err != nil {

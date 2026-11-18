@@ -1,6 +1,7 @@
 package stats
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,12 +15,13 @@ type Annotation struct {
 var _ parcel.Parcelable = (*Annotation)(nil)
 
 func (s *Annotation) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(int32(s.AnnotationId))
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.Value.MarshalParcel(p); _err != nil {
+	if _err := s.Value.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 

@@ -1,6 +1,7 @@
 package hdmi
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -13,6 +14,7 @@ type HdmiHotplugEvent struct {
 var _ parcel.Parcelable = (*HdmiHotplugEvent)(nil)
 
 func (s *HdmiHotplugEvent) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.Port)

@@ -56,7 +56,7 @@ func (p *DisplayPortAltModeInfoListenerProxy) OnDisplayPortAltModeInfoChanged(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(portId)
 		_data.WriteInt32(1)
-		if _err := DisplayPortAltModeInfo.MarshalParcel(_data); _err != nil {
+		if _err := DisplayPortAltModeInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -67,7 +67,7 @@ func (p *DisplayPortAltModeInfoListenerProxy) OnDisplayPortAltModeInfoChanged(
 				_data.WriteString16(portId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := DisplayPortAltModeInfo.MarshalParcel(_data); _err != nil {
+				if _err := DisplayPortAltModeInfo.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}

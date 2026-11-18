@@ -138,6 +138,7 @@ func (p *WifiNanIfaceProxy) GetName(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -159,11 +160,11 @@ func (p *WifiNanIfaceProxy) ConfigRequest(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(cmdId))
 		_data.WriteInt32(1)
-		if _err := msg1.MarshalParcel(_data); _err != nil {
+		if _err := msg1.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := msg2.MarshalParcel(_data); _err != nil {
+		if _err := msg2.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -174,12 +175,12 @@ func (p *WifiNanIfaceProxy) ConfigRequest(
 				_data.WriteInt32(int32(cmdId))
 			case 1:
 				_data.WriteInt32(1)
-				if _err := msg1.MarshalParcel(_data); _err != nil {
+				if _err := msg1.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
 				_data.WriteInt32(1)
-				if _err := msg2.MarshalParcel(_data); _err != nil {
+				if _err := msg2.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -355,11 +356,11 @@ func (p *WifiNanIfaceProxy) EnableRequest(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(cmdId))
 		_data.WriteInt32(1)
-		if _err := msg1.MarshalParcel(_data); _err != nil {
+		if _err := msg1.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := msg2.MarshalParcel(_data); _err != nil {
+		if _err := msg2.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -370,12 +371,12 @@ func (p *WifiNanIfaceProxy) EnableRequest(
 				_data.WriteInt32(int32(cmdId))
 			case 1:
 				_data.WriteInt32(1)
-				if _err := msg1.MarshalParcel(_data); _err != nil {
+				if _err := msg1.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
 				_data.WriteInt32(1)
-				if _err := msg2.MarshalParcel(_data); _err != nil {
+				if _err := msg2.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -457,7 +458,7 @@ func (p *WifiNanIfaceProxy) InitiateDataPathRequest(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(cmdId))
 		_data.WriteInt32(1)
-		if _err := msg.MarshalParcel(_data); _err != nil {
+		if _err := msg.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -468,7 +469,7 @@ func (p *WifiNanIfaceProxy) InitiateDataPathRequest(
 				_data.WriteInt32(int32(cmdId))
 			case 1:
 				_data.WriteInt32(1)
-				if _err := msg.MarshalParcel(_data); _err != nil {
+				if _err := msg.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -498,6 +499,10 @@ func (p *WifiNanIfaceProxy) RegisterEventCallback(
 	callback IWifiNanIfaceEventCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWifiNanIface)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWifiNanIface, MethodIWifiNanIfaceRegisterEventCallback)
@@ -505,13 +510,17 @@ func (p *WifiNanIfaceProxy) RegisterEventCallback(
 		"Landroid/hardware/wifi/IWifiNanIfaceEventCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -526,6 +535,11 @@ func (p *WifiNanIfaceProxy) RegisterEventCallback(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -550,7 +564,7 @@ func (p *WifiNanIfaceProxy) RespondToDataPathIndicationRequest(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(cmdId))
 		_data.WriteInt32(1)
-		if _err := msg.MarshalParcel(_data); _err != nil {
+		if _err := msg.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -561,7 +575,7 @@ func (p *WifiNanIfaceProxy) RespondToDataPathIndicationRequest(
 				_data.WriteInt32(int32(cmdId))
 			case 1:
 				_data.WriteInt32(1)
-				if _err := msg.MarshalParcel(_data); _err != nil {
+				if _err := msg.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -602,7 +616,7 @@ func (p *WifiNanIfaceProxy) StartPublishRequest(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(cmdId))
 		_data.WriteInt32(1)
-		if _err := msg.MarshalParcel(_data); _err != nil {
+		if _err := msg.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -613,7 +627,7 @@ func (p *WifiNanIfaceProxy) StartPublishRequest(
 				_data.WriteInt32(int32(cmdId))
 			case 1:
 				_data.WriteInt32(1)
-				if _err := msg.MarshalParcel(_data); _err != nil {
+				if _err := msg.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -654,7 +668,7 @@ func (p *WifiNanIfaceProxy) StartSubscribeRequest(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(cmdId))
 		_data.WriteInt32(1)
-		if _err := msg.MarshalParcel(_data); _err != nil {
+		if _err := msg.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -665,7 +679,7 @@ func (p *WifiNanIfaceProxy) StartSubscribeRequest(
 				_data.WriteInt32(int32(cmdId))
 			case 1:
 				_data.WriteInt32(1)
-				if _err := msg.MarshalParcel(_data); _err != nil {
+				if _err := msg.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -936,7 +950,7 @@ func (p *WifiNanIfaceProxy) TransmitFollowupRequest(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(cmdId))
 		_data.WriteInt32(1)
-		if _err := msg.MarshalParcel(_data); _err != nil {
+		if _err := msg.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -947,7 +961,7 @@ func (p *WifiNanIfaceProxy) TransmitFollowupRequest(
 				_data.WriteInt32(int32(cmdId))
 			case 1:
 				_data.WriteInt32(1)
-				if _err := msg.MarshalParcel(_data); _err != nil {
+				if _err := msg.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -988,7 +1002,7 @@ func (p *WifiNanIfaceProxy) InitiatePairingRequest(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(cmdId))
 		_data.WriteInt32(1)
-		if _err := msg.MarshalParcel(_data); _err != nil {
+		if _err := msg.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -999,7 +1013,7 @@ func (p *WifiNanIfaceProxy) InitiatePairingRequest(
 				_data.WriteInt32(int32(cmdId))
 			case 1:
 				_data.WriteInt32(1)
-				if _err := msg.MarshalParcel(_data); _err != nil {
+				if _err := msg.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1040,7 +1054,7 @@ func (p *WifiNanIfaceProxy) RespondToPairingIndicationRequest(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(cmdId))
 		_data.WriteInt32(1)
-		if _err := msg.MarshalParcel(_data); _err != nil {
+		if _err := msg.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -1051,7 +1065,7 @@ func (p *WifiNanIfaceProxy) RespondToPairingIndicationRequest(
 				_data.WriteInt32(int32(cmdId))
 			case 1:
 				_data.WriteInt32(1)
-				if _err := msg.MarshalParcel(_data); _err != nil {
+				if _err := msg.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1092,7 +1106,7 @@ func (p *WifiNanIfaceProxy) InitiateBootstrappingRequest(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(cmdId))
 		_data.WriteInt32(1)
-		if _err := msg.MarshalParcel(_data); _err != nil {
+		if _err := msg.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -1103,7 +1117,7 @@ func (p *WifiNanIfaceProxy) InitiateBootstrappingRequest(
 				_data.WriteInt32(int32(cmdId))
 			case 1:
 				_data.WriteInt32(1)
-				if _err := msg.MarshalParcel(_data); _err != nil {
+				if _err := msg.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1144,7 +1158,7 @@ func (p *WifiNanIfaceProxy) RespondToBootstrappingIndicationRequest(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(cmdId))
 		_data.WriteInt32(1)
-		if _err := msg.MarshalParcel(_data); _err != nil {
+		if _err := msg.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -1155,7 +1169,7 @@ func (p *WifiNanIfaceProxy) RespondToBootstrappingIndicationRequest(
 				_data.WriteInt32(int32(cmdId))
 			case 1:
 				_data.WriteInt32(1)
-				if _err := msg.MarshalParcel(_data); _err != nil {
+				if _err := msg.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1428,19 +1442,32 @@ func (s *WifiNanIfaceStub) OnTransaction(
 	case TransactionIWifiNanIfaceRegisterEventCallback:
 		var _arg_callback IWifiNanIfaceEventCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewWifiNanIfaceEventCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewWifiNanIfaceEventCallbackProxy(_callbackBinder)
+			}
 		}
 		_err := s.Impl.RegisterEventCallback(ctx, _arg_callback)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIWifiNanIfaceRespondToDataPathIndicationRequest:
 		_raw_cmdId, _err := _data.ReadInt32()

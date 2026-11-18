@@ -1,6 +1,7 @@
 package health
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -42,6 +43,7 @@ const (
 var _ parcel.Parcelable = (*HealthInfo)(nil)
 
 func (s *HealthInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -69,7 +71,7 @@ func (s *HealthInfo) MarshalParcel(
 		p.WriteInt32(int32(len(s.DiskStats)))
 		for _, _item := range s.DiskStats {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}
@@ -80,7 +82,7 @@ func (s *HealthInfo) MarshalParcel(
 		p.WriteInt32(int32(len(s.StorageInfos)))
 		for _, _item := range s.StorageInfos {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}
@@ -94,7 +96,7 @@ func (s *HealthInfo) MarshalParcel(
 		p.WriteInt32(0)
 	} else {
 		p.WriteInt32(1)
-		if _err := s.BatteryHealthData.MarshalParcel(p); _err != nil {
+		if _err := s.BatteryHealthData.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	}

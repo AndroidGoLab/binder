@@ -10,6 +10,10 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: HdmiPortInfo
+            binding:
+                canonical: android.hardware.tv.hdmi.connection.HdmiPortInfo
+                package: android.hardware.tv.hdmi.connection
+                type: HdmiPortInfo
             is_array: true
         - name: isConnected
           transaction_code_offset: 1
@@ -17,39 +21,63 @@ interfaces:
             - name: portId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: setCallback
           transaction_code_offset: 2
           params:
             - name: callback
               type:
                 name: IHdmiConnectionCallback
+                binding:
+                    canonical: android.hardware.tv.hdmi.connection.IHdmiConnectionCallback
+                    package: android.hardware.tv.hdmi.connection
+                    type: IHdmiConnectionCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setHpdSignal
           transaction_code_offset: 3
           params:
             - name: signal
               type:
                 name: HpdSignal
+                binding:
+                    canonical: android.hardware.tv.hdmi.connection.HpdSignal
+                    package: android.hardware.tv.hdmi.connection
+                    type: HpdSignal
             - name: portId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getHpdSignal
           transaction_code_offset: 4
           params:
             - name: portId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: HpdSignal
+            binding:
+                canonical: android.hardware.tv.hdmi.connection.HpdSignal
+                package: android.hardware.tv.hdmi.connection
+                type: HpdSignal
       annotations:
         - VintfStability
     - name: IHdmiConnectionCallback
@@ -62,13 +90,19 @@ interfaces:
             - name: connected
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
             - name: portId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
 parcelables:
@@ -77,21 +111,35 @@ parcelables:
         - name: type
           type:
             name: HdmiPortType
+            binding:
+                canonical: android.hardware.tv.hdmi.connection.HdmiPortType
+                package: android.hardware.tv.hdmi.connection
+                type: HdmiPortType
         - name: portId
           type:
             name: int
+            binding:
+                canonical: int
         - name: cecSupported
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: arcSupported
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: eArcSupported
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: physicalAddress
           type:
             name: int
+            binding:
+                canonical: int
       annotations:
         - VintfStability
 enums:

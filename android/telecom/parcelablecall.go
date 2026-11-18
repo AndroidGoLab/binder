@@ -1,7 +1,8 @@
 package telecom
 
 import (
-	net "github.com/AndroidGoLab/binder/android/net"
+	"context"
+	types "github.com/AndroidGoLab/binder/android/net/types"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -25,7 +26,7 @@ type ParcelableCall struct {
 	ContactDisplayName             string
 	ActiveChildCallId              string
 	DisconnectCause                *DisconnectCause
-	Uri                            net.Uri
+	Uri                            types.Uri
 	GatewayInfo                    *GatewayInfo
 	StatusHints                    *StatusHints
 }
@@ -33,13 +34,14 @@ type ParcelableCall struct {
 var _ parcel.Parcelable = (*ParcelableCall)(nil)
 
 func (s *ParcelableCall) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteString16(s.Id)
 	p.WriteInt32(s.State)
 	if s.DisconnectCause != nil {
 		p.WriteInt32(1)
-		if _err := s.DisconnectCause.MarshalParcel(p); _err != nil {
+		if _err := s.DisconnectCause.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {
@@ -49,7 +51,7 @@ func (s *ParcelableCall) MarshalParcel(
 	p.WriteInt32(s.Capabilities)
 	p.WriteInt32(s.Properties)
 	p.WriteInt64(s.ConnectTimeMillis)
-	if _err := s.Uri.MarshalParcel(p); _err != nil {
+	if _err := s.Uri.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(s.HandlePresentation)
@@ -57,20 +59,22 @@ func (s *ParcelableCall) MarshalParcel(
 	p.WriteInt32(s.CallerDisplayNamePresentation)
 	if s.GatewayInfo != nil {
 		p.WriteInt32(1)
-		if _err := s.GatewayInfo.MarshalParcel(p); _err != nil {
+		if _err := s.GatewayInfo.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {
 		p.WriteInt32(0)
 	}
-	p.WriteInt32(0)           // null AccountHandle
-	p.WriteInt32(0)           // placeholder (byte)(mIsVideoCallProviderChanged?1:0)
-	p.WriteNullStrongBinder() // null AsBinder()
+	p.WriteInt32(0) // null AccountHandle
+	p.WriteInt32(0) // placeholder (byte)(mIsVideoCallProviderChanged?1:0)
+	if _err := p.WriteBinderReference(ctx, parcel.BinderReference{}); _err != nil {
+		return _err
+	}
 	p.WriteString16(s.ParentCallId)
 	p.WriteInt32(-1) // null ChildCallIds
 	if s.StatusHints != nil {
 		p.WriteInt32(1)
-		if _err := s.StatusHints.MarshalParcel(p); _err != nil {
+		if _err := s.StatusHints.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {
@@ -170,7 +174,7 @@ func (s *ParcelableCall) UnmarshalParcel(
 	if _, _err = p.ReadInt32(); _err != nil { // skip (byte)(mIsVideoCallProviderChanged?1:0)
 		return _err
 	}
-	if _, _, _binderErr := p.ReadNullableStrongBinder(); _binderErr != nil {
+	if _, _binderErr := p.ReadBinderReference(); _binderErr != nil {
 		return _binderErr
 	}
 	s.ParentCallId, _err = p.ReadString16()

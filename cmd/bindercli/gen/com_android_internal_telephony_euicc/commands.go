@@ -7,6 +7,7 @@ package com_android_internal_telephony_euicc
 import (
 	"context"
 	"encoding/hex"
+	"encoding/json"
 	"fmt"
 	"os"
 	"strconv"
@@ -21,19 +22,181 @@ import (
 	"github.com/AndroidGoLab/binder/android/app"
 	"github.com/AndroidGoLab/binder/android/content"
 	os2 "github.com/AndroidGoLab/binder/android/os"
+	euicc3 "github.com/AndroidGoLab/binder/android/service/euicc"
+	euicc2 "github.com/AndroidGoLab/binder/android/telephony/euicc"
 	"github.com/AndroidGoLab/binder/com/android/internal_/telephony/euicc"
 )
 
 // Register adds all generated commands for this AIDL package to root.
 func Register(root *cobra.Command) {
+	root.AddCommand(newCmdComAndroidInternalTelephonyEuiccIAuthenticateServerCallback())
+	root.AddCommand(newCmdComAndroidInternalTelephonyEuiccICancelSessionCallback())
 	root.AddCommand(newCmdComAndroidInternalTelephonyEuiccIDeleteProfileCallback())
 	root.AddCommand(newCmdComAndroidInternalTelephonyEuiccIDisableProfileCallback())
 	root.AddCommand(newCmdComAndroidInternalTelephonyEuiccIEuiccCardController())
 	root.AddCommand(newCmdComAndroidInternalTelephonyEuiccIEuiccController())
+	root.AddCommand(newCmdComAndroidInternalTelephonyEuiccIGetAllProfilesCallback())
+	root.AddCommand(newCmdComAndroidInternalTelephonyEuiccIGetDefaultSmdpAddressCallback())
+	root.AddCommand(newCmdComAndroidInternalTelephonyEuiccIGetEuiccChallengeCallback())
+	root.AddCommand(newCmdComAndroidInternalTelephonyEuiccIGetEuiccInfo1Callback())
+	root.AddCommand(newCmdComAndroidInternalTelephonyEuiccIGetEuiccInfo2Callback())
+	root.AddCommand(newCmdComAndroidInternalTelephonyEuiccIGetProfileCallback())
+	root.AddCommand(newCmdComAndroidInternalTelephonyEuiccIGetRulesAuthTableCallback())
+	root.AddCommand(newCmdComAndroidInternalTelephonyEuiccIGetSmdsAddressCallback())
+	root.AddCommand(newCmdComAndroidInternalTelephonyEuiccIListNotificationsCallback())
+	root.AddCommand(newCmdComAndroidInternalTelephonyEuiccILoadBoundProfilePackageCallback())
+	root.AddCommand(newCmdComAndroidInternalTelephonyEuiccIPrepareDownloadCallback())
 	root.AddCommand(newCmdComAndroidInternalTelephonyEuiccIRemoveNotificationFromListCallback())
 	root.AddCommand(newCmdComAndroidInternalTelephonyEuiccIResetMemoryCallback())
+	root.AddCommand(newCmdComAndroidInternalTelephonyEuiccIRetrieveNotificationCallback())
+	root.AddCommand(newCmdComAndroidInternalTelephonyEuiccIRetrieveNotificationListCallback())
 	root.AddCommand(newCmdComAndroidInternalTelephonyEuiccISetDefaultSmdpAddressCallback())
 	root.AddCommand(newCmdComAndroidInternalTelephonyEuiccISetNicknameCallback())
+	root.AddCommand(newCmdComAndroidInternalTelephonyEuiccISwitchToProfileCallback())
+}
+
+func newCmdComAndroidInternalTelephonyEuiccIAuthenticateServerCallback() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "com.android.internal.telephony.euicc.IAuthenticateServerCallback",
+		Short: "com.android.internal.telephony.euicc.IAuthenticateServerCallback methods",
+	}
+
+	cmd.AddCommand(newCmdComAndroidInternalTelephonyEuiccIAuthenticateServerCallback_OnComplete())
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelephonyEuiccIAuthenticateServerCallback_OnComplete() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-complete",
+		Short: "Call OnComplete(resultCode int32, response []byte)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telephony.euicc.IAuthenticateServerCallback")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := euicc.NewAuthenticateServerCallbackProxy(svc)
+
+			flagResultCode, err := cmd.Flags().GetInt32("resultCode")
+			if err != nil {
+				return fmt.Errorf("reading flag resultCode: %w", err)
+			}
+
+			flagResponseHex, err := cmd.Flags().GetString("response")
+			if err != nil {
+				return fmt.Errorf("reading flag response: %w", err)
+			}
+			flagResponse, err := hex.DecodeString(flagResponseHex)
+			if err != nil {
+				return fmt.Errorf("invalid hex for response: %w", err)
+			}
+
+			err = svcProxy.OnComplete(ctx, flagResultCode, flagResponse)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("resultCode", 0, "resultCode (int32)")
+	_ = cmd.MarkFlagRequired("resultCode")
+	cmd.Flags().String("response", "", "response (hex bytes)")
+	_ = cmd.MarkFlagRequired("response")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelephonyEuiccICancelSessionCallback() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "com.android.internal.telephony.euicc.ICancelSessionCallback",
+		Short: "com.android.internal.telephony.euicc.ICancelSessionCallback methods",
+	}
+
+	cmd.AddCommand(newCmdComAndroidInternalTelephonyEuiccICancelSessionCallback_OnComplete())
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelephonyEuiccICancelSessionCallback_OnComplete() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-complete",
+		Short: "Call OnComplete(resultCode int32, response []byte)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telephony.euicc.ICancelSessionCallback")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := euicc.NewCancelSessionCallbackProxy(svc)
+
+			flagResultCode, err := cmd.Flags().GetInt32("resultCode")
+			if err != nil {
+				return fmt.Errorf("reading flag resultCode: %w", err)
+			}
+
+			flagResponseHex, err := cmd.Flags().GetString("response")
+			if err != nil {
+				return fmt.Errorf("reading flag response: %w", err)
+			}
+			flagResponse, err := hex.DecodeString(flagResponseHex)
+			if err != nil {
+				return fmt.Errorf("invalid hex for response: %w", err)
+			}
+
+			err = svcProxy.OnComplete(ctx, flagResultCode, flagResponse)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("resultCode", 0, "resultCode (int32)")
+	_ = cmd.MarkFlagRequired("resultCode")
+	cmd.Flags().String("response", "", "response (hex bytes)")
+	_ = cmd.MarkFlagRequired("response")
+
+	return cmd
 }
 
 func newCmdComAndroidInternalTelephonyEuiccIDeleteProfileCallback() *cobra.Command {
@@ -1860,9 +2023,11 @@ func newCmdComAndroidInternalTelephonyEuiccIEuiccController() *cobra.Command {
 	}
 
 	cmd.AddCommand(newCmdComAndroidInternalTelephonyEuiccIEuiccController_ContinueOperation())
+	cmd.AddCommand(newCmdComAndroidInternalTelephonyEuiccIEuiccController_GetDownloadableSubscriptionMetadata())
 	cmd.AddCommand(newCmdComAndroidInternalTelephonyEuiccIEuiccController_GetDefaultDownloadableSubscriptionList())
 	cmd.AddCommand(newCmdComAndroidInternalTelephonyEuiccIEuiccController_GetEid())
 	cmd.AddCommand(newCmdComAndroidInternalTelephonyEuiccIEuiccController_GetOtaStatus())
+	cmd.AddCommand(newCmdComAndroidInternalTelephonyEuiccIEuiccController_DownloadSubscription())
 	cmd.AddCommand(newCmdComAndroidInternalTelephonyEuiccIEuiccController_GetEuiccInfo())
 	cmd.AddCommand(newCmdComAndroidInternalTelephonyEuiccIEuiccController_DeleteSubscription())
 	cmd.AddCommand(newCmdComAndroidInternalTelephonyEuiccIEuiccController_SwitchToSubscription())
@@ -1920,6 +2085,60 @@ func newCmdComAndroidInternalTelephonyEuiccIEuiccController_ContinueOperation() 
 			var flagResolutionExtras os2.Bundle
 
 			err = svcProxy.ContinueOperation(ctx, flagCardId, flagResolutionIntent, flagResolutionExtras)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("cardId", 0, "cardId (int32)")
+	_ = cmd.MarkFlagRequired("cardId")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelephonyEuiccIEuiccController_GetDownloadableSubscriptionMetadata() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "get-downloadable-subscription-metadata",
+		Short: "Call GetDownloadableSubscriptionMetadata(cardId int32, subscription DownloadableSubscription, callbackIntent PendingIntent)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telephony.euicc.IEuiccController")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := euicc.NewEuiccControllerProxy(svc)
+
+			flagCardId, err := cmd.Flags().GetInt32("cardId")
+			if err != nil {
+				return fmt.Errorf("reading flag cardId: %w", err)
+			}
+
+			var flagSubscription euicc2.DownloadableSubscription
+
+			var flagCallbackIntent app.PendingIntent
+
+			err = svcProxy.GetDownloadableSubscriptionMetadata(ctx, flagCardId, flagSubscription, flagCallbackIntent)
 			if err != nil {
 				return err
 			}
@@ -2086,6 +2305,69 @@ func newCmdComAndroidInternalTelephonyEuiccIEuiccController_GetOtaStatus() *cobr
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 	cmd.Flags().Int32("cardId", 0, "cardId (int32)")
 	_ = cmd.MarkFlagRequired("cardId")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelephonyEuiccIEuiccController_DownloadSubscription() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "download-subscription",
+		Short: "Call DownloadSubscription(cardId int32, subscription DownloadableSubscription, switchAfterDownload bool, resolvedBundle Bundle, callbackIntent PendingIntent)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telephony.euicc.IEuiccController")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := euicc.NewEuiccControllerProxy(svc)
+
+			flagCardId, err := cmd.Flags().GetInt32("cardId")
+			if err != nil {
+				return fmt.Errorf("reading flag cardId: %w", err)
+			}
+
+			var flagSubscription euicc2.DownloadableSubscription
+
+			flagSwitchAfterDownload, err := cmd.Flags().GetBool("switchAfterDownload")
+			if err != nil {
+				return fmt.Errorf("reading flag switchAfterDownload: %w", err)
+			}
+
+			var flagResolvedBundle os2.Bundle
+
+			var flagCallbackIntent app.PendingIntent
+
+			err = svcProxy.DownloadSubscription(ctx, flagCardId, flagSubscription, flagSwitchAfterDownload, flagResolvedBundle, flagCallbackIntent)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("cardId", 0, "cardId (int32)")
+	_ = cmd.MarkFlagRequired("cardId")
+	cmd.Flags().Bool("switchAfterDownload", false, "switchAfterDownload (bool)")
+	_ = cmd.MarkFlagRequired("switchAfterDownload")
 
 	return cmd
 }
@@ -3024,6 +3306,776 @@ func newCmdComAndroidInternalTelephonyEuiccIEuiccController_GetAvailableMemoryIn
 	return cmd
 }
 
+func newCmdComAndroidInternalTelephonyEuiccIGetAllProfilesCallback() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "com.android.internal.telephony.euicc.IGetAllProfilesCallback",
+		Short: "com.android.internal.telephony.euicc.IGetAllProfilesCallback methods",
+	}
+
+	cmd.AddCommand(newCmdComAndroidInternalTelephonyEuiccIGetAllProfilesCallback_OnComplete())
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelephonyEuiccIGetAllProfilesCallback_OnComplete() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-complete",
+		Short: "Call OnComplete(resultCode int32, profiles []EuiccProfileInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telephony.euicc.IGetAllProfilesCallback")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := euicc.NewGetAllProfilesCallbackProxy(svc)
+
+			flagResultCode, err := cmd.Flags().GetInt32("resultCode")
+			if err != nil {
+				return fmt.Errorf("reading flag resultCode: %w", err)
+			}
+
+			flagProfilesJSON, err := cmd.Flags().GetString("profiles")
+			if err != nil {
+				return fmt.Errorf("reading flag profiles: %w", err)
+			}
+			var flagProfiles []euicc3.EuiccProfileInfo
+			if flagProfilesJSON != "" {
+				if err := json.Unmarshal([]byte(flagProfilesJSON), &flagProfiles); err != nil {
+					return fmt.Errorf("invalid JSON for profiles: %w", err)
+				}
+			}
+
+			err = svcProxy.OnComplete(ctx, flagResultCode, flagProfiles)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("resultCode", 0, "resultCode (int32)")
+	_ = cmd.MarkFlagRequired("resultCode")
+	cmd.Flags().String("profiles", "", "profiles (JSON []EuiccProfileInfo)")
+	_ = cmd.MarkFlagRequired("profiles")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelephonyEuiccIGetDefaultSmdpAddressCallback() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "com.android.internal.telephony.euicc.IGetDefaultSmdpAddressCallback",
+		Short: "com.android.internal.telephony.euicc.IGetDefaultSmdpAddressCallback methods",
+	}
+
+	cmd.AddCommand(newCmdComAndroidInternalTelephonyEuiccIGetDefaultSmdpAddressCallback_OnComplete())
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelephonyEuiccIGetDefaultSmdpAddressCallback_OnComplete() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-complete",
+		Short: "Call OnComplete(resultCode int32, address string)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telephony.euicc.IGetDefaultSmdpAddressCallback")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := euicc.NewGetDefaultSmdpAddressCallbackProxy(svc)
+
+			flagResultCode, err := cmd.Flags().GetInt32("resultCode")
+			if err != nil {
+				return fmt.Errorf("reading flag resultCode: %w", err)
+			}
+
+			flagAddress, err := cmd.Flags().GetString("address")
+			if err != nil {
+				return fmt.Errorf("reading flag address: %w", err)
+			}
+
+			err = svcProxy.OnComplete(ctx, flagResultCode, flagAddress)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("resultCode", 0, "resultCode (int32)")
+	_ = cmd.MarkFlagRequired("resultCode")
+	cmd.Flags().String("address", "", "address (string)")
+	_ = cmd.MarkFlagRequired("address")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelephonyEuiccIGetEuiccChallengeCallback() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "com.android.internal.telephony.euicc.IGetEuiccChallengeCallback",
+		Short: "com.android.internal.telephony.euicc.IGetEuiccChallengeCallback methods",
+	}
+
+	cmd.AddCommand(newCmdComAndroidInternalTelephonyEuiccIGetEuiccChallengeCallback_OnComplete())
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelephonyEuiccIGetEuiccChallengeCallback_OnComplete() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-complete",
+		Short: "Call OnComplete(resultCode int32, challenge []byte)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telephony.euicc.IGetEuiccChallengeCallback")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := euicc.NewGetEuiccChallengeCallbackProxy(svc)
+
+			flagResultCode, err := cmd.Flags().GetInt32("resultCode")
+			if err != nil {
+				return fmt.Errorf("reading flag resultCode: %w", err)
+			}
+
+			flagChallengeHex, err := cmd.Flags().GetString("challenge")
+			if err != nil {
+				return fmt.Errorf("reading flag challenge: %w", err)
+			}
+			flagChallenge, err := hex.DecodeString(flagChallengeHex)
+			if err != nil {
+				return fmt.Errorf("invalid hex for challenge: %w", err)
+			}
+
+			err = svcProxy.OnComplete(ctx, flagResultCode, flagChallenge)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("resultCode", 0, "resultCode (int32)")
+	_ = cmd.MarkFlagRequired("resultCode")
+	cmd.Flags().String("challenge", "", "challenge (hex bytes)")
+	_ = cmd.MarkFlagRequired("challenge")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelephonyEuiccIGetEuiccInfo1Callback() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "com.android.internal.telephony.euicc.IGetEuiccInfo1Callback",
+		Short: "com.android.internal.telephony.euicc.IGetEuiccInfo1Callback methods",
+	}
+
+	cmd.AddCommand(newCmdComAndroidInternalTelephonyEuiccIGetEuiccInfo1Callback_OnComplete())
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelephonyEuiccIGetEuiccInfo1Callback_OnComplete() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-complete",
+		Short: "Call OnComplete(resultCode int32, info []byte)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telephony.euicc.IGetEuiccInfo1Callback")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := euicc.NewGetEuiccInfo1CallbackProxy(svc)
+
+			flagResultCode, err := cmd.Flags().GetInt32("resultCode")
+			if err != nil {
+				return fmt.Errorf("reading flag resultCode: %w", err)
+			}
+
+			flagInfoHex, err := cmd.Flags().GetString("info")
+			if err != nil {
+				return fmt.Errorf("reading flag info: %w", err)
+			}
+			flagInfo, err := hex.DecodeString(flagInfoHex)
+			if err != nil {
+				return fmt.Errorf("invalid hex for info: %w", err)
+			}
+
+			err = svcProxy.OnComplete(ctx, flagResultCode, flagInfo)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("resultCode", 0, "resultCode (int32)")
+	_ = cmd.MarkFlagRequired("resultCode")
+	cmd.Flags().String("info", "", "info (hex bytes)")
+	_ = cmd.MarkFlagRequired("info")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelephonyEuiccIGetEuiccInfo2Callback() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "com.android.internal.telephony.euicc.IGetEuiccInfo2Callback",
+		Short: "com.android.internal.telephony.euicc.IGetEuiccInfo2Callback methods",
+	}
+
+	cmd.AddCommand(newCmdComAndroidInternalTelephonyEuiccIGetEuiccInfo2Callback_OnComplete())
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelephonyEuiccIGetEuiccInfo2Callback_OnComplete() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-complete",
+		Short: "Call OnComplete(resultCode int32, info []byte)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telephony.euicc.IGetEuiccInfo2Callback")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := euicc.NewGetEuiccInfo2CallbackProxy(svc)
+
+			flagResultCode, err := cmd.Flags().GetInt32("resultCode")
+			if err != nil {
+				return fmt.Errorf("reading flag resultCode: %w", err)
+			}
+
+			flagInfoHex, err := cmd.Flags().GetString("info")
+			if err != nil {
+				return fmt.Errorf("reading flag info: %w", err)
+			}
+			flagInfo, err := hex.DecodeString(flagInfoHex)
+			if err != nil {
+				return fmt.Errorf("invalid hex for info: %w", err)
+			}
+
+			err = svcProxy.OnComplete(ctx, flagResultCode, flagInfo)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("resultCode", 0, "resultCode (int32)")
+	_ = cmd.MarkFlagRequired("resultCode")
+	cmd.Flags().String("info", "", "info (hex bytes)")
+	_ = cmd.MarkFlagRequired("info")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelephonyEuiccIGetProfileCallback() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "com.android.internal.telephony.euicc.IGetProfileCallback",
+		Short: "com.android.internal.telephony.euicc.IGetProfileCallback methods",
+	}
+
+	cmd.AddCommand(newCmdComAndroidInternalTelephonyEuiccIGetProfileCallback_OnComplete())
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelephonyEuiccIGetProfileCallback_OnComplete() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-complete",
+		Short: "Call OnComplete(resultCode int32, profile EuiccProfileInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telephony.euicc.IGetProfileCallback")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := euicc.NewGetProfileCallbackProxy(svc)
+
+			flagResultCode, err := cmd.Flags().GetInt32("resultCode")
+			if err != nil {
+				return fmt.Errorf("reading flag resultCode: %w", err)
+			}
+
+			var flagProfile euicc3.EuiccProfileInfo
+
+			err = svcProxy.OnComplete(ctx, flagResultCode, flagProfile)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("resultCode", 0, "resultCode (int32)")
+	_ = cmd.MarkFlagRequired("resultCode")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelephonyEuiccIGetRulesAuthTableCallback() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "com.android.internal.telephony.euicc.IGetRulesAuthTableCallback",
+		Short: "com.android.internal.telephony.euicc.IGetRulesAuthTableCallback methods",
+	}
+
+	cmd.AddCommand(newCmdComAndroidInternalTelephonyEuiccIGetRulesAuthTableCallback_OnComplete())
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelephonyEuiccIGetRulesAuthTableCallback_OnComplete() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-complete",
+		Short: "Call OnComplete(resultCode int32, rat EuiccRulesAuthTable)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telephony.euicc.IGetRulesAuthTableCallback")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := euicc.NewGetRulesAuthTableCallbackProxy(svc)
+
+			flagResultCode, err := cmd.Flags().GetInt32("resultCode")
+			if err != nil {
+				return fmt.Errorf("reading flag resultCode: %w", err)
+			}
+
+			var flagRat euicc2.EuiccRulesAuthTable
+
+			err = svcProxy.OnComplete(ctx, flagResultCode, flagRat)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("resultCode", 0, "resultCode (int32)")
+	_ = cmd.MarkFlagRequired("resultCode")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelephonyEuiccIGetSmdsAddressCallback() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "com.android.internal.telephony.euicc.IGetSmdsAddressCallback",
+		Short: "com.android.internal.telephony.euicc.IGetSmdsAddressCallback methods",
+	}
+
+	cmd.AddCommand(newCmdComAndroidInternalTelephonyEuiccIGetSmdsAddressCallback_OnComplete())
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelephonyEuiccIGetSmdsAddressCallback_OnComplete() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-complete",
+		Short: "Call OnComplete(resultCode int32, address string)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telephony.euicc.IGetSmdsAddressCallback")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := euicc.NewGetSmdsAddressCallbackProxy(svc)
+
+			flagResultCode, err := cmd.Flags().GetInt32("resultCode")
+			if err != nil {
+				return fmt.Errorf("reading flag resultCode: %w", err)
+			}
+
+			flagAddress, err := cmd.Flags().GetString("address")
+			if err != nil {
+				return fmt.Errorf("reading flag address: %w", err)
+			}
+
+			err = svcProxy.OnComplete(ctx, flagResultCode, flagAddress)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("resultCode", 0, "resultCode (int32)")
+	_ = cmd.MarkFlagRequired("resultCode")
+	cmd.Flags().String("address", "", "address (string)")
+	_ = cmd.MarkFlagRequired("address")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelephonyEuiccIListNotificationsCallback() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "com.android.internal.telephony.euicc.IListNotificationsCallback",
+		Short: "com.android.internal.telephony.euicc.IListNotificationsCallback methods",
+	}
+
+	cmd.AddCommand(newCmdComAndroidInternalTelephonyEuiccIListNotificationsCallback_OnComplete())
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelephonyEuiccIListNotificationsCallback_OnComplete() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-complete",
+		Short: "Call OnComplete(resultCode int32, notifications []EuiccNotification)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telephony.euicc.IListNotificationsCallback")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := euicc.NewListNotificationsCallbackProxy(svc)
+
+			flagResultCode, err := cmd.Flags().GetInt32("resultCode")
+			if err != nil {
+				return fmt.Errorf("reading flag resultCode: %w", err)
+			}
+
+			flagNotificationsJSON, err := cmd.Flags().GetString("notifications")
+			if err != nil {
+				return fmt.Errorf("reading flag notifications: %w", err)
+			}
+			var flagNotifications []euicc2.EuiccNotification
+			if flagNotificationsJSON != "" {
+				if err := json.Unmarshal([]byte(flagNotificationsJSON), &flagNotifications); err != nil {
+					return fmt.Errorf("invalid JSON for notifications: %w", err)
+				}
+			}
+
+			err = svcProxy.OnComplete(ctx, flagResultCode, flagNotifications)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("resultCode", 0, "resultCode (int32)")
+	_ = cmd.MarkFlagRequired("resultCode")
+	cmd.Flags().String("notifications", "", "notifications (JSON []EuiccNotification)")
+	_ = cmd.MarkFlagRequired("notifications")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelephonyEuiccILoadBoundProfilePackageCallback() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "com.android.internal.telephony.euicc.ILoadBoundProfilePackageCallback",
+		Short: "com.android.internal.telephony.euicc.ILoadBoundProfilePackageCallback methods",
+	}
+
+	cmd.AddCommand(newCmdComAndroidInternalTelephonyEuiccILoadBoundProfilePackageCallback_OnComplete())
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelephonyEuiccILoadBoundProfilePackageCallback_OnComplete() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-complete",
+		Short: "Call OnComplete(resultCode int32, response []byte)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telephony.euicc.ILoadBoundProfilePackageCallback")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := euicc.NewLoadBoundProfilePackageCallbackProxy(svc)
+
+			flagResultCode, err := cmd.Flags().GetInt32("resultCode")
+			if err != nil {
+				return fmt.Errorf("reading flag resultCode: %w", err)
+			}
+
+			flagResponseHex, err := cmd.Flags().GetString("response")
+			if err != nil {
+				return fmt.Errorf("reading flag response: %w", err)
+			}
+			flagResponse, err := hex.DecodeString(flagResponseHex)
+			if err != nil {
+				return fmt.Errorf("invalid hex for response: %w", err)
+			}
+
+			err = svcProxy.OnComplete(ctx, flagResultCode, flagResponse)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("resultCode", 0, "resultCode (int32)")
+	_ = cmd.MarkFlagRequired("resultCode")
+	cmd.Flags().String("response", "", "response (hex bytes)")
+	_ = cmd.MarkFlagRequired("response")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelephonyEuiccIPrepareDownloadCallback() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "com.android.internal.telephony.euicc.IPrepareDownloadCallback",
+		Short: "com.android.internal.telephony.euicc.IPrepareDownloadCallback methods",
+	}
+
+	cmd.AddCommand(newCmdComAndroidInternalTelephonyEuiccIPrepareDownloadCallback_OnComplete())
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelephonyEuiccIPrepareDownloadCallback_OnComplete() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-complete",
+		Short: "Call OnComplete(resultCode int32, response []byte)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telephony.euicc.IPrepareDownloadCallback")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := euicc.NewPrepareDownloadCallbackProxy(svc)
+
+			flagResultCode, err := cmd.Flags().GetInt32("resultCode")
+			if err != nil {
+				return fmt.Errorf("reading flag resultCode: %w", err)
+			}
+
+			flagResponseHex, err := cmd.Flags().GetString("response")
+			if err != nil {
+				return fmt.Errorf("reading flag response: %w", err)
+			}
+			flagResponse, err := hex.DecodeString(flagResponseHex)
+			if err != nil {
+				return fmt.Errorf("invalid hex for response: %w", err)
+			}
+
+			err = svcProxy.OnComplete(ctx, flagResultCode, flagResponse)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("resultCode", 0, "resultCode (int32)")
+	_ = cmd.MarkFlagRequired("resultCode")
+	cmd.Flags().String("response", "", "response (hex bytes)")
+	_ = cmd.MarkFlagRequired("response")
+
+	return cmd
+}
+
 func newCmdComAndroidInternalTelephonyEuiccIRemoveNotificationFromListCallback() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "com.android.internal.telephony.euicc.IRemoveNotificationFromListCallback",
@@ -3146,6 +4198,143 @@ func newCmdComAndroidInternalTelephonyEuiccIResetMemoryCallback_OnComplete() *co
 	return cmd
 }
 
+func newCmdComAndroidInternalTelephonyEuiccIRetrieveNotificationCallback() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "com.android.internal.telephony.euicc.IRetrieveNotificationCallback",
+		Short: "com.android.internal.telephony.euicc.IRetrieveNotificationCallback methods",
+	}
+
+	cmd.AddCommand(newCmdComAndroidInternalTelephonyEuiccIRetrieveNotificationCallback_OnComplete())
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelephonyEuiccIRetrieveNotificationCallback_OnComplete() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-complete",
+		Short: "Call OnComplete(resultCode int32, notification EuiccNotification)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telephony.euicc.IRetrieveNotificationCallback")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := euicc.NewRetrieveNotificationCallbackProxy(svc)
+
+			flagResultCode, err := cmd.Flags().GetInt32("resultCode")
+			if err != nil {
+				return fmt.Errorf("reading flag resultCode: %w", err)
+			}
+
+			var flagNotification euicc2.EuiccNotification
+
+			err = svcProxy.OnComplete(ctx, flagResultCode, flagNotification)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("resultCode", 0, "resultCode (int32)")
+	_ = cmd.MarkFlagRequired("resultCode")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelephonyEuiccIRetrieveNotificationListCallback() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "com.android.internal.telephony.euicc.IRetrieveNotificationListCallback",
+		Short: "com.android.internal.telephony.euicc.IRetrieveNotificationListCallback methods",
+	}
+
+	cmd.AddCommand(newCmdComAndroidInternalTelephonyEuiccIRetrieveNotificationListCallback_OnComplete())
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelephonyEuiccIRetrieveNotificationListCallback_OnComplete() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-complete",
+		Short: "Call OnComplete(resultCode int32, notifications []EuiccNotification)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telephony.euicc.IRetrieveNotificationListCallback")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := euicc.NewRetrieveNotificationListCallbackProxy(svc)
+
+			flagResultCode, err := cmd.Flags().GetInt32("resultCode")
+			if err != nil {
+				return fmt.Errorf("reading flag resultCode: %w", err)
+			}
+
+			flagNotificationsJSON, err := cmd.Flags().GetString("notifications")
+			if err != nil {
+				return fmt.Errorf("reading flag notifications: %w", err)
+			}
+			var flagNotifications []euicc2.EuiccNotification
+			if flagNotificationsJSON != "" {
+				if err := json.Unmarshal([]byte(flagNotificationsJSON), &flagNotifications); err != nil {
+					return fmt.Errorf("invalid JSON for notifications: %w", err)
+				}
+			}
+
+			err = svcProxy.OnComplete(ctx, flagResultCode, flagNotifications)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("resultCode", 0, "resultCode (int32)")
+	_ = cmd.MarkFlagRequired("resultCode")
+	cmd.Flags().String("notifications", "", "notifications (JSON []EuiccNotification)")
+	_ = cmd.MarkFlagRequired("notifications")
+
+	return cmd
+}
+
 func newCmdComAndroidInternalTelephonyEuiccISetDefaultSmdpAddressCallback() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "com.android.internal.telephony.euicc.ISetDefaultSmdpAddressCallback",
@@ -3250,6 +4439,69 @@ func newCmdComAndroidInternalTelephonyEuiccISetNicknameCallback_OnComplete() *co
 			}
 
 			err = svcProxy.OnComplete(ctx, flagResultCode)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("resultCode", 0, "resultCode (int32)")
+	_ = cmd.MarkFlagRequired("resultCode")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelephonyEuiccISwitchToProfileCallback() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "com.android.internal.telephony.euicc.ISwitchToProfileCallback",
+		Short: "com.android.internal.telephony.euicc.ISwitchToProfileCallback methods",
+	}
+
+	cmd.AddCommand(newCmdComAndroidInternalTelephonyEuiccISwitchToProfileCallback_OnComplete())
+
+	return cmd
+}
+
+func newCmdComAndroidInternalTelephonyEuiccISwitchToProfileCallback_OnComplete() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-complete",
+		Short: "Call OnComplete(resultCode int32, profile EuiccProfileInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.telephony.euicc.ISwitchToProfileCallback")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := euicc.NewSwitchToProfileCallbackProxy(svc)
+
+			flagResultCode, err := cmd.Flags().GetInt32("resultCode")
+			if err != nil {
+				return fmt.Errorf("reading flag resultCode: %w", err)
+			}
+
+			var flagProfile euicc3.EuiccProfileInfo
+
+			err = svcProxy.OnComplete(ctx, flagResultCode, flagProfile)
 			if err != nil {
 				return err
 			}

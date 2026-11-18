@@ -1,6 +1,7 @@
 package widget
 
 import (
+	"context"
 	types "github.com/AndroidGoLab/binder/android/content/pm/types"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -17,12 +18,13 @@ type RemoteViews struct {
 var _ parcel.Parcelable = (*RemoteViews)(nil)
 
 func (s *RemoteViews) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(0)  // null MODE_NORMAL
 	p.WriteInt32(-1) // null Dest
 	p.WriteInt32(-1) // null CollectionCache
-	if _err := s.Application.MarshalParcel(p); _err != nil {
+	if _err := s.Application.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(0)

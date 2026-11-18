@@ -1,6 +1,7 @@
 package pm
 
 import (
+	"context"
 	incremental "github.com/AndroidGoLab/binder/android/os/incremental"
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/parcel"
@@ -17,6 +18,7 @@ type FileSystemControlParcel struct {
 var _ parcel.Parcelable = (*FileSystemControlParcel)(nil)
 
 func (s *FileSystemControlParcel) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -24,19 +26,15 @@ func (s *FileSystemControlParcel) MarshalParcel(
 		p.WriteInt32(0)
 	} else {
 		p.WriteInt32(1)
-		if _err := s.Incremental.MarshalParcel(p); _err != nil {
+		if _err := s.Incremental.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	}
-	if s.Service == nil {
-		p.WriteNullStrongBinder()
-	} else {
-		p.WriteStrongBinder(s.Service.AsBinder().Handle())
+	if _err := binder.WriteBinderToParcel(ctx, p, binder.InterfaceBinder(s.Service), nil); _err != nil {
+		return _err
 	}
-	if s.Callback == nil {
-		p.WriteNullStrongBinder()
-	} else {
-		p.WriteStrongBinder(s.Callback.AsBinder().Handle())
+	if _err := binder.WriteBinderToParcel(ctx, p, binder.InterfaceBinder(s.Callback), nil); _err != nil {
+		return _err
 	}
 
 	parcel.WriteParcelableFooter(p, _headerPos)
@@ -75,22 +73,28 @@ func (s *FileSystemControlParcel) UnmarshalParcel(
 		return nil
 	}
 
-	_serviceHandle, _err := p.ReadStrongBinder()
+	_serviceBinder, _err := binder.ReadBinderFromParcel(p, nil, binder.CallerIdentity{})
 	if _err != nil {
 		return _err
 	}
-	s.Service = incremental.NewIncrementalServiceConnectorProxy(binder.NewProxyBinder(nil, binder.CallerIdentity{}, _serviceHandle))
+	s.Service = nil
+	if _serviceBinder != nil {
+		s.Service = incremental.NewIncrementalServiceConnectorProxy(_serviceBinder)
+	}
 
 	if p.Position() >= _endPos {
 		parcel.SkipToParcelableEnd(p, _endPos)
 		return nil
 	}
 
-	_callbackHandle, _err := p.ReadStrongBinder()
+	_callbackBinder, _err := binder.ReadBinderFromParcel(p, nil, binder.CallerIdentity{})
 	if _err != nil {
 		return _err
 	}
-	s.Callback = NewPackageInstallerSessionFileSystemConnectorProxy(binder.NewProxyBinder(nil, binder.CallerIdentity{}, _callbackHandle))
+	s.Callback = nil
+	if _callbackBinder != nil {
+		s.Callback = NewPackageInstallerSessionFileSystemConnectorProxy(_callbackBinder)
+	}
 
 	parcel.SkipToParcelableEnd(p, _endPos)
 	return nil

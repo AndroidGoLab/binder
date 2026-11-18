@@ -1,6 +1,7 @@
 package usage
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -12,6 +13,7 @@ type PackageUsageStats struct {
 var _ parcel.Parcelable = (*PackageUsageStats)(nil)
 
 func (s *PackageUsageStats) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

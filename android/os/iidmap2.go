@@ -115,6 +115,7 @@ func (p *Idmap2Proxy) GetIdmapPath(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -166,6 +167,7 @@ func (p *Idmap2Proxy) RemoveIdmap(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -237,6 +239,7 @@ func (p *Idmap2Proxy) VerifyIdmap(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -308,6 +311,7 @@ func (p *Idmap2Proxy) CreateIdmap(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -325,7 +329,7 @@ func (p *Idmap2Proxy) CreateFabricatedOverlay(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := overlay.MarshalParcel(_data); _err != nil {
+		if _err := overlay.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -334,7 +338,7 @@ func (p *Idmap2Proxy) CreateFabricatedOverlay(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := overlay.MarshalParcel(_data); _err != nil {
+				if _err := overlay.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -365,6 +369,7 @@ func (p *Idmap2Proxy) CreateFabricatedOverlay(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -411,6 +416,7 @@ func (p *Idmap2Proxy) DeleteFabricatedOverlay(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -441,6 +447,7 @@ func (p *Idmap2Proxy) AcquireFabricatedOverlayIterator(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -546,6 +553,7 @@ func (p *Idmap2Proxy) NextFabricatedOverlayInfos(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -592,6 +600,7 @@ func (p *Idmap2Proxy) DumpIdmap(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -739,7 +748,7 @@ func (s *Idmap2Stub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -798,7 +807,7 @@ func (s *Idmap2Stub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}

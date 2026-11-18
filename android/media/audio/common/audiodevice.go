@@ -1,6 +1,7 @@
 package common
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,15 +15,16 @@ type AudioDevice struct {
 var _ parcel.Parcelable = (*AudioDevice)(nil)
 
 func (s *AudioDevice) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.Type.MarshalParcel(p); _err != nil {
+	if _err := s.Type.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.Address.MarshalParcel(p); _err != nil {
+	if _err := s.Address.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 

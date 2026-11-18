@@ -1,6 +1,7 @@
 package effect
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -17,6 +18,7 @@ type DynamicsProcessingEqBandConfig struct {
 var _ parcel.Parcelable = (*DynamicsProcessingEqBandConfig)(nil)
 
 func (s *DynamicsProcessingEqBandConfig) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

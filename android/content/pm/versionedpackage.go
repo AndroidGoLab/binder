@@ -1,6 +1,7 @@
 package pm
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type VersionedPackage struct {
 var _ parcel.Parcelable = (*VersionedPackage)(nil)
 
 func (s *VersionedPackage) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteString(s.PackageName)

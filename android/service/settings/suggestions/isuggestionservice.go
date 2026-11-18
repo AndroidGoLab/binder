@@ -51,6 +51,10 @@ func (p *SuggestionServiceProxy) GetSuggestions(
 ) ([]Suggestion, error) {
 	var _result []Suggestion
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISuggestionService)
 
@@ -64,6 +68,11 @@ func (p *SuggestionServiceProxy) GetSuggestions(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -91,6 +100,7 @@ func (p *SuggestionServiceProxy) GetSuggestions(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -99,6 +109,10 @@ func (p *SuggestionServiceProxy) DismissSuggestion(
 	suggestion Suggestion,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISuggestionService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISuggestionService, MethodISuggestionServiceDismissSuggestion)
@@ -107,7 +121,7 @@ func (p *SuggestionServiceProxy) DismissSuggestion(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := suggestion.MarshalParcel(_data); _err != nil {
+		if _err := suggestion.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -116,7 +130,7 @@ func (p *SuggestionServiceProxy) DismissSuggestion(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := suggestion.MarshalParcel(_data); _err != nil {
+				if _err := suggestion.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -133,6 +147,11 @@ func (p *SuggestionServiceProxy) DismissSuggestion(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -146,6 +165,10 @@ func (p *SuggestionServiceProxy) LaunchSuggestion(
 	suggestion Suggestion,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISuggestionService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISuggestionService, MethodISuggestionServiceLaunchSuggestion)
@@ -154,7 +177,7 @@ func (p *SuggestionServiceProxy) LaunchSuggestion(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := suggestion.MarshalParcel(_data); _err != nil {
+		if _err := suggestion.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -163,7 +186,7 @@ func (p *SuggestionServiceProxy) LaunchSuggestion(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := suggestion.MarshalParcel(_data); _err != nil {
+				if _err := suggestion.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -180,6 +203,11 @@ func (p *SuggestionServiceProxy) LaunchSuggestion(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -214,8 +242,18 @@ func (s *SuggestionServiceStub) OnTransaction(
 	case TransactionISuggestionServiceGetSuggestions:
 		_result, _err := s.Impl.GetSuggestions(ctx)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
@@ -225,11 +263,12 @@ func (s *SuggestionServiceStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionISuggestionServiceDismissSuggestion:
 		var _arg_suggestion Suggestion
@@ -246,11 +285,22 @@ func (s *SuggestionServiceStub) OnTransaction(
 		}
 		_err := s.Impl.DismissSuggestion(ctx, _arg_suggestion)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionISuggestionServiceLaunchSuggestion:
 		var _arg_suggestion Suggestion
@@ -267,11 +317,22 @@ func (s *SuggestionServiceStub) OnTransaction(
 		}
 		_err := s.Impl.LaunchSuggestion(ctx, _arg_suggestion)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

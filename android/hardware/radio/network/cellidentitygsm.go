@@ -1,6 +1,7 @@
 package network
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -20,6 +21,7 @@ type CellIdentityGsm struct {
 var _ parcel.Parcelable = (*CellIdentityGsm)(nil)
 
 func (s *CellIdentityGsm) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -30,7 +32,7 @@ func (s *CellIdentityGsm) MarshalParcel(
 	p.WriteInt32(s.Arfcn)
 	p.WritePaddedByte(s.Bsic)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.OperatorNames.MarshalParcel(p); _err != nil {
+	if _err := s.OperatorNames.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	if s.AdditionalPlmns == nil {

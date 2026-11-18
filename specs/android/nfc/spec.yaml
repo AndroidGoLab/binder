@@ -13,9 +13,15 @@ interfaces:
             - name: tag
               type:
                 name: Tag
+                binding:
+                    canonical: android.nfc.Tag
+                    package: android.nfc
+                    type: Tag
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: INfcAdapter
       descriptor: android.nfc.INfcAdapter
       methods:
@@ -23,211 +29,349 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: INfcTag
+            binding:
+                canonical: android.nfc.INfcTag
+                package: android.nfc
+                type: INfcTag
         - name: getNfcCardEmulationInterface
           transaction_code_offset: 1
           return_type:
             name: INfcCardEmulation
+            binding:
+                canonical: android.nfc.INfcCardEmulation
+                package: android.nfc
+                type: INfcCardEmulation
         - name: getNfcFCardEmulationInterface
           transaction_code_offset: 2
           return_type:
             name: INfcFCardEmulation
+            binding:
+                canonical: android.nfc.INfcFCardEmulation
+                package: android.nfc
+                type: INfcFCardEmulation
         - name: getNfcAdapterExtrasInterface
           transaction_code_offset: 3
           params:
             - name: pkg
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: INfcAdapterExtras
+            binding:
+                canonical: android.nfc.INfcAdapterExtras
+                package: android.nfc
+                type: INfcAdapterExtras
         - name: getNfcDtaInterface
           transaction_code_offset: 4
           params:
             - name: pkg
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: INfcDta
+            binding:
+                canonical: android.nfc.INfcDta
+                package: android.nfc
+                type: INfcDta
         - name: getState
           transaction_code_offset: 5
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: disable
           transaction_code_offset: 6
           params:
             - name: saveState
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: enable
           transaction_code_offset: 7
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: pausePolling
           transaction_code_offset: 8
           params:
             - name: timeoutInMs
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: resumePolling
           transaction_code_offset: 9
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setForegroundDispatch
           transaction_code_offset: 10
           params:
             - name: intent
               type:
                 name: PendingIntent
+                binding:
+                    canonical: android.app.PendingIntent
+                    package: android.app
+                    type: PendingIntent
               direction: in
             - name: filters
               type:
                 name: IntentFilter
+                binding:
+                    canonical: android.content.IntentFilter
+                    package: android.content
+                    type: IntentFilter
                 is_array: true
               direction: in
             - name: techLists
               type:
                 name: TechListParcel
+                binding:
+                    canonical: android.nfc.TechListParcel
+                    package: android.nfc
+                    type: TechListParcel
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setAppCallback
           transaction_code_offset: 11
           params:
             - name: callback
               type:
                 name: IAppCallback
+                binding:
+                    canonical: android.nfc.IAppCallback
+                    package: android.nfc
+                    type: IAppCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: ignore
           transaction_code_offset: 12
           params:
             - name: nativeHandle
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: debounceMs
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: callback
               type:
                 name: ITagRemovedCallback
+                binding:
+                    canonical: android.nfc.ITagRemovedCallback
+                    package: android.nfc
+                    type: ITagRemovedCallback
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: dispatch
           transaction_code_offset: 13
           params:
             - name: tag
               type:
                 name: Tag
+                binding:
+                    canonical: android.nfc.Tag
+                    package: android.nfc
+                    type: Tag
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setReaderMode
           transaction_code_offset: 14
           params:
             - name: b
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
             - name: callback
               type:
                 name: IAppCallback
+                binding:
+                    canonical: android.nfc.IAppCallback
+                    package: android.nfc
+                    type: IAppCallback
             - name: flags
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: extras
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: addNfcUnlockHandler
           transaction_code_offset: 15
           params:
             - name: unlockHandler
               type:
                 name: INfcUnlockHandler
+                binding:
+                    canonical: android.nfc.INfcUnlockHandler
+                    package: android.nfc
+                    type: INfcUnlockHandler
             - name: techList
               type:
                 name: int
+                binding:
+                    canonical: int
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: removeNfcUnlockHandler
           transaction_code_offset: 16
           params:
             - name: unlockHandler
               type:
                 name: INfcUnlockHandler
+                binding:
+                    canonical: android.nfc.INfcUnlockHandler
+                    package: android.nfc
+                    type: INfcUnlockHandler
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: verifyNfcPermission
           transaction_code_offset: 17
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: isNfcSecureEnabled
           transaction_code_offset: 18
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: deviceSupportsNfcSecure
           transaction_code_offset: 19
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: setNfcSecure
           transaction_code_offset: 20
           params:
             - name: enable
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: getNfcAntennaInfo
           transaction_code_offset: 21
           return_type:
             name: NfcAntennaInfo
+            binding:
+                canonical: android.nfc.NfcAntennaInfo
+                package: android.nfc
+                type: NfcAntennaInfo
         - name: setControllerAlwaysOn
           transaction_code_offset: 22
           params:
             - name: value
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: isControllerAlwaysOn
           transaction_code_offset: 23
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: isControllerAlwaysOnSupported
           transaction_code_offset: 24
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: registerControllerAlwaysOnListener
           transaction_code_offset: 25
           params:
             - name: listener
               type:
                 name: INfcControllerAlwaysOnListener
+                binding:
+                    canonical: android.nfc.INfcControllerAlwaysOnListener
+                    package: android.nfc
+                    type: INfcControllerAlwaysOnListener
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: unregisterControllerAlwaysOnListener
           transaction_code_offset: 26
           params:
             - name: listener
               type:
                 name: INfcControllerAlwaysOnListener
+                binding:
+                    canonical: android.nfc.INfcControllerAlwaysOnListener
+                    package: android.nfc
+                    type: INfcControllerAlwaysOnListener
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: isTagIntentAppPreferenceSupported
           transaction_code_offset: 27
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
           annotations:
             - JavaPassthrough
         - name: getTagIntentAppPreferenceForUser
@@ -236,8 +380,12 @@ interfaces:
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: Map
+            binding:
+                canonical: Map
           annotations:
             - JavaPassthrough
         - name: setTagIntentAppPreferenceForUser
@@ -246,150 +394,234 @@ interfaces:
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: pkg
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: allow
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: int
+            binding:
+                canonical: int
           annotations:
             - JavaPassthrough
         - name: isReaderOptionEnabled
           transaction_code_offset: 30
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: isReaderOptionSupported
           transaction_code_offset: 31
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: enableReaderOption
           transaction_code_offset: 32
           params:
             - name: enable
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
           annotations:
             - JavaPassthrough
         - name: isObserveModeSupported
           transaction_code_offset: 33
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: isObserveModeEnabled
           transaction_code_offset: 34
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: setObserveMode
           transaction_code_offset: 35
           params:
             - name: enabled
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: setWlcEnabled
           transaction_code_offset: 36
           params:
             - name: enable
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
           annotations:
             - JavaPassthrough
         - name: isWlcEnabled
           transaction_code_offset: 37
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: registerWlcStateListener
           transaction_code_offset: 38
           params:
             - name: listener
               type:
                 name: INfcWlcStateListener
+                binding:
+                    canonical: android.nfc.INfcWlcStateListener
+                    package: android.nfc
+                    type: INfcWlcStateListener
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: unregisterWlcStateListener
           transaction_code_offset: 39
           params:
             - name: listener
               type:
                 name: INfcWlcStateListener
+                binding:
+                    canonical: android.nfc.INfcWlcStateListener
+                    package: android.nfc
+                    type: INfcWlcStateListener
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getWlcListenerDeviceInfo
           transaction_code_offset: 40
           return_type:
             name: WlcListenerDeviceInfo
+            binding:
+                canonical: android.nfc.WlcListenerDeviceInfo
+                package: android.nfc
+                type: WlcListenerDeviceInfo
         - name: updateDiscoveryTechnology
           transaction_code_offset: 41
           params:
             - name: b
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
             - name: pollFlags
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: listenFlags
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: notifyPollingLoop
           transaction_code_offset: 42
           params:
             - name: frame
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: notifyHceDeactivated
           transaction_code_offset: 43
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: sendVendorNciMessage
           transaction_code_offset: 44
           params:
             - name: mt
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: gid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: oid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: payload
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: registerVendorExtensionCallback
           transaction_code_offset: 45
           params:
             - name: callbacks
               type:
                 name: INfcVendorNciCallback
+                binding:
+                    canonical: android.nfc.INfcVendorNciCallback
+                    package: android.nfc
+                    type: INfcVendorNciCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: unregisterVendorExtensionCallback
           transaction_code_offset: 46
           params:
             - name: callbacks
               type:
                 name: INfcVendorNciCallback
+                binding:
+                    canonical: android.nfc.INfcVendorNciCallback
+                    package: android.nfc
+                    type: INfcVendorNciCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: INfcAdapterExtras
       descriptor: android.nfc.INfcAdapterExtras
       methods:
@@ -399,12 +631,20 @@ interfaces:
             - name: pkg
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: b
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
           return_type:
             name: Bundle
+            binding:
+                canonical: android.os.Bundle
+                package: android.os
+                type: Bundle
           annotations:
             - UnsupportedAppUsage
         - name: close
@@ -413,12 +653,20 @@ interfaces:
             - name: pkg
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: b
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
           return_type:
             name: Bundle
+            binding:
+                canonical: android.os.Bundle
+                package: android.os
+                type: Bundle
           annotations:
             - UnsupportedAppUsage
         - name: transceive
@@ -427,14 +675,22 @@ interfaces:
             - name: pkg
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: data_in
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: Bundle
+            binding:
+                canonical: android.os.Bundle
+                package: android.os
+                type: Bundle
           annotations:
             - UnsupportedAppUsage
         - name: getCardEmulationRoute
@@ -443,9 +699,13 @@ interfaces:
             - name: pkg
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: int
+            binding:
+                canonical: int
           annotations:
             - UnsupportedAppUsage
         - name: setCardEmulationRoute
@@ -454,12 +714,18 @@ interfaces:
             - name: pkg
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: route
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - UnsupportedAppUsage
         - name: authenticate
@@ -468,14 +734,20 @@ interfaces:
             - name: pkg
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: token
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - UnsupportedAppUsage
         - name: getDriverName
@@ -484,9 +756,13 @@ interfaces:
             - name: pkg
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: String
+            binding:
+                canonical: String
           annotations:
             - UnsupportedAppUsage
     - name: INfcCardEmulation
@@ -498,245 +774,407 @@ interfaces:
             - name: userHandle
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: service
               type:
                 name: ComponentName
+                binding:
+                    canonical: android.content.ComponentName
+                    package: android.content
+                    type: ComponentName
               direction: in
             - name: category
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: isDefaultServiceForAid
           transaction_code_offset: 1
           params:
             - name: userHandle
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: service
               type:
                 name: ComponentName
+                binding:
+                    canonical: android.content.ComponentName
+                    package: android.content
+                    type: ComponentName
               direction: in
             - name: aid
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: setDefaultServiceForCategory
           transaction_code_offset: 2
           params:
             - name: userHandle
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: service
               type:
                 name: ComponentName
+                binding:
+                    canonical: android.content.ComponentName
+                    package: android.content
+                    type: ComponentName
               direction: in
             - name: category
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: setDefaultForNextTap
           transaction_code_offset: 3
           params:
             - name: userHandle
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: service
               type:
                 name: ComponentName
+                binding:
+                    canonical: android.content.ComponentName
+                    package: android.content
+                    type: ComponentName
               direction: in
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: setShouldDefaultToObserveModeForService
           transaction_code_offset: 4
           params:
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: service
               type:
                 name: android.content.ComponentName
+                binding:
+                    canonical: android.content.ComponentName
+                    package: android.content
+                    type: ComponentName
               direction: in
             - name: enable
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: registerAidGroupForService
           transaction_code_offset: 5
           params:
             - name: userHandle
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: service
               type:
                 name: ComponentName
+                binding:
+                    canonical: android.content.ComponentName
+                    package: android.content
+                    type: ComponentName
               direction: in
             - name: aidGroup
               type:
                 name: AidGroup
+                binding:
+                    canonical: android.nfc.cardemulation.AidGroup
+                    package: android.nfc.cardemulation
+                    type: AidGroup
               direction: in
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: registerPollingLoopFilterForService
           transaction_code_offset: 6
           params:
             - name: userHandle
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: service
               type:
                 name: ComponentName
+                binding:
+                    canonical: android.content.ComponentName
+                    package: android.content
+                    type: ComponentName
               direction: in
             - name: pollingLoopFilter
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: autoTransact
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: setOffHostForService
           transaction_code_offset: 7
           params:
             - name: userHandle
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: service
               type:
                 name: ComponentName
+                binding:
+                    canonical: android.content.ComponentName
+                    package: android.content
+                    type: ComponentName
               direction: in
             - name: offHostSecureElement
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: unsetOffHostForService
           transaction_code_offset: 8
           params:
             - name: userHandle
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: service
               type:
                 name: ComponentName
+                binding:
+                    canonical: android.content.ComponentName
+                    package: android.content
+                    type: ComponentName
               direction: in
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: getAidGroupForService
           transaction_code_offset: 9
           params:
             - name: userHandle
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: service
               type:
                 name: ComponentName
+                binding:
+                    canonical: android.content.ComponentName
+                    package: android.content
+                    type: ComponentName
               direction: in
             - name: category
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: AidGroup
+            binding:
+                canonical: android.nfc.cardemulation.AidGroup
+                package: android.nfc.cardemulation
+                type: AidGroup
         - name: removeAidGroupForService
           transaction_code_offset: 10
           params:
             - name: userHandle
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: service
               type:
                 name: ComponentName
+                binding:
+                    canonical: android.content.ComponentName
+                    package: android.content
+                    type: ComponentName
               direction: in
             - name: category
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: getServices
           transaction_code_offset: 11
           params:
             - name: userHandle
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: category
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: List
+            binding:
+                canonical: List
             type_args:
                 - name: ApduServiceInfo
+                  binding:
+                    canonical: android.nfc.cardemulation.ApduServiceInfo
+                    package: android.nfc.cardemulation
+                    type: ApduServiceInfo
         - name: setPreferredService
           transaction_code_offset: 12
           params:
             - name: service
               type:
                 name: ComponentName
+                binding:
+                    canonical: android.content.ComponentName
+                    package: android.content
+                    type: ComponentName
               direction: in
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: unsetPreferredService
           transaction_code_offset: 13
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: supportsAidPrefixRegistration
           transaction_code_offset: 14
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: getPreferredPaymentService
           transaction_code_offset: 15
           params:
             - name: userHandle
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: ApduServiceInfo
+            binding:
+                canonical: android.nfc.cardemulation.ApduServiceInfo
+                package: android.nfc.cardemulation
+                type: ApduServiceInfo
         - name: setServiceEnabledForCategoryOther
           transaction_code_offset: 16
           params:
             - name: userHandle
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: app
               type:
                 name: ComponentName
+                binding:
+                    canonical: android.content.ComponentName
+                    package: android.content
+                    type: ComponentName
               direction: in
             - name: status
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: isDefaultPaymentRegistered
           transaction_code_offset: 17
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: overrideRoutingTable
           transaction_code_offset: 18
           params:
             - name: userHandle
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: protocol
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: technology
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: recoverRoutingTable
           transaction_code_offset: 19
           params:
             - name: userHandle
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
     - name: INfcControllerAlwaysOnListener
       descriptor: android.nfc.INfcControllerAlwaysOnListener
       oneway: true
@@ -747,8 +1185,12 @@ interfaces:
             - name: isEnabled
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: INfcDta
       descriptor: android.nfc.INfcDta
       methods:
@@ -756,63 +1198,97 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: disableDta
           transaction_code_offset: 1
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: enableServer
           transaction_code_offset: 2
           params:
             - name: serviceName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: serviceSap
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: miu
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: rwSize
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: testCaseId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: disableServer
           transaction_code_offset: 3
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: enableClient
           transaction_code_offset: 4
           params:
             - name: serviceName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: miu
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: rwSize
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: testCaseId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: disableClient
           transaction_code_offset: 5
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: registerMessageService
           transaction_code_offset: 6
           params:
             - name: msgServiceName
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
     - name: INfcFCardEmulation
       descriptor: android.nfc.INfcFCardEmulation
       methods:
@@ -822,93 +1298,155 @@ interfaces:
             - name: userHandle
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: service
               type:
                 name: ComponentName
+                binding:
+                    canonical: android.content.ComponentName
+                    package: android.content
+                    type: ComponentName
               direction: in
           return_type:
             name: String
+            binding:
+                canonical: String
         - name: registerSystemCodeForService
           transaction_code_offset: 1
           params:
             - name: userHandle
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: service
               type:
                 name: ComponentName
+                binding:
+                    canonical: android.content.ComponentName
+                    package: android.content
+                    type: ComponentName
               direction: in
             - name: systemCode
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: removeSystemCodeForService
           transaction_code_offset: 2
           params:
             - name: userHandle
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: service
               type:
                 name: ComponentName
+                binding:
+                    canonical: android.content.ComponentName
+                    package: android.content
+                    type: ComponentName
               direction: in
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: getNfcid2ForService
           transaction_code_offset: 3
           params:
             - name: userHandle
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: service
               type:
                 name: ComponentName
+                binding:
+                    canonical: android.content.ComponentName
+                    package: android.content
+                    type: ComponentName
               direction: in
           return_type:
             name: String
+            binding:
+                canonical: String
         - name: setNfcid2ForService
           transaction_code_offset: 4
           params:
             - name: userHandle
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: service
               type:
                 name: ComponentName
+                binding:
+                    canonical: android.content.ComponentName
+                    package: android.content
+                    type: ComponentName
               direction: in
             - name: nfcid2
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: enableNfcFForegroundService
           transaction_code_offset: 5
           params:
             - name: service
               type:
                 name: ComponentName
+                binding:
+                    canonical: android.content.ComponentName
+                    package: android.content
+                    type: ComponentName
               direction: in
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: disableNfcFForegroundService
           transaction_code_offset: 6
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: getNfcFServices
           transaction_code_offset: 7
           params:
             - name: userHandle
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: List
+            binding:
+                canonical: List
             type_args:
                 - name: NfcFServiceInfo
+                  binding:
+                    canonical: android.nfc.cardemulation.NfcFServiceInfo
+                    package: android.nfc.cardemulation
+                    type: NfcFServiceInfo
         - name: getMaxNumOfRegisterableSystemCodes
           transaction_code_offset: 8
           return_type:
             name: int
+            binding:
+                canonical: int
     - name: INfcTag
       descriptor: android.nfc.INfcTag
       methods:
@@ -918,27 +1456,41 @@ interfaces:
             - name: nativeHandle
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: technology
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: reconnect
           transaction_code_offset: 1
           params:
             - name: nativeHandle
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: getTechList
           transaction_code_offset: 2
           params:
             - name: nativeHandle
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: int
+            binding:
+                canonical: int
             is_array: true
         - name: isNdef
           transaction_code_offset: 3
@@ -946,140 +1498,218 @@ interfaces:
             - name: nativeHandle
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: isPresent
           transaction_code_offset: 4
           params:
             - name: nativeHandle
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: transceive
           transaction_code_offset: 5
           params:
             - name: nativeHandle
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: data
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: raw
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: TransceiveResult
+            binding:
+                canonical: android.nfc.TransceiveResult
+                package: android.nfc
+                type: TransceiveResult
         - name: ndefRead
           transaction_code_offset: 6
           params:
             - name: nativeHandle
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: NdefMessage
+            binding:
+                canonical: android.nfc.NdefMessage
+                package: android.nfc
+                type: NdefMessage
         - name: ndefWrite
           transaction_code_offset: 7
           params:
             - name: nativeHandle
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: msg
               type:
                 name: NdefMessage
+                binding:
+                    canonical: android.nfc.NdefMessage
+                    package: android.nfc
+                    type: NdefMessage
               direction: in
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: ndefMakeReadOnly
           transaction_code_offset: 8
           params:
             - name: nativeHandle
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: ndefIsWritable
           transaction_code_offset: 9
           params:
             - name: nativeHandle
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: formatNdef
           transaction_code_offset: 10
           params:
             - name: nativeHandle
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: key
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: rediscover
           transaction_code_offset: 11
           params:
             - name: nativehandle
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: Tag
+            binding:
+                canonical: android.nfc.Tag
+                package: android.nfc
+                type: Tag
         - name: setTimeout
           transaction_code_offset: 12
           params:
             - name: technology
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: timeout
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: getTimeout
           transaction_code_offset: 13
           params:
             - name: technology
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: resetTimeouts
           transaction_code_offset: 14
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: canMakeReadOnly
           transaction_code_offset: 15
           params:
             - name: ndefType
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: getMaxTransceiveLength
           transaction_code_offset: 16
           params:
             - name: technology
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: getExtendedLengthApdusSupported
           transaction_code_offset: 17
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: isTagUpToDate
           transaction_code_offset: 18
           params:
             - name: cookie
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
     - name: INfcUnlockHandler
       descriptor: android.nfc.INfcUnlockHandler
       methods:
@@ -1089,9 +1719,15 @@ interfaces:
             - name: tag
               type:
                 name: Tag
+                binding:
+                    canonical: android.nfc.Tag
+                    package: android.nfc
+                    type: Tag
               direction: in
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
     - name: INfcVendorNciCallback
       descriptor: android.nfc.INfcVendorNciCallback
       oneway: true
@@ -1102,32 +1738,48 @@ interfaces:
             - name: gid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: oid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: payload
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onVendorNotificationReceived
           transaction_code_offset: 1
           params:
             - name: gid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: oid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: payload
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: INfcWlcStateListener
       descriptor: android.nfc.INfcWlcStateListener
       oneway: true
@@ -1138,9 +1790,15 @@ interfaces:
             - name: wlcListenerDeviceInfo
               type:
                 name: WlcListenerDeviceInfo
+                binding:
+                    canonical: android.nfc.WlcListenerDeviceInfo
+                    package: android.nfc
+                    type: WlcListenerDeviceInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: ITagRemovedCallback
       descriptor: android.nfc.ITagRemovedCallback
       oneway: true
@@ -1149,6 +1807,8 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: void
+            binding:
+                canonical: void
 parcelables:
     - name: ApduList
       java_wire_format:

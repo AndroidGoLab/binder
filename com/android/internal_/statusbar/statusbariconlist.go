@@ -1,6 +1,7 @@
 package statusbar
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -12,6 +13,7 @@ type StatusBarIconList struct {
 var _ parcel.Parcelable = (*StatusBarIconList)(nil)
 
 func (s *StatusBarIconList) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

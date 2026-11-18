@@ -10,76 +10,114 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: getCurrentSlot
           transaction_code_offset: 1
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: getNumberSlots
           transaction_code_offset: 2
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: getSnapshotMergeStatus
           transaction_code_offset: 3
           return_type:
             name: MergeStatus
+            binding:
+                canonical: android.hardware.boot.MergeStatus
+                package: android.hardware.boot
+                type: MergeStatus
         - name: getSuffix
           transaction_code_offset: 4
           params:
             - name: slot
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: String
+            binding:
+                canonical: String
         - name: isSlotBootable
           transaction_code_offset: 5
           params:
             - name: slot
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: isSlotMarkedSuccessful
           transaction_code_offset: 6
           params:
             - name: slot
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: markBootSuccessful
           transaction_code_offset: 7
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setActiveBootSlot
           transaction_code_offset: 8
           params:
             - name: slot
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setSlotAsUnbootable
           transaction_code_offset: 9
           params:
             - name: slot
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setSnapshotMergeStatus
           transaction_code_offset: 10
           params:
             - name: status
               type:
                 name: MergeStatus
+                binding:
+                    canonical: android.hardware.boot.MergeStatus
+                    package: android.hardware.boot
+                    type: MergeStatus
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       constants:
         - name: INVALID_SLOT
           type: int

@@ -1,6 +1,7 @@
 package evs
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,6 +16,7 @@ type Translation struct {
 var _ parcel.Parcelable = (*Translation)(nil)
 
 func (s *Translation) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

@@ -1,6 +1,7 @@
 package ims
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -13,6 +14,7 @@ type SipDelegateImsConfiguration struct {
 var _ parcel.Parcelable = (*SipDelegateImsConfiguration)(nil)
 
 func (s *SipDelegateImsConfiguration) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt64(s.Version)

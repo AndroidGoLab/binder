@@ -1,6 +1,7 @@
 package data
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -16,6 +17,7 @@ type RouteSelectionDescriptor struct {
 var _ parcel.Parcelable = (*RouteSelectionDescriptor)(nil)
 
 func (s *RouteSelectionDescriptor) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.Precedence)

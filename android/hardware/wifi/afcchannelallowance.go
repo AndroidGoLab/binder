@@ -1,6 +1,7 @@
 package wifi
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,6 +16,7 @@ type AfcChannelAllowance struct {
 var _ parcel.Parcelable = (*AfcChannelAllowance)(nil)
 
 func (s *AfcChannelAllowance) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -24,7 +26,7 @@ func (s *AfcChannelAllowance) MarshalParcel(
 		p.WriteInt32(int32(len(s.AvailableAfcFrequencyInfos)))
 		for _, _item := range s.AvailableAfcFrequencyInfos {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}
@@ -35,7 +37,7 @@ func (s *AfcChannelAllowance) MarshalParcel(
 		p.WriteInt32(int32(len(s.AvailableAfcChannelInfos)))
 		for _, _item := range s.AvailableAfcChannelInfos {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}

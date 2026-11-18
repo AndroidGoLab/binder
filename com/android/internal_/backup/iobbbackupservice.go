@@ -52,6 +52,10 @@ func (p *ObbBackupServiceProxy) BackupObbs(
 	callbackBinder appBackup.IBackupManager,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIObbBackupService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIObbBackupService, MethodIObbBackupServiceBackupObbs)
@@ -65,7 +69,9 @@ func (p *ObbBackupServiceProxy) BackupObbs(
 		_data.WriteString16(packageName)
 		_data.WriteParcelFileDescriptor(data)
 		_data.WriteInt32(token)
-		binder.WriteBinderToParcel(ctx, _data, callbackBinder.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callbackBinder), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -77,7 +83,9 @@ func (p *ObbBackupServiceProxy) BackupObbs(
 			case 2:
 				_data.WriteInt32(token)
 			case 3:
-				binder.WriteBinderToParcel(ctx, _data, callbackBinder.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callbackBinder), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -104,6 +112,10 @@ func (p *ObbBackupServiceProxy) RestoreObbFile(
 	callbackBinder appBackup.IBackupManager,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIObbBackupService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIObbBackupService, MethodIObbBackupServiceRestoreObbFile)
@@ -127,7 +139,9 @@ func (p *ObbBackupServiceProxy) RestoreObbFile(
 		_data.WriteInt64(mode)
 		_data.WriteInt64(mtime)
 		_data.WriteInt32(token)
-		binder.WriteBinderToParcel(ctx, _data, callbackBinder.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callbackBinder), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -149,7 +163,9 @@ func (p *ObbBackupServiceProxy) RestoreObbFile(
 			case 7:
 				_data.WriteInt32(token)
 			case 8:
-				binder.WriteBinderToParcel(ctx, _data, callbackBinder.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callbackBinder), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -201,11 +217,13 @@ func (s *ObbBackupServiceStub) OnTransaction(
 		}
 		var _arg_callbackBinder appBackup.IBackupManager
 		{
-			_callbackBinderHandle, _err := _data.ReadStrongBinder()
+			_callbackBinderBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callbackBinder = appBackup.NewBackupManagerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackBinderHandle))
+			if _callbackBinderBinder != nil {
+				_arg_callbackBinder = appBackup.NewBackupManagerProxy(_callbackBinderBinder)
+			}
 		}
 		_err = s.Impl.BackupObbs(ctx, _arg_packageName, _arg_data, _arg_token, _arg_callbackBinder)
 		return nil, _err
@@ -244,11 +262,13 @@ func (s *ObbBackupServiceStub) OnTransaction(
 		}
 		var _arg_callbackBinder appBackup.IBackupManager
 		{
-			_callbackBinderHandle, _err := _data.ReadStrongBinder()
+			_callbackBinderBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callbackBinder = appBackup.NewBackupManagerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackBinderHandle))
+			if _callbackBinderBinder != nil {
+				_arg_callbackBinder = appBackup.NewBackupManagerProxy(_callbackBinderBinder)
+			}
 		}
 		_err = s.Impl.RestoreObbFile(ctx, _arg_pkgName, _arg_data, _arg_fileSize, _arg_type_, _arg_path, _arg_mode, _arg_mtime, _arg_token, _arg_callbackBinder)
 		return nil, _err

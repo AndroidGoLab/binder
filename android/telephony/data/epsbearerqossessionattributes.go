@@ -1,6 +1,7 @@
 package data
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -18,6 +19,7 @@ type EpsBearerQosSessionAttributes struct {
 var _ parcel.Parcelable = (*EpsBearerQosSessionAttributes)(nil)
 
 func (s *EpsBearerQosSessionAttributes) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.Qci)

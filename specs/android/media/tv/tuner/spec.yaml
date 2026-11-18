@@ -12,90 +12,150 @@ interfaces:
             - name: frontend
               type:
                 name: ITunerFrontend
+                binding:
+                    canonical: android.media.tv.tuner.ITunerFrontend
+                    package: android.media.tv.tuner
+                    type: ITunerFrontend
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setFrontendDataSourceById
           transaction_code_offset: 1
           params:
             - name: frontendId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: openFilter
           transaction_code_offset: 2
           params:
             - name: type
               type:
                 name: DemuxFilterType
+                binding:
+                    canonical: android.hardware.tv.tuner.DemuxFilterType
+                    package: android.hardware.tv.tuner
+                    type: DemuxFilterType
               direction: in
             - name: bufferSize
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: cb
               type:
                 name: ITunerFilterCallback
+                binding:
+                    canonical: android.media.tv.tuner.ITunerFilterCallback
+                    package: android.media.tv.tuner
+                    type: ITunerFilterCallback
               direction: in
           return_type:
             name: ITunerFilter
+            binding:
+                canonical: android.media.tv.tuner.ITunerFilter
+                package: android.media.tv.tuner
+                type: ITunerFilter
         - name: openTimeFilter
           transaction_code_offset: 3
           return_type:
             name: ITunerTimeFilter
+            binding:
+                canonical: android.media.tv.tuner.ITunerTimeFilter
+                package: android.media.tv.tuner
+                type: ITunerTimeFilter
         - name: getAvSyncHwId
           transaction_code_offset: 4
           params:
             - name: tunerFilter
               type:
                 name: ITunerFilter
+                binding:
+                    canonical: android.media.tv.tuner.ITunerFilter
+                    package: android.media.tv.tuner
+                    type: ITunerFilter
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: getAvSyncTime
           transaction_code_offset: 5
           params:
             - name: avSyncHwId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: long
+            binding:
+                canonical: long
         - name: openDvr
           transaction_code_offset: 6
           params:
             - name: dvbType
               type:
                 name: DvrType
+                binding:
+                    canonical: android.hardware.tv.tuner.DvrType
+                    package: android.hardware.tv.tuner
+                    type: DvrType
               direction: in
             - name: bufferSize
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: cb
               type:
                 name: ITunerDvrCallback
+                binding:
+                    canonical: android.media.tv.tuner.ITunerDvrCallback
+                    package: android.media.tv.tuner
+                    type: ITunerDvrCallback
               direction: in
           return_type:
             name: ITunerDvr
+            binding:
+                canonical: android.media.tv.tuner.ITunerDvr
+                package: android.media.tv.tuner
+                type: ITunerDvr
         - name: connectCiCam
           transaction_code_offset: 7
           params:
             - name: ciCamId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: disconnectCiCam
           transaction_code_offset: 8
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: close
           transaction_code_offset: 9
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: ITunerDescrambler
       descriptor: android.media.tv.tuner.ITunerDescrambler
       methods:
@@ -105,49 +165,81 @@ interfaces:
             - name: tunerDemux
               type:
                 name: ITunerDemux
+                binding:
+                    canonical: android.media.tv.tuner.ITunerDemux
+                    package: android.media.tv.tuner
+                    type: ITunerDemux
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setKeyToken
           transaction_code_offset: 1
           params:
             - name: keyToken
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: addPid
           transaction_code_offset: 2
           params:
             - name: pid
               type:
                 name: DemuxPid
+                binding:
+                    canonical: android.hardware.tv.tuner.DemuxPid
+                    package: android.hardware.tv.tuner
+                    type: DemuxPid
               direction: in
             - name: optionalSourceFilter
               type:
                 name: ITunerFilter
+                binding:
+                    canonical: android.media.tv.tuner.ITunerFilter
+                    package: android.media.tv.tuner
+                    type: ITunerFilter
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: removePid
           transaction_code_offset: 3
           params:
             - name: pid
               type:
                 name: DemuxPid
+                binding:
+                    canonical: android.hardware.tv.tuner.DemuxPid
+                    package: android.hardware.tv.tuner
+                    type: DemuxPid
               direction: in
             - name: optionalSourceFilter
               type:
                 name: ITunerFilter
+                binding:
+                    canonical: android.media.tv.tuner.ITunerFilter
+                    package: android.media.tv.tuner
+                    type: ITunerFilter
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: close
           transaction_code_offset: 4
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: ITunerDvr
       descriptor: android.media.tv.tuner.ITunerDvr
       methods:
@@ -155,61 +247,101 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: MQDescriptor
+            binding:
+                canonical: android.hardware.common.fmq.MQDescriptor
+                package: android.hardware.common.fmq
+                type: MQDescriptor
             type_args:
                 - name: byte
+                  binding:
+                    canonical: byte
                 - name: SynchronizedReadWrite
+                  binding:
+                    canonical: android.hardware.common.fmq.SynchronizedReadWrite
+                    package: android.hardware.common.fmq
+                    type: SynchronizedReadWrite
         - name: configure
           transaction_code_offset: 1
           params:
             - name: settings
               type:
                 name: DvrSettings
+                binding:
+                    canonical: android.hardware.tv.tuner.DvrSettings
+                    package: android.hardware.tv.tuner
+                    type: DvrSettings
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: attachFilter
           transaction_code_offset: 2
           params:
             - name: filter
               type:
                 name: ITunerFilter
+                binding:
+                    canonical: android.media.tv.tuner.ITunerFilter
+                    package: android.media.tv.tuner
+                    type: ITunerFilter
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: detachFilter
           transaction_code_offset: 3
           params:
             - name: filter
               type:
                 name: ITunerFilter
+                binding:
+                    canonical: android.media.tv.tuner.ITunerFilter
+                    package: android.media.tv.tuner
+                    type: ITunerFilter
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: start
           transaction_code_offset: 4
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: stop
           transaction_code_offset: 5
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: flush
           transaction_code_offset: 6
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: close
           transaction_code_offset: 7
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setStatusCheckIntervalHint
           transaction_code_offset: 8
           params:
             - name: milliseconds
               type:
                 name: long
+                binding:
+                    canonical: long
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: ITunerDvrCallback
       descriptor: android.media.tv.tuner.ITunerDvrCallback
       methods:
@@ -219,18 +351,30 @@ interfaces:
             - name: status
               type:
                 name: RecordStatus
+                binding:
+                    canonical: android.hardware.tv.tuner.RecordStatus
+                    package: android.hardware.tv.tuner
+                    type: RecordStatus
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onPlaybackStatus
           transaction_code_offset: 1
           params:
             - name: status
               type:
                 name: PlaybackStatus
+                binding:
+                    canonical: android.hardware.tv.tuner.PlaybackStatus
+                    package: android.hardware.tv.tuner
+                    type: PlaybackStatus
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: ITunerFilter
       descriptor: android.media.tv.tuner.ITunerFilter
       methods:
@@ -238,125 +382,203 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: getId64Bit
           transaction_code_offset: 1
           return_type:
             name: long
+            binding:
+                canonical: long
         - name: getQueueDesc
           transaction_code_offset: 2
           return_type:
             name: MQDescriptor
+            binding:
+                canonical: android.hardware.common.fmq.MQDescriptor
+                package: android.hardware.common.fmq
+                type: MQDescriptor
             type_args:
                 - name: byte
+                  binding:
+                    canonical: byte
                 - name: SynchronizedReadWrite
+                  binding:
+                    canonical: android.hardware.common.fmq.SynchronizedReadWrite
+                    package: android.hardware.common.fmq
+                    type: SynchronizedReadWrite
         - name: configure
           transaction_code_offset: 3
           params:
             - name: settings
               type:
                 name: DemuxFilterSettings
+                binding:
+                    canonical: android.hardware.tv.tuner.DemuxFilterSettings
+                    package: android.hardware.tv.tuner
+                    type: DemuxFilterSettings
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: configureMonitorEvent
           transaction_code_offset: 4
           params:
             - name: monitorEventTypes
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: configureIpFilterContextId
           transaction_code_offset: 5
           params:
             - name: cid
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: configureAvStreamType
           transaction_code_offset: 6
           params:
             - name: avStreamType
               type:
                 name: AvStreamType
+                binding:
+                    canonical: android.hardware.tv.tuner.AvStreamType
+                    package: android.hardware.tv.tuner
+                    type: AvStreamType
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getAvSharedHandle
           transaction_code_offset: 7
           params:
             - name: avMemory
               type:
                 name: NativeHandle
+                binding:
+                    canonical: android.hardware.common.NativeHandle
+                    package: android.hardware.common
+                    type: NativeHandle
               direction: out
           return_type:
             name: long
+            binding:
+                canonical: long
         - name: releaseAvHandle
           transaction_code_offset: 8
           params:
             - name: handle
               type:
                 name: NativeHandle
+                binding:
+                    canonical: android.hardware.common.NativeHandle
+                    package: android.hardware.common
+                    type: NativeHandle
               direction: in
             - name: avDataId
               type:
                 name: long
+                binding:
+                    canonical: long
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setDataSource
           transaction_code_offset: 9
           params:
             - name: filter
               type:
                 name: ITunerFilter
+                binding:
+                    canonical: android.media.tv.tuner.ITunerFilter
+                    package: android.media.tv.tuner
+                    type: ITunerFilter
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: start
           transaction_code_offset: 10
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: stop
           transaction_code_offset: 11
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: flush
           transaction_code_offset: 12
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: close
           transaction_code_offset: 13
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: acquireSharedFilterToken
           transaction_code_offset: 14
           return_type:
             name: String
+            binding:
+                canonical: String
         - name: freeSharedFilterToken
           transaction_code_offset: 15
           params:
             - name: filterToken
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getFilterType
           transaction_code_offset: 16
           return_type:
             name: DemuxFilterType
+            binding:
+                canonical: android.hardware.tv.tuner.DemuxFilterType
+                package: android.hardware.tv.tuner
+                type: DemuxFilterType
         - name: setDelayHint
           transaction_code_offset: 17
           params:
             - name: hint
               type:
                 name: FilterDelayHint
+                binding:
+                    canonical: android.hardware.tv.tuner.FilterDelayHint
+                    package: android.hardware.tv.tuner
+                    type: FilterDelayHint
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: ITunerFilterCallback
       descriptor: android.media.tv.tuner.ITunerFilterCallback
       methods:
@@ -366,19 +588,31 @@ interfaces:
             - name: status
               type:
                 name: DemuxFilterStatus
+                binding:
+                    canonical: android.hardware.tv.tuner.DemuxFilterStatus
+                    package: android.hardware.tv.tuner
+                    type: DemuxFilterStatus
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onFilterEvent
           transaction_code_offset: 1
           params:
             - name: events
               type:
                 name: DemuxFilterEvent
+                binding:
+                    canonical: android.hardware.tv.tuner.DemuxFilterEvent
+                    package: android.hardware.tv.tuner
+                    type: DemuxFilterEvent
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: ITunerFrontend
       descriptor: android.media.tv.tuner.ITunerFrontend
       methods:
@@ -388,107 +622,173 @@ interfaces:
             - name: tunerFrontendCallback
               type:
                 name: ITunerFrontendCallback
+                binding:
+                    canonical: android.media.tv.tuner.ITunerFrontendCallback
+                    package: android.media.tv.tuner
+                    type: ITunerFrontendCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: tune
           transaction_code_offset: 1
           params:
             - name: settings
               type:
                 name: FrontendSettings
+                binding:
+                    canonical: android.hardware.tv.tuner.FrontendSettings
+                    package: android.hardware.tv.tuner
+                    type: FrontendSettings
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: stopTune
           transaction_code_offset: 2
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: scan
           transaction_code_offset: 3
           params:
             - name: settings
               type:
                 name: FrontendSettings
+                binding:
+                    canonical: android.hardware.tv.tuner.FrontendSettings
+                    package: android.hardware.tv.tuner
+                    type: FrontendSettings
               direction: in
             - name: frontendScanType
               type:
                 name: FrontendScanType
+                binding:
+                    canonical: android.hardware.tv.tuner.FrontendScanType
+                    package: android.hardware.tv.tuner
+                    type: FrontendScanType
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: stopScan
           transaction_code_offset: 4
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setLnb
           transaction_code_offset: 5
           params:
             - name: lnb
               type:
                 name: ITunerLnb
+                binding:
+                    canonical: android.media.tv.tuner.ITunerLnb
+                    package: android.media.tv.tuner
+                    type: ITunerLnb
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: linkCiCamToFrontend
           transaction_code_offset: 6
           params:
             - name: ciCamId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: unlinkCiCamToFrontend
           transaction_code_offset: 7
           params:
             - name: ciCamId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: close
           transaction_code_offset: 8
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getStatus
           transaction_code_offset: 9
           params:
             - name: statusTypes
               type:
                 name: FrontendStatusType
+                binding:
+                    canonical: android.hardware.tv.tuner.FrontendStatusType
+                    package: android.hardware.tv.tuner
+                    type: FrontendStatusType
                 is_array: true
               direction: in
           return_type:
             name: FrontendStatus
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendStatus
+                package: android.hardware.tv.tuner
+                type: FrontendStatus
             is_array: true
         - name: getFrontendId
           transaction_code_offset: 10
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: getHardwareInfo
           transaction_code_offset: 11
           return_type:
             name: String
+            binding:
+                canonical: String
         - name: removeOutputPid
           transaction_code_offset: 12
           params:
             - name: pid
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getFrontendStatusReadiness
           transaction_code_offset: 13
           params:
             - name: statusTypes
               type:
                 name: FrontendStatusType
+                binding:
+                    canonical: android.hardware.tv.tuner.FrontendStatusType
+                    package: android.hardware.tv.tuner
+                    type: FrontendStatusType
                 is_array: true
               direction: in
           return_type:
             name: FrontendStatusReadiness
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendStatusReadiness
+                package: android.hardware.tv.tuner
+                type: FrontendStatusReadiness
             is_array: true
     - name: ITunerFrontendCallback
       descriptor: android.media.tv.tuner.ITunerFrontendCallback
@@ -499,22 +799,38 @@ interfaces:
             - name: frontendEventType
               type:
                 name: FrontendEventType
+                binding:
+                    canonical: android.hardware.tv.tuner.FrontendEventType
+                    package: android.hardware.tv.tuner
+                    type: FrontendEventType
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onScanMessage
           transaction_code_offset: 1
           params:
             - name: messageType
               type:
                 name: FrontendScanMessageType
+                binding:
+                    canonical: android.hardware.tv.tuner.FrontendScanMessageType
+                    package: android.hardware.tv.tuner
+                    type: FrontendScanMessageType
               direction: in
             - name: message
               type:
                 name: FrontendScanMessage
+                binding:
+                    canonical: android.hardware.tv.tuner.FrontendScanMessage
+                    package: android.hardware.tv.tuner
+                    type: FrontendScanMessage
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: ITunerLnb
       descriptor: android.media.tv.tuner.ITunerLnb
       methods:
@@ -524,50 +840,80 @@ interfaces:
             - name: tunerLnbCallback
               type:
                 name: ITunerLnbCallback
+                binding:
+                    canonical: android.media.tv.tuner.ITunerLnbCallback
+                    package: android.media.tv.tuner
+                    type: ITunerLnbCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setVoltage
           transaction_code_offset: 1
           params:
             - name: voltage
               type:
                 name: LnbVoltage
+                binding:
+                    canonical: android.hardware.tv.tuner.LnbVoltage
+                    package: android.hardware.tv.tuner
+                    type: LnbVoltage
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setTone
           transaction_code_offset: 2
           params:
             - name: tone
               type:
                 name: LnbTone
+                binding:
+                    canonical: android.hardware.tv.tuner.LnbTone
+                    package: android.hardware.tv.tuner
+                    type: LnbTone
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setSatellitePosition
           transaction_code_offset: 3
           params:
             - name: position
               type:
                 name: LnbPosition
+                binding:
+                    canonical: android.hardware.tv.tuner.LnbPosition
+                    package: android.hardware.tv.tuner
+                    type: LnbPosition
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: sendDiseqcMessage
           transaction_code_offset: 4
           params:
             - name: diseqcMessage
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: close
           transaction_code_offset: 5
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: ITunerLnbCallback
       descriptor: android.media.tv.tuner.ITunerLnbCallback
       methods:
@@ -577,19 +923,29 @@ interfaces:
             - name: lnbEventType
               type:
                 name: LnbEventType
+                binding:
+                    canonical: android.hardware.tv.tuner.LnbEventType
+                    package: android.hardware.tv.tuner
+                    type: LnbEventType
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onDiseqcMessage
           transaction_code_offset: 1
           params:
             - name: diseqcMessage
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: ITunerService
       descriptor: android.media.tv.tuner.ITunerService
       methods:
@@ -599,134 +955,220 @@ interfaces:
             - name: ids
               type:
                 name: int
+                binding:
+                    canonical: int
                 is_array: true
               direction: out
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getFrontendInfo
           transaction_code_offset: 1
           params:
             - name: frontendId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: FrontendInfo
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendInfo
+                package: android.hardware.tv.tuner
+                type: FrontendInfo
         - name: openFrontend
           transaction_code_offset: 2
           params:
             - name: frontendHandle
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: ITunerFrontend
+            binding:
+                canonical: android.media.tv.tuner.ITunerFrontend
+                package: android.media.tv.tuner
+                type: ITunerFrontend
         - name: openLnb
           transaction_code_offset: 3
           params:
             - name: lnbHandle
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: ITunerLnb
+            binding:
+                canonical: android.media.tv.tuner.ITunerLnb
+                package: android.media.tv.tuner
+                type: ITunerLnb
         - name: openLnbByName
           transaction_code_offset: 4
           params:
             - name: lnbName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: ITunerLnb
+            binding:
+                canonical: android.media.tv.tuner.ITunerLnb
+                package: android.media.tv.tuner
+                type: ITunerLnb
         - name: openDemux
           transaction_code_offset: 5
           params:
             - name: demuxHandle
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: ITunerDemux
+            binding:
+                canonical: android.media.tv.tuner.ITunerDemux
+                package: android.media.tv.tuner
+                type: ITunerDemux
         - name: getDemuxInfo
           transaction_code_offset: 6
           params:
             - name: demuxHandle
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: DemuxInfo
+            binding:
+                canonical: android.hardware.tv.tuner.DemuxInfo
+                package: android.hardware.tv.tuner
+                type: DemuxInfo
         - name: getDemuxInfoList
           transaction_code_offset: 7
           return_type:
             name: DemuxInfo
+            binding:
+                canonical: android.hardware.tv.tuner.DemuxInfo
+                package: android.hardware.tv.tuner
+                type: DemuxInfo
             is_array: true
         - name: getDemuxCaps
           transaction_code_offset: 8
           return_type:
             name: DemuxCapabilities
+            binding:
+                canonical: android.hardware.tv.tuner.DemuxCapabilities
+                package: android.hardware.tv.tuner
+                type: DemuxCapabilities
         - name: openDescrambler
           transaction_code_offset: 9
           params:
             - name: descramblerHandle
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: ITunerDescrambler
+            binding:
+                canonical: android.media.tv.tuner.ITunerDescrambler
+                package: android.media.tv.tuner
+                type: ITunerDescrambler
         - name: getTunerHalVersion
           transaction_code_offset: 10
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: openSharedFilter
           transaction_code_offset: 11
           params:
             - name: filterToken
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: cb
               type:
                 name: ITunerFilterCallback
+                binding:
+                    canonical: android.media.tv.tuner.ITunerFilterCallback
+                    package: android.media.tv.tuner
+                    type: ITunerFilterCallback
               direction: in
           return_type:
             name: ITunerFilter
+            binding:
+                canonical: android.media.tv.tuner.ITunerFilter
+                package: android.media.tv.tuner
+                type: ITunerFilter
         - name: isLnaSupported
           transaction_code_offset: 12
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: setLna
           transaction_code_offset: 13
           params:
             - name: bEnable
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setMaxNumberOfFrontends
           transaction_code_offset: 14
           params:
             - name: frontendType
               type:
                 name: FrontendType
+                binding:
+                    canonical: android.hardware.tv.tuner.FrontendType
+                    package: android.hardware.tv.tuner
+                    type: FrontendType
               direction: in
             - name: maxNumber
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getMaxNumberOfFrontends
           transaction_code_offset: 15
           params:
             - name: frontendType
               type:
                 name: FrontendType
+                binding:
+                    canonical: android.hardware.tv.tuner.FrontendType
+                    package: android.hardware.tv.tuner
+                    type: FrontendType
               direction: in
           return_type:
             name: int
+            binding:
+                canonical: int
       annotations:
         - SuppressWarnings
     - name: ITunerTimeFilter
@@ -738,22 +1180,34 @@ interfaces:
             - name: timeStamp
               type:
                 name: long
+                binding:
+                    canonical: long
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: clearTimeStamp
           transaction_code_offset: 1
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getSourceTime
           transaction_code_offset: 2
           return_type:
             name: long
+            binding:
+                canonical: long
         - name: getTimeStamp
           transaction_code_offset: 3
           return_type:
             name: long
+            binding:
+                canonical: long
         - name: close
           transaction_code_offset: 4
           return_type:
             name: void
+            binding:
+                canonical: void

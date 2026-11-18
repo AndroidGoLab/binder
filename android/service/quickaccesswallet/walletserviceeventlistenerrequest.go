@@ -1,6 +1,7 @@
 package quickaccesswallet
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -13,6 +14,7 @@ type WalletServiceEventListenerRequest struct {
 var _ parcel.Parcelable = (*WalletServiceEventListenerRequest)(nil)
 
 func (s *WalletServiceEventListenerRequest) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteString16(s.ListenerId)

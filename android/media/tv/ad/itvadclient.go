@@ -74,6 +74,10 @@ func (p *TvAdClientProxy) OnSessionCreated(
 	seq int32,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvAdClient)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvAdClient, MethodITvAdClientOnSessionCreated)
@@ -85,9 +89,11 @@ func (p *TvAdClientProxy) OnSessionCreated(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(serviceId)
-		binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(1)
-		if _err := channel.MarshalParcel(_data); _err != nil {
+		if _err := channel.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(seq)
@@ -98,10 +104,12 @@ func (p *TvAdClientProxy) OnSessionCreated(
 			case 0:
 				_data.WriteString16(serviceId)
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 2:
 				_data.WriteInt32(1)
-				if _err := channel.MarshalParcel(_data); _err != nil {
+				if _err := channel.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 3:
@@ -401,7 +409,7 @@ func (p *TvAdClientProxy) OnTvAdSessionData(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(type_)
 		_data.WriteInt32(1)
-		if _err := data.MarshalParcel(_data); _err != nil {
+		if _err := data.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(seq)
@@ -413,7 +421,7 @@ func (p *TvAdClientProxy) OnTvAdSessionData(
 				_data.WriteString16(type_)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := data.MarshalParcel(_data); _err != nil {
+				if _err := data.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
@@ -461,11 +469,11 @@ func (s *TvAdClientStub) OnTransaction(
 		}
 		var _arg_token binder.IBinder
 		{
-			_tokenHandle, _err := _data.ReadStrongBinder()
+			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_token = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _tokenHandle)
+			_arg_token = _tokenBinder
 		}
 		var _arg_channel view.InputChannel
 		{

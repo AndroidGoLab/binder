@@ -18,7 +18,7 @@ import (
 	"github.com/spf13/cobra"
 
 	"github.com/AndroidGoLab/binder/android/hardware/confirmationui"
-	"github.com/AndroidGoLab/binder/android/hardware/keymaster"
+	"github.com/AndroidGoLab/binder/android/hardware/security/keymint"
 )
 
 // Register adds all generated commands for this AIDL package to root.
@@ -192,12 +192,12 @@ func newCmdAndroidHardwareConfirmationuiIConfirmationUI_DeliverSecureInputEvent(
 
 			svcProxy := confirmationui.NewConfirmationUIProxy(svc)
 
-			var flagSecureInputToken keymaster.HardwareAuthToken
+			var flagSecureInputToken keymint.HardwareAuthToken
 			flagSecureInputToken.Challenge, _ = cmd.Flags().GetInt64("secureInputToken-challenge")
 			flagSecureInputToken.UserId, _ = cmd.Flags().GetInt64("secureInputToken-user-id")
 			flagSecureInputToken.AuthenticatorId, _ = cmd.Flags().GetInt64("secureInputToken-authenticator-id")
 			_secureInputToken_authenticator_type, _ := cmd.Flags().GetInt32("secureInputToken-authenticator-type")
-			flagSecureInputToken.AuthenticatorType = keymaster.HardwareAuthenticatorType(_secureInputToken_authenticator_type)
+			flagSecureInputToken.AuthenticatorType = keymint.HardwareAuthenticatorType(_secureInputToken_authenticator_type)
 			flagSecureInputToken.Timestamp.MilliSeconds, _ = cmd.Flags().GetInt64("secureInputToken-timestamp-milli-seconds")
 			if _secureInputToken_mac, _ := cmd.Flags().GetString("secureInputToken-mac"); _secureInputToken_mac != "" {
 				_decoded, _err := hex.DecodeString(_secureInputToken_mac)

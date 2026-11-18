@@ -13,47 +13,75 @@ interfaces:
             - name: appWidgetId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: views
               type:
                 name: RemoteViews
+                binding:
+                    canonical: android.widget.RemoteViews
+                    package: android.widget
+                    type: RemoteViews
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: providerChanged
           transaction_code_offset: 1
           params:
             - name: appWidgetId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: info
               type:
                 name: AppWidgetProviderInfo
+                binding:
+                    canonical: android.appwidget.AppWidgetProviderInfo
+                    package: android.appwidget
+                    type: AppWidgetProviderInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: providersChanged
           transaction_code_offset: 2
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: viewDataChanged
           transaction_code_offset: 3
           params:
             - name: appWidgetId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: viewId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: appWidgetRemoved
           transaction_code_offset: 4
           params:
             - name: appWidgetId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IAppWidgetService
       descriptor: com.android.internal.appwidget.IAppWidgetService
       methods:
@@ -63,78 +91,126 @@ interfaces:
             - name: host
               type:
                 name: IAppWidgetHost
+                binding:
+                    canonical: com.android.internal.appwidget.IAppWidgetHost
+                    package: com.android.internal.appwidget
+                    type: IAppWidgetHost
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: hostId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: appWidgetIds
               type:
                 name: int
+                binding:
+                    canonical: int
                 is_array: true
               direction: in
           return_type:
             name: ParceledListSlice
+            binding:
+                canonical: android.content.pm.ParceledListSlice
+                package: android.content.pm
+                type: ParceledListSlice
         - name: stopListening
           transaction_code_offset: 1
           params:
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: hostId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: allocateAppWidgetId
           transaction_code_offset: 2
           params:
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: hostId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: deleteAppWidgetId
           transaction_code_offset: 3
           params:
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: appWidgetId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: deleteHost
           transaction_code_offset: 4
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: hostId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: deleteAllHosts
           transaction_code_offset: 5
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getAppWidgetViews
           transaction_code_offset: 6
           params:
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: appWidgetId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: RemoteViews
+            binding:
+                canonical: android.widget.RemoteViews
+                package: android.widget
+                type: RemoteViews
           annotations:
             - UnsupportedAppUsage
         - name: getAppWidgetIdsForHost
@@ -143,11 +219,17 @@ interfaces:
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: hostId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: int
+            binding:
+                canonical: int
             is_array: true
         - name: setAppWidgetHidden
           transaction_code_offset: 8
@@ -155,204 +237,332 @@ interfaces:
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: hostId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: createAppWidgetConfigIntentSender
           transaction_code_offset: 9
           params:
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: appWidgetId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: intentFlags
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: IntentSender
+            binding:
+                canonical: android.content.IntentSender
+                package: android.content
+                type: IntentSender
         - name: updateAppWidgetIds
           transaction_code_offset: 10
           params:
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: appWidgetIds
               type:
                 name: int
+                binding:
+                    canonical: int
                 is_array: true
               direction: in
             - name: views
               type:
                 name: RemoteViews
+                binding:
+                    canonical: android.widget.RemoteViews
+                    package: android.widget
+                    type: RemoteViews
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: updateAppWidgetOptions
           transaction_code_offset: 11
           params:
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: appWidgetId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: extras
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getAppWidgetOptions
           transaction_code_offset: 12
           params:
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: appWidgetId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: Bundle
+            binding:
+                canonical: android.os.Bundle
+                package: android.os
+                type: Bundle
         - name: partiallyUpdateAppWidgetIds
           transaction_code_offset: 13
           params:
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: appWidgetIds
               type:
                 name: int
+                binding:
+                    canonical: int
                 is_array: true
               direction: in
             - name: views
               type:
                 name: RemoteViews
+                binding:
+                    canonical: android.widget.RemoteViews
+                    package: android.widget
+                    type: RemoteViews
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: updateAppWidgetProvider
           transaction_code_offset: 14
           params:
             - name: provider
               type:
                 name: ComponentName
+                binding:
+                    canonical: android.content.ComponentName
+                    package: android.content
+                    type: ComponentName
               direction: in
             - name: views
               type:
                 name: RemoteViews
+                binding:
+                    canonical: android.widget.RemoteViews
+                    package: android.widget
+                    type: RemoteViews
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: updateAppWidgetProviderInfo
           transaction_code_offset: 15
           params:
             - name: provider
               type:
                 name: ComponentName
+                binding:
+                    canonical: android.content.ComponentName
+                    package: android.content
+                    type: ComponentName
               direction: in
             - name: metadataKey
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: notifyAppWidgetViewDataChanged
           transaction_code_offset: 16
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: appWidgetIds
               type:
                 name: int
+                binding:
+                    canonical: int
                 is_array: true
               direction: in
             - name: viewId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getInstalledProvidersForProfile
           transaction_code_offset: 17
           params:
             - name: categoryFilter
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: profileId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: ParceledListSlice
+            binding:
+                canonical: android.content.pm.ParceledListSlice
+                package: android.content.pm
+                type: ParceledListSlice
         - name: getAppWidgetInfo
           transaction_code_offset: 18
           params:
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: appWidgetId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: AppWidgetProviderInfo
+            binding:
+                canonical: android.appwidget.AppWidgetProviderInfo
+                package: android.appwidget
+                type: AppWidgetProviderInfo
         - name: hasBindAppWidgetPermission
           transaction_code_offset: 19
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: setBindAppWidgetPermission
           transaction_code_offset: 20
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: permission
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: bindAppWidgetId
           transaction_code_offset: 21
           params:
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: appWidgetId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: providerProfileId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: providerComponent
               type:
                 name: ComponentName
+                binding:
+                    canonical: android.content.ComponentName
+                    package: android.content
+                    type: ComponentName
               direction: in
             - name: options
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
           annotations:
             - UnsupportedAppUsage
         - name: bindRemoteViewsService
@@ -361,27 +571,49 @@ interfaces:
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: appWidgetId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: intent
               type:
                 name: Intent
+                binding:
+                    canonical: android.content.Intent
+                    package: android.content
+                    type: Intent
               direction: in
             - name: caller
               type:
                 name: IApplicationThread
+                binding:
+                    canonical: android.app.IApplicationThread
+                    package: android.app
+                    type: IApplicationThread
             - name: token
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
             - name: connection
               type:
                 name: IServiceConnection
+                binding:
+                    canonical: android.app.IServiceConnection
+                    package: android.app
+                    type: IServiceConnection
             - name: flags
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
           annotations:
             - UnsupportedAppUsage
         - name: notifyProviderInheritance
@@ -390,19 +622,31 @@ interfaces:
             - name: componentNames
               type:
                 name: ComponentName
+                binding:
+                    canonical: android.content.ComponentName
+                    package: android.content
+                    type: ComponentName
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getAppWidgetIds
           transaction_code_offset: 24
           params:
             - name: providerComponent
               type:
                 name: ComponentName
+                binding:
+                    canonical: android.content.ComponentName
+                    package: android.content
+                    type: ComponentName
               direction: in
           return_type:
             name: int
+            binding:
+                canonical: int
             is_array: true
           annotations:
             - UnsupportedAppUsage
@@ -412,35 +656,59 @@ interfaces:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: requestPinAppWidget
           transaction_code_offset: 26
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: providerComponent
               type:
                 name: ComponentName
+                binding:
+                    canonical: android.content.ComponentName
+                    package: android.content
+                    type: ComponentName
               direction: in
             - name: extras
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
             - name: resultIntent
               type:
                 name: IntentSender
+                binding:
+                    canonical: android.content.IntentSender
+                    package: android.content
+                    type: IntentSender
               direction: in
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: isRequestPinAppWidgetSupported
           transaction_code_offset: 27
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: noteAppWidgetTapped
           transaction_code_offset: 28
           oneway: true
@@ -448,51 +716,83 @@ interfaces:
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: appWidgetId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setWidgetPreview
           transaction_code_offset: 29
           params:
             - name: providerComponent
               type:
                 name: ComponentName
+                binding:
+                    canonical: android.content.ComponentName
+                    package: android.content
+                    type: ComponentName
               direction: in
             - name: widgetCategories
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: preview
               type:
                 name: RemoteViews
+                binding:
+                    canonical: android.widget.RemoteViews
+                    package: android.widget
+                    type: RemoteViews
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getWidgetPreview
           transaction_code_offset: 30
           params:
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: providerComponent
               type:
                 name: ComponentName
+                binding:
+                    canonical: android.content.ComponentName
+                    package: android.content
+                    type: ComponentName
               direction: in
             - name: profileId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: widgetCategory
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: RemoteViews
+            binding:
+                canonical: android.widget.RemoteViews
+                package: android.widget
+                type: RemoteViews
           annotations:
             - nullable
         - name: removeWidgetPreview
@@ -501,10 +801,18 @@ interfaces:
             - name: providerComponent
               type:
                 name: ComponentName
+                binding:
+                    canonical: android.content.ComponentName
+                    package: android.content
+                    type: ComponentName
               direction: in
             - name: widgetCategories
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void

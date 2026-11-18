@@ -1,6 +1,7 @@
 package usb
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -19,6 +20,7 @@ type ParcelableUsbPort struct {
 var _ parcel.Parcelable = (*ParcelableUsbPort)(nil)
 
 func (s *ParcelableUsbPort) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteString16(s.Id)

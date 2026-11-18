@@ -12,33 +12,59 @@ interfaces:
             - name: request
               type:
                 name: AmbientContextEventRequest
+                binding:
+                    canonical: android.app.ambientcontext.AmbientContextEventRequest
+                    package: android.app.ambientcontext
+                    type: AmbientContextEventRequest
               direction: in
             - name: resultPendingIntent
               type:
                 name: PendingIntent
+                binding:
+                    canonical: android.app.PendingIntent
+                    package: android.app
+                    type: PendingIntent
               direction: in
             - name: statusCallback
               type:
                 name: RemoteCallback
+                binding:
+                    canonical: android.os.RemoteCallback
+                    package: android.os
+                    type: RemoteCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: registerObserverWithCallback
           transaction_code_offset: 1
           params:
             - name: request
               type:
                 name: AmbientContextEventRequest
+                binding:
+                    canonical: android.app.ambientcontext.AmbientContextEventRequest
+                    package: android.app.ambientcontext
+                    type: AmbientContextEventRequest
               direction: in
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: observer
               type:
                 name: IAmbientContextObserver
+                binding:
+                    canonical: android.app.ambientcontext.IAmbientContextObserver
+                    package: android.app.ambientcontext
+                    type: IAmbientContextObserver
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - JavaPassthrough
         - name: unregisterObserver
@@ -47,9 +73,13 @@ interfaces:
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: queryServiceStatus
@@ -58,32 +88,48 @@ interfaces:
             - name: eventTypes
               type:
                 name: int
+                binding:
+                    canonical: int
                 is_array: true
               direction: in
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: statusCallback
               type:
                 name: RemoteCallback
+                binding:
+                    canonical: android.os.RemoteCallback
+                    package: android.os
+                    type: RemoteCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: startConsentActivity
           transaction_code_offset: 4
           params:
             - name: eventTypes
               type:
                 name: int
+                binding:
+                    canonical: int
                 is_array: true
               direction: in
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IAmbientContextObserver
       descriptor: android.app.ambientcontext.IAmbientContextObserver
       oneway: true
@@ -94,20 +140,32 @@ interfaces:
             - name: events
               type:
                 name: List
+                binding:
+                    canonical: List
                 type_args:
                     - name: AmbientContextEvent
+                      binding:
+                        canonical: android.app.ambientcontext.AmbientContextEvent
+                        package: android.app.ambientcontext
+                        type: AmbientContextEvent
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onRegistrationComplete
           transaction_code_offset: 1
           params:
             - name: statusCode
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
 parcelables:
     - name: AmbientContextEvent
       java_wire_format:

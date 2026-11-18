@@ -1,6 +1,7 @@
 package view
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -26,6 +27,7 @@ type KeyEvent struct {
 var _ parcel.Parcelable = (*KeyEvent)(nil)
 
 func (s *KeyEvent) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.ParcelTokenKeyEvent)

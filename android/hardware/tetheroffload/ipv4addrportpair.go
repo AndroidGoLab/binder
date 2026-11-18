@@ -1,6 +1,7 @@
 package tetheroffload
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type IPv4AddrPortPair struct {
 var _ parcel.Parcelable = (*IPv4AddrPortPair)(nil)
 
 func (s *IPv4AddrPortPair) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

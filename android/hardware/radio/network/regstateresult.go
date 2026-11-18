@@ -1,6 +1,7 @@
 package network
 
 import (
+	"context"
 	radio "github.com/AndroidGoLab/binder/android/hardware/radio"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -19,6 +20,7 @@ type RegStateResult struct {
 var _ parcel.Parcelable = (*RegStateResult)(nil)
 
 func (s *RegStateResult) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -26,12 +28,12 @@ func (s *RegStateResult) MarshalParcel(
 	p.WriteInt32(int32(s.Rat))
 	p.WriteInt32(int32(s.ReasonForDenial))
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.CellIdentity.MarshalParcel(p); _err != nil {
+	if _err := s.CellIdentity.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteString16(s.RegisteredPlmn)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.AccessTechnologySpecificInfo.MarshalParcel(p); _err != nil {
+	if _err := s.AccessTechnologySpecificInfo.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 

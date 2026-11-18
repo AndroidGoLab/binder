@@ -1,6 +1,7 @@
 package common
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,6 +16,7 @@ type MicrophoneInfoSensitivity struct {
 var _ parcel.Parcelable = (*MicrophoneInfoSensitivity)(nil)
 
 func (s *MicrophoneInfoSensitivity) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

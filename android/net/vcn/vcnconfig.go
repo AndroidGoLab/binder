@@ -1,6 +1,7 @@
 package vcn
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -12,6 +13,7 @@ type VcnConfig struct {
 var _ parcel.Parcelable = (*VcnConfig)(nil)
 
 func (s *VcnConfig) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(0) // null ToPersistableBundle()

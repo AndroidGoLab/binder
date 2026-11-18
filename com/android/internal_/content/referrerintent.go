@@ -1,6 +1,7 @@
 package content
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -13,11 +14,14 @@ type ReferrerIntent struct {
 var _ parcel.Parcelable = (*ReferrerIntent)(nil)
 
 func (s *ReferrerIntent) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(-1) // null Super
 	p.WriteString16(s.Referrer)
-	p.WriteNullStrongBinder() // null CallerToken
+	if _err := p.WriteBinderReference(ctx, parcel.BinderReference{}); _err != nil {
+		return _err
+	}
 	return nil
 }
 

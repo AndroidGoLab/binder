@@ -1,6 +1,9 @@
 package vcn
 
 import (
+	"context"
+	"fmt"
+	net "github.com/AndroidGoLab/binder/android/net"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -8,15 +11,20 @@ import (
 
 type VcnNetworkPolicyResult struct {
 	IsTearDownRequested bool
+	NetworkCapabilities *net.NetworkCapabilities
 }
 
 var _ parcel.Parcelable = (*VcnNetworkPolicyResult)(nil)
 
 func (s *VcnNetworkPolicyResult) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteBool(s.IsTearDownRequested)
-	p.WriteInt32(0) // null NetworkCapabilities
+	if s.NetworkCapabilities != nil {
+		return fmt.Errorf("android.net.NetworkCapabilities VcnNetworkPolicyResult.NetworkCapabilities: %w", parcel.ErrIncompleteCodec)
+	}
+	p.WriteInt32(0)
 	return nil
 }
 
@@ -29,13 +37,17 @@ func (s *VcnNetworkPolicyResult) UnmarshalParcel(
 		return _err
 	}
 	{
-		_opaqueFlag, _opaqueErr := p.ReadInt32()
-		if _opaqueErr != nil {
-			return _opaqueErr
+		if p.Len()-p.Position() < 4 {
+			return fmt.Errorf("android.net.NetworkCapabilities VcnNetworkPolicyResult.NetworkCapabilities: missing marker: %w", parcel.ErrIncompleteCodec)
 		}
-		if _opaqueFlag != 0 {
-			return nil // non-null NetworkCapabilities: cannot skip unknown-size typed object
+		_present, _err := p.ReadInt32()
+		if _err != nil {
+			return _err
+		}
+		if _present != 0 {
+			return fmt.Errorf("android.net.NetworkCapabilities VcnNetworkPolicyResult.NetworkCapabilities: %w", parcel.ErrIncompleteCodec)
 		}
 	}
+	s.NetworkCapabilities = nil
 	return nil
 }

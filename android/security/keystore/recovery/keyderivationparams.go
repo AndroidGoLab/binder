@@ -1,6 +1,7 @@
 package recovery
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type KeyDerivationParams struct {
 var _ parcel.Parcelable = (*KeyDerivationParams)(nil)
 
 func (s *KeyDerivationParams) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.Algorithm)

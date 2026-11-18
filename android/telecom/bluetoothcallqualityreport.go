@@ -1,6 +1,7 @@
 package telecom
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -19,6 +20,7 @@ type BluetoothCallQualityReport struct {
 var _ parcel.Parcelable = (*BluetoothCallQualityReport)(nil)
 
 func (s *BluetoothCallQualityReport) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt64(s.SentTimestampMillis)

@@ -1,6 +1,7 @@
 package window
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -12,6 +13,7 @@ type BackAnimationAdapter struct {
 var _ parcel.Parcelable = (*BackAnimationAdapter)(nil)
 
 func (s *BackAnimationAdapter) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(-1) // null Runner

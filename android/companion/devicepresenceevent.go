@@ -1,6 +1,7 @@
 package companion
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type DevicePresenceEvent struct {
 var _ parcel.Parcelable = (*DevicePresenceEvent)(nil)
 
 func (s *DevicePresenceEvent) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.AssociationId)

@@ -76,6 +76,7 @@ func (p *InputFilterProxy) IsEnabled(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -92,7 +93,7 @@ func (p *InputFilterProxy) NotifyKey(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := event.MarshalParcel(_data); _err != nil {
+		if _err := event.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -101,7 +102,7 @@ func (p *InputFilterProxy) NotifyKey(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := event.MarshalParcel(_data); _err != nil {
+				if _err := event.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -144,7 +145,7 @@ func (p *InputFilterProxy) NotifyInputDevicesChanged(
 			_data.WriteInt32(int32(len(deviceInfos)))
 			for _, _item := range deviceInfos {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -160,7 +161,7 @@ func (p *InputFilterProxy) NotifyInputDevicesChanged(
 					_data.WriteInt32(int32(len(deviceInfos)))
 					for _, _item := range deviceInfos {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -200,7 +201,7 @@ func (p *InputFilterProxy) NotifyConfigurationChanged(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := config.MarshalParcel(_data); _err != nil {
+		if _err := config.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -209,7 +210,7 @@ func (p *InputFilterProxy) NotifyConfigurationChanged(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := config.MarshalParcel(_data); _err != nil {
+				if _err := config.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}

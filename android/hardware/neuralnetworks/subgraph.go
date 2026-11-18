@@ -1,6 +1,7 @@
 package neuralnetworks
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -16,6 +17,7 @@ type Subgraph struct {
 var _ parcel.Parcelable = (*Subgraph)(nil)
 
 func (s *Subgraph) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -25,7 +27,7 @@ func (s *Subgraph) MarshalParcel(
 		p.WriteInt32(int32(len(s.Operands)))
 		for _, _item := range s.Operands {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}
@@ -36,7 +38,7 @@ func (s *Subgraph) MarshalParcel(
 		p.WriteInt32(int32(len(s.Operations)))
 		for _, _item := range s.Operations {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}

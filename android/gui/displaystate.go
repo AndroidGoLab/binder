@@ -1,6 +1,7 @@
 package gui
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,13 +16,14 @@ type DisplayState struct {
 var _ parcel.Parcelable = (*DisplayState)(nil)
 
 func (s *DisplayState) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(s.LayerStack)
 	p.WriteInt32(int32(s.Orientation))
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.LayerStackSpaceRect.MarshalParcel(p); _err != nil {
+	if _err := s.LayerStackSpaceRect.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 

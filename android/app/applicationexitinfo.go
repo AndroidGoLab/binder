@@ -1,6 +1,7 @@
 package app
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -27,6 +28,7 @@ type ApplicationExitInfo struct {
 var _ parcel.Parcelable = (*ApplicationExitInfo)(nil)
 
 func (s *ApplicationExitInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.Pid)
@@ -44,9 +46,13 @@ func (s *ApplicationExitInfo) MarshalParcel(
 	p.WriteInt64(s.Rss)
 	p.WriteInt64(s.Timestamp)
 	p.WriteString16(s.Description)
-	p.WriteInt32(-1)          // null State
-	p.WriteNullStrongBinder() // null AsBinder()
-	p.WriteNullStrongBinder() // null AsBinder()
+	p.WriteInt32(-1) // null State
+	if _err := p.WriteBinderReference(ctx, parcel.BinderReference{}); _err != nil {
+		return _err
+	}
+	if _err := p.WriteBinderReference(ctx, parcel.BinderReference{}); _err != nil {
+		return _err
+	}
 	return nil
 }
 

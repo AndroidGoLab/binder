@@ -1,6 +1,7 @@
 package view
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -13,6 +14,7 @@ type MotionEvent struct {
 var _ parcel.Parcelable = (*MotionEvent)(nil)
 
 func (s *MotionEvent) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.ParcelTokenMotionEvent)

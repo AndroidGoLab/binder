@@ -1,8 +1,9 @@
 package telecom
 
 import (
-	content "github.com/AndroidGoLab/binder/android/content"
-	location "github.com/AndroidGoLab/binder/android/location"
+	"context"
+	types "github.com/AndroidGoLab/binder/android/content/types"
+	locationTypes "github.com/AndroidGoLab/binder/android/location/types"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -10,18 +11,19 @@ import (
 
 type StreamingCall struct {
 	State         int32
-	ComponentName *content.ComponentName
-	Address       *location.Address
+	ComponentName *types.ComponentName
+	Address       *locationTypes.Address
 }
 
 var _ parcel.Parcelable = (*StreamingCall)(nil)
 
 func (s *StreamingCall) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	if s.ComponentName != nil {
 		p.WriteInt32(1)
-		if _err := s.ComponentName.MarshalParcel(p); _err != nil {
+		if _err := s.ComponentName.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {
@@ -30,7 +32,7 @@ func (s *StreamingCall) MarshalParcel(
 	p.WriteInt32(-1) // null DisplayName
 	if s.Address != nil {
 		p.WriteInt32(1)
-		if _err := s.Address.MarshalParcel(p); _err != nil {
+		if _err := s.Address.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {
@@ -50,7 +52,7 @@ func (s *StreamingCall) UnmarshalParcel(
 			return _err
 		}
 		if _flag != 0 {
-			s.ComponentName = &content.ComponentName{}
+			s.ComponentName = &types.ComponentName{}
 			if _err = s.ComponentName.UnmarshalParcel(p); _err != nil {
 				return _err
 			}

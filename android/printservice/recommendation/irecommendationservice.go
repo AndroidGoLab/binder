@@ -45,6 +45,10 @@ func (p *RecommendationServiceProxy) RegisterCallbacks(
 	callbacks IRecommendationServiceCallbacks,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIRecommendationService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRecommendationService, MethodIRecommendationServiceRegisterCallbacks)
@@ -52,13 +56,17 @@ func (p *RecommendationServiceProxy) RegisterCallbacks(
 		"Landroid/printservice/recommendation/IRecommendationServiceCallbacks;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, callbacks.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callbacks), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, callbacks.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callbacks), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -98,11 +106,13 @@ func (s *RecommendationServiceStub) OnTransaction(
 	case TransactionIRecommendationServiceRegisterCallbacks:
 		var _arg_callbacks IRecommendationServiceCallbacks
 		{
-			_callbacksHandle, _err := _data.ReadStrongBinder()
+			_callbacksBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callbacks = NewRecommendationServiceCallbacksProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbacksHandle))
+			if _callbacksBinder != nil {
+				_arg_callbacks = NewRecommendationServiceCallbacksProxy(_callbacksBinder)
+			}
 		}
 		_err := s.Impl.RegisterCallbacks(ctx, _arg_callbacks)
 		return nil, _err

@@ -1,6 +1,7 @@
 package ims
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -17,6 +18,7 @@ type ImsSuppServiceNotification struct {
 var _ parcel.Parcelable = (*ImsSuppServiceNotification)(nil)
 
 func (s *ImsSuppServiceNotification) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.NotificationType)

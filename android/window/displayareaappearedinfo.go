@@ -1,6 +1,7 @@
 package window
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -13,11 +14,12 @@ type DisplayAreaAppearedInfo struct {
 var _ parcel.Parcelable = (*DisplayAreaAppearedInfo)(nil)
 
 func (s *DisplayAreaAppearedInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	if s.DisplayAreaInfo != nil {
 		p.WriteInt32(1)
-		if _err := s.DisplayAreaInfo.MarshalParcel(p); _err != nil {
+		if _err := s.DisplayAreaInfo.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {

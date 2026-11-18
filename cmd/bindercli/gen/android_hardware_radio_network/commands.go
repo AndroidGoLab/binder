@@ -2840,6 +2840,8 @@ func newCmdAndroidHardwareRadioNetworkIRadioNetworkIndication_BarringInfoChanged
 			flagType_ := radio.RadioIndicationType(flagType_Raw)
 
 			var flagCellIdentity network.CellIdentity
+			_cellIdentity_tag, _ := cmd.Flags().GetInt32("cellIdentity-tag")
+			flagCellIdentity.Tag = network.CellIdentityTag(_cellIdentity_tag)
 			flagCellIdentity.Noinit, _ = cmd.Flags().GetBool("cellIdentity-noinit")
 			flagCellIdentity.Gsm.Mcc, _ = cmd.Flags().GetString("cellIdentity-gsm-mcc")
 			flagCellIdentity.Gsm.Mnc, _ = cmd.Flags().GetString("cellIdentity-gsm-mnc")
@@ -2962,6 +2964,7 @@ func newCmdAndroidHardwareRadioNetworkIRadioNetworkIndication_BarringInfoChanged
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 	cmd.Flags().Int32("type_", 0, "type_ (RadioIndicationType enum)")
 	_ = cmd.MarkFlagRequired("type_")
+	cmd.Flags().Int32("cellIdentity-tag", 0, "cellIdentity.Tag (enum)")
 	cmd.Flags().Bool("cellIdentity-noinit", false, "cellIdentity.Noinit (bool)")
 	cmd.Flags().String("cellIdentity-gsm-mcc", "", "cellIdentity-gsm.Mcc (string)")
 	cmd.Flags().String("cellIdentity-gsm-mnc", "", "cellIdentity-gsm.Mnc (string)")
@@ -3684,6 +3687,8 @@ func newCmdAndroidHardwareRadioNetworkIRadioNetworkIndication_RegistrationFailed
 			flagType_ := radio.RadioIndicationType(flagType_Raw)
 
 			var flagCellIdentity network.CellIdentity
+			_cellIdentity_tag, _ := cmd.Flags().GetInt32("cellIdentity-tag")
+			flagCellIdentity.Tag = network.CellIdentityTag(_cellIdentity_tag)
 			flagCellIdentity.Noinit, _ = cmd.Flags().GetBool("cellIdentity-noinit")
 			flagCellIdentity.Gsm.Mcc, _ = cmd.Flags().GetString("cellIdentity-gsm-mcc")
 			flagCellIdentity.Gsm.Mnc, _ = cmd.Flags().GetString("cellIdentity-gsm-mnc")
@@ -3815,6 +3820,7 @@ func newCmdAndroidHardwareRadioNetworkIRadioNetworkIndication_RegistrationFailed
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 	cmd.Flags().Int32("type_", 0, "type_ (RadioIndicationType enum)")
 	_ = cmd.MarkFlagRequired("type_")
+	cmd.Flags().Int32("cellIdentity-tag", 0, "cellIdentity.Tag (enum)")
 	cmd.Flags().Bool("cellIdentity-noinit", false, "cellIdentity.Noinit (bool)")
 	cmd.Flags().String("cellIdentity-gsm-mcc", "", "cellIdentity-gsm.Mcc (string)")
 	cmd.Flags().String("cellIdentity-gsm-mnc", "", "cellIdentity-gsm.Mnc (string)")
@@ -4619,6 +4625,8 @@ func newCmdAndroidHardwareRadioNetworkIRadioNetworkResponse_GetBarringInfoRespon
 			flagInfo.Error = radio.RadioError(_info_error)
 
 			var flagCellIdentity network.CellIdentity
+			_cellIdentity_tag, _ := cmd.Flags().GetInt32("cellIdentity-tag")
+			flagCellIdentity.Tag = network.CellIdentityTag(_cellIdentity_tag)
 			flagCellIdentity.Noinit, _ = cmd.Flags().GetBool("cellIdentity-noinit")
 			flagCellIdentity.Gsm.Mcc, _ = cmd.Flags().GetString("cellIdentity-gsm-mcc")
 			flagCellIdentity.Gsm.Mnc, _ = cmd.Flags().GetString("cellIdentity-gsm-mnc")
@@ -4742,6 +4750,7 @@ func newCmdAndroidHardwareRadioNetworkIRadioNetworkResponse_GetBarringInfoRespon
 	cmd.Flags().Int32("info-type", 0, "info.Type (enum)")
 	cmd.Flags().Int32("info-serial", 0, "info.Serial (int32)")
 	cmd.Flags().Int32("info-error", 0, "info.Error (enum)")
+	cmd.Flags().Int32("cellIdentity-tag", 0, "cellIdentity.Tag (enum)")
 	cmd.Flags().Bool("cellIdentity-noinit", false, "cellIdentity.Noinit (bool)")
 	cmd.Flags().String("cellIdentity-gsm-mcc", "", "cellIdentity-gsm.Mcc (string)")
 	cmd.Flags().String("cellIdentity-gsm-mnc", "", "cellIdentity-gsm.Mnc (string)")
@@ -4992,6 +5001,8 @@ func newCmdAndroidHardwareRadioNetworkIRadioNetworkResponse_GetDataRegistrationS
 			flagDataRegResponse.Rat = radio.RadioTechnology(_dataRegResponse_rat)
 			_dataRegResponse_reason_for_denial, _ := cmd.Flags().GetInt32("dataRegResponse-reason-for-denial")
 			flagDataRegResponse.ReasonForDenial = network.RegistrationFailCause(_dataRegResponse_reason_for_denial)
+			_dataRegResponse_cell_identity_tag, _ := cmd.Flags().GetInt32("dataRegResponse-cell-identity-tag")
+			flagDataRegResponse.CellIdentity.Tag = network.CellIdentityTag(_dataRegResponse_cell_identity_tag)
 			flagDataRegResponse.CellIdentity.Noinit, _ = cmd.Flags().GetBool("dataRegResponse-cell-identity-noinit")
 			flagDataRegResponse.CellIdentity.Gsm.Mcc, _ = cmd.Flags().GetString("dataRegResponse-cell-identity-gsm-mcc")
 			flagDataRegResponse.CellIdentity.Gsm.Mnc, _ = cmd.Flags().GetString("dataRegResponse-cell-identity-gsm-mnc")
@@ -5088,6 +5099,8 @@ func newCmdAndroidHardwareRadioNetworkIRadioNetworkResponse_GetDataRegistrationS
 				}
 			}
 			flagDataRegResponse.RegisteredPlmn, _ = cmd.Flags().GetString("dataRegResponse-registered-plmn")
+			_dataRegResponse_access_technology_specific_info_tag, _ := cmd.Flags().GetInt32("dataRegResponse-access-technology-specific-info-tag")
+			flagDataRegResponse.AccessTechnologySpecificInfo.Tag = network.AccessTechnologySpecificInfoTag(_dataRegResponse_access_technology_specific_info_tag)
 			flagDataRegResponse.AccessTechnologySpecificInfo.Noinit, _ = cmd.Flags().GetBool("dataRegResponse-access-technology-specific-info-noinit")
 			flagDataRegResponse.AccessTechnologySpecificInfo.CdmaInfo.CssSupported, _ = cmd.Flags().GetBool("dataRegResponse-access-technology-specific-info-cdma-info-css-supported")
 			flagDataRegResponse.AccessTechnologySpecificInfo.CdmaInfo.RoamingIndicator, _ = cmd.Flags().GetInt32("dataRegResponse-access-technology-specific-info-cdma-info-roaming-indicator")
@@ -5098,11 +5111,8 @@ func newCmdAndroidHardwareRadioNetworkIRadioNetworkResponse_GetDataRegistrationS
 			flagDataRegResponse.AccessTechnologySpecificInfo.EutranInfo.NrIndicators.IsEndcAvailable, _ = cmd.Flags().GetBool("dataRegResponse-access-technology-specific-info-eutran-info-nr-indicators-is-endc-available")
 			flagDataRegResponse.AccessTechnologySpecificInfo.EutranInfo.NrIndicators.IsDcNrRestricted, _ = cmd.Flags().GetBool("dataRegResponse-access-technology-specific-info-eutran-info-nr-indicators-is-dc-nr-restricted")
 			flagDataRegResponse.AccessTechnologySpecificInfo.EutranInfo.NrIndicators.IsNrAvailable, _ = cmd.Flags().GetBool("dataRegResponse-access-technology-specific-info-eutran-info-nr-indicators-is-nr-available")
-			if _dataRegResponse_access_technology_specific_info_eutran_info_lte_attach_result_type, _ := cmd.Flags().GetString("dataRegResponse-access-technology-specific-info-eutran-info-lte-attach-result-type"); _dataRegResponse_access_technology_specific_info_eutran_info_lte_attach_result_type != "" {
-				if _err := json.Unmarshal([]byte(_dataRegResponse_access_technology_specific_info_eutran_info_lte_attach_result_type), &flagDataRegResponse.AccessTechnologySpecificInfo.EutranInfo.LteAttachResultType); _err != nil {
-					return fmt.Errorf("invalid JSON for dataRegResponse-access-technology-specific-info-eutran-info-lte-attach-result-type: %w", _err)
-				}
-			}
+			_dataRegResponse_access_technology_specific_info_eutran_info_lte_attach_result_type, _ := cmd.Flags().GetInt32("dataRegResponse-access-technology-specific-info-eutran-info-lte-attach-result-type")
+			flagDataRegResponse.AccessTechnologySpecificInfo.EutranInfo.LteAttachResultType = network.EutranRegistrationInfoAttachResultType(_dataRegResponse_access_technology_specific_info_eutran_info_lte_attach_result_type)
 			flagDataRegResponse.AccessTechnologySpecificInfo.EutranInfo.ExtraInfo, _ = cmd.Flags().GetInt32("dataRegResponse-access-technology-specific-info-eutran-info-extra-info")
 			flagDataRegResponse.AccessTechnologySpecificInfo.NgranNrVopsInfo.VopsSupported, _ = cmd.Flags().GetUint8("dataRegResponse-access-technology-specific-info-ngran-nr-vops-info-vops-supported")
 			flagDataRegResponse.AccessTechnologySpecificInfo.NgranNrVopsInfo.EmcSupported, _ = cmd.Flags().GetUint8("dataRegResponse-access-technology-specific-info-ngran-nr-vops-info-emc-supported")
@@ -5128,6 +5138,7 @@ func newCmdAndroidHardwareRadioNetworkIRadioNetworkResponse_GetDataRegistrationS
 	cmd.Flags().Int32("dataRegResponse-reg-state", 0, "dataRegResponse.RegState (enum)")
 	cmd.Flags().Int32("dataRegResponse-rat", 0, "dataRegResponse.Rat (enum)")
 	cmd.Flags().Int32("dataRegResponse-reason-for-denial", 0, "dataRegResponse.ReasonForDenial (enum)")
+	cmd.Flags().Int32("dataRegResponse-cell-identity-tag", 0, "dataRegResponse-cell-identity.Tag (enum)")
 	cmd.Flags().Bool("dataRegResponse-cell-identity-noinit", false, "dataRegResponse-cell-identity.Noinit (bool)")
 	cmd.Flags().String("dataRegResponse-cell-identity-gsm-mcc", "", "dataRegResponse-cell-identity-gsm.Mcc (string)")
 	cmd.Flags().String("dataRegResponse-cell-identity-gsm-mnc", "", "dataRegResponse-cell-identity-gsm.Mnc (string)")
@@ -5206,6 +5217,7 @@ func newCmdAndroidHardwareRadioNetworkIRadioNetworkResponse_GetDataRegistrationS
 	cmd.Flags().String("dataRegResponse-cell-identity-nr-additional-plmns", "", "dataRegResponse-cell-identity-nr.AdditionalPlmns (comma-separated)")
 	cmd.Flags().String("dataRegResponse-cell-identity-nr-bands", "", "dataRegResponse-cell-identity-nr.Bands (JSON)")
 	cmd.Flags().String("dataRegResponse-registered-plmn", "", "dataRegResponse.RegisteredPlmn (string)")
+	cmd.Flags().Int32("dataRegResponse-access-technology-specific-info-tag", 0, "dataRegResponse-access-technology-specific-info.Tag (enum)")
 	cmd.Flags().Bool("dataRegResponse-access-technology-specific-info-noinit", false, "dataRegResponse-access-technology-specific-info.Noinit (bool)")
 	cmd.Flags().Bool("dataRegResponse-access-technology-specific-info-cdma-info-css-supported", false, "dataRegResponse-access-technology-specific-info-cdma-info.CssSupported (bool)")
 	cmd.Flags().Int32("dataRegResponse-access-technology-specific-info-cdma-info-roaming-indicator", 0, "dataRegResponse-access-technology-specific-info-cdma-info.RoamingIndicator (int32)")
@@ -5216,7 +5228,7 @@ func newCmdAndroidHardwareRadioNetworkIRadioNetworkResponse_GetDataRegistrationS
 	cmd.Flags().Bool("dataRegResponse-access-technology-specific-info-eutran-info-nr-indicators-is-endc-available", false, "dataRegResponse-access-technology-specific-info-eutran-info-nr-indicators.IsEndcAvailable (bool)")
 	cmd.Flags().Bool("dataRegResponse-access-technology-specific-info-eutran-info-nr-indicators-is-dc-nr-restricted", false, "dataRegResponse-access-technology-specific-info-eutran-info-nr-indicators.IsDcNrRestricted (bool)")
 	cmd.Flags().Bool("dataRegResponse-access-technology-specific-info-eutran-info-nr-indicators-is-nr-available", false, "dataRegResponse-access-technology-specific-info-eutran-info-nr-indicators.IsNrAvailable (bool)")
-	cmd.Flags().String("dataRegResponse-access-technology-specific-info-eutran-info-lte-attach-result-type", "", "dataRegResponse-access-technology-specific-info-eutran-info.LteAttachResultType (JSON)")
+	cmd.Flags().Int32("dataRegResponse-access-technology-specific-info-eutran-info-lte-attach-result-type", 0, "dataRegResponse-access-technology-specific-info-eutran-info.LteAttachResultType (enum)")
 	cmd.Flags().Int32("dataRegResponse-access-technology-specific-info-eutran-info-extra-info", 0, "dataRegResponse-access-technology-specific-info-eutran-info.ExtraInfo (int32)")
 	cmd.Flags().Uint8("dataRegResponse-access-technology-specific-info-ngran-nr-vops-info-vops-supported", 0, "dataRegResponse-access-technology-specific-info-ngran-nr-vops-info.VopsSupported (byte)")
 	cmd.Flags().Uint8("dataRegResponse-access-technology-specific-info-ngran-nr-vops-info-emc-supported", 0, "dataRegResponse-access-technology-specific-info-ngran-nr-vops-info.EmcSupported (byte)")
@@ -5718,6 +5730,8 @@ func newCmdAndroidHardwareRadioNetworkIRadioNetworkResponse_GetVoiceRegistration
 			flagVoiceRegResponse.Rat = radio.RadioTechnology(_voiceRegResponse_rat)
 			_voiceRegResponse_reason_for_denial, _ := cmd.Flags().GetInt32("voiceRegResponse-reason-for-denial")
 			flagVoiceRegResponse.ReasonForDenial = network.RegistrationFailCause(_voiceRegResponse_reason_for_denial)
+			_voiceRegResponse_cell_identity_tag, _ := cmd.Flags().GetInt32("voiceRegResponse-cell-identity-tag")
+			flagVoiceRegResponse.CellIdentity.Tag = network.CellIdentityTag(_voiceRegResponse_cell_identity_tag)
 			flagVoiceRegResponse.CellIdentity.Noinit, _ = cmd.Flags().GetBool("voiceRegResponse-cell-identity-noinit")
 			flagVoiceRegResponse.CellIdentity.Gsm.Mcc, _ = cmd.Flags().GetString("voiceRegResponse-cell-identity-gsm-mcc")
 			flagVoiceRegResponse.CellIdentity.Gsm.Mnc, _ = cmd.Flags().GetString("voiceRegResponse-cell-identity-gsm-mnc")
@@ -5814,6 +5828,8 @@ func newCmdAndroidHardwareRadioNetworkIRadioNetworkResponse_GetVoiceRegistration
 				}
 			}
 			flagVoiceRegResponse.RegisteredPlmn, _ = cmd.Flags().GetString("voiceRegResponse-registered-plmn")
+			_voiceRegResponse_access_technology_specific_info_tag, _ := cmd.Flags().GetInt32("voiceRegResponse-access-technology-specific-info-tag")
+			flagVoiceRegResponse.AccessTechnologySpecificInfo.Tag = network.AccessTechnologySpecificInfoTag(_voiceRegResponse_access_technology_specific_info_tag)
 			flagVoiceRegResponse.AccessTechnologySpecificInfo.Noinit, _ = cmd.Flags().GetBool("voiceRegResponse-access-technology-specific-info-noinit")
 			flagVoiceRegResponse.AccessTechnologySpecificInfo.CdmaInfo.CssSupported, _ = cmd.Flags().GetBool("voiceRegResponse-access-technology-specific-info-cdma-info-css-supported")
 			flagVoiceRegResponse.AccessTechnologySpecificInfo.CdmaInfo.RoamingIndicator, _ = cmd.Flags().GetInt32("voiceRegResponse-access-technology-specific-info-cdma-info-roaming-indicator")
@@ -5824,11 +5840,8 @@ func newCmdAndroidHardwareRadioNetworkIRadioNetworkResponse_GetVoiceRegistration
 			flagVoiceRegResponse.AccessTechnologySpecificInfo.EutranInfo.NrIndicators.IsEndcAvailable, _ = cmd.Flags().GetBool("voiceRegResponse-access-technology-specific-info-eutran-info-nr-indicators-is-endc-available")
 			flagVoiceRegResponse.AccessTechnologySpecificInfo.EutranInfo.NrIndicators.IsDcNrRestricted, _ = cmd.Flags().GetBool("voiceRegResponse-access-technology-specific-info-eutran-info-nr-indicators-is-dc-nr-restricted")
 			flagVoiceRegResponse.AccessTechnologySpecificInfo.EutranInfo.NrIndicators.IsNrAvailable, _ = cmd.Flags().GetBool("voiceRegResponse-access-technology-specific-info-eutran-info-nr-indicators-is-nr-available")
-			if _voiceRegResponse_access_technology_specific_info_eutran_info_lte_attach_result_type, _ := cmd.Flags().GetString("voiceRegResponse-access-technology-specific-info-eutran-info-lte-attach-result-type"); _voiceRegResponse_access_technology_specific_info_eutran_info_lte_attach_result_type != "" {
-				if _err := json.Unmarshal([]byte(_voiceRegResponse_access_technology_specific_info_eutran_info_lte_attach_result_type), &flagVoiceRegResponse.AccessTechnologySpecificInfo.EutranInfo.LteAttachResultType); _err != nil {
-					return fmt.Errorf("invalid JSON for voiceRegResponse-access-technology-specific-info-eutran-info-lte-attach-result-type: %w", _err)
-				}
-			}
+			_voiceRegResponse_access_technology_specific_info_eutran_info_lte_attach_result_type, _ := cmd.Flags().GetInt32("voiceRegResponse-access-technology-specific-info-eutran-info-lte-attach-result-type")
+			flagVoiceRegResponse.AccessTechnologySpecificInfo.EutranInfo.LteAttachResultType = network.EutranRegistrationInfoAttachResultType(_voiceRegResponse_access_technology_specific_info_eutran_info_lte_attach_result_type)
 			flagVoiceRegResponse.AccessTechnologySpecificInfo.EutranInfo.ExtraInfo, _ = cmd.Flags().GetInt32("voiceRegResponse-access-technology-specific-info-eutran-info-extra-info")
 			flagVoiceRegResponse.AccessTechnologySpecificInfo.NgranNrVopsInfo.VopsSupported, _ = cmd.Flags().GetUint8("voiceRegResponse-access-technology-specific-info-ngran-nr-vops-info-vops-supported")
 			flagVoiceRegResponse.AccessTechnologySpecificInfo.NgranNrVopsInfo.EmcSupported, _ = cmd.Flags().GetUint8("voiceRegResponse-access-technology-specific-info-ngran-nr-vops-info-emc-supported")
@@ -5854,6 +5867,7 @@ func newCmdAndroidHardwareRadioNetworkIRadioNetworkResponse_GetVoiceRegistration
 	cmd.Flags().Int32("voiceRegResponse-reg-state", 0, "voiceRegResponse.RegState (enum)")
 	cmd.Flags().Int32("voiceRegResponse-rat", 0, "voiceRegResponse.Rat (enum)")
 	cmd.Flags().Int32("voiceRegResponse-reason-for-denial", 0, "voiceRegResponse.ReasonForDenial (enum)")
+	cmd.Flags().Int32("voiceRegResponse-cell-identity-tag", 0, "voiceRegResponse-cell-identity.Tag (enum)")
 	cmd.Flags().Bool("voiceRegResponse-cell-identity-noinit", false, "voiceRegResponse-cell-identity.Noinit (bool)")
 	cmd.Flags().String("voiceRegResponse-cell-identity-gsm-mcc", "", "voiceRegResponse-cell-identity-gsm.Mcc (string)")
 	cmd.Flags().String("voiceRegResponse-cell-identity-gsm-mnc", "", "voiceRegResponse-cell-identity-gsm.Mnc (string)")
@@ -5932,6 +5946,7 @@ func newCmdAndroidHardwareRadioNetworkIRadioNetworkResponse_GetVoiceRegistration
 	cmd.Flags().String("voiceRegResponse-cell-identity-nr-additional-plmns", "", "voiceRegResponse-cell-identity-nr.AdditionalPlmns (comma-separated)")
 	cmd.Flags().String("voiceRegResponse-cell-identity-nr-bands", "", "voiceRegResponse-cell-identity-nr.Bands (JSON)")
 	cmd.Flags().String("voiceRegResponse-registered-plmn", "", "voiceRegResponse.RegisteredPlmn (string)")
+	cmd.Flags().Int32("voiceRegResponse-access-technology-specific-info-tag", 0, "voiceRegResponse-access-technology-specific-info.Tag (enum)")
 	cmd.Flags().Bool("voiceRegResponse-access-technology-specific-info-noinit", false, "voiceRegResponse-access-technology-specific-info.Noinit (bool)")
 	cmd.Flags().Bool("voiceRegResponse-access-technology-specific-info-cdma-info-css-supported", false, "voiceRegResponse-access-technology-specific-info-cdma-info.CssSupported (bool)")
 	cmd.Flags().Int32("voiceRegResponse-access-technology-specific-info-cdma-info-roaming-indicator", 0, "voiceRegResponse-access-technology-specific-info-cdma-info.RoamingIndicator (int32)")
@@ -5942,7 +5957,7 @@ func newCmdAndroidHardwareRadioNetworkIRadioNetworkResponse_GetVoiceRegistration
 	cmd.Flags().Bool("voiceRegResponse-access-technology-specific-info-eutran-info-nr-indicators-is-endc-available", false, "voiceRegResponse-access-technology-specific-info-eutran-info-nr-indicators.IsEndcAvailable (bool)")
 	cmd.Flags().Bool("voiceRegResponse-access-technology-specific-info-eutran-info-nr-indicators-is-dc-nr-restricted", false, "voiceRegResponse-access-technology-specific-info-eutran-info-nr-indicators.IsDcNrRestricted (bool)")
 	cmd.Flags().Bool("voiceRegResponse-access-technology-specific-info-eutran-info-nr-indicators-is-nr-available", false, "voiceRegResponse-access-technology-specific-info-eutran-info-nr-indicators.IsNrAvailable (bool)")
-	cmd.Flags().String("voiceRegResponse-access-technology-specific-info-eutran-info-lte-attach-result-type", "", "voiceRegResponse-access-technology-specific-info-eutran-info.LteAttachResultType (JSON)")
+	cmd.Flags().Int32("voiceRegResponse-access-technology-specific-info-eutran-info-lte-attach-result-type", 0, "voiceRegResponse-access-technology-specific-info-eutran-info.LteAttachResultType (enum)")
 	cmd.Flags().Int32("voiceRegResponse-access-technology-specific-info-eutran-info-extra-info", 0, "voiceRegResponse-access-technology-specific-info-eutran-info.ExtraInfo (int32)")
 	cmd.Flags().Uint8("voiceRegResponse-access-technology-specific-info-ngran-nr-vops-info-vops-supported", 0, "voiceRegResponse-access-technology-specific-info-ngran-nr-vops-info.VopsSupported (byte)")
 	cmd.Flags().Uint8("voiceRegResponse-access-technology-specific-info-ngran-nr-vops-info-emc-supported", 0, "voiceRegResponse-access-technology-specific-info-ngran-nr-vops-info.EmcSupported (byte)")

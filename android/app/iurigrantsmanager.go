@@ -79,7 +79,7 @@ func (p *UriGrantsManagerProxy) TakePersistableUriPermission(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := uri.MarshalParcel(_data); _err != nil {
+		if _err := uri.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(modeFlags)
@@ -91,7 +91,7 @@ func (p *UriGrantsManagerProxy) TakePersistableUriPermission(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := uri.MarshalParcel(_data); _err != nil {
+				if _err := uri.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -141,7 +141,7 @@ func (p *UriGrantsManagerProxy) ReleasePersistableUriPermission(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := uri.MarshalParcel(_data); _err != nil {
+		if _err := uri.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(modeFlags)
@@ -153,7 +153,7 @@ func (p *UriGrantsManagerProxy) ReleasePersistableUriPermission(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := uri.MarshalParcel(_data); _err != nil {
+				if _err := uri.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -195,6 +195,10 @@ func (p *UriGrantsManagerProxy) GrantUriPermissionFromOwner(
 	targetUserId int32,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIUriGrantsManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUriGrantsManager, MethodIUriGrantsManagerGrantUriPermissionFromOwner)
@@ -208,11 +212,13 @@ func (p *UriGrantsManagerProxy) GrantUriPermissionFromOwner(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, owner, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, owner, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(fromUid)
 		_data.WriteString16(targetPkg)
 		_data.WriteInt32(1)
-		if _err := uri.MarshalParcel(_data); _err != nil {
+		if _err := uri.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(mode)
@@ -223,14 +229,16 @@ func (p *UriGrantsManagerProxy) GrantUriPermissionFromOwner(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, owner, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, owner, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(fromUid)
 			case 2:
 				_data.WriteString16(targetPkg)
 			case 3:
 				_data.WriteInt32(1)
-				if _err := uri.MarshalParcel(_data); _err != nil {
+				if _err := uri.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 4:
@@ -253,6 +261,11 @@ func (p *UriGrantsManagerProxy) GrantUriPermissionFromOwner(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -314,6 +327,7 @@ func (p *UriGrantsManagerProxy) GetGrantedUriPermissions(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -421,6 +435,7 @@ func (p *UriGrantsManagerProxy) GetUriPermissions(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -448,7 +463,7 @@ func (p *UriGrantsManagerProxy) CheckGrantUriPermission_ignoreNonSystem(
 		_data.WriteInt32(sourceUid)
 		_data.WriteString16(targetPkg)
 		_data.WriteInt32(1)
-		if _err := uri.MarshalParcel(_data); _err != nil {
+		if _err := uri.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(modeFlags)
@@ -463,7 +478,7 @@ func (p *UriGrantsManagerProxy) CheckGrantUriPermission_ignoreNonSystem(
 				_data.WriteString16(targetPkg)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := uri.MarshalParcel(_data); _err != nil {
+				if _err := uri.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 3:
@@ -493,6 +508,7 @@ func (p *UriGrantsManagerProxy) CheckGrantUriPermission_ignoreNonSystem(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -586,11 +602,11 @@ func (s *UriGrantsManagerStub) OnTransaction(
 	case TransactionIUriGrantsManagerGrantUriPermissionFromOwner:
 		var _arg_owner binder.IBinder
 		{
-			_ownerHandle, _err := _data.ReadStrongBinder()
+			_ownerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_owner = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _ownerHandle)
+			_arg_owner = _ownerBinder
 		}
 		_arg_fromUid, _err := _data.ReadInt32()
 		if _err != nil {
@@ -626,11 +642,22 @@ func (s *UriGrantsManagerStub) OnTransaction(
 		}
 		_err = s.Impl.GrantUriPermissionFromOwner(ctx, _arg_owner, _arg_fromUid, _arg_targetPkg, _arg_uri, _arg_mode, _arg_sourceUserId, _arg_targetUserId)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIUriGrantsManagerGetGrantedUriPermissions:
 		_arg_packageName, _err := _data.ReadString16()
@@ -648,7 +675,7 @@ func (s *UriGrantsManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -689,7 +716,7 @@ func (s *UriGrantsManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil

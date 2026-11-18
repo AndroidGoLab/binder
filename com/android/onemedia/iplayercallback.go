@@ -50,11 +50,11 @@ func (p *PlayerCallbackProxy) OnSessionChanged(
 	_data.WriteInterfaceToken(DescriptorIPlayerCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPlayerCallback, MethodIPlayerCallbackOnSessionChanged)
 	_compiledDescs := []string{
-		"LMediaSession/Token;",
+		"Landroid/media/session/MediaSession$Token;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := session.MarshalParcel(_data); _err != nil {
+		if _err := session.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -63,7 +63,7 @@ func (p *PlayerCallbackProxy) OnSessionChanged(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := session.MarshalParcel(_data); _err != nil {
+				if _err := session.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}

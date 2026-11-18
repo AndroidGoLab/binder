@@ -1,6 +1,7 @@
 package internal
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -25,6 +26,7 @@ type WakeLockInfo struct {
 var _ parcel.Parcelable = (*WakeLockInfo)(nil)
 
 func (s *WakeLockInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

@@ -12,30 +12,48 @@ interfaces:
             - name: cancellation
               type:
                 name: ICancellationSignal
+                binding:
+                    canonical: android.os.ICancellationSignal
+                    package: android.os
+                    type: ICancellationSignal
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onSuccess
           transaction_code_offset: 1
           params:
             - name: response
               type:
                 name: FieldClassificationResponse
+                binding:
+                    canonical: android.service.assist.classification.FieldClassificationResponse
+                    package: android.service.assist.classification
+                    type: FieldClassificationResponse
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onFailure
           transaction_code_offset: 2
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: isCompleted
           transaction_code_offset: 3
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: cancel
           transaction_code_offset: 4
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IFieldClassificationService
       descriptor: android.service.assist.classification.IFieldClassificationService
       oneway: true
@@ -46,28 +64,46 @@ interfaces:
             - name: debug
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: verbose
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onDisconnected
           transaction_code_offset: 1
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onFieldClassificationRequest
           transaction_code_offset: 2
           params:
             - name: request
               type:
                 name: FieldClassificationRequest
+                binding:
+                    canonical: android.service.assist.classification.FieldClassificationRequest
+                    package: android.service.assist.classification
+                    type: FieldClassificationRequest
               direction: in
             - name: callback
               type:
                 name: IFieldClassificationCallback
+                binding:
+                    canonical: android.service.assist.classification.IFieldClassificationCallback
+                    package: android.service.assist.classification
+                    type: IFieldClassificationCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
 parcelables:
     - name: FieldClassification
       java_wire_format:

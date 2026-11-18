@@ -114,6 +114,7 @@ func (p *HalAdapterVendorExtensionProxy) ParseVendorParameterIds(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -262,6 +263,7 @@ func (p *HalAdapterVendorExtensionProxy) ParseBluetoothA2dpReconfigureOffload(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -326,6 +328,7 @@ func (p *HalAdapterVendorExtensionProxy) ParseBluetoothLeReconfigureOffload(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -351,7 +354,7 @@ func (p *HalAdapterVendorExtensionProxy) ProcessVendorParameters(
 			_data.WriteInt32(int32(len(parameters)))
 			for _, _item := range parameters {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -369,7 +372,7 @@ func (p *HalAdapterVendorExtensionProxy) ProcessVendorParameters(
 					_data.WriteInt32(int32(len(parameters)))
 					for _, _item := range parameters {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _result, _err
 						}
 					}
@@ -397,6 +400,7 @@ func (p *HalAdapterVendorExtensionProxy) ProcessVendorParameters(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -474,7 +478,7 @@ func (s *HalAdapterVendorExtensionStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_arg_syncParameters)))
 			for _, _item := range _arg_syncParameters {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -485,7 +489,7 @@ func (s *HalAdapterVendorExtensionStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_arg_asyncParameters)))
 			for _, _item := range _arg_asyncParameters {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -509,7 +513,7 @@ func (s *HalAdapterVendorExtensionStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -533,7 +537,7 @@ func (s *HalAdapterVendorExtensionStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}

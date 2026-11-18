@@ -8,6 +8,7 @@
 package main
 
 import (
+	"crypto/sha256"
 	"flag"
 	"fmt"
 	"os"
@@ -16,7 +17,6 @@ import (
 	"sort"
 	"strings"
 	"sync"
-	"sync/atomic"
 
 	"gopkg.in/yaml.v3"
 
@@ -30,9 +30,11 @@ func main() {
 	thirdpartyDir := flag.String("3rdparty", "", "Path to the 3rdparty directory containing AOSP submodules")
 	configPath := flag.String("config", "", "Path to the constants YAML config file")
 	outputDir := flag.String("output", "specs/", "Output directory for spec files (must already contain aidl2spec output)")
+	codecPolicy := flag.String("codec-confinement", "", "Source-guarded Java codec policy")
+	corpusVersion := flag.String("corpus-version", "", "Corpus version expected by the codec policy")
 	flag.Parse()
 
-	if err := run(*thirdpartyDir, *configPath, *outputDir); err != nil {
+	if err := run(*thirdpartyDir, *configPath, *outputDir, *codecPolicy, *corpusVersion); err != nil {
 		fmt.Fprintf(os.Stderr, "java2spec: error: %v\n", err)
 		os.Exit(1)
 	}
@@ -42,6 +44,8 @@ func run(
 	thirdpartyDir string,
 	configPath string,
 	outputDir string,
+	codecPolicy string,
+	corpusVersion string,
 ) error {
 	if thirdpartyDir == "" {
 		return fmt.Errorf("-3rdparty flag is required")
@@ -68,7 +72,11 @@ func run(
 	// Walk the entire 3rdparty directory for Java Parcelables, not just
 	// frameworks-base. APEX modules (Bluetooth, WiFi, Tethering, …) ship
 	// their own Java Parcelables in separate directories.
-	if err := mergeJavaWireFormats(absThirdparty, specs); err != nil {
+	records, err := loadCodecConfinement(codecPolicy, corpusVersion)
+	if err != nil {
+		return fmt.Errorf("reading codec confinement: %w", err)
+	}
+	if err := mergeJavaWireFormats(absThirdparty, specs, records); err != nil {
 		return fmt.Errorf("java wire formats: %w", err)
 	}
 
@@ -219,12 +227,45 @@ func fillDescriptorsFromBinderUsages(
 	fmt.Fprintf(os.Stderr, "java2spec: filled %d descriptors from binder usage scan\n", filled)
 }
 
+// javaWireSource carries one candidate and its authoritative source evidence.
+//
+// Example: a diagnostic from another source never changes the winning layout.
+type javaWireSource struct {
+	Path              string
+	ConflictingSource bool
+	Digest            [sha256.Size]byte
+	Fields            []spec.JavaWireField
+	Notes             []string
+}
+
+// recordJavaWireSource keeps the longest candidate, breaking ties by source path.
+//
+// Example: a shorter helper layout loses to the instance writer.
+func recordJavaWireSource[K comparable](
+	mu *sync.Mutex,
+	winners map[K]javaWireSource,
+	key K,
+	candidate javaWireSource,
+) {
+	mu.Lock()
+	defer mu.Unlock()
+	current, exists := winners[key]
+	conflicting := exists && (current.ConflictingSource || current.Path != candidate.Path)
+	if !exists || len(candidate.Fields) > len(current.Fields) ||
+		(len(candidate.Fields) == len(current.Fields) && candidate.Path < current.Path) {
+		current = candidate
+	}
+	current.ConflictingSource = conflicting
+	winners[key] = current
+}
+
 // mergeJavaWireFormats walks Java sources in the 3rdparty directory tree,
 // extracts writeToParcel wire format specs, and merges them into matching
 // parcelables in the existing AIDL specs.
 func mergeJavaWireFormats(
 	frameworksBase string,
 	specs map[string]*spec.PackageSpec,
+	records map[string]codecSourceRecord,
 ) error {
 	// Build a lookup index: "android.location" + "Location" -> pointer to ParcelableSpec.
 	type parcelKey struct {
@@ -242,14 +283,63 @@ func mergeJavaWireFormats(
 		}
 	}
 
-	// Collect Java files containing writeToParcel.
+	// Stream candidates so source storage scales with active parsers, not the corpus.
 	type fileWork struct {
-		path        string
-		packageName string
-		src         []byte
+		path string
+		src  []byte
+	}
+	work := make(chan fileWork)
+
+	// Keep the exact winning source and extraction evidence alongside each layout.
+	// Workers propose candidates; equal-size candidates use lexical source order.
+	winners := make(map[parcelKey]javaWireSource)
+	var merged int
+	var mu sync.Mutex
+
+	numWorkers := runtime.GOMAXPROCS(0)
+	var wg sync.WaitGroup
+
+	for range numWorkers {
+		wg.Add(1)
+		// Extract layouts with one parser per worker because ANTLR mutates its caches.
+		//
+		// Example: two Java files can be parsed concurrently without sharing lexer state.
+		go func() {
+			defer wg.Done()
+			extractor := parcelspec.NewJavaExtractor()
+
+			for fw := range work {
+				javaSpecs := extractor.ExtractSpecsWithNotes(string(fw.src))
+				digest := sha256.Sum256(fw.src)
+				for _, js := range javaSpecs {
+					if len(js.Fields) == 0 {
+						continue
+					}
+
+					key := parcelKey{
+						aidlPackage: js.Package,
+						name:        js.Type,
+					}
+
+					_, ok := index[key]
+					if !ok {
+						continue
+					}
+
+					// TODO: admit other nested Java parcelables once their layouts are verified.
+					if strings.Contains(js.Type, ".") && records[js.Package+"."+js.Type].Canonical == "" {
+						continue
+					}
+
+					wireFields := convertFieldSpecs(js.Fields)
+
+					candidate := javaWireSource{Path: fw.path, Digest: digest, Fields: wireFields, Notes: js.Notes}
+					recordJavaWireSource(&mu, winners, key, candidate)
+				}
+			}
+		}()
 	}
 
-	var files []fileWork
 	err := filepath.Walk(frameworksBase, func(
 		path string,
 		info os.FileInfo,
@@ -258,12 +348,18 @@ func mergeJavaWireFormats(
 		if err != nil {
 			return err
 		}
-		if info.IsDir() || !strings.HasSuffix(path, ".java") {
+		relative, relErr := filepath.Rel(frameworksBase, path)
+		if relErr != nil {
+			return relErr
+		}
+		if !spec.ProductionSource(relative) {
+			if info.IsDir() {
+				return filepath.SkipDir
+			}
 			return nil
 		}
 
-		packageName := extractJavaPackageName(path)
-		if packageName == "" {
+		if info.IsDir() || !strings.HasSuffix(path, ".java") {
 			return nil
 		}
 
@@ -276,82 +372,48 @@ func mergeJavaWireFormats(
 			return nil
 		}
 
-		files = append(files, fileWork{path: path, packageName: packageName, src: src})
+		work <- fileWork{path: path, src: src}
 		return nil
 	})
+	close(work)
+	wg.Wait()
 	if err != nil {
 		return fmt.Errorf("walking %s: %w", frameworksBase, err)
 	}
 
-	// Process in parallel with per-worker ANTLR extractors (not thread-safe).
-	work := make(chan fileWork, len(files))
-	for _, f := range files {
-		work <- f
-	}
-	close(work)
-
-	var merged atomic.Int64
-	var mu sync.Mutex
-
-	numWorkers := runtime.NumCPU()
-	var wg sync.WaitGroup
-	var firstErr atomic.Value
-
-	for range numWorkers {
-		wg.Add(1)
-		go func() {
-			defer wg.Done()
-			extractor := parcelspec.NewJavaExtractor()
-
-			for fw := range work {
-				javaSpecs := extractor.ExtractSpecs(string(fw.src), fw.packageName)
-				for _, js := range javaSpecs {
-					if len(js.Fields) == 0 {
-						continue
-					}
-
-					key := parcelKey{
-						aidlPackage: js.Package,
-						name:        js.Type,
-					}
-
-					mu.Lock()
-					target, ok := index[key]
-					mu.Unlock()
-					if !ok {
-						continue
-					}
-
-					wireFields := convertFieldSpecs(js.Fields)
-
-					mu.Lock()
-					// Prefer the wire format with more fields — avoids
-					// overwriting an instance writeToParcel result with
-					// a shorter helper method's result.
-					if len(wireFields) > len(target.JavaWireFormat) {
-						target.JavaWireFormat = wireFields
-					}
-					mu.Unlock()
-
-					merged.Add(1)
+	matched := make(map[string]bool)
+	for key, winner := range winners {
+		target := index[key]
+		if len(winner.Fields) >= len(target.JavaWireFormat) {
+			canonical := key.aidlPackage + "." + key.name
+			if record, ok := records[canonical]; ok {
+				if winner.ConflictingSource {
+					return fmt.Errorf("codec %s has multiple contributing Java sources", canonical)
 				}
+				if err := applyCodecConfinement(frameworksBase, record, winner, target); err != nil {
+					return err
+				}
+				matched[canonical] = true
 			}
-		}()
+			target.JavaWireFormat = winner.Fields
+			merged++
+		}
 	}
-
-	wg.Wait()
-
-	if v := firstErr.Load(); v != nil {
-		return v.(error)
+	for canonical := range records {
+		if !matched[canonical] {
+			return fmt.Errorf("codec confinement has no winning Java layout for %s", canonical)
+		}
 	}
-
-	fmt.Fprintf(os.Stderr, "java2spec: merged wire formats for %d parcelables\n", merged.Load())
+	fmt.Fprintf(os.Stderr, "java2spec: merged wire formats for %d parcelables\n", merged)
 	return nil
 }
 
 // convertFieldSpecs converts parcelspec.FieldSpec entries to spec.JavaWireField,
 // recursively converting Elements for repeated (loop) fields.
 func convertFieldSpecs(fields []parcelspec.FieldSpec) []spec.JavaWireField {
+	if len(fields) == 0 {
+		return nil
+	}
 	result := make([]spec.JavaWireField, len(fields))
 	for i, f := range fields {
 		result[i] = spec.JavaWireField{
@@ -499,25 +561,6 @@ func findGoPackage(
 func aidlPackageFromJavaFile(javaFile string) string {
 	normalized := filepath.ToSlash(javaFile)
 	idx := strings.Index(normalized, "/java/")
-	if idx < 0 {
-		return ""
-	}
-
-	afterJava := normalized[idx+len("/java/"):]
-	lastSlash := strings.LastIndex(afterJava, "/")
-	if lastSlash < 0 {
-		return ""
-	}
-
-	return strings.ReplaceAll(afterJava[:lastSlash], "/", ".")
-}
-
-// extractJavaPackageName derives the Java package from a file path by
-// looking for a "java/" directory component.
-func extractJavaPackageName(path string) string {
-	normalized := filepath.ToSlash(path)
-
-	idx := strings.LastIndex(normalized, "/java/")
 	if idx < 0 {
 		return ""
 	}

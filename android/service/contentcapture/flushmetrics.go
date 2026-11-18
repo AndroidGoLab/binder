@@ -1,6 +1,7 @@
 package contentcapture
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -17,6 +18,7 @@ type FlushMetrics struct {
 var _ parcel.Parcelable = (*FlushMetrics)(nil)
 
 func (s *FlushMetrics) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.SessionStarted)

@@ -1,6 +1,7 @@
 package inputflinger
 
 import (
+	"context"
 	common "github.com/AndroidGoLab/binder/android/hardware/input/common"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -26,6 +27,7 @@ type KeyEvent struct {
 var _ parcel.Parcelable = (*KeyEvent)(nil)
 
 func (s *KeyEvent) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

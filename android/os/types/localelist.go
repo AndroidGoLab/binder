@@ -1,6 +1,7 @@
 package types
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -13,6 +14,7 @@ type LocaleList struct {
 var _ parcel.Parcelable = (*LocaleList)(nil)
 
 func (s *LocaleList) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteString(s.StringRepresentation)

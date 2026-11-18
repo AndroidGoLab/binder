@@ -1,6 +1,7 @@
 package mbms
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -12,6 +13,7 @@ type UriPathPair struct {
 var _ parcel.Parcelable = (*UriPathPair)(nil)
 
 func (s *UriPathPair) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(0) // null FilePathUri

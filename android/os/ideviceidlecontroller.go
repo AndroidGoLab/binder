@@ -201,6 +201,7 @@ func (p *DeviceIdleControllerProxy) AddPowerSaveWhitelistApps(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -367,6 +368,7 @@ func (p *DeviceIdleControllerProxy) GetRemovedSystemPowerWhitelistApps(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -410,6 +412,7 @@ func (p *DeviceIdleControllerProxy) GetSystemPowerWhitelistExceptIdle(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -453,6 +456,7 @@ func (p *DeviceIdleControllerProxy) GetSystemPowerWhitelist(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -496,6 +500,7 @@ func (p *DeviceIdleControllerProxy) GetUserPowerWhitelist(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -539,6 +544,7 @@ func (p *DeviceIdleControllerProxy) GetFullPowerWhitelistExceptIdle(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -582,6 +588,7 @@ func (p *DeviceIdleControllerProxy) GetFullPowerWhitelist(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -625,6 +632,7 @@ func (p *DeviceIdleControllerProxy) GetAppIdWhitelistExceptIdle(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -668,6 +676,7 @@ func (p *DeviceIdleControllerProxy) GetAppIdWhitelist(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -711,6 +720,7 @@ func (p *DeviceIdleControllerProxy) GetAppIdUserWhitelist(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -754,6 +764,7 @@ func (p *DeviceIdleControllerProxy) GetAppIdTempWhitelist(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -800,6 +811,7 @@ func (p *DeviceIdleControllerProxy) IsPowerSaveWhitelistExceptIdleApp(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -846,6 +858,7 @@ func (p *DeviceIdleControllerProxy) IsPowerSaveWhitelistApp(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -968,6 +981,7 @@ func (p *DeviceIdleControllerProxy) AddPowerSaveTempWhitelistAppForMms(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1029,6 +1043,7 @@ func (p *DeviceIdleControllerProxy) AddPowerSaveTempWhitelistAppForSms(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1090,6 +1105,7 @@ func (p *DeviceIdleControllerProxy) WhitelistAppTemporarily(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 

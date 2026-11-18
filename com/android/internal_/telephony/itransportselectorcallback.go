@@ -54,6 +54,10 @@ func (p *TransportSelectorCallbackProxy) OnCreated(
 	selector IDomainSelector,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITransportSelectorCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITransportSelectorCallback, MethodITransportSelectorCallbackOnCreated)
@@ -61,13 +65,17 @@ func (p *TransportSelectorCallbackProxy) OnCreated(
 		"Lcom/android/internal/telephony/IDomainSelector;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, selector.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(selector), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, selector.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(selector), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -118,6 +126,10 @@ func (p *TransportSelectorCallbackProxy) OnWwanSelectedAsync(
 	cb ITransportSelectorResultCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITransportSelectorCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITransportSelectorCallback, MethodITransportSelectorCallbackOnWwanSelectedAsync)
@@ -125,13 +137,17 @@ func (p *TransportSelectorCallbackProxy) OnWwanSelectedAsync(
 		"Lcom/android/internal/telephony/ITransportSelectorResultCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, cb.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(cb), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, cb.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(cb), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -203,11 +219,13 @@ func (s *TransportSelectorCallbackStub) OnTransaction(
 	case TransactionITransportSelectorCallbackOnCreated:
 		var _arg_selector IDomainSelector
 		{
-			_selectorHandle, _err := _data.ReadStrongBinder()
+			_selectorBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_selector = NewDomainSelectorProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _selectorHandle))
+			if _selectorBinder != nil {
+				_arg_selector = NewDomainSelectorProxy(_selectorBinder)
+			}
 		}
 		_err := s.Impl.OnCreated(ctx, _arg_selector)
 		return nil, _err
@@ -221,11 +239,13 @@ func (s *TransportSelectorCallbackStub) OnTransaction(
 	case TransactionITransportSelectorCallbackOnWwanSelectedAsync:
 		var _arg_cb ITransportSelectorResultCallback
 		{
-			_cbHandle, _err := _data.ReadStrongBinder()
+			_cbBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_cb = NewTransportSelectorResultCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _cbHandle))
+			if _cbBinder != nil {
+				_arg_cb = NewTransportSelectorResultCallbackProxy(_cbBinder)
+			}
 		}
 		_err := s.Impl.OnWwanSelectedAsync(ctx, _arg_cb)
 		return nil, _err

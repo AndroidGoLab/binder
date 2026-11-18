@@ -223,6 +223,10 @@ func (p *TvInteractiveAppManagerProxy) GetTvInteractiveAppServiceList(
 	var _result []TvInteractiveAppServiceInfo
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerGetTvInteractiveAppServiceList)
@@ -251,6 +255,11 @@ func (p *TvInteractiveAppManagerProxy) GetTvInteractiveAppServiceList(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -278,6 +287,7 @@ func (p *TvInteractiveAppManagerProxy) GetTvInteractiveAppServiceList(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -342,6 +352,7 @@ func (p *TvInteractiveAppManagerProxy) GetAppLinkInfoList(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -363,7 +374,7 @@ func (p *TvInteractiveAppManagerProxy) RegisterAppLinkInfo(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(tiasId)
 		_data.WriteInt32(1)
-		if _err := info.MarshalParcel(_data); _err != nil {
+		if _err := info.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(_identity.UserID)
@@ -375,7 +386,7 @@ func (p *TvInteractiveAppManagerProxy) RegisterAppLinkInfo(
 				_data.WriteString16(tiasId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := info.MarshalParcel(_data); _err != nil {
+				if _err := info.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
@@ -420,7 +431,7 @@ func (p *TvInteractiveAppManagerProxy) UnregisterAppLinkInfo(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(tiasId)
 		_data.WriteInt32(1)
-		if _err := info.MarshalParcel(_data); _err != nil {
+		if _err := info.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(_identity.UserID)
@@ -432,7 +443,7 @@ func (p *TvInteractiveAppManagerProxy) UnregisterAppLinkInfo(
 				_data.WriteString16(tiasId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := info.MarshalParcel(_data); _err != nil {
+				if _err := info.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
@@ -477,7 +488,7 @@ func (p *TvInteractiveAppManagerProxy) SendAppLinkCommand(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(tiasId)
 		_data.WriteInt32(1)
-		if _err := command.MarshalParcel(_data); _err != nil {
+		if _err := command.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(_identity.UserID)
@@ -489,7 +500,7 @@ func (p *TvInteractiveAppManagerProxy) SendAppLinkCommand(
 				_data.WriteString16(tiasId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := command.MarshalParcel(_data); _err != nil {
+				if _err := command.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
@@ -522,6 +533,10 @@ func (p *TvInteractiveAppManagerProxy) StartInteractiveApp(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerStartInteractiveApp)
@@ -530,14 +545,18 @@ func (p *TvInteractiveAppManagerProxy) StartInteractiveApp(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(_identity.UserID)
 			}
@@ -554,6 +573,11 @@ func (p *TvInteractiveAppManagerProxy) StartInteractiveApp(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -568,6 +592,10 @@ func (p *TvInteractiveAppManagerProxy) StopInteractiveApp(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerStopInteractiveApp)
@@ -576,14 +604,18 @@ func (p *TvInteractiveAppManagerProxy) StopInteractiveApp(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(_identity.UserID)
 			}
@@ -600,6 +632,11 @@ func (p *TvInteractiveAppManagerProxy) StopInteractiveApp(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -614,6 +651,10 @@ func (p *TvInteractiveAppManagerProxy) ResetInteractiveApp(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerResetInteractiveApp)
@@ -622,14 +663,18 @@ func (p *TvInteractiveAppManagerProxy) ResetInteractiveApp(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(_identity.UserID)
 			}
@@ -646,6 +691,11 @@ func (p *TvInteractiveAppManagerProxy) ResetInteractiveApp(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -662,6 +712,10 @@ func (p *TvInteractiveAppManagerProxy) CreateBiInteractiveApp(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerCreateBiInteractiveApp)
@@ -672,13 +726,15 @@ func (p *TvInteractiveAppManagerProxy) CreateBiInteractiveApp(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport())
-		_data.WriteInt32(1)
-		if _err := biIAppUri.MarshalParcel(_data); _err != nil {
+		if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := params.MarshalParcel(_data); _err != nil {
+		if _err := biIAppUri.MarshalParcel(ctx, _data); _err != nil {
+			return _err
+		}
+		_data.WriteInt32(1)
+		if _err := params.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(_identity.UserID)
@@ -687,15 +743,17 @@ func (p *TvInteractiveAppManagerProxy) CreateBiInteractiveApp(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := biIAppUri.MarshalParcel(_data); _err != nil {
+				if _err := biIAppUri.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
 				_data.WriteInt32(1)
-				if _err := params.MarshalParcel(_data); _err != nil {
+				if _err := params.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 3:
@@ -714,6 +772,11 @@ func (p *TvInteractiveAppManagerProxy) CreateBiInteractiveApp(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -729,6 +792,10 @@ func (p *TvInteractiveAppManagerProxy) DestroyBiInteractiveApp(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerDestroyBiInteractiveApp)
@@ -738,7 +805,9 @@ func (p *TvInteractiveAppManagerProxy) DestroyBiInteractiveApp(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteString16(biIAppId)
 		_data.WriteInt32(_identity.UserID)
 	} else {
@@ -746,7 +815,9 @@ func (p *TvInteractiveAppManagerProxy) DestroyBiInteractiveApp(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteString16(biIAppId)
 			case 2:
@@ -765,6 +836,11 @@ func (p *TvInteractiveAppManagerProxy) DestroyBiInteractiveApp(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -780,6 +856,10 @@ func (p *TvInteractiveAppManagerProxy) SetTeletextAppEnabled(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerSetTeletextAppEnabled)
@@ -789,7 +869,9 @@ func (p *TvInteractiveAppManagerProxy) SetTeletextAppEnabled(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteBool(enable)
 		_data.WriteInt32(_identity.UserID)
 	} else {
@@ -797,7 +879,9 @@ func (p *TvInteractiveAppManagerProxy) SetTeletextAppEnabled(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteBool(enable)
 			case 2:
@@ -816,6 +900,11 @@ func (p *TvInteractiveAppManagerProxy) SetTeletextAppEnabled(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -831,6 +920,10 @@ func (p *TvInteractiveAppManagerProxy) SendCurrentVideoBounds(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerSendCurrentVideoBounds)
@@ -840,9 +933,11 @@ func (p *TvInteractiveAppManagerProxy) SendCurrentVideoBounds(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(1)
-		if _err := bounds.MarshalParcel(_data); _err != nil {
+		if _err := bounds.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(_identity.UserID)
@@ -851,10 +946,12 @@ func (p *TvInteractiveAppManagerProxy) SendCurrentVideoBounds(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := bounds.MarshalParcel(_data); _err != nil {
+				if _err := bounds.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
@@ -873,6 +970,11 @@ func (p *TvInteractiveAppManagerProxy) SendCurrentVideoBounds(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -888,6 +990,10 @@ func (p *TvInteractiveAppManagerProxy) SendCurrentChannelUri(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerSendCurrentChannelUri)
@@ -897,9 +1003,11 @@ func (p *TvInteractiveAppManagerProxy) SendCurrentChannelUri(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(1)
-		if _err := channelUri.MarshalParcel(_data); _err != nil {
+		if _err := channelUri.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(_identity.UserID)
@@ -908,10 +1016,12 @@ func (p *TvInteractiveAppManagerProxy) SendCurrentChannelUri(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := channelUri.MarshalParcel(_data); _err != nil {
+				if _err := channelUri.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
@@ -930,6 +1040,11 @@ func (p *TvInteractiveAppManagerProxy) SendCurrentChannelUri(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -945,6 +1060,10 @@ func (p *TvInteractiveAppManagerProxy) SendCurrentChannelLcn(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerSendCurrentChannelLcn)
@@ -954,7 +1073,9 @@ func (p *TvInteractiveAppManagerProxy) SendCurrentChannelLcn(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(lcn)
 		_data.WriteInt32(_identity.UserID)
 	} else {
@@ -962,7 +1083,9 @@ func (p *TvInteractiveAppManagerProxy) SendCurrentChannelLcn(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(lcn)
 			case 2:
@@ -981,6 +1104,11 @@ func (p *TvInteractiveAppManagerProxy) SendCurrentChannelLcn(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -996,6 +1124,10 @@ func (p *TvInteractiveAppManagerProxy) SendStreamVolume(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerSendStreamVolume)
@@ -1005,7 +1137,9 @@ func (p *TvInteractiveAppManagerProxy) SendStreamVolume(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteFloat32(volume)
 		_data.WriteInt32(_identity.UserID)
 	} else {
@@ -1013,7 +1147,9 @@ func (p *TvInteractiveAppManagerProxy) SendStreamVolume(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteFloat32(volume)
 			case 2:
@@ -1032,6 +1168,11 @@ func (p *TvInteractiveAppManagerProxy) SendStreamVolume(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1047,6 +1188,10 @@ func (p *TvInteractiveAppManagerProxy) SendTrackInfoList(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerSendTrackInfoList)
@@ -1056,14 +1201,16 @@ func (p *TvInteractiveAppManagerProxy) SendTrackInfoList(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		if tracks == nil {
 			_data.WriteInt32(-1)
 		} else {
 			_data.WriteInt32(int32(len(tracks)))
 			for _, _item := range tracks {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1074,7 +1221,9 @@ func (p *TvInteractiveAppManagerProxy) SendTrackInfoList(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				if tracks == nil {
 					_data.WriteInt32(-1)
@@ -1082,7 +1231,7 @@ func (p *TvInteractiveAppManagerProxy) SendTrackInfoList(
 					_data.WriteInt32(int32(len(tracks)))
 					for _, _item := range tracks {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -1103,6 +1252,11 @@ func (p *TvInteractiveAppManagerProxy) SendTrackInfoList(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1118,6 +1272,10 @@ func (p *TvInteractiveAppManagerProxy) SendCurrentTvInputId(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerSendCurrentTvInputId)
@@ -1127,7 +1285,9 @@ func (p *TvInteractiveAppManagerProxy) SendCurrentTvInputId(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteString16(inputId)
 		_data.WriteInt32(_identity.UserID)
 	} else {
@@ -1135,7 +1295,9 @@ func (p *TvInteractiveAppManagerProxy) SendCurrentTvInputId(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteString16(inputId)
 			case 2:
@@ -1154,6 +1316,11 @@ func (p *TvInteractiveAppManagerProxy) SendCurrentTvInputId(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1169,6 +1336,10 @@ func (p *TvInteractiveAppManagerProxy) SendTimeShiftMode(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerSendTimeShiftMode)
@@ -1178,7 +1349,9 @@ func (p *TvInteractiveAppManagerProxy) SendTimeShiftMode(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(mode)
 		_data.WriteInt32(_identity.UserID)
 	} else {
@@ -1186,7 +1359,9 @@ func (p *TvInteractiveAppManagerProxy) SendTimeShiftMode(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(mode)
 			case 2:
@@ -1205,6 +1380,11 @@ func (p *TvInteractiveAppManagerProxy) SendTimeShiftMode(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1220,6 +1400,10 @@ func (p *TvInteractiveAppManagerProxy) SendAvailableSpeeds(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerSendAvailableSpeeds)
@@ -1229,7 +1413,9 @@ func (p *TvInteractiveAppManagerProxy) SendAvailableSpeeds(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		if speeds == nil {
 			_data.WriteInt32(-1)
 		} else {
@@ -1244,7 +1430,9 @@ func (p *TvInteractiveAppManagerProxy) SendAvailableSpeeds(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				if speeds == nil {
 					_data.WriteInt32(-1)
@@ -1270,6 +1458,11 @@ func (p *TvInteractiveAppManagerProxy) SendAvailableSpeeds(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1286,6 +1479,10 @@ func (p *TvInteractiveAppManagerProxy) SendSigningResult(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerSendSigningResult)
@@ -1296,7 +1493,9 @@ func (p *TvInteractiveAppManagerProxy) SendSigningResult(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteString16(signingId)
 		_data.WriteByteArray(result)
 		_data.WriteInt32(_identity.UserID)
@@ -1305,7 +1504,9 @@ func (p *TvInteractiveAppManagerProxy) SendSigningResult(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteString16(signingId)
 			case 2:
@@ -1326,6 +1527,11 @@ func (p *TvInteractiveAppManagerProxy) SendSigningResult(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1343,6 +1549,10 @@ func (p *TvInteractiveAppManagerProxy) SendCertificate(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerSendCertificate)
@@ -1354,11 +1564,13 @@ func (p *TvInteractiveAppManagerProxy) SendCertificate(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteString16(host)
 		_data.WriteInt32(port)
 		_data.WriteInt32(1)
-		if _err := certBundle.MarshalParcel(_data); _err != nil {
+		if _err := certBundle.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(_identity.UserID)
@@ -1367,14 +1579,16 @@ func (p *TvInteractiveAppManagerProxy) SendCertificate(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteString16(host)
 			case 2:
 				_data.WriteInt32(port)
 			case 3:
 				_data.WriteInt32(1)
-				if _err := certBundle.MarshalParcel(_data); _err != nil {
+				if _err := certBundle.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 4:
@@ -1393,6 +1607,11 @@ func (p *TvInteractiveAppManagerProxy) SendCertificate(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1408,6 +1627,10 @@ func (p *TvInteractiveAppManagerProxy) SendTvRecordingInfo(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerSendTvRecordingInfo)
@@ -1417,9 +1640,11 @@ func (p *TvInteractiveAppManagerProxy) SendTvRecordingInfo(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(1)
-		if _err := recordingInfo.MarshalParcel(_data); _err != nil {
+		if _err := recordingInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(_identity.UserID)
@@ -1428,10 +1653,12 @@ func (p *TvInteractiveAppManagerProxy) SendTvRecordingInfo(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := recordingInfo.MarshalParcel(_data); _err != nil {
+				if _err := recordingInfo.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
@@ -1450,6 +1677,11 @@ func (p *TvInteractiveAppManagerProxy) SendTvRecordingInfo(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1465,6 +1697,10 @@ func (p *TvInteractiveAppManagerProxy) SendTvRecordingInfoList(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerSendTvRecordingInfoList)
@@ -1474,14 +1710,16 @@ func (p *TvInteractiveAppManagerProxy) SendTvRecordingInfoList(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		if recordingInfoList == nil {
 			_data.WriteInt32(-1)
 		} else {
 			_data.WriteInt32(int32(len(recordingInfoList)))
 			for _, _item := range recordingInfoList {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1492,7 +1730,9 @@ func (p *TvInteractiveAppManagerProxy) SendTvRecordingInfoList(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				if recordingInfoList == nil {
 					_data.WriteInt32(-1)
@@ -1500,7 +1740,7 @@ func (p *TvInteractiveAppManagerProxy) SendTvRecordingInfoList(
 					_data.WriteInt32(int32(len(recordingInfoList)))
 					for _, _item := range recordingInfoList {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -1521,6 +1761,11 @@ func (p *TvInteractiveAppManagerProxy) SendTvRecordingInfoList(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1537,6 +1782,10 @@ func (p *TvInteractiveAppManagerProxy) NotifyError(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifyError)
@@ -1547,10 +1796,12 @@ func (p *TvInteractiveAppManagerProxy) NotifyError(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteString16(errMsg)
 		_data.WriteInt32(1)
-		if _err := params.MarshalParcel(_data); _err != nil {
+		if _err := params.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(_identity.UserID)
@@ -1559,12 +1810,14 @@ func (p *TvInteractiveAppManagerProxy) NotifyError(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteString16(errMsg)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := params.MarshalParcel(_data); _err != nil {
+				if _err := params.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 3:
@@ -1583,6 +1836,11 @@ func (p *TvInteractiveAppManagerProxy) NotifyError(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1598,6 +1856,10 @@ func (p *TvInteractiveAppManagerProxy) NotifyTimeShiftPlaybackParams(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifyTimeShiftPlaybackParams)
@@ -1607,9 +1869,11 @@ func (p *TvInteractiveAppManagerProxy) NotifyTimeShiftPlaybackParams(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(1)
-		if _err := params.MarshalParcel(_data); _err != nil {
+		if _err := params.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(_identity.UserID)
@@ -1618,10 +1882,12 @@ func (p *TvInteractiveAppManagerProxy) NotifyTimeShiftPlaybackParams(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := params.MarshalParcel(_data); _err != nil {
+				if _err := params.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
@@ -1640,6 +1906,11 @@ func (p *TvInteractiveAppManagerProxy) NotifyTimeShiftPlaybackParams(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1656,6 +1927,10 @@ func (p *TvInteractiveAppManagerProxy) NotifyTimeShiftStatusChanged(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifyTimeShiftStatusChanged)
@@ -1666,7 +1941,9 @@ func (p *TvInteractiveAppManagerProxy) NotifyTimeShiftStatusChanged(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteString16(inputId)
 		_data.WriteInt32(status)
 		_data.WriteInt32(_identity.UserID)
@@ -1675,7 +1952,9 @@ func (p *TvInteractiveAppManagerProxy) NotifyTimeShiftStatusChanged(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteString16(inputId)
 			case 2:
@@ -1696,6 +1975,11 @@ func (p *TvInteractiveAppManagerProxy) NotifyTimeShiftStatusChanged(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1712,6 +1996,10 @@ func (p *TvInteractiveAppManagerProxy) NotifyTimeShiftStartPositionChanged(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifyTimeShiftStartPositionChanged)
@@ -1722,7 +2010,9 @@ func (p *TvInteractiveAppManagerProxy) NotifyTimeShiftStartPositionChanged(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteString16(inputId)
 		_data.WriteInt64(timeMs)
 		_data.WriteInt32(_identity.UserID)
@@ -1731,7 +2021,9 @@ func (p *TvInteractiveAppManagerProxy) NotifyTimeShiftStartPositionChanged(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteString16(inputId)
 			case 2:
@@ -1752,6 +2044,11 @@ func (p *TvInteractiveAppManagerProxy) NotifyTimeShiftStartPositionChanged(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1768,6 +2065,10 @@ func (p *TvInteractiveAppManagerProxy) NotifyTimeShiftCurrentPositionChanged(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifyTimeShiftCurrentPositionChanged)
@@ -1778,7 +2079,9 @@ func (p *TvInteractiveAppManagerProxy) NotifyTimeShiftCurrentPositionChanged(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteString16(inputId)
 		_data.WriteInt64(timeMs)
 		_data.WriteInt32(_identity.UserID)
@@ -1787,7 +2090,9 @@ func (p *TvInteractiveAppManagerProxy) NotifyTimeShiftCurrentPositionChanged(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteString16(inputId)
 			case 2:
@@ -1808,6 +2113,11 @@ func (p *TvInteractiveAppManagerProxy) NotifyTimeShiftCurrentPositionChanged(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1824,6 +2134,10 @@ func (p *TvInteractiveAppManagerProxy) NotifyRecordingConnectionFailed(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifyRecordingConnectionFailed)
@@ -1834,7 +2148,9 @@ func (p *TvInteractiveAppManagerProxy) NotifyRecordingConnectionFailed(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteString16(recordingId)
 		_data.WriteString16(inputId)
 		_data.WriteInt32(_identity.UserID)
@@ -1843,7 +2159,9 @@ func (p *TvInteractiveAppManagerProxy) NotifyRecordingConnectionFailed(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteString16(recordingId)
 			case 2:
@@ -1864,6 +2182,11 @@ func (p *TvInteractiveAppManagerProxy) NotifyRecordingConnectionFailed(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1880,6 +2203,10 @@ func (p *TvInteractiveAppManagerProxy) NotifyRecordingDisconnected(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifyRecordingDisconnected)
@@ -1890,7 +2217,9 @@ func (p *TvInteractiveAppManagerProxy) NotifyRecordingDisconnected(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteString16(recordingId)
 		_data.WriteString16(inputId)
 		_data.WriteInt32(_identity.UserID)
@@ -1899,7 +2228,9 @@ func (p *TvInteractiveAppManagerProxy) NotifyRecordingDisconnected(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteString16(recordingId)
 			case 2:
@@ -1920,6 +2251,11 @@ func (p *TvInteractiveAppManagerProxy) NotifyRecordingDisconnected(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1936,6 +2272,10 @@ func (p *TvInteractiveAppManagerProxy) NotifyRecordingTuned(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifyRecordingTuned)
@@ -1946,10 +2286,12 @@ func (p *TvInteractiveAppManagerProxy) NotifyRecordingTuned(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteString16(recordingId)
 		_data.WriteInt32(1)
-		if _err := channelUri.MarshalParcel(_data); _err != nil {
+		if _err := channelUri.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(_identity.UserID)
@@ -1958,12 +2300,14 @@ func (p *TvInteractiveAppManagerProxy) NotifyRecordingTuned(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteString16(recordingId)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := channelUri.MarshalParcel(_data); _err != nil {
+				if _err := channelUri.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 3:
@@ -1982,6 +2326,11 @@ func (p *TvInteractiveAppManagerProxy) NotifyRecordingTuned(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1998,6 +2347,10 @@ func (p *TvInteractiveAppManagerProxy) NotifyRecordingError(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifyRecordingError)
@@ -2008,7 +2361,9 @@ func (p *TvInteractiveAppManagerProxy) NotifyRecordingError(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteString16(recordingId)
 		_data.WriteInt32(err)
 		_data.WriteInt32(_identity.UserID)
@@ -2017,7 +2372,9 @@ func (p *TvInteractiveAppManagerProxy) NotifyRecordingError(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteString16(recordingId)
 			case 2:
@@ -2038,6 +2395,11 @@ func (p *TvInteractiveAppManagerProxy) NotifyRecordingError(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -2054,6 +2416,10 @@ func (p *TvInteractiveAppManagerProxy) NotifyRecordingScheduled(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifyRecordingScheduled)
@@ -2064,7 +2430,9 @@ func (p *TvInteractiveAppManagerProxy) NotifyRecordingScheduled(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteString16(recordingId)
 		_data.WriteString16(requestId)
 		_data.WriteInt32(_identity.UserID)
@@ -2073,7 +2441,9 @@ func (p *TvInteractiveAppManagerProxy) NotifyRecordingScheduled(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteString16(recordingId)
 			case 2:
@@ -2094,6 +2464,11 @@ func (p *TvInteractiveAppManagerProxy) NotifyRecordingScheduled(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -2111,6 +2486,10 @@ func (p *TvInteractiveAppManagerProxy) CreateSession(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerCreateSession)
@@ -2122,7 +2501,9 @@ func (p *TvInteractiveAppManagerProxy) CreateSession(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, client.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteString16(iAppServiceId)
 		_data.WriteInt32(type_)
 		_data.WriteInt32(seq)
@@ -2132,7 +2513,9 @@ func (p *TvInteractiveAppManagerProxy) CreateSession(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, client.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteString16(iAppServiceId)
 			case 2:
@@ -2155,6 +2538,11 @@ func (p *TvInteractiveAppManagerProxy) CreateSession(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -2169,6 +2557,10 @@ func (p *TvInteractiveAppManagerProxy) ReleaseSession(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerReleaseSession)
@@ -2177,14 +2569,18 @@ func (p *TvInteractiveAppManagerProxy) ReleaseSession(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(_identity.UserID)
 			}
@@ -2201,6 +2597,11 @@ func (p *TvInteractiveAppManagerProxy) ReleaseSession(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -2216,6 +2617,10 @@ func (p *TvInteractiveAppManagerProxy) NotifyTuned(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifyTuned)
@@ -2225,9 +2630,11 @@ func (p *TvInteractiveAppManagerProxy) NotifyTuned(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(1)
-		if _err := channelUri.MarshalParcel(_data); _err != nil {
+		if _err := channelUri.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(_identity.UserID)
@@ -2236,10 +2643,12 @@ func (p *TvInteractiveAppManagerProxy) NotifyTuned(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := channelUri.MarshalParcel(_data); _err != nil {
+				if _err := channelUri.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
@@ -2258,6 +2667,11 @@ func (p *TvInteractiveAppManagerProxy) NotifyTuned(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -2274,6 +2688,10 @@ func (p *TvInteractiveAppManagerProxy) NotifyTrackSelected(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifyTrackSelected)
@@ -2284,7 +2702,9 @@ func (p *TvInteractiveAppManagerProxy) NotifyTrackSelected(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(type_)
 		_data.WriteString16(trackId)
 		_data.WriteInt32(_identity.UserID)
@@ -2293,7 +2713,9 @@ func (p *TvInteractiveAppManagerProxy) NotifyTrackSelected(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(type_)
 			case 2:
@@ -2314,6 +2736,11 @@ func (p *TvInteractiveAppManagerProxy) NotifyTrackSelected(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -2329,6 +2756,10 @@ func (p *TvInteractiveAppManagerProxy) NotifyTracksChanged(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifyTracksChanged)
@@ -2338,14 +2769,16 @@ func (p *TvInteractiveAppManagerProxy) NotifyTracksChanged(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		if tracks == nil {
 			_data.WriteInt32(-1)
 		} else {
 			_data.WriteInt32(int32(len(tracks)))
 			for _, _item := range tracks {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -2356,7 +2789,9 @@ func (p *TvInteractiveAppManagerProxy) NotifyTracksChanged(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				if tracks == nil {
 					_data.WriteInt32(-1)
@@ -2364,7 +2799,7 @@ func (p *TvInteractiveAppManagerProxy) NotifyTracksChanged(
 					_data.WriteInt32(int32(len(tracks)))
 					for _, _item := range tracks {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -2385,6 +2820,11 @@ func (p *TvInteractiveAppManagerProxy) NotifyTracksChanged(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -2399,6 +2839,10 @@ func (p *TvInteractiveAppManagerProxy) NotifyVideoAvailable(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifyVideoAvailable)
@@ -2407,14 +2851,18 @@ func (p *TvInteractiveAppManagerProxy) NotifyVideoAvailable(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(_identity.UserID)
 			}
@@ -2431,6 +2879,11 @@ func (p *TvInteractiveAppManagerProxy) NotifyVideoAvailable(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -2446,6 +2899,10 @@ func (p *TvInteractiveAppManagerProxy) NotifyVideoUnavailable(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifyVideoUnavailable)
@@ -2455,7 +2912,9 @@ func (p *TvInteractiveAppManagerProxy) NotifyVideoUnavailable(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(reason)
 		_data.WriteInt32(_identity.UserID)
 	} else {
@@ -2463,7 +2922,9 @@ func (p *TvInteractiveAppManagerProxy) NotifyVideoUnavailable(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(reason)
 			case 2:
@@ -2482,6 +2943,11 @@ func (p *TvInteractiveAppManagerProxy) NotifyVideoUnavailable(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -2497,6 +2963,10 @@ func (p *TvInteractiveAppManagerProxy) NotifyVideoFreezeUpdated(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifyVideoFreezeUpdated)
@@ -2506,7 +2976,9 @@ func (p *TvInteractiveAppManagerProxy) NotifyVideoFreezeUpdated(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteBool(isFrozen)
 		_data.WriteInt32(_identity.UserID)
 	} else {
@@ -2514,7 +2986,9 @@ func (p *TvInteractiveAppManagerProxy) NotifyVideoFreezeUpdated(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteBool(isFrozen)
 			case 2:
@@ -2533,6 +3007,11 @@ func (p *TvInteractiveAppManagerProxy) NotifyVideoFreezeUpdated(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -2547,6 +3026,10 @@ func (p *TvInteractiveAppManagerProxy) NotifyContentAllowed(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifyContentAllowed)
@@ -2555,14 +3038,18 @@ func (p *TvInteractiveAppManagerProxy) NotifyContentAllowed(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(_identity.UserID)
 			}
@@ -2579,6 +3066,11 @@ func (p *TvInteractiveAppManagerProxy) NotifyContentAllowed(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -2594,6 +3086,10 @@ func (p *TvInteractiveAppManagerProxy) NotifyContentBlocked(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifyContentBlocked)
@@ -2603,7 +3099,9 @@ func (p *TvInteractiveAppManagerProxy) NotifyContentBlocked(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteString16(rating)
 		_data.WriteInt32(_identity.UserID)
 	} else {
@@ -2611,7 +3109,9 @@ func (p *TvInteractiveAppManagerProxy) NotifyContentBlocked(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteString16(rating)
 			case 2:
@@ -2630,6 +3130,11 @@ func (p *TvInteractiveAppManagerProxy) NotifyContentBlocked(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -2645,6 +3150,10 @@ func (p *TvInteractiveAppManagerProxy) NotifySignalStrength(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifySignalStrength)
@@ -2654,7 +3163,9 @@ func (p *TvInteractiveAppManagerProxy) NotifySignalStrength(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(stength)
 		_data.WriteInt32(_identity.UserID)
 	} else {
@@ -2662,7 +3173,9 @@ func (p *TvInteractiveAppManagerProxy) NotifySignalStrength(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(stength)
 			case 2:
@@ -2681,6 +3194,11 @@ func (p *TvInteractiveAppManagerProxy) NotifySignalStrength(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -2697,6 +3215,10 @@ func (p *TvInteractiveAppManagerProxy) NotifyRecordingStarted(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifyRecordingStarted)
@@ -2707,7 +3229,9 @@ func (p *TvInteractiveAppManagerProxy) NotifyRecordingStarted(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteString16(recordingId)
 		_data.WriteString16(requestId)
 		_data.WriteInt32(_identity.UserID)
@@ -2716,7 +3240,9 @@ func (p *TvInteractiveAppManagerProxy) NotifyRecordingStarted(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteString16(recordingId)
 			case 2:
@@ -2737,6 +3263,11 @@ func (p *TvInteractiveAppManagerProxy) NotifyRecordingStarted(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -2752,6 +3283,10 @@ func (p *TvInteractiveAppManagerProxy) NotifyRecordingStopped(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifyRecordingStopped)
@@ -2761,7 +3296,9 @@ func (p *TvInteractiveAppManagerProxy) NotifyRecordingStopped(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteString16(recordingId)
 		_data.WriteInt32(_identity.UserID)
 	} else {
@@ -2769,7 +3306,9 @@ func (p *TvInteractiveAppManagerProxy) NotifyRecordingStopped(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteString16(recordingId)
 			case 2:
@@ -2788,6 +3327,11 @@ func (p *TvInteractiveAppManagerProxy) NotifyRecordingStopped(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -2804,6 +3348,10 @@ func (p *TvInteractiveAppManagerProxy) NotifyTvMessage(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifyTvMessage)
@@ -2814,10 +3362,12 @@ func (p *TvInteractiveAppManagerProxy) NotifyTvMessage(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(type_)
 		_data.WriteInt32(1)
-		if _err := data.MarshalParcel(_data); _err != nil {
+		if _err := data.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(_identity.UserID)
@@ -2826,12 +3376,14 @@ func (p *TvInteractiveAppManagerProxy) NotifyTvMessage(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(type_)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := data.MarshalParcel(_data); _err != nil {
+				if _err := data.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 3:
@@ -2850,6 +3402,11 @@ func (p *TvInteractiveAppManagerProxy) NotifyTvMessage(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -2865,6 +3422,10 @@ func (p *TvInteractiveAppManagerProxy) SetSurface(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerSetSurface)
@@ -2874,9 +3435,11 @@ func (p *TvInteractiveAppManagerProxy) SetSurface(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(1)
-		if _err := surface.MarshalParcel(_data); _err != nil {
+		if _err := surface.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(_identity.UserID)
@@ -2885,10 +3448,12 @@ func (p *TvInteractiveAppManagerProxy) SetSurface(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := surface.MarshalParcel(_data); _err != nil {
+				if _err := surface.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
@@ -2907,6 +3472,11 @@ func (p *TvInteractiveAppManagerProxy) SetSurface(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -2924,6 +3494,10 @@ func (p *TvInteractiveAppManagerProxy) DispatchSurfaceChanged(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerDispatchSurfaceChanged)
@@ -2935,7 +3509,9 @@ func (p *TvInteractiveAppManagerProxy) DispatchSurfaceChanged(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(format)
 		_data.WriteInt32(width)
 		_data.WriteInt32(height)
@@ -2945,7 +3521,9 @@ func (p *TvInteractiveAppManagerProxy) DispatchSurfaceChanged(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(format)
 			case 2:
@@ -2968,6 +3546,11 @@ func (p *TvInteractiveAppManagerProxy) DispatchSurfaceChanged(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -2983,6 +3566,10 @@ func (p *TvInteractiveAppManagerProxy) NotifyBroadcastInfoResponse(
 	UserId int32,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifyBroadcastInfoResponse)
@@ -2992,9 +3579,11 @@ func (p *TvInteractiveAppManagerProxy) NotifyBroadcastInfoResponse(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(1)
-		if _err := response.MarshalParcel(_data); _err != nil {
+		if _err := response.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(UserId)
@@ -3003,10 +3592,12 @@ func (p *TvInteractiveAppManagerProxy) NotifyBroadcastInfoResponse(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := response.MarshalParcel(_data); _err != nil {
+				if _err := response.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
@@ -3025,6 +3616,11 @@ func (p *TvInteractiveAppManagerProxy) NotifyBroadcastInfoResponse(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -3040,6 +3636,10 @@ func (p *TvInteractiveAppManagerProxy) NotifyAdResponse(
 	UserId int32,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifyAdResponse)
@@ -3049,9 +3649,11 @@ func (p *TvInteractiveAppManagerProxy) NotifyAdResponse(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(1)
-		if _err := response.MarshalParcel(_data); _err != nil {
+		if _err := response.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(UserId)
@@ -3060,10 +3662,12 @@ func (p *TvInteractiveAppManagerProxy) NotifyAdResponse(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := response.MarshalParcel(_data); _err != nil {
+				if _err := response.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
@@ -3082,6 +3686,11 @@ func (p *TvInteractiveAppManagerProxy) NotifyAdResponse(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -3097,6 +3706,10 @@ func (p *TvInteractiveAppManagerProxy) NotifyAdBufferConsumed(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerNotifyAdBufferConsumed)
@@ -3106,9 +3719,11 @@ func (p *TvInteractiveAppManagerProxy) NotifyAdBufferConsumed(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(1)
-		if _err := buffer.MarshalParcel(_data); _err != nil {
+		if _err := buffer.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(_identity.UserID)
@@ -3117,10 +3732,12 @@ func (p *TvInteractiveAppManagerProxy) NotifyAdBufferConsumed(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := buffer.MarshalParcel(_data); _err != nil {
+				if _err := buffer.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
@@ -3139,6 +3756,11 @@ func (p *TvInteractiveAppManagerProxy) NotifyAdBufferConsumed(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -3154,6 +3776,10 @@ func (p *TvInteractiveAppManagerProxy) SendSelectedTrackInfo(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerSendSelectedTrackInfo)
@@ -3163,14 +3789,16 @@ func (p *TvInteractiveAppManagerProxy) SendSelectedTrackInfo(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		if tracks == nil {
 			_data.WriteInt32(-1)
 		} else {
 			_data.WriteInt32(int32(len(tracks)))
 			for _, _item := range tracks {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -3181,7 +3809,9 @@ func (p *TvInteractiveAppManagerProxy) SendSelectedTrackInfo(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				if tracks == nil {
 					_data.WriteInt32(-1)
@@ -3189,7 +3819,7 @@ func (p *TvInteractiveAppManagerProxy) SendSelectedTrackInfo(
 					_data.WriteInt32(int32(len(tracks)))
 					for _, _item := range tracks {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -3210,6 +3840,11 @@ func (p *TvInteractiveAppManagerProxy) SendSelectedTrackInfo(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -3226,6 +3861,10 @@ func (p *TvInteractiveAppManagerProxy) CreateMediaView(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerCreateMediaView)
@@ -3236,10 +3875,14 @@ func (p *TvInteractiveAppManagerProxy) CreateMediaView(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport())
-		binder.WriteBinderToParcel(ctx, _data, windowToken, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
+			return _err
+		}
+		if _err := binder.WriteBinderToParcel(ctx, _data, windowToken, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(1)
-		if _err := frame.MarshalParcel(_data); _err != nil {
+		if _err := frame.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(_identity.UserID)
@@ -3248,12 +3891,16 @@ func (p *TvInteractiveAppManagerProxy) CreateMediaView(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, windowToken, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, windowToken, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 2:
 				_data.WriteInt32(1)
-				if _err := frame.MarshalParcel(_data); _err != nil {
+				if _err := frame.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 3:
@@ -3272,6 +3919,11 @@ func (p *TvInteractiveAppManagerProxy) CreateMediaView(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -3287,6 +3939,10 @@ func (p *TvInteractiveAppManagerProxy) RelayoutMediaView(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerRelayoutMediaView)
@@ -3296,9 +3952,11 @@ func (p *TvInteractiveAppManagerProxy) RelayoutMediaView(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(1)
-		if _err := frame.MarshalParcel(_data); _err != nil {
+		if _err := frame.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(_identity.UserID)
@@ -3307,10 +3965,12 @@ func (p *TvInteractiveAppManagerProxy) RelayoutMediaView(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := frame.MarshalParcel(_data); _err != nil {
+				if _err := frame.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
@@ -3329,6 +3989,11 @@ func (p *TvInteractiveAppManagerProxy) RelayoutMediaView(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -3343,6 +4008,10 @@ func (p *TvInteractiveAppManagerProxy) RemoveMediaView(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerRemoveMediaView)
@@ -3351,14 +4020,18 @@ func (p *TvInteractiveAppManagerProxy) RemoveMediaView(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, sessionToken, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(_identity.UserID)
 			}
@@ -3375,6 +4048,11 @@ func (p *TvInteractiveAppManagerProxy) RemoveMediaView(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -3389,6 +4067,10 @@ func (p *TvInteractiveAppManagerProxy) RegisterCallback(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerRegisterCallback)
@@ -3397,14 +4079,18 @@ func (p *TvInteractiveAppManagerProxy) RegisterCallback(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(_identity.UserID)
 			}
@@ -3421,6 +4107,11 @@ func (p *TvInteractiveAppManagerProxy) RegisterCallback(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -3435,6 +4126,10 @@ func (p *TvInteractiveAppManagerProxy) UnregisterCallback(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppManager, MethodITvInteractiveAppManagerUnregisterCallback)
@@ -3443,14 +4138,18 @@ func (p *TvInteractiveAppManagerProxy) UnregisterCallback(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(_identity.UserID)
 			}
@@ -3467,6 +4166,11 @@ func (p *TvInteractiveAppManagerProxy) UnregisterCallback(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -3504,8 +4208,18 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		}
 		_result, _err := s.Impl.GetTvInteractiveAppServiceList(ctx)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
@@ -3515,11 +4229,12 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionITvInteractiveAppManagerGetAppLinkInfoList:
 		if _, _err := _data.ReadInt32(); _err != nil {
@@ -3538,7 +4253,7 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -3631,71 +4346,104 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 	case TransactionITvInteractiveAppManagerStartInteractiveApp:
 		var _arg_sessionToken binder.IBinder
 		{
-			_sessionTokenHandle, _err := _data.ReadStrongBinder()
+			_sessionTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_sessionToken = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _sessionTokenHandle)
+			_arg_sessionToken = _sessionTokenBinder
 		}
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		_err := s.Impl.StartInteractiveApp(ctx, _arg_sessionToken)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionITvInteractiveAppManagerStopInteractiveApp:
 		var _arg_sessionToken binder.IBinder
 		{
-			_sessionTokenHandle, _err := _data.ReadStrongBinder()
+			_sessionTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_sessionToken = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _sessionTokenHandle)
+			_arg_sessionToken = _sessionTokenBinder
 		}
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		_err := s.Impl.StopInteractiveApp(ctx, _arg_sessionToken)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionITvInteractiveAppManagerResetInteractiveApp:
 		var _arg_sessionToken binder.IBinder
 		{
-			_sessionTokenHandle, _err := _data.ReadStrongBinder()
+			_sessionTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_sessionToken = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _sessionTokenHandle)
+			_arg_sessionToken = _sessionTokenBinder
 		}
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		_err := s.Impl.ResetInteractiveApp(ctx, _arg_sessionToken)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionITvInteractiveAppManagerCreateBiInteractiveApp:
 		var _arg_sessionToken binder.IBinder
 		{
-			_sessionTokenHandle, _err := _data.ReadStrongBinder()
+			_sessionTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_sessionToken = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _sessionTokenHandle)
+			_arg_sessionToken = _sessionTokenBinder
 		}
 		var _arg_biIAppUri net.Uri
 		{
@@ -3726,20 +4474,31 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		}
 		_err := s.Impl.CreateBiInteractiveApp(ctx, _arg_sessionToken, _arg_biIAppUri, _arg_params)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionITvInteractiveAppManagerDestroyBiInteractiveApp:
 		var _arg_sessionToken binder.IBinder
 		{
-			_sessionTokenHandle, _err := _data.ReadStrongBinder()
+			_sessionTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_sessionToken = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _sessionTokenHandle)
+			_arg_sessionToken = _sessionTokenBinder
 		}
 		_arg_biIAppId, _err := _data.ReadString16()
 		if _err != nil {
@@ -3750,20 +4509,31 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		}
 		_err = s.Impl.DestroyBiInteractiveApp(ctx, _arg_sessionToken, _arg_biIAppId)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionITvInteractiveAppManagerSetTeletextAppEnabled:
 		var _arg_sessionToken binder.IBinder
 		{
-			_sessionTokenHandle, _err := _data.ReadStrongBinder()
+			_sessionTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_sessionToken = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _sessionTokenHandle)
+			_arg_sessionToken = _sessionTokenBinder
 		}
 		_arg_enable, _err := _data.ReadBool()
 		if _err != nil {
@@ -3774,20 +4544,31 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		}
 		_err = s.Impl.SetTeletextAppEnabled(ctx, _arg_sessionToken, _arg_enable)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionITvInteractiveAppManagerSendCurrentVideoBounds:
 		var _arg_sessionToken binder.IBinder
 		{
-			_sessionTokenHandle, _err := _data.ReadStrongBinder()
+			_sessionTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_sessionToken = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _sessionTokenHandle)
+			_arg_sessionToken = _sessionTokenBinder
 		}
 		var _arg_bounds graphics.Rect
 		{
@@ -3806,20 +4587,31 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		}
 		_err := s.Impl.SendCurrentVideoBounds(ctx, _arg_sessionToken, _arg_bounds)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionITvInteractiveAppManagerSendCurrentChannelUri:
 		var _arg_sessionToken binder.IBinder
 		{
-			_sessionTokenHandle, _err := _data.ReadStrongBinder()
+			_sessionTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_sessionToken = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _sessionTokenHandle)
+			_arg_sessionToken = _sessionTokenBinder
 		}
 		var _arg_channelUri net.Uri
 		{
@@ -3838,20 +4630,31 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		}
 		_err := s.Impl.SendCurrentChannelUri(ctx, _arg_sessionToken, _arg_channelUri)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionITvInteractiveAppManagerSendCurrentChannelLcn:
 		var _arg_sessionToken binder.IBinder
 		{
-			_sessionTokenHandle, _err := _data.ReadStrongBinder()
+			_sessionTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_sessionToken = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _sessionTokenHandle)
+			_arg_sessionToken = _sessionTokenBinder
 		}
 		_arg_lcn, _err := _data.ReadInt32()
 		if _err != nil {
@@ -3862,20 +4665,31 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		}
 		_err = s.Impl.SendCurrentChannelLcn(ctx, _arg_sessionToken, _arg_lcn)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionITvInteractiveAppManagerSendStreamVolume:
 		var _arg_sessionToken binder.IBinder
 		{
-			_sessionTokenHandle, _err := _data.ReadStrongBinder()
+			_sessionTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_sessionToken = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _sessionTokenHandle)
+			_arg_sessionToken = _sessionTokenBinder
 		}
 		_arg_volume, _err := _data.ReadFloat32()
 		if _err != nil {
@@ -3886,20 +4700,31 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		}
 		_err = s.Impl.SendStreamVolume(ctx, _arg_sessionToken, _arg_volume)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionITvInteractiveAppManagerSendTrackInfoList:
 		var _arg_sessionToken binder.IBinder
 		{
-			_sessionTokenHandle, _err := _data.ReadStrongBinder()
+			_sessionTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_sessionToken = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _sessionTokenHandle)
+			_arg_sessionToken = _sessionTokenBinder
 		}
 		var _arg_tracks []tv.TvTrackInfo
 		{
@@ -3927,20 +4752,31 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		}
 		_err := s.Impl.SendTrackInfoList(ctx, _arg_sessionToken, _arg_tracks)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionITvInteractiveAppManagerSendCurrentTvInputId:
 		var _arg_sessionToken binder.IBinder
 		{
-			_sessionTokenHandle, _err := _data.ReadStrongBinder()
+			_sessionTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_sessionToken = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _sessionTokenHandle)
+			_arg_sessionToken = _sessionTokenBinder
 		}
 		_arg_inputId, _err := _data.ReadString16()
 		if _err != nil {
@@ -3951,20 +4787,31 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		}
 		_err = s.Impl.SendCurrentTvInputId(ctx, _arg_sessionToken, _arg_inputId)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionITvInteractiveAppManagerSendTimeShiftMode:
 		var _arg_sessionToken binder.IBinder
 		{
-			_sessionTokenHandle, _err := _data.ReadStrongBinder()
+			_sessionTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_sessionToken = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _sessionTokenHandle)
+			_arg_sessionToken = _sessionTokenBinder
 		}
 		_arg_mode, _err := _data.ReadInt32()
 		if _err != nil {
@@ -3975,20 +4822,31 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		}
 		_err = s.Impl.SendTimeShiftMode(ctx, _arg_sessionToken, _arg_mode)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionITvInteractiveAppManagerSendAvailableSpeeds:
 		var _arg_sessionToken binder.IBinder
 		{
-			_sessionTokenHandle, _err := _data.ReadStrongBinder()
+			_sessionTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_sessionToken = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _sessionTokenHandle)
+			_arg_sessionToken = _sessionTokenBinder
 		}
 		var _arg_speeds []float32
 		{
@@ -4014,20 +4872,31 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		}
 		_err := s.Impl.SendAvailableSpeeds(ctx, _arg_sessionToken, _arg_speeds)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionITvInteractiveAppManagerSendSigningResult:
 		var _arg_sessionToken binder.IBinder
 		{
-			_sessionTokenHandle, _err := _data.ReadStrongBinder()
+			_sessionTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_sessionToken = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _sessionTokenHandle)
+			_arg_sessionToken = _sessionTokenBinder
 		}
 		_arg_signingId, _err := _data.ReadString16()
 		if _err != nil {
@@ -4046,20 +4915,31 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		}
 		_err = s.Impl.SendSigningResult(ctx, _arg_sessionToken, _arg_signingId, _arg_result)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionITvInteractiveAppManagerSendCertificate:
 		var _arg_sessionToken binder.IBinder
 		{
-			_sessionTokenHandle, _err := _data.ReadStrongBinder()
+			_sessionTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_sessionToken = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _sessionTokenHandle)
+			_arg_sessionToken = _sessionTokenBinder
 		}
 		_arg_host, _err := _data.ReadString16()
 		if _err != nil {
@@ -4086,20 +4966,31 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		}
 		_err = s.Impl.SendCertificate(ctx, _arg_sessionToken, _arg_host, _arg_port, _arg_certBundle)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionITvInteractiveAppManagerSendTvRecordingInfo:
 		var _arg_sessionToken binder.IBinder
 		{
-			_sessionTokenHandle, _err := _data.ReadStrongBinder()
+			_sessionTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_sessionToken = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _sessionTokenHandle)
+			_arg_sessionToken = _sessionTokenBinder
 		}
 		var _arg_recordingInfo tv.TvRecordingInfo
 		{
@@ -4118,20 +5009,31 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		}
 		_err := s.Impl.SendTvRecordingInfo(ctx, _arg_sessionToken, _arg_recordingInfo)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionITvInteractiveAppManagerSendTvRecordingInfoList:
 		var _arg_sessionToken binder.IBinder
 		{
-			_sessionTokenHandle, _err := _data.ReadStrongBinder()
+			_sessionTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_sessionToken = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _sessionTokenHandle)
+			_arg_sessionToken = _sessionTokenBinder
 		}
 		var _arg_recordingInfoList []tv.TvRecordingInfo
 		{
@@ -4159,20 +5061,31 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		}
 		_err := s.Impl.SendTvRecordingInfoList(ctx, _arg_sessionToken, _arg_recordingInfoList)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionITvInteractiveAppManagerNotifyError:
 		var _arg_sessionToken binder.IBinder
 		{
-			_sessionTokenHandle, _err := _data.ReadStrongBinder()
+			_sessionTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_sessionToken = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _sessionTokenHandle)
+			_arg_sessionToken = _sessionTokenBinder
 		}
 		_arg_errMsg, _err := _data.ReadString16()
 		if _err != nil {
@@ -4195,20 +5108,31 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		}
 		_err = s.Impl.NotifyError(ctx, _arg_sessionToken, _arg_errMsg, _arg_params)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionITvInteractiveAppManagerNotifyTimeShiftPlaybackParams:
 		var _arg_sessionToken binder.IBinder
 		{
-			_sessionTokenHandle, _err := _data.ReadStrongBinder()
+			_sessionTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_sessionToken = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _sessionTokenHandle)
+			_arg_sessionToken = _sessionTokenBinder
 		}
 		var _arg_params media.PlaybackParams
 		{
@@ -4227,20 +5151,31 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		}
 		_err := s.Impl.NotifyTimeShiftPlaybackParams(ctx, _arg_sessionToken, _arg_params)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionITvInteractiveAppManagerNotifyTimeShiftStatusChanged:
 		var _arg_sessionToken binder.IBinder
 		{
-			_sessionTokenHandle, _err := _data.ReadStrongBinder()
+			_sessionTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_sessionToken = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _sessionTokenHandle)
+			_arg_sessionToken = _sessionTokenBinder
 		}
 		_arg_inputId, _err := _data.ReadString16()
 		if _err != nil {
@@ -4255,20 +5190,31 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		}
 		_err = s.Impl.NotifyTimeShiftStatusChanged(ctx, _arg_sessionToken, _arg_inputId, _arg_status)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionITvInteractiveAppManagerNotifyTimeShiftStartPositionChanged:
 		var _arg_sessionToken binder.IBinder
 		{
-			_sessionTokenHandle, _err := _data.ReadStrongBinder()
+			_sessionTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_sessionToken = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _sessionTokenHandle)
+			_arg_sessionToken = _sessionTokenBinder
 		}
 		_arg_inputId, _err := _data.ReadString16()
 		if _err != nil {
@@ -4283,20 +5229,31 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		}
 		_err = s.Impl.NotifyTimeShiftStartPositionChanged(ctx, _arg_sessionToken, _arg_inputId, _arg_timeMs)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionITvInteractiveAppManagerNotifyTimeShiftCurrentPositionChanged:
 		var _arg_sessionToken binder.IBinder
 		{
-			_sessionTokenHandle, _err := _data.ReadStrongBinder()
+			_sessionTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_sessionToken = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _sessionTokenHandle)
+			_arg_sessionToken = _sessionTokenBinder
 		}
 		_arg_inputId, _err := _data.ReadString16()
 		if _err != nil {
@@ -4311,20 +5268,31 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		}
 		_err = s.Impl.NotifyTimeShiftCurrentPositionChanged(ctx, _arg_sessionToken, _arg_inputId, _arg_timeMs)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionITvInteractiveAppManagerNotifyRecordingConnectionFailed:
 		var _arg_sessionToken binder.IBinder
 		{
-			_sessionTokenHandle, _err := _data.ReadStrongBinder()
+			_sessionTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_sessionToken = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _sessionTokenHandle)
+			_arg_sessionToken = _sessionTokenBinder
 		}
 		_arg_recordingId, _err := _data.ReadString16()
 		if _err != nil {
@@ -4339,20 +5307,31 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		}
 		_err = s.Impl.NotifyRecordingConnectionFailed(ctx, _arg_sessionToken, _arg_recordingId, _arg_inputId)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionITvInteractiveAppManagerNotifyRecordingDisconnected:
 		var _arg_sessionToken binder.IBinder
 		{
-			_sessionTokenHandle, _err := _data.ReadStrongBinder()
+			_sessionTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_sessionToken = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _sessionTokenHandle)
+			_arg_sessionToken = _sessionTokenBinder
 		}
 		_arg_recordingId, _err := _data.ReadString16()
 		if _err != nil {
@@ -4367,20 +5346,31 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		}
 		_err = s.Impl.NotifyRecordingDisconnected(ctx, _arg_sessionToken, _arg_recordingId, _arg_inputId)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionITvInteractiveAppManagerNotifyRecordingTuned:
 		var _arg_sessionToken binder.IBinder
 		{
-			_sessionTokenHandle, _err := _data.ReadStrongBinder()
+			_sessionTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_sessionToken = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _sessionTokenHandle)
+			_arg_sessionToken = _sessionTokenBinder
 		}
 		_arg_recordingId, _err := _data.ReadString16()
 		if _err != nil {
@@ -4403,20 +5393,31 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		}
 		_err = s.Impl.NotifyRecordingTuned(ctx, _arg_sessionToken, _arg_recordingId, _arg_channelUri)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionITvInteractiveAppManagerNotifyRecordingError:
 		var _arg_sessionToken binder.IBinder
 		{
-			_sessionTokenHandle, _err := _data.ReadStrongBinder()
+			_sessionTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_sessionToken = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _sessionTokenHandle)
+			_arg_sessionToken = _sessionTokenBinder
 		}
 		_arg_recordingId, _err := _data.ReadString16()
 		if _err != nil {
@@ -4431,20 +5432,31 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		}
 		_err = s.Impl.NotifyRecordingError(ctx, _arg_sessionToken, _arg_recordingId, _arg_err)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionITvInteractiveAppManagerNotifyRecordingScheduled:
 		var _arg_sessionToken binder.IBinder
 		{
-			_sessionTokenHandle, _err := _data.ReadStrongBinder()
+			_sessionTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_sessionToken = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _sessionTokenHandle)
+			_arg_sessionToken = _sessionTokenBinder
 		}
 		_arg_recordingId, _err := _data.ReadString16()
 		if _err != nil {
@@ -4459,20 +5471,33 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		}
 		_err = s.Impl.NotifyRecordingScheduled(ctx, _arg_sessionToken, _arg_recordingId, _arg_requestId)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionITvInteractiveAppManagerCreateSession:
 		var _arg_client ITvInteractiveAppClient
 		{
-			_clientHandle, _err := _data.ReadStrongBinder()
+			_clientBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_client = NewTvInteractiveAppClientProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _clientHandle))
+			if _clientBinder != nil {
+				_arg_client = NewTvInteractiveAppClientProxy(_clientBinder)
+			}
 		}
 		_arg_iAppServiceId, _err := _data.ReadString16()
 		if _err != nil {
@@ -4491,40 +5516,62 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		}
 		_err = s.Impl.CreateSession(ctx, _arg_client, _arg_iAppServiceId, _arg_type_, _arg_seq)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionITvInteractiveAppManagerReleaseSession:
 		var _arg_sessionToken binder.IBinder
 		{
-			_sessionTokenHandle, _err := _data.ReadStrongBinder()
+			_sessionTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_sessionToken = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _sessionTokenHandle)
+			_arg_sessionToken = _sessionTokenBinder
 		}
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		_err := s.Impl.ReleaseSession(ctx, _arg_sessionToken)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionITvInteractiveAppManagerNotifyTuned:
 		var _arg_sessionToken binder.IBinder
 		{
-			_sessionTokenHandle, _err := _data.ReadStrongBinder()
+			_sessionTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_sessionToken = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _sessionTokenHandle)
+			_arg_sessionToken = _sessionTokenBinder
 		}
 		var _arg_channelUri net.Uri
 		{
@@ -4543,20 +5590,31 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		}
 		_err := s.Impl.NotifyTuned(ctx, _arg_sessionToken, _arg_channelUri)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionITvInteractiveAppManagerNotifyTrackSelected:
 		var _arg_sessionToken binder.IBinder
 		{
-			_sessionTokenHandle, _err := _data.ReadStrongBinder()
+			_sessionTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_sessionToken = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _sessionTokenHandle)
+			_arg_sessionToken = _sessionTokenBinder
 		}
 		_arg_type_, _err := _data.ReadInt32()
 		if _err != nil {
@@ -4571,20 +5629,31 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		}
 		_err = s.Impl.NotifyTrackSelected(ctx, _arg_sessionToken, _arg_type_, _arg_trackId)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionITvInteractiveAppManagerNotifyTracksChanged:
 		var _arg_sessionToken binder.IBinder
 		{
-			_sessionTokenHandle, _err := _data.ReadStrongBinder()
+			_sessionTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_sessionToken = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _sessionTokenHandle)
+			_arg_sessionToken = _sessionTokenBinder
 		}
 		var _arg_tracks []tv.TvTrackInfo
 		{
@@ -4612,40 +5681,62 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		}
 		_err := s.Impl.NotifyTracksChanged(ctx, _arg_sessionToken, _arg_tracks)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionITvInteractiveAppManagerNotifyVideoAvailable:
 		var _arg_sessionToken binder.IBinder
 		{
-			_sessionTokenHandle, _err := _data.ReadStrongBinder()
+			_sessionTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_sessionToken = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _sessionTokenHandle)
+			_arg_sessionToken = _sessionTokenBinder
 		}
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		_err := s.Impl.NotifyVideoAvailable(ctx, _arg_sessionToken)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionITvInteractiveAppManagerNotifyVideoUnavailable:
 		var _arg_sessionToken binder.IBinder
 		{
-			_sessionTokenHandle, _err := _data.ReadStrongBinder()
+			_sessionTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_sessionToken = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _sessionTokenHandle)
+			_arg_sessionToken = _sessionTokenBinder
 		}
 		_arg_reason, _err := _data.ReadInt32()
 		if _err != nil {
@@ -4656,20 +5747,31 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		}
 		_err = s.Impl.NotifyVideoUnavailable(ctx, _arg_sessionToken, _arg_reason)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionITvInteractiveAppManagerNotifyVideoFreezeUpdated:
 		var _arg_sessionToken binder.IBinder
 		{
-			_sessionTokenHandle, _err := _data.ReadStrongBinder()
+			_sessionTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_sessionToken = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _sessionTokenHandle)
+			_arg_sessionToken = _sessionTokenBinder
 		}
 		_arg_isFrozen, _err := _data.ReadBool()
 		if _err != nil {
@@ -4680,40 +5782,62 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		}
 		_err = s.Impl.NotifyVideoFreezeUpdated(ctx, _arg_sessionToken, _arg_isFrozen)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionITvInteractiveAppManagerNotifyContentAllowed:
 		var _arg_sessionToken binder.IBinder
 		{
-			_sessionTokenHandle, _err := _data.ReadStrongBinder()
+			_sessionTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_sessionToken = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _sessionTokenHandle)
+			_arg_sessionToken = _sessionTokenBinder
 		}
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		_err := s.Impl.NotifyContentAllowed(ctx, _arg_sessionToken)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionITvInteractiveAppManagerNotifyContentBlocked:
 		var _arg_sessionToken binder.IBinder
 		{
-			_sessionTokenHandle, _err := _data.ReadStrongBinder()
+			_sessionTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_sessionToken = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _sessionTokenHandle)
+			_arg_sessionToken = _sessionTokenBinder
 		}
 		_arg_rating, _err := _data.ReadString16()
 		if _err != nil {
@@ -4724,20 +5848,31 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		}
 		_err = s.Impl.NotifyContentBlocked(ctx, _arg_sessionToken, _arg_rating)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionITvInteractiveAppManagerNotifySignalStrength:
 		var _arg_sessionToken binder.IBinder
 		{
-			_sessionTokenHandle, _err := _data.ReadStrongBinder()
+			_sessionTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_sessionToken = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _sessionTokenHandle)
+			_arg_sessionToken = _sessionTokenBinder
 		}
 		_arg_stength, _err := _data.ReadInt32()
 		if _err != nil {
@@ -4748,20 +5883,31 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		}
 		_err = s.Impl.NotifySignalStrength(ctx, _arg_sessionToken, _arg_stength)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionITvInteractiveAppManagerNotifyRecordingStarted:
 		var _arg_sessionToken binder.IBinder
 		{
-			_sessionTokenHandle, _err := _data.ReadStrongBinder()
+			_sessionTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_sessionToken = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _sessionTokenHandle)
+			_arg_sessionToken = _sessionTokenBinder
 		}
 		_arg_recordingId, _err := _data.ReadString16()
 		if _err != nil {
@@ -4776,20 +5922,31 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		}
 		_err = s.Impl.NotifyRecordingStarted(ctx, _arg_sessionToken, _arg_recordingId, _arg_requestId)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionITvInteractiveAppManagerNotifyRecordingStopped:
 		var _arg_sessionToken binder.IBinder
 		{
-			_sessionTokenHandle, _err := _data.ReadStrongBinder()
+			_sessionTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_sessionToken = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _sessionTokenHandle)
+			_arg_sessionToken = _sessionTokenBinder
 		}
 		_arg_recordingId, _err := _data.ReadString16()
 		if _err != nil {
@@ -4800,20 +5957,31 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		}
 		_err = s.Impl.NotifyRecordingStopped(ctx, _arg_sessionToken, _arg_recordingId)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionITvInteractiveAppManagerNotifyTvMessage:
 		var _arg_sessionToken binder.IBinder
 		{
-			_sessionTokenHandle, _err := _data.ReadStrongBinder()
+			_sessionTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_sessionToken = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _sessionTokenHandle)
+			_arg_sessionToken = _sessionTokenBinder
 		}
 		_arg_type_, _err := _data.ReadInt32()
 		if _err != nil {
@@ -4836,20 +6004,31 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		}
 		_err = s.Impl.NotifyTvMessage(ctx, _arg_sessionToken, _arg_type_, _arg_data)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionITvInteractiveAppManagerSetSurface:
 		var _arg_sessionToken binder.IBinder
 		{
-			_sessionTokenHandle, _err := _data.ReadStrongBinder()
+			_sessionTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_sessionToken = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _sessionTokenHandle)
+			_arg_sessionToken = _sessionTokenBinder
 		}
 		var _arg_surface view.Surface
 		{
@@ -4868,20 +6047,31 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		}
 		_err := s.Impl.SetSurface(ctx, _arg_sessionToken, _arg_surface)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionITvInteractiveAppManagerDispatchSurfaceChanged:
 		var _arg_sessionToken binder.IBinder
 		{
-			_sessionTokenHandle, _err := _data.ReadStrongBinder()
+			_sessionTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_sessionToken = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _sessionTokenHandle)
+			_arg_sessionToken = _sessionTokenBinder
 		}
 		_arg_format, _err := _data.ReadInt32()
 		if _err != nil {
@@ -4900,20 +6090,31 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		}
 		_err = s.Impl.DispatchSurfaceChanged(ctx, _arg_sessionToken, _arg_format, _arg_width, _arg_height)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionITvInteractiveAppManagerNotifyBroadcastInfoResponse:
 		var _arg_sessionToken binder.IBinder
 		{
-			_sessionTokenHandle, _err := _data.ReadStrongBinder()
+			_sessionTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_sessionToken = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _sessionTokenHandle)
+			_arg_sessionToken = _sessionTokenBinder
 		}
 		var _arg_response tv.BroadcastInfoResponse
 		{
@@ -4933,20 +6134,31 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		}
 		_err = s.Impl.NotifyBroadcastInfoResponse(ctx, _arg_sessionToken, _arg_response, _arg_UserId)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionITvInteractiveAppManagerNotifyAdResponse:
 		var _arg_sessionToken binder.IBinder
 		{
-			_sessionTokenHandle, _err := _data.ReadStrongBinder()
+			_sessionTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_sessionToken = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _sessionTokenHandle)
+			_arg_sessionToken = _sessionTokenBinder
 		}
 		var _arg_response tv.AdResponse
 		{
@@ -4966,20 +6178,31 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		}
 		_err = s.Impl.NotifyAdResponse(ctx, _arg_sessionToken, _arg_response, _arg_UserId)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionITvInteractiveAppManagerNotifyAdBufferConsumed:
 		var _arg_sessionToken binder.IBinder
 		{
-			_sessionTokenHandle, _err := _data.ReadStrongBinder()
+			_sessionTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_sessionToken = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _sessionTokenHandle)
+			_arg_sessionToken = _sessionTokenBinder
 		}
 		var _arg_buffer tv.AdBuffer
 		{
@@ -4998,20 +6221,31 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		}
 		_err := s.Impl.NotifyAdBufferConsumed(ctx, _arg_sessionToken, _arg_buffer)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionITvInteractiveAppManagerSendSelectedTrackInfo:
 		var _arg_sessionToken binder.IBinder
 		{
-			_sessionTokenHandle, _err := _data.ReadStrongBinder()
+			_sessionTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_sessionToken = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _sessionTokenHandle)
+			_arg_sessionToken = _sessionTokenBinder
 		}
 		var _arg_tracks []tv.TvTrackInfo
 		{
@@ -5039,28 +6273,39 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		}
 		_err := s.Impl.SendSelectedTrackInfo(ctx, _arg_sessionToken, _arg_tracks)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionITvInteractiveAppManagerCreateMediaView:
 		var _arg_sessionToken binder.IBinder
 		{
-			_sessionTokenHandle, _err := _data.ReadStrongBinder()
+			_sessionTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_sessionToken = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _sessionTokenHandle)
+			_arg_sessionToken = _sessionTokenBinder
 		}
 		var _arg_windowToken binder.IBinder
 		{
-			_windowTokenHandle, _err := _data.ReadStrongBinder()
+			_windowTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_windowToken = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _windowTokenHandle)
+			_arg_windowToken = _windowTokenBinder
 		}
 		var _arg_frame graphics.Rect
 		{
@@ -5079,20 +6324,31 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		}
 		_err := s.Impl.CreateMediaView(ctx, _arg_sessionToken, _arg_windowToken, _arg_frame)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionITvInteractiveAppManagerRelayoutMediaView:
 		var _arg_sessionToken binder.IBinder
 		{
-			_sessionTokenHandle, _err := _data.ReadStrongBinder()
+			_sessionTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_sessionToken = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _sessionTokenHandle)
+			_arg_sessionToken = _sessionTokenBinder
 		}
 		var _arg_frame graphics.Rect
 		{
@@ -5111,71 +6367,119 @@ func (s *TvInteractiveAppManagerStub) OnTransaction(
 		}
 		_err := s.Impl.RelayoutMediaView(ctx, _arg_sessionToken, _arg_frame)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionITvInteractiveAppManagerRemoveMediaView:
 		var _arg_sessionToken binder.IBinder
 		{
-			_sessionTokenHandle, _err := _data.ReadStrongBinder()
+			_sessionTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_sessionToken = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _sessionTokenHandle)
+			_arg_sessionToken = _sessionTokenBinder
 		}
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		_err := s.Impl.RemoveMediaView(ctx, _arg_sessionToken)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionITvInteractiveAppManagerRegisterCallback:
 		var _arg_callback ITvInteractiveAppManagerCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewTvInteractiveAppManagerCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewTvInteractiveAppManagerCallbackProxy(_callbackBinder)
+			}
 		}
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		_err := s.Impl.RegisterCallback(ctx, _arg_callback)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionITvInteractiveAppManagerUnregisterCallback:
 		var _arg_callback ITvInteractiveAppManagerCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewTvInteractiveAppManagerCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewTvInteractiveAppManagerCallbackProxy(_callbackBinder)
+			}
 		}
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		_err := s.Impl.UnregisterCallback(ctx, _arg_callback)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

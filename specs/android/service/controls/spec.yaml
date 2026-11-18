@@ -13,16 +13,24 @@ interfaces:
             - name: token
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
               direction: in
             - name: controlId
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: response
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IControlsProvider
       descriptor: android.service.controls.IControlsProvider
       oneway: true
@@ -33,46 +41,80 @@ interfaces:
             - name: subscriber
               type:
                 name: IControlsSubscriber
+                binding:
+                    canonical: android.service.controls.IControlsSubscriber
+                    package: android.service.controls
+                    type: IControlsSubscriber
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: loadSuggested
           transaction_code_offset: 1
           params:
             - name: subscriber
               type:
                 name: IControlsSubscriber
+                binding:
+                    canonical: android.service.controls.IControlsSubscriber
+                    package: android.service.controls
+                    type: IControlsSubscriber
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: subscribe
           transaction_code_offset: 2
           params:
             - name: controlIds
               type:
                 name: List
+                binding:
+                    canonical: List
                 type_args:
                     - name: String
+                      binding:
+                        canonical: String
               direction: in
             - name: subscriber
               type:
                 name: IControlsSubscriber
+                binding:
+                    canonical: android.service.controls.IControlsSubscriber
+                    package: android.service.controls
+                    type: IControlsSubscriber
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: action
           transaction_code_offset: 3
           params:
             - name: controlId
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: action
               type:
                 name: ControlActionWrapper
+                binding:
+                    canonical: android.service.controls.actions.ControlActionWrapper
+                    package: android.service.controls.actions
+                    type: ControlActionWrapper
               direction: in
             - name: cb
               type:
                 name: IControlsActionCallback
+                binding:
+                    canonical: android.service.controls.IControlsActionCallback
+                    package: android.service.controls
+                    type: IControlsActionCallback
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IControlsSubscriber
       descriptor: android.service.controls.IControlsSubscriber
       oneway: true
@@ -83,48 +125,74 @@ interfaces:
             - name: token
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
               direction: in
             - name: cs
               type:
                 name: IControlsSubscription
+                binding:
+                    canonical: android.service.controls.IControlsSubscription
+                    package: android.service.controls
+                    type: IControlsSubscription
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onNext
           transaction_code_offset: 1
           params:
             - name: token
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
               direction: in
             - name: c
               type:
                 name: Control
+                binding:
+                    canonical: android.service.controls.Control
+                    package: android.service.controls
+                    type: Control
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onError
           transaction_code_offset: 2
           params:
             - name: token
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
               direction: in
             - name: s
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onComplete
           transaction_code_offset: 3
           params:
             - name: token
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IControlsSubscription
       descriptor: android.service.controls.IControlsSubscription
       oneway: true
@@ -135,12 +203,18 @@ interfaces:
             - name: "n"
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: cancel
           transaction_code_offset: 1
           return_type:
             name: void
+            binding:
+                canonical: void
 parcelables:
     - name: Control
       java_wire_format:

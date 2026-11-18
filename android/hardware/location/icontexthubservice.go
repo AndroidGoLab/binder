@@ -3,7 +3,7 @@ package location
 import (
 	"context"
 	"fmt"
-	types "github.com/AndroidGoLab/binder/android/app/types"
+	app "github.com/AndroidGoLab/binder/android/app"
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -65,7 +65,7 @@ type IContextHubService interface {
 	FindNanoAppOnHub(ctx context.Context, contextHubHandle int32, filter NanoAppFilter) ([]int32, error)
 	SendMessage(ctx context.Context, contextHubHandle int32, nanoAppHandle int32, msg ContextHubMessage) (int32, error)
 	CreateClient(ctx context.Context, contextHubId int32, client IContextHubClientCallback, packageName string) (IContextHubClient, error)
-	CreatePendingIntentClient(ctx context.Context, contextHubId int32, pendingIntent types.PendingIntent, nanoAppId int64) (IContextHubClient, error)
+	CreatePendingIntentClient(ctx context.Context, contextHubId int32, pendingIntent app.PendingIntent, nanoAppId int64) (IContextHubClient, error)
 	GetContextHubs(ctx context.Context) ([]ContextHubInfo, error)
 	LoadNanoAppOnHub(ctx context.Context, contextHubId int32, transactionCallback IContextHubTransactionCallback, nanoAppBinary NanoAppBinary) error
 	UnloadNanoAppFromHub(ctx context.Context, contextHubId int32, transactionCallback IContextHubTransactionCallback, nanoAppId int64) error
@@ -98,6 +98,10 @@ func (p *ContextHubServiceProxy) RegisterCallback(
 ) (int32, error) {
 	var _result int32
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIContextHubService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContextHubService, MethodIContextHubServiceRegisterCallback)
@@ -105,13 +109,17 @@ func (p *ContextHubServiceProxy) RegisterCallback(
 		"Landroid/hardware/location/IContextHubCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -126,6 +134,11 @@ func (p *ContextHubServiceProxy) RegisterCallback(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -135,6 +148,7 @@ func (p *ContextHubServiceProxy) RegisterCallback(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -178,6 +192,7 @@ func (p *ContextHubServiceProxy) GetContextHubHandles(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -229,6 +244,7 @@ func (p *ContextHubServiceProxy) GetContextHubInfo(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -249,7 +265,7 @@ func (p *ContextHubServiceProxy) LoadNanoApp(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(contextHubHandle)
 		_data.WriteInt32(1)
-		if _err := nanoApp.MarshalParcel(_data); _err != nil {
+		if _err := nanoApp.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -260,7 +276,7 @@ func (p *ContextHubServiceProxy) LoadNanoApp(
 				_data.WriteInt32(contextHubHandle)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := nanoApp.MarshalParcel(_data); _err != nil {
+				if _err := nanoApp.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -286,6 +302,7 @@ func (p *ContextHubServiceProxy) LoadNanoApp(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -332,6 +349,7 @@ func (p *ContextHubServiceProxy) UnloadNanoApp(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -383,6 +401,7 @@ func (p *ContextHubServiceProxy) GetNanoAppInstanceInfo(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -403,7 +422,7 @@ func (p *ContextHubServiceProxy) FindNanoAppOnHub(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(contextHubHandle)
 		_data.WriteInt32(1)
-		if _err := filter.MarshalParcel(_data); _err != nil {
+		if _err := filter.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -414,7 +433,7 @@ func (p *ContextHubServiceProxy) FindNanoAppOnHub(
 				_data.WriteInt32(contextHubHandle)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := filter.MarshalParcel(_data); _err != nil {
+				if _err := filter.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -453,6 +472,7 @@ func (p *ContextHubServiceProxy) FindNanoAppOnHub(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -476,7 +496,7 @@ func (p *ContextHubServiceProxy) SendMessage(
 		_data.WriteInt32(contextHubHandle)
 		_data.WriteInt32(nanoAppHandle)
 		_data.WriteInt32(1)
-		if _err := msg.MarshalParcel(_data); _err != nil {
+		if _err := msg.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -489,7 +509,7 @@ func (p *ContextHubServiceProxy) SendMessage(
 				_data.WriteInt32(nanoAppHandle)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := msg.MarshalParcel(_data); _err != nil {
+				if _err := msg.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -515,6 +535,7 @@ func (p *ContextHubServiceProxy) SendMessage(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -527,6 +548,10 @@ func (p *ContextHubServiceProxy) CreateClient(
 	var _result IContextHubClient
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIContextHubService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContextHubService, MethodIContextHubServiceCreateClient)
@@ -538,7 +563,9 @@ func (p *ContextHubServiceProxy) CreateClient(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(contextHubId)
-		binder.WriteBinderToParcel(ctx, _data, client.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 		_data.WriteString16(_identity.AttributionTag)
 		_data.WriteString16(packageName)
 	} else {
@@ -548,7 +575,9 @@ func (p *ContextHubServiceProxy) CreateClient(
 			case 0:
 				_data.WriteInt32(contextHubId)
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, client.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			case 2:
 				_data.WriteString16(_identity.AttributionTag)
 			case 3:
@@ -567,28 +596,40 @@ func (p *ContextHubServiceProxy) CreateClient(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
 
-	_handle, _err := _reply.ReadStrongBinder()
+	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
 		return _result, _err
 	}
-	_result = NewContextHubClientProxy(binder.NewProxyBinder(p.Remote.Transport(), p.Remote.Identity(), _handle))
+	if _binder != nil {
+		_result = NewContextHubClientProxy(_binder)
+	}
+
 	return _result, nil
 }
 
 func (p *ContextHubServiceProxy) CreatePendingIntentClient(
 	ctx context.Context,
 	contextHubId int32,
-	pendingIntent types.PendingIntent,
+	pendingIntent app.PendingIntent,
 	nanoAppId int64,
 ) (IContextHubClient, error) {
 	var _result IContextHubClient
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIContextHubService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContextHubService, MethodIContextHubServiceCreatePendingIntentClient)
@@ -601,7 +642,7 @@ func (p *ContextHubServiceProxy) CreatePendingIntentClient(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(contextHubId)
 		_data.WriteInt32(1)
-		if _err := pendingIntent.MarshalParcel(_data); _err != nil {
+		if _err := pendingIntent.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt64(nanoAppId)
@@ -614,7 +655,7 @@ func (p *ContextHubServiceProxy) CreatePendingIntentClient(
 				_data.WriteInt32(contextHubId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := pendingIntent.MarshalParcel(_data); _err != nil {
+				if _err := pendingIntent.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 2:
@@ -635,16 +676,24 @@ func (p *ContextHubServiceProxy) CreatePendingIntentClient(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
 
-	_handle, _err := _reply.ReadStrongBinder()
+	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
 		return _result, _err
 	}
-	_result = NewContextHubClientProxy(binder.NewProxyBinder(p.Remote.Transport(), p.Remote.Identity(), _handle))
+	if _binder != nil {
+		_result = NewContextHubClientProxy(_binder)
+	}
+
 	return _result, nil
 }
 
@@ -693,6 +742,7 @@ func (p *ContextHubServiceProxy) GetContextHubs(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -703,6 +753,10 @@ func (p *ContextHubServiceProxy) LoadNanoAppOnHub(
 	nanoAppBinary NanoAppBinary,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIContextHubService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContextHubService, MethodIContextHubServiceLoadNanoAppOnHub)
@@ -713,9 +767,11 @@ func (p *ContextHubServiceProxy) LoadNanoAppOnHub(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(contextHubId)
-		binder.WriteBinderToParcel(ctx, _data, transactionCallback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(transactionCallback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(1)
-		if _err := nanoAppBinary.MarshalParcel(_data); _err != nil {
+		if _err := nanoAppBinary.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -725,10 +781,12 @@ func (p *ContextHubServiceProxy) LoadNanoAppOnHub(
 			case 0:
 				_data.WriteInt32(contextHubId)
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, transactionCallback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(transactionCallback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 2:
 				_data.WriteInt32(1)
-				if _err := nanoAppBinary.MarshalParcel(_data); _err != nil {
+				if _err := nanoAppBinary.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -745,6 +803,11 @@ func (p *ContextHubServiceProxy) LoadNanoAppOnHub(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -760,6 +823,10 @@ func (p *ContextHubServiceProxy) UnloadNanoAppFromHub(
 	nanoAppId int64,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIContextHubService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContextHubService, MethodIContextHubServiceUnloadNanoAppFromHub)
@@ -770,7 +837,9 @@ func (p *ContextHubServiceProxy) UnloadNanoAppFromHub(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(contextHubId)
-		binder.WriteBinderToParcel(ctx, _data, transactionCallback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(transactionCallback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt64(nanoAppId)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
@@ -779,7 +848,9 @@ func (p *ContextHubServiceProxy) UnloadNanoAppFromHub(
 			case 0:
 				_data.WriteInt32(contextHubId)
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, transactionCallback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(transactionCallback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 2:
 				_data.WriteInt64(nanoAppId)
 			}
@@ -796,6 +867,11 @@ func (p *ContextHubServiceProxy) UnloadNanoAppFromHub(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -811,6 +887,10 @@ func (p *ContextHubServiceProxy) EnableNanoApp(
 	nanoAppId int64,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIContextHubService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContextHubService, MethodIContextHubServiceEnableNanoApp)
@@ -821,7 +901,9 @@ func (p *ContextHubServiceProxy) EnableNanoApp(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(contextHubId)
-		binder.WriteBinderToParcel(ctx, _data, transactionCallback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(transactionCallback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt64(nanoAppId)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
@@ -830,7 +912,9 @@ func (p *ContextHubServiceProxy) EnableNanoApp(
 			case 0:
 				_data.WriteInt32(contextHubId)
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, transactionCallback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(transactionCallback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 2:
 				_data.WriteInt64(nanoAppId)
 			}
@@ -847,6 +931,11 @@ func (p *ContextHubServiceProxy) EnableNanoApp(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -862,6 +951,10 @@ func (p *ContextHubServiceProxy) DisableNanoApp(
 	nanoAppId int64,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIContextHubService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContextHubService, MethodIContextHubServiceDisableNanoApp)
@@ -872,7 +965,9 @@ func (p *ContextHubServiceProxy) DisableNanoApp(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(contextHubId)
-		binder.WriteBinderToParcel(ctx, _data, transactionCallback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(transactionCallback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt64(nanoAppId)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
@@ -881,7 +976,9 @@ func (p *ContextHubServiceProxy) DisableNanoApp(
 			case 0:
 				_data.WriteInt32(contextHubId)
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, transactionCallback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(transactionCallback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 2:
 				_data.WriteInt64(nanoAppId)
 			}
@@ -898,6 +995,11 @@ func (p *ContextHubServiceProxy) DisableNanoApp(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -912,6 +1014,10 @@ func (p *ContextHubServiceProxy) QueryNanoApps(
 	transactionCallback IContextHubTransactionCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIContextHubService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContextHubService, MethodIContextHubServiceQueryNanoApps)
@@ -921,7 +1027,9 @@ func (p *ContextHubServiceProxy) QueryNanoApps(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(contextHubId)
-		binder.WriteBinderToParcel(ctx, _data, transactionCallback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(transactionCallback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -929,7 +1037,9 @@ func (p *ContextHubServiceProxy) QueryNanoApps(
 			case 0:
 				_data.WriteInt32(contextHubId)
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, transactionCallback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(transactionCallback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -944,6 +1054,11 @@ func (p *ContextHubServiceProxy) QueryNanoApps(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -966,7 +1081,7 @@ func (p *ContextHubServiceProxy) GetPreloadedNanoAppIds(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := hubInfo.MarshalParcel(_data); _err != nil {
+		if _err := hubInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -975,7 +1090,7 @@ func (p *ContextHubServiceProxy) GetPreloadedNanoAppIds(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := hubInfo.MarshalParcel(_data); _err != nil {
+				if _err := hubInfo.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -1014,6 +1129,7 @@ func (p *ContextHubServiceProxy) GetPreloadedNanoAppIds(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1060,6 +1176,7 @@ func (p *ContextHubServiceProxy) SetTestMode(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1089,20 +1206,33 @@ func (s *ContextHubServiceStub) OnTransaction(
 	case TransactionIContextHubServiceRegisterCallback:
 		var _arg_callback IContextHubCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewContextHubCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewContextHubCallbackProxy(_callbackBinder)
+			}
 		}
 		_result, _err := s.Impl.RegisterCallback(ctx, _arg_callback)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIContextHubServiceGetContextHubHandles:
 		_result, _err := s.Impl.GetContextHubHandles(ctx)
@@ -1134,7 +1264,7 @@ func (s *ContextHubServiceStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -1191,7 +1321,7 @@ func (s *ContextHubServiceStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -1265,11 +1395,13 @@ func (s *ContextHubServiceStub) OnTransaction(
 		}
 		var _arg_client IContextHubClientCallback
 		{
-			_clientHandle, _err := _data.ReadStrongBinder()
+			_clientBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_client = NewContextHubClientCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _clientHandle))
+			if _clientBinder != nil {
+				_arg_client = NewContextHubClientCallbackProxy(_clientBinder)
+			}
 		}
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
@@ -1280,19 +1412,32 @@ func (s *ContextHubServiceStub) OnTransaction(
 		}
 		_result, _err := s.Impl.CreateClient(ctx, _arg_contextHubId, _arg_client, _arg_packageName)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		binder.WriteBinderToParcel(ctx, _reply, _result.AsBinder(), s.Transport)
+		if _err := binder.WriteBinderToParcel(ctx, _reply, binder.InterfaceBinder(_result), s.Transport); _err != nil {
+			return nil, _err
+		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIContextHubServiceCreatePendingIntentClient:
 		_arg_contextHubId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		var _arg_pendingIntent types.PendingIntent
+		var _arg_pendingIntent app.PendingIntent
 		{
 			_nullInd, _err := _data.ReadInt32()
 			if _err != nil {
@@ -1313,12 +1458,25 @@ func (s *ContextHubServiceStub) OnTransaction(
 		}
 		_result, _err := s.Impl.CreatePendingIntentClient(ctx, _arg_contextHubId, _arg_pendingIntent, _arg_nanoAppId)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		binder.WriteBinderToParcel(ctx, _reply, _result.AsBinder(), s.Transport)
+		if _err := binder.WriteBinderToParcel(ctx, _reply, binder.InterfaceBinder(_result), s.Transport); _err != nil {
+			return nil, _err
+		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIContextHubServiceGetContextHubs:
 		_result, _err := s.Impl.GetContextHubs(ctx)
@@ -1334,7 +1492,7 @@ func (s *ContextHubServiceStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -1347,11 +1505,13 @@ func (s *ContextHubServiceStub) OnTransaction(
 		}
 		var _arg_transactionCallback IContextHubTransactionCallback
 		{
-			_transactionCallbackHandle, _err := _data.ReadStrongBinder()
+			_transactionCallbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_transactionCallback = NewContextHubTransactionCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _transactionCallbackHandle))
+			if _transactionCallbackBinder != nil {
+				_arg_transactionCallback = NewContextHubTransactionCallbackProxy(_transactionCallbackBinder)
+			}
 		}
 		var _arg_nanoAppBinary NanoAppBinary
 		{
@@ -1367,11 +1527,22 @@ func (s *ContextHubServiceStub) OnTransaction(
 		}
 		_err = s.Impl.LoadNanoAppOnHub(ctx, _arg_contextHubId, _arg_transactionCallback, _arg_nanoAppBinary)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIContextHubServiceUnloadNanoAppFromHub:
 		_arg_contextHubId, _err := _data.ReadInt32()
@@ -1380,11 +1551,13 @@ func (s *ContextHubServiceStub) OnTransaction(
 		}
 		var _arg_transactionCallback IContextHubTransactionCallback
 		{
-			_transactionCallbackHandle, _err := _data.ReadStrongBinder()
+			_transactionCallbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_transactionCallback = NewContextHubTransactionCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _transactionCallbackHandle))
+			if _transactionCallbackBinder != nil {
+				_arg_transactionCallback = NewContextHubTransactionCallbackProxy(_transactionCallbackBinder)
+			}
 		}
 		_arg_nanoAppId, _err := _data.ReadInt64()
 		if _err != nil {
@@ -1392,11 +1565,22 @@ func (s *ContextHubServiceStub) OnTransaction(
 		}
 		_err = s.Impl.UnloadNanoAppFromHub(ctx, _arg_contextHubId, _arg_transactionCallback, _arg_nanoAppId)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIContextHubServiceEnableNanoApp:
 		_arg_contextHubId, _err := _data.ReadInt32()
@@ -1405,11 +1589,13 @@ func (s *ContextHubServiceStub) OnTransaction(
 		}
 		var _arg_transactionCallback IContextHubTransactionCallback
 		{
-			_transactionCallbackHandle, _err := _data.ReadStrongBinder()
+			_transactionCallbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_transactionCallback = NewContextHubTransactionCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _transactionCallbackHandle))
+			if _transactionCallbackBinder != nil {
+				_arg_transactionCallback = NewContextHubTransactionCallbackProxy(_transactionCallbackBinder)
+			}
 		}
 		_arg_nanoAppId, _err := _data.ReadInt64()
 		if _err != nil {
@@ -1417,11 +1603,22 @@ func (s *ContextHubServiceStub) OnTransaction(
 		}
 		_err = s.Impl.EnableNanoApp(ctx, _arg_contextHubId, _arg_transactionCallback, _arg_nanoAppId)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIContextHubServiceDisableNanoApp:
 		_arg_contextHubId, _err := _data.ReadInt32()
@@ -1430,11 +1627,13 @@ func (s *ContextHubServiceStub) OnTransaction(
 		}
 		var _arg_transactionCallback IContextHubTransactionCallback
 		{
-			_transactionCallbackHandle, _err := _data.ReadStrongBinder()
+			_transactionCallbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_transactionCallback = NewContextHubTransactionCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _transactionCallbackHandle))
+			if _transactionCallbackBinder != nil {
+				_arg_transactionCallback = NewContextHubTransactionCallbackProxy(_transactionCallbackBinder)
+			}
 		}
 		_arg_nanoAppId, _err := _data.ReadInt64()
 		if _err != nil {
@@ -1442,11 +1641,22 @@ func (s *ContextHubServiceStub) OnTransaction(
 		}
 		_err = s.Impl.DisableNanoApp(ctx, _arg_contextHubId, _arg_transactionCallback, _arg_nanoAppId)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIContextHubServiceQueryNanoApps:
 		_arg_contextHubId, _err := _data.ReadInt32()
@@ -1455,19 +1665,32 @@ func (s *ContextHubServiceStub) OnTransaction(
 		}
 		var _arg_transactionCallback IContextHubTransactionCallback
 		{
-			_transactionCallbackHandle, _err := _data.ReadStrongBinder()
+			_transactionCallbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_transactionCallback = NewContextHubTransactionCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _transactionCallbackHandle))
+			if _transactionCallbackBinder != nil {
+				_arg_transactionCallback = NewContextHubTransactionCallbackProxy(_transactionCallbackBinder)
+			}
 		}
 		_err = s.Impl.QueryNanoApps(ctx, _arg_contextHubId, _arg_transactionCallback)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIContextHubServiceGetPreloadedNanoAppIds:
 		var _arg_hubInfo ContextHubInfo
@@ -1530,7 +1753,7 @@ type IContextHubServiceServer interface {
 	FindNanoAppOnHub(ctx context.Context, contextHubHandle int32, filter NanoAppFilter) ([]int32, error)
 	SendMessage(ctx context.Context, contextHubHandle int32, nanoAppHandle int32, msg ContextHubMessage) (int32, error)
 	CreateClient(ctx context.Context, contextHubId int32, client IContextHubClientCallback, packageName string) (IContextHubClient, error)
-	CreatePendingIntentClient(ctx context.Context, contextHubId int32, pendingIntent types.PendingIntent, nanoAppId int64) (IContextHubClient, error)
+	CreatePendingIntentClient(ctx context.Context, contextHubId int32, pendingIntent app.PendingIntent, nanoAppId int64) (IContextHubClient, error)
 	GetContextHubs(ctx context.Context) ([]ContextHubInfo, error)
 	LoadNanoAppOnHub(ctx context.Context, contextHubId int32, transactionCallback IContextHubTransactionCallback, nanoAppBinary NanoAppBinary) error
 	UnloadNanoAppFromHub(ctx context.Context, contextHubId int32, transactionCallback IContextHubTransactionCallback, nanoAppId int64) error
@@ -1621,7 +1844,7 @@ func (w *contextHubServiceStubWrapper) CreateClient(
 func (w *contextHubServiceStubWrapper) CreatePendingIntentClient(
 	ctx context.Context,
 	contextHubId int32,
-	pendingIntent types.PendingIntent,
+	pendingIntent app.PendingIntent,
 	nanoAppId int64,
 ) (IContextHubClient, error) {
 	return w.impl.CreatePendingIntentClient(ctx, contextHubId, pendingIntent, nanoAppId)

@@ -78,6 +78,10 @@ func (p *QSServiceProxy) GetTile(
 ) (Tile, error) {
 	var _result Tile
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIQSService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIQSService, MethodIQSServiceGetTile)
@@ -85,13 +89,17 @@ func (p *QSServiceProxy) GetTile(
 		"Landroid/os/IBinder;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, tile, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, tile, p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, tile, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, tile, p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -106,6 +114,11 @@ func (p *QSServiceProxy) GetTile(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -120,6 +133,7 @@ func (p *QSServiceProxy) GetTile(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -129,6 +143,10 @@ func (p *QSServiceProxy) UpdateQsTile(
 	service binder.IBinder,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIQSService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIQSService, MethodIQSServiceUpdateQsTile)
@@ -138,21 +156,25 @@ func (p *QSServiceProxy) UpdateQsTile(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := tile.MarshalParcel(_data); _err != nil {
+		if _err := tile.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		binder.WriteBinderToParcel(ctx, _data, service, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, service, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := tile.MarshalParcel(_data); _err != nil {
+				if _err := tile.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, service, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, service, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -167,6 +189,11 @@ func (p *QSServiceProxy) UpdateQsTile(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -182,6 +209,10 @@ func (p *QSServiceProxy) UpdateStatusIcon(
 	contentDescription string,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIQSService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIQSService, MethodIQSServiceUpdateStatusIcon)
@@ -191,9 +222,11 @@ func (p *QSServiceProxy) UpdateStatusIcon(
 		"Ljava/lang/String;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, tile, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, tile, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(1)
-		if _err := icon.MarshalParcel(_data); _err != nil {
+		if _err := icon.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(contentDescription)
@@ -202,10 +235,12 @@ func (p *QSServiceProxy) UpdateStatusIcon(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, tile, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, tile, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := icon.MarshalParcel(_data); _err != nil {
+				if _err := icon.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
@@ -224,6 +259,11 @@ func (p *QSServiceProxy) UpdateStatusIcon(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -237,6 +277,10 @@ func (p *QSServiceProxy) OnShowDialog(
 	tile binder.IBinder,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIQSService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIQSService, MethodIQSServiceOnShowDialog)
@@ -244,13 +288,17 @@ func (p *QSServiceProxy) OnShowDialog(
 		"Landroid/os/IBinder;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, tile, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, tile, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, tile, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, tile, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -265,6 +313,11 @@ func (p *QSServiceProxy) OnShowDialog(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -278,6 +331,10 @@ func (p *QSServiceProxy) OnStartActivity(
 	tile binder.IBinder,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIQSService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIQSService, MethodIQSServiceOnStartActivity)
@@ -285,13 +342,17 @@ func (p *QSServiceProxy) OnStartActivity(
 		"Landroid/os/IBinder;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, tile, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, tile, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, tile, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, tile, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -306,6 +367,11 @@ func (p *QSServiceProxy) OnStartActivity(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -320,6 +386,10 @@ func (p *QSServiceProxy) StartActivity(
 	pendingIntent app.PendingIntent,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIQSService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIQSService, MethodIQSServiceStartActivity)
@@ -328,9 +398,11 @@ func (p *QSServiceProxy) StartActivity(
 		"Landroid/app/PendingIntent;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, tile, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, tile, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(1)
-		if _err := pendingIntent.MarshalParcel(_data); _err != nil {
+		if _err := pendingIntent.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -338,10 +410,12 @@ func (p *QSServiceProxy) StartActivity(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, tile, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, tile, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := pendingIntent.MarshalParcel(_data); _err != nil {
+				if _err := pendingIntent.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -358,6 +432,11 @@ func (p *QSServiceProxy) StartActivity(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -393,6 +472,7 @@ func (p *QSServiceProxy) IsLocked(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -423,6 +503,7 @@ func (p *QSServiceProxy) IsSecure(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -431,6 +512,10 @@ func (p *QSServiceProxy) StartUnlockAndRun(
 	tile binder.IBinder,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIQSService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIQSService, MethodIQSServiceStartUnlockAndRun)
@@ -438,13 +523,17 @@ func (p *QSServiceProxy) StartUnlockAndRun(
 		"Landroid/os/IBinder;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, tile, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, tile, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, tile, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, tile, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -459,6 +548,11 @@ func (p *QSServiceProxy) StartUnlockAndRun(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -472,6 +566,10 @@ func (p *QSServiceProxy) OnDialogHidden(
 	tile binder.IBinder,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIQSService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIQSService, MethodIQSServiceOnDialogHidden)
@@ -479,13 +577,17 @@ func (p *QSServiceProxy) OnDialogHidden(
 		"Landroid/os/IBinder;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, tile, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, tile, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, tile, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, tile, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -500,6 +602,11 @@ func (p *QSServiceProxy) OnDialogHidden(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -513,6 +620,10 @@ func (p *QSServiceProxy) OnStartSuccessful(
 	tile binder.IBinder,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIQSService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIQSService, MethodIQSServiceOnStartSuccessful)
@@ -520,13 +631,17 @@ func (p *QSServiceProxy) OnStartSuccessful(
 		"Landroid/os/IBinder;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, tile, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, tile, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, tile, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, tile, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -541,6 +656,11 @@ func (p *QSServiceProxy) OnStartSuccessful(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -575,23 +695,34 @@ func (s *QSServiceStub) OnTransaction(
 	case TransactionIQSServiceGetTile:
 		var _arg_tile binder.IBinder
 		{
-			_tileHandle, _err := _data.ReadStrongBinder()
+			_tileBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_tile = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _tileHandle)
+			_arg_tile = _tileBinder
 		}
 		_result, _err := s.Impl.GetTile(ctx, _arg_tile)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIQSServiceUpdateQsTile:
 		var _arg_tile Tile
@@ -608,28 +739,39 @@ func (s *QSServiceStub) OnTransaction(
 		}
 		var _arg_service binder.IBinder
 		{
-			_serviceHandle, _err := _data.ReadStrongBinder()
+			_serviceBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_service = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _serviceHandle)
+			_arg_service = _serviceBinder
 		}
 		_err := s.Impl.UpdateQsTile(ctx, _arg_tile, _arg_service)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIQSServiceUpdateStatusIcon:
 		var _arg_tile binder.IBinder
 		{
-			_tileHandle, _err := _data.ReadStrongBinder()
+			_tileBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_tile = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _tileHandle)
+			_arg_tile = _tileBinder
 		}
 		var _arg_icon drawable.Icon
 		{
@@ -649,54 +791,87 @@ func (s *QSServiceStub) OnTransaction(
 		}
 		_err = s.Impl.UpdateStatusIcon(ctx, _arg_tile, _arg_icon, _arg_contentDescription)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIQSServiceOnShowDialog:
 		var _arg_tile binder.IBinder
 		{
-			_tileHandle, _err := _data.ReadStrongBinder()
+			_tileBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_tile = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _tileHandle)
+			_arg_tile = _tileBinder
 		}
 		_err := s.Impl.OnShowDialog(ctx, _arg_tile)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIQSServiceOnStartActivity:
 		var _arg_tile binder.IBinder
 		{
-			_tileHandle, _err := _data.ReadStrongBinder()
+			_tileBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_tile = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _tileHandle)
+			_arg_tile = _tileBinder
 		}
 		_err := s.Impl.OnStartActivity(ctx, _arg_tile)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIQSServiceStartActivity:
 		var _arg_tile binder.IBinder
 		{
-			_tileHandle, _err := _data.ReadStrongBinder()
+			_tileBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_tile = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _tileHandle)
+			_arg_tile = _tileBinder
 		}
 		var _arg_pendingIntent app.PendingIntent
 		{
@@ -712,11 +887,22 @@ func (s *QSServiceStub) OnTransaction(
 		}
 		_err := s.Impl.StartActivity(ctx, _arg_tile, _arg_pendingIntent)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIQSServiceIsLocked:
 		_result, _err := s.Impl.IsLocked(ctx)
@@ -741,53 +927,86 @@ func (s *QSServiceStub) OnTransaction(
 	case TransactionIQSServiceStartUnlockAndRun:
 		var _arg_tile binder.IBinder
 		{
-			_tileHandle, _err := _data.ReadStrongBinder()
+			_tileBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_tile = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _tileHandle)
+			_arg_tile = _tileBinder
 		}
 		_err := s.Impl.StartUnlockAndRun(ctx, _arg_tile)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIQSServiceOnDialogHidden:
 		var _arg_tile binder.IBinder
 		{
-			_tileHandle, _err := _data.ReadStrongBinder()
+			_tileBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_tile = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _tileHandle)
+			_arg_tile = _tileBinder
 		}
 		_err := s.Impl.OnDialogHidden(ctx, _arg_tile)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIQSServiceOnStartSuccessful:
 		var _arg_tile binder.IBinder
 		{
-			_tileHandle, _err := _data.ReadStrongBinder()
+			_tileBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_tile = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _tileHandle)
+			_arg_tile = _tileBinder
 		}
 		_err := s.Impl.OnStartSuccessful(ctx, _arg_tile)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

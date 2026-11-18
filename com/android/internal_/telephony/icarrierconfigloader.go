@@ -3,7 +3,7 @@ package telephony
 import (
 	"context"
 	"fmt"
-	os "github.com/AndroidGoLab/binder/android/os"
+	types "github.com/AndroidGoLab/binder/android/os/types"
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -34,13 +34,13 @@ const (
 
 type ICarrierConfigLoader interface {
 	AsBinder() binder.IBinder
-	GetConfigForSubId(ctx context.Context, subId int32) (os.PersistableBundle, error)
-	GetConfigForSubIdWithFeature(ctx context.Context, subId int32) (os.PersistableBundle, error)
-	OverrideConfig(ctx context.Context, subId int32, overrides os.PersistableBundle, persistent bool) error
+	GetConfigForSubId(ctx context.Context, subId int32) (types.PersistableBundle, error)
+	GetConfigForSubIdWithFeature(ctx context.Context, subId int32) (types.PersistableBundle, error)
+	OverrideConfig(ctx context.Context, subId int32, overrides types.PersistableBundle, persistent bool) error
 	NotifyConfigChangedForSubId(ctx context.Context, subId int32) error
 	UpdateConfigForPhoneId(ctx context.Context, phoneId int32, simState string) error
 	GetDefaultCarrierServicePackageName(ctx context.Context) (string, error)
-	GetConfigSubsetForSubIdWithFeature(ctx context.Context, subId int32, carrierConfigs []string) (os.PersistableBundle, error)
+	GetConfigSubsetForSubIdWithFeature(ctx context.Context, subId int32, carrierConfigs []string) (types.PersistableBundle, error)
 }
 
 type CarrierConfigLoaderProxy struct {
@@ -62,8 +62,8 @@ var _ ICarrierConfigLoader = (*CarrierConfigLoaderProxy)(nil)
 func (p *CarrierConfigLoaderProxy) GetConfigForSubId(
 	ctx context.Context,
 	subId int32,
-) (os.PersistableBundle, error) {
-	var _result os.PersistableBundle
+) (types.PersistableBundle, error) {
+	var _result types.PersistableBundle
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer _data.Recycle()
@@ -112,14 +112,15 @@ func (p *CarrierConfigLoaderProxy) GetConfigForSubId(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
 func (p *CarrierConfigLoaderProxy) GetConfigForSubIdWithFeature(
 	ctx context.Context,
 	subId int32,
-) (os.PersistableBundle, error) {
-	var _result os.PersistableBundle
+) (types.PersistableBundle, error) {
+	var _result types.PersistableBundle
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer _data.Recycle()
@@ -172,13 +173,14 @@ func (p *CarrierConfigLoaderProxy) GetConfigForSubIdWithFeature(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
 func (p *CarrierConfigLoaderProxy) OverrideConfig(
 	ctx context.Context,
 	subId int32,
-	overrides os.PersistableBundle,
+	overrides types.PersistableBundle,
 	persistent bool,
 ) error {
 	_data := parcel.New()
@@ -193,7 +195,7 @@ func (p *CarrierConfigLoaderProxy) OverrideConfig(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(subId)
 		_data.WriteInt32(1)
-		if _err := overrides.MarshalParcel(_data); _err != nil {
+		if _err := overrides.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteBool(persistent)
@@ -205,7 +207,7 @@ func (p *CarrierConfigLoaderProxy) OverrideConfig(
 				_data.WriteInt32(subId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := overrides.MarshalParcel(_data); _err != nil {
+				if _err := overrides.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
@@ -346,6 +348,7 @@ func (p *CarrierConfigLoaderProxy) GetDefaultCarrierServicePackageName(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -353,8 +356,8 @@ func (p *CarrierConfigLoaderProxy) GetConfigSubsetForSubIdWithFeature(
 	ctx context.Context,
 	subId int32,
 	carrierConfigs []string,
-) (os.PersistableBundle, error) {
-	var _result os.PersistableBundle
+) (types.PersistableBundle, error) {
+	var _result types.PersistableBundle
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer _data.Recycle()
@@ -425,6 +428,7 @@ func (p *CarrierConfigLoaderProxy) GetConfigSubsetForSubIdWithFeature(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -467,7 +471,7 @@ func (s *CarrierConfigLoaderStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -490,7 +494,7 @@ func (s *CarrierConfigLoaderStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -499,7 +503,7 @@ func (s *CarrierConfigLoaderStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		var _arg_overrides os.PersistableBundle
+		var _arg_overrides types.PersistableBundle
 		{
 			_nullInd, _err := _data.ReadInt32()
 			if _err != nil {
@@ -601,7 +605,7 @@ func (s *CarrierConfigLoaderStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -614,13 +618,13 @@ func (s *CarrierConfigLoaderStub) OnTransaction(
 // provide to NewCarrierConfigLoaderStub. It contains only the business methods,
 // without AsBinder (which is provided by the stub itself).
 type ICarrierConfigLoaderServer interface {
-	GetConfigForSubId(ctx context.Context, subId int32) (os.PersistableBundle, error)
-	GetConfigForSubIdWithFeature(ctx context.Context, subId int32) (os.PersistableBundle, error)
-	OverrideConfig(ctx context.Context, subId int32, overrides os.PersistableBundle, persistent bool) error
+	GetConfigForSubId(ctx context.Context, subId int32) (types.PersistableBundle, error)
+	GetConfigForSubIdWithFeature(ctx context.Context, subId int32) (types.PersistableBundle, error)
+	OverrideConfig(ctx context.Context, subId int32, overrides types.PersistableBundle, persistent bool) error
 	NotifyConfigChangedForSubId(ctx context.Context, subId int32) error
 	UpdateConfigForPhoneId(ctx context.Context, phoneId int32, simState string) error
 	GetDefaultCarrierServicePackageName(ctx context.Context) (string, error)
-	GetConfigSubsetForSubIdWithFeature(ctx context.Context, subId int32, carrierConfigs []string) (os.PersistableBundle, error)
+	GetConfigSubsetForSubIdWithFeature(ctx context.Context, subId int32, carrierConfigs []string) (types.PersistableBundle, error)
 }
 
 type carrierConfigLoaderStubWrapper struct {
@@ -635,21 +639,21 @@ func (w *carrierConfigLoaderStubWrapper) AsBinder() binder.IBinder {
 func (w *carrierConfigLoaderStubWrapper) GetConfigForSubId(
 	ctx context.Context,
 	subId int32,
-) (os.PersistableBundle, error) {
+) (types.PersistableBundle, error) {
 	return w.impl.GetConfigForSubId(ctx, subId)
 }
 
 func (w *carrierConfigLoaderStubWrapper) GetConfigForSubIdWithFeature(
 	ctx context.Context,
 	subId int32,
-) (os.PersistableBundle, error) {
+) (types.PersistableBundle, error) {
 	return w.impl.GetConfigForSubIdWithFeature(ctx, subId)
 }
 
 func (w *carrierConfigLoaderStubWrapper) OverrideConfig(
 	ctx context.Context,
 	subId int32,
-	overrides os.PersistableBundle,
+	overrides types.PersistableBundle,
 	persistent bool,
 ) error {
 	return w.impl.OverrideConfig(ctx, subId, overrides, persistent)
@@ -680,7 +684,7 @@ func (w *carrierConfigLoaderStubWrapper) GetConfigSubsetForSubIdWithFeature(
 	ctx context.Context,
 	subId int32,
 	carrierConfigs []string,
-) (os.PersistableBundle, error) {
+) (types.PersistableBundle, error) {
 	return w.impl.GetConfigSubsetForSubIdWithFeature(ctx, subId, carrierConfigs)
 }
 

@@ -1,6 +1,7 @@
 package location
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -17,6 +18,7 @@ type FusedBatchOptions struct {
 var _ parcel.Parcelable = (*FusedBatchOptions)(nil)
 
 func (s *FusedBatchOptions) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteFloat64(s.MaxPowerAllocationInMW)

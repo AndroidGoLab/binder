@@ -1,6 +1,7 @@
 package stats
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type EnergyConsumerAttribution struct {
 var _ parcel.Parcelable = (*EnergyConsumerAttribution)(nil)
 
 func (s *EnergyConsumerAttribution) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

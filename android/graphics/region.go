@@ -1,6 +1,7 @@
 package graphics
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -12,6 +13,7 @@ type Region struct {
 var _ parcel.Parcelable = (*Region)(nil)
 
 func (s *Region) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

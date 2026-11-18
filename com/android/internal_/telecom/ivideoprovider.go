@@ -81,6 +81,10 @@ func (p *VideoProviderProxy) AddVideoCallback(
 	videoCallbackBinder binder.IBinder,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIVideoProvider)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVideoProvider, MethodIVideoProviderAddVideoCallback)
@@ -88,13 +92,17 @@ func (p *VideoProviderProxy) AddVideoCallback(
 		"Landroid/os/IBinder;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, videoCallbackBinder, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, videoCallbackBinder, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, videoCallbackBinder, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, videoCallbackBinder, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -113,6 +121,10 @@ func (p *VideoProviderProxy) RemoveVideoCallback(
 	videoCallbackBinder binder.IBinder,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIVideoProvider)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVideoProvider, MethodIVideoProviderRemoveVideoCallback)
@@ -120,13 +132,17 @@ func (p *VideoProviderProxy) RemoveVideoCallback(
 		"Landroid/os/IBinder;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, videoCallbackBinder, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, videoCallbackBinder, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, videoCallbackBinder, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, videoCallbackBinder, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -195,7 +211,7 @@ func (p *VideoProviderProxy) SetPreviewSurface(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := surface.MarshalParcel(_data); _err != nil {
+		if _err := surface.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -204,7 +220,7 @@ func (p *VideoProviderProxy) SetPreviewSurface(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := surface.MarshalParcel(_data); _err != nil {
+				if _err := surface.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -233,7 +249,7 @@ func (p *VideoProviderProxy) SetDisplaySurface(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := surface.MarshalParcel(_data); _err != nil {
+		if _err := surface.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -242,7 +258,7 @@ func (p *VideoProviderProxy) SetDisplaySurface(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := surface.MarshalParcel(_data); _err != nil {
+				if _err := surface.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -337,11 +353,11 @@ func (p *VideoProviderProxy) SendSessionModifyRequest(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := fromProfile.MarshalParcel(_data); _err != nil {
+		if _err := fromProfile.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := toProfile.MarshalParcel(_data); _err != nil {
+		if _err := toProfile.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -350,12 +366,12 @@ func (p *VideoProviderProxy) SendSessionModifyRequest(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := fromProfile.MarshalParcel(_data); _err != nil {
+				if _err := fromProfile.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := toProfile.MarshalParcel(_data); _err != nil {
+				if _err := toProfile.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -384,7 +400,7 @@ func (p *VideoProviderProxy) SendSessionModifyResponse(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := responseProfile.MarshalParcel(_data); _err != nil {
+		if _err := responseProfile.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -393,7 +409,7 @@ func (p *VideoProviderProxy) SendSessionModifyResponse(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := responseProfile.MarshalParcel(_data); _err != nil {
+				if _err := responseProfile.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -454,7 +470,7 @@ func (p *VideoProviderProxy) SetPauseImage(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := uri.MarshalParcel(_data); _err != nil {
+		if _err := uri.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -463,7 +479,7 @@ func (p *VideoProviderProxy) SetPauseImage(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := uri.MarshalParcel(_data); _err != nil {
+				if _err := uri.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -505,22 +521,22 @@ func (s *VideoProviderStub) OnTransaction(
 	case TransactionIVideoProviderAddVideoCallback:
 		var _arg_videoCallbackBinder binder.IBinder
 		{
-			_videoCallbackBinderHandle, _err := _data.ReadStrongBinder()
+			_videoCallbackBinderBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_videoCallbackBinder = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _videoCallbackBinderHandle)
+			_arg_videoCallbackBinder = _videoCallbackBinderBinder
 		}
 		_err := s.Impl.AddVideoCallback(ctx, _arg_videoCallbackBinder)
 		return nil, _err
 	case TransactionIVideoProviderRemoveVideoCallback:
 		var _arg_videoCallbackBinder binder.IBinder
 		{
-			_videoCallbackBinderHandle, _err := _data.ReadStrongBinder()
+			_videoCallbackBinderBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_videoCallbackBinder = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _videoCallbackBinderHandle)
+			_arg_videoCallbackBinder = _videoCallbackBinderBinder
 		}
 		_err := s.Impl.RemoveVideoCallback(ctx, _arg_videoCallbackBinder)
 		return nil, _err

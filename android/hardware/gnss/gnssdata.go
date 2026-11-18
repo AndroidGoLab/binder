@@ -1,6 +1,7 @@
 package gnss
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -17,6 +18,7 @@ type GnssData struct {
 var _ parcel.Parcelable = (*GnssData)(nil)
 
 func (s *GnssData) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -26,17 +28,17 @@ func (s *GnssData) MarshalParcel(
 		p.WriteInt32(int32(len(s.Measurements)))
 		for _, _item := range s.Measurements {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}
 	}
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.Clock.MarshalParcel(p); _err != nil {
+	if _err := s.Clock.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.ElapsedRealtime.MarshalParcel(p); _err != nil {
+	if _err := s.ElapsedRealtime.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	if s.GnssAgcs == nil {
@@ -45,7 +47,7 @@ func (s *GnssData) MarshalParcel(
 		p.WriteInt32(int32(len(s.GnssAgcs)))
 		for _, _item := range s.GnssAgcs {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}

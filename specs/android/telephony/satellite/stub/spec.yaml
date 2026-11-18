@@ -13,9 +13,15 @@ interfaces:
             - name: result
               type:
                 name: NtnSignalStrength
+                binding:
+                    canonical: android.telephony.satellite.stub.NtnSignalStrength
+                    package: android.telephony.satellite.stub
+                    type: NtnSignalStrength
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: ISatellite
       descriptor: android.telephony.satellite.stub.ISatellite
       oneway: true
@@ -26,308 +32,518 @@ interfaces:
             - name: listener
               type:
                 name: ISatelliteListener
+                binding:
+                    canonical: android.telephony.satellite.stub.ISatelliteListener
+                    package: android.telephony.satellite.stub
+                    type: ISatelliteListener
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: requestSatelliteListeningEnabled
           transaction_code_offset: 1
           params:
             - name: enable
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
             - name: timeout
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: resultCallback
               type:
                 name: IIntegerConsumer
+                binding:
+                    canonical: android.telephony.IIntegerConsumer
+                    package: android.telephony
+                    type: IIntegerConsumer
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: enableCellularModemWhileSatelliteModeIsOn
           transaction_code_offset: 2
           params:
             - name: enabled
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
             - name: errorCallback
               type:
                 name: IIntegerConsumer
+                binding:
+                    canonical: android.telephony.IIntegerConsumer
+                    package: android.telephony
+                    type: IIntegerConsumer
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: requestSatelliteEnabled
           transaction_code_offset: 3
           params:
             - name: enableSatellite
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
             - name: enableDemoMode
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
             - name: isEmergency
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
             - name: resultCallback
               type:
                 name: IIntegerConsumer
+                binding:
+                    canonical: android.telephony.IIntegerConsumer
+                    package: android.telephony
+                    type: IIntegerConsumer
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: requestIsSatelliteEnabled
           transaction_code_offset: 4
           params:
             - name: resultCallback
               type:
                 name: IIntegerConsumer
+                binding:
+                    canonical: android.telephony.IIntegerConsumer
+                    package: android.telephony
+                    type: IIntegerConsumer
               direction: in
             - name: callback
               type:
                 name: IBooleanConsumer
+                binding:
+                    canonical: android.telephony.IBooleanConsumer
+                    package: android.telephony
+                    type: IBooleanConsumer
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: requestIsSatelliteSupported
           transaction_code_offset: 5
           params:
             - name: resultCallback
               type:
                 name: IIntegerConsumer
+                binding:
+                    canonical: android.telephony.IIntegerConsumer
+                    package: android.telephony
+                    type: IIntegerConsumer
               direction: in
             - name: callback
               type:
                 name: IBooleanConsumer
+                binding:
+                    canonical: android.telephony.IBooleanConsumer
+                    package: android.telephony
+                    type: IBooleanConsumer
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: requestSatelliteCapabilities
           transaction_code_offset: 6
           params:
             - name: resultCallback
               type:
                 name: IIntegerConsumer
+                binding:
+                    canonical: android.telephony.IIntegerConsumer
+                    package: android.telephony
+                    type: IIntegerConsumer
               direction: in
             - name: callback
               type:
                 name: ISatelliteCapabilitiesConsumer
+                binding:
+                    canonical: android.telephony.satellite.stub.ISatelliteCapabilitiesConsumer
+                    package: android.telephony.satellite.stub
+                    type: ISatelliteCapabilitiesConsumer
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: startSendingSatellitePointingInfo
           transaction_code_offset: 7
           params:
             - name: resultCallback
               type:
                 name: IIntegerConsumer
+                binding:
+                    canonical: android.telephony.IIntegerConsumer
+                    package: android.telephony
+                    type: IIntegerConsumer
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: stopSendingSatellitePointingInfo
           transaction_code_offset: 8
           params:
             - name: resultCallback
               type:
                 name: IIntegerConsumer
+                binding:
+                    canonical: android.telephony.IIntegerConsumer
+                    package: android.telephony
+                    type: IIntegerConsumer
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: provisionSatelliteService
           transaction_code_offset: 9
           params:
             - name: token
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: provisionData
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: resultCallback
               type:
                 name: IIntegerConsumer
+                binding:
+                    canonical: android.telephony.IIntegerConsumer
+                    package: android.telephony
+                    type: IIntegerConsumer
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: deprovisionSatelliteService
           transaction_code_offset: 10
           params:
             - name: token
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: resultCallback
               type:
                 name: IIntegerConsumer
+                binding:
+                    canonical: android.telephony.IIntegerConsumer
+                    package: android.telephony
+                    type: IIntegerConsumer
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: requestIsSatelliteProvisioned
           transaction_code_offset: 11
           params:
             - name: resultCallback
               type:
                 name: IIntegerConsumer
+                binding:
+                    canonical: android.telephony.IIntegerConsumer
+                    package: android.telephony
+                    type: IIntegerConsumer
               direction: in
             - name: callback
               type:
                 name: IBooleanConsumer
+                binding:
+                    canonical: android.telephony.IBooleanConsumer
+                    package: android.telephony
+                    type: IBooleanConsumer
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: pollPendingSatelliteDatagrams
           transaction_code_offset: 12
           params:
             - name: resultCallback
               type:
                 name: IIntegerConsumer
+                binding:
+                    canonical: android.telephony.IIntegerConsumer
+                    package: android.telephony
+                    type: IIntegerConsumer
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: sendSatelliteDatagram
           transaction_code_offset: 13
           params:
             - name: datagram
               type:
                 name: SatelliteDatagram
+                binding:
+                    canonical: android.telephony.satellite.stub.SatelliteDatagram
+                    package: android.telephony.satellite.stub
+                    type: SatelliteDatagram
               direction: in
             - name: isEmergency
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
             - name: resultCallback
               type:
                 name: IIntegerConsumer
+                binding:
+                    canonical: android.telephony.IIntegerConsumer
+                    package: android.telephony
+                    type: IIntegerConsumer
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: requestSatelliteModemState
           transaction_code_offset: 14
           params:
             - name: resultCallback
               type:
                 name: IIntegerConsumer
+                binding:
+                    canonical: android.telephony.IIntegerConsumer
+                    package: android.telephony
+                    type: IIntegerConsumer
               direction: in
             - name: callback
               type:
                 name: IIntegerConsumer
+                binding:
+                    canonical: android.telephony.IIntegerConsumer
+                    package: android.telephony
+                    type: IIntegerConsumer
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: requestTimeForNextSatelliteVisibility
           transaction_code_offset: 15
           params:
             - name: resultCallback
               type:
                 name: IIntegerConsumer
+                binding:
+                    canonical: android.telephony.IIntegerConsumer
+                    package: android.telephony
+                    type: IIntegerConsumer
               direction: in
             - name: callback
               type:
                 name: IIntegerConsumer
+                binding:
+                    canonical: android.telephony.IIntegerConsumer
+                    package: android.telephony
+                    type: IIntegerConsumer
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setSatellitePlmn
           transaction_code_offset: 16
           params:
             - name: simSlot
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: carrierPlmnList
               type:
                 name: List
+                binding:
+                    canonical: List
                 type_args:
                     - name: String
+                      binding:
+                        canonical: String
               direction: in
             - name: allSatellitePlmnList
               type:
                 name: List
+                binding:
+                    canonical: List
                 type_args:
                     - name: String
+                      binding:
+                        canonical: String
               direction: in
             - name: resultCallback
               type:
                 name: IIntegerConsumer
+                binding:
+                    canonical: android.telephony.IIntegerConsumer
+                    package: android.telephony
+                    type: IIntegerConsumer
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setSatelliteEnabledForCarrier
           transaction_code_offset: 17
           params:
             - name: simSlot
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: satelliteEnabled
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: callback
               type:
                 name: IIntegerConsumer
+                binding:
+                    canonical: android.telephony.IIntegerConsumer
+                    package: android.telephony
+                    type: IIntegerConsumer
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: requestIsSatelliteEnabledForCarrier
           transaction_code_offset: 18
           params:
             - name: simSlot
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: resultCallback
               type:
                 name: IIntegerConsumer
+                binding:
+                    canonical: android.telephony.IIntegerConsumer
+                    package: android.telephony
+                    type: IIntegerConsumer
               direction: in
             - name: callback
               type:
                 name: IBooleanConsumer
+                binding:
+                    canonical: android.telephony.IBooleanConsumer
+                    package: android.telephony
+                    type: IBooleanConsumer
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: requestSignalStrength
           transaction_code_offset: 19
           params:
             - name: resultCallback
               type:
                 name: IIntegerConsumer
+                binding:
+                    canonical: android.telephony.IIntegerConsumer
+                    package: android.telephony
+                    type: IIntegerConsumer
               direction: in
             - name: callback
               type:
                 name: INtnSignalStrengthConsumer
+                binding:
+                    canonical: android.telephony.satellite.stub.INtnSignalStrengthConsumer
+                    package: android.telephony.satellite.stub
+                    type: INtnSignalStrengthConsumer
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: startSendingNtnSignalStrength
           transaction_code_offset: 20
           params:
             - name: resultCallback
               type:
                 name: IIntegerConsumer
+                binding:
+                    canonical: android.telephony.IIntegerConsumer
+                    package: android.telephony
+                    type: IIntegerConsumer
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: stopSendingNtnSignalStrength
           transaction_code_offset: 21
           params:
             - name: resultCallback
               type:
                 name: IIntegerConsumer
+                binding:
+                    canonical: android.telephony.IIntegerConsumer
+                    package: android.telephony
+                    type: IIntegerConsumer
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: abortSendingSatelliteDatagrams
           transaction_code_offset: 22
           params:
             - name: resultCallback
               type:
                 name: IIntegerConsumer
+                binding:
+                    canonical: android.telephony.IIntegerConsumer
+                    package: android.telephony
+                    type: IIntegerConsumer
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: ISatelliteCapabilitiesConsumer
       descriptor: android.telephony.satellite.stub.ISatelliteCapabilitiesConsumer
       oneway: true
@@ -338,9 +554,15 @@ interfaces:
             - name: result
               type:
                 name: SatelliteCapabilities
+                binding:
+                    canonical: android.telephony.satellite.stub.SatelliteCapabilities
+                    package: android.telephony.satellite.stub
+                    type: SatelliteCapabilities
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: ISatelliteGateway
       descriptor: android.telephony.satellite.stub.ISatelliteGateway
       oneway: true
@@ -354,110 +576,176 @@ interfaces:
             - name: provisioned
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onSatelliteDatagramReceived
           transaction_code_offset: 1
           params:
             - name: datagram
               type:
                 name: SatelliteDatagram
+                binding:
+                    canonical: android.telephony.satellite.stub.SatelliteDatagram
+                    package: android.telephony.satellite.stub
+                    type: SatelliteDatagram
               direction: in
             - name: pendingCount
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onPendingDatagrams
           transaction_code_offset: 2
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onSatellitePositionChanged
           transaction_code_offset: 3
           params:
             - name: pointingInfo
               type:
                 name: PointingInfo
+                binding:
+                    canonical: android.telephony.satellite.stub.PointingInfo
+                    package: android.telephony.satellite.stub
+                    type: PointingInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onSatelliteModemStateChanged
           transaction_code_offset: 4
           params:
             - name: state
               type:
                 name: SatelliteModemState
+                binding:
+                    canonical: android.telephony.satellite.stub.SatelliteModemState
+                    package: android.telephony.satellite.stub
+                    type: SatelliteModemState
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onNtnSignalStrengthChanged
           transaction_code_offset: 5
           params:
             - name: ntnSignalStrength
               type:
                 name: NtnSignalStrength
+                binding:
+                    canonical: android.telephony.satellite.stub.NtnSignalStrength
+                    package: android.telephony.satellite.stub
+                    type: NtnSignalStrength
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onSatelliteCapabilitiesChanged
           transaction_code_offset: 6
           params:
             - name: capabilities
               type:
                 name: SatelliteCapabilities
+                binding:
+                    canonical: android.telephony.satellite.stub.SatelliteCapabilities
+                    package: android.telephony.satellite.stub
+                    type: SatelliteCapabilities
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onSatelliteSupportedStateChanged
           transaction_code_offset: 7
           params:
             - name: supported
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
 parcelables:
     - name: NtnSignalStrength
       fields:
         - name: signalStrengthLevel
           type:
             name: NtnSignalStrengthLevel
+            binding:
+                canonical: android.telephony.satellite.stub.NtnSignalStrengthLevel
+                package: android.telephony.satellite.stub
+                type: NtnSignalStrengthLevel
     - name: PointingInfo
       fields:
         - name: satelliteAzimuth
           type:
             name: float
+            binding:
+                canonical: float
         - name: satelliteElevation
           type:
             name: float
+            binding:
+                canonical: float
     - name: SatelliteCapabilities
       fields:
         - name: supportedRadioTechnologies
           type:
             name: NTRadioTechnology
+            binding:
+                canonical: android.telephony.satellite.stub.NTRadioTechnology
+                package: android.telephony.satellite.stub
+                type: NTRadioTechnology
             is_array: true
         - name: isPointingRequired
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: maxBytesPerOutgoingDatagram
           type:
             name: int
+            binding:
+                canonical: int
         - name: antennaPositionKeys
           type:
             name: int
+            binding:
+                canonical: int
             is_array: true
         - name: antennaPositionValues
           type:
             name: AntennaPosition
+            binding:
+                canonical: android.telephony.satellite.AntennaPosition
+                package: android.telephony.satellite
+                type: AntennaPosition
             is_array: true
     - name: SatelliteDatagram
       fields:
         - name: data
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
 enums:
     - name: NTRadioTechnology

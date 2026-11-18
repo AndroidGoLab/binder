@@ -10,18 +10,26 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: getDeviceId
           transaction_code_offset: 1
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: getPersistentDeviceId
           transaction_code_offset: 2
           return_type:
             name: String
+            binding:
+                canonical: String
         - name: getDisplayIds
           transaction_code_offset: 3
           return_type:
             name: int
+            binding:
+                canonical: int
             is_array: true
         - name: getDevicePolicy
           transaction_code_offset: 4
@@ -29,12 +37,18 @@ interfaces:
             - name: policyType
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: close
           transaction_code_offset: 5
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: setDevicePolicy
@@ -43,11 +57,17 @@ interfaces:
             - name: policyType
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: devicePolicy
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: addActivityPolicyExemption
@@ -56,9 +76,15 @@ interfaces:
             - name: exemption
               type:
                 name: ComponentName
+                binding:
+                    canonical: android.content.ComponentName
+                    package: android.content
+                    type: ComponentName
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: removeActivityPolicyExemption
@@ -67,9 +93,15 @@ interfaces:
             - name: exemption
               type:
                 name: ComponentName
+                binding:
+                    canonical: android.content.ComponentName
+                    package: android.content
+                    type: ComponentName
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: onAudioSessionStarting
@@ -78,20 +110,34 @@ interfaces:
             - name: displayId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: routingCallback
               type:
                 name: IAudioRoutingCallback
+                binding:
+                    canonical: android.companion.virtual.audio.IAudioRoutingCallback
+                    package: android.companion.virtual.audio
+                    type: IAudioRoutingCallback
             - name: configChangedCallback
               type:
                 name: IAudioConfigChangedCallback
+                binding:
+                    canonical: android.companion.virtual.audio.IAudioConfigChangedCallback
+                    package: android.companion.virtual.audio
+                    type: IAudioConfigChangedCallback
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: onAudioSessionEnded
           transaction_code_offset: 10
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: createVirtualDpad
@@ -100,12 +146,20 @@ interfaces:
             - name: config
               type:
                 name: VirtualDpadConfig
+                binding:
+                    canonical: android.hardware.input.VirtualDpadConfig
+                    package: android.hardware.input
+                    type: VirtualDpadConfig
               direction: in
             - name: token
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: createVirtualKeyboard
@@ -114,12 +168,20 @@ interfaces:
             - name: config
               type:
                 name: VirtualKeyboardConfig
+                binding:
+                    canonical: android.hardware.input.VirtualKeyboardConfig
+                    package: android.hardware.input
+                    type: VirtualKeyboardConfig
               direction: in
             - name: token
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: createVirtualMouse
@@ -128,12 +190,20 @@ interfaces:
             - name: config
               type:
                 name: VirtualMouseConfig
+                binding:
+                    canonical: android.hardware.input.VirtualMouseConfig
+                    package: android.hardware.input
+                    type: VirtualMouseConfig
               direction: in
             - name: token
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: createVirtualTouchscreen
@@ -142,12 +212,20 @@ interfaces:
             - name: config
               type:
                 name: VirtualTouchscreenConfig
+                binding:
+                    canonical: android.hardware.input.VirtualTouchscreenConfig
+                    package: android.hardware.input
+                    type: VirtualTouchscreenConfig
               direction: in
             - name: token
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: createVirtualNavigationTouchpad
@@ -156,12 +234,20 @@ interfaces:
             - name: config
               type:
                 name: VirtualNavigationTouchpadConfig
+                binding:
+                    canonical: android.hardware.input.VirtualNavigationTouchpadConfig
+                    package: android.hardware.input
+                    type: VirtualNavigationTouchpadConfig
               direction: in
             - name: token
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: createVirtualStylus
@@ -170,12 +256,20 @@ interfaces:
             - name: config
               type:
                 name: VirtualStylusConfig
+                binding:
+                    canonical: android.hardware.input.VirtualStylusConfig
+                    package: android.hardware.input
+                    type: VirtualStylusConfig
               direction: in
             - name: token
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: unregisterInputDevice
@@ -184,8 +278,12 @@ interfaces:
             - name: token
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: getInputDeviceId
@@ -194,20 +292,32 @@ interfaces:
             - name: token
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: sendDpadKeyEvent
           transaction_code_offset: 19
           params:
             - name: token
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
             - name: event
               type:
                 name: VirtualKeyEvent
+                binding:
+                    canonical: android.hardware.input.VirtualKeyEvent
+                    package: android.hardware.input
+                    type: VirtualKeyEvent
               direction: in
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
           annotations:
             - EnforcePermission
         - name: sendKeyEvent
@@ -216,12 +326,20 @@ interfaces:
             - name: token
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
             - name: event
               type:
                 name: VirtualKeyEvent
+                binding:
+                    canonical: android.hardware.input.VirtualKeyEvent
+                    package: android.hardware.input
+                    type: VirtualKeyEvent
               direction: in
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
           annotations:
             - EnforcePermission
         - name: sendButtonEvent
@@ -230,12 +348,20 @@ interfaces:
             - name: token
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
             - name: event
               type:
                 name: VirtualMouseButtonEvent
+                binding:
+                    canonical: android.hardware.input.VirtualMouseButtonEvent
+                    package: android.hardware.input
+                    type: VirtualMouseButtonEvent
               direction: in
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
           annotations:
             - EnforcePermission
         - name: sendRelativeEvent
@@ -244,12 +370,20 @@ interfaces:
             - name: token
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
             - name: event
               type:
                 name: VirtualMouseRelativeEvent
+                binding:
+                    canonical: android.hardware.input.VirtualMouseRelativeEvent
+                    package: android.hardware.input
+                    type: VirtualMouseRelativeEvent
               direction: in
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
           annotations:
             - EnforcePermission
         - name: sendScrollEvent
@@ -258,12 +392,20 @@ interfaces:
             - name: token
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
             - name: event
               type:
                 name: VirtualMouseScrollEvent
+                binding:
+                    canonical: android.hardware.input.VirtualMouseScrollEvent
+                    package: android.hardware.input
+                    type: VirtualMouseScrollEvent
               direction: in
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
           annotations:
             - EnforcePermission
         - name: sendTouchEvent
@@ -272,12 +414,20 @@ interfaces:
             - name: token
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
             - name: event
               type:
                 name: VirtualTouchEvent
+                binding:
+                    canonical: android.hardware.input.VirtualTouchEvent
+                    package: android.hardware.input
+                    type: VirtualTouchEvent
               direction: in
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
           annotations:
             - EnforcePermission
         - name: sendStylusMotionEvent
@@ -286,12 +436,20 @@ interfaces:
             - name: token
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
             - name: event
               type:
                 name: VirtualStylusMotionEvent
+                binding:
+                    canonical: android.hardware.input.VirtualStylusMotionEvent
+                    package: android.hardware.input
+                    type: VirtualStylusMotionEvent
               direction: in
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
           annotations:
             - EnforcePermission
         - name: sendStylusButtonEvent
@@ -300,20 +458,34 @@ interfaces:
             - name: token
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
             - name: event
               type:
                 name: VirtualStylusButtonEvent
+                binding:
+                    canonical: android.hardware.input.VirtualStylusButtonEvent
+                    package: android.hardware.input
+                    type: VirtualStylusButtonEvent
               direction: in
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
           annotations:
             - EnforcePermission
         - name: getVirtualSensorList
           transaction_code_offset: 27
           return_type:
             name: List
+            binding:
+                canonical: List
             type_args:
                 - name: VirtualSensor
+                  binding:
+                    canonical: android.companion.virtual.sensor.VirtualSensor
+                    package: android.companion.virtual.sensor
+                    type: VirtualSensor
           annotations:
             - EnforcePermission
         - name: sendSensorEvent
@@ -322,12 +494,20 @@ interfaces:
             - name: token
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
             - name: event
               type:
                 name: VirtualSensorEvent
+                binding:
+                    canonical: android.companion.virtual.sensor.VirtualSensorEvent
+                    package: android.companion.virtual.sensor
+                    type: VirtualSensorEvent
               direction: in
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
           annotations:
             - EnforcePermission
         - name: launchPendingIntent
@@ -336,32 +516,54 @@ interfaces:
             - name: displayId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: pendingIntent
               type:
                 name: PendingIntent
+                binding:
+                    canonical: android.app.PendingIntent
+                    package: android.app
+                    type: PendingIntent
               direction: in
             - name: resultReceiver
               type:
                 name: ResultReceiver
+                binding:
+                    canonical: android.os.ResultReceiver
+                    package: android.os
+                    type: ResultReceiver
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getCursorPosition
           transaction_code_offset: 30
           params:
             - name: token
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
           return_type:
             name: PointF
+            binding:
+                canonical: android.graphics.PointF
+                package: android.graphics
+                type: PointF
         - name: setShowPointerIcon
           transaction_code_offset: 31
           params:
             - name: showPointerIcon
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: setDisplayImePolicy
@@ -370,11 +572,17 @@ interfaces:
             - name: displayId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: policy
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: registerIntentInterceptor
@@ -383,13 +591,23 @@ interfaces:
             - name: intentInterceptor
               type:
                 name: IVirtualDeviceIntentInterceptor
+                binding:
+                    canonical: android.companion.virtual.IVirtualDeviceIntentInterceptor
+                    package: android.companion.virtual
+                    type: IVirtualDeviceIntentInterceptor
               direction: in
             - name: filter
               type:
                 name: IntentFilter
+                binding:
+                    canonical: android.content.IntentFilter
+                    package: android.content
+                    type: IntentFilter
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: unregisterIntentInterceptor
@@ -398,9 +616,15 @@ interfaces:
             - name: intentInterceptor
               type:
                 name: IVirtualDeviceIntentInterceptor
+                binding:
+                    canonical: android.companion.virtual.IVirtualDeviceIntentInterceptor
+                    package: android.companion.virtual
+                    type: IVirtualDeviceIntentInterceptor
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: registerVirtualCamera
@@ -409,9 +633,15 @@ interfaces:
             - name: camera
               type:
                 name: VirtualCameraConfig
+                binding:
+                    canonical: android.companion.virtual.camera.VirtualCameraConfig
+                    package: android.companion.virtual.camera
+                    type: VirtualCameraConfig
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: unregisterVirtualCamera
@@ -420,9 +650,15 @@ interfaces:
             - name: camera
               type:
                 name: VirtualCameraConfig
+                binding:
+                    canonical: android.companion.virtual.camera.VirtualCameraConfig
+                    package: android.companion.virtual.camera
+                    type: VirtualCameraConfig
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: getVirtualCameraId
@@ -431,9 +667,15 @@ interfaces:
             - name: camera
               type:
                 name: VirtualCameraConfig
+                binding:
+                    canonical: android.companion.virtual.camera.VirtualCameraConfig
+                    package: android.companion.virtual.camera
+                    type: VirtualCameraConfig
               direction: in
           return_type:
             name: int
+            binding:
+                canonical: int
           annotations:
             - EnforcePermission
     - name: IVirtualDeviceActivityListener
@@ -446,24 +688,38 @@ interfaces:
             - name: displayId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: topActivity
               type:
                 name: ComponentName
+                binding:
+                    canonical: android.content.ComponentName
+                    package: android.content
+                    type: ComponentName
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onDisplayEmpty
           transaction_code_offset: 1
           params:
             - name: displayId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IVirtualDeviceIntentInterceptor
       descriptor: android.companion.virtual.IVirtualDeviceIntentInterceptor
       oneway: true
@@ -474,9 +730,15 @@ interfaces:
             - name: intent
               type:
                 name: Intent
+                binding:
+                    canonical: android.content.Intent
+                    package: android.content
+                    type: Intent
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IVirtualDeviceListener
       descriptor: android.companion.virtual.IVirtualDeviceListener
       oneway: true
@@ -487,16 +749,24 @@ interfaces:
             - name: deviceId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onVirtualDeviceClosed
           transaction_code_offset: 1
           params:
             - name: deviceId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IVirtualDeviceManager
       descriptor: android.companion.virtual.IVirtualDeviceManager
       methods:
@@ -506,159 +776,263 @@ interfaces:
             - name: token
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
               direction: in
             - name: attributionSource
               type:
                 name: AttributionSource
+                binding:
+                    canonical: android.content.AttributionSource
+                    package: android.content
+                    type: AttributionSource
               direction: in
             - name: associationId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: params
               type:
                 name: VirtualDeviceParams
+                binding:
+                    canonical: android.companion.virtual.VirtualDeviceParams
+                    package: android.companion.virtual
+                    type: VirtualDeviceParams
               direction: in
             - name: activityListener
               type:
                 name: IVirtualDeviceActivityListener
+                binding:
+                    canonical: android.companion.virtual.IVirtualDeviceActivityListener
+                    package: android.companion.virtual
+                    type: IVirtualDeviceActivityListener
               direction: in
             - name: soundEffectListener
               type:
                 name: IVirtualDeviceSoundEffectListener
+                binding:
+                    canonical: android.companion.virtual.IVirtualDeviceSoundEffectListener
+                    package: android.companion.virtual
+                    type: IVirtualDeviceSoundEffectListener
               direction: in
           return_type:
             name: IVirtualDevice
+            binding:
+                canonical: android.companion.virtual.IVirtualDevice
+                package: android.companion.virtual
+                type: IVirtualDevice
           annotations:
             - EnforcePermission
         - name: getVirtualDevices
           transaction_code_offset: 1
           return_type:
             name: List
+            binding:
+                canonical: List
             type_args:
                 - name: VirtualDevice
+                  binding:
+                    canonical: android.companion.virtual.VirtualDevice
+                    package: android.companion.virtual
+                    type: VirtualDevice
         - name: getVirtualDevice
           transaction_code_offset: 2
           params:
             - name: deviceId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: VirtualDevice
+            binding:
+                canonical: android.companion.virtual.VirtualDevice
+                package: android.companion.virtual
+                type: VirtualDevice
         - name: registerVirtualDeviceListener
           transaction_code_offset: 3
           params:
             - name: listener
               type:
                 name: IVirtualDeviceListener
+                binding:
+                    canonical: android.companion.virtual.IVirtualDeviceListener
+                    package: android.companion.virtual
+                    type: IVirtualDeviceListener
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: unregisterVirtualDeviceListener
           transaction_code_offset: 4
           params:
             - name: listener
               type:
                 name: IVirtualDeviceListener
+                binding:
+                    canonical: android.companion.virtual.IVirtualDeviceListener
+                    package: android.companion.virtual
+                    type: IVirtualDeviceListener
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getDeviceIdForDisplayId
           transaction_code_offset: 5
           params:
             - name: displayId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: getDisplayNameForPersistentDeviceId
           transaction_code_offset: 6
           params:
             - name: persistentDeviceId
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: CharSequence
+            binding:
+                canonical: CharSequence
         - name: isValidVirtualDeviceId
           transaction_code_offset: 7
           params:
             - name: deviceId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: getDevicePolicy
           transaction_code_offset: 8
           params:
             - name: deviceId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: policyType
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: createVirtualDisplay
           transaction_code_offset: 9
           params:
             - name: virtualDisplayConfig
               type:
                 name: VirtualDisplayConfig
+                binding:
+                    canonical: android.hardware.display.VirtualDisplayConfig
+                    package: android.hardware.display
+                    type: VirtualDisplayConfig
               direction: in
             - name: callback
               type:
                 name: IVirtualDisplayCallback
+                binding:
+                    canonical: android.hardware.display.IVirtualDisplayCallback
+                    package: android.hardware.display
+                    type: IVirtualDisplayCallback
               direction: in
             - name: virtualDevice
               type:
                 name: IVirtualDevice
+                binding:
+                    canonical: android.companion.virtual.IVirtualDevice
+                    package: android.companion.virtual
+                    type: IVirtualDevice
               direction: in
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: getAudioPlaybackSessionId
           transaction_code_offset: 10
           params:
             - name: deviceId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: getAudioRecordingSessionId
           transaction_code_offset: 11
           params:
             - name: deviceId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: playSoundEffect
           transaction_code_offset: 12
           params:
             - name: deviceId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: effectType
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: isVirtualDeviceOwnedMirrorDisplay
           transaction_code_offset: 13
           params:
             - name: displayId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: getAllPersistentDeviceIds
           transaction_code_offset: 14
           return_type:
             name: List
+            binding:
+                canonical: List
             type_args:
                 - name: String
+                  binding:
+                    canonical: String
     - name: IVirtualDeviceSoundEffectListener
       descriptor: android.companion.virtual.IVirtualDeviceSoundEffectListener
       oneway: true
@@ -669,8 +1043,12 @@ interfaces:
             - name: effectType
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
 parcelables:
     - name: VirtualDevice
       java_wire_format:

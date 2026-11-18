@@ -1,6 +1,7 @@
 package bluetooth
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -18,6 +19,7 @@ type BluetoothHidDeviceAppQosSettings struct {
 var _ parcel.Parcelable = (*BluetoothHidDeviceAppQosSettings)(nil)
 
 func (s *BluetoothHidDeviceAppQosSettings) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.ServiceType)

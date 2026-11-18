@@ -1,6 +1,7 @@
 package soundtrigger
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,11 +15,12 @@ type PhraseRecognitionEvent struct {
 var _ parcel.Parcelable = (*PhraseRecognitionEvent)(nil)
 
 func (s *PhraseRecognitionEvent) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.Common.MarshalParcel(p); _err != nil {
+	if _err := s.Common.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	if s.PhraseExtras == nil {
@@ -27,7 +29,7 @@ func (s *PhraseRecognitionEvent) MarshalParcel(
 		p.WriteInt32(int32(len(s.PhraseExtras)))
 		for _, _item := range s.PhraseExtras {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}

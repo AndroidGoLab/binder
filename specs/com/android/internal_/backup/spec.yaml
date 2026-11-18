@@ -13,345 +13,599 @@ interfaces:
             - name: result
               type:
                 name: AndroidFuture
+                binding:
+                    canonical: com.android.internal.infra.AndroidFuture
+                    package: com.android.internal.infra
+                    type: AndroidFuture
                 type_args:
                     - name: String
+                      binding:
+                        canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: configurationIntent
           transaction_code_offset: 1
           params:
             - name: resultFuture
               type:
                 name: AndroidFuture
+                binding:
+                    canonical: com.android.internal.infra.AndroidFuture
+                    package: com.android.internal.infra
+                    type: AndroidFuture
                 type_args:
                     - name: Intent
+                      binding:
+                        canonical: android.content.Intent
+                        package: android.content
+                        type: Intent
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: currentDestinationString
           transaction_code_offset: 2
           params:
             - name: resultFuture
               type:
                 name: AndroidFuture
+                binding:
+                    canonical: com.android.internal.infra.AndroidFuture
+                    package: com.android.internal.infra
+                    type: AndroidFuture
                 type_args:
                     - name: String
+                      binding:
+                        canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: dataManagementIntent
           transaction_code_offset: 3
           params:
             - name: resultFuture
               type:
                 name: AndroidFuture
+                binding:
+                    canonical: com.android.internal.infra.AndroidFuture
+                    package: com.android.internal.infra
+                    type: AndroidFuture
                 type_args:
                     - name: Intent
+                      binding:
+                        canonical: android.content.Intent
+                        package: android.content
+                        type: Intent
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: dataManagementIntentLabel
           transaction_code_offset: 4
           params:
             - name: resultFuture
               type:
                 name: AndroidFuture
+                binding:
+                    canonical: com.android.internal.infra.AndroidFuture
+                    package: com.android.internal.infra
+                    type: AndroidFuture
                 type_args:
                     - name: CharSequence
+                      binding:
+                        canonical: CharSequence
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: transportDirName
           transaction_code_offset: 5
           params:
             - name: resultFuture
               type:
                 name: AndroidFuture
+                binding:
+                    canonical: com.android.internal.infra.AndroidFuture
+                    package: com.android.internal.infra
+                    type: AndroidFuture
                 type_args:
                     - name: String
+                      binding:
+                        canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: requestBackupTime
           transaction_code_offset: 6
           params:
             - name: resultFuture
               type:
                 name: AndroidFuture
+                binding:
+                    canonical: com.android.internal.infra.AndroidFuture
+                    package: com.android.internal.infra
+                    type: AndroidFuture
                 type_args:
                     - name: long
+                      binding:
+                        canonical: long
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: initializeDevice
           transaction_code_offset: 7
           params:
             - name: callback
               type:
                 name: ITransportStatusCallback
+                binding:
+                    canonical: com.android.internal.backup.ITransportStatusCallback
+                    package: com.android.internal.backup
+                    type: ITransportStatusCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: performBackup
           transaction_code_offset: 8
           params:
             - name: packageInfo
               type:
                 name: PackageInfo
+                binding:
+                    canonical: android.content.pm.PackageInfo
+                    package: android.content.pm
+                    type: PackageInfo
               direction: in
             - name: inFd
               type:
                 name: ParcelFileDescriptor
+                binding:
+                    canonical: ParcelFileDescriptor
               direction: in
             - name: flags
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: callback
               type:
                 name: ITransportStatusCallback
+                binding:
+                    canonical: com.android.internal.backup.ITransportStatusCallback
+                    package: com.android.internal.backup
+                    type: ITransportStatusCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: clearBackupData
           transaction_code_offset: 9
           params:
             - name: packageInfo
               type:
                 name: PackageInfo
+                binding:
+                    canonical: android.content.pm.PackageInfo
+                    package: android.content.pm
+                    type: PackageInfo
               direction: in
             - name: callback
               type:
                 name: ITransportStatusCallback
+                binding:
+                    canonical: com.android.internal.backup.ITransportStatusCallback
+                    package: com.android.internal.backup
+                    type: ITransportStatusCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: finishBackup
           transaction_code_offset: 10
           params:
             - name: callback
               type:
                 name: ITransportStatusCallback
+                binding:
+                    canonical: com.android.internal.backup.ITransportStatusCallback
+                    package: com.android.internal.backup
+                    type: ITransportStatusCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getAvailableRestoreSets
           transaction_code_offset: 11
           params:
             - name: resultFuture
               type:
                 name: AndroidFuture
+                binding:
+                    canonical: com.android.internal.infra.AndroidFuture
+                    package: com.android.internal.infra
+                    type: AndroidFuture
                 type_args:
                     - name: List
+                      binding:
+                        canonical: List
                       type_args:
                         - name: RestoreSet
+                          binding:
+                            canonical: android.app.backup.RestoreSet
+                            package: android.app.backup
+                            type: RestoreSet
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getCurrentRestoreSet
           transaction_code_offset: 12
           params:
             - name: resultFuture
               type:
                 name: AndroidFuture
+                binding:
+                    canonical: com.android.internal.infra.AndroidFuture
+                    package: com.android.internal.infra
+                    type: AndroidFuture
                 type_args:
                     - name: long
+                      binding:
+                        canonical: long
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: startRestore
           transaction_code_offset: 13
           params:
             - name: token
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: packages
               type:
                 name: PackageInfo
+                binding:
+                    canonical: android.content.pm.PackageInfo
+                    package: android.content.pm
+                    type: PackageInfo
                 is_array: true
               direction: in
             - name: callback
               type:
                 name: ITransportStatusCallback
+                binding:
+                    canonical: com.android.internal.backup.ITransportStatusCallback
+                    package: com.android.internal.backup
+                    type: ITransportStatusCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: nextRestorePackage
           transaction_code_offset: 14
           params:
             - name: resultFuture
               type:
                 name: AndroidFuture
+                binding:
+                    canonical: com.android.internal.infra.AndroidFuture
+                    package: com.android.internal.infra
+                    type: AndroidFuture
                 type_args:
                     - name: RestoreDescription
+                      binding:
+                        canonical: android.app.backup.RestoreDescription
+                        package: android.app.backup
+                        type: RestoreDescription
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getRestoreData
           transaction_code_offset: 15
           params:
             - name: outFd
               type:
                 name: ParcelFileDescriptor
+                binding:
+                    canonical: ParcelFileDescriptor
               direction: in
             - name: callback
               type:
                 name: ITransportStatusCallback
+                binding:
+                    canonical: com.android.internal.backup.ITransportStatusCallback
+                    package: com.android.internal.backup
+                    type: ITransportStatusCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: finishRestore
           transaction_code_offset: 16
           params:
             - name: callback
               type:
                 name: ITransportStatusCallback
+                binding:
+                    canonical: com.android.internal.backup.ITransportStatusCallback
+                    package: com.android.internal.backup
+                    type: ITransportStatusCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: requestFullBackupTime
           transaction_code_offset: 17
           params:
             - name: resultFuture
               type:
                 name: AndroidFuture
+                binding:
+                    canonical: com.android.internal.infra.AndroidFuture
+                    package: com.android.internal.infra
+                    type: AndroidFuture
                 type_args:
                     - name: long
+                      binding:
+                        canonical: long
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: performFullBackup
           transaction_code_offset: 18
           params:
             - name: targetPackage
               type:
                 name: PackageInfo
+                binding:
+                    canonical: android.content.pm.PackageInfo
+                    package: android.content.pm
+                    type: PackageInfo
               direction: in
             - name: socket
               type:
                 name: ParcelFileDescriptor
+                binding:
+                    canonical: ParcelFileDescriptor
               direction: in
             - name: flags
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: callback
               type:
                 name: ITransportStatusCallback
+                binding:
+                    canonical: com.android.internal.backup.ITransportStatusCallback
+                    package: com.android.internal.backup
+                    type: ITransportStatusCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: checkFullBackupSize
           transaction_code_offset: 19
           params:
             - name: size
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: callback
               type:
                 name: ITransportStatusCallback
+                binding:
+                    canonical: com.android.internal.backup.ITransportStatusCallback
+                    package: com.android.internal.backup
+                    type: ITransportStatusCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: sendBackupData
           transaction_code_offset: 20
           params:
             - name: numBytes
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: callback
               type:
                 name: ITransportStatusCallback
+                binding:
+                    canonical: com.android.internal.backup.ITransportStatusCallback
+                    package: com.android.internal.backup
+                    type: ITransportStatusCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: cancelFullBackup
           transaction_code_offset: 21
           params:
             - name: callback
               type:
                 name: ITransportStatusCallback
+                binding:
+                    canonical: com.android.internal.backup.ITransportStatusCallback
+                    package: com.android.internal.backup
+                    type: ITransportStatusCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: isAppEligibleForBackup
           transaction_code_offset: 22
           params:
             - name: targetPackage
               type:
                 name: PackageInfo
+                binding:
+                    canonical: android.content.pm.PackageInfo
+                    package: android.content.pm
+                    type: PackageInfo
               direction: in
             - name: isFullBackup
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: resultFuture
               type:
                 name: AndroidFuture
+                binding:
+                    canonical: com.android.internal.infra.AndroidFuture
+                    package: com.android.internal.infra
+                    type: AndroidFuture
                 type_args:
                     - name: boolean
+                      binding:
+                        canonical: boolean
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getBackupQuota
           transaction_code_offset: 23
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: isFullBackup
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: resultFuture
               type:
                 name: AndroidFuture
+                binding:
+                    canonical: com.android.internal.infra.AndroidFuture
+                    package: com.android.internal.infra
+                    type: AndroidFuture
                 type_args:
                     - name: long
+                      binding:
+                        canonical: long
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getNextFullRestoreDataChunk
           transaction_code_offset: 24
           params:
             - name: socket
               type:
                 name: ParcelFileDescriptor
+                binding:
+                    canonical: ParcelFileDescriptor
               direction: in
             - name: callback
               type:
                 name: ITransportStatusCallback
+                binding:
+                    canonical: com.android.internal.backup.ITransportStatusCallback
+                    package: com.android.internal.backup
+                    type: ITransportStatusCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: abortFullRestore
           transaction_code_offset: 25
           params:
             - name: callback
               type:
                 name: ITransportStatusCallback
+                binding:
+                    canonical: com.android.internal.backup.ITransportStatusCallback
+                    package: com.android.internal.backup
+                    type: ITransportStatusCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getTransportFlags
           transaction_code_offset: 26
           params:
             - name: resultFuture
               type:
                 name: AndroidFuture
+                binding:
+                    canonical: com.android.internal.infra.AndroidFuture
+                    package: com.android.internal.infra
+                    type: AndroidFuture
                 type_args:
                     - name: int
+                      binding:
+                        canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getBackupManagerMonitor
           transaction_code_offset: 27
           params:
             - name: resultFuture
               type:
                 name: AndroidFuture
+                binding:
+                    canonical: com.android.internal.infra.AndroidFuture
+                    package: com.android.internal.infra
+                    type: AndroidFuture
                 type_args:
                     - name: IBackupManagerMonitor
+                      binding:
+                        canonical: android.app.backup.IBackupManagerMonitor
+                        package: android.app.backup
+                        type: IBackupManagerMonitor
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IObbBackupService
       descriptor: com.android.internal.backup.IObbBackupService
       oneway: true
@@ -362,56 +616,90 @@ interfaces:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: data
               type:
                 name: ParcelFileDescriptor
+                binding:
+                    canonical: ParcelFileDescriptor
               direction: in
             - name: token
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: callbackBinder
               type:
                 name: IBackupManager
+                binding:
+                    canonical: android.app.backup.IBackupManager
+                    package: android.app.backup
+                    type: IBackupManager
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: restoreObbFile
           transaction_code_offset: 1
           params:
             - name: pkgName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: data
               type:
                 name: ParcelFileDescriptor
+                binding:
+                    canonical: ParcelFileDescriptor
               direction: in
             - name: fileSize
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: type
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: path
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: mode
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: mtime
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: token
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: callbackBinder
               type:
                 name: IBackupManager
+                binding:
+                    canonical: android.app.backup.IBackupManager
+                    package: android.app.backup
+                    type: IBackupManager
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: ITransportStatusCallback
       descriptor: com.android.internal.backup.ITransportStatusCallback
       oneway: true
@@ -422,9 +710,15 @@ interfaces:
             - name: status
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onOperationComplete
           transaction_code_offset: 1
           return_type:
             name: void
+            binding:
+                canonical: void

@@ -76,6 +76,10 @@ func (p *IncidentCompanionProxy) AuthorizeReport(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIIncidentCompanion)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIncidentCompanion, MethodIIncidentCompanionAuthorizeReport)
@@ -93,7 +97,9 @@ func (p *IncidentCompanionProxy) AuthorizeReport(
 		_data.WriteString16(receiverClass)
 		_data.WriteString16(reportId)
 		_data.WriteInt32(flags)
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -109,7 +115,9 @@ func (p *IncidentCompanionProxy) AuthorizeReport(
 			case 4:
 				_data.WriteInt32(flags)
 			case 5:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -128,6 +136,10 @@ func (p *IncidentCompanionProxy) CancelAuthorization(
 	callback IIncidentAuthListener,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIIncidentCompanion)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIIncidentCompanion, MethodIIncidentCompanionCancelAuthorization)
@@ -135,13 +147,17 @@ func (p *IncidentCompanionProxy) CancelAuthorization(
 		"Landroid/os/IIncidentAuthListener;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -232,6 +248,7 @@ func (p *IncidentCompanionProxy) GetPendingReports(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -378,6 +395,7 @@ func (p *IncidentCompanionProxy) GetIncidentReportList(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -439,6 +457,7 @@ func (p *IncidentCompanionProxy) GetIncidentReport(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -578,22 +597,26 @@ func (s *IncidentCompanionStub) OnTransaction(
 		}
 		var _arg_callback IIncidentAuthListener
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewIncidentAuthListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewIncidentAuthListenerProxy(_callbackBinder)
+			}
 		}
 		_err = s.Impl.AuthorizeReport(ctx, _arg_receiverClass, _arg_reportId, _arg_flags, _arg_callback)
 		return nil, _err
 	case TransactionIIncidentCompanionCancelAuthorization:
 		var _arg_callback IIncidentAuthListener
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewIncidentAuthListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewIncidentAuthListenerProxy(_callbackBinder)
+			}
 		}
 		_err := s.Impl.CancelAuthorization(ctx, _arg_callback)
 		return nil, _err
@@ -697,7 +720,7 @@ func (s *IncidentCompanionStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil

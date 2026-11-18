@@ -1,6 +1,7 @@
 package face
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,6 +16,7 @@ type Cell struct {
 var _ parcel.Parcelable = (*Cell)(nil)
 
 func (s *Cell) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

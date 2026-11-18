@@ -1,6 +1,7 @@
 package gui
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -30,6 +31,7 @@ type CaptureArgs struct {
 var _ parcel.Parcelable = (*CaptureArgs)(nil)
 
 func (s *CaptureArgs) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	// Flat layout matching CaptureArgs::writeToParcel in C++.
@@ -56,10 +58,8 @@ func (s *CaptureArgs) MarshalParcel(
 	} else {
 		p.WriteInt32(int32(len(s.ExcludeHandles)))
 		for _, h := range s.ExcludeHandles {
-			if h == nil {
-				p.WriteNullStrongBinder()
-			} else {
-				p.WriteStrongBinder(h.Handle())
+			if err := binder.WriteBinderToParcel(ctx, p, h, nil); err != nil {
+				return err
 			}
 		}
 	}
@@ -129,16 +129,17 @@ func (s *CaptureArgs) UnmarshalParcel(
 	if err != nil {
 		return err
 	}
+	if n == 0 {
+		s.ExcludeHandles = nil
+	}
 	if n > 0 {
 		s.ExcludeHandles = make([]binder.IBinder, n)
 		for i := range s.ExcludeHandles {
-			handle, handleErr := p.ReadStrongBinder()
+			handle, handleErr := binder.ReadBinderFromParcel(p, nil, binder.CallerIdentity{})
 			if handleErr != nil {
 				return handleErr
 			}
-			if handle != 0 {
-				s.ExcludeHandles[i] = binder.NewProxyBinder(nil, binder.CallerIdentity{}, handle)
-			}
+			s.ExcludeHandles[i] = handle
 		}
 	}
 

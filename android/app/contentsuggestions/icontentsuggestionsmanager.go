@@ -86,7 +86,7 @@ func (p *ContentSuggestionsManagerProxy) ProvideContextImage(
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt32(taskId)
 		_data.WriteInt32(1)
-		if _err := imageContextRequestExtras.MarshalParcel(_data); _err != nil {
+		if _err := imageContextRequestExtras.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -99,7 +99,7 @@ func (p *ContentSuggestionsManagerProxy) ProvideContextImage(
 				_data.WriteInt32(taskId)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := imageContextRequestExtras.MarshalParcel(_data); _err != nil {
+				if _err := imageContextRequestExtras.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -133,11 +133,11 @@ func (p *ContentSuggestionsManagerProxy) ProvideContextBitmap(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt32(1)
-		if _err := bitmap.MarshalParcel(_data); _err != nil {
+		if _err := bitmap.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := imageContextRequestExtras.MarshalParcel(_data); _err != nil {
+		if _err := imageContextRequestExtras.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -148,12 +148,12 @@ func (p *ContentSuggestionsManagerProxy) ProvideContextBitmap(
 				_data.WriteInt32(_identity.UserID)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := bitmap.MarshalParcel(_data); _err != nil {
+				if _err := bitmap.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
 				_data.WriteInt32(1)
-				if _err := imageContextRequestExtras.MarshalParcel(_data); _err != nil {
+				if _err := imageContextRequestExtras.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -176,6 +176,10 @@ func (p *ContentSuggestionsManagerProxy) SuggestContentSelections(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIContentSuggestionsManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentSuggestionsManager, MethodIContentSuggestionsManagerSuggestContentSelections)
@@ -187,10 +191,12 @@ func (p *ContentSuggestionsManagerProxy) SuggestContentSelections(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt32(1)
-		if _err := request.MarshalParcel(_data); _err != nil {
+		if _err := request.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -199,11 +205,13 @@ func (p *ContentSuggestionsManagerProxy) SuggestContentSelections(
 				_data.WriteInt32(_identity.UserID)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := request.MarshalParcel(_data); _err != nil {
+				if _err := request.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -224,6 +232,10 @@ func (p *ContentSuggestionsManagerProxy) ClassifyContentSelections(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIContentSuggestionsManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentSuggestionsManager, MethodIContentSuggestionsManagerClassifyContentSelections)
@@ -235,10 +247,12 @@ func (p *ContentSuggestionsManagerProxy) ClassifyContentSelections(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt32(1)
-		if _err := request.MarshalParcel(_data); _err != nil {
+		if _err := request.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -247,11 +261,13 @@ func (p *ContentSuggestionsManagerProxy) ClassifyContentSelections(
 				_data.WriteInt32(_identity.UserID)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := request.MarshalParcel(_data); _err != nil {
+				if _err := request.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -284,7 +300,7 @@ func (p *ContentSuggestionsManagerProxy) NotifyInteraction(
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteString16(requestId)
 		_data.WriteInt32(1)
-		if _err := interaction.MarshalParcel(_data); _err != nil {
+		if _err := interaction.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -297,7 +313,7 @@ func (p *ContentSuggestionsManagerProxy) NotifyInteraction(
 				_data.WriteString16(requestId)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := interaction.MarshalParcel(_data); _err != nil {
+				if _err := interaction.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -319,6 +335,10 @@ func (p *ContentSuggestionsManagerProxy) IsEnabled(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIContentSuggestionsManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentSuggestionsManager, MethodIContentSuggestionsManagerIsEnabled)
@@ -328,7 +348,9 @@ func (p *ContentSuggestionsManagerProxy) IsEnabled(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
-		binder.WriteBinderToParcel(ctx, _data, receiver.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(receiver), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -336,7 +358,9 @@ func (p *ContentSuggestionsManagerProxy) IsEnabled(
 			case 0:
 				_data.WriteInt32(_identity.UserID)
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, receiver.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(receiver), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -554,11 +578,13 @@ func (s *ContentSuggestionsManagerStub) OnTransaction(
 		}
 		var _arg_callback ISelectionsCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewSelectionsCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewSelectionsCallbackProxy(_callbackBinder)
+			}
 		}
 		_err := s.Impl.SuggestContentSelections(ctx, _arg_request, _arg_callback)
 		return nil, _err
@@ -580,11 +606,13 @@ func (s *ContentSuggestionsManagerStub) OnTransaction(
 		}
 		var _arg_callback IClassificationsCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewClassificationsCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewClassificationsCallbackProxy(_callbackBinder)
+			}
 		}
 		_err := s.Impl.ClassifyContentSelections(ctx, _arg_request, _arg_callback)
 		return nil, _err
@@ -616,11 +644,13 @@ func (s *ContentSuggestionsManagerStub) OnTransaction(
 		}
 		var _arg_receiver internalOs.IResultReceiver
 		{
-			_receiverHandle, _err := _data.ReadStrongBinder()
+			_receiverBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_receiver = internalOs.NewResultReceiverProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _receiverHandle))
+			if _receiverBinder != nil {
+				_arg_receiver = internalOs.NewResultReceiverProxy(_receiverBinder)
+			}
 		}
 		_err := s.Impl.IsEnabled(ctx, _arg_receiver)
 		return nil, _err

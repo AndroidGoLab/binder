@@ -1,6 +1,7 @@
 package telephony
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -21,6 +22,7 @@ type IccLogicalChannelRequest struct {
 var _ parcel.Parcelable = (*IccLogicalChannelRequest)(nil)
 
 func (s *IccLogicalChannelRequest) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -31,10 +33,8 @@ func (s *IccLogicalChannelRequest) MarshalParcel(
 	p.WriteString16(s.Aid)
 	p.WriteInt32(s.P2)
 	p.WriteInt32(s.Channel)
-	if s.Binder == nil {
-		p.WriteNullStrongBinder()
-	} else {
-		p.WriteStrongBinder(s.Binder.Handle())
+	if _err := binder.WriteBinderToParcel(ctx, p, s.Binder, nil); _err != nil {
+		return _err
 	}
 
 	parcel.WriteParcelableFooter(p, _headerPos)
@@ -124,13 +124,11 @@ func (s *IccLogicalChannelRequest) UnmarshalParcel(
 		return nil
 	}
 
-	_binderHandle, _err := p.ReadStrongBinder()
+	_binderBinder, _err := binder.ReadBinderFromParcel(p, nil, binder.CallerIdentity{})
 	if _err != nil {
 		return _err
 	}
-	if _binderHandle != 0 {
-		s.Binder = binder.NewProxyBinder(nil, binder.CallerIdentity{}, _binderHandle)
-	}
+	s.Binder = _binderBinder
 
 	parcel.SkipToParcelableEnd(p, _endPos)
 	return nil

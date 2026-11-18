@@ -1,6 +1,7 @@
 package media
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,6 +16,7 @@ type AudioPatchFw struct {
 var _ parcel.Parcelable = (*AudioPatchFw)(nil)
 
 func (s *AudioPatchFw) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -25,7 +27,7 @@ func (s *AudioPatchFw) MarshalParcel(
 		p.WriteInt32(int32(len(s.Sources)))
 		for _, _item := range s.Sources {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}
@@ -36,7 +38,7 @@ func (s *AudioPatchFw) MarshalParcel(
 		p.WriteInt32(int32(len(s.Sinks)))
 		for _, _item := range s.Sinks {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}

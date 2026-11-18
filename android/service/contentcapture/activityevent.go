@@ -1,6 +1,7 @@
 package contentcapture
 
 import (
+	"context"
 	content "github.com/AndroidGoLab/binder/android/content"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -15,11 +16,12 @@ type ActivityEvent struct {
 var _ parcel.Parcelable = (*ActivityEvent)(nil)
 
 func (s *ActivityEvent) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	if s.ComponentName != nil {
 		p.WriteInt32(1)
-		if _err := s.ComponentName.MarshalParcel(p); _err != nil {
+		if _err := s.ComponentName.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {

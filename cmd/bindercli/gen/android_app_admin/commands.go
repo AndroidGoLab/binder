@@ -20,6 +20,7 @@ import (
 	"github.com/spf13/cobra"
 
 	"github.com/AndroidGoLab/binder/android/accounts"
+	"github.com/AndroidGoLab/binder/android/app"
 	"github.com/AndroidGoLab/binder/android/app/admin"
 	"github.com/AndroidGoLab/binder/android/content"
 	"github.com/AndroidGoLab/binder/android/content/pm"
@@ -162,6 +163,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager() *cobra.Command {
 	cmd.AddCommand(newCmdAndroidAppAdminIDevicePolicyManager_SendLostModeLocationUpdate())
 	cmd.AddCommand(newCmdAndroidAppAdminIDevicePolicyManager_SetGlobalProxy())
 	cmd.AddCommand(newCmdAndroidAppAdminIDevicePolicyManager_GetGlobalProxyAdmin())
+	cmd.AddCommand(newCmdAndroidAppAdminIDevicePolicyManager_SetRecommendedGlobalProxy())
 	cmd.AddCommand(newCmdAndroidAppAdminIDevicePolicyManager_SetStorageEncryption())
 	cmd.AddCommand(newCmdAndroidAppAdminIDevicePolicyManager_GetStorageEncryption())
 	cmd.AddCommand(newCmdAndroidAppAdminIDevicePolicyManager_GetStorageEncryptionStatus())
@@ -402,6 +404,7 @@ func newCmdAndroidAppAdminIDevicePolicyManager() *cobra.Command {
 	cmd.AddCommand(newCmdAndroidAppAdminIDevicePolicyManager_SetNetworkLoggingEnabled())
 	cmd.AddCommand(newCmdAndroidAppAdminIDevicePolicyManager_IsNetworkLoggingEnabled())
 	cmd.AddCommand(newCmdAndroidAppAdminIDevicePolicyManager_RetrieveNetworkLogs())
+	cmd.AddCommand(newCmdAndroidAppAdminIDevicePolicyManager_BindDeviceAdminServiceAsUser())
 	cmd.AddCommand(newCmdAndroidAppAdminIDevicePolicyManager_GetBindDeviceAdminTargetUsers())
 	cmd.AddCommand(newCmdAndroidAppAdminIDevicePolicyManager_IsEphemeralUser())
 	cmd.AddCommand(newCmdAndroidAppAdminIDevicePolicyManager_GetLastSecurityLogRetrievalTime())
@@ -3089,6 +3092,52 @@ func newCmdAndroidAppAdminIDevicePolicyManager_GetGlobalProxyAdmin() *cobra.Comm
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
 			f := output.NewFormatter(mode, os.Stdout)
 			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidAppAdminIDevicePolicyManager_SetRecommendedGlobalProxy() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-recommended-global-proxy",
+		Short: "Call SetRecommendedGlobalProxy(admin ComponentName, proxyInfo *ProxyInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.app.admin.IDevicePolicyManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := admin.NewDevicePolicyManagerProxy(svc)
+
+			var flagAdmin content.ComponentName
+
+			var flagProxyInfo *net.ProxyInfo
+			err = svcProxy.SetRecommendedGlobalProxy(ctx, flagAdmin, flagProxyInfo)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
 			return nil
 		},
 	}
@@ -15504,6 +15553,102 @@ func newCmdAndroidAppAdminIDevicePolicyManager_RetrieveNetworkLogs() *cobra.Comm
 	_ = cmd.MarkFlagRequired("packageName")
 	cmd.Flags().Int64("batchToken", 0, "batchToken (int64)")
 	_ = cmd.MarkFlagRequired("batchToken")
+
+	return cmd
+}
+
+func newCmdAndroidAppAdminIDevicePolicyManager_BindDeviceAdminServiceAsUser() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "bind-device-admin-service-as-user",
+		Short: "Call BindDeviceAdminServiceAsUser(admin ComponentName, caller IApplicationThread, token binder.IBinder, service Intent, connection IServiceConnection, flags int64, targetUserId int32) -> bool",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.app.admin.IDevicePolicyManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := admin.NewDevicePolicyManagerProxy(svc)
+
+			var flagAdmin content.ComponentName
+
+			flagCallerName, err := cmd.Flags().GetString("caller")
+			if err != nil {
+				return fmt.Errorf("reading flag caller: %w", err)
+			}
+			flagCallerBinder, err := conn.GetService(ctx, flagCallerName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for caller: %w", flagCallerName, err)
+			}
+			var flagCaller app.IApplicationThread = app.NewApplicationThreadProxy(flagCallerBinder)
+
+			flagTokenName, err := cmd.Flags().GetString("token")
+			if err != nil {
+				return fmt.Errorf("reading flag token: %w", err)
+			}
+			flagToken, err := conn.GetService(ctx, flagTokenName)
+			if err != nil {
+				return fmt.Errorf("resolving binder %q: %w", flagTokenName, err)
+			}
+
+			var flagService content.Intent
+
+			flagConnectionName, err := cmd.Flags().GetString("connection")
+			if err != nil {
+				return fmt.Errorf("reading flag connection: %w", err)
+			}
+			flagConnectionBinder, err := conn.GetService(ctx, flagConnectionName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for connection: %w", flagConnectionName, err)
+			}
+			var flagConnection app.IServiceConnection = app.NewServiceConnectionProxy(flagConnectionBinder)
+
+			flagFlags, err := cmd.Flags().GetInt64("flags")
+			if err != nil {
+				return fmt.Errorf("reading flag flags: %w", err)
+			}
+
+			flagTargetUserId, err := cmd.Flags().GetInt32("targetUserId")
+			if err != nil {
+				return fmt.Errorf("reading flag targetUserId: %w", err)
+			}
+
+			result, err := svcProxy.BindDeviceAdminServiceAsUser(ctx, flagAdmin, flagCaller, flagToken, flagService, flagConnection, flagFlags, flagTargetUserId)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("caller", "", "caller (service name for IApplicationThread)")
+	_ = cmd.MarkFlagRequired("caller")
+	cmd.Flags().String("token", "", "token (service name)")
+	_ = cmd.MarkFlagRequired("token")
+	cmd.Flags().String("connection", "", "connection (service name for IServiceConnection)")
+	_ = cmd.MarkFlagRequired("connection")
+	cmd.Flags().Int64("flags", 0, "flags (int64)")
+	_ = cmd.MarkFlagRequired("flags")
+	cmd.Flags().Int32("targetUserId", 0, "targetUserId (int32)")
+	_ = cmd.MarkFlagRequired("targetUserId")
 
 	return cmd
 }

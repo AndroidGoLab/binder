@@ -1,6 +1,7 @@
 package wifi
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -17,6 +18,7 @@ type WifiDebugHostWakeReasonRxIcmpPacketDetails struct {
 var _ parcel.Parcelable = (*WifiDebugHostWakeReasonRxIcmpPacketDetails)(nil)
 
 func (s *WifiDebugHostWakeReasonRxIcmpPacketDetails) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

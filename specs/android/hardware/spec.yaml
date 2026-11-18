@@ -10,6 +10,8 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: ICameraClient
       descriptor: android.hardware.ICameraClient
     - name: ICameraService
@@ -21,99 +23,167 @@ interfaces:
             - name: type
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: getCameraInfo
           transaction_code_offset: 1
           params:
             - name: cameraId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: overrideToPortrait
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: CameraInfo
+            binding:
+                canonical: android.hardware.CameraInfo
+                package: android.hardware
+                type: CameraInfo
         - name: connect
           transaction_code_offset: 2
           params:
             - name: client
               type:
                 name: ICameraClient
+                binding:
+                    canonical: android.hardware.ICameraClient
+                    package: android.hardware
+                    type: ICameraClient
             - name: cameraId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: opPackageName
               type:
                 name: String
+                binding:
+                    canonical: String
               annotations:
                 - utf8InCpp
             - name: clientUid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: clientPid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: targetSdkVersion
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: overrideToPortrait
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: forceSlowJpegMode
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: ICamera
+            binding:
+                canonical: android.hardware.ICamera
+                package: android.hardware
+                type: ICamera
         - name: connectDevice
           transaction_code_offset: 3
           params:
             - name: callbacks
               type:
                 name: ICameraDeviceCallbacks
+                binding:
+                    canonical: android.hardware.camera2.ICameraDeviceCallbacks
+                    package: android.hardware.camera2
+                    type: ICameraDeviceCallbacks
             - name: cameraId
               type:
                 name: String
+                binding:
+                    canonical: String
               annotations:
                 - utf8InCpp
             - name: opPackageName
               type:
                 name: String
+                binding:
+                    canonical: String
               annotations:
                 - utf8InCpp
             - name: featureId
               type:
                 name: String
+                binding:
+                    canonical: String
               annotations:
                 - nullable
                 - utf8InCpp
             - name: clientUid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: oomScoreOffset
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: targetSdkVersion
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: overrideToPortrait
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: ICameraDeviceUser
+            binding:
+                canonical: android.hardware.camera2.ICameraDeviceUser
+                package: android.hardware.camera2
+                type: ICameraDeviceUser
         - name: addListener
           transaction_code_offset: 4
           params:
             - name: listener
               type:
                 name: ICameraServiceListener
+                binding:
+                    canonical: android.hardware.ICameraServiceListener
+                    package: android.hardware
+                    type: ICameraServiceListener
           return_type:
             name: CameraStatus
+            binding:
+                canonical: android.hardware.CameraStatus
+                package: android.hardware
+                type: CameraStatus
             is_array: true
         - name: getConcurrentCameraIds
           transaction_code_offset: 5
           return_type:
             name: ConcurrentCameraIdCombination
+            binding:
+                canonical: android.hardware.camera2.utils.ConcurrentCameraIdCombination
+                package: android.hardware.camera2.utils
+                type: ConcurrentCameraIdCombination
             is_array: true
         - name: isConcurrentSessionConfigurationSupported
           transaction_code_offset: 6
@@ -121,76 +191,126 @@ interfaces:
             - name: sessions
               type:
                 name: CameraIdAndSessionConfiguration
+                binding:
+                    canonical: android.hardware.camera2.utils.CameraIdAndSessionConfiguration
+                    package: android.hardware.camera2.utils
+                    type: CameraIdAndSessionConfiguration
                 is_array: true
               direction: in
             - name: targetSdkVersion
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: remapCameraIds
           transaction_code_offset: 7
           params:
             - name: cameraIdRemapping
               type:
                 name: CameraIdRemapping
+                binding:
+                    canonical: android.hardware.CameraIdRemapping
+                    package: android.hardware
+                    type: CameraIdRemapping
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: injectSessionParams
           transaction_code_offset: 8
           params:
             - name: cameraId
               type:
                 name: String
+                binding:
+                    canonical: String
               annotations:
                 - utf8InCpp
             - name: sessionParams
               type:
                 name: CameraMetadataNative
+                binding:
+                    canonical: android.hardware.camera2.impl.CameraMetadataNative
+                    package: android.hardware.camera2.impl
+                    type: CameraMetadataNative
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: removeListener
           transaction_code_offset: 9
           params:
             - name: listener
               type:
                 name: ICameraServiceListener
+                binding:
+                    canonical: android.hardware.ICameraServiceListener
+                    package: android.hardware
+                    type: ICameraServiceListener
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getCameraCharacteristics
           transaction_code_offset: 10
           params:
             - name: cameraId
               type:
                 name: String
+                binding:
+                    canonical: String
               annotations:
                 - utf8InCpp
             - name: targetSdkVersion
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: overrideToPortrait
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: CameraMetadataNative
+            binding:
+                canonical: android.hardware.camera2.impl.CameraMetadataNative
+                package: android.hardware.camera2.impl
+                type: CameraMetadataNative
         - name: getCameraVendorTagDescriptor
           transaction_code_offset: 11
           return_type:
             name: VendorTagDescriptor
+            binding:
+                canonical: android.hardware.camera2.params.VendorTagDescriptor
+                package: android.hardware.camera2.params
+                type: VendorTagDescriptor
         - name: getCameraVendorTagCache
           transaction_code_offset: 12
           return_type:
             name: VendorTagDescriptorCache
+            binding:
+                canonical: android.hardware.camera2.params.VendorTagDescriptorCache
+                package: android.hardware.camera2.params
+                type: VendorTagDescriptorCache
         - name: getLegacyParameters
           transaction_code_offset: 13
           params:
             - name: cameraId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: String
+            binding:
+                canonical: String
           annotations:
             - utf8InCpp
         - name: supportsCameraApi
@@ -199,89 +319,133 @@ interfaces:
             - name: cameraId
               type:
                 name: String
+                binding:
+                    canonical: String
               annotations:
                 - utf8InCpp
             - name: apiVersion
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: isHiddenPhysicalCamera
           transaction_code_offset: 15
           params:
             - name: cameraId
               type:
                 name: String
+                binding:
+                    canonical: String
               annotations:
                 - utf8InCpp
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: injectCamera
           transaction_code_offset: 16
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
               annotations:
                 - utf8InCpp
             - name: internalCamId
               type:
                 name: String
+                binding:
+                    canonical: String
               annotations:
                 - utf8InCpp
             - name: externalCamId
               type:
                 name: String
+                binding:
+                    canonical: String
               annotations:
                 - utf8InCpp
             - name: CameraInjectionCallback
               type:
                 name: ICameraInjectionCallback
+                binding:
+                    canonical: android.hardware.camera2.ICameraInjectionCallback
+                    package: android.hardware.camera2
+                    type: ICameraInjectionCallback
               direction: in
           return_type:
             name: ICameraInjectionSession
+            binding:
+                canonical: android.hardware.camera2.ICameraInjectionSession
+                package: android.hardware.camera2
+                type: ICameraInjectionSession
         - name: setTorchMode
           transaction_code_offset: 17
           params:
             - name: cameraId
               type:
                 name: String
+                binding:
+                    canonical: String
               annotations:
                 - utf8InCpp
             - name: enabled
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: clientBinder
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: turnOnTorchWithStrengthLevel
           transaction_code_offset: 18
           params:
             - name: cameraId
               type:
                 name: String
+                binding:
+                    canonical: String
               annotations:
                 - utf8InCpp
             - name: strengthLevel
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: clientBinder
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getTorchStrengthLevel
           transaction_code_offset: 19
           params:
             - name: cameraId
               type:
                 name: String
+                binding:
+                    canonical: String
               annotations:
                 - utf8InCpp
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: notifySystemEvent
           transaction_code_offset: 20
           oneway: true
@@ -289,18 +453,26 @@ interfaces:
             - name: eventId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: args
               type:
                 name: int
+                binding:
+                    canonical: int
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: notifyDisplayConfigurationChange
           transaction_code_offset: 21
           oneway: true
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: notifyDeviceStateChange
           transaction_code_offset: 22
           oneway: true
@@ -308,17 +480,27 @@ interfaces:
             - name: newState
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: reportExtensionSessionStats
           transaction_code_offset: 23
           params:
             - name: stats
               type:
                 name: CameraExtensionSessionStats
+                binding:
+                    canonical: android.hardware.CameraExtensionSessionStats
+                    package: android.hardware
+                    type: CameraExtensionSessionStats
               direction: in
           return_type:
             name: String
+            binding:
+                canonical: String
           annotations:
             - utf8InCpp
         - name: createDefaultRequest
@@ -327,47 +509,77 @@ interfaces:
             - name: cameraId
               type:
                 name: String
+                binding:
+                    canonical: String
               annotations:
                 - utf8InCpp
             - name: templateId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: CameraMetadataNative
+            binding:
+                canonical: android.hardware.camera2.impl.CameraMetadataNative
+                package: android.hardware.camera2.impl
+                type: CameraMetadataNative
         - name: isSessionConfigurationWithParametersSupported
           transaction_code_offset: 25
           params:
             - name: cameraId
               type:
                 name: String
+                binding:
+                    canonical: String
               annotations:
                 - utf8InCpp
             - name: sessionConfiguration
               type:
                 name: SessionConfiguration
+                binding:
+                    canonical: android.hardware.camera2.params.SessionConfiguration
+                    package: android.hardware.camera2.params
+                    type: SessionConfiguration
               direction: in
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: getSessionCharacteristics
           transaction_code_offset: 26
           params:
             - name: cameraId
               type:
                 name: String
+                binding:
+                    canonical: String
               annotations:
                 - utf8InCpp
             - name: targetSdkVersion
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: overrideToPortrait
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: sessionConfiguration
               type:
                 name: SessionConfiguration
+                binding:
+                    canonical: android.hardware.camera2.params.SessionConfiguration
+                    package: android.hardware.camera2.params
+                    type: SessionConfiguration
               direction: in
           return_type:
             name: CameraMetadataNative
+            binding:
+                canonical: android.hardware.camera2.impl.CameraMetadataNative
+                package: android.hardware.camera2.impl
+                type: CameraMetadataNative
       constants:
         - name: ERROR_PERMISSION_DENIED
           type: int
@@ -454,13 +666,19 @@ interfaces:
             - name: status
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: cameraId
               type:
                 name: String
+                binding:
+                    canonical: String
               annotations:
                 - utf8InCpp
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onPhysicalCameraStatusChanged
           transaction_code_offset: 1
           oneway: true
@@ -468,18 +686,26 @@ interfaces:
             - name: status
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: cameraId
               type:
                 name: String
+                binding:
+                    canonical: String
               annotations:
                 - utf8InCpp
             - name: physicalCameraId
               type:
                 name: String
+                binding:
+                    canonical: String
               annotations:
                 - utf8InCpp
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onTorchStatusChanged
           transaction_code_offset: 2
           oneway: true
@@ -487,13 +713,19 @@ interfaces:
             - name: status
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: cameraId
               type:
                 name: String
+                binding:
+                    canonical: String
               annotations:
                 - utf8InCpp
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onTorchStrengthLevelChanged
           transaction_code_offset: 3
           oneway: true
@@ -501,18 +733,26 @@ interfaces:
             - name: cameraId
               type:
                 name: String
+                binding:
+                    canonical: String
               annotations:
                 - utf8InCpp
             - name: newTorchStrength
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onCameraAccessPrioritiesChanged
           transaction_code_offset: 4
           oneway: true
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onCameraOpened
           transaction_code_offset: 5
           oneway: true
@@ -520,15 +760,21 @@ interfaces:
             - name: cameraId
               type:
                 name: String
+                binding:
+                    canonical: String
               annotations:
                 - utf8InCpp
             - name: clientPackageId
               type:
                 name: String
+                binding:
+                    canonical: String
               annotations:
                 - utf8InCpp
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onCameraClosed
           transaction_code_offset: 6
           oneway: true
@@ -536,10 +782,14 @@ interfaces:
             - name: cameraId
               type:
                 name: String
+                binding:
+                    canonical: String
               annotations:
                 - utf8InCpp
           return_type:
             name: void
+            binding:
+                canonical: void
       constants:
         - name: STATUS_NOT_PRESENT
           type: int
@@ -576,6 +826,8 @@ interfaces:
           oneway: true
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: notifyCameraState
           transaction_code_offset: 1
           oneway: true
@@ -583,43 +835,65 @@ interfaces:
             - name: cameraSessionStats
               type:
                 name: CameraSessionStats
+                binding:
+                    canonical: android.hardware.CameraSessionStats
+                    package: android.hardware
+                    type: CameraSessionStats
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getRotateAndCropOverride
           transaction_code_offset: 2
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
               annotations:
                 - utf8InCpp
             - name: lensFacing
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: getAutoframingOverride
           transaction_code_offset: 3
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
               annotations:
                 - utf8InCpp
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: isCameraDisabled
           transaction_code_offset: 4
           params:
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
     - name: IConsumerIrService
       descriptor: android.hardware.IConsumerIrService
       methods:
@@ -627,6 +901,8 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
           annotations:
             - RequiresNoPermission
         - name: transmit
@@ -635,22 +911,32 @@ interfaces:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: carrierFrequency
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: pattern
               type:
                 name: int
+                binding:
+                    canonical: int
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: getCarrierFrequencies
           transaction_code_offset: 2
           return_type:
             name: int
+            binding:
+                canonical: int
             is_array: true
           annotations:
             - EnforcePermission
@@ -664,28 +950,44 @@ interfaces:
             - name: toggleType
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: sensor
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: enabled
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onSensorPrivacyStateChanged
           transaction_code_offset: 1
           params:
             - name: toggleType
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: sensor
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: state
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: ISensorPrivacyManager
       descriptor: android.hardware.ISensorPrivacyManager
       methods:
@@ -695,171 +997,273 @@ interfaces:
             - name: toggleType
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: sensor
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: addSensorPrivacyListener
           transaction_code_offset: 1
           params:
             - name: listener
               type:
                 name: ISensorPrivacyListener
+                binding:
+                    canonical: android.hardware.ISensorPrivacyListener
+                    package: android.hardware
+                    type: ISensorPrivacyListener
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: addToggleSensorPrivacyListener
           transaction_code_offset: 2
           params:
             - name: listener
               type:
                 name: ISensorPrivacyListener
+                binding:
+                    canonical: android.hardware.ISensorPrivacyListener
+                    package: android.hardware
+                    type: ISensorPrivacyListener
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: removeSensorPrivacyListener
           transaction_code_offset: 3
           params:
             - name: listener
               type:
                 name: ISensorPrivacyListener
+                binding:
+                    canonical: android.hardware.ISensorPrivacyListener
+                    package: android.hardware
+                    type: ISensorPrivacyListener
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: removeToggleSensorPrivacyListener
           transaction_code_offset: 4
           params:
             - name: listener
               type:
                 name: ISensorPrivacyListener
+                binding:
+                    canonical: android.hardware.ISensorPrivacyListener
+                    package: android.hardware
+                    type: ISensorPrivacyListener
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: isSensorPrivacyEnabled
           transaction_code_offset: 5
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: isCombinedToggleSensorPrivacyEnabled
           transaction_code_offset: 6
           params:
             - name: sensor
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: isToggleSensorPrivacyEnabled
           transaction_code_offset: 7
           params:
             - name: toggleType
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: sensor
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: setSensorPrivacy
           transaction_code_offset: 8
           params:
             - name: enable
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setToggleSensorPrivacy
           transaction_code_offset: 9
           params:
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: source
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: sensor
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: enable
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setToggleSensorPrivacyForProfileGroup
           transaction_code_offset: 10
           params:
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: source
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: sensor
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: enable
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getCameraPrivacyAllowlist
           transaction_code_offset: 11
           return_type:
             name: List
+            binding:
+                canonical: List
             type_args:
                 - name: CameraPrivacyAllowlistEntry
+                  binding:
+                    canonical: android.hardware.CameraPrivacyAllowlistEntry
+                    package: android.hardware
+                    type: CameraPrivacyAllowlistEntry
         - name: getToggleSensorPrivacyState
           transaction_code_offset: 12
           params:
             - name: toggleType
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: sensor
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: setToggleSensorPrivacyState
           transaction_code_offset: 13
           params:
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: source
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: sensor
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: state
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setToggleSensorPrivacyStateForProfileGroup
           transaction_code_offset: 14
           params:
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: source
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: sensor
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: state
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: isCameraPrivacyEnabled
           transaction_code_offset: 15
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
     - name: ISerialManager
       descriptor: android.hardware.ISerialManager
       methods:
@@ -867,6 +1271,8 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: String
+            binding:
+                canonical: String
             is_array: true
           annotations:
             - EnforcePermission
@@ -876,8 +1282,12 @@ interfaces:
             - name: name
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: ParcelFileDescriptor
+            binding:
+                canonical: ParcelFileDescriptor
           annotations:
             - EnforcePermission
 parcelables:
@@ -886,19 +1296,31 @@ parcelables:
         - name: key
           type:
             name: String
+            binding:
+                canonical: String
         - name: cameraId
           type:
             name: String
+            binding:
+                canonical: String
         - name: clientName
           type:
             name: String
+            binding:
+                canonical: String
         - name: type
           type:
             name: Type
+            binding:
+                canonical: android.hardware.CameraExtensionSessionStats.Type
+                package: android.hardware
+                type: CameraExtensionSessionStats.Type
           default_value: Type.EXTENSION_NONE
         - name: isAdvanced
           type:
             name: boolean
+            binding:
+                canonical: boolean
           default_value: "false"
       nested_types:
         - CameraExtensionSessionStats.Type
@@ -907,8 +1329,14 @@ parcelables:
         - name: packageIdRemappings
           type:
             name: List
+            binding:
+                canonical: List
             type_args:
                 - name: PackageIdRemapping
+                  binding:
+                    canonical: android.hardware.CameraIdRemapping.PackageIdRemapping
+                    package: android.hardware
+                    type: CameraIdRemapping.PackageIdRemapping
       nested_types:
         - CameraIdRemapping.PackageIdRemapping
     - name: CameraIdRemapping.PackageIdRemapping
@@ -916,20 +1344,30 @@ parcelables:
         - name: packageName
           type:
             name: String
+            binding:
+                canonical: String
           annotations:
             - utf8InCpp
         - name: cameraIdsToReplace
           type:
             name: List
+            binding:
+                canonical: List
             type_args:
                 - name: String
+                  binding:
+                    canonical: String
           annotations:
             - utf8InCpp
         - name: updatedCameraIds
           type:
             name: List
+            binding:
+                canonical: List
             type_args:
                 - name: String
+                  binding:
+                    canonical: String
           annotations:
             - utf8InCpp
     - name: CameraInfo
@@ -943,9 +1381,13 @@ parcelables:
         - name: packageName
           type:
             name: String
+            binding:
+                canonical: String
         - name: isMandatory
           type:
             name: boolean
+            binding:
+                canonical: boolean
     - name: CameraSessionStats
       java_wire_format:
         - name: CameraId

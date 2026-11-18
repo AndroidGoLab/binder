@@ -12,82 +12,136 @@ interfaces:
             - name: frontendId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: openFilter
           transaction_code_offset: 1
           params:
             - name: type
               type:
                 name: DemuxFilterType
+                binding:
+                    canonical: android.hardware.tv.tuner.DemuxFilterType
+                    package: android.hardware.tv.tuner
+                    type: DemuxFilterType
               direction: in
             - name: bufferSize
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: cb
               type:
                 name: IFilterCallback
+                binding:
+                    canonical: android.hardware.tv.tuner.IFilterCallback
+                    package: android.hardware.tv.tuner
+                    type: IFilterCallback
               direction: in
           return_type:
             name: IFilter
+            binding:
+                canonical: android.hardware.tv.tuner.IFilter
+                package: android.hardware.tv.tuner
+                type: IFilter
         - name: openTimeFilter
           transaction_code_offset: 2
           return_type:
             name: ITimeFilter
+            binding:
+                canonical: android.hardware.tv.tuner.ITimeFilter
+                package: android.hardware.tv.tuner
+                type: ITimeFilter
         - name: getAvSyncHwId
           transaction_code_offset: 3
           params:
             - name: filter
               type:
                 name: IFilter
+                binding:
+                    canonical: android.hardware.tv.tuner.IFilter
+                    package: android.hardware.tv.tuner
+                    type: IFilter
               direction: in
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: getAvSyncTime
           transaction_code_offset: 4
           params:
             - name: avSyncHwId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: long
+            binding:
+                canonical: long
         - name: close
           transaction_code_offset: 5
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: openDvr
           transaction_code_offset: 6
           params:
             - name: type
               type:
                 name: DvrType
+                binding:
+                    canonical: android.hardware.tv.tuner.DvrType
+                    package: android.hardware.tv.tuner
+                    type: DvrType
               direction: in
             - name: bufferSize
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: cb
               type:
                 name: IDvrCallback
+                binding:
+                    canonical: android.hardware.tv.tuner.IDvrCallback
+                    package: android.hardware.tv.tuner
+                    type: IDvrCallback
               direction: in
           return_type:
             name: IDvr
+            binding:
+                canonical: android.hardware.tv.tuner.IDvr
+                package: android.hardware.tv.tuner
+                type: IDvr
         - name: connectCiCam
           transaction_code_offset: 7
           params:
             - name: ciCamId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: disconnectCiCam
           transaction_code_offset: 8
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
     - name: IDescrambler
@@ -99,49 +153,79 @@ interfaces:
             - name: demuxId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setKeyToken
           transaction_code_offset: 1
           params:
             - name: keyToken
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: addPid
           transaction_code_offset: 2
           params:
             - name: pid
               type:
                 name: DemuxPid
+                binding:
+                    canonical: android.hardware.tv.tuner.DemuxPid
+                    package: android.hardware.tv.tuner
+                    type: DemuxPid
               direction: in
             - name: optionalSourceFilter
               type:
                 name: IFilter
+                binding:
+                    canonical: android.hardware.tv.tuner.IFilter
+                    package: android.hardware.tv.tuner
+                    type: IFilter
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: removePid
           transaction_code_offset: 3
           params:
             - name: pid
               type:
                 name: DemuxPid
+                binding:
+                    canonical: android.hardware.tv.tuner.DemuxPid
+                    package: android.hardware.tv.tuner
+                    type: DemuxPid
               direction: in
             - name: optionalSourceFilter
               type:
                 name: IFilter
+                binding:
+                    canonical: android.hardware.tv.tuner.IFilter
+                    package: android.hardware.tv.tuner
+                    type: IFilter
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: close
           transaction_code_offset: 4
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
     - name: IDvr
@@ -153,64 +237,106 @@ interfaces:
             - name: queue
               type:
                 name: MQDescriptor
+                binding:
+                    canonical: android.hardware.common.fmq.MQDescriptor
+                    package: android.hardware.common.fmq
+                    type: MQDescriptor
                 type_args:
                     - name: byte
+                      binding:
+                        canonical: byte
                     - name: SynchronizedReadWrite
+                      binding:
+                        canonical: android.hardware.common.fmq.SynchronizedReadWrite
+                        package: android.hardware.common.fmq
+                        type: SynchronizedReadWrite
               direction: out
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: configure
           transaction_code_offset: 1
           params:
             - name: settings
               type:
                 name: DvrSettings
+                binding:
+                    canonical: android.hardware.tv.tuner.DvrSettings
+                    package: android.hardware.tv.tuner
+                    type: DvrSettings
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: attachFilter
           transaction_code_offset: 2
           params:
             - name: filter
               type:
                 name: IFilter
+                binding:
+                    canonical: android.hardware.tv.tuner.IFilter
+                    package: android.hardware.tv.tuner
+                    type: IFilter
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: detachFilter
           transaction_code_offset: 3
           params:
             - name: filter
               type:
                 name: IFilter
+                binding:
+                    canonical: android.hardware.tv.tuner.IFilter
+                    package: android.hardware.tv.tuner
+                    type: IFilter
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: start
           transaction_code_offset: 4
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: stop
           transaction_code_offset: 5
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: flush
           transaction_code_offset: 6
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: close
           transaction_code_offset: 7
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setStatusCheckIntervalHint
           transaction_code_offset: 8
           params:
             - name: milliseconds
               type:
                 name: long
+                binding:
+                    canonical: long
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
     - name: IDvrCallback
@@ -223,18 +349,30 @@ interfaces:
             - name: status
               type:
                 name: PlaybackStatus
+                binding:
+                    canonical: android.hardware.tv.tuner.PlaybackStatus
+                    package: android.hardware.tv.tuner
+                    type: PlaybackStatus
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onRecordStatus
           transaction_code_offset: 1
           params:
             - name: status
               type:
                 name: RecordStatus
+                binding:
+                    canonical: android.hardware.tv.tuner.RecordStatus
+                    package: android.hardware.tv.tuner
+                    type: RecordStatus
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
     - name: IFilter
@@ -246,112 +384,182 @@ interfaces:
             - name: queue
               type:
                 name: MQDescriptor
+                binding:
+                    canonical: android.hardware.common.fmq.MQDescriptor
+                    package: android.hardware.common.fmq
+                    type: MQDescriptor
                 type_args:
                     - name: byte
+                      binding:
+                        canonical: byte
                     - name: SynchronizedReadWrite
+                      binding:
+                        canonical: android.hardware.common.fmq.SynchronizedReadWrite
+                        package: android.hardware.common.fmq
+                        type: SynchronizedReadWrite
               direction: out
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: close
           transaction_code_offset: 1
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: configure
           transaction_code_offset: 2
           params:
             - name: settings
               type:
                 name: DemuxFilterSettings
+                binding:
+                    canonical: android.hardware.tv.tuner.DemuxFilterSettings
+                    package: android.hardware.tv.tuner
+                    type: DemuxFilterSettings
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: configureAvStreamType
           transaction_code_offset: 3
           params:
             - name: avStreamType
               type:
                 name: AvStreamType
+                binding:
+                    canonical: android.hardware.tv.tuner.AvStreamType
+                    package: android.hardware.tv.tuner
+                    type: AvStreamType
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: configureIpCid
           transaction_code_offset: 4
           params:
             - name: ipCid
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: configureMonitorEvent
           transaction_code_offset: 5
           params:
             - name: monitorEventTypes
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: start
           transaction_code_offset: 6
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: stop
           transaction_code_offset: 7
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: flush
           transaction_code_offset: 8
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getAvSharedHandle
           transaction_code_offset: 9
           params:
             - name: avMemory
               type:
                 name: NativeHandle
+                binding:
+                    canonical: android.hardware.common.NativeHandle
+                    package: android.hardware.common
+                    type: NativeHandle
               direction: out
           return_type:
             name: long
+            binding:
+                canonical: long
         - name: getId
           transaction_code_offset: 10
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: getId64Bit
           transaction_code_offset: 11
           return_type:
             name: long
+            binding:
+                canonical: long
         - name: releaseAvHandle
           transaction_code_offset: 12
           params:
             - name: avMemory
               type:
                 name: NativeHandle
+                binding:
+                    canonical: android.hardware.common.NativeHandle
+                    package: android.hardware.common
+                    type: NativeHandle
               direction: in
             - name: avDataId
               type:
                 name: long
+                binding:
+                    canonical: long
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setDataSource
           transaction_code_offset: 13
           params:
             - name: filter
               type:
                 name: IFilter
+                binding:
+                    canonical: android.hardware.tv.tuner.IFilter
+                    package: android.hardware.tv.tuner
+                    type: IFilter
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setDelayHint
           transaction_code_offset: 14
           params:
             - name: hint
               type:
                 name: FilterDelayHint
+                binding:
+                    canonical: android.hardware.tv.tuner.FilterDelayHint
+                    package: android.hardware.tv.tuner
+                    type: FilterDelayHint
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
     - name: IFilterCallback
@@ -364,19 +572,31 @@ interfaces:
             - name: events
               type:
                 name: DemuxFilterEvent
+                binding:
+                    canonical: android.hardware.tv.tuner.DemuxFilterEvent
+                    package: android.hardware.tv.tuner
+                    type: DemuxFilterEvent
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onFilterStatus
           transaction_code_offset: 1
           params:
             - name: status
               type:
                 name: DemuxFilterStatus
+                binding:
+                    canonical: android.hardware.tv.tuner.DemuxFilterStatus
+                    package: android.hardware.tv.tuner
+                    type: DemuxFilterStatus
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
     - name: IFrontend
@@ -388,53 +608,89 @@ interfaces:
             - name: callback
               type:
                 name: IFrontendCallback
+                binding:
+                    canonical: android.hardware.tv.tuner.IFrontendCallback
+                    package: android.hardware.tv.tuner
+                    type: IFrontendCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: tune
           transaction_code_offset: 1
           params:
             - name: settings
               type:
                 name: FrontendSettings
+                binding:
+                    canonical: android.hardware.tv.tuner.FrontendSettings
+                    package: android.hardware.tv.tuner
+                    type: FrontendSettings
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: stopTune
           transaction_code_offset: 2
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: close
           transaction_code_offset: 3
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: scan
           transaction_code_offset: 4
           params:
             - name: settings
               type:
                 name: FrontendSettings
+                binding:
+                    canonical: android.hardware.tv.tuner.FrontendSettings
+                    package: android.hardware.tv.tuner
+                    type: FrontendSettings
               direction: in
             - name: type
               type:
                 name: FrontendScanType
+                binding:
+                    canonical: android.hardware.tv.tuner.FrontendScanType
+                    package: android.hardware.tv.tuner
+                    type: FrontendScanType
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: stopScan
           transaction_code_offset: 5
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getStatus
           transaction_code_offset: 6
           params:
             - name: statusTypes
               type:
                 name: FrontendStatusType
+                binding:
+                    canonical: android.hardware.tv.tuner.FrontendStatusType
+                    package: android.hardware.tv.tuner
+                    type: FrontendStatusType
                 is_array: true
               direction: in
           return_type:
             name: FrontendStatus
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendStatus
+                package: android.hardware.tv.tuner
+                type: FrontendStatus
             is_array: true
         - name: setLnb
           transaction_code_offset: 7
@@ -442,49 +698,75 @@ interfaces:
             - name: lnbId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: linkCiCam
           transaction_code_offset: 8
           params:
             - name: ciCamId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: unlinkCiCam
           transaction_code_offset: 9
           params:
             - name: ciCamId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getHardwareInfo
           transaction_code_offset: 10
           return_type:
             name: String
+            binding:
+                canonical: String
         - name: removeOutputPid
           transaction_code_offset: 11
           params:
             - name: pid
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getFrontendStatusReadiness
           transaction_code_offset: 12
           params:
             - name: statusTypes
               type:
                 name: FrontendStatusType
+                binding:
+                    canonical: android.hardware.tv.tuner.FrontendStatusType
+                    package: android.hardware.tv.tuner
+                    type: FrontendStatusType
                 is_array: true
               direction: in
           return_type:
             name: FrontendStatusReadiness
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendStatusReadiness
+                package: android.hardware.tv.tuner
+                type: FrontendStatusReadiness
             is_array: true
       annotations:
         - VintfStability
@@ -498,22 +780,38 @@ interfaces:
             - name: frontendEventType
               type:
                 name: FrontendEventType
+                binding:
+                    canonical: android.hardware.tv.tuner.FrontendEventType
+                    package: android.hardware.tv.tuner
+                    type: FrontendEventType
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onScanMessage
           transaction_code_offset: 1
           params:
             - name: type
               type:
                 name: FrontendScanMessageType
+                binding:
+                    canonical: android.hardware.tv.tuner.FrontendScanMessageType
+                    package: android.hardware.tv.tuner
+                    type: FrontendScanMessageType
               direction: in
             - name: message
               type:
                 name: FrontendScanMessage
+                binding:
+                    canonical: android.hardware.tv.tuner.FrontendScanMessage
+                    package: android.hardware.tv.tuner
+                    type: FrontendScanMessage
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
     - name: ILnb
@@ -525,50 +823,80 @@ interfaces:
             - name: callback
               type:
                 name: ILnbCallback
+                binding:
+                    canonical: android.hardware.tv.tuner.ILnbCallback
+                    package: android.hardware.tv.tuner
+                    type: ILnbCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setVoltage
           transaction_code_offset: 1
           params:
             - name: voltage
               type:
                 name: LnbVoltage
+                binding:
+                    canonical: android.hardware.tv.tuner.LnbVoltage
+                    package: android.hardware.tv.tuner
+                    type: LnbVoltage
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setTone
           transaction_code_offset: 2
           params:
             - name: tone
               type:
                 name: LnbTone
+                binding:
+                    canonical: android.hardware.tv.tuner.LnbTone
+                    package: android.hardware.tv.tuner
+                    type: LnbTone
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setSatellitePosition
           transaction_code_offset: 3
           params:
             - name: position
               type:
                 name: LnbPosition
+                binding:
+                    canonical: android.hardware.tv.tuner.LnbPosition
+                    package: android.hardware.tv.tuner
+                    type: LnbPosition
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: sendDiseqcMessage
           transaction_code_offset: 4
           params:
             - name: diseqcMessage
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: close
           transaction_code_offset: 5
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
     - name: ILnbCallback
@@ -581,19 +909,29 @@ interfaces:
             - name: diseqcMessage
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onEvent
           transaction_code_offset: 1
           params:
             - name: lnbEventType
               type:
                 name: LnbEventType
+                binding:
+                    canonical: android.hardware.tv.tuner.LnbEventType
+                    package: android.hardware.tv.tuner
+                    type: LnbEventType
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
     - name: ITimeFilter
@@ -605,25 +943,37 @@ interfaces:
             - name: timeStamp
               type:
                 name: long
+                binding:
+                    canonical: long
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: clearTimeStamp
           transaction_code_offset: 1
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getTimeStamp
           transaction_code_offset: 2
           return_type:
             name: long
+            binding:
+                canonical: long
         - name: getSourceTime
           transaction_code_offset: 3
           return_type:
             name: long
+            binding:
+                canonical: long
         - name: close
           transaction_code_offset: 4
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
     - name: ITuner
@@ -633,6 +983,8 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: int
+            binding:
+                canonical: int
             is_array: true
         - name: openFrontendById
           transaction_code_offset: 1
@@ -640,40 +992,68 @@ interfaces:
             - name: frontendId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: IFrontend
+            binding:
+                canonical: android.hardware.tv.tuner.IFrontend
+                package: android.hardware.tv.tuner
+                type: IFrontend
         - name: openDemux
           transaction_code_offset: 2
           params:
             - name: demuxId
               type:
                 name: int
+                binding:
+                    canonical: int
                 is_array: true
               direction: out
           return_type:
             name: IDemux
+            binding:
+                canonical: android.hardware.tv.tuner.IDemux
+                package: android.hardware.tv.tuner
+                type: IDemux
         - name: getDemuxCaps
           transaction_code_offset: 3
           return_type:
             name: DemuxCapabilities
+            binding:
+                canonical: android.hardware.tv.tuner.DemuxCapabilities
+                package: android.hardware.tv.tuner
+                type: DemuxCapabilities
         - name: openDescrambler
           transaction_code_offset: 4
           return_type:
             name: IDescrambler
+            binding:
+                canonical: android.hardware.tv.tuner.IDescrambler
+                package: android.hardware.tv.tuner
+                type: IDescrambler
         - name: getFrontendInfo
           transaction_code_offset: 5
           params:
             - name: frontendId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: FrontendInfo
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendInfo
+                package: android.hardware.tv.tuner
+                type: FrontendInfo
         - name: getLnbIds
           transaction_code_offset: 6
           return_type:
             name: int
+            binding:
+                canonical: int
             is_array: true
         - name: openLnbById
           transaction_code_offset: 7
@@ -681,62 +1061,98 @@ interfaces:
             - name: lnbId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: ILnb
+            binding:
+                canonical: android.hardware.tv.tuner.ILnb
+                package: android.hardware.tv.tuner
+                type: ILnb
         - name: openLnbByName
           transaction_code_offset: 8
           params:
             - name: lnbName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: lnbId
               type:
                 name: int
+                binding:
+                    canonical: int
                 is_array: true
               direction: out
           return_type:
             name: ILnb
+            binding:
+                canonical: android.hardware.tv.tuner.ILnb
+                package: android.hardware.tv.tuner
+                type: ILnb
         - name: setLna
           transaction_code_offset: 9
           params:
             - name: bEnable
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setMaxNumberOfFrontends
           transaction_code_offset: 10
           params:
             - name: frontendType
               type:
                 name: FrontendType
+                binding:
+                    canonical: android.hardware.tv.tuner.FrontendType
+                    package: android.hardware.tv.tuner
+                    type: FrontendType
               direction: in
             - name: maxNumber
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getMaxNumberOfFrontends
           transaction_code_offset: 11
           params:
             - name: frontendType
               type:
                 name: FrontendType
+                binding:
+                    canonical: android.hardware.tv.tuner.FrontendType
+                    package: android.hardware.tv.tuner
+                    type: FrontendType
               direction: in
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: isLnaSupported
           transaction_code_offset: 12
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: getDemuxIds
           transaction_code_offset: 13
           return_type:
             name: int
+            binding:
+                canonical: int
             is_array: true
         - name: openDemuxById
           transaction_code_offset: 14
@@ -744,18 +1160,30 @@ interfaces:
             - name: demuxId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: IDemux
+            binding:
+                canonical: android.hardware.tv.tuner.IDemux
+                package: android.hardware.tv.tuner
+                type: IDemux
         - name: getDemuxInfo
           transaction_code_offset: 15
           params:
             - name: demuxId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: DemuxInfo
+            binding:
+                canonical: android.hardware.tv.tuner.DemuxInfo
+                package: android.hardware.tv.tuner
+                type: DemuxInfo
       annotations:
         - VintfStability
         - SuppressWarnings
@@ -765,21 +1193,33 @@ parcelables:
         - name: adFade
           type:
             name: byte
+            binding:
+                canonical: byte
         - name: adPan
           type:
             name: byte
+            binding:
+                canonical: byte
         - name: versionTextTag
           type:
             name: char
+            binding:
+                canonical: char
         - name: adGainCenter
           type:
             name: byte
+            binding:
+                canonical: byte
         - name: adGainFront
           type:
             name: byte
+            binding:
+                canonical: byte
         - name: adGainSurround
           type:
             name: byte
+            binding:
+                canonical: byte
       annotations:
         - VintfStability
     - name: AudioPreselection
@@ -787,25 +1227,43 @@ parcelables:
         - name: preselectionId
           type:
             name: int
+            binding:
+                canonical: int
         - name: labels
           type:
             name: AudioPreselectionLabel
+            binding:
+                canonical: android.hardware.tv.tuner.AudioPreselectionLabel
+                package: android.hardware.tv.tuner
+                type: AudioPreselectionLabel
             is_array: true
         - name: language
           type:
             name: String
+            binding:
+                canonical: String
         - name: renderingIndication
           type:
             name: AudioPreselectionRenderingIndicationType
+            binding:
+                canonical: android.hardware.tv.tuner.AudioPreselectionRenderingIndicationType
+                package: android.hardware.tv.tuner
+                type: AudioPreselectionRenderingIndicationType
         - name: hasAudioDescription
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: hasSpokenSubtitles
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: hasDialogueEnhancement
           type:
             name: boolean
+            binding:
+                canonical: boolean
       annotations:
         - VintfStability
     - name: AudioPreselectionLabel
@@ -813,9 +1271,13 @@ parcelables:
         - name: language
           type:
             name: String
+            binding:
+                canonical: String
         - name: text
           type:
             name: String
+            binding:
+                canonical: String
       annotations:
         - VintfStability
     - name: AudioPresentation
@@ -823,9 +1285,15 @@ parcelables:
         - name: preselection
           type:
             name: AudioPreselection
+            binding:
+                canonical: android.hardware.tv.tuner.AudioPreselection
+                package: android.hardware.tv.tuner
+                type: AudioPreselection
         - name: ac4ShortProgramId
           type:
             name: int
+            binding:
+                canonical: int
           default_value: "-1"
       annotations:
         - VintfStability
@@ -834,13 +1302,23 @@ parcelables:
         - name: packetType
           type:
             name: int
+            binding:
+                canonical: int
         - name: lengthType
           type:
             name: DemuxAlpLengthType
+            binding:
+                canonical: android.hardware.tv.tuner.DemuxAlpLengthType
+                package: android.hardware.tv.tuner
+                type: DemuxAlpLengthType
           default_value: DemuxAlpLengthType.UNDEFINED
         - name: filterSettings
           type:
             name: DemuxAlpFilterSettingsFilterSettings
+            binding:
+                canonical: android.hardware.tv.tuner.DemuxAlpFilterSettingsFilterSettings
+                package: android.hardware.tv.tuner
+                type: DemuxAlpFilterSettingsFilterSettings
       annotations:
         - VintfStability
     - name: DemuxCapabilities
@@ -848,43 +1326,69 @@ parcelables:
         - name: numDemux
           type:
             name: int
+            binding:
+                canonical: int
         - name: numRecord
           type:
             name: int
+            binding:
+                canonical: int
         - name: numPlayback
           type:
             name: int
+            binding:
+                canonical: int
         - name: numTsFilter
           type:
             name: int
+            binding:
+                canonical: int
         - name: numSectionFilter
           type:
             name: int
+            binding:
+                canonical: int
         - name: numAudioFilter
           type:
             name: int
+            binding:
+                canonical: int
         - name: numVideoFilter
           type:
             name: int
+            binding:
+                canonical: int
         - name: numPesFilter
           type:
             name: int
+            binding:
+                canonical: int
         - name: numPcrFilter
           type:
             name: int
+            binding:
+                canonical: int
         - name: numBytesInSectionFilter
           type:
             name: long
+            binding:
+                canonical: long
         - name: filterCaps
           type:
             name: int
+            binding:
+                canonical: int
         - name: linkCaps
           type:
             name: int
+            binding:
+                canonical: int
             is_array: true
         - name: bTimeFilter
           type:
             name: boolean
+            binding:
+                canonical: boolean
       annotations:
         - VintfStability
     - name: DemuxFilterAvSettings
@@ -892,9 +1396,13 @@ parcelables:
         - name: isPassthrough
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: isSecureMemory
           type:
             name: boolean
+            binding:
+                canonical: boolean
       annotations:
         - VintfStability
     - name: DemuxFilterDownloadEvent
@@ -902,21 +1410,33 @@ parcelables:
         - name: itemId
           type:
             name: int
+            binding:
+                canonical: int
         - name: downloadId
           type:
             name: int
+            binding:
+                canonical: int
         - name: mpuSequenceNumber
           type:
             name: int
+            binding:
+                canonical: int
         - name: itemFragmentIndex
           type:
             name: int
+            binding:
+                canonical: int
         - name: lastItemFragmentIndex
           type:
             name: int
+            binding:
+                canonical: int
         - name: dataLength
           type:
             name: int
+            binding:
+                canonical: int
       annotations:
         - VintfStability
     - name: DemuxFilterDownloadSettings
@@ -924,9 +1444,13 @@ parcelables:
         - name: useDownloadId
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: downloadId
           type:
             name: int
+            binding:
+                canonical: int
       annotations:
         - VintfStability
     - name: DemuxFilterIpPayloadEvent
@@ -934,6 +1458,8 @@ parcelables:
         - name: dataLength
           type:
             name: int
+            binding:
+                canonical: int
       annotations:
         - VintfStability
     - name: DemuxFilterMediaEvent
@@ -941,45 +1467,79 @@ parcelables:
         - name: streamId
           type:
             name: int
+            binding:
+                canonical: int
         - name: isPtsPresent
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: pts
           type:
             name: long
+            binding:
+                canonical: long
         - name: isDtsPresent
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: dts
           type:
             name: long
+            binding:
+                canonical: long
         - name: dataLength
           type:
             name: long
+            binding:
+                canonical: long
         - name: offset
           type:
             name: long
+            binding:
+                canonical: long
         - name: avMemory
           type:
             name: NativeHandle
+            binding:
+                canonical: android.hardware.common.NativeHandle
+                package: android.hardware.common
+                type: NativeHandle
         - name: isSecureMemory
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: avDataId
           type:
             name: long
+            binding:
+                canonical: long
         - name: mpuSequenceNumber
           type:
             name: int
+            binding:
+                canonical: int
         - name: isPesPrivateData
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: extraMetaData
           type:
             name: DemuxFilterMediaEventExtraMetaData
+            binding:
+                canonical: android.hardware.tv.tuner.DemuxFilterMediaEventExtraMetaData
+                package: android.hardware.tv.tuner
+                type: DemuxFilterMediaEventExtraMetaData
         - name: scIndexMask
           type:
             name: DemuxFilterScIndexMask
+            binding:
+                canonical: android.hardware.tv.tuner.DemuxFilterScIndexMask
+                package: android.hardware.tv.tuner
+                type: DemuxFilterScIndexMask
       annotations:
         - VintfStability
     - name: DemuxFilterMmtpRecordEvent
@@ -987,21 +1547,33 @@ parcelables:
         - name: scHevcIndexMask
           type:
             name: int
+            binding:
+                canonical: int
         - name: byteNumber
           type:
             name: long
+            binding:
+                canonical: long
         - name: pts
           type:
             name: long
+            binding:
+                canonical: long
         - name: mpuSequenceNumber
           type:
             name: int
+            binding:
+                canonical: int
         - name: firstMbInSlice
           type:
             name: int
+            binding:
+                canonical: int
         - name: tsIndexMask
           type:
             name: int
+            binding:
+                canonical: int
       annotations:
         - VintfStability
     - name: DemuxFilterPesDataSettings
@@ -1009,9 +1581,13 @@ parcelables:
         - name: streamId
           type:
             name: int
+            binding:
+                canonical: int
         - name: isRaw
           type:
             name: boolean
+            binding:
+                canonical: boolean
       annotations:
         - VintfStability
     - name: DemuxFilterPesEvent
@@ -1019,12 +1595,18 @@ parcelables:
         - name: streamId
           type:
             name: int
+            binding:
+                canonical: int
         - name: dataLength
           type:
             name: int
+            binding:
+                canonical: int
         - name: mpuSequenceNumber
           type:
             name: int
+            binding:
+                canonical: int
       annotations:
         - VintfStability
     - name: DemuxFilterRecordSettings
@@ -1032,13 +1614,23 @@ parcelables:
         - name: tsIndexMask
           type:
             name: int
+            binding:
+                canonical: int
         - name: scIndexType
           type:
             name: DemuxRecordScIndexType
+            binding:
+                canonical: android.hardware.tv.tuner.DemuxRecordScIndexType
+                package: android.hardware.tv.tuner
+                type: DemuxRecordScIndexType
           default_value: DemuxRecordScIndexType.NONE
         - name: scIndexMask
           type:
             name: DemuxFilterScIndexMask
+            binding:
+                canonical: android.hardware.tv.tuner.DemuxFilterScIndexMask
+                package: android.hardware.tv.tuner
+                type: DemuxFilterScIndexMask
       annotations:
         - VintfStability
     - name: DemuxFilterSectionBits
@@ -1046,14 +1638,20 @@ parcelables:
         - name: filter
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: mask
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: mode
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
       annotations:
         - VintfStability
@@ -1062,15 +1660,23 @@ parcelables:
         - name: tableId
           type:
             name: int
+            binding:
+                canonical: int
         - name: version
           type:
             name: int
+            binding:
+                canonical: int
         - name: sectionNum
           type:
             name: int
+            binding:
+                canonical: int
         - name: dataLength
           type:
             name: long
+            binding:
+                canonical: long
       annotations:
         - VintfStability
     - name: DemuxFilterSectionSettings
@@ -1078,18 +1684,30 @@ parcelables:
         - name: condition
           type:
             name: DemuxFilterSectionSettingsCondition
+            binding:
+                canonical: android.hardware.tv.tuner.DemuxFilterSectionSettingsCondition
+                package: android.hardware.tv.tuner
+                type: DemuxFilterSectionSettingsCondition
         - name: isCheckCrc
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: isRepeat
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: isRaw
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: bitWidthOfLengthField
           type:
             name: int
+            binding:
+                canonical: int
       annotations:
         - VintfStability
     - name: DemuxFilterSectionSettingsConditionTableInfo
@@ -1097,9 +1715,13 @@ parcelables:
         - name: tableId
           type:
             name: int
+            binding:
+                canonical: int
         - name: version
           type:
             name: int
+            binding:
+                canonical: int
       annotations:
         - VintfStability
     - name: DemuxFilterTemiEvent
@@ -1107,12 +1729,18 @@ parcelables:
         - name: pts
           type:
             name: long
+            binding:
+                canonical: long
         - name: descrTag
           type:
             name: byte
+            binding:
+                canonical: byte
         - name: descrData
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
       annotations:
         - VintfStability
@@ -1121,21 +1749,37 @@ parcelables:
         - name: pid
           type:
             name: DemuxPid
+            binding:
+                canonical: android.hardware.tv.tuner.DemuxPid
+                package: android.hardware.tv.tuner
+                type: DemuxPid
         - name: tsIndexMask
           type:
             name: int
+            binding:
+                canonical: int
         - name: scIndexMask
           type:
             name: DemuxFilterScIndexMask
+            binding:
+                canonical: android.hardware.tv.tuner.DemuxFilterScIndexMask
+                package: android.hardware.tv.tuner
+                type: DemuxFilterScIndexMask
         - name: byteNumber
           type:
             name: long
+            binding:
+                canonical: long
         - name: pts
           type:
             name: long
+            binding:
+                canonical: long
         - name: firstMbInSlice
           type:
             name: int
+            binding:
+                canonical: int
       annotations:
         - VintfStability
     - name: DemuxFilterType
@@ -1143,10 +1787,18 @@ parcelables:
         - name: mainType
           type:
             name: DemuxFilterMainType
+            binding:
+                canonical: android.hardware.tv.tuner.DemuxFilterMainType
+                package: android.hardware.tv.tuner
+                type: DemuxFilterMainType
           default_value: DemuxFilterMainType.UNDEFINED
         - name: subType
           type:
             name: DemuxFilterSubType
+            binding:
+                canonical: android.hardware.tv.tuner.DemuxFilterSubType
+                package: android.hardware.tv.tuner
+                type: DemuxFilterSubType
       annotations:
         - VintfStability
     - name: DemuxInfo
@@ -1154,6 +1806,8 @@ parcelables:
         - name: filterTypes
           type:
             name: int
+            binding:
+                canonical: int
           default_value: DemuxFilterMainType.UNDEFINED
       annotations:
         - VintfStability
@@ -1162,15 +1816,27 @@ parcelables:
         - name: srcIpAddress
           type:
             name: DemuxIpAddressIpAddress
+            binding:
+                canonical: android.hardware.tv.tuner.DemuxIpAddressIpAddress
+                package: android.hardware.tv.tuner
+                type: DemuxIpAddressIpAddress
         - name: dstIpAddress
           type:
             name: DemuxIpAddressIpAddress
+            binding:
+                canonical: android.hardware.tv.tuner.DemuxIpAddressIpAddress
+                package: android.hardware.tv.tuner
+                type: DemuxIpAddressIpAddress
         - name: srcPort
           type:
             name: int
+            binding:
+                canonical: int
         - name: dstPort
           type:
             name: int
+            binding:
+                canonical: int
       annotations:
         - VintfStability
     - name: DemuxIpFilterSettings
@@ -1178,9 +1844,17 @@ parcelables:
         - name: ipAddr
           type:
             name: DemuxIpAddress
+            binding:
+                canonical: android.hardware.tv.tuner.DemuxIpAddress
+                package: android.hardware.tv.tuner
+                type: DemuxIpAddress
         - name: filterSettings
           type:
             name: DemuxIpFilterSettingsFilterSettings
+            binding:
+                canonical: android.hardware.tv.tuner.DemuxIpFilterSettingsFilterSettings
+                package: android.hardware.tv.tuner
+                type: DemuxIpFilterSettingsFilterSettings
       annotations:
         - VintfStability
     - name: DemuxMmtpFilterSettings
@@ -1188,9 +1862,15 @@ parcelables:
         - name: mmtpPid
           type:
             name: int
+            binding:
+                canonical: int
         - name: filterSettings
           type:
             name: DemuxMmtpFilterSettingsFilterSettings
+            binding:
+                canonical: android.hardware.tv.tuner.DemuxMmtpFilterSettingsFilterSettings
+                package: android.hardware.tv.tuner
+                type: DemuxMmtpFilterSettingsFilterSettings
       annotations:
         - VintfStability
     - name: DemuxTlvFilterSettings
@@ -1198,12 +1878,20 @@ parcelables:
         - name: packetType
           type:
             name: int
+            binding:
+                canonical: int
         - name: isCompressedIpPacket
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: filterSettings
           type:
             name: DemuxTlvFilterSettingsFilterSettings
+            binding:
+                canonical: android.hardware.tv.tuner.DemuxTlvFilterSettingsFilterSettings
+                package: android.hardware.tv.tuner
+                type: DemuxTlvFilterSettingsFilterSettings
       annotations:
         - VintfStability
     - name: DemuxTsFilterSettings
@@ -1211,9 +1899,15 @@ parcelables:
         - name: tpid
           type:
             name: int
+            binding:
+                canonical: int
         - name: filterSettings
           type:
             name: DemuxTsFilterSettingsFilterSettings
+            binding:
+                canonical: android.hardware.tv.tuner.DemuxTsFilterSettingsFilterSettings
+                package: android.hardware.tv.tuner
+                type: DemuxTsFilterSettingsFilterSettings
       annotations:
         - VintfStability
     - name: FilterDelayHint
@@ -1221,10 +1915,16 @@ parcelables:
         - name: hintType
           type:
             name: FilterDelayHintType
+            binding:
+                canonical: android.hardware.tv.tuner.FilterDelayHintType
+                package: android.hardware.tv.tuner
+                type: FilterDelayHintType
           default_value: FilterDelayHintType.INVALID
         - name: hintValue
           type:
             name: int
+            binding:
+                canonical: int
       annotations:
         - VintfStability
     - name: FrontendAnalogCapabilities
@@ -1232,9 +1932,13 @@ parcelables:
         - name: typeCap
           type:
             name: int
+            binding:
+                canonical: int
         - name: sifStandardCap
           type:
             name: int
+            binding:
+                canonical: int
       annotations:
         - VintfStability
     - name: FrontendAnalogSettings
@@ -1242,24 +1946,44 @@ parcelables:
         - name: frequency
           type:
             name: long
+            binding:
+                canonical: long
         - name: endFrequency
           type:
             name: long
+            binding:
+                canonical: long
         - name: inversion
           type:
             name: FrontendSpectralInversion
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendSpectralInversion
+                package: android.hardware.tv.tuner
+                type: FrontendSpectralInversion
           default_value: FrontendSpectralInversion.UNDEFINED
         - name: type
           type:
             name: FrontendAnalogType
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendAnalogType
+                package: android.hardware.tv.tuner
+                type: FrontendAnalogType
           default_value: FrontendAnalogType.UNDEFINED
         - name: aftFlag
           type:
             name: FrontendAnalogAftFlag
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendAnalogAftFlag
+                package: android.hardware.tv.tuner
+                type: FrontendAnalogAftFlag
           default_value: FrontendAnalogAftFlag.UNDEFINED
         - name: sifStandard
           type:
             name: FrontendAnalogSifStandard
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendAnalogSifStandard
+                package: android.hardware.tv.tuner
+                type: FrontendAnalogSifStandard
           default_value: FrontendAnalogSifStandard.UNDEFINED
       annotations:
         - VintfStability
@@ -1268,21 +1992,33 @@ parcelables:
         - name: bandwidthCap
           type:
             name: int
+            binding:
+                canonical: int
         - name: modulationCap
           type:
             name: int
+            binding:
+                canonical: int
         - name: timeInterleaveModeCap
           type:
             name: int
+            binding:
+                canonical: int
         - name: codeRateCap
           type:
             name: int
+            binding:
+                canonical: int
         - name: fecCap
           type:
             name: int
+            binding:
+                canonical: int
         - name: demodOutputFormatCap
           type:
             name: byte
+            binding:
+                canonical: byte
       annotations:
         - VintfStability
     - name: FrontendAtsc3PlpSettings
@@ -1290,21 +2026,39 @@ parcelables:
         - name: plpId
           type:
             name: int
+            binding:
+                canonical: int
         - name: modulation
           type:
             name: FrontendAtsc3Modulation
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendAtsc3Modulation
+                package: android.hardware.tv.tuner
+                type: FrontendAtsc3Modulation
           default_value: FrontendAtsc3Modulation.UNDEFINED
         - name: interleaveMode
           type:
             name: FrontendAtsc3TimeInterleaveMode
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendAtsc3TimeInterleaveMode
+                package: android.hardware.tv.tuner
+                type: FrontendAtsc3TimeInterleaveMode
           default_value: FrontendAtsc3TimeInterleaveMode.UNDEFINED
         - name: codeRate
           type:
             name: FrontendAtsc3CodeRate
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendAtsc3CodeRate
+                package: android.hardware.tv.tuner
+                type: FrontendAtsc3CodeRate
           default_value: FrontendAtsc3CodeRate.UNDEFINED
         - name: fec
           type:
             name: FrontendAtsc3Fec
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendAtsc3Fec
+                package: android.hardware.tv.tuner
+                type: FrontendAtsc3Fec
           default_value: FrontendAtsc3Fec.UNDEFINED
       annotations:
         - VintfStability
@@ -1313,24 +2067,44 @@ parcelables:
         - name: frequency
           type:
             name: long
+            binding:
+                canonical: long
         - name: endFrequency
           type:
             name: long
+            binding:
+                canonical: long
         - name: bandwidth
           type:
             name: FrontendAtsc3Bandwidth
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendAtsc3Bandwidth
+                package: android.hardware.tv.tuner
+                type: FrontendAtsc3Bandwidth
           default_value: FrontendAtsc3Bandwidth.UNDEFINED
         - name: inversion
           type:
             name: FrontendSpectralInversion
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendSpectralInversion
+                package: android.hardware.tv.tuner
+                type: FrontendSpectralInversion
           default_value: FrontendSpectralInversion.UNDEFINED
         - name: demodOutputFormat
           type:
             name: FrontendAtsc3DemodOutputFormat
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendAtsc3DemodOutputFormat
+                package: android.hardware.tv.tuner
+                type: FrontendAtsc3DemodOutputFormat
           default_value: FrontendAtsc3DemodOutputFormat.UNDEFINED
         - name: plpSettings
           type:
             name: FrontendAtsc3PlpSettings
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendAtsc3PlpSettings
+                package: android.hardware.tv.tuner
+                type: FrontendAtsc3PlpSettings
             is_array: true
       annotations:
         - VintfStability
@@ -1339,6 +2113,8 @@ parcelables:
         - name: modulationCap
           type:
             name: int
+            binding:
+                canonical: int
       annotations:
         - VintfStability
     - name: FrontendAtscSettings
@@ -1346,16 +2122,28 @@ parcelables:
         - name: frequency
           type:
             name: long
+            binding:
+                canonical: long
         - name: endFrequency
           type:
             name: long
+            binding:
+                canonical: long
         - name: inversion
           type:
             name: FrontendSpectralInversion
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendSpectralInversion
+                package: android.hardware.tv.tuner
+                type: FrontendSpectralInversion
           default_value: FrontendSpectralInversion.UNDEFINED
         - name: modulation
           type:
             name: FrontendAtscModulation
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendAtscModulation
+                package: android.hardware.tv.tuner
+                type: FrontendAtscModulation
           default_value: FrontendAtscModulation.UNDEFINED
       annotations:
         - VintfStability
@@ -1364,21 +2152,33 @@ parcelables:
         - name: transmissionModeCap
           type:
             name: int
+            binding:
+                canonical: int
         - name: bandwidthCap
           type:
             name: int
+            binding:
+                canonical: int
         - name: modulationCap
           type:
             name: int
+            binding:
+                canonical: int
         - name: codeRateCap
           type:
             name: int
+            binding:
+                canonical: int
         - name: guardIntervalCap
           type:
             name: int
+            binding:
+                canonical: int
         - name: interleaveModeCap
           type:
             name: int
+            binding:
+                canonical: int
       annotations:
         - VintfStability
     - name: FrontendDtmbSettings
@@ -1386,36 +2186,68 @@ parcelables:
         - name: frequency
           type:
             name: long
+            binding:
+                canonical: long
         - name: endFrequency
           type:
             name: long
+            binding:
+                canonical: long
         - name: inversion
           type:
             name: FrontendSpectralInversion
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendSpectralInversion
+                package: android.hardware.tv.tuner
+                type: FrontendSpectralInversion
           default_value: FrontendSpectralInversion.UNDEFINED
         - name: transmissionMode
           type:
             name: FrontendDtmbTransmissionMode
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendDtmbTransmissionMode
+                package: android.hardware.tv.tuner
+                type: FrontendDtmbTransmissionMode
           default_value: FrontendDtmbTransmissionMode.UNDEFINED
         - name: bandwidth
           type:
             name: FrontendDtmbBandwidth
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendDtmbBandwidth
+                package: android.hardware.tv.tuner
+                type: FrontendDtmbBandwidth
           default_value: FrontendDtmbBandwidth.UNDEFINED
         - name: modulation
           type:
             name: FrontendDtmbModulation
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendDtmbModulation
+                package: android.hardware.tv.tuner
+                type: FrontendDtmbModulation
           default_value: FrontendDtmbModulation.UNDEFINED
         - name: codeRate
           type:
             name: FrontendDtmbCodeRate
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendDtmbCodeRate
+                package: android.hardware.tv.tuner
+                type: FrontendDtmbCodeRate
           default_value: FrontendDtmbCodeRate.UNDEFINED
         - name: guardInterval
           type:
             name: FrontendDtmbGuardInterval
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendDtmbGuardInterval
+                package: android.hardware.tv.tuner
+                type: FrontendDtmbGuardInterval
           default_value: FrontendDtmbGuardInterval.UNDEFINED
         - name: interleaveMode
           type:
             name: FrontendDtmbTimeInterleaveMode
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendDtmbTimeInterleaveMode
+                package: android.hardware.tv.tuner
+                type: FrontendDtmbTimeInterleaveMode
           default_value: FrontendDtmbTimeInterleaveMode.UNDEFINED
       annotations:
         - VintfStability
@@ -1424,12 +2256,18 @@ parcelables:
         - name: modulationCap
           type:
             name: int
+            binding:
+                canonical: int
         - name: fecCap
           type:
             name: long
+            binding:
+                canonical: long
         - name: annexCap
           type:
             name: byte
+            binding:
+                canonical: byte
       annotations:
         - VintfStability
     - name: FrontendDvbcSettings
@@ -1437,39 +2275,73 @@ parcelables:
         - name: frequency
           type:
             name: long
+            binding:
+                canonical: long
         - name: endFrequency
           type:
             name: long
+            binding:
+                canonical: long
         - name: modulation
           type:
             name: FrontendDvbcModulation
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendDvbcModulation
+                package: android.hardware.tv.tuner
+                type: FrontendDvbcModulation
           default_value: FrontendDvbcModulation.UNDEFINED
         - name: fec
           type:
             name: FrontendInnerFec
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendInnerFec
+                package: android.hardware.tv.tuner
+                type: FrontendInnerFec
           default_value: FrontendInnerFec.FEC_UNDEFINED
         - name: symbolRate
           type:
             name: int
+            binding:
+                canonical: int
         - name: outerFec
           type:
             name: FrontendDvbcOuterFec
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendDvbcOuterFec
+                package: android.hardware.tv.tuner
+                type: FrontendDvbcOuterFec
           default_value: FrontendDvbcOuterFec.UNDEFINED
         - name: annex
           type:
             name: FrontendDvbcAnnex
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendDvbcAnnex
+                package: android.hardware.tv.tuner
+                type: FrontendDvbcAnnex
           default_value: FrontendDvbcAnnex.UNDEFINED
         - name: inversion
           type:
             name: FrontendSpectralInversion
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendSpectralInversion
+                package: android.hardware.tv.tuner
+                type: FrontendSpectralInversion
           default_value: FrontendSpectralInversion.UNDEFINED
         - name: interleaveMode
           type:
             name: FrontendCableTimeInterleaveMode
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendCableTimeInterleaveMode
+                package: android.hardware.tv.tuner
+                type: FrontendCableTimeInterleaveMode
           default_value: FrontendCableTimeInterleaveMode.UNDEFINED
         - name: bandwidth
           type:
             name: FrontendDvbcBandwidth
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendDvbcBandwidth
+                package: android.hardware.tv.tuner
+                type: FrontendDvbcBandwidth
           default_value: FrontendDvbcBandwidth.UNDEFINED
       annotations:
         - VintfStability
@@ -1478,12 +2350,18 @@ parcelables:
         - name: modulationCap
           type:
             name: int
+            binding:
+                canonical: int
         - name: innerfecCap
           type:
             name: long
+            binding:
+                canonical: long
         - name: standard
           type:
             name: byte
+            binding:
+                canonical: byte
       annotations:
         - VintfStability
     - name: FrontendDvbsCodeRate
@@ -1491,16 +2369,26 @@ parcelables:
         - name: fec
           type:
             name: FrontendInnerFec
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendInnerFec
+                package: android.hardware.tv.tuner
+                type: FrontendInnerFec
           default_value: FrontendInnerFec.FEC_UNDEFINED
         - name: isLinear
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: isShortFrames
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: bitsPer1000Symbol
           type:
             name: int
+            binding:
+                canonical: int
       annotations:
         - VintfStability
     - name: FrontendDvbsSettings
@@ -1508,49 +2396,91 @@ parcelables:
         - name: frequency
           type:
             name: long
+            binding:
+                canonical: long
         - name: endFrequency
           type:
             name: long
+            binding:
+                canonical: long
         - name: inversion
           type:
             name: FrontendSpectralInversion
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendSpectralInversion
+                package: android.hardware.tv.tuner
+                type: FrontendSpectralInversion
           default_value: FrontendSpectralInversion.UNDEFINED
         - name: modulation
           type:
             name: FrontendDvbsModulation
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendDvbsModulation
+                package: android.hardware.tv.tuner
+                type: FrontendDvbsModulation
           default_value: FrontendDvbsModulation.UNDEFINED
         - name: coderate
           type:
             name: FrontendDvbsCodeRate
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendDvbsCodeRate
+                package: android.hardware.tv.tuner
+                type: FrontendDvbsCodeRate
         - name: symbolRate
           type:
             name: int
+            binding:
+                canonical: int
         - name: rolloff
           type:
             name: FrontendDvbsRolloff
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendDvbsRolloff
+                package: android.hardware.tv.tuner
+                type: FrontendDvbsRolloff
           default_value: FrontendDvbsRolloff.UNDEFINED
         - name: pilot
           type:
             name: FrontendDvbsPilot
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendDvbsPilot
+                package: android.hardware.tv.tuner
+                type: FrontendDvbsPilot
           default_value: FrontendDvbsPilot.UNDEFINED
         - name: inputStreamId
           type:
             name: int
+            binding:
+                canonical: int
         - name: standard
           type:
             name: FrontendDvbsStandard
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendDvbsStandard
+                package: android.hardware.tv.tuner
+                type: FrontendDvbsStandard
           default_value: FrontendDvbsStandard.UNDEFINED
         - name: vcmMode
           type:
             name: FrontendDvbsVcmMode
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendDvbsVcmMode
+                package: android.hardware.tv.tuner
+                type: FrontendDvbsVcmMode
           default_value: FrontendDvbsVcmMode.UNDEFINED
         - name: scanType
           type:
             name: FrontendDvbsScanType
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendDvbsScanType
+                package: android.hardware.tv.tuner
+                type: FrontendDvbsScanType
           default_value: FrontendDvbsScanType.UNDEFINED
         - name: isDiseqcRxMessage
           type:
             name: boolean
+            binding:
+                canonical: boolean
       annotations:
         - VintfStability
     - name: FrontendDvbtCapabilities
@@ -1558,27 +2488,43 @@ parcelables:
         - name: transmissionModeCap
           type:
             name: int
+            binding:
+                canonical: int
         - name: bandwidthCap
           type:
             name: int
+            binding:
+                canonical: int
         - name: constellationCap
           type:
             name: int
+            binding:
+                canonical: int
         - name: coderateCap
           type:
             name: int
+            binding:
+                canonical: int
         - name: hierarchyCap
           type:
             name: int
+            binding:
+                canonical: int
         - name: guardIntervalCap
           type:
             name: int
+            binding:
+                canonical: int
         - name: isT2Supported
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: isMisoSupported
           type:
             name: boolean
+            binding:
+                canonical: boolean
       annotations:
         - VintfStability
     - name: FrontendDvbtSettings
@@ -1586,61 +2532,113 @@ parcelables:
         - name: frequency
           type:
             name: long
+            binding:
+                canonical: long
         - name: endFrequency
           type:
             name: long
+            binding:
+                canonical: long
         - name: inversion
           type:
             name: FrontendSpectralInversion
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendSpectralInversion
+                package: android.hardware.tv.tuner
+                type: FrontendSpectralInversion
           default_value: FrontendSpectralInversion.UNDEFINED
         - name: transmissionMode
           type:
             name: FrontendDvbtTransmissionMode
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendDvbtTransmissionMode
+                package: android.hardware.tv.tuner
+                type: FrontendDvbtTransmissionMode
           default_value: FrontendDvbtTransmissionMode.UNDEFINED
         - name: bandwidth
           type:
             name: FrontendDvbtBandwidth
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendDvbtBandwidth
+                package: android.hardware.tv.tuner
+                type: FrontendDvbtBandwidth
           default_value: FrontendDvbtBandwidth.UNDEFINED
         - name: constellation
           type:
             name: FrontendDvbtConstellation
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendDvbtConstellation
+                package: android.hardware.tv.tuner
+                type: FrontendDvbtConstellation
           default_value: FrontendDvbtConstellation.UNDEFINED
         - name: hierarchy
           type:
             name: FrontendDvbtHierarchy
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendDvbtHierarchy
+                package: android.hardware.tv.tuner
+                type: FrontendDvbtHierarchy
           default_value: FrontendDvbtHierarchy.UNDEFINED
         - name: hpCoderate
           type:
             name: FrontendDvbtCoderate
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendDvbtCoderate
+                package: android.hardware.tv.tuner
+                type: FrontendDvbtCoderate
           default_value: FrontendDvbtCoderate.UNDEFINED
         - name: lpCoderate
           type:
             name: FrontendDvbtCoderate
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendDvbtCoderate
+                package: android.hardware.tv.tuner
+                type: FrontendDvbtCoderate
           default_value: FrontendDvbtCoderate.UNDEFINED
         - name: guardInterval
           type:
             name: FrontendDvbtGuardInterval
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendDvbtGuardInterval
+                package: android.hardware.tv.tuner
+                type: FrontendDvbtGuardInterval
           default_value: FrontendDvbtGuardInterval.UNDEFINED
         - name: isHighPriority
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: standard
           type:
             name: FrontendDvbtStandard
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendDvbtStandard
+                package: android.hardware.tv.tuner
+                type: FrontendDvbtStandard
           default_value: FrontendDvbtStandard.UNDEFINED
         - name: isMiso
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: plpMode
           type:
             name: FrontendDvbtPlpMode
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendDvbtPlpMode
+                package: android.hardware.tv.tuner
+                type: FrontendDvbtPlpMode
           default_value: FrontendDvbtPlpMode.UNDEFINED
         - name: plpId
           type:
             name: int
+            binding:
+                canonical: int
         - name: plpGroupId
           type:
             name: int
+            binding:
+                canonical: int
       annotations:
         - VintfStability
     - name: FrontendInfo
@@ -1648,32 +2646,56 @@ parcelables:
         - name: type
           type:
             name: FrontendType
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendType
+                package: android.hardware.tv.tuner
+                type: FrontendType
           default_value: FrontendType.UNDEFINED
         - name: minFrequency
           type:
             name: long
+            binding:
+                canonical: long
         - name: maxFrequency
           type:
             name: long
+            binding:
+                canonical: long
         - name: minSymbolRate
           type:
             name: int
+            binding:
+                canonical: int
         - name: maxSymbolRate
           type:
             name: int
+            binding:
+                canonical: int
         - name: acquireRange
           type:
             name: long
+            binding:
+                canonical: long
         - name: exclusiveGroupId
           type:
             name: int
+            binding:
+                canonical: int
         - name: statusCaps
           type:
             name: FrontendStatusType
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendStatusType
+                package: android.hardware.tv.tuner
+                type: FrontendStatusType
             is_array: true
         - name: frontendCaps
           type:
             name: FrontendCapabilities
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendCapabilities
+                package: android.hardware.tv.tuner
+                type: FrontendCapabilities
       annotations:
         - VintfStability
     - name: FrontendIptvCapabilities
@@ -1681,6 +2703,8 @@ parcelables:
         - name: protocolCap
           type:
             name: int
+            binding:
+                canonical: int
       annotations:
         - VintfStability
     - name: FrontendIptvSettings
@@ -1688,23 +2712,43 @@ parcelables:
         - name: protocol
           type:
             name: FrontendIptvSettingsProtocol
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendIptvSettingsProtocol
+                package: android.hardware.tv.tuner
+                type: FrontendIptvSettingsProtocol
           default_value: FrontendIptvSettingsProtocol.UNDEFINED
         - name: fec
           type:
             name: FrontendIptvSettingsFec
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendIptvSettingsFec
+                package: android.hardware.tv.tuner
+                type: FrontendIptvSettingsFec
         - name: igmp
           type:
             name: FrontendIptvSettingsIgmp
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendIptvSettingsIgmp
+                package: android.hardware.tv.tuner
+                type: FrontendIptvSettingsIgmp
           default_value: FrontendIptvSettingsIgmp.UNDEFINED
         - name: bitrate
           type:
             name: long
+            binding:
+                canonical: long
         - name: ipAddr
           type:
             name: DemuxIpAddress
+            binding:
+                canonical: android.hardware.tv.tuner.DemuxIpAddress
+                package: android.hardware.tv.tuner
+                type: DemuxIpAddress
         - name: contentUrl
           type:
             name: String
+            binding:
+                canonical: String
       annotations:
         - VintfStability
     - name: FrontendIptvSettingsFec
@@ -1712,12 +2756,20 @@ parcelables:
         - name: type
           type:
             name: FrontendIptvSettingsFecType
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendIptvSettingsFecType
+                package: android.hardware.tv.tuner
+                type: FrontendIptvSettingsFecType
         - name: fecColNum
           type:
             name: int
+            binding:
+                canonical: int
         - name: fecRowNum
           type:
             name: int
+            binding:
+                canonical: int
       annotations:
         - VintfStability
     - name: FrontendIsdbs3Capabilities
@@ -1725,9 +2777,13 @@ parcelables:
         - name: modulationCap
           type:
             name: int
+            binding:
+                canonical: int
         - name: coderateCap
           type:
             name: int
+            binding:
+                canonical: int
       annotations:
         - VintfStability
     - name: FrontendIsdbs3Settings
@@ -1735,30 +2791,54 @@ parcelables:
         - name: frequency
           type:
             name: long
+            binding:
+                canonical: long
         - name: endFrequency
           type:
             name: long
+            binding:
+                canonical: long
         - name: streamId
           type:
             name: int
+            binding:
+                canonical: int
         - name: streamIdType
           type:
             name: FrontendIsdbsStreamIdType
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendIsdbsStreamIdType
+                package: android.hardware.tv.tuner
+                type: FrontendIsdbsStreamIdType
           default_value: FrontendIsdbsStreamIdType.UNDEFINED
         - name: modulation
           type:
             name: FrontendIsdbs3Modulation
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendIsdbs3Modulation
+                package: android.hardware.tv.tuner
+                type: FrontendIsdbs3Modulation
           default_value: FrontendIsdbs3Modulation.UNDEFINED
         - name: coderate
           type:
             name: FrontendIsdbs3Coderate
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendIsdbs3Coderate
+                package: android.hardware.tv.tuner
+                type: FrontendIsdbs3Coderate
           default_value: FrontendIsdbs3Coderate.UNDEFINED
         - name: symbolRate
           type:
             name: int
+            binding:
+                canonical: int
         - name: rolloff
           type:
             name: FrontendIsdbs3Rolloff
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendIsdbs3Rolloff
+                package: android.hardware.tv.tuner
+                type: FrontendIsdbs3Rolloff
           default_value: FrontendIsdbs3Rolloff.UNDEFINED
       annotations:
         - VintfStability
@@ -1767,9 +2847,13 @@ parcelables:
         - name: modulationCap
           type:
             name: int
+            binding:
+                canonical: int
         - name: coderateCap
           type:
             name: int
+            binding:
+                canonical: int
       annotations:
         - VintfStability
     - name: FrontendIsdbsSettings
@@ -1777,30 +2861,54 @@ parcelables:
         - name: frequency
           type:
             name: long
+            binding:
+                canonical: long
         - name: endFrequency
           type:
             name: long
+            binding:
+                canonical: long
         - name: streamId
           type:
             name: int
+            binding:
+                canonical: int
         - name: streamIdType
           type:
             name: FrontendIsdbsStreamIdType
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendIsdbsStreamIdType
+                package: android.hardware.tv.tuner
+                type: FrontendIsdbsStreamIdType
           default_value: FrontendIsdbsStreamIdType.UNDEFINED
         - name: modulation
           type:
             name: FrontendIsdbsModulation
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendIsdbsModulation
+                package: android.hardware.tv.tuner
+                type: FrontendIsdbsModulation
           default_value: FrontendIsdbsModulation.UNDEFINED
         - name: coderate
           type:
             name: FrontendIsdbsCoderate
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendIsdbsCoderate
+                package: android.hardware.tv.tuner
+                type: FrontendIsdbsCoderate
           default_value: FrontendIsdbsCoderate.UNDEFINED
         - name: symbolRate
           type:
             name: int
+            binding:
+                canonical: int
         - name: rolloff
           type:
             name: FrontendIsdbsRolloff
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendIsdbsRolloff
+                package: android.hardware.tv.tuner
+                type: FrontendIsdbsRolloff
           default_value: FrontendIsdbsRolloff.UNDEFINED
       annotations:
         - VintfStability
@@ -1809,27 +2917,43 @@ parcelables:
         - name: modeCap
           type:
             name: int
+            binding:
+                canonical: int
         - name: bandwidthCap
           type:
             name: int
+            binding:
+                canonical: int
         - name: modulationCap
           type:
             name: int
+            binding:
+                canonical: int
         - name: coderateCap
           type:
             name: int
+            binding:
+                canonical: int
         - name: guardIntervalCap
           type:
             name: int
+            binding:
+                canonical: int
         - name: timeInterleaveCap
           type:
             name: int
+            binding:
+                canonical: int
         - name: isSegmentAuto
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: isFullSegment
           type:
             name: boolean
+            binding:
+                canonical: boolean
       annotations:
         - VintfStability
     - name: FrontendIsdbtLayerSettings
@@ -1837,18 +2961,32 @@ parcelables:
         - name: modulation
           type:
             name: FrontendIsdbtModulation
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendIsdbtModulation
+                package: android.hardware.tv.tuner
+                type: FrontendIsdbtModulation
           default_value: FrontendIsdbtModulation.UNDEFINED
         - name: coderate
           type:
             name: FrontendIsdbtCoderate
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendIsdbtCoderate
+                package: android.hardware.tv.tuner
+                type: FrontendIsdbtCoderate
           default_value: FrontendIsdbtCoderate.UNDEFINED
         - name: timeInterleave
           type:
             name: FrontendIsdbtTimeInterleaveMode
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendIsdbtTimeInterleaveMode
+                package: android.hardware.tv.tuner
+                type: FrontendIsdbtTimeInterleaveMode
           default_value: FrontendIsdbtTimeInterleaveMode.UNDEFINED
         - name: numOfSegment
           type:
             name: int
+            binding:
+                canonical: int
       annotations:
         - VintfStability
     - name: FrontendIsdbtSettings
@@ -1856,35 +2994,65 @@ parcelables:
         - name: frequency
           type:
             name: long
+            binding:
+                canonical: long
         - name: endFrequency
           type:
             name: long
+            binding:
+                canonical: long
         - name: inversion
           type:
             name: FrontendSpectralInversion
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendSpectralInversion
+                package: android.hardware.tv.tuner
+                type: FrontendSpectralInversion
           default_value: FrontendSpectralInversion.UNDEFINED
         - name: bandwidth
           type:
             name: FrontendIsdbtBandwidth
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendIsdbtBandwidth
+                package: android.hardware.tv.tuner
+                type: FrontendIsdbtBandwidth
           default_value: FrontendIsdbtBandwidth.UNDEFINED
         - name: mode
           type:
             name: FrontendIsdbtMode
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendIsdbtMode
+                package: android.hardware.tv.tuner
+                type: FrontendIsdbtMode
           default_value: FrontendIsdbtMode.UNDEFINED
         - name: guardInterval
           type:
             name: FrontendIsdbtGuardInterval
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendIsdbtGuardInterval
+                package: android.hardware.tv.tuner
+                type: FrontendIsdbtGuardInterval
           default_value: FrontendIsdbtGuardInterval.UNDEFINED
         - name: serviceAreaId
           type:
             name: int
+            binding:
+                canonical: int
         - name: partialReceptionFlag
           type:
             name: FrontendIsdbtPartialReceptionFlag
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendIsdbtPartialReceptionFlag
+                package: android.hardware.tv.tuner
+                type: FrontendIsdbtPartialReceptionFlag
           default_value: FrontendIsdbtPartialReceptionFlag.UNDEFINED
         - name: layerSettings
           type:
             name: FrontendIsdbtLayerSettings
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendIsdbtLayerSettings
+                package: android.hardware.tv.tuner
+                type: FrontendIsdbtLayerSettings
             is_array: true
       annotations:
         - VintfStability
@@ -1893,9 +3061,13 @@ parcelables:
         - name: plpId
           type:
             name: int
+            binding:
+                canonical: int
         - name: bLlsFlag
           type:
             name: boolean
+            binding:
+                canonical: boolean
       annotations:
         - VintfStability
     - name: FrontendStatusAtsc3PlpInfo
@@ -1903,12 +3075,18 @@ parcelables:
         - name: plpId
           type:
             name: int
+            binding:
+                canonical: int
         - name: isLocked
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: uec
           type:
             name: int
+            binding:
+                canonical: int
       annotations:
         - VintfStability
     - name: PlaybackSettings
@@ -1916,19 +3094,31 @@ parcelables:
         - name: statusMask
           type:
             name: int
+            binding:
+                canonical: int
         - name: lowThreshold
           type:
             name: long
+            binding:
+                canonical: long
         - name: highThreshold
           type:
             name: long
+            binding:
+                canonical: long
         - name: dataFormat
           type:
             name: DataFormat
+            binding:
+                canonical: android.hardware.tv.tuner.DataFormat
+                package: android.hardware.tv.tuner
+                type: DataFormat
           default_value: DataFormat.UNDEFINED
         - name: packetSize
           type:
             name: long
+            binding:
+                canonical: long
       annotations:
         - VintfStability
     - name: RecordSettings
@@ -1936,19 +3126,31 @@ parcelables:
         - name: statusMask
           type:
             name: int
+            binding:
+                canonical: int
         - name: lowThreshold
           type:
             name: long
+            binding:
+                canonical: long
         - name: highThreshold
           type:
             name: long
+            binding:
+                canonical: long
         - name: dataFormat
           type:
             name: DataFormat
+            binding:
+                canonical: android.hardware.tv.tuner.DataFormat
+                package: android.hardware.tv.tuner
+                type: DataFormat
           default_value: DataFormat.UNDEFINED
         - name: packetSize
           type:
             name: long
+            binding:
+                canonical: long
       annotations:
         - VintfStability
 enums:
@@ -2014,6 +3216,13 @@ enums:
       annotations:
         - VintfStability
         - Backing
+    - name: AvStreamType.Tag
+      backing_type: int
+      values:
+        - name: video
+          value: ""
+        - name: audio
+          value: ""
     - name: Constant
       backing_type: int
       values:
@@ -2074,6 +3283,13 @@ enums:
       annotations:
         - VintfStability
         - Backing
+    - name: DemuxAlpFilterSettingsFilterSettings.Tag
+      backing_type: int
+      values:
+        - name: noinit
+          value: ""
+        - name: section
+          value: ""
     - name: DemuxAlpFilterType
       backing_type: int
       values:
@@ -2100,6 +3316,29 @@ enums:
       annotations:
         - VintfStability
         - Backing
+    - name: DemuxFilterEvent.Tag
+      backing_type: int
+      values:
+        - name: section
+          value: ""
+        - name: media
+          value: ""
+        - name: pes
+          value: ""
+        - name: tsRecord
+          value: ""
+        - name: mmtpRecord
+          value: ""
+        - name: download
+          value: ""
+        - name: ipPayload
+          value: ""
+        - name: temi
+          value: ""
+        - name: monitorEvent
+          value: ""
+        - name: startId
+          value: ""
     - name: DemuxFilterMainType
       backing_type: int
       values:
@@ -2118,6 +3357,22 @@ enums:
       annotations:
         - VintfStability
         - Backing
+    - name: DemuxFilterMediaEventExtraMetaData.Tag
+      backing_type: int
+      values:
+        - name: noinit
+          value: ""
+        - name: audio
+          value: ""
+        - name: audioPresentations
+          value: ""
+    - name: DemuxFilterMonitorEvent.Tag
+      backing_type: int
+      values:
+        - name: scramblingStatus
+          value: ""
+        - name: cid
+          value: ""
     - name: DemuxFilterMonitorEventType
       backing_type: int
       values:
@@ -2128,6 +3383,37 @@ enums:
       annotations:
         - VintfStability
         - Backing
+    - name: DemuxFilterScIndexMask.Tag
+      backing_type: int
+      values:
+        - name: scIndex
+          value: ""
+        - name: scAvc
+          value: ""
+        - name: scHevc
+          value: ""
+        - name: scVvc
+          value: ""
+    - name: DemuxFilterSectionSettingsCondition.Tag
+      backing_type: int
+      values:
+        - name: sectionBits
+          value: ""
+        - name: tableInfo
+          value: ""
+    - name: DemuxFilterSettings.Tag
+      backing_type: int
+      values:
+        - name: ts
+          value: ""
+        - name: mmtp
+          value: ""
+        - name: ip
+          value: ""
+        - name: tlv
+          value: ""
+        - name: alp
+          value: ""
     - name: DemuxFilterStatus
       backing_type: byte
       values:
@@ -2144,6 +3430,35 @@ enums:
       annotations:
         - VintfStability
         - Backing
+    - name: DemuxFilterSubType.Tag
+      backing_type: int
+      values:
+        - name: tsFilterType
+          value: ""
+        - name: mmtpFilterType
+          value: ""
+        - name: ipFilterType
+          value: ""
+        - name: tlvFilterType
+          value: ""
+        - name: alpFilterType
+          value: ""
+    - name: DemuxIpAddressIpAddress.Tag
+      backing_type: int
+      values:
+        - name: v4
+          value: ""
+        - name: v6
+          value: ""
+    - name: DemuxIpFilterSettingsFilterSettings.Tag
+      backing_type: int
+      values:
+        - name: noinit
+          value: ""
+        - name: section
+          value: ""
+        - name: bPassthrough
+          value: ""
     - name: DemuxIpFilterType
       backing_type: int
       values:
@@ -2162,6 +3477,21 @@ enums:
       annotations:
         - VintfStability
         - Backing
+    - name: DemuxMmtpFilterSettingsFilterSettings.Tag
+      backing_type: int
+      values:
+        - name: noinit
+          value: ""
+        - name: section
+          value: ""
+        - name: av
+          value: ""
+        - name: pesData
+          value: ""
+        - name: record
+          value: ""
+        - name: download
+          value: ""
     - name: DemuxMmtpFilterType
       backing_type: int
       values:
@@ -2184,6 +3514,13 @@ enums:
       annotations:
         - VintfStability
         - Backing
+    - name: DemuxPid.Tag
+      backing_type: int
+      values:
+        - name: tPid
+          value: ""
+        - name: mmtpPid
+          value: ""
     - name: DemuxQueueNotifyBits
       backing_type: int
       values:
@@ -2290,6 +3627,15 @@ enums:
       annotations:
         - VintfStability
         - Backing
+    - name: DemuxTlvFilterSettingsFilterSettings.Tag
+      backing_type: int
+      values:
+        - name: noinit
+          value: ""
+        - name: section
+          value: ""
+        - name: bPassthrough
+          value: ""
     - name: DemuxTlvFilterType
       backing_type: int
       values:
@@ -2304,6 +3650,19 @@ enums:
       annotations:
         - VintfStability
         - Backing
+    - name: DemuxTsFilterSettingsFilterSettings.Tag
+      backing_type: int
+      values:
+        - name: noinit
+          value: ""
+        - name: section
+          value: ""
+        - name: av
+          value: ""
+        - name: pesData
+          value: ""
+        - name: record
+          value: ""
     - name: DemuxTsFilterType
       backing_type: int
       values:
@@ -2370,6 +3729,13 @@ enums:
       annotations:
         - VintfStability
         - Backing
+    - name: DvrSettings.Tag
+      backing_type: int
+      values:
+        - name: record
+          value: ""
+        - name: playback
+          value: ""
     - name: DvrType
       backing_type: byte
       values:
@@ -2606,6 +3972,19 @@ enums:
       annotations:
         - VintfStability
         - Backing
+    - name: FrontendBandwidth.Tag
+      backing_type: int
+      values:
+        - name: atsc3
+          value: ""
+        - name: dvbc
+          value: ""
+        - name: dvbt
+          value: ""
+        - name: isdbt
+          value: ""
+        - name: dtmb
+          value: ""
     - name: FrontendCableTimeInterleaveMode
       backing_type: int
       values:
@@ -2634,6 +4013,31 @@ enums:
       annotations:
         - VintfStability
         - Backing
+    - name: FrontendCapabilities.Tag
+      backing_type: int
+      values:
+        - name: analogCaps
+          value: ""
+        - name: atscCaps
+          value: ""
+        - name: atsc3Caps
+          value: ""
+        - name: dtmbCaps
+          value: ""
+        - name: dvbsCaps
+          value: ""
+        - name: dvbcCaps
+          value: ""
+        - name: dvbtCaps
+          value: ""
+        - name: isdbsCaps
+          value: ""
+        - name: isdbs3Caps
+          value: ""
+        - name: isdbtCaps
+          value: ""
+        - name: iptvCaps
+          value: ""
     - name: FrontendDtmbBandwidth
       backing_type: int
       values:
@@ -3102,6 +4506,15 @@ enums:
       annotations:
         - VintfStability
         - Backing
+    - name: FrontendGuardInterval.Tag
+      backing_type: int
+      values:
+        - name: dvbt
+          value: ""
+        - name: isdbt
+          value: ""
+        - name: dtmb
+          value: ""
     - name: FrontendInnerFec
       backing_type: long
       values:
@@ -3216,6 +4629,17 @@ enums:
       annotations:
         - VintfStability
         - Backing
+    - name: FrontendInterleaveMode.Tag
+      backing_type: int
+      values:
+        - name: atsc3
+          value: ""
+        - name: dvbc
+          value: ""
+        - name: dtmb
+          value: ""
+        - name: isdbt
+          value: ""
     - name: FrontendIptvSettingsFecType
       backing_type: int
       values:
@@ -3526,6 +4950,93 @@ enums:
       annotations:
         - VintfStability
         - Backing
+    - name: FrontendModulation.Tag
+      backing_type: int
+      values:
+        - name: dvbc
+          value: ""
+        - name: dvbs
+          value: ""
+        - name: dvbt
+          value: ""
+        - name: isdbs
+          value: ""
+        - name: isdbs3
+          value: ""
+        - name: isdbt
+          value: ""
+        - name: atsc
+          value: ""
+        - name: atsc3
+          value: ""
+        - name: dtmb
+          value: ""
+    - name: FrontendModulationStatus.Tag
+      backing_type: int
+      values:
+        - name: dvbc
+          value: ""
+        - name: dvbs
+          value: ""
+        - name: isdbs
+          value: ""
+        - name: isdbs3
+          value: ""
+        - name: isdbt
+          value: ""
+    - name: FrontendRollOff.Tag
+      backing_type: int
+      values:
+        - name: dvbs
+          value: ""
+        - name: isdbs
+          value: ""
+        - name: isdbs3
+          value: ""
+    - name: FrontendScanMessage.Tag
+      backing_type: int
+      values:
+        - name: isLocked
+          value: ""
+        - name: isEnd
+          value: ""
+        - name: progressPercent
+          value: ""
+        - name: frequencies
+          value: ""
+        - name: symbolRates
+          value: ""
+        - name: hierarchy
+          value: ""
+        - name: analogType
+          value: ""
+        - name: plpIds
+          value: ""
+        - name: groupIds
+          value: ""
+        - name: inputStreamIds
+          value: ""
+        - name: std
+          value: ""
+        - name: atsc3PlpInfos
+          value: ""
+        - name: modulation
+          value: ""
+        - name: annex
+          value: ""
+        - name: isHighPriority
+          value: ""
+        - name: dvbtCellIds
+          value: ""
+    - name: FrontendScanMessageStandard.Tag
+      backing_type: int
+      values:
+        - name: sStd
+          value: ""
+        - name: tStd
+          value: ""
+        - name: sifStd
+          value: ""
     - name: FrontendScanMessageType
       backing_type: int
       values:
@@ -3576,6 +5087,31 @@ enums:
       annotations:
         - VintfStability
         - Backing
+    - name: FrontendSettings.Tag
+      backing_type: int
+      values:
+        - name: analog
+          value: ""
+        - name: atsc
+          value: ""
+        - name: atsc3
+          value: ""
+        - name: dvbs
+          value: ""
+        - name: dvbc
+          value: ""
+        - name: dvbt
+          value: ""
+        - name: isdbs
+          value: ""
+        - name: isdbs3
+          value: ""
+        - name: isdbt
+          value: ""
+        - name: dtmb
+          value: ""
+        - name: iptv
+          value: ""
     - name: FrontendSpectralInversion
       backing_type: int
       values:
@@ -3588,6 +5124,103 @@ enums:
       annotations:
         - VintfStability
         - Backing
+    - name: FrontendStatus.Tag
+      backing_type: int
+      values:
+        - name: isDemodLocked
+          value: ""
+        - name: snr
+          value: ""
+        - name: ber
+          value: ""
+        - name: per
+          value: ""
+        - name: preBer
+          value: ""
+        - name: signalQuality
+          value: ""
+        - name: signalStrength
+          value: ""
+        - name: symbolRate
+          value: ""
+        - name: innerFec
+          value: ""
+        - name: modulationStatus
+          value: ""
+        - name: inversion
+          value: ""
+        - name: lnbVoltage
+          value: ""
+        - name: plpId
+          value: ""
+        - name: isEWBS
+          value: ""
+        - name: agc
+          value: ""
+        - name: isLnaOn
+          value: ""
+        - name: isLayerError
+          value: ""
+        - name: mer
+          value: ""
+        - name: freqOffset
+          value: ""
+        - name: hierarchy
+          value: ""
+        - name: isRfLocked
+          value: ""
+        - name: plpInfo
+          value: ""
+        - name: modulations
+          value: ""
+        - name: bers
+          value: ""
+        - name: codeRates
+          value: ""
+        - name: bandwidth
+          value: ""
+        - name: interval
+          value: ""
+        - name: transmissionMode
+          value: ""
+        - name: uec
+          value: ""
+        - name: systemId
+          value: ""
+        - name: interleaving
+          value: ""
+        - name: isdbtSegment
+          value: ""
+        - name: tsDataRate
+          value: ""
+        - name: rollOff
+          value: ""
+        - name: isMiso
+          value: ""
+        - name: isLinear
+          value: ""
+        - name: isShortFrames
+          value: ""
+        - name: isdbtMode
+          value: ""
+        - name: partialReceptionFlag
+          value: ""
+        - name: streamIdList
+          value: ""
+        - name: dvbtCellIds
+          value: ""
+        - name: allPlpInfo
+          value: ""
+        - name: iptvContentUrl
+          value: ""
+        - name: iptvPacketsReceived
+          value: ""
+        - name: iptvPacketsLost
+          value: ""
+        - name: iptvWorstJitterMs
+          value: ""
+        - name: iptvAverageJitterMs
+          value: ""
     - name: FrontendStatusReadiness
       backing_type: int
       values:
@@ -3704,6 +5337,15 @@ enums:
       annotations:
         - VintfStability
         - Backing
+    - name: FrontendTransmissionMode.Tag
+      backing_type: int
+      values:
+        - name: dvbt
+          value: ""
+        - name: isdbt
+          value: ""
+        - name: dtmb
+          value: ""
     - name: FrontendType
       backing_type: int
       values:
@@ -3894,10 +5536,20 @@ unions:
         - name: video
           type:
             name: VideoStreamType
+            binding:
+                canonical: android.hardware.tv.tuner.VideoStreamType
+                package: android.hardware.tv.tuner
+                type: VideoStreamType
           default_value: VideoStreamType.UNDEFINED
         - name: audio
           type:
             name: AudioStreamType
+            binding:
+                canonical: android.hardware.tv.tuner.AudioStreamType
+                package: android.hardware.tv.tuner
+                type: AudioStreamType
+      nested_types:
+        - AvStreamType.Tag
       annotations:
         - VintfStability
     - name: DemuxAlpFilterSettingsFilterSettings
@@ -3905,9 +5557,17 @@ unions:
         - name: noinit
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: section
           type:
             name: DemuxFilterSectionSettings
+            binding:
+                canonical: android.hardware.tv.tuner.DemuxFilterSectionSettings
+                package: android.hardware.tv.tuner
+                type: DemuxFilterSectionSettings
+      nested_types:
+        - DemuxAlpFilterSettingsFilterSettings.Tag
       annotations:
         - VintfStability
     - name: DemuxFilterEvent
@@ -3915,33 +5575,73 @@ unions:
         - name: section
           type:
             name: DemuxFilterSectionEvent
+            binding:
+                canonical: android.hardware.tv.tuner.DemuxFilterSectionEvent
+                package: android.hardware.tv.tuner
+                type: DemuxFilterSectionEvent
         - name: media
           type:
             name: DemuxFilterMediaEvent
+            binding:
+                canonical: android.hardware.tv.tuner.DemuxFilterMediaEvent
+                package: android.hardware.tv.tuner
+                type: DemuxFilterMediaEvent
         - name: pes
           type:
             name: DemuxFilterPesEvent
+            binding:
+                canonical: android.hardware.tv.tuner.DemuxFilterPesEvent
+                package: android.hardware.tv.tuner
+                type: DemuxFilterPesEvent
         - name: tsRecord
           type:
             name: DemuxFilterTsRecordEvent
+            binding:
+                canonical: android.hardware.tv.tuner.DemuxFilterTsRecordEvent
+                package: android.hardware.tv.tuner
+                type: DemuxFilterTsRecordEvent
         - name: mmtpRecord
           type:
             name: DemuxFilterMmtpRecordEvent
+            binding:
+                canonical: android.hardware.tv.tuner.DemuxFilterMmtpRecordEvent
+                package: android.hardware.tv.tuner
+                type: DemuxFilterMmtpRecordEvent
         - name: download
           type:
             name: DemuxFilterDownloadEvent
+            binding:
+                canonical: android.hardware.tv.tuner.DemuxFilterDownloadEvent
+                package: android.hardware.tv.tuner
+                type: DemuxFilterDownloadEvent
         - name: ipPayload
           type:
             name: DemuxFilterIpPayloadEvent
+            binding:
+                canonical: android.hardware.tv.tuner.DemuxFilterIpPayloadEvent
+                package: android.hardware.tv.tuner
+                type: DemuxFilterIpPayloadEvent
         - name: temi
           type:
             name: DemuxFilterTemiEvent
+            binding:
+                canonical: android.hardware.tv.tuner.DemuxFilterTemiEvent
+                package: android.hardware.tv.tuner
+                type: DemuxFilterTemiEvent
         - name: monitorEvent
           type:
             name: DemuxFilterMonitorEvent
+            binding:
+                canonical: android.hardware.tv.tuner.DemuxFilterMonitorEvent
+                package: android.hardware.tv.tuner
+                type: DemuxFilterMonitorEvent
         - name: startId
           type:
             name: int
+            binding:
+                canonical: int
+      nested_types:
+        - DemuxFilterEvent.Tag
       annotations:
         - VintfStability
     - name: DemuxFilterMediaEventExtraMetaData
@@ -3949,14 +5649,26 @@ unions:
         - name: noinit
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: audio
           type:
             name: AudioExtraMetaData
+            binding:
+                canonical: android.hardware.tv.tuner.AudioExtraMetaData
+                package: android.hardware.tv.tuner
+                type: AudioExtraMetaData
         - name: audioPresentations
           type:
             name: AudioPresentation
+            binding:
+                canonical: android.hardware.tv.tuner.AudioPresentation
+                package: android.hardware.tv.tuner
+                type: AudioPresentation
             is_array: true
           default_value: '{}'
+      nested_types:
+        - DemuxFilterMediaEventExtraMetaData.Tag
       annotations:
         - VintfStability
     - name: DemuxFilterMonitorEvent
@@ -3964,10 +5676,18 @@ unions:
         - name: scramblingStatus
           type:
             name: ScramblingStatus
+            binding:
+                canonical: android.hardware.tv.tuner.ScramblingStatus
+                package: android.hardware.tv.tuner
+                type: ScramblingStatus
           default_value: ScramblingStatus.UNKNOWN
         - name: cid
           type:
             name: int
+            binding:
+                canonical: int
+      nested_types:
+        - DemuxFilterMonitorEvent.Tag
       annotations:
         - VintfStability
     - name: DemuxFilterScIndexMask
@@ -3975,15 +5695,25 @@ unions:
         - name: scIndex
           type:
             name: int
+            binding:
+                canonical: int
         - name: scAvc
           type:
             name: int
+            binding:
+                canonical: int
         - name: scHevc
           type:
             name: int
+            binding:
+                canonical: int
         - name: scVvc
           type:
             name: int
+            binding:
+                canonical: int
+      nested_types:
+        - DemuxFilterScIndexMask.Tag
       annotations:
         - VintfStability
     - name: DemuxFilterSectionSettingsCondition
@@ -3991,9 +5721,19 @@ unions:
         - name: sectionBits
           type:
             name: DemuxFilterSectionBits
+            binding:
+                canonical: android.hardware.tv.tuner.DemuxFilterSectionBits
+                package: android.hardware.tv.tuner
+                type: DemuxFilterSectionBits
         - name: tableInfo
           type:
             name: DemuxFilterSectionSettingsConditionTableInfo
+            binding:
+                canonical: android.hardware.tv.tuner.DemuxFilterSectionSettingsConditionTableInfo
+                package: android.hardware.tv.tuner
+                type: DemuxFilterSectionSettingsConditionTableInfo
+      nested_types:
+        - DemuxFilterSectionSettingsCondition.Tag
       annotations:
         - VintfStability
     - name: DemuxFilterSettings
@@ -4001,18 +5741,40 @@ unions:
         - name: ts
           type:
             name: DemuxTsFilterSettings
+            binding:
+                canonical: android.hardware.tv.tuner.DemuxTsFilterSettings
+                package: android.hardware.tv.tuner
+                type: DemuxTsFilterSettings
         - name: mmtp
           type:
             name: DemuxMmtpFilterSettings
+            binding:
+                canonical: android.hardware.tv.tuner.DemuxMmtpFilterSettings
+                package: android.hardware.tv.tuner
+                type: DemuxMmtpFilterSettings
         - name: ip
           type:
             name: DemuxIpFilterSettings
+            binding:
+                canonical: android.hardware.tv.tuner.DemuxIpFilterSettings
+                package: android.hardware.tv.tuner
+                type: DemuxIpFilterSettings
         - name: tlv
           type:
             name: DemuxTlvFilterSettings
+            binding:
+                canonical: android.hardware.tv.tuner.DemuxTlvFilterSettings
+                package: android.hardware.tv.tuner
+                type: DemuxTlvFilterSettings
         - name: alp
           type:
             name: DemuxAlpFilterSettings
+            binding:
+                canonical: android.hardware.tv.tuner.DemuxAlpFilterSettings
+                package: android.hardware.tv.tuner
+                type: DemuxAlpFilterSettings
+      nested_types:
+        - DemuxFilterSettings.Tag
       annotations:
         - VintfStability
     - name: DemuxFilterSubType
@@ -4020,19 +5782,41 @@ unions:
         - name: tsFilterType
           type:
             name: DemuxTsFilterType
+            binding:
+                canonical: android.hardware.tv.tuner.DemuxTsFilterType
+                package: android.hardware.tv.tuner
+                type: DemuxTsFilterType
           default_value: DemuxTsFilterType.UNDEFINED
         - name: mmtpFilterType
           type:
             name: DemuxMmtpFilterType
+            binding:
+                canonical: android.hardware.tv.tuner.DemuxMmtpFilterType
+                package: android.hardware.tv.tuner
+                type: DemuxMmtpFilterType
         - name: ipFilterType
           type:
             name: DemuxIpFilterType
+            binding:
+                canonical: android.hardware.tv.tuner.DemuxIpFilterType
+                package: android.hardware.tv.tuner
+                type: DemuxIpFilterType
         - name: tlvFilterType
           type:
             name: DemuxTlvFilterType
+            binding:
+                canonical: android.hardware.tv.tuner.DemuxTlvFilterType
+                package: android.hardware.tv.tuner
+                type: DemuxTlvFilterType
         - name: alpFilterType
           type:
             name: DemuxAlpFilterType
+            binding:
+                canonical: android.hardware.tv.tuner.DemuxAlpFilterType
+                package: android.hardware.tv.tuner
+                type: DemuxAlpFilterType
+      nested_types:
+        - DemuxFilterSubType.Tag
       annotations:
         - VintfStability
     - name: DemuxIpAddressIpAddress
@@ -4040,12 +5824,18 @@ unions:
         - name: v4
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
           default_value: '{}'
         - name: v6
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
+      nested_types:
+        - DemuxIpAddressIpAddress.Tag
       annotations:
         - VintfStability
     - name: DemuxIpFilterSettingsFilterSettings
@@ -4053,12 +5843,22 @@ unions:
         - name: noinit
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: section
           type:
             name: DemuxFilterSectionSettings
+            binding:
+                canonical: android.hardware.tv.tuner.DemuxFilterSectionSettings
+                package: android.hardware.tv.tuner
+                type: DemuxFilterSectionSettings
         - name: bPassthrough
           type:
             name: boolean
+            binding:
+                canonical: boolean
+      nested_types:
+        - DemuxIpFilterSettingsFilterSettings.Tag
       annotations:
         - VintfStability
     - name: DemuxMmtpFilterSettingsFilterSettings
@@ -4066,21 +5866,45 @@ unions:
         - name: noinit
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: section
           type:
             name: DemuxFilterSectionSettings
+            binding:
+                canonical: android.hardware.tv.tuner.DemuxFilterSectionSettings
+                package: android.hardware.tv.tuner
+                type: DemuxFilterSectionSettings
         - name: av
           type:
             name: DemuxFilterAvSettings
+            binding:
+                canonical: android.hardware.tv.tuner.DemuxFilterAvSettings
+                package: android.hardware.tv.tuner
+                type: DemuxFilterAvSettings
         - name: pesData
           type:
             name: DemuxFilterPesDataSettings
+            binding:
+                canonical: android.hardware.tv.tuner.DemuxFilterPesDataSettings
+                package: android.hardware.tv.tuner
+                type: DemuxFilterPesDataSettings
         - name: record
           type:
             name: DemuxFilterRecordSettings
+            binding:
+                canonical: android.hardware.tv.tuner.DemuxFilterRecordSettings
+                package: android.hardware.tv.tuner
+                type: DemuxFilterRecordSettings
         - name: download
           type:
             name: DemuxFilterDownloadSettings
+            binding:
+                canonical: android.hardware.tv.tuner.DemuxFilterDownloadSettings
+                package: android.hardware.tv.tuner
+                type: DemuxFilterDownloadSettings
+      nested_types:
+        - DemuxMmtpFilterSettingsFilterSettings.Tag
       annotations:
         - VintfStability
     - name: DemuxPid
@@ -4088,9 +5912,15 @@ unions:
         - name: tPid
           type:
             name: int
+            binding:
+                canonical: int
         - name: mmtpPid
           type:
             name: int
+            binding:
+                canonical: int
+      nested_types:
+        - DemuxPid.Tag
       annotations:
         - VintfStability
     - name: DemuxTlvFilterSettingsFilterSettings
@@ -4098,12 +5928,22 @@ unions:
         - name: noinit
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: section
           type:
             name: DemuxFilterSectionSettings
+            binding:
+                canonical: android.hardware.tv.tuner.DemuxFilterSectionSettings
+                package: android.hardware.tv.tuner
+                type: DemuxFilterSectionSettings
         - name: bPassthrough
           type:
             name: boolean
+            binding:
+                canonical: boolean
+      nested_types:
+        - DemuxTlvFilterSettingsFilterSettings.Tag
       annotations:
         - VintfStability
     - name: DemuxTsFilterSettingsFilterSettings
@@ -4111,18 +5951,38 @@ unions:
         - name: noinit
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: section
           type:
             name: DemuxFilterSectionSettings
+            binding:
+                canonical: android.hardware.tv.tuner.DemuxFilterSectionSettings
+                package: android.hardware.tv.tuner
+                type: DemuxFilterSectionSettings
         - name: av
           type:
             name: DemuxFilterAvSettings
+            binding:
+                canonical: android.hardware.tv.tuner.DemuxFilterAvSettings
+                package: android.hardware.tv.tuner
+                type: DemuxFilterAvSettings
         - name: pesData
           type:
             name: DemuxFilterPesDataSettings
+            binding:
+                canonical: android.hardware.tv.tuner.DemuxFilterPesDataSettings
+                package: android.hardware.tv.tuner
+                type: DemuxFilterPesDataSettings
         - name: record
           type:
             name: DemuxFilterRecordSettings
+            binding:
+                canonical: android.hardware.tv.tuner.DemuxFilterRecordSettings
+                package: android.hardware.tv.tuner
+                type: DemuxFilterRecordSettings
+      nested_types:
+        - DemuxTsFilterSettingsFilterSettings.Tag
       annotations:
         - VintfStability
     - name: DvrSettings
@@ -4130,9 +5990,19 @@ unions:
         - name: record
           type:
             name: RecordSettings
+            binding:
+                canonical: android.hardware.tv.tuner.RecordSettings
+                package: android.hardware.tv.tuner
+                type: RecordSettings
         - name: playback
           type:
             name: PlaybackSettings
+            binding:
+                canonical: android.hardware.tv.tuner.PlaybackSettings
+                package: android.hardware.tv.tuner
+                type: PlaybackSettings
+      nested_types:
+        - DvrSettings.Tag
       annotations:
         - VintfStability
     - name: FrontendBandwidth
@@ -4140,19 +6010,41 @@ unions:
         - name: atsc3
           type:
             name: FrontendAtsc3Bandwidth
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendAtsc3Bandwidth
+                package: android.hardware.tv.tuner
+                type: FrontendAtsc3Bandwidth
           default_value: FrontendAtsc3Bandwidth.UNDEFINED
         - name: dvbc
           type:
             name: FrontendDvbcBandwidth
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendDvbcBandwidth
+                package: android.hardware.tv.tuner
+                type: FrontendDvbcBandwidth
         - name: dvbt
           type:
             name: FrontendDvbtBandwidth
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendDvbtBandwidth
+                package: android.hardware.tv.tuner
+                type: FrontendDvbtBandwidth
         - name: isdbt
           type:
             name: FrontendIsdbtBandwidth
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendIsdbtBandwidth
+                package: android.hardware.tv.tuner
+                type: FrontendIsdbtBandwidth
         - name: dtmb
           type:
             name: FrontendDtmbBandwidth
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendDtmbBandwidth
+                package: android.hardware.tv.tuner
+                type: FrontendDtmbBandwidth
+      nested_types:
+        - FrontendBandwidth.Tag
       annotations:
         - VintfStability
     - name: FrontendCapabilities
@@ -4160,38 +6052,84 @@ unions:
         - name: analogCaps
           type:
             name: FrontendAnalogCapabilities
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendAnalogCapabilities
+                package: android.hardware.tv.tuner
+                type: FrontendAnalogCapabilities
         - name: atscCaps
           type:
             name: FrontendAtscCapabilities
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendAtscCapabilities
+                package: android.hardware.tv.tuner
+                type: FrontendAtscCapabilities
         - name: atsc3Caps
           type:
             name: FrontendAtsc3Capabilities
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendAtsc3Capabilities
+                package: android.hardware.tv.tuner
+                type: FrontendAtsc3Capabilities
         - name: dtmbCaps
           type:
             name: FrontendDtmbCapabilities
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendDtmbCapabilities
+                package: android.hardware.tv.tuner
+                type: FrontendDtmbCapabilities
         - name: dvbsCaps
           type:
             name: FrontendDvbsCapabilities
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendDvbsCapabilities
+                package: android.hardware.tv.tuner
+                type: FrontendDvbsCapabilities
         - name: dvbcCaps
           type:
             name: FrontendDvbcCapabilities
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendDvbcCapabilities
+                package: android.hardware.tv.tuner
+                type: FrontendDvbcCapabilities
         - name: dvbtCaps
           type:
             name: FrontendDvbtCapabilities
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendDvbtCapabilities
+                package: android.hardware.tv.tuner
+                type: FrontendDvbtCapabilities
         - name: isdbsCaps
           type:
             name: FrontendIsdbsCapabilities
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendIsdbsCapabilities
+                package: android.hardware.tv.tuner
+                type: FrontendIsdbsCapabilities
         - name: isdbs3Caps
           type:
             name: FrontendIsdbs3Capabilities
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendIsdbs3Capabilities
+                package: android.hardware.tv.tuner
+                type: FrontendIsdbs3Capabilities
         - name: isdbtCaps
           type:
             name: FrontendIsdbtCapabilities
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendIsdbtCapabilities
+                package: android.hardware.tv.tuner
+                type: FrontendIsdbtCapabilities
         - name: iptvCaps
           type:
             name: FrontendIptvCapabilities
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendIptvCapabilities
+                package: android.hardware.tv.tuner
+                type: FrontendIptvCapabilities
           annotations:
             - nullable
+      nested_types:
+        - FrontendCapabilities.Tag
       annotations:
         - VintfStability
     - name: FrontendGuardInterval
@@ -4199,13 +6137,27 @@ unions:
         - name: dvbt
           type:
             name: FrontendDvbtGuardInterval
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendDvbtGuardInterval
+                package: android.hardware.tv.tuner
+                type: FrontendDvbtGuardInterval
           default_value: FrontendDvbtGuardInterval.UNDEFINED
         - name: isdbt
           type:
             name: FrontendIsdbtGuardInterval
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendIsdbtGuardInterval
+                package: android.hardware.tv.tuner
+                type: FrontendIsdbtGuardInterval
         - name: dtmb
           type:
             name: FrontendDtmbGuardInterval
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendDtmbGuardInterval
+                package: android.hardware.tv.tuner
+                type: FrontendDtmbGuardInterval
+      nested_types:
+        - FrontendGuardInterval.Tag
       annotations:
         - VintfStability
     - name: FrontendInterleaveMode
@@ -4213,16 +6165,34 @@ unions:
         - name: atsc3
           type:
             name: FrontendAtsc3TimeInterleaveMode
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendAtsc3TimeInterleaveMode
+                package: android.hardware.tv.tuner
+                type: FrontendAtsc3TimeInterleaveMode
           default_value: FrontendAtsc3TimeInterleaveMode.UNDEFINED
         - name: dvbc
           type:
             name: FrontendCableTimeInterleaveMode
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendCableTimeInterleaveMode
+                package: android.hardware.tv.tuner
+                type: FrontendCableTimeInterleaveMode
         - name: dtmb
           type:
             name: FrontendDtmbTimeInterleaveMode
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendDtmbTimeInterleaveMode
+                package: android.hardware.tv.tuner
+                type: FrontendDtmbTimeInterleaveMode
         - name: isdbt
           type:
             name: FrontendIsdbtTimeInterleaveMode
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendIsdbtTimeInterleaveMode
+                package: android.hardware.tv.tuner
+                type: FrontendIsdbtTimeInterleaveMode
+      nested_types:
+        - FrontendInterleaveMode.Tag
       annotations:
         - VintfStability
     - name: FrontendModulation
@@ -4230,31 +6200,69 @@ unions:
         - name: dvbc
           type:
             name: FrontendDvbcModulation
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendDvbcModulation
+                package: android.hardware.tv.tuner
+                type: FrontendDvbcModulation
           default_value: FrontendDvbcModulation.UNDEFINED
         - name: dvbs
           type:
             name: FrontendDvbsModulation
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendDvbsModulation
+                package: android.hardware.tv.tuner
+                type: FrontendDvbsModulation
         - name: dvbt
           type:
             name: FrontendDvbtConstellation
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendDvbtConstellation
+                package: android.hardware.tv.tuner
+                type: FrontendDvbtConstellation
         - name: isdbs
           type:
             name: FrontendIsdbsModulation
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendIsdbsModulation
+                package: android.hardware.tv.tuner
+                type: FrontendIsdbsModulation
         - name: isdbs3
           type:
             name: FrontendIsdbs3Modulation
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendIsdbs3Modulation
+                package: android.hardware.tv.tuner
+                type: FrontendIsdbs3Modulation
         - name: isdbt
           type:
             name: FrontendIsdbtModulation
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendIsdbtModulation
+                package: android.hardware.tv.tuner
+                type: FrontendIsdbtModulation
         - name: atsc
           type:
             name: FrontendAtscModulation
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendAtscModulation
+                package: android.hardware.tv.tuner
+                type: FrontendAtscModulation
         - name: atsc3
           type:
             name: FrontendAtsc3Modulation
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendAtsc3Modulation
+                package: android.hardware.tv.tuner
+                type: FrontendAtsc3Modulation
         - name: dtmb
           type:
             name: FrontendDtmbModulation
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendDtmbModulation
+                package: android.hardware.tv.tuner
+                type: FrontendDtmbModulation
+      nested_types:
+        - FrontendModulation.Tag
       annotations:
         - VintfStability
     - name: FrontendModulationStatus
@@ -4262,19 +6270,41 @@ unions:
         - name: dvbc
           type:
             name: FrontendDvbcModulation
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendDvbcModulation
+                package: android.hardware.tv.tuner
+                type: FrontendDvbcModulation
           default_value: FrontendDvbcModulation.UNDEFINED
         - name: dvbs
           type:
             name: FrontendDvbsModulation
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendDvbsModulation
+                package: android.hardware.tv.tuner
+                type: FrontendDvbsModulation
         - name: isdbs
           type:
             name: FrontendIsdbsModulation
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendIsdbsModulation
+                package: android.hardware.tv.tuner
+                type: FrontendIsdbsModulation
         - name: isdbs3
           type:
             name: FrontendIsdbs3Modulation
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendIsdbs3Modulation
+                package: android.hardware.tv.tuner
+                type: FrontendIsdbs3Modulation
         - name: isdbt
           type:
             name: FrontendIsdbtModulation
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendIsdbtModulation
+                package: android.hardware.tv.tuner
+                type: FrontendIsdbtModulation
+      nested_types:
+        - FrontendModulationStatus.Tag
       annotations:
         - VintfStability
     - name: FrontendRollOff
@@ -4282,13 +6312,27 @@ unions:
         - name: dvbs
           type:
             name: FrontendDvbsRolloff
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendDvbsRolloff
+                package: android.hardware.tv.tuner
+                type: FrontendDvbsRolloff
           default_value: FrontendDvbsRolloff.UNDEFINED
         - name: isdbs
           type:
             name: FrontendIsdbsRolloff
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendIsdbsRolloff
+                package: android.hardware.tv.tuner
+                type: FrontendIsdbsRolloff
         - name: isdbs3
           type:
             name: FrontendIsdbs3Rolloff
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendIsdbs3Rolloff
+                package: android.hardware.tv.tuner
+                type: FrontendIsdbs3Rolloff
+      nested_types:
+        - FrontendRollOff.Tag
       annotations:
         - VintfStability
     - name: FrontendScanMessage
@@ -4296,58 +6340,104 @@ unions:
         - name: isLocked
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: isEnd
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: progressPercent
           type:
             name: int
+            binding:
+                canonical: int
         - name: frequencies
           type:
             name: long
+            binding:
+                canonical: long
             is_array: true
         - name: symbolRates
           type:
             name: int
+            binding:
+                canonical: int
             is_array: true
         - name: hierarchy
           type:
             name: FrontendDvbtHierarchy
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendDvbtHierarchy
+                package: android.hardware.tv.tuner
+                type: FrontendDvbtHierarchy
         - name: analogType
           type:
             name: FrontendAnalogType
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendAnalogType
+                package: android.hardware.tv.tuner
+                type: FrontendAnalogType
         - name: plpIds
           type:
             name: int
+            binding:
+                canonical: int
             is_array: true
         - name: groupIds
           type:
             name: int
+            binding:
+                canonical: int
             is_array: true
         - name: inputStreamIds
           type:
             name: int
+            binding:
+                canonical: int
             is_array: true
         - name: std
           type:
             name: FrontendScanMessageStandard
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendScanMessageStandard
+                package: android.hardware.tv.tuner
+                type: FrontendScanMessageStandard
         - name: atsc3PlpInfos
           type:
             name: FrontendScanAtsc3PlpInfo
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendScanAtsc3PlpInfo
+                package: android.hardware.tv.tuner
+                type: FrontendScanAtsc3PlpInfo
             is_array: true
         - name: modulation
           type:
             name: FrontendModulation
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendModulation
+                package: android.hardware.tv.tuner
+                type: FrontendModulation
         - name: annex
           type:
             name: FrontendDvbcAnnex
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendDvbcAnnex
+                package: android.hardware.tv.tuner
+                type: FrontendDvbcAnnex
         - name: isHighPriority
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: dvbtCellIds
           type:
             name: int
+            binding:
+                canonical: int
             is_array: true
+      nested_types:
+        - FrontendScanMessage.Tag
       annotations:
         - VintfStability
     - name: FrontendScanMessageStandard
@@ -4355,13 +6445,27 @@ unions:
         - name: sStd
           type:
             name: FrontendDvbsStandard
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendDvbsStandard
+                package: android.hardware.tv.tuner
+                type: FrontendDvbsStandard
           default_value: FrontendDvbsStandard.UNDEFINED
         - name: tStd
           type:
             name: FrontendDvbtStandard
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendDvbtStandard
+                package: android.hardware.tv.tuner
+                type: FrontendDvbtStandard
         - name: sifStd
           type:
             name: FrontendAnalogSifStandard
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendAnalogSifStandard
+                package: android.hardware.tv.tuner
+                type: FrontendAnalogSifStandard
+      nested_types:
+        - FrontendScanMessageStandard.Tag
       annotations:
         - VintfStability
     - name: FrontendSettings
@@ -4369,38 +6473,84 @@ unions:
         - name: analog
           type:
             name: FrontendAnalogSettings
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendAnalogSettings
+                package: android.hardware.tv.tuner
+                type: FrontendAnalogSettings
         - name: atsc
           type:
             name: FrontendAtscSettings
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendAtscSettings
+                package: android.hardware.tv.tuner
+                type: FrontendAtscSettings
         - name: atsc3
           type:
             name: FrontendAtsc3Settings
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendAtsc3Settings
+                package: android.hardware.tv.tuner
+                type: FrontendAtsc3Settings
         - name: dvbs
           type:
             name: FrontendDvbsSettings
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendDvbsSettings
+                package: android.hardware.tv.tuner
+                type: FrontendDvbsSettings
         - name: dvbc
           type:
             name: FrontendDvbcSettings
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendDvbcSettings
+                package: android.hardware.tv.tuner
+                type: FrontendDvbcSettings
         - name: dvbt
           type:
             name: FrontendDvbtSettings
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendDvbtSettings
+                package: android.hardware.tv.tuner
+                type: FrontendDvbtSettings
         - name: isdbs
           type:
             name: FrontendIsdbsSettings
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendIsdbsSettings
+                package: android.hardware.tv.tuner
+                type: FrontendIsdbsSettings
         - name: isdbs3
           type:
             name: FrontendIsdbs3Settings
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendIsdbs3Settings
+                package: android.hardware.tv.tuner
+                type: FrontendIsdbs3Settings
         - name: isdbt
           type:
             name: FrontendIsdbtSettings
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendIsdbtSettings
+                package: android.hardware.tv.tuner
+                type: FrontendIsdbtSettings
         - name: dtmb
           type:
             name: FrontendDtmbSettings
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendDtmbSettings
+                package: android.hardware.tv.tuner
+                type: FrontendDtmbSettings
         - name: iptv
           type:
             name: FrontendIptvSettings
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendIptvSettings
+                package: android.hardware.tv.tuner
+                type: FrontendIptvSettings
           annotations:
             - nullable
+      nested_types:
+        - FrontendSettings.Tag
       annotations:
         - VintfStability
     - name: FrontendStatus
@@ -4408,156 +6558,284 @@ unions:
         - name: isDemodLocked
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: snr
           type:
             name: int
+            binding:
+                canonical: int
         - name: ber
           type:
             name: int
+            binding:
+                canonical: int
         - name: per
           type:
             name: int
+            binding:
+                canonical: int
         - name: preBer
           type:
             name: int
+            binding:
+                canonical: int
         - name: signalQuality
           type:
             name: int
+            binding:
+                canonical: int
         - name: signalStrength
           type:
             name: int
+            binding:
+                canonical: int
         - name: symbolRate
           type:
             name: int
+            binding:
+                canonical: int
         - name: innerFec
           type:
             name: FrontendInnerFec
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendInnerFec
+                package: android.hardware.tv.tuner
+                type: FrontendInnerFec
         - name: modulationStatus
           type:
             name: FrontendModulationStatus
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendModulationStatus
+                package: android.hardware.tv.tuner
+                type: FrontendModulationStatus
         - name: inversion
           type:
             name: FrontendSpectralInversion
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendSpectralInversion
+                package: android.hardware.tv.tuner
+                type: FrontendSpectralInversion
         - name: lnbVoltage
           type:
             name: LnbVoltage
+            binding:
+                canonical: android.hardware.tv.tuner.LnbVoltage
+                package: android.hardware.tv.tuner
+                type: LnbVoltage
         - name: plpId
           type:
             name: int
+            binding:
+                canonical: int
         - name: isEWBS
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: agc
           type:
             name: int
+            binding:
+                canonical: int
         - name: isLnaOn
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: isLayerError
           type:
             name: boolean
+            binding:
+                canonical: boolean
             is_array: true
         - name: mer
           type:
             name: int
+            binding:
+                canonical: int
         - name: freqOffset
           type:
             name: long
+            binding:
+                canonical: long
         - name: hierarchy
           type:
             name: FrontendDvbtHierarchy
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendDvbtHierarchy
+                package: android.hardware.tv.tuner
+                type: FrontendDvbtHierarchy
         - name: isRfLocked
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: plpInfo
           type:
             name: FrontendStatusAtsc3PlpInfo
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendStatusAtsc3PlpInfo
+                package: android.hardware.tv.tuner
+                type: FrontendStatusAtsc3PlpInfo
             is_array: true
         - name: modulations
           type:
             name: FrontendModulation
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendModulation
+                package: android.hardware.tv.tuner
+                type: FrontendModulation
             is_array: true
         - name: bers
           type:
             name: int
+            binding:
+                canonical: int
             is_array: true
         - name: codeRates
           type:
             name: FrontendInnerFec
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendInnerFec
+                package: android.hardware.tv.tuner
+                type: FrontendInnerFec
             is_array: true
         - name: bandwidth
           type:
             name: FrontendBandwidth
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendBandwidth
+                package: android.hardware.tv.tuner
+                type: FrontendBandwidth
         - name: interval
           type:
             name: FrontendGuardInterval
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendGuardInterval
+                package: android.hardware.tv.tuner
+                type: FrontendGuardInterval
         - name: transmissionMode
           type:
             name: FrontendTransmissionMode
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendTransmissionMode
+                package: android.hardware.tv.tuner
+                type: FrontendTransmissionMode
         - name: uec
           type:
             name: int
+            binding:
+                canonical: int
         - name: systemId
           type:
             name: int
+            binding:
+                canonical: int
         - name: interleaving
           type:
             name: FrontendInterleaveMode
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendInterleaveMode
+                package: android.hardware.tv.tuner
+                type: FrontendInterleaveMode
             is_array: true
         - name: isdbtSegment
           type:
             name: int
+            binding:
+                canonical: int
             is_array: true
         - name: tsDataRate
           type:
             name: int
+            binding:
+                canonical: int
             is_array: true
         - name: rollOff
           type:
             name: FrontendRollOff
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendRollOff
+                package: android.hardware.tv.tuner
+                type: FrontendRollOff
         - name: isMiso
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: isLinear
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: isShortFrames
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: isdbtMode
           type:
             name: FrontendIsdbtMode
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendIsdbtMode
+                package: android.hardware.tv.tuner
+                type: FrontendIsdbtMode
         - name: partialReceptionFlag
           type:
             name: FrontendIsdbtPartialReceptionFlag
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendIsdbtPartialReceptionFlag
+                package: android.hardware.tv.tuner
+                type: FrontendIsdbtPartialReceptionFlag
         - name: streamIdList
           type:
             name: int
+            binding:
+                canonical: int
             is_array: true
         - name: dvbtCellIds
           type:
             name: int
+            binding:
+                canonical: int
             is_array: true
         - name: allPlpInfo
           type:
             name: FrontendScanAtsc3PlpInfo
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendScanAtsc3PlpInfo
+                package: android.hardware.tv.tuner
+                type: FrontendScanAtsc3PlpInfo
             is_array: true
         - name: iptvContentUrl
           type:
             name: String
+            binding:
+                canonical: String
           default_value: '""'
         - name: iptvPacketsReceived
           type:
             name: long
+            binding:
+                canonical: long
         - name: iptvPacketsLost
           type:
             name: long
+            binding:
+                canonical: long
         - name: iptvWorstJitterMs
           type:
             name: int
+            binding:
+                canonical: int
         - name: iptvAverageJitterMs
           type:
             name: int
+            binding:
+                canonical: int
+      nested_types:
+        - FrontendStatus.Tag
       annotations:
         - VintfStability
     - name: FrontendTransmissionMode
@@ -4565,12 +6843,26 @@ unions:
         - name: dvbt
           type:
             name: FrontendDvbtTransmissionMode
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendDvbtTransmissionMode
+                package: android.hardware.tv.tuner
+                type: FrontendDvbtTransmissionMode
           default_value: FrontendDvbtTransmissionMode.UNDEFINED
         - name: isdbt
           type:
             name: FrontendIsdbtMode
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendIsdbtMode
+                package: android.hardware.tv.tuner
+                type: FrontendIsdbtMode
         - name: dtmb
           type:
             name: FrontendDtmbTransmissionMode
+            binding:
+                canonical: android.hardware.tv.tuner.FrontendDtmbTransmissionMode
+                package: android.hardware.tv.tuner
+                type: FrontendDtmbTransmissionMode
+      nested_types:
+        - FrontendTransmissionMode.Tag
       annotations:
         - VintfStability

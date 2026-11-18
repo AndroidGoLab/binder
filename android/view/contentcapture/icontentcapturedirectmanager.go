@@ -59,12 +59,12 @@ func (p *ContentCaptureDirectManagerProxy) SendEvents(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := events.MarshalParcel(_data); _err != nil {
+		if _err := events.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(reason)
 		_data.WriteInt32(1)
-		if _err := options.MarshalParcel(_data); _err != nil {
+		if _err := options.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -73,14 +73,14 @@ func (p *ContentCaptureDirectManagerProxy) SendEvents(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := events.MarshalParcel(_data); _err != nil {
+				if _err := events.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteInt32(reason)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := options.MarshalParcel(_data); _err != nil {
+				if _err := options.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}

@@ -1,6 +1,7 @@
 package display
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -16,6 +17,7 @@ type Time struct {
 var _ parcel.Parcelable = (*Time)(nil)
 
 func (s *Time) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.Hour)

@@ -1,6 +1,7 @@
 package types
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -16,6 +17,7 @@ type InlineSuggestionsRequest struct {
 var _ parcel.Parcelable = (*InlineSuggestionsRequest)(nil)
 
 func (s *InlineSuggestionsRequest) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.Flg)

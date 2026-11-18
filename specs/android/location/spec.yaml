@@ -10,24 +10,40 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: Country
+            binding:
+                canonical: android.location.Country
+                package: android.location
+                type: Country
         - name: addCountryListener
           transaction_code_offset: 1
           params:
             - name: listener
               type:
                 name: ICountryListener
+                binding:
+                    canonical: android.location.ICountryListener
+                    package: android.location
+                    type: ICountryListener
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: removeCountryListener
           transaction_code_offset: 2
           params:
             - name: listener
               type:
                 name: ICountryListener
+                binding:
+                    canonical: android.location.ICountryListener
+                    package: android.location
+                    type: ICountryListener
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: ICountryListener
       descriptor: android.location.ICountryListener
       oneway: true
@@ -38,9 +54,15 @@ interfaces:
             - name: country
               type:
                 name: Country
+                binding:
+                    canonical: android.location.Country
+                    package: android.location
+                    type: Country
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IFusedGeofenceHardware
       descriptor: android.location.IFusedGeofenceHardware
       methods:
@@ -48,77 +70,113 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: addGeofences
           transaction_code_offset: 1
           params:
             - name: geofenceRequestsArray
               type:
                 name: GeofenceHardwareRequestParcelable
+                binding:
+                    canonical: android.hardware.location.GeofenceHardwareRequestParcelable
+                    package: android.hardware.location
+                    type: GeofenceHardwareRequestParcelable
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: removeGeofences
           transaction_code_offset: 2
           params:
             - name: geofenceIds
               type:
                 name: int
+                binding:
+                    canonical: int
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: pauseMonitoringGeofence
           transaction_code_offset: 3
           params:
             - name: geofenceId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: resumeMonitoringGeofence
           transaction_code_offset: 4
           params:
             - name: geofenceId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: monitorTransitions
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: modifyGeofenceOptions
           transaction_code_offset: 5
           params:
             - name: geofenceId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: lastTransition
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: monitorTransitions
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: notificationResponsiveness
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: unknownTimer
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: sourcesToUse
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IGeofenceProvider
       descriptor: android.location.IGeofenceProvider
       oneway: true
@@ -129,9 +187,15 @@ interfaces:
             - name: proxy
               type:
                 name: IGeofenceHardware
+                binding:
+                    canonical: android.hardware.location.IGeofenceHardware
+                    package: android.hardware.location
+                    type: IGeofenceHardware
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - UnsupportedAppUsage
     - name: IGnssAntennaInfoListener
@@ -144,11 +208,19 @@ interfaces:
             - name: antennaInfos
               type:
                 name: List
+                binding:
+                    canonical: List
                 type_args:
                     - name: GnssAntennaInfo
+                      binding:
+                        canonical: android.location.GnssAntennaInfo
+                        package: android.location
+                        type: GnssAntennaInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IGnssMeasurementsListener
       descriptor: android.location.IGnssMeasurementsListener
       oneway: true
@@ -159,18 +231,28 @@ interfaces:
             - name: event
               type:
                 name: GnssMeasurementsEvent
+                binding:
+                    canonical: android.location.GnssMeasurementsEvent
+                    package: android.location
+                    type: GnssMeasurementsEvent
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onStatusChanged
           transaction_code_offset: 1
           params:
             - name: status
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IGnssNavigationMessageListener
       descriptor: android.location.IGnssNavigationMessageListener
       oneway: true
@@ -181,18 +263,28 @@ interfaces:
             - name: event
               type:
                 name: GnssNavigationMessage
+                binding:
+                    canonical: android.location.GnssNavigationMessage
+                    package: android.location
+                    type: GnssNavigationMessage
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onStatusChanged
           transaction_code_offset: 1
           params:
             - name: status
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IGnssNmeaListener
       descriptor: android.location.IGnssNmeaListener
       oneway: true
@@ -203,11 +295,17 @@ interfaces:
             - name: timestamp
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: nmea
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IGnssStatusListener
       descriptor: android.location.IGnssStatusListener
       oneway: true
@@ -216,27 +314,41 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onGnssStopped
           transaction_code_offset: 1
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onFirstFix
           transaction_code_offset: 2
           params:
             - name: ttff
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onSvStatusChanged
           transaction_code_offset: 3
           params:
             - name: gnssStatus
               type:
                 name: GnssStatus
+                binding:
+                    canonical: android.location.GnssStatus
+                    package: android.location
+                    type: GnssStatus
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IGpsGeofenceHardware
       descriptor: android.location.IGpsGeofenceHardware
       methods:
@@ -244,62 +356,96 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: addCircularHardwareGeofence
           transaction_code_offset: 1
           params:
             - name: geofenceId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: latitude
               type:
                 name: double
+                binding:
+                    canonical: double
             - name: longitude
               type:
                 name: double
+                binding:
+                    canonical: double
             - name: radius
               type:
                 name: double
+                binding:
+                    canonical: double
             - name: lastTransition
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: monitorTransition
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: notificationResponsiveness
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: unknownTimer
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: removeHardwareGeofence
           transaction_code_offset: 2
           params:
             - name: geofenceId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: pauseHardwareGeofence
           transaction_code_offset: 3
           params:
             - name: geofenceId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: resumeHardwareGeofence
           transaction_code_offset: 4
           params:
             - name: geofenceId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: monitorTransition
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
     - name: ILocationCallback
       descriptor: android.location.ILocationCallback
       oneway: true
@@ -310,10 +456,16 @@ interfaces:
             - name: location
               type:
                 name: Location
+                binding:
+                    canonical: android.location.Location
+                    package: android.location
+                    type: Location
                 is_nullable: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: ILocationListener
       descriptor: android.location.ILocationListener
       oneway: true
@@ -324,35 +476,57 @@ interfaces:
             - name: locations
               type:
                 name: List
+                binding:
+                    canonical: List
                 type_args:
                     - name: Location
+                      binding:
+                        canonical: android.location.Location
+                        package: android.location
+                        type: Location
               direction: in
             - name: onCompleteCallback
               type:
                 name: IRemoteCallback
+                binding:
+                    canonical: android.os.IRemoteCallback
+                    package: android.os
+                    type: IRemoteCallback
                 is_nullable: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onProviderEnabledChanged
           transaction_code_offset: 1
           params:
             - name: provider
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: enabled
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onFlushComplete
           transaction_code_offset: 2
           params:
             - name: requestCode
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: ILocationManager
       descriptor: android.location.ILocationManager
       methods:
@@ -362,20 +536,34 @@ interfaces:
             - name: provider
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: request
               type:
                 name: LastLocationRequest
+                binding:
+                    canonical: android.location.LastLocationRequest
+                    package: android.location
+                    type: LastLocationRequest
               direction: in
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: attributionTag
               type:
                 name: String
+                binding:
+                    canonical: String
               annotations:
                 - nullable
           return_type:
             name: Location
+            binding:
+                canonical: android.location.Location
+                package: android.location
+                type: Location
           annotations:
             - nullable
         - name: getCurrentLocation
@@ -384,27 +572,47 @@ interfaces:
             - name: provider
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: request
               type:
                 name: LocationRequest
+                binding:
+                    canonical: android.location.LocationRequest
+                    package: android.location
+                    type: LocationRequest
               direction: in
             - name: callback
               type:
                 name: ILocationCallback
+                binding:
+                    canonical: android.location.ILocationCallback
+                    package: android.location
+                    type: ILocationCallback
               direction: in
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: attributionTag
               type:
                 name: String
+                binding:
+                    canonical: String
               annotations:
                 - nullable
             - name: listenerId
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: ICancellationSignal
+            binding:
+                canonical: android.os.ICancellationSignal
+                package: android.os
+                type: ICancellationSignal
           annotations:
             - nullable
         - name: registerLocationListener
@@ -413,78 +621,130 @@ interfaces:
             - name: provider
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: request
               type:
                 name: LocationRequest
+                binding:
+                    canonical: android.location.LocationRequest
+                    package: android.location
+                    type: LocationRequest
               direction: in
             - name: listener
               type:
                 name: ILocationListener
+                binding:
+                    canonical: android.location.ILocationListener
+                    package: android.location
+                    type: ILocationListener
               direction: in
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: attributionTag
               type:
                 name: String
+                binding:
+                    canonical: String
               annotations:
                 - nullable
             - name: listenerId
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: unregisterLocationListener
           transaction_code_offset: 3
           params:
             - name: listener
               type:
                 name: ILocationListener
+                binding:
+                    canonical: android.location.ILocationListener
+                    package: android.location
+                    type: ILocationListener
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: registerLocationPendingIntent
           transaction_code_offset: 4
           params:
             - name: provider
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: request
               type:
                 name: LocationRequest
+                binding:
+                    canonical: android.location.LocationRequest
+                    package: android.location
+                    type: LocationRequest
               direction: in
             - name: pendingIntent
               type:
                 name: PendingIntent
+                binding:
+                    canonical: android.app.PendingIntent
+                    package: android.app
+                    type: PendingIntent
               direction: in
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: attributionTag
               type:
                 name: String
+                binding:
+                    canonical: String
               annotations:
                 - nullable
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: unregisterLocationPendingIntent
           transaction_code_offset: 5
           params:
             - name: pendingIntent
               type:
                 name: PendingIntent
+                binding:
+                    canonical: android.app.PendingIntent
+                    package: android.app
+                    type: PendingIntent
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: injectLocation
           transaction_code_offset: 6
           params:
             - name: location
               type:
                 name: Location
+                binding:
+                    canonical: android.location.Location
+                    package: android.location
+                    type: Location
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: requestListenerFlush
@@ -493,106 +753,182 @@ interfaces:
             - name: provider
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: listener
               type:
                 name: ILocationListener
+                binding:
+                    canonical: android.location.ILocationListener
+                    package: android.location
+                    type: ILocationListener
               direction: in
             - name: requestCode
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: requestPendingIntentFlush
           transaction_code_offset: 8
           params:
             - name: provider
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: pendingIntent
               type:
                 name: PendingIntent
+                binding:
+                    canonical: android.app.PendingIntent
+                    package: android.app
+                    type: PendingIntent
               direction: in
             - name: requestCode
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: requestGeofence
           transaction_code_offset: 9
           params:
             - name: geofence
               type:
                 name: Geofence
+                binding:
+                    canonical: android.location.Geofence
+                    package: android.location
+                    type: Geofence
               direction: in
             - name: intent
               type:
                 name: PendingIntent
+                binding:
+                    canonical: android.app.PendingIntent
+                    package: android.app
+                    type: PendingIntent
               direction: in
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: attributionTag
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: removeGeofence
           transaction_code_offset: 10
           params:
             - name: intent
               type:
                 name: PendingIntent
+                binding:
+                    canonical: android.app.PendingIntent
+                    package: android.app
+                    type: PendingIntent
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: isGeocodeAvailable
           transaction_code_offset: 11
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: reverseGeocode
           transaction_code_offset: 12
           params:
             - name: request
               type:
                 name: ReverseGeocodeRequest
+                binding:
+                    canonical: android.location.provider.ReverseGeocodeRequest
+                    package: android.location.provider
+                    type: ReverseGeocodeRequest
               direction: in
             - name: callback
               type:
                 name: IGeocodeCallback
+                binding:
+                    canonical: android.location.provider.IGeocodeCallback
+                    package: android.location.provider
+                    type: IGeocodeCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: forwardGeocode
           transaction_code_offset: 13
           params:
             - name: request
               type:
                 name: ForwardGeocodeRequest
+                binding:
+                    canonical: android.location.provider.ForwardGeocodeRequest
+                    package: android.location.provider
+                    type: ForwardGeocodeRequest
               direction: in
             - name: callback
               type:
                 name: IGeocodeCallback
+                binding:
+                    canonical: android.location.provider.IGeocodeCallback
+                    package: android.location.provider
+                    type: IGeocodeCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getGnssCapabilities
           transaction_code_offset: 14
           return_type:
             name: GnssCapabilities
+            binding:
+                canonical: android.location.GnssCapabilities
+                package: android.location
+                type: GnssCapabilities
         - name: getGnssYearOfHardware
           transaction_code_offset: 15
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: getGnssHardwareModelName
           transaction_code_offset: 16
           return_type:
             name: String
+            binding:
+                canonical: String
         - name: getGnssAntennaInfos
           transaction_code_offset: 17
           return_type:
             name: List
+            binding:
+                canonical: List
             type_args:
                 - name: GnssAntennaInfo
+                  binding:
+                    canonical: android.location.GnssAntennaInfo
+                    package: android.location
+                    type: GnssAntennaInfo
           annotations:
             - nullable
         - name: registerGnssStatusCallback
@@ -601,167 +937,273 @@ interfaces:
             - name: callback
               type:
                 name: IGnssStatusListener
+                binding:
+                    canonical: android.location.IGnssStatusListener
+                    package: android.location
+                    type: IGnssStatusListener
               direction: in
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: attributionTag
               type:
                 name: String
+                binding:
+                    canonical: String
               annotations:
                 - nullable
             - name: listenerId
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: unregisterGnssStatusCallback
           transaction_code_offset: 19
           params:
             - name: callback
               type:
                 name: IGnssStatusListener
+                binding:
+                    canonical: android.location.IGnssStatusListener
+                    package: android.location
+                    type: IGnssStatusListener
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: registerGnssNmeaCallback
           transaction_code_offset: 20
           params:
             - name: callback
               type:
                 name: IGnssNmeaListener
+                binding:
+                    canonical: android.location.IGnssNmeaListener
+                    package: android.location
+                    type: IGnssNmeaListener
               direction: in
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: attributionTag
               type:
                 name: String
+                binding:
+                    canonical: String
               annotations:
                 - nullable
             - name: listenerId
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: unregisterGnssNmeaCallback
           transaction_code_offset: 21
           params:
             - name: callback
               type:
                 name: IGnssNmeaListener
+                binding:
+                    canonical: android.location.IGnssNmeaListener
+                    package: android.location
+                    type: IGnssNmeaListener
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: addGnssMeasurementsListener
           transaction_code_offset: 22
           params:
             - name: request
               type:
                 name: GnssMeasurementRequest
+                binding:
+                    canonical: android.location.GnssMeasurementRequest
+                    package: android.location
+                    type: GnssMeasurementRequest
               direction: in
             - name: listener
               type:
                 name: IGnssMeasurementsListener
+                binding:
+                    canonical: android.location.IGnssMeasurementsListener
+                    package: android.location
+                    type: IGnssMeasurementsListener
               direction: in
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: attributionTag
               type:
                 name: String
+                binding:
+                    canonical: String
               annotations:
                 - nullable
             - name: listenerId
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: removeGnssMeasurementsListener
           transaction_code_offset: 23
           params:
             - name: listener
               type:
                 name: IGnssMeasurementsListener
+                binding:
+                    canonical: android.location.IGnssMeasurementsListener
+                    package: android.location
+                    type: IGnssMeasurementsListener
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: injectGnssMeasurementCorrections
           transaction_code_offset: 24
           params:
             - name: corrections
               type:
                 name: GnssMeasurementCorrections
+                binding:
+                    canonical: android.location.GnssMeasurementCorrections
+                    package: android.location
+                    type: GnssMeasurementCorrections
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: addGnssNavigationMessageListener
           transaction_code_offset: 25
           params:
             - name: listener
               type:
                 name: IGnssNavigationMessageListener
+                binding:
+                    canonical: android.location.IGnssNavigationMessageListener
+                    package: android.location
+                    type: IGnssNavigationMessageListener
               direction: in
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: attributionTag
               type:
                 name: String
+                binding:
+                    canonical: String
               annotations:
                 - nullable
             - name: listenerId
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: removeGnssNavigationMessageListener
           transaction_code_offset: 26
           params:
             - name: listener
               type:
                 name: IGnssNavigationMessageListener
+                binding:
+                    canonical: android.location.IGnssNavigationMessageListener
+                    package: android.location
+                    type: IGnssNavigationMessageListener
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: addGnssAntennaInfoListener
           transaction_code_offset: 27
           params:
             - name: listener
               type:
                 name: IGnssAntennaInfoListener
+                binding:
+                    canonical: android.location.IGnssAntennaInfoListener
+                    package: android.location
+                    type: IGnssAntennaInfoListener
               direction: in
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: attributionTag
               type:
                 name: String
+                binding:
+                    canonical: String
               annotations:
                 - nullable
             - name: listenerId
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: removeGnssAntennaInfoListener
           transaction_code_offset: 28
           params:
             - name: listener
               type:
                 name: IGnssAntennaInfoListener
+                binding:
+                    canonical: android.location.IGnssAntennaInfoListener
+                    package: android.location
+                    type: IGnssAntennaInfoListener
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: addProviderRequestListener
           transaction_code_offset: 29
           params:
             - name: listener
               type:
                 name: IProviderRequestListener
+                binding:
+                    canonical: android.location.provider.IProviderRequestListener
+                    package: android.location.provider
+                    type: IProviderRequestListener
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: removeProviderRequestListener
@@ -770,48 +1212,74 @@ interfaces:
             - name: listener
               type:
                 name: IProviderRequestListener
+                binding:
+                    canonical: android.location.provider.IProviderRequestListener
+                    package: android.location.provider
+                    type: IProviderRequestListener
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getGnssBatchSize
           transaction_code_offset: 31
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: startGnssBatch
           transaction_code_offset: 32
           params:
             - name: periodNanos
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: listener
               type:
                 name: ILocationListener
+                binding:
+                    canonical: android.location.ILocationListener
+                    package: android.location
+                    type: ILocationListener
               direction: in
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: attributionTag
               type:
                 name: String
+                binding:
+                    canonical: String
               annotations:
                 - nullable
             - name: listenerId
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: flushGnssBatch
           transaction_code_offset: 33
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: stopGnssBatch
           transaction_code_offset: 34
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: hasProvider
@@ -820,66 +1288,106 @@ interfaces:
             - name: provider
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: getAllProviders
           transaction_code_offset: 36
           return_type:
             name: List
+            binding:
+                canonical: List
             type_args:
                 - name: String
+                  binding:
+                    canonical: String
         - name: getProviders
           transaction_code_offset: 37
           params:
             - name: criteria
               type:
                 name: Criteria
+                binding:
+                    canonical: android.location.Criteria
+                    package: android.location
+                    type: Criteria
               direction: in
             - name: enabledOnly
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: List
+            binding:
+                canonical: List
             type_args:
                 - name: String
+                  binding:
+                    canonical: String
         - name: getBestProvider
           transaction_code_offset: 38
           params:
             - name: criteria
               type:
                 name: Criteria
+                binding:
+                    canonical: android.location.Criteria
+                    package: android.location
+                    type: Criteria
               direction: in
             - name: enabledOnly
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: String
+            binding:
+                canonical: String
         - name: getProviderProperties
           transaction_code_offset: 39
           params:
             - name: provider
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: ProviderProperties
+            binding:
+                canonical: android.location.provider.ProviderProperties
+                package: android.location.provider
+                type: ProviderProperties
         - name: isProviderPackage
           transaction_code_offset: 40
           params:
             - name: provider
               type:
                 name: String
+                binding:
+                    canonical: String
               annotations:
                 - nullable
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: attributionTag
               type:
                 name: String
+                binding:
+                    canonical: String
               annotations:
                 - nullable
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
           annotations:
             - EnforcePermission
         - name: getProviderPackages
@@ -888,10 +1396,16 @@ interfaces:
             - name: provider
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: List
+            binding:
+                canonical: List
             type_args:
                 - name: String
+                  binding:
+                    canonical: String
           annotations:
             - EnforcePermission
         - name: setExtraLocationControllerPackage
@@ -900,81 +1414,121 @@ interfaces:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: getExtraLocationControllerPackage
           transaction_code_offset: 43
           return_type:
             name: String
+            binding:
+                canonical: String
         - name: setExtraLocationControllerPackageEnabled
           transaction_code_offset: 44
           params:
             - name: enabled
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: isExtraLocationControllerPackageEnabled
           transaction_code_offset: 45
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: isProviderEnabledForUser
           transaction_code_offset: 46
           params:
             - name: provider
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: isLocationEnabledForUser
           transaction_code_offset: 47
           params:
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: setLocationEnabledForUser
           transaction_code_offset: 48
           params:
             - name: enabled
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: isAdasGnssLocationEnabledForUser
           transaction_code_offset: 49
           params:
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: setAdasGnssLocationEnabledForUser
           transaction_code_offset: 50
           params:
             - name: enabled
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: isAutomotiveGnssSuspended
           transaction_code_offset: 51
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
           annotations:
             - EnforcePermission
         - name: setAutomotiveGnssSuspended
@@ -983,8 +1537,12 @@ interfaces:
             - name: suspended
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: addTestProvider
@@ -993,113 +1551,183 @@ interfaces:
             - name: name
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: properties
               type:
                 name: ProviderProperties
+                binding:
+                    canonical: android.location.provider.ProviderProperties
+                    package: android.location.provider
+                    type: ProviderProperties
               direction: in
             - name: locationTags
               type:
                 name: List
+                binding:
+                    canonical: List
                 type_args:
                     - name: String
+                      binding:
+                        canonical: String
               direction: in
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: attributionTag
               type:
                 name: String
+                binding:
+                    canonical: String
               annotations:
                 - nullable
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: removeTestProvider
           transaction_code_offset: 54
           params:
             - name: provider
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: attributionTag
               type:
                 name: String
+                binding:
+                    canonical: String
               annotations:
                 - nullable
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setTestProviderLocation
           transaction_code_offset: 55
           params:
             - name: provider
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: location
               type:
                 name: Location
+                binding:
+                    canonical: android.location.Location
+                    package: android.location
+                    type: Location
               direction: in
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: attributionTag
               type:
                 name: String
+                binding:
+                    canonical: String
               annotations:
                 - nullable
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setTestProviderEnabled
           transaction_code_offset: 56
           params:
             - name: provider
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: enabled
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: attributionTag
               type:
                 name: String
+                binding:
+                    canonical: String
               annotations:
                 - nullable
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getGnssTimeMillis
           transaction_code_offset: 57
           return_type:
             name: LocationTime
+            binding:
+                canonical: android.location.LocationTime
+                package: android.location
+                type: LocationTime
         - name: sendExtraCommand
           transaction_code_offset: 58
           params:
             - name: provider
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: command
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: extras
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: inout
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getBackgroundThrottlingWhitelist
           transaction_code_offset: 59
           return_type:
             name: String
+            binding:
+                canonical: String
             is_array: true
         - name: getIgnoreSettingsAllowlist
           transaction_code_offset: 60
           return_type:
             name: PackageTagsList
+            binding:
+                canonical: android.os.PackageTagsList
+                package: android.os
+                type: PackageTagsList
         - name: getAdasAllowlist
           transaction_code_offset: 61
           return_type:
             name: PackageTagsList
+            binding:
+                canonical: android.os.PackageTagsList
+                package: android.os
+                type: PackageTagsList
     - name: INetInitiatedListener
       descriptor: android.location.INetInitiatedListener
       methods:
@@ -1109,11 +1737,17 @@ interfaces:
             - name: notifId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: userResponse
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
           annotations:
             - UnsupportedAppUsage
 parcelables:

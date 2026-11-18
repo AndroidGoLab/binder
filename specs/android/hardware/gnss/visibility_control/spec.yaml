@@ -12,21 +12,31 @@ interfaces:
             - name: proxyApps
               type:
                 name: String
+                binding:
+                    canonical: String
                 is_array: true
                 annotations:
                     - utf8InCpp
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setCallback
           transaction_code_offset: 1
           params:
             - name: callback
               type:
                 name: IGnssVisibilityControlCallback
+                binding:
+                    canonical: android.hardware.gnss.visibility_control.IGnssVisibilityControlCallback
+                    package: android.hardware.gnss.visibility_control
+                    type: IGnssVisibilityControlCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
     - name: IGnssVisibilityControlCallback
@@ -38,13 +48,21 @@ interfaces:
             - name: notification
               type:
                 name: NfwNotification
+                binding:
+                    canonical: android.hardware.gnss.visibility_control.IGnssVisibilityControlCallback.NfwNotification
+                    package: android.hardware.gnss.visibility_control
+                    type: IGnssVisibilityControlCallback.NfwNotification
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: isInEmergencySession
           transaction_code_offset: 1
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
       nested_types:
         - IGnssVisibilityControlCallback.NfwProtocolStack
         - IGnssVisibilityControlCallback.NfwRequestor
@@ -58,27 +76,49 @@ parcelables:
         - name: proxyAppPackageName
           type:
             name: String
+            binding:
+                canonical: String
         - name: protocolStack
           type:
             name: NfwProtocolStack
+            binding:
+                canonical: android.hardware.gnss.visibility_control.IGnssVisibilityControlCallback.NfwProtocolStack
+                package: android.hardware.gnss.visibility_control
+                type: IGnssVisibilityControlCallback.NfwProtocolStack
         - name: otherProtocolStackName
           type:
             name: String
+            binding:
+                canonical: String
         - name: requestor
           type:
             name: NfwRequestor
+            binding:
+                canonical: android.hardware.gnss.visibility_control.IGnssVisibilityControlCallback.NfwRequestor
+                package: android.hardware.gnss.visibility_control
+                type: IGnssVisibilityControlCallback.NfwRequestor
         - name: requestorId
           type:
             name: String
+            binding:
+                canonical: String
         - name: responseType
           type:
             name: NfwResponseType
+            binding:
+                canonical: android.hardware.gnss.visibility_control.IGnssVisibilityControlCallback.NfwResponseType
+                package: android.hardware.gnss.visibility_control
+                type: IGnssVisibilityControlCallback.NfwResponseType
         - name: inEmergencyMode
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: isCachedLocation
           type:
             name: boolean
+            binding:
+                canonical: boolean
       annotations:
         - VintfStability
 enums:

@@ -1,6 +1,7 @@
 package accessibility
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -22,6 +23,7 @@ type AccessibilityEvent struct {
 var _ parcel.Parcelable = (*AccessibilityEvent)(nil)
 
 func (s *AccessibilityEvent) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteBool(false) // placeholder IsSealed()

@@ -169,6 +169,10 @@ func (p *LauncherAppsProxy) AddOnAppsChangedListener(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorILauncherApps)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILauncherApps, MethodILauncherAppsAddOnAppsChangedListener)
@@ -178,7 +182,9 @@ func (p *LauncherAppsProxy) AddOnAppsChangedListener(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(_identity.PackageName)
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -186,7 +192,9 @@ func (p *LauncherAppsProxy) AddOnAppsChangedListener(
 			case 0:
 				_data.WriteString16(_identity.PackageName)
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -201,6 +209,11 @@ func (p *LauncherAppsProxy) AddOnAppsChangedListener(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -214,6 +227,10 @@ func (p *LauncherAppsProxy) RemoveOnAppsChangedListener(
 	listener IOnAppsChangedListener,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorILauncherApps)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILauncherApps, MethodILauncherAppsRemoveOnAppsChangedListener)
@@ -221,13 +238,17 @@ func (p *LauncherAppsProxy) RemoveOnAppsChangedListener(
 		"Landroid/content/pm/IOnAppsChangedListener;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -242,6 +263,11 @@ func (p *LauncherAppsProxy) RemoveOnAppsChangedListener(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -270,7 +296,7 @@ func (p *LauncherAppsProxy) GetLauncherActivities(
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteString16(packageName)
 		_data.WriteInt32(1)
-		if _err := user.MarshalParcel(_data); _err != nil {
+		if _err := user.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -283,7 +309,7 @@ func (p *LauncherAppsProxy) GetLauncherActivities(
 				_data.WriteString16(packageName)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := user.MarshalParcel(_data); _err != nil {
+				if _err := user.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -314,6 +340,7 @@ func (p *LauncherAppsProxy) GetLauncherActivities(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -336,11 +363,11 @@ func (p *LauncherAppsProxy) ResolveLauncherActivityInternal(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteInt32(1)
-		if _err := component.MarshalParcel(_data); _err != nil {
+		if _err := component.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(1)
-		if _err := user.MarshalParcel(_data); _err != nil {
+		if _err := user.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -351,12 +378,12 @@ func (p *LauncherAppsProxy) ResolveLauncherActivityInternal(
 				_data.WriteString16(_identity.PackageName)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := component.MarshalParcel(_data); _err != nil {
+				if _err := component.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 2:
 				_data.WriteInt32(1)
-				if _err := user.MarshalParcel(_data); _err != nil {
+				if _err := user.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -387,6 +414,7 @@ func (p *LauncherAppsProxy) ResolveLauncherActivityInternal(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -400,6 +428,10 @@ func (p *LauncherAppsProxy) StartSessionDetailsActivityAsUser(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorILauncherApps)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILauncherApps, MethodILauncherAppsStartSessionDetailsActivityAsUser)
@@ -407,29 +439,31 @@ func (p *LauncherAppsProxy) StartSessionDetailsActivityAsUser(
 		"Landroid/app/IApplicationThread;",
 		"Ljava/lang/String;",
 		"Ljava/lang/String;",
-		"LPackageInstaller/SessionInfo;",
+		"Landroid/content/pm/PackageInstaller$SessionInfo;",
 		"Landroid/graphics/Rect;",
 		"Landroid/os/Bundle;",
 		"Landroid/os/UserHandle;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, caller.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(caller), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteString16(_identity.AttributionTag)
 		_data.WriteInt32(1)
-		if _err := sessionInfo.MarshalParcel(_data); _err != nil {
+		if _err := sessionInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := sourceBounds.MarshalParcel(_data); _err != nil {
+		if _err := sourceBounds.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := opts.MarshalParcel(_data); _err != nil {
+		if _err := opts.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := user.MarshalParcel(_data); _err != nil {
+		if _err := user.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -437,29 +471,31 @@ func (p *LauncherAppsProxy) StartSessionDetailsActivityAsUser(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, caller.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(caller), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteString16(_identity.PackageName)
 			case 2:
 				_data.WriteString16(_identity.AttributionTag)
 			case 3:
 				_data.WriteInt32(1)
-				if _err := sessionInfo.MarshalParcel(_data); _err != nil {
+				if _err := sessionInfo.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 4:
 				_data.WriteInt32(1)
-				if _err := sourceBounds.MarshalParcel(_data); _err != nil {
+				if _err := sourceBounds.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 5:
 				_data.WriteInt32(1)
-				if _err := opts.MarshalParcel(_data); _err != nil {
+				if _err := opts.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 6:
 				_data.WriteInt32(1)
-				if _err := user.MarshalParcel(_data); _err != nil {
+				if _err := user.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -476,6 +512,11 @@ func (p *LauncherAppsProxy) StartSessionDetailsActivityAsUser(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -494,6 +535,10 @@ func (p *LauncherAppsProxy) StartActivityAsUser(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorILauncherApps)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILauncherApps, MethodILauncherAppsStartActivityAsUser)
@@ -507,23 +552,25 @@ func (p *LauncherAppsProxy) StartActivityAsUser(
 		"Landroid/os/UserHandle;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, caller.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(caller), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteString16(_identity.AttributionTag)
 		_data.WriteInt32(1)
-		if _err := component.MarshalParcel(_data); _err != nil {
+		if _err := component.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := sourceBounds.MarshalParcel(_data); _err != nil {
+		if _err := sourceBounds.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := opts.MarshalParcel(_data); _err != nil {
+		if _err := opts.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := user.MarshalParcel(_data); _err != nil {
+		if _err := user.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -531,29 +578,31 @@ func (p *LauncherAppsProxy) StartActivityAsUser(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, caller.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(caller), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteString16(_identity.PackageName)
 			case 2:
 				_data.WriteString16(_identity.AttributionTag)
 			case 3:
 				_data.WriteInt32(1)
-				if _err := component.MarshalParcel(_data); _err != nil {
+				if _err := component.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 4:
 				_data.WriteInt32(1)
-				if _err := sourceBounds.MarshalParcel(_data); _err != nil {
+				if _err := sourceBounds.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 5:
 				_data.WriteInt32(1)
-				if _err := opts.MarshalParcel(_data); _err != nil {
+				if _err := opts.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 6:
 				_data.WriteInt32(1)
-				if _err := user.MarshalParcel(_data); _err != nil {
+				if _err := user.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -570,6 +619,11 @@ func (p *LauncherAppsProxy) StartActivityAsUser(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -586,6 +640,10 @@ func (p *LauncherAppsProxy) GetActivityLaunchIntent(
 	var _result app.PendingIntent
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorILauncherApps)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILauncherApps, MethodILauncherAppsGetActivityLaunchIntent)
@@ -597,11 +655,11 @@ func (p *LauncherAppsProxy) GetActivityLaunchIntent(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteInt32(1)
-		if _err := component.MarshalParcel(_data); _err != nil {
+		if _err := component.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(1)
-		if _err := user.MarshalParcel(_data); _err != nil {
+		if _err := user.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -612,12 +670,12 @@ func (p *LauncherAppsProxy) GetActivityLaunchIntent(
 				_data.WriteString16(_identity.PackageName)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := component.MarshalParcel(_data); _err != nil {
+				if _err := component.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 2:
 				_data.WriteInt32(1)
-				if _err := user.MarshalParcel(_data); _err != nil {
+				if _err := user.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -634,6 +692,11 @@ func (p *LauncherAppsProxy) GetActivityLaunchIntent(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -648,6 +711,7 @@ func (p *LauncherAppsProxy) GetActivityLaunchIntent(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -665,7 +729,7 @@ func (p *LauncherAppsProxy) GetLauncherUserInfo(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := user.MarshalParcel(_data); _err != nil {
+		if _err := user.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -674,7 +738,7 @@ func (p *LauncherAppsProxy) GetLauncherUserInfo(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := user.MarshalParcel(_data); _err != nil {
+				if _err := user.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -705,6 +769,7 @@ func (p *LauncherAppsProxy) GetLauncherUserInfo(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -722,7 +787,7 @@ func (p *LauncherAppsProxy) GetPreInstalledSystemPackages(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := user.MarshalParcel(_data); _err != nil {
+		if _err := user.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -731,7 +796,7 @@ func (p *LauncherAppsProxy) GetPreInstalledSystemPackages(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := user.MarshalParcel(_data); _err != nil {
+				if _err := user.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -770,6 +835,7 @@ func (p *LauncherAppsProxy) GetPreInstalledSystemPackages(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -781,6 +847,10 @@ func (p *LauncherAppsProxy) GetAppMarketActivityIntent(
 	var _result content.IntentSender
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorILauncherApps)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILauncherApps, MethodILauncherAppsGetAppMarketActivityIntent)
@@ -793,7 +863,7 @@ func (p *LauncherAppsProxy) GetAppMarketActivityIntent(
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteString16(packageName)
 		_data.WriteInt32(1)
-		if _err := user.MarshalParcel(_data); _err != nil {
+		if _err := user.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -806,7 +876,7 @@ func (p *LauncherAppsProxy) GetAppMarketActivityIntent(
 				_data.WriteString16(packageName)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := user.MarshalParcel(_data); _err != nil {
+				if _err := user.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -823,6 +893,11 @@ func (p *LauncherAppsProxy) GetAppMarketActivityIntent(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -837,6 +912,7 @@ func (p *LauncherAppsProxy) GetAppMarketActivityIntent(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -845,6 +921,10 @@ func (p *LauncherAppsProxy) GetPrivateSpaceSettingsIntent(
 ) (content.IntentSender, error) {
 	var _result content.IntentSender
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorILauncherApps)
 
@@ -858,6 +938,11 @@ func (p *LauncherAppsProxy) GetPrivateSpaceSettingsIntent(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -872,6 +957,7 @@ func (p *LauncherAppsProxy) GetPrivateSpaceSettingsIntent(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -885,6 +971,10 @@ func (p *LauncherAppsProxy) ShowAppDetailsAsUser(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorILauncherApps)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILauncherApps, MethodILauncherAppsShowAppDetailsAsUser)
@@ -898,23 +988,25 @@ func (p *LauncherAppsProxy) ShowAppDetailsAsUser(
 		"Landroid/os/UserHandle;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, caller.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(caller), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteString16(_identity.AttributionTag)
 		_data.WriteInt32(1)
-		if _err := component.MarshalParcel(_data); _err != nil {
+		if _err := component.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := sourceBounds.MarshalParcel(_data); _err != nil {
+		if _err := sourceBounds.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := opts.MarshalParcel(_data); _err != nil {
+		if _err := opts.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := user.MarshalParcel(_data); _err != nil {
+		if _err := user.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -922,29 +1014,31 @@ func (p *LauncherAppsProxy) ShowAppDetailsAsUser(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, caller.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(caller), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteString16(_identity.PackageName)
 			case 2:
 				_data.WriteString16(_identity.AttributionTag)
 			case 3:
 				_data.WriteInt32(1)
-				if _err := component.MarshalParcel(_data); _err != nil {
+				if _err := component.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 4:
 				_data.WriteInt32(1)
-				if _err := sourceBounds.MarshalParcel(_data); _err != nil {
+				if _err := sourceBounds.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 5:
 				_data.WriteInt32(1)
-				if _err := opts.MarshalParcel(_data); _err != nil {
+				if _err := opts.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 6:
 				_data.WriteInt32(1)
-				if _err := user.MarshalParcel(_data); _err != nil {
+				if _err := user.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -961,6 +1055,11 @@ func (p *LauncherAppsProxy) ShowAppDetailsAsUser(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -989,7 +1088,7 @@ func (p *LauncherAppsProxy) IsPackageEnabled(
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteString16(packageName)
 		_data.WriteInt32(1)
-		if _err := user.MarshalParcel(_data); _err != nil {
+		if _err := user.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -1002,7 +1101,7 @@ func (p *LauncherAppsProxy) IsPackageEnabled(
 				_data.WriteString16(packageName)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := user.MarshalParcel(_data); _err != nil {
+				if _err := user.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -1028,6 +1127,7 @@ func (p *LauncherAppsProxy) IsPackageEnabled(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1048,7 +1148,7 @@ func (p *LauncherAppsProxy) GetSuspendedPackageLauncherExtras(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(1)
-		if _err := user.MarshalParcel(_data); _err != nil {
+		if _err := user.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -1059,7 +1159,7 @@ func (p *LauncherAppsProxy) GetSuspendedPackageLauncherExtras(
 				_data.WriteString16(packageName)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := user.MarshalParcel(_data); _err != nil {
+				if _err := user.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -1090,6 +1190,7 @@ func (p *LauncherAppsProxy) GetSuspendedPackageLauncherExtras(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1112,11 +1213,11 @@ func (p *LauncherAppsProxy) IsActivityEnabled(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteInt32(1)
-		if _err := component.MarshalParcel(_data); _err != nil {
+		if _err := component.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(1)
-		if _err := user.MarshalParcel(_data); _err != nil {
+		if _err := user.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -1127,12 +1228,12 @@ func (p *LauncherAppsProxy) IsActivityEnabled(
 				_data.WriteString16(_identity.PackageName)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := component.MarshalParcel(_data); _err != nil {
+				if _err := component.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 2:
 				_data.WriteInt32(1)
-				if _err := user.MarshalParcel(_data); _err != nil {
+				if _err := user.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -1158,6 +1259,7 @@ func (p *LauncherAppsProxy) IsActivityEnabled(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1184,7 +1286,7 @@ func (p *LauncherAppsProxy) GetApplicationInfo(
 		_data.WriteString16(packageName)
 		_data.WriteInt32(flags)
 		_data.WriteInt32(1)
-		if _err := user.MarshalParcel(_data); _err != nil {
+		if _err := user.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -1199,7 +1301,7 @@ func (p *LauncherAppsProxy) GetApplicationInfo(
 				_data.WriteInt32(flags)
 			case 3:
 				_data.WriteInt32(1)
-				if _err := user.MarshalParcel(_data); _err != nil {
+				if _err := user.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -1230,6 +1332,7 @@ func (p *LauncherAppsProxy) GetApplicationInfo(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1253,7 +1356,7 @@ func (p *LauncherAppsProxy) GetAppUsageLimit(
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteString16(packageName)
 		_data.WriteInt32(1)
-		if _err := user.MarshalParcel(_data); _err != nil {
+		if _err := user.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -1266,7 +1369,7 @@ func (p *LauncherAppsProxy) GetAppUsageLimit(
 				_data.WriteString16(packageName)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := user.MarshalParcel(_data); _err != nil {
+				if _err := user.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -1297,6 +1400,7 @@ func (p *LauncherAppsProxy) GetAppUsageLimit(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1319,11 +1423,11 @@ func (p *LauncherAppsProxy) GetShortcuts(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteInt32(1)
-		if _err := query.MarshalParcel(_data); _err != nil {
+		if _err := query.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(1)
-		if _err := user.MarshalParcel(_data); _err != nil {
+		if _err := user.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -1334,12 +1438,12 @@ func (p *LauncherAppsProxy) GetShortcuts(
 				_data.WriteString16(_identity.PackageName)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := query.MarshalParcel(_data); _err != nil {
+				if _err := query.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 2:
 				_data.WriteInt32(1)
-				if _err := user.MarshalParcel(_data); _err != nil {
+				if _err := user.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -1370,6 +1474,7 @@ func (p *LauncherAppsProxy) GetShortcuts(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1393,15 +1498,15 @@ func (p *LauncherAppsProxy) GetShortcutsAsync(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteInt32(1)
-		if _err := query.MarshalParcel(_data); _err != nil {
+		if _err := query.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := user.MarshalParcel(_data); _err != nil {
+		if _err := user.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := cb.MarshalParcel(_data); _err != nil {
+		if _err := cb.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -1412,17 +1517,17 @@ func (p *LauncherAppsProxy) GetShortcutsAsync(
 				_data.WriteString16(_identity.PackageName)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := query.MarshalParcel(_data); _err != nil {
+				if _err := query.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
 				_data.WriteInt32(1)
-				if _err := user.MarshalParcel(_data); _err != nil {
+				if _err := user.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 3:
 				_data.WriteInt32(1)
-				if _err := cb.MarshalParcel(_data); _err != nil {
+				if _err := cb.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1476,7 +1581,7 @@ func (p *LauncherAppsProxy) PinShortcuts(
 			}
 		}
 		_data.WriteInt32(1)
-		if _err := user.MarshalParcel(_data); _err != nil {
+		if _err := user.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -1498,7 +1603,7 @@ func (p *LauncherAppsProxy) PinShortcuts(
 				}
 			case 3:
 				_data.WriteInt32(1)
-				if _err := user.MarshalParcel(_data); _err != nil {
+				if _err := user.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1552,11 +1657,11 @@ func (p *LauncherAppsProxy) StartShortcut(
 		_data.WriteString16(featureId)
 		_data.WriteString16(id)
 		_data.WriteInt32(1)
-		if _err := sourceBounds.MarshalParcel(_data); _err != nil {
+		if _err := sourceBounds.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(1)
-		if _err := startActivityOptions.MarshalParcel(_data); _err != nil {
+		if _err := startActivityOptions.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(_identity.UserID)
@@ -1574,12 +1679,12 @@ func (p *LauncherAppsProxy) StartShortcut(
 				_data.WriteString16(id)
 			case 4:
 				_data.WriteInt32(1)
-				if _err := sourceBounds.MarshalParcel(_data); _err != nil {
+				if _err := sourceBounds.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 5:
 				_data.WriteInt32(1)
-				if _err := startActivityOptions.MarshalParcel(_data); _err != nil {
+				if _err := startActivityOptions.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 6:
@@ -1607,6 +1712,7 @@ func (p *LauncherAppsProxy) StartShortcut(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1667,6 +1773,7 @@ func (p *LauncherAppsProxy) GetShortcutIconResId(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1727,6 +1834,7 @@ func (p *LauncherAppsProxy) GetShortcutIconFd(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1773,6 +1881,7 @@ func (p *LauncherAppsProxy) HasShortcutHostPermission(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1793,7 +1902,7 @@ func (p *LauncherAppsProxy) ShouldHideFromSuggestions(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(1)
-		if _err := user.MarshalParcel(_data); _err != nil {
+		if _err := user.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -1804,7 +1913,7 @@ func (p *LauncherAppsProxy) ShouldHideFromSuggestions(
 				_data.WriteString16(packageName)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := user.MarshalParcel(_data); _err != nil {
+				if _err := user.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -1830,6 +1939,7 @@ func (p *LauncherAppsProxy) ShouldHideFromSuggestions(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1853,7 +1963,7 @@ func (p *LauncherAppsProxy) GetShortcutConfigActivities(
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteString16(packageName)
 		_data.WriteInt32(1)
-		if _err := user.MarshalParcel(_data); _err != nil {
+		if _err := user.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -1866,7 +1976,7 @@ func (p *LauncherAppsProxy) GetShortcutConfigActivities(
 				_data.WriteString16(packageName)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := user.MarshalParcel(_data); _err != nil {
+				if _err := user.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -1897,6 +2007,7 @@ func (p *LauncherAppsProxy) GetShortcutConfigActivities(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1908,6 +2019,10 @@ func (p *LauncherAppsProxy) GetShortcutConfigActivityIntent(
 	var _result content.IntentSender
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorILauncherApps)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILauncherApps, MethodILauncherAppsGetShortcutConfigActivityIntent)
@@ -1919,11 +2034,11 @@ func (p *LauncherAppsProxy) GetShortcutConfigActivityIntent(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteInt32(1)
-		if _err := component.MarshalParcel(_data); _err != nil {
+		if _err := component.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(1)
-		if _err := user.MarshalParcel(_data); _err != nil {
+		if _err := user.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -1934,12 +2049,12 @@ func (p *LauncherAppsProxy) GetShortcutConfigActivityIntent(
 				_data.WriteString16(_identity.PackageName)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := component.MarshalParcel(_data); _err != nil {
+				if _err := component.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 2:
 				_data.WriteInt32(1)
-				if _err := user.MarshalParcel(_data); _err != nil {
+				if _err := user.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -1956,6 +2071,11 @@ func (p *LauncherAppsProxy) GetShortcutConfigActivityIntent(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1970,6 +2090,7 @@ func (p *LauncherAppsProxy) GetShortcutConfigActivityIntent(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1983,6 +2104,10 @@ func (p *LauncherAppsProxy) GetShortcutIntent(
 	var _result app.PendingIntent
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorILauncherApps)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILauncherApps, MethodILauncherAppsGetShortcutIntent)
@@ -1998,11 +2123,11 @@ func (p *LauncherAppsProxy) GetShortcutIntent(
 		_data.WriteString16(packageName)
 		_data.WriteString16(shortcutId)
 		_data.WriteInt32(1)
-		if _err := opts.MarshalParcel(_data); _err != nil {
+		if _err := opts.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(1)
-		if _err := user.MarshalParcel(_data); _err != nil {
+		if _err := user.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -2017,12 +2142,12 @@ func (p *LauncherAppsProxy) GetShortcutIntent(
 				_data.WriteString16(shortcutId)
 			case 3:
 				_data.WriteInt32(1)
-				if _err := opts.MarshalParcel(_data); _err != nil {
+				if _err := opts.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 4:
 				_data.WriteInt32(1)
-				if _err := user.MarshalParcel(_data); _err != nil {
+				if _err := user.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -2039,6 +2164,11 @@ func (p *LauncherAppsProxy) GetShortcutIntent(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -2053,6 +2183,7 @@ func (p *LauncherAppsProxy) GetShortcutIntent(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -2062,6 +2193,10 @@ func (p *LauncherAppsProxy) RegisterPackageInstallerCallback(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorILauncherApps)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILauncherApps, MethodILauncherAppsRegisterPackageInstallerCallback)
@@ -2071,7 +2206,9 @@ func (p *LauncherAppsProxy) RegisterPackageInstallerCallback(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(_identity.PackageName)
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -2079,7 +2216,9 @@ func (p *LauncherAppsProxy) RegisterPackageInstallerCallback(
 			case 0:
 				_data.WriteString16(_identity.PackageName)
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -2094,6 +2233,11 @@ func (p *LauncherAppsProxy) RegisterPackageInstallerCallback(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -2150,6 +2294,7 @@ func (p *LauncherAppsProxy) GetAllSessions(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -2160,6 +2305,10 @@ func (p *LauncherAppsProxy) RegisterShortcutChangeCallback(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorILauncherApps)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILauncherApps, MethodILauncherAppsRegisterShortcutChangeCallback)
@@ -2171,10 +2320,12 @@ func (p *LauncherAppsProxy) RegisterShortcutChangeCallback(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteInt32(1)
-		if _err := query.MarshalParcel(_data); _err != nil {
+		if _err := query.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -2183,11 +2334,13 @@ func (p *LauncherAppsProxy) RegisterShortcutChangeCallback(
 				_data.WriteString16(_identity.PackageName)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := query.MarshalParcel(_data); _err != nil {
+				if _err := query.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -2202,6 +2355,11 @@ func (p *LauncherAppsProxy) RegisterShortcutChangeCallback(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -2216,6 +2374,10 @@ func (p *LauncherAppsProxy) UnregisterShortcutChangeCallback(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorILauncherApps)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILauncherApps, MethodILauncherAppsUnregisterShortcutChangeCallback)
@@ -2225,7 +2387,9 @@ func (p *LauncherAppsProxy) UnregisterShortcutChangeCallback(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(_identity.PackageName)
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -2233,7 +2397,9 @@ func (p *LauncherAppsProxy) UnregisterShortcutChangeCallback(
 			case 0:
 				_data.WriteString16(_identity.PackageName)
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -2248,6 +2414,11 @@ func (p *LauncherAppsProxy) UnregisterShortcutChangeCallback(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -2287,7 +2458,7 @@ func (p *LauncherAppsProxy) CacheShortcuts(
 			}
 		}
 		_data.WriteInt32(1)
-		if _err := user.MarshalParcel(_data); _err != nil {
+		if _err := user.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(cacheFlags)
@@ -2310,7 +2481,7 @@ func (p *LauncherAppsProxy) CacheShortcuts(
 				}
 			case 3:
 				_data.WriteInt32(1)
-				if _err := user.MarshalParcel(_data); _err != nil {
+				if _err := user.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 4:
@@ -2368,7 +2539,7 @@ func (p *LauncherAppsProxy) UncacheShortcuts(
 			}
 		}
 		_data.WriteInt32(1)
-		if _err := user.MarshalParcel(_data); _err != nil {
+		if _err := user.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(cacheFlags)
@@ -2391,7 +2562,7 @@ func (p *LauncherAppsProxy) UncacheShortcuts(
 				}
 			case 3:
 				_data.WriteInt32(1)
-				if _err := user.MarshalParcel(_data); _err != nil {
+				if _err := user.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 4:
@@ -2475,6 +2646,7 @@ func (p *LauncherAppsProxy) GetShortcutIconUri(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2544,6 +2716,7 @@ func (p *LauncherAppsProxy) GetActivityOverrides(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -2552,6 +2725,10 @@ func (p *LauncherAppsProxy) RegisterDumpCallback(
 	cb window.IDumpCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorILauncherApps)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILauncherApps, MethodILauncherAppsRegisterDumpCallback)
@@ -2559,13 +2736,17 @@ func (p *LauncherAppsProxy) RegisterDumpCallback(
 		"Landroid/window/IDumpCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, cb.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(cb), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, cb.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(cb), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -2580,6 +2761,11 @@ func (p *LauncherAppsProxy) RegisterDumpCallback(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -2593,6 +2779,10 @@ func (p *LauncherAppsProxy) UnRegisterDumpCallback(
 	cb window.IDumpCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorILauncherApps)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILauncherApps, MethodILauncherAppsUnRegisterDumpCallback)
@@ -2600,13 +2790,17 @@ func (p *LauncherAppsProxy) UnRegisterDumpCallback(
 		"Landroid/window/IDumpCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, cb.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(cb), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, cb.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(cb), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -2621,6 +2815,11 @@ func (p *LauncherAppsProxy) UnRegisterDumpCallback(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -2720,6 +2919,7 @@ func (p *LauncherAppsProxy) GetUserProfiles(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -2752,36 +2952,62 @@ func (s *LauncherAppsStub) OnTransaction(
 		}
 		var _arg_listener IOnAppsChangedListener
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = NewOnAppsChangedListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = NewOnAppsChangedListenerProxy(_listenerBinder)
+			}
 		}
 		_err := s.Impl.AddOnAppsChangedListener(ctx, _arg_listener)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionILauncherAppsRemoveOnAppsChangedListener:
 		var _arg_listener IOnAppsChangedListener
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = NewOnAppsChangedListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = NewOnAppsChangedListenerProxy(_listenerBinder)
+			}
 		}
 		_err := s.Impl.RemoveOnAppsChangedListener(ctx, _arg_listener)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionILauncherAppsGetLauncherActivities:
 		if _, _err := _data.ReadString16(); _err != nil {
@@ -2811,7 +3037,7 @@ func (s *LauncherAppsStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -2851,18 +3077,20 @@ func (s *LauncherAppsStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
 	case TransactionILauncherAppsStartSessionDetailsActivityAsUser:
 		var _arg_caller app.IApplicationThread
 		{
-			_callerHandle, _err := _data.ReadStrongBinder()
+			_callerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_caller = app.NewApplicationThreadProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callerHandle))
+			if _callerBinder != nil {
+				_arg_caller = app.NewApplicationThreadProxy(_callerBinder)
+			}
 		}
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
@@ -2920,20 +3148,33 @@ func (s *LauncherAppsStub) OnTransaction(
 		}
 		_err := s.Impl.StartSessionDetailsActivityAsUser(ctx, _arg_caller, _arg_sessionInfo, _arg_sourceBounds, _arg_opts, _arg_user)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionILauncherAppsStartActivityAsUser:
 		var _arg_caller app.IApplicationThread
 		{
-			_callerHandle, _err := _data.ReadStrongBinder()
+			_callerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_caller = app.NewApplicationThreadProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callerHandle))
+			if _callerBinder != nil {
+				_arg_caller = app.NewApplicationThreadProxy(_callerBinder)
+			}
 		}
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
@@ -2991,11 +3232,22 @@ func (s *LauncherAppsStub) OnTransaction(
 		}
 		_err := s.Impl.StartActivityAsUser(ctx, _arg_caller, _arg_component, _arg_sourceBounds, _arg_opts, _arg_user)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionILauncherAppsGetActivityLaunchIntent:
 		if _, _err := _data.ReadString16(); _err != nil {
@@ -3027,15 +3279,26 @@ func (s *LauncherAppsStub) OnTransaction(
 		}
 		_result, _err := s.Impl.GetActivityLaunchIntent(ctx, _arg_component, _arg_user)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionILauncherAppsGetLauncherUserInfo:
 		var _arg_user os.UserHandle
@@ -3058,7 +3321,7 @@ func (s *LauncherAppsStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -3113,37 +3376,61 @@ func (s *LauncherAppsStub) OnTransaction(
 		}
 		_result, _err := s.Impl.GetAppMarketActivityIntent(ctx, _arg_packageName, _arg_user)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionILauncherAppsGetPrivateSpaceSettingsIntent:
 		_result, _err := s.Impl.GetPrivateSpaceSettingsIntent(ctx)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionILauncherAppsShowAppDetailsAsUser:
 		var _arg_caller app.IApplicationThread
 		{
-			_callerHandle, _err := _data.ReadStrongBinder()
+			_callerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_caller = app.NewApplicationThreadProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callerHandle))
+			if _callerBinder != nil {
+				_arg_caller = app.NewApplicationThreadProxy(_callerBinder)
+			}
 		}
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
@@ -3201,11 +3488,22 @@ func (s *LauncherAppsStub) OnTransaction(
 		}
 		_err := s.Impl.ShowAppDetailsAsUser(ctx, _arg_caller, _arg_component, _arg_sourceBounds, _arg_opts, _arg_user)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionILauncherAppsIsPackageEnabled:
 		if _, _err := _data.ReadString16(); _err != nil {
@@ -3261,7 +3559,7 @@ func (s *LauncherAppsStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -3334,7 +3632,7 @@ func (s *LauncherAppsStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -3366,7 +3664,7 @@ func (s *LauncherAppsStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -3406,7 +3704,7 @@ func (s *LauncherAppsStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -3672,7 +3970,7 @@ func (s *LauncherAppsStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -3706,15 +4004,26 @@ func (s *LauncherAppsStub) OnTransaction(
 		}
 		_result, _err := s.Impl.GetShortcutConfigActivityIntent(ctx, _arg_component, _arg_user)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionILauncherAppsGetShortcutIntent:
 		if _, _err := _data.ReadString16(); _err != nil {
@@ -3754,15 +4063,26 @@ func (s *LauncherAppsStub) OnTransaction(
 		}
 		_result, _err := s.Impl.GetShortcutIntent(ctx, _arg_packageName, _arg_shortcutId, _arg_opts, _arg_user)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionILauncherAppsRegisterPackageInstallerCallback:
 		if _, _err := _data.ReadString16(); _err != nil {
@@ -3770,19 +4090,32 @@ func (s *LauncherAppsStub) OnTransaction(
 		}
 		var _arg_callback IPackageInstallerCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewPackageInstallerCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewPackageInstallerCallbackProxy(_callbackBinder)
+			}
 		}
 		_err := s.Impl.RegisterPackageInstallerCallback(ctx, _arg_callback)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionILauncherAppsGetAllSessions:
 		if _, _err := _data.ReadString16(); _err != nil {
@@ -3796,7 +4129,7 @@ func (s *LauncherAppsStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -3818,19 +4151,32 @@ func (s *LauncherAppsStub) OnTransaction(
 		}
 		var _arg_callback IShortcutChangeCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewShortcutChangeCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewShortcutChangeCallbackProxy(_callbackBinder)
+			}
 		}
 		_err := s.Impl.RegisterShortcutChangeCallback(ctx, _arg_query, _arg_callback)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionILauncherAppsUnregisterShortcutChangeCallback:
 		if _, _err := _data.ReadString16(); _err != nil {
@@ -3838,19 +4184,32 @@ func (s *LauncherAppsStub) OnTransaction(
 		}
 		var _arg_callback IShortcutChangeCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewShortcutChangeCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewShortcutChangeCallbackProxy(_callbackBinder)
+			}
 		}
 		_err := s.Impl.UnregisterShortcutChangeCallback(ctx, _arg_callback)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionILauncherAppsCacheShortcuts:
 		if _, _err := _data.ReadString16(); _err != nil {
@@ -3999,7 +4358,7 @@ func (s *LauncherAppsStub) OnTransaction(
 			for _k, _v := range _result {
 				_reply.WriteString16(_k)
 				_reply.WriteInt32(1)
-				if _err := _v.MarshalParcel(_reply); _err != nil {
+				if _err := _v.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -4008,36 +4367,62 @@ func (s *LauncherAppsStub) OnTransaction(
 	case TransactionILauncherAppsRegisterDumpCallback:
 		var _arg_cb window.IDumpCallback
 		{
-			_cbHandle, _err := _data.ReadStrongBinder()
+			_cbBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_cb = window.NewDumpCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _cbHandle))
+			if _cbBinder != nil {
+				_arg_cb = window.NewDumpCallbackProxy(_cbBinder)
+			}
 		}
 		_err := s.Impl.RegisterDumpCallback(ctx, _arg_cb)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionILauncherAppsUnRegisterDumpCallback:
 		var _arg_cb window.IDumpCallback
 		{
-			_cbHandle, _err := _data.ReadStrongBinder()
+			_cbBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_cb = window.NewDumpCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _cbHandle))
+			if _cbBinder != nil {
+				_arg_cb = window.NewDumpCallbackProxy(_cbBinder)
+			}
 		}
 		_err := s.Impl.UnRegisterDumpCallback(ctx, _arg_cb)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionILauncherAppsSetArchiveCompatibilityOptions:
 		_arg_enableIconOverlay, _err := _data.ReadBool()
@@ -4070,7 +4455,7 @@ func (s *LauncherAppsStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}

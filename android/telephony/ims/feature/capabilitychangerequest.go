@@ -1,6 +1,7 @@
 package feature
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -12,6 +13,7 @@ type CapabilityChangeRequest struct {
 var _ parcel.Parcelable = (*CapabilityChangeRequest)(nil)
 
 func (s *CapabilityChangeRequest) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(0) // placeholder Size()

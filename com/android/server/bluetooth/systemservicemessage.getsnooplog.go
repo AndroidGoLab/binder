@@ -1,6 +1,7 @@
 package bluetooth
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -12,6 +13,7 @@ type SystemServiceMessageGetSnoopLog struct {
 var _ parcel.Parcelable = (*SystemServiceMessageGetSnoopLog)(nil)
 
 func (s *SystemServiceMessageGetSnoopLog) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

@@ -1,6 +1,7 @@
 package display
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -18,6 +19,7 @@ type WifiDisplay struct {
 var _ parcel.Parcelable = (*WifiDisplay)(nil)
 
 func (s *WifiDisplay) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteString16(s.DeviceAddress)

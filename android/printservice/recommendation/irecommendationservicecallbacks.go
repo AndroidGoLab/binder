@@ -58,7 +58,7 @@ func (p *RecommendationServiceCallbacksProxy) OnRecommendationsUpdated(
 			_data.WriteInt32(int32(len(recommendations)))
 			for _, _item := range recommendations {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -74,7 +74,7 @@ func (p *RecommendationServiceCallbacksProxy) OnRecommendationsUpdated(
 					_data.WriteInt32(int32(len(recommendations)))
 					for _, _item := range recommendations {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}

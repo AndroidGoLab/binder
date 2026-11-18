@@ -62,7 +62,7 @@ func (p *BackupObserverProxy) OnUpdate(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(currentPackage)
 		_data.WriteInt32(1)
-		if _err := backupProgress.MarshalParcel(_data); _err != nil {
+		if _err := backupProgress.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -73,7 +73,7 @@ func (p *BackupObserverProxy) OnUpdate(
 				_data.WriteString16(currentPackage)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := backupProgress.MarshalParcel(_data); _err != nil {
+				if _err := backupProgress.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}

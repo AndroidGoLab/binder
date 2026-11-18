@@ -51,6 +51,10 @@ func (p *InputFilterProxy) Install(
 	host IInputFilterHost,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInputFilter)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputFilter, MethodIInputFilterInstall)
@@ -58,13 +62,17 @@ func (p *InputFilterProxy) Install(
 		"Landroid/view/IInputFilterHost;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, host.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(host), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, host.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(host), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -109,7 +117,7 @@ func (p *InputFilterProxy) FilterInputEvent(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := event.MarshalParcel(_data); _err != nil {
+		if _err := event.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(policyFlags)
@@ -119,7 +127,7 @@ func (p *InputFilterProxy) FilterInputEvent(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := event.MarshalParcel(_data); _err != nil {
+				if _err := event.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -163,11 +171,13 @@ func (s *InputFilterStub) OnTransaction(
 	case TransactionIInputFilterInstall:
 		var _arg_host IInputFilterHost
 		{
-			_hostHandle, _err := _data.ReadStrongBinder()
+			_hostBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_host = NewInputFilterHostProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _hostHandle))
+			if _hostBinder != nil {
+				_arg_host = NewInputFilterHostProxy(_hostBinder)
+			}
 		}
 		_err := s.Impl.Install(ctx, _arg_host)
 		return nil, _err

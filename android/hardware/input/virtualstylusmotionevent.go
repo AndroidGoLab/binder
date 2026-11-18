@@ -1,6 +1,7 @@
 package input
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -20,6 +21,7 @@ type VirtualStylusMotionEvent struct {
 var _ parcel.Parcelable = (*VirtualStylusMotionEvent)(nil)
 
 func (s *VirtualStylusMotionEvent) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.ToolType)

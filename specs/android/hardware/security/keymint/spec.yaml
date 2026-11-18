@@ -10,103 +10,167 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: KeyMintHardwareInfo
+            binding:
+                canonical: android.hardware.security.keymint.KeyMintHardwareInfo
+                package: android.hardware.security.keymint
+                type: KeyMintHardwareInfo
         - name: addRngEntropy
           transaction_code_offset: 1
           params:
             - name: data
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: generateKey
           transaction_code_offset: 2
           params:
             - name: keyParams
               type:
                 name: KeyParameter
+                binding:
+                    canonical: android.hardware.security.keymint.KeyParameter
+                    package: android.hardware.security.keymint
+                    type: KeyParameter
                 is_array: true
               direction: in
             - name: attestationKey
               type:
                 name: AttestationKey
+                binding:
+                    canonical: android.hardware.security.keymint.AttestationKey
+                    package: android.hardware.security.keymint
+                    type: AttestationKey
                 is_nullable: true
               direction: in
           return_type:
             name: KeyCreationResult
+            binding:
+                canonical: android.hardware.security.keymint.KeyCreationResult
+                package: android.hardware.security.keymint
+                type: KeyCreationResult
         - name: importKey
           transaction_code_offset: 3
           params:
             - name: keyParams
               type:
                 name: KeyParameter
+                binding:
+                    canonical: android.hardware.security.keymint.KeyParameter
+                    package: android.hardware.security.keymint
+                    type: KeyParameter
                 is_array: true
               direction: in
             - name: keyFormat
               type:
                 name: KeyFormat
+                binding:
+                    canonical: android.hardware.security.keymint.KeyFormat
+                    package: android.hardware.security.keymint
+                    type: KeyFormat
               direction: in
             - name: keyData
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: attestationKey
               type:
                 name: AttestationKey
+                binding:
+                    canonical: android.hardware.security.keymint.AttestationKey
+                    package: android.hardware.security.keymint
+                    type: AttestationKey
                 is_nullable: true
               direction: in
           return_type:
             name: KeyCreationResult
+            binding:
+                canonical: android.hardware.security.keymint.KeyCreationResult
+                package: android.hardware.security.keymint
+                type: KeyCreationResult
         - name: importWrappedKey
           transaction_code_offset: 4
           params:
             - name: wrappedKeyData
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: wrappingKeyBlob
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: maskingKey
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: unwrappingParams
               type:
                 name: KeyParameter
+                binding:
+                    canonical: android.hardware.security.keymint.KeyParameter
+                    package: android.hardware.security.keymint
+                    type: KeyParameter
                 is_array: true
               direction: in
             - name: passwordSid
               type:
                 name: long
+                binding:
+                    canonical: long
               direction: in
             - name: biometricSid
               type:
                 name: long
+                binding:
+                    canonical: long
               direction: in
           return_type:
             name: KeyCreationResult
+            binding:
+                canonical: android.hardware.security.keymint.KeyCreationResult
+                package: android.hardware.security.keymint
+                type: KeyCreationResult
         - name: upgradeKey
           transaction_code_offset: 5
           params:
             - name: keyBlobToUpgrade
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: upgradeParams
               type:
                 name: KeyParameter
+                binding:
+                    canonical: android.hardware.security.keymint.KeyParameter
+                    package: android.hardware.security.keymint
+                    type: KeyParameter
                 is_array: true
               direction: in
           return_type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: deleteKey
           transaction_code_offset: 6
@@ -114,70 +178,110 @@ interfaces:
             - name: keyBlob
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: deleteAllKeys
           transaction_code_offset: 7
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: destroyAttestationIds
           transaction_code_offset: 8
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: begin
           transaction_code_offset: 9
           params:
             - name: purpose
               type:
                 name: KeyPurpose
+                binding:
+                    canonical: android.hardware.security.keymint.KeyPurpose
+                    package: android.hardware.security.keymint
+                    type: KeyPurpose
               direction: in
             - name: keyBlob
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: params
               type:
                 name: KeyParameter
+                binding:
+                    canonical: android.hardware.security.keymint.KeyParameter
+                    package: android.hardware.security.keymint
+                    type: KeyParameter
                 is_array: true
               direction: in
             - name: authToken
               type:
                 name: HardwareAuthToken
+                binding:
+                    canonical: android.hardware.security.keymint.HardwareAuthToken
+                    package: android.hardware.security.keymint
+                    type: HardwareAuthToken
                 is_nullable: true
               direction: in
           return_type:
             name: BeginResult
+            binding:
+                canonical: android.hardware.security.keymint.BeginResult
+                package: android.hardware.security.keymint
+                type: BeginResult
         - name: deviceLocked
           transaction_code_offset: 10
           params:
             - name: passwordOnly
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
             - name: timestampToken
               type:
                 name: TimeStampToken
+                binding:
+                    canonical: android.hardware.security.secureclock.TimeStampToken
+                    package: android.hardware.security.secureclock
+                    type: TimeStampToken
                 is_nullable: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: earlyBootEnded
           transaction_code_offset: 11
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: convertStorageKeyToEphemeral
           transaction_code_offset: 12
           params:
             - name: storageKeyBlob
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: getKeyCharacteristics
           transaction_code_offset: 13
@@ -185,25 +289,37 @@ interfaces:
             - name: keyBlob
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: appId
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: appData
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: KeyCharacteristics
+            binding:
+                canonical: android.hardware.security.keymint.KeyCharacteristics
+                package: android.hardware.security.keymint
+                type: KeyCharacteristics
             is_array: true
         - name: getRootOfTrustChallenge
           transaction_code_offset: 14
           return_type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
             fixed_size: "16"
         - name: getRootOfTrust
@@ -212,11 +328,15 @@ interfaces:
             - name: challenge
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
                 fixed_size: "16"
               direction: in
           return_type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: sendRootOfTrust
           transaction_code_offset: 16
@@ -224,10 +344,14 @@ interfaces:
             - name: rootOfTrust
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       constants:
         - name: AUTH_TOKEN_MAC_LENGTH
           type: int
@@ -244,40 +368,64 @@ interfaces:
             - name: input
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: authToken
               type:
                 name: HardwareAuthToken
+                binding:
+                    canonical: android.hardware.security.keymint.HardwareAuthToken
+                    package: android.hardware.security.keymint
+                    type: HardwareAuthToken
                 is_nullable: true
               direction: in
             - name: timeStampToken
               type:
                 name: TimeStampToken
+                binding:
+                    canonical: android.hardware.security.secureclock.TimeStampToken
+                    package: android.hardware.security.secureclock
+                    type: TimeStampToken
                 is_nullable: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: update
           transaction_code_offset: 1
           params:
             - name: input
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: authToken
               type:
                 name: HardwareAuthToken
+                binding:
+                    canonical: android.hardware.security.keymint.HardwareAuthToken
+                    package: android.hardware.security.keymint
+                    type: HardwareAuthToken
                 is_nullable: true
               direction: in
             - name: timeStampToken
               type:
                 name: TimeStampToken
+                binding:
+                    canonical: android.hardware.security.secureclock.TimeStampToken
+                    package: android.hardware.security.secureclock
+                    type: TimeStampToken
                 is_nullable: true
               direction: in
           return_type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: finish
           transaction_code_offset: 2
@@ -285,38 +433,56 @@ interfaces:
             - name: input
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
                 is_nullable: true
               direction: in
             - name: signature
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
                 is_nullable: true
               direction: in
             - name: authToken
               type:
                 name: HardwareAuthToken
+                binding:
+                    canonical: android.hardware.security.keymint.HardwareAuthToken
+                    package: android.hardware.security.keymint
+                    type: HardwareAuthToken
                 is_nullable: true
               direction: in
             - name: timestampToken
               type:
                 name: TimeStampToken
+                binding:
+                    canonical: android.hardware.security.secureclock.TimeStampToken
+                    package: android.hardware.security.secureclock
+                    type: TimeStampToken
                 is_nullable: true
               direction: in
             - name: confirmationToken
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
                 is_nullable: true
               direction: in
           return_type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: abort
           transaction_code_offset: 3
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
         - SensitiveData
@@ -327,19 +493,31 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: RpcHardwareInfo
+            binding:
+                canonical: android.hardware.security.keymint.RpcHardwareInfo
+                package: android.hardware.security.keymint
+                type: RpcHardwareInfo
         - name: generateEcdsaP256KeyPair
           transaction_code_offset: 1
           params:
             - name: testMode
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
             - name: macedPublicKey
               type:
                 name: MacedPublicKey
+                binding:
+                    canonical: android.hardware.security.keymint.MacedPublicKey
+                    package: android.hardware.security.keymint
+                    type: MacedPublicKey
               direction: out
           return_type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: generateCertificateRequest
           transaction_code_offset: 2
@@ -347,32 +525,52 @@ interfaces:
             - name: testMode
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
             - name: keysToSign
               type:
                 name: MacedPublicKey
+                binding:
+                    canonical: android.hardware.security.keymint.MacedPublicKey
+                    package: android.hardware.security.keymint
+                    type: MacedPublicKey
                 is_array: true
               direction: in
             - name: endpointEncryptionCertChain
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: challenge
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: deviceInfo
               type:
                 name: DeviceInfo
+                binding:
+                    canonical: android.hardware.security.keymint.DeviceInfo
+                    package: android.hardware.security.keymint
+                    type: DeviceInfo
               direction: out
             - name: protectedData
               type:
                 name: ProtectedData
+                binding:
+                    canonical: android.hardware.security.keymint.ProtectedData
+                    package: android.hardware.security.keymint
+                    type: ProtectedData
               direction: out
           return_type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: generateCertificateRequestV2
           transaction_code_offset: 3
@@ -380,15 +578,23 @@ interfaces:
             - name: keysToSign
               type:
                 name: MacedPublicKey
+                binding:
+                    canonical: android.hardware.security.keymint.MacedPublicKey
+                    package: android.hardware.security.keymint
+                    type: MacedPublicKey
                 is_array: true
               direction: in
             - name: challenge
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
       constants:
         - name: STATUS_FAILED
@@ -417,14 +623,22 @@ parcelables:
         - name: keyBlob
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: attestKeyParams
           type:
             name: KeyParameter
+            binding:
+                canonical: android.hardware.security.keymint.KeyParameter
+                package: android.hardware.security.keymint
+                type: KeyParameter
             is_array: true
         - name: issuerSubjectName
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
       annotations:
         - VintfStability
@@ -434,13 +648,23 @@ parcelables:
         - name: challenge
           type:
             name: long
+            binding:
+                canonical: long
         - name: params
           type:
             name: KeyParameter
+            binding:
+                canonical: android.hardware.security.keymint.KeyParameter
+                package: android.hardware.security.keymint
+                type: KeyParameter
             is_array: true
         - name: operation
           type:
             name: IKeyMintOperation
+            binding:
+                canonical: android.hardware.security.keymint.IKeyMintOperation
+                package: android.hardware.security.keymint
+                type: IKeyMintOperation
       annotations:
         - VintfStability
     - name: Certificate
@@ -448,6 +672,8 @@ parcelables:
         - name: encodedCertificate
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
       annotations:
         - VintfStability
@@ -456,6 +682,8 @@ parcelables:
         - name: deviceInfo
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
       annotations:
         - VintfStability
@@ -464,22 +692,38 @@ parcelables:
         - name: challenge
           type:
             name: long
+            binding:
+                canonical: long
         - name: userId
           type:
             name: long
+            binding:
+                canonical: long
         - name: authenticatorId
           type:
             name: long
+            binding:
+                canonical: long
         - name: authenticatorType
           type:
             name: HardwareAuthenticatorType
+            binding:
+                canonical: android.hardware.security.keymint.HardwareAuthenticatorType
+                package: android.hardware.security.keymint
+                type: HardwareAuthenticatorType
           default_value: HardwareAuthenticatorType.NONE
         - name: timestamp
           type:
             name: Timestamp
+            binding:
+                canonical: android.hardware.security.secureclock.Timestamp
+                package: android.hardware.security.secureclock
+                type: Timestamp
         - name: mac
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
       annotations:
         - VintfStability
@@ -489,10 +733,18 @@ parcelables:
         - name: securityLevel
           type:
             name: SecurityLevel
+            binding:
+                canonical: android.hardware.security.keymint.SecurityLevel
+                package: android.hardware.security.keymint
+                type: SecurityLevel
           default_value: SecurityLevel.SOFTWARE
         - name: authorizations
           type:
             name: KeyParameter
+            binding:
+                canonical: android.hardware.security.keymint.KeyParameter
+                package: android.hardware.security.keymint
+                type: KeyParameter
             is_array: true
       annotations:
         - VintfStability
@@ -501,14 +753,24 @@ parcelables:
         - name: keyBlob
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: keyCharacteristics
           type:
             name: KeyCharacteristics
+            binding:
+                canonical: android.hardware.security.keymint.KeyCharacteristics
+                package: android.hardware.security.keymint
+                type: KeyCharacteristics
             is_array: true
         - name: certificateChain
           type:
             name: Certificate
+            binding:
+                canonical: android.hardware.security.keymint.Certificate
+                package: android.hardware.security.keymint
+                type: Certificate
             is_array: true
       annotations:
         - VintfStability
@@ -517,23 +779,35 @@ parcelables:
         - name: versionNumber
           type:
             name: int
+            binding:
+                canonical: int
         - name: securityLevel
           type:
             name: SecurityLevel
+            binding:
+                canonical: android.hardware.security.keymint.SecurityLevel
+                package: android.hardware.security.keymint
+                type: SecurityLevel
           default_value: SecurityLevel.SOFTWARE
         - name: keyMintName
           type:
             name: String
+            binding:
+                canonical: String
           annotations:
             - utf8InCpp
         - name: keyMintAuthorName
           type:
             name: String
+            binding:
+                canonical: String
           annotations:
             - utf8InCpp
         - name: timestampTokenRequired
           type:
             name: boolean
+            binding:
+                canonical: boolean
       annotations:
         - VintfStability
         - RustDerive
@@ -542,10 +816,18 @@ parcelables:
         - name: tag
           type:
             name: Tag
+            binding:
+                canonical: android.hardware.security.keymint.Tag
+                package: android.hardware.security.keymint
+                type: Tag
           default_value: Tag.INVALID
         - name: value
           type:
             name: KeyParameterValue
+            binding:
+                canonical: android.hardware.security.keymint.KeyParameterValue
+                package: android.hardware.security.keymint
+                type: KeyParameterValue
       annotations:
         - VintfStability
         - RustDerive
@@ -554,6 +836,8 @@ parcelables:
         - name: macedKey
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
       annotations:
         - VintfStability
@@ -562,6 +846,8 @@ parcelables:
         - name: protectedData
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
       annotations:
         - VintfStability
@@ -570,24 +856,34 @@ parcelables:
         - name: versionNumber
           type:
             name: int
+            binding:
+                canonical: int
         - name: rpcAuthorName
           type:
             name: String
+            binding:
+                canonical: String
           annotations:
             - utf8InCpp
         - name: supportedEekCurve
           type:
             name: int
+            binding:
+                canonical: int
           default_value: CURVE_NONE
         - name: uniqueId
           type:
             name: String
+            binding:
+                canonical: String
           annotations:
             - nullable
             - utf8InCpp
         - name: supportedNumKeysInCsr
           type:
             name: int
+            binding:
+                canonical: int
           default_value: "4"
       constants:
         - name: CURVE_NONE
@@ -894,6 +1190,39 @@ enums:
       annotations:
         - VintfStability
         - Backing
+    - name: KeyParameterValue.Tag
+      backing_type: int
+      values:
+        - name: invalid
+          value: ""
+        - name: algorithm
+          value: ""
+        - name: blockMode
+          value: ""
+        - name: paddingMode
+          value: ""
+        - name: digest
+          value: ""
+        - name: ecCurve
+          value: ""
+        - name: origin
+          value: ""
+        - name: keyPurpose
+          value: ""
+        - name: hardwareAuthenticatorType
+          value: ""
+        - name: securityLevel
+          value: ""
+        - name: boolValue
+          value: ""
+        - name: integer
+          value: ""
+        - name: longInteger
+          value: ""
+        - name: dateTime
+          value: ""
+        - name: blob
+          value: ""
     - name: KeyPurpose
       backing_type: int
       values:
@@ -1118,49 +1447,99 @@ unions:
         - name: invalid
           type:
             name: int
+            binding:
+                canonical: int
         - name: algorithm
           type:
             name: Algorithm
+            binding:
+                canonical: android.hardware.security.keymint.Algorithm
+                package: android.hardware.security.keymint
+                type: Algorithm
         - name: blockMode
           type:
             name: BlockMode
+            binding:
+                canonical: android.hardware.security.keymint.BlockMode
+                package: android.hardware.security.keymint
+                type: BlockMode
         - name: paddingMode
           type:
             name: PaddingMode
+            binding:
+                canonical: android.hardware.security.keymint.PaddingMode
+                package: android.hardware.security.keymint
+                type: PaddingMode
         - name: digest
           type:
             name: Digest
+            binding:
+                canonical: android.hardware.security.keymint.Digest
+                package: android.hardware.security.keymint
+                type: Digest
         - name: ecCurve
           type:
             name: EcCurve
+            binding:
+                canonical: android.hardware.security.keymint.EcCurve
+                package: android.hardware.security.keymint
+                type: EcCurve
         - name: origin
           type:
             name: KeyOrigin
+            binding:
+                canonical: android.hardware.security.keymint.KeyOrigin
+                package: android.hardware.security.keymint
+                type: KeyOrigin
         - name: keyPurpose
           type:
             name: KeyPurpose
+            binding:
+                canonical: android.hardware.security.keymint.KeyPurpose
+                package: android.hardware.security.keymint
+                type: KeyPurpose
         - name: hardwareAuthenticatorType
           type:
             name: HardwareAuthenticatorType
+            binding:
+                canonical: android.hardware.security.keymint.HardwareAuthenticatorType
+                package: android.hardware.security.keymint
+                type: HardwareAuthenticatorType
         - name: securityLevel
           type:
             name: SecurityLevel
+            binding:
+                canonical: android.hardware.security.keymint.SecurityLevel
+                package: android.hardware.security.keymint
+                type: SecurityLevel
         - name: boolValue
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: integer
           type:
             name: int
+            binding:
+                canonical: int
         - name: longInteger
           type:
             name: long
+            binding:
+                canonical: long
         - name: dateTime
           type:
             name: long
+            binding:
+                canonical: long
         - name: blob
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
+      nested_types:
+        - KeyParameterValue.Tag
       annotations:
         - VintfStability
         - RustDerive

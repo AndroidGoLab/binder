@@ -10,45 +10,69 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: isAppSourceCertificateTrusted
           transaction_code_offset: 1
           params:
             - name: certificateBytes
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: createAuthToken
           transaction_code_offset: 2
           params:
             - name: authFd
               type:
                 name: ParcelFileDescriptor
+                binding:
+                    canonical: ParcelFileDescriptor
               direction: in
           return_type:
             name: IInstalld.IFsveritySetupAuthToken
+            binding:
+                canonical: android.os.IInstalld.IFsveritySetupAuthToken
+                package: android.os
+                type: IInstalld.IFsveritySetupAuthToken
         - name: setupFsverity
           transaction_code_offset: 3
           params:
             - name: authToken
               type:
                 name: IInstalld.IFsveritySetupAuthToken
+                binding:
+                    canonical: android.os.IInstalld.IFsveritySetupAuthToken
+                    package: android.os
+                    type: IInstalld.IFsveritySetupAuthToken
             - name: filePath
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: int
+            binding:
+                canonical: int
     - name: IKeyChainAliasCallback
       descriptor: android.security.IKeyChainAliasCallback
       oneway: true
@@ -59,8 +83,12 @@ interfaces:
             - name: alias
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IKeyChainService
       descriptor: android.security.IKeyChainService
       methods:
@@ -70,8 +98,12 @@ interfaces:
             - name: alias
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: String
+            binding:
+                canonical: String
           annotations:
             - UnsupportedAppUsage
         - name: getCertificate
@@ -80,8 +112,12 @@ interfaces:
             - name: alias
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: getCaCertificates
           transaction_code_offset: 2
@@ -89,8 +125,12 @@ interfaces:
             - name: alias
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: isUserSelectable
           transaction_code_offset: 3
@@ -98,110 +138,164 @@ interfaces:
             - name: alias
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: setUserSelectable
           transaction_code_offset: 4
           params:
             - name: alias
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: isUserSelectable
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: generateKeyPair
           transaction_code_offset: 5
           params:
             - name: algorithm
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: spec
               type:
                 name: ParcelableKeyGenParameterSpec
+                binding:
+                    canonical: android.security.keystore.ParcelableKeyGenParameterSpec
+                    package: android.security.keystore
+                    type: ParcelableKeyGenParameterSpec
               direction: in
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: setKeyPairCertificate
           transaction_code_offset: 6
           params:
             - name: alias
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: userCert
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: certChain
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: installCaCertificate
           transaction_code_offset: 7
           params:
             - name: caCertificate
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: String
+            binding:
+                canonical: String
         - name: installKeyPair
           transaction_code_offset: 8
           params:
             - name: privateKey
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: userCert
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: certChain
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: alias
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: removeKeyPair
           transaction_code_offset: 9
           params:
             - name: alias
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: containsKeyPair
           transaction_code_offset: 10
           params:
             - name: alias
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: getGrants
           transaction_code_offset: 11
           params:
             - name: alias
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: int
+            binding:
+                canonical: int
             is_array: true
         - name: deleteCaCertificate
           transaction_code_offset: 12
@@ -209,39 +303,63 @@ interfaces:
             - name: alias
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: reset
           transaction_code_offset: 13
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: getUserCaAliases
           transaction_code_offset: 14
           return_type:
             name: StringParceledListSlice
+            binding:
+                canonical: android.content.pm.StringParceledListSlice
+                package: android.content.pm
+                type: StringParceledListSlice
         - name: getSystemCaAliases
           transaction_code_offset: 15
           return_type:
             name: StringParceledListSlice
+            binding:
+                canonical: android.content.pm.StringParceledListSlice
+                package: android.content.pm
+                type: StringParceledListSlice
         - name: containsCaAlias
           transaction_code_offset: 16
           params:
             - name: alias
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: getEncodedCaCertificate
           transaction_code_offset: 17
           params:
             - name: alias
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: includeDeletedSystem
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: getCaCertificateChainAliases
           transaction_code_offset: 18
@@ -249,94 +367,150 @@ interfaces:
             - name: rootAlias
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: includeDeletedSystem
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: List
+            binding:
+                canonical: List
             type_args:
                 - name: String
+                  binding:
+                    canonical: String
         - name: setCredentialManagementApp
           transaction_code_offset: 19
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: policy
               type:
                 name: AppUriAuthenticationPolicy
+                binding:
+                    canonical: android.security.AppUriAuthenticationPolicy
+                    package: android.security
+                    type: AppUriAuthenticationPolicy
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: hasCredentialManagementApp
           transaction_code_offset: 20
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: getCredentialManagementAppPackageName
           transaction_code_offset: 21
           return_type:
             name: String
+            binding:
+                canonical: String
         - name: getCredentialManagementAppPolicy
           transaction_code_offset: 22
           return_type:
             name: AppUriAuthenticationPolicy
+            binding:
+                canonical: android.security.AppUriAuthenticationPolicy
+                package: android.security
+                type: AppUriAuthenticationPolicy
         - name: getPredefinedAliasForPackageAndUri
           transaction_code_offset: 23
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: uri
               type:
                 name: Uri
+                binding:
+                    canonical: android.net.Uri
+                    package: android.net
+                    type: Uri
               direction: in
           return_type:
             name: String
+            binding:
+                canonical: String
         - name: removeCredentialManagementApp
           transaction_code_offset: 24
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: isCredentialManagementApp
           transaction_code_offset: 25
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: setGrant
           transaction_code_offset: 26
           params:
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: alias
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: value
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: hasGrant
           transaction_code_offset: 27
           params:
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: alias
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: getWifiKeyGrantAsUser
           transaction_code_offset: 28
           params:
             - name: alias
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: String
+            binding:
+                canonical: String
 parcelables:
     - name: AppUriAuthenticationPolicy
       java_wire_format:

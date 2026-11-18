@@ -46,6 +46,10 @@ func (p *ActivityRecognitionHardwareClientProxy) OnAvailabilityChanged(
 	instance IActivityRecognitionHardware,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIActivityRecognitionHardwareClient)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIActivityRecognitionHardwareClient, MethodIActivityRecognitionHardwareClientOnAvailabilityChanged)
@@ -55,7 +59,9 @@ func (p *ActivityRecognitionHardwareClientProxy) OnAvailabilityChanged(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(isSupported)
-		binder.WriteBinderToParcel(ctx, _data, instance.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(instance), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -63,7 +69,9 @@ func (p *ActivityRecognitionHardwareClientProxy) OnAvailabilityChanged(
 			case 0:
 				_data.WriteBool(isSupported)
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, instance.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(instance), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -107,11 +115,13 @@ func (s *ActivityRecognitionHardwareClientStub) OnTransaction(
 		}
 		var _arg_instance IActivityRecognitionHardware
 		{
-			_instanceHandle, _err := _data.ReadStrongBinder()
+			_instanceBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_instance = NewActivityRecognitionHardwareProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _instanceHandle))
+			if _instanceBinder != nil {
+				_arg_instance = NewActivityRecognitionHardwareProxy(_instanceBinder)
+			}
 		}
 		_err = s.Impl.OnAvailabilityChanged(ctx, _arg_isSupported, _arg_instance)
 		return nil, _err

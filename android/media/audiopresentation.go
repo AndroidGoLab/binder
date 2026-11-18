@@ -1,6 +1,7 @@
 package media
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -12,6 +13,7 @@ type AudioPresentation struct {
 var _ parcel.Parcelable = (*AudioPresentation)(nil)
 
 func (s *AudioPresentation) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(0)    // placeholder GetPresentationId()

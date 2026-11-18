@@ -88,20 +88,20 @@ func (p *PipProxy) StartSwipePipToHome(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := componentName.MarshalParcel(_data); _err != nil {
+		if _err := componentName.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(1)
-		if _err := activityInfo.MarshalParcel(_data); _err != nil {
+		if _err := activityInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(1)
-		if _err := pictureInPictureParams.MarshalParcel(_data); _err != nil {
+		if _err := pictureInPictureParams.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(launcherRotation)
 		_data.WriteInt32(1)
-		if _err := hotseatKeepClearArea.MarshalParcel(_data); _err != nil {
+		if _err := hotseatKeepClearArea.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -110,24 +110,24 @@ func (p *PipProxy) StartSwipePipToHome(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := componentName.MarshalParcel(_data); _err != nil {
+				if _err := componentName.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := activityInfo.MarshalParcel(_data); _err != nil {
+				if _err := activityInfo.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 2:
 				_data.WriteInt32(1)
-				if _err := pictureInPictureParams.MarshalParcel(_data); _err != nil {
+				if _err := pictureInPictureParams.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 3:
 				_data.WriteInt32(launcherRotation)
 			case 4:
 				_data.WriteInt32(1)
-				if _err := hotseatKeepClearArea.MarshalParcel(_data); _err != nil {
+				if _err := hotseatKeepClearArea.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -158,6 +158,7 @@ func (p *PipProxy) StartSwipePipToHome(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -185,23 +186,23 @@ func (p *PipProxy) StopSwipePipToHome(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(taskId)
 		_data.WriteInt32(1)
-		if _err := componentName.MarshalParcel(_data); _err != nil {
+		if _err := componentName.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := destinationBounds.MarshalParcel(_data); _err != nil {
+		if _err := destinationBounds.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := overlay.MarshalParcel(_data); _err != nil {
+		if _err := overlay.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := appBounds.MarshalParcel(_data); _err != nil {
+		if _err := appBounds.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := sourceRectHint.MarshalParcel(_data); _err != nil {
+		if _err := sourceRectHint.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -212,27 +213,27 @@ func (p *PipProxy) StopSwipePipToHome(
 				_data.WriteInt32(taskId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := componentName.MarshalParcel(_data); _err != nil {
+				if _err := componentName.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
 				_data.WriteInt32(1)
-				if _err := destinationBounds.MarshalParcel(_data); _err != nil {
+				if _err := destinationBounds.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 3:
 				_data.WriteInt32(1)
-				if _err := overlay.MarshalParcel(_data); _err != nil {
+				if _err := overlay.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 4:
 				_data.WriteInt32(1)
-				if _err := appBounds.MarshalParcel(_data); _err != nil {
+				if _err := appBounds.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 5:
 				_data.WriteInt32(1)
-				if _err := sourceRectHint.MarshalParcel(_data); _err != nil {
+				if _err := sourceRectHint.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -264,7 +265,7 @@ func (p *PipProxy) AbortSwipePipToHome(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(taskId)
 		_data.WriteInt32(1)
-		if _err := componentName.MarshalParcel(_data); _err != nil {
+		if _err := componentName.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -275,7 +276,7 @@ func (p *PipProxy) AbortSwipePipToHome(
 				_data.WriteInt32(taskId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := componentName.MarshalParcel(_data); _err != nil {
+				if _err := componentName.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -296,6 +297,10 @@ func (p *PipProxy) SetPipAnimationListener(
 	listener IPipAnimationListener,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPip)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPip, MethodIPipSetPipAnimationListener)
@@ -303,13 +308,17 @@ func (p *PipProxy) SetPipAnimationListener(
 		"Lcom/android/wm/shell/common/pip/IPipAnimationListener;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -529,7 +538,7 @@ func (s *PipStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -622,11 +631,13 @@ func (s *PipStub) OnTransaction(
 	case TransactionIPipSetPipAnimationListener:
 		var _arg_listener IPipAnimationListener
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = NewPipAnimationListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = NewPipAnimationListenerProxy(_listenerBinder)
+			}
 		}
 		_err := s.Impl.SetPipAnimationListener(ctx, _arg_listener)
 		return nil, _err

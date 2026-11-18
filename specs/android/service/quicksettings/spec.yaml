@@ -12,104 +12,160 @@ interfaces:
             - name: tile
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
               direction: in
           return_type:
             name: Tile
+            binding:
+                canonical: android.service.quicksettings.Tile
+                package: android.service.quicksettings
+                type: Tile
         - name: updateQsTile
           transaction_code_offset: 1
           params:
             - name: tile
               type:
                 name: Tile
+                binding:
+                    canonical: android.service.quicksettings.Tile
+                    package: android.service.quicksettings
+                    type: Tile
               direction: in
             - name: service
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: updateStatusIcon
           transaction_code_offset: 2
           params:
             - name: tile
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
               direction: in
             - name: icon
               type:
                 name: Icon
+                binding:
+                    canonical: android.graphics.drawable.Icon
+                    package: android.graphics.drawable
+                    type: Icon
               direction: in
             - name: contentDescription
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onShowDialog
           transaction_code_offset: 3
           params:
             - name: tile
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onStartActivity
           transaction_code_offset: 4
           params:
             - name: tile
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: startActivity
           transaction_code_offset: 5
           params:
             - name: tile
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
               direction: in
             - name: pendingIntent
               type:
                 name: PendingIntent
+                binding:
+                    canonical: android.app.PendingIntent
+                    package: android.app
+                    type: PendingIntent
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: isLocked
           transaction_code_offset: 6
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: isSecure
           transaction_code_offset: 7
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: startUnlockAndRun
           transaction_code_offset: 8
           params:
             - name: tile
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onDialogHidden
           transaction_code_offset: 9
           params:
             - name: tile
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onStartSuccessful
           transaction_code_offset: 10
           params:
             - name: tile
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IQSTileService
       descriptor: android.service.quicksettings.IQSTileService
       oneway: true
@@ -118,30 +174,44 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onTileRemoved
           transaction_code_offset: 1
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onStartListening
           transaction_code_offset: 2
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onStopListening
           transaction_code_offset: 3
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onClick
           transaction_code_offset: 4
           params:
             - name: wtoken
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onUnlockComplete
           transaction_code_offset: 5
           return_type:
             name: void
+            binding:
+                canonical: void
 parcelables:
     - name: Tile
       java_wire_format:

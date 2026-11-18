@@ -1,6 +1,7 @@
 package virtual
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -18,6 +19,7 @@ type VirtualDeviceParams struct {
 var _ parcel.Parcelable = (*VirtualDeviceParams)(nil)
 
 func (s *VirtualDeviceParams) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.LockState)
@@ -27,9 +29,11 @@ func (s *VirtualDeviceParams) MarshalParcel(
 	p.WriteInt32(s.DefaultActivityPolicy)
 	p.WriteInt32(-1) // null ActivityPolicyExemptions
 	p.WriteString(s.Name)
-	p.WriteInt32(-1)          // null DevicePolicies
-	p.WriteInt32(-1)          // null VirtualSensorConfigs
-	p.WriteNullStrongBinder() // null AsBinder()
+	p.WriteInt32(-1) // null DevicePolicies
+	p.WriteInt32(-1) // null VirtualSensorConfigs
+	if _err := p.WriteBinderReference(ctx, parcel.BinderReference{}); _err != nil {
+		return _err
+	}
 	p.WriteInt32(s.AudioPlaybackSessionId)
 	p.WriteInt32(s.AudioRecordingSessionId)
 	p.WriteInt32(0) // null HomeComponent

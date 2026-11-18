@@ -57,7 +57,7 @@ func (p *ResultReceiverProxy) Send(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(resultCode)
 		_data.WriteInt32(1)
-		if _err := resultData.MarshalParcel(_data); _err != nil {
+		if _err := resultData.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -68,7 +68,7 @@ func (p *ResultReceiverProxy) Send(
 				_data.WriteInt32(resultCode)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := resultData.MarshalParcel(_data); _err != nil {
+				if _err := resultData.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}

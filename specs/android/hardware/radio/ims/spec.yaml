@@ -13,111 +13,191 @@ interfaces:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: srvccCalls
               type:
                 name: SrvccCall
+                binding:
+                    canonical: android.hardware.radio.ims.SrvccCall
+                    package: android.hardware.radio.ims
+                    type: SrvccCall
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: updateImsRegistrationInfo
           transaction_code_offset: 1
           params:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: imsRegistration
               type:
                 name: ImsRegistration
+                binding:
+                    canonical: android.hardware.radio.ims.ImsRegistration
+                    package: android.hardware.radio.ims
+                    type: ImsRegistration
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: startImsTraffic
           transaction_code_offset: 2
           params:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: token
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: imsTrafficType
               type:
                 name: ImsTrafficType
+                binding:
+                    canonical: android.hardware.radio.ims.ImsTrafficType
+                    package: android.hardware.radio.ims
+                    type: ImsTrafficType
             - name: accessNetworkType
               type:
                 name: AccessNetwork
+                binding:
+                    canonical: android.hardware.radio.AccessNetwork
+                    package: android.hardware.radio
+                    type: AccessNetwork
             - name: trafficDirection
               type:
                 name: ImsCall.Direction
+                binding:
+                    canonical: android.hardware.radio.ims.ImsCall.Direction
+                    package: android.hardware.radio.ims
+                    type: ImsCall.Direction
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: stopImsTraffic
           transaction_code_offset: 3
           params:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: token
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: triggerEpsFallback
           transaction_code_offset: 4
           params:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: reason
               type:
                 name: EpsFallbackReason
+                binding:
+                    canonical: android.hardware.radio.ims.EpsFallbackReason
+                    package: android.hardware.radio.ims
+                    type: EpsFallbackReason
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setResponseFunctions
           transaction_code_offset: 5
           params:
             - name: radioImsResponse
               type:
                 name: IRadioImsResponse
+                binding:
+                    canonical: android.hardware.radio.ims.IRadioImsResponse
+                    package: android.hardware.radio.ims
+                    type: IRadioImsResponse
               direction: in
             - name: radioImsIndication
               type:
                 name: IRadioImsIndication
+                binding:
+                    canonical: android.hardware.radio.ims.IRadioImsIndication
+                    package: android.hardware.radio.ims
+                    type: IRadioImsIndication
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: sendAnbrQuery
           transaction_code_offset: 6
           params:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: mediaType
               type:
                 name: ImsStreamType
+                binding:
+                    canonical: android.hardware.radio.ims.ImsStreamType
+                    package: android.hardware.radio.ims
+                    type: ImsStreamType
             - name: direction
               type:
                 name: ImsStreamDirection
+                binding:
+                    canonical: android.hardware.radio.ims.ImsStreamDirection
+                    package: android.hardware.radio.ims
+                    type: ImsStreamDirection
             - name: bitsPerSecond
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: updateImsCallStatus
           transaction_code_offset: 7
           params:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: imsCalls
               type:
                 name: ImsCall
+                binding:
+                    canonical: android.hardware.radio.ims.ImsCall
+                    package: android.hardware.radio.ims
+                    type: ImsCall
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
     - name: IRadioImsIndication
@@ -130,49 +210,87 @@ interfaces:
             - name: type
               type:
                 name: RadioIndicationType
+                binding:
+                    canonical: android.hardware.radio.RadioIndicationType
+                    package: android.hardware.radio
+                    type: RadioIndicationType
               direction: in
             - name: token
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: info
               type:
                 name: ConnectionFailureInfo
+                binding:
+                    canonical: android.hardware.radio.ims.ConnectionFailureInfo
+                    package: android.hardware.radio.ims
+                    type: ConnectionFailureInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: notifyAnbr
           transaction_code_offset: 1
           params:
             - name: type
               type:
                 name: RadioIndicationType
+                binding:
+                    canonical: android.hardware.radio.RadioIndicationType
+                    package: android.hardware.radio
+                    type: RadioIndicationType
               direction: in
             - name: mediaType
               type:
                 name: ImsStreamType
+                binding:
+                    canonical: android.hardware.radio.ims.ImsStreamType
+                    package: android.hardware.radio.ims
+                    type: ImsStreamType
               direction: in
             - name: direction
               type:
                 name: ImsStreamDirection
+                binding:
+                    canonical: android.hardware.radio.ims.ImsStreamDirection
+                    package: android.hardware.radio.ims
+                    type: ImsStreamDirection
               direction: in
             - name: bitsPerSecond
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: triggerImsDeregistration
           transaction_code_offset: 2
           params:
             - name: type
               type:
                 name: RadioIndicationType
+                binding:
+                    canonical: android.hardware.radio.RadioIndicationType
+                    package: android.hardware.radio
+                    type: RadioIndicationType
               direction: in
             - name: reason
               type:
                 name: ImsDeregistrationReason
+                binding:
+                    canonical: android.hardware.radio.ims.ImsDeregistrationReason
+                    package: android.hardware.radio.ims
+                    type: ImsDeregistrationReason
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
     - name: IRadioImsResponse
@@ -185,68 +303,114 @@ interfaces:
             - name: info
               type:
                 name: RadioResponseInfo
+                binding:
+                    canonical: android.hardware.radio.RadioResponseInfo
+                    package: android.hardware.radio
+                    type: RadioResponseInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: updateImsRegistrationInfoResponse
           transaction_code_offset: 1
           params:
             - name: info
               type:
                 name: RadioResponseInfo
+                binding:
+                    canonical: android.hardware.radio.RadioResponseInfo
+                    package: android.hardware.radio
+                    type: RadioResponseInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: startImsTrafficResponse
           transaction_code_offset: 2
           params:
             - name: info
               type:
                 name: RadioResponseInfo
+                binding:
+                    canonical: android.hardware.radio.RadioResponseInfo
+                    package: android.hardware.radio
+                    type: RadioResponseInfo
               direction: in
             - name: failureInfo
               type:
                 name: ConnectionFailureInfo
+                binding:
+                    canonical: android.hardware.radio.ims.ConnectionFailureInfo
+                    package: android.hardware.radio.ims
+                    type: ConnectionFailureInfo
                 is_nullable: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: stopImsTrafficResponse
           transaction_code_offset: 3
           params:
             - name: info
               type:
                 name: RadioResponseInfo
+                binding:
+                    canonical: android.hardware.radio.RadioResponseInfo
+                    package: android.hardware.radio
+                    type: RadioResponseInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: triggerEpsFallbackResponse
           transaction_code_offset: 4
           params:
             - name: info
               type:
                 name: RadioResponseInfo
+                binding:
+                    canonical: android.hardware.radio.RadioResponseInfo
+                    package: android.hardware.radio
+                    type: RadioResponseInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: sendAnbrQueryResponse
           transaction_code_offset: 5
           params:
             - name: info
               type:
                 name: RadioResponseInfo
+                binding:
+                    canonical: android.hardware.radio.RadioResponseInfo
+                    package: android.hardware.radio
+                    type: RadioResponseInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: updateImsCallStatusResponse
           transaction_code_offset: 6
           params:
             - name: info
               type:
                 name: RadioResponseInfo
+                binding:
+                    canonical: android.hardware.radio.RadioResponseInfo
+                    package: android.hardware.radio
+                    type: RadioResponseInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
 parcelables:
@@ -255,12 +419,20 @@ parcelables:
         - name: failureReason
           type:
             name: ConnectionFailureReason
+            binding:
+                canonical: android.hardware.radio.ims.ConnectionFailureInfo.ConnectionFailureReason
+                package: android.hardware.radio.ims
+                type: ConnectionFailureInfo.ConnectionFailureReason
         - name: causeCode
           type:
             name: int
+            binding:
+                canonical: int
         - name: waitTimeMillis
           type:
             name: int
+            binding:
+                canonical: int
       nested_types:
         - ConnectionFailureInfo.ConnectionFailureReason
       annotations:
@@ -271,21 +443,41 @@ parcelables:
         - name: index
           type:
             name: int
+            binding:
+                canonical: int
         - name: callType
           type:
             name: CallType
+            binding:
+                canonical: android.hardware.radio.ims.ImsCall.CallType
+                package: android.hardware.radio.ims
+                type: ImsCall.CallType
         - name: accessNetwork
           type:
             name: AccessNetwork
+            binding:
+                canonical: android.hardware.radio.AccessNetwork
+                package: android.hardware.radio
+                type: AccessNetwork
         - name: callState
           type:
             name: CallState
+            binding:
+                canonical: android.hardware.radio.ims.ImsCall.CallState
+                package: android.hardware.radio.ims
+                type: ImsCall.CallState
         - name: direction
           type:
             name: Direction
+            binding:
+                canonical: android.hardware.radio.ims.ImsCall.Direction
+                package: android.hardware.radio.ims
+                type: ImsCall.Direction
         - name: isHeldByRemote
           type:
             name: boolean
+            binding:
+                canonical: boolean
       nested_types:
         - ImsCall.CallType
         - ImsCall.CallState
@@ -298,15 +490,29 @@ parcelables:
         - name: regState
           type:
             name: ImsRegistrationState
+            binding:
+                canonical: android.hardware.radio.ims.ImsRegistrationState
+                package: android.hardware.radio.ims
+                type: ImsRegistrationState
         - name: accessNetworkType
           type:
             name: AccessNetwork
+            binding:
+                canonical: android.hardware.radio.AccessNetwork
+                package: android.hardware.radio
+                type: AccessNetwork
         - name: suggestedAction
           type:
             name: SuggestedAction
+            binding:
+                canonical: android.hardware.radio.ims.SuggestedAction
+                package: android.hardware.radio.ims
+                type: SuggestedAction
         - name: capabilities
           type:
             name: int
+            binding:
+                canonical: int
       constants:
         - name: IMS_MMTEL_CAPABILITY_NONE
           type: int
@@ -331,36 +537,64 @@ parcelables:
         - name: index
           type:
             name: int
+            binding:
+                canonical: int
         - name: callType
           type:
             name: CallType
+            binding:
+                canonical: android.hardware.radio.ims.SrvccCall.CallType
+                package: android.hardware.radio.ims
+                type: SrvccCall.CallType
         - name: callState
           type:
             name: int
+            binding:
+                canonical: int
         - name: callSubstate
           type:
             name: CallSubState
+            binding:
+                canonical: android.hardware.radio.ims.SrvccCall.CallSubState
+                package: android.hardware.radio.ims
+                type: SrvccCall.CallSubState
         - name: ringbackToneType
           type:
             name: ToneType
+            binding:
+                canonical: android.hardware.radio.ims.SrvccCall.ToneType
+                package: android.hardware.radio.ims
+                type: SrvccCall.ToneType
         - name: isMpty
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: isMT
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: number
           type:
             name: String
+            binding:
+                canonical: String
         - name: numPresentation
           type:
             name: int
+            binding:
+                canonical: int
         - name: name
           type:
             name: String
+            binding:
+                canonical: String
         - name: namePresentation
           type:
             name: int
+            binding:
+                canonical: int
       nested_types:
         - SrvccCall.CallType
         - SrvccCall.CallSubState

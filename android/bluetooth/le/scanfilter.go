@@ -1,6 +1,7 @@
 package le
 
 import (
+	"context"
 	types "github.com/AndroidGoLab/binder/android/os/types"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -20,6 +21,7 @@ type ScanFilter struct {
 var _ parcel.Parcelable = (*ScanFilter)(nil)
 
 func (s *ScanFilter) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteBool(false) // placeholder DeviceName==null
@@ -27,23 +29,23 @@ func (s *ScanFilter) MarshalParcel(
 	p.WriteBool(false) // placeholder DeviceAddress==null
 	p.WriteInt32(-1)   // null Dest
 	p.WriteBool(false) // placeholder ServiceUuid==null
-	if _err := s.ServiceUuid.MarshalParcel(p); _err != nil {
+	if _err := s.ServiceUuid.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteBool(false) // placeholder ServiceUuidMask==null
-	if _err := s.ServiceUuidMask.MarshalParcel(p); _err != nil {
+	if _err := s.ServiceUuidMask.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteBool(false) // placeholder ServiceSolicitationUuid==null
-	if _err := s.ServiceSolicitationUuid.MarshalParcel(p); _err != nil {
+	if _err := s.ServiceSolicitationUuid.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteBool(false) // placeholder ServiceSolicitationUuidMask==null
-	if _err := s.ServiceSolicitationUuidMask.MarshalParcel(p); _err != nil {
+	if _err := s.ServiceSolicitationUuidMask.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteBool(false) // placeholder ServiceDataUuid==null
-	if _err := s.ServiceDataUuid.MarshalParcel(p); _err != nil {
+	if _err := s.ServiceDataUuid.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteBool(false) // placeholder ServiceData==null

@@ -1,6 +1,7 @@
 package common
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,6 +16,7 @@ type MicrophoneInfoCoordinate struct {
 var _ parcel.Parcelable = (*MicrophoneInfoCoordinate)(nil)
 
 func (s *MicrophoneInfoCoordinate) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

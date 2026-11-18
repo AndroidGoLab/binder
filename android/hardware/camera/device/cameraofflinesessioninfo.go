@@ -1,6 +1,7 @@
 package device
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type CameraOfflineSessionInfo struct {
 var _ parcel.Parcelable = (*CameraOfflineSessionInfo)(nil)
 
 func (s *CameraOfflineSessionInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -23,7 +25,7 @@ func (s *CameraOfflineSessionInfo) MarshalParcel(
 		p.WriteInt32(int32(len(s.OfflineStreams)))
 		for _, _item := range s.OfflineStreams {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}
@@ -34,7 +36,7 @@ func (s *CameraOfflineSessionInfo) MarshalParcel(
 		p.WriteInt32(int32(len(s.OfflineRequests)))
 		for _, _item := range s.OfflineRequests {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}

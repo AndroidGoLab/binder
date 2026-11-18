@@ -53,7 +53,7 @@ func (p *CarPowerPolicyChangeCallbackProxy) OnPolicyChanged(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := policy.MarshalParcel(_data); _err != nil {
+		if _err := policy.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -62,7 +62,7 @@ func (p *CarPowerPolicyChangeCallbackProxy) OnPolicyChanged(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := policy.MarshalParcel(_data); _err != nil {
+				if _err := policy.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}

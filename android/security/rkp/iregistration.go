@@ -52,6 +52,10 @@ func (p *RegistrationProxy) GetKey(
 	callback IGetKeyCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIRegistration)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRegistration, MethodIRegistrationGetKey)
@@ -61,7 +65,9 @@ func (p *RegistrationProxy) GetKey(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(keyId)
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -69,7 +75,9 @@ func (p *RegistrationProxy) GetKey(
 			case 0:
 				_data.WriteInt32(keyId)
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -88,6 +96,10 @@ func (p *RegistrationProxy) CancelGetKey(
 	callback IGetKeyCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIRegistration)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRegistration, MethodIRegistrationCancelGetKey)
@@ -95,13 +107,17 @@ func (p *RegistrationProxy) CancelGetKey(
 		"Landroid/security/rkp/IGetKeyCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -122,6 +138,10 @@ func (p *RegistrationProxy) StoreUpgradedKeyAsync(
 	callback IStoreUpgradedKeyCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIRegistration)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRegistration, MethodIRegistrationStoreUpgradedKeyAsync)
@@ -133,7 +153,9 @@ func (p *RegistrationProxy) StoreUpgradedKeyAsync(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteByteArray(oldKeyBlob)
 		_data.WriteByteArray(newKeyBlob)
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -143,7 +165,9 @@ func (p *RegistrationProxy) StoreUpgradedKeyAsync(
 			case 1:
 				_data.WriteByteArray(newKeyBlob)
 			case 2:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -187,22 +211,26 @@ func (s *RegistrationStub) OnTransaction(
 		}
 		var _arg_callback IGetKeyCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewGetKeyCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewGetKeyCallbackProxy(_callbackBinder)
+			}
 		}
 		_err = s.Impl.GetKey(ctx, _arg_keyId, _arg_callback)
 		return nil, _err
 	case TransactionIRegistrationCancelGetKey:
 		var _arg_callback IGetKeyCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewGetKeyCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewGetKeyCallbackProxy(_callbackBinder)
+			}
 		}
 		_err := s.Impl.CancelGetKey(ctx, _arg_callback)
 		return nil, _err
@@ -225,11 +253,13 @@ func (s *RegistrationStub) OnTransaction(
 		}
 		var _arg_callback IStoreUpgradedKeyCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewStoreUpgradedKeyCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewStoreUpgradedKeyCallbackProxy(_callbackBinder)
+			}
 		}
 		_err := s.Impl.StoreUpgradedKeyAsync(ctx, _arg_oldKeyBlob, _arg_newKeyBlob, _arg_callback)
 		return nil, _err

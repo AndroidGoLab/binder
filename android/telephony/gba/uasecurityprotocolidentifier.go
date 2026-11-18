@@ -1,6 +1,7 @@
 package gba
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,6 +16,7 @@ type UaSecurityProtocolIdentifier struct {
 var _ parcel.Parcelable = (*UaSecurityProtocolIdentifier)(nil)
 
 func (s *UaSecurityProtocolIdentifier) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.Org)

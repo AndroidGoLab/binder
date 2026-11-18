@@ -20,6 +20,8 @@ import (
 	"github.com/AndroidGoLab/binder/android/content"
 	"github.com/AndroidGoLab/binder/android/credentials"
 	"github.com/AndroidGoLab/binder/android/graphics"
+	os3 "github.com/AndroidGoLab/binder/android/os"
+	autofill2 "github.com/AndroidGoLab/binder/android/service/autofill"
 	"github.com/AndroidGoLab/binder/android/view"
 	"github.com/AndroidGoLab/binder/android/view/autofill"
 	os2 "github.com/AndroidGoLab/binder/com/android/internal_/os"
@@ -421,6 +423,7 @@ func newCmdAndroidViewAutofillIAutoFillManager() *cobra.Command {
 	cmd.AddCommand(newCmdAndroidViewAutofillIAutoFillManager_SetAutofillFailure())
 	cmd.AddCommand(newCmdAndroidViewAutofillIAutoFillManager_FinishSession())
 	cmd.AddCommand(newCmdAndroidViewAutofillIAutoFillManager_CancelSession())
+	cmd.AddCommand(newCmdAndroidViewAutofillIAutoFillManager_SetAuthenticationResult())
 	cmd.AddCommand(newCmdAndroidViewAutofillIAutoFillManager_SetHasCallback())
 	cmd.AddCommand(newCmdAndroidViewAutofillIAutoFillManager_DisableOwnedAutofillServices())
 	cmd.AddCommand(newCmdAndroidViewAutofillIAutoFillManager_IsServiceSupported())
@@ -428,6 +431,7 @@ func newCmdAndroidViewAutofillIAutoFillManager() *cobra.Command {
 	cmd.AddCommand(newCmdAndroidViewAutofillIAutoFillManager_OnPendingSaveUi())
 	cmd.AddCommand(newCmdAndroidViewAutofillIAutoFillManager_GetUserData())
 	cmd.AddCommand(newCmdAndroidViewAutofillIAutoFillManager_GetUserDataId())
+	cmd.AddCommand(newCmdAndroidViewAutofillIAutoFillManager_SetUserData())
 	cmd.AddCommand(newCmdAndroidViewAutofillIAutoFillManager_IsFieldClassificationEnabled())
 	cmd.AddCommand(newCmdAndroidViewAutofillIAutoFillManager_GetAutofillServiceComponentName())
 	cmd.AddCommand(newCmdAndroidViewAutofillIAutoFillManager_GetAvailableFieldClassificationAlgorithms())
@@ -1046,6 +1050,65 @@ func newCmdAndroidViewAutofillIAutoFillManager_CancelSession() *cobra.Command {
 	return cmd
 }
 
+func newCmdAndroidViewAutofillIAutoFillManager_SetAuthenticationResult() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-authentication-result",
+		Short: "Call SetAuthenticationResult(data Bundle, sessionId int32, authenticationId int32)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.view.autofill.IAutoFillManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := autofill.NewAutoFillManagerProxy(svc)
+
+			var flagData os3.Bundle
+
+			flagSessionId, err := cmd.Flags().GetInt32("sessionId")
+			if err != nil {
+				return fmt.Errorf("reading flag sessionId: %w", err)
+			}
+
+			flagAuthenticationId, err := cmd.Flags().GetInt32("authenticationId")
+			if err != nil {
+				return fmt.Errorf("reading flag authenticationId: %w", err)
+			}
+
+			err = svcProxy.SetAuthenticationResult(ctx, flagData, flagSessionId, flagAuthenticationId)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("sessionId", 0, "sessionId (int32)")
+	_ = cmd.MarkFlagRequired("sessionId")
+	cmd.Flags().Int32("authenticationId", 0, "authenticationId (int32)")
+	_ = cmd.MarkFlagRequired("authenticationId")
+
+	return cmd
+}
+
 func newCmdAndroidViewAutofillIAutoFillManager_SetHasCallback() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "set-has-callback",
@@ -1434,6 +1497,51 @@ func newCmdAndroidViewAutofillIAutoFillManager_GetUserDataId() *cobra.Command {
 	return cmd
 }
 
+func newCmdAndroidViewAutofillIAutoFillManager_SetUserData() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-user-data",
+		Short: "Call SetUserData(userData UserData)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.view.autofill.IAutoFillManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := autofill.NewAutoFillManagerProxy(svc)
+
+			var flagUserData autofill2.UserData
+
+			err = svcProxy.SetUserData(ctx, flagUserData)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
 func newCmdAndroidViewAutofillIAutoFillManager_IsFieldClassificationEnabled() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "is-field-classification-enabled",
@@ -1743,6 +1851,8 @@ func newCmdAndroidViewAutofillIAutoFillManagerClient() *cobra.Command {
 	cmd.AddCommand(newCmdAndroidViewAutofillIAutoFillManagerClient_Autofill())
 	cmd.AddCommand(newCmdAndroidViewAutofillIAutoFillManagerClient_OnGetCredentialResponse())
 	cmd.AddCommand(newCmdAndroidViewAutofillIAutoFillManagerClient_OnGetCredentialException())
+	cmd.AddCommand(newCmdAndroidViewAutofillIAutoFillManagerClient_AutofillContent())
+	cmd.AddCommand(newCmdAndroidViewAutofillIAutoFillManagerClient_Authenticate())
 	cmd.AddCommand(newCmdAndroidViewAutofillIAutoFillManagerClient_SetTrackedViews())
 	cmd.AddCommand(newCmdAndroidViewAutofillIAutoFillManagerClient_RequestShowFillUi())
 	cmd.AddCommand(newCmdAndroidViewAutofillIAutoFillManagerClient_RequestHideFillUi())
@@ -1751,9 +1861,11 @@ func newCmdAndroidViewAutofillIAutoFillManagerClient() *cobra.Command {
 	cmd.AddCommand(newCmdAndroidViewAutofillIAutoFillManagerClient_NotifyFillUiShown())
 	cmd.AddCommand(newCmdAndroidViewAutofillIAutoFillManagerClient_NotifyFillUiHidden())
 	cmd.AddCommand(newCmdAndroidViewAutofillIAutoFillManagerClient_DispatchUnhandledKey())
+	cmd.AddCommand(newCmdAndroidViewAutofillIAutoFillManagerClient_StartIntentSender())
 	cmd.AddCommand(newCmdAndroidViewAutofillIAutoFillManagerClient_SetSaveUiState())
 	cmd.AddCommand(newCmdAndroidViewAutofillIAutoFillManagerClient_SetSessionFinished())
 	cmd.AddCommand(newCmdAndroidViewAutofillIAutoFillManagerClient_GetAugmentedAutofillClient())
+	cmd.AddCommand(newCmdAndroidViewAutofillIAutoFillManagerClient_NotifyDisableAutofill())
 	cmd.AddCommand(newCmdAndroidViewAutofillIAutoFillManagerClient_RequestShowSoftInput())
 	cmd.AddCommand(newCmdAndroidViewAutofillIAutoFillManagerClient_NotifyFillDialogTriggerIds())
 
@@ -2009,6 +2121,128 @@ func newCmdAndroidViewAutofillIAutoFillManagerClient_OnGetCredentialException() 
 	_ = cmd.MarkFlagRequired("errorType")
 	cmd.Flags().String("errorMsg", "", "errorMsg (string)")
 	_ = cmd.MarkFlagRequired("errorMsg")
+
+	return cmd
+}
+
+func newCmdAndroidViewAutofillIAutoFillManagerClient_AutofillContent() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "autofill-content",
+		Short: "Call AutofillContent(sessionId int32, id AutofillId, content ClipData)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.view.autofill.IAutoFillManagerClient")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := autofill.NewAutoFillManagerClientProxy(svc)
+
+			flagSessionId, err := cmd.Flags().GetInt32("sessionId")
+			if err != nil {
+				return fmt.Errorf("reading flag sessionId: %w", err)
+			}
+
+			var flagId autofill.AutofillId
+
+			var flagContent content.ClipData
+
+			err = svcProxy.AutofillContent(ctx, flagSessionId, flagId, flagContent)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("sessionId", 0, "sessionId (int32)")
+	_ = cmd.MarkFlagRequired("sessionId")
+
+	return cmd
+}
+
+func newCmdAndroidViewAutofillIAutoFillManagerClient_Authenticate() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "authenticate",
+		Short: "Call Authenticate(sessionId int32, authenticationId int32, intent IntentSender, fillInIntent Intent, authenticateInline bool)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.view.autofill.IAutoFillManagerClient")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := autofill.NewAutoFillManagerClientProxy(svc)
+
+			flagSessionId, err := cmd.Flags().GetInt32("sessionId")
+			if err != nil {
+				return fmt.Errorf("reading flag sessionId: %w", err)
+			}
+
+			flagAuthenticationId, err := cmd.Flags().GetInt32("authenticationId")
+			if err != nil {
+				return fmt.Errorf("reading flag authenticationId: %w", err)
+			}
+
+			var flagIntent content.IntentSender
+
+			var flagFillInIntent content.Intent
+
+			flagAuthenticateInline, err := cmd.Flags().GetBool("authenticateInline")
+			if err != nil {
+				return fmt.Errorf("reading flag authenticateInline: %w", err)
+			}
+
+			err = svcProxy.Authenticate(ctx, flagSessionId, flagAuthenticationId, flagIntent, flagFillInIntent, flagAuthenticateInline)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("sessionId", 0, "sessionId (int32)")
+	_ = cmd.MarkFlagRequired("sessionId")
+	cmd.Flags().Int32("authenticationId", 0, "authenticationId (int32)")
+	_ = cmd.MarkFlagRequired("authenticationId")
+	cmd.Flags().Bool("authenticateInline", false, "authenticateInline (bool)")
+	_ = cmd.MarkFlagRequired("authenticateInline")
 
 	return cmd
 }
@@ -2506,6 +2740,53 @@ func newCmdAndroidViewAutofillIAutoFillManagerClient_DispatchUnhandledKey() *cob
 	return cmd
 }
 
+func newCmdAndroidViewAutofillIAutoFillManagerClient_StartIntentSender() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "start-intent-sender",
+		Short: "Call StartIntentSender(intentSender IntentSender, intent Intent)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.view.autofill.IAutoFillManagerClient")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := autofill.NewAutoFillManagerClientProxy(svc)
+
+			var flagIntentSender content.IntentSender
+
+			var flagIntent content.Intent
+
+			err = svcProxy.StartIntentSender(ctx, flagIntentSender, flagIntent)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
 func newCmdAndroidViewAutofillIAutoFillManagerClient_SetSaveUiState() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "set-save-ui-state",
@@ -2681,6 +2962,58 @@ func newCmdAndroidViewAutofillIAutoFillManagerClient_GetAugmentedAutofillClient(
 	return cmd
 }
 
+func newCmdAndroidViewAutofillIAutoFillManagerClient_NotifyDisableAutofill() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "notify-disable-autofill",
+		Short: "Call NotifyDisableAutofill(disableDuration int64, componentName ComponentName)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.view.autofill.IAutoFillManagerClient")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := autofill.NewAutoFillManagerClientProxy(svc)
+
+			flagDisableDuration, err := cmd.Flags().GetInt64("disableDuration")
+			if err != nil {
+				return fmt.Errorf("reading flag disableDuration: %w", err)
+			}
+
+			var flagComponentName content.ComponentName
+
+			err = svcProxy.NotifyDisableAutofill(ctx, flagDisableDuration, flagComponentName)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int64("disableDuration", 0, "disableDuration (int64)")
+	_ = cmd.MarkFlagRequired("disableDuration")
+
+	return cmd
+}
+
 func newCmdAndroidViewAutofillIAutoFillManagerClient_RequestShowSoftInput() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "request-show-soft-input",
@@ -2797,7 +3130,7 @@ func newCmdAndroidViewAutofillIAutofillWindowPresenter() *cobra.Command {
 func newCmdAndroidViewAutofillIAutofillWindowPresenter_Show() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "show",
-		Short: "Call Show(p WindowManagerLayoutParams, transitionEpicenter Rect, fitsSystemWindows bool, layoutDirection int32)",
+		Short: "Call Show(p_ WindowManagerLayoutParams, transitionEpicenter Rect, fitsSystemWindows bool, layoutDirection int32)",
 		RunE: func(cmd *cobra.Command, args []string) error {
 			ctx := context.Background()
 
@@ -2820,7 +3153,7 @@ func newCmdAndroidViewAutofillIAutofillWindowPresenter_Show() *cobra.Command {
 
 			svcProxy := autofill.NewAutofillWindowPresenterProxy(svc)
 
-			var flagP view.WindowManagerLayoutParams
+			var flagP_ view.WindowManagerLayoutParams
 
 			var flagTransitionEpicenter graphics.Rect
 
@@ -2834,7 +3167,7 @@ func newCmdAndroidViewAutofillIAutofillWindowPresenter_Show() *cobra.Command {
 				return fmt.Errorf("reading flag layoutDirection: %w", err)
 			}
 
-			err = svcProxy.Show(ctx, flagP, flagTransitionEpicenter, flagFitsSystemWindows, flagLayoutDirection)
+			err = svcProxy.Show(ctx, flagP_, flagTransitionEpicenter, flagFitsSystemWindows, flagLayoutDirection)
 			if err != nil {
 				return err
 			}

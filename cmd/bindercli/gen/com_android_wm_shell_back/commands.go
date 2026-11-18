@@ -17,6 +17,7 @@ import (
 
 	"github.com/AndroidGoLab/binder/android/view"
 	"github.com/AndroidGoLab/binder/android/window"
+	view2 "github.com/AndroidGoLab/binder/com/android/internal_/view"
 	"github.com/AndroidGoLab/binder/com/android/wm/shell/back"
 )
 
@@ -33,6 +34,7 @@ func newCmdComAndroidWmShellBackIBackAnimation() *cobra.Command {
 
 	cmd.AddCommand(newCmdComAndroidWmShellBackIBackAnimation_SetBackToLauncherCallback())
 	cmd.AddCommand(newCmdComAndroidWmShellBackIBackAnimation_ClearBackToLauncherCallback())
+	cmd.AddCommand(newCmdComAndroidWmShellBackIBackAnimation_CustomizeStatusBarAppearance())
 
 	return cmd
 }
@@ -131,6 +133,51 @@ func newCmdComAndroidWmShellBackIBackAnimation_ClearBackToLauncherCallback() *co
 			svcProxy := back.NewBackAnimationProxy(svc)
 
 			err = svcProxy.ClearBackToLauncherCallback(ctx)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdComAndroidWmShellBackIBackAnimation_CustomizeStatusBarAppearance() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "customize-status-bar-appearance",
+		Short: "Call CustomizeStatusBarAppearance(appearance AppearanceRegion)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.wm.shell.back.IBackAnimation")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := back.NewBackAnimationProxy(svc)
+
+			var flagAppearance view2.AppearanceRegion
+
+			err = svcProxy.CustomizeStatusBarAppearance(ctx, flagAppearance)
 			if err != nil {
 				return err
 			}

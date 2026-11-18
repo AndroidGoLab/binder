@@ -1,6 +1,7 @@
 package view
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -19,6 +20,7 @@ type VerifiedKeyEvent struct {
 var _ parcel.Parcelable = (*VerifiedKeyEvent)(nil)
 
 func (s *VerifiedKeyEvent) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(-1) // null Super

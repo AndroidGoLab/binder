@@ -62,7 +62,7 @@ func (p *OnBackInvokedCallbackProxy) OnBackStarted(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := backMotionEvent.MarshalParcel(_data); _err != nil {
+		if _err := backMotionEvent.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -71,7 +71,7 @@ func (p *OnBackInvokedCallbackProxy) OnBackStarted(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := backMotionEvent.MarshalParcel(_data); _err != nil {
+				if _err := backMotionEvent.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -100,7 +100,7 @@ func (p *OnBackInvokedCallbackProxy) OnBackProgressed(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := backMotionEvent.MarshalParcel(_data); _err != nil {
+		if _err := backMotionEvent.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -109,7 +109,7 @@ func (p *OnBackInvokedCallbackProxy) OnBackProgressed(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := backMotionEvent.MarshalParcel(_data); _err != nil {
+				if _err := backMotionEvent.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}

@@ -1,6 +1,7 @@
 package types
 
 import (
+	"context"
 	drawable "github.com/AndroidGoLab/binder/android/graphics/drawable"
 	widgetTypes "github.com/AndroidGoLab/binder/android/widget/types"
 	"github.com/AndroidGoLab/binder/parcel"
@@ -49,15 +50,18 @@ type Notification struct {
 var _ parcel.Parcelable = (*Notification)(nil)
 
 func (s *Notification) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(1)
-	p.WriteNullStrongBinder() // null AllowlistToken
+	if _err := p.WriteBinderReference(ctx, parcel.BinderReference{}); _err != nil {
+		return _err
+	}
 	p.WriteInt64(s.When)
 	p.WriteInt64(s.CreationTime)
 	if s.SmallIcon != nil {
 		p.WriteInt32(1)
-		if _err := s.SmallIcon.MarshalParcel(p); _err != nil {
+		if _err := s.SmallIcon.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {
@@ -66,7 +70,7 @@ func (s *Notification) MarshalParcel(
 	p.WriteInt32(s.Number)
 	if s.ContentIntent != nil {
 		p.WriteInt32(1)
-		if _err := s.ContentIntent.MarshalParcel(p); _err != nil {
+		if _err := s.ContentIntent.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {
@@ -74,7 +78,7 @@ func (s *Notification) MarshalParcel(
 	}
 	if s.DeleteIntent != nil {
 		p.WriteInt32(1)
-		if _err := s.DeleteIntent.MarshalParcel(p); _err != nil {
+		if _err := s.DeleteIntent.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {
@@ -83,7 +87,7 @@ func (s *Notification) MarshalParcel(
 	parcel.WritePlainCharSequence(p, s.TickerText)
 	if s.TickerView != nil {
 		p.WriteInt32(1)
-		if _err := s.TickerView.MarshalParcel(p); _err != nil {
+		if _err := s.TickerView.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {
@@ -91,7 +95,7 @@ func (s *Notification) MarshalParcel(
 	}
 	if s.ContentView != nil {
 		p.WriteInt32(1)
-		if _err := s.ContentView.MarshalParcel(p); _err != nil {
+		if _err := s.ContentView.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {
@@ -99,7 +103,7 @@ func (s *Notification) MarshalParcel(
 	}
 	if s.LargeIcon != nil {
 		p.WriteInt32(1)
-		if _err := s.LargeIcon.MarshalParcel(p); _err != nil {
+		if _err := s.LargeIcon.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {
@@ -116,7 +120,7 @@ func (s *Notification) MarshalParcel(
 	p.WriteInt32(s.IconLevel)
 	if s.FullScreenIntent != nil {
 		p.WriteInt32(1)
-		if _err := s.FullScreenIntent.MarshalParcel(p); _err != nil {
+		if _err := s.FullScreenIntent.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {
@@ -130,7 +134,7 @@ func (s *Notification) MarshalParcel(
 	p.WriteInt32(-1) // null Actions
 	if s.BigContentView != nil {
 		p.WriteInt32(1)
-		if _err := s.BigContentView.MarshalParcel(p); _err != nil {
+		if _err := s.BigContentView.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {
@@ -138,7 +142,7 @@ func (s *Notification) MarshalParcel(
 	}
 	if s.HeadsUpContentView != nil {
 		p.WriteInt32(1)
-		if _err := s.HeadsUpContentView.MarshalParcel(p); _err != nil {
+		if _err := s.HeadsUpContentView.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {
@@ -147,7 +151,7 @@ func (s *Notification) MarshalParcel(
 	p.WriteInt32(s.Visibility)
 	if s.PublicVersion != nil {
 		p.WriteInt32(1)
-		if _err := s.PublicVersion.MarshalParcel(p); _err != nil {
+		if _err := s.PublicVersion.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {
@@ -183,7 +187,7 @@ func (s *Notification) UnmarshalParcel(
 	if _, _err = p.ReadInt32(); _err != nil {
 		return _err
 	}
-	if _, _, _binderErr := p.ReadNullableStrongBinder(); _binderErr != nil {
+	if _, _binderErr := p.ReadBinderReference(); _binderErr != nil {
 		return _binderErr
 	}
 	s.When, _err = p.ReadInt64()

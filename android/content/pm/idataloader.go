@@ -60,6 +60,10 @@ func (p *DataLoaderProxy) Create(
 	listener IDataLoaderStatusListener,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIDataLoader)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDataLoader, MethodIDataLoaderCreate)
@@ -72,14 +76,16 @@ func (p *DataLoaderProxy) Create(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(id)
 		_data.WriteInt32(1)
-		if _err := params.MarshalParcel(_data); _err != nil {
+		if _err := params.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := control.MarshalParcel(_data); _err != nil {
+		if _err := control.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -88,16 +94,18 @@ func (p *DataLoaderProxy) Create(
 				_data.WriteInt32(id)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := params.MarshalParcel(_data); _err != nil {
+				if _err := params.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
 				_data.WriteInt32(1)
-				if _err := control.MarshalParcel(_data); _err != nil {
+				if _err := control.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 3:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -230,7 +238,7 @@ func (p *DataLoaderProxy) PrepareImage(
 			_data.WriteInt32(int32(len(addedFiles)))
 			for _, _item := range addedFiles {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -256,7 +264,7 @@ func (p *DataLoaderProxy) PrepareImage(
 					_data.WriteInt32(int32(len(addedFiles)))
 					for _, _item := range addedFiles {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -337,11 +345,13 @@ func (s *DataLoaderStub) OnTransaction(
 		}
 		var _arg_listener IDataLoaderStatusListener
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = NewDataLoaderStatusListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = NewDataLoaderStatusListenerProxy(_listenerBinder)
+			}
 		}
 		_err = s.Impl.Create(ctx, _arg_id, _arg_params, _arg_control, _arg_listener)
 		return nil, _err

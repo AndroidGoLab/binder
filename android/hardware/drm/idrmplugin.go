@@ -253,6 +253,7 @@ func (p *DrmPluginProxy) Decrypt(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -314,6 +315,7 @@ func (p *DrmPluginProxy) Encrypt(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -349,6 +351,7 @@ func (p *DrmPluginProxy) GetHdcpLevels(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -383,7 +386,7 @@ func (p *DrmPluginProxy) GetKeyRequest(
 			_data.WriteInt32(int32(len(optionalParameters)))
 			for _, _item := range optionalParameters {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -407,7 +410,7 @@ func (p *DrmPluginProxy) GetKeyRequest(
 					_data.WriteInt32(int32(len(optionalParameters)))
 					for _, _item := range optionalParameters {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _result, _err
 						}
 					}
@@ -440,6 +443,7 @@ func (p *DrmPluginProxy) GetKeyRequest(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -488,6 +492,7 @@ func (p *DrmPluginProxy) GetLogMessages(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -536,6 +541,7 @@ func (p *DrmPluginProxy) GetMetrics(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -571,6 +577,7 @@ func (p *DrmPluginProxy) GetNumberOfSessions(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -619,6 +626,7 @@ func (p *DrmPluginProxy) GetOfflineLicenseKeySetIds(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -636,7 +644,7 @@ func (p *DrmPluginProxy) GetOfflineLicenseState(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := keySetId.MarshalParcel(_data); _err != nil {
+		if _err := keySetId.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -645,7 +653,7 @@ func (p *DrmPluginProxy) GetOfflineLicenseState(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := keySetId.MarshalParcel(_data); _err != nil {
+				if _err := keySetId.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -672,6 +680,7 @@ func (p *DrmPluginProxy) GetOfflineLicenseState(
 		return _result, _err
 	}
 	_result = OfflineLicenseState(_raw)
+
 	return _result, nil
 }
 
@@ -718,6 +727,7 @@ func (p *DrmPluginProxy) GetPropertyByteArray(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -764,6 +774,7 @@ func (p *DrmPluginProxy) GetPropertyString(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -820,6 +831,7 @@ func (p *DrmPluginProxy) GetProvisionRequest(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -837,7 +849,7 @@ func (p *DrmPluginProxy) GetSecureStop(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := secureStopId.MarshalParcel(_data); _err != nil {
+		if _err := secureStopId.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -846,7 +858,7 @@ func (p *DrmPluginProxy) GetSecureStop(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := secureStopId.MarshalParcel(_data); _err != nil {
+				if _err := secureStopId.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -877,6 +889,7 @@ func (p *DrmPluginProxy) GetSecureStop(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -925,6 +938,7 @@ func (p *DrmPluginProxy) GetSecureStopIds(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -973,6 +987,7 @@ func (p *DrmPluginProxy) GetSecureStops(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1020,6 +1035,7 @@ func (p *DrmPluginProxy) GetSecurityLevel(
 		return _result, _err
 	}
 	_result = SecurityLevel(_raw)
+
 	return _result, nil
 }
 
@@ -1066,6 +1082,7 @@ func (p *DrmPluginProxy) OpenSession(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1122,6 +1139,7 @@ func (p *DrmPluginProxy) ProvideKeyResponse(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1173,6 +1191,7 @@ func (p *DrmPluginProxy) ProvideProvisionResponse(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1237,6 +1256,7 @@ func (p *DrmPluginProxy) QueryKeyStatus(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1278,7 +1298,7 @@ func (p *DrmPluginProxy) ReleaseSecureStop(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := secureStopId.MarshalParcel(_data); _err != nil {
+		if _err := secureStopId.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -1287,7 +1307,7 @@ func (p *DrmPluginProxy) ReleaseSecureStop(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := secureStopId.MarshalParcel(_data); _err != nil {
+				if _err := secureStopId.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1325,7 +1345,7 @@ func (p *DrmPluginProxy) ReleaseSecureStops(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := ssRelease.MarshalParcel(_data); _err != nil {
+		if _err := ssRelease.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -1334,7 +1354,7 @@ func (p *DrmPluginProxy) ReleaseSecureStops(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := ssRelease.MarshalParcel(_data); _err != nil {
+				if _err := ssRelease.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1438,7 +1458,7 @@ func (p *DrmPluginProxy) RemoveOfflineLicense(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := keySetId.MarshalParcel(_data); _err != nil {
+		if _err := keySetId.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -1447,7 +1467,7 @@ func (p *DrmPluginProxy) RemoveOfflineLicense(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := keySetId.MarshalParcel(_data); _err != nil {
+				if _err := keySetId.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1485,7 +1505,7 @@ func (p *DrmPluginProxy) RemoveSecureStop(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := secureStopId.MarshalParcel(_data); _err != nil {
+		if _err := secureStopId.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -1494,7 +1514,7 @@ func (p *DrmPluginProxy) RemoveSecureStop(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := secureStopId.MarshalParcel(_data); _err != nil {
+				if _err := secureStopId.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1567,6 +1587,7 @@ func (p *DrmPluginProxy) RequiresSecureDecoder(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1586,7 +1607,7 @@ func (p *DrmPluginProxy) RestoreKeys(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteByteArray(sessionId)
 		_data.WriteInt32(1)
-		if _err := keySetId.MarshalParcel(_data); _err != nil {
+		if _err := keySetId.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -1597,7 +1618,7 @@ func (p *DrmPluginProxy) RestoreKeys(
 				_data.WriteByteArray(sessionId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := keySetId.MarshalParcel(_data); _err != nil {
+				if _err := keySetId.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1673,6 +1694,10 @@ func (p *DrmPluginProxy) SetListener(
 	listener IDrmPluginListener,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIDrmPlugin)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDrmPlugin, MethodIDrmPluginSetListener)
@@ -1680,13 +1705,17 @@ func (p *DrmPluginProxy) SetListener(
 		"Landroid/hardware/drm/IDrmPluginListener;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -1701,6 +1730,11 @@ func (p *DrmPluginProxy) SetListener(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1946,6 +1980,7 @@ func (p *DrmPluginProxy) Sign(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2007,6 +2042,7 @@ func (p *DrmPluginProxy) SignRSA(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2068,6 +2104,7 @@ func (p *DrmPluginProxy) Verify(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2204,7 +2241,7 @@ func (s *DrmPluginStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -2263,7 +2300,7 @@ func (s *DrmPluginStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -2281,7 +2318,7 @@ func (s *DrmPluginStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -2301,7 +2338,7 @@ func (s *DrmPluginStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -2316,7 +2353,7 @@ func (s *DrmPluginStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -2334,7 +2371,7 @@ func (s *DrmPluginStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -2407,7 +2444,7 @@ func (s *DrmPluginStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -2432,7 +2469,7 @@ func (s *DrmPluginStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -2450,7 +2487,7 @@ func (s *DrmPluginStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -2470,7 +2507,7 @@ func (s *DrmPluginStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -2534,7 +2571,7 @@ func (s *DrmPluginStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -2555,7 +2592,7 @@ func (s *DrmPluginStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -2581,7 +2618,7 @@ func (s *DrmPluginStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -2778,19 +2815,32 @@ func (s *DrmPluginStub) OnTransaction(
 	case TransactionIDrmPluginSetListener:
 		var _arg_listener IDrmPluginListener
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = NewDrmPluginListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = NewDrmPluginListenerProxy(_listenerBinder)
+			}
 		}
 		_err := s.Impl.SetListener(ctx, _arg_listener)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIDrmPluginSetMacAlgorithm:
 		var _arg_sessionId []byte

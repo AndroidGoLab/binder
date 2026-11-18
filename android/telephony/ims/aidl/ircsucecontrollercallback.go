@@ -65,7 +65,7 @@ func (p *RcsUceControllerCallbackProxy) OnCapabilitiesReceived(
 			_data.WriteInt32(int32(len(contactCapabilities)))
 			for _, _item := range contactCapabilities {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -81,7 +81,7 @@ func (p *RcsUceControllerCallbackProxy) OnCapabilitiesReceived(
 					_data.WriteInt32(int32(len(contactCapabilities)))
 					for _, _item := range contactCapabilities {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -112,7 +112,7 @@ func (p *RcsUceControllerCallbackProxy) OnComplete(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := details.MarshalParcel(_data); _err != nil {
+		if _err := details.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -121,7 +121,7 @@ func (p *RcsUceControllerCallbackProxy) OnComplete(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := details.MarshalParcel(_data); _err != nil {
+				if _err := details.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -156,7 +156,7 @@ func (p *RcsUceControllerCallbackProxy) OnError(
 		_data.WriteInt32(errorCode)
 		_data.WriteInt64(retryAfterMilliseconds)
 		_data.WriteInt32(1)
-		if _err := details.MarshalParcel(_data); _err != nil {
+		if _err := details.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -169,7 +169,7 @@ func (p *RcsUceControllerCallbackProxy) OnError(
 				_data.WriteInt64(retryAfterMilliseconds)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := details.MarshalParcel(_data); _err != nil {
+				if _err := details.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}

@@ -1,6 +1,7 @@
 package powerpolicy
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type CarPowerPolicyFilter struct {
 var _ parcel.Parcelable = (*CarPowerPolicyFilter)(nil)
 
 func (s *CarPowerPolicyFilter) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

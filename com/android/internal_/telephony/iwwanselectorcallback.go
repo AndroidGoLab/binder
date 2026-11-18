@@ -54,6 +54,10 @@ func (p *WwanSelectorCallbackProxy) OnRequestEmergencyNetworkScan(
 	cb IWwanSelectorResultCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWwanSelectorCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWwanSelectorCallback, MethodIWwanSelectorCallbackOnRequestEmergencyNetworkScan)
@@ -74,7 +78,9 @@ func (p *WwanSelectorCallbackProxy) OnRequestEmergencyNetworkScan(
 		}
 		_data.WriteInt32(scanType)
 		_data.WriteBool(resetScan)
-		binder.WriteBinderToParcel(ctx, _data, cb.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(cb), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -93,7 +99,9 @@ func (p *WwanSelectorCallbackProxy) OnRequestEmergencyNetworkScan(
 			case 2:
 				_data.WriteBool(resetScan)
 			case 3:
-				binder.WriteBinderToParcel(ctx, _data, cb.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(cb), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -213,11 +221,13 @@ func (s *WwanSelectorCallbackStub) OnTransaction(
 		}
 		var _arg_cb IWwanSelectorResultCallback
 		{
-			_cbHandle, _err := _data.ReadStrongBinder()
+			_cbBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_cb = NewWwanSelectorResultCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _cbHandle))
+			if _cbBinder != nil {
+				_arg_cb = NewWwanSelectorResultCallbackProxy(_cbBinder)
+			}
 		}
 		_err = s.Impl.OnRequestEmergencyNetworkScan(ctx, _arg_preferredNetworks, _arg_scanType, _arg_resetScan, _arg_cb)
 		return nil, _err

@@ -1,6 +1,7 @@
 package telephony
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -16,6 +17,7 @@ type CellBroadcastIdRange struct {
 var _ parcel.Parcelable = (*CellBroadcastIdRange)(nil)
 
 func (s *CellBroadcastIdRange) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.StartId)

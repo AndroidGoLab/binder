@@ -77,7 +77,7 @@ func (p *PeriodicAdvertisingCallbackProxy) OnSyncEstablished(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(syncHandle)
 		_data.WriteInt32(1)
-		if _err := device.MarshalParcel(_data); _err != nil {
+		if _err := device.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(advertisingSid)
@@ -92,7 +92,7 @@ func (p *PeriodicAdvertisingCallbackProxy) OnSyncEstablished(
 				_data.WriteInt32(syncHandle)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := device.MarshalParcel(_data); _err != nil {
+				if _err := device.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
@@ -129,7 +129,7 @@ func (p *PeriodicAdvertisingCallbackProxy) OnPeriodicAdvertisingReport(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := report.MarshalParcel(_data); _err != nil {
+		if _err := report.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -138,7 +138,7 @@ func (p *PeriodicAdvertisingCallbackProxy) OnPeriodicAdvertisingReport(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := report.MarshalParcel(_data); _err != nil {
+				if _err := report.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -201,7 +201,7 @@ func (p *PeriodicAdvertisingCallbackProxy) OnSyncTransferred(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := device.MarshalParcel(_data); _err != nil {
+		if _err := device.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(status)
@@ -211,7 +211,7 @@ func (p *PeriodicAdvertisingCallbackProxy) OnSyncTransferred(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := device.MarshalParcel(_data); _err != nil {
+				if _err := device.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:

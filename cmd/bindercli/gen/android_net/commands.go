@@ -6,6 +6,7 @@ package android_net
 
 import (
 	"context"
+	"encoding/hex"
 	"encoding/json"
 	"fmt"
 	"os"
@@ -18,23 +19,6287 @@ import (
 	"github.com/AndroidGoLab/binder/cmd/bindercli/output"
 	"github.com/spf13/cobra"
 
-	"github.com/AndroidGoLab/binder/android/hardware/radio/data"
+	"errors"
+	types2 "github.com/AndroidGoLab/binder/android/app/types"
 	"github.com/AndroidGoLab/binder/android/net"
+	"github.com/AndroidGoLab/binder/android/net/netstats"
+	"github.com/AndroidGoLab/binder/android/net/netstats/provider"
+	"github.com/AndroidGoLab/binder/android/os/types"
 	"github.com/AndroidGoLab/binder/android/telephony"
+	"github.com/AndroidGoLab/binder/android/telephony/data"
+	net2 "github.com/AndroidGoLab/binder/com/android/internal_/net"
+	"github.com/AndroidGoLab/binder/parcel"
 )
 
 // Register adds all generated commands for this AIDL package to root.
 func Register(root *cobra.Command) {
+	root.AddCommand(newCmdAndroidNetICaptivePortal())
+	root.AddCommand(newCmdAndroidNetIConnectivityDiagnosticsCallback())
+	root.AddCommand(newCmdAndroidNetIConnectivityManager())
+	root.AddCommand(newCmdAndroidNetIEthernetManager())
+	root.AddCommand(newCmdAndroidNetIEthernetServiceListener())
 	root.AddCommand(newCmdAndroidNetIIpConnectivityMetrics())
+	root.AddCommand(newCmdAndroidNetIIpSecService())
 	root.AddCommand(newCmdAndroidNetINetdEventCallback())
+	root.AddCommand(newCmdAndroidNetINetworkActivityListener())
+	root.AddCommand(newCmdAndroidNetINetworkAgent())
+	root.AddCommand(newCmdAndroidNetINetworkAgentRegistry())
+	root.AddCommand(newCmdAndroidNetINetworkInterfaceOutcomeReceiver())
 	root.AddCommand(newCmdAndroidNetINetworkManagementEventObserver())
+	root.AddCommand(newCmdAndroidNetINetworkOfferCallback())
 	root.AddCommand(newCmdAndroidNetINetworkPolicyListener())
 	root.AddCommand(newCmdAndroidNetINetworkPolicyManager())
 	root.AddCommand(newCmdAndroidNetINetworkRecommendationProvider())
 	root.AddCommand(newCmdAndroidNetINetworkScoreCache())
 	root.AddCommand(newCmdAndroidNetINetworkScoreService())
+	root.AddCommand(newCmdAndroidNetINetworkStatsService())
+	root.AddCommand(newCmdAndroidNetINetworkStatsSession())
+	root.AddCommand(newCmdAndroidNetIOnCompleteListener())
+	root.AddCommand(newCmdAndroidNetIPacProxyInstalledListener())
 	root.AddCommand(newCmdAndroidNetIPacProxyManager())
+	root.AddCommand(newCmdAndroidNetIQosCallback())
+	root.AddCommand(newCmdAndroidNetIRoutingCoordinator())
+	root.AddCommand(newCmdAndroidNetISocketKeepaliveCallback())
+	root.AddCommand(newCmdAndroidNetITestNetworkManager())
+	root.AddCommand(newCmdAndroidNetITetheredInterfaceCallback())
 	root.AddCommand(newCmdAndroidNetIVpnManager())
+}
+
+func newCmdAndroidNetICaptivePortal() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "android.net.ICaptivePortal",
+		Short: "android.net.ICaptivePortal methods",
+	}
+
+	cmd.AddCommand(newCmdAndroidNetICaptivePortal_AppRequest())
+	cmd.AddCommand(newCmdAndroidNetICaptivePortal_AppResponse())
+
+	return cmd
+}
+
+func newCmdAndroidNetICaptivePortal_AppRequest() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "app-request",
+		Short: "Call AppRequest(request int32)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.ICaptivePortal")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewCaptivePortalProxy(svc)
+
+			flagRequest, err := cmd.Flags().GetInt32("request")
+			if err != nil {
+				return fmt.Errorf("reading flag request: %w", err)
+			}
+
+			err = svcProxy.AppRequest(ctx, flagRequest)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("request", 0, "request (int32)")
+	_ = cmd.MarkFlagRequired("request")
+
+	return cmd
+}
+
+func newCmdAndroidNetICaptivePortal_AppResponse() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "app-response",
+		Short: "Call AppResponse(response int32)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.ICaptivePortal")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewCaptivePortalProxy(svc)
+
+			flagResponse, err := cmd.Flags().GetInt32("response")
+			if err != nil {
+				return fmt.Errorf("reading flag response: %w", err)
+			}
+
+			err = svcProxy.AppResponse(ctx, flagResponse)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("response", 0, "response (int32)")
+	_ = cmd.MarkFlagRequired("response")
+
+	return cmd
+}
+
+func newCmdAndroidNetIConnectivityDiagnosticsCallback() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "android.net.IConnectivityDiagnosticsCallback",
+		Short: "android.net.IConnectivityDiagnosticsCallback methods",
+	}
+
+	cmd.AddCommand(newCmdAndroidNetIConnectivityDiagnosticsCallback_OnConnectivityReportAvailable())
+	cmd.AddCommand(newCmdAndroidNetIConnectivityDiagnosticsCallback_OnDataStallSuspected())
+	cmd.AddCommand(newCmdAndroidNetIConnectivityDiagnosticsCallback_OnNetworkConnectivityReported())
+
+	return cmd
+}
+
+func newCmdAndroidNetIConnectivityDiagnosticsCallback_OnConnectivityReportAvailable() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-connectivity-report-available",
+		Short: "Call OnConnectivityReportAvailable(report ConnectivityDiagnosticsManagerConnectivityReport)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IConnectivityDiagnosticsCallback")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewConnectivityDiagnosticsCallbackProxy(svc)
+
+			var flagReport net.ConnectivityDiagnosticsManagerConnectivityReport
+
+			err = svcProxy.OnConnectivityReportAvailable(ctx, flagReport)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidNetIConnectivityDiagnosticsCallback_OnDataStallSuspected() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-data-stall-suspected",
+		Short: "Call OnDataStallSuspected(report ConnectivityDiagnosticsManagerDataStallReport)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IConnectivityDiagnosticsCallback")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewConnectivityDiagnosticsCallbackProxy(svc)
+
+			var flagReport net.ConnectivityDiagnosticsManagerDataStallReport
+
+			err = svcProxy.OnDataStallSuspected(ctx, flagReport)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidNetIConnectivityDiagnosticsCallback_OnNetworkConnectivityReported() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-network-connectivity-reported",
+		Short: "Call OnNetworkConnectivityReported(n Network, hasConnectivity bool)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IConnectivityDiagnosticsCallback")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewConnectivityDiagnosticsCallbackProxy(svc)
+
+			var flagN net.Network
+
+			flagHasConnectivity, err := cmd.Flags().GetBool("hasConnectivity")
+			if err != nil {
+				return fmt.Errorf("reading flag hasConnectivity: %w", err)
+			}
+
+			err = svcProxy.OnNetworkConnectivityReported(ctx, flagN, flagHasConnectivity)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Bool("hasConnectivity", false, "hasConnectivity (bool)")
+	_ = cmd.MarkFlagRequired("hasConnectivity")
+
+	return cmd
+}
+
+func newCmdAndroidNetIConnectivityManager() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "android.net.IConnectivityManager",
+		Short: "android.net.IConnectivityManager methods",
+	}
+
+	cmd.AddCommand(newCmdAndroidNetIConnectivityManager_GetActiveNetwork())
+	cmd.AddCommand(newCmdAndroidNetIConnectivityManager_GetActiveNetworkForUid())
+	cmd.AddCommand(newCmdAndroidNetIConnectivityManager_GetActiveNetworkInfo())
+	cmd.AddCommand(newCmdAndroidNetIConnectivityManager_GetActiveNetworkInfoForUid())
+	cmd.AddCommand(newCmdAndroidNetIConnectivityManager_GetNetworkInfo())
+	cmd.AddCommand(newCmdAndroidNetIConnectivityManager_GetNetworkInfoForUid())
+	cmd.AddCommand(newCmdAndroidNetIConnectivityManager_GetAllNetworkInfo())
+	cmd.AddCommand(newCmdAndroidNetIConnectivityManager_GetNetworkForType())
+	cmd.AddCommand(newCmdAndroidNetIConnectivityManager_GetAllNetworks())
+	cmd.AddCommand(newCmdAndroidNetIConnectivityManager_GetDefaultNetworkCapabilitiesForUser())
+	cmd.AddCommand(newCmdAndroidNetIConnectivityManager_IsNetworkSupported())
+	cmd.AddCommand(newCmdAndroidNetIConnectivityManager_GetActiveLinkProperties())
+	cmd.AddCommand(newCmdAndroidNetIConnectivityManager_GetLinkPropertiesForType())
+	cmd.AddCommand(newCmdAndroidNetIConnectivityManager_GetLinkProperties())
+	cmd.AddCommand(newCmdAndroidNetIConnectivityManager_GetRedactedLinkPropertiesForPackage())
+	cmd.AddCommand(newCmdAndroidNetIConnectivityManager_GetNetworkCapabilities())
+	cmd.AddCommand(newCmdAndroidNetIConnectivityManager_GetRedactedNetworkCapabilitiesForPackage())
+	cmd.AddCommand(newCmdAndroidNetIConnectivityManager_GetAllNetworkState())
+	cmd.AddCommand(newCmdAndroidNetIConnectivityManager_GetAllNetworkStateSnapshots())
+	cmd.AddCommand(newCmdAndroidNetIConnectivityManager_IsActiveNetworkMetered())
+	cmd.AddCommand(newCmdAndroidNetIConnectivityManager_RequestRouteToHostAddress())
+	cmd.AddCommand(newCmdAndroidNetIConnectivityManager_GetLastTetherError())
+	cmd.AddCommand(newCmdAndroidNetIConnectivityManager_GetTetherableIfaces())
+	cmd.AddCommand(newCmdAndroidNetIConnectivityManager_GetTetheredIfaces())
+	cmd.AddCommand(newCmdAndroidNetIConnectivityManager_GetTetheringErroredIfaces())
+	cmd.AddCommand(newCmdAndroidNetIConnectivityManager_GetTetherableUsbRegexs())
+	cmd.AddCommand(newCmdAndroidNetIConnectivityManager_GetTetherableWifiRegexs())
+	cmd.AddCommand(newCmdAndroidNetIConnectivityManager_ReportInetCondition())
+	cmd.AddCommand(newCmdAndroidNetIConnectivityManager_ReportNetworkConnectivity())
+	cmd.AddCommand(newCmdAndroidNetIConnectivityManager_GetGlobalProxy())
+	cmd.AddCommand(newCmdAndroidNetIConnectivityManager_SetGlobalProxy())
+	cmd.AddCommand(newCmdAndroidNetIConnectivityManager_GetProxyForNetwork())
+	cmd.AddCommand(newCmdAndroidNetIConnectivityManager_SetRequireVpnForUids())
+	cmd.AddCommand(newCmdAndroidNetIConnectivityManager_SetLegacyLockdownVpnEnabled())
+	cmd.AddCommand(newCmdAndroidNetIConnectivityManager_SetProvisioningNotificationVisible())
+	cmd.AddCommand(newCmdAndroidNetIConnectivityManager_SetAirplaneMode())
+	cmd.AddCommand(newCmdAndroidNetIConnectivityManager_RequestBandwidthUpdate())
+	cmd.AddCommand(newCmdAndroidNetIConnectivityManager_RegisterNetworkProvider())
+	cmd.AddCommand(newCmdAndroidNetIConnectivityManager_UnregisterNetworkProvider())
+	cmd.AddCommand(newCmdAndroidNetIConnectivityManager_DeclareNetworkRequestUnfulfillable())
+	cmd.AddCommand(newCmdAndroidNetIConnectivityManager_RegisterNetworkAgent())
+	cmd.AddCommand(newCmdAndroidNetIConnectivityManager_RequestNetwork())
+	cmd.AddCommand(newCmdAndroidNetIConnectivityManager_PendingRequestForNetwork())
+	cmd.AddCommand(newCmdAndroidNetIConnectivityManager_ReleasePendingNetworkRequest())
+	cmd.AddCommand(newCmdAndroidNetIConnectivityManager_ListenForNetwork())
+	cmd.AddCommand(newCmdAndroidNetIConnectivityManager_PendingListenForNetwork())
+	cmd.AddCommand(newCmdAndroidNetIConnectivityManager_ReleaseNetworkRequest())
+	cmd.AddCommand(newCmdAndroidNetIConnectivityManager_SetAcceptUnvalidated())
+	cmd.AddCommand(newCmdAndroidNetIConnectivityManager_SetAcceptPartialConnectivity())
+	cmd.AddCommand(newCmdAndroidNetIConnectivityManager_SetAvoidUnvalidated())
+	cmd.AddCommand(newCmdAndroidNetIConnectivityManager_StartCaptivePortalApp())
+	cmd.AddCommand(newCmdAndroidNetIConnectivityManager_StartCaptivePortalAppInternal())
+	cmd.AddCommand(newCmdAndroidNetIConnectivityManager_ShouldAvoidBadWifi())
+	cmd.AddCommand(newCmdAndroidNetIConnectivityManager_GetMultipathPreference())
+	cmd.AddCommand(newCmdAndroidNetIConnectivityManager_GetDefaultRequest())
+	cmd.AddCommand(newCmdAndroidNetIConnectivityManager_GetRestoreDefaultNetworkDelay())
+	cmd.AddCommand(newCmdAndroidNetIConnectivityManager_FactoryReset())
+	cmd.AddCommand(newCmdAndroidNetIConnectivityManager_StartNattKeepalive())
+	cmd.AddCommand(newCmdAndroidNetIConnectivityManager_StartNattKeepaliveWithFd())
+	cmd.AddCommand(newCmdAndroidNetIConnectivityManager_StartTcpKeepalive())
+	cmd.AddCommand(newCmdAndroidNetIConnectivityManager_StopKeepalive())
+	cmd.AddCommand(newCmdAndroidNetIConnectivityManager_GetSupportedKeepalives())
+	cmd.AddCommand(newCmdAndroidNetIConnectivityManager_GetCaptivePortalServerUrl())
+	cmd.AddCommand(newCmdAndroidNetIConnectivityManager_GetNetworkWatchlistConfigHash())
+	cmd.AddCommand(newCmdAndroidNetIConnectivityManager_GetConnectionOwnerUid())
+	cmd.AddCommand(newCmdAndroidNetIConnectivityManager_RegisterConnectivityDiagnosticsCallback())
+	cmd.AddCommand(newCmdAndroidNetIConnectivityManager_UnregisterConnectivityDiagnosticsCallback())
+	cmd.AddCommand(newCmdAndroidNetIConnectivityManager_StartOrGetTestNetworkService())
+	cmd.AddCommand(newCmdAndroidNetIConnectivityManager_SimulateDataStall())
+	cmd.AddCommand(newCmdAndroidNetIConnectivityManager_SystemReady())
+	cmd.AddCommand(newCmdAndroidNetIConnectivityManager_RegisterNetworkActivityListener())
+	cmd.AddCommand(newCmdAndroidNetIConnectivityManager_UnregisterNetworkActivityListener())
+	cmd.AddCommand(newCmdAndroidNetIConnectivityManager_IsDefaultNetworkActive())
+	cmd.AddCommand(newCmdAndroidNetIConnectivityManager_RegisterQosSocketCallback())
+	cmd.AddCommand(newCmdAndroidNetIConnectivityManager_UnregisterQosCallback())
+	cmd.AddCommand(newCmdAndroidNetIConnectivityManager_SetOemNetworkPreference())
+	cmd.AddCommand(newCmdAndroidNetIConnectivityManager_SetProfileNetworkPreferences())
+	cmd.AddCommand(newCmdAndroidNetIConnectivityManager_GetRestrictBackgroundStatusByCaller())
+	cmd.AddCommand(newCmdAndroidNetIConnectivityManager_OfferNetwork())
+	cmd.AddCommand(newCmdAndroidNetIConnectivityManager_UnofferNetwork())
+	cmd.AddCommand(newCmdAndroidNetIConnectivityManager_SetTestAllowBadWifiUntil())
+	cmd.AddCommand(newCmdAndroidNetIConnectivityManager_SetDataSaverEnabled())
+	cmd.AddCommand(newCmdAndroidNetIConnectivityManager_UpdateMeteredNetworkAllowList())
+	cmd.AddCommand(newCmdAndroidNetIConnectivityManager_UpdateMeteredNetworkDenyList())
+	cmd.AddCommand(newCmdAndroidNetIConnectivityManager_SetUidFirewallRule())
+	cmd.AddCommand(newCmdAndroidNetIConnectivityManager_GetUidFirewallRule())
+	cmd.AddCommand(newCmdAndroidNetIConnectivityManager_SetFirewallChainEnabled())
+	cmd.AddCommand(newCmdAndroidNetIConnectivityManager_GetFirewallChainEnabled())
+	cmd.AddCommand(newCmdAndroidNetIConnectivityManager_ReplaceFirewallChain())
+	cmd.AddCommand(newCmdAndroidNetIConnectivityManager_GetCompanionDeviceManagerProxyService())
+	cmd.AddCommand(newCmdAndroidNetIConnectivityManager_SetVpnNetworkPreference())
+	cmd.AddCommand(newCmdAndroidNetIConnectivityManager_SetTestLowTcpPollingTimerForKeepalive())
+	cmd.AddCommand(newCmdAndroidNetIConnectivityManager_GetRoutingCoordinatorService())
+
+	return cmd
+}
+
+func newCmdAndroidNetIConnectivityManager_GetActiveNetwork() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "get-active-network",
+		Short: "Call GetActiveNetwork() -> Network",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IConnectivityManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewConnectivityManagerProxy(svc)
+
+			result, err := svcProxy.GetActiveNetwork(ctx)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidNetIConnectivityManager_GetActiveNetworkForUid() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "get-active-network-for-uid",
+		Short: "Call GetActiveNetworkForUid(uid int32, ignoreBlocked bool) -> Network",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IConnectivityManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewConnectivityManagerProxy(svc)
+
+			flagUid, err := cmd.Flags().GetInt32("uid")
+			if err != nil {
+				return fmt.Errorf("reading flag uid: %w", err)
+			}
+
+			flagIgnoreBlocked, err := cmd.Flags().GetBool("ignoreBlocked")
+			if err != nil {
+				return fmt.Errorf("reading flag ignoreBlocked: %w", err)
+			}
+
+			result, err := svcProxy.GetActiveNetworkForUid(ctx, flagUid, flagIgnoreBlocked)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("uid", 0, "uid (int32)")
+	_ = cmd.MarkFlagRequired("uid")
+	cmd.Flags().Bool("ignoreBlocked", false, "ignoreBlocked (bool)")
+	_ = cmd.MarkFlagRequired("ignoreBlocked")
+
+	return cmd
+}
+
+func newCmdAndroidNetIConnectivityManager_GetActiveNetworkInfo() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "get-active-network-info",
+		Short: "Call GetActiveNetworkInfo() -> *NetworkInfo",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IConnectivityManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewConnectivityManagerProxy(svc)
+
+			_, err = svcProxy.GetActiveNetworkInfo(ctx)
+			present := errors.Is(err, parcel.ErrIncompleteResult)
+			if err != nil && !present {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("present", present)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidNetIConnectivityManager_GetActiveNetworkInfoForUid() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "get-active-network-info-for-uid",
+		Short: "Call GetActiveNetworkInfoForUid(uid int32, ignoreBlocked bool) -> *NetworkInfo",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IConnectivityManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewConnectivityManagerProxy(svc)
+
+			flagUid, err := cmd.Flags().GetInt32("uid")
+			if err != nil {
+				return fmt.Errorf("reading flag uid: %w", err)
+			}
+
+			flagIgnoreBlocked, err := cmd.Flags().GetBool("ignoreBlocked")
+			if err != nil {
+				return fmt.Errorf("reading flag ignoreBlocked: %w", err)
+			}
+
+			_, err = svcProxy.GetActiveNetworkInfoForUid(ctx, flagUid, flagIgnoreBlocked)
+			present := errors.Is(err, parcel.ErrIncompleteResult)
+			if err != nil && !present {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("present", present)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("uid", 0, "uid (int32)")
+	_ = cmd.MarkFlagRequired("uid")
+	cmd.Flags().Bool("ignoreBlocked", false, "ignoreBlocked (bool)")
+	_ = cmd.MarkFlagRequired("ignoreBlocked")
+
+	return cmd
+}
+
+func newCmdAndroidNetIConnectivityManager_GetNetworkInfo() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "get-network-info",
+		Short: "Call GetNetworkInfo(networkType int32) -> *NetworkInfo",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IConnectivityManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewConnectivityManagerProxy(svc)
+
+			flagNetworkType, err := cmd.Flags().GetInt32("networkType")
+			if err != nil {
+				return fmt.Errorf("reading flag networkType: %w", err)
+			}
+
+			_, err = svcProxy.GetNetworkInfo(ctx, flagNetworkType)
+			present := errors.Is(err, parcel.ErrIncompleteResult)
+			if err != nil && !present {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("present", present)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("networkType", 0, "networkType (int32)")
+	_ = cmd.MarkFlagRequired("networkType")
+
+	return cmd
+}
+
+func newCmdAndroidNetIConnectivityManager_GetNetworkInfoForUid() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "get-network-info-for-uid",
+		Short: "Call GetNetworkInfoForUid(network Network, uid int32, ignoreBlocked bool) -> *NetworkInfo",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IConnectivityManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewConnectivityManagerProxy(svc)
+
+			var flagNetwork net.Network
+
+			flagUid, err := cmd.Flags().GetInt32("uid")
+			if err != nil {
+				return fmt.Errorf("reading flag uid: %w", err)
+			}
+
+			flagIgnoreBlocked, err := cmd.Flags().GetBool("ignoreBlocked")
+			if err != nil {
+				return fmt.Errorf("reading flag ignoreBlocked: %w", err)
+			}
+
+			_, err = svcProxy.GetNetworkInfoForUid(ctx, flagNetwork, flagUid, flagIgnoreBlocked)
+			present := errors.Is(err, parcel.ErrIncompleteResult)
+			if err != nil && !present {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("present", present)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("uid", 0, "uid (int32)")
+	_ = cmd.MarkFlagRequired("uid")
+	cmd.Flags().Bool("ignoreBlocked", false, "ignoreBlocked (bool)")
+	_ = cmd.MarkFlagRequired("ignoreBlocked")
+
+	return cmd
+}
+
+func newCmdAndroidNetIConnectivityManager_GetAllNetworkInfo() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "get-all-network-info",
+		Short: "Call GetAllNetworkInfo() -> []NetworkInfo",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IConnectivityManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewConnectivityManagerProxy(svc)
+
+			result, err := svcProxy.GetAllNetworkInfo(ctx)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidNetIConnectivityManager_GetNetworkForType() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "get-network-for-type",
+		Short: "Call GetNetworkForType(networkType int32) -> Network",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IConnectivityManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewConnectivityManagerProxy(svc)
+
+			flagNetworkType, err := cmd.Flags().GetInt32("networkType")
+			if err != nil {
+				return fmt.Errorf("reading flag networkType: %w", err)
+			}
+
+			result, err := svcProxy.GetNetworkForType(ctx, flagNetworkType)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("networkType", 0, "networkType (int32)")
+	_ = cmd.MarkFlagRequired("networkType")
+
+	return cmd
+}
+
+func newCmdAndroidNetIConnectivityManager_GetAllNetworks() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "get-all-networks",
+		Short: "Call GetAllNetworks() -> []Network",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IConnectivityManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewConnectivityManagerProxy(svc)
+
+			result, err := svcProxy.GetAllNetworks(ctx)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidNetIConnectivityManager_GetDefaultNetworkCapabilitiesForUser() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "get-default-network-capabilities-for-user",
+		Short: "Call GetDefaultNetworkCapabilitiesForUser(callingPackageName string, callingAttributionTag string) -> []NetworkCapabilities",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IConnectivityManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewConnectivityManagerProxy(svc)
+
+			flagCallingPackageName, err := cmd.Flags().GetString("callingPackageName")
+			if err != nil {
+				return fmt.Errorf("reading flag callingPackageName: %w", err)
+			}
+
+			flagCallingAttributionTag, err := cmd.Flags().GetString("callingAttributionTag")
+			if err != nil {
+				return fmt.Errorf("reading flag callingAttributionTag: %w", err)
+			}
+
+			result, err := svcProxy.GetDefaultNetworkCapabilitiesForUser(ctx, flagCallingPackageName, flagCallingAttributionTag)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callingPackageName", "", "callingPackageName (string)")
+	_ = cmd.MarkFlagRequired("callingPackageName")
+	cmd.Flags().String("callingAttributionTag", "", "callingAttributionTag (string)")
+	_ = cmd.MarkFlagRequired("callingAttributionTag")
+
+	return cmd
+}
+
+func newCmdAndroidNetIConnectivityManager_IsNetworkSupported() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "is-network-supported",
+		Short: "Call IsNetworkSupported(networkType int32) -> bool",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IConnectivityManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewConnectivityManagerProxy(svc)
+
+			flagNetworkType, err := cmd.Flags().GetInt32("networkType")
+			if err != nil {
+				return fmt.Errorf("reading flag networkType: %w", err)
+			}
+
+			result, err := svcProxy.IsNetworkSupported(ctx, flagNetworkType)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("networkType", 0, "networkType (int32)")
+	_ = cmd.MarkFlagRequired("networkType")
+
+	return cmd
+}
+
+func newCmdAndroidNetIConnectivityManager_GetActiveLinkProperties() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "get-active-link-properties",
+		Short: "Call GetActiveLinkProperties() -> *LinkProperties",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IConnectivityManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewConnectivityManagerProxy(svc)
+
+			_, err = svcProxy.GetActiveLinkProperties(ctx)
+			present := errors.Is(err, parcel.ErrIncompleteResult)
+			if err != nil && !present {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("present", present)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidNetIConnectivityManager_GetLinkPropertiesForType() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "get-link-properties-for-type",
+		Short: "Call GetLinkPropertiesForType(networkType int32) -> *LinkProperties",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IConnectivityManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewConnectivityManagerProxy(svc)
+
+			flagNetworkType, err := cmd.Flags().GetInt32("networkType")
+			if err != nil {
+				return fmt.Errorf("reading flag networkType: %w", err)
+			}
+
+			_, err = svcProxy.GetLinkPropertiesForType(ctx, flagNetworkType)
+			present := errors.Is(err, parcel.ErrIncompleteResult)
+			if err != nil && !present {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("present", present)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("networkType", 0, "networkType (int32)")
+	_ = cmd.MarkFlagRequired("networkType")
+
+	return cmd
+}
+
+func newCmdAndroidNetIConnectivityManager_GetLinkProperties() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "get-link-properties",
+		Short: "Call GetLinkProperties(network Network) -> *LinkProperties",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IConnectivityManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewConnectivityManagerProxy(svc)
+
+			var flagNetwork net.Network
+
+			_, err = svcProxy.GetLinkProperties(ctx, flagNetwork)
+			present := errors.Is(err, parcel.ErrIncompleteResult)
+			if err != nil && !present {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("present", present)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidNetIConnectivityManager_GetRedactedLinkPropertiesForPackage() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "get-redacted-link-properties-for-package",
+		Short: "Call GetRedactedLinkPropertiesForPackage(lp *LinkProperties, uid int32, packageName string, callingAttributionTag string) -> *LinkProperties",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IConnectivityManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewConnectivityManagerProxy(svc)
+
+			var flagLp *net.LinkProperties
+			flagUid, err := cmd.Flags().GetInt32("uid")
+			if err != nil {
+				return fmt.Errorf("reading flag uid: %w", err)
+			}
+
+			flagPackageName, err := cmd.Flags().GetString("packageName")
+			if err != nil {
+				return fmt.Errorf("reading flag packageName: %w", err)
+			}
+
+			flagCallingAttributionTag, err := cmd.Flags().GetString("callingAttributionTag")
+			if err != nil {
+				return fmt.Errorf("reading flag callingAttributionTag: %w", err)
+			}
+
+			_, err = svcProxy.GetRedactedLinkPropertiesForPackage(ctx, flagLp, flagUid, flagPackageName, flagCallingAttributionTag)
+			present := errors.Is(err, parcel.ErrIncompleteResult)
+			if err != nil && !present {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("present", present)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("uid", 0, "uid (int32)")
+	_ = cmd.MarkFlagRequired("uid")
+	cmd.Flags().String("packageName", "", "packageName (string)")
+	_ = cmd.MarkFlagRequired("packageName")
+	cmd.Flags().String("callingAttributionTag", "", "callingAttributionTag (string)")
+	_ = cmd.MarkFlagRequired("callingAttributionTag")
+
+	return cmd
+}
+
+func newCmdAndroidNetIConnectivityManager_GetNetworkCapabilities() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "get-network-capabilities",
+		Short: "Call GetNetworkCapabilities(network Network, callingPackageName string, callingAttributionTag string) -> *NetworkCapabilities",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IConnectivityManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewConnectivityManagerProxy(svc)
+
+			var flagNetwork net.Network
+
+			flagCallingPackageName, err := cmd.Flags().GetString("callingPackageName")
+			if err != nil {
+				return fmt.Errorf("reading flag callingPackageName: %w", err)
+			}
+
+			flagCallingAttributionTag, err := cmd.Flags().GetString("callingAttributionTag")
+			if err != nil {
+				return fmt.Errorf("reading flag callingAttributionTag: %w", err)
+			}
+
+			_, err = svcProxy.GetNetworkCapabilities(ctx, flagNetwork, flagCallingPackageName, flagCallingAttributionTag)
+			present := errors.Is(err, parcel.ErrIncompleteResult)
+			if err != nil && !present {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("present", present)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callingPackageName", "", "callingPackageName (string)")
+	_ = cmd.MarkFlagRequired("callingPackageName")
+	cmd.Flags().String("callingAttributionTag", "", "callingAttributionTag (string)")
+	_ = cmd.MarkFlagRequired("callingAttributionTag")
+
+	return cmd
+}
+
+func newCmdAndroidNetIConnectivityManager_GetRedactedNetworkCapabilitiesForPackage() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "get-redacted-network-capabilities-for-package",
+		Short: "Call GetRedactedNetworkCapabilitiesForPackage(nc *NetworkCapabilities, uid int32, callingPackageName string, callingAttributionTag string) -> *NetworkCapabilities",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IConnectivityManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewConnectivityManagerProxy(svc)
+
+			var flagNc *net.NetworkCapabilities
+			flagUid, err := cmd.Flags().GetInt32("uid")
+			if err != nil {
+				return fmt.Errorf("reading flag uid: %w", err)
+			}
+
+			flagCallingPackageName, err := cmd.Flags().GetString("callingPackageName")
+			if err != nil {
+				return fmt.Errorf("reading flag callingPackageName: %w", err)
+			}
+
+			flagCallingAttributionTag, err := cmd.Flags().GetString("callingAttributionTag")
+			if err != nil {
+				return fmt.Errorf("reading flag callingAttributionTag: %w", err)
+			}
+
+			_, err = svcProxy.GetRedactedNetworkCapabilitiesForPackage(ctx, flagNc, flagUid, flagCallingPackageName, flagCallingAttributionTag)
+			present := errors.Is(err, parcel.ErrIncompleteResult)
+			if err != nil && !present {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("present", present)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("uid", 0, "uid (int32)")
+	_ = cmd.MarkFlagRequired("uid")
+	cmd.Flags().String("callingPackageName", "", "callingPackageName (string)")
+	_ = cmd.MarkFlagRequired("callingPackageName")
+	cmd.Flags().String("callingAttributionTag", "", "callingAttributionTag (string)")
+	_ = cmd.MarkFlagRequired("callingAttributionTag")
+
+	return cmd
+}
+
+func newCmdAndroidNetIConnectivityManager_GetAllNetworkState() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "get-all-network-state",
+		Short: "Call GetAllNetworkState() -> []NetworkState",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IConnectivityManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewConnectivityManagerProxy(svc)
+
+			result, err := svcProxy.GetAllNetworkState(ctx)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidNetIConnectivityManager_GetAllNetworkStateSnapshots() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "get-all-network-state-snapshots",
+		Short: "Call GetAllNetworkStateSnapshots() -> []*NetworkStateSnapshot",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IConnectivityManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewConnectivityManagerProxy(svc)
+
+			result, err := svcProxy.GetAllNetworkStateSnapshots(ctx)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidNetIConnectivityManager_IsActiveNetworkMetered() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "is-active-network-metered",
+		Short: "Call IsActiveNetworkMetered() -> bool",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IConnectivityManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewConnectivityManagerProxy(svc)
+
+			result, err := svcProxy.IsActiveNetworkMetered(ctx)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidNetIConnectivityManager_RequestRouteToHostAddress() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "request-route-to-host-address",
+		Short: "Call RequestRouteToHostAddress(networkType int32, hostAddress []byte, callingPackageName string, callingAttributionTag string) -> bool",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IConnectivityManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewConnectivityManagerProxy(svc)
+
+			flagNetworkType, err := cmd.Flags().GetInt32("networkType")
+			if err != nil {
+				return fmt.Errorf("reading flag networkType: %w", err)
+			}
+
+			flagHostAddressHex, err := cmd.Flags().GetString("hostAddress")
+			if err != nil {
+				return fmt.Errorf("reading flag hostAddress: %w", err)
+			}
+			flagHostAddress, err := hex.DecodeString(flagHostAddressHex)
+			if err != nil {
+				return fmt.Errorf("invalid hex for hostAddress: %w", err)
+			}
+
+			flagCallingPackageName, err := cmd.Flags().GetString("callingPackageName")
+			if err != nil {
+				return fmt.Errorf("reading flag callingPackageName: %w", err)
+			}
+
+			flagCallingAttributionTag, err := cmd.Flags().GetString("callingAttributionTag")
+			if err != nil {
+				return fmt.Errorf("reading flag callingAttributionTag: %w", err)
+			}
+
+			result, err := svcProxy.RequestRouteToHostAddress(ctx, flagNetworkType, flagHostAddress, flagCallingPackageName, flagCallingAttributionTag)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("networkType", 0, "networkType (int32)")
+	_ = cmd.MarkFlagRequired("networkType")
+	cmd.Flags().String("hostAddress", "", "hostAddress (hex bytes)")
+	_ = cmd.MarkFlagRequired("hostAddress")
+	cmd.Flags().String("callingPackageName", "", "callingPackageName (string)")
+	_ = cmd.MarkFlagRequired("callingPackageName")
+	cmd.Flags().String("callingAttributionTag", "", "callingAttributionTag (string)")
+	_ = cmd.MarkFlagRequired("callingAttributionTag")
+
+	return cmd
+}
+
+func newCmdAndroidNetIConnectivityManager_GetLastTetherError() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "get-last-tether-error",
+		Short: "Call GetLastTetherError(iface string) -> int32",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IConnectivityManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewConnectivityManagerProxy(svc)
+
+			flagIface, err := cmd.Flags().GetString("iface")
+			if err != nil {
+				return fmt.Errorf("reading flag iface: %w", err)
+			}
+
+			result, err := svcProxy.GetLastTetherError(ctx, flagIface)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("iface", "", "iface (string)")
+	_ = cmd.MarkFlagRequired("iface")
+
+	return cmd
+}
+
+func newCmdAndroidNetIConnectivityManager_GetTetherableIfaces() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "get-tetherable-ifaces",
+		Short: "Call GetTetherableIfaces() -> []string",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IConnectivityManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewConnectivityManagerProxy(svc)
+
+			result, err := svcProxy.GetTetherableIfaces(ctx)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidNetIConnectivityManager_GetTetheredIfaces() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "get-tethered-ifaces",
+		Short: "Call GetTetheredIfaces() -> []string",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IConnectivityManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewConnectivityManagerProxy(svc)
+
+			result, err := svcProxy.GetTetheredIfaces(ctx)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidNetIConnectivityManager_GetTetheringErroredIfaces() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "get-tethering-errored-ifaces",
+		Short: "Call GetTetheringErroredIfaces() -> []string",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IConnectivityManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewConnectivityManagerProxy(svc)
+
+			result, err := svcProxy.GetTetheringErroredIfaces(ctx)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidNetIConnectivityManager_GetTetherableUsbRegexs() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "get-tetherable-usb-regexs",
+		Short: "Call GetTetherableUsbRegexs() -> []string",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IConnectivityManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewConnectivityManagerProxy(svc)
+
+			result, err := svcProxy.GetTetherableUsbRegexs(ctx)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidNetIConnectivityManager_GetTetherableWifiRegexs() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "get-tetherable-wifi-regexs",
+		Short: "Call GetTetherableWifiRegexs() -> []string",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IConnectivityManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewConnectivityManagerProxy(svc)
+
+			result, err := svcProxy.GetTetherableWifiRegexs(ctx)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidNetIConnectivityManager_ReportInetCondition() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "report-inet-condition",
+		Short: "Call ReportInetCondition(networkType int32, percentage int32)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IConnectivityManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewConnectivityManagerProxy(svc)
+
+			flagNetworkType, err := cmd.Flags().GetInt32("networkType")
+			if err != nil {
+				return fmt.Errorf("reading flag networkType: %w", err)
+			}
+
+			flagPercentage, err := cmd.Flags().GetInt32("percentage")
+			if err != nil {
+				return fmt.Errorf("reading flag percentage: %w", err)
+			}
+
+			err = svcProxy.ReportInetCondition(ctx, flagNetworkType, flagPercentage)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("networkType", 0, "networkType (int32)")
+	_ = cmd.MarkFlagRequired("networkType")
+	cmd.Flags().Int32("percentage", 0, "percentage (int32)")
+	_ = cmd.MarkFlagRequired("percentage")
+
+	return cmd
+}
+
+func newCmdAndroidNetIConnectivityManager_ReportNetworkConnectivity() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "report-network-connectivity",
+		Short: "Call ReportNetworkConnectivity(network Network, hasConnectivity bool)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IConnectivityManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewConnectivityManagerProxy(svc)
+
+			var flagNetwork net.Network
+
+			flagHasConnectivity, err := cmd.Flags().GetBool("hasConnectivity")
+			if err != nil {
+				return fmt.Errorf("reading flag hasConnectivity: %w", err)
+			}
+
+			err = svcProxy.ReportNetworkConnectivity(ctx, flagNetwork, flagHasConnectivity)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Bool("hasConnectivity", false, "hasConnectivity (bool)")
+	_ = cmd.MarkFlagRequired("hasConnectivity")
+
+	return cmd
+}
+
+func newCmdAndroidNetIConnectivityManager_GetGlobalProxy() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "get-global-proxy",
+		Short: "Call GetGlobalProxy() -> *ProxyInfo",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IConnectivityManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewConnectivityManagerProxy(svc)
+
+			_, err = svcProxy.GetGlobalProxy(ctx)
+			present := errors.Is(err, parcel.ErrIncompleteResult)
+			if err != nil && !present {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("present", present)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidNetIConnectivityManager_SetGlobalProxy() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-global-proxy",
+		Short: "Call SetGlobalProxy(p_ *ProxyInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IConnectivityManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewConnectivityManagerProxy(svc)
+
+			var flagP_ *net.ProxyInfo
+			err = svcProxy.SetGlobalProxy(ctx, flagP_)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidNetIConnectivityManager_GetProxyForNetwork() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "get-proxy-for-network",
+		Short: "Call GetProxyForNetwork(nework Network) -> *ProxyInfo",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IConnectivityManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewConnectivityManagerProxy(svc)
+
+			var flagNework net.Network
+
+			_, err = svcProxy.GetProxyForNetwork(ctx, flagNework)
+			present := errors.Is(err, parcel.ErrIncompleteResult)
+			if err != nil && !present {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("present", present)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidNetIConnectivityManager_SetRequireVpnForUids() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-require-vpn-for-uids",
+		Short: "Call SetRequireVpnForUids(requireVpn bool, ranges []UidRange)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IConnectivityManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewConnectivityManagerProxy(svc)
+
+			flagRequireVpn, err := cmd.Flags().GetBool("requireVpn")
+			if err != nil {
+				return fmt.Errorf("reading flag requireVpn: %w", err)
+			}
+
+			flagRangesJSON, err := cmd.Flags().GetString("ranges")
+			if err != nil {
+				return fmt.Errorf("reading flag ranges: %w", err)
+			}
+			var flagRanges []net.UidRange
+			if flagRangesJSON != "" {
+				if err := json.Unmarshal([]byte(flagRangesJSON), &flagRanges); err != nil {
+					return fmt.Errorf("invalid JSON for ranges: %w", err)
+				}
+			}
+
+			err = svcProxy.SetRequireVpnForUids(ctx, flagRequireVpn, flagRanges)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Bool("requireVpn", false, "requireVpn (bool)")
+	_ = cmd.MarkFlagRequired("requireVpn")
+	cmd.Flags().String("ranges", "", "ranges (JSON []UidRange)")
+	_ = cmd.MarkFlagRequired("ranges")
+
+	return cmd
+}
+
+func newCmdAndroidNetIConnectivityManager_SetLegacyLockdownVpnEnabled() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-legacy-lockdown-vpn-enabled",
+		Short: "Call SetLegacyLockdownVpnEnabled(enabled bool)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IConnectivityManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewConnectivityManagerProxy(svc)
+
+			flagEnabled, err := cmd.Flags().GetBool("enabled")
+			if err != nil {
+				return fmt.Errorf("reading flag enabled: %w", err)
+			}
+
+			err = svcProxy.SetLegacyLockdownVpnEnabled(ctx, flagEnabled)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Bool("enabled", false, "enabled (bool)")
+	_ = cmd.MarkFlagRequired("enabled")
+
+	return cmd
+}
+
+func newCmdAndroidNetIConnectivityManager_SetProvisioningNotificationVisible() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-provisioning-notification-visible",
+		Short: "Call SetProvisioningNotificationVisible(visible bool, networkType int32, action string)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IConnectivityManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewConnectivityManagerProxy(svc)
+
+			flagVisible, err := cmd.Flags().GetBool("visible")
+			if err != nil {
+				return fmt.Errorf("reading flag visible: %w", err)
+			}
+
+			flagNetworkType, err := cmd.Flags().GetInt32("networkType")
+			if err != nil {
+				return fmt.Errorf("reading flag networkType: %w", err)
+			}
+
+			flagAction, err := cmd.Flags().GetString("action")
+			if err != nil {
+				return fmt.Errorf("reading flag action: %w", err)
+			}
+
+			err = svcProxy.SetProvisioningNotificationVisible(ctx, flagVisible, flagNetworkType, flagAction)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Bool("visible", false, "visible (bool)")
+	_ = cmd.MarkFlagRequired("visible")
+	cmd.Flags().Int32("networkType", 0, "networkType (int32)")
+	_ = cmd.MarkFlagRequired("networkType")
+	cmd.Flags().String("action", "", "action (string)")
+	_ = cmd.MarkFlagRequired("action")
+
+	return cmd
+}
+
+func newCmdAndroidNetIConnectivityManager_SetAirplaneMode() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-airplane-mode",
+		Short: "Call SetAirplaneMode(enable bool)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IConnectivityManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewConnectivityManagerProxy(svc)
+
+			flagEnable, err := cmd.Flags().GetBool("enable")
+			if err != nil {
+				return fmt.Errorf("reading flag enable: %w", err)
+			}
+
+			err = svcProxy.SetAirplaneMode(ctx, flagEnable)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Bool("enable", false, "enable (bool)")
+	_ = cmd.MarkFlagRequired("enable")
+
+	return cmd
+}
+
+func newCmdAndroidNetIConnectivityManager_RequestBandwidthUpdate() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "request-bandwidth-update",
+		Short: "Call RequestBandwidthUpdate(network Network) -> bool",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IConnectivityManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewConnectivityManagerProxy(svc)
+
+			var flagNetwork net.Network
+
+			result, err := svcProxy.RequestBandwidthUpdate(ctx, flagNetwork)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidNetIConnectivityManager_RegisterNetworkProvider() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "register-network-provider",
+		Short: "Call RegisterNetworkProvider(messenger Messenger, name string) -> int32",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IConnectivityManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewConnectivityManagerProxy(svc)
+
+			var flagMessenger types.Messenger
+
+			flagName, err := cmd.Flags().GetString("name")
+			if err != nil {
+				return fmt.Errorf("reading flag name: %w", err)
+			}
+
+			result, err := svcProxy.RegisterNetworkProvider(ctx, flagMessenger, flagName)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("name", "", "name (string)")
+	_ = cmd.MarkFlagRequired("name")
+
+	return cmd
+}
+
+func newCmdAndroidNetIConnectivityManager_UnregisterNetworkProvider() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "unregister-network-provider",
+		Short: "Call UnregisterNetworkProvider(messenger Messenger)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IConnectivityManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewConnectivityManagerProxy(svc)
+
+			var flagMessenger types.Messenger
+
+			err = svcProxy.UnregisterNetworkProvider(ctx, flagMessenger)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidNetIConnectivityManager_DeclareNetworkRequestUnfulfillable() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "declare-network-request-unfulfillable",
+		Short: "Call DeclareNetworkRequestUnfulfillable(request *NetworkRequest)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IConnectivityManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewConnectivityManagerProxy(svc)
+
+			var flagRequest *net.NetworkRequest
+			err = svcProxy.DeclareNetworkRequestUnfulfillable(ctx, flagRequest)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidNetIConnectivityManager_RegisterNetworkAgent() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "register-network-agent",
+		Short: "Call RegisterNetworkAgent(na INetworkAgent, ni *NetworkInfo, lp *LinkProperties, nc *NetworkCapabilities, score NetworkScore, localNetworkConfig *LocalNetworkConfig, config *NetworkAgentConfig, factorySerialNumber int32) -> Network",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IConnectivityManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewConnectivityManagerProxy(svc)
+
+			flagNaName, err := cmd.Flags().GetString("na")
+			if err != nil {
+				return fmt.Errorf("reading flag na: %w", err)
+			}
+			flagNaBinder, err := conn.GetService(ctx, flagNaName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for na: %w", flagNaName, err)
+			}
+			var flagNa net.INetworkAgent = net.NewNetworkAgentProxy(flagNaBinder)
+
+			var flagNi *net.NetworkInfo
+			var flagLp *net.LinkProperties
+			var flagNc *net.NetworkCapabilities
+			var flagScore net.NetworkScore
+
+			var flagLocalNetworkConfig *net.LocalNetworkConfig
+			var flagConfig *net.NetworkAgentConfig
+			flagFactorySerialNumber, err := cmd.Flags().GetInt32("factorySerialNumber")
+			if err != nil {
+				return fmt.Errorf("reading flag factorySerialNumber: %w", err)
+			}
+
+			result, err := svcProxy.RegisterNetworkAgent(ctx, flagNa, flagNi, flagLp, flagNc, flagScore, flagLocalNetworkConfig, flagConfig, flagFactorySerialNumber)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("na", "", "na (service name for INetworkAgent)")
+	_ = cmd.MarkFlagRequired("na")
+	cmd.Flags().Int32("factorySerialNumber", 0, "factorySerialNumber (int32)")
+	_ = cmd.MarkFlagRequired("factorySerialNumber")
+
+	return cmd
+}
+
+func newCmdAndroidNetIConnectivityManager_RequestNetwork() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "request-network",
+		Short: "Call RequestNetwork(uid int32, networkCapabilities *NetworkCapabilities, reqType int32, messenger Messenger, timeoutSec int32, binder_ binder.IBinder, legacy int32, callbackFlags int32, callingPackageName string, callingAttributionTag string) -> *NetworkRequest",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IConnectivityManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewConnectivityManagerProxy(svc)
+
+			flagUid, err := cmd.Flags().GetInt32("uid")
+			if err != nil {
+				return fmt.Errorf("reading flag uid: %w", err)
+			}
+
+			var flagNetworkCapabilities *net.NetworkCapabilities
+			flagReqType, err := cmd.Flags().GetInt32("reqType")
+			if err != nil {
+				return fmt.Errorf("reading flag reqType: %w", err)
+			}
+
+			var flagMessenger types.Messenger
+
+			flagTimeoutSec, err := cmd.Flags().GetInt32("timeoutSec")
+			if err != nil {
+				return fmt.Errorf("reading flag timeoutSec: %w", err)
+			}
+
+			flagBinder_Name, err := cmd.Flags().GetString("binder_")
+			if err != nil {
+				return fmt.Errorf("reading flag binder_: %w", err)
+			}
+			flagBinder_, err := conn.GetService(ctx, flagBinder_Name)
+			if err != nil {
+				return fmt.Errorf("resolving binder %q: %w", flagBinder_Name, err)
+			}
+
+			flagLegacy, err := cmd.Flags().GetInt32("legacy")
+			if err != nil {
+				return fmt.Errorf("reading flag legacy: %w", err)
+			}
+
+			flagCallbackFlags, err := cmd.Flags().GetInt32("callbackFlags")
+			if err != nil {
+				return fmt.Errorf("reading flag callbackFlags: %w", err)
+			}
+
+			flagCallingPackageName, err := cmd.Flags().GetString("callingPackageName")
+			if err != nil {
+				return fmt.Errorf("reading flag callingPackageName: %w", err)
+			}
+
+			flagCallingAttributionTag, err := cmd.Flags().GetString("callingAttributionTag")
+			if err != nil {
+				return fmt.Errorf("reading flag callingAttributionTag: %w", err)
+			}
+
+			_, err = svcProxy.RequestNetwork(ctx, flagUid, flagNetworkCapabilities, flagReqType, flagMessenger, flagTimeoutSec, flagBinder_, flagLegacy, flagCallbackFlags, flagCallingPackageName, flagCallingAttributionTag)
+			present := errors.Is(err, parcel.ErrIncompleteResult)
+			if err != nil && !present {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("present", present)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("uid", 0, "uid (int32)")
+	_ = cmd.MarkFlagRequired("uid")
+	cmd.Flags().Int32("reqType", 0, "reqType (int32)")
+	_ = cmd.MarkFlagRequired("reqType")
+	cmd.Flags().Int32("timeoutSec", 0, "timeoutSec (int32)")
+	_ = cmd.MarkFlagRequired("timeoutSec")
+	cmd.Flags().String("binder_", "", "binder_ (service name)")
+	_ = cmd.MarkFlagRequired("binder_")
+	cmd.Flags().Int32("legacy", 0, "legacy (int32)")
+	_ = cmd.MarkFlagRequired("legacy")
+	cmd.Flags().Int32("callbackFlags", 0, "callbackFlags (int32)")
+	_ = cmd.MarkFlagRequired("callbackFlags")
+	cmd.Flags().String("callingPackageName", "", "callingPackageName (string)")
+	_ = cmd.MarkFlagRequired("callingPackageName")
+	cmd.Flags().String("callingAttributionTag", "", "callingAttributionTag (string)")
+	_ = cmd.MarkFlagRequired("callingAttributionTag")
+
+	return cmd
+}
+
+func newCmdAndroidNetIConnectivityManager_PendingRequestForNetwork() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "pending-request-for-network",
+		Short: "Call PendingRequestForNetwork(networkCapabilities *NetworkCapabilities, operation PendingIntent, callingPackageName string, callingAttributionTag string) -> *NetworkRequest",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IConnectivityManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewConnectivityManagerProxy(svc)
+
+			var flagNetworkCapabilities *net.NetworkCapabilities
+			var flagOperation types2.PendingIntent
+
+			flagCallingPackageName, err := cmd.Flags().GetString("callingPackageName")
+			if err != nil {
+				return fmt.Errorf("reading flag callingPackageName: %w", err)
+			}
+
+			flagCallingAttributionTag, err := cmd.Flags().GetString("callingAttributionTag")
+			if err != nil {
+				return fmt.Errorf("reading flag callingAttributionTag: %w", err)
+			}
+
+			_, err = svcProxy.PendingRequestForNetwork(ctx, flagNetworkCapabilities, flagOperation, flagCallingPackageName, flagCallingAttributionTag)
+			present := errors.Is(err, parcel.ErrIncompleteResult)
+			if err != nil && !present {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("present", present)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callingPackageName", "", "callingPackageName (string)")
+	_ = cmd.MarkFlagRequired("callingPackageName")
+	cmd.Flags().String("callingAttributionTag", "", "callingAttributionTag (string)")
+	_ = cmd.MarkFlagRequired("callingAttributionTag")
+
+	return cmd
+}
+
+func newCmdAndroidNetIConnectivityManager_ReleasePendingNetworkRequest() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "release-pending-network-request",
+		Short: "Call ReleasePendingNetworkRequest(operation PendingIntent)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IConnectivityManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewConnectivityManagerProxy(svc)
+
+			var flagOperation types2.PendingIntent
+
+			err = svcProxy.ReleasePendingNetworkRequest(ctx, flagOperation)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidNetIConnectivityManager_ListenForNetwork() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "listen-for-network",
+		Short: "Call ListenForNetwork(networkCapabilities *NetworkCapabilities, messenger Messenger, binder_ binder.IBinder, callbackFlags int32, callingPackageName string, callingAttributionTag string) -> *NetworkRequest",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IConnectivityManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewConnectivityManagerProxy(svc)
+
+			var flagNetworkCapabilities *net.NetworkCapabilities
+			var flagMessenger types.Messenger
+
+			flagBinder_Name, err := cmd.Flags().GetString("binder_")
+			if err != nil {
+				return fmt.Errorf("reading flag binder_: %w", err)
+			}
+			flagBinder_, err := conn.GetService(ctx, flagBinder_Name)
+			if err != nil {
+				return fmt.Errorf("resolving binder %q: %w", flagBinder_Name, err)
+			}
+
+			flagCallbackFlags, err := cmd.Flags().GetInt32("callbackFlags")
+			if err != nil {
+				return fmt.Errorf("reading flag callbackFlags: %w", err)
+			}
+
+			flagCallingPackageName, err := cmd.Flags().GetString("callingPackageName")
+			if err != nil {
+				return fmt.Errorf("reading flag callingPackageName: %w", err)
+			}
+
+			flagCallingAttributionTag, err := cmd.Flags().GetString("callingAttributionTag")
+			if err != nil {
+				return fmt.Errorf("reading flag callingAttributionTag: %w", err)
+			}
+
+			_, err = svcProxy.ListenForNetwork(ctx, flagNetworkCapabilities, flagMessenger, flagBinder_, flagCallbackFlags, flagCallingPackageName, flagCallingAttributionTag)
+			present := errors.Is(err, parcel.ErrIncompleteResult)
+			if err != nil && !present {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("present", present)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("binder_", "", "binder_ (service name)")
+	_ = cmd.MarkFlagRequired("binder_")
+	cmd.Flags().Int32("callbackFlags", 0, "callbackFlags (int32)")
+	_ = cmd.MarkFlagRequired("callbackFlags")
+	cmd.Flags().String("callingPackageName", "", "callingPackageName (string)")
+	_ = cmd.MarkFlagRequired("callingPackageName")
+	cmd.Flags().String("callingAttributionTag", "", "callingAttributionTag (string)")
+	_ = cmd.MarkFlagRequired("callingAttributionTag")
+
+	return cmd
+}
+
+func newCmdAndroidNetIConnectivityManager_PendingListenForNetwork() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "pending-listen-for-network",
+		Short: "Call PendingListenForNetwork(networkCapabilities *NetworkCapabilities, operation PendingIntent, callingPackageName string, callingAttributionTag string)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IConnectivityManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewConnectivityManagerProxy(svc)
+
+			var flagNetworkCapabilities *net.NetworkCapabilities
+			var flagOperation types2.PendingIntent
+
+			flagCallingPackageName, err := cmd.Flags().GetString("callingPackageName")
+			if err != nil {
+				return fmt.Errorf("reading flag callingPackageName: %w", err)
+			}
+
+			flagCallingAttributionTag, err := cmd.Flags().GetString("callingAttributionTag")
+			if err != nil {
+				return fmt.Errorf("reading flag callingAttributionTag: %w", err)
+			}
+
+			err = svcProxy.PendingListenForNetwork(ctx, flagNetworkCapabilities, flagOperation, flagCallingPackageName, flagCallingAttributionTag)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callingPackageName", "", "callingPackageName (string)")
+	_ = cmd.MarkFlagRequired("callingPackageName")
+	cmd.Flags().String("callingAttributionTag", "", "callingAttributionTag (string)")
+	_ = cmd.MarkFlagRequired("callingAttributionTag")
+
+	return cmd
+}
+
+func newCmdAndroidNetIConnectivityManager_ReleaseNetworkRequest() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "release-network-request",
+		Short: "Call ReleaseNetworkRequest(networkRequest *NetworkRequest)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IConnectivityManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewConnectivityManagerProxy(svc)
+
+			var flagNetworkRequest *net.NetworkRequest
+			err = svcProxy.ReleaseNetworkRequest(ctx, flagNetworkRequest)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidNetIConnectivityManager_SetAcceptUnvalidated() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-accept-unvalidated",
+		Short: "Call SetAcceptUnvalidated(network Network, accept bool, always bool)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IConnectivityManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewConnectivityManagerProxy(svc)
+
+			var flagNetwork net.Network
+
+			flagAccept, err := cmd.Flags().GetBool("accept")
+			if err != nil {
+				return fmt.Errorf("reading flag accept: %w", err)
+			}
+
+			flagAlways, err := cmd.Flags().GetBool("always")
+			if err != nil {
+				return fmt.Errorf("reading flag always: %w", err)
+			}
+
+			err = svcProxy.SetAcceptUnvalidated(ctx, flagNetwork, flagAccept, flagAlways)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Bool("accept", false, "accept (bool)")
+	_ = cmd.MarkFlagRequired("accept")
+	cmd.Flags().Bool("always", false, "always (bool)")
+	_ = cmd.MarkFlagRequired("always")
+
+	return cmd
+}
+
+func newCmdAndroidNetIConnectivityManager_SetAcceptPartialConnectivity() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-accept-partial-connectivity",
+		Short: "Call SetAcceptPartialConnectivity(network Network, accept bool, always bool)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IConnectivityManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewConnectivityManagerProxy(svc)
+
+			var flagNetwork net.Network
+
+			flagAccept, err := cmd.Flags().GetBool("accept")
+			if err != nil {
+				return fmt.Errorf("reading flag accept: %w", err)
+			}
+
+			flagAlways, err := cmd.Flags().GetBool("always")
+			if err != nil {
+				return fmt.Errorf("reading flag always: %w", err)
+			}
+
+			err = svcProxy.SetAcceptPartialConnectivity(ctx, flagNetwork, flagAccept, flagAlways)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Bool("accept", false, "accept (bool)")
+	_ = cmd.MarkFlagRequired("accept")
+	cmd.Flags().Bool("always", false, "always (bool)")
+	_ = cmd.MarkFlagRequired("always")
+
+	return cmd
+}
+
+func newCmdAndroidNetIConnectivityManager_SetAvoidUnvalidated() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-avoid-unvalidated",
+		Short: "Call SetAvoidUnvalidated(network Network)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IConnectivityManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewConnectivityManagerProxy(svc)
+
+			var flagNetwork net.Network
+
+			err = svcProxy.SetAvoidUnvalidated(ctx, flagNetwork)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidNetIConnectivityManager_StartCaptivePortalApp() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "start-captive-portal-app",
+		Short: "Call StartCaptivePortalApp(network Network)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IConnectivityManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewConnectivityManagerProxy(svc)
+
+			var flagNetwork net.Network
+
+			err = svcProxy.StartCaptivePortalApp(ctx, flagNetwork)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidNetIConnectivityManager_StartCaptivePortalAppInternal() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "start-captive-portal-app-internal",
+		Short: "Call StartCaptivePortalAppInternal(network Network, appExtras Bundle)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IConnectivityManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewConnectivityManagerProxy(svc)
+
+			var flagNetwork net.Network
+
+			var flagAppExtras types.Bundle
+
+			err = svcProxy.StartCaptivePortalAppInternal(ctx, flagNetwork, flagAppExtras)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidNetIConnectivityManager_ShouldAvoidBadWifi() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "should-avoid-bad-wifi",
+		Short: "Call ShouldAvoidBadWifi() -> bool",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IConnectivityManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewConnectivityManagerProxy(svc)
+
+			result, err := svcProxy.ShouldAvoidBadWifi(ctx)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidNetIConnectivityManager_GetMultipathPreference() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "get-multipath-preference",
+		Short: "Call GetMultipathPreference(Network Network) -> int32",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IConnectivityManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewConnectivityManagerProxy(svc)
+
+			var flagNetwork net.Network
+
+			result, err := svcProxy.GetMultipathPreference(ctx, flagNetwork)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidNetIConnectivityManager_GetDefaultRequest() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "get-default-request",
+		Short: "Call GetDefaultRequest() -> *NetworkRequest",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IConnectivityManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewConnectivityManagerProxy(svc)
+
+			_, err = svcProxy.GetDefaultRequest(ctx)
+			present := errors.Is(err, parcel.ErrIncompleteResult)
+			if err != nil && !present {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("present", present)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidNetIConnectivityManager_GetRestoreDefaultNetworkDelay() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "get-restore-default-network-delay",
+		Short: "Call GetRestoreDefaultNetworkDelay(networkType int32) -> int32",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IConnectivityManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewConnectivityManagerProxy(svc)
+
+			flagNetworkType, err := cmd.Flags().GetInt32("networkType")
+			if err != nil {
+				return fmt.Errorf("reading flag networkType: %w", err)
+			}
+
+			result, err := svcProxy.GetRestoreDefaultNetworkDelay(ctx, flagNetworkType)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("networkType", 0, "networkType (int32)")
+	_ = cmd.MarkFlagRequired("networkType")
+
+	return cmd
+}
+
+func newCmdAndroidNetIConnectivityManager_FactoryReset() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "factory-reset",
+		Short: "Call FactoryReset()",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IConnectivityManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewConnectivityManagerProxy(svc)
+
+			err = svcProxy.FactoryReset(ctx)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidNetIConnectivityManager_StartNattKeepalive() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "start-natt-keepalive",
+		Short: "Call StartNattKeepalive(network Network, intervalSeconds int32, cb ISocketKeepaliveCallback, srcAddr string, srcPort int32, dstAddr string)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IConnectivityManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewConnectivityManagerProxy(svc)
+
+			var flagNetwork net.Network
+
+			flagIntervalSeconds, err := cmd.Flags().GetInt32("intervalSeconds")
+			if err != nil {
+				return fmt.Errorf("reading flag intervalSeconds: %w", err)
+			}
+
+			flagCbName, err := cmd.Flags().GetString("cb")
+			if err != nil {
+				return fmt.Errorf("reading flag cb: %w", err)
+			}
+			flagCbBinder, err := conn.GetService(ctx, flagCbName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for cb: %w", flagCbName, err)
+			}
+			var flagCb net.ISocketKeepaliveCallback = net.NewSocketKeepaliveCallbackProxy(flagCbBinder)
+
+			flagSrcAddr, err := cmd.Flags().GetString("srcAddr")
+			if err != nil {
+				return fmt.Errorf("reading flag srcAddr: %w", err)
+			}
+
+			flagSrcPort, err := cmd.Flags().GetInt32("srcPort")
+			if err != nil {
+				return fmt.Errorf("reading flag srcPort: %w", err)
+			}
+
+			flagDstAddr, err := cmd.Flags().GetString("dstAddr")
+			if err != nil {
+				return fmt.Errorf("reading flag dstAddr: %w", err)
+			}
+
+			err = svcProxy.StartNattKeepalive(ctx, flagNetwork, flagIntervalSeconds, flagCb, flagSrcAddr, flagSrcPort, flagDstAddr)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("intervalSeconds", 0, "intervalSeconds (int32)")
+	_ = cmd.MarkFlagRequired("intervalSeconds")
+	cmd.Flags().String("cb", "", "cb (service name for ISocketKeepaliveCallback)")
+	_ = cmd.MarkFlagRequired("cb")
+	cmd.Flags().String("srcAddr", "", "srcAddr (string)")
+	_ = cmd.MarkFlagRequired("srcAddr")
+	cmd.Flags().Int32("srcPort", 0, "srcPort (int32)")
+	_ = cmd.MarkFlagRequired("srcPort")
+	cmd.Flags().String("dstAddr", "", "dstAddr (string)")
+	_ = cmd.MarkFlagRequired("dstAddr")
+
+	return cmd
+}
+
+func newCmdAndroidNetIConnectivityManager_StartNattKeepaliveWithFd() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "start-natt-keepalive-with-fd",
+		Short: "Call StartNattKeepaliveWithFd(network Network, pfd int32, resourceId int32, intervalSeconds int32, cb ISocketKeepaliveCallback, srcAddr string, dstAddr string, automaticOnOffKeepalives bool, underpinnedNetwork Network)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IConnectivityManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewConnectivityManagerProxy(svc)
+
+			var flagNetwork net.Network
+
+			flagPfd, err := cmd.Flags().GetInt32("pfd")
+			if err != nil {
+				return fmt.Errorf("reading flag pfd: %w", err)
+			}
+
+			flagResourceId, err := cmd.Flags().GetInt32("resourceId")
+			if err != nil {
+				return fmt.Errorf("reading flag resourceId: %w", err)
+			}
+
+			flagIntervalSeconds, err := cmd.Flags().GetInt32("intervalSeconds")
+			if err != nil {
+				return fmt.Errorf("reading flag intervalSeconds: %w", err)
+			}
+
+			flagCbName, err := cmd.Flags().GetString("cb")
+			if err != nil {
+				return fmt.Errorf("reading flag cb: %w", err)
+			}
+			flagCbBinder, err := conn.GetService(ctx, flagCbName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for cb: %w", flagCbName, err)
+			}
+			var flagCb net.ISocketKeepaliveCallback = net.NewSocketKeepaliveCallbackProxy(flagCbBinder)
+
+			flagSrcAddr, err := cmd.Flags().GetString("srcAddr")
+			if err != nil {
+				return fmt.Errorf("reading flag srcAddr: %w", err)
+			}
+
+			flagDstAddr, err := cmd.Flags().GetString("dstAddr")
+			if err != nil {
+				return fmt.Errorf("reading flag dstAddr: %w", err)
+			}
+
+			flagAutomaticOnOffKeepalives, err := cmd.Flags().GetBool("automaticOnOffKeepalives")
+			if err != nil {
+				return fmt.Errorf("reading flag automaticOnOffKeepalives: %w", err)
+			}
+
+			var flagUnderpinnedNetwork net.Network
+
+			err = svcProxy.StartNattKeepaliveWithFd(ctx, flagNetwork, flagPfd, flagResourceId, flagIntervalSeconds, flagCb, flagSrcAddr, flagDstAddr, flagAutomaticOnOffKeepalives, flagUnderpinnedNetwork)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("pfd", 0, "pfd (int32)")
+	_ = cmd.MarkFlagRequired("pfd")
+	cmd.Flags().Int32("resourceId", 0, "resourceId (int32)")
+	_ = cmd.MarkFlagRequired("resourceId")
+	cmd.Flags().Int32("intervalSeconds", 0, "intervalSeconds (int32)")
+	_ = cmd.MarkFlagRequired("intervalSeconds")
+	cmd.Flags().String("cb", "", "cb (service name for ISocketKeepaliveCallback)")
+	_ = cmd.MarkFlagRequired("cb")
+	cmd.Flags().String("srcAddr", "", "srcAddr (string)")
+	_ = cmd.MarkFlagRequired("srcAddr")
+	cmd.Flags().String("dstAddr", "", "dstAddr (string)")
+	_ = cmd.MarkFlagRequired("dstAddr")
+	cmd.Flags().Bool("automaticOnOffKeepalives", false, "automaticOnOffKeepalives (bool)")
+	_ = cmd.MarkFlagRequired("automaticOnOffKeepalives")
+
+	return cmd
+}
+
+func newCmdAndroidNetIConnectivityManager_StartTcpKeepalive() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "start-tcp-keepalive",
+		Short: "Call StartTcpKeepalive(network Network, pfd int32, intervalSeconds int32, cb ISocketKeepaliveCallback)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IConnectivityManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewConnectivityManagerProxy(svc)
+
+			var flagNetwork net.Network
+
+			flagPfd, err := cmd.Flags().GetInt32("pfd")
+			if err != nil {
+				return fmt.Errorf("reading flag pfd: %w", err)
+			}
+
+			flagIntervalSeconds, err := cmd.Flags().GetInt32("intervalSeconds")
+			if err != nil {
+				return fmt.Errorf("reading flag intervalSeconds: %w", err)
+			}
+
+			flagCbName, err := cmd.Flags().GetString("cb")
+			if err != nil {
+				return fmt.Errorf("reading flag cb: %w", err)
+			}
+			flagCbBinder, err := conn.GetService(ctx, flagCbName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for cb: %w", flagCbName, err)
+			}
+			var flagCb net.ISocketKeepaliveCallback = net.NewSocketKeepaliveCallbackProxy(flagCbBinder)
+
+			err = svcProxy.StartTcpKeepalive(ctx, flagNetwork, flagPfd, flagIntervalSeconds, flagCb)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("pfd", 0, "pfd (int32)")
+	_ = cmd.MarkFlagRequired("pfd")
+	cmd.Flags().Int32("intervalSeconds", 0, "intervalSeconds (int32)")
+	_ = cmd.MarkFlagRequired("intervalSeconds")
+	cmd.Flags().String("cb", "", "cb (service name for ISocketKeepaliveCallback)")
+	_ = cmd.MarkFlagRequired("cb")
+
+	return cmd
+}
+
+func newCmdAndroidNetIConnectivityManager_StopKeepalive() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "stop-keepalive",
+		Short: "Call StopKeepalive(cb ISocketKeepaliveCallback)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IConnectivityManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewConnectivityManagerProxy(svc)
+
+			flagCbName, err := cmd.Flags().GetString("cb")
+			if err != nil {
+				return fmt.Errorf("reading flag cb: %w", err)
+			}
+			flagCbBinder, err := conn.GetService(ctx, flagCbName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for cb: %w", flagCbName, err)
+			}
+			var flagCb net.ISocketKeepaliveCallback = net.NewSocketKeepaliveCallbackProxy(flagCbBinder)
+
+			err = svcProxy.StopKeepalive(ctx, flagCb)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("cb", "", "cb (service name for ISocketKeepaliveCallback)")
+	_ = cmd.MarkFlagRequired("cb")
+
+	return cmd
+}
+
+func newCmdAndroidNetIConnectivityManager_GetSupportedKeepalives() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "get-supported-keepalives",
+		Short: "Call GetSupportedKeepalives() -> []int32",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IConnectivityManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewConnectivityManagerProxy(svc)
+
+			result, err := svcProxy.GetSupportedKeepalives(ctx)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidNetIConnectivityManager_GetCaptivePortalServerUrl() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "get-captive-portal-server-url",
+		Short: "Call GetCaptivePortalServerUrl() -> string",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IConnectivityManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewConnectivityManagerProxy(svc)
+
+			result, err := svcProxy.GetCaptivePortalServerUrl(ctx)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidNetIConnectivityManager_GetNetworkWatchlistConfigHash() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "get-network-watchlist-config-hash",
+		Short: "Call GetNetworkWatchlistConfigHash() -> []byte",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IConnectivityManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewConnectivityManagerProxy(svc)
+
+			result, err := svcProxy.GetNetworkWatchlistConfigHash(ctx)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidNetIConnectivityManager_GetConnectionOwnerUid() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "get-connection-owner-uid",
+		Short: "Call GetConnectionOwnerUid(connectionInfo *ConnectionInfo) -> int32",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IConnectivityManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewConnectivityManagerProxy(svc)
+
+			var flagConnectionInfo *net.ConnectionInfo
+			result, err := svcProxy.GetConnectionOwnerUid(ctx, flagConnectionInfo)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidNetIConnectivityManager_RegisterConnectivityDiagnosticsCallback() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "register-connectivity-diagnostics-callback",
+		Short: "Call RegisterConnectivityDiagnosticsCallback(callback IConnectivityDiagnosticsCallback, request *NetworkRequest, callingPackageName string)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IConnectivityManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewConnectivityManagerProxy(svc)
+
+			flagCallbackName, err := cmd.Flags().GetString("callback")
+			if err != nil {
+				return fmt.Errorf("reading flag callback: %w", err)
+			}
+			flagCallbackBinder, err := conn.GetService(ctx, flagCallbackName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for callback: %w", flagCallbackName, err)
+			}
+			var flagCallback net.IConnectivityDiagnosticsCallback = net.NewConnectivityDiagnosticsCallbackProxy(flagCallbackBinder)
+
+			var flagRequest *net.NetworkRequest
+			flagCallingPackageName, err := cmd.Flags().GetString("callingPackageName")
+			if err != nil {
+				return fmt.Errorf("reading flag callingPackageName: %w", err)
+			}
+
+			err = svcProxy.RegisterConnectivityDiagnosticsCallback(ctx, flagCallback, flagRequest, flagCallingPackageName)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callback", "", "callback (service name for IConnectivityDiagnosticsCallback)")
+	_ = cmd.MarkFlagRequired("callback")
+	cmd.Flags().String("callingPackageName", "", "callingPackageName (string)")
+	_ = cmd.MarkFlagRequired("callingPackageName")
+
+	return cmd
+}
+
+func newCmdAndroidNetIConnectivityManager_UnregisterConnectivityDiagnosticsCallback() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "unregister-connectivity-diagnostics-callback",
+		Short: "Call UnregisterConnectivityDiagnosticsCallback(callback IConnectivityDiagnosticsCallback)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IConnectivityManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewConnectivityManagerProxy(svc)
+
+			flagCallbackName, err := cmd.Flags().GetString("callback")
+			if err != nil {
+				return fmt.Errorf("reading flag callback: %w", err)
+			}
+			flagCallbackBinder, err := conn.GetService(ctx, flagCallbackName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for callback: %w", flagCallbackName, err)
+			}
+			var flagCallback net.IConnectivityDiagnosticsCallback = net.NewConnectivityDiagnosticsCallbackProxy(flagCallbackBinder)
+
+			err = svcProxy.UnregisterConnectivityDiagnosticsCallback(ctx, flagCallback)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callback", "", "callback (service name for IConnectivityDiagnosticsCallback)")
+	_ = cmd.MarkFlagRequired("callback")
+
+	return cmd
+}
+
+func newCmdAndroidNetIConnectivityManager_StartOrGetTestNetworkService() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "start-or-get-test-network-service",
+		Short: "Call StartOrGetTestNetworkService() -> binder.IBinder",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IConnectivityManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewConnectivityManagerProxy(svc)
+
+			result, err := svcProxy.StartOrGetTestNetworkService(ctx)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidNetIConnectivityManager_SimulateDataStall() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "simulate-data-stall",
+		Short: "Call SimulateDataStall(detectionMethod int32, timestampMillis int64, network Network, extras PersistableBundle)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IConnectivityManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewConnectivityManagerProxy(svc)
+
+			flagDetectionMethod, err := cmd.Flags().GetInt32("detectionMethod")
+			if err != nil {
+				return fmt.Errorf("reading flag detectionMethod: %w", err)
+			}
+
+			flagTimestampMillis, err := cmd.Flags().GetInt64("timestampMillis")
+			if err != nil {
+				return fmt.Errorf("reading flag timestampMillis: %w", err)
+			}
+
+			var flagNetwork net.Network
+
+			var flagExtras types.PersistableBundle
+
+			err = svcProxy.SimulateDataStall(ctx, flagDetectionMethod, flagTimestampMillis, flagNetwork, flagExtras)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("detectionMethod", 0, "detectionMethod (int32)")
+	_ = cmd.MarkFlagRequired("detectionMethod")
+	cmd.Flags().Int64("timestampMillis", 0, "timestampMillis (int64)")
+	_ = cmd.MarkFlagRequired("timestampMillis")
+
+	return cmd
+}
+
+func newCmdAndroidNetIConnectivityManager_SystemReady() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "system-ready",
+		Short: "Call SystemReady()",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IConnectivityManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewConnectivityManagerProxy(svc)
+
+			err = svcProxy.SystemReady(ctx)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidNetIConnectivityManager_RegisterNetworkActivityListener() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "register-network-activity-listener",
+		Short: "Call RegisterNetworkActivityListener(l INetworkActivityListener)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IConnectivityManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewConnectivityManagerProxy(svc)
+
+			flagLName, err := cmd.Flags().GetString("l")
+			if err != nil {
+				return fmt.Errorf("reading flag l: %w", err)
+			}
+			flagLBinder, err := conn.GetService(ctx, flagLName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for l: %w", flagLName, err)
+			}
+			var flagL net.INetworkActivityListener = net.NewNetworkActivityListenerProxy(flagLBinder)
+
+			err = svcProxy.RegisterNetworkActivityListener(ctx, flagL)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("l", "", "l (service name for INetworkActivityListener)")
+	_ = cmd.MarkFlagRequired("l")
+
+	return cmd
+}
+
+func newCmdAndroidNetIConnectivityManager_UnregisterNetworkActivityListener() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "unregister-network-activity-listener",
+		Short: "Call UnregisterNetworkActivityListener(l INetworkActivityListener)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IConnectivityManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewConnectivityManagerProxy(svc)
+
+			flagLName, err := cmd.Flags().GetString("l")
+			if err != nil {
+				return fmt.Errorf("reading flag l: %w", err)
+			}
+			flagLBinder, err := conn.GetService(ctx, flagLName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for l: %w", flagLName, err)
+			}
+			var flagL net.INetworkActivityListener = net.NewNetworkActivityListenerProxy(flagLBinder)
+
+			err = svcProxy.UnregisterNetworkActivityListener(ctx, flagL)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("l", "", "l (service name for INetworkActivityListener)")
+	_ = cmd.MarkFlagRequired("l")
+
+	return cmd
+}
+
+func newCmdAndroidNetIConnectivityManager_IsDefaultNetworkActive() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "is-default-network-active",
+		Short: "Call IsDefaultNetworkActive() -> bool",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IConnectivityManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewConnectivityManagerProxy(svc)
+
+			result, err := svcProxy.IsDefaultNetworkActive(ctx)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidNetIConnectivityManager_RegisterQosSocketCallback() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "register-qos-socket-callback",
+		Short: "Call RegisterQosSocketCallback(socketInfo QosSocketInfo, callback IQosCallback)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IConnectivityManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewConnectivityManagerProxy(svc)
+
+			var flagSocketInfo net.QosSocketInfo
+
+			flagCallbackName, err := cmd.Flags().GetString("callback")
+			if err != nil {
+				return fmt.Errorf("reading flag callback: %w", err)
+			}
+			flagCallbackBinder, err := conn.GetService(ctx, flagCallbackName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for callback: %w", flagCallbackName, err)
+			}
+			var flagCallback net.IQosCallback = net.NewQosCallbackProxy(flagCallbackBinder)
+
+			err = svcProxy.RegisterQosSocketCallback(ctx, flagSocketInfo, flagCallback)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callback", "", "callback (service name for IQosCallback)")
+	_ = cmd.MarkFlagRequired("callback")
+
+	return cmd
+}
+
+func newCmdAndroidNetIConnectivityManager_UnregisterQosCallback() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "unregister-qos-callback",
+		Short: "Call UnregisterQosCallback(callback IQosCallback)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IConnectivityManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewConnectivityManagerProxy(svc)
+
+			flagCallbackName, err := cmd.Flags().GetString("callback")
+			if err != nil {
+				return fmt.Errorf("reading flag callback: %w", err)
+			}
+			flagCallbackBinder, err := conn.GetService(ctx, flagCallbackName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for callback: %w", flagCallbackName, err)
+			}
+			var flagCallback net.IQosCallback = net.NewQosCallbackProxy(flagCallbackBinder)
+
+			err = svcProxy.UnregisterQosCallback(ctx, flagCallback)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callback", "", "callback (service name for IQosCallback)")
+	_ = cmd.MarkFlagRequired("callback")
+
+	return cmd
+}
+
+func newCmdAndroidNetIConnectivityManager_SetOemNetworkPreference() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-oem-network-preference",
+		Short: "Call SetOemNetworkPreference(preference *OemNetworkPreferences, listener IOnCompleteListener)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IConnectivityManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewConnectivityManagerProxy(svc)
+
+			var flagPreference *net.OemNetworkPreferences
+			flagListenerName, err := cmd.Flags().GetString("listener")
+			if err != nil {
+				return fmt.Errorf("reading flag listener: %w", err)
+			}
+			flagListenerBinder, err := conn.GetService(ctx, flagListenerName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for listener: %w", flagListenerName, err)
+			}
+			var flagListener net.IOnCompleteListener = net.NewOnCompleteListenerProxy(flagListenerBinder)
+
+			err = svcProxy.SetOemNetworkPreference(ctx, flagPreference, flagListener)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("listener", "", "listener (service name for IOnCompleteListener)")
+	_ = cmd.MarkFlagRequired("listener")
+
+	return cmd
+}
+
+func newCmdAndroidNetIConnectivityManager_SetProfileNetworkPreferences() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-profile-network-preferences",
+		Short: "Call SetProfileNetworkPreferences(profile UserHandle, preferences []ProfileNetworkPreference, listener IOnCompleteListener)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IConnectivityManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewConnectivityManagerProxy(svc)
+
+			var flagProfile types.UserHandle
+
+			flagPreferencesJSON, err := cmd.Flags().GetString("preferences")
+			if err != nil {
+				return fmt.Errorf("reading flag preferences: %w", err)
+			}
+			var flagPreferences []net.ProfileNetworkPreference
+			if flagPreferencesJSON != "" {
+				if err := json.Unmarshal([]byte(flagPreferencesJSON), &flagPreferences); err != nil {
+					return fmt.Errorf("invalid JSON for preferences: %w", err)
+				}
+			}
+
+			flagListenerName, err := cmd.Flags().GetString("listener")
+			if err != nil {
+				return fmt.Errorf("reading flag listener: %w", err)
+			}
+			flagListenerBinder, err := conn.GetService(ctx, flagListenerName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for listener: %w", flagListenerName, err)
+			}
+			var flagListener net.IOnCompleteListener = net.NewOnCompleteListenerProxy(flagListenerBinder)
+
+			err = svcProxy.SetProfileNetworkPreferences(ctx, flagProfile, flagPreferences, flagListener)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("preferences", "", "preferences (JSON []ProfileNetworkPreference)")
+	_ = cmd.MarkFlagRequired("preferences")
+	cmd.Flags().String("listener", "", "listener (service name for IOnCompleteListener)")
+	_ = cmd.MarkFlagRequired("listener")
+
+	return cmd
+}
+
+func newCmdAndroidNetIConnectivityManager_GetRestrictBackgroundStatusByCaller() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "get-restrict-background-status-by-caller",
+		Short: "Call GetRestrictBackgroundStatusByCaller() -> int32",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IConnectivityManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewConnectivityManagerProxy(svc)
+
+			result, err := svcProxy.GetRestrictBackgroundStatusByCaller(ctx)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidNetIConnectivityManager_OfferNetwork() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "offer-network",
+		Short: "Call OfferNetwork(providerId int32, score NetworkScore, caps *NetworkCapabilities, callback INetworkOfferCallback)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IConnectivityManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewConnectivityManagerProxy(svc)
+
+			flagProviderId, err := cmd.Flags().GetInt32("providerId")
+			if err != nil {
+				return fmt.Errorf("reading flag providerId: %w", err)
+			}
+
+			var flagScore net.NetworkScore
+
+			var flagCaps *net.NetworkCapabilities
+			flagCallbackName, err := cmd.Flags().GetString("callback")
+			if err != nil {
+				return fmt.Errorf("reading flag callback: %w", err)
+			}
+			flagCallbackBinder, err := conn.GetService(ctx, flagCallbackName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for callback: %w", flagCallbackName, err)
+			}
+			var flagCallback net.INetworkOfferCallback = net.NewNetworkOfferCallbackProxy(flagCallbackBinder)
+
+			err = svcProxy.OfferNetwork(ctx, flagProviderId, flagScore, flagCaps, flagCallback)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("providerId", 0, "providerId (int32)")
+	_ = cmd.MarkFlagRequired("providerId")
+	cmd.Flags().String("callback", "", "callback (service name for INetworkOfferCallback)")
+	_ = cmd.MarkFlagRequired("callback")
+
+	return cmd
+}
+
+func newCmdAndroidNetIConnectivityManager_UnofferNetwork() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "unoffer-network",
+		Short: "Call UnofferNetwork(callback INetworkOfferCallback)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IConnectivityManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewConnectivityManagerProxy(svc)
+
+			flagCallbackName, err := cmd.Flags().GetString("callback")
+			if err != nil {
+				return fmt.Errorf("reading flag callback: %w", err)
+			}
+			flagCallbackBinder, err := conn.GetService(ctx, flagCallbackName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for callback: %w", flagCallbackName, err)
+			}
+			var flagCallback net.INetworkOfferCallback = net.NewNetworkOfferCallbackProxy(flagCallbackBinder)
+
+			err = svcProxy.UnofferNetwork(ctx, flagCallback)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callback", "", "callback (service name for INetworkOfferCallback)")
+	_ = cmd.MarkFlagRequired("callback")
+
+	return cmd
+}
+
+func newCmdAndroidNetIConnectivityManager_SetTestAllowBadWifiUntil() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-test-allow-bad-wifi-until",
+		Short: "Call SetTestAllowBadWifiUntil(timeMs int64)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IConnectivityManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewConnectivityManagerProxy(svc)
+
+			flagTimeMs, err := cmd.Flags().GetInt64("timeMs")
+			if err != nil {
+				return fmt.Errorf("reading flag timeMs: %w", err)
+			}
+
+			err = svcProxy.SetTestAllowBadWifiUntil(ctx, flagTimeMs)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int64("timeMs", 0, "timeMs (int64)")
+	_ = cmd.MarkFlagRequired("timeMs")
+
+	return cmd
+}
+
+func newCmdAndroidNetIConnectivityManager_SetDataSaverEnabled() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-data-saver-enabled",
+		Short: "Call SetDataSaverEnabled(enable bool)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IConnectivityManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewConnectivityManagerProxy(svc)
+
+			flagEnable, err := cmd.Flags().GetBool("enable")
+			if err != nil {
+				return fmt.Errorf("reading flag enable: %w", err)
+			}
+
+			err = svcProxy.SetDataSaverEnabled(ctx, flagEnable)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Bool("enable", false, "enable (bool)")
+	_ = cmd.MarkFlagRequired("enable")
+
+	return cmd
+}
+
+func newCmdAndroidNetIConnectivityManager_UpdateMeteredNetworkAllowList() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "update-metered-network-allow-list",
+		Short: "Call UpdateMeteredNetworkAllowList(uid int32, add bool)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IConnectivityManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewConnectivityManagerProxy(svc)
+
+			flagUid, err := cmd.Flags().GetInt32("uid")
+			if err != nil {
+				return fmt.Errorf("reading flag uid: %w", err)
+			}
+
+			flagAdd, err := cmd.Flags().GetBool("add")
+			if err != nil {
+				return fmt.Errorf("reading flag add: %w", err)
+			}
+
+			err = svcProxy.UpdateMeteredNetworkAllowList(ctx, flagUid, flagAdd)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("uid", 0, "uid (int32)")
+	_ = cmd.MarkFlagRequired("uid")
+	cmd.Flags().Bool("add", false, "add (bool)")
+	_ = cmd.MarkFlagRequired("add")
+
+	return cmd
+}
+
+func newCmdAndroidNetIConnectivityManager_UpdateMeteredNetworkDenyList() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "update-metered-network-deny-list",
+		Short: "Call UpdateMeteredNetworkDenyList(uid int32, add bool)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IConnectivityManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewConnectivityManagerProxy(svc)
+
+			flagUid, err := cmd.Flags().GetInt32("uid")
+			if err != nil {
+				return fmt.Errorf("reading flag uid: %w", err)
+			}
+
+			flagAdd, err := cmd.Flags().GetBool("add")
+			if err != nil {
+				return fmt.Errorf("reading flag add: %w", err)
+			}
+
+			err = svcProxy.UpdateMeteredNetworkDenyList(ctx, flagUid, flagAdd)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("uid", 0, "uid (int32)")
+	_ = cmd.MarkFlagRequired("uid")
+	cmd.Flags().Bool("add", false, "add (bool)")
+	_ = cmd.MarkFlagRequired("add")
+
+	return cmd
+}
+
+func newCmdAndroidNetIConnectivityManager_SetUidFirewallRule() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-uid-firewall-rule",
+		Short: "Call SetUidFirewallRule(chain int32, uid int32, rule int32)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IConnectivityManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewConnectivityManagerProxy(svc)
+
+			flagChain, err := cmd.Flags().GetInt32("chain")
+			if err != nil {
+				return fmt.Errorf("reading flag chain: %w", err)
+			}
+
+			flagUid, err := cmd.Flags().GetInt32("uid")
+			if err != nil {
+				return fmt.Errorf("reading flag uid: %w", err)
+			}
+
+			flagRule, err := cmd.Flags().GetInt32("rule")
+			if err != nil {
+				return fmt.Errorf("reading flag rule: %w", err)
+			}
+
+			err = svcProxy.SetUidFirewallRule(ctx, flagChain, flagUid, flagRule)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("chain", 0, "chain (int32)")
+	_ = cmd.MarkFlagRequired("chain")
+	cmd.Flags().Int32("uid", 0, "uid (int32)")
+	_ = cmd.MarkFlagRequired("uid")
+	cmd.Flags().Int32("rule", 0, "rule (int32)")
+	_ = cmd.MarkFlagRequired("rule")
+
+	return cmd
+}
+
+func newCmdAndroidNetIConnectivityManager_GetUidFirewallRule() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "get-uid-firewall-rule",
+		Short: "Call GetUidFirewallRule(chain int32, uid int32) -> int32",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IConnectivityManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewConnectivityManagerProxy(svc)
+
+			flagChain, err := cmd.Flags().GetInt32("chain")
+			if err != nil {
+				return fmt.Errorf("reading flag chain: %w", err)
+			}
+
+			flagUid, err := cmd.Flags().GetInt32("uid")
+			if err != nil {
+				return fmt.Errorf("reading flag uid: %w", err)
+			}
+
+			result, err := svcProxy.GetUidFirewallRule(ctx, flagChain, flagUid)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("chain", 0, "chain (int32)")
+	_ = cmd.MarkFlagRequired("chain")
+	cmd.Flags().Int32("uid", 0, "uid (int32)")
+	_ = cmd.MarkFlagRequired("uid")
+
+	return cmd
+}
+
+func newCmdAndroidNetIConnectivityManager_SetFirewallChainEnabled() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-firewall-chain-enabled",
+		Short: "Call SetFirewallChainEnabled(chain int32, enable bool)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IConnectivityManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewConnectivityManagerProxy(svc)
+
+			flagChain, err := cmd.Flags().GetInt32("chain")
+			if err != nil {
+				return fmt.Errorf("reading flag chain: %w", err)
+			}
+
+			flagEnable, err := cmd.Flags().GetBool("enable")
+			if err != nil {
+				return fmt.Errorf("reading flag enable: %w", err)
+			}
+
+			err = svcProxy.SetFirewallChainEnabled(ctx, flagChain, flagEnable)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("chain", 0, "chain (int32)")
+	_ = cmd.MarkFlagRequired("chain")
+	cmd.Flags().Bool("enable", false, "enable (bool)")
+	_ = cmd.MarkFlagRequired("enable")
+
+	return cmd
+}
+
+func newCmdAndroidNetIConnectivityManager_GetFirewallChainEnabled() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "get-firewall-chain-enabled",
+		Short: "Call GetFirewallChainEnabled(chain int32) -> bool",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IConnectivityManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewConnectivityManagerProxy(svc)
+
+			flagChain, err := cmd.Flags().GetInt32("chain")
+			if err != nil {
+				return fmt.Errorf("reading flag chain: %w", err)
+			}
+
+			result, err := svcProxy.GetFirewallChainEnabled(ctx, flagChain)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("chain", 0, "chain (int32)")
+	_ = cmd.MarkFlagRequired("chain")
+
+	return cmd
+}
+
+func newCmdAndroidNetIConnectivityManager_ReplaceFirewallChain() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "replace-firewall-chain",
+		Short: "Call ReplaceFirewallChain(chain int32, uids []int32)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IConnectivityManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewConnectivityManagerProxy(svc)
+
+			flagChain, err := cmd.Flags().GetInt32("chain")
+			if err != nil {
+				return fmt.Errorf("reading flag chain: %w", err)
+			}
+
+			flagUidsStr, err := cmd.Flags().GetString("uids")
+			if err != nil {
+				return fmt.Errorf("reading flag uids: %w", err)
+			}
+			var flagUids []int32
+			if flagUidsStr != "" {
+				for _, _s := range strings.Split(flagUidsStr, ",") {
+					_v, _err := strconv.ParseInt(strings.TrimSpace(_s), 0, 32)
+					if _err != nil {
+						return fmt.Errorf("invalid int32 in uids: %w", _err)
+					}
+					flagUids = append(flagUids, int32(_v))
+				}
+			}
+
+			err = svcProxy.ReplaceFirewallChain(ctx, flagChain, flagUids)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("chain", 0, "chain (int32)")
+	_ = cmd.MarkFlagRequired("chain")
+	cmd.Flags().String("uids", "", "uids (comma-separated int32)")
+	_ = cmd.MarkFlagRequired("uids")
+
+	return cmd
+}
+
+func newCmdAndroidNetIConnectivityManager_GetCompanionDeviceManagerProxyService() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "get-companion-device-manager-proxy-service",
+		Short: "Call GetCompanionDeviceManagerProxyService() -> binder.IBinder",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IConnectivityManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewConnectivityManagerProxy(svc)
+
+			result, err := svcProxy.GetCompanionDeviceManagerProxyService(ctx)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidNetIConnectivityManager_SetVpnNetworkPreference() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-vpn-network-preference",
+		Short: "Call SetVpnNetworkPreference(session string, ranges []UidRange)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IConnectivityManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewConnectivityManagerProxy(svc)
+
+			flagSession, err := cmd.Flags().GetString("session")
+			if err != nil {
+				return fmt.Errorf("reading flag session: %w", err)
+			}
+
+			flagRangesJSON, err := cmd.Flags().GetString("ranges")
+			if err != nil {
+				return fmt.Errorf("reading flag ranges: %w", err)
+			}
+			var flagRanges []net.UidRange
+			if flagRangesJSON != "" {
+				if err := json.Unmarshal([]byte(flagRangesJSON), &flagRanges); err != nil {
+					return fmt.Errorf("invalid JSON for ranges: %w", err)
+				}
+			}
+
+			err = svcProxy.SetVpnNetworkPreference(ctx, flagSession, flagRanges)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("session", "", "session (string)")
+	_ = cmd.MarkFlagRequired("session")
+	cmd.Flags().String("ranges", "", "ranges (JSON []UidRange)")
+	_ = cmd.MarkFlagRequired("ranges")
+
+	return cmd
+}
+
+func newCmdAndroidNetIConnectivityManager_SetTestLowTcpPollingTimerForKeepalive() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-test-low-tcp-polling-timer-for-keepalive",
+		Short: "Call SetTestLowTcpPollingTimerForKeepalive(timeMs int64)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IConnectivityManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewConnectivityManagerProxy(svc)
+
+			flagTimeMs, err := cmd.Flags().GetInt64("timeMs")
+			if err != nil {
+				return fmt.Errorf("reading flag timeMs: %w", err)
+			}
+
+			err = svcProxy.SetTestLowTcpPollingTimerForKeepalive(ctx, flagTimeMs)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int64("timeMs", 0, "timeMs (int64)")
+	_ = cmd.MarkFlagRequired("timeMs")
+
+	return cmd
+}
+
+func newCmdAndroidNetIConnectivityManager_GetRoutingCoordinatorService() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "get-routing-coordinator-service",
+		Short: "Call GetRoutingCoordinatorService() -> binder.IBinder",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IConnectivityManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewConnectivityManagerProxy(svc)
+
+			result, err := svcProxy.GetRoutingCoordinatorService(ctx)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidNetIEthernetManager() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "android.net.IEthernetManager",
+		Short: "android.net.IEthernetManager methods",
+	}
+
+	cmd.AddCommand(newCmdAndroidNetIEthernetManager_GetAvailableInterfaces())
+	cmd.AddCommand(newCmdAndroidNetIEthernetManager_GetConfiguration())
+	cmd.AddCommand(newCmdAndroidNetIEthernetManager_SetConfiguration())
+	cmd.AddCommand(newCmdAndroidNetIEthernetManager_IsAvailable())
+	cmd.AddCommand(newCmdAndroidNetIEthernetManager_AddListener())
+	cmd.AddCommand(newCmdAndroidNetIEthernetManager_RemoveListener())
+	cmd.AddCommand(newCmdAndroidNetIEthernetManager_SetIncludeTestInterfaces())
+	cmd.AddCommand(newCmdAndroidNetIEthernetManager_RequestTetheredInterface())
+	cmd.AddCommand(newCmdAndroidNetIEthernetManager_ReleaseTetheredInterface())
+	cmd.AddCommand(newCmdAndroidNetIEthernetManager_UpdateConfiguration())
+	cmd.AddCommand(newCmdAndroidNetIEthernetManager_EnableInterface())
+	cmd.AddCommand(newCmdAndroidNetIEthernetManager_DisableInterface())
+	cmd.AddCommand(newCmdAndroidNetIEthernetManager_SetEthernetEnabled())
+	cmd.AddCommand(newCmdAndroidNetIEthernetManager_GetInterfaceList())
+
+	return cmd
+}
+
+func newCmdAndroidNetIEthernetManager_GetAvailableInterfaces() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "get-available-interfaces",
+		Short: "Call GetAvailableInterfaces() -> []string",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IEthernetManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewEthernetManagerProxy(svc)
+
+			result, err := svcProxy.GetAvailableInterfaces(ctx)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidNetIEthernetManager_GetConfiguration() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "get-configuration",
+		Short: "Call GetConfiguration(iface string) -> *IpConfiguration",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IEthernetManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewEthernetManagerProxy(svc)
+
+			flagIface, err := cmd.Flags().GetString("iface")
+			if err != nil {
+				return fmt.Errorf("reading flag iface: %w", err)
+			}
+
+			_, err = svcProxy.GetConfiguration(ctx, flagIface)
+			present := errors.Is(err, parcel.ErrIncompleteResult)
+			if err != nil && !present {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("present", present)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("iface", "", "iface (string)")
+	_ = cmd.MarkFlagRequired("iface")
+
+	return cmd
+}
+
+func newCmdAndroidNetIEthernetManager_SetConfiguration() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-configuration",
+		Short: "Call SetConfiguration(iface string, config *IpConfiguration)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IEthernetManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewEthernetManagerProxy(svc)
+
+			flagIface, err := cmd.Flags().GetString("iface")
+			if err != nil {
+				return fmt.Errorf("reading flag iface: %w", err)
+			}
+
+			var flagConfig *net.IpConfiguration
+			err = svcProxy.SetConfiguration(ctx, flagIface, flagConfig)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("iface", "", "iface (string)")
+	_ = cmd.MarkFlagRequired("iface")
+
+	return cmd
+}
+
+func newCmdAndroidNetIEthernetManager_IsAvailable() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "is-available",
+		Short: "Call IsAvailable(iface string) -> bool",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IEthernetManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewEthernetManagerProxy(svc)
+
+			flagIface, err := cmd.Flags().GetString("iface")
+			if err != nil {
+				return fmt.Errorf("reading flag iface: %w", err)
+			}
+
+			result, err := svcProxy.IsAvailable(ctx, flagIface)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("iface", "", "iface (string)")
+	_ = cmd.MarkFlagRequired("iface")
+
+	return cmd
+}
+
+func newCmdAndroidNetIEthernetManager_AddListener() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "add-listener",
+		Short: "Call AddListener(listener IEthernetServiceListener)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IEthernetManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewEthernetManagerProxy(svc)
+
+			flagListenerName, err := cmd.Flags().GetString("listener")
+			if err != nil {
+				return fmt.Errorf("reading flag listener: %w", err)
+			}
+			flagListenerBinder, err := conn.GetService(ctx, flagListenerName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for listener: %w", flagListenerName, err)
+			}
+			var flagListener net.IEthernetServiceListener = net.NewEthernetServiceListenerProxy(flagListenerBinder)
+
+			err = svcProxy.AddListener(ctx, flagListener)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("listener", "", "listener (service name for IEthernetServiceListener)")
+	_ = cmd.MarkFlagRequired("listener")
+
+	return cmd
+}
+
+func newCmdAndroidNetIEthernetManager_RemoveListener() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "remove-listener",
+		Short: "Call RemoveListener(listener IEthernetServiceListener)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IEthernetManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewEthernetManagerProxy(svc)
+
+			flagListenerName, err := cmd.Flags().GetString("listener")
+			if err != nil {
+				return fmt.Errorf("reading flag listener: %w", err)
+			}
+			flagListenerBinder, err := conn.GetService(ctx, flagListenerName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for listener: %w", flagListenerName, err)
+			}
+			var flagListener net.IEthernetServiceListener = net.NewEthernetServiceListenerProxy(flagListenerBinder)
+
+			err = svcProxy.RemoveListener(ctx, flagListener)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("listener", "", "listener (service name for IEthernetServiceListener)")
+	_ = cmd.MarkFlagRequired("listener")
+
+	return cmd
+}
+
+func newCmdAndroidNetIEthernetManager_SetIncludeTestInterfaces() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-include-test-interfaces",
+		Short: "Call SetIncludeTestInterfaces(include bool)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IEthernetManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewEthernetManagerProxy(svc)
+
+			flagInclude, err := cmd.Flags().GetBool("include")
+			if err != nil {
+				return fmt.Errorf("reading flag include: %w", err)
+			}
+
+			err = svcProxy.SetIncludeTestInterfaces(ctx, flagInclude)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Bool("include", false, "include (bool)")
+	_ = cmd.MarkFlagRequired("include")
+
+	return cmd
+}
+
+func newCmdAndroidNetIEthernetManager_RequestTetheredInterface() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "request-tethered-interface",
+		Short: "Call RequestTetheredInterface(callback ITetheredInterfaceCallback)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IEthernetManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewEthernetManagerProxy(svc)
+
+			flagCallbackName, err := cmd.Flags().GetString("callback")
+			if err != nil {
+				return fmt.Errorf("reading flag callback: %w", err)
+			}
+			flagCallbackBinder, err := conn.GetService(ctx, flagCallbackName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for callback: %w", flagCallbackName, err)
+			}
+			var flagCallback net.ITetheredInterfaceCallback = net.NewTetheredInterfaceCallbackProxy(flagCallbackBinder)
+
+			err = svcProxy.RequestTetheredInterface(ctx, flagCallback)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callback", "", "callback (service name for ITetheredInterfaceCallback)")
+	_ = cmd.MarkFlagRequired("callback")
+
+	return cmd
+}
+
+func newCmdAndroidNetIEthernetManager_ReleaseTetheredInterface() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "release-tethered-interface",
+		Short: "Call ReleaseTetheredInterface(callback ITetheredInterfaceCallback)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IEthernetManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewEthernetManagerProxy(svc)
+
+			flagCallbackName, err := cmd.Flags().GetString("callback")
+			if err != nil {
+				return fmt.Errorf("reading flag callback: %w", err)
+			}
+			flagCallbackBinder, err := conn.GetService(ctx, flagCallbackName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for callback: %w", flagCallbackName, err)
+			}
+			var flagCallback net.ITetheredInterfaceCallback = net.NewTetheredInterfaceCallbackProxy(flagCallbackBinder)
+
+			err = svcProxy.ReleaseTetheredInterface(ctx, flagCallback)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callback", "", "callback (service name for ITetheredInterfaceCallback)")
+	_ = cmd.MarkFlagRequired("callback")
+
+	return cmd
+}
+
+func newCmdAndroidNetIEthernetManager_UpdateConfiguration() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "update-configuration",
+		Short: "Call UpdateConfiguration(iface string, request *EthernetNetworkUpdateRequest, listener INetworkInterfaceOutcomeReceiver)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IEthernetManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewEthernetManagerProxy(svc)
+
+			flagIface, err := cmd.Flags().GetString("iface")
+			if err != nil {
+				return fmt.Errorf("reading flag iface: %w", err)
+			}
+
+			var flagRequest *net.EthernetNetworkUpdateRequest
+			flagListenerName, err := cmd.Flags().GetString("listener")
+			if err != nil {
+				return fmt.Errorf("reading flag listener: %w", err)
+			}
+			flagListenerBinder, err := conn.GetService(ctx, flagListenerName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for listener: %w", flagListenerName, err)
+			}
+			var flagListener net.INetworkInterfaceOutcomeReceiver = net.NewNetworkInterfaceOutcomeReceiverProxy(flagListenerBinder)
+
+			err = svcProxy.UpdateConfiguration(ctx, flagIface, flagRequest, flagListener)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("iface", "", "iface (string)")
+	_ = cmd.MarkFlagRequired("iface")
+	cmd.Flags().String("listener", "", "listener (service name for INetworkInterfaceOutcomeReceiver)")
+	_ = cmd.MarkFlagRequired("listener")
+
+	return cmd
+}
+
+func newCmdAndroidNetIEthernetManager_EnableInterface() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "enable-interface",
+		Short: "Call EnableInterface(iface string, listener INetworkInterfaceOutcomeReceiver)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IEthernetManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewEthernetManagerProxy(svc)
+
+			flagIface, err := cmd.Flags().GetString("iface")
+			if err != nil {
+				return fmt.Errorf("reading flag iface: %w", err)
+			}
+
+			flagListenerName, err := cmd.Flags().GetString("listener")
+			if err != nil {
+				return fmt.Errorf("reading flag listener: %w", err)
+			}
+			flagListenerBinder, err := conn.GetService(ctx, flagListenerName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for listener: %w", flagListenerName, err)
+			}
+			var flagListener net.INetworkInterfaceOutcomeReceiver = net.NewNetworkInterfaceOutcomeReceiverProxy(flagListenerBinder)
+
+			err = svcProxy.EnableInterface(ctx, flagIface, flagListener)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("iface", "", "iface (string)")
+	_ = cmd.MarkFlagRequired("iface")
+	cmd.Flags().String("listener", "", "listener (service name for INetworkInterfaceOutcomeReceiver)")
+	_ = cmd.MarkFlagRequired("listener")
+
+	return cmd
+}
+
+func newCmdAndroidNetIEthernetManager_DisableInterface() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "disable-interface",
+		Short: "Call DisableInterface(iface string, listener INetworkInterfaceOutcomeReceiver)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IEthernetManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewEthernetManagerProxy(svc)
+
+			flagIface, err := cmd.Flags().GetString("iface")
+			if err != nil {
+				return fmt.Errorf("reading flag iface: %w", err)
+			}
+
+			flagListenerName, err := cmd.Flags().GetString("listener")
+			if err != nil {
+				return fmt.Errorf("reading flag listener: %w", err)
+			}
+			flagListenerBinder, err := conn.GetService(ctx, flagListenerName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for listener: %w", flagListenerName, err)
+			}
+			var flagListener net.INetworkInterfaceOutcomeReceiver = net.NewNetworkInterfaceOutcomeReceiverProxy(flagListenerBinder)
+
+			err = svcProxy.DisableInterface(ctx, flagIface, flagListener)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("iface", "", "iface (string)")
+	_ = cmd.MarkFlagRequired("iface")
+	cmd.Flags().String("listener", "", "listener (service name for INetworkInterfaceOutcomeReceiver)")
+	_ = cmd.MarkFlagRequired("listener")
+
+	return cmd
+}
+
+func newCmdAndroidNetIEthernetManager_SetEthernetEnabled() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-ethernet-enabled",
+		Short: "Call SetEthernetEnabled(enabled bool)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IEthernetManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewEthernetManagerProxy(svc)
+
+			flagEnabled, err := cmd.Flags().GetBool("enabled")
+			if err != nil {
+				return fmt.Errorf("reading flag enabled: %w", err)
+			}
+
+			err = svcProxy.SetEthernetEnabled(ctx, flagEnabled)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Bool("enabled", false, "enabled (bool)")
+	_ = cmd.MarkFlagRequired("enabled")
+
+	return cmd
+}
+
+func newCmdAndroidNetIEthernetManager_GetInterfaceList() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "get-interface-list",
+		Short: "Call GetInterfaceList() -> []string",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IEthernetManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewEthernetManagerProxy(svc)
+
+			result, err := svcProxy.GetInterfaceList(ctx)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidNetIEthernetServiceListener() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "android.net.IEthernetServiceListener",
+		Short: "android.net.IEthernetServiceListener methods",
+	}
+
+	cmd.AddCommand(newCmdAndroidNetIEthernetServiceListener_OnEthernetStateChanged())
+	cmd.AddCommand(newCmdAndroidNetIEthernetServiceListener_OnInterfaceStateChanged())
+
+	return cmd
+}
+
+func newCmdAndroidNetIEthernetServiceListener_OnEthernetStateChanged() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-ethernet-state-changed",
+		Short: "Call OnEthernetStateChanged(state int32)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IEthernetServiceListener")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewEthernetServiceListenerProxy(svc)
+
+			flagState, err := cmd.Flags().GetInt32("state")
+			if err != nil {
+				return fmt.Errorf("reading flag state: %w", err)
+			}
+
+			err = svcProxy.OnEthernetStateChanged(ctx, flagState)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("state", 0, "state (int32)")
+	_ = cmd.MarkFlagRequired("state")
+
+	return cmd
+}
+
+func newCmdAndroidNetIEthernetServiceListener_OnInterfaceStateChanged() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-interface-state-changed",
+		Short: "Call OnInterfaceStateChanged(iface string, state int32, role int32, configuration *IpConfiguration)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IEthernetServiceListener")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewEthernetServiceListenerProxy(svc)
+
+			flagIface, err := cmd.Flags().GetString("iface")
+			if err != nil {
+				return fmt.Errorf("reading flag iface: %w", err)
+			}
+
+			flagState, err := cmd.Flags().GetInt32("state")
+			if err != nil {
+				return fmt.Errorf("reading flag state: %w", err)
+			}
+
+			flagRole, err := cmd.Flags().GetInt32("role")
+			if err != nil {
+				return fmt.Errorf("reading flag role: %w", err)
+			}
+
+			var flagConfiguration *net.IpConfiguration
+			err = svcProxy.OnInterfaceStateChanged(ctx, flagIface, flagState, flagRole, flagConfiguration)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("iface", "", "iface (string)")
+	_ = cmd.MarkFlagRequired("iface")
+	cmd.Flags().Int32("state", 0, "state (int32)")
+	_ = cmd.MarkFlagRequired("state")
+	cmd.Flags().Int32("role", 0, "role (int32)")
+	_ = cmd.MarkFlagRequired("role")
+
+	return cmd
 }
 
 func newCmdAndroidNetIIpConnectivityMetrics() *cobra.Command {
@@ -45,6 +6310,7 @@ func newCmdAndroidNetIIpConnectivityMetrics() *cobra.Command {
 
 	cmd.AddCommand(newCmdAndroidNetIIpConnectivityMetrics_LogEvent())
 	cmd.AddCommand(newCmdAndroidNetIIpConnectivityMetrics_LogDefaultNetworkValidity())
+	cmd.AddCommand(newCmdAndroidNetIIpConnectivityMetrics_LogDefaultNetworkEvent())
 	cmd.AddCommand(newCmdAndroidNetIIpConnectivityMetrics_AddNetdEventCallback())
 	cmd.AddCommand(newCmdAndroidNetIIpConnectivityMetrics_RemoveNetdEventCallback())
 
@@ -142,6 +6408,78 @@ func newCmdAndroidNetIIpConnectivityMetrics_LogDefaultNetworkValidity() *cobra.C
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 	cmd.Flags().Bool("valid", false, "valid (bool)")
 	_ = cmd.MarkFlagRequired("valid")
+
+	return cmd
+}
+
+func newCmdAndroidNetIIpConnectivityMetrics_LogDefaultNetworkEvent() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "log-default-network-event",
+		Short: "Call LogDefaultNetworkEvent(defaultNetwork Network, score int32, validated bool, lp *LinkProperties, nc *NetworkCapabilities, previousDefaultNetwork Network, previousScore int32, previousLp *LinkProperties, previousNc *NetworkCapabilities)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IIpConnectivityMetrics")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewIpConnectivityMetricsProxy(svc)
+
+			var flagDefaultNetwork net.Network
+
+			flagScore, err := cmd.Flags().GetInt32("score")
+			if err != nil {
+				return fmt.Errorf("reading flag score: %w", err)
+			}
+
+			flagValidated, err := cmd.Flags().GetBool("validated")
+			if err != nil {
+				return fmt.Errorf("reading flag validated: %w", err)
+			}
+
+			var flagLp *net.LinkProperties
+			var flagNc *net.NetworkCapabilities
+			var flagPreviousDefaultNetwork net.Network
+
+			flagPreviousScore, err := cmd.Flags().GetInt32("previousScore")
+			if err != nil {
+				return fmt.Errorf("reading flag previousScore: %w", err)
+			}
+
+			var flagPreviousLp *net.LinkProperties
+			var flagPreviousNc *net.NetworkCapabilities
+			err = svcProxy.LogDefaultNetworkEvent(ctx, flagDefaultNetwork, flagScore, flagValidated, flagLp, flagNc, flagPreviousDefaultNetwork, flagPreviousScore, flagPreviousLp, flagPreviousNc)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("score", 0, "score (int32)")
+	_ = cmd.MarkFlagRequired("score")
+	cmd.Flags().Bool("validated", false, "validated (bool)")
+	_ = cmd.MarkFlagRequired("validated")
+	cmd.Flags().Int32("previousScore", 0, "previousScore (int32)")
+	_ = cmd.MarkFlagRequired("previousScore")
 
 	return cmd
 }
@@ -254,6 +6592,934 @@ func newCmdAndroidNetIIpConnectivityMetrics_RemoveNetdEventCallback() *cobra.Com
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 	cmd.Flags().Int32("callerType", 0, "callerType (int32)")
 	_ = cmd.MarkFlagRequired("callerType")
+
+	return cmd
+}
+
+func newCmdAndroidNetIIpSecService() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "android.net.IIpSecService",
+		Short: "android.net.IIpSecService methods",
+	}
+
+	cmd.AddCommand(newCmdAndroidNetIIpSecService_AllocateSecurityParameterIndex())
+	cmd.AddCommand(newCmdAndroidNetIIpSecService_ReleaseSecurityParameterIndex())
+	cmd.AddCommand(newCmdAndroidNetIIpSecService_OpenUdpEncapsulationSocket())
+	cmd.AddCommand(newCmdAndroidNetIIpSecService_CloseUdpEncapsulationSocket())
+	cmd.AddCommand(newCmdAndroidNetIIpSecService_CreateTunnelInterface())
+	cmd.AddCommand(newCmdAndroidNetIIpSecService_AddAddressToTunnelInterface())
+	cmd.AddCommand(newCmdAndroidNetIIpSecService_RemoveAddressFromTunnelInterface())
+	cmd.AddCommand(newCmdAndroidNetIIpSecService_SetNetworkForTunnelInterface())
+	cmd.AddCommand(newCmdAndroidNetIIpSecService_DeleteTunnelInterface())
+	cmd.AddCommand(newCmdAndroidNetIIpSecService_CreateTransform())
+	cmd.AddCommand(newCmdAndroidNetIIpSecService_MigrateTransform())
+	cmd.AddCommand(newCmdAndroidNetIIpSecService_DeleteTransform())
+	cmd.AddCommand(newCmdAndroidNetIIpSecService_GetTransformState())
+	cmd.AddCommand(newCmdAndroidNetIIpSecService_ApplyTransportModeTransform())
+	cmd.AddCommand(newCmdAndroidNetIIpSecService_ApplyTunnelModeTransform())
+	cmd.AddCommand(newCmdAndroidNetIIpSecService_RemoveTransportModeTransforms())
+
+	return cmd
+}
+
+func newCmdAndroidNetIIpSecService_AllocateSecurityParameterIndex() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "allocate-security-parameter-index",
+		Short: "Call AllocateSecurityParameterIndex(destinationAddress string, requestedSpi int32, binder_ binder.IBinder) -> IpSecSpiResponse",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IIpSecService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewIpSecServiceProxy(svc)
+
+			flagDestinationAddress, err := cmd.Flags().GetString("destinationAddress")
+			if err != nil {
+				return fmt.Errorf("reading flag destinationAddress: %w", err)
+			}
+
+			flagRequestedSpi, err := cmd.Flags().GetInt32("requestedSpi")
+			if err != nil {
+				return fmt.Errorf("reading flag requestedSpi: %w", err)
+			}
+
+			flagBinder_Name, err := cmd.Flags().GetString("binder_")
+			if err != nil {
+				return fmt.Errorf("reading flag binder_: %w", err)
+			}
+			flagBinder_, err := conn.GetService(ctx, flagBinder_Name)
+			if err != nil {
+				return fmt.Errorf("resolving binder %q: %w", flagBinder_Name, err)
+			}
+
+			result, err := svcProxy.AllocateSecurityParameterIndex(ctx, flagDestinationAddress, flagRequestedSpi, flagBinder_)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("destinationAddress", "", "destinationAddress (string)")
+	_ = cmd.MarkFlagRequired("destinationAddress")
+	cmd.Flags().Int32("requestedSpi", 0, "requestedSpi (int32)")
+	_ = cmd.MarkFlagRequired("requestedSpi")
+	cmd.Flags().String("binder_", "", "binder_ (service name)")
+	_ = cmd.MarkFlagRequired("binder_")
+
+	return cmd
+}
+
+func newCmdAndroidNetIIpSecService_ReleaseSecurityParameterIndex() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "release-security-parameter-index",
+		Short: "Call ReleaseSecurityParameterIndex(resourceId int32)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IIpSecService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewIpSecServiceProxy(svc)
+
+			flagResourceId, err := cmd.Flags().GetInt32("resourceId")
+			if err != nil {
+				return fmt.Errorf("reading flag resourceId: %w", err)
+			}
+
+			err = svcProxy.ReleaseSecurityParameterIndex(ctx, flagResourceId)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("resourceId", 0, "resourceId (int32)")
+	_ = cmd.MarkFlagRequired("resourceId")
+
+	return cmd
+}
+
+func newCmdAndroidNetIIpSecService_OpenUdpEncapsulationSocket() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "open-udp-encapsulation-socket",
+		Short: "Call OpenUdpEncapsulationSocket(port int32, binder_ binder.IBinder) -> *IpSecUdpEncapResponse",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IIpSecService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewIpSecServiceProxy(svc)
+
+			flagPort, err := cmd.Flags().GetInt32("port")
+			if err != nil {
+				return fmt.Errorf("reading flag port: %w", err)
+			}
+
+			flagBinder_Name, err := cmd.Flags().GetString("binder_")
+			if err != nil {
+				return fmt.Errorf("reading flag binder_: %w", err)
+			}
+			flagBinder_, err := conn.GetService(ctx, flagBinder_Name)
+			if err != nil {
+				return fmt.Errorf("resolving binder %q: %w", flagBinder_Name, err)
+			}
+
+			_, err = svcProxy.OpenUdpEncapsulationSocket(ctx, flagPort, flagBinder_)
+			present := errors.Is(err, parcel.ErrIncompleteResult)
+			if err != nil && !present {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("present", present)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("port", 0, "port (int32)")
+	_ = cmd.MarkFlagRequired("port")
+	cmd.Flags().String("binder_", "", "binder_ (service name)")
+	_ = cmd.MarkFlagRequired("binder_")
+
+	return cmd
+}
+
+func newCmdAndroidNetIIpSecService_CloseUdpEncapsulationSocket() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "close-udp-encapsulation-socket",
+		Short: "Call CloseUdpEncapsulationSocket(resourceId int32)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IIpSecService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewIpSecServiceProxy(svc)
+
+			flagResourceId, err := cmd.Flags().GetInt32("resourceId")
+			if err != nil {
+				return fmt.Errorf("reading flag resourceId: %w", err)
+			}
+
+			err = svcProxy.CloseUdpEncapsulationSocket(ctx, flagResourceId)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("resourceId", 0, "resourceId (int32)")
+	_ = cmd.MarkFlagRequired("resourceId")
+
+	return cmd
+}
+
+func newCmdAndroidNetIIpSecService_CreateTunnelInterface() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "create-tunnel-interface",
+		Short: "Call CreateTunnelInterface(localAddr string, remoteAddr string, underlyingNetwork Network, binder_ binder.IBinder) -> IpSecTunnelInterfaceResponse",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IIpSecService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewIpSecServiceProxy(svc)
+
+			flagLocalAddr, err := cmd.Flags().GetString("localAddr")
+			if err != nil {
+				return fmt.Errorf("reading flag localAddr: %w", err)
+			}
+
+			flagRemoteAddr, err := cmd.Flags().GetString("remoteAddr")
+			if err != nil {
+				return fmt.Errorf("reading flag remoteAddr: %w", err)
+			}
+
+			var flagUnderlyingNetwork net.Network
+
+			flagBinder_Name, err := cmd.Flags().GetString("binder_")
+			if err != nil {
+				return fmt.Errorf("reading flag binder_: %w", err)
+			}
+			flagBinder_, err := conn.GetService(ctx, flagBinder_Name)
+			if err != nil {
+				return fmt.Errorf("resolving binder %q: %w", flagBinder_Name, err)
+			}
+
+			result, err := svcProxy.CreateTunnelInterface(ctx, flagLocalAddr, flagRemoteAddr, flagUnderlyingNetwork, flagBinder_)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("localAddr", "", "localAddr (string)")
+	_ = cmd.MarkFlagRequired("localAddr")
+	cmd.Flags().String("remoteAddr", "", "remoteAddr (string)")
+	_ = cmd.MarkFlagRequired("remoteAddr")
+	cmd.Flags().String("binder_", "", "binder_ (service name)")
+	_ = cmd.MarkFlagRequired("binder_")
+
+	return cmd
+}
+
+func newCmdAndroidNetIIpSecService_AddAddressToTunnelInterface() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "add-address-to-tunnel-interface",
+		Short: "Call AddAddressToTunnelInterface(tunnelResourceId int32, localAddr *LinkAddress)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IIpSecService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewIpSecServiceProxy(svc)
+
+			flagTunnelResourceId, err := cmd.Flags().GetInt32("tunnelResourceId")
+			if err != nil {
+				return fmt.Errorf("reading flag tunnelResourceId: %w", err)
+			}
+
+			var flagLocalAddr *net.LinkAddress
+			err = svcProxy.AddAddressToTunnelInterface(ctx, flagTunnelResourceId, flagLocalAddr)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("tunnelResourceId", 0, "tunnelResourceId (int32)")
+	_ = cmd.MarkFlagRequired("tunnelResourceId")
+
+	return cmd
+}
+
+func newCmdAndroidNetIIpSecService_RemoveAddressFromTunnelInterface() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "remove-address-from-tunnel-interface",
+		Short: "Call RemoveAddressFromTunnelInterface(tunnelResourceId int32, localAddr *LinkAddress)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IIpSecService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewIpSecServiceProxy(svc)
+
+			flagTunnelResourceId, err := cmd.Flags().GetInt32("tunnelResourceId")
+			if err != nil {
+				return fmt.Errorf("reading flag tunnelResourceId: %w", err)
+			}
+
+			var flagLocalAddr *net.LinkAddress
+			err = svcProxy.RemoveAddressFromTunnelInterface(ctx, flagTunnelResourceId, flagLocalAddr)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("tunnelResourceId", 0, "tunnelResourceId (int32)")
+	_ = cmd.MarkFlagRequired("tunnelResourceId")
+
+	return cmd
+}
+
+func newCmdAndroidNetIIpSecService_SetNetworkForTunnelInterface() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-network-for-tunnel-interface",
+		Short: "Call SetNetworkForTunnelInterface(tunnelResourceId int32, underlyingNetwork Network)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IIpSecService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewIpSecServiceProxy(svc)
+
+			flagTunnelResourceId, err := cmd.Flags().GetInt32("tunnelResourceId")
+			if err != nil {
+				return fmt.Errorf("reading flag tunnelResourceId: %w", err)
+			}
+
+			var flagUnderlyingNetwork net.Network
+
+			err = svcProxy.SetNetworkForTunnelInterface(ctx, flagTunnelResourceId, flagUnderlyingNetwork)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("tunnelResourceId", 0, "tunnelResourceId (int32)")
+	_ = cmd.MarkFlagRequired("tunnelResourceId")
+
+	return cmd
+}
+
+func newCmdAndroidNetIIpSecService_DeleteTunnelInterface() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "delete-tunnel-interface",
+		Short: "Call DeleteTunnelInterface(resourceId int32)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IIpSecService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewIpSecServiceProxy(svc)
+
+			flagResourceId, err := cmd.Flags().GetInt32("resourceId")
+			if err != nil {
+				return fmt.Errorf("reading flag resourceId: %w", err)
+			}
+
+			err = svcProxy.DeleteTunnelInterface(ctx, flagResourceId)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("resourceId", 0, "resourceId (int32)")
+	_ = cmd.MarkFlagRequired("resourceId")
+
+	return cmd
+}
+
+func newCmdAndroidNetIIpSecService_CreateTransform() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "create-transform",
+		Short: "Call CreateTransform(c *IpSecConfig, binder_ binder.IBinder) -> IpSecTransformResponse",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IIpSecService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewIpSecServiceProxy(svc)
+
+			var flagC *net.IpSecConfig
+			flagBinder_Name, err := cmd.Flags().GetString("binder_")
+			if err != nil {
+				return fmt.Errorf("reading flag binder_: %w", err)
+			}
+			flagBinder_, err := conn.GetService(ctx, flagBinder_Name)
+			if err != nil {
+				return fmt.Errorf("resolving binder %q: %w", flagBinder_Name, err)
+			}
+
+			result, err := svcProxy.CreateTransform(ctx, flagC, flagBinder_)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("binder_", "", "binder_ (service name)")
+	_ = cmd.MarkFlagRequired("binder_")
+
+	return cmd
+}
+
+func newCmdAndroidNetIIpSecService_MigrateTransform() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "migrate-transform",
+		Short: "Call MigrateTransform(transformId int32, newSourceAddress string, newDestinationAddress string)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IIpSecService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewIpSecServiceProxy(svc)
+
+			flagTransformId, err := cmd.Flags().GetInt32("transformId")
+			if err != nil {
+				return fmt.Errorf("reading flag transformId: %w", err)
+			}
+
+			flagNewSourceAddress, err := cmd.Flags().GetString("newSourceAddress")
+			if err != nil {
+				return fmt.Errorf("reading flag newSourceAddress: %w", err)
+			}
+
+			flagNewDestinationAddress, err := cmd.Flags().GetString("newDestinationAddress")
+			if err != nil {
+				return fmt.Errorf("reading flag newDestinationAddress: %w", err)
+			}
+
+			err = svcProxy.MigrateTransform(ctx, flagTransformId, flagNewSourceAddress, flagNewDestinationAddress)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("transformId", 0, "transformId (int32)")
+	_ = cmd.MarkFlagRequired("transformId")
+	cmd.Flags().String("newSourceAddress", "", "newSourceAddress (string)")
+	_ = cmd.MarkFlagRequired("newSourceAddress")
+	cmd.Flags().String("newDestinationAddress", "", "newDestinationAddress (string)")
+	_ = cmd.MarkFlagRequired("newDestinationAddress")
+
+	return cmd
+}
+
+func newCmdAndroidNetIIpSecService_DeleteTransform() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "delete-transform",
+		Short: "Call DeleteTransform(transformId int32)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IIpSecService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewIpSecServiceProxy(svc)
+
+			flagTransformId, err := cmd.Flags().GetInt32("transformId")
+			if err != nil {
+				return fmt.Errorf("reading flag transformId: %w", err)
+			}
+
+			err = svcProxy.DeleteTransform(ctx, flagTransformId)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("transformId", 0, "transformId (int32)")
+	_ = cmd.MarkFlagRequired("transformId")
+
+	return cmd
+}
+
+func newCmdAndroidNetIIpSecService_GetTransformState() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "get-transform-state",
+		Short: "Call GetTransformState(transformId int32) -> *IpSecTransformState",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IIpSecService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewIpSecServiceProxy(svc)
+
+			flagTransformId, err := cmd.Flags().GetInt32("transformId")
+			if err != nil {
+				return fmt.Errorf("reading flag transformId: %w", err)
+			}
+
+			_, err = svcProxy.GetTransformState(ctx, flagTransformId)
+			present := errors.Is(err, parcel.ErrIncompleteResult)
+			if err != nil && !present {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("present", present)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("transformId", 0, "transformId (int32)")
+	_ = cmd.MarkFlagRequired("transformId")
+
+	return cmd
+}
+
+func newCmdAndroidNetIIpSecService_ApplyTransportModeTransform() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "apply-transport-mode-transform",
+		Short: "Call ApplyTransportModeTransform(socket int32, direction int32, transformId int32)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IIpSecService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewIpSecServiceProxy(svc)
+
+			flagSocket, err := cmd.Flags().GetInt32("socket")
+			if err != nil {
+				return fmt.Errorf("reading flag socket: %w", err)
+			}
+
+			flagDirection, err := cmd.Flags().GetInt32("direction")
+			if err != nil {
+				return fmt.Errorf("reading flag direction: %w", err)
+			}
+
+			flagTransformId, err := cmd.Flags().GetInt32("transformId")
+			if err != nil {
+				return fmt.Errorf("reading flag transformId: %w", err)
+			}
+
+			err = svcProxy.ApplyTransportModeTransform(ctx, flagSocket, flagDirection, flagTransformId)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("socket", 0, "socket (int32)")
+	_ = cmd.MarkFlagRequired("socket")
+	cmd.Flags().Int32("direction", 0, "direction (int32)")
+	_ = cmd.MarkFlagRequired("direction")
+	cmd.Flags().Int32("transformId", 0, "transformId (int32)")
+	_ = cmd.MarkFlagRequired("transformId")
+
+	return cmd
+}
+
+func newCmdAndroidNetIIpSecService_ApplyTunnelModeTransform() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "apply-tunnel-mode-transform",
+		Short: "Call ApplyTunnelModeTransform(tunnelResourceId int32, direction int32, transformResourceId int32)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IIpSecService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewIpSecServiceProxy(svc)
+
+			flagTunnelResourceId, err := cmd.Flags().GetInt32("tunnelResourceId")
+			if err != nil {
+				return fmt.Errorf("reading flag tunnelResourceId: %w", err)
+			}
+
+			flagDirection, err := cmd.Flags().GetInt32("direction")
+			if err != nil {
+				return fmt.Errorf("reading flag direction: %w", err)
+			}
+
+			flagTransformResourceId, err := cmd.Flags().GetInt32("transformResourceId")
+			if err != nil {
+				return fmt.Errorf("reading flag transformResourceId: %w", err)
+			}
+
+			err = svcProxy.ApplyTunnelModeTransform(ctx, flagTunnelResourceId, flagDirection, flagTransformResourceId)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("tunnelResourceId", 0, "tunnelResourceId (int32)")
+	_ = cmd.MarkFlagRequired("tunnelResourceId")
+	cmd.Flags().Int32("direction", 0, "direction (int32)")
+	_ = cmd.MarkFlagRequired("direction")
+	cmd.Flags().Int32("transformResourceId", 0, "transformResourceId (int32)")
+	_ = cmd.MarkFlagRequired("transformResourceId")
+
+	return cmd
+}
+
+func newCmdAndroidNetIIpSecService_RemoveTransportModeTransforms() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "remove-transport-mode-transforms",
+		Short: "Call RemoveTransportModeTransforms(socket int32)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IIpSecService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewIpSecServiceProxy(svc)
+
+			flagSocket, err := cmd.Flags().GetInt32("socket")
+			if err != nil {
+				return fmt.Errorf("reading flag socket: %w", err)
+			}
+
+			err = svcProxy.RemoveTransportModeTransforms(ctx, flagSocket)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("socket", 0, "socket (int32)")
+	_ = cmd.MarkFlagRequired("socket")
 
 	return cmd
 }
@@ -588,6 +7854,2030 @@ func newCmdAndroidNetINetdEventCallback_OnConnectEvent() *cobra.Command {
 	return cmd
 }
 
+func newCmdAndroidNetINetworkActivityListener() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "android.net.INetworkActivityListener",
+		Short: "android.net.INetworkActivityListener methods",
+	}
+
+	cmd.AddCommand(newCmdAndroidNetINetworkActivityListener_OnNetworkActive())
+
+	return cmd
+}
+
+func newCmdAndroidNetINetworkActivityListener_OnNetworkActive() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-network-active",
+		Short: "Call OnNetworkActive()",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.INetworkActivityListener")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewNetworkActivityListenerProxy(svc)
+
+			err = svcProxy.OnNetworkActive(ctx)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidNetINetworkAgent() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "android.net.INetworkAgent",
+		Short: "android.net.INetworkAgent methods",
+	}
+
+	cmd.AddCommand(newCmdAndroidNetINetworkAgent_OnRegistered())
+	cmd.AddCommand(newCmdAndroidNetINetworkAgent_OnDisconnected())
+	cmd.AddCommand(newCmdAndroidNetINetworkAgent_OnBandwidthUpdateRequested())
+	cmd.AddCommand(newCmdAndroidNetINetworkAgent_OnValidationStatusChanged())
+	cmd.AddCommand(newCmdAndroidNetINetworkAgent_OnSaveAcceptUnvalidated())
+	cmd.AddCommand(newCmdAndroidNetINetworkAgent_OnStartNattSocketKeepalive())
+	cmd.AddCommand(newCmdAndroidNetINetworkAgent_OnStartTcpSocketKeepalive())
+	cmd.AddCommand(newCmdAndroidNetINetworkAgent_OnStopSocketKeepalive())
+	cmd.AddCommand(newCmdAndroidNetINetworkAgent_OnSignalStrengthThresholdsUpdated())
+	cmd.AddCommand(newCmdAndroidNetINetworkAgent_OnPreventAutomaticReconnect())
+	cmd.AddCommand(newCmdAndroidNetINetworkAgent_OnAddNattKeepalivePacketFilter())
+	cmd.AddCommand(newCmdAndroidNetINetworkAgent_OnAddTcpKeepalivePacketFilter())
+	cmd.AddCommand(newCmdAndroidNetINetworkAgent_OnRemoveKeepalivePacketFilter())
+	cmd.AddCommand(newCmdAndroidNetINetworkAgent_OnQosFilterCallbackRegistered())
+	cmd.AddCommand(newCmdAndroidNetINetworkAgent_OnQosCallbackUnregistered())
+	cmd.AddCommand(newCmdAndroidNetINetworkAgent_OnNetworkCreated())
+	cmd.AddCommand(newCmdAndroidNetINetworkAgent_OnNetworkDestroyed())
+	cmd.AddCommand(newCmdAndroidNetINetworkAgent_OnDscpPolicyStatusUpdated())
+
+	return cmd
+}
+
+func newCmdAndroidNetINetworkAgent_OnRegistered() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-registered",
+		Short: "Call OnRegistered(registry INetworkAgentRegistry)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.INetworkAgent")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewNetworkAgentProxy(svc)
+
+			flagRegistryName, err := cmd.Flags().GetString("registry")
+			if err != nil {
+				return fmt.Errorf("reading flag registry: %w", err)
+			}
+			flagRegistryBinder, err := conn.GetService(ctx, flagRegistryName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for registry: %w", flagRegistryName, err)
+			}
+			var flagRegistry net.INetworkAgentRegistry = net.NewNetworkAgentRegistryProxy(flagRegistryBinder)
+
+			err = svcProxy.OnRegistered(ctx, flagRegistry)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("registry", "", "registry (service name for INetworkAgentRegistry)")
+	_ = cmd.MarkFlagRequired("registry")
+
+	return cmd
+}
+
+func newCmdAndroidNetINetworkAgent_OnDisconnected() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-disconnected",
+		Short: "Call OnDisconnected()",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.INetworkAgent")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewNetworkAgentProxy(svc)
+
+			err = svcProxy.OnDisconnected(ctx)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidNetINetworkAgent_OnBandwidthUpdateRequested() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-bandwidth-update-requested",
+		Short: "Call OnBandwidthUpdateRequested()",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.INetworkAgent")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewNetworkAgentProxy(svc)
+
+			err = svcProxy.OnBandwidthUpdateRequested(ctx)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidNetINetworkAgent_OnValidationStatusChanged() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-validation-status-changed",
+		Short: "Call OnValidationStatusChanged(validationStatus int32, captivePortalUrl string)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.INetworkAgent")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewNetworkAgentProxy(svc)
+
+			flagValidationStatus, err := cmd.Flags().GetInt32("validationStatus")
+			if err != nil {
+				return fmt.Errorf("reading flag validationStatus: %w", err)
+			}
+
+			flagCaptivePortalUrl, err := cmd.Flags().GetString("captivePortalUrl")
+			if err != nil {
+				return fmt.Errorf("reading flag captivePortalUrl: %w", err)
+			}
+
+			err = svcProxy.OnValidationStatusChanged(ctx, flagValidationStatus, flagCaptivePortalUrl)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("validationStatus", 0, "validationStatus (int32)")
+	_ = cmd.MarkFlagRequired("validationStatus")
+	cmd.Flags().String("captivePortalUrl", "", "captivePortalUrl (string)")
+	_ = cmd.MarkFlagRequired("captivePortalUrl")
+
+	return cmd
+}
+
+func newCmdAndroidNetINetworkAgent_OnSaveAcceptUnvalidated() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-save-accept-unvalidated",
+		Short: "Call OnSaveAcceptUnvalidated(acceptUnvalidated bool)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.INetworkAgent")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewNetworkAgentProxy(svc)
+
+			flagAcceptUnvalidated, err := cmd.Flags().GetBool("acceptUnvalidated")
+			if err != nil {
+				return fmt.Errorf("reading flag acceptUnvalidated: %w", err)
+			}
+
+			err = svcProxy.OnSaveAcceptUnvalidated(ctx, flagAcceptUnvalidated)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Bool("acceptUnvalidated", false, "acceptUnvalidated (bool)")
+	_ = cmd.MarkFlagRequired("acceptUnvalidated")
+
+	return cmd
+}
+
+func newCmdAndroidNetINetworkAgent_OnStartNattSocketKeepalive() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-start-natt-socket-keepalive",
+		Short: "Call OnStartNattSocketKeepalive(slot int32, intervalDurationMs int32, packetData *NattKeepalivePacketData)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.INetworkAgent")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewNetworkAgentProxy(svc)
+
+			flagSlot, err := cmd.Flags().GetInt32("slot")
+			if err != nil {
+				return fmt.Errorf("reading flag slot: %w", err)
+			}
+
+			flagIntervalDurationMs, err := cmd.Flags().GetInt32("intervalDurationMs")
+			if err != nil {
+				return fmt.Errorf("reading flag intervalDurationMs: %w", err)
+			}
+
+			var flagPacketData *net.NattKeepalivePacketData
+			err = svcProxy.OnStartNattSocketKeepalive(ctx, flagSlot, flagIntervalDurationMs, flagPacketData)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("slot", 0, "slot (int32)")
+	_ = cmd.MarkFlagRequired("slot")
+	cmd.Flags().Int32("intervalDurationMs", 0, "intervalDurationMs (int32)")
+	_ = cmd.MarkFlagRequired("intervalDurationMs")
+
+	return cmd
+}
+
+func newCmdAndroidNetINetworkAgent_OnStartTcpSocketKeepalive() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-start-tcp-socket-keepalive",
+		Short: "Call OnStartTcpSocketKeepalive(slot int32, intervalDurationMs int32, packetData *TcpKeepalivePacketData)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.INetworkAgent")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewNetworkAgentProxy(svc)
+
+			flagSlot, err := cmd.Flags().GetInt32("slot")
+			if err != nil {
+				return fmt.Errorf("reading flag slot: %w", err)
+			}
+
+			flagIntervalDurationMs, err := cmd.Flags().GetInt32("intervalDurationMs")
+			if err != nil {
+				return fmt.Errorf("reading flag intervalDurationMs: %w", err)
+			}
+
+			var flagPacketData *net.TcpKeepalivePacketData
+			err = svcProxy.OnStartTcpSocketKeepalive(ctx, flagSlot, flagIntervalDurationMs, flagPacketData)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("slot", 0, "slot (int32)")
+	_ = cmd.MarkFlagRequired("slot")
+	cmd.Flags().Int32("intervalDurationMs", 0, "intervalDurationMs (int32)")
+	_ = cmd.MarkFlagRequired("intervalDurationMs")
+
+	return cmd
+}
+
+func newCmdAndroidNetINetworkAgent_OnStopSocketKeepalive() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-stop-socket-keepalive",
+		Short: "Call OnStopSocketKeepalive(slot int32)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.INetworkAgent")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewNetworkAgentProxy(svc)
+
+			flagSlot, err := cmd.Flags().GetInt32("slot")
+			if err != nil {
+				return fmt.Errorf("reading flag slot: %w", err)
+			}
+
+			err = svcProxy.OnStopSocketKeepalive(ctx, flagSlot)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("slot", 0, "slot (int32)")
+	_ = cmd.MarkFlagRequired("slot")
+
+	return cmd
+}
+
+func newCmdAndroidNetINetworkAgent_OnSignalStrengthThresholdsUpdated() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-signal-strength-thresholds-updated",
+		Short: "Call OnSignalStrengthThresholdsUpdated(thresholds []int32)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.INetworkAgent")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewNetworkAgentProxy(svc)
+
+			flagThresholdsStr, err := cmd.Flags().GetString("thresholds")
+			if err != nil {
+				return fmt.Errorf("reading flag thresholds: %w", err)
+			}
+			var flagThresholds []int32
+			if flagThresholdsStr != "" {
+				for _, _s := range strings.Split(flagThresholdsStr, ",") {
+					_v, _err := strconv.ParseInt(strings.TrimSpace(_s), 0, 32)
+					if _err != nil {
+						return fmt.Errorf("invalid int32 in thresholds: %w", _err)
+					}
+					flagThresholds = append(flagThresholds, int32(_v))
+				}
+			}
+
+			err = svcProxy.OnSignalStrengthThresholdsUpdated(ctx, flagThresholds)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("thresholds", "", "thresholds (comma-separated int32)")
+	_ = cmd.MarkFlagRequired("thresholds")
+
+	return cmd
+}
+
+func newCmdAndroidNetINetworkAgent_OnPreventAutomaticReconnect() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-prevent-automatic-reconnect",
+		Short: "Call OnPreventAutomaticReconnect()",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.INetworkAgent")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewNetworkAgentProxy(svc)
+
+			err = svcProxy.OnPreventAutomaticReconnect(ctx)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidNetINetworkAgent_OnAddNattKeepalivePacketFilter() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-add-natt-keepalive-packet-filter",
+		Short: "Call OnAddNattKeepalivePacketFilter(slot int32, packetData *NattKeepalivePacketData)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.INetworkAgent")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewNetworkAgentProxy(svc)
+
+			flagSlot, err := cmd.Flags().GetInt32("slot")
+			if err != nil {
+				return fmt.Errorf("reading flag slot: %w", err)
+			}
+
+			var flagPacketData *net.NattKeepalivePacketData
+			err = svcProxy.OnAddNattKeepalivePacketFilter(ctx, flagSlot, flagPacketData)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("slot", 0, "slot (int32)")
+	_ = cmd.MarkFlagRequired("slot")
+
+	return cmd
+}
+
+func newCmdAndroidNetINetworkAgent_OnAddTcpKeepalivePacketFilter() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-add-tcp-keepalive-packet-filter",
+		Short: "Call OnAddTcpKeepalivePacketFilter(slot int32, packetData *TcpKeepalivePacketData)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.INetworkAgent")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewNetworkAgentProxy(svc)
+
+			flagSlot, err := cmd.Flags().GetInt32("slot")
+			if err != nil {
+				return fmt.Errorf("reading flag slot: %w", err)
+			}
+
+			var flagPacketData *net.TcpKeepalivePacketData
+			err = svcProxy.OnAddTcpKeepalivePacketFilter(ctx, flagSlot, flagPacketData)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("slot", 0, "slot (int32)")
+	_ = cmd.MarkFlagRequired("slot")
+
+	return cmd
+}
+
+func newCmdAndroidNetINetworkAgent_OnRemoveKeepalivePacketFilter() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-remove-keepalive-packet-filter",
+		Short: "Call OnRemoveKeepalivePacketFilter(slot int32)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.INetworkAgent")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewNetworkAgentProxy(svc)
+
+			flagSlot, err := cmd.Flags().GetInt32("slot")
+			if err != nil {
+				return fmt.Errorf("reading flag slot: %w", err)
+			}
+
+			err = svcProxy.OnRemoveKeepalivePacketFilter(ctx, flagSlot)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("slot", 0, "slot (int32)")
+	_ = cmd.MarkFlagRequired("slot")
+
+	return cmd
+}
+
+func newCmdAndroidNetINetworkAgent_OnQosFilterCallbackRegistered() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-qos-filter-callback-registered",
+		Short: "Call OnQosFilterCallbackRegistered(qosCallbackId int32, filterParcel *QosFilterParcelable)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.INetworkAgent")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewNetworkAgentProxy(svc)
+
+			flagQosCallbackId, err := cmd.Flags().GetInt32("qosCallbackId")
+			if err != nil {
+				return fmt.Errorf("reading flag qosCallbackId: %w", err)
+			}
+
+			var flagFilterParcel *net.QosFilterParcelable
+			err = svcProxy.OnQosFilterCallbackRegistered(ctx, flagQosCallbackId, flagFilterParcel)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("qosCallbackId", 0, "qosCallbackId (int32)")
+	_ = cmd.MarkFlagRequired("qosCallbackId")
+
+	return cmd
+}
+
+func newCmdAndroidNetINetworkAgent_OnQosCallbackUnregistered() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-qos-callback-unregistered",
+		Short: "Call OnQosCallbackUnregistered(qosCallbackId int32)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.INetworkAgent")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewNetworkAgentProxy(svc)
+
+			flagQosCallbackId, err := cmd.Flags().GetInt32("qosCallbackId")
+			if err != nil {
+				return fmt.Errorf("reading flag qosCallbackId: %w", err)
+			}
+
+			err = svcProxy.OnQosCallbackUnregistered(ctx, flagQosCallbackId)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("qosCallbackId", 0, "qosCallbackId (int32)")
+	_ = cmd.MarkFlagRequired("qosCallbackId")
+
+	return cmd
+}
+
+func newCmdAndroidNetINetworkAgent_OnNetworkCreated() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-network-created",
+		Short: "Call OnNetworkCreated()",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.INetworkAgent")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewNetworkAgentProxy(svc)
+
+			err = svcProxy.OnNetworkCreated(ctx)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidNetINetworkAgent_OnNetworkDestroyed() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-network-destroyed",
+		Short: "Call OnNetworkDestroyed()",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.INetworkAgent")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewNetworkAgentProxy(svc)
+
+			err = svcProxy.OnNetworkDestroyed(ctx)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidNetINetworkAgent_OnDscpPolicyStatusUpdated() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-dscp-policy-status-updated",
+		Short: "Call OnDscpPolicyStatusUpdated(policyId int32, status int32)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.INetworkAgent")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewNetworkAgentProxy(svc)
+
+			flagPolicyId, err := cmd.Flags().GetInt32("policyId")
+			if err != nil {
+				return fmt.Errorf("reading flag policyId: %w", err)
+			}
+
+			flagStatus, err := cmd.Flags().GetInt32("status")
+			if err != nil {
+				return fmt.Errorf("reading flag status: %w", err)
+			}
+
+			err = svcProxy.OnDscpPolicyStatusUpdated(ctx, flagPolicyId, flagStatus)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("policyId", 0, "policyId (int32)")
+	_ = cmd.MarkFlagRequired("policyId")
+	cmd.Flags().Int32("status", 0, "status (int32)")
+	_ = cmd.MarkFlagRequired("status")
+
+	return cmd
+}
+
+func newCmdAndroidNetINetworkAgentRegistry() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "android.net.INetworkAgentRegistry",
+		Short: "android.net.INetworkAgentRegistry methods",
+	}
+
+	cmd.AddCommand(newCmdAndroidNetINetworkAgentRegistry_SendNetworkCapabilities())
+	cmd.AddCommand(newCmdAndroidNetINetworkAgentRegistry_SendLinkProperties())
+	cmd.AddCommand(newCmdAndroidNetINetworkAgentRegistry_SendNetworkInfo())
+	cmd.AddCommand(newCmdAndroidNetINetworkAgentRegistry_SendLocalNetworkConfig())
+	cmd.AddCommand(newCmdAndroidNetINetworkAgentRegistry_SendScore())
+	cmd.AddCommand(newCmdAndroidNetINetworkAgentRegistry_SendExplicitlySelected())
+	cmd.AddCommand(newCmdAndroidNetINetworkAgentRegistry_SendSocketKeepaliveEvent())
+	cmd.AddCommand(newCmdAndroidNetINetworkAgentRegistry_SendUnderlyingNetworks())
+	cmd.AddCommand(newCmdAndroidNetINetworkAgentRegistry_SendEpsQosSessionAvailable())
+	cmd.AddCommand(newCmdAndroidNetINetworkAgentRegistry_SendNrQosSessionAvailable())
+	cmd.AddCommand(newCmdAndroidNetINetworkAgentRegistry_SendQosSessionLost())
+	cmd.AddCommand(newCmdAndroidNetINetworkAgentRegistry_SendQosCallbackError())
+	cmd.AddCommand(newCmdAndroidNetINetworkAgentRegistry_SendTeardownDelayMs())
+	cmd.AddCommand(newCmdAndroidNetINetworkAgentRegistry_SendLingerDuration())
+	cmd.AddCommand(newCmdAndroidNetINetworkAgentRegistry_SendAddDscpPolicy())
+	cmd.AddCommand(newCmdAndroidNetINetworkAgentRegistry_SendRemoveDscpPolicy())
+	cmd.AddCommand(newCmdAndroidNetINetworkAgentRegistry_SendRemoveAllDscpPolicies())
+	cmd.AddCommand(newCmdAndroidNetINetworkAgentRegistry_SendUnregisterAfterReplacement())
+
+	return cmd
+}
+
+func newCmdAndroidNetINetworkAgentRegistry_SendNetworkCapabilities() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "send-network-capabilities",
+		Short: "Call SendNetworkCapabilities(nc *NetworkCapabilities)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.INetworkAgentRegistry")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewNetworkAgentRegistryProxy(svc)
+
+			var flagNc *net.NetworkCapabilities
+			err = svcProxy.SendNetworkCapabilities(ctx, flagNc)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidNetINetworkAgentRegistry_SendLinkProperties() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "send-link-properties",
+		Short: "Call SendLinkProperties(lp *LinkProperties)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.INetworkAgentRegistry")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewNetworkAgentRegistryProxy(svc)
+
+			var flagLp *net.LinkProperties
+			err = svcProxy.SendLinkProperties(ctx, flagLp)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidNetINetworkAgentRegistry_SendNetworkInfo() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "send-network-info",
+		Short: "Call SendNetworkInfo(info *NetworkInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.INetworkAgentRegistry")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewNetworkAgentRegistryProxy(svc)
+
+			var flagInfo *net.NetworkInfo
+			err = svcProxy.SendNetworkInfo(ctx, flagInfo)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidNetINetworkAgentRegistry_SendLocalNetworkConfig() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "send-local-network-config",
+		Short: "Call SendLocalNetworkConfig(config *LocalNetworkConfig)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.INetworkAgentRegistry")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewNetworkAgentRegistryProxy(svc)
+
+			var flagConfig *net.LocalNetworkConfig
+			err = svcProxy.SendLocalNetworkConfig(ctx, flagConfig)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidNetINetworkAgentRegistry_SendScore() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "send-score",
+		Short: "Call SendScore(score NetworkScore)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.INetworkAgentRegistry")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewNetworkAgentRegistryProxy(svc)
+
+			var flagScore net.NetworkScore
+
+			err = svcProxy.SendScore(ctx, flagScore)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidNetINetworkAgentRegistry_SendExplicitlySelected() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "send-explicitly-selected",
+		Short: "Call SendExplicitlySelected(explicitlySelected bool, acceptPartial bool)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.INetworkAgentRegistry")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewNetworkAgentRegistryProxy(svc)
+
+			flagExplicitlySelected, err := cmd.Flags().GetBool("explicitlySelected")
+			if err != nil {
+				return fmt.Errorf("reading flag explicitlySelected: %w", err)
+			}
+
+			flagAcceptPartial, err := cmd.Flags().GetBool("acceptPartial")
+			if err != nil {
+				return fmt.Errorf("reading flag acceptPartial: %w", err)
+			}
+
+			err = svcProxy.SendExplicitlySelected(ctx, flagExplicitlySelected, flagAcceptPartial)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Bool("explicitlySelected", false, "explicitlySelected (bool)")
+	_ = cmd.MarkFlagRequired("explicitlySelected")
+	cmd.Flags().Bool("acceptPartial", false, "acceptPartial (bool)")
+	_ = cmd.MarkFlagRequired("acceptPartial")
+
+	return cmd
+}
+
+func newCmdAndroidNetINetworkAgentRegistry_SendSocketKeepaliveEvent() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "send-socket-keepalive-event",
+		Short: "Call SendSocketKeepaliveEvent(slot int32, reason int32)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.INetworkAgentRegistry")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewNetworkAgentRegistryProxy(svc)
+
+			flagSlot, err := cmd.Flags().GetInt32("slot")
+			if err != nil {
+				return fmt.Errorf("reading flag slot: %w", err)
+			}
+
+			flagReason, err := cmd.Flags().GetInt32("reason")
+			if err != nil {
+				return fmt.Errorf("reading flag reason: %w", err)
+			}
+
+			err = svcProxy.SendSocketKeepaliveEvent(ctx, flagSlot, flagReason)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("slot", 0, "slot (int32)")
+	_ = cmd.MarkFlagRequired("slot")
+	cmd.Flags().Int32("reason", 0, "reason (int32)")
+	_ = cmd.MarkFlagRequired("reason")
+
+	return cmd
+}
+
+func newCmdAndroidNetINetworkAgentRegistry_SendUnderlyingNetworks() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "send-underlying-networks",
+		Short: "Call SendUnderlyingNetworks(networks []Network)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.INetworkAgentRegistry")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewNetworkAgentRegistryProxy(svc)
+
+			flagNetworksJSON, err := cmd.Flags().GetString("networks")
+			if err != nil {
+				return fmt.Errorf("reading flag networks: %w", err)
+			}
+			var flagNetworks []net.Network
+			if flagNetworksJSON != "" {
+				if err := json.Unmarshal([]byte(flagNetworksJSON), &flagNetworks); err != nil {
+					return fmt.Errorf("invalid JSON for networks: %w", err)
+				}
+			}
+
+			err = svcProxy.SendUnderlyingNetworks(ctx, flagNetworks)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("networks", "", "networks (JSON []Network)")
+	_ = cmd.MarkFlagRequired("networks")
+
+	return cmd
+}
+
+func newCmdAndroidNetINetworkAgentRegistry_SendEpsQosSessionAvailable() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "send-eps-qos-session-available",
+		Short: "Call SendEpsQosSessionAvailable(callbackId int32, session QosSession, attributes EpsBearerQosSessionAttributes)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.INetworkAgentRegistry")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewNetworkAgentRegistryProxy(svc)
+
+			flagCallbackId, err := cmd.Flags().GetInt32("callbackId")
+			if err != nil {
+				return fmt.Errorf("reading flag callbackId: %w", err)
+			}
+
+			var flagSession net.QosSession
+
+			var flagAttributes data.EpsBearerQosSessionAttributes
+
+			err = svcProxy.SendEpsQosSessionAvailable(ctx, flagCallbackId, flagSession, flagAttributes)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("callbackId", 0, "callbackId (int32)")
+	_ = cmd.MarkFlagRequired("callbackId")
+
+	return cmd
+}
+
+func newCmdAndroidNetINetworkAgentRegistry_SendNrQosSessionAvailable() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "send-nr-qos-session-available",
+		Short: "Call SendNrQosSessionAvailable(callbackId int32, session QosSession, attributes NrQosSessionAttributes)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.INetworkAgentRegistry")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewNetworkAgentRegistryProxy(svc)
+
+			flagCallbackId, err := cmd.Flags().GetInt32("callbackId")
+			if err != nil {
+				return fmt.Errorf("reading flag callbackId: %w", err)
+			}
+
+			var flagSession net.QosSession
+
+			var flagAttributes data.NrQosSessionAttributes
+
+			err = svcProxy.SendNrQosSessionAvailable(ctx, flagCallbackId, flagSession, flagAttributes)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("callbackId", 0, "callbackId (int32)")
+	_ = cmd.MarkFlagRequired("callbackId")
+
+	return cmd
+}
+
+func newCmdAndroidNetINetworkAgentRegistry_SendQosSessionLost() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "send-qos-session-lost",
+		Short: "Call SendQosSessionLost(qosCallbackId int32, session QosSession)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.INetworkAgentRegistry")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewNetworkAgentRegistryProxy(svc)
+
+			flagQosCallbackId, err := cmd.Flags().GetInt32("qosCallbackId")
+			if err != nil {
+				return fmt.Errorf("reading flag qosCallbackId: %w", err)
+			}
+
+			var flagSession net.QosSession
+
+			err = svcProxy.SendQosSessionLost(ctx, flagQosCallbackId, flagSession)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("qosCallbackId", 0, "qosCallbackId (int32)")
+	_ = cmd.MarkFlagRequired("qosCallbackId")
+
+	return cmd
+}
+
+func newCmdAndroidNetINetworkAgentRegistry_SendQosCallbackError() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "send-qos-callback-error",
+		Short: "Call SendQosCallbackError(qosCallbackId int32, exceptionType int32)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.INetworkAgentRegistry")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewNetworkAgentRegistryProxy(svc)
+
+			flagQosCallbackId, err := cmd.Flags().GetInt32("qosCallbackId")
+			if err != nil {
+				return fmt.Errorf("reading flag qosCallbackId: %w", err)
+			}
+
+			flagExceptionType, err := cmd.Flags().GetInt32("exceptionType")
+			if err != nil {
+				return fmt.Errorf("reading flag exceptionType: %w", err)
+			}
+
+			err = svcProxy.SendQosCallbackError(ctx, flagQosCallbackId, flagExceptionType)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("qosCallbackId", 0, "qosCallbackId (int32)")
+	_ = cmd.MarkFlagRequired("qosCallbackId")
+	cmd.Flags().Int32("exceptionType", 0, "exceptionType (int32)")
+	_ = cmd.MarkFlagRequired("exceptionType")
+
+	return cmd
+}
+
+func newCmdAndroidNetINetworkAgentRegistry_SendTeardownDelayMs() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "send-teardown-delay-ms",
+		Short: "Call SendTeardownDelayMs(teardownDelayMs int32)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.INetworkAgentRegistry")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewNetworkAgentRegistryProxy(svc)
+
+			flagTeardownDelayMs, err := cmd.Flags().GetInt32("teardownDelayMs")
+			if err != nil {
+				return fmt.Errorf("reading flag teardownDelayMs: %w", err)
+			}
+
+			err = svcProxy.SendTeardownDelayMs(ctx, flagTeardownDelayMs)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("teardownDelayMs", 0, "teardownDelayMs (int32)")
+	_ = cmd.MarkFlagRequired("teardownDelayMs")
+
+	return cmd
+}
+
+func newCmdAndroidNetINetworkAgentRegistry_SendLingerDuration() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "send-linger-duration",
+		Short: "Call SendLingerDuration(durationMs int32)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.INetworkAgentRegistry")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewNetworkAgentRegistryProxy(svc)
+
+			flagDurationMs, err := cmd.Flags().GetInt32("durationMs")
+			if err != nil {
+				return fmt.Errorf("reading flag durationMs: %w", err)
+			}
+
+			err = svcProxy.SendLingerDuration(ctx, flagDurationMs)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("durationMs", 0, "durationMs (int32)")
+	_ = cmd.MarkFlagRequired("durationMs")
+
+	return cmd
+}
+
+func newCmdAndroidNetINetworkAgentRegistry_SendAddDscpPolicy() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "send-add-dscp-policy",
+		Short: "Call SendAddDscpPolicy(policy *DscpPolicy)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.INetworkAgentRegistry")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewNetworkAgentRegistryProxy(svc)
+
+			var flagPolicy *net.DscpPolicy
+			err = svcProxy.SendAddDscpPolicy(ctx, flagPolicy)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidNetINetworkAgentRegistry_SendRemoveDscpPolicy() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "send-remove-dscp-policy",
+		Short: "Call SendRemoveDscpPolicy(policyId int32)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.INetworkAgentRegistry")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewNetworkAgentRegistryProxy(svc)
+
+			flagPolicyId, err := cmd.Flags().GetInt32("policyId")
+			if err != nil {
+				return fmt.Errorf("reading flag policyId: %w", err)
+			}
+
+			err = svcProxy.SendRemoveDscpPolicy(ctx, flagPolicyId)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("policyId", 0, "policyId (int32)")
+	_ = cmd.MarkFlagRequired("policyId")
+
+	return cmd
+}
+
+func newCmdAndroidNetINetworkAgentRegistry_SendRemoveAllDscpPolicies() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "send-remove-all-dscp-policies",
+		Short: "Call SendRemoveAllDscpPolicies()",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.INetworkAgentRegistry")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewNetworkAgentRegistryProxy(svc)
+
+			err = svcProxy.SendRemoveAllDscpPolicies(ctx)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidNetINetworkAgentRegistry_SendUnregisterAfterReplacement() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "send-unregister-after-replacement",
+		Short: "Call SendUnregisterAfterReplacement(timeoutMillis int32)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.INetworkAgentRegistry")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewNetworkAgentRegistryProxy(svc)
+
+			flagTimeoutMillis, err := cmd.Flags().GetInt32("timeoutMillis")
+			if err != nil {
+				return fmt.Errorf("reading flag timeoutMillis: %w", err)
+			}
+
+			err = svcProxy.SendUnregisterAfterReplacement(ctx, flagTimeoutMillis)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("timeoutMillis", 0, "timeoutMillis (int32)")
+	_ = cmd.MarkFlagRequired("timeoutMillis")
+
+	return cmd
+}
+
+func newCmdAndroidNetINetworkInterfaceOutcomeReceiver() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "android.net.INetworkInterfaceOutcomeReceiver",
+		Short: "android.net.INetworkInterfaceOutcomeReceiver methods",
+	}
+
+	cmd.AddCommand(newCmdAndroidNetINetworkInterfaceOutcomeReceiver_OnResult())
+	cmd.AddCommand(newCmdAndroidNetINetworkInterfaceOutcomeReceiver_OnError())
+
+	return cmd
+}
+
+func newCmdAndroidNetINetworkInterfaceOutcomeReceiver_OnResult() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-result",
+		Short: "Call OnResult(iface string)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.INetworkInterfaceOutcomeReceiver")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewNetworkInterfaceOutcomeReceiverProxy(svc)
+
+			flagIface, err := cmd.Flags().GetString("iface")
+			if err != nil {
+				return fmt.Errorf("reading flag iface: %w", err)
+			}
+
+			err = svcProxy.OnResult(ctx, flagIface)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("iface", "", "iface (string)")
+	_ = cmd.MarkFlagRequired("iface")
+
+	return cmd
+}
+
+func newCmdAndroidNetINetworkInterfaceOutcomeReceiver_OnError() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-error",
+		Short: "Call OnError(e *EthernetNetworkManagementException)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.INetworkInterfaceOutcomeReceiver")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewNetworkInterfaceOutcomeReceiverProxy(svc)
+
+			var flagE *net.EthernetNetworkManagementException
+			err = svcProxy.OnError(ctx, flagE)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
 func newCmdAndroidNetINetworkManagementEventObserver() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "android.net.INetworkManagementEventObserver",
@@ -603,6 +9893,8 @@ func newCmdAndroidNetINetworkManagementEventObserver() *cobra.Command {
 	cmd.AddCommand(newCmdAndroidNetINetworkManagementEventObserver_LimitReached())
 	cmd.AddCommand(newCmdAndroidNetINetworkManagementEventObserver_InterfaceClassDataActivityChanged())
 	cmd.AddCommand(newCmdAndroidNetINetworkManagementEventObserver_InterfaceDnsServerInfo())
+	cmd.AddCommand(newCmdAndroidNetINetworkManagementEventObserver_RouteUpdated())
+	cmd.AddCommand(newCmdAndroidNetINetworkManagementEventObserver_RouteRemoved())
 
 	return cmd
 }
@@ -824,7 +10116,7 @@ func newCmdAndroidNetINetworkManagementEventObserver_InterfaceRemoved() *cobra.C
 func newCmdAndroidNetINetworkManagementEventObserver_AddressUpdated() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "address-updated",
-		Short: "Call AddressUpdated(iface string, address LinkAddress)",
+		Short: "Call AddressUpdated(iface string, address *LinkAddress)",
 		RunE: func(cmd *cobra.Command, args []string) error {
 			ctx := context.Background()
 
@@ -852,12 +10144,7 @@ func newCmdAndroidNetINetworkManagementEventObserver_AddressUpdated() *cobra.Com
 				return fmt.Errorf("reading flag iface: %w", err)
 			}
 
-			var flagAddress data.LinkAddress
-			flagAddress.Address, _ = cmd.Flags().GetString("address-address")
-			flagAddress.AddressProperties, _ = cmd.Flags().GetInt32("address-address-properties")
-			flagAddress.DeprecationTime, _ = cmd.Flags().GetInt64("address-deprecation-time")
-			flagAddress.ExpirationTime, _ = cmd.Flags().GetInt64("address-expiration-time")
-
+			var flagAddress *net.LinkAddress
 			err = svcProxy.AddressUpdated(ctx, flagIface, flagAddress)
 			if err != nil {
 				return err
@@ -873,10 +10160,6 @@ func newCmdAndroidNetINetworkManagementEventObserver_AddressUpdated() *cobra.Com
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 	cmd.Flags().String("iface", "", "iface (string)")
 	_ = cmd.MarkFlagRequired("iface")
-	cmd.Flags().String("address-address", "", "address.Address (string)")
-	cmd.Flags().Int32("address-address-properties", 0, "address.AddressProperties (int32)")
-	cmd.Flags().Int64("address-deprecation-time", 0, "address.DeprecationTime (int64)")
-	cmd.Flags().Int64("address-expiration-time", 0, "address.ExpirationTime (int64)")
 
 	return cmd
 }
@@ -884,7 +10167,7 @@ func newCmdAndroidNetINetworkManagementEventObserver_AddressUpdated() *cobra.Com
 func newCmdAndroidNetINetworkManagementEventObserver_AddressRemoved() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "address-removed",
-		Short: "Call AddressRemoved(iface string, address LinkAddress)",
+		Short: "Call AddressRemoved(iface string, address *LinkAddress)",
 		RunE: func(cmd *cobra.Command, args []string) error {
 			ctx := context.Background()
 
@@ -912,12 +10195,7 @@ func newCmdAndroidNetINetworkManagementEventObserver_AddressRemoved() *cobra.Com
 				return fmt.Errorf("reading flag iface: %w", err)
 			}
 
-			var flagAddress data.LinkAddress
-			flagAddress.Address, _ = cmd.Flags().GetString("address-address")
-			flagAddress.AddressProperties, _ = cmd.Flags().GetInt32("address-address-properties")
-			flagAddress.DeprecationTime, _ = cmd.Flags().GetInt64("address-deprecation-time")
-			flagAddress.ExpirationTime, _ = cmd.Flags().GetInt64("address-expiration-time")
-
+			var flagAddress *net.LinkAddress
 			err = svcProxy.AddressRemoved(ctx, flagIface, flagAddress)
 			if err != nil {
 				return err
@@ -933,10 +10211,6 @@ func newCmdAndroidNetINetworkManagementEventObserver_AddressRemoved() *cobra.Com
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 	cmd.Flags().String("iface", "", "iface (string)")
 	_ = cmd.MarkFlagRequired("iface")
-	cmd.Flags().String("address-address", "", "address.Address (string)")
-	cmd.Flags().Int32("address-address-properties", 0, "address.AddressProperties (int32)")
-	cmd.Flags().Int64("address-deprecation-time", 0, "address.DeprecationTime (int64)")
-	cmd.Flags().Int64("address-expiration-time", 0, "address.ExpirationTime (int64)")
 
 	return cmd
 }
@@ -1133,6 +10407,194 @@ func newCmdAndroidNetINetworkManagementEventObserver_InterfaceDnsServerInfo() *c
 	_ = cmd.MarkFlagRequired("lifetime")
 	cmd.Flags().String("servers", "", "servers (comma-separated)")
 	_ = cmd.MarkFlagRequired("servers")
+
+	return cmd
+}
+
+func newCmdAndroidNetINetworkManagementEventObserver_RouteUpdated() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "route-updated",
+		Short: "Call RouteUpdated(route *RouteInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.INetworkManagementEventObserver")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewNetworkManagementEventObserverProxy(svc)
+
+			var flagRoute *net.RouteInfo
+			err = svcProxy.RouteUpdated(ctx, flagRoute)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidNetINetworkManagementEventObserver_RouteRemoved() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "route-removed",
+		Short: "Call RouteRemoved(route *RouteInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.INetworkManagementEventObserver")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewNetworkManagementEventObserverProxy(svc)
+
+			var flagRoute *net.RouteInfo
+			err = svcProxy.RouteRemoved(ctx, flagRoute)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidNetINetworkOfferCallback() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "android.net.INetworkOfferCallback",
+		Short: "android.net.INetworkOfferCallback methods",
+	}
+
+	cmd.AddCommand(newCmdAndroidNetINetworkOfferCallback_OnNetworkNeeded())
+	cmd.AddCommand(newCmdAndroidNetINetworkOfferCallback_OnNetworkUnneeded())
+
+	return cmd
+}
+
+func newCmdAndroidNetINetworkOfferCallback_OnNetworkNeeded() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-network-needed",
+		Short: "Call OnNetworkNeeded(networkRequest *NetworkRequest)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.INetworkOfferCallback")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewNetworkOfferCallbackProxy(svc)
+
+			var flagNetworkRequest *net.NetworkRequest
+			err = svcProxy.OnNetworkNeeded(ctx, flagNetworkRequest)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidNetINetworkOfferCallback_OnNetworkUnneeded() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-network-unneeded",
+		Short: "Call OnNetworkUnneeded(networkRequest *NetworkRequest)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.INetworkOfferCallback")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewNetworkOfferCallbackProxy(svc)
+
+			var flagNetworkRequest *net.NetworkRequest
+			err = svcProxy.OnNetworkUnneeded(ctx, flagNetworkRequest)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 
 	return cmd
 }
@@ -1595,12 +11057,15 @@ func newCmdAndroidNetINetworkPolicyManager() *cobra.Command {
 	cmd.AddCommand(newCmdAndroidNetINetworkPolicyManager_UnregisterListener())
 	cmd.AddCommand(newCmdAndroidNetINetworkPolicyManager_SetNetworkPolicies())
 	cmd.AddCommand(newCmdAndroidNetINetworkPolicyManager_GetNetworkPolicies())
+	cmd.AddCommand(newCmdAndroidNetINetworkPolicyManager_SnoozeLimit())
 	cmd.AddCommand(newCmdAndroidNetINetworkPolicyManager_SetRestrictBackground())
 	cmd.AddCommand(newCmdAndroidNetINetworkPolicyManager_GetRestrictBackground())
 	cmd.AddCommand(newCmdAndroidNetINetworkPolicyManager_GetRestrictBackgroundByCaller())
 	cmd.AddCommand(newCmdAndroidNetINetworkPolicyManager_GetRestrictBackgroundStatus())
 	cmd.AddCommand(newCmdAndroidNetINetworkPolicyManager_SetDeviceIdleMode())
 	cmd.AddCommand(newCmdAndroidNetINetworkPolicyManager_SetWifiMeteredOverride())
+	cmd.AddCommand(newCmdAndroidNetINetworkPolicyManager_GetMultipathPreference())
+	cmd.AddCommand(newCmdAndroidNetINetworkPolicyManager_GetSubscriptionPlan())
 	cmd.AddCommand(newCmdAndroidNetINetworkPolicyManager_NotifyStatsProviderWarningOrLimitReached())
 	cmd.AddCommand(newCmdAndroidNetINetworkPolicyManager_GetSubscriptionPlans())
 	cmd.AddCommand(newCmdAndroidNetINetworkPolicyManager_SetSubscriptionPlans())
@@ -2093,6 +11558,50 @@ func newCmdAndroidNetINetworkPolicyManager_GetNetworkPolicies() *cobra.Command {
 	return cmd
 }
 
+func newCmdAndroidNetINetworkPolicyManager_SnoozeLimit() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "snooze-limit",
+		Short: "Call SnoozeLimit(template *NetworkTemplate)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.INetworkPolicyManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewNetworkPolicyManagerProxy(svc)
+
+			var flagTemplate *net.NetworkTemplate
+			err = svcProxy.SnoozeLimit(ctx, flagTemplate)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
 func newCmdAndroidNetINetworkPolicyManager_SetRestrictBackground() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "set-restrict-background",
@@ -2382,6 +11891,95 @@ func newCmdAndroidNetINetworkPolicyManager_SetWifiMeteredOverride() *cobra.Comma
 	_ = cmd.MarkFlagRequired("networkId")
 	cmd.Flags().Int32("meteredOverride", 0, "meteredOverride (int32)")
 	_ = cmd.MarkFlagRequired("meteredOverride")
+
+	return cmd
+}
+
+func newCmdAndroidNetINetworkPolicyManager_GetMultipathPreference() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "get-multipath-preference",
+		Short: "Call GetMultipathPreference(network Network) -> int32",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.INetworkPolicyManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewNetworkPolicyManagerProxy(svc)
+
+			var flagNetwork net.Network
+
+			result, err := svcProxy.GetMultipathPreference(ctx, flagNetwork)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidNetINetworkPolicyManager_GetSubscriptionPlan() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "get-subscription-plan",
+		Short: "Call GetSubscriptionPlan(template *NetworkTemplate) -> SubscriptionPlan",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.INetworkPolicyManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewNetworkPolicyManagerProxy(svc)
+
+			var flagTemplate *net.NetworkTemplate
+			result, err := svcProxy.GetSubscriptionPlan(ctx, flagTemplate)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 
 	return cmd
 }
@@ -3594,6 +13192,1703 @@ func newCmdAndroidNetINetworkScoreService_GetAllValidScorers() *cobra.Command {
 	return cmd
 }
 
+func newCmdAndroidNetINetworkStatsService() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "android.net.INetworkStatsService",
+		Short: "android.net.INetworkStatsService methods",
+	}
+
+	cmd.AddCommand(newCmdAndroidNetINetworkStatsService_OpenSession())
+	cmd.AddCommand(newCmdAndroidNetINetworkStatsService_OpenSessionForUsageStats())
+	cmd.AddCommand(newCmdAndroidNetINetworkStatsService_GetDataLayerSnapshotForUid())
+	cmd.AddCommand(newCmdAndroidNetINetworkStatsService_GetUidStatsForTransport())
+	cmd.AddCommand(newCmdAndroidNetINetworkStatsService_GetMobileIfaces())
+	cmd.AddCommand(newCmdAndroidNetINetworkStatsService_IncrementOperationCount())
+	cmd.AddCommand(newCmdAndroidNetINetworkStatsService_NotifyNetworkStatus())
+	cmd.AddCommand(newCmdAndroidNetINetworkStatsService_ForceUpdate())
+	cmd.AddCommand(newCmdAndroidNetINetworkStatsService_RegisterUsageCallback())
+	cmd.AddCommand(newCmdAndroidNetINetworkStatsService_UnregisterUsageRequest())
+	cmd.AddCommand(newCmdAndroidNetINetworkStatsService_GetUidStats())
+	cmd.AddCommand(newCmdAndroidNetINetworkStatsService_GetIfaceStats())
+	cmd.AddCommand(newCmdAndroidNetINetworkStatsService_GetTotalStats())
+	cmd.AddCommand(newCmdAndroidNetINetworkStatsService_RegisterNetworkStatsProvider())
+	cmd.AddCommand(newCmdAndroidNetINetworkStatsService_NoteUidForeground())
+	cmd.AddCommand(newCmdAndroidNetINetworkStatsService_AdvisePersistThreshold())
+	cmd.AddCommand(newCmdAndroidNetINetworkStatsService_SetStatsProviderWarningAndLimitAsync())
+
+	return cmd
+}
+
+func newCmdAndroidNetINetworkStatsService_OpenSession() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "open-session",
+		Short: "Call OpenSession() -> INetworkStatsSession",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.INetworkStatsService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewNetworkStatsServiceProxy(svc)
+
+			result, err := svcProxy.OpenSession(ctx)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidNetINetworkStatsService_OpenSessionForUsageStats() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "open-session-for-usage-stats",
+		Short: "Call OpenSessionForUsageStats(flags int32) -> INetworkStatsSession",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.INetworkStatsService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewNetworkStatsServiceProxy(svc)
+
+			flagFlags, err := cmd.Flags().GetInt32("flags")
+			if err != nil {
+				return fmt.Errorf("reading flag flags: %w", err)
+			}
+
+			result, err := svcProxy.OpenSessionForUsageStats(ctx, flagFlags)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("flags", 0, "flags (int32)")
+	_ = cmd.MarkFlagRequired("flags")
+
+	return cmd
+}
+
+func newCmdAndroidNetINetworkStatsService_GetDataLayerSnapshotForUid() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "get-data-layer-snapshot-for-uid",
+		Short: "Call GetDataLayerSnapshotForUid(uid int32) -> *NetworkStats",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.INetworkStatsService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewNetworkStatsServiceProxy(svc)
+
+			flagUid, err := cmd.Flags().GetInt32("uid")
+			if err != nil {
+				return fmt.Errorf("reading flag uid: %w", err)
+			}
+
+			_, err = svcProxy.GetDataLayerSnapshotForUid(ctx, flagUid)
+			present := errors.Is(err, parcel.ErrIncompleteResult)
+			if err != nil && !present {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("present", present)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("uid", 0, "uid (int32)")
+	_ = cmd.MarkFlagRequired("uid")
+
+	return cmd
+}
+
+func newCmdAndroidNetINetworkStatsService_GetUidStatsForTransport() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "get-uid-stats-for-transport",
+		Short: "Call GetUidStatsForTransport(transport int32) -> *NetworkStats",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.INetworkStatsService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewNetworkStatsServiceProxy(svc)
+
+			flagTransport, err := cmd.Flags().GetInt32("transport")
+			if err != nil {
+				return fmt.Errorf("reading flag transport: %w", err)
+			}
+
+			_, err = svcProxy.GetUidStatsForTransport(ctx, flagTransport)
+			present := errors.Is(err, parcel.ErrIncompleteResult)
+			if err != nil && !present {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("present", present)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("transport", 0, "transport (int32)")
+	_ = cmd.MarkFlagRequired("transport")
+
+	return cmd
+}
+
+func newCmdAndroidNetINetworkStatsService_GetMobileIfaces() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "get-mobile-ifaces",
+		Short: "Call GetMobileIfaces() -> []string",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.INetworkStatsService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewNetworkStatsServiceProxy(svc)
+
+			result, err := svcProxy.GetMobileIfaces(ctx)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidNetINetworkStatsService_IncrementOperationCount() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "increment-operation-count",
+		Short: "Call IncrementOperationCount(uid int32, tag int32, operationCount int32)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.INetworkStatsService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewNetworkStatsServiceProxy(svc)
+
+			flagUid, err := cmd.Flags().GetInt32("uid")
+			if err != nil {
+				return fmt.Errorf("reading flag uid: %w", err)
+			}
+
+			flagTag, err := cmd.Flags().GetInt32("tag")
+			if err != nil {
+				return fmt.Errorf("reading flag tag: %w", err)
+			}
+
+			flagOperationCount, err := cmd.Flags().GetInt32("operationCount")
+			if err != nil {
+				return fmt.Errorf("reading flag operationCount: %w", err)
+			}
+
+			err = svcProxy.IncrementOperationCount(ctx, flagUid, flagTag, flagOperationCount)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("uid", 0, "uid (int32)")
+	_ = cmd.MarkFlagRequired("uid")
+	cmd.Flags().Int32("tag", 0, "tag (int32)")
+	_ = cmd.MarkFlagRequired("tag")
+	cmd.Flags().Int32("operationCount", 0, "operationCount (int32)")
+	_ = cmd.MarkFlagRequired("operationCount")
+
+	return cmd
+}
+
+func newCmdAndroidNetINetworkStatsService_NotifyNetworkStatus() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "notify-network-status",
+		Short: "Call NotifyNetworkStatus(defaultNetworks []Network, snapshots []NetworkStateSnapshot, activeIface string, underlyingNetworkInfos []UnderlyingNetworkInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.INetworkStatsService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewNetworkStatsServiceProxy(svc)
+
+			flagDefaultNetworksJSON, err := cmd.Flags().GetString("defaultNetworks")
+			if err != nil {
+				return fmt.Errorf("reading flag defaultNetworks: %w", err)
+			}
+			var flagDefaultNetworks []net.Network
+			if flagDefaultNetworksJSON != "" {
+				if err := json.Unmarshal([]byte(flagDefaultNetworksJSON), &flagDefaultNetworks); err != nil {
+					return fmt.Errorf("invalid JSON for defaultNetworks: %w", err)
+				}
+			}
+
+			flagSnapshotsJSON, err := cmd.Flags().GetString("snapshots")
+			if err != nil {
+				return fmt.Errorf("reading flag snapshots: %w", err)
+			}
+			var flagSnapshots []net.NetworkStateSnapshot
+			if flagSnapshotsJSON != "" {
+				if err := json.Unmarshal([]byte(flagSnapshotsJSON), &flagSnapshots); err != nil {
+					return fmt.Errorf("invalid JSON for snapshots: %w", err)
+				}
+			}
+
+			flagActiveIface, err := cmd.Flags().GetString("activeIface")
+			if err != nil {
+				return fmt.Errorf("reading flag activeIface: %w", err)
+			}
+
+			flagUnderlyingNetworkInfosJSON, err := cmd.Flags().GetString("underlyingNetworkInfos")
+			if err != nil {
+				return fmt.Errorf("reading flag underlyingNetworkInfos: %w", err)
+			}
+			var flagUnderlyingNetworkInfos []net.UnderlyingNetworkInfo
+			if flagUnderlyingNetworkInfosJSON != "" {
+				if err := json.Unmarshal([]byte(flagUnderlyingNetworkInfosJSON), &flagUnderlyingNetworkInfos); err != nil {
+					return fmt.Errorf("invalid JSON for underlyingNetworkInfos: %w", err)
+				}
+			}
+
+			err = svcProxy.NotifyNetworkStatus(ctx, flagDefaultNetworks, flagSnapshots, flagActiveIface, flagUnderlyingNetworkInfos)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("defaultNetworks", "", "defaultNetworks (JSON []Network)")
+	_ = cmd.MarkFlagRequired("defaultNetworks")
+	cmd.Flags().String("snapshots", "", "snapshots (JSON []NetworkStateSnapshot)")
+	_ = cmd.MarkFlagRequired("snapshots")
+	cmd.Flags().String("activeIface", "", "activeIface (string)")
+	_ = cmd.MarkFlagRequired("activeIface")
+	cmd.Flags().String("underlyingNetworkInfos", "", "underlyingNetworkInfos (JSON []UnderlyingNetworkInfo)")
+	_ = cmd.MarkFlagRequired("underlyingNetworkInfos")
+
+	return cmd
+}
+
+func newCmdAndroidNetINetworkStatsService_ForceUpdate() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "force-update",
+		Short: "Call ForceUpdate()",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.INetworkStatsService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewNetworkStatsServiceProxy(svc)
+
+			err = svcProxy.ForceUpdate(ctx)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidNetINetworkStatsService_RegisterUsageCallback() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "register-usage-callback",
+		Short: "Call RegisterUsageCallback(request *DataUsageRequest, callback IUsageCallback) -> *DataUsageRequest",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.INetworkStatsService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewNetworkStatsServiceProxy(svc)
+
+			var flagRequest *net.DataUsageRequest
+			flagCallbackName, err := cmd.Flags().GetString("callback")
+			if err != nil {
+				return fmt.Errorf("reading flag callback: %w", err)
+			}
+			flagCallbackBinder, err := conn.GetService(ctx, flagCallbackName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for callback: %w", flagCallbackName, err)
+			}
+			var flagCallback netstats.IUsageCallback = netstats.NewUsageCallbackProxy(flagCallbackBinder)
+
+			_, err = svcProxy.RegisterUsageCallback(ctx, flagRequest, flagCallback)
+			present := errors.Is(err, parcel.ErrIncompleteResult)
+			if err != nil && !present {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("present", present)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callback", "", "callback (service name for IUsageCallback)")
+	_ = cmd.MarkFlagRequired("callback")
+
+	return cmd
+}
+
+func newCmdAndroidNetINetworkStatsService_UnregisterUsageRequest() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "unregister-usage-request",
+		Short: "Call UnregisterUsageRequest(request *DataUsageRequest)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.INetworkStatsService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewNetworkStatsServiceProxy(svc)
+
+			var flagRequest *net.DataUsageRequest
+			err = svcProxy.UnregisterUsageRequest(ctx, flagRequest)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidNetINetworkStatsService_GetUidStats() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "get-uid-stats",
+		Short: "Call GetUidStats(uid int32, type_ int32) -> int64",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.INetworkStatsService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewNetworkStatsServiceProxy(svc)
+
+			flagUid, err := cmd.Flags().GetInt32("uid")
+			if err != nil {
+				return fmt.Errorf("reading flag uid: %w", err)
+			}
+
+			flagType_, err := cmd.Flags().GetInt32("type_")
+			if err != nil {
+				return fmt.Errorf("reading flag type_: %w", err)
+			}
+
+			result, err := svcProxy.GetUidStats(ctx, flagUid, flagType_)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("uid", 0, "uid (int32)")
+	_ = cmd.MarkFlagRequired("uid")
+	cmd.Flags().Int32("type_", 0, "type_ (int32)")
+	_ = cmd.MarkFlagRequired("type_")
+
+	return cmd
+}
+
+func newCmdAndroidNetINetworkStatsService_GetIfaceStats() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "get-iface-stats",
+		Short: "Call GetIfaceStats(iface string, type_ int32) -> int64",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.INetworkStatsService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewNetworkStatsServiceProxy(svc)
+
+			flagIface, err := cmd.Flags().GetString("iface")
+			if err != nil {
+				return fmt.Errorf("reading flag iface: %w", err)
+			}
+
+			flagType_, err := cmd.Flags().GetInt32("type_")
+			if err != nil {
+				return fmt.Errorf("reading flag type_: %w", err)
+			}
+
+			result, err := svcProxy.GetIfaceStats(ctx, flagIface, flagType_)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("iface", "", "iface (string)")
+	_ = cmd.MarkFlagRequired("iface")
+	cmd.Flags().Int32("type_", 0, "type_ (int32)")
+	_ = cmd.MarkFlagRequired("type_")
+
+	return cmd
+}
+
+func newCmdAndroidNetINetworkStatsService_GetTotalStats() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "get-total-stats",
+		Short: "Call GetTotalStats(type_ int32) -> int64",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.INetworkStatsService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewNetworkStatsServiceProxy(svc)
+
+			flagType_, err := cmd.Flags().GetInt32("type_")
+			if err != nil {
+				return fmt.Errorf("reading flag type_: %w", err)
+			}
+
+			result, err := svcProxy.GetTotalStats(ctx, flagType_)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("type_", 0, "type_ (int32)")
+	_ = cmd.MarkFlagRequired("type_")
+
+	return cmd
+}
+
+func newCmdAndroidNetINetworkStatsService_RegisterNetworkStatsProvider() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "register-network-stats-provider",
+		Short: "Call RegisterNetworkStatsProvider(tag string, provider INetworkStatsProvider) -> INetworkStatsProviderCallback",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.INetworkStatsService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewNetworkStatsServiceProxy(svc)
+
+			flagTag, err := cmd.Flags().GetString("tag")
+			if err != nil {
+				return fmt.Errorf("reading flag tag: %w", err)
+			}
+
+			flagProviderName, err := cmd.Flags().GetString("provider")
+			if err != nil {
+				return fmt.Errorf("reading flag provider: %w", err)
+			}
+			flagProviderBinder, err := conn.GetService(ctx, flagProviderName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for provider: %w", flagProviderName, err)
+			}
+			var flagProvider provider.INetworkStatsProvider = provider.NewNetworkStatsProviderProxy(flagProviderBinder)
+
+			result, err := svcProxy.RegisterNetworkStatsProvider(ctx, flagTag, flagProvider)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("tag", "", "tag (string)")
+	_ = cmd.MarkFlagRequired("tag")
+	cmd.Flags().String("provider", "", "provider (service name for INetworkStatsProvider)")
+	_ = cmd.MarkFlagRequired("provider")
+
+	return cmd
+}
+
+func newCmdAndroidNetINetworkStatsService_NoteUidForeground() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "note-uid-foreground",
+		Short: "Call NoteUidForeground(uid int32, uidForeground bool)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.INetworkStatsService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewNetworkStatsServiceProxy(svc)
+
+			flagUid, err := cmd.Flags().GetInt32("uid")
+			if err != nil {
+				return fmt.Errorf("reading flag uid: %w", err)
+			}
+
+			flagUidForeground, err := cmd.Flags().GetBool("uidForeground")
+			if err != nil {
+				return fmt.Errorf("reading flag uidForeground: %w", err)
+			}
+
+			err = svcProxy.NoteUidForeground(ctx, flagUid, flagUidForeground)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("uid", 0, "uid (int32)")
+	_ = cmd.MarkFlagRequired("uid")
+	cmd.Flags().Bool("uidForeground", false, "uidForeground (bool)")
+	_ = cmd.MarkFlagRequired("uidForeground")
+
+	return cmd
+}
+
+func newCmdAndroidNetINetworkStatsService_AdvisePersistThreshold() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "advise-persist-threshold",
+		Short: "Call AdvisePersistThreshold(thresholdBytes int64)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.INetworkStatsService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewNetworkStatsServiceProxy(svc)
+
+			flagThresholdBytes, err := cmd.Flags().GetInt64("thresholdBytes")
+			if err != nil {
+				return fmt.Errorf("reading flag thresholdBytes: %w", err)
+			}
+
+			err = svcProxy.AdvisePersistThreshold(ctx, flagThresholdBytes)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int64("thresholdBytes", 0, "thresholdBytes (int64)")
+	_ = cmd.MarkFlagRequired("thresholdBytes")
+
+	return cmd
+}
+
+func newCmdAndroidNetINetworkStatsService_SetStatsProviderWarningAndLimitAsync() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-stats-provider-warning-and-limit-async",
+		Short: "Call SetStatsProviderWarningAndLimitAsync(iface string, warning int64, limit int64)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.INetworkStatsService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewNetworkStatsServiceProxy(svc)
+
+			flagIface, err := cmd.Flags().GetString("iface")
+			if err != nil {
+				return fmt.Errorf("reading flag iface: %w", err)
+			}
+
+			flagWarning, err := cmd.Flags().GetInt64("warning")
+			if err != nil {
+				return fmt.Errorf("reading flag warning: %w", err)
+			}
+
+			flagLimit, err := cmd.Flags().GetInt64("limit")
+			if err != nil {
+				return fmt.Errorf("reading flag limit: %w", err)
+			}
+
+			err = svcProxy.SetStatsProviderWarningAndLimitAsync(ctx, flagIface, flagWarning, flagLimit)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("iface", "", "iface (string)")
+	_ = cmd.MarkFlagRequired("iface")
+	cmd.Flags().Int64("warning", 0, "warning (int64)")
+	_ = cmd.MarkFlagRequired("warning")
+	cmd.Flags().Int64("limit", 0, "limit (int64)")
+	_ = cmd.MarkFlagRequired("limit")
+
+	return cmd
+}
+
+func newCmdAndroidNetINetworkStatsSession() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "android.net.INetworkStatsSession",
+		Short: "android.net.INetworkStatsSession methods",
+	}
+
+	cmd.AddCommand(newCmdAndroidNetINetworkStatsSession_GetDeviceSummaryForNetwork())
+	cmd.AddCommand(newCmdAndroidNetINetworkStatsSession_GetSummaryForNetwork())
+	cmd.AddCommand(newCmdAndroidNetINetworkStatsSession_GetHistoryForNetwork())
+	cmd.AddCommand(newCmdAndroidNetINetworkStatsSession_GetHistoryIntervalForNetwork())
+	cmd.AddCommand(newCmdAndroidNetINetworkStatsSession_GetSummaryForAllUid())
+	cmd.AddCommand(newCmdAndroidNetINetworkStatsSession_GetTaggedSummaryForAllUid())
+	cmd.AddCommand(newCmdAndroidNetINetworkStatsSession_GetHistoryForUid())
+	cmd.AddCommand(newCmdAndroidNetINetworkStatsSession_GetHistoryIntervalForUid())
+	cmd.AddCommand(newCmdAndroidNetINetworkStatsSession_GetRelevantUids())
+	cmd.AddCommand(newCmdAndroidNetINetworkStatsSession_Close())
+
+	return cmd
+}
+
+func newCmdAndroidNetINetworkStatsSession_GetDeviceSummaryForNetwork() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "get-device-summary-for-network",
+		Short: "Call GetDeviceSummaryForNetwork(template *NetworkTemplate, start int64, end int64) -> *NetworkStats",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.INetworkStatsSession")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewNetworkStatsSessionProxy(svc)
+
+			var flagTemplate *net.NetworkTemplate
+			flagStart, err := cmd.Flags().GetInt64("start")
+			if err != nil {
+				return fmt.Errorf("reading flag start: %w", err)
+			}
+
+			flagEnd, err := cmd.Flags().GetInt64("end")
+			if err != nil {
+				return fmt.Errorf("reading flag end: %w", err)
+			}
+
+			_, err = svcProxy.GetDeviceSummaryForNetwork(ctx, flagTemplate, flagStart, flagEnd)
+			present := errors.Is(err, parcel.ErrIncompleteResult)
+			if err != nil && !present {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("present", present)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int64("start", 0, "start (int64)")
+	_ = cmd.MarkFlagRequired("start")
+	cmd.Flags().Int64("end", 0, "end (int64)")
+	_ = cmd.MarkFlagRequired("end")
+
+	return cmd
+}
+
+func newCmdAndroidNetINetworkStatsSession_GetSummaryForNetwork() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "get-summary-for-network",
+		Short: "Call GetSummaryForNetwork(template *NetworkTemplate, start int64, end int64) -> *NetworkStats",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.INetworkStatsSession")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewNetworkStatsSessionProxy(svc)
+
+			var flagTemplate *net.NetworkTemplate
+			flagStart, err := cmd.Flags().GetInt64("start")
+			if err != nil {
+				return fmt.Errorf("reading flag start: %w", err)
+			}
+
+			flagEnd, err := cmd.Flags().GetInt64("end")
+			if err != nil {
+				return fmt.Errorf("reading flag end: %w", err)
+			}
+
+			_, err = svcProxy.GetSummaryForNetwork(ctx, flagTemplate, flagStart, flagEnd)
+			present := errors.Is(err, parcel.ErrIncompleteResult)
+			if err != nil && !present {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("present", present)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int64("start", 0, "start (int64)")
+	_ = cmd.MarkFlagRequired("start")
+	cmd.Flags().Int64("end", 0, "end (int64)")
+	_ = cmd.MarkFlagRequired("end")
+
+	return cmd
+}
+
+func newCmdAndroidNetINetworkStatsSession_GetHistoryForNetwork() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "get-history-for-network",
+		Short: "Call GetHistoryForNetwork(template *NetworkTemplate, fields int32) -> *NetworkStatsHistory",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.INetworkStatsSession")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewNetworkStatsSessionProxy(svc)
+
+			var flagTemplate *net.NetworkTemplate
+			flagFields, err := cmd.Flags().GetInt32("fields")
+			if err != nil {
+				return fmt.Errorf("reading flag fields: %w", err)
+			}
+
+			_, err = svcProxy.GetHistoryForNetwork(ctx, flagTemplate, flagFields)
+			present := errors.Is(err, parcel.ErrIncompleteResult)
+			if err != nil && !present {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("present", present)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("fields", 0, "fields (int32)")
+	_ = cmd.MarkFlagRequired("fields")
+
+	return cmd
+}
+
+func newCmdAndroidNetINetworkStatsSession_GetHistoryIntervalForNetwork() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "get-history-interval-for-network",
+		Short: "Call GetHistoryIntervalForNetwork(template *NetworkTemplate, fields int32, start int64, end int64) -> *NetworkStatsHistory",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.INetworkStatsSession")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewNetworkStatsSessionProxy(svc)
+
+			var flagTemplate *net.NetworkTemplate
+			flagFields, err := cmd.Flags().GetInt32("fields")
+			if err != nil {
+				return fmt.Errorf("reading flag fields: %w", err)
+			}
+
+			flagStart, err := cmd.Flags().GetInt64("start")
+			if err != nil {
+				return fmt.Errorf("reading flag start: %w", err)
+			}
+
+			flagEnd, err := cmd.Flags().GetInt64("end")
+			if err != nil {
+				return fmt.Errorf("reading flag end: %w", err)
+			}
+
+			_, err = svcProxy.GetHistoryIntervalForNetwork(ctx, flagTemplate, flagFields, flagStart, flagEnd)
+			present := errors.Is(err, parcel.ErrIncompleteResult)
+			if err != nil && !present {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("present", present)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("fields", 0, "fields (int32)")
+	_ = cmd.MarkFlagRequired("fields")
+	cmd.Flags().Int64("start", 0, "start (int64)")
+	_ = cmd.MarkFlagRequired("start")
+	cmd.Flags().Int64("end", 0, "end (int64)")
+	_ = cmd.MarkFlagRequired("end")
+
+	return cmd
+}
+
+func newCmdAndroidNetINetworkStatsSession_GetSummaryForAllUid() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "get-summary-for-all-uid",
+		Short: "Call GetSummaryForAllUid(template *NetworkTemplate, start int64, end int64, includeTags bool) -> *NetworkStats",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.INetworkStatsSession")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewNetworkStatsSessionProxy(svc)
+
+			var flagTemplate *net.NetworkTemplate
+			flagStart, err := cmd.Flags().GetInt64("start")
+			if err != nil {
+				return fmt.Errorf("reading flag start: %w", err)
+			}
+
+			flagEnd, err := cmd.Flags().GetInt64("end")
+			if err != nil {
+				return fmt.Errorf("reading flag end: %w", err)
+			}
+
+			flagIncludeTags, err := cmd.Flags().GetBool("includeTags")
+			if err != nil {
+				return fmt.Errorf("reading flag includeTags: %w", err)
+			}
+
+			_, err = svcProxy.GetSummaryForAllUid(ctx, flagTemplate, flagStart, flagEnd, flagIncludeTags)
+			present := errors.Is(err, parcel.ErrIncompleteResult)
+			if err != nil && !present {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("present", present)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int64("start", 0, "start (int64)")
+	_ = cmd.MarkFlagRequired("start")
+	cmd.Flags().Int64("end", 0, "end (int64)")
+	_ = cmd.MarkFlagRequired("end")
+	cmd.Flags().Bool("includeTags", false, "includeTags (bool)")
+	_ = cmd.MarkFlagRequired("includeTags")
+
+	return cmd
+}
+
+func newCmdAndroidNetINetworkStatsSession_GetTaggedSummaryForAllUid() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "get-tagged-summary-for-all-uid",
+		Short: "Call GetTaggedSummaryForAllUid(template *NetworkTemplate, start int64, end int64) -> *NetworkStats",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.INetworkStatsSession")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewNetworkStatsSessionProxy(svc)
+
+			var flagTemplate *net.NetworkTemplate
+			flagStart, err := cmd.Flags().GetInt64("start")
+			if err != nil {
+				return fmt.Errorf("reading flag start: %w", err)
+			}
+
+			flagEnd, err := cmd.Flags().GetInt64("end")
+			if err != nil {
+				return fmt.Errorf("reading flag end: %w", err)
+			}
+
+			_, err = svcProxy.GetTaggedSummaryForAllUid(ctx, flagTemplate, flagStart, flagEnd)
+			present := errors.Is(err, parcel.ErrIncompleteResult)
+			if err != nil && !present {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("present", present)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int64("start", 0, "start (int64)")
+	_ = cmd.MarkFlagRequired("start")
+	cmd.Flags().Int64("end", 0, "end (int64)")
+	_ = cmd.MarkFlagRequired("end")
+
+	return cmd
+}
+
+func newCmdAndroidNetINetworkStatsSession_GetHistoryForUid() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "get-history-for-uid",
+		Short: "Call GetHistoryForUid(template *NetworkTemplate, uid int32, set int32, tag int32, fields int32) -> *NetworkStatsHistory",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.INetworkStatsSession")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewNetworkStatsSessionProxy(svc)
+
+			var flagTemplate *net.NetworkTemplate
+			flagUid, err := cmd.Flags().GetInt32("uid")
+			if err != nil {
+				return fmt.Errorf("reading flag uid: %w", err)
+			}
+
+			flagSet, err := cmd.Flags().GetInt32("set")
+			if err != nil {
+				return fmt.Errorf("reading flag set: %w", err)
+			}
+
+			flagTag, err := cmd.Flags().GetInt32("tag")
+			if err != nil {
+				return fmt.Errorf("reading flag tag: %w", err)
+			}
+
+			flagFields, err := cmd.Flags().GetInt32("fields")
+			if err != nil {
+				return fmt.Errorf("reading flag fields: %w", err)
+			}
+
+			_, err = svcProxy.GetHistoryForUid(ctx, flagTemplate, flagUid, flagSet, flagTag, flagFields)
+			present := errors.Is(err, parcel.ErrIncompleteResult)
+			if err != nil && !present {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("present", present)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("uid", 0, "uid (int32)")
+	_ = cmd.MarkFlagRequired("uid")
+	cmd.Flags().Int32("set", 0, "set (int32)")
+	_ = cmd.MarkFlagRequired("set")
+	cmd.Flags().Int32("tag", 0, "tag (int32)")
+	_ = cmd.MarkFlagRequired("tag")
+	cmd.Flags().Int32("fields", 0, "fields (int32)")
+	_ = cmd.MarkFlagRequired("fields")
+
+	return cmd
+}
+
+func newCmdAndroidNetINetworkStatsSession_GetHistoryIntervalForUid() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "get-history-interval-for-uid",
+		Short: "Call GetHistoryIntervalForUid(template *NetworkTemplate, uid int32, set int32, tag int32, fields int32, start int64, end int64) -> *NetworkStatsHistory",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.INetworkStatsSession")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewNetworkStatsSessionProxy(svc)
+
+			var flagTemplate *net.NetworkTemplate
+			flagUid, err := cmd.Flags().GetInt32("uid")
+			if err != nil {
+				return fmt.Errorf("reading flag uid: %w", err)
+			}
+
+			flagSet, err := cmd.Flags().GetInt32("set")
+			if err != nil {
+				return fmt.Errorf("reading flag set: %w", err)
+			}
+
+			flagTag, err := cmd.Flags().GetInt32("tag")
+			if err != nil {
+				return fmt.Errorf("reading flag tag: %w", err)
+			}
+
+			flagFields, err := cmd.Flags().GetInt32("fields")
+			if err != nil {
+				return fmt.Errorf("reading flag fields: %w", err)
+			}
+
+			flagStart, err := cmd.Flags().GetInt64("start")
+			if err != nil {
+				return fmt.Errorf("reading flag start: %w", err)
+			}
+
+			flagEnd, err := cmd.Flags().GetInt64("end")
+			if err != nil {
+				return fmt.Errorf("reading flag end: %w", err)
+			}
+
+			_, err = svcProxy.GetHistoryIntervalForUid(ctx, flagTemplate, flagUid, flagSet, flagTag, flagFields, flagStart, flagEnd)
+			present := errors.Is(err, parcel.ErrIncompleteResult)
+			if err != nil && !present {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("present", present)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("uid", 0, "uid (int32)")
+	_ = cmd.MarkFlagRequired("uid")
+	cmd.Flags().Int32("set", 0, "set (int32)")
+	_ = cmd.MarkFlagRequired("set")
+	cmd.Flags().Int32("tag", 0, "tag (int32)")
+	_ = cmd.MarkFlagRequired("tag")
+	cmd.Flags().Int32("fields", 0, "fields (int32)")
+	_ = cmd.MarkFlagRequired("fields")
+	cmd.Flags().Int64("start", 0, "start (int64)")
+	_ = cmd.MarkFlagRequired("start")
+	cmd.Flags().Int64("end", 0, "end (int64)")
+	_ = cmd.MarkFlagRequired("end")
+
+	return cmd
+}
+
+func newCmdAndroidNetINetworkStatsSession_GetRelevantUids() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "get-relevant-uids",
+		Short: "Call GetRelevantUids() -> []int32",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.INetworkStatsSession")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewNetworkStatsSessionProxy(svc)
+
+			result, err := svcProxy.GetRelevantUids(ctx)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidNetINetworkStatsSession_Close() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "close",
+		Short: "Call Close()",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.INetworkStatsSession")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewNetworkStatsSessionProxy(svc)
+
+			err = svcProxy.Close(ctx)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidNetIOnCompleteListener() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "android.net.IOnCompleteListener",
+		Short: "android.net.IOnCompleteListener methods",
+	}
+
+	cmd.AddCommand(newCmdAndroidNetIOnCompleteListener_OnComplete())
+
+	return cmd
+}
+
+func newCmdAndroidNetIOnCompleteListener_OnComplete() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-complete",
+		Short: "Call OnComplete()",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IOnCompleteListener")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewOnCompleteListenerProxy(svc)
+
+			err = svcProxy.OnComplete(ctx)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidNetIPacProxyInstalledListener() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "android.net.IPacProxyInstalledListener",
+		Short: "android.net.IPacProxyInstalledListener methods",
+	}
+
+	cmd.AddCommand(newCmdAndroidNetIPacProxyInstalledListener_OnPacProxyInstalled())
+
+	return cmd
+}
+
+func newCmdAndroidNetIPacProxyInstalledListener_OnPacProxyInstalled() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-pac-proxy-installed",
+		Short: "Call OnPacProxyInstalled(network Network, proxy *ProxyInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IPacProxyInstalledListener")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewPacProxyInstalledListenerProxy(svc)
+
+			var flagNetwork net.Network
+
+			var flagProxy *net.ProxyInfo
+			err = svcProxy.OnPacProxyInstalled(ctx, flagNetwork, flagProxy)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
 func newCmdAndroidNetIPacProxyManager() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "android.net.IPacProxyManager",
@@ -3602,6 +14897,7 @@ func newCmdAndroidNetIPacProxyManager() *cobra.Command {
 
 	cmd.AddCommand(newCmdAndroidNetIPacProxyManager_AddListener())
 	cmd.AddCommand(newCmdAndroidNetIPacProxyManager_RemoveListener())
+	cmd.AddCommand(newCmdAndroidNetIPacProxyManager_SetCurrentProxyScriptUrl())
 
 	return cmd
 }
@@ -3716,6 +15012,1330 @@ func newCmdAndroidNetIPacProxyManager_RemoveListener() *cobra.Command {
 	return cmd
 }
 
+func newCmdAndroidNetIPacProxyManager_SetCurrentProxyScriptUrl() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-current-proxy-script-url",
+		Short: "Call SetCurrentProxyScriptUrl(proxyInfo *ProxyInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IPacProxyManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewPacProxyManagerProxy(svc)
+
+			var flagProxyInfo *net.ProxyInfo
+			err = svcProxy.SetCurrentProxyScriptUrl(ctx, flagProxyInfo)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidNetIQosCallback() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "android.net.IQosCallback",
+		Short: "android.net.IQosCallback methods",
+	}
+
+	cmd.AddCommand(newCmdAndroidNetIQosCallback_OnQosEpsBearerSessionAvailable())
+	cmd.AddCommand(newCmdAndroidNetIQosCallback_OnNrQosSessionAvailable())
+	cmd.AddCommand(newCmdAndroidNetIQosCallback_OnQosSessionLost())
+	cmd.AddCommand(newCmdAndroidNetIQosCallback_OnError())
+
+	return cmd
+}
+
+func newCmdAndroidNetIQosCallback_OnQosEpsBearerSessionAvailable() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-qos-eps-bearer-session-available",
+		Short: "Call OnQosEpsBearerSessionAvailable(session QosSession, attributes EpsBearerQosSessionAttributes)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IQosCallback")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewQosCallbackProxy(svc)
+
+			var flagSession net.QosSession
+
+			var flagAttributes data.EpsBearerQosSessionAttributes
+
+			err = svcProxy.OnQosEpsBearerSessionAvailable(ctx, flagSession, flagAttributes)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidNetIQosCallback_OnNrQosSessionAvailable() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-nr-qos-session-available",
+		Short: "Call OnNrQosSessionAvailable(session QosSession, attributes NrQosSessionAttributes)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IQosCallback")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewQosCallbackProxy(svc)
+
+			var flagSession net.QosSession
+
+			var flagAttributes data.NrQosSessionAttributes
+
+			err = svcProxy.OnNrQosSessionAvailable(ctx, flagSession, flagAttributes)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidNetIQosCallback_OnQosSessionLost() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-qos-session-lost",
+		Short: "Call OnQosSessionLost(session QosSession)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IQosCallback")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewQosCallbackProxy(svc)
+
+			var flagSession net.QosSession
+
+			err = svcProxy.OnQosSessionLost(ctx, flagSession)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidNetIQosCallback_OnError() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-error",
+		Short: "Call OnError(type_ int32)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IQosCallback")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewQosCallbackProxy(svc)
+
+			flagType_, err := cmd.Flags().GetInt32("type_")
+			if err != nil {
+				return fmt.Errorf("reading flag type_: %w", err)
+			}
+
+			err = svcProxy.OnError(ctx, flagType_)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("type_", 0, "type_ (int32)")
+	_ = cmd.MarkFlagRequired("type_")
+
+	return cmd
+}
+
+func newCmdAndroidNetIRoutingCoordinator() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "android.net.IRoutingCoordinator",
+		Short: "android.net.IRoutingCoordinator methods",
+	}
+
+	cmd.AddCommand(newCmdAndroidNetIRoutingCoordinator_AddRoute())
+	cmd.AddCommand(newCmdAndroidNetIRoutingCoordinator_RemoveRoute())
+	cmd.AddCommand(newCmdAndroidNetIRoutingCoordinator_UpdateRoute())
+	cmd.AddCommand(newCmdAndroidNetIRoutingCoordinator_AddInterfaceToNetwork())
+	cmd.AddCommand(newCmdAndroidNetIRoutingCoordinator_RemoveInterfaceFromNetwork())
+	cmd.AddCommand(newCmdAndroidNetIRoutingCoordinator_AddInterfaceForward())
+	cmd.AddCommand(newCmdAndroidNetIRoutingCoordinator_RemoveInterfaceForward())
+
+	return cmd
+}
+
+func newCmdAndroidNetIRoutingCoordinator_AddRoute() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "add-route",
+		Short: "Call AddRoute(netId int32, route *RouteInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IRoutingCoordinator")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewRoutingCoordinatorProxy(svc)
+
+			flagNetId, err := cmd.Flags().GetInt32("netId")
+			if err != nil {
+				return fmt.Errorf("reading flag netId: %w", err)
+			}
+
+			var flagRoute *net.RouteInfo
+			err = svcProxy.AddRoute(ctx, flagNetId, flagRoute)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("netId", 0, "netId (int32)")
+	_ = cmd.MarkFlagRequired("netId")
+
+	return cmd
+}
+
+func newCmdAndroidNetIRoutingCoordinator_RemoveRoute() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "remove-route",
+		Short: "Call RemoveRoute(netId int32, route *RouteInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IRoutingCoordinator")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewRoutingCoordinatorProxy(svc)
+
+			flagNetId, err := cmd.Flags().GetInt32("netId")
+			if err != nil {
+				return fmt.Errorf("reading flag netId: %w", err)
+			}
+
+			var flagRoute *net.RouteInfo
+			err = svcProxy.RemoveRoute(ctx, flagNetId, flagRoute)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("netId", 0, "netId (int32)")
+	_ = cmd.MarkFlagRequired("netId")
+
+	return cmd
+}
+
+func newCmdAndroidNetIRoutingCoordinator_UpdateRoute() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "update-route",
+		Short: "Call UpdateRoute(netId int32, route *RouteInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IRoutingCoordinator")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewRoutingCoordinatorProxy(svc)
+
+			flagNetId, err := cmd.Flags().GetInt32("netId")
+			if err != nil {
+				return fmt.Errorf("reading flag netId: %w", err)
+			}
+
+			var flagRoute *net.RouteInfo
+			err = svcProxy.UpdateRoute(ctx, flagNetId, flagRoute)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("netId", 0, "netId (int32)")
+	_ = cmd.MarkFlagRequired("netId")
+
+	return cmd
+}
+
+func newCmdAndroidNetIRoutingCoordinator_AddInterfaceToNetwork() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "add-interface-to-network",
+		Short: "Call AddInterfaceToNetwork(netId int32, iface string)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IRoutingCoordinator")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewRoutingCoordinatorProxy(svc)
+
+			flagNetId, err := cmd.Flags().GetInt32("netId")
+			if err != nil {
+				return fmt.Errorf("reading flag netId: %w", err)
+			}
+
+			flagIface, err := cmd.Flags().GetString("iface")
+			if err != nil {
+				return fmt.Errorf("reading flag iface: %w", err)
+			}
+
+			err = svcProxy.AddInterfaceToNetwork(ctx, flagNetId, flagIface)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("netId", 0, "netId (int32)")
+	_ = cmd.MarkFlagRequired("netId")
+	cmd.Flags().String("iface", "", "iface (string)")
+	_ = cmd.MarkFlagRequired("iface")
+
+	return cmd
+}
+
+func newCmdAndroidNetIRoutingCoordinator_RemoveInterfaceFromNetwork() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "remove-interface-from-network",
+		Short: "Call RemoveInterfaceFromNetwork(netId int32, iface string)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IRoutingCoordinator")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewRoutingCoordinatorProxy(svc)
+
+			flagNetId, err := cmd.Flags().GetInt32("netId")
+			if err != nil {
+				return fmt.Errorf("reading flag netId: %w", err)
+			}
+
+			flagIface, err := cmd.Flags().GetString("iface")
+			if err != nil {
+				return fmt.Errorf("reading flag iface: %w", err)
+			}
+
+			err = svcProxy.RemoveInterfaceFromNetwork(ctx, flagNetId, flagIface)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("netId", 0, "netId (int32)")
+	_ = cmd.MarkFlagRequired("netId")
+	cmd.Flags().String("iface", "", "iface (string)")
+	_ = cmd.MarkFlagRequired("iface")
+
+	return cmd
+}
+
+func newCmdAndroidNetIRoutingCoordinator_AddInterfaceForward() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "add-interface-forward",
+		Short: "Call AddInterfaceForward(fromIface string, toIface string)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IRoutingCoordinator")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewRoutingCoordinatorProxy(svc)
+
+			flagFromIface, err := cmd.Flags().GetString("fromIface")
+			if err != nil {
+				return fmt.Errorf("reading flag fromIface: %w", err)
+			}
+
+			flagToIface, err := cmd.Flags().GetString("toIface")
+			if err != nil {
+				return fmt.Errorf("reading flag toIface: %w", err)
+			}
+
+			err = svcProxy.AddInterfaceForward(ctx, flagFromIface, flagToIface)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("fromIface", "", "fromIface (string)")
+	_ = cmd.MarkFlagRequired("fromIface")
+	cmd.Flags().String("toIface", "", "toIface (string)")
+	_ = cmd.MarkFlagRequired("toIface")
+
+	return cmd
+}
+
+func newCmdAndroidNetIRoutingCoordinator_RemoveInterfaceForward() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "remove-interface-forward",
+		Short: "Call RemoveInterfaceForward(fromIface string, toIface string)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IRoutingCoordinator")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewRoutingCoordinatorProxy(svc)
+
+			flagFromIface, err := cmd.Flags().GetString("fromIface")
+			if err != nil {
+				return fmt.Errorf("reading flag fromIface: %w", err)
+			}
+
+			flagToIface, err := cmd.Flags().GetString("toIface")
+			if err != nil {
+				return fmt.Errorf("reading flag toIface: %w", err)
+			}
+
+			err = svcProxy.RemoveInterfaceForward(ctx, flagFromIface, flagToIface)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("fromIface", "", "fromIface (string)")
+	_ = cmd.MarkFlagRequired("fromIface")
+	cmd.Flags().String("toIface", "", "toIface (string)")
+	_ = cmd.MarkFlagRequired("toIface")
+
+	return cmd
+}
+
+func newCmdAndroidNetISocketKeepaliveCallback() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "android.net.ISocketKeepaliveCallback",
+		Short: "android.net.ISocketKeepaliveCallback methods",
+	}
+
+	cmd.AddCommand(newCmdAndroidNetISocketKeepaliveCallback_OnStarted())
+	cmd.AddCommand(newCmdAndroidNetISocketKeepaliveCallback_OnStopped())
+	cmd.AddCommand(newCmdAndroidNetISocketKeepaliveCallback_OnError())
+	cmd.AddCommand(newCmdAndroidNetISocketKeepaliveCallback_OnDataReceived())
+	cmd.AddCommand(newCmdAndroidNetISocketKeepaliveCallback_OnPaused())
+	cmd.AddCommand(newCmdAndroidNetISocketKeepaliveCallback_OnResumed())
+
+	return cmd
+}
+
+func newCmdAndroidNetISocketKeepaliveCallback_OnStarted() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-started",
+		Short: "Call OnStarted()",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.ISocketKeepaliveCallback")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewSocketKeepaliveCallbackProxy(svc)
+
+			err = svcProxy.OnStarted(ctx)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidNetISocketKeepaliveCallback_OnStopped() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-stopped",
+		Short: "Call OnStopped()",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.ISocketKeepaliveCallback")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewSocketKeepaliveCallbackProxy(svc)
+
+			err = svcProxy.OnStopped(ctx)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidNetISocketKeepaliveCallback_OnError() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-error",
+		Short: "Call OnError(error_ int32)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.ISocketKeepaliveCallback")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewSocketKeepaliveCallbackProxy(svc)
+
+			flagError_, err := cmd.Flags().GetInt32("error_")
+			if err != nil {
+				return fmt.Errorf("reading flag error_: %w", err)
+			}
+
+			err = svcProxy.OnError(ctx, flagError_)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("error_", 0, "error_ (int32)")
+	_ = cmd.MarkFlagRequired("error_")
+
+	return cmd
+}
+
+func newCmdAndroidNetISocketKeepaliveCallback_OnDataReceived() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-data-received",
+		Short: "Call OnDataReceived()",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.ISocketKeepaliveCallback")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewSocketKeepaliveCallbackProxy(svc)
+
+			err = svcProxy.OnDataReceived(ctx)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidNetISocketKeepaliveCallback_OnPaused() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-paused",
+		Short: "Call OnPaused()",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.ISocketKeepaliveCallback")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewSocketKeepaliveCallbackProxy(svc)
+
+			err = svcProxy.OnPaused(ctx)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidNetISocketKeepaliveCallback_OnResumed() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-resumed",
+		Short: "Call OnResumed()",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.ISocketKeepaliveCallback")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewSocketKeepaliveCallbackProxy(svc)
+
+			err = svcProxy.OnResumed(ctx)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidNetITestNetworkManager() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "android.net.ITestNetworkManager",
+		Short: "android.net.ITestNetworkManager methods",
+	}
+
+	cmd.AddCommand(newCmdAndroidNetITestNetworkManager_CreateInterface())
+	cmd.AddCommand(newCmdAndroidNetITestNetworkManager_SetCarrierEnabled())
+	cmd.AddCommand(newCmdAndroidNetITestNetworkManager_SetupTestNetwork())
+	cmd.AddCommand(newCmdAndroidNetITestNetworkManager_TeardownTestNetwork())
+
+	return cmd
+}
+
+func newCmdAndroidNetITestNetworkManager_CreateInterface() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "create-interface",
+		Short: "Call CreateInterface(isTun bool, hasCarrier bool, bringUp bool, disableIpv6ProvisioningDelay bool, addrs []LinkAddress, iface string) -> *TestNetworkInterface",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.ITestNetworkManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewTestNetworkManagerProxy(svc)
+
+			flagIsTun, err := cmd.Flags().GetBool("isTun")
+			if err != nil {
+				return fmt.Errorf("reading flag isTun: %w", err)
+			}
+
+			flagHasCarrier, err := cmd.Flags().GetBool("hasCarrier")
+			if err != nil {
+				return fmt.Errorf("reading flag hasCarrier: %w", err)
+			}
+
+			flagBringUp, err := cmd.Flags().GetBool("bringUp")
+			if err != nil {
+				return fmt.Errorf("reading flag bringUp: %w", err)
+			}
+
+			flagDisableIpv6ProvisioningDelay, err := cmd.Flags().GetBool("disableIpv6ProvisioningDelay")
+			if err != nil {
+				return fmt.Errorf("reading flag disableIpv6ProvisioningDelay: %w", err)
+			}
+
+			flagAddrsJSON, err := cmd.Flags().GetString("addrs")
+			if err != nil {
+				return fmt.Errorf("reading flag addrs: %w", err)
+			}
+			var flagAddrs []net.LinkAddress
+			if flagAddrsJSON != "" {
+				if err := json.Unmarshal([]byte(flagAddrsJSON), &flagAddrs); err != nil {
+					return fmt.Errorf("invalid JSON for addrs: %w", err)
+				}
+			}
+
+			flagIface, err := cmd.Flags().GetString("iface")
+			if err != nil {
+				return fmt.Errorf("reading flag iface: %w", err)
+			}
+
+			_, err = svcProxy.CreateInterface(ctx, flagIsTun, flagHasCarrier, flagBringUp, flagDisableIpv6ProvisioningDelay, flagAddrs, flagIface)
+			present := errors.Is(err, parcel.ErrIncompleteResult)
+			if err != nil && !present {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("present", present)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Bool("isTun", false, "isTun (bool)")
+	_ = cmd.MarkFlagRequired("isTun")
+	cmd.Flags().Bool("hasCarrier", false, "hasCarrier (bool)")
+	_ = cmd.MarkFlagRequired("hasCarrier")
+	cmd.Flags().Bool("bringUp", false, "bringUp (bool)")
+	_ = cmd.MarkFlagRequired("bringUp")
+	cmd.Flags().Bool("disableIpv6ProvisioningDelay", false, "disableIpv6ProvisioningDelay (bool)")
+	_ = cmd.MarkFlagRequired("disableIpv6ProvisioningDelay")
+	cmd.Flags().String("addrs", "", "addrs (JSON []LinkAddress)")
+	_ = cmd.MarkFlagRequired("addrs")
+	cmd.Flags().String("iface", "", "iface (string)")
+	_ = cmd.MarkFlagRequired("iface")
+
+	return cmd
+}
+
+func newCmdAndroidNetITestNetworkManager_SetCarrierEnabled() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-carrier-enabled",
+		Short: "Call SetCarrierEnabled(iface *TestNetworkInterface, enabled bool)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.ITestNetworkManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewTestNetworkManagerProxy(svc)
+
+			var flagIface *net.TestNetworkInterface
+			flagEnabled, err := cmd.Flags().GetBool("enabled")
+			if err != nil {
+				return fmt.Errorf("reading flag enabled: %w", err)
+			}
+
+			err = svcProxy.SetCarrierEnabled(ctx, flagIface, flagEnabled)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Bool("enabled", false, "enabled (bool)")
+	_ = cmd.MarkFlagRequired("enabled")
+
+	return cmd
+}
+
+func newCmdAndroidNetITestNetworkManager_SetupTestNetwork() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "setup-test-network",
+		Short: "Call SetupTestNetwork(iface string, lp *LinkProperties, isMetered bool, administratorUids []int32, binder_ binder.IBinder)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.ITestNetworkManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewTestNetworkManagerProxy(svc)
+
+			flagIface, err := cmd.Flags().GetString("iface")
+			if err != nil {
+				return fmt.Errorf("reading flag iface: %w", err)
+			}
+
+			var flagLp *net.LinkProperties
+			flagIsMetered, err := cmd.Flags().GetBool("isMetered")
+			if err != nil {
+				return fmt.Errorf("reading flag isMetered: %w", err)
+			}
+
+			flagAdministratorUidsStr, err := cmd.Flags().GetString("administratorUids")
+			if err != nil {
+				return fmt.Errorf("reading flag administratorUids: %w", err)
+			}
+			var flagAdministratorUids []int32
+			if flagAdministratorUidsStr != "" {
+				for _, _s := range strings.Split(flagAdministratorUidsStr, ",") {
+					_v, _err := strconv.ParseInt(strings.TrimSpace(_s), 0, 32)
+					if _err != nil {
+						return fmt.Errorf("invalid int32 in administratorUids: %w", _err)
+					}
+					flagAdministratorUids = append(flagAdministratorUids, int32(_v))
+				}
+			}
+
+			flagBinder_Name, err := cmd.Flags().GetString("binder_")
+			if err != nil {
+				return fmt.Errorf("reading flag binder_: %w", err)
+			}
+			flagBinder_, err := conn.GetService(ctx, flagBinder_Name)
+			if err != nil {
+				return fmt.Errorf("resolving binder %q: %w", flagBinder_Name, err)
+			}
+
+			err = svcProxy.SetupTestNetwork(ctx, flagIface, flagLp, flagIsMetered, flagAdministratorUids, flagBinder_)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("iface", "", "iface (string)")
+	_ = cmd.MarkFlagRequired("iface")
+	cmd.Flags().Bool("isMetered", false, "isMetered (bool)")
+	_ = cmd.MarkFlagRequired("isMetered")
+	cmd.Flags().String("administratorUids", "", "administratorUids (comma-separated int32)")
+	_ = cmd.MarkFlagRequired("administratorUids")
+	cmd.Flags().String("binder_", "", "binder_ (service name)")
+	_ = cmd.MarkFlagRequired("binder_")
+
+	return cmd
+}
+
+func newCmdAndroidNetITestNetworkManager_TeardownTestNetwork() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "teardown-test-network",
+		Short: "Call TeardownTestNetwork(netId int32)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.ITestNetworkManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewTestNetworkManagerProxy(svc)
+
+			flagNetId, err := cmd.Flags().GetInt32("netId")
+			if err != nil {
+				return fmt.Errorf("reading flag netId: %w", err)
+			}
+
+			err = svcProxy.TeardownTestNetwork(ctx, flagNetId)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("netId", 0, "netId (int32)")
+	_ = cmd.MarkFlagRequired("netId")
+
+	return cmd
+}
+
+func newCmdAndroidNetITetheredInterfaceCallback() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "android.net.ITetheredInterfaceCallback",
+		Short: "android.net.ITetheredInterfaceCallback methods",
+	}
+
+	cmd.AddCommand(newCmdAndroidNetITetheredInterfaceCallback_OnAvailable())
+	cmd.AddCommand(newCmdAndroidNetITetheredInterfaceCallback_OnUnavailable())
+
+	return cmd
+}
+
+func newCmdAndroidNetITetheredInterfaceCallback_OnAvailable() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-available",
+		Short: "Call OnAvailable(iface string)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.ITetheredInterfaceCallback")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewTetheredInterfaceCallbackProxy(svc)
+
+			flagIface, err := cmd.Flags().GetString("iface")
+			if err != nil {
+				return fmt.Errorf("reading flag iface: %w", err)
+			}
+
+			err = svcProxy.OnAvailable(ctx, flagIface)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("iface", "", "iface (string)")
+	_ = cmd.MarkFlagRequired("iface")
+
+	return cmd
+}
+
+func newCmdAndroidNetITetheredInterfaceCallback_OnUnavailable() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-unavailable",
+		Short: "Call OnUnavailable()",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.ITetheredInterfaceCallback")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewTetheredInterfaceCallbackProxy(svc)
+
+			err = svcProxy.OnUnavailable(ctx)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
 func newCmdAndroidNetIVpnManager() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "android.net.IVpnManager",
@@ -3724,8 +16344,11 @@ func newCmdAndroidNetIVpnManager() *cobra.Command {
 
 	cmd.AddCommand(newCmdAndroidNetIVpnManager_PrepareVpn())
 	cmd.AddCommand(newCmdAndroidNetIVpnManager_SetVpnPackageAuthorization())
+	cmd.AddCommand(newCmdAndroidNetIVpnManager_EstablishVpn())
 	cmd.AddCommand(newCmdAndroidNetIVpnManager_AddVpnAddress())
 	cmd.AddCommand(newCmdAndroidNetIVpnManager_RemoveVpnAddress())
+	cmd.AddCommand(newCmdAndroidNetIVpnManager_SetUnderlyingNetworksForVpn())
+	cmd.AddCommand(newCmdAndroidNetIVpnManager_ProvisionVpnProfile())
 	cmd.AddCommand(newCmdAndroidNetIVpnManager_DeleteVpnProfile())
 	cmd.AddCommand(newCmdAndroidNetIVpnManager_StartVpnProfile())
 	cmd.AddCommand(newCmdAndroidNetIVpnManager_StopVpnProfile())
@@ -3739,6 +16362,7 @@ func newCmdAndroidNetIVpnManager() *cobra.Command {
 	cmd.AddCommand(newCmdAndroidNetIVpnManager_GetVpnLockdownAllowlist())
 	cmd.AddCommand(newCmdAndroidNetIVpnManager_IsCallerCurrentAlwaysOnVpnApp())
 	cmd.AddCommand(newCmdAndroidNetIVpnManager_IsCallerCurrentAlwaysOnVpnLockdownApp())
+	cmd.AddCommand(newCmdAndroidNetIVpnManager_StartLegacyVpn())
 	cmd.AddCommand(newCmdAndroidNetIVpnManager_GetLegacyVpnInfo())
 	cmd.AddCommand(newCmdAndroidNetIVpnManager_UpdateLockdownVpn())
 	cmd.AddCommand(newCmdAndroidNetIVpnManager_GetVpnConfig())
@@ -3861,6 +16485,51 @@ func newCmdAndroidNetIVpnManager_SetVpnPackageAuthorization() *cobra.Command {
 	return cmd
 }
 
+func newCmdAndroidNetIVpnManager_EstablishVpn() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "establish-vpn",
+		Short: "Call EstablishVpn(config VpnConfig) -> int32",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IVpnManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewVpnManagerProxy(svc)
+
+			var flagConfig net2.VpnConfig
+
+			result, err := svcProxy.EstablishVpn(ctx, flagConfig)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
 func newCmdAndroidNetIVpnManager_AddVpnAddress() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "add-vpn-address",
@@ -3971,6 +16640,114 @@ func newCmdAndroidNetIVpnManager_RemoveVpnAddress() *cobra.Command {
 	_ = cmd.MarkFlagRequired("address")
 	cmd.Flags().Int32("prefixLength", 0, "prefixLength (int32)")
 	_ = cmd.MarkFlagRequired("prefixLength")
+
+	return cmd
+}
+
+func newCmdAndroidNetIVpnManager_SetUnderlyingNetworksForVpn() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-underlying-networks-for-vpn",
+		Short: "Call SetUnderlyingNetworksForVpn(networks []Network) -> bool",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IVpnManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewVpnManagerProxy(svc)
+
+			flagNetworksJSON, err := cmd.Flags().GetString("networks")
+			if err != nil {
+				return fmt.Errorf("reading flag networks: %w", err)
+			}
+			var flagNetworks []net.Network
+			if flagNetworksJSON != "" {
+				if err := json.Unmarshal([]byte(flagNetworksJSON), &flagNetworks); err != nil {
+					return fmt.Errorf("invalid JSON for networks: %w", err)
+				}
+			}
+
+			result, err := svcProxy.SetUnderlyingNetworksForVpn(ctx, flagNetworks)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("networks", "", "networks (JSON []Network)")
+	_ = cmd.MarkFlagRequired("networks")
+
+	return cmd
+}
+
+func newCmdAndroidNetIVpnManager_ProvisionVpnProfile() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "provision-vpn-profile",
+		Short: "Call ProvisionVpnProfile(profile VpnProfile, packageName string) -> bool",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IVpnManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewVpnManagerProxy(svc)
+
+			var flagProfile net2.VpnProfile
+
+			flagPackageName, err := cmd.Flags().GetString("packageName")
+			if err != nil {
+				return fmt.Errorf("reading flag packageName: %w", err)
+			}
+
+			result, err := svcProxy.ProvisionVpnProfile(ctx, flagProfile, flagPackageName)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("packageName", "", "packageName (string)")
+	_ = cmd.MarkFlagRequired("packageName")
 
 	return cmd
 }
@@ -4610,6 +17387,51 @@ func newCmdAndroidNetIVpnManager_IsCallerCurrentAlwaysOnVpnLockdownApp() *cobra.
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
 			f := output.NewFormatter(mode, os.Stdout)
 			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidNetIVpnManager_StartLegacyVpn() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "start-legacy-vpn",
+		Short: "Call StartLegacyVpn(profile VpnProfile)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.IVpnManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := net.NewVpnManagerProxy(svc)
+
+			var flagProfile net2.VpnProfile
+
+			err = svcProxy.StartLegacyVpn(ctx, flagProfile)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
 			return nil
 		},
 	}

@@ -1,6 +1,7 @@
 package telephony
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type DataConnectionRealTimeInfo struct {
 var _ parcel.Parcelable = (*DataConnectionRealTimeInfo)(nil)
 
 func (s *DataConnectionRealTimeInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt64(s.Time)

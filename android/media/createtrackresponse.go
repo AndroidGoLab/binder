@@ -1,6 +1,7 @@
 package media
 
 import (
+	"context"
 	common "github.com/AndroidGoLab/binder/android/media/audio/common"
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/parcel"
@@ -30,6 +31,7 @@ type CreateTrackResponse struct {
 var _ parcel.Parcelable = (*CreateTrackResponse)(nil)
 
 func (s *CreateTrackResponse) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -43,21 +45,19 @@ func (s *CreateTrackResponse) MarshalParcel(
 	p.WriteInt64(s.AfFrameCount)
 	p.WriteInt32(s.AfSampleRate)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.AfChannelMask.MarshalParcel(p); _err != nil {
+	if _err := s.AfChannelMask.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.AfFormat.MarshalParcel(p); _err != nil {
+	if _err := s.AfFormat.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(s.AfLatencyMs)
 	p.WriteInt32(s.AfTrackFlags)
 	p.WriteInt32(s.OutputId)
 	p.WriteInt32(s.PortId)
-	if s.AudioTrack == nil {
-		p.WriteNullStrongBinder()
-	} else {
-		p.WriteStrongBinder(s.AudioTrack.AsBinder().Handle())
+	if _err := binder.WriteBinderToParcel(ctx, p, binder.InterfaceBinder(s.AudioTrack), nil); _err != nil {
+		return _err
 	}
 
 	parcel.WriteParcelableFooter(p, _headerPos)
@@ -232,11 +232,14 @@ func (s *CreateTrackResponse) UnmarshalParcel(
 		return nil
 	}
 
-	_audioTrackHandle, _err := p.ReadStrongBinder()
+	_audioTrackBinder, _err := binder.ReadBinderFromParcel(p, nil, binder.CallerIdentity{})
 	if _err != nil {
 		return _err
 	}
-	s.AudioTrack = NewAudioTrackProxy(binder.NewProxyBinder(nil, binder.CallerIdentity{}, _audioTrackHandle))
+	s.AudioTrack = nil
+	if _audioTrackBinder != nil {
+		s.AudioTrack = NewAudioTrackProxy(_audioTrackBinder)
+	}
 
 	parcel.SkipToParcelableEnd(p, _endPos)
 	return nil

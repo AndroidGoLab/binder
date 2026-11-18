@@ -1,6 +1,7 @@
 package time
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,6 +16,7 @@ type LocationTimeZoneAlgorithmStatus struct {
 var _ parcel.Parcelable = (*LocationTimeZoneAlgorithmStatus)(nil)
 
 func (s *LocationTimeZoneAlgorithmStatus) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.Status)

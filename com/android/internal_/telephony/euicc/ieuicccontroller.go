@@ -117,6 +117,10 @@ func (p *EuiccControllerProxy) ContinueOperation(
 	resolutionExtras os.Bundle,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIEuiccController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEuiccController, MethodIEuiccControllerContinueOperation)
@@ -128,11 +132,11 @@ func (p *EuiccControllerProxy) ContinueOperation(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(cardId)
 		_data.WriteInt32(1)
-		if _err := resolutionIntent.MarshalParcel(_data); _err != nil {
+		if _err := resolutionIntent.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := resolutionExtras.MarshalParcel(_data); _err != nil {
+		if _err := resolutionExtras.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -143,12 +147,12 @@ func (p *EuiccControllerProxy) ContinueOperation(
 				_data.WriteInt32(cardId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := resolutionIntent.MarshalParcel(_data); _err != nil {
+				if _err := resolutionIntent.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
 				_data.WriteInt32(1)
-				if _err := resolutionExtras.MarshalParcel(_data); _err != nil {
+				if _err := resolutionExtras.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -172,6 +176,10 @@ func (p *EuiccControllerProxy) GetDownloadableSubscriptionMetadata(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIEuiccController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEuiccController, MethodIEuiccControllerGetDownloadableSubscriptionMetadata)
@@ -184,12 +192,12 @@ func (p *EuiccControllerProxy) GetDownloadableSubscriptionMetadata(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(cardId)
 		_data.WriteInt32(1)
-		if _err := subscription.MarshalParcel(_data); _err != nil {
+		if _err := subscription.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteInt32(1)
-		if _err := callbackIntent.MarshalParcel(_data); _err != nil {
+		if _err := callbackIntent.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -200,14 +208,14 @@ func (p *EuiccControllerProxy) GetDownloadableSubscriptionMetadata(
 				_data.WriteInt32(cardId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := subscription.MarshalParcel(_data); _err != nil {
+				if _err := subscription.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
 				_data.WriteString16(_identity.PackageName)
 			case 3:
 				_data.WriteInt32(1)
-				if _err := callbackIntent.MarshalParcel(_data); _err != nil {
+				if _err := callbackIntent.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -230,6 +238,10 @@ func (p *EuiccControllerProxy) GetDefaultDownloadableSubscriptionList(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIEuiccController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEuiccController, MethodIEuiccControllerGetDefaultDownloadableSubscriptionList)
@@ -242,7 +254,7 @@ func (p *EuiccControllerProxy) GetDefaultDownloadableSubscriptionList(
 		_data.WriteInt32(cardId)
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteInt32(1)
-		if _err := callbackIntent.MarshalParcel(_data); _err != nil {
+		if _err := callbackIntent.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -255,7 +267,7 @@ func (p *EuiccControllerProxy) GetDefaultDownloadableSubscriptionList(
 				_data.WriteString16(_identity.PackageName)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := callbackIntent.MarshalParcel(_data); _err != nil {
+				if _err := callbackIntent.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -319,6 +331,7 @@ func (p *EuiccControllerProxy) GetEid(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -365,6 +378,7 @@ func (p *EuiccControllerProxy) GetOtaStatus(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -378,6 +392,10 @@ func (p *EuiccControllerProxy) DownloadSubscription(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIEuiccController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEuiccController, MethodIEuiccControllerDownloadSubscription)
@@ -392,17 +410,17 @@ func (p *EuiccControllerProxy) DownloadSubscription(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(cardId)
 		_data.WriteInt32(1)
-		if _err := subscription.MarshalParcel(_data); _err != nil {
+		if _err := subscription.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteBool(switchAfterDownload)
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteInt32(1)
-		if _err := resolvedBundle.MarshalParcel(_data); _err != nil {
+		if _err := resolvedBundle.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := callbackIntent.MarshalParcel(_data); _err != nil {
+		if _err := callbackIntent.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -413,7 +431,7 @@ func (p *EuiccControllerProxy) DownloadSubscription(
 				_data.WriteInt32(cardId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := subscription.MarshalParcel(_data); _err != nil {
+				if _err := subscription.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
@@ -422,12 +440,12 @@ func (p *EuiccControllerProxy) DownloadSubscription(
 				_data.WriteString16(_identity.PackageName)
 			case 4:
 				_data.WriteInt32(1)
-				if _err := resolvedBundle.MarshalParcel(_data); _err != nil {
+				if _err := resolvedBundle.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 5:
 				_data.WriteInt32(1)
-				if _err := callbackIntent.MarshalParcel(_data); _err != nil {
+				if _err := callbackIntent.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -491,6 +509,7 @@ func (p *EuiccControllerProxy) GetEuiccInfo(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -502,6 +521,10 @@ func (p *EuiccControllerProxy) DeleteSubscription(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIEuiccController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEuiccController, MethodIEuiccControllerDeleteSubscription)
@@ -516,7 +539,7 @@ func (p *EuiccControllerProxy) DeleteSubscription(
 		_data.WriteInt32(subscriptionId)
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteInt32(1)
-		if _err := callbackIntent.MarshalParcel(_data); _err != nil {
+		if _err := callbackIntent.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -531,7 +554,7 @@ func (p *EuiccControllerProxy) DeleteSubscription(
 				_data.WriteString16(_identity.PackageName)
 			case 3:
 				_data.WriteInt32(1)
-				if _err := callbackIntent.MarshalParcel(_data); _err != nil {
+				if _err := callbackIntent.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -555,6 +578,10 @@ func (p *EuiccControllerProxy) SwitchToSubscription(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIEuiccController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEuiccController, MethodIEuiccControllerSwitchToSubscription)
@@ -569,7 +596,7 @@ func (p *EuiccControllerProxy) SwitchToSubscription(
 		_data.WriteInt32(subscriptionId)
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteInt32(1)
-		if _err := callbackIntent.MarshalParcel(_data); _err != nil {
+		if _err := callbackIntent.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -584,7 +611,7 @@ func (p *EuiccControllerProxy) SwitchToSubscription(
 				_data.WriteString16(_identity.PackageName)
 			case 3:
 				_data.WriteInt32(1)
-				if _err := callbackIntent.MarshalParcel(_data); _err != nil {
+				if _err := callbackIntent.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -609,6 +636,10 @@ func (p *EuiccControllerProxy) SwitchToSubscriptionWithPort(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIEuiccController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEuiccController, MethodIEuiccControllerSwitchToSubscriptionWithPort)
@@ -625,7 +656,7 @@ func (p *EuiccControllerProxy) SwitchToSubscriptionWithPort(
 		_data.WriteInt32(portIndex)
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteInt32(1)
-		if _err := callbackIntent.MarshalParcel(_data); _err != nil {
+		if _err := callbackIntent.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -642,7 +673,7 @@ func (p *EuiccControllerProxy) SwitchToSubscriptionWithPort(
 				_data.WriteString16(_identity.PackageName)
 			case 4:
 				_data.WriteInt32(1)
-				if _err := callbackIntent.MarshalParcel(_data); _err != nil {
+				if _err := callbackIntent.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -667,6 +698,10 @@ func (p *EuiccControllerProxy) UpdateSubscriptionNickname(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIEuiccController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEuiccController, MethodIEuiccControllerUpdateSubscriptionNickname)
@@ -683,7 +718,7 @@ func (p *EuiccControllerProxy) UpdateSubscriptionNickname(
 		_data.WriteString16(nickname)
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteInt32(1)
-		if _err := callbackIntent.MarshalParcel(_data); _err != nil {
+		if _err := callbackIntent.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -700,7 +735,7 @@ func (p *EuiccControllerProxy) UpdateSubscriptionNickname(
 				_data.WriteString16(_identity.PackageName)
 			case 4:
 				_data.WriteInt32(1)
-				if _err := callbackIntent.MarshalParcel(_data); _err != nil {
+				if _err := callbackIntent.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -722,6 +757,10 @@ func (p *EuiccControllerProxy) EraseSubscriptions(
 	callbackIntent app.PendingIntent,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIEuiccController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEuiccController, MethodIEuiccControllerEraseSubscriptions)
@@ -732,7 +771,7 @@ func (p *EuiccControllerProxy) EraseSubscriptions(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(cardId)
 		_data.WriteInt32(1)
-		if _err := callbackIntent.MarshalParcel(_data); _err != nil {
+		if _err := callbackIntent.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -743,7 +782,7 @@ func (p *EuiccControllerProxy) EraseSubscriptions(
 				_data.WriteInt32(cardId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := callbackIntent.MarshalParcel(_data); _err != nil {
+				if _err := callbackIntent.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -766,6 +805,10 @@ func (p *EuiccControllerProxy) EraseSubscriptionsWithOptions(
 	callbackIntent app.PendingIntent,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIEuiccController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEuiccController, MethodIEuiccControllerEraseSubscriptionsWithOptions)
@@ -778,7 +821,7 @@ func (p *EuiccControllerProxy) EraseSubscriptionsWithOptions(
 		_data.WriteInt32(cardId)
 		_data.WriteInt32(options)
 		_data.WriteInt32(1)
-		if _err := callbackIntent.MarshalParcel(_data); _err != nil {
+		if _err := callbackIntent.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -791,7 +834,7 @@ func (p *EuiccControllerProxy) EraseSubscriptionsWithOptions(
 				_data.WriteInt32(options)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := callbackIntent.MarshalParcel(_data); _err != nil {
+				if _err := callbackIntent.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -813,6 +856,10 @@ func (p *EuiccControllerProxy) RetainSubscriptionsForFactoryReset(
 	callbackIntent app.PendingIntent,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIEuiccController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEuiccController, MethodIEuiccControllerRetainSubscriptionsForFactoryReset)
@@ -823,7 +870,7 @@ func (p *EuiccControllerProxy) RetainSubscriptionsForFactoryReset(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(cardId)
 		_data.WriteInt32(1)
-		if _err := callbackIntent.MarshalParcel(_data); _err != nil {
+		if _err := callbackIntent.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -834,7 +881,7 @@ func (p *EuiccControllerProxy) RetainSubscriptionsForFactoryReset(
 				_data.WriteInt32(cardId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := callbackIntent.MarshalParcel(_data); _err != nil {
+				if _err := callbackIntent.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -966,6 +1013,7 @@ func (p *EuiccControllerProxy) GetSupportedCountries(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1012,6 +1060,7 @@ func (p *EuiccControllerProxy) IsSupportedCountry(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1068,6 +1117,7 @@ func (p *EuiccControllerProxy) IsSimPortAvailable(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1114,6 +1164,7 @@ func (p *EuiccControllerProxy) HasCarrierPrivilegesForPackageOnAnyPhone(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1165,6 +1216,7 @@ func (p *EuiccControllerProxy) IsCompatChangeEnabled(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1266,6 +1318,7 @@ func (p *EuiccControllerProxy) IsPsimConversionSupported(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1317,6 +1370,7 @@ func (p *EuiccControllerProxy) GetAvailableMemoryInBytes(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1524,7 +1578,7 @@ func (s *EuiccControllerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil

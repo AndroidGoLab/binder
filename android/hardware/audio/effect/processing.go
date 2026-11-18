@@ -1,6 +1,7 @@
 package effect
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,11 +15,12 @@ type Processing struct {
 var _ parcel.Parcelable = (*Processing)(nil)
 
 func (s *Processing) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.Type.MarshalParcel(p); _err != nil {
+	if _err := s.Type.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	if s.Ids == nil {
@@ -27,7 +29,7 @@ func (s *Processing) MarshalParcel(
 		p.WriteInt32(int32(len(s.Ids)))
 		for _, _item := range s.Ids {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}

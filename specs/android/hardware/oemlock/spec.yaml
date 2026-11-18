@@ -10,37 +10,55 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: String
+            binding:
+                canonical: String
         - name: isOemUnlockAllowedByCarrier
           transaction_code_offset: 1
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: isOemUnlockAllowedByDevice
           transaction_code_offset: 2
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: setOemUnlockAllowedByCarrier
           transaction_code_offset: 3
           params:
             - name: allowed
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
             - name: signature
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: OemLockSecureStatus
+            binding:
+                canonical: android.hardware.oemlock.OemLockSecureStatus
+                package: android.hardware.oemlock
+                type: OemLockSecureStatus
         - name: setOemUnlockAllowedByDevice
           transaction_code_offset: 4
           params:
             - name: allowed
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
 enums:

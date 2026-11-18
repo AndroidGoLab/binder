@@ -1,6 +1,7 @@
 package input
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -20,6 +21,7 @@ type VirtualTouchEvent struct {
 var _ parcel.Parcelable = (*VirtualTouchEvent)(nil)
 
 func (s *VirtualTouchEvent) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.PointerId)

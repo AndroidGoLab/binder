@@ -68,7 +68,7 @@ func (p *BurstProxy) ExecuteSynchronously(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := request.MarshalParcel(_data); _err != nil {
+		if _err := request.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		if memoryIdentifierTokens == nil {
@@ -88,7 +88,7 @@ func (p *BurstProxy) ExecuteSynchronously(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := request.MarshalParcel(_data); _err != nil {
+				if _err := request.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -134,6 +134,7 @@ func (p *BurstProxy) ExecuteSynchronously(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -198,7 +199,7 @@ func (p *BurstProxy) ExecuteSynchronouslyWithConfig(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := request.MarshalParcel(_data); _err != nil {
+		if _err := request.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		if memoryIdentifierTokens == nil {
@@ -210,7 +211,7 @@ func (p *BurstProxy) ExecuteSynchronouslyWithConfig(
 			}
 		}
 		_data.WriteInt32(1)
-		if _err := config.MarshalParcel(_data); _err != nil {
+		if _err := config.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt64(deadlineNs)
@@ -220,7 +221,7 @@ func (p *BurstProxy) ExecuteSynchronouslyWithConfig(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := request.MarshalParcel(_data); _err != nil {
+				if _err := request.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -234,7 +235,7 @@ func (p *BurstProxy) ExecuteSynchronouslyWithConfig(
 				}
 			case 2:
 				_data.WriteInt32(1)
-				if _err := config.MarshalParcel(_data); _err != nil {
+				if _err := config.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 3:
@@ -267,6 +268,7 @@ func (p *BurstProxy) ExecuteSynchronouslyWithConfig(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -345,7 +347,7 @@ func (s *BurstStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -418,7 +420,7 @@ func (s *BurstStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil

@@ -1,6 +1,7 @@
 package device
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type CaptureRequest struct {
 var _ parcel.Parcelable = (*CaptureRequest)(nil)
 
 func (s *CaptureRequest) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -23,7 +25,7 @@ func (s *CaptureRequest) MarshalParcel(
 		p.WriteInt32(int32(len(s.PhysicalCameraSettings)))
 		for _, _item := range s.PhysicalCameraSettings {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}
@@ -34,7 +36,7 @@ func (s *CaptureRequest) MarshalParcel(
 		p.WriteInt32(int32(len(s.StreamAndWindowIds)))
 		for _, _item := range s.StreamAndWindowIds {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}

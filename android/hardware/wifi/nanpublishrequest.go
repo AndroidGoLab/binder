@@ -1,6 +1,7 @@
 package wifi
 
 import (
+	"context"
 	common "github.com/AndroidGoLab/binder/android/hardware/wifi/common"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -20,18 +21,19 @@ type NanPublishRequest struct {
 var _ parcel.Parcelable = (*NanPublishRequest)(nil)
 
 func (s *NanPublishRequest) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.BaseConfigs.MarshalParcel(p); _err != nil {
+	if _err := s.BaseConfigs.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(int32(s.PublishType))
 	p.WriteInt32(int32(s.TxType))
 	p.WriteBool(s.AutoAcceptDataPathRequests)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.PairingConfig.MarshalParcel(p); _err != nil {
+	if _err := s.PairingConfig.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteFixedByteArray(s.IdentityKey, 16)
@@ -41,7 +43,7 @@ func (s *NanPublishRequest) MarshalParcel(
 		p.WriteInt32(int32(len(s.VendorData)))
 		for _, _item := range s.VendorData {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}

@@ -18,6 +18,7 @@ import (
 	"github.com/AndroidGoLab/binder/cmd/bindercli/output"
 	"github.com/spf13/cobra"
 
+	"github.com/AndroidGoLab/binder/android/app"
 	"github.com/AndroidGoLab/binder/android/app/ambientcontext"
 	os2 "github.com/AndroidGoLab/binder/android/os"
 )
@@ -34,10 +35,60 @@ func newCmdAndroidAppAmbientcontextIAmbientContextManager() *cobra.Command {
 		Short: "android.app.ambientcontext.IAmbientContextManager methods",
 	}
 
+	cmd.AddCommand(newCmdAndroidAppAmbientcontextIAmbientContextManager_RegisterObserver())
 	cmd.AddCommand(newCmdAndroidAppAmbientcontextIAmbientContextManager_RegisterObserverWithCallback())
 	cmd.AddCommand(newCmdAndroidAppAmbientcontextIAmbientContextManager_UnregisterObserver())
 	cmd.AddCommand(newCmdAndroidAppAmbientcontextIAmbientContextManager_QueryServiceStatus())
 	cmd.AddCommand(newCmdAndroidAppAmbientcontextIAmbientContextManager_StartConsentActivity())
+
+	return cmd
+}
+
+func newCmdAndroidAppAmbientcontextIAmbientContextManager_RegisterObserver() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "register-observer",
+		Short: "Call RegisterObserver(request AmbientContextEventRequest, resultPendingIntent PendingIntent, statusCallback RemoteCallback)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.app.ambientcontext.IAmbientContextManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := ambientcontext.NewAmbientContextManagerProxy(svc)
+
+			var flagRequest ambientcontext.AmbientContextEventRequest
+
+			var flagResultPendingIntent app.PendingIntent
+
+			var flagStatusCallback os2.RemoteCallback
+
+			err = svcProxy.RegisterObserver(ctx, flagRequest, flagResultPendingIntent, flagStatusCallback)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 
 	return cmd
 }

@@ -79,6 +79,7 @@ func (p *BinderWorkSourceServiceProxy) GetIncomingWorkSourceUid(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -109,6 +110,7 @@ func (p *BinderWorkSourceServiceProxy) GetBinderCallingUid(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -139,6 +141,7 @@ func (p *BinderWorkSourceServiceProxy) GetThreadLocalWorkSourceUid(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 

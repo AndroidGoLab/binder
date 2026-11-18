@@ -1,6 +1,7 @@
 package media
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type AudioRoutesInfo struct {
 var _ parcel.Parcelable = (*AudioRoutesInfo)(nil)
 
 func (s *AudioRoutesInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	parcel.WritePlainCharSequence(p, s.BluetoothName)

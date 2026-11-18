@@ -1,6 +1,7 @@
 package ims
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type AudioCodecAttributes struct {
 var _ parcel.Parcelable = (*AudioCodecAttributes)(nil)
 
 func (s *AudioCodecAttributes) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteFloat32(s.BitrateKbps)

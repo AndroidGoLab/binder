@@ -1,6 +1,7 @@
 package rotationresolver
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -17,6 +18,7 @@ type RotationResolutionRequest struct {
 var _ parcel.Parcelable = (*RotationResolutionRequest)(nil)
 
 func (s *RotationResolutionRequest) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.Flg)

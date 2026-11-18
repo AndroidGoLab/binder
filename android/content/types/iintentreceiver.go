@@ -9,3 +9,18 @@ import (
 type IIntentReceiver interface {
 	AsBinder() binder.IBinder
 }
+type IntentReceiverProxy struct {
+	Remote binder.IBinder
+}
+
+func NewIntentReceiverProxy(
+	remote binder.IBinder,
+) *IntentReceiverProxy {
+	return &IntentReceiverProxy{Remote: remote}
+}
+
+func (p *IntentReceiverProxy) AsBinder() binder.IBinder {
+	return p.Remote
+}
+
+var _ IIntentReceiver = (*IntentReceiverProxy)(nil)

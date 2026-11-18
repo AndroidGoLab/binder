@@ -13,56 +13,92 @@ interfaces:
             - name: sensor
               type:
                 name: VirtualSensor
+                binding:
+                    canonical: android.companion.virtual.sensor.VirtualSensor
+                    package: android.companion.virtual.sensor
+                    type: VirtualSensor
               direction: in
             - name: enabled
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: samplingPeriodMicros
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: batchReportLatencyMicros
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onDirectChannelCreated
           transaction_code_offset: 1
           params:
             - name: channelHandle
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: sharedMemory
               type:
                 name: SharedMemory
+                binding:
+                    canonical: android.os.SharedMemory
+                    package: android.os
+                    type: SharedMemory
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onDirectChannelDestroyed
           transaction_code_offset: 2
           params:
             - name: channelHandle
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onDirectChannelConfigured
           transaction_code_offset: 3
           params:
             - name: channelHandle
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: sensor
               type:
                 name: VirtualSensor
+                binding:
+                    canonical: android.companion.virtual.sensor.VirtualSensor
+                    package: android.companion.virtual.sensor
+                    type: VirtualSensor
               direction: in
             - name: rateLevel
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: reportToken
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
 parcelables:
     - name: VirtualSensor
       java_wire_format:

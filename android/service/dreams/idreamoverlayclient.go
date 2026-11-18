@@ -55,21 +55,27 @@ func (p *DreamOverlayClientProxy) StartDream(
 	shouldShowComplications bool,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIDreamOverlayClient)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDreamOverlayClient, MethodIDreamOverlayClientStartDream)
 	_compiledDescs := []string{
-		"Landroid/view/WindowManager/LayoutParams;",
+		"Landroid/view/WindowManager$LayoutParams;",
 		"Landroid/service/dreams/IDreamOverlayCallback;",
 		"Ljava/lang/String;",
 		"Z",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := params.MarshalParcel(_data); _err != nil {
+		if _err := params.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteString16(dreamComponent)
 		_data.WriteBool(shouldShowComplications)
 	} else {
@@ -78,11 +84,13 @@ func (p *DreamOverlayClientProxy) StartDream(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := params.MarshalParcel(_data); _err != nil {
+				if _err := params.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 2:
 				_data.WriteString16(dreamComponent)
 			case 3:
@@ -101,6 +109,11 @@ func (p *DreamOverlayClientProxy) StartDream(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -197,11 +210,13 @@ func (s *DreamOverlayClientStub) OnTransaction(
 		}
 		var _arg_callback IDreamOverlayCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewDreamOverlayCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewDreamOverlayCallbackProxy(_callbackBinder)
+			}
 		}
 		_arg_dreamComponent, _err := _data.ReadString16()
 		if _err != nil {
@@ -213,11 +228,22 @@ func (s *DreamOverlayClientStub) OnTransaction(
 		}
 		_err = s.Impl.StartDream(ctx, _arg_params, _arg_callback, _arg_dreamComponent, _arg_shouldShowComplications)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIDreamOverlayClientWakeUp:
 		_err := s.Impl.WakeUp(ctx)

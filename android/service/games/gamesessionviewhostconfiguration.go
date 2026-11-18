@@ -1,6 +1,7 @@
 package games
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,6 +16,7 @@ type GameSessionViewHostConfiguration struct {
 var _ parcel.Parcelable = (*GameSessionViewHostConfiguration)(nil)
 
 func (s *GameSessionViewHostConfiguration) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.DisplayId)

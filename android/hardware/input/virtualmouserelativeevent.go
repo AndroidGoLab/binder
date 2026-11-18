@@ -1,6 +1,7 @@
 package input
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,6 +16,7 @@ type VirtualMouseRelativeEvent struct {
 var _ parcel.Parcelable = (*VirtualMouseRelativeEvent)(nil)
 
 func (s *VirtualMouseRelativeEvent) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteFloat32(s.RelativeX)

@@ -1,6 +1,7 @@
 package pm
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -16,6 +17,7 @@ type ShortcutQueryWrapper struct {
 var _ parcel.Parcelable = (*ShortcutQueryWrapper)(nil)
 
 func (s *ShortcutQueryWrapper) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.Flg)

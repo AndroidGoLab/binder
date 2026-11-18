@@ -12,14 +12,20 @@ interfaces:
             - name: sessionId
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: openSessionDefault
           transaction_code_offset: 1
           return_type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: openSession
           transaction_code_offset: 2
@@ -27,13 +33,23 @@ interfaces:
             - name: intent
               type:
                 name: SessionIntent
+                binding:
+                    canonical: android.hardware.cas.SessionIntent
+                    package: android.hardware.cas
+                    type: SessionIntent
               direction: in
             - name: mode
               type:
                 name: ScramblingMode
+                binding:
+                    canonical: android.hardware.cas.ScramblingMode
+                    package: android.hardware.cas
+                    type: ScramblingMode
               direction: in
           return_type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: processEcm
           transaction_code_offset: 3
@@ -41,118 +57,168 @@ interfaces:
             - name: sessionId
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: ecm
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: processEmm
           transaction_code_offset: 4
           params:
             - name: emm
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: provision
           transaction_code_offset: 5
           params:
             - name: provisionString
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: refreshEntitlements
           transaction_code_offset: 6
           params:
             - name: refreshType
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: refreshData
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: release
           transaction_code_offset: 7
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: sendEvent
           transaction_code_offset: 8
           params:
             - name: event
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: arg
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: eventData
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: sendSessionEvent
           transaction_code_offset: 9
           params:
             - name: sessionId
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: event
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: arg
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: eventData
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setPrivateData
           transaction_code_offset: 10
           params:
             - name: pvtData
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setSessionPrivateData
           transaction_code_offset: 11
           params:
             - name: sessionId
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: pvtData
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
     - name: ICasListener
@@ -164,54 +230,80 @@ interfaces:
             - name: event
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: arg
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: data
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onSessionEvent
           transaction_code_offset: 1
           params:
             - name: sessionId
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: event
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: arg
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: data
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onStatusUpdate
           transaction_code_offset: 2
           params:
             - name: event
               type:
                 name: StatusEvent
+                binding:
+                    canonical: android.hardware.cas.StatusEvent
+                    package: android.hardware.cas
+                    type: StatusEvent
               direction: in
             - name: number
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
     - name: IDescrambler
@@ -223,53 +315,85 @@ interfaces:
             - name: scramblingControl
               type:
                 name: ScramblingControl
+                binding:
+                    canonical: android.hardware.cas.ScramblingControl
+                    package: android.hardware.cas
+                    type: ScramblingControl
               direction: in
             - name: subSamples
               type:
                 name: SubSample
+                binding:
+                    canonical: android.hardware.cas.SubSample
+                    package: android.hardware.cas
+                    type: SubSample
                 is_array: true
               direction: in
             - name: srcBuffer
               type:
                 name: SharedBuffer
+                binding:
+                    canonical: android.hardware.cas.SharedBuffer
+                    package: android.hardware.cas
+                    type: SharedBuffer
               direction: in
             - name: srcOffset
               type:
                 name: long
+                binding:
+                    canonical: long
               direction: in
             - name: dstBuffer
               type:
                 name: DestinationBuffer
+                binding:
+                    canonical: android.hardware.cas.DestinationBuffer
+                    package: android.hardware.cas
+                    type: DestinationBuffer
               direction: in
             - name: dstOffset
               type:
                 name: long
+                binding:
+                    canonical: long
               direction: in
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: release
           transaction_code_offset: 1
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: requiresSecureDecoderComponent
           transaction_code_offset: 2
           params:
             - name: mime
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: setMediaCasSession
           transaction_code_offset: 3
           params:
             - name: sessionId
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
     - name: IMediaCasService
@@ -281,26 +405,46 @@ interfaces:
             - name: CA_system_id
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: IDescrambler
+            binding:
+                canonical: android.hardware.cas.IDescrambler
+                package: android.hardware.cas
+                type: IDescrambler
         - name: createPlugin
           transaction_code_offset: 1
           params:
             - name: CA_system_id
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: listener
               type:
                 name: ICasListener
+                binding:
+                    canonical: android.hardware.cas.ICasListener
+                    package: android.hardware.cas
+                    type: ICasListener
               direction: in
           return_type:
             name: ICas
+            binding:
+                canonical: android.hardware.cas.ICas
+                package: android.hardware.cas
+                type: ICas
         - name: enumeratePlugins
           transaction_code_offset: 2
           return_type:
             name: AidlCasPluginDescriptor
+            binding:
+                canonical: android.hardware.cas.AidlCasPluginDescriptor
+                package: android.hardware.cas
+                type: AidlCasPluginDescriptor
             is_array: true
         - name: isDescramblerSupported
           transaction_code_offset: 3
@@ -308,18 +452,26 @@ interfaces:
             - name: CA_system_id
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: isSystemIdSupported
           transaction_code_offset: 4
           params:
             - name: CA_system_id
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
       annotations:
         - VintfStability
 parcelables:
@@ -328,9 +480,13 @@ parcelables:
         - name: caSystemId
           type:
             name: int
+            binding:
+                canonical: int
         - name: name
           type:
             name: String
+            binding:
+                canonical: String
       annotations:
         - VintfStability
     - name: SharedBuffer
@@ -338,12 +494,20 @@ parcelables:
         - name: heapBase
           type:
             name: Ashmem
+            binding:
+                canonical: android.hardware.common.Ashmem
+                package: android.hardware.common
+                type: Ashmem
         - name: offset
           type:
             name: long
+            binding:
+                canonical: long
         - name: size
           type:
             name: long
+            binding:
+                canonical: long
       annotations:
         - VintfStability
     - name: Status
@@ -421,12 +585,23 @@ parcelables:
         - name: numBytesOfClearData
           type:
             name: int
+            binding:
+                canonical: int
         - name: numBytesOfEncryptedData
           type:
             name: int
+            binding:
+                canonical: int
       annotations:
         - VintfStability
 enums:
+    - name: DestinationBuffer.Tag
+      backing_type: int
+      values:
+        - name: nonsecureMemory
+          value: ""
+        - name: secureMemory
+          value: ""
     - name: ScramblingControl
       backing_type: int
       values:
@@ -507,8 +682,18 @@ unions:
         - name: nonsecureMemory
           type:
             name: SharedBuffer
+            binding:
+                canonical: android.hardware.cas.SharedBuffer
+                package: android.hardware.cas
+                type: SharedBuffer
         - name: secureMemory
           type:
             name: NativeHandle
+            binding:
+                canonical: android.hardware.common.NativeHandle
+                package: android.hardware.common
+                type: NativeHandle
+      nested_types:
+        - DestinationBuffer.Tag
       annotations:
         - VintfStability

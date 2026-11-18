@@ -1,6 +1,7 @@
 package vehicle
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,12 +15,13 @@ type SetValueRequest struct {
 var _ parcel.Parcelable = (*SetValueRequest)(nil)
 
 func (s *SetValueRequest) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt64(s.RequestId)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.Value.MarshalParcel(p); _err != nil {
+	if _err := s.Value.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 

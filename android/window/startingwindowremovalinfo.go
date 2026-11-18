@@ -1,6 +1,7 @@
 package window
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -18,6 +19,7 @@ type StartingWindowRemovalInfo struct {
 var _ parcel.Parcelable = (*StartingWindowRemovalInfo)(nil)
 
 func (s *StartingWindowRemovalInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.TaskId)

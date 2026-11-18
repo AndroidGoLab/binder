@@ -1,6 +1,7 @@
 package attestationverification
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,12 +15,13 @@ type IVerificationResult struct {
 var _ parcel.Parcelable = (*IVerificationResult)(nil)
 
 func (s *IVerificationResult) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(s.ResultCode)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.Token.MarshalParcel(p); _err != nil {
+	if _err := s.Token.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 

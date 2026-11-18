@@ -1,6 +1,7 @@
 package view
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -13,6 +14,7 @@ type WindowAnimationFrameStats struct {
 var _ parcel.Parcelable = (*WindowAnimationFrameStats)(nil)
 
 func (s *WindowAnimationFrameStats) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt64(s.RefreshPeriodNano)

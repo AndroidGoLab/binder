@@ -58,13 +58,13 @@ func (p *InlineContentCallbackProxy) OnContent(
 	_data.WriteInterfaceToken(DescriptorIInlineContentCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInlineContentCallback, MethodIInlineContentCallbackOnContent)
 	_compiledDescs := []string{
-		"LSurfaceControlViewHost/SurfacePackage;",
+		"Landroid/view/SurfaceControlViewHost$SurfacePackage;",
 		"I",
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := content.MarshalParcel(_data); _err != nil {
+		if _err := content.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(width)
@@ -75,7 +75,7 @@ func (p *InlineContentCallbackProxy) OnContent(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := content.MarshalParcel(_data); _err != nil {
+				if _err := content.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:

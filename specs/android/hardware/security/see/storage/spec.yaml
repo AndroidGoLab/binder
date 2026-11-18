@@ -12,8 +12,12 @@ interfaces:
             - name: maxCount
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: String
+            binding:
+                canonical: String
             is_array: true
           annotations:
             - utf8InCpp
@@ -26,11 +30,17 @@ interfaces:
             - name: size
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: offset
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: write
           transaction_code_offset: 1
@@ -38,40 +48,60 @@ interfaces:
             - name: offset
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: buffer
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: long
+            binding:
+                canonical: long
         - name: getSize
           transaction_code_offset: 2
           return_type:
             name: long
+            binding:
+                canonical: long
         - name: setSize
           transaction_code_offset: 3
           params:
             - name: newSize
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: rename
           transaction_code_offset: 4
           params:
             - name: destPath
               type:
                 name: String
+                binding:
+                    canonical: String
                 annotations:
                     - utf8InCpp
               direction: in
             - name: destCreateMode
               type:
                 name: CreationMode
+                binding:
+                    canonical: android.hardware.security.see.storage.CreationMode
+                    package: android.hardware.security.see.storage
+                    type: CreationMode
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: ISecureStorage
       descriptor: android.hardware.security.see.storage.ISecureStorage
       methods:
@@ -81,9 +111,17 @@ interfaces:
             - name: properties
               type:
                 name: FileProperties
+                binding:
+                    canonical: android.hardware.security.see.storage.FileProperties
+                    package: android.hardware.security.see.storage
+                    type: FileProperties
               direction: in
           return_type:
             name: IStorageSession
+            binding:
+                canonical: android.hardware.security.see.storage.IStorageSession
+                package: android.hardware.security.see.storage
+                type: IStorageSession
       constants:
         - name: ERR_UNSUPPORTED_PROPERTIES
           type: int
@@ -113,134 +151,218 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: abandonChanges
           transaction_code_offset: 1
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: openFile
           transaction_code_offset: 2
           params:
             - name: filePath
               type:
                 name: String
+                binding:
+                    canonical: String
                 annotations:
                     - utf8InCpp
               direction: in
             - name: options
               type:
                 name: OpenOptions
+                binding:
+                    canonical: android.hardware.security.see.storage.OpenOptions
+                    package: android.hardware.security.see.storage
+                    type: OpenOptions
               direction: in
           return_type:
             name: IFile
+            binding:
+                canonical: android.hardware.security.see.storage.IFile
+                package: android.hardware.security.see.storage
+                type: IFile
         - name: deleteFile
           transaction_code_offset: 3
           params:
             - name: filePath
               type:
                 name: String
+                binding:
+                    canonical: String
                 annotations:
                     - utf8InCpp
               direction: in
             - name: options
               type:
                 name: DeleteOptions
+                binding:
+                    canonical: android.hardware.security.see.storage.DeleteOptions
+                    package: android.hardware.security.see.storage
+                    type: DeleteOptions
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: renameFile
           transaction_code_offset: 4
           params:
             - name: currentPath
               type:
                 name: String
+                binding:
+                    canonical: String
                 annotations:
                     - utf8InCpp
               direction: in
             - name: destPath
               type:
                 name: String
+                binding:
+                    canonical: String
                 annotations:
                     - utf8InCpp
               direction: in
             - name: options
               type:
                 name: RenameOptions
+                binding:
+                    canonical: android.hardware.security.see.storage.RenameOptions
+                    package: android.hardware.security.see.storage
+                    type: RenameOptions
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: openDir
           transaction_code_offset: 5
           params:
             - name: path
               type:
                 name: String
+                binding:
+                    canonical: String
                 annotations:
                     - utf8InCpp
               direction: in
             - name: readIntegrity
               type:
                 name: ReadIntegrity
+                binding:
+                    canonical: android.hardware.security.see.storage.ReadIntegrity
+                    package: android.hardware.security.see.storage
+                    type: ReadIntegrity
               direction: in
           return_type:
             name: IDir
+            binding:
+                canonical: android.hardware.security.see.storage.IDir
+                package: android.hardware.security.see.storage
+                type: IDir
 parcelables:
     - name: DeleteOptions
       fields:
         - name: readIntegrity
           type:
             name: ReadIntegrity
+            binding:
+                canonical: android.hardware.security.see.storage.ReadIntegrity
+                package: android.hardware.security.see.storage
+                type: ReadIntegrity
           default_value: ReadIntegrity.NO_TAMPER
         - name: allowWritesDuringAbUpdate
           type:
             name: boolean
+            binding:
+                canonical: boolean
           default_value: "false"
     - name: FileProperties
       fields:
         - name: integrity
           type:
             name: FileIntegrity
+            binding:
+                canonical: android.hardware.security.see.storage.FileIntegrity
+                package: android.hardware.security.see.storage
+                type: FileIntegrity
           default_value: FileIntegrity.TAMPER_PROOF_AT_REST
         - name: availability
           type:
             name: FileAvailability
+            binding:
+                canonical: android.hardware.security.see.storage.FileAvailability
+                package: android.hardware.security.see.storage
+                type: FileAvailability
           default_value: FileAvailability.BEFORE_USERDATA
         - name: persistent
           type:
             name: boolean
+            binding:
+                canonical: boolean
     - name: OpenOptions
       fields:
         - name: createMode
           type:
             name: CreationMode
+            binding:
+                canonical: android.hardware.security.see.storage.CreationMode
+                package: android.hardware.security.see.storage
+                type: CreationMode
           default_value: CreationMode.NO_CREATE
         - name: accessMode
           type:
             name: FileMode
+            binding:
+                canonical: android.hardware.security.see.storage.FileMode
+                package: android.hardware.security.see.storage
+                type: FileMode
           default_value: FileMode.READ_WRITE
         - name: readIntegrity
           type:
             name: ReadIntegrity
+            binding:
+                canonical: android.hardware.security.see.storage.ReadIntegrity
+                package: android.hardware.security.see.storage
+                type: ReadIntegrity
           default_value: ReadIntegrity.NO_TAMPER
         - name: truncateOnOpen
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: allowWritesDuringAbUpdate
           type:
             name: boolean
+            binding:
+                canonical: boolean
           default_value: "false"
     - name: RenameOptions
       fields:
         - name: destCreateMode
           type:
             name: CreationMode
+            binding:
+                canonical: android.hardware.security.see.storage.CreationMode
+                package: android.hardware.security.see.storage
+                type: CreationMode
           default_value: CreationMode.CREATE_EXCLUSIVE
         - name: readIntegrity
           type:
             name: ReadIntegrity
+            binding:
+                canonical: android.hardware.security.see.storage.ReadIntegrity
+                package: android.hardware.security.see.storage
+                type: ReadIntegrity
           default_value: ReadIntegrity.NO_TAMPER
         - name: allowWritesDuringAbUpdate
           type:
             name: boolean
+            binding:
+                canonical: boolean
           default_value: "false"
 enums:
     - name: CreationMode

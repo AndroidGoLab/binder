@@ -55,7 +55,7 @@ func (p *UserVisibleJobObserverProxy) OnUserVisibleJobStateChanged(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := summary.MarshalParcel(_data); _err != nil {
+		if _err := summary.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteBool(isRunning)
@@ -65,7 +65,7 @@ func (p *UserVisibleJobObserverProxy) OnUserVisibleJobStateChanged(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := summary.MarshalParcel(_data); _err != nil {
+				if _err := summary.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:

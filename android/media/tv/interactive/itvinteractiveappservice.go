@@ -62,6 +62,10 @@ func (p *TvInteractiveAppServiceProxy) RegisterCallback(
 	callback ITvInteractiveAppServiceCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppService, MethodITvInteractiveAppServiceRegisterCallback)
@@ -69,13 +73,17 @@ func (p *TvInteractiveAppServiceProxy) RegisterCallback(
 		"Landroid/media/tv/interactive/ITvInteractiveAppServiceCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -94,6 +102,10 @@ func (p *TvInteractiveAppServiceProxy) UnregisterCallback(
 	callback ITvInteractiveAppServiceCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppService, MethodITvInteractiveAppServiceUnregisterCallback)
@@ -101,13 +113,17 @@ func (p *TvInteractiveAppServiceProxy) UnregisterCallback(
 		"Landroid/media/tv/interactive/ITvInteractiveAppServiceCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -129,6 +145,10 @@ func (p *TvInteractiveAppServiceProxy) CreateSession(
 	type_ int32,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppService, MethodITvInteractiveAppServiceCreateSession)
@@ -140,10 +160,12 @@ func (p *TvInteractiveAppServiceProxy) CreateSession(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := channel.MarshalParcel(_data); _err != nil {
+		if _err := channel.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteString16(iAppServiceId)
 		_data.WriteInt32(type_)
 	} else {
@@ -152,11 +174,13 @@ func (p *TvInteractiveAppServiceProxy) CreateSession(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := channel.MarshalParcel(_data); _err != nil {
+				if _err := channel.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 2:
 				_data.WriteString16(iAppServiceId)
 			case 3:
@@ -187,7 +211,7 @@ func (p *TvInteractiveAppServiceProxy) RegisterAppLinkInfo(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := info.MarshalParcel(_data); _err != nil {
+		if _err := info.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -196,7 +220,7 @@ func (p *TvInteractiveAppServiceProxy) RegisterAppLinkInfo(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := info.MarshalParcel(_data); _err != nil {
+				if _err := info.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -225,7 +249,7 @@ func (p *TvInteractiveAppServiceProxy) UnregisterAppLinkInfo(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := info.MarshalParcel(_data); _err != nil {
+		if _err := info.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -234,7 +258,7 @@ func (p *TvInteractiveAppServiceProxy) UnregisterAppLinkInfo(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := info.MarshalParcel(_data); _err != nil {
+				if _err := info.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -263,7 +287,7 @@ func (p *TvInteractiveAppServiceProxy) SendAppLinkCommand(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := command.MarshalParcel(_data); _err != nil {
+		if _err := command.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -272,7 +296,7 @@ func (p *TvInteractiveAppServiceProxy) SendAppLinkCommand(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := command.MarshalParcel(_data); _err != nil {
+				if _err := command.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -314,22 +338,26 @@ func (s *TvInteractiveAppServiceStub) OnTransaction(
 	case TransactionITvInteractiveAppServiceRegisterCallback:
 		var _arg_callback ITvInteractiveAppServiceCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewTvInteractiveAppServiceCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewTvInteractiveAppServiceCallbackProxy(_callbackBinder)
+			}
 		}
 		_err := s.Impl.RegisterCallback(ctx, _arg_callback)
 		return nil, _err
 	case TransactionITvInteractiveAppServiceUnregisterCallback:
 		var _arg_callback ITvInteractiveAppServiceCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewTvInteractiveAppServiceCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewTvInteractiveAppServiceCallbackProxy(_callbackBinder)
+			}
 		}
 		_err := s.Impl.UnregisterCallback(ctx, _arg_callback)
 		return nil, _err
@@ -348,11 +376,13 @@ func (s *TvInteractiveAppServiceStub) OnTransaction(
 		}
 		var _arg_callback ITvInteractiveAppSessionCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewTvInteractiveAppSessionCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewTvInteractiveAppSessionCallbackProxy(_callbackBinder)
+			}
 		}
 		_arg_iAppServiceId, _err := _data.ReadString16()
 		if _err != nil {

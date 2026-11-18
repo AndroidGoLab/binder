@@ -1,6 +1,7 @@
 package common
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -18,23 +19,24 @@ type Smpte2086 struct {
 var _ parcel.Parcelable = (*Smpte2086)(nil)
 
 func (s *Smpte2086) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.PrimaryRed.MarshalParcel(p); _err != nil {
+	if _err := s.PrimaryRed.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.PrimaryGreen.MarshalParcel(p); _err != nil {
+	if _err := s.PrimaryGreen.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.PrimaryBlue.MarshalParcel(p); _err != nil {
+	if _err := s.PrimaryBlue.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.WhitePoint.MarshalParcel(p); _err != nil {
+	if _err := s.WhitePoint.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteFloat32(s.MaxLuminance)

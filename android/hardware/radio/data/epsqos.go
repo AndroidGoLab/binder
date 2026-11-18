@@ -1,6 +1,7 @@
 package data
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,16 +16,17 @@ type EpsQos struct {
 var _ parcel.Parcelable = (*EpsQos)(nil)
 
 func (s *EpsQos) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(s.Qci)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.Downlink.MarshalParcel(p); _err != nil {
+	if _err := s.Downlink.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.Uplink.MarshalParcel(p); _err != nil {
+	if _err := s.Uplink.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 

@@ -71,6 +71,10 @@ func (p *BluetoothSocketManagerProxy) ConnectSocket(
 ) (int32, error) {
 	var _result int32
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIBluetoothSocketManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothSocketManager, MethodIBluetoothSocketManagerConnectSocket)
@@ -84,13 +88,13 @@ func (p *BluetoothSocketManagerProxy) ConnectSocket(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := device.MarshalParcel(_data); _err != nil {
+		if _err := device.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(type_)
 		if uuid != nil {
 			_data.WriteInt32(1)
-			if _err := (*uuid).MarshalParcel(_data); _err != nil {
+			if _err := (*uuid).MarshalParcel(ctx, _data); _err != nil {
 				return _result, _err
 			}
 		} else {
@@ -99,7 +103,7 @@ func (p *BluetoothSocketManagerProxy) ConnectSocket(
 		_data.WriteInt32(port)
 		_data.WriteInt32(flag)
 		_data.WriteInt32(1)
-		if _err := attributionSource.MarshalParcel(_data); _err != nil {
+		if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -108,7 +112,7 @@ func (p *BluetoothSocketManagerProxy) ConnectSocket(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := device.MarshalParcel(_data); _err != nil {
+				if _err := device.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -116,7 +120,7 @@ func (p *BluetoothSocketManagerProxy) ConnectSocket(
 			case 2:
 				if uuid != nil {
 					_data.WriteInt32(1)
-					if _err := (*uuid).MarshalParcel(_data); _err != nil {
+					if _err := (*uuid).MarshalParcel(ctx, _data); _err != nil {
 						return _result, _err
 					}
 				} else {
@@ -128,7 +132,7 @@ func (p *BluetoothSocketManagerProxy) ConnectSocket(
 				_data.WriteInt32(flag)
 			case 5:
 				_data.WriteInt32(1)
-				if _err := attributionSource.MarshalParcel(_data); _err != nil {
+				if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -145,6 +149,11 @@ func (p *BluetoothSocketManagerProxy) ConnectSocket(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -154,6 +163,7 @@ func (p *BluetoothSocketManagerProxy) ConnectSocket(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -173,6 +183,10 @@ func (p *BluetoothSocketManagerProxy) ConnectSocketWithOffload(
 ) (int32, error) {
 	var _result int32
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIBluetoothSocketManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothSocketManager, MethodIBluetoothSocketManagerConnectSocketWithOffload)
@@ -191,13 +205,13 @@ func (p *BluetoothSocketManagerProxy) ConnectSocketWithOffload(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := device.MarshalParcel(_data); _err != nil {
+		if _err := device.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(type_)
 		if uuid != nil {
 			_data.WriteInt32(1)
-			if _err := (*uuid).MarshalParcel(_data); _err != nil {
+			if _err := (*uuid).MarshalParcel(ctx, _data); _err != nil {
 				return _result, _err
 			}
 		} else {
@@ -211,7 +225,7 @@ func (p *BluetoothSocketManagerProxy) ConnectSocketWithOffload(
 		_data.WriteInt64(endpointId)
 		_data.WriteInt32(maximumPacketSize)
 		_data.WriteInt32(1)
-		if _err := attributionSource.MarshalParcel(_data); _err != nil {
+		if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -220,7 +234,7 @@ func (p *BluetoothSocketManagerProxy) ConnectSocketWithOffload(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := device.MarshalParcel(_data); _err != nil {
+				if _err := device.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -228,7 +242,7 @@ func (p *BluetoothSocketManagerProxy) ConnectSocketWithOffload(
 			case 2:
 				if uuid != nil {
 					_data.WriteInt32(1)
-					if _err := (*uuid).MarshalParcel(_data); _err != nil {
+					if _err := (*uuid).MarshalParcel(ctx, _data); _err != nil {
 						return _result, _err
 					}
 				} else {
@@ -250,7 +264,7 @@ func (p *BluetoothSocketManagerProxy) ConnectSocketWithOffload(
 				_data.WriteInt32(maximumPacketSize)
 			case 10:
 				_data.WriteInt32(1)
-				if _err := attributionSource.MarshalParcel(_data); _err != nil {
+				if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -267,6 +281,11 @@ func (p *BluetoothSocketManagerProxy) ConnectSocketWithOffload(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -276,6 +295,7 @@ func (p *BluetoothSocketManagerProxy) ConnectSocketWithOffload(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -290,6 +310,10 @@ func (p *BluetoothSocketManagerProxy) CreateSocketChannel(
 ) (int32, error) {
 	var _result int32
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIBluetoothSocketManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothSocketManager, MethodIBluetoothSocketManagerCreateSocketChannel)
@@ -306,7 +330,7 @@ func (p *BluetoothSocketManagerProxy) CreateSocketChannel(
 		_data.WriteString16(serviceName)
 		if uuid != nil {
 			_data.WriteInt32(1)
-			if _err := (*uuid).MarshalParcel(_data); _err != nil {
+			if _err := (*uuid).MarshalParcel(ctx, _data); _err != nil {
 				return _result, _err
 			}
 		} else {
@@ -315,7 +339,7 @@ func (p *BluetoothSocketManagerProxy) CreateSocketChannel(
 		_data.WriteInt32(port)
 		_data.WriteInt32(flag)
 		_data.WriteInt32(1)
-		if _err := attributionSource.MarshalParcel(_data); _err != nil {
+		if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -329,7 +353,7 @@ func (p *BluetoothSocketManagerProxy) CreateSocketChannel(
 			case 2:
 				if uuid != nil {
 					_data.WriteInt32(1)
-					if _err := (*uuid).MarshalParcel(_data); _err != nil {
+					if _err := (*uuid).MarshalParcel(ctx, _data); _err != nil {
 						return _result, _err
 					}
 				} else {
@@ -341,7 +365,7 @@ func (p *BluetoothSocketManagerProxy) CreateSocketChannel(
 				_data.WriteInt32(flag)
 			case 5:
 				_data.WriteInt32(1)
-				if _err := attributionSource.MarshalParcel(_data); _err != nil {
+				if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -358,6 +382,11 @@ func (p *BluetoothSocketManagerProxy) CreateSocketChannel(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -367,6 +396,7 @@ func (p *BluetoothSocketManagerProxy) CreateSocketChannel(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -386,6 +416,10 @@ func (p *BluetoothSocketManagerProxy) CreateSocketChannelWithOffload(
 ) (int32, error) {
 	var _result int32
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIBluetoothSocketManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothSocketManager, MethodIBluetoothSocketManagerCreateSocketChannelWithOffload)
@@ -407,7 +441,7 @@ func (p *BluetoothSocketManagerProxy) CreateSocketChannelWithOffload(
 		_data.WriteString16(serviceName)
 		if uuid != nil {
 			_data.WriteInt32(1)
-			if _err := (*uuid).MarshalParcel(_data); _err != nil {
+			if _err := (*uuid).MarshalParcel(ctx, _data); _err != nil {
 				return _result, _err
 			}
 		} else {
@@ -421,7 +455,7 @@ func (p *BluetoothSocketManagerProxy) CreateSocketChannelWithOffload(
 		_data.WriteInt64(endpointId)
 		_data.WriteInt32(maximumPacketSize)
 		_data.WriteInt32(1)
-		if _err := attributionSource.MarshalParcel(_data); _err != nil {
+		if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -435,7 +469,7 @@ func (p *BluetoothSocketManagerProxy) CreateSocketChannelWithOffload(
 			case 2:
 				if uuid != nil {
 					_data.WriteInt32(1)
-					if _err := (*uuid).MarshalParcel(_data); _err != nil {
+					if _err := (*uuid).MarshalParcel(ctx, _data); _err != nil {
 						return _result, _err
 					}
 				} else {
@@ -457,7 +491,7 @@ func (p *BluetoothSocketManagerProxy) CreateSocketChannelWithOffload(
 				_data.WriteInt32(maximumPacketSize)
 			case 10:
 				_data.WriteInt32(1)
-				if _err := attributionSource.MarshalParcel(_data); _err != nil {
+				if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -474,6 +508,11 @@ func (p *BluetoothSocketManagerProxy) CreateSocketChannelWithOffload(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -483,6 +522,7 @@ func (p *BluetoothSocketManagerProxy) CreateSocketChannelWithOffload(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -492,6 +532,10 @@ func (p *BluetoothSocketManagerProxy) RequestMaximumTxDataLength(
 	attributionSource content.AttributionSource,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIBluetoothSocketManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothSocketManager, MethodIBluetoothSocketManagerRequestMaximumTxDataLength)
@@ -501,11 +545,11 @@ func (p *BluetoothSocketManagerProxy) RequestMaximumTxDataLength(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := device.MarshalParcel(_data); _err != nil {
+		if _err := device.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := attributionSource.MarshalParcel(_data); _err != nil {
+		if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -514,12 +558,12 @@ func (p *BluetoothSocketManagerProxy) RequestMaximumTxDataLength(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := device.MarshalParcel(_data); _err != nil {
+				if _err := device.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := attributionSource.MarshalParcel(_data); _err != nil {
+				if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -536,6 +580,11 @@ func (p *BluetoothSocketManagerProxy) RequestMaximumTxDataLength(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -551,6 +600,10 @@ func (p *BluetoothSocketManagerProxy) GetL2capLocalChannelId(
 ) (int32, error) {
 	var _result int32
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIBluetoothSocketManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothSocketManager, MethodIBluetoothSocketManagerGetL2capLocalChannelId)
@@ -560,11 +613,11 @@ func (p *BluetoothSocketManagerProxy) GetL2capLocalChannelId(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := connectionUuid.MarshalParcel(_data); _err != nil {
+		if _err := connectionUuid.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(1)
-		if _err := attributionSource.MarshalParcel(_data); _err != nil {
+		if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -573,12 +626,12 @@ func (p *BluetoothSocketManagerProxy) GetL2capLocalChannelId(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := connectionUuid.MarshalParcel(_data); _err != nil {
+				if _err := connectionUuid.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := attributionSource.MarshalParcel(_data); _err != nil {
+				if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -595,6 +648,11 @@ func (p *BluetoothSocketManagerProxy) GetL2capLocalChannelId(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -604,6 +662,7 @@ func (p *BluetoothSocketManagerProxy) GetL2capLocalChannelId(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -614,6 +673,10 @@ func (p *BluetoothSocketManagerProxy) GetL2capRemoteChannelId(
 ) (int32, error) {
 	var _result int32
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIBluetoothSocketManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothSocketManager, MethodIBluetoothSocketManagerGetL2capRemoteChannelId)
@@ -623,11 +686,11 @@ func (p *BluetoothSocketManagerProxy) GetL2capRemoteChannelId(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := connectionUuid.MarshalParcel(_data); _err != nil {
+		if _err := connectionUuid.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(1)
-		if _err := attributionSource.MarshalParcel(_data); _err != nil {
+		if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -636,12 +699,12 @@ func (p *BluetoothSocketManagerProxy) GetL2capRemoteChannelId(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := connectionUuid.MarshalParcel(_data); _err != nil {
+				if _err := connectionUuid.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := attributionSource.MarshalParcel(_data); _err != nil {
+				if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -658,6 +721,11 @@ func (p *BluetoothSocketManagerProxy) GetL2capRemoteChannelId(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -667,6 +735,7 @@ func (p *BluetoothSocketManagerProxy) GetL2capRemoteChannelId(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -745,12 +814,23 @@ func (s *BluetoothSocketManagerStub) OnTransaction(
 		}
 		_result, _err := s.Impl.ConnectSocket(ctx, _arg_device, _arg_type_, _arg_uuid, _arg_port, _arg_flag, _arg_attributionSource)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteParcelFileDescriptor(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIBluetoothSocketManagerConnectSocketWithOffload:
 		var _arg_device BluetoothDevice
@@ -824,12 +904,23 @@ func (s *BluetoothSocketManagerStub) OnTransaction(
 		}
 		_result, _err := s.Impl.ConnectSocketWithOffload(ctx, _arg_device, _arg_type_, _arg_uuid, _arg_port, _arg_flag, _arg_dataPath, _arg_socketName, _arg_hubId, _arg_endpointId, _arg_maximumPacketSize, _arg_attributionSource)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteParcelFileDescriptor(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIBluetoothSocketManagerCreateSocketChannel:
 		_arg_type_, _err := _data.ReadInt32()
@@ -875,12 +966,23 @@ func (s *BluetoothSocketManagerStub) OnTransaction(
 		}
 		_result, _err := s.Impl.CreateSocketChannel(ctx, _arg_type_, _arg_serviceName, _arg_uuid, _arg_port, _arg_flag, _arg_attributionSource)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteParcelFileDescriptor(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIBluetoothSocketManagerCreateSocketChannelWithOffload:
 		_arg_type_, _err := _data.ReadInt32()
@@ -946,12 +1048,23 @@ func (s *BluetoothSocketManagerStub) OnTransaction(
 		}
 		_result, _err := s.Impl.CreateSocketChannelWithOffload(ctx, _arg_type_, _arg_serviceName, _arg_uuid, _arg_port, _arg_flag, _arg_dataPath, _arg_socketName, _arg_hubId, _arg_endpointId, _arg_maximumPacketSize, _arg_attributionSource)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteParcelFileDescriptor(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIBluetoothSocketManagerRequestMaximumTxDataLength:
 		var _arg_device BluetoothDevice
@@ -980,11 +1093,22 @@ func (s *BluetoothSocketManagerStub) OnTransaction(
 		}
 		_err := s.Impl.RequestMaximumTxDataLength(ctx, _arg_device, _arg_attributionSource)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIBluetoothSocketManagerGetL2capLocalChannelId:
 		var _arg_connectionUuid os.ParcelUuid
@@ -1013,12 +1137,23 @@ func (s *BluetoothSocketManagerStub) OnTransaction(
 		}
 		_result, _err := s.Impl.GetL2capLocalChannelId(ctx, _arg_connectionUuid, _arg_attributionSource)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIBluetoothSocketManagerGetL2capRemoteChannelId:
 		var _arg_connectionUuid os.ParcelUuid
@@ -1047,12 +1182,23 @@ func (s *BluetoothSocketManagerStub) OnTransaction(
 		}
 		_result, _err := s.Impl.GetL2capRemoteChannelId(ctx, _arg_connectionUuid, _arg_attributionSource)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(_result)
+		_replyOwned = false
 		return _reply, nil
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

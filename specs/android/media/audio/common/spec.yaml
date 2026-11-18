@@ -8,22 +8,38 @@ parcelables:
         - name: contentType
           type:
             name: AudioContentType
+            binding:
+                canonical: android.media.audio.common.AudioContentType
+                package: android.media.audio.common
+                type: AudioContentType
           default_value: AudioContentType.UNKNOWN
         - name: usage
           type:
             name: AudioUsage
+            binding:
+                canonical: android.media.audio.common.AudioUsage
+                package: android.media.audio.common
+                type: AudioUsage
           default_value: AudioUsage.UNKNOWN
         - name: source
           type:
             name: AudioSource
+            binding:
+                canonical: android.media.audio.common.AudioSource
+                package: android.media.audio.common
+                type: AudioSource
           default_value: AudioSource.DEFAULT
         - name: flags
           type:
             name: int
+            binding:
+                canonical: int
           default_value: AudioFlag.NONE
         - name: tags
           type:
             name: String
+            binding:
+                canonical: String
             is_array: true
           annotations:
             - utf8InCpp
@@ -35,12 +51,22 @@ parcelables:
         - name: base
           type:
             name: AudioConfigBase
+            binding:
+                canonical: android.media.audio.common.AudioConfigBase
+                package: android.media.audio.common
+                type: AudioConfigBase
         - name: offloadInfo
           type:
             name: AudioOffloadInfo
+            binding:
+                canonical: android.media.audio.common.AudioOffloadInfo
+                package: android.media.audio.common
+                type: AudioOffloadInfo
         - name: frameCount
           type:
             name: long
+            binding:
+                canonical: long
       annotations:
         - JavaDerive
         - VintfStability
@@ -49,12 +75,22 @@ parcelables:
         - name: sampleRate
           type:
             name: int
+            binding:
+                canonical: int
         - name: channelMask
           type:
             name: AudioChannelLayout
+            binding:
+                canonical: android.media.audio.common.AudioChannelLayout
+                package: android.media.audio.common
+                type: AudioChannelLayout
         - name: format
           type:
             name: AudioFormatDescription
+            binding:
+                canonical: android.media.audio.common.AudioFormatDescription
+                package: android.media.audio.common
+                type: AudioFormatDescription
       annotations:
         - JavaDerive
         - VintfStability
@@ -63,9 +99,17 @@ parcelables:
         - name: type
           type:
             name: AudioDeviceDescription
+            binding:
+                canonical: android.media.audio.common.AudioDeviceDescription
+                package: android.media.audio.common
+                type: AudioDeviceDescription
         - name: address
           type:
             name: AudioDeviceAddress
+            binding:
+                canonical: android.media.audio.common.AudioDeviceAddress
+                package: android.media.audio.common
+                type: AudioDeviceAddress
       annotations:
         - JavaDerive
         - VintfStability
@@ -74,10 +118,16 @@ parcelables:
         - name: type
           type:
             name: AudioDeviceType
+            binding:
+                canonical: android.media.audio.common.AudioDeviceType
+                package: android.media.audio.common
+                type: AudioDeviceType
           default_value: AudioDeviceType.NONE
         - name: connection
           type:
             name: String
+            binding:
+                canonical: String
           annotations:
             - utf8InCpp
       constants:
@@ -128,14 +178,24 @@ parcelables:
         - name: type
           type:
             name: AudioFormatType
+            binding:
+                canonical: android.media.audio.common.AudioFormatType
+                package: android.media.audio.common
+                type: AudioFormatType
           default_value: AudioFormatType.DEFAULT
         - name: pcm
           type:
             name: PcmType
+            binding:
+                canonical: android.media.audio.common.PcmType
+                package: android.media.audio.common
+                type: PcmType
           default_value: PcmType.DEFAULT
         - name: encoding
           type:
             name: String
+            binding:
+                canonical: String
           annotations:
             - utf8InCpp
       annotations:
@@ -146,30 +206,50 @@ parcelables:
         - name: mode
           type:
             name: int
+            binding:
+                canonical: int
         - name: channelMask
           type:
             name: AudioChannelLayout
+            binding:
+                canonical: android.media.audio.common.AudioChannelLayout
+                package: android.media.audio.common
+                type: AudioChannelLayout
         - name: minValue
           type:
             name: int
+            binding:
+                canonical: int
         - name: maxValue
           type:
             name: int
+            binding:
+                canonical: int
         - name: defaultValue
           type:
             name: int
+            binding:
+                canonical: int
         - name: stepValue
           type:
             name: int
+            binding:
+                canonical: int
         - name: minRampMs
           type:
             name: int
+            binding:
+                canonical: int
         - name: maxRampMs
           type:
             name: int
+            binding:
+                canonical: int
         - name: useForVolume
           type:
             name: boolean
+            binding:
+                canonical: boolean
       annotations:
         - JavaDerive
         - VintfStability
@@ -178,19 +258,31 @@ parcelables:
         - name: index
           type:
             name: int
+            binding:
+                canonical: int
         - name: mode
           type:
             name: int
+            binding:
+                canonical: int
         - name: channelMask
           type:
             name: AudioChannelLayout
+            binding:
+                canonical: android.media.audio.common.AudioChannelLayout
+                package: android.media.audio.common
+                type: AudioChannelLayout
         - name: values
           type:
             name: int
+            binding:
+                canonical: int
             is_array: true
         - name: rampDurationMs
           type:
             name: int
+            binding:
+                canonical: int
       annotations:
         - JavaDerive
         - VintfStability
@@ -199,15 +291,25 @@ parcelables:
         - name: streamType
           type:
             name: AudioStreamType
+            binding:
+                canonical: android.media.audio.common.AudioStreamType
+                package: android.media.audio.common
+                type: AudioStreamType
           default_value: AudioStreamType.INVALID
         - name: volumeGroupName
           type:
             name: String
+            binding:
+                canonical: String
           annotations:
             - utf8InCpp
         - name: attributes
           type:
             name: AudioAttributes
+            binding:
+                canonical: android.media.audio.common.AudioAttributes
+                package: android.media.audio.common
+                type: AudioAttributes
             is_array: true
       annotations:
         - JavaDerive
@@ -217,16 +319,22 @@ parcelables:
         - name: name
           type:
             name: String
+            binding:
+                canonical: String
           annotations:
             - utf8InCpp
         - name: criterionTypeName
           type:
             name: String
+            binding:
+                canonical: String
           annotations:
             - utf8InCpp
         - name: defaultLiteralValue
           type:
             name: String
+            binding:
+                canonical: String
           annotations:
             - utf8InCpp
       annotations:
@@ -237,14 +345,20 @@ parcelables:
         - name: name
           type:
             name: String
+            binding:
+                canonical: String
           annotations:
             - utf8InCpp
         - name: isInclusive
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: values
           type:
             name: String
+            binding:
+                canonical: String
             is_array: true
           annotations:
             - utf8InCpp
@@ -256,18 +370,32 @@ parcelables:
         - name: defaultProductStrategyId
           type:
             name: int
+            binding:
+                canonical: int
           default_value: AudioProductStrategyType.SYS_RESERVED_NONE
         - name: productStrategies
           type:
             name: AudioHalProductStrategy
+            binding:
+                canonical: android.media.audio.common.AudioHalProductStrategy
+                package: android.media.audio.common
+                type: AudioHalProductStrategy
             is_array: true
         - name: volumeGroups
           type:
             name: AudioHalVolumeGroup
+            binding:
+                canonical: android.media.audio.common.AudioHalVolumeGroup
+                package: android.media.audio.common
+                type: AudioHalVolumeGroup
             is_array: true
         - name: capSpecificConfig
           type:
             name: CapSpecificConfig
+            binding:
+                canonical: android.media.audio.common.AudioHalEngineConfig.CapSpecificConfig
+                package: android.media.audio.common
+                type: AudioHalEngineConfig.CapSpecificConfig
           annotations:
             - nullable
       nested_types:
@@ -280,10 +408,18 @@ parcelables:
         - name: criteria
           type:
             name: AudioHalCapCriterion
+            binding:
+                canonical: android.media.audio.common.AudioHalCapCriterion
+                package: android.media.audio.common
+                type: AudioHalCapCriterion
             is_array: true
         - name: criterionTypes
           type:
             name: AudioHalCapCriterionType
+            binding:
+                canonical: android.media.audio.common.AudioHalCapCriterionType
+                package: android.media.audio.common
+                type: AudioHalCapCriterionType
             is_array: true
       annotations:
         - VintfStability
@@ -292,10 +428,16 @@ parcelables:
         - name: id
           type:
             name: int
+            binding:
+                canonical: int
           default_value: AudioProductStrategyType.SYS_RESERVED_NONE
         - name: attributesGroups
           type:
             name: AudioHalAttributesGroup
+            binding:
+                canonical: android.media.audio.common.AudioHalAttributesGroup
+                package: android.media.audio.common
+                type: AudioHalAttributesGroup
             is_array: true
       constants:
         - name: VENDOR_STRATEGY_ID_START
@@ -310,10 +452,18 @@ parcelables:
         - name: deviceCategory
           type:
             name: DeviceCategory
+            binding:
+                canonical: android.media.audio.common.AudioHalVolumeCurve.DeviceCategory
+                package: android.media.audio.common
+                type: AudioHalVolumeCurve.DeviceCategory
           default_value: DeviceCategory.SPEAKER
         - name: curvePoints
           type:
             name: CurvePoint
+            binding:
+                canonical: android.media.audio.common.AudioHalVolumeCurve.CurvePoint
+                package: android.media.audio.common
+                type: AudioHalVolumeCurve.CurvePoint
             is_array: true
       nested_types:
         - AudioHalVolumeCurve.DeviceCategory
@@ -326,9 +476,13 @@ parcelables:
         - name: index
           type:
             name: byte
+            binding:
+                canonical: byte
         - name: attenuationMb
           type:
             name: int
+            binding:
+                canonical: int
       constants:
         - name: MIN_INDEX
           type: byte
@@ -343,17 +497,27 @@ parcelables:
         - name: name
           type:
             name: String
+            binding:
+                canonical: String
           annotations:
             - utf8InCpp
         - name: minIndex
           type:
             name: int
+            binding:
+                canonical: int
         - name: maxIndex
           type:
             name: int
+            binding:
+                canonical: int
         - name: volumeCurves
           type:
             name: AudioHalVolumeCurve
+            binding:
+                canonical: android.media.audio.common.AudioHalVolumeCurve
+                package: android.media.audio.common
+                type: AudioHalVolumeCurve
             is_array: true
       constants:
         - name: INDEX_DEFERRED_TO_AUDIO_SERVICE
@@ -368,9 +532,17 @@ parcelables:
         - name: device
           type:
             name: AudioDevice
+            binding:
+                canonical: android.media.audio.common.AudioDevice
+                package: android.media.audio.common
+                type: AudioDevice
         - name: mmapPolicy
           type:
             name: AudioMMapPolicy
+            binding:
+                canonical: android.media.audio.common.AudioMMapPolicy
+                package: android.media.audio.common
+                type: AudioMMapPolicy
           default_value: AudioMMapPolicy.UNSPECIFIED
       annotations:
         - JavaDerive
@@ -380,43 +552,75 @@ parcelables:
         - name: base
           type:
             name: AudioConfigBase
+            binding:
+                canonical: android.media.audio.common.AudioConfigBase
+                package: android.media.audio.common
+                type: AudioConfigBase
         - name: streamType
           type:
             name: AudioStreamType
+            binding:
+                canonical: android.media.audio.common.AudioStreamType
+                package: android.media.audio.common
+                type: AudioStreamType
           default_value: AudioStreamType.INVALID
         - name: bitRatePerSecond
           type:
             name: int
+            binding:
+                canonical: int
         - name: durationUs
           type:
             name: long
+            binding:
+                canonical: long
         - name: hasVideo
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: isStreaming
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: bitWidth
           type:
             name: int
+            binding:
+                canonical: int
           default_value: "16"
         - name: offloadBufferSize
           type:
             name: int
+            binding:
+                canonical: int
         - name: usage
           type:
             name: AudioUsage
+            binding:
+                canonical: android.media.audio.common.AudioUsage
+                package: android.media.audio.common
+                type: AudioUsage
           default_value: AudioUsage.INVALID
         - name: encapsulationMode
           type:
             name: AudioEncapsulationMode
+            binding:
+                canonical: android.media.audio.common.AudioEncapsulationMode
+                package: android.media.audio.common
+                type: AudioEncapsulationMode
           default_value: AudioEncapsulationMode.INVALID
         - name: contentId
           type:
             name: int
+            binding:
+                canonical: int
         - name: syncId
           type:
             name: int
+            binding:
+                canonical: int
       annotations:
         - JavaDerive
         - VintfStability
@@ -425,16 +629,28 @@ parcelables:
         - name: speed
           type:
             name: float
+            binding:
+                canonical: float
         - name: pitch
           type:
             name: float
+            binding:
+                canonical: float
         - name: timestretchMode
           type:
             name: TimestretchMode
+            binding:
+                canonical: android.media.audio.common.AudioPlaybackRate.TimestretchMode
+                package: android.media.audio.common
+                type: AudioPlaybackRate.TimestretchMode
           default_value: TimestretchMode.DEFAULT
         - name: fallbackMode
           type:
             name: TimestretchFallbackMode
+            binding:
+                canonical: android.media.audio.common.AudioPlaybackRate.TimestretchFallbackMode
+                package: android.media.audio.common
+                type: AudioPlaybackRate.TimestretchFallbackMode
           default_value: TimestretchFallbackMode.SYS_RESERVED_DEFAULT
       nested_types:
         - AudioPlaybackRate.TimestretchMode
@@ -447,29 +663,53 @@ parcelables:
         - name: id
           type:
             name: int
+            binding:
+                canonical: int
         - name: name
           type:
             name: String
+            binding:
+                canonical: String
           annotations:
             - utf8InCpp
         - name: profiles
           type:
             name: AudioProfile
+            binding:
+                canonical: android.media.audio.common.AudioProfile
+                package: android.media.audio.common
+                type: AudioProfile
             is_array: true
         - name: flags
           type:
             name: AudioIoFlags
+            binding:
+                canonical: android.media.audio.common.AudioIoFlags
+                package: android.media.audio.common
+                type: AudioIoFlags
         - name: extraAudioDescriptors
           type:
             name: ExtraAudioDescriptor
+            binding:
+                canonical: android.media.audio.common.ExtraAudioDescriptor
+                package: android.media.audio.common
+                type: ExtraAudioDescriptor
             is_array: true
         - name: gains
           type:
             name: AudioGain
+            binding:
+                canonical: android.media.audio.common.AudioGain
+                package: android.media.audio.common
+                type: AudioGain
             is_array: true
         - name: ext
           type:
             name: AudioPortExt
+            binding:
+                canonical: android.media.audio.common.AudioPortExt
+                package: android.media.audio.common
+                type: AudioPortExt
       annotations:
         - JavaDerive
         - VintfStability
@@ -478,37 +718,65 @@ parcelables:
         - name: id
           type:
             name: int
+            binding:
+                canonical: int
         - name: portId
           type:
             name: int
+            binding:
+                canonical: int
         - name: sampleRate
           type:
             name: Int
+            binding:
+                canonical: android.media.audio.common.Int
+                package: android.media.audio.common
+                type: Int
           annotations:
             - nullable
         - name: channelMask
           type:
             name: AudioChannelLayout
+            binding:
+                canonical: android.media.audio.common.AudioChannelLayout
+                package: android.media.audio.common
+                type: AudioChannelLayout
           annotations:
             - nullable
         - name: format
           type:
             name: AudioFormatDescription
+            binding:
+                canonical: android.media.audio.common.AudioFormatDescription
+                package: android.media.audio.common
+                type: AudioFormatDescription
           annotations:
             - nullable
         - name: gain
           type:
             name: AudioGainConfig
+            binding:
+                canonical: android.media.audio.common.AudioGainConfig
+                package: android.media.audio.common
+                type: AudioGainConfig
           annotations:
             - nullable
         - name: flags
           type:
             name: AudioIoFlags
+            binding:
+                canonical: android.media.audio.common.AudioIoFlags
+                package: android.media.audio.common
+                type: AudioIoFlags
           annotations:
             - nullable
         - name: ext
           type:
             name: AudioPortExt
+            binding:
+                canonical: android.media.audio.common.AudioPortExt
+                package: android.media.audio.common
+                type: AudioPortExt
       annotations:
         - JavaDerive
         - VintfStability
@@ -517,19 +785,33 @@ parcelables:
         - name: device
           type:
             name: AudioDevice
+            binding:
+                canonical: android.media.audio.common.AudioDevice
+                package: android.media.audio.common
+                type: AudioDevice
         - name: flags
           type:
             name: int
+            binding:
+                canonical: int
         - name: encodedFormats
           type:
             name: AudioFormatDescription
+            binding:
+                canonical: android.media.audio.common.AudioFormatDescription
+                package: android.media.audio.common
+                type: AudioFormatDescription
             is_array: true
         - name: encapsulationModes
           type:
             name: int
+            binding:
+                canonical: int
         - name: encapsulationMetadataTypes
           type:
             name: int
+            binding:
+                canonical: int
       constants:
         - name: FLAG_INDEX_DEFAULT_DEVICE
           type: int
@@ -543,18 +825,30 @@ parcelables:
         - name: handle
           type:
             name: int
+            binding:
+                canonical: int
         - name: usecase
           type:
             name: AudioPortMixExtUseCase
+            binding:
+                canonical: android.media.audio.common.AudioPortMixExtUseCase
+                package: android.media.audio.common
+                type: AudioPortMixExtUseCase
         - name: maxOpenStreamCount
           type:
             name: int
+            binding:
+                canonical: int
         - name: maxActiveStreamCount
           type:
             name: int
+            binding:
+                canonical: int
         - name: recommendedMuteDurationMs
           type:
             name: int
+            binding:
+                canonical: int
       annotations:
         - JavaDerive
         - VintfStability
@@ -563,22 +857,38 @@ parcelables:
         - name: name
           type:
             name: String
+            binding:
+                canonical: String
           annotations:
             - utf8InCpp
         - name: format
           type:
             name: AudioFormatDescription
+            binding:
+                canonical: android.media.audio.common.AudioFormatDescription
+                package: android.media.audio.common
+                type: AudioFormatDescription
         - name: channelMasks
           type:
             name: AudioChannelLayout
+            binding:
+                canonical: android.media.audio.common.AudioChannelLayout
+                package: android.media.audio.common
+                type: AudioChannelLayout
             is_array: true
         - name: sampleRates
           type:
             name: int
+            binding:
+                canonical: int
             is_array: true
         - name: encapsulationType
           type:
             name: AudioEncapsulationType
+            binding:
+                canonical: android.media.audio.common.AudioEncapsulationType
+                package: android.media.audio.common
+                type: AudioEncapsulationType
           default_value: AudioEncapsulationType.NONE
       annotations:
         - JavaDerive
@@ -588,18 +898,28 @@ parcelables:
         - name: timeLow
           type:
             name: int
+            binding:
+                canonical: int
         - name: timeMid
           type:
             name: int
+            binding:
+                canonical: int
         - name: timeHiAndVersion
           type:
             name: int
+            binding:
+                canonical: int
         - name: clockSeq
           type:
             name: int
+            binding:
+                canonical: int
         - name: node
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
       annotations:
         - JavaDerive
@@ -609,6 +929,8 @@ parcelables:
         - name: value
           type:
             name: boolean
+            binding:
+                canonical: boolean
       annotations:
         - JavaDerive
         - VintfStability
@@ -617,6 +939,8 @@ parcelables:
         - name: value
           type:
             name: byte
+            binding:
+                canonical: byte
       annotations:
         - JavaDerive
         - VintfStability
@@ -625,6 +949,8 @@ parcelables:
         - name: value
           type:
             name: double
+            binding:
+                canonical: double
       annotations:
         - JavaDerive
         - VintfStability
@@ -633,14 +959,24 @@ parcelables:
         - name: standard
           type:
             name: AudioStandard
+            binding:
+                canonical: android.media.audio.common.AudioStandard
+                package: android.media.audio.common
+                type: AudioStandard
           default_value: AudioStandard.NONE
         - name: audioDescriptor
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: encapsulationType
           type:
             name: AudioEncapsulationType
+            binding:
+                canonical: android.media.audio.common.AudioEncapsulationType
+                package: android.media.audio.common
+                type: AudioEncapsulationType
           default_value: AudioEncapsulationType.NONE
       annotations:
         - JavaDerive
@@ -650,6 +986,8 @@ parcelables:
         - name: value
           type:
             name: float
+            binding:
+                canonical: float
       annotations:
         - JavaDerive
         - VintfStability
@@ -666,6 +1004,8 @@ parcelables:
         - name: value
           type:
             name: int
+            binding:
+                canonical: int
       annotations:
         - JavaDerive
         - VintfStability
@@ -674,6 +1014,8 @@ parcelables:
         - name: value
           type:
             name: long
+            binding:
+                canonical: long
       annotations:
         - JavaDerive
         - VintfStability
@@ -682,11 +1024,17 @@ parcelables:
         - name: id
           type:
             name: String
+            binding:
+                canonical: String
           annotations:
             - utf8InCpp
         - name: channelMapping
           type:
             name: ChannelMapping
+            binding:
+                canonical: android.media.audio.common.MicrophoneDynamicInfo.ChannelMapping
+                package: android.media.audio.common
+                type: MicrophoneDynamicInfo.ChannelMapping
             is_array: true
       nested_types:
         - MicrophoneDynamicInfo.ChannelMapping
@@ -698,44 +1046,78 @@ parcelables:
         - name: id
           type:
             name: String
+            binding:
+                canonical: String
           annotations:
             - utf8InCpp
         - name: device
           type:
             name: AudioDevice
+            binding:
+                canonical: android.media.audio.common.AudioDevice
+                package: android.media.audio.common
+                type: AudioDevice
         - name: location
           type:
             name: Location
+            binding:
+                canonical: android.media.audio.common.MicrophoneInfo.Location
+                package: android.media.audio.common
+                type: MicrophoneInfo.Location
           default_value: Location.UNKNOWN
         - name: group
           type:
             name: int
+            binding:
+                canonical: int
           default_value: GROUP_UNKNOWN
         - name: indexInTheGroup
           type:
             name: int
+            binding:
+                canonical: int
           default_value: INDEX_IN_THE_GROUP_UNKNOWN
         - name: sensitivity
           type:
             name: Sensitivity
+            binding:
+                canonical: android.media.audio.common.MicrophoneInfo.Sensitivity
+                package: android.media.audio.common
+                type: MicrophoneInfo.Sensitivity
           annotations:
             - nullable
         - name: directionality
           type:
             name: Directionality
+            binding:
+                canonical: android.media.audio.common.MicrophoneInfo.Directionality
+                package: android.media.audio.common
+                type: MicrophoneInfo.Directionality
           default_value: Directionality.UNKNOWN
         - name: frequencyResponse
           type:
             name: FrequencyResponsePoint
+            binding:
+                canonical: android.media.audio.common.MicrophoneInfo.FrequencyResponsePoint
+                package: android.media.audio.common
+                type: MicrophoneInfo.FrequencyResponsePoint
             is_array: true
         - name: position
           type:
             name: Coordinate
+            binding:
+                canonical: android.media.audio.common.MicrophoneInfo.Coordinate
+                package: android.media.audio.common
+                type: MicrophoneInfo.Coordinate
           annotations:
             - nullable
         - name: orientation
           type:
             name: Coordinate
+            binding:
+                canonical: android.media.audio.common.MicrophoneInfo.Coordinate
+                package: android.media.audio.common
+                type: MicrophoneInfo.Coordinate
           annotations:
             - nullable
       constants:
@@ -759,12 +1141,18 @@ parcelables:
         - name: x
           type:
             name: float
+            binding:
+                canonical: float
         - name: "y"
           type:
             name: float
+            binding:
+                canonical: float
         - name: z
           type:
             name: float
+            binding:
+                canonical: float
       annotations:
         - VintfStability
     - name: MicrophoneInfo.FrequencyResponsePoint
@@ -772,9 +1160,13 @@ parcelables:
         - name: frequencyHz
           type:
             name: float
+            binding:
+                canonical: float
         - name: leveldB
           type:
             name: float
+            binding:
+                canonical: float
       annotations:
         - VintfStability
     - name: MicrophoneInfo.Sensitivity
@@ -782,12 +1174,18 @@ parcelables:
         - name: leveldBFS
           type:
             name: float
+            binding:
+                canonical: float
         - name: maxSpldB
           type:
             name: float
+            binding:
+                canonical: float
         - name: minSpldB
           type:
             name: float
+            binding:
+                canonical: float
       annotations:
         - VintfStability
     - name: Spatialization
@@ -803,6 +1201,19 @@ parcelables:
         - VintfStability
         - FixedSize
 enums:
+    - name: AudioChannelLayout.Tag
+      backing_type: int
+      values:
+        - name: none
+          value: ""
+        - name: invalid
+          value: ""
+        - name: indexMask
+          value: ""
+        - name: layoutMask
+          value: ""
+        - name: voiceMask
+          value: ""
     - name: AudioContentType
       backing_type: int
       values:
@@ -821,6 +1232,19 @@ enums:
       annotations:
         - Backing
         - VintfStability
+    - name: AudioDeviceAddress.Tag
+      backing_type: int
+      values:
+        - name: id
+          value: ""
+        - name: mac
+          value: ""
+        - name: ipv4
+          value: ""
+        - name: ipv6
+          value: ""
+        - name: alsa
+          value: ""
     - name: AudioDeviceType
       backing_type: int
       values:
@@ -1060,6 +1484,13 @@ enums:
       annotations:
         - VintfStability
         - Backing
+    - name: AudioIoFlags.Tag
+      backing_type: int
+      values:
+        - name: input
+          value: ""
+        - name: output
+          value: ""
     - name: AudioLatencyMode
       backing_type: byte
       values:
@@ -1191,6 +1622,26 @@ enums:
       annotations:
         - VintfStability
         - Backing
+    - name: AudioPortExt.Tag
+      backing_type: int
+      values:
+        - name: unspecified
+          value: ""
+        - name: device
+          value: ""
+        - name: mix
+          value: ""
+        - name: session
+          value: ""
+    - name: AudioPortMixExtUseCase.Tag
+      backing_type: int
+      values:
+        - name: unspecified
+          value: ""
+        - name: stream
+          value: ""
+        - name: source
+          value: ""
     - name: AudioProductStrategyType
       backing_type: byte
       values:
@@ -1387,6 +1838,11 @@ enums:
           value: "3"
       annotations:
         - Backing
+    - name: HeadTracking.SensorData.Tag
+      backing_type: int
+      values:
+        - name: headToStage
+          value: ""
     - name: MicrophoneDynamicInfo.ChannelMapping
       backing_type: int
       values:
@@ -1477,20 +1933,30 @@ unions:
         - name: none
           type:
             name: int
+            binding:
+                canonical: int
           default_value: "0"
         - name: invalid
           type:
             name: int
+            binding:
+                canonical: int
           default_value: "0"
         - name: indexMask
           type:
             name: int
+            binding:
+                canonical: int
         - name: layoutMask
           type:
             name: int
+            binding:
+                canonical: int
         - name: voiceMask
           type:
             name: int
+            binding:
+                canonical: int
       constants:
         - name: INDEX_MASK_1
           type: int
@@ -1765,6 +2231,8 @@ unions:
         - name: CHANNEL_VOICE_DNLINK
           type: int
           value: "0x8000"
+      nested_types:
+        - AudioChannelLayout.Tag
       annotations:
         - SuppressWarnings
         - JavaDerive
@@ -1774,24 +2242,36 @@ unions:
         - name: id
           type:
             name: String
+            binding:
+                canonical: String
           annotations:
             - utf8InCpp
         - name: mac
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: ipv4
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: ipv6
           type:
             name: int
+            binding:
+                canonical: int
             is_array: true
         - name: alsa
           type:
             name: int
+            binding:
+                canonical: int
             is_array: true
+      nested_types:
+        - AudioDeviceAddress.Tag
       annotations:
         - JavaDerive
         - VintfStability
@@ -1800,9 +2280,15 @@ unions:
         - name: input
           type:
             name: int
+            binding:
+                canonical: int
         - name: output
           type:
             name: int
+            binding:
+                canonical: int
+      nested_types:
+        - AudioIoFlags.Tag
       annotations:
         - JavaDerive
         - VintfStability
@@ -1811,15 +2297,29 @@ unions:
         - name: unspecified
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: device
           type:
             name: AudioPortDeviceExt
+            binding:
+                canonical: android.media.audio.common.AudioPortDeviceExt
+                package: android.media.audio.common
+                type: AudioPortDeviceExt
         - name: mix
           type:
             name: AudioPortMixExt
+            binding:
+                canonical: android.media.audio.common.AudioPortMixExt
+                package: android.media.audio.common
+                type: AudioPortMixExt
         - name: session
           type:
             name: int
+            binding:
+                canonical: int
+      nested_types:
+        - AudioPortExt.Tag
       annotations:
         - JavaDerive
         - VintfStability
@@ -1828,12 +2328,24 @@ unions:
         - name: unspecified
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: stream
           type:
             name: AudioStreamType
+            binding:
+                canonical: android.media.audio.common.AudioStreamType
+                package: android.media.audio.common
+                type: AudioStreamType
         - name: source
           type:
             name: AudioSource
+            binding:
+                canonical: android.media.audio.common.AudioSource
+                package: android.media.audio.common
+                type: AudioSource
+      nested_types:
+        - AudioPortMixExtUseCase.Tag
       annotations:
         - JavaDerive
         - VintfStability
@@ -1842,6 +2354,10 @@ unions:
         - name: headToStage
           type:
             name: float
+            binding:
+                canonical: float
             is_array: true
             fixed_size: "6"
           default_value: ((((0f , 0f) , 0f) , 0f) , 0f) , 0f
+      nested_types:
+        - HeadTracking.SensorData.Tag

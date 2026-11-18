@@ -54,6 +54,10 @@ func (p *InterfaceEventCallbackProxy) OnClientInterfaceReady(
 	network_interface IClientInterface,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInterfaceEventCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInterfaceEventCallback, MethodIInterfaceEventCallbackOnClientInterfaceReady)
@@ -61,13 +65,17 @@ func (p *InterfaceEventCallbackProxy) OnClientInterfaceReady(
 		"Landroid/net/wifi/nl80211/IClientInterface;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, network_interface.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(network_interface), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, network_interface.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(network_interface), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -86,6 +94,10 @@ func (p *InterfaceEventCallbackProxy) OnApInterfaceReady(
 	network_interface IApInterface,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInterfaceEventCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInterfaceEventCallback, MethodIInterfaceEventCallbackOnApInterfaceReady)
@@ -93,13 +105,17 @@ func (p *InterfaceEventCallbackProxy) OnApInterfaceReady(
 		"Landroid/net/wifi/nl80211/IApInterface;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, network_interface.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(network_interface), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, network_interface.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(network_interface), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -118,6 +134,10 @@ func (p *InterfaceEventCallbackProxy) OnClientTorndownEvent(
 	network_interface IClientInterface,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInterfaceEventCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInterfaceEventCallback, MethodIInterfaceEventCallbackOnClientTorndownEvent)
@@ -125,13 +145,17 @@ func (p *InterfaceEventCallbackProxy) OnClientTorndownEvent(
 		"Landroid/net/wifi/nl80211/IClientInterface;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, network_interface.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(network_interface), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, network_interface.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(network_interface), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -150,6 +174,10 @@ func (p *InterfaceEventCallbackProxy) OnApTorndownEvent(
 	network_interface IApInterface,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInterfaceEventCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInterfaceEventCallback, MethodIInterfaceEventCallbackOnApTorndownEvent)
@@ -157,13 +185,17 @@ func (p *InterfaceEventCallbackProxy) OnApTorndownEvent(
 		"Landroid/net/wifi/nl80211/IApInterface;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, network_interface.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(network_interface), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, network_interface.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(network_interface), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -203,44 +235,52 @@ func (s *InterfaceEventCallbackStub) OnTransaction(
 	case TransactionIInterfaceEventCallbackOnClientInterfaceReady:
 		var _arg_network_interface IClientInterface
 		{
-			_network_interfaceHandle, _err := _data.ReadStrongBinder()
+			_network_interfaceBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_network_interface = NewClientInterfaceProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _network_interfaceHandle))
+			if _network_interfaceBinder != nil {
+				_arg_network_interface = NewClientInterfaceProxy(_network_interfaceBinder)
+			}
 		}
 		_err := s.Impl.OnClientInterfaceReady(ctx, _arg_network_interface)
 		return nil, _err
 	case TransactionIInterfaceEventCallbackOnApInterfaceReady:
 		var _arg_network_interface IApInterface
 		{
-			_network_interfaceHandle, _err := _data.ReadStrongBinder()
+			_network_interfaceBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_network_interface = NewApInterfaceProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _network_interfaceHandle))
+			if _network_interfaceBinder != nil {
+				_arg_network_interface = NewApInterfaceProxy(_network_interfaceBinder)
+			}
 		}
 		_err := s.Impl.OnApInterfaceReady(ctx, _arg_network_interface)
 		return nil, _err
 	case TransactionIInterfaceEventCallbackOnClientTorndownEvent:
 		var _arg_network_interface IClientInterface
 		{
-			_network_interfaceHandle, _err := _data.ReadStrongBinder()
+			_network_interfaceBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_network_interface = NewClientInterfaceProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _network_interfaceHandle))
+			if _network_interfaceBinder != nil {
+				_arg_network_interface = NewClientInterfaceProxy(_network_interfaceBinder)
+			}
 		}
 		_err := s.Impl.OnClientTorndownEvent(ctx, _arg_network_interface)
 		return nil, _err
 	case TransactionIInterfaceEventCallbackOnApTorndownEvent:
 		var _arg_network_interface IApInterface
 		{
-			_network_interfaceHandle, _err := _data.ReadStrongBinder()
+			_network_interfaceBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_network_interface = NewApInterfaceProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _network_interfaceHandle))
+			if _network_interfaceBinder != nil {
+				_arg_network_interface = NewApInterfaceProxy(_network_interfaceBinder)
+			}
 		}
 		_err := s.Impl.OnApTorndownEvent(ctx, _arg_network_interface)
 		return nil, _err

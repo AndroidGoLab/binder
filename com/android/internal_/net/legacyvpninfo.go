@@ -1,6 +1,7 @@
 package net
 
 import (
+	"context"
 	types "github.com/AndroidGoLab/binder/android/content/types"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -16,13 +17,14 @@ type LegacyVpnInfo struct {
 var _ parcel.Parcelable = (*LegacyVpnInfo)(nil)
 
 func (s *LegacyVpnInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteString16(s.Key)
 	p.WriteInt32(s.State)
 	if s.Intent != nil {
 		p.WriteInt32(1)
-		if _err := s.Intent.MarshalParcel(p); _err != nil {
+		if _err := s.Intent.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {

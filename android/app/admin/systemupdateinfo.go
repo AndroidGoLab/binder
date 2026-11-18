@@ -1,6 +1,7 @@
 package admin
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -12,6 +13,7 @@ type SystemUpdateInfo struct {
 var _ parcel.Parcelable = (*SystemUpdateInfo)(nil)
 
 func (s *SystemUpdateInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt64(0) // placeholder GetReceivedTime()

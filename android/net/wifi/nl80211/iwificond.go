@@ -97,6 +97,10 @@ func (p *WificondProxy) CreateApInterface(
 ) (IApInterface, error) {
 	var _result IApInterface
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWificond)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWificond, MethodIWificondCreateApInterface)
@@ -125,16 +129,24 @@ func (p *WificondProxy) CreateApInterface(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
 
-	_handle, _err := _reply.ReadStrongBinder()
+	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
 		return _result, _err
 	}
-	_result = NewApInterfaceProxy(binder.NewProxyBinder(p.Remote.Transport(), p.Remote.Identity(), _handle))
+	if _binder != nil {
+		_result = NewApInterfaceProxy(_binder)
+	}
+
 	return _result, nil
 }
 
@@ -144,6 +156,10 @@ func (p *WificondProxy) CreateClientInterface(
 ) (IClientInterface, error) {
 	var _result IClientInterface
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWificond)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWificond, MethodIWificondCreateClientInterface)
@@ -172,16 +188,24 @@ func (p *WificondProxy) CreateClientInterface(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
 
-	_handle, _err := _reply.ReadStrongBinder()
+	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
 		return _result, _err
 	}
-	_result = NewClientInterfaceProxy(binder.NewProxyBinder(p.Remote.Transport(), p.Remote.Identity(), _handle))
+	if _binder != nil {
+		_result = NewClientInterfaceProxy(_binder)
+	}
+
 	return _result, nil
 }
 
@@ -228,6 +252,7 @@ func (p *WificondProxy) TearDownApInterface(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -274,6 +299,7 @@ func (p *WificondProxy) TearDownClientInterface(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -307,6 +333,10 @@ func (p *WificondProxy) GetClientInterfaces(
 ) ([]binder.IBinder, error) {
 	var _result []binder.IBinder
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWificond)
 
@@ -320,6 +350,11 @@ func (p *WificondProxy) GetClientInterfaces(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -336,13 +371,14 @@ func (p *WificondProxy) GetClientInterfaces(
 	if _count >= 0 {
 		_result = make([]binder.IBinder, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_handle, _err := _reply.ReadStrongBinder()
+			_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 			if _err != nil {
 				return _result, _err
 			}
-			_result[_i] = binder.NewProxyBinder(p.Remote.Transport(), p.Remote.Identity(), _handle)
+			_result[_i] = _binder
 		}
 	}
+
 	return _result, nil
 }
 
@@ -351,6 +387,10 @@ func (p *WificondProxy) GetApInterfaces(
 ) ([]binder.IBinder, error) {
 	var _result []binder.IBinder
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWificond)
 
@@ -364,6 +404,11 @@ func (p *WificondProxy) GetApInterfaces(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -380,13 +425,14 @@ func (p *WificondProxy) GetApInterfaces(
 	if _count >= 0 {
 		_result = make([]binder.IBinder, _count)
 		for _i := int32(0); _i < _count; _i++ {
-			_handle, _err := _reply.ReadStrongBinder()
+			_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 			if _err != nil {
 				return _result, _err
 			}
-			_result[_i] = binder.NewProxyBinder(p.Remote.Transport(), p.Remote.Identity(), _handle)
+			_result[_i] = _binder
 		}
 	}
+
 	return _result, nil
 }
 
@@ -430,6 +476,7 @@ func (p *WificondProxy) GetAvailable2gChannels(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -473,6 +520,7 @@ func (p *WificondProxy) GetAvailable5gNonDFSChannels(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -516,6 +564,7 @@ func (p *WificondProxy) GetAvailableDFSChannels(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -559,6 +608,7 @@ func (p *WificondProxy) GetAvailable6gChannels(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -602,6 +652,7 @@ func (p *WificondProxy) GetAvailable60gChannels(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -610,6 +661,10 @@ func (p *WificondProxy) RegisterCallback(
 	callback IInterfaceEventCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWificond)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWificond, MethodIWificondRegisterCallback)
@@ -617,13 +672,17 @@ func (p *WificondProxy) RegisterCallback(
 		"Landroid/net/wifi/nl80211/IInterfaceEventCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -642,6 +701,10 @@ func (p *WificondProxy) UnregisterCallback(
 	callback IInterfaceEventCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWificond)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWificond, MethodIWificondUnregisterCallback)
@@ -649,13 +712,17 @@ func (p *WificondProxy) UnregisterCallback(
 		"Landroid/net/wifi/nl80211/IInterfaceEventCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -674,6 +741,10 @@ func (p *WificondProxy) RegisterWificondEventCallback(
 	callback IWificondEventCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWificond)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWificond, MethodIWificondRegisterWificondEventCallback)
@@ -681,13 +752,17 @@ func (p *WificondProxy) RegisterWificondEventCallback(
 		"Landroid/net/wifi/nl80211/IWificondEventCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -706,6 +781,10 @@ func (p *WificondProxy) UnregisterWificondEventCallback(
 	callback IWificondEventCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWificond)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWificond, MethodIWificondUnregisterWificondEventCallback)
@@ -713,13 +792,17 @@ func (p *WificondProxy) UnregisterWificondEventCallback(
 		"Landroid/net/wifi/nl80211/IWificondEventCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -781,6 +864,7 @@ func (p *WificondProxy) GetDeviceWiphyCapabilities(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -830,12 +914,25 @@ func (s *WificondStub) OnTransaction(
 		}
 		_result, _err := s.Impl.CreateApInterface(ctx, _arg_iface_name)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		binder.WriteBinderToParcel(ctx, _reply, _result.AsBinder(), s.Transport)
+		if _err := binder.WriteBinderToParcel(ctx, _reply, binder.InterfaceBinder(_result), s.Transport); _err != nil {
+			return nil, _err
+		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIWificondCreateClientInterface:
 		_arg_iface_name, _err := _data.ReadString16()
@@ -844,12 +941,25 @@ func (s *WificondStub) OnTransaction(
 		}
 		_result, _err := s.Impl.CreateClientInterface(ctx, _arg_iface_name)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		binder.WriteBinderToParcel(ctx, _reply, _result.AsBinder(), s.Transport)
+		if _err := binder.WriteBinderToParcel(ctx, _reply, binder.InterfaceBinder(_result), s.Transport); _err != nil {
+			return nil, _err
+		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIWificondTearDownApInterface:
 		_arg_iface_name, _err := _data.ReadString16()
@@ -891,8 +1001,18 @@ func (s *WificondStub) OnTransaction(
 	case TransactionIWificondGetClientInterfaces:
 		_result, _err := s.Impl.GetClientInterfaces(ctx)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
@@ -901,15 +1021,28 @@ func (s *WificondStub) OnTransaction(
 		} else {
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
-				binder.WriteBinderToParcel(ctx, _reply, _item, s.Transport)
+				if _err := binder.WriteBinderToParcel(ctx, _reply, _item, s.Transport); _err != nil {
+					return nil, _err
+				}
 			}
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIWificondGetApInterfaces:
 		_result, _err := s.Impl.GetApInterfaces(ctx)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
@@ -918,9 +1051,12 @@ func (s *WificondStub) OnTransaction(
 		} else {
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
-				binder.WriteBinderToParcel(ctx, _reply, _item, s.Transport)
+				if _err := binder.WriteBinderToParcel(ctx, _reply, _item, s.Transport); _err != nil {
+					return nil, _err
+				}
 			}
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIWificondGetAvailable2gChannels:
 		_result, _err := s.Impl.GetAvailable2gChannels(ctx)
@@ -1010,44 +1146,52 @@ func (s *WificondStub) OnTransaction(
 	case TransactionIWificondRegisterCallback:
 		var _arg_callback IInterfaceEventCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewInterfaceEventCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewInterfaceEventCallbackProxy(_callbackBinder)
+			}
 		}
 		_err := s.Impl.RegisterCallback(ctx, _arg_callback)
 		return nil, _err
 	case TransactionIWificondUnregisterCallback:
 		var _arg_callback IInterfaceEventCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewInterfaceEventCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewInterfaceEventCallbackProxy(_callbackBinder)
+			}
 		}
 		_err := s.Impl.UnregisterCallback(ctx, _arg_callback)
 		return nil, _err
 	case TransactionIWificondRegisterWificondEventCallback:
 		var _arg_callback IWificondEventCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewWificondEventCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewWificondEventCallbackProxy(_callbackBinder)
+			}
 		}
 		_err := s.Impl.RegisterWificondEventCallback(ctx, _arg_callback)
 		return nil, _err
 	case TransactionIWificondUnregisterWificondEventCallback:
 		var _arg_callback IWificondEventCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewWificondEventCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewWificondEventCallbackProxy(_callbackBinder)
+			}
 		}
 		_err := s.Impl.UnregisterWificondEventCallback(ctx, _arg_callback)
 		return nil, _err
@@ -1064,7 +1208,7 @@ func (s *WificondStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil

@@ -46,6 +46,10 @@ func (p *PreparedModelCallbackProxy) Notify(
 	preparedModel IPreparedModel,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPreparedModelCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPreparedModelCallback, MethodIPreparedModelCallbackNotify)
@@ -55,7 +59,9 @@ func (p *PreparedModelCallbackProxy) Notify(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(status))
-		binder.WriteBinderToParcel(ctx, _data, preparedModel.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(preparedModel), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -63,7 +69,9 @@ func (p *PreparedModelCallbackProxy) Notify(
 			case 0:
 				_data.WriteInt32(int32(status))
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, preparedModel.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(preparedModel), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -78,6 +86,11 @@ func (p *PreparedModelCallbackProxy) Notify(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -117,19 +130,32 @@ func (s *PreparedModelCallbackStub) OnTransaction(
 		_arg_status := ErrorStatus(_raw_status)
 		var _arg_preparedModel IPreparedModel
 		{
-			_preparedModelHandle, _err := _data.ReadStrongBinder()
+			_preparedModelBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_preparedModel = NewPreparedModelProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _preparedModelHandle))
+			if _preparedModelBinder != nil {
+				_arg_preparedModel = NewPreparedModelProxy(_preparedModelBinder)
+			}
 		}
 		_err = s.Impl.Notify(ctx, _arg_status, _arg_preparedModel)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

@@ -213,7 +213,7 @@ func newCmdComAndroidWmShellRecentsIRecentTasks_GetRecentTasks() *cobra.Command 
 func newCmdComAndroidWmShellRecentsIRecentTasks_GetRunningTasks() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "get-running-tasks",
-		Short: "Call GetRunningTasks(maxNum int32) -> []RunningTaskInfo",
+		Short: "Call GetRunningTasks(maxNum int32) -> []ActivityManagerRunningTaskInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
 			ctx := context.Background()
 
@@ -340,6 +340,8 @@ func newCmdComAndroidWmShellRecentsIRecentTasksListener() *cobra.Command {
 	}
 
 	cmd.AddCommand(newCmdComAndroidWmShellRecentsIRecentTasksListener_OnRecentTasksChanged())
+	cmd.AddCommand(newCmdComAndroidWmShellRecentsIRecentTasksListener_OnRunningTaskAppeared())
+	cmd.AddCommand(newCmdComAndroidWmShellRecentsIRecentTasksListener_OnRunningTaskVanished())
 
 	return cmd
 }
@@ -371,6 +373,96 @@ func newCmdComAndroidWmShellRecentsIRecentTasksListener_OnRecentTasksChanged() *
 			svcProxy := recents.NewRecentTasksListenerProxy(svc)
 
 			err = svcProxy.OnRecentTasksChanged(ctx)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdComAndroidWmShellRecentsIRecentTasksListener_OnRunningTaskAppeared() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-running-task-appeared",
+		Short: "Call OnRunningTaskAppeared(taskInfo ActivityManagerRunningTaskInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.wm.shell.recents.IRecentTasksListener")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := recents.NewRecentTasksListenerProxy(svc)
+
+			var flagTaskInfo app.ActivityManagerRunningTaskInfo
+
+			err = svcProxy.OnRunningTaskAppeared(ctx, flagTaskInfo)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdComAndroidWmShellRecentsIRecentTasksListener_OnRunningTaskVanished() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-running-task-vanished",
+		Short: "Call OnRunningTaskVanished(taskInfo ActivityManagerRunningTaskInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.wm.shell.recents.IRecentTasksListener")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := recents.NewRecentTasksListenerProxy(svc)
+
+			var flagTaskInfo app.ActivityManagerRunningTaskInfo
+
+			err = svcProxy.OnRunningTaskVanished(ctx, flagTaskInfo)
 			if err != nil {
 				return err
 			}

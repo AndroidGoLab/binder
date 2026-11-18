@@ -1,6 +1,7 @@
 package core
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -8,16 +9,20 @@ import (
 
 type VendorParameter struct {
 	Id  string
-	Ext any
+	Ext parcel.ParcelableHolder
 }
 
 var _ parcel.Parcelable = (*VendorParameter)(nil)
 
 func (s *VendorParameter) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteString16(s.Id)
+	if _err := s.Ext.WriteTo(p, parcel.HolderVINTF); _err != nil {
+		return _err
+	}
 
 	parcel.WriteParcelableFooter(p, _headerPos)
 	return nil
@@ -44,6 +49,9 @@ func (s *VendorParameter) UnmarshalParcel(
 	if p.Position() >= _endPos {
 		parcel.SkipToParcelableEnd(p, _endPos)
 		return nil
+	}
+	if _err := s.Ext.ReadFrom(p, parcel.HolderVINTF, _endPos); _err != nil {
+		return _err
 	}
 
 	parcel.SkipToParcelableEnd(p, _endPos)

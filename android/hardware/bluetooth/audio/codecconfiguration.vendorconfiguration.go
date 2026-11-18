@@ -1,6 +1,7 @@
 package audio
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -9,17 +10,21 @@ import (
 type CodecConfigurationVendorConfiguration struct {
 	VendorId    int32
 	CodecId     uint16
-	CodecConfig any
+	CodecConfig parcel.ParcelableHolder
 }
 
 var _ parcel.Parcelable = (*CodecConfigurationVendorConfiguration)(nil)
 
 func (s *CodecConfigurationVendorConfiguration) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(s.VendorId)
 	p.WriteInt32(int32(s.CodecId))
+	if _err := s.CodecConfig.WriteTo(p, parcel.HolderVINTF); _err != nil {
+		return _err
+	}
 
 	parcel.WriteParcelableFooter(p, _headerPos)
 	return nil
@@ -57,6 +62,9 @@ func (s *CodecConfigurationVendorConfiguration) UnmarshalParcel(
 	if p.Position() >= _endPos {
 		parcel.SkipToParcelableEnd(p, _endPos)
 		return nil
+	}
+	if _err := s.CodecConfig.ReadFrom(p, parcel.HolderVINTF, _endPos); _err != nil {
+		return _err
 	}
 
 	parcel.SkipToParcelableEnd(p, _endPos)

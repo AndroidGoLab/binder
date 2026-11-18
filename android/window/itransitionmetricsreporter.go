@@ -46,6 +46,10 @@ func (p *TransitionMetricsReporterProxy) ReportAnimationStart(
 	startTime int64,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITransitionMetricsReporter)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITransitionMetricsReporter, MethodITransitionMetricsReporterReportAnimationStart)
@@ -54,14 +58,18 @@ func (p *TransitionMetricsReporterProxy) ReportAnimationStart(
 		"J",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, transitionToken, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, transitionToken, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt64(startTime)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, transitionToken, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, transitionToken, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt64(startTime)
 			}
@@ -103,11 +111,11 @@ func (s *TransitionMetricsReporterStub) OnTransaction(
 	case TransactionITransitionMetricsReporterReportAnimationStart:
 		var _arg_transitionToken binder.IBinder
 		{
-			_transitionTokenHandle, _err := _data.ReadStrongBinder()
+			_transitionTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_transitionToken = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _transitionTokenHandle)
+			_arg_transitionToken = _transitionTokenBinder
 		}
 		_arg_startTime, _err := _data.ReadInt64()
 		if _err != nil {

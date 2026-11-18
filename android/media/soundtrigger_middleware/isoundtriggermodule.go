@@ -82,7 +82,7 @@ func (p *SoundTriggerModuleProxy) LoadModel(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := model.MarshalParcel(_data); _err != nil {
+		if _err := model.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -91,7 +91,7 @@ func (p *SoundTriggerModuleProxy) LoadModel(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := model.MarshalParcel(_data); _err != nil {
+				if _err := model.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -117,6 +117,7 @@ func (p *SoundTriggerModuleProxy) LoadModel(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -134,7 +135,7 @@ func (p *SoundTriggerModuleProxy) LoadPhraseModel(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := model.MarshalParcel(_data); _err != nil {
+		if _err := model.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -143,7 +144,7 @@ func (p *SoundTriggerModuleProxy) LoadPhraseModel(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := model.MarshalParcel(_data); _err != nil {
+				if _err := model.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -169,6 +170,7 @@ func (p *SoundTriggerModuleProxy) LoadPhraseModel(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -220,6 +222,10 @@ func (p *SoundTriggerModuleProxy) StartRecognition(
 ) (binder.IBinder, error) {
 	var _result binder.IBinder
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISoundTriggerModule)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISoundTriggerModule, MethodISoundTriggerModuleStartRecognition)
@@ -230,7 +236,7 @@ func (p *SoundTriggerModuleProxy) StartRecognition(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(modelHandle)
 		_data.WriteInt32(1)
-		if _err := config.MarshalParcel(_data); _err != nil {
+		if _err := config.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -241,7 +247,7 @@ func (p *SoundTriggerModuleProxy) StartRecognition(
 				_data.WriteInt32(modelHandle)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := config.MarshalParcel(_data); _err != nil {
+				if _err := config.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -258,16 +264,22 @@ func (p *SoundTriggerModuleProxy) StartRecognition(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
 
-	_handle, _err := _reply.ReadStrongBinder()
+	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
 		return _result, _err
 	}
-	_result = binder.NewProxyBinder(p.Remote.Transport(), p.Remote.Identity(), _handle)
+	_result = _binder
+
 	return _result, nil
 }
 
@@ -452,6 +464,7 @@ func (p *SoundTriggerModuleProxy) GetModelParameter(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -508,6 +521,7 @@ func (p *SoundTriggerModuleProxy) QueryModelParameterSupport(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -635,12 +649,25 @@ func (s *SoundTriggerModuleStub) OnTransaction(
 		}
 		_result, _err := s.Impl.StartRecognition(ctx, _arg_modelHandle, _arg_config)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		binder.WriteBinderToParcel(ctx, _reply, _result, s.Transport)
+		if _err := binder.WriteBinderToParcel(ctx, _reply, _result, s.Transport); _err != nil {
+			return nil, _err
+		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionISoundTriggerModuleStopRecognition:
 		_arg_modelHandle, _err := _data.ReadInt32()
@@ -727,7 +754,7 @@ func (s *SoundTriggerModuleStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil

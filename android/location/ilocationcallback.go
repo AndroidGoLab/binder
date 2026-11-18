@@ -54,7 +54,7 @@ func (p *LocationCallbackProxy) OnLocation(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if location != nil {
 			_data.WriteInt32(1)
-			if _err := (*location).MarshalParcel(_data); _err != nil {
+			if _err := (*location).MarshalParcel(ctx, _data); _err != nil {
 				return _err
 			}
 		} else {
@@ -67,7 +67,7 @@ func (p *LocationCallbackProxy) OnLocation(
 			case 0:
 				if location != nil {
 					_data.WriteInt32(1)
-					if _err := (*location).MarshalParcel(_data); _err != nil {
+					if _err := (*location).MarshalParcel(ctx, _data); _err != nil {
 						return _err
 					}
 				} else {

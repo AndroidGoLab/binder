@@ -1,6 +1,7 @@
 package inputmethod
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -22,6 +23,7 @@ type CursorAnchorInfo struct {
 var _ parcel.Parcelable = (*CursorAnchorInfo)(nil)
 
 func (s *CursorAnchorInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.HashCode)

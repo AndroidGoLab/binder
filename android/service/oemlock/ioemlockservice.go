@@ -85,6 +85,7 @@ func (p *OemLockServiceProxy) GetLockName(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -161,6 +162,7 @@ func (p *OemLockServiceProxy) IsOemUnlockAllowedByCarrier(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -232,6 +234,7 @@ func (p *OemLockServiceProxy) IsOemUnlockAllowedByUser(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -262,6 +265,7 @@ func (p *OemLockServiceProxy) IsOemUnlockAllowed(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -292,6 +296,7 @@ func (p *OemLockServiceProxy) IsDeviceOemUnlocked(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 

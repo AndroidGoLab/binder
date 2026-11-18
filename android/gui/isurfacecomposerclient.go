@@ -82,6 +82,10 @@ func (p *SurfaceComposerClientProxy) CreateSurface(
 ) (CreateSurfaceResult, error) {
 	var _result CreateSurfaceResult
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISurfaceComposerClient)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISurfaceComposerClient, MethodISurfaceComposerClientCreateSurface)
@@ -94,9 +98,11 @@ func (p *SurfaceComposerClientProxy) CreateSurface(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(name)
 		_data.WriteInt32(flags)
-		binder.WriteBinderToParcel(ctx, _data, parent, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, parent, p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 		_data.WriteInt32(1)
-		if _err := metadata.MarshalParcel(_data); _err != nil {
+		if _err := metadata.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -108,10 +114,12 @@ func (p *SurfaceComposerClientProxy) CreateSurface(
 			case 1:
 				_data.WriteInt32(flags)
 			case 2:
-				binder.WriteBinderToParcel(ctx, _data, parent, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, parent, p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			case 3:
 				_data.WriteInt32(1)
-				if _err := metadata.MarshalParcel(_data); _err != nil {
+				if _err := metadata.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -128,6 +136,11 @@ func (p *SurfaceComposerClientProxy) CreateSurface(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -142,6 +155,7 @@ func (p *SurfaceComposerClientProxy) CreateSurface(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -150,6 +164,10 @@ func (p *SurfaceComposerClientProxy) ClearLayerFrameStats(
 	handle binder.IBinder,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISurfaceComposerClient)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISurfaceComposerClient, MethodISurfaceComposerClientClearLayerFrameStats)
@@ -157,13 +175,17 @@ func (p *SurfaceComposerClientProxy) ClearLayerFrameStats(
 		"Landroid/os/IBinder;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, handle, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, handle, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, handle, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, handle, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -178,6 +200,11 @@ func (p *SurfaceComposerClientProxy) ClearLayerFrameStats(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -192,6 +219,10 @@ func (p *SurfaceComposerClientProxy) GetLayerFrameStats(
 ) (FrameStats, error) {
 	var _result FrameStats
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISurfaceComposerClient)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISurfaceComposerClient, MethodISurfaceComposerClientGetLayerFrameStats)
@@ -199,13 +230,17 @@ func (p *SurfaceComposerClientProxy) GetLayerFrameStats(
 		"Landroid/os/IBinder;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, handle, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, handle, p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, handle, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, handle, p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -220,6 +255,11 @@ func (p *SurfaceComposerClientProxy) GetLayerFrameStats(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -234,6 +274,7 @@ func (p *SurfaceComposerClientProxy) GetLayerFrameStats(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -243,6 +284,10 @@ func (p *SurfaceComposerClientProxy) MirrorSurface(
 ) (CreateSurfaceResult, error) {
 	var _result CreateSurfaceResult
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISurfaceComposerClient)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISurfaceComposerClient, MethodISurfaceComposerClientMirrorSurface)
@@ -250,13 +295,17 @@ func (p *SurfaceComposerClientProxy) MirrorSurface(
 		"Landroid/os/IBinder;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, mirrorFromHandle, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, mirrorFromHandle, p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, mirrorFromHandle, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, mirrorFromHandle, p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -271,6 +320,11 @@ func (p *SurfaceComposerClientProxy) MirrorSurface(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -285,6 +339,7 @@ func (p *SurfaceComposerClientProxy) MirrorSurface(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -294,6 +349,10 @@ func (p *SurfaceComposerClientProxy) MirrorDisplay(
 ) (CreateSurfaceResult, error) {
 	var _result CreateSurfaceResult
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISurfaceComposerClient)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISurfaceComposerClient, MethodISurfaceComposerClientMirrorDisplay)
@@ -322,6 +381,11 @@ func (p *SurfaceComposerClientProxy) MirrorDisplay(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -336,6 +400,7 @@ func (p *SurfaceComposerClientProxy) MirrorDisplay(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -371,6 +436,7 @@ func (p *SurfaceComposerClientProxy) GetSchedulingPolicy(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -408,11 +474,11 @@ func (s *SurfaceComposerClientStub) OnTransaction(
 		}
 		var _arg_parent binder.IBinder
 		{
-			_parentHandle, _err := _data.ReadStrongBinder()
+			_parentBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_parent = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _parentHandle)
+			_arg_parent = _parentBinder
 		}
 		var _arg_metadata LayerMetadata
 		{
@@ -428,74 +494,118 @@ func (s *SurfaceComposerClientStub) OnTransaction(
 		}
 		_result, _err := s.Impl.CreateSurface(ctx, _arg_name, _arg_flags, _arg_parent, _arg_metadata)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionISurfaceComposerClientClearLayerFrameStats:
 		var _arg_handle binder.IBinder
 		{
-			_handleHandle, _err := _data.ReadStrongBinder()
+			_handleBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_handle = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _handleHandle)
+			_arg_handle = _handleBinder
 		}
 		_err := s.Impl.ClearLayerFrameStats(ctx, _arg_handle)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionISurfaceComposerClientGetLayerFrameStats:
 		var _arg_handle binder.IBinder
 		{
-			_handleHandle, _err := _data.ReadStrongBinder()
+			_handleBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_handle = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _handleHandle)
+			_arg_handle = _handleBinder
 		}
 		_result, _err := s.Impl.GetLayerFrameStats(ctx, _arg_handle)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionISurfaceComposerClientMirrorSurface:
 		var _arg_mirrorFromHandle binder.IBinder
 		{
-			_mirrorFromHandleHandle, _err := _data.ReadStrongBinder()
+			_mirrorFromHandleBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_mirrorFromHandle = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _mirrorFromHandleHandle)
+			_arg_mirrorFromHandle = _mirrorFromHandleBinder
 		}
 		_result, _err := s.Impl.MirrorSurface(ctx, _arg_mirrorFromHandle)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionISurfaceComposerClientMirrorDisplay:
 		_arg_displayId, _err := _data.ReadInt64()
@@ -504,15 +614,26 @@ func (s *SurfaceComposerClientStub) OnTransaction(
 		}
 		_result, _err := s.Impl.MirrorDisplay(ctx, _arg_displayId)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionISurfaceComposerClientGetSchedulingPolicy:
 		_result, _err := s.Impl.GetSchedulingPolicy(ctx)
@@ -523,7 +644,7 @@ func (s *SurfaceComposerClientStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil

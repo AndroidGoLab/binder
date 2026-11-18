@@ -1,6 +1,7 @@
 package face
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -13,11 +14,12 @@ type AuthenticationFrame struct {
 var _ parcel.Parcelable = (*AuthenticationFrame)(nil)
 
 func (s *AuthenticationFrame) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.Data.MarshalParcel(p); _err != nil {
+	if _err := s.Data.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 

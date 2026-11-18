@@ -176,11 +176,11 @@ func (p *SystemUiProxyProxy) OnStatusBarTouchEvent(
 	_data.WriteInterfaceToken(DescriptorISystemUiProxy)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISystemUiProxy, MethodISystemUiProxyOnStatusBarTouchEvent)
 	_compiledDescs := []string{
-		"Landroid/hardware/input/common/MotionEvent;",
+		"Landroid/view/MotionEvent;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := event.MarshalParcel(_data); _err != nil {
+		if _err := event.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -189,7 +189,7 @@ func (p *SystemUiProxyProxy) OnStatusBarTouchEvent(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := event.MarshalParcel(_data); _err != nil {
+				if _err := event.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -282,7 +282,7 @@ func (p *SystemUiProxyProxy) StartAssistant(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := bundle.MarshalParcel(_data); _err != nil {
+		if _err := bundle.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -291,7 +291,7 @@ func (p *SystemUiProxyProxy) StartAssistant(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := bundle.MarshalParcel(_data); _err != nil {
+				if _err := bundle.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -627,7 +627,7 @@ func (p *SystemUiProxyProxy) TakeScreenshot(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := request.MarshalParcel(_data); _err != nil {
+		if _err := request.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -636,7 +636,7 @@ func (p *SystemUiProxyProxy) TakeScreenshot(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := request.MarshalParcel(_data); _err != nil {
+				if _err := request.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -661,11 +661,11 @@ func (p *SystemUiProxyProxy) OnStatusBarTrackpadEvent(
 	_data.WriteInterfaceToken(DescriptorISystemUiProxy)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISystemUiProxy, MethodISystemUiProxyOnStatusBarTrackpadEvent)
 	_compiledDescs := []string{
-		"Landroid/hardware/input/common/MotionEvent;",
+		"Landroid/view/MotionEvent;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := event.MarshalParcel(_data); _err != nil {
+		if _err := event.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -674,7 +674,7 @@ func (p *SystemUiProxyProxy) OnStatusBarTrackpadEvent(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := event.MarshalParcel(_data); _err != nil {
+				if _err := event.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}

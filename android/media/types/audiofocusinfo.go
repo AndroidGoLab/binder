@@ -1,6 +1,7 @@
 package types
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -20,6 +21,7 @@ type AudioFocusInfo struct {
 var _ parcel.Parcelable = (*AudioFocusInfo)(nil)
 
 func (s *AudioFocusInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(-1) // null Attributes

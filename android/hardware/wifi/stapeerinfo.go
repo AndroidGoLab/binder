@@ -1,6 +1,7 @@
 package wifi
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,6 +16,7 @@ type StaPeerInfo struct {
 var _ parcel.Parcelable = (*StaPeerInfo)(nil)
 
 func (s *StaPeerInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -26,7 +28,7 @@ func (s *StaPeerInfo) MarshalParcel(
 		p.WriteInt32(int32(len(s.RateStats)))
 		for _, _item := range s.RateStats {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}

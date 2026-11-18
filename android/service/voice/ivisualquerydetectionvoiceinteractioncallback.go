@@ -97,7 +97,7 @@ func (p *VisualQueryDetectionVoiceInteractionCallbackProxy) OnResultDetected(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := partialResult.MarshalParcel(_data); _err != nil {
+		if _err := partialResult.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -106,7 +106,7 @@ func (p *VisualQueryDetectionVoiceInteractionCallbackProxy) OnResultDetected(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := partialResult.MarshalParcel(_data); _err != nil {
+				if _err := partialResult.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -167,7 +167,7 @@ func (p *VisualQueryDetectionVoiceInteractionCallbackProxy) OnVisualQueryDetecti
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := visualQueryDetectionServiceFailure.MarshalParcel(_data); _err != nil {
+		if _err := visualQueryDetectionServiceFailure.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -176,7 +176,7 @@ func (p *VisualQueryDetectionVoiceInteractionCallbackProxy) OnVisualQueryDetecti
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := visualQueryDetectionServiceFailure.MarshalParcel(_data); _err != nil {
+				if _err := visualQueryDetectionServiceFailure.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}

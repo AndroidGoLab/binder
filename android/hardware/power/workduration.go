@@ -1,6 +1,7 @@
 package power
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -17,6 +18,7 @@ type WorkDuration struct {
 var _ parcel.Parcelable = (*WorkDuration)(nil)
 
 func (s *WorkDuration) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

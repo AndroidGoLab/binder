@@ -74,7 +74,7 @@ func (p *FeatureFlagsProxy) SyncFlags(
 			_data.WriteInt32(int32(len(flagList)))
 			for _, _item := range flagList {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -90,7 +90,7 @@ func (p *FeatureFlagsProxy) SyncFlags(
 					_data.WriteInt32(int32(len(flagList)))
 					for _, _item := range flagList {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _result, _err
 						}
 					}
@@ -136,6 +136,7 @@ func (p *FeatureFlagsProxy) SyncFlags(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -144,6 +145,10 @@ func (p *FeatureFlagsProxy) RegisterCallback(
 	callback IFeatureFlagsCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIFeatureFlags)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFeatureFlags, MethodIFeatureFlagsRegisterCallback)
@@ -151,13 +156,17 @@ func (p *FeatureFlagsProxy) RegisterCallback(
 		"Landroid/flags/IFeatureFlagsCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -172,6 +181,11 @@ func (p *FeatureFlagsProxy) RegisterCallback(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -185,6 +199,10 @@ func (p *FeatureFlagsProxy) UnregisterCallback(
 	callback IFeatureFlagsCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIFeatureFlags)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFeatureFlags, MethodIFeatureFlagsUnregisterCallback)
@@ -192,13 +210,17 @@ func (p *FeatureFlagsProxy) UnregisterCallback(
 		"Landroid/flags/IFeatureFlagsCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -213,6 +235,11 @@ func (p *FeatureFlagsProxy) UnregisterCallback(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -240,7 +267,7 @@ func (p *FeatureFlagsProxy) QueryFlags(
 			_data.WriteInt32(int32(len(flagList)))
 			for _, _item := range flagList {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -256,7 +283,7 @@ func (p *FeatureFlagsProxy) QueryFlags(
 					_data.WriteInt32(int32(len(flagList)))
 					for _, _item := range flagList {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _result, _err
 						}
 					}
@@ -302,6 +329,7 @@ func (p *FeatureFlagsProxy) QueryFlags(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -318,7 +346,7 @@ func (p *FeatureFlagsProxy) OverrideFlag(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := flag.MarshalParcel(_data); _err != nil {
+		if _err := flag.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -327,7 +355,7 @@ func (p *FeatureFlagsProxy) OverrideFlag(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := flag.MarshalParcel(_data); _err != nil {
+				if _err := flag.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -365,7 +393,7 @@ func (p *FeatureFlagsProxy) ResetFlag(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := flag.MarshalParcel(_data); _err != nil {
+		if _err := flag.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -374,7 +402,7 @@ func (p *FeatureFlagsProxy) ResetFlag(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := flag.MarshalParcel(_data); _err != nil {
+				if _err := flag.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -457,7 +485,7 @@ func (s *FeatureFlagsStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -466,36 +494,62 @@ func (s *FeatureFlagsStub) OnTransaction(
 	case TransactionIFeatureFlagsRegisterCallback:
 		var _arg_callback IFeatureFlagsCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewFeatureFlagsCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewFeatureFlagsCallbackProxy(_callbackBinder)
+			}
 		}
 		_err := s.Impl.RegisterCallback(ctx, _arg_callback)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIFeatureFlagsUnregisterCallback:
 		var _arg_callback IFeatureFlagsCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewFeatureFlagsCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewFeatureFlagsCallbackProxy(_callbackBinder)
+			}
 		}
 		_err := s.Impl.UnregisterCallback(ctx, _arg_callback)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIFeatureFlagsQueryFlags:
 		var _arg_flagList []SyncableFlag
@@ -532,7 +586,7 @@ func (s *FeatureFlagsStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}

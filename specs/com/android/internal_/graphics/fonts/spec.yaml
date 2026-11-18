@@ -10,6 +10,10 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: FontConfig
+            binding:
+                canonical: android.text.FontConfig
+                package: android.text
+                type: FontConfig
           annotations:
             - EnforcePermission
         - name: updateFontFamily
@@ -18,11 +22,21 @@ interfaces:
             - name: request
               type:
                 name: List
+                binding:
+                    canonical: List
                 type_args:
                     - name: FontUpdateRequest
+                      binding:
+                        canonical: android.graphics.fonts.FontUpdateRequest
+                        package: android.graphics.fonts
+                        type: FontUpdateRequest
               direction: in
             - name: baseVersion
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: int
+            binding:
+                canonical: int

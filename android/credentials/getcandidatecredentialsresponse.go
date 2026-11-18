@@ -1,6 +1,7 @@
 package credentials
 
 import (
+	"context"
 	types "github.com/AndroidGoLab/binder/android/content/types"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -14,12 +15,13 @@ type GetCandidateCredentialsResponse struct {
 var _ parcel.Parcelable = (*GetCandidateCredentialsResponse)(nil)
 
 func (s *GetCandidateCredentialsResponse) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(-1) // null CandidateProviderDataList
 	if s.Intent != nil {
 		p.WriteInt32(1)
-		if _err := s.Intent.MarshalParcel(p); _err != nil {
+		if _err := s.Intent.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {

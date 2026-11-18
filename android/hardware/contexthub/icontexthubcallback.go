@@ -83,7 +83,7 @@ func (p *ContextHubCallbackProxy) HandleNanoappInfo(
 			_data.WriteInt32(int32(len(appInfo)))
 			for _, _item := range appInfo {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -99,7 +99,7 @@ func (p *ContextHubCallbackProxy) HandleNanoappInfo(
 					_data.WriteInt32(int32(len(appInfo)))
 					for _, _item := range appInfo {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -141,7 +141,7 @@ func (p *ContextHubCallbackProxy) HandleContextHubMessage(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := msg.MarshalParcel(_data); _err != nil {
+		if _err := msg.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		if msgContentPerms == nil {
@@ -158,7 +158,7 @@ func (p *ContextHubCallbackProxy) HandleContextHubMessage(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := msg.MarshalParcel(_data); _err != nil {
+				if _err := msg.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -292,7 +292,7 @@ func (p *ContextHubCallbackProxy) HandleNanSessionRequest(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := request.MarshalParcel(_data); _err != nil {
+		if _err := request.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -301,7 +301,7 @@ func (p *ContextHubCallbackProxy) HandleNanSessionRequest(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := request.MarshalParcel(_data); _err != nil {
+				if _err := request.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -342,7 +342,7 @@ func (p *ContextHubCallbackProxy) HandleMessageDeliveryStatus(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(hostEndpointId))
 		_data.WriteInt32(1)
-		if _err := messageDeliveryStatus.MarshalParcel(_data); _err != nil {
+		if _err := messageDeliveryStatus.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -353,7 +353,7 @@ func (p *ContextHubCallbackProxy) HandleMessageDeliveryStatus(
 				_data.WriteInt32(int32(hostEndpointId))
 			case 1:
 				_data.WriteInt32(1)
-				if _err := messageDeliveryStatus.MarshalParcel(_data); _err != nil {
+				if _err := messageDeliveryStatus.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -405,6 +405,7 @@ func (p *ContextHubCallbackProxy) GetUuid(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -435,6 +436,7 @@ func (p *ContextHubCallbackProxy) GetName(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 

@@ -1,6 +1,7 @@
 package window
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type OnBackInvokedCallbackInfo struct {
 var _ parcel.Parcelable = (*OnBackInvokedCallbackInfo)(nil)
 
 func (s *OnBackInvokedCallbackInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(-1) // null Callback

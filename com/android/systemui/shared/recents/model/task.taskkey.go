@@ -1,6 +1,7 @@
 package model
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -12,6 +13,7 @@ type TaskTaskKey struct {
 var _ parcel.Parcelable = (*TaskTaskKey)(nil)
 
 func (s *TaskTaskKey) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

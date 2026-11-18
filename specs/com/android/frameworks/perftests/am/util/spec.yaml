@@ -13,24 +13,40 @@ interfaces:
             - name: command
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: seq
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: sourcePackage
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: targetPackage
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: flags
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: bundle
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: ITimeReceiverCallback
       descriptor: com.android.frameworks.perftests.am.util.ITimeReceiverCallback
       methods:
@@ -40,8 +56,14 @@ interfaces:
             - name: type
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: timeNs
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: void
+            binding:
+                canonical: void

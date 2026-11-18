@@ -124,6 +124,7 @@ func (p *AudioTrackProxy) GetCblk(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -154,6 +155,7 @@ func (p *AudioTrackProxy) Start(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -275,6 +277,7 @@ func (p *AudioTrackProxy) AttachAuxEffect(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -321,6 +324,7 @@ func (p *AudioTrackProxy) SetParameters(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -372,6 +376,7 @@ func (p *AudioTrackProxy) SelectPresentation(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -398,6 +403,11 @@ func (p *AudioTrackProxy) GetTimestamp(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+
+	_result, _err = _reply.ReadInt32()
+	if _err != nil {
+		return _result, _err
+	}
 	{
 		_nullInd, _err := _reply.ReadInt32()
 		if _err != nil {
@@ -410,10 +420,6 @@ func (p *AudioTrackProxy) GetTimestamp(
 		}
 	}
 
-	_result, _err = _reply.ReadInt32()
-	if _err != nil {
-		return _result, _err
-	}
 	return _result, nil
 }
 
@@ -458,11 +464,11 @@ func (p *AudioTrackProxy) ApplyVolumeShaper(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := configuration.MarshalParcel(_data); _err != nil {
+		if _err := configuration.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(1)
-		if _err := operation.MarshalParcel(_data); _err != nil {
+		if _err := operation.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -471,12 +477,12 @@ func (p *AudioTrackProxy) ApplyVolumeShaper(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := configuration.MarshalParcel(_data); _err != nil {
+				if _err := configuration.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := operation.MarshalParcel(_data); _err != nil {
+				if _err := operation.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -502,6 +508,7 @@ func (p *AudioTrackProxy) ApplyVolumeShaper(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -553,6 +560,7 @@ func (p *AudioTrackProxy) GetVolumeShaperState(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -584,6 +592,7 @@ func (p *AudioTrackProxy) GetDualMonoMode(
 		return _result, _err
 	}
 	_result = common.AudioDualMonoMode(_raw)
+
 	return _result, nil
 }
 
@@ -655,6 +664,7 @@ func (p *AudioTrackProxy) GetAudioDescriptionMixLevel(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -731,6 +741,7 @@ func (p *AudioTrackProxy) GetPlaybackRateParameters(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -747,7 +758,7 @@ func (p *AudioTrackProxy) SetPlaybackRateParameters(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := playbackRate.MarshalParcel(_data); _err != nil {
+		if _err := playbackRate.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -756,7 +767,7 @@ func (p *AudioTrackProxy) SetPlaybackRateParameters(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := playbackRate.MarshalParcel(_data); _err != nil {
+				if _err := playbackRate.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -813,7 +824,7 @@ func (s *AudioTrackStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -911,7 +922,7 @@ func (s *AudioTrackStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(_result)
 		_reply.WriteInt32(1)
-		if _err := _arg_timestamp.MarshalParcel(_reply); _err != nil {
+		if _err := _arg_timestamp.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -971,7 +982,7 @@ func (s *AudioTrackStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -1031,7 +1042,7 @@ func (s *AudioTrackStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil

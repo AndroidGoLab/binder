@@ -1,6 +1,7 @@
 package visibility_control
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -20,6 +21,7 @@ type IGnssVisibilityControlCallbackNfwNotification struct {
 var _ parcel.Parcelable = (*IGnssVisibilityControlCallbackNfwNotification)(nil)
 
 func (s *IGnssVisibilityControlCallbackNfwNotification) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

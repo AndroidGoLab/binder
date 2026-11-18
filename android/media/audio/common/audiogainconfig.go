@@ -1,6 +1,7 @@
 package common
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -17,13 +18,14 @@ type AudioGainConfig struct {
 var _ parcel.Parcelable = (*AudioGainConfig)(nil)
 
 func (s *AudioGainConfig) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(s.Index)
 	p.WriteInt32(s.Mode)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.ChannelMask.MarshalParcel(p); _err != nil {
+	if _err := s.ChannelMask.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	if s.Values == nil {

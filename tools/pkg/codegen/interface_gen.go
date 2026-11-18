@@ -53,7 +53,7 @@ func GenerateInterface(
 	writeTransactionCodes(f, decl.Methods, interfaceName)
 
 	// Interface type.
-	writeInterfaceType(f, decl, interfaceName, typeRef)
+	writeInterfaceType(f, decl, interfaceName, typeRef, opts)
 
 	// Constants declared inside the interface.
 	if len(decl.Constants) > 0 {
@@ -77,7 +77,7 @@ func GenerateInterface(
 
 	// Server-side helper: constructor returning a full interface
 	// implementation backed by a StubBinder for binder registration.
-	writeStubConstructor(f, interfaceName, stubName, decl, typeRef)
+	writeStubConstructor(f, interfaceName, stubName, decl, typeRef, opts)
 
 	return f.Bytes()
 }
@@ -215,6 +215,7 @@ func writeStubConstructor(
 	stubName string,
 	decl *parser.InterfaceDecl,
 	typeRef *TypeRefResolver,
+	opts GenOptions,
 ) {
 	serverIntfName := interfaceName + "Server"
 	wrapperName := unexport(stubName) + "Wrapper"
@@ -225,7 +226,7 @@ func writeStubConstructor(
 	f.P("// without AsBinder (which is provided by the stub itself).")
 	f.P("type %s interface {", serverIntfName)
 	for _, m := range decl.Methods {
-		f.P("\t%s", methodSignature(m, typeRef))
+		f.P("\t%s", methodSignature(m, typeRef, opts))
 	}
 	f.P("}")
 	f.P("")
@@ -254,11 +255,11 @@ func writeStubConstructor(
 		f.P("func (w *%s) %s(", wrapperName, goName)
 		f.P("\tctx context.Context,")
 		for _, param := range regular {
-			goType := resolveTypeRef(typeRef, param.Type)
+			goType := interfaceWireType(typeRef, param.Type, opts)
 			f.P("\t%s %s,", wrapNameMap[param], goType)
 		}
 		if hasReturn {
-			goRetType := resolveTypeRef(typeRef, m.ReturnType)
+			goRetType := interfaceWireType(typeRef, m.ReturnType, opts)
 			f.P(") (%s, error) {", goRetType)
 		} else {
 			f.P(") error {")
@@ -334,7 +335,7 @@ func writeStubCase(
 			// Out-only params are not read from data; declare a zero
 			// value to pass to the implementation.
 			varName := "_arg_" + allNameMap[param]
-			goType := resolveTypeRef(typeRef, param.Type)
+			goType := interfaceWireType(typeRef, param.Type, opts)
 			f.P("\t\tvar %s %s", varName, goType)
 			paramVarNames = append(paramVarNames, varName)
 			continue
@@ -438,6 +439,9 @@ func writeStubOutParam(
 	opts GenOptions,
 	typeRef *TypeRefResolver,
 ) {
+	if emitIncompleteWrite(f, param.Type, opts, varName, "_reply", "\t\t", "nil, ") {
+		return
+	}
 	if param.Type.IsArray || typeIdentityName(param.Type) == "List" {
 		writeStubWriteOutArray(f, param.Type, varName, opts, typeRef)
 		return
@@ -598,6 +602,9 @@ func writeStubReadParam(
 	typeRef *TypeRefResolver,
 	errDeclared bool,
 ) bool {
+	if emitIncompleteRead(f, param.Type, opts, typeRef, varName, "_data", "\t\t", "nil, ", "parcel.ErrIncompleteCodec", true) {
+		return false
+	}
 	if param.Type.IsArray || typeIdentityName(param.Type) == "List" {
 		writeStubReadArrayParam(f, param.Type, varName, opts, typeRef)
 		return false
@@ -915,6 +922,9 @@ func writeStubWriteReturn(
 	opts GenOptions,
 	typeRef *TypeRefResolver,
 ) {
+	if emitIncompleteWrite(f, retType, opts, "_result", "_reply", "\t\t", "nil, ") {
+		return
+	}
 	if retType.IsArray || typeIdentityName(retType) == "List" {
 		elemType := elementTypeSpec(retType)
 
@@ -1084,11 +1094,12 @@ func writeInterfaceType(
 	decl *parser.InterfaceDecl,
 	interfaceName string,
 	typeRef *TypeRefResolver,
+	opts GenOptions,
 ) {
 	f.P("type %s interface {", interfaceName)
 	f.P("\tAsBinder() binder.IBinder")
 	for _, m := range decl.Methods {
-		f.P("\t%s", methodSignature(m, typeRef))
+		f.P("\t%s", methodSignature(m, typeRef, opts))
 	}
 	f.P("}")
 	f.P("")
@@ -1155,11 +1166,11 @@ func writeProxyMethod(
 	f.P("func (p *%s) %s(", proxyName, goName)
 	f.P("\tctx context.Context,")
 	for _, param := range regularParams {
-		goType := resolveTypeRef(typeRef, param.Type)
+		goType := interfaceWireType(typeRef, param.Type, opts)
 		f.P("\t%s %s,", nameMap[param], goType)
 	}
 	if hasReturn {
-		goRetType := resolveTypeRef(typeRef, m.ReturnType)
+		goRetType := interfaceWireType(typeRef, m.ReturnType, opts)
 		f.P(") (%s, error) {", goRetType)
 	} else {
 		f.P(") error {")
@@ -1167,7 +1178,16 @@ func writeProxyMethod(
 
 	// Declare _result early so it is available in error paths.
 	if hasReturn {
-		f.P("\tvar _result %s", resolveTypeRef(typeRef, m.ReturnType))
+		f.P("\tvar _result %s", interfaceWireType(typeRef, m.ReturnType, opts))
+	}
+	for _, param := range regularParams {
+		if param.Direction == parser.DirectionOut {
+			continue
+		}
+		identity, list := incompleteInterfaceValue(param.Type, opts)
+		if identity != "" {
+			emitIncompleteGuard(f, nameMap[param], identity, "\t", codecErrorPrefix(hasReturn), list)
+		}
 	}
 
 	// Retrieve caller identity when any parameters are auto-filled.
@@ -1192,6 +1212,8 @@ func writeProxyMethod(
 	var wireParams []wireParam
 	for i, param := range m.Params {
 		if param.Direction == parser.DirectionOut {
+			// TODO: send the requested array length and allocate that many
+			// elements in the stub once out arrays become pointer destinations.
 			continue
 		}
 		wp := wireParam{index: i}
@@ -1279,7 +1301,14 @@ func writeProxyMethod(
 		}
 		f.P("\t}")
 
-		// Read out/inout parameters.
+		// AIDL writes the return value before out/inout arguments.
+		if hasReturn {
+			f.P("")
+			readReturnValue(f, m.ReturnType, opts, typeRef)
+		}
+
+		// TODO: use pointer destinations across proxy, stub, interface and
+		// CLI so values decoded here and populated by the stub reach callers.
 		outArrayCounter := 0
 		for _, param := range m.Params {
 			if param.Direction == parser.DirectionOut || param.Direction == parser.DirectionInOut {
@@ -1287,13 +1316,10 @@ func writeProxyMethod(
 			}
 		}
 
-		// Read return value.
+		f.P("")
 		if hasReturn {
-			f.P("")
-			readReturnValue(f, m.ReturnType, opts, typeRef)
 			f.P("\treturn _result, nil")
 		} else {
-			f.P("")
 			f.P("\treturn nil")
 		}
 	}
@@ -1407,6 +1433,9 @@ func writeParamToParcelIndented(
 	indent string,
 ) {
 	varName := paramGoName(param, nameMap)
+	if emitIncompleteWrite(f, param.Type, opts, varName, "_data", indent, codecErrorPrefix(hasReturn)) {
+		return
+	}
 
 	if param.Type.IsArray || typeIdentityName(param.Type) == "List" {
 		writeArrayToParcelWithIndent(f, param.Type, varName, hasReturn, opts, typeRef, indent)
@@ -1548,6 +1577,9 @@ func writeParamToParcel(
 	typeRef *TypeRefResolver,
 ) {
 	varName := paramGoName(param, nameMap)
+	if emitIncompleteWrite(f, param.Type, opts, varName, "_data", "\t", codecErrorPrefix(hasReturn)) {
+		return
+	}
 
 	if param.Type.IsArray || typeIdentityName(param.Type) == "List" {
 		writeArrayToParcel(f, param.Type, varName, hasReturn, opts, typeRef)
@@ -1736,6 +1768,9 @@ func readReturnValue(
 	opts GenOptions,
 	typeRef *TypeRefResolver,
 ) {
+	if emitIncompleteRead(f, retType, opts, typeRef, "_result", "_reply", "\t", "_result, ", "parcel.ErrIncompleteResult", false) {
+		return
+	}
 	if retType.IsArray || typeIdentityName(retType) == "List" {
 		readArrayFromReply(f, retType, opts, typeRef)
 		return
@@ -1936,6 +1971,9 @@ func readOutParam(
 	outArrayIdx *int,
 ) {
 	varName := paramGoName(param, nameMap)
+	if emitIncompleteRead(f, param.Type, opts, typeRef, varName, "_reply", "\t", codecErrorPrefix(hasReturn), "parcel.ErrIncompleteCodec", false) {
+		return
+	}
 
 	// Handle array/List out-params by reading element-by-element.
 	if param.Type.IsArray || typeIdentityName(param.Type) == "List" {
@@ -2499,7 +2537,12 @@ func errReturnStr(hasReturn bool) string {
 func methodSignature(
 	m *parser.MethodDecl,
 	typeRef *TypeRefResolver,
+	options ...GenOptions,
 ) string {
+	var opts GenOptions
+	if len(options) != 0 {
+		opts = options[0]
+	}
 	goName := AIDLToGoName(m.MethodName)
 	hasReturn := m.ReturnType != nil && typeIdentityName(m.ReturnType) != "void"
 
@@ -2509,17 +2552,32 @@ func methodSignature(
 	var params []string
 	params = append(params, "ctx context.Context")
 	for _, p := range regularParams {
-		goType := resolveTypeRef(typeRef, p.Type)
+		goType := interfaceWireType(typeRef, p.Type, opts)
 		params = append(params, nameMap[p]+" "+goType)
 	}
 
 	paramStr := strings.Join(params, ", ")
 
 	if hasReturn {
-		goRetType := resolveTypeRef(typeRef, m.ReturnType)
+		goRetType := interfaceWireType(typeRef, m.ReturnType, opts)
 		return fmt.Sprintf("%s(%s) (%s, error)", goName, paramStr, goRetType)
 	}
 	return fmt.Sprintf("%s(%s) error", goName, paramStr)
+}
+
+// interfaceWireType preserves Java nullability for an incomplete scalar.
+//
+// Example: a nil *ProxyInfo clears the proxy without encoding a body.
+func interfaceWireType(
+	typeRef *TypeRefResolver,
+	ts *parser.TypeSpecifier,
+	opts GenOptions,
+) string {
+	goType := resolveTypeRef(typeRef, ts)
+	if !ts.IsArray && typeIdentityName(ts) != "List" && opts.IsIncompleteParcelable(ts) && !strings.HasPrefix(goType, "*") {
+		return "*" + goType
+	}
+	return goType
 }
 
 // interfaceProxyConstructor returns the Go expression for constructing a proxy
@@ -2633,6 +2691,18 @@ func disambiguateParams(params []*parser.ParamDecl) map[*parser.ParamDecl]string
 		}
 	}
 
+	return result
+}
+
+// DisambiguatedParamNames returns the proxy's version-aware parameter names in order.
+//
+// Example: repeated attributionSource parameters receive distinct API suffixes.
+func DisambiguatedParamNames(params []*parser.ParamDecl) []string {
+	names := disambiguateParams(params)
+	result := make([]string, len(params))
+	for i, param := range params {
+		result[i] = names[param]
+	}
 	return result
 }
 

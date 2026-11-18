@@ -1,6 +1,7 @@
 package audio
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,19 +16,20 @@ type LeAudioCodecCapabilitiesSetting struct {
 var _ parcel.Parcelable = (*LeAudioCodecCapabilitiesSetting)(nil)
 
 func (s *LeAudioCodecCapabilitiesSetting) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.UnicastEncodeCapability.MarshalParcel(p); _err != nil {
+	if _err := s.UnicastEncodeCapability.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.UnicastDecodeCapability.MarshalParcel(p); _err != nil {
+	if _err := s.UnicastDecodeCapability.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.BroadcastCapability.MarshalParcel(p); _err != nil {
+	if _err := s.BroadcastCapability.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 

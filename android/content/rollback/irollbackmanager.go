@@ -95,6 +95,7 @@ func (p *RollbackManagerProxy) GetAvailableRollbacks(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -130,6 +131,7 @@ func (p *RollbackManagerProxy) GetRecentlyCommittedRollbacks(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -141,6 +143,10 @@ func (p *RollbackManagerProxy) CommitRollback(
 	statusReceiver content.IntentSender,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIRollbackManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRollbackManager, MethodIRollbackManagerCommitRollback)
@@ -153,12 +159,12 @@ func (p *RollbackManagerProxy) CommitRollback(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(rollbackId)
 		_data.WriteInt32(1)
-		if _err := causePackages.MarshalParcel(_data); _err != nil {
+		if _err := causePackages.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(callerPackageName)
 		_data.WriteInt32(1)
-		if _err := statusReceiver.MarshalParcel(_data); _err != nil {
+		if _err := statusReceiver.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -169,14 +175,14 @@ func (p *RollbackManagerProxy) CommitRollback(
 				_data.WriteInt32(rollbackId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := causePackages.MarshalParcel(_data); _err != nil {
+				if _err := causePackages.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
 				_data.WriteString16(callerPackageName)
 			case 3:
 				_data.WriteInt32(1)
-				if _err := statusReceiver.MarshalParcel(_data); _err != nil {
+				if _err := statusReceiver.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -193,6 +199,11 @@ func (p *RollbackManagerProxy) CommitRollback(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -390,6 +401,7 @@ func (p *RollbackManagerProxy) NotifyStagedSession(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -466,7 +478,7 @@ func (s *RollbackManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -479,7 +491,7 @@ func (s *RollbackManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -518,11 +530,22 @@ func (s *RollbackManagerStub) OnTransaction(
 		}
 		_err = s.Impl.CommitRollback(ctx, _arg_rollbackId, _arg_causePackages, _arg_callerPackageName, _arg_statusReceiver)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIRollbackManagerSnapshotAndRestoreUserData:
 		_arg_packageName, _err := _data.ReadString16()

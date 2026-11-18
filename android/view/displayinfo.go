@@ -1,6 +1,7 @@
 package view
 
 import (
+	"context"
 	gui "github.com/AndroidGoLab/binder/android/gui"
 	types "github.com/AndroidGoLab/binder/android/location/types"
 	"github.com/AndroidGoLab/binder/parcel"
@@ -60,6 +61,7 @@ type DisplayInfo struct {
 var _ parcel.Parcelable = (*DisplayInfo)(nil)
 
 func (s *DisplayInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.LayerStack)
@@ -69,7 +71,7 @@ func (s *DisplayInfo) MarshalParcel(
 	p.WriteInt32(s.DisplayGroupId)
 	if s.Address != nil {
 		p.WriteInt32(1)
-		if _err := s.Address.MarshalParcel(p); _err != nil {
+		if _err := s.Address.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {
@@ -77,7 +79,7 @@ func (s *DisplayInfo) MarshalParcel(
 	}
 	if s.DeviceProductInfo != nil {
 		p.WriteInt32(1)
-		if _err := s.DeviceProductInfo.MarshalParcel(p); _err != nil {
+		if _err := s.DeviceProductInfo.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {
@@ -120,7 +122,7 @@ func (s *DisplayInfo) MarshalParcel(
 	p.WriteFloat32(s.BrightnessDefault)
 	if s.RoundedCorners != nil {
 		p.WriteInt32(1)
-		if _err := s.RoundedCorners.MarshalParcel(p); _err != nil {
+		if _err := s.RoundedCorners.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {
@@ -130,7 +132,7 @@ func (s *DisplayInfo) MarshalParcel(
 	p.WriteInt32(s.InstallOrientation)
 	if s.DisplayShape != nil {
 		p.WriteInt32(1)
-		if _err := s.DisplayShape.MarshalParcel(p); _err != nil {
+		if _err := s.DisplayShape.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {

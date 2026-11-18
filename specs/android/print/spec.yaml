@@ -13,45 +13,73 @@ interfaces:
             - name: cancellation
               type:
                 name: ICancellationSignal
+                binding:
+                    canonical: android.os.ICancellationSignal
+                    package: android.os
+                    type: ICancellationSignal
             - name: sequence
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onLayoutFinished
           transaction_code_offset: 1
           params:
             - name: info
               type:
                 name: PrintDocumentInfo
+                binding:
+                    canonical: android.print.PrintDocumentInfo
+                    package: android.print
+                    type: PrintDocumentInfo
               direction: in
             - name: changed
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: sequence
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onLayoutFailed
           transaction_code_offset: 2
           params:
             - name: error
               type:
                 name: CharSequence
+                binding:
+                    canonical: CharSequence
             - name: sequence
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onLayoutCanceled
           transaction_code_offset: 3
           params:
             - name: sequence
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IPrintDocumentAdapter
       descriptor: android.print.IPrintDocumentAdapter
       oneway: true
@@ -62,68 +90,116 @@ interfaces:
             - name: observer
               type:
                 name: IPrintDocumentAdapterObserver
+                binding:
+                    canonical: android.print.IPrintDocumentAdapterObserver
+                    package: android.print
+                    type: IPrintDocumentAdapterObserver
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: start
           transaction_code_offset: 1
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: layout
           transaction_code_offset: 2
           params:
             - name: oldAttributes
               type:
                 name: PrintAttributes
+                binding:
+                    canonical: android.print.PrintAttributes
+                    package: android.print
+                    type: PrintAttributes
               direction: in
             - name: newAttributes
               type:
                 name: PrintAttributes
+                binding:
+                    canonical: android.print.PrintAttributes
+                    package: android.print
+                    type: PrintAttributes
               direction: in
             - name: callback
               type:
                 name: ILayoutResultCallback
+                binding:
+                    canonical: android.print.ILayoutResultCallback
+                    package: android.print
+                    type: ILayoutResultCallback
             - name: metadata
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
             - name: sequence
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: write
           transaction_code_offset: 3
           params:
             - name: pages
               type:
                 name: PageRange
+                binding:
+                    canonical: android.print.PageRange
+                    package: android.print
+                    type: PageRange
                 is_array: true
               direction: in
             - name: fd
               type:
                 name: ParcelFileDescriptor
+                binding:
+                    canonical: ParcelFileDescriptor
               direction: in
             - name: callback
               type:
                 name: IWriteResultCallback
+                binding:
+                    canonical: android.print.IWriteResultCallback
+                    package: android.print
+                    type: IWriteResultCallback
             - name: sequence
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: finish
           transaction_code_offset: 4
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: kill
           transaction_code_offset: 5
           params:
             - name: reason
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IPrintDocumentAdapterObserver
       descriptor: android.print.IPrintDocumentAdapterObserver
       oneway: true
@@ -132,6 +208,8 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IPrintJobStateChangeListener
       descriptor: android.print.IPrintJobStateChangeListener
       oneway: true
@@ -142,9 +220,15 @@ interfaces:
             - name: printJobId
               type:
                 name: PrintJobId
+                binding:
+                    canonical: android.print.PrintJobId
+                    package: android.print
+                    type: PrintJobId
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IPrintManager
       descriptor: android.print.IPrintManager
       methods:
@@ -154,331 +238,563 @@ interfaces:
             - name: appId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: List
+            binding:
+                canonical: List
             type_args:
                 - name: PrintJobInfo
+                  binding:
+                    canonical: android.print.PrintJobInfo
+                    package: android.print
+                    type: PrintJobInfo
         - name: getPrintJobInfo
           transaction_code_offset: 1
           params:
             - name: printJobId
               type:
                 name: PrintJobId
+                binding:
+                    canonical: android.print.PrintJobId
+                    package: android.print
+                    type: PrintJobId
               direction: in
             - name: appId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: PrintJobInfo
+            binding:
+                canonical: android.print.PrintJobInfo
+                package: android.print
+                type: PrintJobInfo
         - name: print
           transaction_code_offset: 2
           params:
             - name: printJobName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: printAdapter
               type:
                 name: IPrintDocumentAdapter
+                binding:
+                    canonical: android.print.IPrintDocumentAdapter
+                    package: android.print
+                    type: IPrintDocumentAdapter
               direction: in
             - name: attributes
               type:
                 name: PrintAttributes
+                binding:
+                    canonical: android.print.PrintAttributes
+                    package: android.print
+                    type: PrintAttributes
               direction: in
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: appId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: Bundle
+            binding:
+                canonical: android.os.Bundle
+                package: android.os
+                type: Bundle
         - name: cancelPrintJob
           transaction_code_offset: 3
           params:
             - name: printJobId
               type:
                 name: PrintJobId
+                binding:
+                    canonical: android.print.PrintJobId
+                    package: android.print
+                    type: PrintJobId
               direction: in
             - name: appId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: restartPrintJob
           transaction_code_offset: 4
           params:
             - name: printJobId
               type:
                 name: PrintJobId
+                binding:
+                    canonical: android.print.PrintJobId
+                    package: android.print
+                    type: PrintJobId
               direction: in
             - name: appId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: addPrintJobStateChangeListener
           transaction_code_offset: 5
           params:
             - name: listener
               type:
                 name: IPrintJobStateChangeListener
+                binding:
+                    canonical: android.print.IPrintJobStateChangeListener
+                    package: android.print
+                    type: IPrintJobStateChangeListener
               direction: in
             - name: appId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: removePrintJobStateChangeListener
           transaction_code_offset: 6
           params:
             - name: listener
               type:
                 name: IPrintJobStateChangeListener
+                binding:
+                    canonical: android.print.IPrintJobStateChangeListener
+                    package: android.print
+                    type: IPrintJobStateChangeListener
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: addPrintServicesChangeListener
           transaction_code_offset: 7
           params:
             - name: listener
               type:
                 name: IPrintServicesChangeListener
+                binding:
+                    canonical: android.print.IPrintServicesChangeListener
+                    package: android.print
+                    type: IPrintServicesChangeListener
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: removePrintServicesChangeListener
           transaction_code_offset: 8
           params:
             - name: listener
               type:
                 name: IPrintServicesChangeListener
+                binding:
+                    canonical: android.print.IPrintServicesChangeListener
+                    package: android.print
+                    type: IPrintServicesChangeListener
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getPrintServices
           transaction_code_offset: 9
           params:
             - name: selectionFlags
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: List
+            binding:
+                canonical: List
             type_args:
                 - name: PrintServiceInfo
+                  binding:
+                    canonical: android.printservice.PrintServiceInfo
+                    package: android.printservice
+                    type: PrintServiceInfo
         - name: setPrintServiceEnabled
           transaction_code_offset: 10
           params:
             - name: service
               type:
                 name: ComponentName
+                binding:
+                    canonical: android.content.ComponentName
+                    package: android.content
+                    type: ComponentName
               direction: in
             - name: isEnabled
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: isPrintServiceEnabled
           transaction_code_offset: 11
           params:
             - name: service
               type:
                 name: ComponentName
+                binding:
+                    canonical: android.content.ComponentName
+                    package: android.content
+                    type: ComponentName
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: addPrintServiceRecommendationsChangeListener
           transaction_code_offset: 12
           params:
             - name: listener
               type:
                 name: IRecommendationsChangeListener
+                binding:
+                    canonical: android.printservice.recommendation.IRecommendationsChangeListener
+                    package: android.printservice.recommendation
+                    type: IRecommendationsChangeListener
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: removePrintServiceRecommendationsChangeListener
           transaction_code_offset: 13
           params:
             - name: listener
               type:
                 name: IRecommendationsChangeListener
+                binding:
+                    canonical: android.printservice.recommendation.IRecommendationsChangeListener
+                    package: android.printservice.recommendation
+                    type: IRecommendationsChangeListener
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getPrintServiceRecommendations
           transaction_code_offset: 14
           params:
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: List
+            binding:
+                canonical: List
             type_args:
                 - name: RecommendationInfo
+                  binding:
+                    canonical: android.printservice.recommendation.RecommendationInfo
+                    package: android.printservice.recommendation
+                    type: RecommendationInfo
         - name: createPrinterDiscoverySession
           transaction_code_offset: 15
           params:
             - name: observer
               type:
                 name: IPrinterDiscoveryObserver
+                binding:
+                    canonical: android.print.IPrinterDiscoveryObserver
+                    package: android.print
+                    type: IPrinterDiscoveryObserver
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: startPrinterDiscovery
           transaction_code_offset: 16
           params:
             - name: observer
               type:
                 name: IPrinterDiscoveryObserver
+                binding:
+                    canonical: android.print.IPrinterDiscoveryObserver
+                    package: android.print
+                    type: IPrinterDiscoveryObserver
               direction: in
             - name: priorityList
               type:
                 name: List
+                binding:
+                    canonical: List
                 type_args:
                     - name: PrinterId
+                      binding:
+                        canonical: android.print.PrinterId
+                        package: android.print
+                        type: PrinterId
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: stopPrinterDiscovery
           transaction_code_offset: 17
           params:
             - name: observer
               type:
                 name: IPrinterDiscoveryObserver
+                binding:
+                    canonical: android.print.IPrinterDiscoveryObserver
+                    package: android.print
+                    type: IPrinterDiscoveryObserver
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: validatePrinters
           transaction_code_offset: 18
           params:
             - name: printerIds
               type:
                 name: List
+                binding:
+                    canonical: List
                 type_args:
                     - name: PrinterId
+                      binding:
+                        canonical: android.print.PrinterId
+                        package: android.print
+                        type: PrinterId
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: startPrinterStateTracking
           transaction_code_offset: 19
           params:
             - name: printerId
               type:
                 name: PrinterId
+                binding:
+                    canonical: android.print.PrinterId
+                    package: android.print
+                    type: PrinterId
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getCustomPrinterIcon
           transaction_code_offset: 20
           params:
             - name: printerId
               type:
                 name: PrinterId
+                binding:
+                    canonical: android.print.PrinterId
+                    package: android.print
+                    type: PrinterId
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: Icon
+            binding:
+                canonical: android.graphics.drawable.Icon
+                package: android.graphics.drawable
+                type: Icon
         - name: stopPrinterStateTracking
           transaction_code_offset: 21
           params:
             - name: printerId
               type:
                 name: PrinterId
+                binding:
+                    canonical: android.print.PrinterId
+                    package: android.print
+                    type: PrinterId
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: destroyPrinterDiscoverySession
           transaction_code_offset: 22
           params:
             - name: observer
               type:
                 name: IPrinterDiscoveryObserver
+                binding:
+                    canonical: android.print.IPrinterDiscoveryObserver
+                    package: android.print
+                    type: IPrinterDiscoveryObserver
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getBindInstantServiceAllowed
           transaction_code_offset: 23
           params:
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: setBindInstantServiceAllowed
           transaction_code_offset: 24
           params:
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: allowed
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IPrintServicesChangeListener
       descriptor: android.print.IPrintServicesChangeListener
       oneway: true
@@ -487,6 +803,8 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IPrintSpooler
       descriptor: android.print.IPrintSpooler
       oneway: true
@@ -495,230 +813,390 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getPrintJobInfos
           transaction_code_offset: 1
           params:
             - name: callback
               type:
                 name: IPrintSpoolerCallbacks
+                binding:
+                    canonical: android.print.IPrintSpoolerCallbacks
+                    package: android.print
+                    type: IPrintSpoolerCallbacks
             - name: componentName
               type:
                 name: ComponentName
+                binding:
+                    canonical: android.content.ComponentName
+                    package: android.content
+                    type: ComponentName
               direction: in
             - name: state
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: appId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: sequence
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getPrintJobInfo
           transaction_code_offset: 2
           params:
             - name: printJobId
               type:
                 name: PrintJobId
+                binding:
+                    canonical: android.print.PrintJobId
+                    package: android.print
+                    type: PrintJobId
               direction: in
             - name: callback
               type:
                 name: IPrintSpoolerCallbacks
+                binding:
+                    canonical: android.print.IPrintSpoolerCallbacks
+                    package: android.print
+                    type: IPrintSpoolerCallbacks
             - name: appId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: sequence
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: createPrintJob
           transaction_code_offset: 3
           params:
             - name: printJob
               type:
                 name: PrintJobInfo
+                binding:
+                    canonical: android.print.PrintJobInfo
+                    package: android.print
+                    type: PrintJobInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setPrintJobState
           transaction_code_offset: 4
           params:
             - name: printJobId
               type:
                 name: PrintJobId
+                binding:
+                    canonical: android.print.PrintJobId
+                    package: android.print
+                    type: PrintJobId
               direction: in
             - name: status
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: stateReason
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: callback
               type:
                 name: IPrintSpoolerCallbacks
+                binding:
+                    canonical: android.print.IPrintSpoolerCallbacks
+                    package: android.print
+                    type: IPrintSpoolerCallbacks
             - name: sequence
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setProgress
           transaction_code_offset: 5
           params:
             - name: printJobId
               type:
                 name: PrintJobId
+                binding:
+                    canonical: android.print.PrintJobId
+                    package: android.print
+                    type: PrintJobId
               direction: in
             - name: progress
               type:
                 name: float
+                binding:
+                    canonical: float
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setStatus
           transaction_code_offset: 6
           params:
             - name: printJobId
               type:
                 name: PrintJobId
+                binding:
+                    canonical: android.print.PrintJobId
+                    package: android.print
+                    type: PrintJobId
               direction: in
             - name: status
               type:
                 name: CharSequence
+                binding:
+                    canonical: CharSequence
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setStatusRes
           transaction_code_offset: 7
           params:
             - name: printJobId
               type:
                 name: PrintJobId
+                binding:
+                    canonical: android.print.PrintJobId
+                    package: android.print
+                    type: PrintJobId
               direction: in
             - name: status
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: appPackageName
               type:
                 name: CharSequence
+                binding:
+                    canonical: CharSequence
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onCustomPrinterIconLoaded
           transaction_code_offset: 8
           params:
             - name: printerId
               type:
                 name: PrinterId
+                binding:
+                    canonical: android.print.PrinterId
+                    package: android.print
+                    type: PrinterId
               direction: in
             - name: icon
               type:
                 name: Icon
+                binding:
+                    canonical: android.graphics.drawable.Icon
+                    package: android.graphics.drawable
+                    type: Icon
               direction: in
             - name: callbacks
               type:
                 name: IPrintSpoolerCallbacks
+                binding:
+                    canonical: android.print.IPrintSpoolerCallbacks
+                    package: android.print
+                    type: IPrintSpoolerCallbacks
               direction: in
             - name: sequence
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getCustomPrinterIcon
           transaction_code_offset: 9
           params:
             - name: printerId
               type:
                 name: PrinterId
+                binding:
+                    canonical: android.print.PrinterId
+                    package: android.print
+                    type: PrinterId
               direction: in
             - name: callbacks
               type:
                 name: IPrintSpoolerCallbacks
+                binding:
+                    canonical: android.print.IPrintSpoolerCallbacks
+                    package: android.print
+                    type: IPrintSpoolerCallbacks
               direction: in
             - name: sequence
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: clearCustomPrinterIconCache
           transaction_code_offset: 10
           params:
             - name: callbacks
               type:
                 name: IPrintSpoolerCallbacks
+                binding:
+                    canonical: android.print.IPrintSpoolerCallbacks
+                    package: android.print
+                    type: IPrintSpoolerCallbacks
               direction: in
             - name: sequence
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setPrintJobTag
           transaction_code_offset: 11
           params:
             - name: printJobId
               type:
                 name: PrintJobId
+                binding:
+                    canonical: android.print.PrintJobId
+                    package: android.print
+                    type: PrintJobId
               direction: in
             - name: tag
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: callback
               type:
                 name: IPrintSpoolerCallbacks
+                binding:
+                    canonical: android.print.IPrintSpoolerCallbacks
+                    package: android.print
+                    type: IPrintSpoolerCallbacks
             - name: sequence
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: writePrintJobData
           transaction_code_offset: 12
           params:
             - name: fd
               type:
                 name: ParcelFileDescriptor
+                binding:
+                    canonical: ParcelFileDescriptor
               direction: in
             - name: printJobId
               type:
                 name: PrintJobId
+                binding:
+                    canonical: android.print.PrintJobId
+                    package: android.print
+                    type: PrintJobId
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setClient
           transaction_code_offset: 13
           params:
             - name: client
               type:
                 name: IPrintSpoolerClient
+                binding:
+                    canonical: android.print.IPrintSpoolerClient
+                    package: android.print
+                    type: IPrintSpoolerClient
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setPrintJobCancelling
           transaction_code_offset: 14
           params:
             - name: printJobId
               type:
                 name: PrintJobId
+                binding:
+                    canonical: android.print.PrintJobId
+                    package: android.print
+                    type: PrintJobId
               direction: in
             - name: cancelling
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: pruneApprovedPrintServices
           transaction_code_offset: 15
           params:
             - name: servicesToKeep
               type:
                 name: List
+                binding:
+                    canonical: List
                 type_args:
                     - name: ComponentName
+                      binding:
+                        canonical: android.content.ComponentName
+                        package: android.content
+                        type: ComponentName
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IPrintSpoolerCallbacks
       descriptor: android.print.IPrintSpoolerCallbacks
       oneway: true
@@ -729,87 +1207,139 @@ interfaces:
             - name: printJob
               type:
                 name: List
+                binding:
+                    canonical: List
                 type_args:
                     - name: PrintJobInfo
+                      binding:
+                        canonical: android.print.PrintJobInfo
+                        package: android.print
+                        type: PrintJobInfo
               direction: in
             - name: sequence
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onCancelPrintJobResult
           transaction_code_offset: 1
           params:
             - name: canceled
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: sequence
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onSetPrintJobStateResult
           transaction_code_offset: 2
           params:
             - name: success
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: sequence
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onSetPrintJobTagResult
           transaction_code_offset: 3
           params:
             - name: success
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: sequence
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onGetPrintJobInfoResult
           transaction_code_offset: 4
           params:
             - name: printJob
               type:
                 name: PrintJobInfo
+                binding:
+                    canonical: android.print.PrintJobInfo
+                    package: android.print
+                    type: PrintJobInfo
               direction: in
             - name: sequence
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onGetCustomPrinterIconResult
           transaction_code_offset: 5
           params:
             - name: icon
               type:
                 name: Icon
+                binding:
+                    canonical: android.graphics.drawable.Icon
+                    package: android.graphics.drawable
+                    type: Icon
               direction: in
             - name: sequence
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onCustomPrinterIconCached
           transaction_code_offset: 6
           params:
             - name: sequence
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: customPrinterIconCacheCleared
           transaction_code_offset: 7
           params:
             - name: sequence
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IPrintSpoolerClient
       descriptor: android.print.IPrintSpoolerClient
       oneway: true
@@ -820,31 +1350,51 @@ interfaces:
             - name: printJob
               type:
                 name: PrintJobInfo
+                binding:
+                    canonical: android.print.PrintJobInfo
+                    package: android.print
+                    type: PrintJobInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onAllPrintJobsForServiceHandled
           transaction_code_offset: 1
           params:
             - name: printService
               type:
                 name: ComponentName
+                binding:
+                    canonical: android.content.ComponentName
+                    package: android.content
+                    type: ComponentName
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onAllPrintJobsHandled
           transaction_code_offset: 2
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onPrintJobStateChanged
           transaction_code_offset: 3
           params:
             - name: printJob
               type:
                 name: PrintJobInfo
+                binding:
+                    canonical: android.print.PrintJobInfo
+                    package: android.print
+                    type: PrintJobInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IPrinterDiscoveryObserver
       descriptor: android.print.IPrinterDiscoveryObserver
       oneway: true
@@ -855,18 +1405,30 @@ interfaces:
             - name: printers
               type:
                 name: ParceledListSlice
+                binding:
+                    canonical: android.content.pm.ParceledListSlice
+                    package: android.content.pm
+                    type: ParceledListSlice
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onPrintersRemoved
           transaction_code_offset: 1
           params:
             - name: printerIds
               type:
                 name: ParceledListSlice
+                binding:
+                    canonical: android.content.pm.ParceledListSlice
+                    package: android.content.pm
+                    type: ParceledListSlice
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IWriteResultCallback
       descriptor: android.print.IWriteResultCallback
       oneway: true
@@ -877,43 +1439,69 @@ interfaces:
             - name: cancellation
               type:
                 name: ICancellationSignal
+                binding:
+                    canonical: android.os.ICancellationSignal
+                    package: android.os
+                    type: ICancellationSignal
             - name: sequence
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onWriteFinished
           transaction_code_offset: 1
           params:
             - name: pages
               type:
                 name: PageRange
+                binding:
+                    canonical: android.print.PageRange
+                    package: android.print
+                    type: PageRange
                 is_array: true
               direction: in
             - name: sequence
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onWriteFailed
           transaction_code_offset: 2
           params:
             - name: error
               type:
                 name: CharSequence
+                binding:
+                    canonical: CharSequence
             - name: sequence
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onWriteCanceled
           transaction_code_offset: 3
           params:
             - name: sequence
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
 parcelables:
     - name: PageRange
       java_wire_format:

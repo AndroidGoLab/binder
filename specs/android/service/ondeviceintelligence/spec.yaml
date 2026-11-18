@@ -13,98 +13,168 @@ interfaces:
             - name: remoteCallback
               type:
                 name: RemoteCallback
+                binding:
+                    canonical: android.os.RemoteCallback
+                    package: android.os
+                    type: RemoteCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getFeature
           transaction_code_offset: 1
           params:
             - name: featureId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: featureCallback
               type:
                 name: IFeatureCallback
+                binding:
+                    canonical: android.app.ondeviceintelligence.IFeatureCallback
+                    package: android.app.ondeviceintelligence
+                    type: IFeatureCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: listFeatures
           transaction_code_offset: 2
           params:
             - name: listFeaturesCallback
               type:
                 name: IListFeaturesCallback
+                binding:
+                    canonical: android.app.ondeviceintelligence.IListFeaturesCallback
+                    package: android.app.ondeviceintelligence
+                    type: IListFeaturesCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getFeatureDetails
           transaction_code_offset: 3
           params:
             - name: feature
               type:
                 name: Feature
+                binding:
+                    canonical: android.app.ondeviceintelligence.Feature
+                    package: android.app.ondeviceintelligence
+                    type: Feature
               direction: in
             - name: featureDetailsCallback
               type:
                 name: IFeatureDetailsCallback
+                binding:
+                    canonical: android.app.ondeviceintelligence.IFeatureDetailsCallback
+                    package: android.app.ondeviceintelligence
+                    type: IFeatureDetailsCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getReadOnlyFileDescriptor
           transaction_code_offset: 4
           params:
             - name: fileName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: future
               type:
                 name: AndroidFuture
+                binding:
+                    canonical: com.android.internal.infra.AndroidFuture
+                    package: com.android.internal.infra
+                    type: AndroidFuture
                 type_args:
                     - name: ParcelFileDescriptor
+                      binding:
+                        canonical: ParcelFileDescriptor
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getReadOnlyFeatureFileDescriptorMap
           transaction_code_offset: 5
           params:
             - name: feature
               type:
                 name: Feature
+                binding:
+                    canonical: android.app.ondeviceintelligence.Feature
+                    package: android.app.ondeviceintelligence
+                    type: Feature
               direction: in
             - name: remoteCallback
               type:
                 name: RemoteCallback
+                binding:
+                    canonical: android.os.RemoteCallback
+                    package: android.os
+                    type: RemoteCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: requestFeatureDownload
           transaction_code_offset: 6
           params:
             - name: feature
               type:
                 name: Feature
+                binding:
+                    canonical: android.app.ondeviceintelligence.Feature
+                    package: android.app.ondeviceintelligence
+                    type: Feature
               direction: in
             - name: cancellationSignal
               type:
                 name: ICancellationSignal
+                binding:
+                    canonical: android.os.ICancellationSignal
+                    package: android.os
+                    type: ICancellationSignal
               direction: in
             - name: downloadCallback
               type:
                 name: IDownloadCallback
+                binding:
+                    canonical: android.app.ondeviceintelligence.IDownloadCallback
+                    package: android.app.ondeviceintelligence
+                    type: IDownloadCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: registerRemoteServices
           transaction_code_offset: 7
           params:
             - name: remoteProcessingService
               type:
                 name: IRemoteProcessingService
+                binding:
+                    canonical: android.service.ondeviceintelligence.IRemoteProcessingService
+                    package: android.service.ondeviceintelligence
+                    type: IRemoteProcessingService
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IOnDeviceTrustedInferenceService
       descriptor: android.service.ondeviceintelligence.IOnDeviceTrustedInferenceService
       oneway: true
@@ -115,101 +185,183 @@ interfaces:
             - name: storageService
               type:
                 name: IRemoteStorageService
+                binding:
+                    canonical: android.service.ondeviceintelligence.IRemoteStorageService
+                    package: android.service.ondeviceintelligence
+                    type: IRemoteStorageService
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: requestTokenCount
           transaction_code_offset: 1
           params:
             - name: feature
               type:
                 name: Feature
+                binding:
+                    canonical: android.app.ondeviceintelligence.Feature
+                    package: android.app.ondeviceintelligence
+                    type: Feature
               direction: in
             - name: request
               type:
                 name: Content
+                binding:
+                    canonical: android.app.ondeviceintelligence.Content
+                    package: android.app.ondeviceintelligence
+                    type: Content
               direction: in
             - name: cancellationSignal
               type:
                 name: ICancellationSignal
+                binding:
+                    canonical: android.os.ICancellationSignal
+                    package: android.os
+                    type: ICancellationSignal
               direction: in
             - name: tokenCountCallback
               type:
                 name: ITokenCountCallback
+                binding:
+                    canonical: android.app.ondeviceintelligence.ITokenCountCallback
+                    package: android.app.ondeviceintelligence
+                    type: ITokenCountCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: processRequest
           transaction_code_offset: 2
           params:
             - name: feature
               type:
                 name: Feature
+                binding:
+                    canonical: android.app.ondeviceintelligence.Feature
+                    package: android.app.ondeviceintelligence
+                    type: Feature
               direction: in
             - name: request
               type:
                 name: Content
+                binding:
+                    canonical: android.app.ondeviceintelligence.Content
+                    package: android.app.ondeviceintelligence
+                    type: Content
               direction: in
             - name: requestType
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: cancellationSignal
               type:
                 name: ICancellationSignal
+                binding:
+                    canonical: android.os.ICancellationSignal
+                    package: android.os
+                    type: ICancellationSignal
               direction: in
             - name: processingSignal
               type:
                 name: IProcessingSignal
+                binding:
+                    canonical: android.app.ondeviceintelligence.IProcessingSignal
+                    package: android.app.ondeviceintelligence
+                    type: IProcessingSignal
               direction: in
             - name: callback
               type:
                 name: IResponseCallback
+                binding:
+                    canonical: android.app.ondeviceintelligence.IResponseCallback
+                    package: android.app.ondeviceintelligence
+                    type: IResponseCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: processRequestStreaming
           transaction_code_offset: 3
           params:
             - name: feature
               type:
                 name: Feature
+                binding:
+                    canonical: android.app.ondeviceintelligence.Feature
+                    package: android.app.ondeviceintelligence
+                    type: Feature
               direction: in
             - name: request
               type:
                 name: Content
+                binding:
+                    canonical: android.app.ondeviceintelligence.Content
+                    package: android.app.ondeviceintelligence
+                    type: Content
               direction: in
             - name: requestType
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: cancellationSignal
               type:
                 name: ICancellationSignal
+                binding:
+                    canonical: android.os.ICancellationSignal
+                    package: android.os
+                    type: ICancellationSignal
               direction: in
             - name: processingSignal
               type:
                 name: IProcessingSignal
+                binding:
+                    canonical: android.app.ondeviceintelligence.IProcessingSignal
+                    package: android.app.ondeviceintelligence
+                    type: IProcessingSignal
               direction: in
             - name: callback
               type:
                 name: IStreamingResponseCallback
+                binding:
+                    canonical: android.app.ondeviceintelligence.IStreamingResponseCallback
+                    package: android.app.ondeviceintelligence
+                    type: IStreamingResponseCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: updateProcessingState
           transaction_code_offset: 4
           params:
             - name: processingState
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
             - name: callback
               type:
                 name: IProcessingUpdateStatusCallback
+                binding:
+                    canonical: android.service.ondeviceintelligence.IProcessingUpdateStatusCallback
+                    package: android.service.ondeviceintelligence
+                    type: IProcessingUpdateStatusCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IProcessingUpdateStatusCallback
       descriptor: android.service.ondeviceintelligence.IProcessingUpdateStatusCallback
       methods:
@@ -219,21 +371,33 @@ interfaces:
             - name: statusParams
               type:
                 name: PersistableBundle
+                binding:
+                    canonical: android.os.PersistableBundle
+                    package: android.os
+                    type: PersistableBundle
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onFailure
           transaction_code_offset: 1
           params:
             - name: errorCode
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: errorMessage
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IRemoteProcessingService
       descriptor: android.service.ondeviceintelligence.IRemoteProcessingService
       oneway: true
@@ -244,13 +408,23 @@ interfaces:
             - name: processingState
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
             - name: callback
               type:
                 name: IProcessingUpdateStatusCallback
+                binding:
+                    canonical: android.service.ondeviceintelligence.IProcessingUpdateStatusCallback
+                    package: android.service.ondeviceintelligence
+                    type: IProcessingUpdateStatusCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IRemoteStorageService
       descriptor: android.service.ondeviceintelligence.IRemoteStorageService
       oneway: true
@@ -261,25 +435,45 @@ interfaces:
             - name: filePath
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: future
               type:
                 name: AndroidFuture
+                binding:
+                    canonical: com.android.internal.infra.AndroidFuture
+                    package: com.android.internal.infra
+                    type: AndroidFuture
                 type_args:
                     - name: ParcelFileDescriptor
+                      binding:
+                        canonical: ParcelFileDescriptor
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getReadOnlyFeatureFileDescriptorMap
           transaction_code_offset: 1
           params:
             - name: feature
               type:
                 name: Feature
+                binding:
+                    canonical: android.app.ondeviceintelligence.Feature
+                    package: android.app.ondeviceintelligence
+                    type: Feature
               direction: in
             - name: remoteCallback
               type:
                 name: RemoteCallback
+                binding:
+                    canonical: android.os.RemoteCallback
+                    package: android.os
+                    type: RemoteCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void

@@ -13,21 +13,33 @@ interfaces:
             - name: manager
               type:
                 name: ITimeZoneProviderManager
+                binding:
+                    canonical: android.service.timezone.ITimeZoneProviderManager
+                    package: android.service.timezone
+                    type: ITimeZoneProviderManager
               direction: in
             - name: initializationTimeoutMillis
               type:
                 name: long
+                binding:
+                    canonical: long
               direction: in
             - name: eventFilteringAgeThresholdMillis
               type:
                 name: long
+                binding:
+                    canonical: long
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: stopUpdates
           transaction_code_offset: 1
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: ITimeZoneProviderManager
       descriptor: android.service.timezone.ITimeZoneProviderManager
       oneway: true
@@ -38,9 +50,15 @@ interfaces:
             - name: timeZoneProviderEvent
               type:
                 name: TimeZoneProviderEvent
+                binding:
+                    canonical: android.service.timezone.TimeZoneProviderEvent
+                    package: android.service.timezone
+                    type: TimeZoneProviderEvent
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
 parcelables:
     - name: TimeZoneProviderEvent
       java_wire_format:

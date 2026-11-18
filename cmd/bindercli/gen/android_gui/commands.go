@@ -6,7 +6,6 @@ package android_gui
 
 import (
 	"context"
-	"encoding/json"
 	"fmt"
 	"os"
 	"strconv"
@@ -548,6 +547,7 @@ func newCmdAndroidGuiISurfaceComposer() *cobra.Command {
 	}
 
 	cmd.AddCommand(newCmdAndroidGuiISurfaceComposer_BootFinished())
+	cmd.AddCommand(newCmdAndroidGuiISurfaceComposer_CreateDisplayEventConnection())
 	cmd.AddCommand(newCmdAndroidGuiISurfaceComposer_CreateConnection())
 	cmd.AddCommand(newCmdAndroidGuiISurfaceComposer_CreateDisplay())
 	cmd.AddCommand(newCmdAndroidGuiISurfaceComposer_DestroyDisplay())
@@ -659,6 +659,76 @@ func newCmdAndroidGuiISurfaceComposer_BootFinished() *cobra.Command {
 	}
 
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidGuiISurfaceComposer_CreateDisplayEventConnection() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "create-display-event-connection",
+		Short: "Call CreateDisplayEventConnection(vsyncSource ISurfaceComposerVsyncSource, eventRegistration ISurfaceComposerEventRegistration, layerHandle binder.IBinder) -> IDisplayEventConnection",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.gui.ISurfaceComposer")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := gui.NewSurfaceComposerProxy(svc)
+
+			flagVsyncSourceRaw, err := cmd.Flags().GetInt32("vsyncSource")
+			if err != nil {
+				return fmt.Errorf("reading flag vsyncSource: %w", err)
+			}
+			flagVsyncSource := gui.ISurfaceComposerVsyncSource(flagVsyncSourceRaw)
+
+			flagEventRegistrationRaw, err := cmd.Flags().GetInt32("eventRegistration")
+			if err != nil {
+				return fmt.Errorf("reading flag eventRegistration: %w", err)
+			}
+			flagEventRegistration := gui.ISurfaceComposerEventRegistration(flagEventRegistrationRaw)
+
+			flagLayerHandleName, err := cmd.Flags().GetString("layerHandle")
+			if err != nil {
+				return fmt.Errorf("reading flag layerHandle: %w", err)
+			}
+			flagLayerHandle, err := conn.GetService(ctx, flagLayerHandleName)
+			if err != nil {
+				return fmt.Errorf("resolving binder %q: %w", flagLayerHandleName, err)
+			}
+
+			result, err := svcProxy.CreateDisplayEventConnection(ctx, flagVsyncSource, flagEventRegistration, flagLayerHandle)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("vsyncSource", 0, "vsyncSource (ISurfaceComposerVsyncSource enum)")
+	_ = cmd.MarkFlagRequired("vsyncSource")
+	cmd.Flags().Int32("eventRegistration", 0, "eventRegistration (ISurfaceComposerEventRegistration enum)")
+	_ = cmd.MarkFlagRequired("eventRegistration")
+	cmd.Flags().String("layerHandle", "", "layerHandle (service name)")
+	_ = cmd.MarkFlagRequired("layerHandle")
 
 	return cmd
 }
@@ -1626,6 +1696,8 @@ func newCmdAndroidGuiISurfaceComposer_SetHdrConversionStrategy() *cobra.Command 
 			svcProxy := gui.NewSurfaceComposerProxy(svc)
 
 			var flagHdrConversionStrategy gui.HdrConversionStrategy
+			_hdrConversionStrategy_tag, _ := cmd.Flags().GetInt32("hdrConversionStrategy-tag")
+			flagHdrConversionStrategy.Tag = gui.HdrConversionStrategyTag(_hdrConversionStrategy_tag)
 			flagHdrConversionStrategy.Passthrough, _ = cmd.Flags().GetBool("hdrConversionStrategy-passthrough")
 			if _hdrConversionStrategy_auto_allowed_hdr_types, _ := cmd.Flags().GetString("hdrConversionStrategy-auto-allowed-hdr-types"); _hdrConversionStrategy_auto_allowed_hdr_types != "" {
 				for _, _s := range strings.Split(_hdrConversionStrategy_auto_allowed_hdr_types, ",") {
@@ -1651,6 +1723,7 @@ func newCmdAndroidGuiISurfaceComposer_SetHdrConversionStrategy() *cobra.Command 
 	}
 
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("hdrConversionStrategy-tag", 0, "hdrConversionStrategy.Tag (enum)")
 	cmd.Flags().Bool("hdrConversionStrategy-passthrough", false, "hdrConversionStrategy.Passthrough (bool)")
 	cmd.Flags().String("hdrConversionStrategy-auto-allowed-hdr-types", "", "hdrConversionStrategy.AutoAllowedHdrTypes (comma-separated int32)")
 	cmd.Flags().Int32("hdrConversionStrategy-force-hdr-conversion", 0, "hdrConversionStrategy.ForceHdrConversion (int32)")
@@ -3029,16 +3102,14 @@ func newCmdAndroidGuiISurfaceComposer_SetDesiredDisplayModeSpecs() *cobra.Comman
 			var flagSpecs gui.DisplayModeSpecs
 			flagSpecs.DefaultMode, _ = cmd.Flags().GetInt32("specs-default-mode")
 			flagSpecs.AllowGroupSwitching, _ = cmd.Flags().GetBool("specs-allow-group-switching")
-			if _specs_primary_ranges, _ := cmd.Flags().GetString("specs-primary-ranges"); _specs_primary_ranges != "" {
-				if _err := json.Unmarshal([]byte(_specs_primary_ranges), &flagSpecs.PrimaryRanges); _err != nil {
-					return fmt.Errorf("invalid JSON for specs-primary-ranges: %w", _err)
-				}
-			}
-			if _specs_app_request_ranges, _ := cmd.Flags().GetString("specs-app-request-ranges"); _specs_app_request_ranges != "" {
-				if _err := json.Unmarshal([]byte(_specs_app_request_ranges), &flagSpecs.AppRequestRanges); _err != nil {
-					return fmt.Errorf("invalid JSON for specs-app-request-ranges: %w", _err)
-				}
-			}
+			flagSpecs.PrimaryRanges.Physical.Min, _ = cmd.Flags().GetFloat32("specs-primary-ranges-physical-min")
+			flagSpecs.PrimaryRanges.Physical.Max, _ = cmd.Flags().GetFloat32("specs-primary-ranges-physical-max")
+			flagSpecs.PrimaryRanges.Render.Min, _ = cmd.Flags().GetFloat32("specs-primary-ranges-render-min")
+			flagSpecs.PrimaryRanges.Render.Max, _ = cmd.Flags().GetFloat32("specs-primary-ranges-render-max")
+			flagSpecs.AppRequestRanges.Physical.Min, _ = cmd.Flags().GetFloat32("specs-app-request-ranges-physical-min")
+			flagSpecs.AppRequestRanges.Physical.Max, _ = cmd.Flags().GetFloat32("specs-app-request-ranges-physical-max")
+			flagSpecs.AppRequestRanges.Render.Min, _ = cmd.Flags().GetFloat32("specs-app-request-ranges-render-min")
+			flagSpecs.AppRequestRanges.Render.Max, _ = cmd.Flags().GetFloat32("specs-app-request-ranges-render-max")
 
 			err = svcProxy.SetDesiredDisplayModeSpecs(ctx, flagDisplayToken, flagSpecs)
 			if err != nil {
@@ -3057,8 +3128,14 @@ func newCmdAndroidGuiISurfaceComposer_SetDesiredDisplayModeSpecs() *cobra.Comman
 	_ = cmd.MarkFlagRequired("displayToken")
 	cmd.Flags().Int32("specs-default-mode", 0, "specs.DefaultMode (int32)")
 	cmd.Flags().Bool("specs-allow-group-switching", false, "specs.AllowGroupSwitching (bool)")
-	cmd.Flags().String("specs-primary-ranges", "", "specs.PrimaryRanges (JSON)")
-	cmd.Flags().String("specs-app-request-ranges", "", "specs.AppRequestRanges (JSON)")
+	cmd.Flags().Float32("specs-primary-ranges-physical-min", 0, "specs-primary-ranges-physical.Min (float32)")
+	cmd.Flags().Float32("specs-primary-ranges-physical-max", 0, "specs-primary-ranges-physical.Max (float32)")
+	cmd.Flags().Float32("specs-primary-ranges-render-min", 0, "specs-primary-ranges-render.Min (float32)")
+	cmd.Flags().Float32("specs-primary-ranges-render-max", 0, "specs-primary-ranges-render.Max (float32)")
+	cmd.Flags().Float32("specs-app-request-ranges-physical-min", 0, "specs-app-request-ranges-physical.Min (float32)")
+	cmd.Flags().Float32("specs-app-request-ranges-physical-max", 0, "specs-app-request-ranges-physical.Max (float32)")
+	cmd.Flags().Float32("specs-app-request-ranges-render-min", 0, "specs-app-request-ranges-render.Min (float32)")
+	cmd.Flags().Float32("specs-app-request-ranges-render-max", 0, "specs-app-request-ranges-render.Max (float32)")
 
 	return cmd
 }

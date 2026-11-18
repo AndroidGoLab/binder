@@ -13,56 +13,92 @@ interfaces:
             - name: functions
               type:
                 name: long
+                binding:
+                    canonical: long
               direction: in
             - name: callback
               type:
                 name: IUsbGadgetCallback
+                binding:
+                    canonical: android.hardware.usb.gadget.IUsbGadgetCallback
+                    package: android.hardware.usb.gadget
+                    type: IUsbGadgetCallback
               direction: in
             - name: timeoutMs
               type:
                 name: long
+                binding:
+                    canonical: long
               direction: in
             - name: transactionId
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getCurrentUsbFunctions
           transaction_code_offset: 1
           params:
             - name: callback
               type:
                 name: IUsbGadgetCallback
+                binding:
+                    canonical: android.hardware.usb.gadget.IUsbGadgetCallback
+                    package: android.hardware.usb.gadget
+                    type: IUsbGadgetCallback
               direction: in
             - name: transactionId
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getUsbSpeed
           transaction_code_offset: 2
           params:
             - name: callback
               type:
                 name: IUsbGadgetCallback
+                binding:
+                    canonical: android.hardware.usb.gadget.IUsbGadgetCallback
+                    package: android.hardware.usb.gadget
+                    type: IUsbGadgetCallback
               direction: in
             - name: transactionId
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: reset
           transaction_code_offset: 3
           params:
             - name: callback
               type:
                 name: IUsbGadgetCallback
+                binding:
+                    canonical: android.hardware.usb.gadget.IUsbGadgetCallback
+                    package: android.hardware.usb.gadget
+                    type: IUsbGadgetCallback
               direction: in
             - name: transactionId
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
     - name: IUsbGadgetCallback
@@ -75,56 +111,92 @@ interfaces:
             - name: functions
               type:
                 name: long
+                binding:
+                    canonical: long
               direction: in
             - name: status
               type:
                 name: Status
+                binding:
+                    canonical: android.hardware.usb.gadget.Status
+                    package: android.hardware.usb.gadget
+                    type: Status
               direction: in
             - name: transactionId
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getCurrentUsbFunctionsCb
           transaction_code_offset: 1
           params:
             - name: functions
               type:
                 name: long
+                binding:
+                    canonical: long
               direction: in
             - name: status
               type:
                 name: Status
+                binding:
+                    canonical: android.hardware.usb.gadget.Status
+                    package: android.hardware.usb.gadget
+                    type: Status
               direction: in
             - name: transactionId
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getUsbSpeedCb
           transaction_code_offset: 2
           params:
             - name: speed
               type:
                 name: UsbSpeed
+                binding:
+                    canonical: android.hardware.usb.gadget.UsbSpeed
+                    package: android.hardware.usb.gadget
+                    type: UsbSpeed
               direction: in
             - name: transactionId
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: resetCb
           transaction_code_offset: 3
           params:
             - name: status
               type:
                 name: Status
+                binding:
+                    canonical: android.hardware.usb.gadget.Status
+                    package: android.hardware.usb.gadget
+                    type: Status
               direction: in
             - name: transactionId
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
 parcelables:

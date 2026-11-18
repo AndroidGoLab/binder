@@ -64,6 +64,10 @@ func (p *ExternalStorageServiceProxy) StartSession(
 	callback os.RemoteCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIExternalStorageService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIExternalStorageService, MethodIExternalStorageServiceStartSession)
@@ -82,7 +86,7 @@ func (p *ExternalStorageServiceProxy) StartSession(
 		_data.WriteString16(upperPath)
 		_data.WriteString16(lowerPath)
 		_data.WriteInt32(1)
-		if _err := callback.MarshalParcel(_data); _err != nil {
+		if _err := callback.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -101,7 +105,7 @@ func (p *ExternalStorageServiceProxy) StartSession(
 				_data.WriteString16(lowerPath)
 			case 5:
 				_data.WriteInt32(1)
-				if _err := callback.MarshalParcel(_data); _err != nil {
+				if _err := callback.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -123,6 +127,10 @@ func (p *ExternalStorageServiceProxy) EndSession(
 	callback os.RemoteCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIExternalStorageService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIExternalStorageService, MethodIExternalStorageServiceEndSession)
@@ -133,7 +141,7 @@ func (p *ExternalStorageServiceProxy) EndSession(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(sessionId)
 		_data.WriteInt32(1)
-		if _err := callback.MarshalParcel(_data); _err != nil {
+		if _err := callback.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -144,7 +152,7 @@ func (p *ExternalStorageServiceProxy) EndSession(
 				_data.WriteString16(sessionId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := callback.MarshalParcel(_data); _err != nil {
+				if _err := callback.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -167,6 +175,10 @@ func (p *ExternalStorageServiceProxy) NotifyVolumeStateChanged(
 	callback os.RemoteCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIExternalStorageService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIExternalStorageService, MethodIExternalStorageServiceNotifyVolumeStateChanged)
@@ -178,11 +190,11 @@ func (p *ExternalStorageServiceProxy) NotifyVolumeStateChanged(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(sessionId)
 		_data.WriteInt32(1)
-		if _err := vol.MarshalParcel(_data); _err != nil {
+		if _err := vol.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := callback.MarshalParcel(_data); _err != nil {
+		if _err := callback.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -193,12 +205,12 @@ func (p *ExternalStorageServiceProxy) NotifyVolumeStateChanged(
 				_data.WriteString16(sessionId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := vol.MarshalParcel(_data); _err != nil {
+				if _err := vol.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
 				_data.WriteInt32(1)
-				if _err := callback.MarshalParcel(_data); _err != nil {
+				if _err := callback.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -222,6 +234,10 @@ func (p *ExternalStorageServiceProxy) FreeCache(
 	callback os.RemoteCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIExternalStorageService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIExternalStorageService, MethodIExternalStorageServiceFreeCache)
@@ -236,7 +252,7 @@ func (p *ExternalStorageServiceProxy) FreeCache(
 		_data.WriteString16(volumeUuid)
 		_data.WriteInt64(bytes)
 		_data.WriteInt32(1)
-		if _err := callback.MarshalParcel(_data); _err != nil {
+		if _err := callback.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -251,7 +267,7 @@ func (p *ExternalStorageServiceProxy) FreeCache(
 				_data.WriteInt64(bytes)
 			case 3:
 				_data.WriteInt32(1)
-				if _err := callback.MarshalParcel(_data); _err != nil {
+				if _err := callback.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}

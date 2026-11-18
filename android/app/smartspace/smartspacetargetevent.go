@@ -1,6 +1,7 @@
 package smartspace
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,11 +16,12 @@ type SmartspaceTargetEvent struct {
 var _ parcel.Parcelable = (*SmartspaceTargetEvent)(nil)
 
 func (s *SmartspaceTargetEvent) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	if s.SmartspaceTarget != nil {
 		p.WriteInt32(1)
-		if _err := s.SmartspaceTarget.MarshalParcel(p); _err != nil {
+		if _err := s.SmartspaceTarget.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {

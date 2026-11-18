@@ -13,33 +13,55 @@ interfaces:
             - name: mediaListener
               type:
                 name: IImsMediaListener
+                binding:
+                    canonical: android.hardware.radio.ims.media.IImsMediaListener
+                    package: android.hardware.radio.ims.media
+                    type: IImsMediaListener
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: openSession
           transaction_code_offset: 1
           params:
             - name: sessionId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: localEndPoint
               type:
                 name: LocalEndPoint
+                binding:
+                    canonical: android.hardware.radio.ims.media.LocalEndPoint
+                    package: android.hardware.radio.ims.media
+                    type: LocalEndPoint
               direction: in
             - name: config
               type:
                 name: RtpConfig
+                binding:
+                    canonical: android.hardware.radio.ims.media.RtpConfig
+                    package: android.hardware.radio.ims.media
+                    type: RtpConfig
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: closeSession
           transaction_code_offset: 2
           params:
             - name: sessionId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
     - name: IImsMediaListener
@@ -52,30 +74,50 @@ interfaces:
             - name: sessionId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: session
               type:
                 name: IImsMediaSession
+                binding:
+                    canonical: android.hardware.radio.ims.media.IImsMediaSession
+                    package: android.hardware.radio.ims.media
+                    type: IImsMediaSession
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onOpenSessionFailure
           transaction_code_offset: 1
           params:
             - name: sessionId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: error
               type:
                 name: RtpError
+                binding:
+                    canonical: android.hardware.radio.ims.media.RtpError
+                    package: android.hardware.radio.ims.media
+                    type: RtpError
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onSessionClosed
           transaction_code_offset: 2
           params:
             - name: sessionId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
     - name: IImsMediaSession
@@ -88,79 +130,125 @@ interfaces:
             - name: sessionListener
               type:
                 name: IImsMediaSessionListener
+                binding:
+                    canonical: android.hardware.radio.ims.media.IImsMediaSessionListener
+                    package: android.hardware.radio.ims.media
+                    type: IImsMediaSessionListener
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: modifySession
           transaction_code_offset: 1
           params:
             - name: config
               type:
                 name: RtpConfig
+                binding:
+                    canonical: android.hardware.radio.ims.media.RtpConfig
+                    package: android.hardware.radio.ims.media
+                    type: RtpConfig
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: sendDtmf
           transaction_code_offset: 2
           params:
             - name: dtmfDigit
               type:
                 name: char
+                binding:
+                    canonical: char
             - name: duration
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: startDtmf
           transaction_code_offset: 3
           params:
             - name: dtmfDigit
               type:
                 name: char
+                binding:
+                    canonical: char
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: stopDtmf
           transaction_code_offset: 4
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: sendHeaderExtension
           transaction_code_offset: 5
           params:
             - name: extensions
               type:
                 name: List
+                binding:
+                    canonical: List
                 type_args:
                     - name: RtpHeaderExtension
+                      binding:
+                        canonical: android.hardware.radio.ims.media.RtpHeaderExtension
+                        package: android.hardware.radio.ims.media
+                        type: RtpHeaderExtension
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setMediaQualityThreshold
           transaction_code_offset: 6
           params:
             - name: threshold
               type:
                 name: MediaQualityThreshold
+                binding:
+                    canonical: android.hardware.radio.ims.media.MediaQualityThreshold
+                    package: android.hardware.radio.ims.media
+                    type: MediaQualityThreshold
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: requestRtpReceptionStats
           transaction_code_offset: 7
           params:
             - name: intervalMs
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: adjustDelay
           transaction_code_offset: 8
           params:
             - name: delayMs
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
     - name: IImsMediaSessionListener
@@ -173,79 +261,133 @@ interfaces:
             - name: config
               type:
                 name: RtpConfig
+                binding:
+                    canonical: android.hardware.radio.ims.media.RtpConfig
+                    package: android.hardware.radio.ims.media
+                    type: RtpConfig
               direction: in
             - name: error
               type:
                 name: RtpError
+                binding:
+                    canonical: android.hardware.radio.ims.media.RtpError
+                    package: android.hardware.radio.ims.media
+                    type: RtpError
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onFirstMediaPacketReceived
           transaction_code_offset: 1
           params:
             - name: config
               type:
                 name: RtpConfig
+                binding:
+                    canonical: android.hardware.radio.ims.media.RtpConfig
+                    package: android.hardware.radio.ims.media
+                    type: RtpConfig
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onHeaderExtensionReceived
           transaction_code_offset: 2
           params:
             - name: extensions
               type:
                 name: List
+                binding:
+                    canonical: List
                 type_args:
                     - name: RtpHeaderExtension
+                      binding:
+                        canonical: android.hardware.radio.ims.media.RtpHeaderExtension
+                        package: android.hardware.radio.ims.media
+                        type: RtpHeaderExtension
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: notifyMediaQualityStatus
           transaction_code_offset: 3
           params:
             - name: quality
               type:
                 name: MediaQualityStatus
+                binding:
+                    canonical: android.hardware.radio.ims.media.MediaQualityStatus
+                    package: android.hardware.radio.ims.media
+                    type: MediaQualityStatus
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: triggerAnbrQuery
           transaction_code_offset: 4
           params:
             - name: config
               type:
                 name: RtpConfig
+                binding:
+                    canonical: android.hardware.radio.ims.media.RtpConfig
+                    package: android.hardware.radio.ims.media
+                    type: RtpConfig
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onDtmfReceived
           transaction_code_offset: 5
           params:
             - name: dtmfDigit
               type:
                 name: char
+                binding:
+                    canonical: char
             - name: durationMs
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onCallQualityChanged
           transaction_code_offset: 6
           params:
             - name: callQuality
               type:
                 name: CallQuality
+                binding:
+                    canonical: android.hardware.radio.ims.media.CallQuality
+                    package: android.hardware.radio.ims.media
+                    type: CallQuality
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: notifyRtpReceptionStats
           transaction_code_offset: 7
           params:
             - name: stats
               type:
                 name: RtpReceptionStats
+                binding:
+                    canonical: android.hardware.radio.ims.media.RtpReceptionStats
+                    package: android.hardware.radio.ims.media
+                    type: RtpReceptionStats
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
 parcelables:
@@ -254,12 +396,20 @@ parcelables:
         - name: amrMode
           type:
             name: AmrMode
+            binding:
+                canonical: android.hardware.radio.ims.media.AmrMode
+                package: android.hardware.radio.ims.media
+                type: AmrMode
         - name: octetAligned
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: maxRedundancyMillis
           type:
             name: int
+            binding:
+                canonical: int
       annotations:
         - VintfStability
         - JavaDerive
@@ -268,9 +418,17 @@ parcelables:
         - name: anbrUplinkMode
           type:
             name: CodecMode
+            binding:
+                canonical: android.hardware.radio.ims.media.CodecMode
+                package: android.hardware.radio.ims.media
+                type: CodecMode
         - name: anbrDownlinkMode
           type:
             name: CodecMode
+            binding:
+                canonical: android.hardware.radio.ims.media.CodecMode
+                package: android.hardware.radio.ims.media
+                type: CodecMode
       annotations:
         - VintfStability
         - JavaDerive
@@ -279,66 +437,108 @@ parcelables:
         - name: downlinkCallQualityLevel
           type:
             name: int
+            binding:
+                canonical: int
         - name: uplinkCallQualityLevel
           type:
             name: int
+            binding:
+                canonical: int
         - name: callDuration
           type:
             name: int
+            binding:
+                canonical: int
         - name: numRtpPacketsTransmitted
           type:
             name: int
+            binding:
+                canonical: int
         - name: numRtpPacketsReceived
           type:
             name: int
+            binding:
+                canonical: int
         - name: numRtpPacketsTransmittedLost
           type:
             name: int
+            binding:
+                canonical: int
         - name: numRtpPacketsNotReceived
           type:
             name: int
+            binding:
+                canonical: int
         - name: averageRelativeJitter
           type:
             name: int
+            binding:
+                canonical: int
         - name: maxRelativeJitter
           type:
             name: int
+            binding:
+                canonical: int
         - name: averageRoundTripTime
           type:
             name: int
+            binding:
+                canonical: int
         - name: codecType
           type:
             name: int
+            binding:
+                canonical: int
         - name: rtpInactivityDetected
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: rxSilenceDetected
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: txSilenceDetected
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: numVoiceFrames
           type:
             name: int
+            binding:
+                canonical: int
         - name: numNoDataFrames
           type:
             name: int
+            binding:
+                canonical: int
         - name: numDroppedRtpPackets
           type:
             name: int
+            binding:
+                canonical: int
         - name: minPlayoutDelayMillis
           type:
             name: long
+            binding:
+                canonical: long
         - name: maxPlayoutDelayMillis
           type:
             name: long
+            binding:
+                canonical: long
         - name: numRtpSidPacketsReceived
           type:
             name: int
+            binding:
+                canonical: int
         - name: numRtpDuplicatePackets
           type:
             name: int
+            binding:
+                canonical: int
       annotations:
         - VintfStability
         - JavaDerive
@@ -347,21 +547,37 @@ parcelables:
         - name: codecType
           type:
             name: CodecType
+            binding:
+                canonical: android.hardware.radio.ims.media.CodecType
+                package: android.hardware.radio.ims.media
+                type: CodecType
         - name: rxPayloadTypeNumber
           type:
             name: byte
+            binding:
+                canonical: byte
         - name: txPayloadTypeNumber
           type:
             name: byte
+            binding:
+                canonical: byte
         - name: samplingRateKHz
           type:
             name: byte
+            binding:
+                canonical: byte
         - name: dtxEnabled
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: codecSpecificParams
           type:
             name: CodecSpecificParams
+            binding:
+                canonical: android.hardware.radio.ims.media.CodecSpecificParams
+                package: android.hardware.radio.ims.media
+                type: CodecSpecificParams
       annotations:
         - VintfStability
         - JavaDerive
@@ -370,12 +586,18 @@ parcelables:
         - name: rxPayloadTypeNumber
           type:
             name: byte
+            binding:
+                canonical: byte
         - name: txPayloadTypeNumber
           type:
             name: byte
+            binding:
+                canonical: byte
         - name: samplingRateKHz
           type:
             name: byte
+            binding:
+                canonical: byte
       annotations:
         - VintfStability
         - JavaDerive
@@ -384,21 +606,37 @@ parcelables:
         - name: bandwidth
           type:
             name: EvsBandwidth
+            binding:
+                canonical: android.hardware.radio.ims.media.EvsBandwidth
+                package: android.hardware.radio.ims.media
+                type: EvsBandwidth
         - name: evsMode
           type:
             name: EvsMode
+            binding:
+                canonical: android.hardware.radio.ims.media.EvsMode
+                package: android.hardware.radio.ims.media
+                type: EvsMode
         - name: channelAwareMode
           type:
             name: byte
+            binding:
+                canonical: byte
         - name: useHeaderFullOnly
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: useEvsModeSwitch
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: codecModeRequest
           type:
             name: byte
+            binding:
+                canonical: byte
       annotations:
         - VintfStability
         - JavaDerive
@@ -407,12 +645,18 @@ parcelables:
         - name: rtpFd
           type:
             name: ParcelFileDescriptor
+            binding:
+                canonical: ParcelFileDescriptor
         - name: rtcpFd
           type:
             name: ParcelFileDescriptor
+            binding:
+                canonical: ParcelFileDescriptor
         - name: modemId
           type:
             name: int
+            binding:
+                canonical: int
       annotations:
         - VintfStability
         - JavaDerive
@@ -421,15 +665,23 @@ parcelables:
         - name: rtpInactivityTimeMillis
           type:
             name: int
+            binding:
+                canonical: int
         - name: rtcpInactivityTimeMillis
           type:
             name: int
+            binding:
+                canonical: int
         - name: rtpPacketLossRate
           type:
             name: int
+            binding:
+                canonical: int
         - name: rtpJitterMillis
           type:
             name: int
+            binding:
+                canonical: int
       annotations:
         - VintfStability
         - JavaDerive
@@ -438,27 +690,41 @@ parcelables:
         - name: rtpInactivityTimerMillis
           type:
             name: int
+            binding:
+                canonical: int
             is_array: true
         - name: rtcpInactivityTimerMillis
           type:
             name: int
+            binding:
+                canonical: int
         - name: rtpPacketLossDurationMillis
           type:
             name: int
+            binding:
+                canonical: int
         - name: rtpHysteresisTimeInMillis
           type:
             name: int
+            binding:
+                canonical: int
         - name: rtpPacketLossRate
           type:
             name: int
+            binding:
+                canonical: int
             is_array: true
         - name: rtpJitterMillis
           type:
             name: int
+            binding:
+                canonical: int
             is_array: true
         - name: notifyCurrentStatus
           type:
             name: boolean
+            binding:
+                canonical: boolean
       annotations:
         - VintfStability
         - JavaDerive
@@ -467,15 +733,23 @@ parcelables:
         - name: canonicalName
           type:
             name: String
+            binding:
+                canonical: String
         - name: transmitPort
           type:
             name: int
+            binding:
+                canonical: int
         - name: transmitIntervalSec
           type:
             name: int
+            binding:
+                canonical: int
         - name: rtcpXrBlocks
           type:
             name: int
+            binding:
+                canonical: int
       annotations:
         - VintfStability
         - JavaDerive
@@ -484,9 +758,13 @@ parcelables:
         - name: ipAddress
           type:
             name: String
+            binding:
+                canonical: String
         - name: portNumber
           type:
             name: int
+            binding:
+                canonical: int
       annotations:
         - VintfStability
         - JavaDerive
@@ -495,21 +773,43 @@ parcelables:
         - name: direction
           type:
             name: int
+            binding:
+                canonical: int
         - name: accessNetwork
           type:
             name: AccessNetwork
+            binding:
+                canonical: android.hardware.radio.AccessNetwork
+                package: android.hardware.radio
+                type: AccessNetwork
         - name: remoteAddress
           type:
             name: RtpAddress
+            binding:
+                canonical: android.hardware.radio.ims.media.RtpAddress
+                package: android.hardware.radio.ims.media
+                type: RtpAddress
         - name: sessionParams
           type:
             name: RtpSessionParams
+            binding:
+                canonical: android.hardware.radio.ims.media.RtpSessionParams
+                package: android.hardware.radio.ims.media
+                type: RtpSessionParams
         - name: rtcpConfig
           type:
             name: RtcpConfig
+            binding:
+                canonical: android.hardware.radio.ims.media.RtcpConfig
+                package: android.hardware.radio.ims.media
+                type: RtcpConfig
         - name: anbrModeParams
           type:
             name: AnbrMode
+            binding:
+                canonical: android.hardware.radio.ims.media.AnbrMode
+                package: android.hardware.radio.ims.media
+                type: AnbrMode
       annotations:
         - VintfStability
         - JavaDerive
@@ -518,9 +818,13 @@ parcelables:
         - name: localId
           type:
             name: int
+            binding:
+                canonical: int
         - name: data
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
       annotations:
         - VintfStability
@@ -530,18 +834,28 @@ parcelables:
         - name: rtpTimestamp
           type:
             name: int
+            binding:
+                canonical: int
         - name: rtcpSrTimestamp
           type:
             name: int
+            binding:
+                canonical: int
         - name: rtcpSrNtpTimestamp
           type:
             name: long
+            binding:
+                canonical: long
         - name: jitterBufferMs
           type:
             name: int
+            binding:
+                canonical: int
         - name: roundTripTimeMs
           type:
             name: int
+            binding:
+                canonical: int
       annotations:
         - VintfStability
     - name: RtpSessionParams
@@ -549,18 +863,32 @@ parcelables:
         - name: pTimeMillis
           type:
             name: byte
+            binding:
+                canonical: byte
         - name: maxPtimeMillis
           type:
             name: int
+            binding:
+                canonical: int
         - name: dscp
           type:
             name: byte
+            binding:
+                canonical: byte
         - name: dtmfParams
           type:
             name: DtmfParams
+            binding:
+                canonical: android.hardware.radio.ims.media.DtmfParams
+                package: android.hardware.radio.ims.media
+                type: DtmfParams
         - name: codecParams
           type:
             name: CodecParams
+            binding:
+                canonical: android.hardware.radio.ims.media.CodecParams
+                package: android.hardware.radio.ims.media
+                type: CodecParams
       annotations:
         - VintfStability
         - JavaDerive
@@ -590,6 +918,22 @@ enums:
         - VintfStability
         - Backing
         - JavaDerive
+    - name: CodecMode.Tag
+      backing_type: int
+      values:
+        - name: noinit
+          value: ""
+        - name: amr
+          value: ""
+        - name: evs
+          value: ""
+    - name: CodecSpecificParams.Tag
+      backing_type: int
+      values:
+        - name: amr
+          value: ""
+        - name: evs
+          value: ""
     - name: CodecType
       backing_type: int
       values:
@@ -740,12 +1084,24 @@ unions:
         - name: noinit
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: amr
           type:
             name: AmrMode
+            binding:
+                canonical: android.hardware.radio.ims.media.AmrMode
+                package: android.hardware.radio.ims.media
+                type: AmrMode
         - name: evs
           type:
             name: EvsMode
+            binding:
+                canonical: android.hardware.radio.ims.media.EvsMode
+                package: android.hardware.radio.ims.media
+                type: EvsMode
+      nested_types:
+        - CodecMode.Tag
       annotations:
         - VintfStability
         - JavaDerive
@@ -754,9 +1110,19 @@ unions:
         - name: amr
           type:
             name: AmrParams
+            binding:
+                canonical: android.hardware.radio.ims.media.AmrParams
+                package: android.hardware.radio.ims.media
+                type: AmrParams
         - name: evs
           type:
             name: EvsParams
+            binding:
+                canonical: android.hardware.radio.ims.media.EvsParams
+                package: android.hardware.radio.ims.media
+                type: EvsParams
+      nested_types:
+        - CodecSpecificParams.Tag
       annotations:
         - VintfStability
         - JavaDerive

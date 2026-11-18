@@ -45,6 +45,10 @@ func (p *InputFlingerRustIInputFlingerRustBootstrapCallbackProxy) OnProvideInput
 	inputFlingerRust IInputFlingerRust,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInputFlingerRustIInputFlingerRustBootstrapCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputFlingerRustIInputFlingerRustBootstrapCallback, MethodIInputFlingerRustIInputFlingerRustBootstrapCallbackOnProvideInputFlingerRust)
@@ -52,13 +56,17 @@ func (p *InputFlingerRustIInputFlingerRustBootstrapCallbackProxy) OnProvideInput
 		"Lcom/android/server/inputflinger/IInputFlingerRust;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, inputFlingerRust.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(inputFlingerRust), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, inputFlingerRust.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(inputFlingerRust), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -73,6 +81,11 @@ func (p *InputFlingerRustIInputFlingerRustBootstrapCallbackProxy) OnProvideInput
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -107,19 +120,32 @@ func (s *InputFlingerRustIInputFlingerRustBootstrapCallbackStub) OnTransaction(
 	case TransactionIInputFlingerRustIInputFlingerRustBootstrapCallbackOnProvideInputFlingerRust:
 		var _arg_inputFlingerRust IInputFlingerRust
 		{
-			_inputFlingerRustHandle, _err := _data.ReadStrongBinder()
+			_inputFlingerRustBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_inputFlingerRust = NewInputFlingerRustProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _inputFlingerRustHandle))
+			if _inputFlingerRustBinder != nil {
+				_arg_inputFlingerRust = NewInputFlingerRustProxy(_inputFlingerRustBinder)
+			}
 		}
 		_err := s.Impl.OnProvideInputFlingerRust(ctx, _arg_inputFlingerRust)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

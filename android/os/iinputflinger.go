@@ -53,6 +53,10 @@ func (p *InputFlingerProxy) CreateInputChannel(
 ) (InputChannelCore, error) {
 	var _result InputChannelCore
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInputFlinger)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputFlinger, MethodIInputFlingerCreateInputChannel)
@@ -81,6 +85,11 @@ func (p *InputFlingerProxy) CreateInputChannel(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -95,6 +104,7 @@ func (p *InputFlingerProxy) CreateInputChannel(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -103,6 +113,10 @@ func (p *InputFlingerProxy) RemoveInputChannel(
 	connectionToken binder.IBinder,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInputFlinger)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputFlinger, MethodIInputFlingerRemoveInputChannel)
@@ -110,13 +124,17 @@ func (p *InputFlingerProxy) RemoveInputChannel(
 		"Landroid/os/IBinder;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, connectionToken, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, connectionToken, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, connectionToken, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, connectionToken, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -131,6 +149,11 @@ func (p *InputFlingerProxy) RemoveInputChannel(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -144,6 +167,10 @@ func (p *InputFlingerProxy) SetFocusedWindow(
 	request gui.FocusRequest,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInputFlinger)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputFlinger, MethodIInputFlingerSetFocusedWindow)
@@ -152,7 +179,7 @@ func (p *InputFlingerProxy) SetFocusedWindow(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := request.MarshalParcel(_data); _err != nil {
+		if _err := request.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -161,7 +188,7 @@ func (p *InputFlingerProxy) SetFocusedWindow(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := request.MarshalParcel(_data); _err != nil {
+				if _err := request.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -207,32 +234,54 @@ func (s *InputFlingerStub) OnTransaction(
 		}
 		_result, _err := s.Impl.CreateInputChannel(ctx, _arg_name)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIInputFlingerRemoveInputChannel:
 		var _arg_connectionToken binder.IBinder
 		{
-			_connectionTokenHandle, _err := _data.ReadStrongBinder()
+			_connectionTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_connectionToken = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _connectionTokenHandle)
+			_arg_connectionToken = _connectionTokenBinder
 		}
 		_err := s.Impl.RemoveInputChannel(ctx, _arg_connectionToken)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIInputFlingerSetFocusedWindow:
 		var _arg_request gui.FocusRequest

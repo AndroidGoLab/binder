@@ -1,6 +1,7 @@
 package data
 
 import (
+	"context"
 	radioData "github.com/AndroidGoLab/binder/android/hardware/radio/data"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -26,6 +27,7 @@ type DataCallResponse struct {
 var _ parcel.Parcelable = (*DataCallResponse)(nil)
 
 func (s *DataCallResponse) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.Cause)
@@ -47,7 +49,7 @@ func (s *DataCallResponse) MarshalParcel(
 	p.WriteInt32(-1) // null QosBearerSessions
 	if s.SliceInfo != nil {
 		p.WriteInt32(1)
-		if _err := s.SliceInfo.MarshalParcel(p); _err != nil {
+		if _err := s.SliceInfo.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {

@@ -1,6 +1,7 @@
 package interactive
 
 import (
+	"context"
 	content "github.com/AndroidGoLab/binder/android/content"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -15,9 +16,10 @@ type AppLinkInfo struct {
 var _ parcel.Parcelable = (*AppLinkInfo)(nil)
 
 func (s *AppLinkInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
-	if _err := s.ComponentName.MarshalParcel(p); _err != nil {
+	if _err := s.ComponentName.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteString16(s.UriString)

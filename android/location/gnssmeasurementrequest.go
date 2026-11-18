@@ -1,6 +1,7 @@
 package location
 
 import (
+	"context"
 	types "github.com/AndroidGoLab/binder/android/os/types"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -17,6 +18,7 @@ type GnssMeasurementRequest struct {
 var _ parcel.Parcelable = (*GnssMeasurementRequest)(nil)
 
 func (s *GnssMeasurementRequest) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteBool(s.FullTracking)
@@ -24,7 +26,7 @@ func (s *GnssMeasurementRequest) MarshalParcel(
 	p.WriteInt32(s.IntervalMillis)
 	if s.WorkSource != nil {
 		p.WriteInt32(1)
-		if _err := s.WorkSource.MarshalParcel(p); _err != nil {
+		if _err := s.WorkSource.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {

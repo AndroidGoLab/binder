@@ -12,55 +12,85 @@ interfaces:
             - name: callback
               type:
                 name: IAGnssCallback
+                binding:
+                    canonical: android.hardware.gnss.IAGnssCallback
+                    package: android.hardware.gnss
+                    type: IAGnssCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: dataConnClosed
           transaction_code_offset: 1
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: dataConnFailed
           transaction_code_offset: 2
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setServer
           transaction_code_offset: 3
           params:
             - name: type
               type:
                 name: AGnssType
+                binding:
+                    canonical: android.hardware.gnss.IAGnssCallback.AGnssType
+                    package: android.hardware.gnss
+                    type: IAGnssCallback.AGnssType
               direction: in
             - name: hostname
               type:
                 name: String
+                binding:
+                    canonical: String
                 annotations:
                     - utf8InCpp
               direction: in
             - name: port
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: dataConnOpen
           transaction_code_offset: 4
           params:
             - name: networkHandle
               type:
                 name: long
+                binding:
+                    canonical: long
               direction: in
             - name: apn
               type:
                 name: String
+                binding:
+                    canonical: String
                 annotations:
                     - utf8InCpp
               direction: in
             - name: apnIpType
               type:
                 name: ApnIpType
+                binding:
+                    canonical: android.hardware.gnss.IAGnss.ApnIpType
+                    package: android.hardware.gnss
+                    type: IAGnss.ApnIpType
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       nested_types:
         - IAGnss.ApnIpType
       annotations:
@@ -74,13 +104,23 @@ interfaces:
             - name: type
               type:
                 name: AGnssType
+                binding:
+                    canonical: android.hardware.gnss.IAGnssCallback.AGnssType
+                    package: android.hardware.gnss
+                    type: IAGnssCallback.AGnssType
               direction: in
             - name: status
               type:
                 name: AGnssStatusValue
+                binding:
+                    canonical: android.hardware.gnss.IAGnssCallback.AGnssStatusValue
+                    package: android.hardware.gnss
+                    type: IAGnssCallback.AGnssStatusValue
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       nested_types:
         - IAGnssCallback.AGnssType
         - IAGnssCallback.AGnssStatusValue
@@ -95,56 +135,88 @@ interfaces:
             - name: callback
               type:
                 name: IAGnssRilCallback
+                binding:
+                    canonical: android.hardware.gnss.IAGnssRilCallback
+                    package: android.hardware.gnss
+                    type: IAGnssRilCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setRefLocation
           transaction_code_offset: 1
           params:
             - name: agnssReflocation
               type:
                 name: AGnssRefLocation
+                binding:
+                    canonical: android.hardware.gnss.IAGnssRil.AGnssRefLocation
+                    package: android.hardware.gnss
+                    type: IAGnssRil.AGnssRefLocation
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setSetId
           transaction_code_offset: 2
           params:
             - name: type
               type:
                 name: SetIdType
+                binding:
+                    canonical: android.hardware.gnss.IAGnssRil.SetIdType
+                    package: android.hardware.gnss
+                    type: IAGnssRil.SetIdType
               direction: in
             - name: setid
               type:
                 name: String
+                binding:
+                    canonical: String
                 annotations:
                     - utf8InCpp
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: updateNetworkState
           transaction_code_offset: 3
           params:
             - name: attributes
               type:
                 name: NetworkAttributes
+                binding:
+                    canonical: android.hardware.gnss.IAGnssRil.NetworkAttributes
+                    package: android.hardware.gnss
+                    type: IAGnssRil.NetworkAttributes
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: injectNiSuplMessageData
           transaction_code_offset: 4
           params:
             - name: msgData
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: slotIndex
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       constants:
         - name: NETWORK_CAPABILITY_NOT_METERED
           type: int
@@ -169,13 +241,19 @@ interfaces:
             - name: setIdflag
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: requestRefLocCb
           transaction_code_offset: 1
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
     - name: IGnss
@@ -187,152 +265,256 @@ interfaces:
             - name: callback
               type:
                 name: IGnssCallback
+                binding:
+                    canonical: android.hardware.gnss.IGnssCallback
+                    package: android.hardware.gnss
+                    type: IGnssCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: close
           transaction_code_offset: 1
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getExtensionPsds
           transaction_code_offset: 2
           return_type:
             name: IGnssPsds
+            binding:
+                canonical: android.hardware.gnss.IGnssPsds
+                package: android.hardware.gnss
+                type: IGnssPsds
           annotations:
             - nullable
         - name: getExtensionGnssConfiguration
           transaction_code_offset: 3
           return_type:
             name: IGnssConfiguration
+            binding:
+                canonical: android.hardware.gnss.IGnssConfiguration
+                package: android.hardware.gnss
+                type: IGnssConfiguration
         - name: getExtensionGnssMeasurement
           transaction_code_offset: 4
           return_type:
             name: IGnssMeasurementInterface
+            binding:
+                canonical: android.hardware.gnss.IGnssMeasurementInterface
+                package: android.hardware.gnss
+                type: IGnssMeasurementInterface
         - name: getExtensionGnssPowerIndication
           transaction_code_offset: 5
           return_type:
             name: IGnssPowerIndication
+            binding:
+                canonical: android.hardware.gnss.IGnssPowerIndication
+                package: android.hardware.gnss
+                type: IGnssPowerIndication
         - name: getExtensionGnssBatching
           transaction_code_offset: 6
           return_type:
             name: IGnssBatching
+            binding:
+                canonical: android.hardware.gnss.IGnssBatching
+                package: android.hardware.gnss
+                type: IGnssBatching
           annotations:
             - nullable
         - name: getExtensionGnssGeofence
           transaction_code_offset: 7
           return_type:
             name: IGnssGeofence
+            binding:
+                canonical: android.hardware.gnss.IGnssGeofence
+                package: android.hardware.gnss
+                type: IGnssGeofence
           annotations:
             - nullable
         - name: getExtensionGnssNavigationMessage
           transaction_code_offset: 8
           return_type:
             name: IGnssNavigationMessageInterface
+            binding:
+                canonical: android.hardware.gnss.IGnssNavigationMessageInterface
+                package: android.hardware.gnss
+                type: IGnssNavigationMessageInterface
           annotations:
             - nullable
         - name: getExtensionAGnss
           transaction_code_offset: 9
           return_type:
             name: IAGnss
+            binding:
+                canonical: android.hardware.gnss.IAGnss
+                package: android.hardware.gnss
+                type: IAGnss
         - name: getExtensionAGnssRil
           transaction_code_offset: 10
           return_type:
             name: IAGnssRil
+            binding:
+                canonical: android.hardware.gnss.IAGnssRil
+                package: android.hardware.gnss
+                type: IAGnssRil
         - name: getExtensionGnssDebug
           transaction_code_offset: 11
           return_type:
             name: IGnssDebug
+            binding:
+                canonical: android.hardware.gnss.IGnssDebug
+                package: android.hardware.gnss
+                type: IGnssDebug
         - name: getExtensionGnssVisibilityControl
           transaction_code_offset: 12
           return_type:
             name: IGnssVisibilityControl
+            binding:
+                canonical: android.hardware.gnss.visibility_control.IGnssVisibilityControl
+                package: android.hardware.gnss.visibility_control
+                type: IGnssVisibilityControl
         - name: start
           transaction_code_offset: 13
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: stop
           transaction_code_offset: 14
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: injectTime
           transaction_code_offset: 15
           params:
             - name: timeMs
               type:
                 name: long
+                binding:
+                    canonical: long
               direction: in
             - name: timeReferenceMs
               type:
                 name: long
+                binding:
+                    canonical: long
               direction: in
             - name: uncertaintyMs
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: injectLocation
           transaction_code_offset: 16
           params:
             - name: location
               type:
                 name: GnssLocation
+                binding:
+                    canonical: android.hardware.gnss.GnssLocation
+                    package: android.hardware.gnss
+                    type: GnssLocation
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: injectBestLocation
           transaction_code_offset: 17
           params:
             - name: location
               type:
                 name: GnssLocation
+                binding:
+                    canonical: android.hardware.gnss.GnssLocation
+                    package: android.hardware.gnss
+                    type: GnssLocation
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: deleteAidingData
           transaction_code_offset: 18
           params:
             - name: aidingDataFlags
               type:
                 name: GnssAidingData
+                binding:
+                    canonical: android.hardware.gnss.IGnss.GnssAidingData
+                    package: android.hardware.gnss
+                    type: IGnss.GnssAidingData
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setPositionMode
           transaction_code_offset: 19
           params:
             - name: options
               type:
                 name: PositionModeOptions
+                binding:
+                    canonical: android.hardware.gnss.IGnss.PositionModeOptions
+                    package: android.hardware.gnss
+                    type: IGnss.PositionModeOptions
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getExtensionGnssAntennaInfo
           transaction_code_offset: 20
           return_type:
             name: IGnssAntennaInfo
+            binding:
+                canonical: android.hardware.gnss.IGnssAntennaInfo
+                package: android.hardware.gnss
+                type: IGnssAntennaInfo
         - name: getExtensionMeasurementCorrections
           transaction_code_offset: 21
           return_type:
             name: IMeasurementCorrectionsInterface
+            binding:
+                canonical: android.hardware.gnss.measurement_corrections.IMeasurementCorrectionsInterface
+                package: android.hardware.gnss.measurement_corrections
+                type: IMeasurementCorrectionsInterface
           annotations:
             - nullable
         - name: startSvStatus
           transaction_code_offset: 22
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: stopSvStatus
           transaction_code_offset: 23
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: startNmea
           transaction_code_offset: 24
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: stopNmea
           transaction_code_offset: 25
           return_type:
             name: void
+            binding:
+                canonical: void
       constants:
         - name: ERROR_INVALID_ARGUMENT
           type: int
@@ -359,13 +541,21 @@ interfaces:
             - name: callback
               type:
                 name: IGnssAntennaInfoCallback
+                binding:
+                    canonical: android.hardware.gnss.IGnssAntennaInfoCallback
+                    package: android.hardware.gnss
+                    type: IGnssAntennaInfoCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: close
           transaction_code_offset: 1
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
     - name: IGnssAntennaInfoCallback
@@ -377,10 +567,16 @@ interfaces:
             - name: gnssAntennaInfos
               type:
                 name: GnssAntennaInfo
+                binding:
+                    canonical: android.hardware.gnss.IGnssAntennaInfoCallback.GnssAntennaInfo
+                    package: android.hardware.gnss
+                    type: IGnssAntennaInfoCallback.GnssAntennaInfo
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       nested_types:
         - IGnssAntennaInfoCallback.Row
         - IGnssAntennaInfoCallback.Coord
@@ -396,34 +592,54 @@ interfaces:
             - name: callback
               type:
                 name: IGnssBatchingCallback
+                binding:
+                    canonical: android.hardware.gnss.IGnssBatchingCallback
+                    package: android.hardware.gnss
+                    type: IGnssBatchingCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getBatchSize
           transaction_code_offset: 1
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: start
           transaction_code_offset: 2
           params:
             - name: options
               type:
                 name: Options
+                binding:
+                    canonical: android.hardware.gnss.IGnssBatching.Options
+                    package: android.hardware.gnss
+                    type: IGnssBatching.Options
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: flush
           transaction_code_offset: 3
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: stop
           transaction_code_offset: 4
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: cleanup
           transaction_code_offset: 5
           return_type:
             name: void
+            binding:
+                canonical: void
       constants:
         - name: WAKEUP_ON_FIFO_FULL
           type: int
@@ -441,10 +657,16 @@ interfaces:
             - name: locations
               type:
                 name: GnssLocation
+                binding:
+                    canonical: android.hardware.gnss.GnssLocation
+                    package: android.hardware.gnss
+                    type: GnssLocation
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
     - name: IGnssCallback
@@ -456,96 +678,148 @@ interfaces:
             - name: capabilities
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: gnssStatusCb
           transaction_code_offset: 1
           params:
             - name: status
               type:
                 name: GnssStatusValue
+                binding:
+                    canonical: android.hardware.gnss.IGnssCallback.GnssStatusValue
+                    package: android.hardware.gnss
+                    type: IGnssCallback.GnssStatusValue
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: gnssSvStatusCb
           transaction_code_offset: 2
           params:
             - name: svInfoList
               type:
                 name: GnssSvInfo
+                binding:
+                    canonical: android.hardware.gnss.IGnssCallback.GnssSvInfo
+                    package: android.hardware.gnss
+                    type: IGnssCallback.GnssSvInfo
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: gnssLocationCb
           transaction_code_offset: 3
           params:
             - name: location
               type:
                 name: GnssLocation
+                binding:
+                    canonical: android.hardware.gnss.GnssLocation
+                    package: android.hardware.gnss
+                    type: GnssLocation
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: gnssNmeaCb
           transaction_code_offset: 4
           params:
             - name: timestamp
               type:
                 name: long
+                binding:
+                    canonical: long
               direction: in
             - name: nmea
               type:
                 name: String
+                binding:
+                    canonical: String
                 annotations:
                     - utf8InCpp
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: gnssAcquireWakelockCb
           transaction_code_offset: 5
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: gnssReleaseWakelockCb
           transaction_code_offset: 6
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: gnssSetSystemInfoCb
           transaction_code_offset: 7
           params:
             - name: info
               type:
                 name: GnssSystemInfo
+                binding:
+                    canonical: android.hardware.gnss.IGnssCallback.GnssSystemInfo
+                    package: android.hardware.gnss
+                    type: IGnssCallback.GnssSystemInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: gnssRequestTimeCb
           transaction_code_offset: 8
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: gnssRequestLocationCb
           transaction_code_offset: 9
           params:
             - name: independentFromGnss
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
             - name: isUserEmergency
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: gnssSetSignalTypeCapabilitiesCb
           transaction_code_offset: 10
           params:
             - name: gnssSignalTypes
               type:
                 name: GnssSignalType
+                binding:
+                    canonical: android.hardware.gnss.GnssSignalType
+                    package: android.hardware.gnss
+                    type: GnssSignalType
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       constants:
         - name: CAPABILITY_SCHEDULING
           type: int
@@ -611,64 +885,94 @@ interfaces:
             - name: version
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setSuplMode
           transaction_code_offset: 1
           params:
             - name: mode
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setLppProfile
           transaction_code_offset: 2
           params:
             - name: lppProfile
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setGlonassPositioningProtocol
           transaction_code_offset: 3
           params:
             - name: protocol
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setEmergencySuplPdn
           transaction_code_offset: 4
           params:
             - name: enable
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setEsExtensionSec
           transaction_code_offset: 5
           params:
             - name: emergencyExtensionSeconds
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setBlocklist
           transaction_code_offset: 6
           params:
             - name: blocklist
               type:
                 name: BlocklistedSource
+                binding:
+                    canonical: android.hardware.gnss.BlocklistedSource
+                    package: android.hardware.gnss
+                    type: BlocklistedSource
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       constants:
         - name: SUPL_MODE_MSB
           type: int
@@ -700,6 +1004,10 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: DebugData
+            binding:
+                canonical: android.hardware.gnss.IGnssDebug.DebugData
+                package: android.hardware.gnss
+                type: IGnssDebug.DebugData
       nested_types:
         - IGnssDebug.SatelliteEphemerisType
         - IGnssDebug.SatelliteEphemerisHealth
@@ -718,77 +1026,115 @@ interfaces:
             - name: callback
               type:
                 name: IGnssGeofenceCallback
+                binding:
+                    canonical: android.hardware.gnss.IGnssGeofenceCallback
+                    package: android.hardware.gnss
+                    type: IGnssGeofenceCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: addGeofence
           transaction_code_offset: 1
           params:
             - name: geofenceId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: latitudeDegrees
               type:
                 name: double
+                binding:
+                    canonical: double
               direction: in
             - name: longitudeDegrees
               type:
                 name: double
+                binding:
+                    canonical: double
               direction: in
             - name: radiusMeters
               type:
                 name: double
+                binding:
+                    canonical: double
               direction: in
             - name: lastTransition
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: monitorTransitions
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: notificationResponsivenessMs
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: unknownTimerMs
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: pauseGeofence
           transaction_code_offset: 2
           params:
             - name: geofenceId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: resumeGeofence
           transaction_code_offset: 3
           params:
             - name: geofenceId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: monitorTransitions
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: removeGeofence
           transaction_code_offset: 4
           params:
             - name: geofenceId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
     - name: IGnssGeofenceCallback
@@ -800,86 +1146,130 @@ interfaces:
             - name: geofenceId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: location
               type:
                 name: GnssLocation
+                binding:
+                    canonical: android.hardware.gnss.GnssLocation
+                    package: android.hardware.gnss
+                    type: GnssLocation
               direction: in
             - name: transition
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: timestampMillis
               type:
                 name: long
+                binding:
+                    canonical: long
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: gnssGeofenceStatusCb
           transaction_code_offset: 1
           params:
             - name: availability
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: lastLocation
               type:
                 name: GnssLocation
+                binding:
+                    canonical: android.hardware.gnss.GnssLocation
+                    package: android.hardware.gnss
+                    type: GnssLocation
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: gnssGeofenceAddCb
           transaction_code_offset: 2
           params:
             - name: geofenceId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: status
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: gnssGeofenceRemoveCb
           transaction_code_offset: 3
           params:
             - name: geofenceId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: status
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: gnssGeofencePauseCb
           transaction_code_offset: 4
           params:
             - name: geofenceId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: status
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: gnssGeofenceResumeCb
           transaction_code_offset: 5
           params:
             - name: geofenceId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: status
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       constants:
         - name: ENTERED
           type: int
@@ -925,9 +1315,15 @@ interfaces:
             - name: data
               type:
                 name: GnssData
+                binding:
+                    canonical: android.hardware.gnss.GnssData
+                    package: android.hardware.gnss
+                    type: GnssData
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
     - name: IGnssMeasurementInterface
@@ -939,34 +1335,56 @@ interfaces:
             - name: callback
               type:
                 name: IGnssMeasurementCallback
+                binding:
+                    canonical: android.hardware.gnss.IGnssMeasurementCallback
+                    package: android.hardware.gnss
+                    type: IGnssMeasurementCallback
               direction: in
             - name: enableFullTracking
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
             - name: enableCorrVecOutputs
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: close
           transaction_code_offset: 1
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setCallbackWithOptions
           transaction_code_offset: 2
           params:
             - name: callback
               type:
                 name: IGnssMeasurementCallback
+                binding:
+                    canonical: android.hardware.gnss.IGnssMeasurementCallback
+                    package: android.hardware.gnss
+                    type: IGnssMeasurementCallback
               direction: in
             - name: options
               type:
                 name: Options
+                binding:
+                    canonical: android.hardware.gnss.IGnssMeasurementInterface.Options
+                    package: android.hardware.gnss
+                    type: IGnssMeasurementInterface.Options
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       nested_types:
         - IGnssMeasurementInterface.Options
       annotations:
@@ -980,9 +1398,15 @@ interfaces:
             - name: message
               type:
                 name: GnssNavigationMessage
+                binding:
+                    canonical: android.hardware.gnss.IGnssNavigationMessageCallback.GnssNavigationMessage
+                    package: android.hardware.gnss
+                    type: IGnssNavigationMessageCallback.GnssNavigationMessage
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       nested_types:
         - IGnssNavigationMessageCallback.GnssNavigationMessage
       annotations:
@@ -996,13 +1420,21 @@ interfaces:
             - name: callback
               type:
                 name: IGnssNavigationMessageCallback
+                binding:
+                    canonical: android.hardware.gnss.IGnssNavigationMessageCallback
+                    package: android.hardware.gnss
+                    type: IGnssNavigationMessageCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: close
           transaction_code_offset: 1
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
     - name: IGnssPowerIndication
@@ -1014,14 +1446,22 @@ interfaces:
             - name: callback
               type:
                 name: IGnssPowerIndicationCallback
+                binding:
+                    canonical: android.hardware.gnss.IGnssPowerIndicationCallback
+                    package: android.hardware.gnss
+                    type: IGnssPowerIndicationCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: requestGnssPowerStats
           transaction_code_offset: 1
           oneway: true
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
     - name: IGnssPowerIndicationCallback
@@ -1033,9 +1473,13 @@ interfaces:
             - name: capabilities
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: gnssPowerStatsCb
           transaction_code_offset: 1
           oneway: true
@@ -1043,9 +1487,15 @@ interfaces:
             - name: gnssPowerStats
               type:
                 name: GnssPowerStats
+                binding:
+                    canonical: android.hardware.gnss.GnssPowerStats
+                    package: android.hardware.gnss
+                    type: GnssPowerStats
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       constants:
         - name: CAPABILITY_TOTAL
           type: int
@@ -1076,23 +1526,37 @@ interfaces:
             - name: psdsType
               type:
                 name: PsdsType
+                binding:
+                    canonical: android.hardware.gnss.PsdsType
+                    package: android.hardware.gnss
+                    type: PsdsType
               direction: in
             - name: psdsData
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setCallback
           transaction_code_offset: 1
           params:
             - name: callback
               type:
                 name: IGnssPsdsCallback
+                binding:
+                    canonical: android.hardware.gnss.IGnssPsdsCallback
+                    package: android.hardware.gnss
+                    type: IGnssPsdsCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
     - name: IGnssPsdsCallback
@@ -1104,9 +1568,15 @@ interfaces:
             - name: psdsType
               type:
                 name: PsdsType
+                binding:
+                    canonical: android.hardware.gnss.PsdsType
+                    package: android.hardware.gnss
+                    type: PsdsType
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
 parcelables:
@@ -1115,10 +1585,16 @@ parcelables:
         - name: constellation
           type:
             name: GnssConstellationType
+            binding:
+                canonical: android.hardware.gnss.GnssConstellationType
+                package: android.hardware.gnss
+                type: GnssConstellationType
           default_value: GnssConstellationType.UNKNOWN
         - name: svid
           type:
             name: int
+            binding:
+                canonical: int
       annotations:
         - VintfStability
     - name: CorrelationVector
@@ -1126,15 +1602,23 @@ parcelables:
         - name: frequencyOffsetMps
           type:
             name: double
+            binding:
+                canonical: double
         - name: samplingWidthM
           type:
             name: double
+            binding:
+                canonical: double
         - name: samplingStartM
           type:
             name: double
+            binding:
+                canonical: double
         - name: magnitude
           type:
             name: int
+            binding:
+                canonical: int
             is_array: true
       annotations:
         - VintfStability
@@ -1143,12 +1627,18 @@ parcelables:
         - name: flags
           type:
             name: int
+            binding:
+                canonical: int
         - name: timestampNs
           type:
             name: long
+            binding:
+                canonical: long
         - name: timeUncertaintyNs
           type:
             name: double
+            binding:
+                canonical: double
       constants:
         - name: HAS_TIMESTAMP_NS
           type: int
@@ -1163,36 +1653,60 @@ parcelables:
         - name: gnssClockFlags
           type:
             name: int
+            binding:
+                canonical: int
         - name: leapSecond
           type:
             name: int
+            binding:
+                canonical: int
         - name: timeNs
           type:
             name: long
+            binding:
+                canonical: long
         - name: timeUncertaintyNs
           type:
             name: double
+            binding:
+                canonical: double
         - name: fullBiasNs
           type:
             name: long
+            binding:
+                canonical: long
         - name: biasNs
           type:
             name: double
+            binding:
+                canonical: double
         - name: biasUncertaintyNs
           type:
             name: double
+            binding:
+                canonical: double
         - name: driftNsps
           type:
             name: double
+            binding:
+                canonical: double
         - name: driftUncertaintyNsps
           type:
             name: double
+            binding:
+                canonical: double
         - name: hwClockDiscontinuityCount
           type:
             name: int
+            binding:
+                canonical: int
         - name: referenceSignalTypeForIsb
           type:
             name: GnssSignalType
+            binding:
+                canonical: android.hardware.gnss.GnssSignalType
+                package: android.hardware.gnss
+                type: GnssSignalType
       constants:
         - name: HAS_LEAP_SECOND
           type: int
@@ -1222,21 +1736,39 @@ parcelables:
         - name: measurements
           type:
             name: GnssMeasurement
+            binding:
+                canonical: android.hardware.gnss.GnssMeasurement
+                package: android.hardware.gnss
+                type: GnssMeasurement
             is_array: true
         - name: clock
           type:
             name: GnssClock
+            binding:
+                canonical: android.hardware.gnss.GnssClock
+                package: android.hardware.gnss
+                type: GnssClock
         - name: elapsedRealtime
           type:
             name: ElapsedRealtime
+            binding:
+                canonical: android.hardware.gnss.ElapsedRealtime
+                package: android.hardware.gnss
+                type: ElapsedRealtime
         - name: gnssAgcs
           type:
             name: GnssAgc
+            binding:
+                canonical: android.hardware.gnss.GnssData.GnssAgc
+                package: android.hardware.gnss
+                type: GnssData.GnssAgc
             is_array: true
           default_value: '{}'
         - name: isFullTracking
           type:
             name: boolean
+            binding:
+                canonical: boolean
       nested_types:
         - GnssData.GnssAgc
       annotations:
@@ -1246,13 +1778,21 @@ parcelables:
         - name: agcLevelDb
           type:
             name: double
+            binding:
+                canonical: double
         - name: constellation
           type:
             name: GnssConstellationType
+            binding:
+                canonical: android.hardware.gnss.GnssConstellationType
+                package: android.hardware.gnss
+                type: GnssConstellationType
           default_value: GnssConstellationType.UNKNOWN
         - name: carrierFrequencyHz
           type:
             name: long
+            binding:
+                canonical: long
       annotations:
         - VintfStability
     - name: GnssLocation
@@ -1260,39 +1800,65 @@ parcelables:
         - name: gnssLocationFlags
           type:
             name: int
+            binding:
+                canonical: int
         - name: latitudeDegrees
           type:
             name: double
+            binding:
+                canonical: double
         - name: longitudeDegrees
           type:
             name: double
+            binding:
+                canonical: double
         - name: altitudeMeters
           type:
             name: double
+            binding:
+                canonical: double
         - name: speedMetersPerSec
           type:
             name: double
+            binding:
+                canonical: double
         - name: bearingDegrees
           type:
             name: double
+            binding:
+                canonical: double
         - name: horizontalAccuracyMeters
           type:
             name: double
+            binding:
+                canonical: double
         - name: verticalAccuracyMeters
           type:
             name: double
+            binding:
+                canonical: double
         - name: speedAccuracyMetersPerSecond
           type:
             name: double
+            binding:
+                canonical: double
         - name: bearingAccuracyDegrees
           type:
             name: double
+            binding:
+                canonical: double
         - name: timestampMillis
           type:
             name: long
+            binding:
+                canonical: long
         - name: elapsedRealtime
           type:
             name: ElapsedRealtime
+            binding:
+                canonical: android.hardware.gnss.ElapsedRealtime
+                package: android.hardware.gnss
+                type: ElapsedRealtime
       constants:
         - name: HAS_LAT_LONG
           type: int
@@ -1325,82 +1891,142 @@ parcelables:
         - name: flags
           type:
             name: int
+            binding:
+                canonical: int
         - name: svid
           type:
             name: int
+            binding:
+                canonical: int
         - name: signalType
           type:
             name: GnssSignalType
+            binding:
+                canonical: android.hardware.gnss.GnssSignalType
+                package: android.hardware.gnss
+                type: GnssSignalType
         - name: timeOffsetNs
           type:
             name: double
+            binding:
+                canonical: double
         - name: state
           type:
             name: int
+            binding:
+                canonical: int
         - name: receivedSvTimeInNs
           type:
             name: long
+            binding:
+                canonical: long
         - name: receivedSvTimeUncertaintyInNs
           type:
             name: long
+            binding:
+                canonical: long
         - name: antennaCN0DbHz
           type:
             name: double
+            binding:
+                canonical: double
         - name: basebandCN0DbHz
           type:
             name: double
+            binding:
+                canonical: double
         - name: pseudorangeRateMps
           type:
             name: double
+            binding:
+                canonical: double
         - name: pseudorangeRateUncertaintyMps
           type:
             name: double
+            binding:
+                canonical: double
         - name: accumulatedDeltaRangeState
           type:
             name: int
+            binding:
+                canonical: int
         - name: accumulatedDeltaRangeM
           type:
             name: double
+            binding:
+                canonical: double
         - name: accumulatedDeltaRangeUncertaintyM
           type:
             name: double
+            binding:
+                canonical: double
         - name: carrierCycles
           type:
             name: long
+            binding:
+                canonical: long
         - name: carrierPhase
           type:
             name: double
+            binding:
+                canonical: double
         - name: carrierPhaseUncertainty
           type:
             name: double
+            binding:
+                canonical: double
         - name: multipathIndicator
           type:
             name: GnssMultipathIndicator
+            binding:
+                canonical: android.hardware.gnss.GnssMultipathIndicator
+                package: android.hardware.gnss
+                type: GnssMultipathIndicator
           default_value: GnssMultipathIndicator.UNKNOWN
         - name: snrDb
           type:
             name: double
+            binding:
+                canonical: double
         - name: agcLevelDb
           type:
             name: double
+            binding:
+                canonical: double
         - name: fullInterSignalBiasNs
           type:
             name: double
+            binding:
+                canonical: double
         - name: fullInterSignalBiasUncertaintyNs
           type:
             name: double
+            binding:
+                canonical: double
         - name: satelliteInterSignalBiasNs
           type:
             name: double
+            binding:
+                canonical: double
         - name: satelliteInterSignalBiasUncertaintyNs
           type:
             name: double
+            binding:
+                canonical: double
         - name: satellitePvt
           type:
             name: SatellitePvt
+            binding:
+                canonical: android.hardware.gnss.SatellitePvt
+                package: android.hardware.gnss
+                type: SatellitePvt
         - name: correlationVectors
           type:
             name: CorrelationVector
+            binding:
+                canonical: android.hardware.gnss.CorrelationVector
+                package: android.hardware.gnss
+                type: CorrelationVector
             is_array: true
       constants:
         - name: HAS_SNR
@@ -1515,24 +2141,40 @@ parcelables:
         - name: elapsedRealtime
           type:
             name: ElapsedRealtime
+            binding:
+                canonical: android.hardware.gnss.ElapsedRealtime
+                package: android.hardware.gnss
+                type: ElapsedRealtime
         - name: totalEnergyMilliJoule
           type:
             name: double
+            binding:
+                canonical: double
         - name: singlebandTrackingModeEnergyMilliJoule
           type:
             name: double
+            binding:
+                canonical: double
         - name: multibandTrackingModeEnergyMilliJoule
           type:
             name: double
+            binding:
+                canonical: double
         - name: singlebandAcquisitionModeEnergyMilliJoule
           type:
             name: double
+            binding:
+                canonical: double
         - name: multibandAcquisitionModeEnergyMilliJoule
           type:
             name: double
+            binding:
+                canonical: double
         - name: otherModesEnergyMilliJoule
           type:
             name: double
+            binding:
+                canonical: double
             is_array: true
       annotations:
         - VintfStability
@@ -1541,13 +2183,21 @@ parcelables:
         - name: constellation
           type:
             name: GnssConstellationType
+            binding:
+                canonical: android.hardware.gnss.GnssConstellationType
+                package: android.hardware.gnss
+                type: GnssConstellationType
           default_value: GnssConstellationType.UNKNOWN
         - name: carrierFrequencyHz
           type:
             name: double
+            binding:
+                canonical: double
         - name: codeType
           type:
             name: String
+            binding:
+                canonical: String
           annotations:
             - utf8InCpp
       constants:
@@ -1609,9 +2259,17 @@ parcelables:
         - name: type
           type:
             name: AGnssRefLocationType
+            binding:
+                canonical: android.hardware.gnss.IAGnssRil.AGnssRefLocationType
+                package: android.hardware.gnss
+                type: IAGnssRil.AGnssRefLocationType
         - name: cellID
           type:
             name: AGnssRefLocationCellID
+            binding:
+                canonical: android.hardware.gnss.IAGnssRil.AGnssRefLocationCellID
+                package: android.hardware.gnss
+                type: IAGnssRil.AGnssRefLocationCellID
       annotations:
         - VintfStability
     - name: IAGnssRil.AGnssRefLocationCellID
@@ -1619,27 +2277,45 @@ parcelables:
         - name: type
           type:
             name: AGnssRefLocationType
+            binding:
+                canonical: android.hardware.gnss.IAGnssRil.AGnssRefLocationType
+                package: android.hardware.gnss
+                type: IAGnssRil.AGnssRefLocationType
         - name: mcc
           type:
             name: int
+            binding:
+                canonical: int
         - name: mnc
           type:
             name: int
+            binding:
+                canonical: int
         - name: lac
           type:
             name: int
+            binding:
+                canonical: int
         - name: cid
           type:
             name: long
+            binding:
+                canonical: long
         - name: tac
           type:
             name: int
+            binding:
+                canonical: int
         - name: pcid
           type:
             name: int
+            binding:
+                canonical: int
         - name: arfcn
           type:
             name: int
+            binding:
+                canonical: int
       annotations:
         - VintfStability
     - name: IAGnssRil.NetworkAttributes
@@ -1647,15 +2323,23 @@ parcelables:
         - name: networkHandle
           type:
             name: long
+            binding:
+                canonical: long
         - name: isConnected
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: capabilities
           type:
             name: int
+            binding:
+                canonical: int
         - name: apn
           type:
             name: String
+            binding:
+                canonical: String
           annotations:
             - utf8InCpp
       annotations:
@@ -1665,21 +2349,37 @@ parcelables:
         - name: mode
           type:
             name: GnssPositionMode
+            binding:
+                canonical: android.hardware.gnss.IGnss.GnssPositionMode
+                package: android.hardware.gnss
+                type: IGnss.GnssPositionMode
         - name: recurrence
           type:
             name: GnssPositionRecurrence
+            binding:
+                canonical: android.hardware.gnss.IGnss.GnssPositionRecurrence
+                package: android.hardware.gnss
+                type: IGnss.GnssPositionRecurrence
         - name: minIntervalMs
           type:
             name: int
+            binding:
+                canonical: int
         - name: preferredAccuracyMeters
           type:
             name: int
+            binding:
+                canonical: int
         - name: preferredTimeMs
           type:
             name: int
+            binding:
+                canonical: int
         - name: lowPowerMode
           type:
             name: boolean
+            binding:
+                canonical: boolean
       annotations:
         - VintfStability
     - name: IGnssAntennaInfoCallback.Coord
@@ -1687,21 +2387,33 @@ parcelables:
         - name: x
           type:
             name: double
+            binding:
+                canonical: double
         - name: xUncertainty
           type:
             name: double
+            binding:
+                canonical: double
         - name: "y"
           type:
             name: double
+            binding:
+                canonical: double
         - name: yUncertainty
           type:
             name: double
+            binding:
+                canonical: double
         - name: z
           type:
             name: double
+            binding:
+                canonical: double
         - name: zUncertainty
           type:
             name: double
+            binding:
+                canonical: double
       annotations:
         - VintfStability
     - name: IGnssAntennaInfoCallback.GnssAntennaInfo
@@ -1709,24 +2421,46 @@ parcelables:
         - name: carrierFrequencyHz
           type:
             name: long
+            binding:
+                canonical: long
         - name: phaseCenterOffsetCoordinateMillimeters
           type:
             name: Coord
+            binding:
+                canonical: android.hardware.gnss.IGnssAntennaInfoCallback.Coord
+                package: android.hardware.gnss
+                type: IGnssAntennaInfoCallback.Coord
         - name: phaseCenterVariationCorrectionMillimeters
           type:
             name: Row
+            binding:
+                canonical: android.hardware.gnss.IGnssAntennaInfoCallback.Row
+                package: android.hardware.gnss
+                type: IGnssAntennaInfoCallback.Row
             is_array: true
         - name: phaseCenterVariationCorrectionUncertaintyMillimeters
           type:
             name: Row
+            binding:
+                canonical: android.hardware.gnss.IGnssAntennaInfoCallback.Row
+                package: android.hardware.gnss
+                type: IGnssAntennaInfoCallback.Row
             is_array: true
         - name: signalGainCorrectionDbi
           type:
             name: Row
+            binding:
+                canonical: android.hardware.gnss.IGnssAntennaInfoCallback.Row
+                package: android.hardware.gnss
+                type: IGnssAntennaInfoCallback.Row
             is_array: true
         - name: signalGainCorrectionUncertaintyDbi
           type:
             name: Row
+            binding:
+                canonical: android.hardware.gnss.IGnssAntennaInfoCallback.Row
+                package: android.hardware.gnss
+                type: IGnssAntennaInfoCallback.Row
             is_array: true
       annotations:
         - VintfStability
@@ -1735,6 +2469,8 @@ parcelables:
         - name: row
           type:
             name: double
+            binding:
+                canonical: double
             is_array: true
       annotations:
         - VintfStability
@@ -1743,12 +2479,18 @@ parcelables:
         - name: periodNanos
           type:
             name: long
+            binding:
+                canonical: long
         - name: minDistanceMeters
           type:
             name: float
+            binding:
+                canonical: float
         - name: flags
           type:
             name: int
+            binding:
+                canonical: int
       annotations:
         - VintfStability
     - name: IGnssCallback.GnssSvInfo
@@ -1756,27 +2498,45 @@ parcelables:
         - name: svid
           type:
             name: int
+            binding:
+                canonical: int
         - name: constellation
           type:
             name: GnssConstellationType
+            binding:
+                canonical: android.hardware.gnss.GnssConstellationType
+                package: android.hardware.gnss
+                type: GnssConstellationType
         - name: cN0Dbhz
           type:
             name: float
+            binding:
+                canonical: float
         - name: basebandCN0DbHz
           type:
             name: float
+            binding:
+                canonical: float
         - name: elevationDegrees
           type:
             name: float
+            binding:
+                canonical: float
         - name: azimuthDegrees
           type:
             name: float
+            binding:
+                canonical: float
         - name: carrierFrequencyHz
           type:
             name: long
+            binding:
+                canonical: long
         - name: svFlag
           type:
             name: int
+            binding:
+                canonical: int
       annotations:
         - VintfStability
     - name: IGnssCallback.GnssSystemInfo
@@ -1784,9 +2544,13 @@ parcelables:
         - name: yearOfHw
           type:
             name: int
+            binding:
+                canonical: int
         - name: name
           type:
             name: String
+            binding:
+                canonical: String
           annotations:
             - utf8InCpp
       annotations:
@@ -1796,14 +2560,28 @@ parcelables:
         - name: position
           type:
             name: PositionDebug
+            binding:
+                canonical: android.hardware.gnss.IGnssDebug.PositionDebug
+                package: android.hardware.gnss
+                type: IGnssDebug.PositionDebug
         - name: time
           type:
             name: TimeDebug
+            binding:
+                canonical: android.hardware.gnss.IGnssDebug.TimeDebug
+                package: android.hardware.gnss
+                type: IGnssDebug.TimeDebug
         - name: satelliteDataArray
           type:
             name: List
+            binding:
+                canonical: List
             type_args:
                 - name: SatelliteData
+                  binding:
+                    canonical: android.hardware.gnss.IGnssDebug.SatelliteData
+                    package: android.hardware.gnss
+                    type: IGnssDebug.SatelliteData
       annotations:
         - VintfStability
     - name: IGnssDebug.PositionDebug
@@ -1811,36 +2589,58 @@ parcelables:
         - name: valid
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: latitudeDegrees
           type:
             name: double
+            binding:
+                canonical: double
         - name: longitudeDegrees
           type:
             name: double
+            binding:
+                canonical: double
         - name: altitudeMeters
           type:
             name: float
+            binding:
+                canonical: float
         - name: speedMetersPerSec
           type:
             name: float
+            binding:
+                canonical: float
         - name: bearingDegrees
           type:
             name: float
+            binding:
+                canonical: float
         - name: horizontalAccuracyMeters
           type:
             name: double
+            binding:
+                canonical: double
         - name: verticalAccuracyMeters
           type:
             name: double
+            binding:
+                canonical: double
         - name: speedAccuracyMetersPerSecond
           type:
             name: double
+            binding:
+                canonical: double
         - name: bearingAccuracyDegrees
           type:
             name: double
+            binding:
+                canonical: double
         - name: ageSeconds
           type:
             name: float
+            binding:
+                canonical: float
       annotations:
         - VintfStability
     - name: IGnssDebug.SatelliteData
@@ -1848,27 +2648,51 @@ parcelables:
         - name: svid
           type:
             name: int
+            binding:
+                canonical: int
         - name: constellation
           type:
             name: GnssConstellationType
+            binding:
+                canonical: android.hardware.gnss.GnssConstellationType
+                package: android.hardware.gnss
+                type: GnssConstellationType
         - name: ephemerisType
           type:
             name: SatelliteEphemerisType
+            binding:
+                canonical: android.hardware.gnss.IGnssDebug.SatelliteEphemerisType
+                package: android.hardware.gnss
+                type: IGnssDebug.SatelliteEphemerisType
         - name: ephemerisSource
           type:
             name: SatelliteEphemerisSource
+            binding:
+                canonical: android.hardware.gnss.SatellitePvt.SatelliteEphemerisSource
+                package: android.hardware.gnss
+                type: SatellitePvt.SatelliteEphemerisSource
         - name: ephemerisHealth
           type:
             name: SatelliteEphemerisHealth
+            binding:
+                canonical: android.hardware.gnss.IGnssDebug.SatelliteEphemerisHealth
+                package: android.hardware.gnss
+                type: IGnssDebug.SatelliteEphemerisHealth
         - name: ephemerisAgeSeconds
           type:
             name: float
+            binding:
+                canonical: float
         - name: serverPredictionIsAvailable
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: serverPredictionAgeSeconds
           type:
             name: float
+            binding:
+                canonical: float
       annotations:
         - VintfStability
     - name: IGnssDebug.TimeDebug
@@ -1876,12 +2700,18 @@ parcelables:
         - name: timeEstimateMs
           type:
             name: long
+            binding:
+                canonical: long
         - name: timeUncertaintyNs
           type:
             name: float
+            binding:
+                canonical: float
         - name: frequencyUncertaintyNsPerSec
           type:
             name: float
+            binding:
+                canonical: float
       annotations:
         - VintfStability
     - name: IGnssMeasurementInterface.Options
@@ -1889,12 +2719,18 @@ parcelables:
         - name: enableFullTracking
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: enableCorrVecOutputs
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: intervalMs
           type:
             name: int
+            binding:
+                canonical: int
       annotations:
         - VintfStability
     - name: IGnssNavigationMessageCallback.GnssNavigationMessage
@@ -1902,21 +2738,35 @@ parcelables:
         - name: svid
           type:
             name: int
+            binding:
+                canonical: int
         - name: type
           type:
             name: GnssNavigationMessageType
+            binding:
+                canonical: android.hardware.gnss.IGnssNavigationMessageCallback.GnssNavigationMessage.GnssNavigationMessageType
+                package: android.hardware.gnss
+                type: IGnssNavigationMessageCallback.GnssNavigationMessage.GnssNavigationMessageType
         - name: status
           type:
             name: int
+            binding:
+                canonical: int
         - name: messageId
           type:
             name: int
+            binding:
+                canonical: int
         - name: submessageId
           type:
             name: int
+            binding:
+                canonical: int
         - name: data
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
       constants:
         - name: STATUS_PARITY_PASSED
@@ -1937,12 +2787,18 @@ parcelables:
         - name: satHardwareCodeBiasMeters
           type:
             name: double
+            binding:
+                canonical: double
         - name: satTimeCorrectionMeters
           type:
             name: double
+            binding:
+                canonical: double
         - name: satClkDriftMps
           type:
             name: double
+            binding:
+                canonical: double
       annotations:
         - VintfStability
     - name: SatellitePositionEcef
@@ -1950,15 +2806,23 @@ parcelables:
         - name: posXMeters
           type:
             name: double
+            binding:
+                canonical: double
         - name: posYMeters
           type:
             name: double
+            binding:
+                canonical: double
         - name: posZMeters
           type:
             name: double
+            binding:
+                canonical: double
         - name: ureMeters
           type:
             name: double
+            binding:
+                canonical: double
       annotations:
         - VintfStability
     - name: SatellitePvt
@@ -1966,36 +2830,66 @@ parcelables:
         - name: flags
           type:
             name: int
+            binding:
+                canonical: int
         - name: satPosEcef
           type:
             name: SatellitePositionEcef
+            binding:
+                canonical: android.hardware.gnss.SatellitePositionEcef
+                package: android.hardware.gnss
+                type: SatellitePositionEcef
         - name: satVelEcef
           type:
             name: SatelliteVelocityEcef
+            binding:
+                canonical: android.hardware.gnss.SatelliteVelocityEcef
+                package: android.hardware.gnss
+                type: SatelliteVelocityEcef
         - name: satClockInfo
           type:
             name: SatelliteClockInfo
+            binding:
+                canonical: android.hardware.gnss.SatelliteClockInfo
+                package: android.hardware.gnss
+                type: SatelliteClockInfo
         - name: ionoDelayMeters
           type:
             name: double
+            binding:
+                canonical: double
         - name: tropoDelayMeters
           type:
             name: double
+            binding:
+                canonical: double
         - name: timeOfClockSeconds
           type:
             name: long
+            binding:
+                canonical: long
         - name: issueOfDataClock
           type:
             name: int
+            binding:
+                canonical: int
         - name: timeOfEphemerisSeconds
           type:
             name: long
+            binding:
+                canonical: long
         - name: issueOfDataEphemeris
           type:
             name: int
+            binding:
+                canonical: int
         - name: ephemerisSource
           type:
             name: SatelliteEphemerisSource
+            binding:
+                canonical: android.hardware.gnss.SatellitePvt.SatelliteEphemerisSource
+                package: android.hardware.gnss
+                type: SatellitePvt.SatelliteEphemerisSource
           default_value: SatelliteEphemerisSource.OTHER
       constants:
         - name: HAS_POSITION_VELOCITY_CLOCK_INFO
@@ -2016,15 +2910,23 @@ parcelables:
         - name: velXMps
           type:
             name: double
+            binding:
+                canonical: double
         - name: velYMps
           type:
             name: double
+            binding:
+                canonical: double
         - name: velZMps
           type:
             name: double
+            binding:
+                canonical: double
         - name: ureRateMps
           type:
             name: double
+            binding:
+                canonical: double
       annotations:
         - VintfStability
 enums:

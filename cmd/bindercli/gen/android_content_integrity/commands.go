@@ -6,6 +6,7 @@ package android_content_integrity
 
 import (
 	"context"
+	"fmt"
 	"os"
 
 	"github.com/AndroidGoLab/binder/binder"
@@ -14,7 +15,9 @@ import (
 	"github.com/AndroidGoLab/binder/cmd/bindercli/output"
 	"github.com/spf13/cobra"
 
+	"github.com/AndroidGoLab/binder/android/content"
 	"github.com/AndroidGoLab/binder/android/content/integrity"
+	"github.com/AndroidGoLab/binder/android/content/pm"
 )
 
 // Register adds all generated commands for this AIDL package to root.
@@ -28,10 +31,65 @@ func newCmdAndroidContentIntegrityIAppIntegrityManager() *cobra.Command {
 		Short: "android.content.integrity.IAppIntegrityManager methods",
 	}
 
+	cmd.AddCommand(newCmdAndroidContentIntegrityIAppIntegrityManager_UpdateRuleSet())
 	cmd.AddCommand(newCmdAndroidContentIntegrityIAppIntegrityManager_GetCurrentRuleSetVersion())
 	cmd.AddCommand(newCmdAndroidContentIntegrityIAppIntegrityManager_GetCurrentRuleSetProvider())
 	cmd.AddCommand(newCmdAndroidContentIntegrityIAppIntegrityManager_GetCurrentRules())
 	cmd.AddCommand(newCmdAndroidContentIntegrityIAppIntegrityManager_GetWhitelistedRuleProviders())
+
+	return cmd
+}
+
+func newCmdAndroidContentIntegrityIAppIntegrityManager_UpdateRuleSet() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "update-rule-set",
+		Short: "Call UpdateRuleSet(version string, rules ParceledListSlice, statusReceiver IntentSender)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.content.integrity.IAppIntegrityManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := integrity.NewAppIntegrityManagerProxy(svc)
+
+			flagVersion, err := cmd.Flags().GetString("version")
+			if err != nil {
+				return fmt.Errorf("reading flag version: %w", err)
+			}
+
+			var flagRules pm.ParceledListSlice
+
+			var flagStatusReceiver content.IntentSender
+
+			err = svcProxy.UpdateRuleSet(ctx, flagVersion, flagRules, flagStatusReceiver)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("version", "", "version (string)")
+	_ = cmd.MarkFlagRequired("version")
 
 	return cmd
 }

@@ -1,6 +1,7 @@
 package network
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -21,15 +22,16 @@ const (
 var _ parcel.Parcelable = (*EutranRegistrationInfo)(nil)
 
 func (s *EutranRegistrationInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.LteVopsInfo.MarshalParcel(p); _err != nil {
+	if _err := s.LteVopsInfo.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.NrIndicators.MarshalParcel(p); _err != nil {
+	if _err := s.NrIndicators.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(int32(s.LteAttachResultType))

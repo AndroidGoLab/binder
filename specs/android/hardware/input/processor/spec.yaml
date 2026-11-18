@@ -12,21 +12,35 @@ interfaces:
             - name: event
               type:
                 name: android.hardware.input.common.MotionEvent
+                binding:
+                    canonical: android.hardware.input.common.MotionEvent
+                    package: android.hardware.input.common
+                    type: MotionEvent
               direction: in
           return_type:
             name: android.hardware.input.common.Classification
+            binding:
+                canonical: android.hardware.input.common.Classification
+                package: android.hardware.input.common
+                type: Classification
         - name: reset
           transaction_code_offset: 1
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: resetDevice
           transaction_code_offset: 2
           params:
             - name: deviceId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability

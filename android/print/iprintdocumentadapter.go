@@ -61,6 +61,10 @@ func (p *PrintDocumentAdapterProxy) SetObserver(
 	observer IPrintDocumentAdapterObserver,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPrintDocumentAdapter)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPrintDocumentAdapter, MethodIPrintDocumentAdapterSetObserver)
@@ -68,13 +72,17 @@ func (p *PrintDocumentAdapterProxy) SetObserver(
 		"Landroid/print/IPrintDocumentAdapterObserver;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, observer.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(observer), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, observer.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(observer), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -113,6 +121,10 @@ func (p *PrintDocumentAdapterProxy) Layout(
 	sequence int32,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPrintDocumentAdapter)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPrintDocumentAdapter, MethodIPrintDocumentAdapterLayout)
@@ -125,16 +137,18 @@ func (p *PrintDocumentAdapterProxy) Layout(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := oldAttributes.MarshalParcel(_data); _err != nil {
+		if _err := oldAttributes.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := newAttributes.MarshalParcel(_data); _err != nil {
+		if _err := newAttributes.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(1)
-		if _err := metadata.MarshalParcel(_data); _err != nil {
+		if _err := metadata.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(sequence)
@@ -144,19 +158,21 @@ func (p *PrintDocumentAdapterProxy) Layout(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := oldAttributes.MarshalParcel(_data); _err != nil {
+				if _err := oldAttributes.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := newAttributes.MarshalParcel(_data); _err != nil {
+				if _err := newAttributes.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 3:
 				_data.WriteInt32(1)
-				if _err := metadata.MarshalParcel(_data); _err != nil {
+				if _err := metadata.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 4:
@@ -182,6 +198,10 @@ func (p *PrintDocumentAdapterProxy) Write(
 	sequence int32,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPrintDocumentAdapter)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPrintDocumentAdapter, MethodIPrintDocumentAdapterWrite)
@@ -198,13 +218,15 @@ func (p *PrintDocumentAdapterProxy) Write(
 			_data.WriteInt32(int32(len(pages)))
 			for _, _item := range pages {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
 		}
 		_data.WriteParcelFileDescriptor(fd)
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(sequence)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
@@ -217,7 +239,7 @@ func (p *PrintDocumentAdapterProxy) Write(
 					_data.WriteInt32(int32(len(pages)))
 					for _, _item := range pages {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -225,7 +247,9 @@ func (p *PrintDocumentAdapterProxy) Write(
 			case 1:
 				_data.WriteParcelFileDescriptor(fd)
 			case 2:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 3:
 				_data.WriteInt32(sequence)
 			}
@@ -315,11 +339,13 @@ func (s *PrintDocumentAdapterStub) OnTransaction(
 	case TransactionIPrintDocumentAdapterSetObserver:
 		var _arg_observer IPrintDocumentAdapterObserver
 		{
-			_observerHandle, _err := _data.ReadStrongBinder()
+			_observerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_observer = NewPrintDocumentAdapterObserverProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _observerHandle))
+			if _observerBinder != nil {
+				_arg_observer = NewPrintDocumentAdapterObserverProxy(_observerBinder)
+			}
 		}
 		_err := s.Impl.SetObserver(ctx, _arg_observer)
 		return nil, _err
@@ -353,11 +379,13 @@ func (s *PrintDocumentAdapterStub) OnTransaction(
 		}
 		var _arg_callback ILayoutResultCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewLayoutResultCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewLayoutResultCallbackProxy(_callbackBinder)
+			}
 		}
 		var _arg_metadata os.Bundle
 		{
@@ -405,11 +433,13 @@ func (s *PrintDocumentAdapterStub) OnTransaction(
 		}
 		var _arg_callback IWriteResultCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewWriteResultCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewWriteResultCallbackProxy(_callbackBinder)
+			}
 		}
 		_arg_sequence, _err := _data.ReadInt32()
 		if _err != nil {

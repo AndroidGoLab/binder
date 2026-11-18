@@ -3,10 +3,10 @@ package inputmethod
 import (
 	"context"
 	"fmt"
+	view "github.com/AndroidGoLab/binder/android/view"
 	viewInputmethod "github.com/AndroidGoLab/binder/android/view/inputmethod"
 	"github.com/AndroidGoLab/binder/binder"
 	infra "github.com/AndroidGoLab/binder/com/android/internal_/infra"
-	inputflinger "github.com/AndroidGoLab/binder/com/android/server/inputflinger"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -44,7 +44,7 @@ type IRemoteAccessibilityInputConnection interface {
 	SetSelection(ctx context.Context, header InputConnectionCommandHeader, start int32, end int32) error
 	GetSurroundingText(ctx context.Context, header InputConnectionCommandHeader, beforeLength int32, afterLength int32, flags int32, future infra.AndroidFuture) error
 	DeleteSurroundingText(ctx context.Context, header InputConnectionCommandHeader, beforeLength int32, afterLength int32) error
-	SendKeyEvent(ctx context.Context, header InputConnectionCommandHeader, event inputflinger.KeyEvent) error
+	SendKeyEvent(ctx context.Context, header InputConnectionCommandHeader, event view.KeyEvent) error
 	PerformEditorAction(ctx context.Context, header InputConnectionCommandHeader, actionCode int32) error
 	PerformContextMenuAction(ctx context.Context, header InputConnectionCommandHeader, id int32) error
 	GetCursorCapsMode(ctx context.Context, header InputConnectionCommandHeader, reqModes int32, future infra.AndroidFuture) error
@@ -75,6 +75,10 @@ func (p *RemoteAccessibilityInputConnectionProxy) CommitText(
 	textAttribute viewInputmethod.TextAttribute,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIRemoteAccessibilityInputConnection)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRemoteAccessibilityInputConnection, MethodIRemoteAccessibilityInputConnectionCommitText)
@@ -86,13 +90,13 @@ func (p *RemoteAccessibilityInputConnectionProxy) CommitText(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := header.MarshalParcel(_data); _err != nil {
+		if _err := header.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(text)
 		_data.WriteInt32(newCursorPosition)
 		_data.WriteInt32(1)
-		if _err := textAttribute.MarshalParcel(_data); _err != nil {
+		if _err := textAttribute.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -101,7 +105,7 @@ func (p *RemoteAccessibilityInputConnectionProxy) CommitText(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := header.MarshalParcel(_data); _err != nil {
+				if _err := header.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -110,7 +114,7 @@ func (p *RemoteAccessibilityInputConnectionProxy) CommitText(
 				_data.WriteInt32(newCursorPosition)
 			case 3:
 				_data.WriteInt32(1)
-				if _err := textAttribute.MarshalParcel(_data); _err != nil {
+				if _err := textAttribute.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -143,7 +147,7 @@ func (p *RemoteAccessibilityInputConnectionProxy) SetSelection(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := header.MarshalParcel(_data); _err != nil {
+		if _err := header.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(start)
@@ -154,7 +158,7 @@ func (p *RemoteAccessibilityInputConnectionProxy) SetSelection(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := header.MarshalParcel(_data); _err != nil {
+				if _err := header.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -195,14 +199,14 @@ func (p *RemoteAccessibilityInputConnectionProxy) GetSurroundingText(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := header.MarshalParcel(_data); _err != nil {
+		if _err := header.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(beforeLength)
 		_data.WriteInt32(afterLength)
 		_data.WriteInt32(flags)
 		_data.WriteInt32(1)
-		if _err := future.MarshalParcel(_data); _err != nil {
+		if _err := future.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -211,7 +215,7 @@ func (p *RemoteAccessibilityInputConnectionProxy) GetSurroundingText(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := header.MarshalParcel(_data); _err != nil {
+				if _err := header.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -222,7 +226,7 @@ func (p *RemoteAccessibilityInputConnectionProxy) GetSurroundingText(
 				_data.WriteInt32(flags)
 			case 4:
 				_data.WriteInt32(1)
-				if _err := future.MarshalParcel(_data); _err != nil {
+				if _err := future.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -255,7 +259,7 @@ func (p *RemoteAccessibilityInputConnectionProxy) DeleteSurroundingText(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := header.MarshalParcel(_data); _err != nil {
+		if _err := header.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(beforeLength)
@@ -266,7 +270,7 @@ func (p *RemoteAccessibilityInputConnectionProxy) DeleteSurroundingText(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := header.MarshalParcel(_data); _err != nil {
+				if _err := header.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -289,7 +293,7 @@ func (p *RemoteAccessibilityInputConnectionProxy) DeleteSurroundingText(
 func (p *RemoteAccessibilityInputConnectionProxy) SendKeyEvent(
 	ctx context.Context,
 	header InputConnectionCommandHeader,
-	event inputflinger.KeyEvent,
+	event view.KeyEvent,
 ) error {
 	_data := parcel.New()
 	defer _data.Recycle()
@@ -301,11 +305,11 @@ func (p *RemoteAccessibilityInputConnectionProxy) SendKeyEvent(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := header.MarshalParcel(_data); _err != nil {
+		if _err := header.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := event.MarshalParcel(_data); _err != nil {
+		if _err := event.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -314,12 +318,12 @@ func (p *RemoteAccessibilityInputConnectionProxy) SendKeyEvent(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := header.MarshalParcel(_data); _err != nil {
+				if _err := header.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := event.MarshalParcel(_data); _err != nil {
+				if _err := event.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -350,7 +354,7 @@ func (p *RemoteAccessibilityInputConnectionProxy) PerformEditorAction(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := header.MarshalParcel(_data); _err != nil {
+		if _err := header.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(actionCode)
@@ -360,7 +364,7 @@ func (p *RemoteAccessibilityInputConnectionProxy) PerformEditorAction(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := header.MarshalParcel(_data); _err != nil {
+				if _err := header.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -393,7 +397,7 @@ func (p *RemoteAccessibilityInputConnectionProxy) PerformContextMenuAction(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := header.MarshalParcel(_data); _err != nil {
+		if _err := header.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(id)
@@ -403,7 +407,7 @@ func (p *RemoteAccessibilityInputConnectionProxy) PerformContextMenuAction(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := header.MarshalParcel(_data); _err != nil {
+				if _err := header.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -438,12 +442,12 @@ func (p *RemoteAccessibilityInputConnectionProxy) GetCursorCapsMode(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := header.MarshalParcel(_data); _err != nil {
+		if _err := header.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(reqModes)
 		_data.WriteInt32(1)
-		if _err := future.MarshalParcel(_data); _err != nil {
+		if _err := future.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -452,14 +456,14 @@ func (p *RemoteAccessibilityInputConnectionProxy) GetCursorCapsMode(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := header.MarshalParcel(_data); _err != nil {
+				if _err := header.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteInt32(reqModes)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := future.MarshalParcel(_data); _err != nil {
+				if _err := future.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -490,7 +494,7 @@ func (p *RemoteAccessibilityInputConnectionProxy) ClearMetaKeyStates(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := header.MarshalParcel(_data); _err != nil {
+		if _err := header.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(states)
@@ -500,7 +504,7 @@ func (p *RemoteAccessibilityInputConnectionProxy) ClearMetaKeyStates(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := header.MarshalParcel(_data); _err != nil {
+				if _err := header.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -674,7 +678,7 @@ func (s *RemoteAccessibilityInputConnectionStub) OnTransaction(
 				}
 			}
 		}
-		var _arg_event inputflinger.KeyEvent
+		var _arg_event view.KeyEvent
 		{
 			_nullInd, _err := _data.ReadInt32()
 			if _err != nil {
@@ -789,7 +793,7 @@ type IRemoteAccessibilityInputConnectionServer interface {
 	SetSelection(ctx context.Context, header InputConnectionCommandHeader, start int32, end int32) error
 	GetSurroundingText(ctx context.Context, header InputConnectionCommandHeader, beforeLength int32, afterLength int32, flags int32, future infra.AndroidFuture) error
 	DeleteSurroundingText(ctx context.Context, header InputConnectionCommandHeader, beforeLength int32, afterLength int32) error
-	SendKeyEvent(ctx context.Context, header InputConnectionCommandHeader, event inputflinger.KeyEvent) error
+	SendKeyEvent(ctx context.Context, header InputConnectionCommandHeader, event view.KeyEvent) error
 	PerformEditorAction(ctx context.Context, header InputConnectionCommandHeader, actionCode int32) error
 	PerformContextMenuAction(ctx context.Context, header InputConnectionCommandHeader, id int32) error
 	GetCursorCapsMode(ctx context.Context, header InputConnectionCommandHeader, reqModes int32, future infra.AndroidFuture) error
@@ -847,7 +851,7 @@ func (w *remoteAccessibilityInputConnectionStubWrapper) DeleteSurroundingText(
 func (w *remoteAccessibilityInputConnectionStubWrapper) SendKeyEvent(
 	ctx context.Context,
 	header InputConnectionCommandHeader,
-	event inputflinger.KeyEvent,
+	event view.KeyEvent,
 ) error {
 	return w.impl.SendKeyEvent(ctx, header, event)
 }

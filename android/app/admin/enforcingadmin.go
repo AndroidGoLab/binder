@@ -1,6 +1,7 @@
 package admin
 
 import (
+	"context"
 	content "github.com/AndroidGoLab/binder/android/content"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -15,6 +16,7 @@ type EnforcingAdmin struct {
 var _ parcel.Parcelable = (*EnforcingAdmin)(nil)
 
 func (s *EnforcingAdmin) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteString16(s.PackageName)
@@ -22,7 +24,7 @@ func (s *EnforcingAdmin) MarshalParcel(
 	p.WriteInt32(0) // null Authority
 	if s.ComponentName != nil {
 		p.WriteInt32(1)
-		if _err := s.ComponentName.MarshalParcel(p); _err != nil {
+		if _err := s.ComponentName.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {

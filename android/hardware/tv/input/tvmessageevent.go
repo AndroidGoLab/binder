@@ -1,6 +1,7 @@
 package input
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -16,6 +17,7 @@ type TvMessageEvent struct {
 var _ parcel.Parcelable = (*TvMessageEvent)(nil)
 
 func (s *TvMessageEvent) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -27,7 +29,7 @@ func (s *TvMessageEvent) MarshalParcel(
 		p.WriteInt32(int32(len(s.Messages)))
 		for _, _item := range s.Messages {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}

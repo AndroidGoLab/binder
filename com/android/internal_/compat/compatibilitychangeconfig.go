@@ -1,6 +1,7 @@
 package compat
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -12,6 +13,7 @@ type CompatibilityChangeConfig struct {
 var _ parcel.Parcelable = (*CompatibilityChangeConfig)(nil)
 
 func (s *CompatibilityChangeConfig) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(-1) // null Enabled

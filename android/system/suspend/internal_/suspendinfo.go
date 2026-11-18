@@ -1,6 +1,7 @@
 package internal
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -22,6 +23,7 @@ type SuspendInfo struct {
 var _ parcel.Parcelable = (*SuspendInfo)(nil)
 
 func (s *SuspendInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

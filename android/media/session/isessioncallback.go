@@ -123,6 +123,10 @@ func (p *SessionCallbackProxy) OnCommand(
 	cb os.ResultReceiver,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISessionCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISessionCallback, MethodISessionCallbackOnCommand)
@@ -140,11 +144,11 @@ func (p *SessionCallbackProxy) OnCommand(
 		_data.WriteInt32(uid)
 		_data.WriteString16(command)
 		_data.WriteInt32(1)
-		if _err := args.MarshalParcel(_data); _err != nil {
+		if _err := args.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := cb.MarshalParcel(_data); _err != nil {
+		if _err := cb.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -161,12 +165,12 @@ func (p *SessionCallbackProxy) OnCommand(
 				_data.WriteString16(command)
 			case 4:
 				_data.WriteInt32(1)
-				if _err := args.MarshalParcel(_data); _err != nil {
+				if _err := args.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 5:
 				_data.WriteInt32(1)
-				if _err := cb.MarshalParcel(_data); _err != nil {
+				if _err := cb.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -192,6 +196,10 @@ func (p *SessionCallbackProxy) OnMediaButton(
 	cb os.ResultReceiver,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISessionCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISessionCallback, MethodISessionCallbackOnMediaButton)
@@ -208,12 +216,12 @@ func (p *SessionCallbackProxy) OnMediaButton(
 		_data.WriteInt32(pid)
 		_data.WriteInt32(uid)
 		_data.WriteInt32(1)
-		if _err := mediaButtonIntent.MarshalParcel(_data); _err != nil {
+		if _err := mediaButtonIntent.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(sequenceNumber)
 		_data.WriteInt32(1)
-		if _err := cb.MarshalParcel(_data); _err != nil {
+		if _err := cb.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -228,14 +236,14 @@ func (p *SessionCallbackProxy) OnMediaButton(
 				_data.WriteInt32(uid)
 			case 3:
 				_data.WriteInt32(1)
-				if _err := mediaButtonIntent.MarshalParcel(_data); _err != nil {
+				if _err := mediaButtonIntent.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 4:
 				_data.WriteInt32(sequenceNumber)
 			case 5:
 				_data.WriteInt32(1)
-				if _err := cb.MarshalParcel(_data); _err != nil {
+				if _err := cb.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -259,6 +267,10 @@ func (p *SessionCallbackProxy) OnMediaButtonFromController(
 	mediaButtonIntent content.Intent,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISessionCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISessionCallback, MethodISessionCallbackOnMediaButtonFromController)
@@ -273,7 +285,7 @@ func (p *SessionCallbackProxy) OnMediaButtonFromController(
 		_data.WriteInt32(pid)
 		_data.WriteInt32(uid)
 		_data.WriteInt32(1)
-		if _err := mediaButtonIntent.MarshalParcel(_data); _err != nil {
+		if _err := mediaButtonIntent.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -288,7 +300,7 @@ func (p *SessionCallbackProxy) OnMediaButtonFromController(
 				_data.WriteInt32(uid)
 			case 3:
 				_data.WriteInt32(1)
-				if _err := mediaButtonIntent.MarshalParcel(_data); _err != nil {
+				if _err := mediaButtonIntent.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -371,7 +383,7 @@ func (p *SessionCallbackProxy) OnPrepareFromMediaId(
 		_data.WriteInt32(uid)
 		_data.WriteString16(mediaId)
 		_data.WriteInt32(1)
-		if _err := extras.MarshalParcel(_data); _err != nil {
+		if _err := extras.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -388,7 +400,7 @@ func (p *SessionCallbackProxy) OnPrepareFromMediaId(
 				_data.WriteString16(mediaId)
 			case 4:
 				_data.WriteInt32(1)
-				if _err := extras.MarshalParcel(_data); _err != nil {
+				if _err := extras.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -429,7 +441,7 @@ func (p *SessionCallbackProxy) OnPrepareFromSearch(
 		_data.WriteInt32(uid)
 		_data.WriteString16(query)
 		_data.WriteInt32(1)
-		if _err := extras.MarshalParcel(_data); _err != nil {
+		if _err := extras.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -446,7 +458,7 @@ func (p *SessionCallbackProxy) OnPrepareFromSearch(
 				_data.WriteString16(query)
 			case 4:
 				_data.WriteInt32(1)
-				if _err := extras.MarshalParcel(_data); _err != nil {
+				if _err := extras.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -486,11 +498,11 @@ func (p *SessionCallbackProxy) OnPrepareFromUri(
 		_data.WriteInt32(pid)
 		_data.WriteInt32(uid)
 		_data.WriteInt32(1)
-		if _err := uri.MarshalParcel(_data); _err != nil {
+		if _err := uri.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := extras.MarshalParcel(_data); _err != nil {
+		if _err := extras.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -505,12 +517,12 @@ func (p *SessionCallbackProxy) OnPrepareFromUri(
 				_data.WriteInt32(uid)
 			case 3:
 				_data.WriteInt32(1)
-				if _err := uri.MarshalParcel(_data); _err != nil {
+				if _err := uri.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 4:
 				_data.WriteInt32(1)
-				if _err := extras.MarshalParcel(_data); _err != nil {
+				if _err := extras.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -593,7 +605,7 @@ func (p *SessionCallbackProxy) OnPlayFromMediaId(
 		_data.WriteInt32(uid)
 		_data.WriteString16(mediaId)
 		_data.WriteInt32(1)
-		if _err := extras.MarshalParcel(_data); _err != nil {
+		if _err := extras.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -610,7 +622,7 @@ func (p *SessionCallbackProxy) OnPlayFromMediaId(
 				_data.WriteString16(mediaId)
 			case 4:
 				_data.WriteInt32(1)
-				if _err := extras.MarshalParcel(_data); _err != nil {
+				if _err := extras.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -651,7 +663,7 @@ func (p *SessionCallbackProxy) OnPlayFromSearch(
 		_data.WriteInt32(uid)
 		_data.WriteString16(query)
 		_data.WriteInt32(1)
-		if _err := extras.MarshalParcel(_data); _err != nil {
+		if _err := extras.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -668,7 +680,7 @@ func (p *SessionCallbackProxy) OnPlayFromSearch(
 				_data.WriteString16(query)
 			case 4:
 				_data.WriteInt32(1)
-				if _err := extras.MarshalParcel(_data); _err != nil {
+				if _err := extras.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -708,11 +720,11 @@ func (p *SessionCallbackProxy) OnPlayFromUri(
 		_data.WriteInt32(pid)
 		_data.WriteInt32(uid)
 		_data.WriteInt32(1)
-		if _err := uri.MarshalParcel(_data); _err != nil {
+		if _err := uri.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := extras.MarshalParcel(_data); _err != nil {
+		if _err := extras.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -727,12 +739,12 @@ func (p *SessionCallbackProxy) OnPlayFromUri(
 				_data.WriteInt32(uid)
 			case 3:
 				_data.WriteInt32(1)
-				if _err := uri.MarshalParcel(_data); _err != nil {
+				if _err := uri.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 4:
 				_data.WriteInt32(1)
-				if _err := extras.MarshalParcel(_data); _err != nil {
+				if _err := extras.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1116,7 +1128,7 @@ func (p *SessionCallbackProxy) OnRate(
 		_data.WriteInt32(pid)
 		_data.WriteInt32(uid)
 		_data.WriteInt32(1)
-		if _err := rating.MarshalParcel(_data); _err != nil {
+		if _err := rating.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -1131,7 +1143,7 @@ func (p *SessionCallbackProxy) OnRate(
 				_data.WriteInt32(uid)
 			case 3:
 				_data.WriteInt32(1)
-				if _err := rating.MarshalParcel(_data); _err != nil {
+				if _err := rating.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1219,7 +1231,7 @@ func (p *SessionCallbackProxy) OnCustomAction(
 		_data.WriteInt32(uid)
 		_data.WriteString16(action)
 		_data.WriteInt32(1)
-		if _err := args.MarshalParcel(_data); _err != nil {
+		if _err := args.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -1236,7 +1248,7 @@ func (p *SessionCallbackProxy) OnCustomAction(
 				_data.WriteString16(action)
 			case 4:
 				_data.WriteInt32(1)
-				if _err := args.MarshalParcel(_data); _err != nil {
+				if _err := args.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}

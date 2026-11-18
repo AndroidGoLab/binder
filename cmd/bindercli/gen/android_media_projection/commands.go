@@ -15,6 +15,7 @@ import (
 	"github.com/AndroidGoLab/binder/cmd/bindercli/output"
 	"github.com/spf13/cobra"
 
+	"github.com/AndroidGoLab/binder/android/app/types"
 	"github.com/AndroidGoLab/binder/android/media/projection"
 	"github.com/AndroidGoLab/binder/android/view"
 )
@@ -42,6 +43,7 @@ func newCmdAndroidMediaProjectionIMediaProjection() *cobra.Command {
 	cmd.AddCommand(newCmdAndroidMediaProjectionIMediaProjection_RegisterCallback())
 	cmd.AddCommand(newCmdAndroidMediaProjectionIMediaProjection_UnregisterCallback())
 	cmd.AddCommand(newCmdAndroidMediaProjectionIMediaProjection_GetLaunchCookie())
+	cmd.AddCommand(newCmdAndroidMediaProjectionIMediaProjection_SetLaunchCookie())
 	cmd.AddCommand(newCmdAndroidMediaProjectionIMediaProjection_IsValid())
 	cmd.AddCommand(newCmdAndroidMediaProjectionIMediaProjection_NotifyVirtualDisplayCreated())
 
@@ -438,7 +440,7 @@ func newCmdAndroidMediaProjectionIMediaProjection_UnregisterCallback() *cobra.Co
 func newCmdAndroidMediaProjectionIMediaProjection_GetLaunchCookie() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "get-launch-cookie",
-		Short: "Call GetLaunchCookie() -> LaunchCookie",
+		Short: "Call GetLaunchCookie() -> ActivityOptionsLaunchCookie",
 		RunE: func(cmd *cobra.Command, args []string) error {
 			ctx := context.Background()
 
@@ -469,6 +471,51 @@ func newCmdAndroidMediaProjectionIMediaProjection_GetLaunchCookie() *cobra.Comma
 			mode, _ := cmd.Root().PersistentFlags().GetString("format")
 			f := output.NewFormatter(mode, os.Stdout)
 			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidMediaProjectionIMediaProjection_SetLaunchCookie() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-launch-cookie",
+		Short: "Call SetLaunchCookie(launchCookie ActivityOptionsLaunchCookie)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.media.projection.IMediaProjection")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := projection.NewMediaProjectionProxy(svc)
+
+			var flagLaunchCookie types.ActivityOptionsLaunchCookie
+
+			err = svcProxy.SetLaunchCookie(ctx, flagLaunchCookie)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
 			return nil
 		},
 	}

@@ -1,6 +1,7 @@
 package secretkeeper
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -13,6 +14,7 @@ type SecretId struct {
 var _ parcel.Parcelable = (*SecretId)(nil)
 
 func (s *SecretId) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

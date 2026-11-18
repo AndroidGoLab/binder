@@ -1,6 +1,7 @@
 package media
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -19,6 +20,7 @@ type MediaQualityThreshold struct {
 var _ parcel.Parcelable = (*MediaQualityThreshold)(nil)
 
 func (s *MediaQualityThreshold) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

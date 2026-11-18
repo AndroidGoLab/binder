@@ -1,6 +1,7 @@
 package ims
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -19,13 +20,14 @@ type ImsStreamMediaProfile struct {
 var _ parcel.Parcelable = (*ImsStreamMediaProfile)(nil)
 
 func (s *ImsStreamMediaProfile) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.AudioQuality)
 	p.WriteInt32(s.AudioDirection)
 	if s.AudioCodecAttributes != nil {
 		p.WriteInt32(1)
-		if _err := s.AudioCodecAttributes.MarshalParcel(p); _err != nil {
+		if _err := s.AudioCodecAttributes.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {

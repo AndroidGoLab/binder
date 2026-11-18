@@ -1,6 +1,7 @@
 package view
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,11 +15,12 @@ type InputMonitor struct {
 var _ parcel.Parcelable = (*InputMonitor)(nil)
 
 func (s *InputMonitor) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	if s.InputChannel != nil {
 		p.WriteInt32(1)
-		if _err := s.InputChannel.MarshalParcel(p); _err != nil {
+		if _err := s.InputChannel.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {
@@ -27,7 +29,7 @@ func (s *InputMonitor) MarshalParcel(
 	p.WriteInt32(-1) // null Host
 	if s.Surface != nil {
 		p.WriteInt32(1)
-		if _err := s.Surface.MarshalParcel(p); _err != nil {
+		if _err := s.Surface.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {

@@ -181,6 +181,7 @@ func (p *PermissionManagerProxy) GetAllPermissionGroups(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -191,6 +192,10 @@ func (p *PermissionManagerProxy) GetPermissionGroupInfo(
 ) (pm.PermissionGroupInfo, error) {
 	var _result pm.PermissionGroupInfo
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPermissionManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPermissionManager, MethodIPermissionManagerGetPermissionGroupInfo)
@@ -223,6 +228,11 @@ func (p *PermissionManagerProxy) GetPermissionGroupInfo(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -237,6 +247,7 @@ func (p *PermissionManagerProxy) GetPermissionGroupInfo(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -248,6 +259,10 @@ func (p *PermissionManagerProxy) GetPermissionInfo(
 ) (pm.PermissionInfo, error) {
 	var _result pm.PermissionInfo
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPermissionManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPermissionManager, MethodIPermissionManagerGetPermissionInfo)
@@ -284,6 +299,11 @@ func (p *PermissionManagerProxy) GetPermissionInfo(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -298,6 +318,7 @@ func (p *PermissionManagerProxy) GetPermissionInfo(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -354,6 +375,7 @@ func (p *PermissionManagerProxy) QueryPermissionsByGroup(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -364,6 +386,10 @@ func (p *PermissionManagerProxy) AddPermission(
 ) (bool, error) {
 	var _result bool
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPermissionManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPermissionManager, MethodIPermissionManagerAddPermission)
@@ -373,7 +399,7 @@ func (p *PermissionManagerProxy) AddPermission(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := permissionInfo.MarshalParcel(_data); _err != nil {
+		if _err := permissionInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteBool(async)
@@ -383,7 +409,7 @@ func (p *PermissionManagerProxy) AddPermission(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := permissionInfo.MarshalParcel(_data); _err != nil {
+				if _err := permissionInfo.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -402,6 +428,11 @@ func (p *PermissionManagerProxy) AddPermission(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -411,6 +442,7 @@ func (p *PermissionManagerProxy) AddPermission(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -513,6 +545,7 @@ func (p *PermissionManagerProxy) GetPermissionFlags(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -643,6 +676,10 @@ func (p *PermissionManagerProxy) AddOnPermissionsChangeListener(
 	listener IOnPermissionsChangeListener,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPermissionManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPermissionManager, MethodIPermissionManagerAddOnPermissionsChangeListener)
@@ -650,13 +687,17 @@ func (p *PermissionManagerProxy) AddOnPermissionsChangeListener(
 		"Landroid/permission/IOnPermissionsChangeListener;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -671,6 +712,11 @@ func (p *PermissionManagerProxy) AddOnPermissionsChangeListener(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -684,6 +730,10 @@ func (p *PermissionManagerProxy) RemoveOnPermissionsChangeListener(
 	listener IOnPermissionsChangeListener,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPermissionManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPermissionManager, MethodIPermissionManagerRemoveOnPermissionsChangeListener)
@@ -691,13 +741,17 @@ func (p *PermissionManagerProxy) RemoveOnPermissionsChangeListener(
 		"Landroid/permission/IOnPermissionsChangeListener;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -712,6 +766,11 @@ func (p *PermissionManagerProxy) RemoveOnPermissionsChangeListener(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -786,6 +845,7 @@ func (p *PermissionManagerProxy) GetAllowlistedRestrictedPermissions(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -847,6 +907,7 @@ func (p *PermissionManagerProxy) AddAllowlistedRestrictedPermission(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -908,6 +969,7 @@ func (p *PermissionManagerProxy) RemoveAllowlistedRestrictedPermission(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1132,6 +1194,7 @@ func (p *PermissionManagerProxy) ShouldShowRequestPermissionRationale(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1193,6 +1256,7 @@ func (p *PermissionManagerProxy) IsPermissionRevokedByPolicy(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1241,6 +1305,7 @@ func (p *PermissionManagerProxy) GetSplitPermissions(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1407,6 +1472,7 @@ func (p *PermissionManagerProxy) GetAutoRevokeExemptionRequestedPackages(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1466,6 +1532,7 @@ func (p *PermissionManagerProxy) GetAutoRevokeExemptionGrantedPackages(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1522,6 +1589,7 @@ func (p *PermissionManagerProxy) SetAutoRevokeExempted(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1573,6 +1641,7 @@ func (p *PermissionManagerProxy) IsAutoRevokeExempted(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1582,6 +1651,10 @@ func (p *PermissionManagerProxy) RegisterAttributionSource(
 ) (binder.IBinder, error) {
 	var _result binder.IBinder
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPermissionManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPermissionManager, MethodIPermissionManagerRegisterAttributionSource)
@@ -1590,7 +1663,7 @@ func (p *PermissionManagerProxy) RegisterAttributionSource(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := source.MarshalParcel(_data); _err != nil {
+		if _err := source.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -1599,7 +1672,7 @@ func (p *PermissionManagerProxy) RegisterAttributionSource(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := source.MarshalParcel(_data); _err != nil {
+				if _err := source.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -1616,16 +1689,22 @@ func (p *PermissionManagerProxy) RegisterAttributionSource(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
 
-	_handle, _err := _reply.ReadStrongBinder()
+	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
 		return _result, _err
 	}
-	_result = binder.NewProxyBinder(p.Remote.Transport(), p.Remote.Identity(), _handle)
+	_result = _binder
+
 	return _result, nil
 }
 
@@ -1635,6 +1714,10 @@ func (p *PermissionManagerProxy) IsRegisteredAttributionSource(
 ) (bool, error) {
 	var _result bool
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPermissionManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPermissionManager, MethodIPermissionManagerIsRegisteredAttributionSource)
@@ -1643,7 +1726,7 @@ func (p *PermissionManagerProxy) IsRegisteredAttributionSource(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := source.MarshalParcel(_data); _err != nil {
+		if _err := source.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -1652,7 +1735,7 @@ func (p *PermissionManagerProxy) IsRegisteredAttributionSource(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := source.MarshalParcel(_data); _err != nil {
+				if _err := source.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -1669,6 +1752,11 @@ func (p *PermissionManagerProxy) IsRegisteredAttributionSource(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1678,6 +1766,7 @@ func (p *PermissionManagerProxy) IsRegisteredAttributionSource(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1739,6 +1828,7 @@ func (p *PermissionManagerProxy) CheckPermission(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1795,6 +1885,7 @@ func (p *PermissionManagerProxy) CheckUidPermission(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1870,6 +1961,7 @@ func (p *PermissionManagerProxy) GetAllPermissionStates(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1909,7 +2001,7 @@ func (s *PermissionManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -1924,15 +2016,26 @@ func (s *PermissionManagerStub) OnTransaction(
 		}
 		_result, _err := s.Impl.GetPermissionGroupInfo(ctx, _arg_groupName, _arg_flags)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIPermissionManagerGetPermissionInfo:
 		_arg_permissionName, _err := _data.ReadString16()
@@ -1949,15 +2052,26 @@ func (s *PermissionManagerStub) OnTransaction(
 		}
 		_result, _err := s.Impl.GetPermissionInfo(ctx, _arg_permissionName, _arg_packageName, _arg_flags)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIPermissionManagerQueryPermissionsByGroup:
 		_arg_groupName, _err := _data.ReadString16()
@@ -1976,7 +2090,7 @@ func (s *PermissionManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -1999,12 +2113,23 @@ func (s *PermissionManagerStub) OnTransaction(
 		}
 		_result, _err := s.Impl.AddPermission(ctx, _arg_permissionInfo, _arg_async)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteBool(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIPermissionManagerRemovePermission:
 		_arg_permissionName, _err := _data.ReadString16()
@@ -2103,36 +2228,62 @@ func (s *PermissionManagerStub) OnTransaction(
 	case TransactionIPermissionManagerAddOnPermissionsChangeListener:
 		var _arg_listener IOnPermissionsChangeListener
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = NewOnPermissionsChangeListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = NewOnPermissionsChangeListenerProxy(_listenerBinder)
+			}
 		}
 		_err := s.Impl.AddOnPermissionsChangeListener(ctx, _arg_listener)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIPermissionManagerRemoveOnPermissionsChangeListener:
 		var _arg_listener IOnPermissionsChangeListener
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = NewOnPermissionsChangeListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = NewOnPermissionsChangeListenerProxy(_listenerBinder)
+			}
 		}
 		_err := s.Impl.RemoveOnPermissionsChangeListener(ctx, _arg_listener)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIPermissionManagerGetAllowlistedRestrictedPermissions:
 		_arg_packageName, _err := _data.ReadString16()
@@ -2344,7 +2495,7 @@ func (s *PermissionManagerStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -2487,12 +2638,25 @@ func (s *PermissionManagerStub) OnTransaction(
 		}
 		_result, _err := s.Impl.RegisterAttributionSource(ctx, _arg_source)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		binder.WriteBinderToParcel(ctx, _reply, _result, s.Transport)
+		if _err := binder.WriteBinderToParcel(ctx, _reply, _result, s.Transport); _err != nil {
+			return nil, _err
+		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIPermissionManagerIsRegisteredAttributionSource:
 		var _arg_source content.AttributionSourceState
@@ -2509,12 +2673,23 @@ func (s *PermissionManagerStub) OnTransaction(
 		}
 		_result, _err := s.Impl.IsRegisteredAttributionSource(ctx, _arg_source)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteBool(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIPermissionManagerCheckPermission:
 		_arg_packageName, _err := _data.ReadString16()
@@ -2589,7 +2764,7 @@ func (s *PermissionManagerStub) OnTransaction(
 			for _k, _v := range _result {
 				_reply.WriteString16(_k)
 				_reply.WriteInt32(1)
-				if _err := _v.MarshalParcel(_reply); _err != nil {
+				if _err := _v.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}

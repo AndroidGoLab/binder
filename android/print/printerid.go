@@ -1,6 +1,7 @@
 package print
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -13,6 +14,7 @@ type PrinterId struct {
 var _ parcel.Parcelable = (*PrinterId)(nil)
 
 func (s *PrinterId) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(0) // null ServiceName

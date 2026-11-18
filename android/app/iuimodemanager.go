@@ -123,6 +123,10 @@ func (p *UiModeManagerProxy) AddCallback(
 	callback IUiModeManagerCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIUiModeManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUiModeManager, MethodIUiModeManagerAddCallback)
@@ -130,13 +134,17 @@ func (p *UiModeManagerProxy) AddCallback(
 		"Landroid/app/IUiModeManagerCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -151,6 +159,11 @@ func (p *UiModeManagerProxy) AddCallback(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -324,6 +337,7 @@ func (p *UiModeManagerProxy) GetCurrentModeType(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -395,6 +409,7 @@ func (p *UiModeManagerProxy) GetNightMode(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -466,6 +481,7 @@ func (p *UiModeManagerProxy) GetNightModeCustomType(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -537,6 +553,7 @@ func (p *UiModeManagerProxy) GetAttentionModeThemeOverlay(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -608,6 +625,7 @@ func (p *UiModeManagerProxy) IsUiModeLocked(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -638,6 +656,7 @@ func (p *UiModeManagerProxy) IsNightModeLocked(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -689,6 +708,7 @@ func (p *UiModeManagerProxy) SetNightModeActivatedForCustomMode(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -735,6 +755,7 @@ func (p *UiModeManagerProxy) SetNightModeActivated(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -765,6 +786,7 @@ func (p *UiModeManagerProxy) GetCustomNightModeStart(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -836,6 +858,7 @@ func (p *UiModeManagerProxy) GetCustomNightModeEnd(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -888,6 +911,10 @@ func (p *UiModeManagerProxy) RequestProjection(
 	var _result bool
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIUiModeManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUiModeManager, MethodIUiModeManagerRequestProjection)
@@ -897,7 +924,9 @@ func (p *UiModeManagerProxy) RequestProjection(
 		"Ljava/lang/String;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, binder_, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder_, p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 		_data.WriteInt32(projectionType)
 		_data.WriteString16(_identity.PackageName)
 	} else {
@@ -905,7 +934,9 @@ func (p *UiModeManagerProxy) RequestProjection(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, binder_, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder_, p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			case 1:
 				_data.WriteInt32(projectionType)
 			case 2:
@@ -924,6 +955,11 @@ func (p *UiModeManagerProxy) RequestProjection(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -933,6 +969,7 @@ func (p *UiModeManagerProxy) RequestProjection(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -984,6 +1021,7 @@ func (p *UiModeManagerProxy) ReleaseProjection(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -993,6 +1031,10 @@ func (p *UiModeManagerProxy) AddOnProjectionStateChangedListener(
 	projectionType int32,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIUiModeManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUiModeManager, MethodIUiModeManagerAddOnProjectionStateChangedListener)
@@ -1001,14 +1043,18 @@ func (p *UiModeManagerProxy) AddOnProjectionStateChangedListener(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(projectionType)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(projectionType)
 			}
@@ -1025,6 +1071,11 @@ func (p *UiModeManagerProxy) AddOnProjectionStateChangedListener(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1038,6 +1089,10 @@ func (p *UiModeManagerProxy) RemoveOnProjectionStateChangedListener(
 	listener IOnProjectionStateChangedListener,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIUiModeManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUiModeManager, MethodIUiModeManagerRemoveOnProjectionStateChangedListener)
@@ -1045,13 +1100,17 @@ func (p *UiModeManagerProxy) RemoveOnProjectionStateChangedListener(
 		"Landroid/app/IOnProjectionStateChangedListener;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -1066,6 +1125,11 @@ func (p *UiModeManagerProxy) RemoveOnProjectionStateChangedListener(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1130,6 +1194,7 @@ func (p *UiModeManagerProxy) GetProjectingPackages(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1160,6 +1225,7 @@ func (p *UiModeManagerProxy) GetActiveProjectionTypes(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1190,6 +1256,7 @@ func (p *UiModeManagerProxy) GetContrast(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1219,19 +1286,32 @@ func (s *UiModeManagerStub) OnTransaction(
 	case TransactionIUiModeManagerAddCallback:
 		var _arg_callback IUiModeManagerCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewUiModeManagerCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewUiModeManagerCallbackProxy(_callbackBinder)
+			}
 		}
 		_err := s.Impl.AddCallback(ctx, _arg_callback)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIUiModeManagerEnableCarMode:
 		_arg_flags, _err := _data.ReadInt32()
@@ -1475,11 +1555,11 @@ func (s *UiModeManagerStub) OnTransaction(
 	case TransactionIUiModeManagerRequestProjection:
 		var _arg_binder_ binder.IBinder
 		{
-			_binderHandle, _err := _data.ReadStrongBinder()
+			_binderBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_binder_ = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _binderHandle)
+			_arg_binder_ = _binderBinder
 		}
 		_arg_projectionType, _err := _data.ReadInt32()
 		if _err != nil {
@@ -1490,12 +1570,23 @@ func (s *UiModeManagerStub) OnTransaction(
 		}
 		_result, _err := s.Impl.RequestProjection(ctx, _arg_binder_, _arg_projectionType)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteBool(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIUiModeManagerReleaseProjection:
 		_arg_projectionType, _err := _data.ReadInt32()
@@ -1517,11 +1608,13 @@ func (s *UiModeManagerStub) OnTransaction(
 	case TransactionIUiModeManagerAddOnProjectionStateChangedListener:
 		var _arg_listener IOnProjectionStateChangedListener
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = NewOnProjectionStateChangedListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = NewOnProjectionStateChangedListenerProxy(_listenerBinder)
+			}
 		}
 		_arg_projectionType, _err := _data.ReadInt32()
 		if _err != nil {
@@ -1529,28 +1622,52 @@ func (s *UiModeManagerStub) OnTransaction(
 		}
 		_err = s.Impl.AddOnProjectionStateChangedListener(ctx, _arg_listener, _arg_projectionType)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIUiModeManagerRemoveOnProjectionStateChangedListener:
 		var _arg_listener IOnProjectionStateChangedListener
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = NewOnProjectionStateChangedListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = NewOnProjectionStateChangedListenerProxy(_listenerBinder)
+			}
 		}
 		_err := s.Impl.RemoveOnProjectionStateChangedListener(ctx, _arg_listener)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIUiModeManagerGetProjectingPackages:
 		_arg_projectionType, _err := _data.ReadInt32()

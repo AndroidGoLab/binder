@@ -3,7 +3,6 @@ package net
 import (
 	"context"
 	"fmt"
-	data "github.com/AndroidGoLab/binder/android/hardware/radio/data"
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -46,13 +45,13 @@ type INetworkManagementEventObserver interface {
 	InterfaceLinkStateChanged(ctx context.Context, iface string, up bool) error
 	InterfaceAdded(ctx context.Context, iface string) error
 	InterfaceRemoved(ctx context.Context, iface string) error
-	AddressUpdated(ctx context.Context, iface string, address data.LinkAddress) error
-	AddressRemoved(ctx context.Context, iface string, address data.LinkAddress) error
+	AddressUpdated(ctx context.Context, iface string, address *LinkAddress) error
+	AddressRemoved(ctx context.Context, iface string, address *LinkAddress) error
 	LimitReached(ctx context.Context, limitName string, iface string) error
 	InterfaceClassDataActivityChanged(ctx context.Context, label int32, active bool, tsNanos int64, uid int32) error
 	InterfaceDnsServerInfo(ctx context.Context, iface string, lifetime int64, servers []string) error
-	RouteUpdated(ctx context.Context, route any) error
-	RouteRemoved(ctx context.Context, route any) error
+	RouteUpdated(ctx context.Context, route *RouteInfo) error
+	RouteRemoved(ctx context.Context, route *RouteInfo) error
 }
 
 type NetworkManagementEventObserverProxy struct {
@@ -212,22 +211,22 @@ func (p *NetworkManagementEventObserverProxy) InterfaceRemoved(
 func (p *NetworkManagementEventObserverProxy) AddressUpdated(
 	ctx context.Context,
 	iface string,
-	address data.LinkAddress,
+	address *LinkAddress,
 ) error {
+	if address != nil {
+		return fmt.Errorf("android.net.LinkAddress address: %w", parcel.ErrIncompleteCodec)
+	}
 	_data := parcel.New()
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorINetworkManagementEventObserver)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverAddressUpdated)
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
-		"Landroid/hardware/radio/data/LinkAddress;",
+		"Landroid/net/LinkAddress;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(iface)
-		_data.WriteInt32(1)
-		if _err := address.MarshalParcel(_data); _err != nil {
-			return _err
-		}
+		_data.WriteInt32(0)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -235,10 +234,7 @@ func (p *NetworkManagementEventObserverProxy) AddressUpdated(
 			case 0:
 				_data.WriteString16(iface)
 			case 1:
-				_data.WriteInt32(1)
-				if _err := address.MarshalParcel(_data); _err != nil {
-					return _err
-				}
+				_data.WriteInt32(0)
 			}
 		}
 	}
@@ -255,22 +251,22 @@ func (p *NetworkManagementEventObserverProxy) AddressUpdated(
 func (p *NetworkManagementEventObserverProxy) AddressRemoved(
 	ctx context.Context,
 	iface string,
-	address data.LinkAddress,
+	address *LinkAddress,
 ) error {
+	if address != nil {
+		return fmt.Errorf("android.net.LinkAddress address: %w", parcel.ErrIncompleteCodec)
+	}
 	_data := parcel.New()
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorINetworkManagementEventObserver)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverAddressRemoved)
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
-		"Landroid/hardware/radio/data/LinkAddress;",
+		"Landroid/net/LinkAddress;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(iface)
-		_data.WriteInt32(1)
-		if _err := address.MarshalParcel(_data); _err != nil {
-			return _err
-		}
+		_data.WriteInt32(0)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -278,10 +274,7 @@ func (p *NetworkManagementEventObserverProxy) AddressRemoved(
 			case 0:
 				_data.WriteString16(iface)
 			case 1:
-				_data.WriteInt32(1)
-				if _err := address.MarshalParcel(_data); _err != nil {
-					return _err
-				}
+				_data.WriteInt32(0)
 			}
 		}
 	}
@@ -437,12 +430,29 @@ func (p *NetworkManagementEventObserverProxy) InterfaceDnsServerInfo(
 
 func (p *NetworkManagementEventObserverProxy) RouteUpdated(
 	ctx context.Context,
-	route any,
+	route *RouteInfo,
 ) error {
+	if route != nil {
+		return fmt.Errorf("android.net.RouteInfo route: %w", parcel.ErrIncompleteCodec)
+	}
 	_data := parcel.New()
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorINetworkManagementEventObserver)
-	// WARNING: param route (type any) cannot be serialized — type not resolved
+	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverRouteUpdated)
+	_compiledDescs := []string{
+		"Landroid/net/RouteInfo;",
+	}
+	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+		_data.WriteInt32(0)
+	} else {
+		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _, _pi := range _paramMap {
+			switch _pi {
+			case 0:
+				_data.WriteInt32(0)
+			}
+		}
+	}
 
 	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverRouteUpdated)
 	if _err != nil {
@@ -455,12 +465,29 @@ func (p *NetworkManagementEventObserverProxy) RouteUpdated(
 
 func (p *NetworkManagementEventObserverProxy) RouteRemoved(
 	ctx context.Context,
-	route any,
+	route *RouteInfo,
 ) error {
+	if route != nil {
+		return fmt.Errorf("android.net.RouteInfo route: %w", parcel.ErrIncompleteCodec)
+	}
 	_data := parcel.New()
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorINetworkManagementEventObserver)
-	// WARNING: param route (type any) cannot be serialized — type not resolved
+	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverRouteRemoved)
+	_compiledDescs := []string{
+		"Landroid/net/RouteInfo;",
+	}
+	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+		_data.WriteInt32(0)
+	} else {
+		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _, _pi := range _paramMap {
+			switch _pi {
+			case 0:
+				_data.WriteInt32(0)
+			}
+		}
+	}
 
 	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkManagementEventObserver, MethodINetworkManagementEventObserverRouteRemoved)
 	if _err != nil {
@@ -535,16 +562,14 @@ func (s *NetworkManagementEventObserverStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		var _arg_address data.LinkAddress
+		var _arg_address *LinkAddress
 		{
-			_nullInd, _err := _data.ReadInt32()
+			_marker, _err := _data.ReadInt32()
 			if _err != nil {
 				return nil, _err
 			}
-			if _nullInd != 0 {
-				if _err = _arg_address.UnmarshalParcel(_data); _err != nil {
-					return nil, _err
-				}
+			if _marker != 0 {
+				return nil, fmt.Errorf("android.net.LinkAddress _arg_address: %w", parcel.ErrIncompleteCodec)
 			}
 		}
 		_err = s.Impl.AddressUpdated(ctx, _arg_iface, _arg_address)
@@ -554,16 +579,14 @@ func (s *NetworkManagementEventObserverStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		var _arg_address data.LinkAddress
+		var _arg_address *LinkAddress
 		{
-			_nullInd, _err := _data.ReadInt32()
+			_marker, _err := _data.ReadInt32()
 			if _err != nil {
 				return nil, _err
 			}
-			if _nullInd != 0 {
-				if _err = _arg_address.UnmarshalParcel(_data); _err != nil {
-					return nil, _err
-				}
+			if _marker != 0 {
+				return nil, fmt.Errorf("android.net.LinkAddress _arg_address: %w", parcel.ErrIncompleteCodec)
 			}
 		}
 		_err = s.Impl.AddressRemoved(ctx, _arg_iface, _arg_address)
@@ -629,11 +652,29 @@ func (s *NetworkManagementEventObserverStub) OnTransaction(
 		_err = s.Impl.InterfaceDnsServerInfo(ctx, _arg_iface, _arg_lifetime, _arg_servers)
 		return nil, _err
 	case TransactionINetworkManagementEventObserverRouteUpdated:
-		var _arg_route any
+		var _arg_route *RouteInfo
+		{
+			_marker, _err := _data.ReadInt32()
+			if _err != nil {
+				return nil, _err
+			}
+			if _marker != 0 {
+				return nil, fmt.Errorf("android.net.RouteInfo _arg_route: %w", parcel.ErrIncompleteCodec)
+			}
+		}
 		_err := s.Impl.RouteUpdated(ctx, _arg_route)
 		return nil, _err
 	case TransactionINetworkManagementEventObserverRouteRemoved:
-		var _arg_route any
+		var _arg_route *RouteInfo
+		{
+			_marker, _err := _data.ReadInt32()
+			if _err != nil {
+				return nil, _err
+			}
+			if _marker != 0 {
+				return nil, fmt.Errorf("android.net.RouteInfo _arg_route: %w", parcel.ErrIncompleteCodec)
+			}
+		}
 		_err := s.Impl.RouteRemoved(ctx, _arg_route)
 		return nil, _err
 	default:
@@ -649,13 +690,13 @@ type INetworkManagementEventObserverServer interface {
 	InterfaceLinkStateChanged(ctx context.Context, iface string, up bool) error
 	InterfaceAdded(ctx context.Context, iface string) error
 	InterfaceRemoved(ctx context.Context, iface string) error
-	AddressUpdated(ctx context.Context, iface string, address data.LinkAddress) error
-	AddressRemoved(ctx context.Context, iface string, address data.LinkAddress) error
+	AddressUpdated(ctx context.Context, iface string, address *LinkAddress) error
+	AddressRemoved(ctx context.Context, iface string, address *LinkAddress) error
 	LimitReached(ctx context.Context, limitName string, iface string) error
 	InterfaceClassDataActivityChanged(ctx context.Context, label int32, active bool, tsNanos int64, uid int32) error
 	InterfaceDnsServerInfo(ctx context.Context, iface string, lifetime int64, servers []string) error
-	RouteUpdated(ctx context.Context, route any) error
-	RouteRemoved(ctx context.Context, route any) error
+	RouteUpdated(ctx context.Context, route *RouteInfo) error
+	RouteRemoved(ctx context.Context, route *RouteInfo) error
 }
 
 type networkManagementEventObserverStubWrapper struct {
@@ -700,7 +741,7 @@ func (w *networkManagementEventObserverStubWrapper) InterfaceRemoved(
 func (w *networkManagementEventObserverStubWrapper) AddressUpdated(
 	ctx context.Context,
 	iface string,
-	address data.LinkAddress,
+	address *LinkAddress,
 ) error {
 	return w.impl.AddressUpdated(ctx, iface, address)
 }
@@ -708,7 +749,7 @@ func (w *networkManagementEventObserverStubWrapper) AddressUpdated(
 func (w *networkManagementEventObserverStubWrapper) AddressRemoved(
 	ctx context.Context,
 	iface string,
-	address data.LinkAddress,
+	address *LinkAddress,
 ) error {
 	return w.impl.AddressRemoved(ctx, iface, address)
 }
@@ -742,14 +783,14 @@ func (w *networkManagementEventObserverStubWrapper) InterfaceDnsServerInfo(
 
 func (w *networkManagementEventObserverStubWrapper) RouteUpdated(
 	ctx context.Context,
-	route any,
+	route *RouteInfo,
 ) error {
 	return w.impl.RouteUpdated(ctx, route)
 }
 
 func (w *networkManagementEventObserverStubWrapper) RouteRemoved(
 	ctx context.Context,
-	route any,
+	route *RouteInfo,
 ) error {
 	return w.impl.RouteRemoved(ctx, route)
 }

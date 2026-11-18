@@ -10,42 +10,74 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: String
+            binding:
+                canonical: String
         - name: recordMeasurementsForAllPackages
           transaction_code_offset: 1
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: collectAllApexInfo
           transaction_code_offset: 2
           params:
             - name: includeTestOnly
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: List
+            binding:
+                canonical: List
             type_args:
                 - name: ApexInfo
+                  binding:
+                    canonical: com.android.internal.os.IBinaryTransparencyService.ApexInfo
+                    package: com.android.internal.os
+                    type: IBinaryTransparencyService.ApexInfo
         - name: collectAllUpdatedPreloadInfo
           transaction_code_offset: 3
           params:
             - name: packagesToSkip
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
           return_type:
             name: List
+            binding:
+                canonical: List
             type_args:
                 - name: AppInfo
+                  binding:
+                    canonical: com.android.internal.os.IBinaryTransparencyService.AppInfo
+                    package: com.android.internal.os
+                    type: IBinaryTransparencyService.AppInfo
         - name: collectAllSilentInstalledMbaInfo
           transaction_code_offset: 4
           params:
             - name: packagesToSkip
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
           return_type:
             name: List
+            binding:
+                canonical: List
             type_args:
                 - name: AppInfo
+                  binding:
+                    canonical: com.android.internal.os.IBinaryTransparencyService.AppInfo
+                    package: com.android.internal.os
+                    type: IBinaryTransparencyService.AppInfo
       nested_types:
         - IBinaryTransparencyService.ApexInfo
         - IBinaryTransparencyService.AppInfo
@@ -58,53 +90,83 @@ interfaces:
             - name: tag
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: data
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: flags
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: addFile
           transaction_code_offset: 1
           params:
             - name: tag
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: fd
               type:
                 name: ParcelFileDescriptor
+                binding:
+                    canonical: ParcelFileDescriptor
               direction: in
             - name: flags
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: isTagEnabled
           transaction_code_offset: 2
           params:
             - name: tag
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: getNextEntry
           transaction_code_offset: 3
           params:
             - name: tag
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: millis
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: DropBoxManager.Entry
+            binding:
+                canonical: android.os.DropBoxManager.Entry
+                package: android.os
+                type: DropBoxManager.Entry
           annotations:
             - UnsupportedAppUsage
         - name: getNextEntryWithAttribution
@@ -113,17 +175,29 @@ interfaces:
             - name: tag
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: millis
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: attributionTag
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: DropBoxManager.Entry
+            binding:
+                canonical: android.os.DropBoxManager.Entry
+                package: android.os
+                type: DropBoxManager.Entry
     - name: IParcelFileDescriptorFactory
       descriptor: com.android.internal.os.IParcelFileDescriptorFactory
       methods:
@@ -133,11 +207,17 @@ interfaces:
             - name: name
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: mode
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: ParcelFileDescriptor
+            binding:
+                canonical: ParcelFileDescriptor
     - name: IResultReceiver
       descriptor: com.android.internal.os.IResultReceiver
       oneway: true
@@ -148,12 +228,20 @@ interfaces:
             - name: resultCode
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: resultData
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IShellCallback
       descriptor: com.android.internal.os.IShellCallback
       methods:
@@ -163,14 +251,22 @@ interfaces:
             - name: path
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: seLinuxContext
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: mode
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: ParcelFileDescriptor
+            binding:
+                canonical: ParcelFileDescriptor
 parcelables:
     - name: AppFuseMount
       java_wire_format:
@@ -183,58 +279,92 @@ parcelables:
         - name: packageName
           type:
             name: String
+            binding:
+                canonical: String
         - name: longVersion
           type:
             name: long
+            binding:
+                canonical: long
         - name: digest
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: digestAlgorithm
           type:
             name: int
+            binding:
+                canonical: int
         - name: signerDigests
           type:
             name: String
+            binding:
+                canonical: String
             is_array: true
         - name: moduleName
           type:
             name: String
+            binding:
+                canonical: String
     - name: IBinaryTransparencyService.AppInfo
       fields:
         - name: packageName
           type:
             name: String
+            binding:
+                canonical: String
         - name: longVersion
           type:
             name: long
+            binding:
+                canonical: long
         - name: splitName
           type:
             name: String
+            binding:
+                canonical: String
         - name: digest
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: digestAlgorithm
           type:
             name: int
+            binding:
+                canonical: int
         - name: signerDigests
           type:
             name: String
+            binding:
+                canonical: String
             is_array: true
         - name: mbaStatus
           type:
             name: int
+            binding:
+                canonical: int
         - name: initiator
           type:
             name: String
+            binding:
+                canonical: String
         - name: initiatorSignerDigests
           type:
             name: String
+            binding:
+                canonical: String
             is_array: true
         - name: installer
           type:
             name: String
+            binding:
+                canonical: String
         - name: originator
           type:
             name: String
+            binding:
+                canonical: String

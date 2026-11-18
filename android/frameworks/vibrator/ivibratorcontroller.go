@@ -47,6 +47,10 @@ func (p *VibratorControllerProxy) RequestVibrationParams(
 	requestToken binder.IBinder,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIVibratorController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVibratorController, MethodIVibratorControllerRequestVibrationParams)
@@ -58,7 +62,9 @@ func (p *VibratorControllerProxy) RequestVibrationParams(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(typesMask)
 		_data.WriteInt64(deadlineElapsedRealtimeMillis)
-		binder.WriteBinderToParcel(ctx, _data, requestToken, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, requestToken, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -68,7 +74,9 @@ func (p *VibratorControllerProxy) RequestVibrationParams(
 			case 1:
 				_data.WriteInt64(deadlineElapsedRealtimeMillis)
 			case 2:
-				binder.WriteBinderToParcel(ctx, _data, requestToken, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, requestToken, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -116,11 +124,11 @@ func (s *VibratorControllerStub) OnTransaction(
 		}
 		var _arg_requestToken binder.IBinder
 		{
-			_requestTokenHandle, _err := _data.ReadStrongBinder()
+			_requestTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_requestToken = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _requestTokenHandle)
+			_arg_requestToken = _requestTokenBinder
 		}
 		_err = s.Impl.RequestVibrationParams(ctx, _arg_typesMask, _arg_deadlineElapsedRealtimeMillis, _arg_requestToken)
 		return nil, _err

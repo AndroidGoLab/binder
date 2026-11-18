@@ -56,6 +56,10 @@ func (p *ImsServiceFeatureCallbackProxy) ImsFeatureCreated(
 	subId int32,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImsServiceFeatureCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsServiceFeatureCallback, MethodIImsServiceFeatureCallbackImsFeatureCreated)
@@ -65,7 +69,7 @@ func (p *ImsServiceFeatureCallbackProxy) ImsFeatureCreated(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := feature.MarshalParcel(_data); _err != nil {
+		if _err := feature.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(subId)
@@ -75,7 +79,7 @@ func (p *ImsServiceFeatureCallbackProxy) ImsFeatureCreated(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := feature.MarshalParcel(_data); _err != nil {
+				if _err := feature.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:

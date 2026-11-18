@@ -1,6 +1,7 @@
 package blob
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,6 +16,7 @@ type BlobInfo struct {
 var _ parcel.Parcelable = (*BlobInfo)(nil)
 
 func (s *BlobInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt64(s.Id)

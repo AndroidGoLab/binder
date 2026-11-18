@@ -12,34 +12,52 @@ interfaces:
             - name: oemCmd
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: String
+            binding:
+                canonical: String
         - name: doOemSpecificErase
           transaction_code_offset: 1
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getBatteryVoltageFlashingThreshold
           transaction_code_offset: 2
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: getOffModeChargeState
           transaction_code_offset: 3
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: getPartitionType
           transaction_code_offset: 4
           params:
             - name: partitionName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: FileSystemType
+            binding:
+                canonical: android.hardware.fastboot.FileSystemType
+                package: android.hardware.fastboot
+                type: FileSystemType
         - name: getVariant
           transaction_code_offset: 5
           return_type:
             name: String
+            binding:
+                canonical: String
       constants:
         - name: FAILURE_UNKNOWN
           type: int

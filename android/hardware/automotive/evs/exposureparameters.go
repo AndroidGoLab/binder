@@ -1,6 +1,7 @@
 package evs
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -17,6 +18,7 @@ type ExposureParameters struct {
 var _ parcel.Parcelable = (*ExposureParameters)(nil)
 
 func (s *ExposureParameters) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

@@ -64,17 +64,17 @@ func (p *MediaBrowserServiceCallbacksProxy) OnConnect(
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaBrowserServiceCallbacks, MethodIMediaBrowserServiceCallbacksOnConnect)
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
-		"LMediaSession/Token;",
+		"Landroid/media/session/MediaSession$Token;",
 		"Landroid/os/Bundle;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(root)
 		_data.WriteInt32(1)
-		if _err := session.MarshalParcel(_data); _err != nil {
+		if _err := session.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := extras.MarshalParcel(_data); _err != nil {
+		if _err := extras.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -85,12 +85,12 @@ func (p *MediaBrowserServiceCallbacksProxy) OnConnect(
 				_data.WriteString16(root)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := session.MarshalParcel(_data); _err != nil {
+				if _err := session.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
 				_data.WriteInt32(1)
-				if _err := extras.MarshalParcel(_data); _err != nil {
+				if _err := extras.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -140,11 +140,11 @@ func (p *MediaBrowserServiceCallbacksProxy) OnLoadChildren(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(mediaId)
 		_data.WriteInt32(1)
-		if _err := list.MarshalParcel(_data); _err != nil {
+		if _err := list.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := options.MarshalParcel(_data); _err != nil {
+		if _err := options.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -155,12 +155,12 @@ func (p *MediaBrowserServiceCallbacksProxy) OnLoadChildren(
 				_data.WriteString16(mediaId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := list.MarshalParcel(_data); _err != nil {
+				if _err := list.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
 				_data.WriteInt32(1)
-				if _err := options.MarshalParcel(_data); _err != nil {
+				if _err := options.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}

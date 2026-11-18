@@ -273,6 +273,10 @@ func (p *PowerManagerProxy) AcquireWakeLock(
 	callback IWakeLockCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPowerManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPowerManager, MethodIPowerManagerAcquireWakeLock)
@@ -287,23 +291,29 @@ func (p *PowerManagerProxy) AcquireWakeLock(
 		"Landroid/os/IWakeLockCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, lock, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, lock, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(flags)
 		_data.WriteString16(tag)
 		_data.WriteString16(packageName)
 		_data.WriteInt32(1)
-		if _err := ws.MarshalParcel(_data); _err != nil {
+		if _err := ws.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(historyTag)
 		_data.WriteInt32(displayId)
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, lock, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, lock, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(flags)
 			case 2:
@@ -312,7 +322,7 @@ func (p *PowerManagerProxy) AcquireWakeLock(
 				_data.WriteString16(packageName)
 			case 4:
 				_data.WriteInt32(1)
-				if _err := ws.MarshalParcel(_data); _err != nil {
+				if _err := ws.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 5:
@@ -320,7 +330,9 @@ func (p *PowerManagerProxy) AcquireWakeLock(
 			case 6:
 				_data.WriteInt32(displayId)
 			case 7:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -335,6 +347,11 @@ func (p *PowerManagerProxy) AcquireWakeLock(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -354,6 +371,10 @@ func (p *PowerManagerProxy) AcquireWakeLockWithUid(
 	callback IWakeLockCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPowerManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPowerManager, MethodIPowerManagerAcquireWakeLockWithUid)
@@ -367,19 +388,25 @@ func (p *PowerManagerProxy) AcquireWakeLockWithUid(
 		"Landroid/os/IWakeLockCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, lock, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, lock, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(flags)
 		_data.WriteString16(tag)
 		_data.WriteString16(packageName)
 		_data.WriteInt32(uidtoblame)
 		_data.WriteInt32(displayId)
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, lock, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, lock, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(flags)
 			case 2:
@@ -391,7 +418,9 @@ func (p *PowerManagerProxy) AcquireWakeLockWithUid(
 			case 5:
 				_data.WriteInt32(displayId)
 			case 6:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -406,6 +435,11 @@ func (p *PowerManagerProxy) AcquireWakeLockWithUid(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -420,6 +454,10 @@ func (p *PowerManagerProxy) ReleaseWakeLock(
 	flags int32,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPowerManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPowerManager, MethodIPowerManagerReleaseWakeLock)
@@ -428,14 +466,18 @@ func (p *PowerManagerProxy) ReleaseWakeLock(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, lock, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, lock, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(flags)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, lock, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, lock, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(flags)
 			}
@@ -452,6 +494,11 @@ func (p *PowerManagerProxy) ReleaseWakeLock(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -466,6 +513,10 @@ func (p *PowerManagerProxy) UpdateWakeLockUids(
 	uids []int32,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPowerManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPowerManager, MethodIPowerManagerUpdateWakeLockUids)
@@ -474,7 +525,9 @@ func (p *PowerManagerProxy) UpdateWakeLockUids(
 		"[I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, lock, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, lock, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		if uids == nil {
 			_data.WriteInt32(-1)
 		} else {
@@ -488,7 +541,9 @@ func (p *PowerManagerProxy) UpdateWakeLockUids(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, lock, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, lock, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				if uids == nil {
 					_data.WriteInt32(-1)
@@ -512,6 +567,11 @@ func (p *PowerManagerProxy) UpdateWakeLockUids(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -642,6 +702,7 @@ func (p *PowerManagerProxy) SetPowerModeChecked(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -652,6 +713,10 @@ func (p *PowerManagerProxy) UpdateWakeLockWorkSource(
 	historyTag string,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPowerManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPowerManager, MethodIPowerManagerUpdateWakeLockWorkSource)
@@ -661,9 +726,11 @@ func (p *PowerManagerProxy) UpdateWakeLockWorkSource(
 		"Ljava/lang/String;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, lock, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, lock, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(1)
-		if _err := ws.MarshalParcel(_data); _err != nil {
+		if _err := ws.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(historyTag)
@@ -672,10 +739,12 @@ func (p *PowerManagerProxy) UpdateWakeLockWorkSource(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, lock, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, lock, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := ws.MarshalParcel(_data); _err != nil {
+				if _err := ws.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
@@ -694,6 +763,11 @@ func (p *PowerManagerProxy) UpdateWakeLockWorkSource(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -708,6 +782,10 @@ func (p *PowerManagerProxy) UpdateWakeLockCallback(
 	callback IWakeLockCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPowerManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPowerManager, MethodIPowerManagerUpdateWakeLockCallback)
@@ -716,16 +794,24 @@ func (p *PowerManagerProxy) UpdateWakeLockCallback(
 		"Landroid/os/IWakeLockCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, lock, p.Remote.Transport())
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, lock, p.Remote.Transport()); _err != nil {
+			return _err
+		}
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, lock, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, lock, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -740,6 +826,11 @@ func (p *PowerManagerProxy) UpdateWakeLockCallback(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -791,6 +882,7 @@ func (p *PowerManagerProxy) IsWakeLockLevelSupported(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1097,6 +1189,7 @@ func (p *PowerManagerProxy) GetBrightnessConstraint(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1127,6 +1220,7 @@ func (p *PowerManagerProxy) IsInteractive(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1173,6 +1267,7 @@ func (p *PowerManagerProxy) IsDisplayInteractive(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1203,6 +1298,7 @@ func (p *PowerManagerProxy) AreAutoPowerSaveModesEnabled(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1233,6 +1329,7 @@ func (p *PowerManagerProxy) IsPowerSaveMode(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1284,6 +1381,7 @@ func (p *PowerManagerProxy) GetPowerSaveState(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1330,6 +1428,7 @@ func (p *PowerManagerProxy) SetPowerSaveModeEnabled(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1360,6 +1459,7 @@ func (p *PowerManagerProxy) IsBatterySaverSupported(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1395,6 +1495,7 @@ func (p *PowerManagerProxy) GetFullPowerSavePolicy(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1412,7 +1513,7 @@ func (p *PowerManagerProxy) SetFullPowerSavePolicy(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := config.MarshalParcel(_data); _err != nil {
+		if _err := config.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -1421,7 +1522,7 @@ func (p *PowerManagerProxy) SetFullPowerSavePolicy(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := config.MarshalParcel(_data); _err != nil {
+				if _err := config.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -1447,6 +1548,7 @@ func (p *PowerManagerProxy) SetFullPowerSavePolicy(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1498,6 +1600,7 @@ func (p *PowerManagerProxy) SetDynamicPowerSaveHint(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1515,7 +1618,7 @@ func (p *PowerManagerProxy) SetAdaptivePowerSavePolicy(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := config.MarshalParcel(_data); _err != nil {
+		if _err := config.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -1524,7 +1627,7 @@ func (p *PowerManagerProxy) SetAdaptivePowerSavePolicy(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := config.MarshalParcel(_data); _err != nil {
+				if _err := config.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -1550,6 +1653,7 @@ func (p *PowerManagerProxy) SetAdaptivePowerSavePolicy(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1596,6 +1700,7 @@ func (p *PowerManagerProxy) SetAdaptivePowerSaveEnabled(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1626,6 +1731,7 @@ func (p *PowerManagerProxy) GetPowerSaveModeTrigger(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1644,7 +1750,7 @@ func (p *PowerManagerProxy) SetBatteryDischargePrediction(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := timeRemaining.MarshalParcel(_data); _err != nil {
+		if _err := timeRemaining.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteBool(isCustomized)
@@ -1654,7 +1760,7 @@ func (p *PowerManagerProxy) SetBatteryDischargePrediction(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := timeRemaining.MarshalParcel(_data); _err != nil {
+				if _err := timeRemaining.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -1713,6 +1819,7 @@ func (p *PowerManagerProxy) GetBatteryDischargePrediction(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1743,6 +1850,7 @@ func (p *PowerManagerProxy) IsBatteryDischargePredictionPersonalized(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1773,6 +1881,7 @@ func (p *PowerManagerProxy) IsDeviceIdleMode(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1803,6 +1912,7 @@ func (p *PowerManagerProxy) IsLightDeviceIdleMode(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1833,6 +1943,7 @@ func (p *PowerManagerProxy) IsLowPowerStandbySupported(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1863,6 +1974,7 @@ func (p *PowerManagerProxy) IsLowPowerStandbyEnabled(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1998,12 +2110,12 @@ func (p *PowerManagerProxy) SetLowPowerStandbyPolicy(
 	_data.WriteInterfaceToken(DescriptorIPowerManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPowerManager, MethodIPowerManagerSetLowPowerStandbyPolicy)
 	_compiledDescs := []string{
-		"Landroid/os/IPowerManager/LowPowerStandbyPolicy;",
+		"Landroid/os/IPowerManager$LowPowerStandbyPolicy;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if policy != nil {
 			_data.WriteInt32(1)
-			if _err := (*policy).MarshalParcel(_data); _err != nil {
+			if _err := (*policy).MarshalParcel(ctx, _data); _err != nil {
 				return _err
 			}
 		} else {
@@ -2016,7 +2128,7 @@ func (p *PowerManagerProxy) SetLowPowerStandbyPolicy(
 			case 0:
 				if policy != nil {
 					_data.WriteInt32(1)
-					if _err := (*policy).MarshalParcel(_data); _err != nil {
+					if _err := (*policy).MarshalParcel(ctx, _data); _err != nil {
 						return _err
 					}
 				} else {
@@ -2076,6 +2188,7 @@ func (p *PowerManagerProxy) GetLowPowerStandbyPolicy(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -2106,6 +2219,7 @@ func (p *PowerManagerProxy) IsExemptFromLowPowerStandby(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2152,6 +2266,7 @@ func (p *PowerManagerProxy) IsReasonAllowedInLowPowerStandby(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2198,6 +2313,7 @@ func (p *PowerManagerProxy) IsFeatureAllowedInLowPowerStandby(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2207,6 +2323,10 @@ func (p *PowerManagerProxy) AcquireLowPowerStandbyPorts(
 	ports []IPowerManagerLowPowerStandbyPortDescription,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPowerManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPowerManager, MethodIPowerManagerAcquireLowPowerStandbyPorts)
@@ -2215,14 +2335,16 @@ func (p *PowerManagerProxy) AcquireLowPowerStandbyPorts(
 		"Ljava/util/List;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		if ports == nil {
 			_data.WriteInt32(-1)
 		} else {
 			_data.WriteInt32(int32(len(ports)))
 			for _, _item := range ports {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -2232,7 +2354,9 @@ func (p *PowerManagerProxy) AcquireLowPowerStandbyPorts(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				if ports == nil {
 					_data.WriteInt32(-1)
@@ -2240,7 +2364,7 @@ func (p *PowerManagerProxy) AcquireLowPowerStandbyPorts(
 					_data.WriteInt32(int32(len(ports)))
 					for _, _item := range ports {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -2259,6 +2383,11 @@ func (p *PowerManagerProxy) AcquireLowPowerStandbyPorts(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -2272,6 +2401,10 @@ func (p *PowerManagerProxy) ReleaseLowPowerStandbyPorts(
 	token binder.IBinder,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPowerManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPowerManager, MethodIPowerManagerReleaseLowPowerStandbyPorts)
@@ -2279,13 +2412,17 @@ func (p *PowerManagerProxy) ReleaseLowPowerStandbyPorts(
 		"Landroid/os/IBinder;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -2300,6 +2437,11 @@ func (p *PowerManagerProxy) ReleaseLowPowerStandbyPorts(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -2353,6 +2495,7 @@ func (p *PowerManagerProxy) GetActiveLowPowerStandbyPorts(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -2572,6 +2715,7 @@ func (p *PowerManagerProxy) GetLastShutdownReason(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2602,6 +2746,7 @@ func (p *PowerManagerProxy) GetLastSleepReason(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2697,6 +2842,10 @@ func (p *PowerManagerProxy) AcquireWakeLockAsync(
 	historyTag string,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPowerManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPowerManager, MethodIPowerManagerAcquireWakeLockAsync)
@@ -2709,12 +2858,14 @@ func (p *PowerManagerProxy) AcquireWakeLockAsync(
 		"Ljava/lang/String;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, lock, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, lock, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(flags)
 		_data.WriteString16(tag)
 		_data.WriteString16(packageName)
 		_data.WriteInt32(1)
-		if _err := ws.MarshalParcel(_data); _err != nil {
+		if _err := ws.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(historyTag)
@@ -2723,7 +2874,9 @@ func (p *PowerManagerProxy) AcquireWakeLockAsync(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, lock, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, lock, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(flags)
 			case 2:
@@ -2732,7 +2885,7 @@ func (p *PowerManagerProxy) AcquireWakeLockAsync(
 				_data.WriteString16(packageName)
 			case 4:
 				_data.WriteInt32(1)
-				if _err := ws.MarshalParcel(_data); _err != nil {
+				if _err := ws.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 5:
@@ -2756,6 +2909,10 @@ func (p *PowerManagerProxy) ReleaseWakeLockAsync(
 	flags int32,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPowerManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPowerManager, MethodIPowerManagerReleaseWakeLockAsync)
@@ -2764,14 +2921,18 @@ func (p *PowerManagerProxy) ReleaseWakeLockAsync(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, lock, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, lock, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(flags)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, lock, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, lock, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(flags)
 			}
@@ -2793,6 +2954,10 @@ func (p *PowerManagerProxy) UpdateWakeLockUidsAsync(
 	uids []int32,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPowerManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPowerManager, MethodIPowerManagerUpdateWakeLockUidsAsync)
@@ -2801,7 +2966,9 @@ func (p *PowerManagerProxy) UpdateWakeLockUidsAsync(
 		"[I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, lock, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, lock, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		if uids == nil {
 			_data.WriteInt32(-1)
 		} else {
@@ -2815,7 +2982,9 @@ func (p *PowerManagerProxy) UpdateWakeLockUidsAsync(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, lock, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, lock, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				if uids == nil {
 					_data.WriteInt32(-1)
@@ -2865,6 +3034,7 @@ func (p *PowerManagerProxy) IsScreenBrightnessBoosted(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2982,6 +3152,7 @@ func (p *PowerManagerProxy) IsAmbientDisplayAvailable(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -3074,6 +3245,7 @@ func (p *PowerManagerProxy) IsAmbientDisplaySuppressedForToken(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -3104,6 +3276,7 @@ func (p *PowerManagerProxy) IsAmbientDisplaySuppressed(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -3155,6 +3328,7 @@ func (p *PowerManagerProxy) IsAmbientDisplaySuppressedForTokenByApp(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -3185,6 +3359,7 @@ func (p *PowerManagerProxy) ForceSuspend(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -3214,11 +3389,11 @@ func (s *PowerManagerStub) OnTransaction(
 	case TransactionIPowerManagerAcquireWakeLock:
 		var _arg_lock binder.IBinder
 		{
-			_lockHandle, _err := _data.ReadStrongBinder()
+			_lockBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_lock = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _lockHandle)
+			_arg_lock = _lockBinder
 		}
 		_arg_flags, _err := _data.ReadInt32()
 		if _err != nil {
@@ -3254,28 +3429,41 @@ func (s *PowerManagerStub) OnTransaction(
 		}
 		var _arg_callback IWakeLockCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewWakeLockCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewWakeLockCallbackProxy(_callbackBinder)
+			}
 		}
 		_err = s.Impl.AcquireWakeLock(ctx, _arg_lock, _arg_flags, _arg_tag, _arg_packageName, _arg_ws, _arg_historyTag, _arg_displayId, _arg_callback)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIPowerManagerAcquireWakeLockWithUid:
 		var _arg_lock binder.IBinder
 		{
-			_lockHandle, _err := _data.ReadStrongBinder()
+			_lockBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_lock = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _lockHandle)
+			_arg_lock = _lockBinder
 		}
 		_arg_flags, _err := _data.ReadInt32()
 		if _err != nil {
@@ -3299,28 +3487,41 @@ func (s *PowerManagerStub) OnTransaction(
 		}
 		var _arg_callback IWakeLockCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewWakeLockCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewWakeLockCallbackProxy(_callbackBinder)
+			}
 		}
 		_err = s.Impl.AcquireWakeLockWithUid(ctx, _arg_lock, _arg_flags, _arg_tag, _arg_packageName, _arg_uidtoblame, _arg_displayId, _arg_callback)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIPowerManagerReleaseWakeLock:
 		var _arg_lock binder.IBinder
 		{
-			_lockHandle, _err := _data.ReadStrongBinder()
+			_lockBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_lock = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _lockHandle)
+			_arg_lock = _lockBinder
 		}
 		_arg_flags, _err := _data.ReadInt32()
 		if _err != nil {
@@ -3328,20 +3529,31 @@ func (s *PowerManagerStub) OnTransaction(
 		}
 		_err = s.Impl.ReleaseWakeLock(ctx, _arg_lock, _arg_flags)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIPowerManagerUpdateWakeLockUids:
 		var _arg_lock binder.IBinder
 		{
-			_lockHandle, _err := _data.ReadStrongBinder()
+			_lockBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_lock = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _lockHandle)
+			_arg_lock = _lockBinder
 		}
 		var _arg_uids []int32
 		{
@@ -3364,11 +3576,22 @@ func (s *PowerManagerStub) OnTransaction(
 		}
 		_err := s.Impl.UpdateWakeLockUids(ctx, _arg_lock, _arg_uids)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIPowerManagerSetPowerBoost:
 		_arg_boost, _err := _data.ReadInt32()
@@ -3413,11 +3636,11 @@ func (s *PowerManagerStub) OnTransaction(
 	case TransactionIPowerManagerUpdateWakeLockWorkSource:
 		var _arg_lock binder.IBinder
 		{
-			_lockHandle, _err := _data.ReadStrongBinder()
+			_lockBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_lock = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _lockHandle)
+			_arg_lock = _lockBinder
 		}
 		var _arg_ws WorkSource
 		{
@@ -3437,36 +3660,60 @@ func (s *PowerManagerStub) OnTransaction(
 		}
 		_err = s.Impl.UpdateWakeLockWorkSource(ctx, _arg_lock, _arg_ws, _arg_historyTag)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIPowerManagerUpdateWakeLockCallback:
 		var _arg_lock binder.IBinder
 		{
-			_lockHandle, _err := _data.ReadStrongBinder()
+			_lockBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_lock = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _lockHandle)
+			_arg_lock = _lockBinder
 		}
 		var _arg_callback IWakeLockCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewWakeLockCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewWakeLockCallbackProxy(_callbackBinder)
+			}
 		}
 		_err := s.Impl.UpdateWakeLockCallback(ctx, _arg_lock, _arg_callback)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIPowerManagerIsWakeLockLevelSupported:
 		_arg_level, _err := _data.ReadInt32()
@@ -3661,7 +3908,7 @@ func (s *PowerManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -3698,7 +3945,7 @@ func (s *PowerManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -3822,7 +4069,7 @@ func (s *PowerManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -3946,7 +4193,7 @@ func (s *PowerManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -3991,11 +4238,11 @@ func (s *PowerManagerStub) OnTransaction(
 	case TransactionIPowerManagerAcquireLowPowerStandbyPorts:
 		var _arg_token binder.IBinder
 		{
-			_tokenHandle, _err := _data.ReadStrongBinder()
+			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_token = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _tokenHandle)
+			_arg_token = _tokenBinder
 		}
 		var _arg_ports []IPowerManagerLowPowerStandbyPortDescription
 		{
@@ -4020,28 +4267,50 @@ func (s *PowerManagerStub) OnTransaction(
 		}
 		_err := s.Impl.AcquireLowPowerStandbyPorts(ctx, _arg_token, _arg_ports)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIPowerManagerReleaseLowPowerStandbyPorts:
 		var _arg_token binder.IBinder
 		{
-			_tokenHandle, _err := _data.ReadStrongBinder()
+			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_token = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _tokenHandle)
+			_arg_token = _tokenBinder
 		}
 		_err := s.Impl.ReleaseLowPowerStandbyPorts(ctx, _arg_token)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIPowerManagerGetActiveLowPowerStandbyPorts:
 		_result, _err := s.Impl.GetActiveLowPowerStandbyPorts(ctx)
@@ -4057,7 +4326,7 @@ func (s *PowerManagerStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -4184,11 +4453,11 @@ func (s *PowerManagerStub) OnTransaction(
 	case TransactionIPowerManagerAcquireWakeLockAsync:
 		var _arg_lock binder.IBinder
 		{
-			_lockHandle, _err := _data.ReadStrongBinder()
+			_lockBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_lock = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _lockHandle)
+			_arg_lock = _lockBinder
 		}
 		_arg_flags, _err := _data.ReadInt32()
 		if _err != nil {
@@ -4223,11 +4492,11 @@ func (s *PowerManagerStub) OnTransaction(
 	case TransactionIPowerManagerReleaseWakeLockAsync:
 		var _arg_lock binder.IBinder
 		{
-			_lockHandle, _err := _data.ReadStrongBinder()
+			_lockBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_lock = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _lockHandle)
+			_arg_lock = _lockBinder
 		}
 		_arg_flags, _err := _data.ReadInt32()
 		if _err != nil {
@@ -4238,11 +4507,11 @@ func (s *PowerManagerStub) OnTransaction(
 	case TransactionIPowerManagerUpdateWakeLockUidsAsync:
 		var _arg_lock binder.IBinder
 		{
-			_lockHandle, _err := _data.ReadStrongBinder()
+			_lockBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_lock = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _lockHandle)
+			_arg_lock = _lockBinder
 		}
 		var _arg_uids []int32
 		{

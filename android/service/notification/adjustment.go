@@ -1,6 +1,7 @@
 package notification
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -16,6 +17,7 @@ type Adjustment struct {
 var _ parcel.Parcelable = (*Adjustment)(nil)
 
 func (s *Adjustment) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	if s.Package != "" {

@@ -12,38 +12,70 @@ interfaces:
             - name: version
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: rules
               type:
                 name: ParceledListSlice
+                binding:
+                    canonical: android.content.pm.ParceledListSlice
+                    package: android.content.pm
+                    type: ParceledListSlice
                 type_args:
                     - name: Rule
+                      binding:
+                        canonical: android.content.integrity.Rule
+                        package: android.content.integrity
+                        type: Rule
               direction: in
             - name: statusReceiver
               type:
                 name: IntentSender
+                binding:
+                    canonical: android.content.IntentSender
+                    package: android.content
+                    type: IntentSender
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getCurrentRuleSetVersion
           transaction_code_offset: 1
           return_type:
             name: String
+            binding:
+                canonical: String
         - name: getCurrentRuleSetProvider
           transaction_code_offset: 2
           return_type:
             name: String
+            binding:
+                canonical: String
         - name: getCurrentRules
           transaction_code_offset: 3
           return_type:
             name: ParceledListSlice
+            binding:
+                canonical: android.content.pm.ParceledListSlice
+                package: android.content.pm
+                type: ParceledListSlice
             type_args:
                 - name: Rule
+                  binding:
+                    canonical: android.content.integrity.Rule
+                    package: android.content.integrity
+                    type: Rule
         - name: getWhitelistedRuleProviders
           transaction_code_offset: 4
           return_type:
             name: List
+            binding:
+                canonical: List
             type_args:
                 - name: String
+                  binding:
+                    canonical: String
 parcelables:
     - name: Rule
       java_wire_format:

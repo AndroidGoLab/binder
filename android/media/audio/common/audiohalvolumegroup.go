@@ -1,6 +1,7 @@
 package common
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -20,6 +21,7 @@ const (
 var _ parcel.Parcelable = (*AudioHalVolumeGroup)(nil)
 
 func (s *AudioHalVolumeGroup) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -32,7 +34,7 @@ func (s *AudioHalVolumeGroup) MarshalParcel(
 		p.WriteInt32(int32(len(s.VolumeCurves)))
 		for _, _item := range s.VolumeCurves {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}

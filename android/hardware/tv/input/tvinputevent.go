@@ -1,6 +1,7 @@
 package input
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,12 +15,13 @@ type TvInputEvent struct {
 var _ parcel.Parcelable = (*TvInputEvent)(nil)
 
 func (s *TvInputEvent) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(int32(s.Type))
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.DeviceInfo.MarshalParcel(p); _err != nil {
+	if _err := s.DeviceInfo.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 

@@ -67,6 +67,10 @@ func (p *OnDeviceIntelligenceManagerProxy) GetVersion(
 	remoteCallback os.RemoteCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIOnDeviceIntelligenceManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOnDeviceIntelligenceManager, MethodIOnDeviceIntelligenceManagerGetVersion)
@@ -75,7 +79,7 @@ func (p *OnDeviceIntelligenceManagerProxy) GetVersion(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := remoteCallback.MarshalParcel(_data); _err != nil {
+		if _err := remoteCallback.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -84,7 +88,7 @@ func (p *OnDeviceIntelligenceManagerProxy) GetVersion(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := remoteCallback.MarshalParcel(_data); _err != nil {
+				if _err := remoteCallback.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -106,6 +110,10 @@ func (p *OnDeviceIntelligenceManagerProxy) GetFeature(
 	remoteCallback IFeatureCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIOnDeviceIntelligenceManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOnDeviceIntelligenceManager, MethodIOnDeviceIntelligenceManagerGetFeature)
@@ -115,7 +123,9 @@ func (p *OnDeviceIntelligenceManagerProxy) GetFeature(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(featureId)
-		binder.WriteBinderToParcel(ctx, _data, remoteCallback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(remoteCallback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -123,7 +133,9 @@ func (p *OnDeviceIntelligenceManagerProxy) GetFeature(
 			case 0:
 				_data.WriteInt32(featureId)
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, remoteCallback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(remoteCallback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -142,6 +154,10 @@ func (p *OnDeviceIntelligenceManagerProxy) ListFeatures(
 	listFeaturesCallback IListFeaturesCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIOnDeviceIntelligenceManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOnDeviceIntelligenceManager, MethodIOnDeviceIntelligenceManagerListFeatures)
@@ -149,13 +165,17 @@ func (p *OnDeviceIntelligenceManagerProxy) ListFeatures(
 		"Landroid/app/ondeviceintelligence/IListFeaturesCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, listFeaturesCallback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listFeaturesCallback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, listFeaturesCallback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listFeaturesCallback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -175,6 +195,10 @@ func (p *OnDeviceIntelligenceManagerProxy) GetFeatureDetails(
 	featureDetailsCallback IFeatureDetailsCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIOnDeviceIntelligenceManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOnDeviceIntelligenceManager, MethodIOnDeviceIntelligenceManagerGetFeatureDetails)
@@ -184,21 +208,25 @@ func (p *OnDeviceIntelligenceManagerProxy) GetFeatureDetails(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := feature.MarshalParcel(_data); _err != nil {
+		if _err := feature.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		binder.WriteBinderToParcel(ctx, _data, featureDetailsCallback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(featureDetailsCallback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := feature.MarshalParcel(_data); _err != nil {
+				if _err := feature.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, featureDetailsCallback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(featureDetailsCallback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -219,34 +247,46 @@ func (p *OnDeviceIntelligenceManagerProxy) RequestFeatureDownload(
 	callback IDownloadCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIOnDeviceIntelligenceManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOnDeviceIntelligenceManager, MethodIOnDeviceIntelligenceManagerRequestFeatureDownload)
 	_compiledDescs := []string{
 		"Landroid/app/ondeviceintelligence/Feature;",
-		"Landroid/hardware/biometrics/common/ICancellationSignal;",
+		"Landroid/os/ICancellationSignal;",
 		"Landroid/app/ondeviceintelligence/IDownloadCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := feature.MarshalParcel(_data); _err != nil {
+		if _err := feature.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		binder.WriteBinderToParcel(ctx, _data, signal.AsBinder(), p.Remote.Transport())
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(signal), p.Remote.Transport()); _err != nil {
+			return _err
+		}
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := feature.MarshalParcel(_data); _err != nil {
+				if _err := feature.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, signal.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(signal), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 2:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -268,44 +308,56 @@ func (p *OnDeviceIntelligenceManagerProxy) RequestTokenCount(
 	tokenCountcallback ITokenCountCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIOnDeviceIntelligenceManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOnDeviceIntelligenceManager, MethodIOnDeviceIntelligenceManagerRequestTokenCount)
 	_compiledDescs := []string{
 		"Landroid/app/ondeviceintelligence/Feature;",
 		"Landroid/app/ondeviceintelligence/Content;",
-		"Landroid/hardware/biometrics/common/ICancellationSignal;",
+		"Landroid/os/ICancellationSignal;",
 		"Landroid/app/ondeviceintelligence/ITokenCountCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := feature.MarshalParcel(_data); _err != nil {
+		if _err := feature.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := request.MarshalParcel(_data); _err != nil {
+		if _err := request.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		binder.WriteBinderToParcel(ctx, _data, signal.AsBinder(), p.Remote.Transport())
-		binder.WriteBinderToParcel(ctx, _data, tokenCountcallback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(signal), p.Remote.Transport()); _err != nil {
+			return _err
+		}
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(tokenCountcallback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := feature.MarshalParcel(_data); _err != nil {
+				if _err := feature.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := request.MarshalParcel(_data); _err != nil {
+				if _err := request.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
-				binder.WriteBinderToParcel(ctx, _data, signal.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(signal), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 3:
-				binder.WriteBinderToParcel(ctx, _data, tokenCountcallback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(tokenCountcallback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -329,6 +381,10 @@ func (p *OnDeviceIntelligenceManagerProxy) ProcessRequest(
 	responseCallback IResponseCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIOnDeviceIntelligenceManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOnDeviceIntelligenceManager, MethodIOnDeviceIntelligenceManagerProcessRequest)
@@ -336,45 +392,57 @@ func (p *OnDeviceIntelligenceManagerProxy) ProcessRequest(
 		"Landroid/app/ondeviceintelligence/Feature;",
 		"Landroid/app/ondeviceintelligence/Content;",
 		"I",
-		"Landroid/hardware/biometrics/common/ICancellationSignal;",
+		"Landroid/os/ICancellationSignal;",
 		"Landroid/app/ondeviceintelligence/IProcessingSignal;",
 		"Landroid/app/ondeviceintelligence/IResponseCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := feature.MarshalParcel(_data); _err != nil {
+		if _err := feature.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := request.MarshalParcel(_data); _err != nil {
+		if _err := request.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(requestType)
-		binder.WriteBinderToParcel(ctx, _data, cancellationSignal.AsBinder(), p.Remote.Transport())
-		binder.WriteBinderToParcel(ctx, _data, signal.AsBinder(), p.Remote.Transport())
-		binder.WriteBinderToParcel(ctx, _data, responseCallback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(cancellationSignal), p.Remote.Transport()); _err != nil {
+			return _err
+		}
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(signal), p.Remote.Transport()); _err != nil {
+			return _err
+		}
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(responseCallback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := feature.MarshalParcel(_data); _err != nil {
+				if _err := feature.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := request.MarshalParcel(_data); _err != nil {
+				if _err := request.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
 				_data.WriteInt32(requestType)
 			case 3:
-				binder.WriteBinderToParcel(ctx, _data, cancellationSignal.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(cancellationSignal), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 4:
-				binder.WriteBinderToParcel(ctx, _data, signal.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(signal), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 5:
-				binder.WriteBinderToParcel(ctx, _data, responseCallback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(responseCallback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -398,6 +466,10 @@ func (p *OnDeviceIntelligenceManagerProxy) ProcessRequestStreaming(
 	streamingCallback IStreamingResponseCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIOnDeviceIntelligenceManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOnDeviceIntelligenceManager, MethodIOnDeviceIntelligenceManagerProcessRequestStreaming)
@@ -405,45 +477,57 @@ func (p *OnDeviceIntelligenceManagerProxy) ProcessRequestStreaming(
 		"Landroid/app/ondeviceintelligence/Feature;",
 		"Landroid/app/ondeviceintelligence/Content;",
 		"I",
-		"Landroid/hardware/biometrics/common/ICancellationSignal;",
+		"Landroid/os/ICancellationSignal;",
 		"Landroid/app/ondeviceintelligence/IProcessingSignal;",
 		"Landroid/app/ondeviceintelligence/IStreamingResponseCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := feature.MarshalParcel(_data); _err != nil {
+		if _err := feature.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := request.MarshalParcel(_data); _err != nil {
+		if _err := request.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(requestType)
-		binder.WriteBinderToParcel(ctx, _data, cancellationSignal.AsBinder(), p.Remote.Transport())
-		binder.WriteBinderToParcel(ctx, _data, signal.AsBinder(), p.Remote.Transport())
-		binder.WriteBinderToParcel(ctx, _data, streamingCallback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(cancellationSignal), p.Remote.Transport()); _err != nil {
+			return _err
+		}
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(signal), p.Remote.Transport()); _err != nil {
+			return _err
+		}
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(streamingCallback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := feature.MarshalParcel(_data); _err != nil {
+				if _err := feature.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := request.MarshalParcel(_data); _err != nil {
+				if _err := request.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
 				_data.WriteInt32(requestType)
 			case 3:
-				binder.WriteBinderToParcel(ctx, _data, cancellationSignal.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(cancellationSignal), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 4:
-				binder.WriteBinderToParcel(ctx, _data, signal.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(signal), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 5:
-				binder.WriteBinderToParcel(ctx, _data, streamingCallback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(streamingCallback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -502,22 +586,26 @@ func (s *OnDeviceIntelligenceManagerStub) OnTransaction(
 		}
 		var _arg_remoteCallback IFeatureCallback
 		{
-			_remoteCallbackHandle, _err := _data.ReadStrongBinder()
+			_remoteCallbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_remoteCallback = NewFeatureCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _remoteCallbackHandle))
+			if _remoteCallbackBinder != nil {
+				_arg_remoteCallback = NewFeatureCallbackProxy(_remoteCallbackBinder)
+			}
 		}
 		_err = s.Impl.GetFeature(ctx, _arg_featureId, _arg_remoteCallback)
 		return nil, _err
 	case TransactionIOnDeviceIntelligenceManagerListFeatures:
 		var _arg_listFeaturesCallback IListFeaturesCallback
 		{
-			_listFeaturesCallbackHandle, _err := _data.ReadStrongBinder()
+			_listFeaturesCallbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listFeaturesCallback = NewListFeaturesCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listFeaturesCallbackHandle))
+			if _listFeaturesCallbackBinder != nil {
+				_arg_listFeaturesCallback = NewListFeaturesCallbackProxy(_listFeaturesCallbackBinder)
+			}
 		}
 		_err := s.Impl.ListFeatures(ctx, _arg_listFeaturesCallback)
 		return nil, _err
@@ -536,11 +624,13 @@ func (s *OnDeviceIntelligenceManagerStub) OnTransaction(
 		}
 		var _arg_featureDetailsCallback IFeatureDetailsCallback
 		{
-			_featureDetailsCallbackHandle, _err := _data.ReadStrongBinder()
+			_featureDetailsCallbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_featureDetailsCallback = NewFeatureDetailsCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _featureDetailsCallbackHandle))
+			if _featureDetailsCallbackBinder != nil {
+				_arg_featureDetailsCallback = NewFeatureDetailsCallbackProxy(_featureDetailsCallbackBinder)
+			}
 		}
 		_err := s.Impl.GetFeatureDetails(ctx, _arg_feature, _arg_featureDetailsCallback)
 		return nil, _err
@@ -559,19 +649,23 @@ func (s *OnDeviceIntelligenceManagerStub) OnTransaction(
 		}
 		var _arg_signal os.ICancellationSignal
 		{
-			_signalHandle, _err := _data.ReadStrongBinder()
+			_signalBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_signal = os.NewCancellationSignalProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _signalHandle))
+			if _signalBinder != nil {
+				_arg_signal = os.NewCancellationSignalProxy(_signalBinder)
+			}
 		}
 		var _arg_callback IDownloadCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewDownloadCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewDownloadCallbackProxy(_callbackBinder)
+			}
 		}
 		_err := s.Impl.RequestFeatureDownload(ctx, _arg_feature, _arg_signal, _arg_callback)
 		return nil, _err
@@ -602,19 +696,23 @@ func (s *OnDeviceIntelligenceManagerStub) OnTransaction(
 		}
 		var _arg_signal os.ICancellationSignal
 		{
-			_signalHandle, _err := _data.ReadStrongBinder()
+			_signalBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_signal = os.NewCancellationSignalProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _signalHandle))
+			if _signalBinder != nil {
+				_arg_signal = os.NewCancellationSignalProxy(_signalBinder)
+			}
 		}
 		var _arg_tokenCountcallback ITokenCountCallback
 		{
-			_tokenCountcallbackHandle, _err := _data.ReadStrongBinder()
+			_tokenCountcallbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_tokenCountcallback = NewTokenCountCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _tokenCountcallbackHandle))
+			if _tokenCountcallbackBinder != nil {
+				_arg_tokenCountcallback = NewTokenCountCallbackProxy(_tokenCountcallbackBinder)
+			}
 		}
 		_err := s.Impl.RequestTokenCount(ctx, _arg_feature, _arg_request, _arg_signal, _arg_tokenCountcallback)
 		return nil, _err
@@ -649,27 +747,33 @@ func (s *OnDeviceIntelligenceManagerStub) OnTransaction(
 		}
 		var _arg_cancellationSignal os.ICancellationSignal
 		{
-			_cancellationSignalHandle, _err := _data.ReadStrongBinder()
+			_cancellationSignalBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_cancellationSignal = os.NewCancellationSignalProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _cancellationSignalHandle))
+			if _cancellationSignalBinder != nil {
+				_arg_cancellationSignal = os.NewCancellationSignalProxy(_cancellationSignalBinder)
+			}
 		}
 		var _arg_signal IProcessingSignal
 		{
-			_signalHandle, _err := _data.ReadStrongBinder()
+			_signalBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_signal = NewProcessingSignalProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _signalHandle))
+			if _signalBinder != nil {
+				_arg_signal = NewProcessingSignalProxy(_signalBinder)
+			}
 		}
 		var _arg_responseCallback IResponseCallback
 		{
-			_responseCallbackHandle, _err := _data.ReadStrongBinder()
+			_responseCallbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_responseCallback = NewResponseCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _responseCallbackHandle))
+			if _responseCallbackBinder != nil {
+				_arg_responseCallback = NewResponseCallbackProxy(_responseCallbackBinder)
+			}
 		}
 		_err = s.Impl.ProcessRequest(ctx, _arg_feature, _arg_request, _arg_requestType, _arg_cancellationSignal, _arg_signal, _arg_responseCallback)
 		return nil, _err
@@ -704,27 +808,33 @@ func (s *OnDeviceIntelligenceManagerStub) OnTransaction(
 		}
 		var _arg_cancellationSignal os.ICancellationSignal
 		{
-			_cancellationSignalHandle, _err := _data.ReadStrongBinder()
+			_cancellationSignalBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_cancellationSignal = os.NewCancellationSignalProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _cancellationSignalHandle))
+			if _cancellationSignalBinder != nil {
+				_arg_cancellationSignal = os.NewCancellationSignalProxy(_cancellationSignalBinder)
+			}
 		}
 		var _arg_signal IProcessingSignal
 		{
-			_signalHandle, _err := _data.ReadStrongBinder()
+			_signalBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_signal = NewProcessingSignalProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _signalHandle))
+			if _signalBinder != nil {
+				_arg_signal = NewProcessingSignalProxy(_signalBinder)
+			}
 		}
 		var _arg_streamingCallback IStreamingResponseCallback
 		{
-			_streamingCallbackHandle, _err := _data.ReadStrongBinder()
+			_streamingCallbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_streamingCallback = NewStreamingResponseCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _streamingCallbackHandle))
+			if _streamingCallbackBinder != nil {
+				_arg_streamingCallback = NewStreamingResponseCallbackProxy(_streamingCallbackBinder)
+			}
 		}
 		_err = s.Impl.ProcessRequestStreaming(ctx, _arg_feature, _arg_request, _arg_requestType, _arg_cancellationSignal, _arg_signal, _arg_streamingCallback)
 		return nil, _err

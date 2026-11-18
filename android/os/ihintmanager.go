@@ -57,6 +57,10 @@ func (p *HintManagerProxy) CreateHintSession(
 ) (IHintSession, error) {
 	var _result IHintSession
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIHintManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIHintManager, MethodIHintManagerCreateHintSession)
@@ -66,7 +70,9 @@ func (p *HintManagerProxy) CreateHintSession(
 		"J",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 		if tids == nil {
 			_data.WriteInt32(-1)
 		} else {
@@ -81,7 +87,9 @@ func (p *HintManagerProxy) CreateHintSession(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			case 1:
 				if tids == nil {
 					_data.WriteInt32(-1)
@@ -107,16 +115,24 @@ func (p *HintManagerProxy) CreateHintSession(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
 
-	_handle, _err := _reply.ReadStrongBinder()
+	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
 		return _result, _err
 	}
-	_result = NewHintSessionProxy(binder.NewProxyBinder(p.Remote.Transport(), p.Remote.Identity(), _handle))
+	if _binder != nil {
+		_result = NewHintSessionProxy(_binder)
+	}
+
 	return _result, nil
 }
 
@@ -147,6 +163,7 @@ func (p *HintManagerProxy) GetHintSessionPreferredRate(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -156,6 +173,10 @@ func (p *HintManagerProxy) SetHintSessionThreads(
 	tids []int32,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIHintManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIHintManager, MethodIHintManagerSetHintSessionThreads)
@@ -164,7 +185,9 @@ func (p *HintManagerProxy) SetHintSessionThreads(
 		"[I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, hintSession.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(hintSession), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		if tids == nil {
 			_data.WriteInt32(-1)
 		} else {
@@ -178,7 +201,9 @@ func (p *HintManagerProxy) SetHintSessionThreads(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, hintSession.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(hintSession), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				if tids == nil {
 					_data.WriteInt32(-1)
@@ -202,6 +227,11 @@ func (p *HintManagerProxy) SetHintSessionThreads(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -216,6 +246,10 @@ func (p *HintManagerProxy) GetHintSessionThreadIds(
 ) ([]int32, error) {
 	var _result []int32
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIHintManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIHintManager, MethodIHintManagerGetHintSessionThreadIds)
@@ -223,13 +257,17 @@ func (p *HintManagerProxy) GetHintSessionThreadIds(
 		"Landroid/os/IHintSession;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, hintSession.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(hintSession), p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, hintSession.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(hintSession), p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -244,6 +282,11 @@ func (p *HintManagerProxy) GetHintSessionThreadIds(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -266,6 +309,7 @@ func (p *HintManagerProxy) GetHintSessionThreadIds(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -295,11 +339,11 @@ func (s *HintManagerStub) OnTransaction(
 	case TransactionIHintManagerCreateHintSession:
 		var _arg_token binder.IBinder
 		{
-			_tokenHandle, _err := _data.ReadStrongBinder()
+			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_token = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _tokenHandle)
+			_arg_token = _tokenBinder
 		}
 		var _arg_tids []int32
 		{
@@ -326,12 +370,25 @@ func (s *HintManagerStub) OnTransaction(
 		}
 		_result, _err := s.Impl.CreateHintSession(ctx, _arg_token, _arg_tids, _arg_durationNanos)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		binder.WriteBinderToParcel(ctx, _reply, _result.AsBinder(), s.Transport)
+		if _err := binder.WriteBinderToParcel(ctx, _reply, binder.InterfaceBinder(_result), s.Transport); _err != nil {
+			return nil, _err
+		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIHintManagerGetHintSessionPreferredRate:
 		_result, _err := s.Impl.GetHintSessionPreferredRate(ctx)
@@ -346,11 +403,13 @@ func (s *HintManagerStub) OnTransaction(
 	case TransactionIHintManagerSetHintSessionThreads:
 		var _arg_hintSession IHintSession
 		{
-			_hintSessionHandle, _err := _data.ReadStrongBinder()
+			_hintSessionBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_hintSession = NewHintSessionProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _hintSessionHandle))
+			if _hintSessionBinder != nil {
+				_arg_hintSession = NewHintSessionProxy(_hintSessionBinder)
+			}
 		}
 		var _arg_tids []int32
 		{
@@ -373,25 +432,48 @@ func (s *HintManagerStub) OnTransaction(
 		}
 		_err := s.Impl.SetHintSessionThreads(ctx, _arg_hintSession, _arg_tids)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIHintManagerGetHintSessionThreadIds:
 		var _arg_hintSession IHintSession
 		{
-			_hintSessionHandle, _err := _data.ReadStrongBinder()
+			_hintSessionBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_hintSession = NewHintSessionProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _hintSessionHandle))
+			if _hintSessionBinder != nil {
+				_arg_hintSession = NewHintSessionProxy(_hintSessionBinder)
+			}
 		}
 		_result, _err := s.Impl.GetHintSessionThreadIds(ctx, _arg_hintSession)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
@@ -403,6 +485,7 @@ func (s *HintManagerStub) OnTransaction(
 				_reply.WriteInt32(_item)
 			}
 		}
+		_replyOwned = false
 		return _reply, nil
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

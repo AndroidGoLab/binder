@@ -13,14 +13,24 @@ interfaces:
             - name: statusCode
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: classifications
               type:
                 name: List
+                binding:
+                    canonical: List
                 type_args:
                     - name: ContentClassification
+                      binding:
+                        canonical: android.app.contentsuggestions.ContentClassification
+                        package: android.app.contentsuggestions
+                        type: ContentClassification
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IContentSuggestionsManager
       descriptor: android.app.contentsuggestions.IContentSuggestionsManager
       oneway: true
@@ -31,125 +41,207 @@ interfaces:
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: taskId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: imageContextRequestExtras
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: provideContextBitmap
           transaction_code_offset: 1
           params:
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: bitmap
               type:
                 name: Bitmap
+                binding:
+                    canonical: android.graphics.Bitmap
+                    package: android.graphics
+                    type: Bitmap
               direction: in
             - name: imageContextRequestExtras
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: suggestContentSelections
           transaction_code_offset: 2
           params:
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: request
               type:
                 name: SelectionsRequest
+                binding:
+                    canonical: android.app.contentsuggestions.SelectionsRequest
+                    package: android.app.contentsuggestions
+                    type: SelectionsRequest
               direction: in
             - name: callback
               type:
                 name: ISelectionsCallback
+                binding:
+                    canonical: android.app.contentsuggestions.ISelectionsCallback
+                    package: android.app.contentsuggestions
+                    type: ISelectionsCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: classifyContentSelections
           transaction_code_offset: 3
           params:
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: request
               type:
                 name: ClassificationsRequest
+                binding:
+                    canonical: android.app.contentsuggestions.ClassificationsRequest
+                    package: android.app.contentsuggestions
+                    type: ClassificationsRequest
               direction: in
             - name: callback
               type:
                 name: IClassificationsCallback
+                binding:
+                    canonical: android.app.contentsuggestions.IClassificationsCallback
+                    package: android.app.contentsuggestions
+                    type: IClassificationsCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: notifyInteraction
           transaction_code_offset: 4
           params:
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: requestId
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: interaction
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: isEnabled
           transaction_code_offset: 5
           params:
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: receiver
               type:
                 name: IResultReceiver
+                binding:
+                    canonical: com.android.internal.os.IResultReceiver
+                    package: com.android.internal.os
+                    type: IResultReceiver
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: resetTemporaryService
           transaction_code_offset: 6
           params:
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setTemporaryService
           transaction_code_offset: 7
           params:
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: serviceName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: duration
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setDefaultServiceEnabled
           transaction_code_offset: 8
           params:
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: enabled
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: ISelectionsCallback
       descriptor: android.app.contentsuggestions.ISelectionsCallback
       oneway: true
@@ -160,14 +252,24 @@ interfaces:
             - name: statusCode
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: selections
               type:
                 name: List
+                binding:
+                    canonical: List
                 type_args:
                     - name: ContentSelection
+                      binding:
+                        canonical: android.app.contentsuggestions.ContentSelection
+                        package: android.app.contentsuggestions
+                        type: ContentSelection
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
 parcelables:
     - name: ClassificationsRequest
       java_wire_format:

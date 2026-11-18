@@ -1,6 +1,7 @@
 package location
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -18,6 +19,7 @@ type GnssNavigationMessage struct {
 var _ parcel.Parcelable = (*GnssNavigationMessage)(nil)
 
 func (s *GnssNavigationMessage) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.Type)

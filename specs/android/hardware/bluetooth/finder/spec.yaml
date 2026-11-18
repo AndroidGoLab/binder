@@ -12,23 +12,35 @@ interfaces:
             - name: eids
               type:
                 name: Eid
+                binding:
+                    canonical: android.hardware.bluetooth.finder.Eid
+                    package: android.hardware.bluetooth.finder
+                    type: Eid
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setPoweredOffFinderMode
           transaction_code_offset: 1
           params:
             - name: enable
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getPoweredOffFinderMode
           transaction_code_offset: 2
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
       annotations:
         - VintfStability
 parcelables:
@@ -37,6 +49,8 @@ parcelables:
         - name: bytes
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
             fixed_size: "20"
       annotations:

@@ -10,35 +10,55 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: DeviceStateInfo
+            binding:
+                canonical: android.hardware.devicestate.DeviceStateInfo
+                package: android.hardware.devicestate
+                type: DeviceStateInfo
         - name: registerCallback
           transaction_code_offset: 1
           params:
             - name: callback
               type:
                 name: IDeviceStateManagerCallback
+                binding:
+                    canonical: android.hardware.devicestate.IDeviceStateManagerCallback
+                    package: android.hardware.devicestate
+                    type: IDeviceStateManagerCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: requestState
           transaction_code_offset: 2
           params:
             - name: token
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
             - name: state
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: flags
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - JavaPassthrough
         - name: cancelStateRequest
           transaction_code_offset: 3
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - JavaPassthrough
         - name: requestBaseStateOverride
@@ -47,20 +67,30 @@ interfaces:
             - name: token
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
             - name: state
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: flags
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - JavaPassthrough
         - name: cancelBaseStateOverride
           transaction_code_offset: 5
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - JavaPassthrough
         - name: onStateRequestOverlayDismissed
@@ -69,8 +99,12 @@ interfaces:
             - name: shouldCancelRequest
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
             - JavaPassthrough
@@ -84,9 +118,15 @@ interfaces:
             - name: info
               type:
                 name: DeviceStateInfo
+                binding:
+                    canonical: android.hardware.devicestate.DeviceStateInfo
+                    package: android.hardware.devicestate
+                    type: DeviceStateInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onRequestActive
           transaction_code_offset: 1
           oneway: true
@@ -94,8 +134,12 @@ interfaces:
             - name: token
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onRequestCanceled
           transaction_code_offset: 2
           oneway: true
@@ -103,8 +147,12 @@ interfaces:
             - name: token
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
           return_type:
             name: void
+            binding:
+                canonical: void
 parcelables:
     - name: DeviceStateInfo
       java_wire_format:

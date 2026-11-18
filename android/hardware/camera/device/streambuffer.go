@@ -1,6 +1,7 @@
 package device
 
 import (
+	"context"
 	common "github.com/AndroidGoLab/binder/android/hardware/common"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -19,22 +20,23 @@ type StreamBuffer struct {
 var _ parcel.Parcelable = (*StreamBuffer)(nil)
 
 func (s *StreamBuffer) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(s.StreamId)
 	p.WriteInt64(s.BufferId)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.Buffer.MarshalParcel(p); _err != nil {
+	if _err := s.Buffer.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(int32(s.Status))
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.AcquireFence.MarshalParcel(p); _err != nil {
+	if _err := s.AcquireFence.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.ReleaseFence.MarshalParcel(p); _err != nil {
+	if _err := s.ReleaseFence.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 

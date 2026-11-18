@@ -9,3 +9,18 @@ import (
 type IPackageMoveObserver interface {
 	AsBinder() binder.IBinder
 }
+type PackageMoveObserverProxy struct {
+	Remote binder.IBinder
+}
+
+func NewPackageMoveObserverProxy(
+	remote binder.IBinder,
+) *PackageMoveObserverProxy {
+	return &PackageMoveObserverProxy{Remote: remote}
+}
+
+func (p *PackageMoveObserverProxy) AsBinder() binder.IBinder {
+	return p.Remote
+}
+
+var _ IPackageMoveObserver = (*PackageMoveObserverProxy)(nil)

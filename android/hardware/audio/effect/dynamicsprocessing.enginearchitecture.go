@@ -1,6 +1,7 @@
 package effect
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -18,21 +19,22 @@ type DynamicsProcessingEngineArchitecture struct {
 var _ parcel.Parcelable = (*DynamicsProcessingEngineArchitecture)(nil)
 
 func (s *DynamicsProcessingEngineArchitecture) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(int32(s.ResolutionPreference))
 	p.WriteFloat32(s.PreferredProcessingDurationMs)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.PreEqStage.MarshalParcel(p); _err != nil {
+	if _err := s.PreEqStage.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.PostEqStage.MarshalParcel(p); _err != nil {
+	if _err := s.PostEqStage.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.MbcStage.MarshalParcel(p); _err != nil {
+	if _err := s.MbcStage.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteBool(s.LimiterInUse)

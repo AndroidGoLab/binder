@@ -1,6 +1,7 @@
 package nfc
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -16,6 +17,7 @@ type NdefRecord struct {
 var _ parcel.Parcelable = (*NdefRecord)(nil)
 
 func (s *NdefRecord) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.Tnf)

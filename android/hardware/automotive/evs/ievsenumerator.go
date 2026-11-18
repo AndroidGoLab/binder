@@ -84,6 +84,10 @@ func (p *EvsEnumeratorProxy) CloseCamera(
 	carCamera IEvsCamera,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIEvsEnumerator)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEvsEnumerator, MethodIEvsEnumeratorCloseCamera)
@@ -91,13 +95,17 @@ func (p *EvsEnumeratorProxy) CloseCamera(
 		"Landroid/hardware/automotive/evs/IEvsCamera;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, carCamera.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(carCamera), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, carCamera.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(carCamera), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -112,6 +120,11 @@ func (p *EvsEnumeratorProxy) CloseCamera(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -125,6 +138,10 @@ func (p *EvsEnumeratorProxy) CloseDisplay(
 	display IEvsDisplay,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIEvsEnumerator)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEvsEnumerator, MethodIEvsEnumeratorCloseDisplay)
@@ -132,13 +149,17 @@ func (p *EvsEnumeratorProxy) CloseDisplay(
 		"Landroid/hardware/automotive/evs/IEvsDisplay;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, display.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(display), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, display.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(display), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -153,6 +174,11 @@ func (p *EvsEnumeratorProxy) CloseDisplay(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -166,6 +192,10 @@ func (p *EvsEnumeratorProxy) CloseUltrasonicsArray(
 	evsUltrasonicsArray IEvsUltrasonicsArray,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIEvsEnumerator)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEvsEnumerator, MethodIEvsEnumeratorCloseUltrasonicsArray)
@@ -173,13 +203,17 @@ func (p *EvsEnumeratorProxy) CloseUltrasonicsArray(
 		"Landroid/hardware/automotive/evs/IEvsUltrasonicsArray;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, evsUltrasonicsArray.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(evsUltrasonicsArray), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, evsUltrasonicsArray.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(evsUltrasonicsArray), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -194,6 +228,11 @@ func (p *EvsEnumeratorProxy) CloseUltrasonicsArray(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -247,6 +286,7 @@ func (p *EvsEnumeratorProxy) GetCameraList(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -277,6 +317,7 @@ func (p *EvsEnumeratorProxy) GetDisplayIdList(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -308,6 +349,7 @@ func (p *EvsEnumeratorProxy) GetDisplayState(
 		return _result, _err
 	}
 	_result = DisplayState(_raw)
+
 	return _result, nil
 }
 
@@ -325,7 +367,7 @@ func (p *EvsEnumeratorProxy) GetStreamList(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := description.MarshalParcel(_data); _err != nil {
+		if _err := description.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -334,7 +376,7 @@ func (p *EvsEnumeratorProxy) GetStreamList(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := description.MarshalParcel(_data); _err != nil {
+				if _err := description.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -378,6 +420,7 @@ func (p *EvsEnumeratorProxy) GetStreamList(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -426,6 +469,7 @@ func (p *EvsEnumeratorProxy) GetUltrasonicsArrayList(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -456,6 +500,7 @@ func (p *EvsEnumeratorProxy) IsHardware(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -466,6 +511,10 @@ func (p *EvsEnumeratorProxy) OpenCamera(
 ) (IEvsCamera, error) {
 	var _result IEvsCamera
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIEvsEnumerator)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEvsEnumerator, MethodIEvsEnumeratorOpenCamera)
@@ -476,7 +525,7 @@ func (p *EvsEnumeratorProxy) OpenCamera(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(cameraId)
 		_data.WriteInt32(1)
-		if _err := streamCfg.MarshalParcel(_data); _err != nil {
+		if _err := streamCfg.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -487,7 +536,7 @@ func (p *EvsEnumeratorProxy) OpenCamera(
 				_data.WriteString16(cameraId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := streamCfg.MarshalParcel(_data); _err != nil {
+				if _err := streamCfg.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -504,16 +553,24 @@ func (p *EvsEnumeratorProxy) OpenCamera(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
 
-	_handle, _err := _reply.ReadStrongBinder()
+	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
 		return _result, _err
 	}
-	_result = NewEvsCameraProxy(binder.NewProxyBinder(p.Remote.Transport(), p.Remote.Identity(), _handle))
+	if _binder != nil {
+		_result = NewEvsCameraProxy(_binder)
+	}
+
 	return _result, nil
 }
 
@@ -523,6 +580,10 @@ func (p *EvsEnumeratorProxy) OpenDisplay(
 ) (IEvsDisplay, error) {
 	var _result IEvsDisplay
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIEvsEnumerator)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEvsEnumerator, MethodIEvsEnumeratorOpenDisplay)
@@ -551,16 +612,24 @@ func (p *EvsEnumeratorProxy) OpenDisplay(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
 
-	_handle, _err := _reply.ReadStrongBinder()
+	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
 		return _result, _err
 	}
-	_result = NewEvsDisplayProxy(binder.NewProxyBinder(p.Remote.Transport(), p.Remote.Identity(), _handle))
+	if _binder != nil {
+		_result = NewEvsDisplayProxy(_binder)
+	}
+
 	return _result, nil
 }
 
@@ -570,6 +639,10 @@ func (p *EvsEnumeratorProxy) OpenUltrasonicsArray(
 ) (IEvsUltrasonicsArray, error) {
 	var _result IEvsUltrasonicsArray
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIEvsEnumerator)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEvsEnumerator, MethodIEvsEnumeratorOpenUltrasonicsArray)
@@ -598,16 +671,24 @@ func (p *EvsEnumeratorProxy) OpenUltrasonicsArray(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
 
-	_handle, _err := _reply.ReadStrongBinder()
+	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
 		return _result, _err
 	}
-	_result = NewEvsUltrasonicsArrayProxy(binder.NewProxyBinder(p.Remote.Transport(), p.Remote.Identity(), _handle))
+	if _binder != nil {
+		_result = NewEvsUltrasonicsArrayProxy(_binder)
+	}
+
 	return _result, nil
 }
 
@@ -616,6 +697,10 @@ func (p *EvsEnumeratorProxy) RegisterStatusCallback(
 	callback IEvsEnumeratorStatusCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIEvsEnumerator)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEvsEnumerator, MethodIEvsEnumeratorRegisterStatusCallback)
@@ -623,13 +708,17 @@ func (p *EvsEnumeratorProxy) RegisterStatusCallback(
 		"Landroid/hardware/automotive/evs/IEvsEnumeratorStatusCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -644,6 +733,11 @@ func (p *EvsEnumeratorProxy) RegisterStatusCallback(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -696,6 +790,7 @@ func (p *EvsEnumeratorProxy) GetDisplayStateById(
 		return _result, _err
 	}
 	_result = DisplayState(_raw)
+
 	return _result, nil
 }
 
@@ -725,53 +820,92 @@ func (s *EvsEnumeratorStub) OnTransaction(
 	case TransactionIEvsEnumeratorCloseCamera:
 		var _arg_carCamera IEvsCamera
 		{
-			_carCameraHandle, _err := _data.ReadStrongBinder()
+			_carCameraBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_carCamera = NewEvsCameraProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _carCameraHandle))
+			if _carCameraBinder != nil {
+				_arg_carCamera = NewEvsCameraProxy(_carCameraBinder)
+			}
 		}
 		_err := s.Impl.CloseCamera(ctx, _arg_carCamera)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIEvsEnumeratorCloseDisplay:
 		var _arg_display IEvsDisplay
 		{
-			_displayHandle, _err := _data.ReadStrongBinder()
+			_displayBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_display = NewEvsDisplayProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _displayHandle))
+			if _displayBinder != nil {
+				_arg_display = NewEvsDisplayProxy(_displayBinder)
+			}
 		}
 		_err := s.Impl.CloseDisplay(ctx, _arg_display)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIEvsEnumeratorCloseUltrasonicsArray:
 		var _arg_evsUltrasonicsArray IEvsUltrasonicsArray
 		{
-			_evsUltrasonicsArrayHandle, _err := _data.ReadStrongBinder()
+			_evsUltrasonicsArrayBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_evsUltrasonicsArray = NewEvsUltrasonicsArrayProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _evsUltrasonicsArrayHandle))
+			if _evsUltrasonicsArrayBinder != nil {
+				_arg_evsUltrasonicsArray = NewEvsUltrasonicsArrayProxy(_evsUltrasonicsArrayBinder)
+			}
 		}
 		_err := s.Impl.CloseUltrasonicsArray(ctx, _arg_evsUltrasonicsArray)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIEvsEnumeratorGetCameraList:
 		_result, _err := s.Impl.GetCameraList(ctx)
@@ -787,7 +921,7 @@ func (s *EvsEnumeratorStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -839,7 +973,7 @@ func (s *EvsEnumeratorStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -859,7 +993,7 @@ func (s *EvsEnumeratorStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -894,12 +1028,25 @@ func (s *EvsEnumeratorStub) OnTransaction(
 		}
 		_result, _err := s.Impl.OpenCamera(ctx, _arg_cameraId, _arg_streamCfg)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		binder.WriteBinderToParcel(ctx, _reply, _result.AsBinder(), s.Transport)
+		if _err := binder.WriteBinderToParcel(ctx, _reply, binder.InterfaceBinder(_result), s.Transport); _err != nil {
+			return nil, _err
+		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIEvsEnumeratorOpenDisplay:
 		_arg_id, _err := _data.ReadInt32()
@@ -908,12 +1055,25 @@ func (s *EvsEnumeratorStub) OnTransaction(
 		}
 		_result, _err := s.Impl.OpenDisplay(ctx, _arg_id)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		binder.WriteBinderToParcel(ctx, _reply, _result.AsBinder(), s.Transport)
+		if _err := binder.WriteBinderToParcel(ctx, _reply, binder.InterfaceBinder(_result), s.Transport); _err != nil {
+			return nil, _err
+		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIEvsEnumeratorOpenUltrasonicsArray:
 		_arg_ultrasonicsArrayId, _err := _data.ReadString16()
@@ -922,29 +1082,55 @@ func (s *EvsEnumeratorStub) OnTransaction(
 		}
 		_result, _err := s.Impl.OpenUltrasonicsArray(ctx, _arg_ultrasonicsArrayId)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		binder.WriteBinderToParcel(ctx, _reply, _result.AsBinder(), s.Transport)
+		if _err := binder.WriteBinderToParcel(ctx, _reply, binder.InterfaceBinder(_result), s.Transport); _err != nil {
+			return nil, _err
+		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIEvsEnumeratorRegisterStatusCallback:
 		var _arg_callback IEvsEnumeratorStatusCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewEvsEnumeratorStatusCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewEvsEnumeratorStatusCallbackProxy(_callbackBinder)
+			}
 		}
 		_err := s.Impl.RegisterStatusCallback(ctx, _arg_callback)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIEvsEnumeratorGetDisplayStateById:
 		_arg_id, _err := _data.ReadInt32()

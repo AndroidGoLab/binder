@@ -89,7 +89,7 @@ func (p *GnssGeofenceCallbackProxy) GnssGeofenceTransitionCb(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(geofenceId)
 		_data.WriteInt32(1)
-		if _err := location.MarshalParcel(_data); _err != nil {
+		if _err := location.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(transition)
@@ -102,7 +102,7 @@ func (p *GnssGeofenceCallbackProxy) GnssGeofenceTransitionCb(
 				_data.WriteInt32(geofenceId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := location.MarshalParcel(_data); _err != nil {
+				if _err := location.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
@@ -147,7 +147,7 @@ func (p *GnssGeofenceCallbackProxy) GnssGeofenceStatusCb(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(availability)
 		_data.WriteInt32(1)
-		if _err := lastLocation.MarshalParcel(_data); _err != nil {
+		if _err := lastLocation.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -158,7 +158,7 @@ func (p *GnssGeofenceCallbackProxy) GnssGeofenceStatusCb(
 				_data.WriteInt32(availability)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := lastLocation.MarshalParcel(_data); _err != nil {
+				if _err := lastLocation.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}

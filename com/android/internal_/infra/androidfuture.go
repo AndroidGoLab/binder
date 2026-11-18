@@ -1,6 +1,7 @@
 package infra
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -13,6 +14,7 @@ type AndroidFuture struct {
 var _ parcel.Parcelable = (*AndroidFuture)(nil)
 
 func (s *AndroidFuture) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteBool(s.Done)

@@ -44,15 +44,15 @@ type ISharedConnectivityService interface {
 	AsBinder() binder.IBinder
 	RegisterCallback(ctx context.Context, callback ISharedConnectivityCallback) error
 	UnregisterCallback(ctx context.Context, callback ISharedConnectivityCallback) error
-	ConnectHotspotNetwork(ctx context.Context, network app.HotspotNetwork) error
-	DisconnectHotspotNetwork(ctx context.Context, network app.HotspotNetwork) error
-	ConnectKnownNetwork(ctx context.Context, network app.KnownNetwork) error
-	ForgetKnownNetwork(ctx context.Context, network app.KnownNetwork) error
+	ConnectHotspotNetwork(ctx context.Context, network *app.HotspotNetwork) error
+	DisconnectHotspotNetwork(ctx context.Context, network *app.HotspotNetwork) error
+	ConnectKnownNetwork(ctx context.Context, network *app.KnownNetwork) error
+	ForgetKnownNetwork(ctx context.Context, network *app.KnownNetwork) error
 	GetHotspotNetworks(ctx context.Context) ([]app.HotspotNetwork, error)
 	GetKnownNetworks(ctx context.Context) ([]app.KnownNetwork, error)
-	GetSettingsState(ctx context.Context) (app.SharedConnectivitySettingsState, error)
-	GetHotspotNetworkConnectionStatus(ctx context.Context) (app.HotspotNetworkConnectionStatus, error)
-	GetKnownNetworkConnectionStatus(ctx context.Context) (app.KnownNetworkConnectionStatus, error)
+	GetSettingsState(ctx context.Context) (*app.SharedConnectivitySettingsState, error)
+	GetHotspotNetworkConnectionStatus(ctx context.Context) (*app.HotspotNetworkConnectionStatus, error)
+	GetKnownNetworkConnectionStatus(ctx context.Context) (*app.KnownNetworkConnectionStatus, error)
 }
 
 type SharedConnectivityServiceProxy struct {
@@ -76,6 +76,10 @@ func (p *SharedConnectivityServiceProxy) RegisterCallback(
 	callback ISharedConnectivityCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISharedConnectivityService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISharedConnectivityService, MethodISharedConnectivityServiceRegisterCallback)
@@ -83,13 +87,17 @@ func (p *SharedConnectivityServiceProxy) RegisterCallback(
 		"Landroid/net/wifi/sharedconnectivity/service/ISharedConnectivityCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -104,6 +112,11 @@ func (p *SharedConnectivityServiceProxy) RegisterCallback(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -117,6 +130,10 @@ func (p *SharedConnectivityServiceProxy) UnregisterCallback(
 	callback ISharedConnectivityCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISharedConnectivityService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISharedConnectivityService, MethodISharedConnectivityServiceUnregisterCallback)
@@ -124,13 +141,17 @@ func (p *SharedConnectivityServiceProxy) UnregisterCallback(
 		"Landroid/net/wifi/sharedconnectivity/service/ISharedConnectivityCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -145,6 +166,11 @@ func (p *SharedConnectivityServiceProxy) UnregisterCallback(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -155,8 +181,11 @@ func (p *SharedConnectivityServiceProxy) UnregisterCallback(
 
 func (p *SharedConnectivityServiceProxy) ConnectHotspotNetwork(
 	ctx context.Context,
-	network app.HotspotNetwork,
+	network *app.HotspotNetwork,
 ) error {
+	if network != nil {
+		return fmt.Errorf("android.net.wifi.sharedconnectivity.app.HotspotNetwork network: %w", parcel.ErrIncompleteCodec)
+	}
 	_data := parcel.New()
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISharedConnectivityService)
@@ -165,19 +194,13 @@ func (p *SharedConnectivityServiceProxy) ConnectHotspotNetwork(
 		"Landroid/net/wifi/sharedconnectivity/app/HotspotNetwork;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		_data.WriteInt32(1)
-		if _err := network.MarshalParcel(_data); _err != nil {
-			return _err
-		}
+		_data.WriteInt32(0)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				_data.WriteInt32(1)
-				if _err := network.MarshalParcel(_data); _err != nil {
-					return _err
-				}
+				_data.WriteInt32(0)
 			}
 		}
 	}
@@ -202,8 +225,11 @@ func (p *SharedConnectivityServiceProxy) ConnectHotspotNetwork(
 
 func (p *SharedConnectivityServiceProxy) DisconnectHotspotNetwork(
 	ctx context.Context,
-	network app.HotspotNetwork,
+	network *app.HotspotNetwork,
 ) error {
+	if network != nil {
+		return fmt.Errorf("android.net.wifi.sharedconnectivity.app.HotspotNetwork network: %w", parcel.ErrIncompleteCodec)
+	}
 	_data := parcel.New()
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISharedConnectivityService)
@@ -212,19 +238,13 @@ func (p *SharedConnectivityServiceProxy) DisconnectHotspotNetwork(
 		"Landroid/net/wifi/sharedconnectivity/app/HotspotNetwork;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		_data.WriteInt32(1)
-		if _err := network.MarshalParcel(_data); _err != nil {
-			return _err
-		}
+		_data.WriteInt32(0)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				_data.WriteInt32(1)
-				if _err := network.MarshalParcel(_data); _err != nil {
-					return _err
-				}
+				_data.WriteInt32(0)
 			}
 		}
 	}
@@ -249,8 +269,11 @@ func (p *SharedConnectivityServiceProxy) DisconnectHotspotNetwork(
 
 func (p *SharedConnectivityServiceProxy) ConnectKnownNetwork(
 	ctx context.Context,
-	network app.KnownNetwork,
+	network *app.KnownNetwork,
 ) error {
+	if network != nil {
+		return fmt.Errorf("android.net.wifi.sharedconnectivity.app.KnownNetwork network: %w", parcel.ErrIncompleteCodec)
+	}
 	_data := parcel.New()
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISharedConnectivityService)
@@ -259,19 +282,13 @@ func (p *SharedConnectivityServiceProxy) ConnectKnownNetwork(
 		"Landroid/net/wifi/sharedconnectivity/app/KnownNetwork;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		_data.WriteInt32(1)
-		if _err := network.MarshalParcel(_data); _err != nil {
-			return _err
-		}
+		_data.WriteInt32(0)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				_data.WriteInt32(1)
-				if _err := network.MarshalParcel(_data); _err != nil {
-					return _err
-				}
+				_data.WriteInt32(0)
 			}
 		}
 	}
@@ -296,8 +313,11 @@ func (p *SharedConnectivityServiceProxy) ConnectKnownNetwork(
 
 func (p *SharedConnectivityServiceProxy) ForgetKnownNetwork(
 	ctx context.Context,
-	network app.KnownNetwork,
+	network *app.KnownNetwork,
 ) error {
+	if network != nil {
+		return fmt.Errorf("android.net.wifi.sharedconnectivity.app.KnownNetwork network: %w", parcel.ErrIncompleteCodec)
+	}
 	_data := parcel.New()
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISharedConnectivityService)
@@ -306,19 +326,13 @@ func (p *SharedConnectivityServiceProxy) ForgetKnownNetwork(
 		"Landroid/net/wifi/sharedconnectivity/app/KnownNetwork;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		_data.WriteInt32(1)
-		if _err := network.MarshalParcel(_data); _err != nil {
-			return _err
-		}
+		_data.WriteInt32(0)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				_data.WriteInt32(1)
-				if _err := network.MarshalParcel(_data); _err != nil {
-					return _err
-				}
+				_data.WriteInt32(0)
 			}
 		}
 	}
@@ -364,28 +378,19 @@ func (p *SharedConnectivityServiceProxy) GetHotspotNetworks(
 		return _result, _err
 	}
 
-	_count, _err := _reply.ReadInt32()
-	if _err != nil {
-		return _result, _err
-	}
-	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
-	}
-
-	if _count >= 0 {
-		_result = make([]app.HotspotNetwork, _count)
-		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-					return _result, _err
-				}
-			}
+	{
+		_marker, _err := _reply.ReadInt32()
+		if _err != nil {
+			return _result, _err
+		}
+		if _marker != -1 && _marker != 0 {
+			return _result, fmt.Errorf("android.net.wifi.sharedconnectivity.app.HotspotNetwork _result: %w", parcel.ErrIncompleteResult)
+		}
+		if _marker == 0 {
+			_result = []app.HotspotNetwork{}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -412,35 +417,26 @@ func (p *SharedConnectivityServiceProxy) GetKnownNetworks(
 		return _result, _err
 	}
 
-	_count, _err := _reply.ReadInt32()
-	if _err != nil {
-		return _result, _err
-	}
-	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
-	}
-
-	if _count >= 0 {
-		_result = make([]app.KnownNetwork, _count)
-		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-					return _result, _err
-				}
-			}
+	{
+		_marker, _err := _reply.ReadInt32()
+		if _err != nil {
+			return _result, _err
+		}
+		if _marker != -1 && _marker != 0 {
+			return _result, fmt.Errorf("android.net.wifi.sharedconnectivity.app.KnownNetwork _result: %w", parcel.ErrIncompleteResult)
+		}
+		if _marker == 0 {
+			_result = []app.KnownNetwork{}
 		}
 	}
+
 	return _result, nil
 }
 
 func (p *SharedConnectivityServiceProxy) GetSettingsState(
 	ctx context.Context,
-) (app.SharedConnectivitySettingsState, error) {
-	var _result app.SharedConnectivitySettingsState
+) (*app.SharedConnectivitySettingsState, error) {
+	var _result *app.SharedConnectivitySettingsState
 	_data := parcel.New()
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISharedConnectivityService)
@@ -460,22 +456,23 @@ func (p *SharedConnectivityServiceProxy) GetSettingsState(
 		return _result, _err
 	}
 
-	_nullIndicator, _err := _reply.ReadInt32()
-	if _err != nil {
-		return _result, _err
-	}
-	if _nullIndicator != 0 {
-		if _err = _result.UnmarshalParcel(_reply); _err != nil {
+	{
+		_marker, _err := _reply.ReadInt32()
+		if _err != nil {
 			return _result, _err
 		}
+		if _marker != 0 {
+			return _result, fmt.Errorf("android.net.wifi.sharedconnectivity.app.SharedConnectivitySettingsState _result: %w", parcel.ErrIncompleteResult)
+		}
 	}
+
 	return _result, nil
 }
 
 func (p *SharedConnectivityServiceProxy) GetHotspotNetworkConnectionStatus(
 	ctx context.Context,
-) (app.HotspotNetworkConnectionStatus, error) {
-	var _result app.HotspotNetworkConnectionStatus
+) (*app.HotspotNetworkConnectionStatus, error) {
+	var _result *app.HotspotNetworkConnectionStatus
 	_data := parcel.New()
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISharedConnectivityService)
@@ -495,22 +492,23 @@ func (p *SharedConnectivityServiceProxy) GetHotspotNetworkConnectionStatus(
 		return _result, _err
 	}
 
-	_nullIndicator, _err := _reply.ReadInt32()
-	if _err != nil {
-		return _result, _err
-	}
-	if _nullIndicator != 0 {
-		if _err = _result.UnmarshalParcel(_reply); _err != nil {
+	{
+		_marker, _err := _reply.ReadInt32()
+		if _err != nil {
 			return _result, _err
 		}
+		if _marker != 0 {
+			return _result, fmt.Errorf("android.net.wifi.sharedconnectivity.app.HotspotNetworkConnectionStatus _result: %w", parcel.ErrIncompleteResult)
+		}
 	}
+
 	return _result, nil
 }
 
 func (p *SharedConnectivityServiceProxy) GetKnownNetworkConnectionStatus(
 	ctx context.Context,
-) (app.KnownNetworkConnectionStatus, error) {
-	var _result app.KnownNetworkConnectionStatus
+) (*app.KnownNetworkConnectionStatus, error) {
+	var _result *app.KnownNetworkConnectionStatus
 	_data := parcel.New()
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISharedConnectivityService)
@@ -530,15 +528,16 @@ func (p *SharedConnectivityServiceProxy) GetKnownNetworkConnectionStatus(
 		return _result, _err
 	}
 
-	_nullIndicator, _err := _reply.ReadInt32()
-	if _err != nil {
-		return _result, _err
-	}
-	if _nullIndicator != 0 {
-		if _err = _result.UnmarshalParcel(_reply); _err != nil {
+	{
+		_marker, _err := _reply.ReadInt32()
+		if _err != nil {
 			return _result, _err
 		}
+		if _marker != 0 {
+			return _result, fmt.Errorf("android.net.wifi.sharedconnectivity.app.KnownNetworkConnectionStatus _result: %w", parcel.ErrIncompleteResult)
+		}
 	}
+
 	return _result, nil
 }
 
@@ -568,48 +567,72 @@ func (s *SharedConnectivityServiceStub) OnTransaction(
 	case TransactionISharedConnectivityServiceRegisterCallback:
 		var _arg_callback ISharedConnectivityCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewSharedConnectivityCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewSharedConnectivityCallbackProxy(_callbackBinder)
+			}
 		}
 		_err := s.Impl.RegisterCallback(ctx, _arg_callback)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionISharedConnectivityServiceUnregisterCallback:
 		var _arg_callback ISharedConnectivityCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewSharedConnectivityCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewSharedConnectivityCallbackProxy(_callbackBinder)
+			}
 		}
 		_err := s.Impl.UnregisterCallback(ctx, _arg_callback)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionISharedConnectivityServiceConnectHotspotNetwork:
-		var _arg_network app.HotspotNetwork
+		var _arg_network *app.HotspotNetwork
 		{
-			_nullInd, _err := _data.ReadInt32()
+			_marker, _err := _data.ReadInt32()
 			if _err != nil {
 				return nil, _err
 			}
-			if _nullInd != 0 {
-				if _err = _arg_network.UnmarshalParcel(_data); _err != nil {
-					return nil, _err
-				}
+			if _marker != 0 {
+				return nil, fmt.Errorf("android.net.wifi.sharedconnectivity.app.HotspotNetwork _arg_network: %w", parcel.ErrIncompleteCodec)
 			}
 		}
 		_err := s.Impl.ConnectHotspotNetwork(ctx, _arg_network)
@@ -621,16 +644,14 @@ func (s *SharedConnectivityServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISharedConnectivityServiceDisconnectHotspotNetwork:
-		var _arg_network app.HotspotNetwork
+		var _arg_network *app.HotspotNetwork
 		{
-			_nullInd, _err := _data.ReadInt32()
+			_marker, _err := _data.ReadInt32()
 			if _err != nil {
 				return nil, _err
 			}
-			if _nullInd != 0 {
-				if _err = _arg_network.UnmarshalParcel(_data); _err != nil {
-					return nil, _err
-				}
+			if _marker != 0 {
+				return nil, fmt.Errorf("android.net.wifi.sharedconnectivity.app.HotspotNetwork _arg_network: %w", parcel.ErrIncompleteCodec)
 			}
 		}
 		_err := s.Impl.DisconnectHotspotNetwork(ctx, _arg_network)
@@ -642,16 +663,14 @@ func (s *SharedConnectivityServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISharedConnectivityServiceConnectKnownNetwork:
-		var _arg_network app.KnownNetwork
+		var _arg_network *app.KnownNetwork
 		{
-			_nullInd, _err := _data.ReadInt32()
+			_marker, _err := _data.ReadInt32()
 			if _err != nil {
 				return nil, _err
 			}
-			if _nullInd != 0 {
-				if _err = _arg_network.UnmarshalParcel(_data); _err != nil {
-					return nil, _err
-				}
+			if _marker != 0 {
+				return nil, fmt.Errorf("android.net.wifi.sharedconnectivity.app.KnownNetwork _arg_network: %w", parcel.ErrIncompleteCodec)
 			}
 		}
 		_err := s.Impl.ConnectKnownNetwork(ctx, _arg_network)
@@ -663,16 +682,14 @@ func (s *SharedConnectivityServiceStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISharedConnectivityServiceForgetKnownNetwork:
-		var _arg_network app.KnownNetwork
+		var _arg_network *app.KnownNetwork
 		{
-			_nullInd, _err := _data.ReadInt32()
+			_marker, _err := _data.ReadInt32()
 			if _err != nil {
 				return nil, _err
 			}
-			if _nullInd != 0 {
-				if _err = _arg_network.UnmarshalParcel(_data); _err != nil {
-					return nil, _err
-				}
+			if _marker != 0 {
+				return nil, fmt.Errorf("android.net.wifi.sharedconnectivity.app.KnownNetwork _arg_network: %w", parcel.ErrIncompleteCodec)
 			}
 		}
 		_err := s.Impl.ForgetKnownNetwork(ctx, _arg_network)
@@ -691,16 +708,13 @@ func (s *SharedConnectivityServiceStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		if len(_result) != 0 {
+			return nil, fmt.Errorf("android.net.wifi.sharedconnectivity.app.HotspotNetwork _result: %w", parcel.ErrIncompleteCodec)
+		}
 		if _result == nil {
 			_reply.WriteInt32(-1)
 		} else {
-			_reply.WriteInt32(int32(len(_result)))
-			for _, _item := range _result {
-				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
-					return nil, _err
-				}
-			}
+			_reply.WriteInt32(0)
 		}
 		return _reply, nil
 	case TransactionISharedConnectivityServiceGetKnownNetworks:
@@ -711,16 +725,13 @@ func (s *SharedConnectivityServiceStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		if len(_result) != 0 {
+			return nil, fmt.Errorf("android.net.wifi.sharedconnectivity.app.KnownNetwork _result: %w", parcel.ErrIncompleteCodec)
+		}
 		if _result == nil {
 			_reply.WriteInt32(-1)
 		} else {
-			_reply.WriteInt32(int32(len(_result)))
-			for _, _item := range _result {
-				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
-					return nil, _err
-				}
-			}
+			_reply.WriteInt32(0)
 		}
 		return _reply, nil
 	case TransactionISharedConnectivityServiceGetSettingsState:
@@ -731,10 +742,10 @@ func (s *SharedConnectivityServiceStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
-			return nil, _err
+		if _result != nil {
+			return nil, fmt.Errorf("android.net.wifi.sharedconnectivity.app.SharedConnectivitySettingsState _result: %w", parcel.ErrIncompleteCodec)
 		}
+		_reply.WriteInt32(0)
 		return _reply, nil
 	case TransactionISharedConnectivityServiceGetHotspotNetworkConnectionStatus:
 		_result, _err := s.Impl.GetHotspotNetworkConnectionStatus(ctx)
@@ -744,10 +755,10 @@ func (s *SharedConnectivityServiceStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
-			return nil, _err
+		if _result != nil {
+			return nil, fmt.Errorf("android.net.wifi.sharedconnectivity.app.HotspotNetworkConnectionStatus _result: %w", parcel.ErrIncompleteCodec)
 		}
+		_reply.WriteInt32(0)
 		return _reply, nil
 	case TransactionISharedConnectivityServiceGetKnownNetworkConnectionStatus:
 		_result, _err := s.Impl.GetKnownNetworkConnectionStatus(ctx)
@@ -757,10 +768,10 @@ func (s *SharedConnectivityServiceStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
-			return nil, _err
+		if _result != nil {
+			return nil, fmt.Errorf("android.net.wifi.sharedconnectivity.app.KnownNetworkConnectionStatus _result: %w", parcel.ErrIncompleteCodec)
 		}
+		_reply.WriteInt32(0)
 		return _reply, nil
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)
@@ -773,15 +784,15 @@ func (s *SharedConnectivityServiceStub) OnTransaction(
 type ISharedConnectivityServiceServer interface {
 	RegisterCallback(ctx context.Context, callback ISharedConnectivityCallback) error
 	UnregisterCallback(ctx context.Context, callback ISharedConnectivityCallback) error
-	ConnectHotspotNetwork(ctx context.Context, network app.HotspotNetwork) error
-	DisconnectHotspotNetwork(ctx context.Context, network app.HotspotNetwork) error
-	ConnectKnownNetwork(ctx context.Context, network app.KnownNetwork) error
-	ForgetKnownNetwork(ctx context.Context, network app.KnownNetwork) error
+	ConnectHotspotNetwork(ctx context.Context, network *app.HotspotNetwork) error
+	DisconnectHotspotNetwork(ctx context.Context, network *app.HotspotNetwork) error
+	ConnectKnownNetwork(ctx context.Context, network *app.KnownNetwork) error
+	ForgetKnownNetwork(ctx context.Context, network *app.KnownNetwork) error
 	GetHotspotNetworks(ctx context.Context) ([]app.HotspotNetwork, error)
 	GetKnownNetworks(ctx context.Context) ([]app.KnownNetwork, error)
-	GetSettingsState(ctx context.Context) (app.SharedConnectivitySettingsState, error)
-	GetHotspotNetworkConnectionStatus(ctx context.Context) (app.HotspotNetworkConnectionStatus, error)
-	GetKnownNetworkConnectionStatus(ctx context.Context) (app.KnownNetworkConnectionStatus, error)
+	GetSettingsState(ctx context.Context) (*app.SharedConnectivitySettingsState, error)
+	GetHotspotNetworkConnectionStatus(ctx context.Context) (*app.HotspotNetworkConnectionStatus, error)
+	GetKnownNetworkConnectionStatus(ctx context.Context) (*app.KnownNetworkConnectionStatus, error)
 }
 
 type sharedConnectivityServiceStubWrapper struct {
@@ -809,28 +820,28 @@ func (w *sharedConnectivityServiceStubWrapper) UnregisterCallback(
 
 func (w *sharedConnectivityServiceStubWrapper) ConnectHotspotNetwork(
 	ctx context.Context,
-	network app.HotspotNetwork,
+	network *app.HotspotNetwork,
 ) error {
 	return w.impl.ConnectHotspotNetwork(ctx, network)
 }
 
 func (w *sharedConnectivityServiceStubWrapper) DisconnectHotspotNetwork(
 	ctx context.Context,
-	network app.HotspotNetwork,
+	network *app.HotspotNetwork,
 ) error {
 	return w.impl.DisconnectHotspotNetwork(ctx, network)
 }
 
 func (w *sharedConnectivityServiceStubWrapper) ConnectKnownNetwork(
 	ctx context.Context,
-	network app.KnownNetwork,
+	network *app.KnownNetwork,
 ) error {
 	return w.impl.ConnectKnownNetwork(ctx, network)
 }
 
 func (w *sharedConnectivityServiceStubWrapper) ForgetKnownNetwork(
 	ctx context.Context,
-	network app.KnownNetwork,
+	network *app.KnownNetwork,
 ) error {
 	return w.impl.ForgetKnownNetwork(ctx, network)
 }
@@ -849,19 +860,19 @@ func (w *sharedConnectivityServiceStubWrapper) GetKnownNetworks(
 
 func (w *sharedConnectivityServiceStubWrapper) GetSettingsState(
 	ctx context.Context,
-) (app.SharedConnectivitySettingsState, error) {
+) (*app.SharedConnectivitySettingsState, error) {
 	return w.impl.GetSettingsState(ctx)
 }
 
 func (w *sharedConnectivityServiceStubWrapper) GetHotspotNetworkConnectionStatus(
 	ctx context.Context,
-) (app.HotspotNetworkConnectionStatus, error) {
+) (*app.HotspotNetworkConnectionStatus, error) {
 	return w.impl.GetHotspotNetworkConnectionStatus(ctx)
 }
 
 func (w *sharedConnectivityServiceStubWrapper) GetKnownNetworkConnectionStatus(
 	ctx context.Context,
-) (app.KnownNetworkConnectionStatus, error) {
+) (*app.KnownNetworkConnectionStatus, error) {
 	return w.impl.GetKnownNetworkConnectionStatus(ctx)
 }
 

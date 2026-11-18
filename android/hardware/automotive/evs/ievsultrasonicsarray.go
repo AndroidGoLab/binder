@@ -65,7 +65,7 @@ func (p *EvsUltrasonicsArrayProxy) DoneWithDataFrame(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := dataFrameDesc.MarshalParcel(_data); _err != nil {
+		if _err := dataFrameDesc.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -74,7 +74,7 @@ func (p *EvsUltrasonicsArrayProxy) DoneWithDataFrame(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := dataFrameDesc.MarshalParcel(_data); _err != nil {
+				if _err := dataFrameDesc.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -131,6 +131,7 @@ func (p *EvsUltrasonicsArrayProxy) GetUltrasonicArrayInfo(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -180,6 +181,10 @@ func (p *EvsUltrasonicsArrayProxy) StartStream(
 	stream IEvsUltrasonicsArrayStream,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIEvsUltrasonicsArray)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIEvsUltrasonicsArray, MethodIEvsUltrasonicsArrayStartStream)
@@ -187,13 +192,17 @@ func (p *EvsUltrasonicsArrayProxy) StartStream(
 		"Landroid/hardware/automotive/evs/IEvsUltrasonicsArrayStream;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, stream.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(stream), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, stream.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(stream), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -208,6 +217,11 @@ func (p *EvsUltrasonicsArrayProxy) StartStream(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -294,7 +308,7 @@ func (s *EvsUltrasonicsArrayStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -314,19 +328,32 @@ func (s *EvsUltrasonicsArrayStub) OnTransaction(
 	case TransactionIEvsUltrasonicsArrayStartStream:
 		var _arg_stream IEvsUltrasonicsArrayStream
 		{
-			_streamHandle, _err := _data.ReadStrongBinder()
+			_streamBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_stream = NewEvsUltrasonicsArrayStreamProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _streamHandle))
+			if _streamBinder != nil {
+				_arg_stream = NewEvsUltrasonicsArrayStreamProxy(_streamBinder)
+			}
 		}
 		_err := s.Impl.StartStream(ctx, _arg_stream)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIEvsUltrasonicsArrayStopStream:
 		_err := s.Impl.StopStream(ctx)

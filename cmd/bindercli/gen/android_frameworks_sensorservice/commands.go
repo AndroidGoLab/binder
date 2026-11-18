@@ -6,9 +6,12 @@ package android_frameworks_sensorservice
 
 import (
 	"context"
+	"encoding/hex"
 	"encoding/json"
 	"fmt"
 	"os"
+	"strconv"
+	"strings"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -23,9 +26,79 @@ import (
 
 // Register adds all generated commands for this AIDL package to root.
 func Register(root *cobra.Command) {
+	root.AddCommand(newCmdAndroidFrameworksSensorserviceIDirectReportChannel())
 	root.AddCommand(newCmdAndroidFrameworksSensorserviceIEventQueue())
 	root.AddCommand(newCmdAndroidFrameworksSensorserviceIEventQueueCallback())
 	root.AddCommand(newCmdAndroidFrameworksSensorserviceISensorManager())
+}
+
+func newCmdAndroidFrameworksSensorserviceIDirectReportChannel() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "android.frameworks.sensorservice.IDirectReportChannel",
+		Short: "android.frameworks.sensorservice.IDirectReportChannel methods",
+	}
+
+	cmd.AddCommand(newCmdAndroidFrameworksSensorserviceIDirectReportChannel_Configure())
+
+	return cmd
+}
+
+func newCmdAndroidFrameworksSensorserviceIDirectReportChannel_Configure() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "configure",
+		Short: "Call Configure(sensorHandle int32, rate ISensorsRateLevel) -> int32",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.frameworks.sensorservice.IDirectReportChannel")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := sensorservice.NewDirectReportChannelProxy(svc)
+
+			flagSensorHandle, err := cmd.Flags().GetInt32("sensorHandle")
+			if err != nil {
+				return fmt.Errorf("reading flag sensorHandle: %w", err)
+			}
+
+			flagRateRaw, err := cmd.Flags().GetInt32("rate")
+			if err != nil {
+				return fmt.Errorf("reading flag rate: %w", err)
+			}
+			flagRate := sensors.ISensorsRateLevel(flagRateRaw)
+
+			result, err := svcProxy.Configure(ctx, flagSensorHandle, flagRate)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("sensorHandle", 0, "sensorHandle (int32)")
+	_ = cmd.MarkFlagRequired("sensorHandle")
+	cmd.Flags().Int32("rate", 0, "rate (ISensorsRateLevel enum)")
+	_ = cmd.MarkFlagRequired("rate")
+
+	return cmd
 }
 
 func newCmdAndroidFrameworksSensorserviceIEventQueue() *cobra.Command {
@@ -196,11 +269,96 @@ func newCmdAndroidFrameworksSensorserviceIEventQueueCallback_OnEvent() *cobra.Co
 			flagEvent.SensorHandle, _ = cmd.Flags().GetInt32("event-sensor-handle")
 			_event_sensor_type, _ := cmd.Flags().GetInt32("event-sensor-type")
 			flagEvent.SensorType = sensors.SensorType(_event_sensor_type)
-			if _event_payload, _ := cmd.Flags().GetString("event-payload"); _event_payload != "" {
-				if _err := json.Unmarshal([]byte(_event_payload), &flagEvent.Payload); _err != nil {
-					return fmt.Errorf("invalid JSON for event-payload: %w", _err)
+			_event_payload_tag, _ := cmd.Flags().GetInt32("event-payload-tag")
+			flagEvent.Payload.Tag = sensors.EventEventPayloadTag(_event_payload_tag)
+			flagEvent.Payload.Vec3.X, _ = cmd.Flags().GetFloat32("event-payload-vec3-x")
+			flagEvent.Payload.Vec3.Y, _ = cmd.Flags().GetFloat32("event-payload-vec3-y")
+			flagEvent.Payload.Vec3.Z, _ = cmd.Flags().GetFloat32("event-payload-vec3-z")
+			_event_payload_vec3_status, _ := cmd.Flags().GetInt32("event-payload-vec3-status")
+			flagEvent.Payload.Vec3.Status = sensors.SensorStatus(_event_payload_vec3_status)
+			flagEvent.Payload.Vec4.X, _ = cmd.Flags().GetFloat32("event-payload-vec4-x")
+			flagEvent.Payload.Vec4.Y, _ = cmd.Flags().GetFloat32("event-payload-vec4-y")
+			flagEvent.Payload.Vec4.Z, _ = cmd.Flags().GetFloat32("event-payload-vec4-z")
+			flagEvent.Payload.Vec4.W, _ = cmd.Flags().GetFloat32("event-payload-vec4-w")
+			flagEvent.Payload.Uncal.X, _ = cmd.Flags().GetFloat32("event-payload-uncal-x")
+			flagEvent.Payload.Uncal.Y, _ = cmd.Flags().GetFloat32("event-payload-uncal-y")
+			flagEvent.Payload.Uncal.Z, _ = cmd.Flags().GetFloat32("event-payload-uncal-z")
+			flagEvent.Payload.Uncal.XBias, _ = cmd.Flags().GetFloat32("event-payload-uncal-x-bias")
+			flagEvent.Payload.Uncal.YBias, _ = cmd.Flags().GetFloat32("event-payload-uncal-y-bias")
+			flagEvent.Payload.Uncal.ZBias, _ = cmd.Flags().GetFloat32("event-payload-uncal-z-bias")
+			_event_payload_meta_what, _ := cmd.Flags().GetInt32("event-payload-meta-what")
+			flagEvent.Payload.Meta.What = sensors.EventEventPayloadMetaDataMetaDataEventType(_event_payload_meta_what)
+			flagEvent.Payload.Scalar, _ = cmd.Flags().GetFloat32("event-payload-scalar")
+			flagEvent.Payload.StepCount, _ = cmd.Flags().GetInt64("event-payload-step-count")
+			flagEvent.Payload.HeartRate.Bpm, _ = cmd.Flags().GetFloat32("event-payload-heart-rate-bpm")
+			_event_payload_heart_rate_status, _ := cmd.Flags().GetInt32("event-payload-heart-rate-status")
+			flagEvent.Payload.HeartRate.Status = sensors.SensorStatus(_event_payload_heart_rate_status)
+			if _event_payload_pose6_d_o_f_values, _ := cmd.Flags().GetString("event-payload-pose6-d-o-f-values"); _event_payload_pose6_d_o_f_values != "" {
+				for _, _s := range strings.Split(_event_payload_pose6_d_o_f_values, ",") {
+					_v, _err := strconv.ParseFloat(strings.TrimSpace(_s), 32)
+					if _err != nil {
+						return fmt.Errorf("invalid float32 in event-payload-pose6-d-o-f-values: %w", _err)
+					}
+					flagEvent.Payload.Pose6DOF.Values = append(flagEvent.Payload.Pose6DOF.Values, float32(_v))
 				}
 			}
+			flagEvent.Payload.Dynamic.Connected, _ = cmd.Flags().GetBool("event-payload-dynamic-connected")
+			flagEvent.Payload.Dynamic.SensorHandle, _ = cmd.Flags().GetInt32("event-payload-dynamic-sensor-handle")
+			if _event_payload_dynamic_uuid_values, _ := cmd.Flags().GetString("event-payload-dynamic-uuid-values"); _event_payload_dynamic_uuid_values != "" {
+				_decoded, _err := hex.DecodeString(_event_payload_dynamic_uuid_values)
+				if _err != nil {
+					return fmt.Errorf("invalid hex for event-payload-dynamic-uuid-values: %w", _err)
+				}
+				flagEvent.Payload.Dynamic.Uuid.Values = _decoded
+			}
+			_event_payload_additional_type, _ := cmd.Flags().GetInt32("event-payload-additional-type")
+			flagEvent.Payload.Additional.Type = sensors.AdditionalInfoAdditionalInfoType(_event_payload_additional_type)
+			flagEvent.Payload.Additional.Serial, _ = cmd.Flags().GetInt32("event-payload-additional-serial")
+			_event_payload_additional_payload_tag, _ := cmd.Flags().GetInt32("event-payload-additional-payload-tag")
+			flagEvent.Payload.Additional.Payload.Tag = sensors.AdditionalInfoAdditionalInfoPayloadTag(_event_payload_additional_payload_tag)
+			if _event_payload_additional_payload_data_int32, _ := cmd.Flags().GetString("event-payload-additional-payload-data-int32"); _event_payload_additional_payload_data_int32 != "" {
+				if _err := json.Unmarshal([]byte(_event_payload_additional_payload_data_int32), &flagEvent.Payload.Additional.Payload.DataInt32); _err != nil {
+					return fmt.Errorf("invalid JSON for event-payload-additional-payload-data-int32: %w", _err)
+				}
+			}
+			if _event_payload_additional_payload_data_float, _ := cmd.Flags().GetString("event-payload-additional-payload-data-float"); _event_payload_additional_payload_data_float != "" {
+				if _err := json.Unmarshal([]byte(_event_payload_additional_payload_data_float), &flagEvent.Payload.Additional.Payload.DataFloat); _err != nil {
+					return fmt.Errorf("invalid JSON for event-payload-additional-payload-data-float: %w", _err)
+				}
+			}
+			if _event_payload_data_values, _ := cmd.Flags().GetString("event-payload-data-values"); _event_payload_data_values != "" {
+				for _, _s := range strings.Split(_event_payload_data_values, ",") {
+					_v, _err := strconv.ParseFloat(strings.TrimSpace(_s), 32)
+					if _err != nil {
+						return fmt.Errorf("invalid float32 in event-payload-data-values: %w", _err)
+					}
+					flagEvent.Payload.Data.Values = append(flagEvent.Payload.Data.Values, float32(_v))
+				}
+			}
+			flagEvent.Payload.HeadTracker.Rx, _ = cmd.Flags().GetFloat32("event-payload-head-tracker-rx")
+			flagEvent.Payload.HeadTracker.Ry, _ = cmd.Flags().GetFloat32("event-payload-head-tracker-ry")
+			flagEvent.Payload.HeadTracker.Rz, _ = cmd.Flags().GetFloat32("event-payload-head-tracker-rz")
+			flagEvent.Payload.HeadTracker.Vx, _ = cmd.Flags().GetFloat32("event-payload-head-tracker-vx")
+			flagEvent.Payload.HeadTracker.Vy, _ = cmd.Flags().GetFloat32("event-payload-head-tracker-vy")
+			flagEvent.Payload.HeadTracker.Vz, _ = cmd.Flags().GetFloat32("event-payload-head-tracker-vz")
+			flagEvent.Payload.HeadTracker.DiscontinuityCount, _ = cmd.Flags().GetInt32("event-payload-head-tracker-discontinuity-count")
+			flagEvent.Payload.LimitedAxesImu.X, _ = cmd.Flags().GetFloat32("event-payload-limited-axes-imu-x")
+			flagEvent.Payload.LimitedAxesImu.Y, _ = cmd.Flags().GetFloat32("event-payload-limited-axes-imu-y")
+			flagEvent.Payload.LimitedAxesImu.Z, _ = cmd.Flags().GetFloat32("event-payload-limited-axes-imu-z")
+			flagEvent.Payload.LimitedAxesImu.XSupported, _ = cmd.Flags().GetFloat32("event-payload-limited-axes-imu-x-supported")
+			flagEvent.Payload.LimitedAxesImu.YSupported, _ = cmd.Flags().GetFloat32("event-payload-limited-axes-imu-y-supported")
+			flagEvent.Payload.LimitedAxesImu.ZSupported, _ = cmd.Flags().GetFloat32("event-payload-limited-axes-imu-z-supported")
+			flagEvent.Payload.LimitedAxesImuUncal.X, _ = cmd.Flags().GetFloat32("event-payload-limited-axes-imu-uncal-x")
+			flagEvent.Payload.LimitedAxesImuUncal.Y, _ = cmd.Flags().GetFloat32("event-payload-limited-axes-imu-uncal-y")
+			flagEvent.Payload.LimitedAxesImuUncal.Z, _ = cmd.Flags().GetFloat32("event-payload-limited-axes-imu-uncal-z")
+			flagEvent.Payload.LimitedAxesImuUncal.XBias, _ = cmd.Flags().GetFloat32("event-payload-limited-axes-imu-uncal-x-bias")
+			flagEvent.Payload.LimitedAxesImuUncal.YBias, _ = cmd.Flags().GetFloat32("event-payload-limited-axes-imu-uncal-y-bias")
+			flagEvent.Payload.LimitedAxesImuUncal.ZBias, _ = cmd.Flags().GetFloat32("event-payload-limited-axes-imu-uncal-z-bias")
+			flagEvent.Payload.LimitedAxesImuUncal.XSupported, _ = cmd.Flags().GetFloat32("event-payload-limited-axes-imu-uncal-x-supported")
+			flagEvent.Payload.LimitedAxesImuUncal.YSupported, _ = cmd.Flags().GetFloat32("event-payload-limited-axes-imu-uncal-y-supported")
+			flagEvent.Payload.LimitedAxesImuUncal.ZSupported, _ = cmd.Flags().GetFloat32("event-payload-limited-axes-imu-uncal-z-supported")
+			flagEvent.Payload.Heading.Heading, _ = cmd.Flags().GetFloat32("event-payload-heading-heading")
+			flagEvent.Payload.Heading.Accuracy, _ = cmd.Flags().GetFloat32("event-payload-heading-accuracy")
 
 			err = svcProxy.OnEvent(ctx, flagEvent)
 			if err != nil {
@@ -218,7 +376,60 @@ func newCmdAndroidFrameworksSensorserviceIEventQueueCallback_OnEvent() *cobra.Co
 	cmd.Flags().Int64("event-timestamp", 0, "event.Timestamp (int64)")
 	cmd.Flags().Int32("event-sensor-handle", 0, "event.SensorHandle (int32)")
 	cmd.Flags().Int32("event-sensor-type", 0, "event.SensorType (enum)")
-	cmd.Flags().String("event-payload", "", "event.Payload (JSON)")
+	cmd.Flags().Int32("event-payload-tag", 0, "event-payload.Tag (enum)")
+	cmd.Flags().Float32("event-payload-vec3-x", 0, "event-payload-vec3.X (float32)")
+	cmd.Flags().Float32("event-payload-vec3-y", 0, "event-payload-vec3.Y (float32)")
+	cmd.Flags().Float32("event-payload-vec3-z", 0, "event-payload-vec3.Z (float32)")
+	cmd.Flags().Int32("event-payload-vec3-status", 0, "event-payload-vec3.Status (enum)")
+	cmd.Flags().Float32("event-payload-vec4-x", 0, "event-payload-vec4.X (float32)")
+	cmd.Flags().Float32("event-payload-vec4-y", 0, "event-payload-vec4.Y (float32)")
+	cmd.Flags().Float32("event-payload-vec4-z", 0, "event-payload-vec4.Z (float32)")
+	cmd.Flags().Float32("event-payload-vec4-w", 0, "event-payload-vec4.W (float32)")
+	cmd.Flags().Float32("event-payload-uncal-x", 0, "event-payload-uncal.X (float32)")
+	cmd.Flags().Float32("event-payload-uncal-y", 0, "event-payload-uncal.Y (float32)")
+	cmd.Flags().Float32("event-payload-uncal-z", 0, "event-payload-uncal.Z (float32)")
+	cmd.Flags().Float32("event-payload-uncal-x-bias", 0, "event-payload-uncal.XBias (float32)")
+	cmd.Flags().Float32("event-payload-uncal-y-bias", 0, "event-payload-uncal.YBias (float32)")
+	cmd.Flags().Float32("event-payload-uncal-z-bias", 0, "event-payload-uncal.ZBias (float32)")
+	cmd.Flags().Int32("event-payload-meta-what", 0, "event-payload-meta.What (enum)")
+	cmd.Flags().Float32("event-payload-scalar", 0, "event-payload.Scalar (float32)")
+	cmd.Flags().Int64("event-payload-step-count", 0, "event-payload.StepCount (int64)")
+	cmd.Flags().Float32("event-payload-heart-rate-bpm", 0, "event-payload-heart-rate.Bpm (float32)")
+	cmd.Flags().Int32("event-payload-heart-rate-status", 0, "event-payload-heart-rate.Status (enum)")
+	cmd.Flags().String("event-payload-pose6-d-o-f-values", "", "event-payload-pose6-d-o-f.Values (comma-separated float32)")
+	cmd.Flags().Bool("event-payload-dynamic-connected", false, "event-payload-dynamic.Connected (bool)")
+	cmd.Flags().Int32("event-payload-dynamic-sensor-handle", 0, "event-payload-dynamic.SensorHandle (int32)")
+	cmd.Flags().String("event-payload-dynamic-uuid-values", "", "event-payload-dynamic-uuid.Values (hex bytes)")
+	cmd.Flags().Int32("event-payload-additional-type", 0, "event-payload-additional.Type (enum)")
+	cmd.Flags().Int32("event-payload-additional-serial", 0, "event-payload-additional.Serial (int32)")
+	cmd.Flags().Int32("event-payload-additional-payload-tag", 0, "event-payload-additional-payload.Tag (enum)")
+	cmd.Flags().String("event-payload-additional-payload-data-int32", "", "event-payload-additional-payload-data-int32 (JSON)")
+	cmd.Flags().String("event-payload-additional-payload-data-float", "", "event-payload-additional-payload-data-float (JSON)")
+	cmd.Flags().String("event-payload-data-values", "", "event-payload-data.Values (comma-separated float32)")
+	cmd.Flags().Float32("event-payload-head-tracker-rx", 0, "event-payload-head-tracker.Rx (float32)")
+	cmd.Flags().Float32("event-payload-head-tracker-ry", 0, "event-payload-head-tracker.Ry (float32)")
+	cmd.Flags().Float32("event-payload-head-tracker-rz", 0, "event-payload-head-tracker.Rz (float32)")
+	cmd.Flags().Float32("event-payload-head-tracker-vx", 0, "event-payload-head-tracker.Vx (float32)")
+	cmd.Flags().Float32("event-payload-head-tracker-vy", 0, "event-payload-head-tracker.Vy (float32)")
+	cmd.Flags().Float32("event-payload-head-tracker-vz", 0, "event-payload-head-tracker.Vz (float32)")
+	cmd.Flags().Int32("event-payload-head-tracker-discontinuity-count", 0, "event-payload-head-tracker.DiscontinuityCount (int32)")
+	cmd.Flags().Float32("event-payload-limited-axes-imu-x", 0, "event-payload-limited-axes-imu.X (float32)")
+	cmd.Flags().Float32("event-payload-limited-axes-imu-y", 0, "event-payload-limited-axes-imu.Y (float32)")
+	cmd.Flags().Float32("event-payload-limited-axes-imu-z", 0, "event-payload-limited-axes-imu.Z (float32)")
+	cmd.Flags().Float32("event-payload-limited-axes-imu-x-supported", 0, "event-payload-limited-axes-imu.XSupported (float32)")
+	cmd.Flags().Float32("event-payload-limited-axes-imu-y-supported", 0, "event-payload-limited-axes-imu.YSupported (float32)")
+	cmd.Flags().Float32("event-payload-limited-axes-imu-z-supported", 0, "event-payload-limited-axes-imu.ZSupported (float32)")
+	cmd.Flags().Float32("event-payload-limited-axes-imu-uncal-x", 0, "event-payload-limited-axes-imu-uncal.X (float32)")
+	cmd.Flags().Float32("event-payload-limited-axes-imu-uncal-y", 0, "event-payload-limited-axes-imu-uncal.Y (float32)")
+	cmd.Flags().Float32("event-payload-limited-axes-imu-uncal-z", 0, "event-payload-limited-axes-imu-uncal.Z (float32)")
+	cmd.Flags().Float32("event-payload-limited-axes-imu-uncal-x-bias", 0, "event-payload-limited-axes-imu-uncal.XBias (float32)")
+	cmd.Flags().Float32("event-payload-limited-axes-imu-uncal-y-bias", 0, "event-payload-limited-axes-imu-uncal.YBias (float32)")
+	cmd.Flags().Float32("event-payload-limited-axes-imu-uncal-z-bias", 0, "event-payload-limited-axes-imu-uncal.ZBias (float32)")
+	cmd.Flags().Float32("event-payload-limited-axes-imu-uncal-x-supported", 0, "event-payload-limited-axes-imu-uncal.XSupported (float32)")
+	cmd.Flags().Float32("event-payload-limited-axes-imu-uncal-y-supported", 0, "event-payload-limited-axes-imu-uncal.YSupported (float32)")
+	cmd.Flags().Float32("event-payload-limited-axes-imu-uncal-z-supported", 0, "event-payload-limited-axes-imu-uncal.ZSupported (float32)")
+	cmd.Flags().Float32("event-payload-heading-heading", 0, "event-payload-heading.Heading (float32)")
+	cmd.Flags().Float32("event-payload-heading-accuracy", 0, "event-payload-heading.Accuracy (float32)")
 
 	return cmd
 }

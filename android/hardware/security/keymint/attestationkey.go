@@ -1,6 +1,7 @@
 package keymint
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,6 +16,7 @@ type AttestationKey struct {
 var _ parcel.Parcelable = (*AttestationKey)(nil)
 
 func (s *AttestationKey) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -25,7 +27,7 @@ func (s *AttestationKey) MarshalParcel(
 		p.WriteInt32(int32(len(s.AttestKeyParams)))
 		for _, _item := range s.AttestKeyParams {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}

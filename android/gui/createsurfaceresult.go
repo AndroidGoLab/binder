@@ -1,6 +1,7 @@
 package gui
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -17,13 +18,12 @@ type CreateSurfaceResult struct {
 var _ parcel.Parcelable = (*CreateSurfaceResult)(nil)
 
 func (s *CreateSurfaceResult) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
-	if s.Handle == nil {
-		p.WriteNullStrongBinder()
-	} else {
-		p.WriteStrongBinder(s.Handle.Handle())
+	if _err := binder.WriteBinderToParcel(ctx, p, s.Handle, nil); _err != nil {
+		return _err
 	}
 	p.WriteInt32(s.LayerId)
 	p.WriteString16(s.LayerName)
@@ -46,13 +46,11 @@ func (s *CreateSurfaceResult) UnmarshalParcel(
 		return nil
 	}
 
-	_handleHandle, _err := p.ReadStrongBinder()
+	_handleBinder, _err := binder.ReadBinderFromParcel(p, nil, binder.CallerIdentity{})
 	if _err != nil {
 		return _err
 	}
-	if _handleHandle != 0 {
-		s.Handle = binder.NewProxyBinder(nil, binder.CallerIdentity{}, _handleHandle)
-	}
+	s.Handle = _handleBinder
 
 	if p.Position() >= _endPos {
 		parcel.SkipToParcelableEnd(p, _endPos)

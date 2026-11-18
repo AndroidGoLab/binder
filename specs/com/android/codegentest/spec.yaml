@@ -4,5 +4,79 @@ package: com.android.codegentest
 go_package: com/android/codegentest
 parcelables:
     - name: HierrarchicalDataClassBase
+      java_wire_format:
+        - name: BaseData
+          write_method: int32
+      confined_java_codec: true
     - name: HierrarchicalDataClassChild
+      java_wire_format:
+        - name: Super
+          write_method: delegate
+        - name: ChildData
+          write_method: string16
+      confined_java_codec: true
     - name: SampleDataClass
+      java_wire_format:
+        - name: Flg
+          write_method: int64
+        - name: Num
+          write_method: int32
+        - name: Num2
+          write_method: int32
+        - name: Num4
+          write_method: int32
+        - name: Name
+          write_method: string16
+          condition: mName!=null
+        - name: Name2
+          write_method: string16
+        - name: Name4
+          write_method: string16
+        - name: OtherParcelable
+          write_method: typed_object
+          condition: mOtherParcelable!=null
+        - name: LinkAddresses2
+          write_method: opaque
+        - name: LinkAddresses
+          write_method: opaque
+        - name: LinkAddresses4
+          write_method: typed_array
+          condition: mLinkAddresses4!=null
+        - name: StateName
+          write_method: string16
+        - name: Flags
+          write_method: int32
+        - name: State
+          write_method: int32
+        - name: CharSeq
+          write_method: opaque
+        - name: LinkAddresses5
+          write_method: typed_array
+          condition: mLinkAddresses5!=null
+        - name: LinkAddresses7
+          write_method: opaque
+        - name: StringRes
+          write_method: int32
+        - name: DayOfWeek
+          write_method: int32
+        - name: Coords
+          write_method: float_array
+        - name: Token
+          write_method: binder
+        - name: IPCInterface
+          write_method: opaque
+          condition: mIPCInterface!=null
+      confined_java_codec: true
+      java_wire_notes:
+        - skipped if(mName!=null)flg|=0x8;
+        - skipped if(mOtherParcelable!=null)flg|=0x40;
+        - skipped if(mLinkAddresses4!=null)flg|=0x800;
+        - skipped if(mLinkAddresses5!=null)flg|=0x10000;
+        - skipped if(mIPCInterface!=null)flg|=0x400000;
+        - skipped sParcellingForDate.parcel(mDate,dest,flags);
+        - skipped sParcellingForPattern.parcel(mPattern,dest,flags);
+        - uncertain dest.writeParcelableList(mLinkAddresses2,flags)
+        - uncertain dest.writeParcelableList(mLinkAddresses,flags)
+        - uncertain dest.writeCharSequence(charSeq)
+        - uncertain dest.writeParcelableList(mLinkAddresses7,flags)
+        - uncertain dest.writeStrongInterface(mIPCInterface)

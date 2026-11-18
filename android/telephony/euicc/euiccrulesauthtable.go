@@ -1,6 +1,7 @@
 package euicc
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -12,6 +13,7 @@ type EuiccRulesAuthTable struct {
 var _ parcel.Parcelable = (*EuiccRulesAuthTable)(nil)
 
 func (s *EuiccRulesAuthTable) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(-1) // null PolicyRules

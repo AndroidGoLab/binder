@@ -1,6 +1,7 @@
 package usb
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -26,6 +27,7 @@ type UsbDevice struct {
 var _ parcel.Parcelable = (*UsbDevice)(nil)
 
 func (s *UsbDevice) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteString16(s.Name)
@@ -37,8 +39,10 @@ func (s *UsbDevice) MarshalParcel(
 	p.WriteString16(s.ManufacturerName)
 	p.WriteString16(s.ProductName)
 	p.WriteString16(s.Version)
-	p.WriteNullStrongBinder() // null AsBinder()
-	p.WriteInt32(-1)          // null Configurations
+	if _err := p.WriteBinderReference(ctx, parcel.BinderReference{}); _err != nil {
+		return _err
+	}
+	p.WriteInt32(-1) // null Configurations
 	p.WriteBool(s.HasAudioPlayback)
 	p.WriteBool(s.HasAudioCapture)
 	p.WriteBool(s.HasMidi)
@@ -87,7 +91,7 @@ func (s *UsbDevice) UnmarshalParcel(
 	if _err != nil {
 		return _err
 	}
-	if _, _, _binderErr := p.ReadNullableStrongBinder(); _binderErr != nil {
+	if _, _binderErr := p.ReadBinderReference(); _binderErr != nil {
 		return _binderErr
 	}
 	return nil // opaque Configurations: cannot skip without known wire format

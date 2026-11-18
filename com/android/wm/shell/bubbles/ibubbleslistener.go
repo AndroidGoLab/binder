@@ -54,7 +54,7 @@ func (p *BubblesListenerProxy) OnBubbleStateChange(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := update.MarshalParcel(_data); _err != nil {
+		if _err := update.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -63,7 +63,7 @@ func (p *BubblesListenerProxy) OnBubbleStateChange(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := update.MarshalParcel(_data); _err != nil {
+				if _err := update.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}

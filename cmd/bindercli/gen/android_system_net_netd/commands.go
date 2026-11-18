@@ -172,7 +172,7 @@ func newCmdAndroidSystemNetNetdINetd_AddRouteToOemNetwork() *cobra.Command {
 func newCmdAndroidSystemNetNetdINetd_CreateOemNetwork() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "create-oem-network",
-		Short: "Call CreateOemNetwork() -> OemNetwork",
+		Short: "Call CreateOemNetwork() -> INetdOemNetwork",
 		RunE: func(cmd *cobra.Command, args []string) error {
 			ctx := context.Background()
 

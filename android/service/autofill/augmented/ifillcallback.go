@@ -56,20 +56,28 @@ func (p *FillCallbackProxy) OnCancellable(
 	cancellation os.ICancellationSignal,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIFillCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFillCallback, MethodIFillCallbackOnCancellable)
 	_compiledDescs := []string{
-		"Landroid/hardware/biometrics/common/ICancellationSignal;",
+		"Landroid/os/ICancellationSignal;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, cancellation.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(cancellation), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, cancellation.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(cancellation), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -84,6 +92,11 @@ func (p *FillCallbackProxy) OnCancellable(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -114,14 +127,14 @@ func (p *FillCallbackProxy) OnSuccess(
 			_data.WriteInt32(int32(len(inlineSuggestionsData)))
 			for _, _item := range inlineSuggestionsData {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
 		}
 		if clientState != nil {
 			_data.WriteInt32(1)
-			if _err := (*clientState).MarshalParcel(_data); _err != nil {
+			if _err := (*clientState).MarshalParcel(ctx, _data); _err != nil {
 				return _err
 			}
 		} else {
@@ -139,7 +152,7 @@ func (p *FillCallbackProxy) OnSuccess(
 					_data.WriteInt32(int32(len(inlineSuggestionsData)))
 					for _, _item := range inlineSuggestionsData {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -147,7 +160,7 @@ func (p *FillCallbackProxy) OnSuccess(
 			case 1:
 				if clientState != nil {
 					_data.WriteInt32(1)
-					if _err := (*clientState).MarshalParcel(_data); _err != nil {
+					if _err := (*clientState).MarshalParcel(ctx, _data); _err != nil {
 						return _err
 					}
 				} else {
@@ -204,6 +217,7 @@ func (p *FillCallbackProxy) IsCompleted(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -258,19 +272,32 @@ func (s *FillCallbackStub) OnTransaction(
 	case TransactionIFillCallbackOnCancellable:
 		var _arg_cancellation os.ICancellationSignal
 		{
-			_cancellationHandle, _err := _data.ReadStrongBinder()
+			_cancellationBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_cancellation = os.NewCancellationSignalProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _cancellationHandle))
+			if _cancellationBinder != nil {
+				_arg_cancellation = os.NewCancellationSignalProxy(_cancellationBinder)
+			}
 		}
 		_err := s.Impl.OnCancellable(ctx, _arg_cancellation)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIFillCallbackOnSuccess:
 		var _arg_inlineSuggestionsData []autofill.Dataset

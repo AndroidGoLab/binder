@@ -19,6 +19,7 @@ import (
 	"github.com/AndroidGoLab/binder/cmd/bindercli/output"
 	"github.com/spf13/cobra"
 
+	"github.com/AndroidGoLab/binder/android/hardware/media/bufferpool2"
 	"github.com/AndroidGoLab/binder/android/hardware/media/c2"
 )
 
@@ -43,6 +44,7 @@ func newCmdAndroidHardwareMediaC2IComponent() *cobra.Command {
 	}
 
 	cmd.AddCommand(newCmdAndroidHardwareMediaC2IComponent_ConfigureVideoTunnel())
+	cmd.AddCommand(newCmdAndroidHardwareMediaC2IComponent_CreateBlockPool())
 	cmd.AddCommand(newCmdAndroidHardwareMediaC2IComponent_DestroyBlockPool())
 	cmd.AddCommand(newCmdAndroidHardwareMediaC2IComponent_Drain())
 	cmd.AddCommand(newCmdAndroidHardwareMediaC2IComponent_Flush())
@@ -104,6 +106,71 @@ func newCmdAndroidHardwareMediaC2IComponent_ConfigureVideoTunnel() *cobra.Comman
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 	cmd.Flags().Int32("avSyncHwId", 0, "avSyncHwId (int32)")
 	_ = cmd.MarkFlagRequired("avSyncHwId")
+
+	return cmd
+}
+
+func newCmdAndroidHardwareMediaC2IComponent_CreateBlockPool() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "create-block-pool",
+		Short: "Call CreateBlockPool(allocator IComponentBlockPoolAllocator) -> IComponentBlockPool",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.hardware.media.c2.IComponent")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := c2.NewComponentProxy(svc)
+
+			var flagAllocator c2.IComponentBlockPoolAllocator
+			flagAllocator.AllocatorId, _ = cmd.Flags().GetInt32("allocator-allocator-id")
+			flagAllocator.GbAllocator.WaitableFd, _ = cmd.Flags().GetInt32("allocator-gb-allocator-waitable-fd")
+			if _allocator_gb_allocator_igba, _ := cmd.Flags().GetString("allocator-gb-allocator-igba"); _allocator_gb_allocator_igba != "" {
+				if _err := json.Unmarshal([]byte(_allocator_gb_allocator_igba), &flagAllocator.GbAllocator.Igba); _err != nil {
+					return fmt.Errorf("invalid JSON for allocator-gb-allocator-igba: %w", _err)
+				}
+			}
+			flagAllocator.PooledGbAllocator.WaitableFd, _ = cmd.Flags().GetInt32("allocator-pooled-gb-allocator-waitable-fd")
+			flagAllocator.PooledGbAllocator.ReceiverId, _ = cmd.Flags().GetInt64("allocator-pooled-gb-allocator-receiver-id")
+			if _allocator_pooled_gb_allocator_ipgba, _ := cmd.Flags().GetString("allocator-pooled-gb-allocator-ipgba"); _allocator_pooled_gb_allocator_ipgba != "" {
+				if _err := json.Unmarshal([]byte(_allocator_pooled_gb_allocator_ipgba), &flagAllocator.PooledGbAllocator.Ipgba); _err != nil {
+					return fmt.Errorf("invalid JSON for allocator-pooled-gb-allocator-ipgba: %w", _err)
+				}
+			}
+
+			result, err := svcProxy.CreateBlockPool(ctx, flagAllocator)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("allocator-allocator-id", 0, "allocator.AllocatorId (int32)")
+	cmd.Flags().Int32("allocator-gb-allocator-waitable-fd", 0, "allocator-gb-allocator.WaitableFd (int32)")
+	cmd.Flags().String("allocator-gb-allocator-igba", "", "allocator-gb-allocator.Igba (JSON)")
+	cmd.Flags().Int32("allocator-pooled-gb-allocator-waitable-fd", 0, "allocator-pooled-gb-allocator.WaitableFd (int32)")
+	cmd.Flags().Int64("allocator-pooled-gb-allocator-receiver-id", 0, "allocator-pooled-gb-allocator.ReceiverId (int64)")
+	cmd.Flags().String("allocator-pooled-gb-allocator-ipgba", "", "allocator-pooled-gb-allocator.Ipgba (JSON)")
 
 	return cmd
 }
@@ -682,6 +749,8 @@ func newCmdAndroidHardwareMediaC2IComponentListener() *cobra.Command {
 	}
 
 	cmd.AddCommand(newCmdAndroidHardwareMediaC2IComponentListener_OnError())
+	cmd.AddCommand(newCmdAndroidHardwareMediaC2IComponentListener_OnFramesRendered())
+	cmd.AddCommand(newCmdAndroidHardwareMediaC2IComponentListener_OnInputBuffersReleased())
 	cmd.AddCommand(newCmdAndroidHardwareMediaC2IComponentListener_OnTripped())
 	cmd.AddCommand(newCmdAndroidHardwareMediaC2IComponentListener_OnWorkDone())
 
@@ -738,6 +807,118 @@ func newCmdAndroidHardwareMediaC2IComponentListener_OnError() *cobra.Command {
 	cmd.Flags().Int32("status-status", 0, "status.Status (int32)")
 	cmd.Flags().Int32("errorCode", 0, "errorCode (int32)")
 	_ = cmd.MarkFlagRequired("errorCode")
+
+	return cmd
+}
+
+func newCmdAndroidHardwareMediaC2IComponentListener_OnFramesRendered() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-frames-rendered",
+		Short: "Call OnFramesRendered(renderedFrames []IComponentListenerRenderedFrame)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.hardware.media.c2.IComponentListener")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := c2.NewComponentListenerProxy(svc)
+
+			flagRenderedFramesJSON, err := cmd.Flags().GetString("renderedFrames")
+			if err != nil {
+				return fmt.Errorf("reading flag renderedFrames: %w", err)
+			}
+			var flagRenderedFrames []c2.IComponentListenerRenderedFrame
+			if flagRenderedFramesJSON != "" {
+				if err := json.Unmarshal([]byte(flagRenderedFramesJSON), &flagRenderedFrames); err != nil {
+					return fmt.Errorf("invalid JSON for renderedFrames: %w", err)
+				}
+			}
+
+			err = svcProxy.OnFramesRendered(ctx, flagRenderedFrames)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("renderedFrames", "", "renderedFrames (JSON []IComponentListenerRenderedFrame)")
+	_ = cmd.MarkFlagRequired("renderedFrames")
+
+	return cmd
+}
+
+func newCmdAndroidHardwareMediaC2IComponentListener_OnInputBuffersReleased() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-input-buffers-released",
+		Short: "Call OnInputBuffersReleased(inputBuffers []IComponentListenerInputBuffer)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.hardware.media.c2.IComponentListener")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := c2.NewComponentListenerProxy(svc)
+
+			flagInputBuffersJSON, err := cmd.Flags().GetString("inputBuffers")
+			if err != nil {
+				return fmt.Errorf("reading flag inputBuffers: %w", err)
+			}
+			var flagInputBuffers []c2.IComponentListenerInputBuffer
+			if flagInputBuffersJSON != "" {
+				if err := json.Unmarshal([]byte(flagInputBuffersJSON), &flagInputBuffers); err != nil {
+					return fmt.Errorf("invalid JSON for inputBuffers: %w", err)
+				}
+			}
+
+			err = svcProxy.OnInputBuffersReleased(ctx, flagInputBuffers)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("inputBuffers", "", "inputBuffers (JSON []IComponentListenerInputBuffer)")
+	_ = cmd.MarkFlagRequired("inputBuffers")
 
 	return cmd
 }
@@ -862,6 +1043,7 @@ func newCmdAndroidHardwareMediaC2IComponentStore() *cobra.Command {
 	}
 
 	cmd.AddCommand(newCmdAndroidHardwareMediaC2IComponentStore_CopyBuffer())
+	cmd.AddCommand(newCmdAndroidHardwareMediaC2IComponentStore_CreateComponent())
 	cmd.AddCommand(newCmdAndroidHardwareMediaC2IComponentStore_CreateInterface())
 	cmd.AddCommand(newCmdAndroidHardwareMediaC2IComponentStore_GetConfigurable())
 	cmd.AddCommand(newCmdAndroidHardwareMediaC2IComponentStore_GetPoolClientManager())
@@ -943,6 +1125,80 @@ func newCmdAndroidHardwareMediaC2IComponentStore_CopyBuffer() *cobra.Command {
 	cmd.Flags().String("src-blocks", "", "src.Blocks (JSON)")
 	cmd.Flags().String("dst-info-params", "", "dst-info.Params (hex bytes)")
 	cmd.Flags().String("dst-blocks", "", "dst.Blocks (JSON)")
+
+	return cmd
+}
+
+func newCmdAndroidHardwareMediaC2IComponentStore_CreateComponent() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "create-component",
+		Short: "Call CreateComponent(name string, listener IComponentListener, pool IClientManager) -> IComponent",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.hardware.media.c2.IComponentStore")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := c2.NewComponentStoreProxy(svc)
+
+			flagName, err := cmd.Flags().GetString("name")
+			if err != nil {
+				return fmt.Errorf("reading flag name: %w", err)
+			}
+
+			flagListenerName, err := cmd.Flags().GetString("listener")
+			if err != nil {
+				return fmt.Errorf("reading flag listener: %w", err)
+			}
+			flagListenerBinder, err := conn.GetService(ctx, flagListenerName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for listener: %w", flagListenerName, err)
+			}
+			var flagListener c2.IComponentListener = c2.NewComponentListenerProxy(flagListenerBinder)
+
+			flagPoolName, err := cmd.Flags().GetString("pool")
+			if err != nil {
+				return fmt.Errorf("reading flag pool: %w", err)
+			}
+			flagPoolBinder, err := conn.GetService(ctx, flagPoolName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for pool: %w", flagPoolName, err)
+			}
+			var flagPool bufferpool2.IClientManager = bufferpool2.NewClientManagerProxy(flagPoolBinder)
+
+			result, err := svcProxy.CreateComponent(ctx, flagName, flagListener, flagPool)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("name", "", "name (string)")
+	_ = cmd.MarkFlagRequired("name")
+	cmd.Flags().String("listener", "", "listener (service name for IComponentListener)")
+	_ = cmd.MarkFlagRequired("listener")
+	cmd.Flags().String("pool", "", "pool (service name for IClientManager)")
+	_ = cmd.MarkFlagRequired("pool")
 
 	return cmd
 }
@@ -1043,7 +1299,7 @@ func newCmdAndroidHardwareMediaC2IComponentStore_GetConfigurable() *cobra.Comman
 func newCmdAndroidHardwareMediaC2IComponentStore_GetPoolClientManager() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "get-pool-client-manager",
-		Short: "Call GetPoolClientManager() -> AndroidHardwareMediaBufferpool2IClientManager",
+		Short: "Call GetPoolClientManager() -> IClientManager",
 		RunE: func(cmd *cobra.Command, args []string) error {
 			ctx := context.Background()
 
@@ -1146,7 +1402,7 @@ func newCmdAndroidHardwareMediaC2IComponentStore_GetStructDescriptors() *cobra.C
 func newCmdAndroidHardwareMediaC2IComponentStore_ListComponents() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "list-components",
-		Short: "Call ListComponents() -> []ComponentTraits",
+		Short: "Call ListComponents() -> []IComponentStoreComponentTraits",
 		RunE: func(cmd *cobra.Command, args []string) error {
 			ctx := context.Background()
 
@@ -1248,7 +1504,7 @@ func newCmdAndroidHardwareMediaC2IConfigurable() *cobra.Command {
 func newCmdAndroidHardwareMediaC2IConfigurable_Config() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "config",
-		Short: "Call Config(inParams Params, mayBlock bool) -> ConfigResult",
+		Short: "Call Config(inParams Params, mayBlock bool) -> IConfigurableConfigResult",
 		RunE: func(cmd *cobra.Command, args []string) error {
 			ctx := context.Background()
 
@@ -1394,7 +1650,7 @@ func newCmdAndroidHardwareMediaC2IConfigurable_GetName() *cobra.Command {
 func newCmdAndroidHardwareMediaC2IConfigurable_Query() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "query",
-		Short: "Call Query(indices []int32, mayBlock bool) -> QueryResult",
+		Short: "Call Query(indices []int32, mayBlock bool) -> IConfigurableQueryResult",
 		RunE: func(cmd *cobra.Command, args []string) error {
 			ctx := context.Background()
 
@@ -1518,7 +1774,7 @@ func newCmdAndroidHardwareMediaC2IConfigurable_QuerySupportedParams() *cobra.Com
 func newCmdAndroidHardwareMediaC2IConfigurable_QuerySupportedValues() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "query-supported-values",
-		Short: "Call QuerySupportedValues(inFields []FieldSupportedValuesQuery, mayBlock bool) -> QuerySupportedValuesResult",
+		Short: "Call QuerySupportedValues(inFields []FieldSupportedValuesQuery, mayBlock bool) -> IConfigurableQuerySupportedValuesResult",
 		RunE: func(cmd *cobra.Command, args []string) error {
 			ctx := context.Background()
 
@@ -1584,8 +1840,62 @@ func newCmdAndroidHardwareMediaC2IGraphicBufferAllocator() *cobra.Command {
 		Short: "android.hardware.media.c2.IGraphicBufferAllocator methods",
 	}
 
+	cmd.AddCommand(newCmdAndroidHardwareMediaC2IGraphicBufferAllocator_Allocate())
 	cmd.AddCommand(newCmdAndroidHardwareMediaC2IGraphicBufferAllocator_Deallocate())
 	cmd.AddCommand(newCmdAndroidHardwareMediaC2IGraphicBufferAllocator_GetWaitableFd())
+
+	return cmd
+}
+
+func newCmdAndroidHardwareMediaC2IGraphicBufferAllocator_Allocate() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "allocate",
+		Short: "Call Allocate(desc IGraphicBufferAllocatorDescription) -> IGraphicBufferAllocatorAllocation",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.hardware.media.c2.IGraphicBufferAllocator")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := c2.NewGraphicBufferAllocatorProxy(svc)
+
+			var flagDesc c2.IGraphicBufferAllocatorDescription
+			flagDesc.Width, _ = cmd.Flags().GetInt32("desc-width")
+			flagDesc.Height, _ = cmd.Flags().GetInt32("desc-height")
+			flagDesc.Format, _ = cmd.Flags().GetInt32("desc-format")
+			flagDesc.Usage, _ = cmd.Flags().GetInt64("desc-usage")
+
+			result, err := svcProxy.Allocate(ctx, flagDesc)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("desc-width", 0, "desc.Width (int32)")
+	cmd.Flags().Int32("desc-height", 0, "desc.Height (int32)")
+	cmd.Flags().Int32("desc-format", 0, "desc.Format (int32)")
+	cmd.Flags().Int64("desc-usage", 0, "desc.Usage (int64)")
 
 	return cmd
 }
@@ -2009,7 +2319,61 @@ func newCmdAndroidHardwareMediaC2IPooledGraphicBufferAllocator() *cobra.Command 
 		Short: "android.hardware.media.c2.IPooledGraphicBufferAllocator methods",
 	}
 
+	cmd.AddCommand(newCmdAndroidHardwareMediaC2IPooledGraphicBufferAllocator_Allocate())
 	cmd.AddCommand(newCmdAndroidHardwareMediaC2IPooledGraphicBufferAllocator_Deallocate())
+
+	return cmd
+}
+
+func newCmdAndroidHardwareMediaC2IPooledGraphicBufferAllocator_Allocate() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "allocate",
+		Short: "Call Allocate(desc IPooledGraphicBufferAllocatorDescription) -> IPooledGraphicBufferAllocatorAllocation",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.hardware.media.c2.IPooledGraphicBufferAllocator")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := c2.NewPooledGraphicBufferAllocatorProxy(svc)
+
+			var flagDesc c2.IPooledGraphicBufferAllocatorDescription
+			flagDesc.WidthPixels, _ = cmd.Flags().GetInt32("desc-width-pixels")
+			flagDesc.HeightPixels, _ = cmd.Flags().GetInt32("desc-height-pixels")
+			flagDesc.Format, _ = cmd.Flags().GetInt32("desc-format")
+			flagDesc.Usage, _ = cmd.Flags().GetInt64("desc-usage")
+
+			result, err := svcProxy.Allocate(ctx, flagDesc)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("desc-width-pixels", 0, "desc.WidthPixels (int32)")
+	cmd.Flags().Int32("desc-height-pixels", 0, "desc.HeightPixels (int32)")
+	cmd.Flags().Int32("desc-format", 0, "desc.Format (int32)")
+	cmd.Flags().Int64("desc-usage", 0, "desc.Usage (int64)")
 
 	return cmd
 }

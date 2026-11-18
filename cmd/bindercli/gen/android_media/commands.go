@@ -24,6 +24,7 @@ import (
 	"github.com/AndroidGoLab/binder/android/media"
 	"github.com/AndroidGoLab/binder/android/media/audio/common"
 	"github.com/AndroidGoLab/binder/android/media/audiopolicy"
+	"github.com/AndroidGoLab/binder/android/media/projection"
 	"github.com/AndroidGoLab/binder/android/media/session"
 	"github.com/AndroidGoLab/binder/android/net"
 	os2 "github.com/AndroidGoLab/binder/android/os"
@@ -53,6 +54,9 @@ func Register(root *cobra.Command) {
 	root.AddCommand(newCmdAndroidMediaIEffect())
 	root.AddCommand(newCmdAndroidMediaIEffectClient())
 	root.AddCommand(newCmdAndroidMediaILoudnessCodecUpdatesDispatcher())
+	root.AddCommand(newCmdAndroidMediaIMediaCommunicationService())
+	root.AddCommand(newCmdAndroidMediaIMediaCommunicationServiceCallback())
+	root.AddCommand(newCmdAndroidMediaIMediaController2())
 	root.AddCommand(newCmdAndroidMediaIMediaHTTPConnection())
 	root.AddCommand(newCmdAndroidMediaIMediaHTTPService())
 	root.AddCommand(newCmdAndroidMediaIMediaMetricsService())
@@ -65,6 +69,8 @@ func Register(root *cobra.Command) {
 	root.AddCommand(newCmdAndroidMediaIMediaRouterService())
 	root.AddCommand(newCmdAndroidMediaIMediaScannerListener())
 	root.AddCommand(newCmdAndroidMediaIMediaScannerService())
+	root.AddCommand(newCmdAndroidMediaIMediaSession2())
+	root.AddCommand(newCmdAndroidMediaIMediaSession2Service())
 	root.AddCommand(newCmdAndroidMediaIMediaTranscodingService())
 	root.AddCommand(newCmdAndroidMediaIMuteAwaitConnectionCallback())
 	root.AddCommand(newCmdAndroidMediaINativeSpatializerCallback())
@@ -284,6 +290,8 @@ func newCmdAndroidMediaIAudioFlingerClient_IoConfigChanged() *cobra.Command {
 			_ioDesc_format_pcm, _ := cmd.Flags().GetInt32("ioDesc-format-pcm")
 			flagIoDesc.Format.Pcm = common.PcmType(_ioDesc_format_pcm)
 			flagIoDesc.Format.Encoding, _ = cmd.Flags().GetString("ioDesc-format-encoding")
+			_ioDesc_channel_mask_tag, _ := cmd.Flags().GetInt32("ioDesc-channel-mask-tag")
+			flagIoDesc.ChannelMask.Tag = common.AudioChannelLayoutTag(_ioDesc_channel_mask_tag)
 			flagIoDesc.ChannelMask.None, _ = cmd.Flags().GetInt32("ioDesc-channel-mask-none")
 			flagIoDesc.ChannelMask.Invalid, _ = cmd.Flags().GetInt32("ioDesc-channel-mask-invalid")
 			flagIoDesc.ChannelMask.IndexMask, _ = cmd.Flags().GetInt32("ioDesc-channel-mask-index-mask")
@@ -318,6 +326,7 @@ func newCmdAndroidMediaIAudioFlingerClient_IoConfigChanged() *cobra.Command {
 	cmd.Flags().Int32("ioDesc-format-type", 0, "ioDesc-format.Type (enum)")
 	cmd.Flags().Int32("ioDesc-format-pcm", 0, "ioDesc-format.Pcm (enum)")
 	cmd.Flags().String("ioDesc-format-encoding", "", "ioDesc-format.Encoding (string)")
+	cmd.Flags().Int32("ioDesc-channel-mask-tag", 0, "ioDesc-channel-mask.Tag (enum)")
 	cmd.Flags().Int32("ioDesc-channel-mask-none", 0, "ioDesc-channel-mask.None (int32)")
 	cmd.Flags().Int32("ioDesc-channel-mask-invalid", 0, "ioDesc-channel-mask.Invalid (int32)")
 	cmd.Flags().Int32("ioDesc-channel-mask-index-mask", 0, "ioDesc-channel-mask.IndexMask (int32)")
@@ -505,7 +514,19 @@ func newCmdAndroidMediaIAudioFlingerService_CreateTrack() *cobra.Command {
 			svcProxy := media.NewAudioFlingerServiceProxy(svc)
 
 			var flagRequest media.CreateTrackRequest
+			_request_attr_content_type, _ := cmd.Flags().GetInt32("request-attr-content-type")
+			flagRequest.Attr.ContentType = common.AudioContentType(_request_attr_content_type)
+			_request_attr_usage, _ := cmd.Flags().GetInt32("request-attr-usage")
+			flagRequest.Attr.Usage = common.AudioUsage(_request_attr_usage)
+			_request_attr_source, _ := cmd.Flags().GetInt32("request-attr-source")
+			flagRequest.Attr.Source = common.AudioSource(_request_attr_source)
+			flagRequest.Attr.Flags, _ = cmd.Flags().GetInt32("request-attr-flags")
+			if _request_attr_tags, _ := cmd.Flags().GetString("request-attr-tags"); _request_attr_tags != "" {
+				flagRequest.Attr.Tags = strings.Split(_request_attr_tags, ",")
+			}
 			flagRequest.Config.Base.SampleRate, _ = cmd.Flags().GetInt32("request-config-base-sample-rate")
+			_request_config_base_channel_mask_tag, _ := cmd.Flags().GetInt32("request-config-base-channel-mask-tag")
+			flagRequest.Config.Base.ChannelMask.Tag = common.AudioChannelLayoutTag(_request_config_base_channel_mask_tag)
 			flagRequest.Config.Base.ChannelMask.None, _ = cmd.Flags().GetInt32("request-config-base-channel-mask-none")
 			flagRequest.Config.Base.ChannelMask.Invalid, _ = cmd.Flags().GetInt32("request-config-base-channel-mask-invalid")
 			flagRequest.Config.Base.ChannelMask.IndexMask, _ = cmd.Flags().GetInt32("request-config-base-channel-mask-index-mask")
@@ -592,7 +613,13 @@ func newCmdAndroidMediaIAudioFlingerService_CreateTrack() *cobra.Command {
 	}
 
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("request-attr-content-type", 0, "request-attr.ContentType (enum)")
+	cmd.Flags().Int32("request-attr-usage", 0, "request-attr.Usage (enum)")
+	cmd.Flags().Int32("request-attr-source", 0, "request-attr.Source (enum)")
+	cmd.Flags().Int32("request-attr-flags", 0, "request-attr.Flags (int32)")
+	cmd.Flags().String("request-attr-tags", "", "request-attr.Tags (comma-separated)")
 	cmd.Flags().Int32("request-config-base-sample-rate", 0, "request-config-base.SampleRate (int32)")
+	cmd.Flags().Int32("request-config-base-channel-mask-tag", 0, "request-config-base-channel-mask.Tag (enum)")
 	cmd.Flags().Int32("request-config-base-channel-mask-none", 0, "request-config-base-channel-mask.None (int32)")
 	cmd.Flags().Int32("request-config-base-channel-mask-invalid", 0, "request-config-base-channel-mask.Invalid (int32)")
 	cmd.Flags().Int32("request-config-base-channel-mask-index-mask", 0, "request-config-base-channel-mask.IndexMask (int32)")
@@ -669,7 +696,19 @@ func newCmdAndroidMediaIAudioFlingerService_CreateRecord() *cobra.Command {
 			svcProxy := media.NewAudioFlingerServiceProxy(svc)
 
 			var flagRequest media.CreateRecordRequest
+			_request_attr_content_type, _ := cmd.Flags().GetInt32("request-attr-content-type")
+			flagRequest.Attr.ContentType = common.AudioContentType(_request_attr_content_type)
+			_request_attr_usage, _ := cmd.Flags().GetInt32("request-attr-usage")
+			flagRequest.Attr.Usage = common.AudioUsage(_request_attr_usage)
+			_request_attr_source, _ := cmd.Flags().GetInt32("request-attr-source")
+			flagRequest.Attr.Source = common.AudioSource(_request_attr_source)
+			flagRequest.Attr.Flags, _ = cmd.Flags().GetInt32("request-attr-flags")
+			if _request_attr_tags, _ := cmd.Flags().GetString("request-attr-tags"); _request_attr_tags != "" {
+				flagRequest.Attr.Tags = strings.Split(_request_attr_tags, ",")
+			}
 			flagRequest.Config.SampleRate, _ = cmd.Flags().GetInt32("request-config-sample-rate")
+			_request_config_channel_mask_tag, _ := cmd.Flags().GetInt32("request-config-channel-mask-tag")
+			flagRequest.Config.ChannelMask.Tag = common.AudioChannelLayoutTag(_request_config_channel_mask_tag)
 			flagRequest.Config.ChannelMask.None, _ = cmd.Flags().GetInt32("request-config-channel-mask-none")
 			flagRequest.Config.ChannelMask.Invalid, _ = cmd.Flags().GetInt32("request-config-channel-mask-invalid")
 			flagRequest.Config.ChannelMask.IndexMask, _ = cmd.Flags().GetInt32("request-config-channel-mask-index-mask")
@@ -720,7 +759,13 @@ func newCmdAndroidMediaIAudioFlingerService_CreateRecord() *cobra.Command {
 	}
 
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("request-attr-content-type", 0, "request-attr.ContentType (enum)")
+	cmd.Flags().Int32("request-attr-usage", 0, "request-attr.Usage (enum)")
+	cmd.Flags().Int32("request-attr-source", 0, "request-attr.Source (enum)")
+	cmd.Flags().Int32("request-attr-flags", 0, "request-attr.Flags (int32)")
+	cmd.Flags().String("request-attr-tags", "", "request-attr.Tags (comma-separated)")
 	cmd.Flags().Int32("request-config-sample-rate", 0, "request-config.SampleRate (int32)")
+	cmd.Flags().Int32("request-config-channel-mask-tag", 0, "request-config-channel-mask.Tag (enum)")
 	cmd.Flags().Int32("request-config-channel-mask-none", 0, "request-config-channel-mask.None (int32)")
 	cmd.Flags().Int32("request-config-channel-mask-invalid", 0, "request-config-channel-mask.Invalid (int32)")
 	cmd.Flags().Int32("request-config-channel-mask-index-mask", 0, "request-config-channel-mask.IndexMask (int32)")
@@ -1869,6 +1914,8 @@ func newCmdAndroidMediaIAudioFlingerService_GetInputBufferSize() *cobra.Command 
 			flagFormat.Encoding, _ = cmd.Flags().GetString("format-encoding")
 
 			var flagChannelMask common.AudioChannelLayout
+			_channelMask_tag, _ := cmd.Flags().GetInt32("channelMask-tag")
+			flagChannelMask.Tag = common.AudioChannelLayoutTag(_channelMask_tag)
 			flagChannelMask.None, _ = cmd.Flags().GetInt32("channelMask-none")
 			flagChannelMask.Invalid, _ = cmd.Flags().GetInt32("channelMask-invalid")
 			flagChannelMask.IndexMask, _ = cmd.Flags().GetInt32("channelMask-index-mask")
@@ -1893,6 +1940,7 @@ func newCmdAndroidMediaIAudioFlingerService_GetInputBufferSize() *cobra.Command 
 	cmd.Flags().Int32("format-type", 0, "format.Type (enum)")
 	cmd.Flags().Int32("format-pcm", 0, "format.Pcm (enum)")
 	cmd.Flags().String("format-encoding", "", "format.Encoding (string)")
+	cmd.Flags().Int32("channelMask-tag", 0, "channelMask.Tag (enum)")
 	cmd.Flags().Int32("channelMask-none", 0, "channelMask.None (int32)")
 	cmd.Flags().Int32("channelMask-invalid", 0, "channelMask.Invalid (int32)")
 	cmd.Flags().Int32("channelMask-index-mask", 0, "channelMask.IndexMask (int32)")
@@ -1931,6 +1979,8 @@ func newCmdAndroidMediaIAudioFlingerService_OpenOutput() *cobra.Command {
 			var flagRequest media.OpenOutputRequest
 			flagRequest.Module, _ = cmd.Flags().GetInt32("request-module")
 			flagRequest.HalConfig.Base.SampleRate, _ = cmd.Flags().GetInt32("request-hal-config-base-sample-rate")
+			_request_hal_config_base_channel_mask_tag, _ := cmd.Flags().GetInt32("request-hal-config-base-channel-mask-tag")
+			flagRequest.HalConfig.Base.ChannelMask.Tag = common.AudioChannelLayoutTag(_request_hal_config_base_channel_mask_tag)
 			flagRequest.HalConfig.Base.ChannelMask.None, _ = cmd.Flags().GetInt32("request-hal-config-base-channel-mask-none")
 			flagRequest.HalConfig.Base.ChannelMask.Invalid, _ = cmd.Flags().GetInt32("request-hal-config-base-channel-mask-invalid")
 			flagRequest.HalConfig.Base.ChannelMask.IndexMask, _ = cmd.Flags().GetInt32("request-hal-config-base-channel-mask-index-mask")
@@ -1968,6 +2018,8 @@ func newCmdAndroidMediaIAudioFlingerService_OpenOutput() *cobra.Command {
 			flagRequest.HalConfig.OffloadInfo.SyncId, _ = cmd.Flags().GetInt32("request-hal-config-offload-info-sync-id")
 			flagRequest.HalConfig.FrameCount, _ = cmd.Flags().GetInt64("request-hal-config-frame-count")
 			flagRequest.MixerConfig.SampleRate, _ = cmd.Flags().GetInt32("request-mixer-config-sample-rate")
+			_request_mixer_config_channel_mask_tag, _ := cmd.Flags().GetInt32("request-mixer-config-channel-mask-tag")
+			flagRequest.MixerConfig.ChannelMask.Tag = common.AudioChannelLayoutTag(_request_mixer_config_channel_mask_tag)
 			flagRequest.MixerConfig.ChannelMask.None, _ = cmd.Flags().GetInt32("request-mixer-config-channel-mask-none")
 			flagRequest.MixerConfig.ChannelMask.Invalid, _ = cmd.Flags().GetInt32("request-mixer-config-channel-mask-invalid")
 			flagRequest.MixerConfig.ChannelMask.IndexMask, _ = cmd.Flags().GetInt32("request-mixer-config-channel-mask-index-mask")
@@ -1985,6 +2037,8 @@ func newCmdAndroidMediaIAudioFlingerService_OpenOutput() *cobra.Command {
 					return fmt.Errorf("invalid JSON for request-device-hal-profiles: %w", _err)
 				}
 			}
+			_request_device_hal_flags_tag, _ := cmd.Flags().GetInt32("request-device-hal-flags-tag")
+			flagRequest.Device.Hal.Flags.Tag = common.AudioIoFlagsTag(_request_device_hal_flags_tag)
 			flagRequest.Device.Hal.Flags.Input, _ = cmd.Flags().GetInt32("request-device-hal-flags-input")
 			flagRequest.Device.Hal.Flags.Output, _ = cmd.Flags().GetInt32("request-device-hal-flags-output")
 			if _request_device_hal_extra_audio_descriptors, _ := cmd.Flags().GetString("request-device-hal-extra-audio-descriptors"); _request_device_hal_extra_audio_descriptors != "" {
@@ -1997,6 +2051,8 @@ func newCmdAndroidMediaIAudioFlingerService_OpenOutput() *cobra.Command {
 					return fmt.Errorf("invalid JSON for request-device-hal-gains: %w", _err)
 				}
 			}
+			_request_device_hal_ext_tag, _ := cmd.Flags().GetInt32("request-device-hal-ext-tag")
+			flagRequest.Device.Hal.Ext.Tag = common.AudioPortExtTag(_request_device_hal_ext_tag)
 			flagRequest.Device.Hal.Ext.Unspecified, _ = cmd.Flags().GetBool("request-device-hal-ext-unspecified")
 			if _request_device_hal_ext_device, _ := cmd.Flags().GetString("request-device-hal-ext-device"); _request_device_hal_ext_device != "" {
 				if _err := json.Unmarshal([]byte(_request_device_hal_ext_device), &flagRequest.Device.Hal.Ext.Device); _err != nil {
@@ -2033,6 +2089,8 @@ func newCmdAndroidMediaIAudioFlingerService_OpenOutput() *cobra.Command {
 					return fmt.Errorf("invalid JSON for request-device-sys-active-config-sys: %w", _err)
 				}
 			}
+			_request_device_sys_ext_tag, _ := cmd.Flags().GetInt32("request-device-sys-ext-tag")
+			flagRequest.Device.Sys.Ext.Tag = media.AudioPortExtSysTag(_request_device_sys_ext_tag)
 			flagRequest.Device.Sys.Ext.Unspecified, _ = cmd.Flags().GetBool("request-device-sys-ext-unspecified")
 			if _request_device_sys_ext_device, _ := cmd.Flags().GetString("request-device-sys-ext-device"); _request_device_sys_ext_device != "" {
 				if _err := json.Unmarshal([]byte(_request_device_sys_ext_device), &flagRequest.Device.Sys.Ext.Device); _err != nil {
@@ -2062,6 +2120,7 @@ func newCmdAndroidMediaIAudioFlingerService_OpenOutput() *cobra.Command {
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 	cmd.Flags().Int32("request-module", 0, "request.Module (int32)")
 	cmd.Flags().Int32("request-hal-config-base-sample-rate", 0, "request-hal-config-base.SampleRate (int32)")
+	cmd.Flags().Int32("request-hal-config-base-channel-mask-tag", 0, "request-hal-config-base-channel-mask.Tag (enum)")
 	cmd.Flags().Int32("request-hal-config-base-channel-mask-none", 0, "request-hal-config-base-channel-mask.None (int32)")
 	cmd.Flags().Int32("request-hal-config-base-channel-mask-invalid", 0, "request-hal-config-base-channel-mask.Invalid (int32)")
 	cmd.Flags().Int32("request-hal-config-base-channel-mask-index-mask", 0, "request-hal-config-base-channel-mask.IndexMask (int32)")
@@ -2086,6 +2145,7 @@ func newCmdAndroidMediaIAudioFlingerService_OpenOutput() *cobra.Command {
 	cmd.Flags().Int32("request-hal-config-offload-info-sync-id", 0, "request-hal-config-offload-info.SyncId (int32)")
 	cmd.Flags().Int64("request-hal-config-frame-count", 0, "request-hal-config.FrameCount (int64)")
 	cmd.Flags().Int32("request-mixer-config-sample-rate", 0, "request-mixer-config.SampleRate (int32)")
+	cmd.Flags().Int32("request-mixer-config-channel-mask-tag", 0, "request-mixer-config-channel-mask.Tag (enum)")
 	cmd.Flags().Int32("request-mixer-config-channel-mask-none", 0, "request-mixer-config-channel-mask.None (int32)")
 	cmd.Flags().Int32("request-mixer-config-channel-mask-invalid", 0, "request-mixer-config-channel-mask.Invalid (int32)")
 	cmd.Flags().Int32("request-mixer-config-channel-mask-index-mask", 0, "request-mixer-config-channel-mask.IndexMask (int32)")
@@ -2097,10 +2157,12 @@ func newCmdAndroidMediaIAudioFlingerService_OpenOutput() *cobra.Command {
 	cmd.Flags().Int32("request-device-hal-id", 0, "request-device-hal.Id (int32)")
 	cmd.Flags().String("request-device-hal-name", "", "request-device-hal.Name (string)")
 	cmd.Flags().String("request-device-hal-profiles", "", "request-device-hal.Profiles (JSON)")
+	cmd.Flags().Int32("request-device-hal-flags-tag", 0, "request-device-hal-flags.Tag (enum)")
 	cmd.Flags().Int32("request-device-hal-flags-input", 0, "request-device-hal-flags.Input (int32)")
 	cmd.Flags().Int32("request-device-hal-flags-output", 0, "request-device-hal-flags.Output (int32)")
 	cmd.Flags().String("request-device-hal-extra-audio-descriptors", "", "request-device-hal.ExtraAudioDescriptors (JSON)")
 	cmd.Flags().String("request-device-hal-gains", "", "request-device-hal.Gains (JSON)")
+	cmd.Flags().Int32("request-device-hal-ext-tag", 0, "request-device-hal-ext.Tag (enum)")
 	cmd.Flags().Bool("request-device-hal-ext-unspecified", false, "request-device-hal-ext.Unspecified (bool)")
 	cmd.Flags().String("request-device-hal-ext-device", "", "request-device-hal-ext-device (JSON)")
 	cmd.Flags().String("request-device-hal-ext-mix", "", "request-device-hal-ext-mix (JSON)")
@@ -2111,6 +2173,7 @@ func newCmdAndroidMediaIAudioFlingerService_OpenOutput() *cobra.Command {
 	cmd.Flags().String("request-device-sys-gains", "", "request-device-sys.Gains (JSON)")
 	cmd.Flags().String("request-device-sys-active-config-hal", "", "request-device-sys-active-config-hal (JSON)")
 	cmd.Flags().String("request-device-sys-active-config-sys", "", "request-device-sys-active-config-sys (JSON)")
+	cmd.Flags().Int32("request-device-sys-ext-tag", 0, "request-device-sys-ext.Tag (enum)")
 	cmd.Flags().Bool("request-device-sys-ext-unspecified", false, "request-device-sys-ext.Unspecified (bool)")
 	cmd.Flags().String("request-device-sys-ext-device", "", "request-device-sys-ext-device (JSON)")
 	cmd.Flags().String("request-device-sys-ext-mix", "", "request-device-sys-ext-mix (JSON)")
@@ -2357,6 +2420,8 @@ func newCmdAndroidMediaIAudioFlingerService_OpenInput() *cobra.Command {
 			flagRequest.Module, _ = cmd.Flags().GetInt32("request-module")
 			flagRequest.Input, _ = cmd.Flags().GetInt32("request-input")
 			flagRequest.Config.Base.SampleRate, _ = cmd.Flags().GetInt32("request-config-base-sample-rate")
+			_request_config_base_channel_mask_tag, _ := cmd.Flags().GetInt32("request-config-base-channel-mask-tag")
+			flagRequest.Config.Base.ChannelMask.Tag = common.AudioChannelLayoutTag(_request_config_base_channel_mask_tag)
 			flagRequest.Config.Base.ChannelMask.None, _ = cmd.Flags().GetInt32("request-config-base-channel-mask-none")
 			flagRequest.Config.Base.ChannelMask.Invalid, _ = cmd.Flags().GetInt32("request-config-base-channel-mask-invalid")
 			flagRequest.Config.Base.ChannelMask.IndexMask, _ = cmd.Flags().GetInt32("request-config-base-channel-mask-index-mask")
@@ -2396,6 +2461,8 @@ func newCmdAndroidMediaIAudioFlingerService_OpenInput() *cobra.Command {
 			_request_device_type_type, _ := cmd.Flags().GetInt32("request-device-type-type")
 			flagRequest.Device.Type.Type = common.AudioDeviceType(_request_device_type_type)
 			flagRequest.Device.Type.Connection, _ = cmd.Flags().GetString("request-device-type-connection")
+			_request_device_address_tag, _ := cmd.Flags().GetInt32("request-device-address-tag")
+			flagRequest.Device.Address.Tag = common.AudioDeviceAddressTag(_request_device_address_tag)
 			flagRequest.Device.Address.Id, _ = cmd.Flags().GetString("request-device-address-id")
 			if _request_device_address_mac, _ := cmd.Flags().GetString("request-device-address-mac"); _request_device_address_mac != "" {
 				_decoded, _err := hex.DecodeString(_request_device_address_mac)
@@ -2449,6 +2516,7 @@ func newCmdAndroidMediaIAudioFlingerService_OpenInput() *cobra.Command {
 	cmd.Flags().Int32("request-module", 0, "request.Module (int32)")
 	cmd.Flags().Int32("request-input", 0, "request.Input (int32)")
 	cmd.Flags().Int32("request-config-base-sample-rate", 0, "request-config-base.SampleRate (int32)")
+	cmd.Flags().Int32("request-config-base-channel-mask-tag", 0, "request-config-base-channel-mask.Tag (enum)")
 	cmd.Flags().Int32("request-config-base-channel-mask-none", 0, "request-config-base-channel-mask.None (int32)")
 	cmd.Flags().Int32("request-config-base-channel-mask-invalid", 0, "request-config-base-channel-mask.Invalid (int32)")
 	cmd.Flags().Int32("request-config-base-channel-mask-index-mask", 0, "request-config-base-channel-mask.IndexMask (int32)")
@@ -2474,6 +2542,7 @@ func newCmdAndroidMediaIAudioFlingerService_OpenInput() *cobra.Command {
 	cmd.Flags().Int64("request-config-frame-count", 0, "request-config.FrameCount (int64)")
 	cmd.Flags().Int32("request-device-type-type", 0, "request-device-type.Type (enum)")
 	cmd.Flags().String("request-device-type-connection", "", "request-device-type.Connection (string)")
+	cmd.Flags().Int32("request-device-address-tag", 0, "request-device-address.Tag (enum)")
 	cmd.Flags().String("request-device-address-id", "", "request-device-address.Id (string)")
 	cmd.Flags().String("request-device-address-mac", "", "request-device-address.Mac (hex bytes)")
 	cmd.Flags().String("request-device-address-ipv4", "", "request-device-address.Ipv4 (hex bytes)")
@@ -3102,6 +3171,8 @@ func newCmdAndroidMediaIAudioFlingerService_CreateEffect() *cobra.Command {
 			_request_device_type_type, _ := cmd.Flags().GetInt32("request-device-type-type")
 			flagRequest.Device.Type.Type = common.AudioDeviceType(_request_device_type_type)
 			flagRequest.Device.Type.Connection, _ = cmd.Flags().GetString("request-device-type-connection")
+			_request_device_address_tag, _ := cmd.Flags().GetInt32("request-device-address-tag")
+			flagRequest.Device.Address.Tag = common.AudioDeviceAddressTag(_request_device_address_tag)
 			flagRequest.Device.Address.Id, _ = cmd.Flags().GetString("request-device-address-id")
 			if _request_device_address_mac, _ := cmd.Flags().GetString("request-device-address-mac"); _request_device_address_mac != "" {
 				_decoded, _err := hex.DecodeString(_request_device_address_mac)
@@ -3191,6 +3262,7 @@ func newCmdAndroidMediaIAudioFlingerService_CreateEffect() *cobra.Command {
 	cmd.Flags().Int32("request-session-id", 0, "request.SessionId (int32)")
 	cmd.Flags().Int32("request-device-type-type", 0, "request-device-type.Type (enum)")
 	cmd.Flags().String("request-device-type-connection", "", "request-device-type.Connection (string)")
+	cmd.Flags().Int32("request-device-address-tag", 0, "request-device-address.Tag (enum)")
 	cmd.Flags().String("request-device-address-id", "", "request-device-address.Id (string)")
 	cmd.Flags().String("request-device-address-mac", "", "request-device-address.Mac (hex bytes)")
 	cmd.Flags().String("request-device-address-ipv4", "", "request-device-address.Ipv4 (hex bytes)")
@@ -3565,6 +3637,8 @@ func newCmdAndroidMediaIAudioFlingerService_GetAudioPort() *cobra.Command {
 					return fmt.Errorf("invalid JSON for port-hal-profiles: %w", _err)
 				}
 			}
+			_port_hal_flags_tag, _ := cmd.Flags().GetInt32("port-hal-flags-tag")
+			flagPort.Hal.Flags.Tag = common.AudioIoFlagsTag(_port_hal_flags_tag)
 			flagPort.Hal.Flags.Input, _ = cmd.Flags().GetInt32("port-hal-flags-input")
 			flagPort.Hal.Flags.Output, _ = cmd.Flags().GetInt32("port-hal-flags-output")
 			if _port_hal_extra_audio_descriptors, _ := cmd.Flags().GetString("port-hal-extra-audio-descriptors"); _port_hal_extra_audio_descriptors != "" {
@@ -3577,6 +3651,8 @@ func newCmdAndroidMediaIAudioFlingerService_GetAudioPort() *cobra.Command {
 					return fmt.Errorf("invalid JSON for port-hal-gains: %w", _err)
 				}
 			}
+			_port_hal_ext_tag, _ := cmd.Flags().GetInt32("port-hal-ext-tag")
+			flagPort.Hal.Ext.Tag = common.AudioPortExtTag(_port_hal_ext_tag)
 			flagPort.Hal.Ext.Unspecified, _ = cmd.Flags().GetBool("port-hal-ext-unspecified")
 			if _port_hal_ext_device_device, _ := cmd.Flags().GetString("port-hal-ext-device-device"); _port_hal_ext_device_device != "" {
 				if _err := json.Unmarshal([]byte(_port_hal_ext_device_device), &flagPort.Hal.Ext.Device.Device); _err != nil {
@@ -3656,6 +3732,8 @@ func newCmdAndroidMediaIAudioFlingerService_GetAudioPort() *cobra.Command {
 					return fmt.Errorf("invalid JSON for port-sys-active-config-sys-ext: %w", _err)
 				}
 			}
+			_port_sys_ext_tag, _ := cmd.Flags().GetInt32("port-sys-ext-tag")
+			flagPort.Sys.Ext.Tag = media.AudioPortExtSysTag(_port_sys_ext_tag)
 			flagPort.Sys.Ext.Unspecified, _ = cmd.Flags().GetBool("port-sys-ext-unspecified")
 			flagPort.Sys.Ext.Device.HwModule, _ = cmd.Flags().GetInt32("port-sys-ext-device-hw-module")
 			flagPort.Sys.Ext.Mix.HwModule, _ = cmd.Flags().GetInt32("port-sys-ext-mix-hw-module")
@@ -3677,10 +3755,12 @@ func newCmdAndroidMediaIAudioFlingerService_GetAudioPort() *cobra.Command {
 	cmd.Flags().Int32("port-hal-id", 0, "port-hal.Id (int32)")
 	cmd.Flags().String("port-hal-name", "", "port-hal.Name (string)")
 	cmd.Flags().String("port-hal-profiles", "", "port-hal.Profiles (JSON)")
+	cmd.Flags().Int32("port-hal-flags-tag", 0, "port-hal-flags.Tag (enum)")
 	cmd.Flags().Int32("port-hal-flags-input", 0, "port-hal-flags.Input (int32)")
 	cmd.Flags().Int32("port-hal-flags-output", 0, "port-hal-flags.Output (int32)")
 	cmd.Flags().String("port-hal-extra-audio-descriptors", "", "port-hal.ExtraAudioDescriptors (JSON)")
 	cmd.Flags().String("port-hal-gains", "", "port-hal.Gains (JSON)")
+	cmd.Flags().Int32("port-hal-ext-tag", 0, "port-hal-ext.Tag (enum)")
 	cmd.Flags().Bool("port-hal-ext-unspecified", false, "port-hal-ext.Unspecified (bool)")
 	cmd.Flags().String("port-hal-ext-device-device", "", "port-hal-ext-device-device (JSON)")
 	cmd.Flags().Int32("port-hal-ext-device-flags", 0, "port-hal-ext-device.Flags (int32)")
@@ -3708,6 +3788,7 @@ func newCmdAndroidMediaIAudioFlingerService_GetAudioPort() *cobra.Command {
 	cmd.Flags().Int32("port-sys-active-config-sys-role", 0, "port-sys-active-config-sys.Role (enum)")
 	cmd.Flags().Int32("port-sys-active-config-sys-type", 0, "port-sys-active-config-sys.Type (enum)")
 	cmd.Flags().String("port-sys-active-config-sys-ext", "", "port-sys-active-config-sys-ext (JSON)")
+	cmd.Flags().Int32("port-sys-ext-tag", 0, "port-sys-ext.Tag (enum)")
 	cmd.Flags().Bool("port-sys-ext-unspecified", false, "port-sys-ext.Unspecified (bool)")
 	cmd.Flags().Int32("port-sys-ext-device-hw-module", 0, "port-sys-ext-device.HwModule (int32)")
 	cmd.Flags().Int32("port-sys-ext-mix-hw-module", 0, "port-sys-ext-mix.HwModule (int32)")
@@ -3905,6 +3986,8 @@ func newCmdAndroidMediaIAudioFlingerService_SetAudioPortConfig() *cobra.Command 
 			flagConfig.Hal.Id, _ = cmd.Flags().GetInt32("config-hal-id")
 			flagConfig.Hal.PortId, _ = cmd.Flags().GetInt32("config-hal-port-id")
 			flagConfig.Hal.SampleRate.Value, _ = cmd.Flags().GetInt32("config-hal-sample-rate-value")
+			_config_hal_channel_mask_tag, _ := cmd.Flags().GetInt32("config-hal-channel-mask-tag")
+			flagConfig.Hal.ChannelMask.Tag = common.AudioChannelLayoutTag(_config_hal_channel_mask_tag)
 			flagConfig.Hal.ChannelMask.None, _ = cmd.Flags().GetInt32("config-hal-channel-mask-none")
 			flagConfig.Hal.ChannelMask.Invalid, _ = cmd.Flags().GetInt32("config-hal-channel-mask-invalid")
 			flagConfig.Hal.ChannelMask.IndexMask, _ = cmd.Flags().GetInt32("config-hal-channel-mask-index-mask")
@@ -3917,6 +4000,8 @@ func newCmdAndroidMediaIAudioFlingerService_SetAudioPortConfig() *cobra.Command 
 			flagConfig.Hal.Format.Encoding, _ = cmd.Flags().GetString("config-hal-format-encoding")
 			flagConfig.Hal.Gain.Index, _ = cmd.Flags().GetInt32("config-hal-gain-index")
 			flagConfig.Hal.Gain.Mode, _ = cmd.Flags().GetInt32("config-hal-gain-mode")
+			_config_hal_gain_channel_mask_tag, _ := cmd.Flags().GetInt32("config-hal-gain-channel-mask-tag")
+			flagConfig.Hal.Gain.ChannelMask.Tag = common.AudioChannelLayoutTag(_config_hal_gain_channel_mask_tag)
 			flagConfig.Hal.Gain.ChannelMask.None, _ = cmd.Flags().GetInt32("config-hal-gain-channel-mask-none")
 			flagConfig.Hal.Gain.ChannelMask.Invalid, _ = cmd.Flags().GetInt32("config-hal-gain-channel-mask-invalid")
 			flagConfig.Hal.Gain.ChannelMask.IndexMask, _ = cmd.Flags().GetInt32("config-hal-gain-channel-mask-index-mask")
@@ -3932,8 +4017,12 @@ func newCmdAndroidMediaIAudioFlingerService_SetAudioPortConfig() *cobra.Command 
 				}
 			}
 			flagConfig.Hal.Gain.RampDurationMs, _ = cmd.Flags().GetInt32("config-hal-gain-ramp-duration-ms")
+			_config_hal_flags_tag, _ := cmd.Flags().GetInt32("config-hal-flags-tag")
+			flagConfig.Hal.Flags.Tag = common.AudioIoFlagsTag(_config_hal_flags_tag)
 			flagConfig.Hal.Flags.Input, _ = cmd.Flags().GetInt32("config-hal-flags-input")
 			flagConfig.Hal.Flags.Output, _ = cmd.Flags().GetInt32("config-hal-flags-output")
+			_config_hal_ext_tag, _ := cmd.Flags().GetInt32("config-hal-ext-tag")
+			flagConfig.Hal.Ext.Tag = common.AudioPortExtTag(_config_hal_ext_tag)
 			flagConfig.Hal.Ext.Unspecified, _ = cmd.Flags().GetBool("config-hal-ext-unspecified")
 			if _config_hal_ext_device_device, _ := cmd.Flags().GetString("config-hal-ext-device-device"); _config_hal_ext_device_device != "" {
 				if _err := json.Unmarshal([]byte(_config_hal_ext_device_device), &flagConfig.Hal.Ext.Device.Device); _err != nil {
@@ -3962,6 +4051,8 @@ func newCmdAndroidMediaIAudioFlingerService_SetAudioPortConfig() *cobra.Command 
 			flagConfig.Sys.Role = media.AudioPortRole(_config_sys_role)
 			_config_sys_type, _ := cmd.Flags().GetInt32("config-sys-type")
 			flagConfig.Sys.Type = media.AudioPortType(_config_sys_type)
+			_config_sys_ext_tag, _ := cmd.Flags().GetInt32("config-sys-ext-tag")
+			flagConfig.Sys.Ext.Tag = media.AudioPortExtSysTag(_config_sys_ext_tag)
 			flagConfig.Sys.Ext.Unspecified, _ = cmd.Flags().GetBool("config-sys-ext-unspecified")
 			flagConfig.Sys.Ext.Device.HwModule, _ = cmd.Flags().GetInt32("config-sys-ext-device-hw-module")
 			flagConfig.Sys.Ext.Mix.HwModule, _ = cmd.Flags().GetInt32("config-sys-ext-mix-hw-module")
@@ -3983,6 +4074,7 @@ func newCmdAndroidMediaIAudioFlingerService_SetAudioPortConfig() *cobra.Command 
 	cmd.Flags().Int32("config-hal-id", 0, "config-hal.Id (int32)")
 	cmd.Flags().Int32("config-hal-port-id", 0, "config-hal.PortId (int32)")
 	cmd.Flags().Int32("config-hal-sample-rate-value", 0, "config-hal-sample-rate.Value (int32)")
+	cmd.Flags().Int32("config-hal-channel-mask-tag", 0, "config-hal-channel-mask.Tag (enum)")
 	cmd.Flags().Int32("config-hal-channel-mask-none", 0, "config-hal-channel-mask.None (int32)")
 	cmd.Flags().Int32("config-hal-channel-mask-invalid", 0, "config-hal-channel-mask.Invalid (int32)")
 	cmd.Flags().Int32("config-hal-channel-mask-index-mask", 0, "config-hal-channel-mask.IndexMask (int32)")
@@ -3993,6 +4085,7 @@ func newCmdAndroidMediaIAudioFlingerService_SetAudioPortConfig() *cobra.Command 
 	cmd.Flags().String("config-hal-format-encoding", "", "config-hal-format.Encoding (string)")
 	cmd.Flags().Int32("config-hal-gain-index", 0, "config-hal-gain.Index (int32)")
 	cmd.Flags().Int32("config-hal-gain-mode", 0, "config-hal-gain.Mode (int32)")
+	cmd.Flags().Int32("config-hal-gain-channel-mask-tag", 0, "config-hal-gain-channel-mask.Tag (enum)")
 	cmd.Flags().Int32("config-hal-gain-channel-mask-none", 0, "config-hal-gain-channel-mask.None (int32)")
 	cmd.Flags().Int32("config-hal-gain-channel-mask-invalid", 0, "config-hal-gain-channel-mask.Invalid (int32)")
 	cmd.Flags().Int32("config-hal-gain-channel-mask-index-mask", 0, "config-hal-gain-channel-mask.IndexMask (int32)")
@@ -4000,8 +4093,10 @@ func newCmdAndroidMediaIAudioFlingerService_SetAudioPortConfig() *cobra.Command 
 	cmd.Flags().Int32("config-hal-gain-channel-mask-voice-mask", 0, "config-hal-gain-channel-mask.VoiceMask (int32)")
 	cmd.Flags().String("config-hal-gain-values", "", "config-hal-gain.Values (comma-separated int32)")
 	cmd.Flags().Int32("config-hal-gain-ramp-duration-ms", 0, "config-hal-gain.RampDurationMs (int32)")
+	cmd.Flags().Int32("config-hal-flags-tag", 0, "config-hal-flags.Tag (enum)")
 	cmd.Flags().Int32("config-hal-flags-input", 0, "config-hal-flags.Input (int32)")
 	cmd.Flags().Int32("config-hal-flags-output", 0, "config-hal-flags.Output (int32)")
+	cmd.Flags().Int32("config-hal-ext-tag", 0, "config-hal-ext.Tag (enum)")
 	cmd.Flags().Bool("config-hal-ext-unspecified", false, "config-hal-ext.Unspecified (bool)")
 	cmd.Flags().String("config-hal-ext-device-device", "", "config-hal-ext-device-device (JSON)")
 	cmd.Flags().Int32("config-hal-ext-device-flags", 0, "config-hal-ext-device.Flags (int32)")
@@ -4016,6 +4111,7 @@ func newCmdAndroidMediaIAudioFlingerService_SetAudioPortConfig() *cobra.Command 
 	cmd.Flags().Int32("config-hal-ext-session", 0, "config-hal-ext.Session (int32)")
 	cmd.Flags().Int32("config-sys-role", 0, "config-sys.Role (enum)")
 	cmd.Flags().Int32("config-sys-type", 0, "config-sys.Type (enum)")
+	cmd.Flags().Int32("config-sys-ext-tag", 0, "config-sys-ext.Tag (enum)")
 	cmd.Flags().Bool("config-sys-ext-unspecified", false, "config-sys-ext.Unspecified (bool)")
 	cmd.Flags().Int32("config-sys-ext-device-hw-module", 0, "config-sys-ext-device.HwModule (int32)")
 	cmd.Flags().Int32("config-sys-ext-mix-hw-module", 0, "config-sys-ext-mix.HwModule (int32)")
@@ -4596,6 +4692,8 @@ func newCmdAndroidMediaIAudioFlingerService_SetDeviceConnectedState() *cobra.Com
 					return fmt.Errorf("invalid JSON for devicePort-hal-profiles: %w", _err)
 				}
 			}
+			_devicePort_hal_flags_tag, _ := cmd.Flags().GetInt32("devicePort-hal-flags-tag")
+			flagDevicePort.Hal.Flags.Tag = common.AudioIoFlagsTag(_devicePort_hal_flags_tag)
 			flagDevicePort.Hal.Flags.Input, _ = cmd.Flags().GetInt32("devicePort-hal-flags-input")
 			flagDevicePort.Hal.Flags.Output, _ = cmd.Flags().GetInt32("devicePort-hal-flags-output")
 			if _devicePort_hal_extra_audio_descriptors, _ := cmd.Flags().GetString("devicePort-hal-extra-audio-descriptors"); _devicePort_hal_extra_audio_descriptors != "" {
@@ -4608,6 +4706,8 @@ func newCmdAndroidMediaIAudioFlingerService_SetDeviceConnectedState() *cobra.Com
 					return fmt.Errorf("invalid JSON for devicePort-hal-gains: %w", _err)
 				}
 			}
+			_devicePort_hal_ext_tag, _ := cmd.Flags().GetInt32("devicePort-hal-ext-tag")
+			flagDevicePort.Hal.Ext.Tag = common.AudioPortExtTag(_devicePort_hal_ext_tag)
 			flagDevicePort.Hal.Ext.Unspecified, _ = cmd.Flags().GetBool("devicePort-hal-ext-unspecified")
 			if _devicePort_hal_ext_device_device, _ := cmd.Flags().GetString("devicePort-hal-ext-device-device"); _devicePort_hal_ext_device_device != "" {
 				if _err := json.Unmarshal([]byte(_devicePort_hal_ext_device_device), &flagDevicePort.Hal.Ext.Device.Device); _err != nil {
@@ -4687,6 +4787,8 @@ func newCmdAndroidMediaIAudioFlingerService_SetDeviceConnectedState() *cobra.Com
 					return fmt.Errorf("invalid JSON for devicePort-sys-active-config-sys-ext: %w", _err)
 				}
 			}
+			_devicePort_sys_ext_tag, _ := cmd.Flags().GetInt32("devicePort-sys-ext-tag")
+			flagDevicePort.Sys.Ext.Tag = media.AudioPortExtSysTag(_devicePort_sys_ext_tag)
 			flagDevicePort.Sys.Ext.Unspecified, _ = cmd.Flags().GetBool("devicePort-sys-ext-unspecified")
 			flagDevicePort.Sys.Ext.Device.HwModule, _ = cmd.Flags().GetInt32("devicePort-sys-ext-device-hw-module")
 			flagDevicePort.Sys.Ext.Mix.HwModule, _ = cmd.Flags().GetInt32("devicePort-sys-ext-mix-hw-module")
@@ -4714,10 +4816,12 @@ func newCmdAndroidMediaIAudioFlingerService_SetDeviceConnectedState() *cobra.Com
 	cmd.Flags().Int32("devicePort-hal-id", 0, "devicePort-hal.Id (int32)")
 	cmd.Flags().String("devicePort-hal-name", "", "devicePort-hal.Name (string)")
 	cmd.Flags().String("devicePort-hal-profiles", "", "devicePort-hal.Profiles (JSON)")
+	cmd.Flags().Int32("devicePort-hal-flags-tag", 0, "devicePort-hal-flags.Tag (enum)")
 	cmd.Flags().Int32("devicePort-hal-flags-input", 0, "devicePort-hal-flags.Input (int32)")
 	cmd.Flags().Int32("devicePort-hal-flags-output", 0, "devicePort-hal-flags.Output (int32)")
 	cmd.Flags().String("devicePort-hal-extra-audio-descriptors", "", "devicePort-hal.ExtraAudioDescriptors (JSON)")
 	cmd.Flags().String("devicePort-hal-gains", "", "devicePort-hal.Gains (JSON)")
+	cmd.Flags().Int32("devicePort-hal-ext-tag", 0, "devicePort-hal-ext.Tag (enum)")
 	cmd.Flags().Bool("devicePort-hal-ext-unspecified", false, "devicePort-hal-ext.Unspecified (bool)")
 	cmd.Flags().String("devicePort-hal-ext-device-device", "", "devicePort-hal-ext-device-device (JSON)")
 	cmd.Flags().Int32("devicePort-hal-ext-device-flags", 0, "devicePort-hal-ext-device.Flags (int32)")
@@ -4745,6 +4849,7 @@ func newCmdAndroidMediaIAudioFlingerService_SetDeviceConnectedState() *cobra.Com
 	cmd.Flags().Int32("devicePort-sys-active-config-sys-role", 0, "devicePort-sys-active-config-sys.Role (enum)")
 	cmd.Flags().Int32("devicePort-sys-active-config-sys-type", 0, "devicePort-sys-active-config-sys.Type (enum)")
 	cmd.Flags().String("devicePort-sys-active-config-sys-ext", "", "devicePort-sys-active-config-sys-ext (JSON)")
+	cmd.Flags().Int32("devicePort-sys-ext-tag", 0, "devicePort-sys-ext.Tag (enum)")
 	cmd.Flags().Bool("devicePort-sys-ext-unspecified", false, "devicePort-sys-ext.Unspecified (bool)")
 	cmd.Flags().Int32("devicePort-sys-ext-device-hw-module", 0, "devicePort-sys-ext-device.HwModule (int32)")
 	cmd.Flags().Int32("devicePort-sys-ext-mix-hw-module", 0, "devicePort-sys-ext-mix.HwModule (int32)")
@@ -5241,6 +5346,8 @@ func newCmdAndroidMediaIAudioFlingerService_GetAudioMixPort() *cobra.Command {
 					return fmt.Errorf("invalid JSON for devicePort-hal-profiles: %w", _err)
 				}
 			}
+			_devicePort_hal_flags_tag, _ := cmd.Flags().GetInt32("devicePort-hal-flags-tag")
+			flagDevicePort.Hal.Flags.Tag = common.AudioIoFlagsTag(_devicePort_hal_flags_tag)
 			flagDevicePort.Hal.Flags.Input, _ = cmd.Flags().GetInt32("devicePort-hal-flags-input")
 			flagDevicePort.Hal.Flags.Output, _ = cmd.Flags().GetInt32("devicePort-hal-flags-output")
 			if _devicePort_hal_extra_audio_descriptors, _ := cmd.Flags().GetString("devicePort-hal-extra-audio-descriptors"); _devicePort_hal_extra_audio_descriptors != "" {
@@ -5253,6 +5360,8 @@ func newCmdAndroidMediaIAudioFlingerService_GetAudioMixPort() *cobra.Command {
 					return fmt.Errorf("invalid JSON for devicePort-hal-gains: %w", _err)
 				}
 			}
+			_devicePort_hal_ext_tag, _ := cmd.Flags().GetInt32("devicePort-hal-ext-tag")
+			flagDevicePort.Hal.Ext.Tag = common.AudioPortExtTag(_devicePort_hal_ext_tag)
 			flagDevicePort.Hal.Ext.Unspecified, _ = cmd.Flags().GetBool("devicePort-hal-ext-unspecified")
 			if _devicePort_hal_ext_device_device, _ := cmd.Flags().GetString("devicePort-hal-ext-device-device"); _devicePort_hal_ext_device_device != "" {
 				if _err := json.Unmarshal([]byte(_devicePort_hal_ext_device_device), &flagDevicePort.Hal.Ext.Device.Device); _err != nil {
@@ -5332,6 +5441,8 @@ func newCmdAndroidMediaIAudioFlingerService_GetAudioMixPort() *cobra.Command {
 					return fmt.Errorf("invalid JSON for devicePort-sys-active-config-sys-ext: %w", _err)
 				}
 			}
+			_devicePort_sys_ext_tag, _ := cmd.Flags().GetInt32("devicePort-sys-ext-tag")
+			flagDevicePort.Sys.Ext.Tag = media.AudioPortExtSysTag(_devicePort_sys_ext_tag)
 			flagDevicePort.Sys.Ext.Unspecified, _ = cmd.Flags().GetBool("devicePort-sys-ext-unspecified")
 			flagDevicePort.Sys.Ext.Device.HwModule, _ = cmd.Flags().GetInt32("devicePort-sys-ext-device-hw-module")
 			flagDevicePort.Sys.Ext.Mix.HwModule, _ = cmd.Flags().GetInt32("devicePort-sys-ext-mix-hw-module")
@@ -5345,6 +5456,8 @@ func newCmdAndroidMediaIAudioFlingerService_GetAudioMixPort() *cobra.Command {
 					return fmt.Errorf("invalid JSON for mixPort-hal-profiles: %w", _err)
 				}
 			}
+			_mixPort_hal_flags_tag, _ := cmd.Flags().GetInt32("mixPort-hal-flags-tag")
+			flagMixPort.Hal.Flags.Tag = common.AudioIoFlagsTag(_mixPort_hal_flags_tag)
 			flagMixPort.Hal.Flags.Input, _ = cmd.Flags().GetInt32("mixPort-hal-flags-input")
 			flagMixPort.Hal.Flags.Output, _ = cmd.Flags().GetInt32("mixPort-hal-flags-output")
 			if _mixPort_hal_extra_audio_descriptors, _ := cmd.Flags().GetString("mixPort-hal-extra-audio-descriptors"); _mixPort_hal_extra_audio_descriptors != "" {
@@ -5357,6 +5470,8 @@ func newCmdAndroidMediaIAudioFlingerService_GetAudioMixPort() *cobra.Command {
 					return fmt.Errorf("invalid JSON for mixPort-hal-gains: %w", _err)
 				}
 			}
+			_mixPort_hal_ext_tag, _ := cmd.Flags().GetInt32("mixPort-hal-ext-tag")
+			flagMixPort.Hal.Ext.Tag = common.AudioPortExtTag(_mixPort_hal_ext_tag)
 			flagMixPort.Hal.Ext.Unspecified, _ = cmd.Flags().GetBool("mixPort-hal-ext-unspecified")
 			if _mixPort_hal_ext_device_device, _ := cmd.Flags().GetString("mixPort-hal-ext-device-device"); _mixPort_hal_ext_device_device != "" {
 				if _err := json.Unmarshal([]byte(_mixPort_hal_ext_device_device), &flagMixPort.Hal.Ext.Device.Device); _err != nil {
@@ -5436,6 +5551,8 @@ func newCmdAndroidMediaIAudioFlingerService_GetAudioMixPort() *cobra.Command {
 					return fmt.Errorf("invalid JSON for mixPort-sys-active-config-sys-ext: %w", _err)
 				}
 			}
+			_mixPort_sys_ext_tag, _ := cmd.Flags().GetInt32("mixPort-sys-ext-tag")
+			flagMixPort.Sys.Ext.Tag = media.AudioPortExtSysTag(_mixPort_sys_ext_tag)
 			flagMixPort.Sys.Ext.Unspecified, _ = cmd.Flags().GetBool("mixPort-sys-ext-unspecified")
 			flagMixPort.Sys.Ext.Device.HwModule, _ = cmd.Flags().GetInt32("mixPort-sys-ext-device-hw-module")
 			flagMixPort.Sys.Ext.Mix.HwModule, _ = cmd.Flags().GetInt32("mixPort-sys-ext-mix-hw-module")
@@ -5457,10 +5574,12 @@ func newCmdAndroidMediaIAudioFlingerService_GetAudioMixPort() *cobra.Command {
 	cmd.Flags().Int32("devicePort-hal-id", 0, "devicePort-hal.Id (int32)")
 	cmd.Flags().String("devicePort-hal-name", "", "devicePort-hal.Name (string)")
 	cmd.Flags().String("devicePort-hal-profiles", "", "devicePort-hal.Profiles (JSON)")
+	cmd.Flags().Int32("devicePort-hal-flags-tag", 0, "devicePort-hal-flags.Tag (enum)")
 	cmd.Flags().Int32("devicePort-hal-flags-input", 0, "devicePort-hal-flags.Input (int32)")
 	cmd.Flags().Int32("devicePort-hal-flags-output", 0, "devicePort-hal-flags.Output (int32)")
 	cmd.Flags().String("devicePort-hal-extra-audio-descriptors", "", "devicePort-hal.ExtraAudioDescriptors (JSON)")
 	cmd.Flags().String("devicePort-hal-gains", "", "devicePort-hal.Gains (JSON)")
+	cmd.Flags().Int32("devicePort-hal-ext-tag", 0, "devicePort-hal-ext.Tag (enum)")
 	cmd.Flags().Bool("devicePort-hal-ext-unspecified", false, "devicePort-hal-ext.Unspecified (bool)")
 	cmd.Flags().String("devicePort-hal-ext-device-device", "", "devicePort-hal-ext-device-device (JSON)")
 	cmd.Flags().Int32("devicePort-hal-ext-device-flags", 0, "devicePort-hal-ext-device.Flags (int32)")
@@ -5488,6 +5607,7 @@ func newCmdAndroidMediaIAudioFlingerService_GetAudioMixPort() *cobra.Command {
 	cmd.Flags().Int32("devicePort-sys-active-config-sys-role", 0, "devicePort-sys-active-config-sys.Role (enum)")
 	cmd.Flags().Int32("devicePort-sys-active-config-sys-type", 0, "devicePort-sys-active-config-sys.Type (enum)")
 	cmd.Flags().String("devicePort-sys-active-config-sys-ext", "", "devicePort-sys-active-config-sys-ext (JSON)")
+	cmd.Flags().Int32("devicePort-sys-ext-tag", 0, "devicePort-sys-ext.Tag (enum)")
 	cmd.Flags().Bool("devicePort-sys-ext-unspecified", false, "devicePort-sys-ext.Unspecified (bool)")
 	cmd.Flags().Int32("devicePort-sys-ext-device-hw-module", 0, "devicePort-sys-ext-device.HwModule (int32)")
 	cmd.Flags().Int32("devicePort-sys-ext-mix-hw-module", 0, "devicePort-sys-ext-mix.HwModule (int32)")
@@ -5495,10 +5615,12 @@ func newCmdAndroidMediaIAudioFlingerService_GetAudioMixPort() *cobra.Command {
 	cmd.Flags().Int32("mixPort-hal-id", 0, "mixPort-hal.Id (int32)")
 	cmd.Flags().String("mixPort-hal-name", "", "mixPort-hal.Name (string)")
 	cmd.Flags().String("mixPort-hal-profiles", "", "mixPort-hal.Profiles (JSON)")
+	cmd.Flags().Int32("mixPort-hal-flags-tag", 0, "mixPort-hal-flags.Tag (enum)")
 	cmd.Flags().Int32("mixPort-hal-flags-input", 0, "mixPort-hal-flags.Input (int32)")
 	cmd.Flags().Int32("mixPort-hal-flags-output", 0, "mixPort-hal-flags.Output (int32)")
 	cmd.Flags().String("mixPort-hal-extra-audio-descriptors", "", "mixPort-hal.ExtraAudioDescriptors (JSON)")
 	cmd.Flags().String("mixPort-hal-gains", "", "mixPort-hal.Gains (JSON)")
+	cmd.Flags().Int32("mixPort-hal-ext-tag", 0, "mixPort-hal-ext.Tag (enum)")
 	cmd.Flags().Bool("mixPort-hal-ext-unspecified", false, "mixPort-hal-ext.Unspecified (bool)")
 	cmd.Flags().String("mixPort-hal-ext-device-device", "", "mixPort-hal-ext-device-device (JSON)")
 	cmd.Flags().Int32("mixPort-hal-ext-device-flags", 0, "mixPort-hal-ext-device.Flags (int32)")
@@ -5526,6 +5648,7 @@ func newCmdAndroidMediaIAudioFlingerService_GetAudioMixPort() *cobra.Command {
 	cmd.Flags().Int32("mixPort-sys-active-config-sys-role", 0, "mixPort-sys-active-config-sys.Role (enum)")
 	cmd.Flags().Int32("mixPort-sys-active-config-sys-type", 0, "mixPort-sys-active-config-sys.Type (enum)")
 	cmd.Flags().String("mixPort-sys-active-config-sys-ext", "", "mixPort-sys-active-config-sys-ext (JSON)")
+	cmd.Flags().Int32("mixPort-sys-ext-tag", 0, "mixPort-sys-ext.Tag (enum)")
 	cmd.Flags().Bool("mixPort-sys-ext-unspecified", false, "mixPort-sys-ext.Unspecified (bool)")
 	cmd.Flags().Int32("mixPort-sys-ext-device-hw-module", 0, "mixPort-sys-ext-device.HwModule (int32)")
 	cmd.Flags().Int32("mixPort-sys-ext-mix-hw-module", 0, "mixPort-sys-ext-mix.HwModule (int32)")
@@ -5728,6 +5851,7 @@ func newCmdAndroidMediaIAudioPolicyService() *cobra.Command {
 	}
 
 	cmd.AddCommand(newCmdAndroidMediaIAudioPolicyService_OnNewAudioModulesAvailable())
+	cmd.AddCommand(newCmdAndroidMediaIAudioPolicyService_SetDeviceConnectionState())
 	cmd.AddCommand(newCmdAndroidMediaIAudioPolicyService_GetDeviceConnectionState())
 	cmd.AddCommand(newCmdAndroidMediaIAudioPolicyService_HandleDeviceConfigChange())
 	cmd.AddCommand(newCmdAndroidMediaIAudioPolicyService_SetPhoneState())
@@ -5875,6 +5999,148 @@ func newCmdAndroidMediaIAudioPolicyService_OnNewAudioModulesAvailable() *cobra.C
 	return cmd
 }
 
+func newCmdAndroidMediaIAudioPolicyService_SetDeviceConnectionState() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-device-connection-state",
+		Short: "Call SetDeviceConnectionState(state AudioPolicyDeviceState, port AudioPort, encodedFormat AudioFormatDescription)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.media.IAudioPolicyService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := media.NewAudioPolicyServiceProxy(svc)
+
+			flagStateRaw, err := cmd.Flags().GetInt32("state")
+			if err != nil {
+				return fmt.Errorf("reading flag state: %w", err)
+			}
+			flagState := media.AudioPolicyDeviceState(flagStateRaw)
+
+			var flagPort common.AudioPort
+			flagPort.Id, _ = cmd.Flags().GetInt32("port-id")
+			flagPort.Name, _ = cmd.Flags().GetString("port-name")
+			if _port_profiles, _ := cmd.Flags().GetString("port-profiles"); _port_profiles != "" {
+				if _err := json.Unmarshal([]byte(_port_profiles), &flagPort.Profiles); _err != nil {
+					return fmt.Errorf("invalid JSON for port-profiles: %w", _err)
+				}
+			}
+			_port_flags_tag, _ := cmd.Flags().GetInt32("port-flags-tag")
+			flagPort.Flags.Tag = common.AudioIoFlagsTag(_port_flags_tag)
+			flagPort.Flags.Input, _ = cmd.Flags().GetInt32("port-flags-input")
+			flagPort.Flags.Output, _ = cmd.Flags().GetInt32("port-flags-output")
+			if _port_extra_audio_descriptors, _ := cmd.Flags().GetString("port-extra-audio-descriptors"); _port_extra_audio_descriptors != "" {
+				if _err := json.Unmarshal([]byte(_port_extra_audio_descriptors), &flagPort.ExtraAudioDescriptors); _err != nil {
+					return fmt.Errorf("invalid JSON for port-extra-audio-descriptors: %w", _err)
+				}
+			}
+			if _port_gains, _ := cmd.Flags().GetString("port-gains"); _port_gains != "" {
+				if _err := json.Unmarshal([]byte(_port_gains), &flagPort.Gains); _err != nil {
+					return fmt.Errorf("invalid JSON for port-gains: %w", _err)
+				}
+			}
+			_port_ext_tag, _ := cmd.Flags().GetInt32("port-ext-tag")
+			flagPort.Ext.Tag = common.AudioPortExtTag(_port_ext_tag)
+			flagPort.Ext.Unspecified, _ = cmd.Flags().GetBool("port-ext-unspecified")
+			if _port_ext_device_device_type, _ := cmd.Flags().GetString("port-ext-device-device-type"); _port_ext_device_device_type != "" {
+				if _err := json.Unmarshal([]byte(_port_ext_device_device_type), &flagPort.Ext.Device.Device.Type); _err != nil {
+					return fmt.Errorf("invalid JSON for port-ext-device-device-type: %w", _err)
+				}
+			}
+			if _port_ext_device_device_address, _ := cmd.Flags().GetString("port-ext-device-device-address"); _port_ext_device_device_address != "" {
+				if _err := json.Unmarshal([]byte(_port_ext_device_device_address), &flagPort.Ext.Device.Device.Address); _err != nil {
+					return fmt.Errorf("invalid JSON for port-ext-device-device-address: %w", _err)
+				}
+			}
+			flagPort.Ext.Device.Flags, _ = cmd.Flags().GetInt32("port-ext-device-flags")
+			if _port_ext_device_encoded_formats, _ := cmd.Flags().GetString("port-ext-device-encoded-formats"); _port_ext_device_encoded_formats != "" {
+				if _err := json.Unmarshal([]byte(_port_ext_device_encoded_formats), &flagPort.Ext.Device.EncodedFormats); _err != nil {
+					return fmt.Errorf("invalid JSON for port-ext-device-encoded-formats: %w", _err)
+				}
+			}
+			flagPort.Ext.Device.EncapsulationModes, _ = cmd.Flags().GetInt32("port-ext-device-encapsulation-modes")
+			flagPort.Ext.Device.EncapsulationMetadataTypes, _ = cmd.Flags().GetInt32("port-ext-device-encapsulation-metadata-types")
+			flagPort.Ext.Mix.Handle, _ = cmd.Flags().GetInt32("port-ext-mix-handle")
+			_port_ext_mix_usecase_tag, _ := cmd.Flags().GetInt32("port-ext-mix-usecase-tag")
+			flagPort.Ext.Mix.Usecase.Tag = common.AudioPortMixExtUseCaseTag(_port_ext_mix_usecase_tag)
+			flagPort.Ext.Mix.Usecase.Unspecified, _ = cmd.Flags().GetBool("port-ext-mix-usecase-unspecified")
+			_port_ext_mix_usecase_stream, _ := cmd.Flags().GetInt32("port-ext-mix-usecase-stream")
+			flagPort.Ext.Mix.Usecase.Stream = common.AudioStreamType(_port_ext_mix_usecase_stream)
+			_port_ext_mix_usecase_source, _ := cmd.Flags().GetInt32("port-ext-mix-usecase-source")
+			flagPort.Ext.Mix.Usecase.Source = common.AudioSource(_port_ext_mix_usecase_source)
+			flagPort.Ext.Mix.MaxOpenStreamCount, _ = cmd.Flags().GetInt32("port-ext-mix-max-open-stream-count")
+			flagPort.Ext.Mix.MaxActiveStreamCount, _ = cmd.Flags().GetInt32("port-ext-mix-max-active-stream-count")
+			flagPort.Ext.Mix.RecommendedMuteDurationMs, _ = cmd.Flags().GetInt32("port-ext-mix-recommended-mute-duration-ms")
+			flagPort.Ext.Session, _ = cmd.Flags().GetInt32("port-ext-session")
+
+			var flagEncodedFormat common.AudioFormatDescription
+			_encodedFormat_type, _ := cmd.Flags().GetInt32("encodedFormat-type")
+			flagEncodedFormat.Type = common.AudioFormatType(_encodedFormat_type)
+			_encodedFormat_pcm, _ := cmd.Flags().GetInt32("encodedFormat-pcm")
+			flagEncodedFormat.Pcm = common.PcmType(_encodedFormat_pcm)
+			flagEncodedFormat.Encoding, _ = cmd.Flags().GetString("encodedFormat-encoding")
+
+			err = svcProxy.SetDeviceConnectionState(ctx, flagState, flagPort, flagEncodedFormat)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("state", 0, "state (AudioPolicyDeviceState enum)")
+	_ = cmd.MarkFlagRequired("state")
+	cmd.Flags().Int32("port-id", 0, "port.Id (int32)")
+	cmd.Flags().String("port-name", "", "port.Name (string)")
+	cmd.Flags().String("port-profiles", "", "port.Profiles (JSON)")
+	cmd.Flags().Int32("port-flags-tag", 0, "port-flags.Tag (enum)")
+	cmd.Flags().Int32("port-flags-input", 0, "port-flags.Input (int32)")
+	cmd.Flags().Int32("port-flags-output", 0, "port-flags.Output (int32)")
+	cmd.Flags().String("port-extra-audio-descriptors", "", "port.ExtraAudioDescriptors (JSON)")
+	cmd.Flags().String("port-gains", "", "port.Gains (JSON)")
+	cmd.Flags().Int32("port-ext-tag", 0, "port-ext.Tag (enum)")
+	cmd.Flags().Bool("port-ext-unspecified", false, "port-ext.Unspecified (bool)")
+	cmd.Flags().String("port-ext-device-device-type", "", "port-ext-device-device-type (JSON)")
+	cmd.Flags().String("port-ext-device-device-address", "", "port-ext-device-device-address (JSON)")
+	cmd.Flags().Int32("port-ext-device-flags", 0, "port-ext-device.Flags (int32)")
+	cmd.Flags().String("port-ext-device-encoded-formats", "", "port-ext-device.EncodedFormats (JSON)")
+	cmd.Flags().Int32("port-ext-device-encapsulation-modes", 0, "port-ext-device.EncapsulationModes (int32)")
+	cmd.Flags().Int32("port-ext-device-encapsulation-metadata-types", 0, "port-ext-device.EncapsulationMetadataTypes (int32)")
+	cmd.Flags().Int32("port-ext-mix-handle", 0, "port-ext-mix.Handle (int32)")
+	cmd.Flags().Int32("port-ext-mix-usecase-tag", 0, "port-ext-mix-usecase.Tag (enum)")
+	cmd.Flags().Bool("port-ext-mix-usecase-unspecified", false, "port-ext-mix-usecase.Unspecified (bool)")
+	cmd.Flags().Int32("port-ext-mix-usecase-stream", 0, "port-ext-mix-usecase.Stream (enum)")
+	cmd.Flags().Int32("port-ext-mix-usecase-source", 0, "port-ext-mix-usecase.Source (enum)")
+	cmd.Flags().Int32("port-ext-mix-max-open-stream-count", 0, "port-ext-mix.MaxOpenStreamCount (int32)")
+	cmd.Flags().Int32("port-ext-mix-max-active-stream-count", 0, "port-ext-mix.MaxActiveStreamCount (int32)")
+	cmd.Flags().Int32("port-ext-mix-recommended-mute-duration-ms", 0, "port-ext-mix.RecommendedMuteDurationMs (int32)")
+	cmd.Flags().Int32("port-ext-session", 0, "port-ext.Session (int32)")
+	cmd.Flags().Int32("encodedFormat-type", 0, "encodedFormat.Type (enum)")
+	cmd.Flags().Int32("encodedFormat-pcm", 0, "encodedFormat.Pcm (enum)")
+	cmd.Flags().String("encodedFormat-encoding", "", "encodedFormat.Encoding (string)")
+
+	return cmd
+}
+
 func newCmdAndroidMediaIAudioPolicyService_GetDeviceConnectionState() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "get-device-connection-state",
@@ -5905,6 +6171,8 @@ func newCmdAndroidMediaIAudioPolicyService_GetDeviceConnectionState() *cobra.Com
 			_device_type_type, _ := cmd.Flags().GetInt32("device-type-type")
 			flagDevice.Type.Type = common.AudioDeviceType(_device_type_type)
 			flagDevice.Type.Connection, _ = cmd.Flags().GetString("device-type-connection")
+			_device_address_tag, _ := cmd.Flags().GetInt32("device-address-tag")
+			flagDevice.Address.Tag = common.AudioDeviceAddressTag(_device_address_tag)
 			flagDevice.Address.Id, _ = cmd.Flags().GetString("device-address-id")
 			if _device_address_mac, _ := cmd.Flags().GetString("device-address-mac"); _device_address_mac != "" {
 				_decoded, _err := hex.DecodeString(_device_address_mac)
@@ -5954,6 +6222,7 @@ func newCmdAndroidMediaIAudioPolicyService_GetDeviceConnectionState() *cobra.Com
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 	cmd.Flags().Int32("device-type-type", 0, "device-type.Type (enum)")
 	cmd.Flags().String("device-type-connection", "", "device-type.Connection (string)")
+	cmd.Flags().Int32("device-address-tag", 0, "device-address.Tag (enum)")
 	cmd.Flags().String("device-address-id", "", "device-address.Id (string)")
 	cmd.Flags().String("device-address-mac", "", "device-address.Mac (hex bytes)")
 	cmd.Flags().String("device-address-ipv4", "", "device-address.Ipv4 (hex bytes)")
@@ -5993,6 +6262,8 @@ func newCmdAndroidMediaIAudioPolicyService_HandleDeviceConfigChange() *cobra.Com
 			_device_type_type, _ := cmd.Flags().GetInt32("device-type-type")
 			flagDevice.Type.Type = common.AudioDeviceType(_device_type_type)
 			flagDevice.Type.Connection, _ = cmd.Flags().GetString("device-type-connection")
+			_device_address_tag, _ := cmd.Flags().GetInt32("device-address-tag")
+			flagDevice.Address.Tag = common.AudioDeviceAddressTag(_device_address_tag)
 			flagDevice.Address.Id, _ = cmd.Flags().GetString("device-address-id")
 			if _device_address_mac, _ := cmd.Flags().GetString("device-address-mac"); _device_address_mac != "" {
 				_decoded, _err := hex.DecodeString(_device_address_mac)
@@ -6054,6 +6325,7 @@ func newCmdAndroidMediaIAudioPolicyService_HandleDeviceConfigChange() *cobra.Com
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 	cmd.Flags().Int32("device-type-type", 0, "device-type.Type (enum)")
 	cmd.Flags().String("device-type-connection", "", "device-type.Connection (string)")
+	cmd.Flags().Int32("device-address-tag", 0, "device-address.Tag (enum)")
 	cmd.Flags().String("device-address-id", "", "device-address.Id (string)")
 	cmd.Flags().String("device-address-mac", "", "device-address.Mac (hex bytes)")
 	cmd.Flags().String("device-address-ipv4", "", "device-address.Ipv4 (hex bytes)")
@@ -6313,7 +6585,17 @@ func newCmdAndroidMediaIAudioPolicyService_GetOutputForAttr() *cobra.Command {
 
 			svcProxy := media.NewAudioPolicyServiceProxy(svc)
 
-			var flagAttr media.AudioAttributes
+			var flagAttr common.AudioAttributes
+			_attr_content_type, _ := cmd.Flags().GetInt32("attr-content-type")
+			flagAttr.ContentType = common.AudioContentType(_attr_content_type)
+			_attr_usage, _ := cmd.Flags().GetInt32("attr-usage")
+			flagAttr.Usage = common.AudioUsage(_attr_usage)
+			_attr_source, _ := cmd.Flags().GetInt32("attr-source")
+			flagAttr.Source = common.AudioSource(_attr_source)
+			flagAttr.Flags, _ = cmd.Flags().GetInt32("attr-flags")
+			if _attr_tags, _ := cmd.Flags().GetString("attr-tags"); _attr_tags != "" {
+				flagAttr.Tags = strings.Split(_attr_tags, ",")
+			}
 
 			flagSession, err := cmd.Flags().GetInt32("session")
 			if err != nil {
@@ -6342,6 +6624,8 @@ func newCmdAndroidMediaIAudioPolicyService_GetOutputForAttr() *cobra.Command {
 
 			var flagConfig common.AudioConfig
 			flagConfig.Base.SampleRate, _ = cmd.Flags().GetInt32("config-base-sample-rate")
+			_config_base_channel_mask_tag, _ := cmd.Flags().GetInt32("config-base-channel-mask-tag")
+			flagConfig.Base.ChannelMask.Tag = common.AudioChannelLayoutTag(_config_base_channel_mask_tag)
 			flagConfig.Base.ChannelMask.None, _ = cmd.Flags().GetInt32("config-base-channel-mask-none")
 			flagConfig.Base.ChannelMask.Invalid, _ = cmd.Flags().GetInt32("config-base-channel-mask-invalid")
 			flagConfig.Base.ChannelMask.IndexMask, _ = cmd.Flags().GetInt32("config-base-channel-mask-index-mask")
@@ -6353,6 +6637,8 @@ func newCmdAndroidMediaIAudioPolicyService_GetOutputForAttr() *cobra.Command {
 			flagConfig.Base.Format.Pcm = common.PcmType(_config_base_format_pcm)
 			flagConfig.Base.Format.Encoding, _ = cmd.Flags().GetString("config-base-format-encoding")
 			flagConfig.OffloadInfo.Base.SampleRate, _ = cmd.Flags().GetInt32("config-offload-info-base-sample-rate")
+			_config_offload_info_base_channel_mask_tag, _ := cmd.Flags().GetInt32("config-offload-info-base-channel-mask-tag")
+			flagConfig.OffloadInfo.Base.ChannelMask.Tag = common.AudioChannelLayoutTag(_config_offload_info_base_channel_mask_tag)
 			flagConfig.OffloadInfo.Base.ChannelMask.None, _ = cmd.Flags().GetInt32("config-offload-info-base-channel-mask-none")
 			flagConfig.OffloadInfo.Base.ChannelMask.Invalid, _ = cmd.Flags().GetInt32("config-offload-info-base-channel-mask-invalid")
 			flagConfig.OffloadInfo.Base.ChannelMask.IndexMask, _ = cmd.Flags().GetInt32("config-offload-info-base-channel-mask-index-mask")
@@ -6402,6 +6688,11 @@ func newCmdAndroidMediaIAudioPolicyService_GetOutputForAttr() *cobra.Command {
 	}
 
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("attr-content-type", 0, "attr.ContentType (enum)")
+	cmd.Flags().Int32("attr-usage", 0, "attr.Usage (enum)")
+	cmd.Flags().Int32("attr-source", 0, "attr.Source (enum)")
+	cmd.Flags().Int32("attr-flags", 0, "attr.Flags (int32)")
+	cmd.Flags().String("attr-tags", "", "attr.Tags (comma-separated)")
 	cmd.Flags().Int32("session", 0, "session (int32)")
 	_ = cmd.MarkFlagRequired("session")
 	cmd.Flags().Int32("attributionSource-pid", 0, "attributionSource.Pid (int32)")
@@ -6413,6 +6704,7 @@ func newCmdAndroidMediaIAudioPolicyService_GetOutputForAttr() *cobra.Command {
 	cmd.Flags().String("attributionSource-renounced-permissions", "", "attributionSource.RenouncedPermissions (comma-separated)")
 	cmd.Flags().String("attributionSource-next", "", "attributionSource.Next (JSON)")
 	cmd.Flags().Int32("config-base-sample-rate", 0, "config-base.SampleRate (int32)")
+	cmd.Flags().Int32("config-base-channel-mask-tag", 0, "config-base-channel-mask.Tag (enum)")
 	cmd.Flags().Int32("config-base-channel-mask-none", 0, "config-base-channel-mask.None (int32)")
 	cmd.Flags().Int32("config-base-channel-mask-invalid", 0, "config-base-channel-mask.Invalid (int32)")
 	cmd.Flags().Int32("config-base-channel-mask-index-mask", 0, "config-base-channel-mask.IndexMask (int32)")
@@ -6422,6 +6714,7 @@ func newCmdAndroidMediaIAudioPolicyService_GetOutputForAttr() *cobra.Command {
 	cmd.Flags().Int32("config-base-format-pcm", 0, "config-base-format.Pcm (enum)")
 	cmd.Flags().String("config-base-format-encoding", "", "config-base-format.Encoding (string)")
 	cmd.Flags().Int32("config-offload-info-base-sample-rate", 0, "config-offload-info-base.SampleRate (int32)")
+	cmd.Flags().Int32("config-offload-info-base-channel-mask-tag", 0, "config-offload-info-base-channel-mask.Tag (enum)")
 	cmd.Flags().Int32("config-offload-info-base-channel-mask-none", 0, "config-offload-info-base-channel-mask.None (int32)")
 	cmd.Flags().Int32("config-offload-info-base-channel-mask-invalid", 0, "config-offload-info-base-channel-mask.Invalid (int32)")
 	cmd.Flags().Int32("config-offload-info-base-channel-mask-index-mask", 0, "config-offload-info-base-channel-mask.IndexMask (int32)")
@@ -6626,7 +6919,17 @@ func newCmdAndroidMediaIAudioPolicyService_GetInputForAttr() *cobra.Command {
 
 			svcProxy := media.NewAudioPolicyServiceProxy(svc)
 
-			var flagAttr media.AudioAttributes
+			var flagAttr common.AudioAttributes
+			_attr_content_type, _ := cmd.Flags().GetInt32("attr-content-type")
+			flagAttr.ContentType = common.AudioContentType(_attr_content_type)
+			_attr_usage, _ := cmd.Flags().GetInt32("attr-usage")
+			flagAttr.Usage = common.AudioUsage(_attr_usage)
+			_attr_source, _ := cmd.Flags().GetInt32("attr-source")
+			flagAttr.Source = common.AudioSource(_attr_source)
+			flagAttr.Flags, _ = cmd.Flags().GetInt32("attr-flags")
+			if _attr_tags, _ := cmd.Flags().GetString("attr-tags"); _attr_tags != "" {
+				flagAttr.Tags = strings.Split(_attr_tags, ",")
+			}
 
 			flagInput, err := cmd.Flags().GetInt32("input")
 			if err != nil {
@@ -6665,6 +6968,8 @@ func newCmdAndroidMediaIAudioPolicyService_GetInputForAttr() *cobra.Command {
 
 			var flagConfig common.AudioConfigBase
 			flagConfig.SampleRate, _ = cmd.Flags().GetInt32("config-sample-rate")
+			_config_channel_mask_tag, _ := cmd.Flags().GetInt32("config-channel-mask-tag")
+			flagConfig.ChannelMask.Tag = common.AudioChannelLayoutTag(_config_channel_mask_tag)
 			flagConfig.ChannelMask.None, _ = cmd.Flags().GetInt32("config-channel-mask-none")
 			flagConfig.ChannelMask.Invalid, _ = cmd.Flags().GetInt32("config-channel-mask-invalid")
 			flagConfig.ChannelMask.IndexMask, _ = cmd.Flags().GetInt32("config-channel-mask-index-mask")
@@ -6699,6 +7004,11 @@ func newCmdAndroidMediaIAudioPolicyService_GetInputForAttr() *cobra.Command {
 	}
 
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("attr-content-type", 0, "attr.ContentType (enum)")
+	cmd.Flags().Int32("attr-usage", 0, "attr.Usage (enum)")
+	cmd.Flags().Int32("attr-source", 0, "attr.Source (enum)")
+	cmd.Flags().Int32("attr-flags", 0, "attr.Flags (int32)")
+	cmd.Flags().String("attr-tags", "", "attr.Tags (comma-separated)")
 	cmd.Flags().Int32("input", 0, "input (int32)")
 	_ = cmd.MarkFlagRequired("input")
 	cmd.Flags().Int32("riid", 0, "riid (int32)")
@@ -6714,6 +7024,7 @@ func newCmdAndroidMediaIAudioPolicyService_GetInputForAttr() *cobra.Command {
 	cmd.Flags().String("attributionSource-renounced-permissions", "", "attributionSource.RenouncedPermissions (comma-separated)")
 	cmd.Flags().String("attributionSource-next", "", "attributionSource.Next (JSON)")
 	cmd.Flags().Int32("config-sample-rate", 0, "config.SampleRate (int32)")
+	cmd.Flags().Int32("config-channel-mask-tag", 0, "config-channel-mask.Tag (enum)")
 	cmd.Flags().Int32("config-channel-mask-none", 0, "config-channel-mask.None (int32)")
 	cmd.Flags().Int32("config-channel-mask-invalid", 0, "config-channel-mask.Invalid (int32)")
 	cmd.Flags().Int32("config-channel-mask-index-mask", 0, "config-channel-mask.IndexMask (int32)")
@@ -7094,7 +7405,17 @@ func newCmdAndroidMediaIAudioPolicyService_SetVolumeIndexForAttributes() *cobra.
 
 			svcProxy := media.NewAudioPolicyServiceProxy(svc)
 
-			var flagAttr media.AudioAttributes
+			var flagAttr common.AudioAttributes
+			_attr_content_type, _ := cmd.Flags().GetInt32("attr-content-type")
+			flagAttr.ContentType = common.AudioContentType(_attr_content_type)
+			_attr_usage, _ := cmd.Flags().GetInt32("attr-usage")
+			flagAttr.Usage = common.AudioUsage(_attr_usage)
+			_attr_source, _ := cmd.Flags().GetInt32("attr-source")
+			flagAttr.Source = common.AudioSource(_attr_source)
+			flagAttr.Flags, _ = cmd.Flags().GetInt32("attr-flags")
+			if _attr_tags, _ := cmd.Flags().GetString("attr-tags"); _attr_tags != "" {
+				flagAttr.Tags = strings.Split(_attr_tags, ",")
+			}
 
 			var flagDevice common.AudioDeviceDescription
 			_device_type, _ := cmd.Flags().GetInt32("device-type")
@@ -7119,6 +7440,11 @@ func newCmdAndroidMediaIAudioPolicyService_SetVolumeIndexForAttributes() *cobra.
 	}
 
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("attr-content-type", 0, "attr.ContentType (enum)")
+	cmd.Flags().Int32("attr-usage", 0, "attr.Usage (enum)")
+	cmd.Flags().Int32("attr-source", 0, "attr.Source (enum)")
+	cmd.Flags().Int32("attr-flags", 0, "attr.Flags (int32)")
+	cmd.Flags().String("attr-tags", "", "attr.Tags (comma-separated)")
 	cmd.Flags().Int32("device-type", 0, "device.Type (enum)")
 	cmd.Flags().String("device-connection", "", "device.Connection (string)")
 	cmd.Flags().Int32("index", 0, "index (int32)")
@@ -7153,7 +7479,17 @@ func newCmdAndroidMediaIAudioPolicyService_GetVolumeIndexForAttributes() *cobra.
 
 			svcProxy := media.NewAudioPolicyServiceProxy(svc)
 
-			var flagAttr media.AudioAttributes
+			var flagAttr common.AudioAttributes
+			_attr_content_type, _ := cmd.Flags().GetInt32("attr-content-type")
+			flagAttr.ContentType = common.AudioContentType(_attr_content_type)
+			_attr_usage, _ := cmd.Flags().GetInt32("attr-usage")
+			flagAttr.Usage = common.AudioUsage(_attr_usage)
+			_attr_source, _ := cmd.Flags().GetInt32("attr-source")
+			flagAttr.Source = common.AudioSource(_attr_source)
+			flagAttr.Flags, _ = cmd.Flags().GetInt32("attr-flags")
+			if _attr_tags, _ := cmd.Flags().GetString("attr-tags"); _attr_tags != "" {
+				flagAttr.Tags = strings.Split(_attr_tags, ",")
+			}
 
 			var flagDevice common.AudioDeviceDescription
 			_device_type, _ := cmd.Flags().GetInt32("device-type")
@@ -7173,6 +7509,11 @@ func newCmdAndroidMediaIAudioPolicyService_GetVolumeIndexForAttributes() *cobra.
 	}
 
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("attr-content-type", 0, "attr.ContentType (enum)")
+	cmd.Flags().Int32("attr-usage", 0, "attr.Usage (enum)")
+	cmd.Flags().Int32("attr-source", 0, "attr.Source (enum)")
+	cmd.Flags().Int32("attr-flags", 0, "attr.Flags (int32)")
+	cmd.Flags().String("attr-tags", "", "attr.Tags (comma-separated)")
 	cmd.Flags().Int32("device-type", 0, "device.Type (enum)")
 	cmd.Flags().String("device-connection", "", "device.Connection (string)")
 
@@ -7205,7 +7546,17 @@ func newCmdAndroidMediaIAudioPolicyService_GetMaxVolumeIndexForAttributes() *cob
 
 			svcProxy := media.NewAudioPolicyServiceProxy(svc)
 
-			var flagAttr media.AudioAttributes
+			var flagAttr common.AudioAttributes
+			_attr_content_type, _ := cmd.Flags().GetInt32("attr-content-type")
+			flagAttr.ContentType = common.AudioContentType(_attr_content_type)
+			_attr_usage, _ := cmd.Flags().GetInt32("attr-usage")
+			flagAttr.Usage = common.AudioUsage(_attr_usage)
+			_attr_source, _ := cmd.Flags().GetInt32("attr-source")
+			flagAttr.Source = common.AudioSource(_attr_source)
+			flagAttr.Flags, _ = cmd.Flags().GetInt32("attr-flags")
+			if _attr_tags, _ := cmd.Flags().GetString("attr-tags"); _attr_tags != "" {
+				flagAttr.Tags = strings.Split(_attr_tags, ",")
+			}
 
 			result, err := svcProxy.GetMaxVolumeIndexForAttributes(ctx, flagAttr)
 			if err != nil {
@@ -7220,6 +7571,11 @@ func newCmdAndroidMediaIAudioPolicyService_GetMaxVolumeIndexForAttributes() *cob
 	}
 
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("attr-content-type", 0, "attr.ContentType (enum)")
+	cmd.Flags().Int32("attr-usage", 0, "attr.Usage (enum)")
+	cmd.Flags().Int32("attr-source", 0, "attr.Source (enum)")
+	cmd.Flags().Int32("attr-flags", 0, "attr.Flags (int32)")
+	cmd.Flags().String("attr-tags", "", "attr.Tags (comma-separated)")
 
 	return cmd
 }
@@ -7250,7 +7606,17 @@ func newCmdAndroidMediaIAudioPolicyService_GetMinVolumeIndexForAttributes() *cob
 
 			svcProxy := media.NewAudioPolicyServiceProxy(svc)
 
-			var flagAttr media.AudioAttributes
+			var flagAttr common.AudioAttributes
+			_attr_content_type, _ := cmd.Flags().GetInt32("attr-content-type")
+			flagAttr.ContentType = common.AudioContentType(_attr_content_type)
+			_attr_usage, _ := cmd.Flags().GetInt32("attr-usage")
+			flagAttr.Usage = common.AudioUsage(_attr_usage)
+			_attr_source, _ := cmd.Flags().GetInt32("attr-source")
+			flagAttr.Source = common.AudioSource(_attr_source)
+			flagAttr.Flags, _ = cmd.Flags().GetInt32("attr-flags")
+			if _attr_tags, _ := cmd.Flags().GetString("attr-tags"); _attr_tags != "" {
+				flagAttr.Tags = strings.Split(_attr_tags, ",")
+			}
 
 			result, err := svcProxy.GetMinVolumeIndexForAttributes(ctx, flagAttr)
 			if err != nil {
@@ -7265,6 +7631,11 @@ func newCmdAndroidMediaIAudioPolicyService_GetMinVolumeIndexForAttributes() *cob
 	}
 
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("attr-content-type", 0, "attr.ContentType (enum)")
+	cmd.Flags().Int32("attr-usage", 0, "attr.Usage (enum)")
+	cmd.Flags().Int32("attr-source", 0, "attr.Source (enum)")
+	cmd.Flags().Int32("attr-flags", 0, "attr.Flags (int32)")
+	cmd.Flags().String("attr-tags", "", "attr.Tags (comma-separated)")
 
 	return cmd
 }
@@ -7346,7 +7717,17 @@ func newCmdAndroidMediaIAudioPolicyService_GetDevicesForAttributes() *cobra.Comm
 
 			svcProxy := media.NewAudioPolicyServiceProxy(svc)
 
-			var flagAttr media.AudioAttributes
+			var flagAttr common.AudioAttributes
+			_attr_content_type, _ := cmd.Flags().GetInt32("attr-content-type")
+			flagAttr.ContentType = common.AudioContentType(_attr_content_type)
+			_attr_usage, _ := cmd.Flags().GetInt32("attr-usage")
+			flagAttr.Usage = common.AudioUsage(_attr_usage)
+			_attr_source, _ := cmd.Flags().GetInt32("attr-source")
+			flagAttr.Source = common.AudioSource(_attr_source)
+			flagAttr.Flags, _ = cmd.Flags().GetInt32("attr-flags")
+			if _attr_tags, _ := cmd.Flags().GetString("attr-tags"); _attr_tags != "" {
+				flagAttr.Tags = strings.Split(_attr_tags, ",")
+			}
 
 			flagForVolume, err := cmd.Flags().GetBool("forVolume")
 			if err != nil {
@@ -7366,6 +7747,11 @@ func newCmdAndroidMediaIAudioPolicyService_GetDevicesForAttributes() *cobra.Comm
 	}
 
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("attr-content-type", 0, "attr.ContentType (enum)")
+	cmd.Flags().Int32("attr-usage", 0, "attr.Usage (enum)")
+	cmd.Flags().Int32("attr-source", 0, "attr.Source (enum)")
+	cmd.Flags().Int32("attr-flags", 0, "attr.Flags (int32)")
+	cmd.Flags().String("attr-tags", "", "attr.Tags (comma-separated)")
 	cmd.Flags().Bool("forVolume", false, "forVolume (bool)")
 	_ = cmd.MarkFlagRequired("forVolume")
 
@@ -8402,6 +8788,8 @@ func newCmdAndroidMediaIAudioPolicyService_GetOffloadSupport() *cobra.Command {
 
 			var flagInfo common.AudioOffloadInfo
 			flagInfo.Base.SampleRate, _ = cmd.Flags().GetInt32("info-base-sample-rate")
+			_info_base_channel_mask_tag, _ := cmd.Flags().GetInt32("info-base-channel-mask-tag")
+			flagInfo.Base.ChannelMask.Tag = common.AudioChannelLayoutTag(_info_base_channel_mask_tag)
 			flagInfo.Base.ChannelMask.None, _ = cmd.Flags().GetInt32("info-base-channel-mask-none")
 			flagInfo.Base.ChannelMask.Invalid, _ = cmd.Flags().GetInt32("info-base-channel-mask-invalid")
 			flagInfo.Base.ChannelMask.IndexMask, _ = cmd.Flags().GetInt32("info-base-channel-mask-index-mask")
@@ -8441,6 +8829,7 @@ func newCmdAndroidMediaIAudioPolicyService_GetOffloadSupport() *cobra.Command {
 
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 	cmd.Flags().Int32("info-base-sample-rate", 0, "info-base.SampleRate (int32)")
+	cmd.Flags().Int32("info-base-channel-mask-tag", 0, "info-base-channel-mask.Tag (enum)")
 	cmd.Flags().Int32("info-base-channel-mask-none", 0, "info-base-channel-mask.None (int32)")
 	cmd.Flags().Int32("info-base-channel-mask-invalid", 0, "info-base-channel-mask.Invalid (int32)")
 	cmd.Flags().Int32("info-base-channel-mask-index-mask", 0, "info-base-channel-mask.IndexMask (int32)")
@@ -8492,6 +8881,8 @@ func newCmdAndroidMediaIAudioPolicyService_IsDirectOutputSupported() *cobra.Comm
 
 			var flagConfig common.AudioConfigBase
 			flagConfig.SampleRate, _ = cmd.Flags().GetInt32("config-sample-rate")
+			_config_channel_mask_tag, _ := cmd.Flags().GetInt32("config-channel-mask-tag")
+			flagConfig.ChannelMask.Tag = common.AudioChannelLayoutTag(_config_channel_mask_tag)
 			flagConfig.ChannelMask.None, _ = cmd.Flags().GetInt32("config-channel-mask-none")
 			flagConfig.ChannelMask.Invalid, _ = cmd.Flags().GetInt32("config-channel-mask-invalid")
 			flagConfig.ChannelMask.IndexMask, _ = cmd.Flags().GetInt32("config-channel-mask-index-mask")
@@ -8503,7 +8894,17 @@ func newCmdAndroidMediaIAudioPolicyService_IsDirectOutputSupported() *cobra.Comm
 			flagConfig.Format.Pcm = common.PcmType(_config_format_pcm)
 			flagConfig.Format.Encoding, _ = cmd.Flags().GetString("config-format-encoding")
 
-			var flagAttributes media.AudioAttributes
+			var flagAttributes common.AudioAttributes
+			_attributes_content_type, _ := cmd.Flags().GetInt32("attributes-content-type")
+			flagAttributes.ContentType = common.AudioContentType(_attributes_content_type)
+			_attributes_usage, _ := cmd.Flags().GetInt32("attributes-usage")
+			flagAttributes.Usage = common.AudioUsage(_attributes_usage)
+			_attributes_source, _ := cmd.Flags().GetInt32("attributes-source")
+			flagAttributes.Source = common.AudioSource(_attributes_source)
+			flagAttributes.Flags, _ = cmd.Flags().GetInt32("attributes-flags")
+			if _attributes_tags, _ := cmd.Flags().GetString("attributes-tags"); _attributes_tags != "" {
+				flagAttributes.Tags = strings.Split(_attributes_tags, ",")
+			}
 
 			result, err := svcProxy.IsDirectOutputSupported(ctx, flagConfig, flagAttributes)
 			if err != nil {
@@ -8519,6 +8920,7 @@ func newCmdAndroidMediaIAudioPolicyService_IsDirectOutputSupported() *cobra.Comm
 
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 	cmd.Flags().Int32("config-sample-rate", 0, "config.SampleRate (int32)")
+	cmd.Flags().Int32("config-channel-mask-tag", 0, "config-channel-mask.Tag (enum)")
 	cmd.Flags().Int32("config-channel-mask-none", 0, "config-channel-mask.None (int32)")
 	cmd.Flags().Int32("config-channel-mask-invalid", 0, "config-channel-mask.Invalid (int32)")
 	cmd.Flags().Int32("config-channel-mask-index-mask", 0, "config-channel-mask.IndexMask (int32)")
@@ -8527,6 +8929,11 @@ func newCmdAndroidMediaIAudioPolicyService_IsDirectOutputSupported() *cobra.Comm
 	cmd.Flags().Int32("config-format-type", 0, "config-format.Type (enum)")
 	cmd.Flags().Int32("config-format-pcm", 0, "config-format.Pcm (enum)")
 	cmd.Flags().String("config-format-encoding", "", "config-format.Encoding (string)")
+	cmd.Flags().Int32("attributes-content-type", 0, "attributes.ContentType (enum)")
+	cmd.Flags().Int32("attributes-usage", 0, "attributes.Usage (enum)")
+	cmd.Flags().Int32("attributes-source", 0, "attributes.Source (enum)")
+	cmd.Flags().Int32("attributes-flags", 0, "attributes.Flags (int32)")
+	cmd.Flags().String("attributes-tags", "", "attributes.Tags (comma-separated)")
 
 	return cmd
 }
@@ -8890,6 +9297,8 @@ func newCmdAndroidMediaIAudioPolicyService_SetAudioPortConfig() *cobra.Command {
 			flagConfig.Hal.Id, _ = cmd.Flags().GetInt32("config-hal-id")
 			flagConfig.Hal.PortId, _ = cmd.Flags().GetInt32("config-hal-port-id")
 			flagConfig.Hal.SampleRate.Value, _ = cmd.Flags().GetInt32("config-hal-sample-rate-value")
+			_config_hal_channel_mask_tag, _ := cmd.Flags().GetInt32("config-hal-channel-mask-tag")
+			flagConfig.Hal.ChannelMask.Tag = common.AudioChannelLayoutTag(_config_hal_channel_mask_tag)
 			flagConfig.Hal.ChannelMask.None, _ = cmd.Flags().GetInt32("config-hal-channel-mask-none")
 			flagConfig.Hal.ChannelMask.Invalid, _ = cmd.Flags().GetInt32("config-hal-channel-mask-invalid")
 			flagConfig.Hal.ChannelMask.IndexMask, _ = cmd.Flags().GetInt32("config-hal-channel-mask-index-mask")
@@ -8902,6 +9311,8 @@ func newCmdAndroidMediaIAudioPolicyService_SetAudioPortConfig() *cobra.Command {
 			flagConfig.Hal.Format.Encoding, _ = cmd.Flags().GetString("config-hal-format-encoding")
 			flagConfig.Hal.Gain.Index, _ = cmd.Flags().GetInt32("config-hal-gain-index")
 			flagConfig.Hal.Gain.Mode, _ = cmd.Flags().GetInt32("config-hal-gain-mode")
+			_config_hal_gain_channel_mask_tag, _ := cmd.Flags().GetInt32("config-hal-gain-channel-mask-tag")
+			flagConfig.Hal.Gain.ChannelMask.Tag = common.AudioChannelLayoutTag(_config_hal_gain_channel_mask_tag)
 			flagConfig.Hal.Gain.ChannelMask.None, _ = cmd.Flags().GetInt32("config-hal-gain-channel-mask-none")
 			flagConfig.Hal.Gain.ChannelMask.Invalid, _ = cmd.Flags().GetInt32("config-hal-gain-channel-mask-invalid")
 			flagConfig.Hal.Gain.ChannelMask.IndexMask, _ = cmd.Flags().GetInt32("config-hal-gain-channel-mask-index-mask")
@@ -8917,8 +9328,12 @@ func newCmdAndroidMediaIAudioPolicyService_SetAudioPortConfig() *cobra.Command {
 				}
 			}
 			flagConfig.Hal.Gain.RampDurationMs, _ = cmd.Flags().GetInt32("config-hal-gain-ramp-duration-ms")
+			_config_hal_flags_tag, _ := cmd.Flags().GetInt32("config-hal-flags-tag")
+			flagConfig.Hal.Flags.Tag = common.AudioIoFlagsTag(_config_hal_flags_tag)
 			flagConfig.Hal.Flags.Input, _ = cmd.Flags().GetInt32("config-hal-flags-input")
 			flagConfig.Hal.Flags.Output, _ = cmd.Flags().GetInt32("config-hal-flags-output")
+			_config_hal_ext_tag, _ := cmd.Flags().GetInt32("config-hal-ext-tag")
+			flagConfig.Hal.Ext.Tag = common.AudioPortExtTag(_config_hal_ext_tag)
 			flagConfig.Hal.Ext.Unspecified, _ = cmd.Flags().GetBool("config-hal-ext-unspecified")
 			if _config_hal_ext_device_device, _ := cmd.Flags().GetString("config-hal-ext-device-device"); _config_hal_ext_device_device != "" {
 				if _err := json.Unmarshal([]byte(_config_hal_ext_device_device), &flagConfig.Hal.Ext.Device.Device); _err != nil {
@@ -8947,6 +9362,8 @@ func newCmdAndroidMediaIAudioPolicyService_SetAudioPortConfig() *cobra.Command {
 			flagConfig.Sys.Role = media.AudioPortRole(_config_sys_role)
 			_config_sys_type, _ := cmd.Flags().GetInt32("config-sys-type")
 			flagConfig.Sys.Type = media.AudioPortType(_config_sys_type)
+			_config_sys_ext_tag, _ := cmd.Flags().GetInt32("config-sys-ext-tag")
+			flagConfig.Sys.Ext.Tag = media.AudioPortExtSysTag(_config_sys_ext_tag)
 			flagConfig.Sys.Ext.Unspecified, _ = cmd.Flags().GetBool("config-sys-ext-unspecified")
 			flagConfig.Sys.Ext.Device.HwModule, _ = cmd.Flags().GetInt32("config-sys-ext-device-hw-module")
 			flagConfig.Sys.Ext.Mix.HwModule, _ = cmd.Flags().GetInt32("config-sys-ext-mix-hw-module")
@@ -8968,6 +9385,7 @@ func newCmdAndroidMediaIAudioPolicyService_SetAudioPortConfig() *cobra.Command {
 	cmd.Flags().Int32("config-hal-id", 0, "config-hal.Id (int32)")
 	cmd.Flags().Int32("config-hal-port-id", 0, "config-hal.PortId (int32)")
 	cmd.Flags().Int32("config-hal-sample-rate-value", 0, "config-hal-sample-rate.Value (int32)")
+	cmd.Flags().Int32("config-hal-channel-mask-tag", 0, "config-hal-channel-mask.Tag (enum)")
 	cmd.Flags().Int32("config-hal-channel-mask-none", 0, "config-hal-channel-mask.None (int32)")
 	cmd.Flags().Int32("config-hal-channel-mask-invalid", 0, "config-hal-channel-mask.Invalid (int32)")
 	cmd.Flags().Int32("config-hal-channel-mask-index-mask", 0, "config-hal-channel-mask.IndexMask (int32)")
@@ -8978,6 +9396,7 @@ func newCmdAndroidMediaIAudioPolicyService_SetAudioPortConfig() *cobra.Command {
 	cmd.Flags().String("config-hal-format-encoding", "", "config-hal-format.Encoding (string)")
 	cmd.Flags().Int32("config-hal-gain-index", 0, "config-hal-gain.Index (int32)")
 	cmd.Flags().Int32("config-hal-gain-mode", 0, "config-hal-gain.Mode (int32)")
+	cmd.Flags().Int32("config-hal-gain-channel-mask-tag", 0, "config-hal-gain-channel-mask.Tag (enum)")
 	cmd.Flags().Int32("config-hal-gain-channel-mask-none", 0, "config-hal-gain-channel-mask.None (int32)")
 	cmd.Flags().Int32("config-hal-gain-channel-mask-invalid", 0, "config-hal-gain-channel-mask.Invalid (int32)")
 	cmd.Flags().Int32("config-hal-gain-channel-mask-index-mask", 0, "config-hal-gain-channel-mask.IndexMask (int32)")
@@ -8985,8 +9404,10 @@ func newCmdAndroidMediaIAudioPolicyService_SetAudioPortConfig() *cobra.Command {
 	cmd.Flags().Int32("config-hal-gain-channel-mask-voice-mask", 0, "config-hal-gain-channel-mask.VoiceMask (int32)")
 	cmd.Flags().String("config-hal-gain-values", "", "config-hal-gain.Values (comma-separated int32)")
 	cmd.Flags().Int32("config-hal-gain-ramp-duration-ms", 0, "config-hal-gain.RampDurationMs (int32)")
+	cmd.Flags().Int32("config-hal-flags-tag", 0, "config-hal-flags.Tag (enum)")
 	cmd.Flags().Int32("config-hal-flags-input", 0, "config-hal-flags.Input (int32)")
 	cmd.Flags().Int32("config-hal-flags-output", 0, "config-hal-flags.Output (int32)")
+	cmd.Flags().Int32("config-hal-ext-tag", 0, "config-hal-ext.Tag (enum)")
 	cmd.Flags().Bool("config-hal-ext-unspecified", false, "config-hal-ext.Unspecified (bool)")
 	cmd.Flags().String("config-hal-ext-device-device", "", "config-hal-ext-device-device (JSON)")
 	cmd.Flags().Int32("config-hal-ext-device-flags", 0, "config-hal-ext-device.Flags (int32)")
@@ -9001,6 +9422,7 @@ func newCmdAndroidMediaIAudioPolicyService_SetAudioPortConfig() *cobra.Command {
 	cmd.Flags().Int32("config-hal-ext-session", 0, "config-hal-ext.Session (int32)")
 	cmd.Flags().Int32("config-sys-role", 0, "config-sys.Role (enum)")
 	cmd.Flags().Int32("config-sys-type", 0, "config-sys.Type (enum)")
+	cmd.Flags().Int32("config-sys-ext-tag", 0, "config-sys-ext.Tag (enum)")
 	cmd.Flags().Bool("config-sys-ext-unspecified", false, "config-sys-ext.Unspecified (bool)")
 	cmd.Flags().Int32("config-sys-ext-device-hw-module", 0, "config-sys-ext-device.HwModule (int32)")
 	cmd.Flags().Int32("config-sys-ext-mix-hw-module", 0, "config-sys-ext-mix.HwModule (int32)")
@@ -9704,6 +10126,8 @@ func newCmdAndroidMediaIAudioPolicyService_StartAudioSource() *cobra.Command {
 			flagSource.Hal.Id, _ = cmd.Flags().GetInt32("source-hal-id")
 			flagSource.Hal.PortId, _ = cmd.Flags().GetInt32("source-hal-port-id")
 			flagSource.Hal.SampleRate.Value, _ = cmd.Flags().GetInt32("source-hal-sample-rate-value")
+			_source_hal_channel_mask_tag, _ := cmd.Flags().GetInt32("source-hal-channel-mask-tag")
+			flagSource.Hal.ChannelMask.Tag = common.AudioChannelLayoutTag(_source_hal_channel_mask_tag)
 			flagSource.Hal.ChannelMask.None, _ = cmd.Flags().GetInt32("source-hal-channel-mask-none")
 			flagSource.Hal.ChannelMask.Invalid, _ = cmd.Flags().GetInt32("source-hal-channel-mask-invalid")
 			flagSource.Hal.ChannelMask.IndexMask, _ = cmd.Flags().GetInt32("source-hal-channel-mask-index-mask")
@@ -9716,6 +10140,8 @@ func newCmdAndroidMediaIAudioPolicyService_StartAudioSource() *cobra.Command {
 			flagSource.Hal.Format.Encoding, _ = cmd.Flags().GetString("source-hal-format-encoding")
 			flagSource.Hal.Gain.Index, _ = cmd.Flags().GetInt32("source-hal-gain-index")
 			flagSource.Hal.Gain.Mode, _ = cmd.Flags().GetInt32("source-hal-gain-mode")
+			_source_hal_gain_channel_mask_tag, _ := cmd.Flags().GetInt32("source-hal-gain-channel-mask-tag")
+			flagSource.Hal.Gain.ChannelMask.Tag = common.AudioChannelLayoutTag(_source_hal_gain_channel_mask_tag)
 			flagSource.Hal.Gain.ChannelMask.None, _ = cmd.Flags().GetInt32("source-hal-gain-channel-mask-none")
 			flagSource.Hal.Gain.ChannelMask.Invalid, _ = cmd.Flags().GetInt32("source-hal-gain-channel-mask-invalid")
 			flagSource.Hal.Gain.ChannelMask.IndexMask, _ = cmd.Flags().GetInt32("source-hal-gain-channel-mask-index-mask")
@@ -9731,8 +10157,12 @@ func newCmdAndroidMediaIAudioPolicyService_StartAudioSource() *cobra.Command {
 				}
 			}
 			flagSource.Hal.Gain.RampDurationMs, _ = cmd.Flags().GetInt32("source-hal-gain-ramp-duration-ms")
+			_source_hal_flags_tag, _ := cmd.Flags().GetInt32("source-hal-flags-tag")
+			flagSource.Hal.Flags.Tag = common.AudioIoFlagsTag(_source_hal_flags_tag)
 			flagSource.Hal.Flags.Input, _ = cmd.Flags().GetInt32("source-hal-flags-input")
 			flagSource.Hal.Flags.Output, _ = cmd.Flags().GetInt32("source-hal-flags-output")
+			_source_hal_ext_tag, _ := cmd.Flags().GetInt32("source-hal-ext-tag")
+			flagSource.Hal.Ext.Tag = common.AudioPortExtTag(_source_hal_ext_tag)
 			flagSource.Hal.Ext.Unspecified, _ = cmd.Flags().GetBool("source-hal-ext-unspecified")
 			if _source_hal_ext_device_device, _ := cmd.Flags().GetString("source-hal-ext-device-device"); _source_hal_ext_device_device != "" {
 				if _err := json.Unmarshal([]byte(_source_hal_ext_device_device), &flagSource.Hal.Ext.Device.Device); _err != nil {
@@ -9761,12 +10191,24 @@ func newCmdAndroidMediaIAudioPolicyService_StartAudioSource() *cobra.Command {
 			flagSource.Sys.Role = media.AudioPortRole(_source_sys_role)
 			_source_sys_type, _ := cmd.Flags().GetInt32("source-sys-type")
 			flagSource.Sys.Type = media.AudioPortType(_source_sys_type)
+			_source_sys_ext_tag, _ := cmd.Flags().GetInt32("source-sys-ext-tag")
+			flagSource.Sys.Ext.Tag = media.AudioPortExtSysTag(_source_sys_ext_tag)
 			flagSource.Sys.Ext.Unspecified, _ = cmd.Flags().GetBool("source-sys-ext-unspecified")
 			flagSource.Sys.Ext.Device.HwModule, _ = cmd.Flags().GetInt32("source-sys-ext-device-hw-module")
 			flagSource.Sys.Ext.Mix.HwModule, _ = cmd.Flags().GetInt32("source-sys-ext-mix-hw-module")
 			flagSource.Sys.Ext.Session, _ = cmd.Flags().GetInt32("source-sys-ext-session")
 
-			var flagAttributes media.AudioAttributes
+			var flagAttributes common.AudioAttributes
+			_attributes_content_type, _ := cmd.Flags().GetInt32("attributes-content-type")
+			flagAttributes.ContentType = common.AudioContentType(_attributes_content_type)
+			_attributes_usage, _ := cmd.Flags().GetInt32("attributes-usage")
+			flagAttributes.Usage = common.AudioUsage(_attributes_usage)
+			_attributes_source, _ := cmd.Flags().GetInt32("attributes-source")
+			flagAttributes.Source = common.AudioSource(_attributes_source)
+			flagAttributes.Flags, _ = cmd.Flags().GetInt32("attributes-flags")
+			if _attributes_tags, _ := cmd.Flags().GetString("attributes-tags"); _attributes_tags != "" {
+				flagAttributes.Tags = strings.Split(_attributes_tags, ",")
+			}
 
 			result, err := svcProxy.StartAudioSource(ctx, flagSource, flagAttributes)
 			if err != nil {
@@ -9784,6 +10226,7 @@ func newCmdAndroidMediaIAudioPolicyService_StartAudioSource() *cobra.Command {
 	cmd.Flags().Int32("source-hal-id", 0, "source-hal.Id (int32)")
 	cmd.Flags().Int32("source-hal-port-id", 0, "source-hal.PortId (int32)")
 	cmd.Flags().Int32("source-hal-sample-rate-value", 0, "source-hal-sample-rate.Value (int32)")
+	cmd.Flags().Int32("source-hal-channel-mask-tag", 0, "source-hal-channel-mask.Tag (enum)")
 	cmd.Flags().Int32("source-hal-channel-mask-none", 0, "source-hal-channel-mask.None (int32)")
 	cmd.Flags().Int32("source-hal-channel-mask-invalid", 0, "source-hal-channel-mask.Invalid (int32)")
 	cmd.Flags().Int32("source-hal-channel-mask-index-mask", 0, "source-hal-channel-mask.IndexMask (int32)")
@@ -9794,6 +10237,7 @@ func newCmdAndroidMediaIAudioPolicyService_StartAudioSource() *cobra.Command {
 	cmd.Flags().String("source-hal-format-encoding", "", "source-hal-format.Encoding (string)")
 	cmd.Flags().Int32("source-hal-gain-index", 0, "source-hal-gain.Index (int32)")
 	cmd.Flags().Int32("source-hal-gain-mode", 0, "source-hal-gain.Mode (int32)")
+	cmd.Flags().Int32("source-hal-gain-channel-mask-tag", 0, "source-hal-gain-channel-mask.Tag (enum)")
 	cmd.Flags().Int32("source-hal-gain-channel-mask-none", 0, "source-hal-gain-channel-mask.None (int32)")
 	cmd.Flags().Int32("source-hal-gain-channel-mask-invalid", 0, "source-hal-gain-channel-mask.Invalid (int32)")
 	cmd.Flags().Int32("source-hal-gain-channel-mask-index-mask", 0, "source-hal-gain-channel-mask.IndexMask (int32)")
@@ -9801,8 +10245,10 @@ func newCmdAndroidMediaIAudioPolicyService_StartAudioSource() *cobra.Command {
 	cmd.Flags().Int32("source-hal-gain-channel-mask-voice-mask", 0, "source-hal-gain-channel-mask.VoiceMask (int32)")
 	cmd.Flags().String("source-hal-gain-values", "", "source-hal-gain.Values (comma-separated int32)")
 	cmd.Flags().Int32("source-hal-gain-ramp-duration-ms", 0, "source-hal-gain.RampDurationMs (int32)")
+	cmd.Flags().Int32("source-hal-flags-tag", 0, "source-hal-flags.Tag (enum)")
 	cmd.Flags().Int32("source-hal-flags-input", 0, "source-hal-flags.Input (int32)")
 	cmd.Flags().Int32("source-hal-flags-output", 0, "source-hal-flags.Output (int32)")
+	cmd.Flags().Int32("source-hal-ext-tag", 0, "source-hal-ext.Tag (enum)")
 	cmd.Flags().Bool("source-hal-ext-unspecified", false, "source-hal-ext.Unspecified (bool)")
 	cmd.Flags().String("source-hal-ext-device-device", "", "source-hal-ext-device-device (JSON)")
 	cmd.Flags().Int32("source-hal-ext-device-flags", 0, "source-hal-ext-device.Flags (int32)")
@@ -9817,10 +10263,16 @@ func newCmdAndroidMediaIAudioPolicyService_StartAudioSource() *cobra.Command {
 	cmd.Flags().Int32("source-hal-ext-session", 0, "source-hal-ext.Session (int32)")
 	cmd.Flags().Int32("source-sys-role", 0, "source-sys.Role (enum)")
 	cmd.Flags().Int32("source-sys-type", 0, "source-sys.Type (enum)")
+	cmd.Flags().Int32("source-sys-ext-tag", 0, "source-sys-ext.Tag (enum)")
 	cmd.Flags().Bool("source-sys-ext-unspecified", false, "source-sys-ext.Unspecified (bool)")
 	cmd.Flags().Int32("source-sys-ext-device-hw-module", 0, "source-sys-ext-device.HwModule (int32)")
 	cmd.Flags().Int32("source-sys-ext-mix-hw-module", 0, "source-sys-ext-mix.HwModule (int32)")
 	cmd.Flags().Int32("source-sys-ext-session", 0, "source-sys-ext.Session (int32)")
+	cmd.Flags().Int32("attributes-content-type", 0, "attributes.ContentType (enum)")
+	cmd.Flags().Int32("attributes-usage", 0, "attributes.Usage (enum)")
+	cmd.Flags().Int32("attributes-source", 0, "attributes.Source (enum)")
+	cmd.Flags().Int32("attributes-flags", 0, "attributes.Flags (int32)")
+	cmd.Flags().String("attributes-tags", "", "attributes.Tags (comma-separated)")
 
 	return cmd
 }
@@ -10675,7 +11127,17 @@ func newCmdAndroidMediaIAudioPolicyService_GetProductStrategyFromAudioAttributes
 
 			svcProxy := media.NewAudioPolicyServiceProxy(svc)
 
-			var flagAa media.AudioAttributes
+			var flagAa common.AudioAttributes
+			_aa_content_type, _ := cmd.Flags().GetInt32("aa-content-type")
+			flagAa.ContentType = common.AudioContentType(_aa_content_type)
+			_aa_usage, _ := cmd.Flags().GetInt32("aa-usage")
+			flagAa.Usage = common.AudioUsage(_aa_usage)
+			_aa_source, _ := cmd.Flags().GetInt32("aa-source")
+			flagAa.Source = common.AudioSource(_aa_source)
+			flagAa.Flags, _ = cmd.Flags().GetInt32("aa-flags")
+			if _aa_tags, _ := cmd.Flags().GetString("aa-tags"); _aa_tags != "" {
+				flagAa.Tags = strings.Split(_aa_tags, ",")
+			}
 
 			flagFallbackOnDefault, err := cmd.Flags().GetBool("fallbackOnDefault")
 			if err != nil {
@@ -10695,6 +11157,11 @@ func newCmdAndroidMediaIAudioPolicyService_GetProductStrategyFromAudioAttributes
 	}
 
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("aa-content-type", 0, "aa.ContentType (enum)")
+	cmd.Flags().Int32("aa-usage", 0, "aa.Usage (enum)")
+	cmd.Flags().Int32("aa-source", 0, "aa.Source (enum)")
+	cmd.Flags().Int32("aa-flags", 0, "aa.Flags (int32)")
+	cmd.Flags().String("aa-tags", "", "aa.Tags (comma-separated)")
 	cmd.Flags().Bool("fallbackOnDefault", false, "fallbackOnDefault (bool)")
 	_ = cmd.MarkFlagRequired("fallbackOnDefault")
 
@@ -10770,7 +11237,17 @@ func newCmdAndroidMediaIAudioPolicyService_GetVolumeGroupFromAudioAttributes() *
 
 			svcProxy := media.NewAudioPolicyServiceProxy(svc)
 
-			var flagAa media.AudioAttributes
+			var flagAa common.AudioAttributes
+			_aa_content_type, _ := cmd.Flags().GetInt32("aa-content-type")
+			flagAa.ContentType = common.AudioContentType(_aa_content_type)
+			_aa_usage, _ := cmd.Flags().GetInt32("aa-usage")
+			flagAa.Usage = common.AudioUsage(_aa_usage)
+			_aa_source, _ := cmd.Flags().GetInt32("aa-source")
+			flagAa.Source = common.AudioSource(_aa_source)
+			flagAa.Flags, _ = cmd.Flags().GetInt32("aa-flags")
+			if _aa_tags, _ := cmd.Flags().GetString("aa-tags"); _aa_tags != "" {
+				flagAa.Tags = strings.Split(_aa_tags, ",")
+			}
 
 			flagFallbackOnDefault, err := cmd.Flags().GetBool("fallbackOnDefault")
 			if err != nil {
@@ -10790,6 +11267,11 @@ func newCmdAndroidMediaIAudioPolicyService_GetVolumeGroupFromAudioAttributes() *
 	}
 
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("aa-content-type", 0, "aa.ContentType (enum)")
+	cmd.Flags().Int32("aa-usage", 0, "aa.Usage (enum)")
+	cmd.Flags().Int32("aa-source", 0, "aa.Source (enum)")
+	cmd.Flags().Int32("aa-flags", 0, "aa.Flags (int32)")
+	cmd.Flags().String("aa-tags", "", "aa.Tags (comma-separated)")
 	cmd.Flags().Bool("fallbackOnDefault", false, "fallbackOnDefault (bool)")
 	_ = cmd.MarkFlagRequired("fallbackOnDefault")
 
@@ -11617,11 +12099,23 @@ func newCmdAndroidMediaIAudioPolicyService_CanBeSpatialized() *cobra.Command {
 
 			svcProxy := media.NewAudioPolicyServiceProxy(svc)
 
-			var flagAttrVal media.AudioAttributes
+			var flagAttrVal common.AudioAttributes
+			_attr_content_type, _ := cmd.Flags().GetInt32("attr-content-type")
+			flagAttrVal.ContentType = common.AudioContentType(_attr_content_type)
+			_attr_usage, _ := cmd.Flags().GetInt32("attr-usage")
+			flagAttrVal.Usage = common.AudioUsage(_attr_usage)
+			_attr_source, _ := cmd.Flags().GetInt32("attr-source")
+			flagAttrVal.Source = common.AudioSource(_attr_source)
+			flagAttrVal.Flags, _ = cmd.Flags().GetInt32("attr-flags")
+			if _attr_tags, _ := cmd.Flags().GetString("attr-tags"); _attr_tags != "" {
+				flagAttrVal.Tags = strings.Split(_attr_tags, ",")
+			}
 			flagAttr := &flagAttrVal
 
 			var flagConfigVal common.AudioConfig
 			flagConfigVal.Base.SampleRate, _ = cmd.Flags().GetInt32("config-base-sample-rate")
+			_config_base_channel_mask_tag, _ := cmd.Flags().GetInt32("config-base-channel-mask-tag")
+			flagConfigVal.Base.ChannelMask.Tag = common.AudioChannelLayoutTag(_config_base_channel_mask_tag)
 			flagConfigVal.Base.ChannelMask.None, _ = cmd.Flags().GetInt32("config-base-channel-mask-none")
 			flagConfigVal.Base.ChannelMask.Invalid, _ = cmd.Flags().GetInt32("config-base-channel-mask-invalid")
 			flagConfigVal.Base.ChannelMask.IndexMask, _ = cmd.Flags().GetInt32("config-base-channel-mask-index-mask")
@@ -11633,6 +12127,8 @@ func newCmdAndroidMediaIAudioPolicyService_CanBeSpatialized() *cobra.Command {
 			flagConfigVal.Base.Format.Pcm = common.PcmType(_config_base_format_pcm)
 			flagConfigVal.Base.Format.Encoding, _ = cmd.Flags().GetString("config-base-format-encoding")
 			flagConfigVal.OffloadInfo.Base.SampleRate, _ = cmd.Flags().GetInt32("config-offload-info-base-sample-rate")
+			_config_offload_info_base_channel_mask_tag, _ := cmd.Flags().GetInt32("config-offload-info-base-channel-mask-tag")
+			flagConfigVal.OffloadInfo.Base.ChannelMask.Tag = common.AudioChannelLayoutTag(_config_offload_info_base_channel_mask_tag)
 			flagConfigVal.OffloadInfo.Base.ChannelMask.None, _ = cmd.Flags().GetInt32("config-offload-info-base-channel-mask-none")
 			flagConfigVal.OffloadInfo.Base.ChannelMask.Invalid, _ = cmd.Flags().GetInt32("config-offload-info-base-channel-mask-invalid")
 			flagConfigVal.OffloadInfo.Base.ChannelMask.IndexMask, _ = cmd.Flags().GetInt32("config-offload-info-base-channel-mask-index-mask")
@@ -11684,7 +12180,13 @@ func newCmdAndroidMediaIAudioPolicyService_CanBeSpatialized() *cobra.Command {
 	}
 
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("attr-content-type", 0, "attr.ContentType (enum)")
+	cmd.Flags().Int32("attr-usage", 0, "attr.Usage (enum)")
+	cmd.Flags().Int32("attr-source", 0, "attr.Source (enum)")
+	cmd.Flags().Int32("attr-flags", 0, "attr.Flags (int32)")
+	cmd.Flags().String("attr-tags", "", "attr.Tags (comma-separated)")
 	cmd.Flags().Int32("config-base-sample-rate", 0, "config-base.SampleRate (int32)")
+	cmd.Flags().Int32("config-base-channel-mask-tag", 0, "config-base-channel-mask.Tag (enum)")
 	cmd.Flags().Int32("config-base-channel-mask-none", 0, "config-base-channel-mask.None (int32)")
 	cmd.Flags().Int32("config-base-channel-mask-invalid", 0, "config-base-channel-mask.Invalid (int32)")
 	cmd.Flags().Int32("config-base-channel-mask-index-mask", 0, "config-base-channel-mask.IndexMask (int32)")
@@ -11694,6 +12196,7 @@ func newCmdAndroidMediaIAudioPolicyService_CanBeSpatialized() *cobra.Command {
 	cmd.Flags().Int32("config-base-format-pcm", 0, "config-base-format.Pcm (enum)")
 	cmd.Flags().String("config-base-format-encoding", "", "config-base-format.Encoding (string)")
 	cmd.Flags().Int32("config-offload-info-base-sample-rate", 0, "config-offload-info-base.SampleRate (int32)")
+	cmd.Flags().Int32("config-offload-info-base-channel-mask-tag", 0, "config-offload-info-base-channel-mask.Tag (enum)")
 	cmd.Flags().Int32("config-offload-info-base-channel-mask-none", 0, "config-offload-info-base-channel-mask.None (int32)")
 	cmd.Flags().Int32("config-offload-info-base-channel-mask-invalid", 0, "config-offload-info-base-channel-mask.Invalid (int32)")
 	cmd.Flags().Int32("config-offload-info-base-channel-mask-index-mask", 0, "config-offload-info-base-channel-mask.IndexMask (int32)")
@@ -11746,10 +12249,22 @@ func newCmdAndroidMediaIAudioPolicyService_GetDirectPlaybackSupport() *cobra.Com
 
 			svcProxy := media.NewAudioPolicyServiceProxy(svc)
 
-			var flagAttr media.AudioAttributes
+			var flagAttr common.AudioAttributes
+			_attr_content_type, _ := cmd.Flags().GetInt32("attr-content-type")
+			flagAttr.ContentType = common.AudioContentType(_attr_content_type)
+			_attr_usage, _ := cmd.Flags().GetInt32("attr-usage")
+			flagAttr.Usage = common.AudioUsage(_attr_usage)
+			_attr_source, _ := cmd.Flags().GetInt32("attr-source")
+			flagAttr.Source = common.AudioSource(_attr_source)
+			flagAttr.Flags, _ = cmd.Flags().GetInt32("attr-flags")
+			if _attr_tags, _ := cmd.Flags().GetString("attr-tags"); _attr_tags != "" {
+				flagAttr.Tags = strings.Split(_attr_tags, ",")
+			}
 
 			var flagConfig common.AudioConfig
 			flagConfig.Base.SampleRate, _ = cmd.Flags().GetInt32("config-base-sample-rate")
+			_config_base_channel_mask_tag, _ := cmd.Flags().GetInt32("config-base-channel-mask-tag")
+			flagConfig.Base.ChannelMask.Tag = common.AudioChannelLayoutTag(_config_base_channel_mask_tag)
 			flagConfig.Base.ChannelMask.None, _ = cmd.Flags().GetInt32("config-base-channel-mask-none")
 			flagConfig.Base.ChannelMask.Invalid, _ = cmd.Flags().GetInt32("config-base-channel-mask-invalid")
 			flagConfig.Base.ChannelMask.IndexMask, _ = cmd.Flags().GetInt32("config-base-channel-mask-index-mask")
@@ -11761,6 +12276,8 @@ func newCmdAndroidMediaIAudioPolicyService_GetDirectPlaybackSupport() *cobra.Com
 			flagConfig.Base.Format.Pcm = common.PcmType(_config_base_format_pcm)
 			flagConfig.Base.Format.Encoding, _ = cmd.Flags().GetString("config-base-format-encoding")
 			flagConfig.OffloadInfo.Base.SampleRate, _ = cmd.Flags().GetInt32("config-offload-info-base-sample-rate")
+			_config_offload_info_base_channel_mask_tag, _ := cmd.Flags().GetInt32("config-offload-info-base-channel-mask-tag")
+			flagConfig.OffloadInfo.Base.ChannelMask.Tag = common.AudioChannelLayoutTag(_config_offload_info_base_channel_mask_tag)
 			flagConfig.OffloadInfo.Base.ChannelMask.None, _ = cmd.Flags().GetInt32("config-offload-info-base-channel-mask-none")
 			flagConfig.OffloadInfo.Base.ChannelMask.Invalid, _ = cmd.Flags().GetInt32("config-offload-info-base-channel-mask-invalid")
 			flagConfig.OffloadInfo.Base.ChannelMask.IndexMask, _ = cmd.Flags().GetInt32("config-offload-info-base-channel-mask-index-mask")
@@ -11800,7 +12317,13 @@ func newCmdAndroidMediaIAudioPolicyService_GetDirectPlaybackSupport() *cobra.Com
 	}
 
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("attr-content-type", 0, "attr.ContentType (enum)")
+	cmd.Flags().Int32("attr-usage", 0, "attr.Usage (enum)")
+	cmd.Flags().Int32("attr-source", 0, "attr.Source (enum)")
+	cmd.Flags().Int32("attr-flags", 0, "attr.Flags (int32)")
+	cmd.Flags().String("attr-tags", "", "attr.Tags (comma-separated)")
 	cmd.Flags().Int32("config-base-sample-rate", 0, "config-base.SampleRate (int32)")
+	cmd.Flags().Int32("config-base-channel-mask-tag", 0, "config-base-channel-mask.Tag (enum)")
 	cmd.Flags().Int32("config-base-channel-mask-none", 0, "config-base-channel-mask.None (int32)")
 	cmd.Flags().Int32("config-base-channel-mask-invalid", 0, "config-base-channel-mask.Invalid (int32)")
 	cmd.Flags().Int32("config-base-channel-mask-index-mask", 0, "config-base-channel-mask.IndexMask (int32)")
@@ -11810,6 +12333,7 @@ func newCmdAndroidMediaIAudioPolicyService_GetDirectPlaybackSupport() *cobra.Com
 	cmd.Flags().Int32("config-base-format-pcm", 0, "config-base-format.Pcm (enum)")
 	cmd.Flags().String("config-base-format-encoding", "", "config-base-format.Encoding (string)")
 	cmd.Flags().Int32("config-offload-info-base-sample-rate", 0, "config-offload-info-base.SampleRate (int32)")
+	cmd.Flags().Int32("config-offload-info-base-channel-mask-tag", 0, "config-offload-info-base-channel-mask.Tag (enum)")
 	cmd.Flags().Int32("config-offload-info-base-channel-mask-none", 0, "config-offload-info-base-channel-mask.None (int32)")
 	cmd.Flags().Int32("config-offload-info-base-channel-mask-invalid", 0, "config-offload-info-base-channel-mask.Invalid (int32)")
 	cmd.Flags().Int32("config-offload-info-base-channel-mask-index-mask", 0, "config-offload-info-base-channel-mask.IndexMask (int32)")
@@ -11860,7 +12384,17 @@ func newCmdAndroidMediaIAudioPolicyService_GetDirectProfilesForAttributes() *cob
 
 			svcProxy := media.NewAudioPolicyServiceProxy(svc)
 
-			var flagAttr media.AudioAttributes
+			var flagAttr common.AudioAttributes
+			_attr_content_type, _ := cmd.Flags().GetInt32("attr-content-type")
+			flagAttr.ContentType = common.AudioContentType(_attr_content_type)
+			_attr_usage, _ := cmd.Flags().GetInt32("attr-usage")
+			flagAttr.Usage = common.AudioUsage(_attr_usage)
+			_attr_source, _ := cmd.Flags().GetInt32("attr-source")
+			flagAttr.Source = common.AudioSource(_attr_source)
+			flagAttr.Flags, _ = cmd.Flags().GetInt32("attr-flags")
+			if _attr_tags, _ := cmd.Flags().GetString("attr-tags"); _attr_tags != "" {
+				flagAttr.Tags = strings.Split(_attr_tags, ",")
+			}
 
 			result, err := svcProxy.GetDirectProfilesForAttributes(ctx, flagAttr)
 			if err != nil {
@@ -11875,6 +12409,11 @@ func newCmdAndroidMediaIAudioPolicyService_GetDirectProfilesForAttributes() *cob
 	}
 
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("attr-content-type", 0, "attr.ContentType (enum)")
+	cmd.Flags().Int32("attr-usage", 0, "attr.Usage (enum)")
+	cmd.Flags().Int32("attr-source", 0, "attr.Source (enum)")
+	cmd.Flags().Int32("attr-flags", 0, "attr.Flags (int32)")
+	cmd.Flags().String("attr-tags", "", "attr.Tags (comma-separated)")
 
 	return cmd
 }
@@ -11955,7 +12494,17 @@ func newCmdAndroidMediaIAudioPolicyService_SetPreferredMixerAttributes() *cobra.
 
 			svcProxy := media.NewAudioPolicyServiceProxy(svc)
 
-			var flagAttr media.AudioAttributes
+			var flagAttr common.AudioAttributes
+			_attr_content_type, _ := cmd.Flags().GetInt32("attr-content-type")
+			flagAttr.ContentType = common.AudioContentType(_attr_content_type)
+			_attr_usage, _ := cmd.Flags().GetInt32("attr-usage")
+			flagAttr.Usage = common.AudioUsage(_attr_usage)
+			_attr_source, _ := cmd.Flags().GetInt32("attr-source")
+			flagAttr.Source = common.AudioSource(_attr_source)
+			flagAttr.Flags, _ = cmd.Flags().GetInt32("attr-flags")
+			if _attr_tags, _ := cmd.Flags().GetString("attr-tags"); _attr_tags != "" {
+				flagAttr.Tags = strings.Split(_attr_tags, ",")
+			}
 
 			flagPortId, err := cmd.Flags().GetInt32("portId")
 			if err != nil {
@@ -11969,6 +12518,8 @@ func newCmdAndroidMediaIAudioPolicyService_SetPreferredMixerAttributes() *cobra.
 
 			var flagMixerAttr media.AudioMixerAttributesInternal
 			flagMixerAttr.Config.SampleRate, _ = cmd.Flags().GetInt32("mixerAttr-config-sample-rate")
+			_mixerAttr_config_channel_mask_tag, _ := cmd.Flags().GetInt32("mixerAttr-config-channel-mask-tag")
+			flagMixerAttr.Config.ChannelMask.Tag = common.AudioChannelLayoutTag(_mixerAttr_config_channel_mask_tag)
 			flagMixerAttr.Config.ChannelMask.None, _ = cmd.Flags().GetInt32("mixerAttr-config-channel-mask-none")
 			flagMixerAttr.Config.ChannelMask.Invalid, _ = cmd.Flags().GetInt32("mixerAttr-config-channel-mask-invalid")
 			flagMixerAttr.Config.ChannelMask.IndexMask, _ = cmd.Flags().GetInt32("mixerAttr-config-channel-mask-index-mask")
@@ -11995,11 +12546,17 @@ func newCmdAndroidMediaIAudioPolicyService_SetPreferredMixerAttributes() *cobra.
 	}
 
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("attr-content-type", 0, "attr.ContentType (enum)")
+	cmd.Flags().Int32("attr-usage", 0, "attr.Usage (enum)")
+	cmd.Flags().Int32("attr-source", 0, "attr.Source (enum)")
+	cmd.Flags().Int32("attr-flags", 0, "attr.Flags (int32)")
+	cmd.Flags().String("attr-tags", "", "attr.Tags (comma-separated)")
 	cmd.Flags().Int32("portId", 0, "portId (int32)")
 	_ = cmd.MarkFlagRequired("portId")
 	cmd.Flags().Int32("uid", 0, "uid (int32)")
 	_ = cmd.MarkFlagRequired("uid")
 	cmd.Flags().Int32("mixerAttr-config-sample-rate", 0, "mixerAttr-config.SampleRate (int32)")
+	cmd.Flags().Int32("mixerAttr-config-channel-mask-tag", 0, "mixerAttr-config-channel-mask.Tag (enum)")
 	cmd.Flags().Int32("mixerAttr-config-channel-mask-none", 0, "mixerAttr-config-channel-mask.None (int32)")
 	cmd.Flags().Int32("mixerAttr-config-channel-mask-invalid", 0, "mixerAttr-config-channel-mask.Invalid (int32)")
 	cmd.Flags().Int32("mixerAttr-config-channel-mask-index-mask", 0, "mixerAttr-config-channel-mask.IndexMask (int32)")
@@ -12039,7 +12596,17 @@ func newCmdAndroidMediaIAudioPolicyService_GetPreferredMixerAttributes() *cobra.
 
 			svcProxy := media.NewAudioPolicyServiceProxy(svc)
 
-			var flagAttr media.AudioAttributes
+			var flagAttr common.AudioAttributes
+			_attr_content_type, _ := cmd.Flags().GetInt32("attr-content-type")
+			flagAttr.ContentType = common.AudioContentType(_attr_content_type)
+			_attr_usage, _ := cmd.Flags().GetInt32("attr-usage")
+			flagAttr.Usage = common.AudioUsage(_attr_usage)
+			_attr_source, _ := cmd.Flags().GetInt32("attr-source")
+			flagAttr.Source = common.AudioSource(_attr_source)
+			flagAttr.Flags, _ = cmd.Flags().GetInt32("attr-flags")
+			if _attr_tags, _ := cmd.Flags().GetString("attr-tags"); _attr_tags != "" {
+				flagAttr.Tags = strings.Split(_attr_tags, ",")
+			}
 
 			flagPortId, err := cmd.Flags().GetInt32("portId")
 			if err != nil {
@@ -12059,6 +12626,11 @@ func newCmdAndroidMediaIAudioPolicyService_GetPreferredMixerAttributes() *cobra.
 	}
 
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("attr-content-type", 0, "attr.ContentType (enum)")
+	cmd.Flags().Int32("attr-usage", 0, "attr.Usage (enum)")
+	cmd.Flags().Int32("attr-source", 0, "attr.Source (enum)")
+	cmd.Flags().Int32("attr-flags", 0, "attr.Flags (int32)")
+	cmd.Flags().String("attr-tags", "", "attr.Tags (comma-separated)")
 	cmd.Flags().Int32("portId", 0, "portId (int32)")
 	_ = cmd.MarkFlagRequired("portId")
 
@@ -12091,7 +12663,17 @@ func newCmdAndroidMediaIAudioPolicyService_ClearPreferredMixerAttributes() *cobr
 
 			svcProxy := media.NewAudioPolicyServiceProxy(svc)
 
-			var flagAttr media.AudioAttributes
+			var flagAttr common.AudioAttributes
+			_attr_content_type, _ := cmd.Flags().GetInt32("attr-content-type")
+			flagAttr.ContentType = common.AudioContentType(_attr_content_type)
+			_attr_usage, _ := cmd.Flags().GetInt32("attr-usage")
+			flagAttr.Usage = common.AudioUsage(_attr_usage)
+			_attr_source, _ := cmd.Flags().GetInt32("attr-source")
+			flagAttr.Source = common.AudioSource(_attr_source)
+			flagAttr.Flags, _ = cmd.Flags().GetInt32("attr-flags")
+			if _attr_tags, _ := cmd.Flags().GetString("attr-tags"); _attr_tags != "" {
+				flagAttr.Tags = strings.Split(_attr_tags, ",")
+			}
 
 			flagPortId, err := cmd.Flags().GetInt32("portId")
 			if err != nil {
@@ -12116,6 +12698,11 @@ func newCmdAndroidMediaIAudioPolicyService_ClearPreferredMixerAttributes() *cobr
 	}
 
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("attr-content-type", 0, "attr.ContentType (enum)")
+	cmd.Flags().Int32("attr-usage", 0, "attr.Usage (enum)")
+	cmd.Flags().Int32("attr-source", 0, "attr.Source (enum)")
+	cmd.Flags().Int32("attr-flags", 0, "attr.Flags (int32)")
+	cmd.Flags().String("attr-tags", "", "attr.Tags (comma-separated)")
 	cmd.Flags().Int32("portId", 0, "portId (int32)")
 	_ = cmd.MarkFlagRequired("portId")
 	cmd.Flags().Int32("uid", 0, "uid (int32)")
@@ -12383,6 +12970,8 @@ func newCmdAndroidMediaIAudioPolicyServiceClient_OnRecordingConfigurationUpdate(
 
 			var flagClientConfig common.AudioConfigBase
 			flagClientConfig.SampleRate, _ = cmd.Flags().GetInt32("clientConfig-sample-rate")
+			_clientConfig_channel_mask_tag, _ := cmd.Flags().GetInt32("clientConfig-channel-mask-tag")
+			flagClientConfig.ChannelMask.Tag = common.AudioChannelLayoutTag(_clientConfig_channel_mask_tag)
 			flagClientConfig.ChannelMask.None, _ = cmd.Flags().GetInt32("clientConfig-channel-mask-none")
 			flagClientConfig.ChannelMask.Invalid, _ = cmd.Flags().GetInt32("clientConfig-channel-mask-invalid")
 			flagClientConfig.ChannelMask.IndexMask, _ = cmd.Flags().GetInt32("clientConfig-channel-mask-index-mask")
@@ -12407,6 +12996,8 @@ func newCmdAndroidMediaIAudioPolicyServiceClient_OnRecordingConfigurationUpdate(
 
 			var flagDeviceConfig common.AudioConfigBase
 			flagDeviceConfig.SampleRate, _ = cmd.Flags().GetInt32("deviceConfig-sample-rate")
+			_deviceConfig_channel_mask_tag, _ := cmd.Flags().GetInt32("deviceConfig-channel-mask-tag")
+			flagDeviceConfig.ChannelMask.Tag = common.AudioChannelLayoutTag(_deviceConfig_channel_mask_tag)
 			flagDeviceConfig.ChannelMask.None, _ = cmd.Flags().GetInt32("deviceConfig-channel-mask-none")
 			flagDeviceConfig.ChannelMask.Invalid, _ = cmd.Flags().GetInt32("deviceConfig-channel-mask-invalid")
 			flagDeviceConfig.ChannelMask.IndexMask, _ = cmd.Flags().GetInt32("deviceConfig-channel-mask-index-mask")
@@ -12462,6 +13053,7 @@ func newCmdAndroidMediaIAudioPolicyServiceClient_OnRecordingConfigurationUpdate(
 	cmd.Flags().Int32("clientInfo-port-id", 0, "clientInfo.PortId (int32)")
 	cmd.Flags().Bool("clientInfo-silenced", false, "clientInfo.Silenced (bool)")
 	cmd.Flags().Int32("clientConfig-sample-rate", 0, "clientConfig.SampleRate (int32)")
+	cmd.Flags().Int32("clientConfig-channel-mask-tag", 0, "clientConfig-channel-mask.Tag (enum)")
 	cmd.Flags().Int32("clientConfig-channel-mask-none", 0, "clientConfig-channel-mask.None (int32)")
 	cmd.Flags().Int32("clientConfig-channel-mask-invalid", 0, "clientConfig-channel-mask.Invalid (int32)")
 	cmd.Flags().Int32("clientConfig-channel-mask-index-mask", 0, "clientConfig-channel-mask.IndexMask (int32)")
@@ -12473,6 +13065,7 @@ func newCmdAndroidMediaIAudioPolicyServiceClient_OnRecordingConfigurationUpdate(
 	cmd.Flags().String("clientEffects", "", "clientEffects (JSON []EffectDescriptor)")
 	_ = cmd.MarkFlagRequired("clientEffects")
 	cmd.Flags().Int32("deviceConfig-sample-rate", 0, "deviceConfig.SampleRate (int32)")
+	cmd.Flags().Int32("deviceConfig-channel-mask-tag", 0, "deviceConfig-channel-mask.Tag (enum)")
 	cmd.Flags().Int32("deviceConfig-channel-mask-none", 0, "deviceConfig-channel-mask.None (int32)")
 	cmd.Flags().Int32("deviceConfig-channel-mask-invalid", 0, "deviceConfig-channel-mask.Invalid (int32)")
 	cmd.Flags().Int32("deviceConfig-channel-mask-index-mask", 0, "deviceConfig-channel-mask.IndexMask (int32)")
@@ -13129,6 +13722,7 @@ func newCmdAndroidMediaIAudioService() *cobra.Command {
 	cmd.AddCommand(newCmdAndroidMediaIAudioService_IsBluetoothAudioDeviceCategoryFixed())
 	cmd.AddCommand(newCmdAndroidMediaIAudioService_SetHdmiSystemAudioSupported())
 	cmd.AddCommand(newCmdAndroidMediaIAudioService_IsHdmiSystemAudioSupported())
+	cmd.AddCommand(newCmdAndroidMediaIAudioService_RegisterAudioPolicy())
 	cmd.AddCommand(newCmdAndroidMediaIAudioService_UnregisterAudioPolicyAsync())
 	cmd.AddCommand(newCmdAndroidMediaIAudioService_GetRegisteredPolicyMixes())
 	cmd.AddCommand(newCmdAndroidMediaIAudioService_UnregisterAudioPolicy())
@@ -13233,6 +13827,7 @@ func newCmdAndroidMediaIAudioService() *cobra.Command {
 	cmd.AddCommand(newCmdAndroidMediaIAudioService_GetSpatializerCompatibleAudioDevices())
 	cmd.AddCommand(newCmdAndroidMediaIAudioService_AddSpatializerCompatibleAudioDevice())
 	cmd.AddCommand(newCmdAndroidMediaIAudioService_RemoveSpatializerCompatibleAudioDevice())
+	cmd.AddCommand(newCmdAndroidMediaIAudioService_SetDesiredHeadTrackingMode())
 	cmd.AddCommand(newCmdAndroidMediaIAudioService_GetDesiredHeadTrackingMode())
 	cmd.AddCommand(newCmdAndroidMediaIAudioService_GetSupportedHeadTrackingModes())
 	cmd.AddCommand(newCmdAndroidMediaIAudioService_GetActualHeadTrackingMode())
@@ -19062,6 +19657,103 @@ func newCmdAndroidMediaIAudioService_IsHdmiSystemAudioSupported() *cobra.Command
 	return cmd
 }
 
+func newCmdAndroidMediaIAudioService_RegisterAudioPolicy() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "register-audio-policy",
+		Short: "Call RegisterAudioPolicy(policyConfig AudioPolicyConfig, pcb IAudioPolicyCallback, hasFocusListener bool, isFocusPolicy bool, isTestFocusPolicy bool, isVolumeController bool, projection IMediaProjection) -> string",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.media.IAudioService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := media.NewAudioServiceProxy(svc)
+
+			var flagPolicyConfig audiopolicy.AudioPolicyConfig
+
+			flagPcbName, err := cmd.Flags().GetString("pcb")
+			if err != nil {
+				return fmt.Errorf("reading flag pcb: %w", err)
+			}
+			flagPcbBinder, err := conn.GetService(ctx, flagPcbName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for pcb: %w", flagPcbName, err)
+			}
+			var flagPcb audiopolicy.IAudioPolicyCallback = audiopolicy.NewAudioPolicyCallbackProxy(flagPcbBinder)
+
+			flagHasFocusListener, err := cmd.Flags().GetBool("hasFocusListener")
+			if err != nil {
+				return fmt.Errorf("reading flag hasFocusListener: %w", err)
+			}
+
+			flagIsFocusPolicy, err := cmd.Flags().GetBool("isFocusPolicy")
+			if err != nil {
+				return fmt.Errorf("reading flag isFocusPolicy: %w", err)
+			}
+
+			flagIsTestFocusPolicy, err := cmd.Flags().GetBool("isTestFocusPolicy")
+			if err != nil {
+				return fmt.Errorf("reading flag isTestFocusPolicy: %w", err)
+			}
+
+			flagIsVolumeController, err := cmd.Flags().GetBool("isVolumeController")
+			if err != nil {
+				return fmt.Errorf("reading flag isVolumeController: %w", err)
+			}
+
+			flagProjectionName, err := cmd.Flags().GetString("projection")
+			if err != nil {
+				return fmt.Errorf("reading flag projection: %w", err)
+			}
+			flagProjectionBinder, err := conn.GetService(ctx, flagProjectionName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for projection: %w", flagProjectionName, err)
+			}
+			var flagProjection projection.IMediaProjection = projection.NewMediaProjectionProxy(flagProjectionBinder)
+
+			result, err := svcProxy.RegisterAudioPolicy(ctx, flagPolicyConfig, flagPcb, flagHasFocusListener, flagIsFocusPolicy, flagIsTestFocusPolicy, flagIsVolumeController, flagProjection)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("pcb", "", "pcb (service name for IAudioPolicyCallback)")
+	_ = cmd.MarkFlagRequired("pcb")
+	cmd.Flags().Bool("hasFocusListener", false, "hasFocusListener (bool)")
+	_ = cmd.MarkFlagRequired("hasFocusListener")
+	cmd.Flags().Bool("isFocusPolicy", false, "isFocusPolicy (bool)")
+	_ = cmd.MarkFlagRequired("isFocusPolicy")
+	cmd.Flags().Bool("isTestFocusPolicy", false, "isTestFocusPolicy (bool)")
+	_ = cmd.MarkFlagRequired("isTestFocusPolicy")
+	cmd.Flags().Bool("isVolumeController", false, "isVolumeController (bool)")
+	_ = cmd.MarkFlagRequired("isVolumeController")
+	cmd.Flags().String("projection", "", "projection (service name for IMediaProjection)")
+	_ = cmd.MarkFlagRequired("projection")
+
+	return cmd
+}
+
 func newCmdAndroidMediaIAudioService_UnregisterAudioPolicyAsync() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "unregister-audio-policy-async",
@@ -19241,38 +19933,7 @@ func newCmdAndroidMediaIAudioService_AddMixForPolicy() *cobra.Command {
 
 			svcProxy := media.NewAudioServiceProxy(svc)
 
-			var flagPolicyConfig media.AudioPolicyConfig
-			if _policyConfig_modules, _ := cmd.Flags().GetString("policyConfig-modules"); _policyConfig_modules != "" {
-				if _err := json.Unmarshal([]byte(_policyConfig_modules), &flagPolicyConfig.Modules); _err != nil {
-					return fmt.Errorf("invalid JSON for policyConfig-modules: %w", _err)
-				}
-			}
-			if _policyConfig_supported_modes, _ := cmd.Flags().GetString("policyConfig-supported-modes"); _policyConfig_supported_modes != "" {
-				if _err := json.Unmarshal([]byte(_policyConfig_supported_modes), &flagPolicyConfig.SupportedModes); _err != nil {
-					return fmt.Errorf("invalid JSON for policyConfig-supported-modes: %w", _err)
-				}
-			}
-			if _policyConfig_surround_sound_config_format_families, _ := cmd.Flags().GetString("policyConfig-surround-sound-config-format-families"); _policyConfig_surround_sound_config_format_families != "" {
-				if _err := json.Unmarshal([]byte(_policyConfig_surround_sound_config_format_families), &flagPolicyConfig.SurroundSoundConfig.FormatFamilies); _err != nil {
-					return fmt.Errorf("invalid JSON for policyConfig-surround-sound-config-format-families: %w", _err)
-				}
-			}
-			flagPolicyConfig.EngineConfig.DefaultProductStrategyId, _ = cmd.Flags().GetInt32("policyConfig-engine-config-default-product-strategy-id")
-			if _policyConfig_engine_config_product_strategies, _ := cmd.Flags().GetString("policyConfig-engine-config-product-strategies"); _policyConfig_engine_config_product_strategies != "" {
-				if _err := json.Unmarshal([]byte(_policyConfig_engine_config_product_strategies), &flagPolicyConfig.EngineConfig.ProductStrategies); _err != nil {
-					return fmt.Errorf("invalid JSON for policyConfig-engine-config-product-strategies: %w", _err)
-				}
-			}
-			if _policyConfig_engine_config_volume_groups, _ := cmd.Flags().GetString("policyConfig-engine-config-volume-groups"); _policyConfig_engine_config_volume_groups != "" {
-				if _err := json.Unmarshal([]byte(_policyConfig_engine_config_volume_groups), &flagPolicyConfig.EngineConfig.VolumeGroups); _err != nil {
-					return fmt.Errorf("invalid JSON for policyConfig-engine-config-volume-groups: %w", _err)
-				}
-			}
-			if _policyConfig_engine_config_cap_specific_config, _ := cmd.Flags().GetString("policyConfig-engine-config-cap-specific-config"); _policyConfig_engine_config_cap_specific_config != "" {
-				if _err := json.Unmarshal([]byte(_policyConfig_engine_config_cap_specific_config), &flagPolicyConfig.EngineConfig.CapSpecificConfig); _err != nil {
-					return fmt.Errorf("invalid JSON for policyConfig-engine-config-cap-specific-config: %w", _err)
-				}
-			}
+			var flagPolicyConfig audiopolicy.AudioPolicyConfig
 
 			flagPcbName, err := cmd.Flags().GetString("pcb")
 			if err != nil {
@@ -19297,13 +19958,6 @@ func newCmdAndroidMediaIAudioService_AddMixForPolicy() *cobra.Command {
 	}
 
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
-	cmd.Flags().String("policyConfig-modules", "", "policyConfig.Modules (JSON)")
-	cmd.Flags().String("policyConfig-supported-modes", "", "policyConfig.SupportedModes (JSON)")
-	cmd.Flags().String("policyConfig-surround-sound-config-format-families", "", "policyConfig-surround-sound-config.FormatFamilies (JSON)")
-	cmd.Flags().Int32("policyConfig-engine-config-default-product-strategy-id", 0, "policyConfig-engine-config.DefaultProductStrategyId (int32)")
-	cmd.Flags().String("policyConfig-engine-config-product-strategies", "", "policyConfig-engine-config.ProductStrategies (JSON)")
-	cmd.Flags().String("policyConfig-engine-config-volume-groups", "", "policyConfig-engine-config.VolumeGroups (JSON)")
-	cmd.Flags().String("policyConfig-engine-config-cap-specific-config", "", "policyConfig-engine-config.CapSpecificConfig (JSON)")
 	cmd.Flags().String("pcb", "", "pcb (service name for IAudioPolicyCallback)")
 	_ = cmd.MarkFlagRequired("pcb")
 
@@ -19336,38 +19990,7 @@ func newCmdAndroidMediaIAudioService_RemoveMixForPolicy() *cobra.Command {
 
 			svcProxy := media.NewAudioServiceProxy(svc)
 
-			var flagPolicyConfig media.AudioPolicyConfig
-			if _policyConfig_modules, _ := cmd.Flags().GetString("policyConfig-modules"); _policyConfig_modules != "" {
-				if _err := json.Unmarshal([]byte(_policyConfig_modules), &flagPolicyConfig.Modules); _err != nil {
-					return fmt.Errorf("invalid JSON for policyConfig-modules: %w", _err)
-				}
-			}
-			if _policyConfig_supported_modes, _ := cmd.Flags().GetString("policyConfig-supported-modes"); _policyConfig_supported_modes != "" {
-				if _err := json.Unmarshal([]byte(_policyConfig_supported_modes), &flagPolicyConfig.SupportedModes); _err != nil {
-					return fmt.Errorf("invalid JSON for policyConfig-supported-modes: %w", _err)
-				}
-			}
-			if _policyConfig_surround_sound_config_format_families, _ := cmd.Flags().GetString("policyConfig-surround-sound-config-format-families"); _policyConfig_surround_sound_config_format_families != "" {
-				if _err := json.Unmarshal([]byte(_policyConfig_surround_sound_config_format_families), &flagPolicyConfig.SurroundSoundConfig.FormatFamilies); _err != nil {
-					return fmt.Errorf("invalid JSON for policyConfig-surround-sound-config-format-families: %w", _err)
-				}
-			}
-			flagPolicyConfig.EngineConfig.DefaultProductStrategyId, _ = cmd.Flags().GetInt32("policyConfig-engine-config-default-product-strategy-id")
-			if _policyConfig_engine_config_product_strategies, _ := cmd.Flags().GetString("policyConfig-engine-config-product-strategies"); _policyConfig_engine_config_product_strategies != "" {
-				if _err := json.Unmarshal([]byte(_policyConfig_engine_config_product_strategies), &flagPolicyConfig.EngineConfig.ProductStrategies); _err != nil {
-					return fmt.Errorf("invalid JSON for policyConfig-engine-config-product-strategies: %w", _err)
-				}
-			}
-			if _policyConfig_engine_config_volume_groups, _ := cmd.Flags().GetString("policyConfig-engine-config-volume-groups"); _policyConfig_engine_config_volume_groups != "" {
-				if _err := json.Unmarshal([]byte(_policyConfig_engine_config_volume_groups), &flagPolicyConfig.EngineConfig.VolumeGroups); _err != nil {
-					return fmt.Errorf("invalid JSON for policyConfig-engine-config-volume-groups: %w", _err)
-				}
-			}
-			if _policyConfig_engine_config_cap_specific_config, _ := cmd.Flags().GetString("policyConfig-engine-config-cap-specific-config"); _policyConfig_engine_config_cap_specific_config != "" {
-				if _err := json.Unmarshal([]byte(_policyConfig_engine_config_cap_specific_config), &flagPolicyConfig.EngineConfig.CapSpecificConfig); _err != nil {
-					return fmt.Errorf("invalid JSON for policyConfig-engine-config-cap-specific-config: %w", _err)
-				}
-			}
+			var flagPolicyConfig audiopolicy.AudioPolicyConfig
 
 			flagPcbName, err := cmd.Flags().GetString("pcb")
 			if err != nil {
@@ -19392,13 +20015,6 @@ func newCmdAndroidMediaIAudioService_RemoveMixForPolicy() *cobra.Command {
 	}
 
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
-	cmd.Flags().String("policyConfig-modules", "", "policyConfig.Modules (JSON)")
-	cmd.Flags().String("policyConfig-supported-modes", "", "policyConfig.SupportedModes (JSON)")
-	cmd.Flags().String("policyConfig-surround-sound-config-format-families", "", "policyConfig-surround-sound-config.FormatFamilies (JSON)")
-	cmd.Flags().Int32("policyConfig-engine-config-default-product-strategy-id", 0, "policyConfig-engine-config.DefaultProductStrategyId (int32)")
-	cmd.Flags().String("policyConfig-engine-config-product-strategies", "", "policyConfig-engine-config.ProductStrategies (JSON)")
-	cmd.Flags().String("policyConfig-engine-config-volume-groups", "", "policyConfig-engine-config.VolumeGroups (JSON)")
-	cmd.Flags().String("policyConfig-engine-config-cap-specific-config", "", "policyConfig-engine-config.CapSpecificConfig (JSON)")
 	cmd.Flags().String("pcb", "", "pcb (service name for IAudioPolicyCallback)")
 	_ = cmd.MarkFlagRequired("pcb")
 
@@ -19435,7 +20051,7 @@ func newCmdAndroidMediaIAudioService_UpdateMixingRulesForPolicy() *cobra.Command
 			if err != nil {
 				return fmt.Errorf("reading flag mixesToUpdate: %w", err)
 			}
-			var flagMixesToUpdate []media.AudioMix
+			var flagMixesToUpdate []audiopolicy.AudioMix
 			if flagMixesToUpdateJSON != "" {
 				if err := json.Unmarshal([]byte(flagMixesToUpdateJSON), &flagMixesToUpdate); err != nil {
 					return fmt.Errorf("invalid JSON for mixesToUpdate: %w", err)
@@ -24806,6 +25422,56 @@ func newCmdAndroidMediaIAudioService_RemoveSpatializerCompatibleAudioDevice() *c
 	return cmd
 }
 
+func newCmdAndroidMediaIAudioService_SetDesiredHeadTrackingMode() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-desired-head-tracking-mode",
+		Short: "Call SetDesiredHeadTrackingMode(mode int32)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.media.IAudioService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := media.NewAudioServiceProxy(svc)
+
+			flagMode, err := cmd.Flags().GetInt32("mode")
+			if err != nil {
+				return fmt.Errorf("reading flag mode: %w", err)
+			}
+
+			err = svcProxy.SetDesiredHeadTrackingMode(ctx, flagMode)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("mode", 0, "mode (int32)")
+	_ = cmd.MarkFlagRequired("mode")
+
+	return cmd
+}
+
 func newCmdAndroidMediaIAudioService_GetDesiredHeadTrackingMode() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "get-desired-head-tracking-mode",
@@ -26881,11 +27547,8 @@ func newCmdAndroidMediaIAudioService_AddLoudnessCodecInfo() *cobra.Command {
 			}
 
 			var flagCodecInfo media.LoudnessCodecInfo
-			if _codecInfo_metadata_type, _ := cmd.Flags().GetString("codecInfo-metadata-type"); _codecInfo_metadata_type != "" {
-				if _err := json.Unmarshal([]byte(_codecInfo_metadata_type), &flagCodecInfo.MetadataType); _err != nil {
-					return fmt.Errorf("invalid JSON for codecInfo-metadata-type: %w", _err)
-				}
-			}
+			_codecInfo_metadata_type, _ := cmd.Flags().GetInt32("codecInfo-metadata-type")
+			flagCodecInfo.MetadataType = media.LoudnessCodecInfoCodecMetadataType(_codecInfo_metadata_type)
 			flagCodecInfo.IsDownmixing, _ = cmd.Flags().GetBool("codecInfo-is-downmixing")
 
 			err = svcProxy.AddLoudnessCodecInfo(ctx, flagSessionId, flagMediaCodecHash, flagCodecInfo)
@@ -26905,7 +27568,7 @@ func newCmdAndroidMediaIAudioService_AddLoudnessCodecInfo() *cobra.Command {
 	_ = cmd.MarkFlagRequired("sessionId")
 	cmd.Flags().Int32("mediaCodecHash", 0, "mediaCodecHash (int32)")
 	_ = cmd.MarkFlagRequired("mediaCodecHash")
-	cmd.Flags().String("codecInfo-metadata-type", "", "codecInfo.MetadataType (JSON)")
+	cmd.Flags().Int32("codecInfo-metadata-type", 0, "codecInfo.MetadataType (enum)")
 	cmd.Flags().Bool("codecInfo-is-downmixing", false, "codecInfo.IsDownmixing (bool)")
 
 	return cmd
@@ -26943,11 +27606,8 @@ func newCmdAndroidMediaIAudioService_RemoveLoudnessCodecInfo() *cobra.Command {
 			}
 
 			var flagCodecInfo media.LoudnessCodecInfo
-			if _codecInfo_metadata_type, _ := cmd.Flags().GetString("codecInfo-metadata-type"); _codecInfo_metadata_type != "" {
-				if _err := json.Unmarshal([]byte(_codecInfo_metadata_type), &flagCodecInfo.MetadataType); _err != nil {
-					return fmt.Errorf("invalid JSON for codecInfo-metadata-type: %w", _err)
-				}
-			}
+			_codecInfo_metadata_type, _ := cmd.Flags().GetInt32("codecInfo-metadata-type")
+			flagCodecInfo.MetadataType = media.LoudnessCodecInfoCodecMetadataType(_codecInfo_metadata_type)
 			flagCodecInfo.IsDownmixing, _ = cmd.Flags().GetBool("codecInfo-is-downmixing")
 
 			err = svcProxy.RemoveLoudnessCodecInfo(ctx, flagSessionId, flagCodecInfo)
@@ -26965,7 +27625,7 @@ func newCmdAndroidMediaIAudioService_RemoveLoudnessCodecInfo() *cobra.Command {
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 	cmd.Flags().Int32("sessionId", 0, "sessionId (int32)")
 	_ = cmd.MarkFlagRequired("sessionId")
-	cmd.Flags().String("codecInfo-metadata-type", "", "codecInfo.MetadataType (JSON)")
+	cmd.Flags().Int32("codecInfo-metadata-type", 0, "codecInfo.MetadataType (enum)")
 	cmd.Flags().Bool("codecInfo-is-downmixing", false, "codecInfo.IsDownmixing (bool)")
 
 	return cmd
@@ -26998,11 +27658,8 @@ func newCmdAndroidMediaIAudioService_GetLoudnessParams() *cobra.Command {
 			svcProxy := media.NewAudioServiceProxy(svc)
 
 			var flagCodecInfo media.LoudnessCodecInfo
-			if _codecInfo_metadata_type, _ := cmd.Flags().GetString("codecInfo-metadata-type"); _codecInfo_metadata_type != "" {
-				if _err := json.Unmarshal([]byte(_codecInfo_metadata_type), &flagCodecInfo.MetadataType); _err != nil {
-					return fmt.Errorf("invalid JSON for codecInfo-metadata-type: %w", _err)
-				}
-			}
+			_codecInfo_metadata_type, _ := cmd.Flags().GetInt32("codecInfo-metadata-type")
+			flagCodecInfo.MetadataType = media.LoudnessCodecInfoCodecMetadataType(_codecInfo_metadata_type)
 			flagCodecInfo.IsDownmixing, _ = cmd.Flags().GetBool("codecInfo-is-downmixing")
 
 			result, err := svcProxy.GetLoudnessParams(ctx, flagCodecInfo)
@@ -27018,7 +27675,7 @@ func newCmdAndroidMediaIAudioService_GetLoudnessParams() *cobra.Command {
 	}
 
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
-	cmd.Flags().String("codecInfo-metadata-type", "", "codecInfo.MetadataType (JSON)")
+	cmd.Flags().Int32("codecInfo-metadata-type", 0, "codecInfo.MetadataType (enum)")
 	cmd.Flags().Bool("codecInfo-is-downmixing", false, "codecInfo.IsDownmixing (bool)")
 
 	return cmd
@@ -28075,16 +28732,10 @@ func newCmdAndroidMediaIAudioTrack_SetPlaybackRateParameters() *cobra.Command {
 			var flagPlaybackRate common.AudioPlaybackRate
 			flagPlaybackRate.Speed, _ = cmd.Flags().GetFloat32("playbackRate-speed")
 			flagPlaybackRate.Pitch, _ = cmd.Flags().GetFloat32("playbackRate-pitch")
-			if _playbackRate_timestretch_mode, _ := cmd.Flags().GetString("playbackRate-timestretch-mode"); _playbackRate_timestretch_mode != "" {
-				if _err := json.Unmarshal([]byte(_playbackRate_timestretch_mode), &flagPlaybackRate.TimestretchMode); _err != nil {
-					return fmt.Errorf("invalid JSON for playbackRate-timestretch-mode: %w", _err)
-				}
-			}
-			if _playbackRate_fallback_mode, _ := cmd.Flags().GetString("playbackRate-fallback-mode"); _playbackRate_fallback_mode != "" {
-				if _err := json.Unmarshal([]byte(_playbackRate_fallback_mode), &flagPlaybackRate.FallbackMode); _err != nil {
-					return fmt.Errorf("invalid JSON for playbackRate-fallback-mode: %w", _err)
-				}
-			}
+			_playbackRate_timestretch_mode, _ := cmd.Flags().GetInt32("playbackRate-timestretch-mode")
+			flagPlaybackRate.TimestretchMode = common.AudioPlaybackRateTimestretchMode(_playbackRate_timestretch_mode)
+			_playbackRate_fallback_mode, _ := cmd.Flags().GetInt32("playbackRate-fallback-mode")
+			flagPlaybackRate.FallbackMode = common.AudioPlaybackRateTimestretchFallbackMode(_playbackRate_fallback_mode)
 
 			err = svcProxy.SetPlaybackRateParameters(ctx, flagPlaybackRate)
 			if err != nil {
@@ -28101,8 +28752,8 @@ func newCmdAndroidMediaIAudioTrack_SetPlaybackRateParameters() *cobra.Command {
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 	cmd.Flags().Float32("playbackRate-speed", 0, "playbackRate.Speed (float32)")
 	cmd.Flags().Float32("playbackRate-pitch", 0, "playbackRate.Pitch (float32)")
-	cmd.Flags().String("playbackRate-timestretch-mode", "", "playbackRate.TimestretchMode (JSON)")
-	cmd.Flags().String("playbackRate-fallback-mode", "", "playbackRate.FallbackMode (JSON)")
+	cmd.Flags().Int32("playbackRate-timestretch-mode", 0, "playbackRate.TimestretchMode (enum)")
+	cmd.Flags().Int32("playbackRate-fallback-mode", 0, "playbackRate.FallbackMode (enum)")
 
 	return cmd
 }
@@ -29114,6 +29765,736 @@ func newCmdAndroidMediaILoudnessCodecUpdatesDispatcher_DispatchLoudnessCodecPara
 	return cmd
 }
 
+func newCmdAndroidMediaIMediaCommunicationService() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "android.media.IMediaCommunicationService",
+		Short: "android.media.IMediaCommunicationService methods",
+	}
+
+	cmd.AddCommand(newCmdAndroidMediaIMediaCommunicationService_NotifySession2Created())
+	cmd.AddCommand(newCmdAndroidMediaIMediaCommunicationService_IsTrusted())
+	cmd.AddCommand(newCmdAndroidMediaIMediaCommunicationService_GetSession2Tokens())
+	cmd.AddCommand(newCmdAndroidMediaIMediaCommunicationService_DispatchMediaKeyEvent())
+	cmd.AddCommand(newCmdAndroidMediaIMediaCommunicationService_RegisterCallback())
+	cmd.AddCommand(newCmdAndroidMediaIMediaCommunicationService_UnregisterCallback())
+
+	return cmd
+}
+
+func newCmdAndroidMediaIMediaCommunicationService_NotifySession2Created() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "notify-session2-created",
+		Short: "Call NotifySession2Created(sessionToken *Session2Token)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.media.IMediaCommunicationService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := media.NewMediaCommunicationServiceProxy(svc)
+
+			var flagSessionToken *media.Session2Token
+			err = svcProxy.NotifySession2Created(ctx, flagSessionToken)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidMediaIMediaCommunicationService_IsTrusted() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "is-trusted",
+		Short: "Call IsTrusted(controllerPackageName string, controllerPid int32, controllerUid int32) -> bool",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.media.IMediaCommunicationService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := media.NewMediaCommunicationServiceProxy(svc)
+
+			flagControllerPackageName, err := cmd.Flags().GetString("controllerPackageName")
+			if err != nil {
+				return fmt.Errorf("reading flag controllerPackageName: %w", err)
+			}
+
+			flagControllerPid, err := cmd.Flags().GetInt32("controllerPid")
+			if err != nil {
+				return fmt.Errorf("reading flag controllerPid: %w", err)
+			}
+
+			flagControllerUid, err := cmd.Flags().GetInt32("controllerUid")
+			if err != nil {
+				return fmt.Errorf("reading flag controllerUid: %w", err)
+			}
+
+			result, err := svcProxy.IsTrusted(ctx, flagControllerPackageName, flagControllerPid, flagControllerUid)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("controllerPackageName", "", "controllerPackageName (string)")
+	_ = cmd.MarkFlagRequired("controllerPackageName")
+	cmd.Flags().Int32("controllerPid", 0, "controllerPid (int32)")
+	_ = cmd.MarkFlagRequired("controllerPid")
+	cmd.Flags().Int32("controllerUid", 0, "controllerUid (int32)")
+	_ = cmd.MarkFlagRequired("controllerUid")
+
+	return cmd
+}
+
+func newCmdAndroidMediaIMediaCommunicationService_GetSession2Tokens() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "get-session2-tokens",
+		Short: "Call GetSession2Tokens() -> MediaParceledListSlice",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.media.IMediaCommunicationService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := media.NewMediaCommunicationServiceProxy(svc)
+
+			result, err := svcProxy.GetSession2Tokens(ctx)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidMediaIMediaCommunicationService_DispatchMediaKeyEvent() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "dispatch-media-key-event",
+		Short: "Call DispatchMediaKeyEvent(packageName string, keyEvent KeyEvent, asSystemService bool)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.media.IMediaCommunicationService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := media.NewMediaCommunicationServiceProxy(svc)
+
+			flagPackageName, err := cmd.Flags().GetString("packageName")
+			if err != nil {
+				return fmt.Errorf("reading flag packageName: %w", err)
+			}
+
+			var flagKeyEvent view.KeyEvent
+
+			flagAsSystemService, err := cmd.Flags().GetBool("asSystemService")
+			if err != nil {
+				return fmt.Errorf("reading flag asSystemService: %w", err)
+			}
+
+			err = svcProxy.DispatchMediaKeyEvent(ctx, flagPackageName, flagKeyEvent, flagAsSystemService)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("packageName", "", "packageName (string)")
+	_ = cmd.MarkFlagRequired("packageName")
+	cmd.Flags().Bool("asSystemService", false, "asSystemService (bool)")
+	_ = cmd.MarkFlagRequired("asSystemService")
+
+	return cmd
+}
+
+func newCmdAndroidMediaIMediaCommunicationService_RegisterCallback() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "register-callback",
+		Short: "Call RegisterCallback(callback IMediaCommunicationServiceCallback, packageName string)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.media.IMediaCommunicationService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := media.NewMediaCommunicationServiceProxy(svc)
+
+			flagCallbackName, err := cmd.Flags().GetString("callback")
+			if err != nil {
+				return fmt.Errorf("reading flag callback: %w", err)
+			}
+			flagCallbackBinder, err := conn.GetService(ctx, flagCallbackName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for callback: %w", flagCallbackName, err)
+			}
+			var flagCallback media.IMediaCommunicationServiceCallback = media.NewMediaCommunicationServiceCallbackProxy(flagCallbackBinder)
+
+			flagPackageName, err := cmd.Flags().GetString("packageName")
+			if err != nil {
+				return fmt.Errorf("reading flag packageName: %w", err)
+			}
+
+			err = svcProxy.RegisterCallback(ctx, flagCallback, flagPackageName)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callback", "", "callback (service name for IMediaCommunicationServiceCallback)")
+	_ = cmd.MarkFlagRequired("callback")
+	cmd.Flags().String("packageName", "", "packageName (string)")
+	_ = cmd.MarkFlagRequired("packageName")
+
+	return cmd
+}
+
+func newCmdAndroidMediaIMediaCommunicationService_UnregisterCallback() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "unregister-callback",
+		Short: "Call UnregisterCallback(callback IMediaCommunicationServiceCallback)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.media.IMediaCommunicationService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := media.NewMediaCommunicationServiceProxy(svc)
+
+			flagCallbackName, err := cmd.Flags().GetString("callback")
+			if err != nil {
+				return fmt.Errorf("reading flag callback: %w", err)
+			}
+			flagCallbackBinder, err := conn.GetService(ctx, flagCallbackName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for callback: %w", flagCallbackName, err)
+			}
+			var flagCallback media.IMediaCommunicationServiceCallback = media.NewMediaCommunicationServiceCallbackProxy(flagCallbackBinder)
+
+			err = svcProxy.UnregisterCallback(ctx, flagCallback)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callback", "", "callback (service name for IMediaCommunicationServiceCallback)")
+	_ = cmd.MarkFlagRequired("callback")
+
+	return cmd
+}
+
+func newCmdAndroidMediaIMediaCommunicationServiceCallback() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "android.media.IMediaCommunicationServiceCallback",
+		Short: "android.media.IMediaCommunicationServiceCallback methods",
+	}
+
+	cmd.AddCommand(newCmdAndroidMediaIMediaCommunicationServiceCallback_OnSession2Created())
+	cmd.AddCommand(newCmdAndroidMediaIMediaCommunicationServiceCallback_OnSession2Changed())
+
+	return cmd
+}
+
+func newCmdAndroidMediaIMediaCommunicationServiceCallback_OnSession2Created() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-session2-created",
+		Short: "Call OnSession2Created(token *Session2Token, pid int32)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.media.IMediaCommunicationServiceCallback")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := media.NewMediaCommunicationServiceCallbackProxy(svc)
+
+			var flagToken *media.Session2Token
+			flagPid, err := cmd.Flags().GetInt32("pid")
+			if err != nil {
+				return fmt.Errorf("reading flag pid: %w", err)
+			}
+
+			err = svcProxy.OnSession2Created(ctx, flagToken, flagPid)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("pid", 0, "pid (int32)")
+	_ = cmd.MarkFlagRequired("pid")
+
+	return cmd
+}
+
+func newCmdAndroidMediaIMediaCommunicationServiceCallback_OnSession2Changed() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-session2-changed",
+		Short: "Call OnSession2Changed(tokens MediaParceledListSlice)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.media.IMediaCommunicationServiceCallback")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := media.NewMediaCommunicationServiceCallbackProxy(svc)
+
+			var flagTokens media.MediaParceledListSlice
+
+			err = svcProxy.OnSession2Changed(ctx, flagTokens)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidMediaIMediaController2() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "android.media.IMediaController2",
+		Short: "android.media.IMediaController2 methods",
+	}
+
+	cmd.AddCommand(newCmdAndroidMediaIMediaController2_NotifyConnected())
+	cmd.AddCommand(newCmdAndroidMediaIMediaController2_NotifyDisconnected())
+	cmd.AddCommand(newCmdAndroidMediaIMediaController2_NotifyPlaybackActiveChanged())
+	cmd.AddCommand(newCmdAndroidMediaIMediaController2_SendSessionCommand())
+	cmd.AddCommand(newCmdAndroidMediaIMediaController2_CancelSessionCommand())
+
+	return cmd
+}
+
+func newCmdAndroidMediaIMediaController2_NotifyConnected() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "notify-connected",
+		Short: "Call NotifyConnected(seq int32, connectionResult Bundle)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.media.IMediaController2")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := media.NewMediaController2Proxy(svc)
+
+			flagSeq, err := cmd.Flags().GetInt32("seq")
+			if err != nil {
+				return fmt.Errorf("reading flag seq: %w", err)
+			}
+
+			var flagConnectionResult os2.Bundle
+
+			err = svcProxy.NotifyConnected(ctx, flagSeq, flagConnectionResult)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("seq", 0, "seq (int32)")
+	_ = cmd.MarkFlagRequired("seq")
+
+	return cmd
+}
+
+func newCmdAndroidMediaIMediaController2_NotifyDisconnected() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "notify-disconnected",
+		Short: "Call NotifyDisconnected(seq int32)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.media.IMediaController2")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := media.NewMediaController2Proxy(svc)
+
+			flagSeq, err := cmd.Flags().GetInt32("seq")
+			if err != nil {
+				return fmt.Errorf("reading flag seq: %w", err)
+			}
+
+			err = svcProxy.NotifyDisconnected(ctx, flagSeq)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("seq", 0, "seq (int32)")
+	_ = cmd.MarkFlagRequired("seq")
+
+	return cmd
+}
+
+func newCmdAndroidMediaIMediaController2_NotifyPlaybackActiveChanged() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "notify-playback-active-changed",
+		Short: "Call NotifyPlaybackActiveChanged(seq int32, playbackActive bool)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.media.IMediaController2")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := media.NewMediaController2Proxy(svc)
+
+			flagSeq, err := cmd.Flags().GetInt32("seq")
+			if err != nil {
+				return fmt.Errorf("reading flag seq: %w", err)
+			}
+
+			flagPlaybackActive, err := cmd.Flags().GetBool("playbackActive")
+			if err != nil {
+				return fmt.Errorf("reading flag playbackActive: %w", err)
+			}
+
+			err = svcProxy.NotifyPlaybackActiveChanged(ctx, flagSeq, flagPlaybackActive)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("seq", 0, "seq (int32)")
+	_ = cmd.MarkFlagRequired("seq")
+	cmd.Flags().Bool("playbackActive", false, "playbackActive (bool)")
+	_ = cmd.MarkFlagRequired("playbackActive")
+
+	return cmd
+}
+
+func newCmdAndroidMediaIMediaController2_SendSessionCommand() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "send-session-command",
+		Short: "Call SendSessionCommand(seq int32, command *Session2Command, args Bundle, resultReceiver ResultReceiver)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.media.IMediaController2")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := media.NewMediaController2Proxy(svc)
+
+			flagSeq, err := cmd.Flags().GetInt32("seq")
+			if err != nil {
+				return fmt.Errorf("reading flag seq: %w", err)
+			}
+
+			var flagCommand *media.Session2Command
+			var flagArgs os2.Bundle
+
+			var flagResultReceiver os2.ResultReceiver
+
+			err = svcProxy.SendSessionCommand(ctx, flagSeq, flagCommand, flagArgs, flagResultReceiver)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("seq", 0, "seq (int32)")
+	_ = cmd.MarkFlagRequired("seq")
+
+	return cmd
+}
+
+func newCmdAndroidMediaIMediaController2_CancelSessionCommand() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "cancel-session-command",
+		Short: "Call CancelSessionCommand(seq int32)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.media.IMediaController2")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := media.NewMediaController2Proxy(svc)
+
+			flagSeq, err := cmd.Flags().GetInt32("seq")
+			if err != nil {
+				return fmt.Errorf("reading flag seq: %w", err)
+			}
+
+			err = svcProxy.CancelSessionCommand(ctx, flagSeq)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("seq", 0, "seq (int32)")
+	_ = cmd.MarkFlagRequired("seq")
+
+	return cmd
+}
+
 func newCmdAndroidMediaIMediaHTTPConnection() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "android.media.IMediaHTTPConnection",
@@ -29609,6 +30990,7 @@ func newCmdAndroidMediaIMediaRoute2ProviderService() *cobra.Command {
 		Short: "android.media.IMediaRoute2ProviderService methods",
 	}
 
+	cmd.AddCommand(newCmdAndroidMediaIMediaRoute2ProviderService_SetCallback())
 	cmd.AddCommand(newCmdAndroidMediaIMediaRoute2ProviderService_UpdateDiscoveryPreference())
 	cmd.AddCommand(newCmdAndroidMediaIMediaRoute2ProviderService_SetRouteVolume())
 	cmd.AddCommand(newCmdAndroidMediaIMediaRoute2ProviderService_RequestCreateSession())
@@ -29617,6 +30999,61 @@ func newCmdAndroidMediaIMediaRoute2ProviderService() *cobra.Command {
 	cmd.AddCommand(newCmdAndroidMediaIMediaRoute2ProviderService_TransferToRoute())
 	cmd.AddCommand(newCmdAndroidMediaIMediaRoute2ProviderService_SetSessionVolume())
 	cmd.AddCommand(newCmdAndroidMediaIMediaRoute2ProviderService_ReleaseSession())
+
+	return cmd
+}
+
+func newCmdAndroidMediaIMediaRoute2ProviderService_SetCallback() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-callback",
+		Short: "Call SetCallback(callback IMediaRoute2ProviderServiceCallback)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.media.IMediaRoute2ProviderService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := media.NewMediaRoute2ProviderServiceProxy(svc)
+
+			flagCallbackName, err := cmd.Flags().GetString("callback")
+			if err != nil {
+				return fmt.Errorf("reading flag callback: %w", err)
+			}
+			flagCallbackBinder, err := conn.GetService(ctx, flagCallbackName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for callback: %w", flagCallbackName, err)
+			}
+			var flagCallback media.IMediaRoute2ProviderServiceCallback = media.NewMediaRoute2ProviderServiceCallbackProxy(flagCallbackBinder)
+
+			err = svcProxy.SetCallback(ctx, flagCallback)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callback", "", "callback (service name for IMediaRoute2ProviderServiceCallback)")
+	_ = cmd.MarkFlagRequired("callback")
 
 	return cmd
 }
@@ -33889,6 +35326,295 @@ func newCmdAndroidMediaIMediaScannerService_ScanFile() *cobra.Command {
 	return cmd
 }
 
+func newCmdAndroidMediaIMediaSession2() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "android.media.IMediaSession2",
+		Short: "android.media.IMediaSession2 methods",
+	}
+
+	cmd.AddCommand(newCmdAndroidMediaIMediaSession2_Connect())
+	cmd.AddCommand(newCmdAndroidMediaIMediaSession2_Disconnect())
+	cmd.AddCommand(newCmdAndroidMediaIMediaSession2_SendSessionCommand())
+	cmd.AddCommand(newCmdAndroidMediaIMediaSession2_CancelSessionCommand())
+
+	return cmd
+}
+
+func newCmdAndroidMediaIMediaSession2_Connect() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "connect",
+		Short: "Call Connect(caller *Controller2Link, seq int32, connectionRequest Bundle)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.media.IMediaSession2")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := media.NewMediaSession2Proxy(svc)
+
+			var flagCaller *media.Controller2Link
+			flagSeq, err := cmd.Flags().GetInt32("seq")
+			if err != nil {
+				return fmt.Errorf("reading flag seq: %w", err)
+			}
+
+			var flagConnectionRequest os2.Bundle
+
+			err = svcProxy.Connect(ctx, flagCaller, flagSeq, flagConnectionRequest)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("seq", 0, "seq (int32)")
+	_ = cmd.MarkFlagRequired("seq")
+
+	return cmd
+}
+
+func newCmdAndroidMediaIMediaSession2_Disconnect() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "disconnect",
+		Short: "Call Disconnect(caller *Controller2Link, seq int32)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.media.IMediaSession2")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := media.NewMediaSession2Proxy(svc)
+
+			var flagCaller *media.Controller2Link
+			flagSeq, err := cmd.Flags().GetInt32("seq")
+			if err != nil {
+				return fmt.Errorf("reading flag seq: %w", err)
+			}
+
+			err = svcProxy.Disconnect(ctx, flagCaller, flagSeq)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("seq", 0, "seq (int32)")
+	_ = cmd.MarkFlagRequired("seq")
+
+	return cmd
+}
+
+func newCmdAndroidMediaIMediaSession2_SendSessionCommand() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "send-session-command",
+		Short: "Call SendSessionCommand(caller *Controller2Link, seq int32, sessionCommand *Session2Command, args Bundle, resultReceiver ResultReceiver)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.media.IMediaSession2")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := media.NewMediaSession2Proxy(svc)
+
+			var flagCaller *media.Controller2Link
+			flagSeq, err := cmd.Flags().GetInt32("seq")
+			if err != nil {
+				return fmt.Errorf("reading flag seq: %w", err)
+			}
+
+			var flagSessionCommand *media.Session2Command
+			var flagArgs os2.Bundle
+
+			var flagResultReceiver os2.ResultReceiver
+
+			err = svcProxy.SendSessionCommand(ctx, flagCaller, flagSeq, flagSessionCommand, flagArgs, flagResultReceiver)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("seq", 0, "seq (int32)")
+	_ = cmd.MarkFlagRequired("seq")
+
+	return cmd
+}
+
+func newCmdAndroidMediaIMediaSession2_CancelSessionCommand() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "cancel-session-command",
+		Short: "Call CancelSessionCommand(caller *Controller2Link, seq int32)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.media.IMediaSession2")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := media.NewMediaSession2Proxy(svc)
+
+			var flagCaller *media.Controller2Link
+			flagSeq, err := cmd.Flags().GetInt32("seq")
+			if err != nil {
+				return fmt.Errorf("reading flag seq: %w", err)
+			}
+
+			err = svcProxy.CancelSessionCommand(ctx, flagCaller, flagSeq)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("seq", 0, "seq (int32)")
+	_ = cmd.MarkFlagRequired("seq")
+
+	return cmd
+}
+
+func newCmdAndroidMediaIMediaSession2Service() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "android.media.IMediaSession2Service",
+		Short: "android.media.IMediaSession2Service methods",
+	}
+
+	cmd.AddCommand(newCmdAndroidMediaIMediaSession2Service_Connect())
+
+	return cmd
+}
+
+func newCmdAndroidMediaIMediaSession2Service_Connect() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "connect",
+		Short: "Call Connect(caller *Controller2Link, seq int32, connectionRequest Bundle)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.media.IMediaSession2Service")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := media.NewMediaSession2ServiceProxy(svc)
+
+			var flagCaller *media.Controller2Link
+			flagSeq, err := cmd.Flags().GetInt32("seq")
+			if err != nil {
+				return fmt.Errorf("reading flag seq: %w", err)
+			}
+
+			var flagConnectionRequest os2.Bundle
+
+			err = svcProxy.Connect(ctx, flagCaller, flagSeq, flagConnectionRequest)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("seq", 0, "seq (int32)")
+	_ = cmd.MarkFlagRequired("seq")
+
+	return cmd
+}
+
 func newCmdAndroidMediaIMediaTranscodingService() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "android.media.IMediaTranscodingService",
@@ -37351,6 +39077,8 @@ func newCmdAndroidMediaISoundDose() *cobra.Command {
 	cmd.AddCommand(newCmdAndroidMediaISoundDose_ResetCsd())
 	cmd.AddCommand(newCmdAndroidMediaISoundDose_UpdateAttenuation())
 	cmd.AddCommand(newCmdAndroidMediaISoundDose_SetCsdEnabled())
+	cmd.AddCommand(newCmdAndroidMediaISoundDose_InitCachedAudioDeviceCategories())
+	cmd.AddCommand(newCmdAndroidMediaISoundDose_SetAudioDeviceCategory())
 	cmd.AddCommand(newCmdAndroidMediaISoundDose_GetOutputRs2UpperBound())
 	cmd.AddCommand(newCmdAndroidMediaISoundDose_GetCsd())
 	cmd.AddCommand(newCmdAndroidMediaISoundDose_IsSoundDoseHalSupported())
@@ -37576,6 +39304,113 @@ func newCmdAndroidMediaISoundDose_SetCsdEnabled() *cobra.Command {
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 	cmd.Flags().Bool("enabled", false, "enabled (bool)")
 	_ = cmd.MarkFlagRequired("enabled")
+
+	return cmd
+}
+
+func newCmdAndroidMediaISoundDose_InitCachedAudioDeviceCategories() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "init-cached-audio-device-categories",
+		Short: "Call InitCachedAudioDeviceCategories(audioDevices []ISoundDoseAudioDeviceCategory)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.media.ISoundDose")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := media.NewSoundDoseProxy(svc)
+
+			flagAudioDevicesJSON, err := cmd.Flags().GetString("audioDevices")
+			if err != nil {
+				return fmt.Errorf("reading flag audioDevices: %w", err)
+			}
+			var flagAudioDevices []media.ISoundDoseAudioDeviceCategory
+			if flagAudioDevicesJSON != "" {
+				if err := json.Unmarshal([]byte(flagAudioDevicesJSON), &flagAudioDevices); err != nil {
+					return fmt.Errorf("invalid JSON for audioDevices: %w", err)
+				}
+			}
+
+			err = svcProxy.InitCachedAudioDeviceCategories(ctx, flagAudioDevices)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("audioDevices", "", "audioDevices (JSON []ISoundDoseAudioDeviceCategory)")
+	_ = cmd.MarkFlagRequired("audioDevices")
+
+	return cmd
+}
+
+func newCmdAndroidMediaISoundDose_SetAudioDeviceCategory() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-audio-device-category",
+		Short: "Call SetAudioDeviceCategory(audioDevice ISoundDoseAudioDeviceCategory)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.media.ISoundDose")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := media.NewSoundDoseProxy(svc)
+
+			var flagAudioDevice media.ISoundDoseAudioDeviceCategory
+			flagAudioDevice.Address, _ = cmd.Flags().GetString("audioDevice-address")
+			flagAudioDevice.InternalAudioType, _ = cmd.Flags().GetInt32("audioDevice-internal-audio-type")
+			flagAudioDevice.CsdCompatible, _ = cmd.Flags().GetBool("audioDevice-csd-compatible")
+
+			err = svcProxy.SetAudioDeviceCategory(ctx, flagAudioDevice)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("audioDevice-address", "", "audioDevice.Address (string)")
+	cmd.Flags().Int32("audioDevice-internal-audio-type", 0, "audioDevice.InternalAudioType (int32)")
+	cmd.Flags().Bool("audioDevice-csd-compatible", false, "audioDevice.CsdCompatible (bool)")
 
 	return cmd
 }

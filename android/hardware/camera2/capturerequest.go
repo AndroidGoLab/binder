@@ -1,6 +1,7 @@
 package camera2
 
 import (
+	"context"
 	impl "github.com/AndroidGoLab/binder/android/hardware/camera2/impl"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -17,11 +18,12 @@ type CaptureRequest struct {
 var _ parcel.Parcelable = (*CaptureRequest)(nil)
 
 func (s *CaptureRequest) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.PhysicalCameraCount)
 	p.WriteString16(s.LogicalCameraId)
-	if _err := s.LogicalCameraSettings.MarshalParcel(p); _err != nil {
+	if _err := s.LogicalCameraSettings.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteBool(s.IsReprocess)

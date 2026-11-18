@@ -52,12 +52,12 @@ func (p *WindowContainerTransactionCallbackProxy) OnTransactionReady(
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWindowContainerTransactionCallback, MethodIWindowContainerTransactionCallbackOnTransactionReady)
 	_compiledDescs := []string{
 		"I",
-		"LSurfaceControl/Transaction;",
+		"Landroid/view/SurfaceControl$Transaction;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(id)
 		_data.WriteInt32(1)
-		if _err := t.MarshalParcel(_data); _err != nil {
+		if _err := t.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -68,7 +68,7 @@ func (p *WindowContainerTransactionCallbackProxy) OnTransactionReady(
 				_data.WriteInt32(id)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := t.MarshalParcel(_data); _err != nil {
+				if _err := t.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}

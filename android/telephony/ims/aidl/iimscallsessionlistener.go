@@ -182,7 +182,7 @@ func (p *ImsCallSessionListenerProxy) CallSessionInitiating(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := profile.MarshalParcel(_data); _err != nil {
+		if _err := profile.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -191,7 +191,7 @@ func (p *ImsCallSessionListenerProxy) CallSessionInitiating(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := profile.MarshalParcel(_data); _err != nil {
+				if _err := profile.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -220,7 +220,7 @@ func (p *ImsCallSessionListenerProxy) CallSessionInitiatingFailed(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := reasonInfo.MarshalParcel(_data); _err != nil {
+		if _err := reasonInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -229,7 +229,7 @@ func (p *ImsCallSessionListenerProxy) CallSessionInitiatingFailed(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := reasonInfo.MarshalParcel(_data); _err != nil {
+				if _err := reasonInfo.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -258,7 +258,7 @@ func (p *ImsCallSessionListenerProxy) CallSessionProgressing(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := profile.MarshalParcel(_data); _err != nil {
+		if _err := profile.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -267,7 +267,7 @@ func (p *ImsCallSessionListenerProxy) CallSessionProgressing(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := profile.MarshalParcel(_data); _err != nil {
+				if _err := profile.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -296,7 +296,7 @@ func (p *ImsCallSessionListenerProxy) CallSessionInitiated(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := profile.MarshalParcel(_data); _err != nil {
+		if _err := profile.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -305,7 +305,7 @@ func (p *ImsCallSessionListenerProxy) CallSessionInitiated(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := profile.MarshalParcel(_data); _err != nil {
+				if _err := profile.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -334,7 +334,7 @@ func (p *ImsCallSessionListenerProxy) CallSessionInitiatedFailed(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := reasonInfo.MarshalParcel(_data); _err != nil {
+		if _err := reasonInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -343,7 +343,7 @@ func (p *ImsCallSessionListenerProxy) CallSessionInitiatedFailed(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := reasonInfo.MarshalParcel(_data); _err != nil {
+				if _err := reasonInfo.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -372,7 +372,7 @@ func (p *ImsCallSessionListenerProxy) CallSessionTerminated(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := reasonInfo.MarshalParcel(_data); _err != nil {
+		if _err := reasonInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -381,7 +381,7 @@ func (p *ImsCallSessionListenerProxy) CallSessionTerminated(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := reasonInfo.MarshalParcel(_data); _err != nil {
+				if _err := reasonInfo.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -410,7 +410,7 @@ func (p *ImsCallSessionListenerProxy) CallSessionHeld(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := profile.MarshalParcel(_data); _err != nil {
+		if _err := profile.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -419,7 +419,7 @@ func (p *ImsCallSessionListenerProxy) CallSessionHeld(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := profile.MarshalParcel(_data); _err != nil {
+				if _err := profile.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -448,7 +448,7 @@ func (p *ImsCallSessionListenerProxy) CallSessionHoldFailed(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := reasonInfo.MarshalParcel(_data); _err != nil {
+		if _err := reasonInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -457,7 +457,7 @@ func (p *ImsCallSessionListenerProxy) CallSessionHoldFailed(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := reasonInfo.MarshalParcel(_data); _err != nil {
+				if _err := reasonInfo.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -486,7 +486,7 @@ func (p *ImsCallSessionListenerProxy) CallSessionHoldReceived(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := profile.MarshalParcel(_data); _err != nil {
+		if _err := profile.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -495,7 +495,7 @@ func (p *ImsCallSessionListenerProxy) CallSessionHoldReceived(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := profile.MarshalParcel(_data); _err != nil {
+				if _err := profile.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -524,7 +524,7 @@ func (p *ImsCallSessionListenerProxy) CallSessionResumed(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := profile.MarshalParcel(_data); _err != nil {
+		if _err := profile.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -533,7 +533,7 @@ func (p *ImsCallSessionListenerProxy) CallSessionResumed(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := profile.MarshalParcel(_data); _err != nil {
+				if _err := profile.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -562,7 +562,7 @@ func (p *ImsCallSessionListenerProxy) CallSessionResumeFailed(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := reasonInfo.MarshalParcel(_data); _err != nil {
+		if _err := reasonInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -571,7 +571,7 @@ func (p *ImsCallSessionListenerProxy) CallSessionResumeFailed(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := reasonInfo.MarshalParcel(_data); _err != nil {
+				if _err := reasonInfo.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -600,7 +600,7 @@ func (p *ImsCallSessionListenerProxy) CallSessionResumeReceived(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := profile.MarshalParcel(_data); _err != nil {
+		if _err := profile.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -609,7 +609,7 @@ func (p *ImsCallSessionListenerProxy) CallSessionResumeReceived(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := profile.MarshalParcel(_data); _err != nil {
+				if _err := profile.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -631,6 +631,10 @@ func (p *ImsCallSessionListenerProxy) CallSessionMergeStarted(
 	profile ims.ImsCallProfile,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImsCallSessionListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionMergeStarted)
@@ -639,9 +643,11 @@ func (p *ImsCallSessionListenerProxy) CallSessionMergeStarted(
 		"Landroid/telephony/ims/ImsCallProfile;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, newSession.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(newSession), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(1)
-		if _err := profile.MarshalParcel(_data); _err != nil {
+		if _err := profile.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -649,10 +655,12 @@ func (p *ImsCallSessionListenerProxy) CallSessionMergeStarted(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, newSession.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(newSession), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := profile.MarshalParcel(_data); _err != nil {
+				if _err := profile.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -673,6 +681,10 @@ func (p *ImsCallSessionListenerProxy) CallSessionMergeComplete(
 	session internal.IImsCallSession,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImsCallSessionListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionMergeComplete)
@@ -680,13 +692,17 @@ func (p *ImsCallSessionListenerProxy) CallSessionMergeComplete(
 		"Lcom/android/ims/internal/IImsCallSession;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, session.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(session), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, session.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(session), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -713,7 +729,7 @@ func (p *ImsCallSessionListenerProxy) CallSessionMergeFailed(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := reasonInfo.MarshalParcel(_data); _err != nil {
+		if _err := reasonInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -722,7 +738,7 @@ func (p *ImsCallSessionListenerProxy) CallSessionMergeFailed(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := reasonInfo.MarshalParcel(_data); _err != nil {
+				if _err := reasonInfo.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -751,7 +767,7 @@ func (p *ImsCallSessionListenerProxy) CallSessionUpdated(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := profile.MarshalParcel(_data); _err != nil {
+		if _err := profile.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -760,7 +776,7 @@ func (p *ImsCallSessionListenerProxy) CallSessionUpdated(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := profile.MarshalParcel(_data); _err != nil {
+				if _err := profile.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -789,7 +805,7 @@ func (p *ImsCallSessionListenerProxy) CallSessionUpdateFailed(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := reasonInfo.MarshalParcel(_data); _err != nil {
+		if _err := reasonInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -798,7 +814,7 @@ func (p *ImsCallSessionListenerProxy) CallSessionUpdateFailed(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := reasonInfo.MarshalParcel(_data); _err != nil {
+				if _err := reasonInfo.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -827,7 +843,7 @@ func (p *ImsCallSessionListenerProxy) CallSessionUpdateReceived(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := profile.MarshalParcel(_data); _err != nil {
+		if _err := profile.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -836,7 +852,7 @@ func (p *ImsCallSessionListenerProxy) CallSessionUpdateReceived(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := profile.MarshalParcel(_data); _err != nil {
+				if _err := profile.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -858,6 +874,10 @@ func (p *ImsCallSessionListenerProxy) CallSessionConferenceExtended(
 	profile ims.ImsCallProfile,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImsCallSessionListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionConferenceExtended)
@@ -866,9 +886,11 @@ func (p *ImsCallSessionListenerProxy) CallSessionConferenceExtended(
 		"Landroid/telephony/ims/ImsCallProfile;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, newSession.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(newSession), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(1)
-		if _err := profile.MarshalParcel(_data); _err != nil {
+		if _err := profile.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -876,10 +898,12 @@ func (p *ImsCallSessionListenerProxy) CallSessionConferenceExtended(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, newSession.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(newSession), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := profile.MarshalParcel(_data); _err != nil {
+				if _err := profile.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -908,7 +932,7 @@ func (p *ImsCallSessionListenerProxy) CallSessionConferenceExtendFailed(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := reasonInfo.MarshalParcel(_data); _err != nil {
+		if _err := reasonInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -917,7 +941,7 @@ func (p *ImsCallSessionListenerProxy) CallSessionConferenceExtendFailed(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := reasonInfo.MarshalParcel(_data); _err != nil {
+				if _err := reasonInfo.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -939,6 +963,10 @@ func (p *ImsCallSessionListenerProxy) CallSessionConferenceExtendReceived(
 	profile ims.ImsCallProfile,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImsCallSessionListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallSessionConferenceExtendReceived)
@@ -947,9 +975,11 @@ func (p *ImsCallSessionListenerProxy) CallSessionConferenceExtendReceived(
 		"Landroid/telephony/ims/ImsCallProfile;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, newSession.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(newSession), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(1)
-		if _err := profile.MarshalParcel(_data); _err != nil {
+		if _err := profile.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -957,10 +987,12 @@ func (p *ImsCallSessionListenerProxy) CallSessionConferenceExtendReceived(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, newSession.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(newSession), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := profile.MarshalParcel(_data); _err != nil {
+				if _err := profile.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1005,7 +1037,7 @@ func (p *ImsCallSessionListenerProxy) CallSessionInviteParticipantsRequestFailed
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := reasonInfo.MarshalParcel(_data); _err != nil {
+		if _err := reasonInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -1014,7 +1046,7 @@ func (p *ImsCallSessionListenerProxy) CallSessionInviteParticipantsRequestFailed
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := reasonInfo.MarshalParcel(_data); _err != nil {
+				if _err := reasonInfo.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1059,7 +1091,7 @@ func (p *ImsCallSessionListenerProxy) CallSessionRemoveParticipantsRequestFailed
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := reasonInfo.MarshalParcel(_data); _err != nil {
+		if _err := reasonInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -1068,7 +1100,7 @@ func (p *ImsCallSessionListenerProxy) CallSessionRemoveParticipantsRequestFailed
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := reasonInfo.MarshalParcel(_data); _err != nil {
+				if _err := reasonInfo.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1097,7 +1129,7 @@ func (p *ImsCallSessionListenerProxy) CallSessionConferenceStateUpdated(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := state.MarshalParcel(_data); _err != nil {
+		if _err := state.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -1106,7 +1138,7 @@ func (p *ImsCallSessionListenerProxy) CallSessionConferenceStateUpdated(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := state.MarshalParcel(_data); _err != nil {
+				if _err := state.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1178,7 +1210,7 @@ func (p *ImsCallSessionListenerProxy) CallSessionHandover(
 		_data.WriteInt32(srcNetworkType)
 		_data.WriteInt32(targetNetworkType)
 		_data.WriteInt32(1)
-		if _err := reasonInfo.MarshalParcel(_data); _err != nil {
+		if _err := reasonInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -1191,7 +1223,7 @@ func (p *ImsCallSessionListenerProxy) CallSessionHandover(
 				_data.WriteInt32(targetNetworkType)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := reasonInfo.MarshalParcel(_data); _err != nil {
+				if _err := reasonInfo.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1226,7 +1258,7 @@ func (p *ImsCallSessionListenerProxy) CallSessionHandoverFailed(
 		_data.WriteInt32(srcNetworkType)
 		_data.WriteInt32(targetNetworkType)
 		_data.WriteInt32(1)
-		if _err := reasonInfo.MarshalParcel(_data); _err != nil {
+		if _err := reasonInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -1239,7 +1271,7 @@ func (p *ImsCallSessionListenerProxy) CallSessionHandoverFailed(
 				_data.WriteInt32(targetNetworkType)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := reasonInfo.MarshalParcel(_data); _err != nil {
+				if _err := reasonInfo.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1369,7 +1401,7 @@ func (p *ImsCallSessionListenerProxy) CallSessionSuppServiceReceived(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := suppSrvNotification.MarshalParcel(_data); _err != nil {
+		if _err := suppSrvNotification.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -1378,7 +1410,7 @@ func (p *ImsCallSessionListenerProxy) CallSessionSuppServiceReceived(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := suppSrvNotification.MarshalParcel(_data); _err != nil {
+				if _err := suppSrvNotification.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1407,7 +1439,7 @@ func (p *ImsCallSessionListenerProxy) CallSessionRttModifyRequestReceived(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := callProfile.MarshalParcel(_data); _err != nil {
+		if _err := callProfile.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -1416,7 +1448,7 @@ func (p *ImsCallSessionListenerProxy) CallSessionRttModifyRequestReceived(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := callProfile.MarshalParcel(_data); _err != nil {
+				if _err := callProfile.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1509,7 +1541,7 @@ func (p *ImsCallSessionListenerProxy) CallSessionRttAudioIndicatorChanged(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := profile.MarshalParcel(_data); _err != nil {
+		if _err := profile.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -1518,7 +1550,7 @@ func (p *ImsCallSessionListenerProxy) CallSessionRttAudioIndicatorChanged(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := profile.MarshalParcel(_data); _err != nil {
+				if _err := profile.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1563,7 +1595,7 @@ func (p *ImsCallSessionListenerProxy) CallSessionTransferFailed(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := reasonInfo.MarshalParcel(_data); _err != nil {
+		if _err := reasonInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -1572,7 +1604,7 @@ func (p *ImsCallSessionListenerProxy) CallSessionTransferFailed(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := reasonInfo.MarshalParcel(_data); _err != nil {
+				if _err := reasonInfo.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1629,11 +1661,11 @@ func (p *ImsCallSessionListenerProxy) CallQualityChanged(
 	_data.WriteInterfaceToken(DescriptorIImsCallSessionListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsCallSessionListener, MethodIImsCallSessionListenerCallQualityChanged)
 	_compiledDescs := []string{
-		"Landroid/hardware/radio/ims/media/CallQuality;",
+		"Landroid/telephony/CallQuality;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := callQuality.MarshalParcel(_data); _err != nil {
+		if _err := callQuality.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -1642,7 +1674,7 @@ func (p *ImsCallSessionListenerProxy) CallQualityChanged(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := callQuality.MarshalParcel(_data); _err != nil {
+				if _err := callQuality.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1676,7 +1708,7 @@ func (p *ImsCallSessionListenerProxy) CallSessionRtpHeaderExtensionsReceived(
 			_data.WriteInt32(int32(len(extensions)))
 			for _, _item := range extensions {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1692,7 +1724,7 @@ func (p *ImsCallSessionListenerProxy) CallSessionRtpHeaderExtensionsReceived(
 					_data.WriteInt32(int32(len(extensions)))
 					for _, _item := range extensions {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -1958,11 +1990,13 @@ func (s *ImsCallSessionListenerStub) OnTransaction(
 	case TransactionIImsCallSessionListenerCallSessionMergeStarted:
 		var _arg_newSession internal.IImsCallSession
 		{
-			_newSessionHandle, _err := _data.ReadStrongBinder()
+			_newSessionBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_newSession = internal.NewImsCallSessionProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _newSessionHandle))
+			if _newSessionBinder != nil {
+				_arg_newSession = internal.NewImsCallSessionProxy(_newSessionBinder)
+			}
 		}
 		var _arg_profile ims.ImsCallProfile
 		{
@@ -1981,11 +2015,13 @@ func (s *ImsCallSessionListenerStub) OnTransaction(
 	case TransactionIImsCallSessionListenerCallSessionMergeComplete:
 		var _arg_session internal.IImsCallSession
 		{
-			_sessionHandle, _err := _data.ReadStrongBinder()
+			_sessionBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_session = internal.NewImsCallSessionProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _sessionHandle))
+			if _sessionBinder != nil {
+				_arg_session = internal.NewImsCallSessionProxy(_sessionBinder)
+			}
 		}
 		_err := s.Impl.CallSessionMergeComplete(ctx, _arg_session)
 		return nil, _err
@@ -2052,11 +2088,13 @@ func (s *ImsCallSessionListenerStub) OnTransaction(
 	case TransactionIImsCallSessionListenerCallSessionConferenceExtended:
 		var _arg_newSession internal.IImsCallSession
 		{
-			_newSessionHandle, _err := _data.ReadStrongBinder()
+			_newSessionBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_newSession = internal.NewImsCallSessionProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _newSessionHandle))
+			if _newSessionBinder != nil {
+				_arg_newSession = internal.NewImsCallSessionProxy(_newSessionBinder)
+			}
 		}
 		var _arg_profile ims.ImsCallProfile
 		{
@@ -2090,11 +2128,13 @@ func (s *ImsCallSessionListenerStub) OnTransaction(
 	case TransactionIImsCallSessionListenerCallSessionConferenceExtendReceived:
 		var _arg_newSession internal.IImsCallSession
 		{
-			_newSessionHandle, _err := _data.ReadStrongBinder()
+			_newSessionBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_newSession = internal.NewImsCallSessionProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _newSessionHandle))
+			if _newSessionBinder != nil {
+				_arg_newSession = internal.NewImsCallSessionProxy(_newSessionBinder)
+			}
 		}
 		var _arg_profile ims.ImsCallProfile
 		{

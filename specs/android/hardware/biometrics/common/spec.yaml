@@ -11,6 +11,8 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
 parcelables:
@@ -19,6 +21,8 @@ parcelables:
         - name: extension
           type:
             name: ParcelableHolder
+            binding:
+                canonical: ParcelableHolder
       annotations:
         - VintfStability
     - name: CommonProps
@@ -26,16 +30,28 @@ parcelables:
         - name: sensorId
           type:
             name: int
+            binding:
+                canonical: int
         - name: sensorStrength
           type:
             name: SensorStrength
+            binding:
+                canonical: android.hardware.biometrics.common.SensorStrength
+                package: android.hardware.biometrics.common
+                type: SensorStrength
           default_value: SensorStrength.CONVENIENCE
         - name: maxEnrollmentsPerUser
           type:
             name: int
+            binding:
+                canonical: int
         - name: componentInfo
           type:
             name: ComponentInfo
+            binding:
+                canonical: android.hardware.biometrics.common.ComponentInfo
+                package: android.hardware.biometrics.common
+                type: ComponentInfo
             is_array: true
       annotations:
         - VintfStability
@@ -44,18 +60,28 @@ parcelables:
         - name: componentId
           type:
             name: String
+            binding:
+                canonical: String
         - name: hardwareVersion
           type:
             name: String
+            binding:
+                canonical: String
         - name: firmwareVersion
           type:
             name: String
+            binding:
+                canonical: String
         - name: serialNumber
           type:
             name: String
+            binding:
+                canonical: String
         - name: softwareVersion
           type:
             name: String
+            binding:
+                canonical: String
       annotations:
         - VintfStability
     - name: OperationContext
@@ -63,39 +89,69 @@ parcelables:
         - name: id
           type:
             name: int
+            binding:
+                canonical: int
           default_value: "0"
         - name: reason
           type:
             name: OperationReason
+            binding:
+                canonical: android.hardware.biometrics.common.OperationReason
+                package: android.hardware.biometrics.common
+                type: OperationReason
           default_value: OperationReason.UNKNOWN
         - name: isAod
           type:
             name: boolean
+            binding:
+                canonical: boolean
           default_value: "false"
         - name: isCrypto
           type:
             name: boolean
+            binding:
+                canonical: boolean
           default_value: "false"
         - name: wakeReason
           type:
             name: WakeReason
+            binding:
+                canonical: android.hardware.biometrics.common.WakeReason
+                package: android.hardware.biometrics.common
+                type: WakeReason
           default_value: WakeReason.UNKNOWN
         - name: displayState
           type:
             name: DisplayState
+            binding:
+                canonical: android.hardware.biometrics.common.DisplayState
+                package: android.hardware.biometrics.common
+                type: DisplayState
           default_value: DisplayState.UNKNOWN
         - name: authenticateReason
           type:
             name: AuthenticateReason
+            binding:
+                canonical: android.hardware.biometrics.common.AuthenticateReason
+                package: android.hardware.biometrics.common
+                type: AuthenticateReason
           annotations:
             - nullable
         - name: foldState
           type:
             name: FoldState
+            binding:
+                canonical: android.hardware.biometrics.common.FoldState
+                package: android.hardware.biometrics.common
+                type: FoldState
           default_value: FoldState.UNKNOWN
         - name: operationState
           type:
             name: OperationState
+            binding:
+                canonical: android.hardware.biometrics.common.OperationState
+                package: android.hardware.biometrics.common
+                type: OperationState
           annotations:
             - nullable
       annotations:
@@ -105,6 +161,8 @@ parcelables:
         - name: extension
           type:
             name: ParcelableHolder
+            binding:
+                canonical: ParcelableHolder
       annotations:
         - VintfStability
     - name: OperationState.FingerprintOperationState
@@ -112,9 +170,13 @@ parcelables:
         - name: extension
           type:
             name: ParcelableHolder
+            binding:
+                canonical: ParcelableHolder
         - name: isHardwareIgnoringTouches
           type:
             name: boolean
+            binding:
+                canonical: boolean
           default_value: "false"
       annotations:
         - VintfStability
@@ -155,6 +217,15 @@ enums:
       annotations:
         - VintfStability
         - Backing
+    - name: AuthenticateReason.Tag
+      backing_type: int
+      values:
+        - name: vendorAuthenticateReason
+          value: ""
+        - name: faceAuthenticateReason
+          value: ""
+        - name: fingerprintAuthenticateReason
+          value: ""
     - name: DisplayState
       backing_type: int
       values:
@@ -197,6 +268,13 @@ enums:
       annotations:
         - VintfStability
         - Backing
+    - name: OperationState.Tag
+      backing_type: int
+      values:
+        - name: fingerprintOperationState
+          value: ""
+        - name: faceOperationState
+          value: ""
     - name: SensorStrength
       backing_type: byte
       values:
@@ -241,16 +319,29 @@ unions:
         - name: vendorAuthenticateReason
           type:
             name: AuthenticateReason.Vendor
+            binding:
+                canonical: android.hardware.biometrics.common.AuthenticateReason.Vendor
+                package: android.hardware.biometrics.common
+                type: AuthenticateReason.Vendor
         - name: faceAuthenticateReason
           type:
             name: AuthenticateReason.Face
+            binding:
+                canonical: android.hardware.biometrics.common.AuthenticateReason.Face
+                package: android.hardware.biometrics.common
+                type: AuthenticateReason.Face
         - name: fingerprintAuthenticateReason
           type:
             name: AuthenticateReason.Fingerprint
+            binding:
+                canonical: android.hardware.biometrics.common.AuthenticateReason.Fingerprint
+                package: android.hardware.biometrics.common
+                type: AuthenticateReason.Fingerprint
       nested_types:
         - AuthenticateReason.Vendor
         - AuthenticateReason.Fingerprint
         - AuthenticateReason.Face
+        - AuthenticateReason.Tag
       annotations:
         - VintfStability
     - name: OperationState
@@ -258,11 +349,20 @@ unions:
         - name: fingerprintOperationState
           type:
             name: OperationState.FingerprintOperationState
+            binding:
+                canonical: android.hardware.biometrics.common.OperationState.FingerprintOperationState
+                package: android.hardware.biometrics.common
+                type: OperationState.FingerprintOperationState
         - name: faceOperationState
           type:
             name: OperationState.FaceOperationState
+            binding:
+                canonical: android.hardware.biometrics.common.OperationState.FaceOperationState
+                package: android.hardware.biometrics.common
+                type: OperationState.FaceOperationState
       nested_types:
         - OperationState.FingerprintOperationState
         - OperationState.FaceOperationState
+        - OperationState.Tag
       annotations:
         - VintfStability

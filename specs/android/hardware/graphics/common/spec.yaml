@@ -8,9 +8,13 @@ parcelables:
         - name: maxContentLightLevel
           type:
             name: float
+            binding:
+                canonical: float
         - name: maxFrameAverageLightLevel
           type:
             name: float
+            binding:
+                canonical: float
       annotations:
         - VintfStability
     - name: DisplayDecorationSupport
@@ -18,9 +22,17 @@ parcelables:
         - name: format
           type:
             name: PixelFormat
+            binding:
+                canonical: android.hardware.graphics.common.PixelFormat
+                package: android.hardware.graphics.common
+                type: PixelFormat
         - name: alphaInterpretation
           type:
             name: AlphaInterpretation
+            binding:
+                canonical: android.hardware.graphics.common.AlphaInterpretation
+                package: android.hardware.graphics.common
+                type: AlphaInterpretation
       annotations:
         - VintfStability
     - name: ExtendableType
@@ -28,11 +40,15 @@ parcelables:
         - name: name
           type:
             name: String
+            binding:
+                canonical: String
           annotations:
             - utf8InCpp
         - name: value
           type:
             name: long
+            binding:
+                canonical: long
           default_value: "0"
       annotations:
         - VintfStability
@@ -41,15 +57,23 @@ parcelables:
         - name: left
           type:
             name: float
+            binding:
+                canonical: float
         - name: top
           type:
             name: float
+            binding:
+                canonical: float
         - name: right
           type:
             name: float
+            binding:
+                canonical: float
         - name: bottom
           type:
             name: float
+            binding:
+                canonical: float
       annotations:
         - VintfStability
     - name: HardwareBuffer
@@ -57,9 +81,17 @@ parcelables:
         - name: description
           type:
             name: HardwareBufferDescription
+            binding:
+                canonical: android.hardware.graphics.common.HardwareBufferDescription
+                package: android.hardware.graphics.common
+                type: HardwareBufferDescription
         - name: handle
           type:
             name: NativeHandle
+            binding:
+                canonical: android.hardware.common.NativeHandle
+                package: android.hardware.common
+                type: NativeHandle
       annotations:
         - VintfStability
     - name: HardwareBufferDescription
@@ -67,23 +99,39 @@ parcelables:
         - name: width
           type:
             name: int
+            binding:
+                canonical: int
         - name: height
           type:
             name: int
+            binding:
+                canonical: int
         - name: layers
           type:
             name: int
+            binding:
+                canonical: int
         - name: format
           type:
             name: PixelFormat
+            binding:
+                canonical: android.hardware.graphics.common.PixelFormat
+                package: android.hardware.graphics.common
+                type: PixelFormat
           default_value: PixelFormat.UNSPECIFIED
         - name: usage
           type:
             name: BufferUsage
+            binding:
+                canonical: android.hardware.graphics.common.BufferUsage
+                package: android.hardware.graphics.common
+                type: BufferUsage
           default_value: BufferUsage.CPU_READ_NEVER
         - name: stride
           type:
             name: int
+            binding:
+                canonical: int
       annotations:
         - VintfStability
     - name: HdrConversionCapability
@@ -91,12 +139,22 @@ parcelables:
         - name: sourceType
           type:
             name: Hdr
+            binding:
+                canonical: android.hardware.graphics.common.Hdr
+                package: android.hardware.graphics.common
+                type: Hdr
         - name: outputType
           type:
             name: Hdr
+            binding:
+                canonical: android.hardware.graphics.common.Hdr
+                package: android.hardware.graphics.common
+                type: Hdr
         - name: addsLatency
           type:
             name: boolean
+            binding:
+                canonical: boolean
       annotations:
         - VintfStability
     - name: PlaneLayout
@@ -104,31 +162,51 @@ parcelables:
         - name: components
           type:
             name: PlaneLayoutComponent
+            binding:
+                canonical: android.hardware.graphics.common.PlaneLayoutComponent
+                package: android.hardware.graphics.common
+                type: PlaneLayoutComponent
             is_array: true
         - name: offsetInBytes
           type:
             name: long
+            binding:
+                canonical: long
         - name: sampleIncrementInBits
           type:
             name: long
+            binding:
+                canonical: long
         - name: strideInBytes
           type:
             name: long
+            binding:
+                canonical: long
         - name: widthInSamples
           type:
             name: long
+            binding:
+                canonical: long
         - name: heightInSamples
           type:
             name: long
+            binding:
+                canonical: long
         - name: totalSizeInBytes
           type:
             name: long
+            binding:
+                canonical: long
         - name: horizontalSubsampling
           type:
             name: long
+            binding:
+                canonical: long
         - name: verticalSubsampling
           type:
             name: long
+            binding:
+                canonical: long
       annotations:
         - VintfStability
     - name: PlaneLayoutComponent
@@ -136,12 +214,20 @@ parcelables:
         - name: type
           type:
             name: ExtendableType
+            binding:
+                canonical: android.hardware.graphics.common.ExtendableType
+                package: android.hardware.graphics.common
+                type: ExtendableType
         - name: offsetInBits
           type:
             name: long
+            binding:
+                canonical: long
         - name: sizeInBits
           type:
             name: long
+            binding:
+                canonical: long
       annotations:
         - VintfStability
     - name: Point
@@ -149,9 +235,13 @@ parcelables:
         - name: x
           type:
             name: int
+            binding:
+                canonical: int
         - name: "y"
           type:
             name: int
+            binding:
+                canonical: int
       annotations:
         - VintfStability
     - name: Rect
@@ -159,15 +249,23 @@ parcelables:
         - name: left
           type:
             name: int
+            binding:
+                canonical: int
         - name: top
           type:
             name: int
+            binding:
+                canonical: int
         - name: right
           type:
             name: int
+            binding:
+                canonical: int
         - name: bottom
           type:
             name: int
+            binding:
+                canonical: int
       annotations:
         - VintfStability
     - name: Smpte2086
@@ -175,21 +273,41 @@ parcelables:
         - name: primaryRed
           type:
             name: XyColor
+            binding:
+                canonical: android.hardware.graphics.common.XyColor
+                package: android.hardware.graphics.common
+                type: XyColor
         - name: primaryGreen
           type:
             name: XyColor
+            binding:
+                canonical: android.hardware.graphics.common.XyColor
+                package: android.hardware.graphics.common
+                type: XyColor
         - name: primaryBlue
           type:
             name: XyColor
+            binding:
+                canonical: android.hardware.graphics.common.XyColor
+                package: android.hardware.graphics.common
+                type: XyColor
         - name: whitePoint
           type:
             name: XyColor
+            binding:
+                canonical: android.hardware.graphics.common.XyColor
+                package: android.hardware.graphics.common
+                type: XyColor
         - name: maxLuminance
           type:
             name: float
+            binding:
+                canonical: float
         - name: minLuminance
           type:
             name: float
+            binding:
+                canonical: float
       annotations:
         - VintfStability
     - name: XyColor
@@ -197,9 +315,13 @@ parcelables:
         - name: x
           type:
             name: float
+            binding:
+                canonical: float
         - name: "y"
           type:
             name: float
+            binding:
+                canonical: float
       annotations:
         - VintfStability
 enums:
@@ -501,6 +623,15 @@ enums:
       annotations:
         - VintfStability
         - Backing
+    - name: HdrConversionStrategy.Tag
+      backing_type: int
+      values:
+        - name: passthrough
+          value: ""
+        - name: autoAllowedHdrTypes
+          value: ""
+        - name: forceHdrConversion
+          value: ""
     - name: Interlaced
       backing_type: long
       values:
@@ -685,13 +816,25 @@ unions:
         - name: passthrough
           type:
             name: boolean
+            binding:
+                canonical: boolean
           default_value: "true"
         - name: autoAllowedHdrTypes
           type:
             name: Hdr
+            binding:
+                canonical: android.hardware.graphics.common.Hdr
+                package: android.hardware.graphics.common
+                type: Hdr
             is_array: true
         - name: forceHdrConversion
           type:
             name: Hdr
+            binding:
+                canonical: android.hardware.graphics.common.Hdr
+                package: android.hardware.graphics.common
+                type: Hdr
+      nested_types:
+        - HdrConversionStrategy.Tag
       annotations:
         - VintfStability

@@ -15,6 +15,7 @@ import (
 	"github.com/AndroidGoLab/binder/cmd/bindercli/output"
 	"github.com/spf13/cobra"
 
+	"github.com/AndroidGoLab/binder/android/app"
 	"github.com/AndroidGoLab/binder/android/window"
 	"github.com/AndroidGoLab/binder/com/android/wm/shell/desktopmode"
 )
@@ -36,6 +37,7 @@ func newCmdComAndroidWmShellDesktopmodeIDesktopMode() *cobra.Command {
 	cmd.AddCommand(newCmdComAndroidWmShellDesktopmodeIDesktopMode_HideStashedDesktopApps())
 	cmd.AddCommand(newCmdComAndroidWmShellDesktopmodeIDesktopMode_ShowDesktopApp())
 	cmd.AddCommand(newCmdComAndroidWmShellDesktopmodeIDesktopMode_GetVisibleTaskCount())
+	cmd.AddCommand(newCmdComAndroidWmShellDesktopmodeIDesktopMode_OnDesktopSplitSelectAnimComplete())
 	cmd.AddCommand(newCmdComAndroidWmShellDesktopmodeIDesktopMode_SetTaskListener())
 
 	return cmd
@@ -289,6 +291,51 @@ func newCmdComAndroidWmShellDesktopmodeIDesktopMode_GetVisibleTaskCount() *cobra
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 	cmd.Flags().Int32("displayId", 0, "displayId (int32)")
 	_ = cmd.MarkFlagRequired("displayId")
+
+	return cmd
+}
+
+func newCmdComAndroidWmShellDesktopmodeIDesktopMode_OnDesktopSplitSelectAnimComplete() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-desktop-split-select-anim-complete",
+		Short: "Call OnDesktopSplitSelectAnimComplete(taskInfo ActivityManagerRunningTaskInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.wm.shell.desktopmode.IDesktopMode")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := desktopmode.NewDesktopModeProxy(svc)
+
+			var flagTaskInfo app.ActivityManagerRunningTaskInfo
+
+			err = svcProxy.OnDesktopSplitSelectAnimComplete(ctx, flagTaskInfo)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 
 	return cmd
 }

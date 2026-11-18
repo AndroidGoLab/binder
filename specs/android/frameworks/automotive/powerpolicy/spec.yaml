@@ -13,9 +13,15 @@ interfaces:
             - name: policy
               type:
                 name: CarPowerPolicy
+                binding:
+                    canonical: android.frameworks.automotive.powerpolicy.CarPowerPolicy
+                    package: android.frameworks.automotive.powerpolicy
+                    type: CarPowerPolicy
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
     - name: ICarPowerPolicyServer
@@ -25,59 +31,93 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: CarPowerPolicy
+            binding:
+                canonical: android.frameworks.automotive.powerpolicy.CarPowerPolicy
+                package: android.frameworks.automotive.powerpolicy
+                type: CarPowerPolicy
         - name: getPowerComponentState
           transaction_code_offset: 1
           params:
             - name: componentId
               type:
                 name: PowerComponent
+                binding:
+                    canonical: android.frameworks.automotive.powerpolicy.PowerComponent
+                    package: android.frameworks.automotive.powerpolicy
+                    type: PowerComponent
               direction: in
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: registerPowerPolicyChangeCallback
           transaction_code_offset: 2
           params:
             - name: callback
               type:
                 name: ICarPowerPolicyChangeCallback
+                binding:
+                    canonical: android.frameworks.automotive.powerpolicy.ICarPowerPolicyChangeCallback
+                    package: android.frameworks.automotive.powerpolicy
+                    type: ICarPowerPolicyChangeCallback
               direction: in
             - name: filter
               type:
                 name: CarPowerPolicyFilter
+                binding:
+                    canonical: android.frameworks.automotive.powerpolicy.CarPowerPolicyFilter
+                    package: android.frameworks.automotive.powerpolicy
+                    type: CarPowerPolicyFilter
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: unregisterPowerPolicyChangeCallback
           transaction_code_offset: 3
           params:
             - name: callback
               type:
                 name: ICarPowerPolicyChangeCallback
+                binding:
+                    canonical: android.frameworks.automotive.powerpolicy.ICarPowerPolicyChangeCallback
+                    package: android.frameworks.automotive.powerpolicy
+                    type: ICarPowerPolicyChangeCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: applyPowerPolicy
           transaction_code_offset: 4
           params:
             - name: policyId
               type:
                 name: String
+                binding:
+                    canonical: String
                 annotations:
                     - utf8InCpp
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setPowerPolicyGroup
           transaction_code_offset: 5
           params:
             - name: policyGroupId
               type:
                 name: String
+                binding:
+                    canonical: String
                 annotations:
                     - utf8InCpp
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
 parcelables:
@@ -86,24 +126,38 @@ parcelables:
         - name: policyId
           type:
             name: String
+            binding:
+                canonical: String
           annotations:
             - utf8InCpp
         - name: enabledComponents
           type:
             name: PowerComponent
+            binding:
+                canonical: android.frameworks.automotive.powerpolicy.PowerComponent
+                package: android.frameworks.automotive.powerpolicy
+                type: PowerComponent
             is_array: true
         - name: disabledComponents
           type:
             name: PowerComponent
+            binding:
+                canonical: android.frameworks.automotive.powerpolicy.PowerComponent
+                package: android.frameworks.automotive.powerpolicy
+                type: PowerComponent
             is_array: true
         - name: enabledCustomComponents
           type:
             name: int
+            binding:
+                canonical: int
             is_array: true
           default_value: '{}'
         - name: disabledCustomComponents
           type:
             name: int
+            binding:
+                canonical: int
             is_array: true
           default_value: '{}'
       annotations:
@@ -113,10 +167,16 @@ parcelables:
         - name: components
           type:
             name: PowerComponent
+            binding:
+                canonical: android.frameworks.automotive.powerpolicy.PowerComponent
+                package: android.frameworks.automotive.powerpolicy
+                type: PowerComponent
             is_array: true
         - name: customComponents
           type:
             name: int
+            binding:
+                canonical: int
             is_array: true
           default_value: '{}'
       annotations:

@@ -167,7 +167,7 @@ func (p *CameraDeviceUserProxy) SubmitRequest(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := request.MarshalParcel(_data); _err != nil {
+		if _err := request.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteBool(streaming)
@@ -177,7 +177,7 @@ func (p *CameraDeviceUserProxy) SubmitRequest(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := request.MarshalParcel(_data); _err != nil {
+				if _err := request.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -210,6 +210,7 @@ func (p *CameraDeviceUserProxy) SubmitRequest(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -234,7 +235,7 @@ func (p *CameraDeviceUserProxy) SubmitRequestList(
 			_data.WriteInt32(int32(len(requestList)))
 			for _, _item := range requestList {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -251,7 +252,7 @@ func (p *CameraDeviceUserProxy) SubmitRequestList(
 					_data.WriteInt32(int32(len(requestList)))
 					for _, _item := range requestList {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _result, _err
 						}
 					}
@@ -286,6 +287,7 @@ func (p *CameraDeviceUserProxy) SubmitRequestList(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -332,6 +334,7 @@ func (p *CameraDeviceUserProxy) CancelRequest(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -379,7 +382,7 @@ func (p *CameraDeviceUserProxy) EndConfigure(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(operatingMode)
 		_data.WriteInt32(1)
-		if _err := sessionParams.MarshalParcel(_data); _err != nil {
+		if _err := sessionParams.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt64(startTimeMs)
@@ -391,7 +394,7 @@ func (p *CameraDeviceUserProxy) EndConfigure(
 				_data.WriteInt32(operatingMode)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := sessionParams.MarshalParcel(_data); _err != nil {
+				if _err := sessionParams.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 2:
@@ -432,6 +435,7 @@ func (p *CameraDeviceUserProxy) EndConfigure(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -445,11 +449,11 @@ func (p *CameraDeviceUserProxy) IsSessionConfigurationSupported(
 	_data.WriteInterfaceToken(DescriptorICameraDeviceUser)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICameraDeviceUser, MethodICameraDeviceUserIsSessionConfigurationSupported)
 	_compiledDescs := []string{
-		"Landroid/frameworks/cameraservice/device/SessionConfiguration;",
+		"Landroid/hardware/camera2/params/SessionConfiguration;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := sessionConfiguration.MarshalParcel(_data); _err != nil {
+		if _err := sessionConfiguration.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -458,7 +462,7 @@ func (p *CameraDeviceUserProxy) IsSessionConfigurationSupported(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := sessionConfiguration.MarshalParcel(_data); _err != nil {
+				if _err := sessionConfiguration.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -484,6 +488,7 @@ func (p *CameraDeviceUserProxy) IsSessionConfigurationSupported(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -542,7 +547,7 @@ func (p *CameraDeviceUserProxy) CreateStream(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := outputConfiguration.MarshalParcel(_data); _err != nil {
+		if _err := outputConfiguration.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -551,7 +556,7 @@ func (p *CameraDeviceUserProxy) CreateStream(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := outputConfiguration.MarshalParcel(_data); _err != nil {
+				if _err := outputConfiguration.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -577,6 +582,7 @@ func (p *CameraDeviceUserProxy) CreateStream(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -638,6 +644,7 @@ func (p *CameraDeviceUserProxy) CreateInputStream(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -673,6 +680,7 @@ func (p *CameraDeviceUserProxy) GetInputSurface(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -724,6 +732,7 @@ func (p *CameraDeviceUserProxy) CreateDefaultRequest(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -759,6 +768,7 @@ func (p *CameraDeviceUserProxy) GetCameraInfo(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -814,6 +824,7 @@ func (p *CameraDeviceUserProxy) Flush(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -961,7 +972,7 @@ func (p *CameraDeviceUserProxy) UpdateOutputConfiguration(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(streamId)
 		_data.WriteInt32(1)
-		if _err := outputConfiguration.MarshalParcel(_data); _err != nil {
+		if _err := outputConfiguration.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -972,7 +983,7 @@ func (p *CameraDeviceUserProxy) UpdateOutputConfiguration(
 				_data.WriteInt32(streamId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := outputConfiguration.MarshalParcel(_data); _err != nil {
+				if _err := outputConfiguration.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1013,7 +1024,7 @@ func (p *CameraDeviceUserProxy) FinalizeOutputConfigurations(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(streamId)
 		_data.WriteInt32(1)
-		if _err := outputConfiguration.MarshalParcel(_data); _err != nil {
+		if _err := outputConfiguration.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -1024,7 +1035,7 @@ func (p *CameraDeviceUserProxy) FinalizeOutputConfigurations(
 				_data.WriteInt32(streamId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := outputConfiguration.MarshalParcel(_data); _err != nil {
+				if _err := outputConfiguration.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1117,6 +1128,7 @@ func (p *CameraDeviceUserProxy) GetGlobalAudioRestriction(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1127,6 +1139,10 @@ func (p *CameraDeviceUserProxy) SwitchToOffline(
 ) (ICameraOfflineSession, error) {
 	var _result ICameraOfflineSession
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorICameraDeviceUser)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICameraDeviceUser, MethodICameraDeviceUserSwitchToOffline)
@@ -1135,7 +1151,9 @@ func (p *CameraDeviceUserProxy) SwitchToOffline(
 		"[I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, callbacks.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callbacks), p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 		if offlineOutputIds == nil {
 			_data.WriteInt32(-1)
 		} else {
@@ -1149,7 +1167,9 @@ func (p *CameraDeviceUserProxy) SwitchToOffline(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, callbacks.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callbacks), p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			case 1:
 				if offlineOutputIds == nil {
 					_data.WriteInt32(-1)
@@ -1173,16 +1193,24 @@ func (p *CameraDeviceUserProxy) SwitchToOffline(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
 
-	_handle, _err := _reply.ReadStrongBinder()
+	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
 		return _result, _err
 	}
-	_result = NewCameraOfflineSessionProxy(binder.NewProxyBinder(p.Remote.Transport(), p.Remote.Identity(), _handle))
+	if _binder != nil {
+		_result = NewCameraOfflineSessionProxy(_binder)
+	}
+
 	return _result, nil
 }
 
@@ -1243,7 +1271,7 @@ func (s *CameraDeviceUserStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -1281,7 +1309,7 @@ func (s *CameraDeviceUserStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -1437,7 +1465,7 @@ func (s *CameraDeviceUserStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -1454,7 +1482,7 @@ func (s *CameraDeviceUserStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -1467,7 +1495,7 @@ func (s *CameraDeviceUserStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -1609,11 +1637,13 @@ func (s *CameraDeviceUserStub) OnTransaction(
 	case TransactionICameraDeviceUserSwitchToOffline:
 		var _arg_callbacks ICameraDeviceCallbacks
 		{
-			_callbacksHandle, _err := _data.ReadStrongBinder()
+			_callbacksBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callbacks = NewCameraDeviceCallbacksProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbacksHandle))
+			if _callbacksBinder != nil {
+				_arg_callbacks = NewCameraDeviceCallbacksProxy(_callbacksBinder)
+			}
 		}
 		var _arg_offlineOutputIds []int32
 		{
@@ -1636,12 +1666,25 @@ func (s *CameraDeviceUserStub) OnTransaction(
 		}
 		_result, _err := s.Impl.SwitchToOffline(ctx, _arg_callbacks, _arg_offlineOutputIds)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		binder.WriteBinderToParcel(ctx, _reply, _result.AsBinder(), s.Transport)
+		if _err := binder.WriteBinderToParcel(ctx, _reply, binder.InterfaceBinder(_result), s.Transport); _err != nil {
+			return nil, _err
+		}
+		_replyOwned = false
 		return _reply, nil
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

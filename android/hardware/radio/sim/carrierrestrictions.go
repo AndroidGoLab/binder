@@ -1,6 +1,7 @@
 package sim
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -18,6 +19,7 @@ type CarrierRestrictions struct {
 var _ parcel.Parcelable = (*CarrierRestrictions)(nil)
 
 func (s *CarrierRestrictions) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -27,7 +29,7 @@ func (s *CarrierRestrictions) MarshalParcel(
 		p.WriteInt32(int32(len(s.AllowedCarriers)))
 		for _, _item := range s.AllowedCarriers {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}
@@ -38,7 +40,7 @@ func (s *CarrierRestrictions) MarshalParcel(
 		p.WriteInt32(int32(len(s.ExcludedCarriers)))
 		for _, _item := range s.ExcludedCarriers {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}
@@ -51,7 +53,7 @@ func (s *CarrierRestrictions) MarshalParcel(
 		p.WriteInt32(int32(len(s.AllowedCarrierInfoList)))
 		for _, _item := range s.AllowedCarrierInfoList {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}
@@ -62,7 +64,7 @@ func (s *CarrierRestrictions) MarshalParcel(
 		p.WriteInt32(int32(len(s.ExcludedCarrierInfoList)))
 		for _, _item := range s.ExcludedCarrierInfoList {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}

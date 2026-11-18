@@ -109,6 +109,8 @@ func newCmdAndroidHardwareSecurityAuthgraphIAuthGraphKeyExchange_Init() *cobra.C
 			svcProxy := authgraph.NewAuthGraphKeyExchangeProxy(svc)
 
 			var flagPeerPubKey authgraph.PubKey
+			_peerPubKey_tag, _ := cmd.Flags().GetInt32("peerPubKey-tag")
+			flagPeerPubKey.Tag = authgraph.PubKeyTag(_peerPubKey_tag)
 			if _peerPubKey_plain_key_plain_pub_key, _ := cmd.Flags().GetString("peerPubKey-plain-key-plain-pub-key"); _peerPubKey_plain_key_plain_pub_key != "" {
 				_decoded, _err := hex.DecodeString(_peerPubKey_plain_key_plain_pub_key)
 				if _err != nil {
@@ -160,6 +162,7 @@ func newCmdAndroidHardwareSecurityAuthgraphIAuthGraphKeyExchange_Init() *cobra.C
 	}
 
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("peerPubKey-tag", 0, "peerPubKey.Tag (enum)")
 	cmd.Flags().String("peerPubKey-plain-key-plain-pub-key", "", "peerPubKey-plain-key.PlainPubKey (hex bytes)")
 	cmd.Flags().String("peerPubKey-signed-key-signed-pub-key", "", "peerPubKey-signed-key.SignedPubKey (hex bytes)")
 	cmd.Flags().String("peerId-identity", "", "peerId.Identity (hex bytes)")
@@ -198,6 +201,8 @@ func newCmdAndroidHardwareSecurityAuthgraphIAuthGraphKeyExchange_Finish() *cobra
 			svcProxy := authgraph.NewAuthGraphKeyExchangeProxy(svc)
 
 			var flagPeerPubKey authgraph.PubKey
+			_peerPubKey_tag, _ := cmd.Flags().GetInt32("peerPubKey-tag")
+			flagPeerPubKey.Tag = authgraph.PubKeyTag(_peerPubKey_tag)
 			if _peerPubKey_plain_key_plain_pub_key, _ := cmd.Flags().GetString("peerPubKey-plain-key-plain-pub-key"); _peerPubKey_plain_key_plain_pub_key != "" {
 				_decoded, _err := hex.DecodeString(_peerPubKey_plain_key_plain_pub_key)
 				if _err != nil {
@@ -246,6 +251,8 @@ func newCmdAndroidHardwareSecurityAuthgraphIAuthGraphKeyExchange_Finish() *cobra
 			}
 
 			var flagOwnKey authgraph.Key
+			_ownKey_pub_key_tag, _ := cmd.Flags().GetInt32("ownKey-pub-key-tag")
+			flagOwnKey.PubKey.Tag = authgraph.PubKeyTag(_ownKey_pub_key_tag)
 			if _ownKey_pub_key_plain_key_plain_pub_key, _ := cmd.Flags().GetString("ownKey-pub-key-plain-key-plain-pub-key"); _ownKey_pub_key_plain_key_plain_pub_key != "" {
 				_decoded, _err := hex.DecodeString(_ownKey_pub_key_plain_key_plain_pub_key)
 				if _err != nil {
@@ -281,6 +288,7 @@ func newCmdAndroidHardwareSecurityAuthgraphIAuthGraphKeyExchange_Finish() *cobra
 	}
 
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("peerPubKey-tag", 0, "peerPubKey.Tag (enum)")
 	cmd.Flags().String("peerPubKey-plain-key-plain-pub-key", "", "peerPubKey-plain-key.PlainPubKey (hex bytes)")
 	cmd.Flags().String("peerPubKey-signed-key-signed-pub-key", "", "peerPubKey-signed-key.SignedPubKey (hex bytes)")
 	cmd.Flags().String("peerId-identity", "", "peerId.Identity (hex bytes)")
@@ -289,6 +297,7 @@ func newCmdAndroidHardwareSecurityAuthgraphIAuthGraphKeyExchange_Finish() *cobra
 	_ = cmd.MarkFlagRequired("peerNonce")
 	cmd.Flags().Int32("peerVersion", 0, "peerVersion (int32)")
 	_ = cmd.MarkFlagRequired("peerVersion")
+	cmd.Flags().Int32("ownKey-pub-key-tag", 0, "ownKey-pub-key.Tag (enum)")
 	cmd.Flags().String("ownKey-pub-key-plain-key-plain-pub-key", "", "ownKey-pub-key-plain-key.PlainPubKey (hex bytes)")
 	cmd.Flags().String("ownKey-pub-key-signed-key-signed-pub-key", "", "ownKey-pub-key-signed-key.SignedPubKey (hex bytes)")
 	cmd.Flags().String("ownKey-arc-from-p-b-k-arc", "", "ownKey-arc-from-p-b-k.Arc (hex bytes)")

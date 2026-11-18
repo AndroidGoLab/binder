@@ -1,6 +1,7 @@
 package evs
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,6 +16,7 @@ type CameraDesc struct {
 var _ parcel.Parcelable = (*CameraDesc)(nil)
 
 func (s *CameraDesc) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

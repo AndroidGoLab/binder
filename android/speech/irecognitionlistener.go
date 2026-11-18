@@ -87,7 +87,7 @@ func (p *RecognitionListenerProxy) OnReadyForSpeech(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := params.MarshalParcel(_data); _err != nil {
+		if _err := params.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -96,7 +96,7 @@ func (p *RecognitionListenerProxy) OnReadyForSpeech(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := params.MarshalParcel(_data); _err != nil {
+				if _err := params.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -253,7 +253,7 @@ func (p *RecognitionListenerProxy) OnResults(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := results.MarshalParcel(_data); _err != nil {
+		if _err := results.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -262,7 +262,7 @@ func (p *RecognitionListenerProxy) OnResults(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := results.MarshalParcel(_data); _err != nil {
+				if _err := results.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -291,7 +291,7 @@ func (p *RecognitionListenerProxy) OnPartialResults(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := results.MarshalParcel(_data); _err != nil {
+		if _err := results.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -300,7 +300,7 @@ func (p *RecognitionListenerProxy) OnPartialResults(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := results.MarshalParcel(_data); _err != nil {
+				if _err := results.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -329,7 +329,7 @@ func (p *RecognitionListenerProxy) OnSegmentResults(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := results.MarshalParcel(_data); _err != nil {
+		if _err := results.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -338,7 +338,7 @@ func (p *RecognitionListenerProxy) OnSegmentResults(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := results.MarshalParcel(_data); _err != nil {
+				if _err := results.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -383,7 +383,7 @@ func (p *RecognitionListenerProxy) OnLanguageDetection(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := results.MarshalParcel(_data); _err != nil {
+		if _err := results.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -392,7 +392,7 @@ func (p *RecognitionListenerProxy) OnLanguageDetection(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := results.MarshalParcel(_data); _err != nil {
+				if _err := results.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -424,7 +424,7 @@ func (p *RecognitionListenerProxy) OnEvent(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(eventType)
 		_data.WriteInt32(1)
-		if _err := params.MarshalParcel(_data); _err != nil {
+		if _err := params.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -435,7 +435,7 @@ func (p *RecognitionListenerProxy) OnEvent(
 				_data.WriteInt32(eventType)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := params.MarshalParcel(_data); _err != nil {
+				if _err := params.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}

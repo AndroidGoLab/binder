@@ -1,6 +1,7 @@
 package admin
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -17,6 +18,7 @@ type ManagedProfileProvisioningParams struct {
 var _ parcel.Parcelable = (*ManagedProfileProvisioningParams)(nil)
 
 func (s *ManagedProfileProvisioningParams) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(0) // null ProfileAdminComponentName

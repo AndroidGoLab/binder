@@ -1,6 +1,7 @@
 package telecom
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -12,6 +13,7 @@ type VideoProfileCameraCapabilities struct {
 var _ parcel.Parcelable = (*VideoProfileCameraCapabilities)(nil)
 
 func (s *VideoProfileCameraCapabilities) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

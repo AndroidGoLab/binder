@@ -1,6 +1,7 @@
 package backup
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type BackupProgress struct {
 var _ parcel.Parcelable = (*BackupProgress)(nil)
 
 func (s *BackupProgress) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt64(s.BytesExpected)

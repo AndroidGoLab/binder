@@ -13,15 +13,23 @@ interfaces:
             - name: filename
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: nonce
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: status
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IStorageEventListener
       descriptor: android.os.storage.IStorageEventListener
       oneway: true
@@ -32,79 +40,125 @@ interfaces:
             - name: connected
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onStorageStateChanged
           transaction_code_offset: 0
           params:
             - name: path
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: oldState
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: newState
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onVolumeStateChanged
           transaction_code_offset: 1
           params:
             - name: vol
               type:
                 name: VolumeInfo
+                binding:
+                    canonical: android.os.storage.VolumeInfo
+                    package: android.os.storage
+                    type: VolumeInfo
               direction: in
             - name: oldState
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: newState
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onVolumeRecordChanged
           transaction_code_offset: 2
           params:
             - name: rec
               type:
                 name: VolumeRecord
+                binding:
+                    canonical: android.os.storage.VolumeRecord
+                    package: android.os.storage
+                    type: VolumeRecord
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onVolumeForgotten
           transaction_code_offset: 3
           params:
             - name: fsUuid
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onDiskScanned
           transaction_code_offset: 4
           params:
             - name: disk
               type:
                 name: DiskInfo
+                binding:
+                    canonical: android.os.storage.DiskInfo
+                    package: android.os.storage
+                    type: DiskInfo
               direction: in
             - name: volumeCount
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onDiskDestroyed
           transaction_code_offset: 5
           params:
             - name: disk
               type:
                 name: DiskInfo
+                binding:
+                    canonical: android.os.storage.DiskInfo
+                    package: android.os.storage
+                    type: DiskInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IStorageManager
       descriptor: android.os.storage.IStorageManager
       methods:
@@ -114,24 +168,42 @@ interfaces:
             - name: listener
               type:
                 name: IStorageEventListener
+                binding:
+                    canonical: android.os.storage.IStorageEventListener
+                    package: android.os.storage
+                    type: IStorageEventListener
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: unregisterListener
           transaction_code_offset: 0
           params:
             - name: listener
               type:
                 name: IStorageEventListener
+                binding:
+                    canonical: android.os.storage.IStorageEventListener
+                    package: android.os.storage
+                    type: IStorageEventListener
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: shutdown
           transaction_code_offset: 18
           params:
             - name: observer
               type:
                 name: IStorageShutdownObserver
+                binding:
+                    canonical: android.os.storage.IStorageShutdownObserver
+                    package: android.os.storage
+                    type: IStorageShutdownObserver
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: mountObb
@@ -140,74 +212,120 @@ interfaces:
             - name: rawPath
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: canonicalPath
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: token
               type:
                 name: IObbActionListener
+                binding:
+                    canonical: android.os.storage.IObbActionListener
+                    package: android.os.storage
+                    type: IObbActionListener
             - name: nonce
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: obbInfo
               type:
                 name: ObbInfo
+                binding:
+                    canonical: android.content.res.ObbInfo
+                    package: android.content.res
+                    type: ObbInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: unmountObb
           transaction_code_offset: 21
           params:
             - name: rawPath
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: force
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: token
               type:
                 name: IObbActionListener
+                binding:
+                    canonical: android.os.storage.IObbActionListener
+                    package: android.os.storage
+                    type: IObbActionListener
             - name: nonce
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: isObbMounted
           transaction_code_offset: 22
           params:
             - name: rawPath
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: getMountedObbPath
           transaction_code_offset: 23
           params:
             - name: rawPath
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: String
+            binding:
+                canonical: String
         - name: getVolumeList
           transaction_code_offset: 28
           params:
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: flags
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: StorageVolume
+            binding:
+                canonical: android.os.storage.StorageVolume
+                package: android.os.storage
+                type: StorageVolume
             is_array: true
         - name: mkdirs
           transaction_code_offset: 33
@@ -215,27 +333,41 @@ interfaces:
             - name: callingPkg
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: path
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: lastMaintenance
           transaction_code_offset: 40
           return_type:
             name: long
+            binding:
+                canonical: long
         - name: runMaintenance
           transaction_code_offset: 41
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: getDisks
           transaction_code_offset: 43
           return_type:
             name: DiskInfo
+            binding:
+                canonical: android.os.storage.DiskInfo
+                package: android.os.storage
+                type: DiskInfo
             is_array: true
         - name: getVolumes
           transaction_code_offset: 44
@@ -243,8 +375,14 @@ interfaces:
             - name: flags
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: VolumeInfo
+            binding:
+                canonical: android.os.storage.VolumeInfo
+                package: android.os.storage
+                type: VolumeInfo
             is_array: true
         - name: getVolumeRecords
           transaction_code_offset: 45
@@ -252,8 +390,14 @@ interfaces:
             - name: flags
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: VolumeRecord
+            binding:
+                canonical: android.os.storage.VolumeRecord
+                package: android.os.storage
+                type: VolumeRecord
             is_array: true
         - name: mount
           transaction_code_offset: 46
@@ -261,9 +405,13 @@ interfaces:
             - name: volId
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: unmount
@@ -272,9 +420,13 @@ interfaces:
             - name: volId
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: format
@@ -283,9 +435,13 @@ interfaces:
             - name: volId
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: partitionPublic
@@ -294,9 +450,13 @@ interfaces:
             - name: diskId
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: partitionPrivate
@@ -305,9 +465,13 @@ interfaces:
             - name: diskId
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: partitionMixed
@@ -316,12 +480,18 @@ interfaces:
             - name: diskId
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: ratio
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: setVolumeNickname
@@ -330,13 +500,19 @@ interfaces:
             - name: fsUuid
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: nickname
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: setVolumeUserFlags
@@ -345,15 +521,23 @@ interfaces:
             - name: fsUuid
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: flags
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: mask
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: forgetVolume
@@ -362,33 +546,49 @@ interfaces:
             - name: fsUuid
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: forgetAllVolumes
           transaction_code_offset: 55
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: getPrimaryStorageUuid
           transaction_code_offset: 56
           return_type:
             name: String
+            binding:
+                canonical: String
         - name: setPrimaryStorageUuid
           transaction_code_offset: 57
           params:
             - name: volumeUuid
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: callback
               type:
                 name: IPackageMoveObserver
+                binding:
+                    canonical: android.content.pm.IPackageMoveObserver
+                    package: android.content.pm
+                    type: IPackageMoveObserver
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: benchmark
@@ -397,12 +597,20 @@ interfaces:
             - name: volId
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: listener
               type:
                 name: IVoldTaskListener
+                binding:
+                    canonical: android.os.IVoldTaskListener
+                    package: android.os
+                    type: IVoldTaskListener
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: setDebugFlags
@@ -411,11 +619,17 @@ interfaces:
             - name: flags
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: mask
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: createUserStorageKeys
@@ -424,11 +638,17 @@ interfaces:
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: ephemeral
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: destroyUserStorageKeys
@@ -437,8 +657,12 @@ interfaces:
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: unlockCeStorage
@@ -447,13 +671,19 @@ interfaces:
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: secret
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: lockCeStorage
@@ -462,8 +692,12 @@ interfaces:
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: isCeStorageUnlocked
@@ -472,23 +706,35 @@ interfaces:
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: prepareUserStorage
           transaction_code_offset: 65
           params:
             - name: volumeUuid
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: flags
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: destroyUserStorage
@@ -497,15 +743,23 @@ interfaces:
             - name: volumeUuid
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: flags
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: setCeStorageProtection
@@ -514,13 +768,19 @@ interfaces:
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: secret
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: fstrim
@@ -529,112 +789,176 @@ interfaces:
             - name: flags
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: listener
               type:
                 name: IVoldTaskListener
+                binding:
+                    canonical: android.os.IVoldTaskListener
+                    package: android.os
+                    type: IVoldTaskListener
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: mountProxyFileDescriptorBridge
           transaction_code_offset: 72
           return_type:
             name: AppFuseMount
+            binding:
+                canonical: com.android.internal.os.AppFuseMount
+                package: com.android.internal.os
+                type: AppFuseMount
         - name: openProxyFileDescriptor
           transaction_code_offset: 73
           params:
             - name: mountPointId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: fileId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: mode
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: ParcelFileDescriptor
+            binding:
+                canonical: ParcelFileDescriptor
         - name: getCacheQuotaBytes
           transaction_code_offset: 74
           params:
             - name: volumeUuid
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: long
+            binding:
+                canonical: long
         - name: getCacheSizeBytes
           transaction_code_offset: 75
           params:
             - name: volumeUuid
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: long
+            binding:
+                canonical: long
         - name: getAllocatableBytes
           transaction_code_offset: 76
           params:
             - name: volumeUuid
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: flags
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: long
+            binding:
+                canonical: long
         - name: allocateBytes
           transaction_code_offset: 77
           params:
             - name: volumeUuid
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: bytes
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: flags
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: runIdleMaintenance
           transaction_code_offset: 78
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: abortIdleMaintenance
           transaction_code_offset: 79
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: commitChanges
           transaction_code_offset: 82
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: supportsCheckpoint
           transaction_code_offset: 83
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: startCheckpoint
           transaction_code_offset: 84
           params:
             - name: numTries
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: needsCheckpoint
           transaction_code_offset: 85
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
           annotations:
             - EnforcePermission
         - name: abortChanges
@@ -643,96 +967,148 @@ interfaces:
             - name: message
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: retry
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: fixupAppDir
           transaction_code_offset: 88
           params:
             - name: path
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: disableAppDataIsolation
           transaction_code_offset: 89
           params:
             - name: pkgName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: pid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getManageSpaceActivityIntent
           transaction_code_offset: 90
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: requestCode
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: PendingIntent
+            binding:
+                canonical: android.app.PendingIntent
+                package: android.app
+                type: PendingIntent
         - name: notifyAppIoBlocked
           transaction_code_offset: 91
           params:
             - name: volumeUuid
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: tid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: reason
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: notifyAppIoResumed
           transaction_code_offset: 92
           params:
             - name: volumeUuid
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: tid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: reason
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getExternalStorageMountMode
           transaction_code_offset: 93
           params:
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: int
+            binding:
+                canonical: int
           annotations:
             - EnforcePermission
         - name: isAppIoBlocked
@@ -741,39 +1117,59 @@ interfaces:
             - name: volumeUuid
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: tid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: reason
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: setCloudMediaProvider
           transaction_code_offset: 95
           params:
             - name: authority
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getCloudMediaProvider
           transaction_code_offset: 96
           return_type:
             name: String
+            binding:
+                canonical: String
         - name: getInternalStorageBlockDeviceSize
           transaction_code_offset: 97
           return_type:
             name: long
+            binding:
+                canonical: long
         - name: getInternalStorageRemainingLifetime
           transaction_code_offset: 98
           return_type:
             name: int
+            binding:
+                canonical: int
           annotations:
             - EnforcePermission
     - name: IStorageShutdownObserver
@@ -785,8 +1181,12 @@ interfaces:
             - name: statusCode
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
 parcelables:
     - name: CrateInfo
       java_wire_format:
@@ -805,14 +1205,20 @@ parcelables:
         - name: uid
           type:
             name: int
+            binding:
+                canonical: int
         - name: packageName
           type:
             name: String
+            binding:
+                canonical: String
           annotations:
             - utf8InCpp
         - name: id
           type:
             name: String
+            binding:
+                canonical: String
           annotations:
             - utf8InCpp
     - name: DiskInfo

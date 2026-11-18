@@ -1,6 +1,7 @@
 package display
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -28,6 +29,7 @@ type BrightnessChangeEvent struct {
 var _ parcel.Parcelable = (*BrightnessChangeEvent)(nil)
 
 func (s *BrightnessChangeEvent) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteFloat32(s.Brightness)

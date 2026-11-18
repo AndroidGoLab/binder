@@ -18,13 +18,17 @@ import (
 	"github.com/AndroidGoLab/binder/cmd/bindercli/output"
 	"github.com/spf13/cobra"
 
+	"github.com/AndroidGoLab/binder/android/app/types"
 	"github.com/AndroidGoLab/binder/android/bluetooth"
 	"github.com/AndroidGoLab/binder/android/content"
 	"github.com/AndroidGoLab/binder/android/hardware/soundtrigger"
+	"github.com/AndroidGoLab/binder/android/media"
 	"github.com/AndroidGoLab/binder/android/media/permission"
 	"github.com/AndroidGoLab/binder/android/media/soundtrigger_middleware"
 	os2 "github.com/AndroidGoLab/binder/android/os"
 	"github.com/AndroidGoLab/binder/android/os/connectivity"
+	"github.com/AndroidGoLab/binder/android/service/voice"
+	types2 "github.com/AndroidGoLab/binder/android/service/voice/types"
 	"github.com/AndroidGoLab/binder/android/telephony"
 	"github.com/AndroidGoLab/binder/com/android/internal_/app"
 	"github.com/AndroidGoLab/binder/com/android/internal_/infra"
@@ -34,7 +38,9 @@ import (
 // Register adds all generated commands for this AIDL package to root.
 func Register(root *cobra.Command) {
 	root.AddCommand(newCmdComAndroidInternalAppIAppOpsActiveCallback())
+	root.AddCommand(newCmdComAndroidInternalAppIAppOpsAsyncNotedCallback())
 	root.AddCommand(newCmdComAndroidInternalAppIAppOpsCallback())
+	root.AddCommand(newCmdComAndroidInternalAppIAppOpsNotedCallback())
 	root.AddCommand(newCmdComAndroidInternalAppIAppOpsService())
 	root.AddCommand(newCmdComAndroidInternalAppIAppOpsStartedCallback())
 	root.AddCommand(newCmdComAndroidInternalAppIBatteryStats())
@@ -159,6 +165,62 @@ func newCmdComAndroidInternalAppIAppOpsActiveCallback_OpActiveChanged() *cobra.C
 	return cmd
 }
 
+func newCmdComAndroidInternalAppIAppOpsAsyncNotedCallback() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "com.android.internal.app.IAppOpsAsyncNotedCallback",
+		Short: "com.android.internal.app.IAppOpsAsyncNotedCallback methods",
+	}
+
+	cmd.AddCommand(newCmdComAndroidInternalAppIAppOpsAsyncNotedCallback_OpNoted())
+
+	return cmd
+}
+
+func newCmdComAndroidInternalAppIAppOpsAsyncNotedCallback_OpNoted() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "op-noted",
+		Short: "Call OpNoted(op AsyncNotedAppOp)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.app.IAppOpsAsyncNotedCallback")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := app.NewAppOpsAsyncNotedCallbackProxy(svc)
+
+			var flagOp types.AsyncNotedAppOp
+
+			err = svcProxy.OpNoted(ctx, flagOp)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
 func newCmdComAndroidInternalAppIAppOpsCallback() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "com.android.internal.app.IAppOpsCallback",
@@ -241,6 +303,102 @@ func newCmdComAndroidInternalAppIAppOpsCallback_OpChanged() *cobra.Command {
 	return cmd
 }
 
+func newCmdComAndroidInternalAppIAppOpsNotedCallback() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "com.android.internal.app.IAppOpsNotedCallback",
+		Short: "com.android.internal.app.IAppOpsNotedCallback methods",
+	}
+
+	cmd.AddCommand(newCmdComAndroidInternalAppIAppOpsNotedCallback_OpNoted())
+
+	return cmd
+}
+
+func newCmdComAndroidInternalAppIAppOpsNotedCallback_OpNoted() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "op-noted",
+		Short: "Call OpNoted(op int32, uid int32, packageName string, virtualDeviceId int32, flags int32, mode int32)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.app.IAppOpsNotedCallback")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := app.NewAppOpsNotedCallbackProxy(svc)
+
+			flagOp, err := cmd.Flags().GetInt32("op")
+			if err != nil {
+				return fmt.Errorf("reading flag op: %w", err)
+			}
+
+			flagUid, err := cmd.Flags().GetInt32("uid")
+			if err != nil {
+				return fmt.Errorf("reading flag uid: %w", err)
+			}
+
+			flagPackageName, err := cmd.Flags().GetString("packageName")
+			if err != nil {
+				return fmt.Errorf("reading flag packageName: %w", err)
+			}
+
+			flagVirtualDeviceId, err := cmd.Flags().GetInt32("virtualDeviceId")
+			if err != nil {
+				return fmt.Errorf("reading flag virtualDeviceId: %w", err)
+			}
+
+			flagFlags, err := cmd.Flags().GetInt32("flags")
+			if err != nil {
+				return fmt.Errorf("reading flag flags: %w", err)
+			}
+
+			flagMode, err := cmd.Flags().GetInt32("mode")
+			if err != nil {
+				return fmt.Errorf("reading flag mode: %w", err)
+			}
+
+			err = svcProxy.OpNoted(ctx, flagOp, flagUid, flagPackageName, flagVirtualDeviceId, flagFlags, flagMode)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("op", 0, "op (int32)")
+	_ = cmd.MarkFlagRequired("op")
+	cmd.Flags().Int32("uid", 0, "uid (int32)")
+	_ = cmd.MarkFlagRequired("uid")
+	cmd.Flags().String("packageName", "", "packageName (string)")
+	_ = cmd.MarkFlagRequired("packageName")
+	cmd.Flags().Int32("virtualDeviceId", 0, "virtualDeviceId (int32)")
+	_ = cmd.MarkFlagRequired("virtualDeviceId")
+	cmd.Flags().Int32("flags", 0, "flags (int32)")
+	_ = cmd.MarkFlagRequired("flags")
+	cmd.Flags().Int32("mode", 0, "mode (int32)")
+	_ = cmd.MarkFlagRequired("mode")
+
+	return cmd
+}
+
 func newCmdComAndroidInternalAppIAppOpsService() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "com.android.internal.app.IAppOpsService",
@@ -263,12 +421,14 @@ func newCmdComAndroidInternalAppIAppOpsService() *cobra.Command {
 	cmd.AddCommand(newCmdComAndroidInternalAppIAppOpsService_FinishProxyOperation())
 	cmd.AddCommand(newCmdComAndroidInternalAppIAppOpsService_CheckPackage())
 	cmd.AddCommand(newCmdComAndroidInternalAppIAppOpsService_CollectRuntimeAppOpAccessMessage())
+	cmd.AddCommand(newCmdComAndroidInternalAppIAppOpsService_ReportRuntimeAppOpAccessMessageAndGetConfig())
 	cmd.AddCommand(newCmdComAndroidInternalAppIAppOpsService_GetPackagesForOps())
 	cmd.AddCommand(newCmdComAndroidInternalAppIAppOpsService_GetOpsForPackage())
 	cmd.AddCommand(newCmdComAndroidInternalAppIAppOpsService_GetHistoricalOps())
 	cmd.AddCommand(newCmdComAndroidInternalAppIAppOpsService_GetHistoricalOpsFromDiskRaw())
 	cmd.AddCommand(newCmdComAndroidInternalAppIAppOpsService_OffsetHistory())
 	cmd.AddCommand(newCmdComAndroidInternalAppIAppOpsService_SetHistoryParameters())
+	cmd.AddCommand(newCmdComAndroidInternalAppIAppOpsService_AddHistoricalOps())
 	cmd.AddCommand(newCmdComAndroidInternalAppIAppOpsService_ResetHistoryParameters())
 	cmd.AddCommand(newCmdComAndroidInternalAppIAppOpsService_ResetPackageOpsNoHistory())
 	cmd.AddCommand(newCmdComAndroidInternalAppIAppOpsService_ClearHistory())
@@ -1439,6 +1599,65 @@ func newCmdComAndroidInternalAppIAppOpsService_CollectRuntimeAppOpAccessMessage(
 	return cmd
 }
 
+func newCmdComAndroidInternalAppIAppOpsService_ReportRuntimeAppOpAccessMessageAndGetConfig() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "report-runtime-app-op-access-message-and-get-config",
+		Short: "Call ReportRuntimeAppOpAccessMessageAndGetConfig(packageName string, appOp SyncNotedAppOp, message string) -> MessageSamplingConfig",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.app.IAppOpsService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := app.NewAppOpsServiceProxy(svc)
+
+			flagPackageName, err := cmd.Flags().GetString("packageName")
+			if err != nil {
+				return fmt.Errorf("reading flag packageName: %w", err)
+			}
+
+			var flagAppOp types.SyncNotedAppOp
+
+			flagMessage, err := cmd.Flags().GetString("message")
+			if err != nil {
+				return fmt.Errorf("reading flag message: %w", err)
+			}
+
+			result, err := svcProxy.ReportRuntimeAppOpAccessMessageAndGetConfig(ctx, flagPackageName, flagAppOp, flagMessage)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("packageName", "", "packageName (string)")
+	_ = cmd.MarkFlagRequired("packageName")
+	cmd.Flags().String("message", "", "message (string)")
+	_ = cmd.MarkFlagRequired("message")
+
+	return cmd
+}
+
 func newCmdComAndroidInternalAppIAppOpsService_GetPackagesForOps() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "get-packages-for-ops",
@@ -1893,6 +2112,51 @@ func newCmdComAndroidInternalAppIAppOpsService_SetHistoryParameters() *cobra.Com
 	_ = cmd.MarkFlagRequired("baseSnapshotInterval")
 	cmd.Flags().Int32("compressionStep", 0, "compressionStep (int32)")
 	_ = cmd.MarkFlagRequired("compressionStep")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalAppIAppOpsService_AddHistoricalOps() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "add-historical-ops",
+		Short: "Call AddHistoricalOps(ops AppOpsManagerHistoricalOps)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.app.IAppOpsService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := app.NewAppOpsServiceProxy(svc)
+
+			var flagOps types.AppOpsManagerHistoricalOps
+
+			err = svcProxy.AddHistoricalOps(ctx, flagOps)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 
 	return cmd
 }
@@ -9753,13 +10017,111 @@ func newCmdComAndroidInternalAppIHotwordRecognitionStatusCallback() *cobra.Comma
 		Short: "com.android.internal.app.IHotwordRecognitionStatusCallback methods",
 	}
 
+	cmd.AddCommand(newCmdComAndroidInternalAppIHotwordRecognitionStatusCallback_OnKeyphraseDetected())
+	cmd.AddCommand(newCmdComAndroidInternalAppIHotwordRecognitionStatusCallback_OnKeyphraseDetectedFromExternalSource())
 	cmd.AddCommand(newCmdComAndroidInternalAppIHotwordRecognitionStatusCallback_OnGenericSoundTriggerDetected())
+	cmd.AddCommand(newCmdComAndroidInternalAppIHotwordRecognitionStatusCallback_OnRejected())
+	cmd.AddCommand(newCmdComAndroidInternalAppIHotwordRecognitionStatusCallback_OnHotwordDetectionServiceFailure())
+	cmd.AddCommand(newCmdComAndroidInternalAppIHotwordRecognitionStatusCallback_OnVisualQueryDetectionServiceFailure())
+	cmd.AddCommand(newCmdComAndroidInternalAppIHotwordRecognitionStatusCallback_OnSoundTriggerFailure())
 	cmd.AddCommand(newCmdComAndroidInternalAppIHotwordRecognitionStatusCallback_OnUnknownFailure())
 	cmd.AddCommand(newCmdComAndroidInternalAppIHotwordRecognitionStatusCallback_OnRecognitionPaused())
 	cmd.AddCommand(newCmdComAndroidInternalAppIHotwordRecognitionStatusCallback_OnRecognitionResumed())
 	cmd.AddCommand(newCmdComAndroidInternalAppIHotwordRecognitionStatusCallback_OnStatusReported())
 	cmd.AddCommand(newCmdComAndroidInternalAppIHotwordRecognitionStatusCallback_OnProcessRestarted())
 	cmd.AddCommand(newCmdComAndroidInternalAppIHotwordRecognitionStatusCallback_OnOpenFile())
+
+	return cmd
+}
+
+func newCmdComAndroidInternalAppIHotwordRecognitionStatusCallback_OnKeyphraseDetected() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-keyphrase-detected",
+		Short: "Call OnKeyphraseDetected(recognitionEvent SoundTriggerKeyphraseRecognitionEvent, result HotwordDetectedResult)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.app.IHotwordRecognitionStatusCallback")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := app.NewHotwordRecognitionStatusCallbackProxy(svc)
+
+			var flagRecognitionEvent soundtrigger.SoundTriggerKeyphraseRecognitionEvent
+
+			var flagResult types2.HotwordDetectedResult
+
+			err = svcProxy.OnKeyphraseDetected(ctx, flagRecognitionEvent, flagResult)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalAppIHotwordRecognitionStatusCallback_OnKeyphraseDetectedFromExternalSource() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-keyphrase-detected-from-external-source",
+		Short: "Call OnKeyphraseDetectedFromExternalSource(result HotwordDetectedResult)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.app.IHotwordRecognitionStatusCallback")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := app.NewHotwordRecognitionStatusCallbackProxy(svc)
+
+			var flagResult types2.HotwordDetectedResult
+
+			err = svcProxy.OnKeyphraseDetectedFromExternalSource(ctx, flagResult)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 
 	return cmd
 }
@@ -9793,6 +10155,186 @@ func newCmdComAndroidInternalAppIHotwordRecognitionStatusCallback_OnGenericSound
 			var flagRecognitionEvent soundtrigger.SoundTriggerGenericRecognitionEvent
 
 			err = svcProxy.OnGenericSoundTriggerDetected(ctx, flagRecognitionEvent)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalAppIHotwordRecognitionStatusCallback_OnRejected() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-rejected",
+		Short: "Call OnRejected(result HotwordRejectedResult)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.app.IHotwordRecognitionStatusCallback")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := app.NewHotwordRecognitionStatusCallbackProxy(svc)
+
+			var flagResult types2.HotwordRejectedResult
+
+			err = svcProxy.OnRejected(ctx, flagResult)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalAppIHotwordRecognitionStatusCallback_OnHotwordDetectionServiceFailure() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-hotword-detection-service-failure",
+		Short: "Call OnHotwordDetectionServiceFailure(hotwordDetectionServiceFailure HotwordDetectionServiceFailure)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.app.IHotwordRecognitionStatusCallback")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := app.NewHotwordRecognitionStatusCallbackProxy(svc)
+
+			var flagHotwordDetectionServiceFailure types2.HotwordDetectionServiceFailure
+
+			err = svcProxy.OnHotwordDetectionServiceFailure(ctx, flagHotwordDetectionServiceFailure)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalAppIHotwordRecognitionStatusCallback_OnVisualQueryDetectionServiceFailure() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-visual-query-detection-service-failure",
+		Short: "Call OnVisualQueryDetectionServiceFailure(visualQueryDetectionServiceFailure VisualQueryDetectionServiceFailure)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.app.IHotwordRecognitionStatusCallback")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := app.NewHotwordRecognitionStatusCallbackProxy(svc)
+
+			var flagVisualQueryDetectionServiceFailure types2.VisualQueryDetectionServiceFailure
+
+			err = svcProxy.OnVisualQueryDetectionServiceFailure(ctx, flagVisualQueryDetectionServiceFailure)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalAppIHotwordRecognitionStatusCallback_OnSoundTriggerFailure() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-sound-trigger-failure",
+		Short: "Call OnSoundTriggerFailure(soundTriggerFailure SoundTriggerFailure)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.app.IHotwordRecognitionStatusCallback")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := app.NewHotwordRecognitionStatusCallbackProxy(svc)
+
+			var flagSoundTriggerFailure types2.SoundTriggerFailure
+
+			err = svcProxy.OnSoundTriggerFailure(ctx, flagSoundTriggerFailure)
 			if err != nil {
 				return err
 			}
@@ -10788,6 +11330,7 @@ func newCmdComAndroidInternalAppISoundTriggerSession() *cobra.Command {
 	cmd.AddCommand(newCmdComAndroidInternalAppISoundTriggerSession_UpdateSoundModel())
 	cmd.AddCommand(newCmdComAndroidInternalAppISoundTriggerSession_DeleteSoundModel())
 	cmd.AddCommand(newCmdComAndroidInternalAppISoundTriggerSession_StartRecognition())
+	cmd.AddCommand(newCmdComAndroidInternalAppISoundTriggerSession_StopRecognition())
 	cmd.AddCommand(newCmdComAndroidInternalAppISoundTriggerSession_LoadGenericSoundModel())
 	cmd.AddCommand(newCmdComAndroidInternalAppISoundTriggerSession_LoadKeyphraseSoundModel())
 	cmd.AddCommand(newCmdComAndroidInternalAppISoundTriggerSession_StartRecognitionForService())
@@ -11000,6 +11543,63 @@ func newCmdComAndroidInternalAppISoundTriggerSession_StartRecognition() *cobra.C
 	_ = cmd.MarkFlagRequired("callback")
 	cmd.Flags().Bool("runInBatterySaver", false, "runInBatterySaver (bool)")
 	_ = cmd.MarkFlagRequired("runInBatterySaver")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalAppISoundTriggerSession_StopRecognition() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "stop-recognition",
+		Short: "Call StopRecognition(soundModelId ParcelUuid, callback IRecognitionStatusCallback) -> int32",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.app.ISoundTriggerSession")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := app.NewSoundTriggerSessionProxy(svc)
+
+			var flagSoundModelId os2.ParcelUuid
+
+			flagCallbackName, err := cmd.Flags().GetString("callback")
+			if err != nil {
+				return fmt.Errorf("reading flag callback: %w", err)
+			}
+			flagCallbackBinder, err := conn.GetService(ctx, flagCallbackName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for callback: %w", flagCallbackName, err)
+			}
+			var flagCallback soundtrigger.IRecognitionStatusCallback = soundtrigger.NewRecognitionStatusCallbackProxy(flagCallbackBinder)
+
+			result, err := svcProxy.StopRecognition(ctx, flagSoundModelId, flagCallback)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callback", "", "callback (service name for IRecognitionStatusCallback)")
+	_ = cmd.MarkFlagRequired("callback")
 
 	return cmd
 }
@@ -11540,7 +12140,53 @@ func newCmdComAndroidInternalAppIVisualQueryDetectionAttentionListener() *cobra.
 		Short: "com.android.internal.app.IVisualQueryDetectionAttentionListener methods",
 	}
 
+	cmd.AddCommand(newCmdComAndroidInternalAppIVisualQueryDetectionAttentionListener_OnAttentionGained())
 	cmd.AddCommand(newCmdComAndroidInternalAppIVisualQueryDetectionAttentionListener_OnAttentionLost())
+
+	return cmd
+}
+
+func newCmdComAndroidInternalAppIVisualQueryDetectionAttentionListener_OnAttentionGained() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-attention-gained",
+		Short: "Call OnAttentionGained(attentionResult VisualQueryAttentionResult)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.app.IVisualQueryDetectionAttentionListener")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := app.NewVisualQueryDetectionAttentionListenerProxy(svc)
+
+			var flagAttentionResult types2.VisualQueryAttentionResult
+
+			err = svcProxy.OnAttentionGained(ctx, flagAttentionResult)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 
 	return cmd
 }
@@ -11826,6 +12472,7 @@ func newCmdComAndroidInternalAppIVoiceInteractionManagerService() *cobra.Command
 	}
 
 	cmd.AddCommand(newCmdComAndroidInternalAppIVoiceInteractionManagerService_ShowSession())
+	cmd.AddCommand(newCmdComAndroidInternalAppIVoiceInteractionManagerService_DeliverNewSession())
 	cmd.AddCommand(newCmdComAndroidInternalAppIVoiceInteractionManagerService_ShowSessionFromSession())
 	cmd.AddCommand(newCmdComAndroidInternalAppIVoiceInteractionManagerService_HideSessionFromSession())
 	cmd.AddCommand(newCmdComAndroidInternalAppIVoiceInteractionManagerService_StartVoiceActivity())
@@ -11865,8 +12512,11 @@ func newCmdComAndroidInternalAppIVoiceInteractionManagerService() *cobra.Command
 	cmd.AddCommand(newCmdComAndroidInternalAppIVoiceInteractionManagerService_SubscribeVisualQueryRecognitionStatus())
 	cmd.AddCommand(newCmdComAndroidInternalAppIVoiceInteractionManagerService_EnableVisualQueryDetection())
 	cmd.AddCommand(newCmdComAndroidInternalAppIVoiceInteractionManagerService_DisableVisualQueryDetection())
+	cmd.AddCommand(newCmdComAndroidInternalAppIVoiceInteractionManagerService_StartPerceiving())
 	cmd.AddCommand(newCmdComAndroidInternalAppIVoiceInteractionManagerService_StopPerceiving())
+	cmd.AddCommand(newCmdComAndroidInternalAppIVoiceInteractionManagerService_StartListeningFromMic())
 	cmd.AddCommand(newCmdComAndroidInternalAppIVoiceInteractionManagerService_StopListeningFromMic())
+	cmd.AddCommand(newCmdComAndroidInternalAppIVoiceInteractionManagerService_StartListeningFromExternalSource())
 	cmd.AddCommand(newCmdComAndroidInternalAppIVoiceInteractionManagerService_TriggerHardwareRecognitionEventForTest())
 	cmd.AddCommand(newCmdComAndroidInternalAppIVoiceInteractionManagerService_StartListeningVisibleActivityChanged())
 	cmd.AddCommand(newCmdComAndroidInternalAppIVoiceInteractionManagerService_StopListeningVisibleActivityChanged())
@@ -11927,6 +12577,84 @@ func newCmdComAndroidInternalAppIVoiceInteractionManagerService_ShowSession() *c
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 	cmd.Flags().Int32("flags", 0, "flags (int32)")
 	_ = cmd.MarkFlagRequired("flags")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalAppIVoiceInteractionManagerService_DeliverNewSession() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "deliver-new-session",
+		Short: "Call DeliverNewSession(token binder.IBinder, session IVoiceInteractionSession, interactor IVoiceInteractor) -> bool",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.app.IVoiceInteractionManagerService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := app.NewVoiceInteractionManagerServiceProxy(svc)
+
+			flagTokenName, err := cmd.Flags().GetString("token")
+			if err != nil {
+				return fmt.Errorf("reading flag token: %w", err)
+			}
+			flagToken, err := conn.GetService(ctx, flagTokenName)
+			if err != nil {
+				return fmt.Errorf("resolving binder %q: %w", flagTokenName, err)
+			}
+
+			flagSessionName, err := cmd.Flags().GetString("session")
+			if err != nil {
+				return fmt.Errorf("reading flag session: %w", err)
+			}
+			flagSessionBinder, err := conn.GetService(ctx, flagSessionName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for session: %w", flagSessionName, err)
+			}
+			var flagSession types2.IVoiceInteractionSession = voice.NewVoiceInteractionSessionProxy(flagSessionBinder)
+
+			flagInteractorName, err := cmd.Flags().GetString("interactor")
+			if err != nil {
+				return fmt.Errorf("reading flag interactor: %w", err)
+			}
+			flagInteractorBinder, err := conn.GetService(ctx, flagInteractorName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for interactor: %w", flagInteractorName, err)
+			}
+			var flagInteractor app.IVoiceInteractor = app.NewVoiceInteractorProxy(flagInteractorBinder)
+
+			result, err := svcProxy.DeliverNewSession(ctx, flagToken, flagSession, flagInteractor)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("token", "", "token (service name)")
+	_ = cmd.MarkFlagRequired("token")
+	cmd.Flags().String("session", "", "session (service name for IVoiceInteractionSession)")
+	_ = cmd.MarkFlagRequired("session")
+	cmd.Flags().String("interactor", "", "interactor (service name for IVoiceInteractor)")
+	_ = cmd.MarkFlagRequired("interactor")
 
 	return cmd
 }
@@ -14082,6 +14810,61 @@ func newCmdComAndroidInternalAppIVoiceInteractionManagerService_DisableVisualQue
 	return cmd
 }
 
+func newCmdComAndroidInternalAppIVoiceInteractionManagerService_StartPerceiving() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "start-perceiving",
+		Short: "Call StartPerceiving(callback IVisualQueryDetectionVoiceInteractionCallback)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.app.IVoiceInteractionManagerService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := app.NewVoiceInteractionManagerServiceProxy(svc)
+
+			flagCallbackName, err := cmd.Flags().GetString("callback")
+			if err != nil {
+				return fmt.Errorf("reading flag callback: %w", err)
+			}
+			flagCallbackBinder, err := conn.GetService(ctx, flagCallbackName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for callback: %w", flagCallbackName, err)
+			}
+			var flagCallback types2.IVisualQueryDetectionVoiceInteractionCallback = voice.NewVisualQueryDetectionVoiceInteractionCallbackProxy(flagCallbackBinder)
+
+			err = svcProxy.StartPerceiving(ctx, flagCallback)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callback", "", "callback (service name for IVisualQueryDetectionVoiceInteractionCallback)")
+	_ = cmd.MarkFlagRequired("callback")
+
+	return cmd
+}
+
 func newCmdComAndroidInternalAppIVoiceInteractionManagerService_StopPerceiving() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "stop-perceiving",
@@ -14125,6 +14908,63 @@ func newCmdComAndroidInternalAppIVoiceInteractionManagerService_StopPerceiving()
 	return cmd
 }
 
+func newCmdComAndroidInternalAppIVoiceInteractionManagerService_StartListeningFromMic() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "start-listening-from-mic",
+		Short: "Call StartListeningFromMic(audioFormat AudioFormat, callback IMicrophoneHotwordDetectionVoiceInteractionCallback)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.app.IVoiceInteractionManagerService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := app.NewVoiceInteractionManagerServiceProxy(svc)
+
+			var flagAudioFormat media.AudioFormat
+
+			flagCallbackName, err := cmd.Flags().GetString("callback")
+			if err != nil {
+				return fmt.Errorf("reading flag callback: %w", err)
+			}
+			flagCallbackBinder, err := conn.GetService(ctx, flagCallbackName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for callback: %w", flagCallbackName, err)
+			}
+			var flagCallback types2.IMicrophoneHotwordDetectionVoiceInteractionCallback = voice.NewMicrophoneHotwordDetectionVoiceInteractionCallbackProxy(flagCallbackBinder)
+
+			err = svcProxy.StartListeningFromMic(ctx, flagAudioFormat, flagCallback)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callback", "", "callback (service name for IMicrophoneHotwordDetectionVoiceInteractionCallback)")
+	_ = cmd.MarkFlagRequired("callback")
+
+	return cmd
+}
+
 func newCmdComAndroidInternalAppIVoiceInteractionManagerService_StopListeningFromMic() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "stop-listening-from-mic",
@@ -14164,6 +15004,83 @@ func newCmdComAndroidInternalAppIVoiceInteractionManagerService_StopListeningFro
 	}
 
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalAppIVoiceInteractionManagerService_StartListeningFromExternalSource() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "start-listening-from-external-source",
+		Short: "Call StartListeningFromExternalSource(audioStream int32, audioFormat AudioFormat, options PersistableBundle, token binder.IBinder, callback IMicrophoneHotwordDetectionVoiceInteractionCallback)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.app.IVoiceInteractionManagerService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := app.NewVoiceInteractionManagerServiceProxy(svc)
+
+			flagAudioStream, err := cmd.Flags().GetInt32("audioStream")
+			if err != nil {
+				return fmt.Errorf("reading flag audioStream: %w", err)
+			}
+
+			var flagAudioFormat media.AudioFormat
+
+			var flagOptions os2.PersistableBundle
+
+			flagTokenName, err := cmd.Flags().GetString("token")
+			if err != nil {
+				return fmt.Errorf("reading flag token: %w", err)
+			}
+			flagToken, err := conn.GetService(ctx, flagTokenName)
+			if err != nil {
+				return fmt.Errorf("resolving binder %q: %w", flagTokenName, err)
+			}
+
+			flagCallbackName, err := cmd.Flags().GetString("callback")
+			if err != nil {
+				return fmt.Errorf("reading flag callback: %w", err)
+			}
+			flagCallbackBinder, err := conn.GetService(ctx, flagCallbackName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for callback: %w", flagCallbackName, err)
+			}
+			var flagCallback types2.IMicrophoneHotwordDetectionVoiceInteractionCallback = voice.NewMicrophoneHotwordDetectionVoiceInteractionCallbackProxy(flagCallbackBinder)
+
+			err = svcProxy.StartListeningFromExternalSource(ctx, flagAudioStream, flagAudioFormat, flagOptions, flagToken, flagCallback)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("audioStream", 0, "audioStream (int32)")
+	_ = cmd.MarkFlagRequired("audioStream")
+	cmd.Flags().String("token", "", "token (service name)")
+	_ = cmd.MarkFlagRequired("token")
+	cmd.Flags().String("callback", "", "callback (service name for IMicrophoneHotwordDetectionVoiceInteractionCallback)")
+	_ = cmd.MarkFlagRequired("callback")
 
 	return cmd
 }
@@ -15331,10 +16248,263 @@ func newCmdComAndroidInternalAppIVoiceInteractor() *cobra.Command {
 		Short: "com.android.internal.app.IVoiceInteractor methods",
 	}
 
+	cmd.AddCommand(newCmdComAndroidInternalAppIVoiceInteractor_StartConfirmation())
+	cmd.AddCommand(newCmdComAndroidInternalAppIVoiceInteractor_StartPickOption())
+	cmd.AddCommand(newCmdComAndroidInternalAppIVoiceInteractor_StartCompleteVoice())
+	cmd.AddCommand(newCmdComAndroidInternalAppIVoiceInteractor_StartAbortVoice())
 	cmd.AddCommand(newCmdComAndroidInternalAppIVoiceInteractor_StartCommand())
 	cmd.AddCommand(newCmdComAndroidInternalAppIVoiceInteractor_SupportsCommands())
 	cmd.AddCommand(newCmdComAndroidInternalAppIVoiceInteractor_NotifyDirectActionsChanged())
 	cmd.AddCommand(newCmdComAndroidInternalAppIVoiceInteractor_SetKillCallback())
+
+	return cmd
+}
+
+func newCmdComAndroidInternalAppIVoiceInteractor_StartConfirmation() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "start-confirmation",
+		Short: "Call StartConfirmation(callback IVoiceInteractorCallback, prompt VoiceInteractorPrompt, extras Bundle) -> IVoiceInteractorRequest",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.app.IVoiceInteractor")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := app.NewVoiceInteractorProxy(svc)
+
+			flagCallbackName, err := cmd.Flags().GetString("callback")
+			if err != nil {
+				return fmt.Errorf("reading flag callback: %w", err)
+			}
+			flagCallbackBinder, err := conn.GetService(ctx, flagCallbackName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for callback: %w", flagCallbackName, err)
+			}
+			var flagCallback app.IVoiceInteractorCallback = app.NewVoiceInteractorCallbackProxy(flagCallbackBinder)
+
+			var flagPrompt types.VoiceInteractorPrompt
+
+			var flagExtras os2.Bundle
+
+			result, err := svcProxy.StartConfirmation(ctx, flagCallback, flagPrompt, flagExtras)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callback", "", "callback (service name for IVoiceInteractorCallback)")
+	_ = cmd.MarkFlagRequired("callback")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalAppIVoiceInteractor_StartPickOption() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "start-pick-option",
+		Short: "Call StartPickOption(callback IVoiceInteractorCallback, prompt VoiceInteractorPrompt, options []VoiceInteractorPickOptionRequestOption, extras Bundle) -> IVoiceInteractorRequest",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.app.IVoiceInteractor")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := app.NewVoiceInteractorProxy(svc)
+
+			flagCallbackName, err := cmd.Flags().GetString("callback")
+			if err != nil {
+				return fmt.Errorf("reading flag callback: %w", err)
+			}
+			flagCallbackBinder, err := conn.GetService(ctx, flagCallbackName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for callback: %w", flagCallbackName, err)
+			}
+			var flagCallback app.IVoiceInteractorCallback = app.NewVoiceInteractorCallbackProxy(flagCallbackBinder)
+
+			var flagPrompt types.VoiceInteractorPrompt
+
+			flagOptionsJSON, err := cmd.Flags().GetString("options")
+			if err != nil {
+				return fmt.Errorf("reading flag options: %w", err)
+			}
+			var flagOptions []types.VoiceInteractorPickOptionRequestOption
+			if flagOptionsJSON != "" {
+				if err := json.Unmarshal([]byte(flagOptionsJSON), &flagOptions); err != nil {
+					return fmt.Errorf("invalid JSON for options: %w", err)
+				}
+			}
+
+			var flagExtras os2.Bundle
+
+			result, err := svcProxy.StartPickOption(ctx, flagCallback, flagPrompt, flagOptions, flagExtras)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callback", "", "callback (service name for IVoiceInteractorCallback)")
+	_ = cmd.MarkFlagRequired("callback")
+	cmd.Flags().String("options", "", "options (JSON []VoiceInteractorPickOptionRequestOption)")
+	_ = cmd.MarkFlagRequired("options")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalAppIVoiceInteractor_StartCompleteVoice() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "start-complete-voice",
+		Short: "Call StartCompleteVoice(callback IVoiceInteractorCallback, prompt VoiceInteractorPrompt, extras Bundle) -> IVoiceInteractorRequest",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.app.IVoiceInteractor")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := app.NewVoiceInteractorProxy(svc)
+
+			flagCallbackName, err := cmd.Flags().GetString("callback")
+			if err != nil {
+				return fmt.Errorf("reading flag callback: %w", err)
+			}
+			flagCallbackBinder, err := conn.GetService(ctx, flagCallbackName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for callback: %w", flagCallbackName, err)
+			}
+			var flagCallback app.IVoiceInteractorCallback = app.NewVoiceInteractorCallbackProxy(flagCallbackBinder)
+
+			var flagPrompt types.VoiceInteractorPrompt
+
+			var flagExtras os2.Bundle
+
+			result, err := svcProxy.StartCompleteVoice(ctx, flagCallback, flagPrompt, flagExtras)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callback", "", "callback (service name for IVoiceInteractorCallback)")
+	_ = cmd.MarkFlagRequired("callback")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalAppIVoiceInteractor_StartAbortVoice() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "start-abort-voice",
+		Short: "Call StartAbortVoice(callback IVoiceInteractorCallback, prompt VoiceInteractorPrompt, extras Bundle) -> IVoiceInteractorRequest",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.app.IVoiceInteractor")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := app.NewVoiceInteractorProxy(svc)
+
+			flagCallbackName, err := cmd.Flags().GetString("callback")
+			if err != nil {
+				return fmt.Errorf("reading flag callback: %w", err)
+			}
+			flagCallbackBinder, err := conn.GetService(ctx, flagCallbackName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for callback: %w", flagCallbackName, err)
+			}
+			var flagCallback app.IVoiceInteractorCallback = app.NewVoiceInteractorCallbackProxy(flagCallbackBinder)
+
+			var flagPrompt types.VoiceInteractorPrompt
+
+			var flagExtras os2.Bundle
+
+			result, err := svcProxy.StartAbortVoice(ctx, flagCallback, flagPrompt, flagExtras)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callback", "", "callback (service name for IVoiceInteractorCallback)")
+	_ = cmd.MarkFlagRequired("callback")
 
 	return cmd
 }
@@ -15580,6 +16750,7 @@ func newCmdComAndroidInternalAppIVoiceInteractorCallback() *cobra.Command {
 	}
 
 	cmd.AddCommand(newCmdComAndroidInternalAppIVoiceInteractorCallback_DeliverConfirmationResult())
+	cmd.AddCommand(newCmdComAndroidInternalAppIVoiceInteractorCallback_DeliverPickOptionResult())
 	cmd.AddCommand(newCmdComAndroidInternalAppIVoiceInteractorCallback_DeliverCompleteVoiceResult())
 	cmd.AddCommand(newCmdComAndroidInternalAppIVoiceInteractorCallback_DeliverAbortVoiceResult())
 	cmd.AddCommand(newCmdComAndroidInternalAppIVoiceInteractorCallback_DeliverCommandResult())
@@ -15649,6 +16820,83 @@ func newCmdComAndroidInternalAppIVoiceInteractorCallback_DeliverConfirmationResu
 	_ = cmd.MarkFlagRequired("request")
 	cmd.Flags().Bool("confirmed", false, "confirmed (bool)")
 	_ = cmd.MarkFlagRequired("confirmed")
+
+	return cmd
+}
+
+func newCmdComAndroidInternalAppIVoiceInteractorCallback_DeliverPickOptionResult() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "deliver-pick-option-result",
+		Short: "Call DeliverPickOptionResult(request IVoiceInteractorRequest, finished bool, selections []VoiceInteractorPickOptionRequestOption, result Bundle)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.internal.app.IVoiceInteractorCallback")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := app.NewVoiceInteractorCallbackProxy(svc)
+
+			flagRequestName, err := cmd.Flags().GetString("request")
+			if err != nil {
+				return fmt.Errorf("reading flag request: %w", err)
+			}
+			flagRequestBinder, err := conn.GetService(ctx, flagRequestName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for request: %w", flagRequestName, err)
+			}
+			var flagRequest app.IVoiceInteractorRequest = app.NewVoiceInteractorRequestProxy(flagRequestBinder)
+
+			flagFinished, err := cmd.Flags().GetBool("finished")
+			if err != nil {
+				return fmt.Errorf("reading flag finished: %w", err)
+			}
+
+			flagSelectionsJSON, err := cmd.Flags().GetString("selections")
+			if err != nil {
+				return fmt.Errorf("reading flag selections: %w", err)
+			}
+			var flagSelections []types.VoiceInteractorPickOptionRequestOption
+			if flagSelectionsJSON != "" {
+				if err := json.Unmarshal([]byte(flagSelectionsJSON), &flagSelections); err != nil {
+					return fmt.Errorf("invalid JSON for selections: %w", err)
+				}
+			}
+
+			var flagResult os2.Bundle
+
+			err = svcProxy.DeliverPickOptionResult(ctx, flagRequest, flagFinished, flagSelections, flagResult)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("request", "", "request (service name for IVoiceInteractorRequest)")
+	_ = cmd.MarkFlagRequired("request")
+	cmd.Flags().Bool("finished", false, "finished (bool)")
+	_ = cmd.MarkFlagRequired("finished")
+	cmd.Flags().String("selections", "", "selections (JSON []VoiceInteractorPickOptionRequestOption)")
+	_ = cmd.MarkFlagRequired("selections")
 
 	return cmd
 }

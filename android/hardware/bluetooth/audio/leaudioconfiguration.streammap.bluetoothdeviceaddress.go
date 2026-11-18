@@ -1,6 +1,7 @@
 package audio
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type LeAudioConfigurationStreamMapBluetoothDeviceAddress struct {
 var _ parcel.Parcelable = (*LeAudioConfigurationStreamMapBluetoothDeviceAddress)(nil)
 
 func (s *LeAudioConfigurationStreamMapBluetoothDeviceAddress) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

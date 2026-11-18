@@ -59,12 +59,12 @@ func (p *AttestationVerificationServiceProxy) OnVerifyAttestation(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := requirements.MarshalParcel(_data); _err != nil {
+		if _err := requirements.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteByteArray(attestation)
 		_data.WriteInt32(1)
-		if _err := callback.MarshalParcel(_data); _err != nil {
+		if _err := callback.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -73,14 +73,14 @@ func (p *AttestationVerificationServiceProxy) OnVerifyAttestation(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := requirements.MarshalParcel(_data); _err != nil {
+				if _err := requirements.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteByteArray(attestation)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := callback.MarshalParcel(_data); _err != nil {
+				if _err := callback.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}

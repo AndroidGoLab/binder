@@ -63,11 +63,11 @@ func (p *DownloadProgressListenerProxy) OnProgressUpdated(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := request.MarshalParcel(_data); _err != nil {
+		if _err := request.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := fileInfo.MarshalParcel(_data); _err != nil {
+		if _err := fileInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(currentDownloadSize)
@@ -80,12 +80,12 @@ func (p *DownloadProgressListenerProxy) OnProgressUpdated(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := request.MarshalParcel(_data); _err != nil {
+				if _err := request.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := fileInfo.MarshalParcel(_data); _err != nil {
+				if _err := fileInfo.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:

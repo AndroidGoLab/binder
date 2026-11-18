@@ -1,6 +1,7 @@
 package pm
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -21,12 +22,13 @@ type ArchivedPackageParcel struct {
 var _ parcel.Parcelable = (*ArchivedPackageParcel)(nil)
 
 func (s *ArchivedPackageParcel) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteString16(s.PackageName)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.SigningDetails.MarshalParcel(p); _err != nil {
+	if _err := s.SigningDetails.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(s.VersionCode)
@@ -41,7 +43,7 @@ func (s *ArchivedPackageParcel) MarshalParcel(
 		p.WriteInt32(int32(len(s.ArchivedActivities)))
 		for _, _item := range s.ArchivedActivities {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}

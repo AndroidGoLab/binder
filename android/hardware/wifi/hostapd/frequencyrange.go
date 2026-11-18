@@ -1,6 +1,7 @@
 package hostapd
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type FrequencyRange struct {
 var _ parcel.Parcelable = (*FrequencyRange)(nil)
 
 func (s *FrequencyRange) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

@@ -1,6 +1,7 @@
 package composer3
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -16,12 +17,13 @@ type ClientTargetPropertyWithBrightness struct {
 var _ parcel.Parcelable = (*ClientTargetPropertyWithBrightness)(nil)
 
 func (s *ClientTargetPropertyWithBrightness) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt64(s.Display)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.ClientTargetProperty.MarshalParcel(p); _err != nil {
+	if _err := s.ClientTargetProperty.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteFloat32(s.Brightness)

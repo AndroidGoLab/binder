@@ -1,6 +1,7 @@
 package biometrics
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -17,6 +18,7 @@ type SensorPropertiesInternal struct {
 var _ parcel.Parcelable = (*SensorPropertiesInternal)(nil)
 
 func (s *SensorPropertiesInternal) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.SensorId)

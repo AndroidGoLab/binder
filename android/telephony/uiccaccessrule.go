@@ -1,6 +1,7 @@
 package telephony
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type UiccAccessRule struct {
 var _ parcel.Parcelable = (*UiccAccessRule)(nil)
 
 func (s *UiccAccessRule) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(-1) // null CertificateHash

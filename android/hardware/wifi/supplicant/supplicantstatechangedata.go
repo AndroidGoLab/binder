@@ -1,6 +1,7 @@
 package supplicant
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -19,6 +20,7 @@ type SupplicantStateChangeData struct {
 var _ parcel.Parcelable = (*SupplicantStateChangeData)(nil)
 
 func (s *SupplicantStateChangeData) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

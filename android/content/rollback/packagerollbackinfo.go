@@ -1,6 +1,7 @@
 package rollback
 
 import (
+	"context"
 	pm "github.com/AndroidGoLab/binder/android/content/pm"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -17,12 +18,13 @@ type PackageRollbackInfo struct {
 var _ parcel.Parcelable = (*PackageRollbackInfo)(nil)
 
 func (s *PackageRollbackInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
-	if _err := s.VersionRolledBackFrom.MarshalParcel(p); _err != nil {
+	if _err := s.VersionRolledBackFrom.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
-	if _err := s.VersionRolledBackTo.MarshalParcel(p); _err != nil {
+	if _err := s.VersionRolledBackTo.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteBool(s.IsApex)

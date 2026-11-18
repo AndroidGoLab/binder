@@ -1,6 +1,7 @@
 package effect
 
 import (
+	"context"
 	common "github.com/AndroidGoLab/binder/android/media/audio/common"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -17,17 +18,18 @@ type ParameterCommon struct {
 var _ parcel.Parcelable = (*ParameterCommon)(nil)
 
 func (s *ParameterCommon) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(s.Session)
 	p.WriteInt32(s.IoHandle)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.Input.MarshalParcel(p); _err != nil {
+	if _err := s.Input.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.Output.MarshalParcel(p); _err != nil {
+	if _err := s.Output.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 

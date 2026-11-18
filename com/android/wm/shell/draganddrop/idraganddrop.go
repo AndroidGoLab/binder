@@ -67,6 +67,7 @@ func (p *DragAndDropProxy) IsReadyToHandleDrag(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 

@@ -6,9 +6,9 @@ package android_hardware_automotive_can
 
 import (
 	"context"
-	"encoding/json"
 	"fmt"
 	"os"
+	"strings"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -159,11 +159,22 @@ func newCmdAndroidHardwareAutomotiveCanICanController_UpBus() *cobra.Command {
 
 			var flagConfig can.BusConfig
 			flagConfig.Name, _ = cmd.Flags().GetString("config-name")
-			if _config_interface_id, _ := cmd.Flags().GetString("config-interface-id"); _config_interface_id != "" {
-				if _err := json.Unmarshal([]byte(_config_interface_id), &flagConfig.InterfaceId); _err != nil {
-					return fmt.Errorf("invalid JSON for config-interface-id: %w", _err)
-				}
+			_config_interface_id_tag, _ := cmd.Flags().GetInt32("config-interface-id-tag")
+			flagConfig.InterfaceId.Tag = can.BusConfigInterfaceIdTag(_config_interface_id_tag)
+			flagConfig.InterfaceId.Virtualif.Ifname, _ = cmd.Flags().GetString("config-interface-id-virtualif-ifname")
+			_config_interface_id_nativeif_interface_id_tag, _ := cmd.Flags().GetInt32("config-interface-id-nativeif-interface-id-tag")
+			flagConfig.InterfaceId.Nativeif.InterfaceId.Tag = can.NativeInterfaceInterfaceIdTag(_config_interface_id_nativeif_interface_id_tag)
+			flagConfig.InterfaceId.Nativeif.InterfaceId.Ifname, _ = cmd.Flags().GetString("config-interface-id-nativeif-interface-id-ifname")
+			if _config_interface_id_nativeif_interface_id_serialno, _ := cmd.Flags().GetString("config-interface-id-nativeif-interface-id-serialno"); _config_interface_id_nativeif_interface_id_serialno != "" {
+				flagConfig.InterfaceId.Nativeif.InterfaceId.Serialno = strings.Split(_config_interface_id_nativeif_interface_id_serialno, ",")
 			}
+			_config_interface_id_slcan_interface_id_tag, _ := cmd.Flags().GetInt32("config-interface-id-slcan-interface-id-tag")
+			flagConfig.InterfaceId.Slcan.InterfaceId.Tag = can.SlcanInterfaceInterfaceIdTag(_config_interface_id_slcan_interface_id_tag)
+			flagConfig.InterfaceId.Slcan.InterfaceId.Ttyname, _ = cmd.Flags().GetString("config-interface-id-slcan-interface-id-ttyname")
+			if _config_interface_id_slcan_interface_id_serialno, _ := cmd.Flags().GetString("config-interface-id-slcan-interface-id-serialno"); _config_interface_id_slcan_interface_id_serialno != "" {
+				flagConfig.InterfaceId.Slcan.InterfaceId.Serialno = strings.Split(_config_interface_id_slcan_interface_id_serialno, ",")
+			}
+			flagConfig.InterfaceId.Indexed.Index, _ = cmd.Flags().GetUint8("config-interface-id-indexed-index")
 			flagConfig.Bitrate, _ = cmd.Flags().GetInt32("config-bitrate")
 
 			result, err := svcProxy.UpBus(ctx, flagConfig)
@@ -180,7 +191,15 @@ func newCmdAndroidHardwareAutomotiveCanICanController_UpBus() *cobra.Command {
 
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 	cmd.Flags().String("config-name", "", "config.Name (string)")
-	cmd.Flags().String("config-interface-id", "", "config.InterfaceId (JSON)")
+	cmd.Flags().Int32("config-interface-id-tag", 0, "config-interface-id.Tag (enum)")
+	cmd.Flags().String("config-interface-id-virtualif-ifname", "", "config-interface-id-virtualif.Ifname (string)")
+	cmd.Flags().Int32("config-interface-id-nativeif-interface-id-tag", 0, "config-interface-id-nativeif-interface-id.Tag (enum)")
+	cmd.Flags().String("config-interface-id-nativeif-interface-id-ifname", "", "config-interface-id-nativeif-interface-id.Ifname (string)")
+	cmd.Flags().String("config-interface-id-nativeif-interface-id-serialno", "", "config-interface-id-nativeif-interface-id.Serialno (comma-separated)")
+	cmd.Flags().Int32("config-interface-id-slcan-interface-id-tag", 0, "config-interface-id-slcan-interface-id.Tag (enum)")
+	cmd.Flags().String("config-interface-id-slcan-interface-id-ttyname", "", "config-interface-id-slcan-interface-id.Ttyname (string)")
+	cmd.Flags().String("config-interface-id-slcan-interface-id-serialno", "", "config-interface-id-slcan-interface-id.Serialno (comma-separated)")
+	cmd.Flags().Uint8("config-interface-id-indexed-index", 0, "config-interface-id-indexed.Index (byte)")
 	cmd.Flags().Int32("config-bitrate", 0, "config.Bitrate (int32)")
 
 	return cmd

@@ -3,7 +3,7 @@ package confirmationui
 import (
 	"context"
 	"fmt"
-	keymaster "github.com/AndroidGoLab/binder/android/hardware/keymaster"
+	keymint "github.com/AndroidGoLab/binder/android/hardware/security/keymint"
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -27,7 +27,7 @@ const (
 type IConfirmationUI interface {
 	AsBinder() binder.IBinder
 	Abort(ctx context.Context) error
-	DeliverSecureInputEvent(ctx context.Context, secureInputToken keymaster.HardwareAuthToken) error
+	DeliverSecureInputEvent(ctx context.Context, secureInputToken keymint.HardwareAuthToken) error
 	PromptUserConfirmation(ctx context.Context, resultCB IConfirmationResultCallback, promptText []byte, extraData []byte, locale string, uiOptions []UIOption) error
 }
 
@@ -91,18 +91,18 @@ func (p *ConfirmationUIProxy) Abort(
 
 func (p *ConfirmationUIProxy) DeliverSecureInputEvent(
 	ctx context.Context,
-	secureInputToken keymaster.HardwareAuthToken,
+	secureInputToken keymint.HardwareAuthToken,
 ) error {
 	_data := parcel.New()
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIConfirmationUI)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIConfirmationUI, MethodIConfirmationUIDeliverSecureInputEvent)
 	_compiledDescs := []string{
-		"Landroid/hardware/keymaster/HardwareAuthToken;",
+		"Landroid/hardware/security/keymint/HardwareAuthToken;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := secureInputToken.MarshalParcel(_data); _err != nil {
+		if _err := secureInputToken.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -111,7 +111,7 @@ func (p *ConfirmationUIProxy) DeliverSecureInputEvent(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := secureInputToken.MarshalParcel(_data); _err != nil {
+				if _err := secureInputToken.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -145,6 +145,10 @@ func (p *ConfirmationUIProxy) PromptUserConfirmation(
 	uiOptions []UIOption,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIConfirmationUI)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIConfirmationUI, MethodIConfirmationUIPromptUserConfirmation)
@@ -156,7 +160,9 @@ func (p *ConfirmationUIProxy) PromptUserConfirmation(
 		"[I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, resultCB.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(resultCB), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteByteArray(promptText)
 		_data.WriteByteArray(extraData)
 		_data.WriteString16(locale)
@@ -173,7 +179,9 @@ func (p *ConfirmationUIProxy) PromptUserConfirmation(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, resultCB.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(resultCB), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteByteArray(promptText)
 			case 2:
@@ -203,6 +211,11 @@ func (p *ConfirmationUIProxy) PromptUserConfirmation(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -244,7 +257,7 @@ func (s *ConfirmationUIStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionIConfirmationUIDeliverSecureInputEvent:
-		var _arg_secureInputToken keymaster.HardwareAuthToken
+		var _arg_secureInputToken keymint.HardwareAuthToken
 		{
 			_nullInd, _err := _data.ReadInt32()
 			if _err != nil {
@@ -267,11 +280,13 @@ func (s *ConfirmationUIStub) OnTransaction(
 	case TransactionIConfirmationUIPromptUserConfirmation:
 		var _arg_resultCB IConfirmationResultCallback
 		{
-			_resultCBHandle, _err := _data.ReadStrongBinder()
+			_resultCBBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_resultCB = NewConfirmationResultCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _resultCBHandle))
+			if _resultCBBinder != nil {
+				_arg_resultCB = NewConfirmationResultCallbackProxy(_resultCBBinder)
+			}
 		}
 		var _arg_promptText []byte
 		{
@@ -315,11 +330,22 @@ func (s *ConfirmationUIStub) OnTransaction(
 		}
 		_err = s.Impl.PromptUserConfirmation(ctx, _arg_resultCB, _arg_promptText, _arg_extraData, _arg_locale, _arg_uiOptions)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)
@@ -331,7 +357,7 @@ func (s *ConfirmationUIStub) OnTransaction(
 // without AsBinder (which is provided by the stub itself).
 type IConfirmationUIServer interface {
 	Abort(ctx context.Context) error
-	DeliverSecureInputEvent(ctx context.Context, secureInputToken keymaster.HardwareAuthToken) error
+	DeliverSecureInputEvent(ctx context.Context, secureInputToken keymint.HardwareAuthToken) error
 	PromptUserConfirmation(ctx context.Context, resultCB IConfirmationResultCallback, promptText []byte, extraData []byte, locale string, uiOptions []UIOption) error
 }
 
@@ -352,7 +378,7 @@ func (w *confirmationUIStubWrapper) Abort(
 
 func (w *confirmationUIStubWrapper) DeliverSecureInputEvent(
 	ctx context.Context,
-	secureInputToken keymaster.HardwareAuthToken,
+	secureInputToken keymint.HardwareAuthToken,
 ) error {
 	return w.impl.DeliverSecureInputEvent(ctx, secureInputToken)
 }

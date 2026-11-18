@@ -13,9 +13,15 @@ interfaces:
             - name: response
               type:
                 name: CinematicEffectResponse
+                binding:
+                    canonical: android.app.wallpapereffectsgeneration.CinematicEffectResponse
+                    package: android.app.wallpapereffectsgeneration
+                    type: CinematicEffectResponse
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IWallpaperEffectsGenerationManager
       descriptor: android.app.wallpapereffectsgeneration.IWallpaperEffectsGenerationManager
       oneway: true
@@ -26,22 +32,38 @@ interfaces:
             - name: request
               type:
                 name: CinematicEffectRequest
+                binding:
+                    canonical: android.app.wallpapereffectsgeneration.CinematicEffectRequest
+                    package: android.app.wallpapereffectsgeneration
+                    type: CinematicEffectRequest
               direction: in
             - name: listener
               type:
                 name: ICinematicEffectListener
+                binding:
+                    canonical: android.app.wallpapereffectsgeneration.ICinematicEffectListener
+                    package: android.app.wallpapereffectsgeneration
+                    type: ICinematicEffectListener
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: returnCinematicEffectResponse
           transaction_code_offset: 1
           params:
             - name: response
               type:
                 name: CinematicEffectResponse
+                binding:
+                    canonical: android.app.wallpapereffectsgeneration.CinematicEffectResponse
+                    package: android.app.wallpapereffectsgeneration
+                    type: CinematicEffectResponse
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
 parcelables:
     - name: CinematicEffectRequest
       java_wire_format:

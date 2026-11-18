@@ -10,18 +10,26 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: isClosed
           transaction_code_offset: 1
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: isBasicChannel
           transaction_code_offset: 2
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: getSelectResponse
           transaction_code_offset: 3
           return_type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: transmit
           transaction_code_offset: 4
@@ -29,15 +37,21 @@ interfaces:
             - name: command
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: selectNext
           transaction_code_offset: 5
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
       annotations:
         - VintfStability
     - name: ISecureElementListener
@@ -51,18 +65,28 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: openSession
           transaction_code_offset: 1
           return_type:
             name: ISecureElementSession
+            binding:
+                canonical: android.se.omapi.ISecureElementSession
+                package: android.se.omapi
+                type: ISecureElementSession
         - name: closeSessions
           transaction_code_offset: 2
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: reset
           transaction_code_offset: 3
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
       annotations:
         - VintfStability
     - name: ISecureElementService
@@ -72,6 +96,8 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: String
+            binding:
+                canonical: String
             is_array: true
         - name: getReader
           transaction_code_offset: 1
@@ -79,32 +105,48 @@ interfaces:
             - name: reader
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: ISecureElementReader
+            binding:
+                canonical: android.se.omapi.ISecureElementReader
+                package: android.se.omapi
+                type: ISecureElementReader
         - name: isNfcEventAllowed
           transaction_code_offset: 2
           params:
             - name: reader
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: aid
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: packageNames
               type:
                 name: String
+                binding:
+                    canonical: String
                 is_array: true
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
             is_array: true
       annotations:
         - VintfStability
@@ -115,54 +157,86 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: close
           transaction_code_offset: 1
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: closeChannels
           transaction_code_offset: 2
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: isClosed
           transaction_code_offset: 3
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: openBasicChannel
           transaction_code_offset: 4
           params:
             - name: aid
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: p2
               type:
                 name: byte
+                binding:
+                    canonical: byte
               direction: in
             - name: listener
               type:
                 name: ISecureElementListener
+                binding:
+                    canonical: android.se.omapi.ISecureElementListener
+                    package: android.se.omapi
+                    type: ISecureElementListener
               direction: in
           return_type:
             name: ISecureElementChannel
+            binding:
+                canonical: android.se.omapi.ISecureElementChannel
+                package: android.se.omapi
+                type: ISecureElementChannel
         - name: openLogicalChannel
           transaction_code_offset: 5
           params:
             - name: aid
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: p2
               type:
                 name: byte
+                binding:
+                    canonical: byte
               direction: in
             - name: listener
               type:
                 name: ISecureElementListener
+                binding:
+                    canonical: android.se.omapi.ISecureElementListener
+                    package: android.se.omapi
+                    type: ISecureElementListener
               direction: in
           return_type:
             name: ISecureElementChannel
+            binding:
+                canonical: android.se.omapi.ISecureElementChannel
+                package: android.se.omapi
+                type: ISecureElementChannel
       annotations:
         - VintfStability

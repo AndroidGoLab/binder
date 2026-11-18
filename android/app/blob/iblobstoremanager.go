@@ -93,7 +93,7 @@ func (p *BlobStoreManagerProxy) CreateSession(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := handle.MarshalParcel(_data); _err != nil {
+		if _err := handle.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(packageName)
@@ -103,7 +103,7 @@ func (p *BlobStoreManagerProxy) CreateSession(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := handle.MarshalParcel(_data); _err != nil {
+				if _err := handle.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -131,6 +131,7 @@ func (p *BlobStoreManagerProxy) CreateSession(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -141,6 +142,10 @@ func (p *BlobStoreManagerProxy) OpenSession(
 ) (IBlobStoreSession, error) {
 	var _result IBlobStoreSession
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIBlobStoreManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBlobStoreManager, MethodIBlobStoreManagerOpenSession)
@@ -173,16 +178,24 @@ func (p *BlobStoreManagerProxy) OpenSession(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
 
-	_handle, _err := _reply.ReadStrongBinder()
+	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
 		return _result, _err
 	}
-	_result = NewBlobStoreSessionProxy(binder.NewProxyBinder(p.Remote.Transport(), p.Remote.Identity(), _handle))
+	if _binder != nil {
+		_result = NewBlobStoreSessionProxy(_binder)
+	}
+
 	return _result, nil
 }
 
@@ -202,7 +215,7 @@ func (p *BlobStoreManagerProxy) OpenBlob(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := handle.MarshalParcel(_data); _err != nil {
+		if _err := handle.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(packageName)
@@ -212,7 +225,7 @@ func (p *BlobStoreManagerProxy) OpenBlob(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := handle.MarshalParcel(_data); _err != nil {
+				if _err := handle.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -240,6 +253,7 @@ func (p *BlobStoreManagerProxy) OpenBlob(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -298,6 +312,10 @@ func (p *BlobStoreManagerProxy) AcquireLease(
 	packageName string,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIBlobStoreManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBlobStoreManager, MethodIBlobStoreManagerAcquireLease)
@@ -310,7 +328,7 @@ func (p *BlobStoreManagerProxy) AcquireLease(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := handle.MarshalParcel(_data); _err != nil {
+		if _err := handle.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(descriptionResId)
@@ -323,7 +341,7 @@ func (p *BlobStoreManagerProxy) AcquireLease(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := handle.MarshalParcel(_data); _err != nil {
+				if _err := handle.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -348,6 +366,11 @@ func (p *BlobStoreManagerProxy) AcquireLease(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -371,7 +394,7 @@ func (p *BlobStoreManagerProxy) ReleaseLease(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := handle.MarshalParcel(_data); _err != nil {
+		if _err := handle.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(packageName)
@@ -381,7 +404,7 @@ func (p *BlobStoreManagerProxy) ReleaseLease(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := handle.MarshalParcel(_data); _err != nil {
+				if _err := handle.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -492,6 +515,7 @@ func (p *BlobStoreManagerProxy) GetRemainingLeaseQuotaBytes(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -500,6 +524,10 @@ func (p *BlobStoreManagerProxy) WaitForIdle(
 	callback os.RemoteCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIBlobStoreManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBlobStoreManager, MethodIBlobStoreManagerWaitForIdle)
@@ -508,7 +536,7 @@ func (p *BlobStoreManagerProxy) WaitForIdle(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := callback.MarshalParcel(_data); _err != nil {
+		if _err := callback.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -517,7 +545,7 @@ func (p *BlobStoreManagerProxy) WaitForIdle(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := callback.MarshalParcel(_data); _err != nil {
+				if _err := callback.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -534,6 +562,11 @@ func (p *BlobStoreManagerProxy) WaitForIdle(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -603,6 +636,7 @@ func (p *BlobStoreManagerProxy) QueryBlobsForUser(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -708,6 +742,7 @@ func (p *BlobStoreManagerProxy) GetLeasedBlobs(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -727,7 +762,7 @@ func (p *BlobStoreManagerProxy) GetLeaseInfo(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := blobHandle.MarshalParcel(_data); _err != nil {
+		if _err := blobHandle.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(packageName)
@@ -737,7 +772,7 @@ func (p *BlobStoreManagerProxy) GetLeaseInfo(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := blobHandle.MarshalParcel(_data); _err != nil {
+				if _err := blobHandle.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -770,6 +805,7 @@ func (p *BlobStoreManagerProxy) GetLeaseInfo(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -833,12 +869,25 @@ func (s *BlobStoreManagerStub) OnTransaction(
 		}
 		_result, _err := s.Impl.OpenSession(ctx, _arg_sessionId, _arg_packageName)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		binder.WriteBinderToParcel(ctx, _reply, _result.AsBinder(), s.Transport)
+		if _err := binder.WriteBinderToParcel(ctx, _reply, binder.InterfaceBinder(_result), s.Transport); _err != nil {
+			return nil, _err
+		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIBlobStoreManagerOpenBlob:
 		var _arg_handle BlobHandle
@@ -914,11 +963,22 @@ func (s *BlobStoreManagerStub) OnTransaction(
 		}
 		_err = s.Impl.AcquireLease(ctx, _arg_handle, _arg_descriptionResId, _arg_description, _arg_leaseTimeoutMillis, _arg_packageName)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIBlobStoreManagerReleaseLease:
 		var _arg_handle BlobHandle
@@ -987,11 +1047,22 @@ func (s *BlobStoreManagerStub) OnTransaction(
 		}
 		_err := s.Impl.WaitForIdle(ctx, _arg_callback)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIBlobStoreManagerQueryBlobsForUser:
 		if _, _err := _data.ReadInt32(); _err != nil {
@@ -1010,7 +1081,7 @@ func (s *BlobStoreManagerStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -1047,7 +1118,7 @@ func (s *BlobStoreManagerStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -1078,7 +1149,7 @@ func (s *BlobStoreManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil

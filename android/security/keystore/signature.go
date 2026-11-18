@@ -1,6 +1,7 @@
 package keystore
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -13,6 +14,7 @@ type Signature struct {
 var _ parcel.Parcelable = (*Signature)(nil)
 
 func (s *Signature) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

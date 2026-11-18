@@ -64,6 +64,10 @@ func (p *TextServicesManagerProxy) GetCurrentSpellChecker(
 	var _result viewTextservice.SpellCheckerInfo
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITextServicesManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITextServicesManager, MethodITextServicesManagerGetCurrentSpellChecker)
@@ -96,6 +100,11 @@ func (p *TextServicesManagerProxy) GetCurrentSpellChecker(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -110,6 +119,7 @@ func (p *TextServicesManagerProxy) GetCurrentSpellChecker(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -166,6 +176,7 @@ func (p *TextServicesManagerProxy) GetCurrentSpellCheckerSubtype(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -180,6 +191,10 @@ func (p *TextServicesManagerProxy) GetSpellCheckerService(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITextServicesManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITextServicesManager, MethodITextServicesManagerGetSpellCheckerService)
@@ -196,10 +211,14 @@ func (p *TextServicesManagerProxy) GetSpellCheckerService(
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteString16(sciId)
 		_data.WriteString16(locale)
-		binder.WriteBinderToParcel(ctx, _data, tsListener.AsBinder(), p.Remote.Transport())
-		binder.WriteBinderToParcel(ctx, _data, scListener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(tsListener), p.Remote.Transport()); _err != nil {
+			return _err
+		}
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(scListener), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(1)
-		if _err := bundle.MarshalParcel(_data); _err != nil {
+		if _err := bundle.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(supportedAttributes)
@@ -214,12 +233,16 @@ func (p *TextServicesManagerProxy) GetSpellCheckerService(
 			case 2:
 				_data.WriteString16(locale)
 			case 3:
-				binder.WriteBinderToParcel(ctx, _data, tsListener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(tsListener), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 4:
-				binder.WriteBinderToParcel(ctx, _data, scListener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(scListener), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 5:
 				_data.WriteInt32(1)
-				if _err := bundle.MarshalParcel(_data); _err != nil {
+				if _err := bundle.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 6:
@@ -243,6 +266,10 @@ func (p *TextServicesManagerProxy) FinishSpellCheckerService(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITextServicesManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITextServicesManager, MethodITextServicesManagerFinishSpellCheckerService)
@@ -252,7 +279,9 @@ func (p *TextServicesManagerProxy) FinishSpellCheckerService(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -260,7 +289,9 @@ func (p *TextServicesManagerProxy) FinishSpellCheckerService(
 			case 0:
 				_data.WriteInt32(_identity.UserID)
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -317,6 +348,7 @@ func (p *TextServicesManagerProxy) IsSpellCheckerEnabled(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -326,6 +358,10 @@ func (p *TextServicesManagerProxy) GetEnabledSpellCheckers(
 	var _result []viewTextservice.SpellCheckerInfo
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITextServicesManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITextServicesManager, MethodITextServicesManagerGetEnabledSpellCheckers)
@@ -354,6 +390,11 @@ func (p *TextServicesManagerProxy) GetEnabledSpellCheckers(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -381,6 +422,7 @@ func (p *TextServicesManagerProxy) GetEnabledSpellCheckers(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -417,15 +459,26 @@ func (s *TextServicesManagerStub) OnTransaction(
 		}
 		_result, _err := s.Impl.GetCurrentSpellChecker(ctx, _arg_locale)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionITextServicesManagerGetCurrentSpellCheckerSubtype:
 		if _, _err := _data.ReadInt32(); _err != nil {
@@ -443,7 +496,7 @@ func (s *TextServicesManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -461,19 +514,23 @@ func (s *TextServicesManagerStub) OnTransaction(
 		}
 		var _arg_tsListener ITextServicesSessionListener
 		{
-			_tsListenerHandle, _err := _data.ReadStrongBinder()
+			_tsListenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_tsListener = NewTextServicesSessionListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _tsListenerHandle))
+			if _tsListenerBinder != nil {
+				_arg_tsListener = NewTextServicesSessionListenerProxy(_tsListenerBinder)
+			}
 		}
 		var _arg_scListener ISpellCheckerSessionListener
 		{
-			_scListenerHandle, _err := _data.ReadStrongBinder()
+			_scListenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_scListener = NewSpellCheckerSessionListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _scListenerHandle))
+			if _scListenerBinder != nil {
+				_arg_scListener = NewSpellCheckerSessionListenerProxy(_scListenerBinder)
+			}
 		}
 		var _arg_bundle os.Bundle
 		{
@@ -499,11 +556,13 @@ func (s *TextServicesManagerStub) OnTransaction(
 		}
 		var _arg_listener ISpellCheckerSessionListener
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = NewSpellCheckerSessionListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = NewSpellCheckerSessionListenerProxy(_listenerBinder)
+			}
 		}
 		_err := s.Impl.FinishSpellCheckerService(ctx, _arg_listener)
 		return nil, _err
@@ -526,8 +585,18 @@ func (s *TextServicesManagerStub) OnTransaction(
 		}
 		_result, _err := s.Impl.GetEnabledSpellCheckers(ctx)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
@@ -537,11 +606,12 @@ func (s *TextServicesManagerStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
 		}
+		_replyOwned = false
 		return _reply, nil
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

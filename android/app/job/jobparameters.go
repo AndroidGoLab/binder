@@ -1,7 +1,9 @@
 package job
 
 import (
+	"context"
 	content "github.com/AndroidGoLab/binder/android/content"
+	net "github.com/AndroidGoLab/binder/android/net"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -17,11 +19,13 @@ type JobParameters struct {
 	InternalStopReason      int32
 	DebugStopReason         string
 	ClipData                *content.ClipData
+	Network                 *net.Network
 }
 
 var _ parcel.Parcelable = (*JobParameters)(nil)
 
 func (s *JobParameters) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.JobId)
@@ -30,20 +34,29 @@ func (s *JobParameters) MarshalParcel(
 	p.WriteInt32(-1) // null TransientExtras
 	if s.ClipData != nil {
 		p.WriteInt32(1)
-		if _err := s.ClipData.MarshalParcel(p); _err != nil {
+		if _err := s.ClipData.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {
 		p.WriteInt32(0)
 	}
-	p.WriteInt32(0)           // null ClipGrantFlags
-	p.WriteNullStrongBinder() // null Callback
+	p.WriteInt32(0) // null ClipGrantFlags
+	if _err := p.WriteBinderReference(ctx, parcel.BinderReference{}); _err != nil {
+		return _err
+	}
 	p.WriteBool(s.OverrideDeadlineExpired)
 	p.WriteBool(s.IsExpedited)
 	p.WriteBool(s.IsUserInitiated)
 	p.WriteInt32(-1) // null TriggeredContentUris
 	p.WriteInt32(-1) // null TriggeredContentAuthorities
-	p.WriteInt32(-1) // null Network
+	if s.Network != nil {
+		p.WriteInt32(1)
+		if _err := s.Network.MarshalParcel(ctx, p); _err != nil {
+			return _err
+		}
+	} else {
+		p.WriteInt32(0)
+	}
 	p.WriteInt32(s.StopReason)
 	p.WriteInt32(s.InternalStopReason)
 	p.WriteString16(s.DebugStopReason)
@@ -101,7 +114,7 @@ func (s *JobParameters) UnmarshalParcel(
 			return nil // non-null ClipGrantFlags: cannot skip unknown-size typed object
 		}
 	}
-	if _, _, _binderErr := p.ReadNullableStrongBinder(); _binderErr != nil {
+	if _, _binderErr := p.ReadBinderReference(); _binderErr != nil {
 		return _binderErr
 	}
 	s.OverrideDeadlineExpired, _err = p.ReadBool()
@@ -136,5 +149,29 @@ func (s *JobParameters) UnmarshalParcel(
 			}
 		}
 	}
-	return nil // opaque Network: cannot skip without known wire format
+	{
+		_flag, _err := p.ReadInt32()
+		if _err != nil {
+			return _err
+		}
+		if _flag != 0 {
+			s.Network = &net.Network{}
+			if _err = s.Network.UnmarshalParcel(p); _err != nil {
+				return _err
+			}
+		}
+	}
+	s.StopReason, _err = p.ReadInt32()
+	if _err != nil {
+		return _err
+	}
+	s.InternalStopReason, _err = p.ReadInt32()
+	if _err != nil {
+		return _err
+	}
+	s.DebugStopReason, _err = p.ReadString16()
+	if _err != nil {
+		return _err
+	}
+	return nil
 }

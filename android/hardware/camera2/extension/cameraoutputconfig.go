@@ -1,6 +1,7 @@
 package extension
 
 import (
+	"context"
 	view "github.com/AndroidGoLab/binder/android/view"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -30,15 +31,16 @@ const (
 var _ parcel.Parcelable = (*CameraOutputConfig)(nil)
 
 func (s *CameraOutputConfig) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.Size.MarshalParcel(p); _err != nil {
+	if _err := s.Size.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.Surface.MarshalParcel(p); _err != nil {
+	if _err := s.Surface.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(s.ImageFormat)
@@ -46,7 +48,7 @@ func (s *CameraOutputConfig) MarshalParcel(
 	p.WriteInt64(s.Usage)
 	p.WriteInt32(s.Type)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.OutputId.MarshalParcel(p); _err != nil {
+	if _err := s.OutputId.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(s.SurfaceGroupId)
@@ -57,7 +59,7 @@ func (s *CameraOutputConfig) MarshalParcel(
 		p.WriteInt32(int32(len(s.SharedSurfaceConfigs)))
 		for _, _item := range s.SharedSurfaceConfigs {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}

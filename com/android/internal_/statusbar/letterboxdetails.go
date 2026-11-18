@@ -1,6 +1,7 @@
 package statusbar
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -13,6 +14,7 @@ type LetterboxDetails struct {
 var _ parcel.Parcelable = (*LetterboxDetails)(nil)
 
 func (s *LetterboxDetails) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(0) // null LetterboxInnerBounds

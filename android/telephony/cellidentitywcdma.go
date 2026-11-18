@@ -1,6 +1,7 @@
 package telephony
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -16,6 +17,7 @@ type CellIdentityWcdma struct {
 var _ parcel.Parcelable = (*CellIdentityWcdma)(nil)
 
 func (s *CellIdentityWcdma) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(-1) // null Super

@@ -1,6 +1,7 @@
 package textservice
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,6 +16,7 @@ type TextInfo struct {
 var _ parcel.Parcelable = (*TextInfo)(nil)
 
 func (s *TextInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	parcel.WritePlainCharSequence(p, s.CharSequence)

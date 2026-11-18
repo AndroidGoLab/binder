@@ -1,6 +1,7 @@
 package bluetooth
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -13,6 +14,7 @@ type BluetoothAvrcpPlayerSettings struct {
 var _ parcel.Parcelable = (*BluetoothAvrcpPlayerSettings)(nil)
 
 func (s *BluetoothAvrcpPlayerSettings) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.Settings)

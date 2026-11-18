@@ -1,6 +1,7 @@
 package options
 
 import (
+	"context"
 	common "github.com/AndroidGoLab/binder/com/android/ims/internal_/uce/common"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -15,12 +16,13 @@ type OptionsCapInfo struct {
 var _ parcel.Parcelable = (*OptionsCapInfo)(nil)
 
 func (s *OptionsCapInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteString16(s.Sdp)
 	if s.CapInfo != nil {
 		p.WriteInt32(1)
-		if _err := s.CapInfo.MarshalParcel(p); _err != nil {
+		if _err := s.CapInfo.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {

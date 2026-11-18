@@ -12,129 +12,195 @@ interfaces:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: message
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: callingFeatureId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: pid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: checkPhoneNumberAccess
           transaction_code_offset: 1
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: message
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: callingFeatureId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: pid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: grantDefaultPermissionsToEnabledCarrierApps
           transaction_code_offset: 2
           params:
             - name: packageNames
               type:
                 name: String
+                binding:
+                    canonical: String
                 is_array: true
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: grantDefaultPermissionsToEnabledImsServices
           transaction_code_offset: 3
           params:
             - name: packageNames
               type:
                 name: String
+                binding:
+                    canonical: String
                 is_array: true
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: grantDefaultPermissionsToEnabledTelephonyDataServices
           transaction_code_offset: 4
           params:
             - name: packageNames
               type:
                 name: String
+                binding:
+                    canonical: String
                 is_array: true
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: revokeDefaultPermissionsFromDisabledTelephonyDataServices
           transaction_code_offset: 5
           params:
             - name: packageNames
               type:
                 name: String
+                binding:
+                    canonical: String
                 is_array: true
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: grantDefaultPermissionsToActiveLuiApp
           transaction_code_offset: 6
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: revokeDefaultPermissionsFromLuiApps
           transaction_code_offset: 7
           params:
             - name: packageNames
               type:
                 name: String
+                binding:
+                    canonical: String
                 is_array: true
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: grantDefaultPermissionsToCarrierServiceApp
           transaction_code_offset: 8
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IOnPermissionsChangeListener
       descriptor: android.permission.IOnPermissionsChangeListener
       oneway: true
@@ -145,11 +211,17 @@ interfaces:
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: persistentDeviceId
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IPermissionChecker
       descriptor: android.permission.IPermissionChecker
       methods:
@@ -159,65 +231,107 @@ interfaces:
             - name: permission
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: attributionSource
               type:
                 name: AttributionSourceState
+                binding:
+                    canonical: android.content.AttributionSourceState
+                    package: android.content
+                    type: AttributionSourceState
               direction: in
             - name: message
               type:
                 name: String
+                binding:
+                    canonical: String
               annotations:
                 - nullable
             - name: forDataDelivery
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: startDataDelivery
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: fromDatasource
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: attributedOp
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: finishDataDelivery
           transaction_code_offset: 1
           params:
             - name: op
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: attributionSource
               type:
                 name: AttributionSourceState
+                binding:
+                    canonical: android.content.AttributionSourceState
+                    package: android.content
+                    type: AttributionSourceState
               direction: in
             - name: fromDatasource
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: checkOp
           transaction_code_offset: 2
           params:
             - name: op
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: attributionSource
               type:
                 name: AttributionSourceState
+                binding:
+                    canonical: android.content.AttributionSourceState
+                    package: android.content
+                    type: AttributionSourceState
               direction: in
             - name: message
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: forDataDelivery
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: startDataDelivery
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: int
+            binding:
+                canonical: int
       constants:
         - name: PERMISSION_GRANTED
           type: int
@@ -238,259 +352,431 @@ interfaces:
             - name: request
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
             - name: doDryRun
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: reason
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: callerPackageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: callback
               type:
                 name: AndroidFuture
+                binding:
+                    canonical: com.android.internal.infra.AndroidFuture
+                    package: com.android.internal.infra
+                    type: AndroidFuture
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getRuntimePermissionBackup
           transaction_code_offset: 1
           params:
             - name: user
               type:
                 name: UserHandle
+                binding:
+                    canonical: android.os.UserHandle
+                    package: android.os
+                    type: UserHandle
               direction: in
             - name: pipe
               type:
                 name: ParcelFileDescriptor
+                binding:
+                    canonical: ParcelFileDescriptor
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: stageAndApplyRuntimePermissionsBackup
           transaction_code_offset: 2
           params:
             - name: user
               type:
                 name: UserHandle
+                binding:
+                    canonical: android.os.UserHandle
+                    package: android.os
+                    type: UserHandle
               direction: in
             - name: pipe
               type:
                 name: ParcelFileDescriptor
+                binding:
+                    canonical: ParcelFileDescriptor
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: applyStagedRuntimePermissionBackup
           transaction_code_offset: 3
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: user
               type:
                 name: UserHandle
+                binding:
+                    canonical: android.os.UserHandle
+                    package: android.os
+                    type: UserHandle
               direction: in
             - name: callback
               type:
                 name: AndroidFuture
+                binding:
+                    canonical: com.android.internal.infra.AndroidFuture
+                    package: com.android.internal.infra
+                    type: AndroidFuture
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getAppPermissions
           transaction_code_offset: 4
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: callback
               type:
                 name: AndroidFuture
+                binding:
+                    canonical: com.android.internal.infra.AndroidFuture
+                    package: com.android.internal.infra
+                    type: AndroidFuture
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: revokeRuntimePermission
           transaction_code_offset: 5
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: permissionName
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: countPermissionApps
           transaction_code_offset: 6
           params:
             - name: permissionNames
               type:
                 name: List
+                binding:
+                    canonical: List
                 type_args:
                     - name: String
+                      binding:
+                        canonical: String
               direction: in
             - name: flags
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: callback
               type:
                 name: AndroidFuture
+                binding:
+                    canonical: com.android.internal.infra.AndroidFuture
+                    package: com.android.internal.infra
+                    type: AndroidFuture
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getPermissionUsages
           transaction_code_offset: 7
           params:
             - name: countSystem
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: numMillis
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: callback
               type:
                 name: AndroidFuture
+                binding:
+                    canonical: com.android.internal.infra.AndroidFuture
+                    package: com.android.internal.infra
+                    type: AndroidFuture
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setRuntimePermissionGrantStateByDeviceAdminFromParams
           transaction_code_offset: 8
           params:
             - name: callerPackageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: params
               type:
                 name: AdminPermissionControlParams
+                binding:
+                    canonical: android.permission.AdminPermissionControlParams
+                    package: android.permission
+                    type: AdminPermissionControlParams
               direction: in
             - name: callback
               type:
                 name: AndroidFuture
+                binding:
+                    canonical: com.android.internal.infra.AndroidFuture
+                    package: com.android.internal.infra
+                    type: AndroidFuture
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: grantOrUpgradeDefaultRuntimePermissions
           transaction_code_offset: 9
           params:
             - name: callback
               type:
                 name: AndroidFuture
+                binding:
+                    canonical: com.android.internal.infra.AndroidFuture
+                    package: com.android.internal.infra
+                    type: AndroidFuture
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: notifyOneTimePermissionSessionTimeout
           transaction_code_offset: 10
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: deviceId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: updateUserSensitiveForApp
           transaction_code_offset: 11
           params:
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: callback
               type:
                 name: AndroidFuture
+                binding:
+                    canonical: com.android.internal.infra.AndroidFuture
+                    package: com.android.internal.infra
+                    type: AndroidFuture
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getPrivilegesDescriptionStringForProfile
           transaction_code_offset: 12
           params:
             - name: deviceProfileName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: callback
               type:
                 name: AndroidFuture
+                binding:
+                    canonical: com.android.internal.infra.AndroidFuture
+                    package: com.android.internal.infra
+                    type: AndroidFuture
                 type_args:
                     - name: String
+                      binding:
+                        canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getPlatformPermissionsForGroup
           transaction_code_offset: 13
           params:
             - name: permissionGroupName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: callback
               type:
                 name: AndroidFuture
+                binding:
+                    canonical: com.android.internal.infra.AndroidFuture
+                    package: com.android.internal.infra
+                    type: AndroidFuture
                 type_args:
                     - name: List
+                      binding:
+                        canonical: List
                       type_args:
                         - name: String
+                          binding:
+                            canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getGroupOfPlatformPermission
           transaction_code_offset: 14
           params:
             - name: permissionName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: callback
               type:
                 name: AndroidFuture
+                binding:
+                    canonical: com.android.internal.infra.AndroidFuture
+                    package: com.android.internal.infra
+                    type: AndroidFuture
                 type_args:
                     - name: String
+                      binding:
+                        canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getUnusedAppCount
           transaction_code_offset: 15
           params:
             - name: callback
               type:
                 name: AndroidFuture
+                binding:
+                    canonical: com.android.internal.infra.AndroidFuture
+                    package: com.android.internal.infra
+                    type: AndroidFuture
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getHibernationEligibility
           transaction_code_offset: 16
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: callback
               type:
                 name: AndroidFuture
+                binding:
+                    canonical: com.android.internal.infra.AndroidFuture
+                    package: com.android.internal.infra
+                    type: AndroidFuture
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: revokeSelfPermissionsOnKill
           transaction_code_offset: 17
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: permissions
               type:
                 name: List
+                binding:
+                    canonical: List
                 type_args:
                     - name: String
+                      binding:
+                        canonical: String
               direction: in
             - name: deviceId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: callback
               type:
                 name: AndroidFuture
+                binding:
+                    canonical: com.android.internal.infra.AndroidFuture
+                    package: com.android.internal.infra
+                    type: AndroidFuture
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IPermissionManager
       descriptor: android.permission.IPermissionManager
       methods:
@@ -500,297 +786,483 @@ interfaces:
             - name: flags
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: ParceledListSlice
+            binding:
+                canonical: android.content.pm.ParceledListSlice
+                package: android.content.pm
+                type: ParceledListSlice
         - name: getPermissionGroupInfo
           transaction_code_offset: 1
           params:
             - name: groupName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: flags
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: PermissionGroupInfo
+            binding:
+                canonical: android.content.pm.PermissionGroupInfo
+                package: android.content.pm
+                type: PermissionGroupInfo
         - name: getPermissionInfo
           transaction_code_offset: 2
           params:
             - name: permissionName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: flags
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: PermissionInfo
+            binding:
+                canonical: android.content.pm.PermissionInfo
+                package: android.content.pm
+                type: PermissionInfo
         - name: queryPermissionsByGroup
           transaction_code_offset: 3
           params:
             - name: groupName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: flags
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: ParceledListSlice
+            binding:
+                canonical: android.content.pm.ParceledListSlice
+                package: android.content.pm
+                type: ParceledListSlice
         - name: addPermission
           transaction_code_offset: 4
           params:
             - name: permissionInfo
               type:
                 name: PermissionInfo
+                binding:
+                    canonical: android.content.pm.PermissionInfo
+                    package: android.content.pm
+                    type: PermissionInfo
               direction: in
             - name: async
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: removePermission
           transaction_code_offset: 5
           params:
             - name: permissionName
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getPermissionFlags
           transaction_code_offset: 6
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: permissionName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: persistentDeviceId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: updatePermissionFlags
           transaction_code_offset: 7
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: permissionName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: flagMask
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: flagValues
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: checkAdjustPolicyFlagPermission
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: persistentDeviceId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: updatePermissionFlagsForAllApps
           transaction_code_offset: 8
           params:
             - name: flagMask
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: flagValues
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: addOnPermissionsChangeListener
           transaction_code_offset: 9
           params:
             - name: listener
               type:
                 name: IOnPermissionsChangeListener
+                binding:
+                    canonical: android.permission.IOnPermissionsChangeListener
+                    package: android.permission
+                    type: IOnPermissionsChangeListener
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: removeOnPermissionsChangeListener
           transaction_code_offset: 10
           params:
             - name: listener
               type:
                 name: IOnPermissionsChangeListener
+                binding:
+                    canonical: android.permission.IOnPermissionsChangeListener
+                    package: android.permission
+                    type: IOnPermissionsChangeListener
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getAllowlistedRestrictedPermissions
           transaction_code_offset: 11
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: flags
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: List
+            binding:
+                canonical: List
             type_args:
                 - name: String
+                  binding:
+                    canonical: String
         - name: addAllowlistedRestrictedPermission
           transaction_code_offset: 12
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: permissionName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: flags
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: removeAllowlistedRestrictedPermission
           transaction_code_offset: 13
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: permissionName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: flags
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: grantRuntimePermission
           transaction_code_offset: 14
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: permissionName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: persistentDeviceId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: revokeRuntimePermission
           transaction_code_offset: 15
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: permissionName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: persistentDeviceId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: reason
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: revokePostNotificationPermissionWithoutKillForTest
           transaction_code_offset: 16
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: shouldShowRequestPermissionRationale
           transaction_code_offset: 17
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: permissionName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: deviceId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: isPermissionRevokedByPolicy
           transaction_code_offset: 18
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: permissionName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: deviceId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: getSplitPermissions
           transaction_code_offset: 19
           return_type:
             name: List
+            binding:
+                canonical: List
             type_args:
                 - name: SplitPermissionInfoParcelable
+                  binding:
+                    canonical: android.content.pm.permission.SplitPermissionInfoParcelable
+                    package: android.content.pm.permission
+                    type: SplitPermissionInfoParcelable
         - name: startOneTimePermissionSession
           transaction_code_offset: 20
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: deviceId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: timeout
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: revokeAfterKilledDelay
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: stopOneTimePermissionSession
@@ -799,11 +1271,17 @@ interfaces:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: getAutoRevokeExemptionRequestedPackages
@@ -812,111 +1290,181 @@ interfaces:
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: List
+            binding:
+                canonical: List
             type_args:
                 - name: String
+                  binding:
+                    canonical: String
         - name: getAutoRevokeExemptionGrantedPackages
           transaction_code_offset: 23
           params:
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: List
+            binding:
+                canonical: List
             type_args:
                 - name: String
+                  binding:
+                    canonical: String
         - name: setAutoRevokeExempted
           transaction_code_offset: 24
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: exempted
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: isAutoRevokeExempted
           transaction_code_offset: 25
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: registerAttributionSource
           transaction_code_offset: 26
           params:
             - name: source
               type:
                 name: AttributionSourceState
+                binding:
+                    canonical: android.content.AttributionSourceState
+                    package: android.content
+                    type: AttributionSourceState
               direction: in
           return_type:
             name: IBinder
+            binding:
+                canonical: IBinder
         - name: isRegisteredAttributionSource
           transaction_code_offset: 27
           params:
             - name: source
               type:
                 name: AttributionSourceState
+                binding:
+                    canonical: android.content.AttributionSourceState
+                    package: android.content
+                    type: AttributionSourceState
               direction: in
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: checkPermission
           transaction_code_offset: 28
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: permissionName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: persistentDeviceId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: checkUidPermission
           transaction_code_offset: 29
           params:
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: permissionName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: deviceId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: getAllPermissionStates
           transaction_code_offset: 30
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: persistentDeviceId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: Map
+            binding:
+                canonical: Map
             type_args:
                 - name: String
+                  binding:
+                    canonical: String
                 - name: PermissionState
+                  binding:
+                    canonical: android.permission.PermissionManager.PermissionState
+                    package: android.permission
+                    type: PermissionManager.PermissionState
 parcelables:
     - name: AdminPermissionControlParams
       java_wire_format:

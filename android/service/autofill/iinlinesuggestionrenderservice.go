@@ -59,6 +59,10 @@ func (p *InlineSuggestionRenderServiceProxy) RenderSuggestion(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInlineSuggestionRenderService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInlineSuggestionRenderService, MethodIInlineSuggestionRenderServiceRenderSuggestion)
@@ -73,14 +77,18 @@ func (p *InlineSuggestionRenderServiceProxy) RenderSuggestion(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(1)
-		if _err := presentation.MarshalParcel(_data); _err != nil {
+		if _err := presentation.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(width)
 		_data.WriteInt32(height)
-		binder.WriteBinderToParcel(ctx, _data, hostInputToken, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, hostInputToken, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(displayId)
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt32(sessionId)
@@ -89,10 +97,12 @@ func (p *InlineSuggestionRenderServiceProxy) RenderSuggestion(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := presentation.MarshalParcel(_data); _err != nil {
+				if _err := presentation.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
@@ -100,7 +110,9 @@ func (p *InlineSuggestionRenderServiceProxy) RenderSuggestion(
 			case 3:
 				_data.WriteInt32(height)
 			case 4:
-				binder.WriteBinderToParcel(ctx, _data, hostInputToken, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, hostInputToken, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 5:
 				_data.WriteInt32(displayId)
 			case 6:
@@ -125,6 +137,10 @@ func (p *InlineSuggestionRenderServiceProxy) GetInlineSuggestionsRendererInfo(
 	callback os.RemoteCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInlineSuggestionRenderService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInlineSuggestionRenderService, MethodIInlineSuggestionRenderServiceGetInlineSuggestionsRendererInfo)
@@ -133,7 +149,7 @@ func (p *InlineSuggestionRenderServiceProxy) GetInlineSuggestionsRendererInfo(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := callback.MarshalParcel(_data); _err != nil {
+		if _err := callback.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -142,7 +158,7 @@ func (p *InlineSuggestionRenderServiceProxy) GetInlineSuggestionsRendererInfo(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := callback.MarshalParcel(_data); _err != nil {
+				if _err := callback.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -221,11 +237,13 @@ func (s *InlineSuggestionRenderServiceStub) OnTransaction(
 	case TransactionIInlineSuggestionRenderServiceRenderSuggestion:
 		var _arg_callback IInlineSuggestionUiCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewInlineSuggestionUiCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewInlineSuggestionUiCallbackProxy(_callbackBinder)
+			}
 		}
 		var _arg_presentation InlinePresentation
 		{
@@ -249,11 +267,11 @@ func (s *InlineSuggestionRenderServiceStub) OnTransaction(
 		}
 		var _arg_hostInputToken binder.IBinder
 		{
-			_hostInputTokenHandle, _err := _data.ReadStrongBinder()
+			_hostInputTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_hostInputToken = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _hostInputTokenHandle)
+			_arg_hostInputToken = _hostInputTokenBinder
 		}
 		_arg_displayId, _err := _data.ReadInt32()
 		if _err != nil {

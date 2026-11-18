@@ -169,6 +169,10 @@ func (p *ContentServiceProxy) UnregisterContentObserver(
 	observer database.IContentObserver,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIContentService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentService, MethodIContentServiceUnregisterContentObserver)
@@ -176,13 +180,17 @@ func (p *ContentServiceProxy) UnregisterContentObserver(
 		"Landroid/database/IContentObserver;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, observer.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(observer), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, observer.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(observer), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -197,6 +205,11 @@ func (p *ContentServiceProxy) UnregisterContentObserver(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -214,6 +227,10 @@ func (p *ContentServiceProxy) RegisterContentObserver(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIContentService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentService, MethodIContentServiceRegisterContentObserver)
@@ -226,11 +243,13 @@ func (p *ContentServiceProxy) RegisterContentObserver(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := uri.MarshalParcel(_data); _err != nil {
+		if _err := uri.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteBool(notifyForDescendants)
-		binder.WriteBinderToParcel(ctx, _data, observer.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(observer), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt32(targetSdkVersion)
 	} else {
@@ -239,13 +258,15 @@ func (p *ContentServiceProxy) RegisterContentObserver(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := uri.MarshalParcel(_data); _err != nil {
+				if _err := uri.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteBool(notifyForDescendants)
 			case 2:
-				binder.WriteBinderToParcel(ctx, _data, observer.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(observer), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 3:
 				_data.WriteInt32(_identity.UserID)
 			case 4:
@@ -264,6 +285,11 @@ func (p *ContentServiceProxy) RegisterContentObserver(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -282,6 +308,10 @@ func (p *ContentServiceProxy) NotifyChange(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIContentService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentService, MethodIContentServiceNotifyChange)
@@ -301,12 +331,14 @@ func (p *ContentServiceProxy) NotifyChange(
 			_data.WriteInt32(int32(len(uris)))
 			for _, _item := range uris {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
 		}
-		binder.WriteBinderToParcel(ctx, _data, observer.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(observer), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteBool(observerWantsSelfNotifications)
 		_data.WriteInt32(flags)
 		_data.WriteInt32(_identity.UserID)
@@ -323,13 +355,15 @@ func (p *ContentServiceProxy) NotifyChange(
 					_data.WriteInt32(int32(len(uris)))
 					for _, _item := range uris {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
 				}
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, observer.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(observer), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 2:
 				_data.WriteBool(observerWantsSelfNotifications)
 			case 3:
@@ -354,6 +388,11 @@ func (p *ContentServiceProxy) NotifyChange(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -381,12 +420,12 @@ func (p *ContentServiceProxy) RequestSync(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := account.MarshalParcel(_data); _err != nil {
+		if _err := account.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(authority)
 		_data.WriteInt32(1)
-		if _err := extras.MarshalParcel(_data); _err != nil {
+		if _err := extras.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(_identity.PackageName)
@@ -396,14 +435,14 @@ func (p *ContentServiceProxy) RequestSync(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := account.MarshalParcel(_data); _err != nil {
+				if _err := account.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteString16(authority)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := extras.MarshalParcel(_data); _err != nil {
+				if _err := extras.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 3:
@@ -445,7 +484,7 @@ func (p *ContentServiceProxy) Sync(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := request.MarshalParcel(_data); _err != nil {
+		if _err := request.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(_identity.PackageName)
@@ -455,7 +494,7 @@ func (p *ContentServiceProxy) Sync(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := request.MarshalParcel(_data); _err != nil {
+				if _err := request.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -498,7 +537,7 @@ func (p *ContentServiceProxy) SyncAsUser(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := request.MarshalParcel(_data); _err != nil {
+		if _err := request.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(_identity.UserID)
@@ -509,7 +548,7 @@ func (p *ContentServiceProxy) SyncAsUser(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := request.MarshalParcel(_data); _err != nil {
+				if _err := request.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -555,12 +594,12 @@ func (p *ContentServiceProxy) CancelSync(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := account.MarshalParcel(_data); _err != nil {
+		if _err := account.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(authority)
 		_data.WriteInt32(1)
-		if _err := cname.MarshalParcel(_data); _err != nil {
+		if _err := cname.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -569,14 +608,14 @@ func (p *ContentServiceProxy) CancelSync(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := account.MarshalParcel(_data); _err != nil {
+				if _err := account.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteString16(authority)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := cname.MarshalParcel(_data); _err != nil {
+				if _err := cname.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -620,12 +659,12 @@ func (p *ContentServiceProxy) CancelSyncAsUser(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := account.MarshalParcel(_data); _err != nil {
+		if _err := account.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(authority)
 		_data.WriteInt32(1)
-		if _err := cname.MarshalParcel(_data); _err != nil {
+		if _err := cname.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(_identity.UserID)
@@ -635,14 +674,14 @@ func (p *ContentServiceProxy) CancelSyncAsUser(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := account.MarshalParcel(_data); _err != nil {
+				if _err := account.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteString16(authority)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := cname.MarshalParcel(_data); _err != nil {
+				if _err := cname.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 3:
@@ -682,7 +721,7 @@ func (p *ContentServiceProxy) CancelRequest(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := request.MarshalParcel(_data); _err != nil {
+		if _err := request.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -691,7 +730,7 @@ func (p *ContentServiceProxy) CancelRequest(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := request.MarshalParcel(_data); _err != nil {
+				if _err := request.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -732,7 +771,7 @@ func (p *ContentServiceProxy) GetSyncAutomatically(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := account.MarshalParcel(_data); _err != nil {
+		if _err := account.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(providerName)
@@ -742,7 +781,7 @@ func (p *ContentServiceProxy) GetSyncAutomatically(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := account.MarshalParcel(_data); _err != nil {
+				if _err := account.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -770,6 +809,7 @@ func (p *ContentServiceProxy) GetSyncAutomatically(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -791,7 +831,7 @@ func (p *ContentServiceProxy) GetSyncAutomaticallyAsUser(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := account.MarshalParcel(_data); _err != nil {
+		if _err := account.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(providerName)
@@ -802,7 +842,7 @@ func (p *ContentServiceProxy) GetSyncAutomaticallyAsUser(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := account.MarshalParcel(_data); _err != nil {
+				if _err := account.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -832,6 +872,7 @@ func (p *ContentServiceProxy) GetSyncAutomaticallyAsUser(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -852,7 +893,7 @@ func (p *ContentServiceProxy) SetSyncAutomatically(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := account.MarshalParcel(_data); _err != nil {
+		if _err := account.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(providerName)
@@ -863,7 +904,7 @@ func (p *ContentServiceProxy) SetSyncAutomatically(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := account.MarshalParcel(_data); _err != nil {
+				if _err := account.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -911,7 +952,7 @@ func (p *ContentServiceProxy) SetSyncAutomaticallyAsUser(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := account.MarshalParcel(_data); _err != nil {
+		if _err := account.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(providerName)
@@ -923,7 +964,7 @@ func (p *ContentServiceProxy) SetSyncAutomaticallyAsUser(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := account.MarshalParcel(_data); _err != nil {
+				if _err := account.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -972,12 +1013,12 @@ func (p *ContentServiceProxy) GetPeriodicSyncs(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := account.MarshalParcel(_data); _err != nil {
+		if _err := account.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(providerName)
 		_data.WriteInt32(1)
-		if _err := cname.MarshalParcel(_data); _err != nil {
+		if _err := cname.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -986,14 +1027,14 @@ func (p *ContentServiceProxy) GetPeriodicSyncs(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := account.MarshalParcel(_data); _err != nil {
+				if _err := account.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
 				_data.WriteString16(providerName)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := cname.MarshalParcel(_data); _err != nil {
+				if _err := cname.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -1037,6 +1078,7 @@ func (p *ContentServiceProxy) GetPeriodicSyncs(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1059,12 +1101,12 @@ func (p *ContentServiceProxy) AddPeriodicSync(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := account.MarshalParcel(_data); _err != nil {
+		if _err := account.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(providerName)
 		_data.WriteInt32(1)
-		if _err := extras.MarshalParcel(_data); _err != nil {
+		if _err := extras.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt64(pollFrequency)
@@ -1074,14 +1116,14 @@ func (p *ContentServiceProxy) AddPeriodicSync(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := account.MarshalParcel(_data); _err != nil {
+				if _err := account.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteString16(providerName)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := extras.MarshalParcel(_data); _err != nil {
+				if _err := extras.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 3:
@@ -1125,12 +1167,12 @@ func (p *ContentServiceProxy) RemovePeriodicSync(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := account.MarshalParcel(_data); _err != nil {
+		if _err := account.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(providerName)
 		_data.WriteInt32(1)
-		if _err := extras.MarshalParcel(_data); _err != nil {
+		if _err := extras.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -1139,14 +1181,14 @@ func (p *ContentServiceProxy) RemovePeriodicSync(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := account.MarshalParcel(_data); _err != nil {
+				if _err := account.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteString16(providerName)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := extras.MarshalParcel(_data); _err != nil {
+				if _err := extras.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1187,7 +1229,7 @@ func (p *ContentServiceProxy) GetIsSyncable(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := account.MarshalParcel(_data); _err != nil {
+		if _err := account.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(providerName)
@@ -1197,7 +1239,7 @@ func (p *ContentServiceProxy) GetIsSyncable(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := account.MarshalParcel(_data); _err != nil {
+				if _err := account.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -1225,6 +1267,7 @@ func (p *ContentServiceProxy) GetIsSyncable(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1246,7 +1289,7 @@ func (p *ContentServiceProxy) GetIsSyncableAsUser(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := account.MarshalParcel(_data); _err != nil {
+		if _err := account.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(providerName)
@@ -1257,7 +1300,7 @@ func (p *ContentServiceProxy) GetIsSyncableAsUser(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := account.MarshalParcel(_data); _err != nil {
+				if _err := account.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -1287,6 +1330,7 @@ func (p *ContentServiceProxy) GetIsSyncableAsUser(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1307,7 +1351,7 @@ func (p *ContentServiceProxy) SetIsSyncable(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := account.MarshalParcel(_data); _err != nil {
+		if _err := account.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(providerName)
@@ -1318,7 +1362,7 @@ func (p *ContentServiceProxy) SetIsSyncable(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := account.MarshalParcel(_data); _err != nil {
+				if _err := account.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -1366,7 +1410,7 @@ func (p *ContentServiceProxy) SetIsSyncableAsUser(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := account.MarshalParcel(_data); _err != nil {
+		if _err := account.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(providerName)
@@ -1378,7 +1422,7 @@ func (p *ContentServiceProxy) SetIsSyncableAsUser(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := account.MarshalParcel(_data); _err != nil {
+				if _err := account.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -1523,6 +1567,7 @@ func (p *ContentServiceProxy) GetMasterSyncAutomatically(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1569,6 +1614,7 @@ func (p *ContentServiceProxy) GetMasterSyncAutomaticallyAsUser(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1617,6 +1663,7 @@ func (p *ContentServiceProxy) GetCurrentSyncs(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1681,6 +1728,7 @@ func (p *ContentServiceProxy) GetCurrentSyncsAsUser(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1729,6 +1777,7 @@ func (p *ContentServiceProxy) GetSyncAdapterTypes(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1793,6 +1842,7 @@ func (p *ContentServiceProxy) GetSyncAdapterTypesAsUser(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1857,6 +1907,7 @@ func (p *ContentServiceProxy) GetSyncAdapterPackagesForAuthorityAsUser(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1913,6 +1964,7 @@ func (p *ContentServiceProxy) GetSyncAdapterPackageAsUser(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1934,12 +1986,12 @@ func (p *ContentServiceProxy) IsSyncActive(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := account.MarshalParcel(_data); _err != nil {
+		if _err := account.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(authority)
 		_data.WriteInt32(1)
-		if _err := cname.MarshalParcel(_data); _err != nil {
+		if _err := cname.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -1948,14 +2000,14 @@ func (p *ContentServiceProxy) IsSyncActive(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := account.MarshalParcel(_data); _err != nil {
+				if _err := account.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
 				_data.WriteString16(authority)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := cname.MarshalParcel(_data); _err != nil {
+				if _err := cname.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -1981,6 +2033,7 @@ func (p *ContentServiceProxy) IsSyncActive(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2002,12 +2055,12 @@ func (p *ContentServiceProxy) GetSyncStatus(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := account.MarshalParcel(_data); _err != nil {
+		if _err := account.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(authority)
 		_data.WriteInt32(1)
-		if _err := cname.MarshalParcel(_data); _err != nil {
+		if _err := cname.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -2016,14 +2069,14 @@ func (p *ContentServiceProxy) GetSyncStatus(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := account.MarshalParcel(_data); _err != nil {
+				if _err := account.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
 				_data.WriteString16(authority)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := cname.MarshalParcel(_data); _err != nil {
+				if _err := cname.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -2054,6 +2107,7 @@ func (p *ContentServiceProxy) GetSyncStatus(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -2077,12 +2131,12 @@ func (p *ContentServiceProxy) GetSyncStatusAsUser(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := account.MarshalParcel(_data); _err != nil {
+		if _err := account.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(authority)
 		_data.WriteInt32(1)
-		if _err := cname.MarshalParcel(_data); _err != nil {
+		if _err := cname.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(_identity.UserID)
@@ -2092,14 +2146,14 @@ func (p *ContentServiceProxy) GetSyncStatusAsUser(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := account.MarshalParcel(_data); _err != nil {
+				if _err := account.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
 				_data.WriteString16(authority)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := cname.MarshalParcel(_data); _err != nil {
+				if _err := cname.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 3:
@@ -2132,6 +2186,7 @@ func (p *ContentServiceProxy) GetSyncStatusAsUser(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -2153,12 +2208,12 @@ func (p *ContentServiceProxy) IsSyncPending(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := account.MarshalParcel(_data); _err != nil {
+		if _err := account.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(authority)
 		_data.WriteInt32(1)
-		if _err := cname.MarshalParcel(_data); _err != nil {
+		if _err := cname.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -2167,14 +2222,14 @@ func (p *ContentServiceProxy) IsSyncPending(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := account.MarshalParcel(_data); _err != nil {
+				if _err := account.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
 				_data.WriteString16(authority)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := cname.MarshalParcel(_data); _err != nil {
+				if _err := cname.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -2200,6 +2255,7 @@ func (p *ContentServiceProxy) IsSyncPending(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2223,12 +2279,12 @@ func (p *ContentServiceProxy) IsSyncPendingAsUser(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := account.MarshalParcel(_data); _err != nil {
+		if _err := account.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(authority)
 		_data.WriteInt32(1)
-		if _err := cname.MarshalParcel(_data); _err != nil {
+		if _err := cname.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(_identity.UserID)
@@ -2238,14 +2294,14 @@ func (p *ContentServiceProxy) IsSyncPendingAsUser(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := account.MarshalParcel(_data); _err != nil {
+				if _err := account.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
 				_data.WriteString16(authority)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := cname.MarshalParcel(_data); _err != nil {
+				if _err := cname.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 3:
@@ -2273,6 +2329,7 @@ func (p *ContentServiceProxy) IsSyncPendingAsUser(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2282,6 +2339,10 @@ func (p *ContentServiceProxy) AddStatusChangeListener(
 	callback ISyncStatusObserver,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIContentService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentService, MethodIContentServiceAddStatusChangeListener)
@@ -2291,7 +2352,9 @@ func (p *ContentServiceProxy) AddStatusChangeListener(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(mask)
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -2299,7 +2362,9 @@ func (p *ContentServiceProxy) AddStatusChangeListener(
 			case 0:
 				_data.WriteInt32(mask)
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -2314,6 +2379,11 @@ func (p *ContentServiceProxy) AddStatusChangeListener(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -2327,6 +2397,10 @@ func (p *ContentServiceProxy) RemoveStatusChangeListener(
 	callback ISyncStatusObserver,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIContentService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentService, MethodIContentServiceRemoveStatusChangeListener)
@@ -2334,13 +2408,17 @@ func (p *ContentServiceProxy) RemoveStatusChangeListener(
 		"Landroid/content/ISyncStatusObserver;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -2355,6 +2433,11 @@ func (p *ContentServiceProxy) RemoveStatusChangeListener(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -2383,11 +2466,11 @@ func (p *ContentServiceProxy) PutCache(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(1)
-		if _err := key.MarshalParcel(_data); _err != nil {
+		if _err := key.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := value.MarshalParcel(_data); _err != nil {
+		if _err := value.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(_identity.UserID)
@@ -2399,12 +2482,12 @@ func (p *ContentServiceProxy) PutCache(
 				_data.WriteString16(packageName)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := key.MarshalParcel(_data); _err != nil {
+				if _err := key.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
 				_data.WriteInt32(1)
-				if _err := value.MarshalParcel(_data); _err != nil {
+				if _err := value.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 3:
@@ -2450,7 +2533,7 @@ func (p *ContentServiceProxy) GetCache(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(1)
-		if _err := key.MarshalParcel(_data); _err != nil {
+		if _err := key.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(_identity.UserID)
@@ -2462,7 +2545,7 @@ func (p *ContentServiceProxy) GetCache(
 				_data.WriteString16(packageName)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := key.MarshalParcel(_data); _err != nil {
+				if _err := key.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 2:
@@ -2495,6 +2578,7 @@ func (p *ContentServiceProxy) GetCache(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -2600,19 +2684,32 @@ func (s *ContentServiceStub) OnTransaction(
 	case TransactionIContentServiceUnregisterContentObserver:
 		var _arg_observer database.IContentObserver
 		{
-			_observerHandle, _err := _data.ReadStrongBinder()
+			_observerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_observer = database.NewContentObserverProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _observerHandle))
+			if _observerBinder != nil {
+				_arg_observer = database.NewContentObserverProxy(_observerBinder)
+			}
 		}
 		_err := s.Impl.UnregisterContentObserver(ctx, _arg_observer)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIContentServiceRegisterContentObserver:
 		var _arg_uri net.Uri
@@ -2633,11 +2730,13 @@ func (s *ContentServiceStub) OnTransaction(
 		}
 		var _arg_observer database.IContentObserver
 		{
-			_observerHandle, _err := _data.ReadStrongBinder()
+			_observerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_observer = database.NewContentObserverProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _observerHandle))
+			if _observerBinder != nil {
+				_arg_observer = database.NewContentObserverProxy(_observerBinder)
+			}
 		}
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
@@ -2648,11 +2747,22 @@ func (s *ContentServiceStub) OnTransaction(
 		}
 		_err = s.Impl.RegisterContentObserver(ctx, _arg_uri, _arg_notifyForDescendants, _arg_observer, _arg_targetSdkVersion)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIContentServiceNotifyChange:
 		var _arg_uris []net.Uri
@@ -2678,11 +2788,13 @@ func (s *ContentServiceStub) OnTransaction(
 		}
 		var _arg_observer database.IContentObserver
 		{
-			_observerHandle, _err := _data.ReadStrongBinder()
+			_observerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_observer = database.NewContentObserverProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _observerHandle))
+			if _observerBinder != nil {
+				_arg_observer = database.NewContentObserverProxy(_observerBinder)
+			}
 		}
 		_arg_observerWantsSelfNotifications, _err := _data.ReadBool()
 		if _err != nil {
@@ -2704,11 +2816,22 @@ func (s *ContentServiceStub) OnTransaction(
 		}
 		_err = s.Impl.NotifyChange(ctx, _arg_uris, _arg_observer, _arg_observerWantsSelfNotifications, _arg_flags, _arg_targetSdkVersion)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIContentServiceRequestSync:
 		var _arg_account accounts.Account
@@ -3057,7 +3180,7 @@ func (s *ContentServiceStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -3323,7 +3446,7 @@ func (s *ContentServiceStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -3346,7 +3469,7 @@ func (s *ContentServiceStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -3366,7 +3489,7 @@ func (s *ContentServiceStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -3389,7 +3512,7 @@ func (s *ContentServiceStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -3515,7 +3638,7 @@ func (s *ContentServiceStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -3559,7 +3682,7 @@ func (s *ContentServiceStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -3649,36 +3772,62 @@ func (s *ContentServiceStub) OnTransaction(
 		}
 		var _arg_callback ISyncStatusObserver
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewSyncStatusObserverProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewSyncStatusObserverProxy(_callbackBinder)
+			}
 		}
 		_err = s.Impl.AddStatusChangeListener(ctx, _arg_mask, _arg_callback)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIContentServiceRemoveStatusChangeListener:
 		var _arg_callback ISyncStatusObserver
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewSyncStatusObserverProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewSyncStatusObserverProxy(_callbackBinder)
+			}
 		}
 		_err := s.Impl.RemoveStatusChangeListener(ctx, _arg_callback)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIContentServicePutCache:
 		_arg_packageName, _err := _data.ReadString16()
@@ -3748,7 +3897,7 @@ func (s *ContentServiceStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil

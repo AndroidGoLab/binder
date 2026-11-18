@@ -74,7 +74,7 @@ func (p *MediaRouter2ManagerProxy) NotifySessionCreated(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(requestId)
 		_data.WriteInt32(1)
-		if _err := session.MarshalParcel(_data); _err != nil {
+		if _err := session.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -85,7 +85,7 @@ func (p *MediaRouter2ManagerProxy) NotifySessionCreated(
 				_data.WriteInt32(requestId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := session.MarshalParcel(_data); _err != nil {
+				if _err := session.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -114,7 +114,7 @@ func (p *MediaRouter2ManagerProxy) NotifySessionUpdated(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := session.MarshalParcel(_data); _err != nil {
+		if _err := session.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -123,7 +123,7 @@ func (p *MediaRouter2ManagerProxy) NotifySessionUpdated(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := session.MarshalParcel(_data); _err != nil {
+				if _err := session.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -152,7 +152,7 @@ func (p *MediaRouter2ManagerProxy) NotifySessionReleased(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := session.MarshalParcel(_data); _err != nil {
+		if _err := session.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -161,7 +161,7 @@ func (p *MediaRouter2ManagerProxy) NotifySessionReleased(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := session.MarshalParcel(_data); _err != nil {
+				if _err := session.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -193,7 +193,7 @@ func (p *MediaRouter2ManagerProxy) NotifyDiscoveryPreferenceChanged(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(1)
-		if _err := discoveryPreference.MarshalParcel(_data); _err != nil {
+		if _err := discoveryPreference.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -204,7 +204,7 @@ func (p *MediaRouter2ManagerProxy) NotifyDiscoveryPreferenceChanged(
 				_data.WriteString16(packageName)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := discoveryPreference.MarshalParcel(_data); _err != nil {
+				if _err := discoveryPreference.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -237,7 +237,7 @@ func (p *MediaRouter2ManagerProxy) NotifyRouteListingPreferenceChange(
 		_data.WriteString16(packageName)
 		if routeListingPreference != nil {
 			_data.WriteInt32(1)
-			if _err := (*routeListingPreference).MarshalParcel(_data); _err != nil {
+			if _err := (*routeListingPreference).MarshalParcel(ctx, _data); _err != nil {
 				return _err
 			}
 		} else {
@@ -252,7 +252,7 @@ func (p *MediaRouter2ManagerProxy) NotifyRouteListingPreferenceChange(
 			case 1:
 				if routeListingPreference != nil {
 					_data.WriteInt32(1)
-					if _err := (*routeListingPreference).MarshalParcel(_data); _err != nil {
+					if _err := (*routeListingPreference).MarshalParcel(ctx, _data); _err != nil {
 						return _err
 					}
 				} else {
@@ -276,6 +276,10 @@ func (p *MediaRouter2ManagerProxy) NotifyRoutesUpdated(
 	routes []MediaRoute2Info,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMediaRouter2Manager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaRouter2Manager, MethodIMediaRouter2ManagerNotifyRoutesUpdated)
@@ -289,7 +293,7 @@ func (p *MediaRouter2ManagerProxy) NotifyRoutesUpdated(
 			_data.WriteInt32(int32(len(routes)))
 			for _, _item := range routes {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -305,7 +309,7 @@ func (p *MediaRouter2ManagerProxy) NotifyRoutesUpdated(
 					_data.WriteInt32(int32(len(routes)))
 					for _, _item := range routes {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}

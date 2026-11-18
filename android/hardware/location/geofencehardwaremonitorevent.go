@@ -1,6 +1,7 @@
 package location
 
 import (
+	"context"
 	types "github.com/AndroidGoLab/binder/android/location/types"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -17,6 +18,7 @@ type GeofenceHardwareMonitorEvent struct {
 var _ parcel.Parcelable = (*GeofenceHardwareMonitorEvent)(nil)
 
 func (s *GeofenceHardwareMonitorEvent) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.MonitoringType)
@@ -24,7 +26,7 @@ func (s *GeofenceHardwareMonitorEvent) MarshalParcel(
 	p.WriteInt32(s.SourceTechnologies)
 	if s.Location != nil {
 		p.WriteInt32(1)
-		if _err := s.Location.MarshalParcel(p); _err != nil {
+		if _err := s.Location.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {

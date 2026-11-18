@@ -60,7 +60,7 @@ func (p *MediaProjectionWatcherCallbackProxy) OnStart(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := info.MarshalParcel(_data); _err != nil {
+		if _err := info.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -69,7 +69,7 @@ func (p *MediaProjectionWatcherCallbackProxy) OnStart(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := info.MarshalParcel(_data); _err != nil {
+				if _err := info.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -98,7 +98,7 @@ func (p *MediaProjectionWatcherCallbackProxy) OnStop(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := info.MarshalParcel(_data); _err != nil {
+		if _err := info.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -107,7 +107,7 @@ func (p *MediaProjectionWatcherCallbackProxy) OnStop(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := info.MarshalParcel(_data); _err != nil {
+				if _err := info.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -129,6 +129,10 @@ func (p *MediaProjectionWatcherCallbackProxy) OnRecordingSessionSet(
 	session *view.ContentRecordingSession,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMediaProjectionWatcherCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaProjectionWatcherCallback, MethodIMediaProjectionWatcherCallbackOnRecordingSessionSet)
@@ -138,12 +142,12 @@ func (p *MediaProjectionWatcherCallbackProxy) OnRecordingSessionSet(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := info.MarshalParcel(_data); _err != nil {
+		if _err := info.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		if session != nil {
 			_data.WriteInt32(1)
-			if _err := (*session).MarshalParcel(_data); _err != nil {
+			if _err := (*session).MarshalParcel(ctx, _data); _err != nil {
 				return _err
 			}
 		} else {
@@ -155,13 +159,13 @@ func (p *MediaProjectionWatcherCallbackProxy) OnRecordingSessionSet(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := info.MarshalParcel(_data); _err != nil {
+				if _err := info.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				if session != nil {
 					_data.WriteInt32(1)
-					if _err := (*session).MarshalParcel(_data); _err != nil {
+					if _err := (*session).MarshalParcel(ctx, _data); _err != nil {
 						return _err
 					}
 				} else {

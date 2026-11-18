@@ -51,6 +51,10 @@ func (p *BluetoothLmpEventProxy) RegisterForLmpEvents(
 	lmpEventIds []LmpEventId,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIBluetoothLmpEvent)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetoothLmpEvent, MethodIBluetoothLmpEventRegisterForLmpEvents)
@@ -61,7 +65,9 @@ func (p *BluetoothLmpEventProxy) RegisterForLmpEvents(
 		"[B",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WritePaddedByte(byte(addressType))
 		_data.WriteByteArray(address)
 		if lmpEventIds == nil {
@@ -77,7 +83,9 @@ func (p *BluetoothLmpEventProxy) RegisterForLmpEvents(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WritePaddedByte(byte(addressType))
 			case 2:
@@ -105,6 +113,11 @@ func (p *BluetoothLmpEventProxy) RegisterForLmpEvents(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -185,11 +198,13 @@ func (s *BluetoothLmpEventStub) OnTransaction(
 	case TransactionIBluetoothLmpEventRegisterForLmpEvents:
 		var _arg_callback IBluetoothLmpEventCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewBluetoothLmpEventCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewBluetoothLmpEventCallbackProxy(_callbackBinder)
+			}
 		}
 		_raw_addressType, _err := _data.ReadPaddedByte()
 		if _err != nil {
@@ -226,11 +241,22 @@ func (s *BluetoothLmpEventStub) OnTransaction(
 		}
 		_err = s.Impl.RegisterForLmpEvents(ctx, _arg_callback, _arg_addressType, _arg_address, _arg_lmpEventIds)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIBluetoothLmpEventUnregisterLmpEvents:
 		_raw_addressType, _err := _data.ReadPaddedByte()

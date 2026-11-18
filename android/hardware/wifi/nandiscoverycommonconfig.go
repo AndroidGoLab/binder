@@ -1,6 +1,7 @@
 package wifi
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -33,6 +34,7 @@ type NanDiscoveryCommonConfig struct {
 var _ parcel.Parcelable = (*NanDiscoveryCommonConfig)(nil)
 
 func (s *NanDiscoveryCommonConfig) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -51,7 +53,7 @@ func (s *NanDiscoveryCommonConfig) MarshalParcel(
 	p.WriteBool(s.DisableMatchExpirationIndication)
 	p.WriteBool(s.DisableFollowupReceivedIndication)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.SecurityConfig.MarshalParcel(p); _err != nil {
+	if _err := s.SecurityConfig.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteBool(s.RangingRequired)

@@ -1034,6 +1034,8 @@ func newCmdAndroidHardwareCasIDescrambler_Descramble() *cobra.Command {
 			}
 
 			var flagDstBuffer cas.DestinationBuffer
+			_dstBuffer_tag, _ := cmd.Flags().GetInt32("dstBuffer-tag")
+			flagDstBuffer.Tag = cas.DestinationBufferTag(_dstBuffer_tag)
 			flagDstBuffer.NonsecureMemory.HeapBase.Fd, _ = cmd.Flags().GetInt32("dstBuffer-nonsecure-memory-heap-base-fd")
 			flagDstBuffer.NonsecureMemory.HeapBase.Size, _ = cmd.Flags().GetInt64("dstBuffer-nonsecure-memory-heap-base-size")
 			flagDstBuffer.NonsecureMemory.Offset, _ = cmd.Flags().GetInt64("dstBuffer-nonsecure-memory-offset")
@@ -1085,6 +1087,7 @@ func newCmdAndroidHardwareCasIDescrambler_Descramble() *cobra.Command {
 	cmd.Flags().Int64("srcBuffer-size", 0, "srcBuffer.Size (int64)")
 	cmd.Flags().Int64("srcOffset", 0, "srcOffset (int64)")
 	_ = cmd.MarkFlagRequired("srcOffset")
+	cmd.Flags().Int32("dstBuffer-tag", 0, "dstBuffer.Tag (enum)")
 	cmd.Flags().Int32("dstBuffer-nonsecure-memory-heap-base-fd", 0, "dstBuffer-nonsecure-memory-heap-base.Fd (int32)")
 	cmd.Flags().Int64("dstBuffer-nonsecure-memory-heap-base-size", 0, "dstBuffer-nonsecure-memory-heap-base.Size (int64)")
 	cmd.Flags().Int64("dstBuffer-nonsecure-memory-offset", 0, "dstBuffer-nonsecure-memory.Offset (int64)")

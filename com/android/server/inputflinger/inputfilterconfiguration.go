@@ -1,6 +1,7 @@
 package inputflinger
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,6 +16,7 @@ type InputFilterConfiguration struct {
 var _ parcel.Parcelable = (*InputFilterConfiguration)(nil)
 
 func (s *InputFilterConfiguration) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

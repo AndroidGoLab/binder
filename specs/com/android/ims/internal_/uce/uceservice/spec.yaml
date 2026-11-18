@@ -12,8 +12,12 @@ interfaces:
             - name: serviceStatusValue
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - UnsupportedAppUsage
     - name: IUceService
@@ -25,20 +29,30 @@ interfaces:
             - name: uceListener
               type:
                 name: IUceListener
+                binding:
+                    canonical: com.android.ims.internal.uce.uceservice.IUceListener
+                    package: com.android.ims.internal.uce.uceservice
+                    type: IUceListener
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
           annotations:
             - UnsupportedAppUsage
         - name: stopService
           transaction_code_offset: 1
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
           annotations:
             - UnsupportedAppUsage
         - name: isServiceStarted
           transaction_code_offset: 2
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
           annotations:
             - UnsupportedAppUsage
         - name: createOptionsService
@@ -47,12 +61,22 @@ interfaces:
             - name: optionsListener
               type:
                 name: IOptionsListener
+                binding:
+                    canonical: com.android.ims.internal.uce.options.IOptionsListener
+                    package: com.android.ims.internal.uce.options
+                    type: IOptionsListener
             - name: optionsServiceListenerHdl
               type:
                 name: UceLong
+                binding:
+                    canonical: com.android.ims.internal.uce.common.UceLong
+                    package: com.android.ims.internal.uce.common
+                    type: UceLong
               direction: inout
           return_type:
             name: int
+            binding:
+                canonical: int
           annotations:
             - UnsupportedAppUsage
         - name: createOptionsServiceForSubscription
@@ -61,24 +85,40 @@ interfaces:
             - name: optionsListener
               type:
                 name: IOptionsListener
+                binding:
+                    canonical: com.android.ims.internal.uce.options.IOptionsListener
+                    package: com.android.ims.internal.uce.options
+                    type: IOptionsListener
             - name: optionsServiceListenerHdl
               type:
                 name: UceLong
+                binding:
+                    canonical: com.android.ims.internal.uce.common.UceLong
+                    package: com.android.ims.internal.uce.common
+                    type: UceLong
               direction: inout
             - name: iccId
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: destroyOptionsService
           transaction_code_offset: 5
           params:
             - name: optionsServiceHandle
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - UnsupportedAppUsage
         - name: createPresenceService
@@ -87,12 +127,22 @@ interfaces:
             - name: presenceServiceListener
               type:
                 name: IPresenceListener
+                binding:
+                    canonical: com.android.ims.internal.uce.presence.IPresenceListener
+                    package: com.android.ims.internal.uce.presence
+                    type: IPresenceListener
             - name: presenceServiceListenerHdl
               type:
                 name: UceLong
+                binding:
+                    canonical: com.android.ims.internal.uce.common.UceLong
+                    package: com.android.ims.internal.uce.common
+                    type: UceLong
               direction: inout
           return_type:
             name: int
+            binding:
+                canonical: int
           annotations:
             - UnsupportedAppUsage
         - name: createPresenceServiceForSubscription
@@ -101,36 +151,58 @@ interfaces:
             - name: presenceServiceListener
               type:
                 name: IPresenceListener
+                binding:
+                    canonical: com.android.ims.internal.uce.presence.IPresenceListener
+                    package: com.android.ims.internal.uce.presence
+                    type: IPresenceListener
             - name: presenceServiceListenerHdl
               type:
                 name: UceLong
+                binding:
+                    canonical: com.android.ims.internal.uce.common.UceLong
+                    package: com.android.ims.internal.uce.common
+                    type: UceLong
               direction: inout
             - name: iccId
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: destroyPresenceService
           transaction_code_offset: 8
           params:
             - name: presenceServiceHdl
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - UnsupportedAppUsage
         - name: getServiceStatus
           transaction_code_offset: 9
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
           annotations:
             - UnsupportedAppUsage
         - name: getPresenceService
           transaction_code_offset: 10
           return_type:
             name: IPresenceService
+            binding:
+                canonical: com.android.ims.internal.uce.presence.IPresenceService
+                package: com.android.ims.internal.uce.presence
+                type: IPresenceService
           annotations:
             - UnsupportedAppUsage
         - name: getPresenceServiceForSubscription
@@ -139,13 +211,23 @@ interfaces:
             - name: iccId
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: IPresenceService
+            binding:
+                canonical: com.android.ims.internal.uce.presence.IPresenceService
+                package: com.android.ims.internal.uce.presence
+                type: IPresenceService
         - name: getOptionsService
           transaction_code_offset: 12
           return_type:
             name: IOptionsService
+            binding:
+                canonical: com.android.ims.internal.uce.options.IOptionsService
+                package: com.android.ims.internal.uce.options
+                type: IOptionsService
           annotations:
             - UnsupportedAppUsage
         - name: getOptionsServiceForSubscription
@@ -154,6 +236,12 @@ interfaces:
             - name: iccId
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: IOptionsService
+            binding:
+                canonical: com.android.ims.internal.uce.options.IOptionsService
+                package: com.android.ims.internal.uce.options
+                type: IOptionsService

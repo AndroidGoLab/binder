@@ -366,7 +366,7 @@ func (p *BluetoothLeBroadcastCallbackProxy) OnBroadcastMetadataChanged(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(broadcastId)
 		_data.WriteInt32(1)
-		if _err := metadata.MarshalParcel(_data); _err != nil {
+		if _err := metadata.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -377,7 +377,7 @@ func (p *BluetoothLeBroadcastCallbackProxy) OnBroadcastMetadataChanged(
 				_data.WriteInt32(broadcastId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := metadata.MarshalParcel(_data); _err != nil {
+				if _err := metadata.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}

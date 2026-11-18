@@ -1,6 +1,7 @@
 package gnss
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -29,20 +30,21 @@ const (
 var _ parcel.Parcelable = (*SatellitePvt)(nil)
 
 func (s *SatellitePvt) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(s.Flags)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.SatPosEcef.MarshalParcel(p); _err != nil {
+	if _err := s.SatPosEcef.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.SatVelEcef.MarshalParcel(p); _err != nil {
+	if _err := s.SatVelEcef.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.SatClockInfo.MarshalParcel(p); _err != nil {
+	if _err := s.SatClockInfo.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteFloat64(s.IonoDelayMeters)

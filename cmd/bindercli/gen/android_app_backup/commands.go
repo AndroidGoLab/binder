@@ -162,6 +162,7 @@ func newCmdAndroidAppBackupIBackupManager() *cobra.Command {
 	cmd.AddCommand(newCmdAndroidAppBackupIBackupManager_GetUserForAncestralSerialNumber())
 	cmd.AddCommand(newCmdAndroidAppBackupIBackupManager_SetAncestralSerialNumber())
 	cmd.AddCommand(newCmdAndroidAppBackupIBackupManager_ExcludeKeysFromRestore())
+	cmd.AddCommand(newCmdAndroidAppBackupIBackupManager_ReportDelayedRestoreResult())
 
 	return cmd
 }
@@ -3457,6 +3458,69 @@ func newCmdAndroidAppBackupIBackupManager_ExcludeKeysFromRestore() *cobra.Comman
 	_ = cmd.MarkFlagRequired("packageName")
 	cmd.Flags().String("keys", "", "keys (comma-separated)")
 	_ = cmd.MarkFlagRequired("keys")
+
+	return cmd
+}
+
+func newCmdAndroidAppBackupIBackupManager_ReportDelayedRestoreResult() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "report-delayed-restore-result",
+		Short: "Call ReportDelayedRestoreResult(packageName string, results []BackupRestoreEventLoggerDataTypeResult)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.app.backup.IBackupManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := backup.NewBackupManagerProxy(svc)
+
+			flagPackageName, err := cmd.Flags().GetString("packageName")
+			if err != nil {
+				return fmt.Errorf("reading flag packageName: %w", err)
+			}
+
+			flagResultsJSON, err := cmd.Flags().GetString("results")
+			if err != nil {
+				return fmt.Errorf("reading flag results: %w", err)
+			}
+			var flagResults []backup.BackupRestoreEventLoggerDataTypeResult
+			if flagResultsJSON != "" {
+				if err := json.Unmarshal([]byte(flagResultsJSON), &flagResults); err != nil {
+					return fmt.Errorf("invalid JSON for results: %w", err)
+				}
+			}
+
+			err = svcProxy.ReportDelayedRestoreResult(ctx, flagPackageName, flagResults)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("packageName", "", "packageName (string)")
+	_ = cmd.MarkFlagRequired("packageName")
+	cmd.Flags().String("results", "", "results (JSON []BackupRestoreEventLoggerDataTypeResult)")
+	_ = cmd.MarkFlagRequired("results")
 
 	return cmd
 }

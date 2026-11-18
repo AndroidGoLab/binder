@@ -15,6 +15,7 @@ import (
 	"github.com/AndroidGoLab/binder/cmd/bindercli/output"
 	"github.com/spf13/cobra"
 
+	"github.com/AndroidGoLab/binder/android/app"
 	"github.com/AndroidGoLab/binder/android/app/wearable"
 	"github.com/AndroidGoLab/binder/android/content"
 	os2 "github.com/AndroidGoLab/binder/android/os"
@@ -34,6 +35,8 @@ func newCmdAndroidAppWearableIWearableSensingManager() *cobra.Command {
 	cmd.AddCommand(newCmdAndroidAppWearableIWearableSensingManager_ProvideConnection())
 	cmd.AddCommand(newCmdAndroidAppWearableIWearableSensingManager_ProvideDataStream())
 	cmd.AddCommand(newCmdAndroidAppWearableIWearableSensingManager_ProvideData())
+	cmd.AddCommand(newCmdAndroidAppWearableIWearableSensingManager_RegisterDataRequestObserver())
+	cmd.AddCommand(newCmdAndroidAppWearableIWearableSensingManager_UnregisterDataRequestObserver())
 	cmd.AddCommand(newCmdAndroidAppWearableIWearableSensingManager_StartHotwordRecognition())
 	cmd.AddCommand(newCmdAndroidAppWearableIWearableSensingManager_StopHotwordRecognition())
 
@@ -189,6 +192,114 @@ func newCmdAndroidAppWearableIWearableSensingManager_ProvideData() *cobra.Comman
 	}
 
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidAppWearableIWearableSensingManager_RegisterDataRequestObserver() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "register-data-request-observer",
+		Short: "Call RegisterDataRequestObserver(dataType int32, dataRequestPendingIntent PendingIntent, statusCallback RemoteCallback)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.app.wearable.IWearableSensingManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := wearable.NewWearableSensingManagerProxy(svc)
+
+			flagDataType, err := cmd.Flags().GetInt32("dataType")
+			if err != nil {
+				return fmt.Errorf("reading flag dataType: %w", err)
+			}
+
+			var flagDataRequestPendingIntent app.PendingIntent
+
+			var flagStatusCallback os2.RemoteCallback
+
+			err = svcProxy.RegisterDataRequestObserver(ctx, flagDataType, flagDataRequestPendingIntent, flagStatusCallback)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("dataType", 0, "dataType (int32)")
+	_ = cmd.MarkFlagRequired("dataType")
+
+	return cmd
+}
+
+func newCmdAndroidAppWearableIWearableSensingManager_UnregisterDataRequestObserver() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "unregister-data-request-observer",
+		Short: "Call UnregisterDataRequestObserver(dataType int32, dataRequestPendingIntent PendingIntent, statusCallback RemoteCallback)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.app.wearable.IWearableSensingManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := wearable.NewWearableSensingManagerProxy(svc)
+
+			flagDataType, err := cmd.Flags().GetInt32("dataType")
+			if err != nil {
+				return fmt.Errorf("reading flag dataType: %w", err)
+			}
+
+			var flagDataRequestPendingIntent app.PendingIntent
+
+			var flagStatusCallback os2.RemoteCallback
+
+			err = svcProxy.UnregisterDataRequestObserver(ctx, flagDataType, flagDataRequestPendingIntent, flagStatusCallback)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("dataType", 0, "dataType (int32)")
+	_ = cmd.MarkFlagRequired("dataType")
 
 	return cmd
 }

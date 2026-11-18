@@ -1,6 +1,7 @@
 package media
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type MediaResourcePolicyParcel struct {
 var _ parcel.Parcelable = (*MediaResourcePolicyParcel)(nil)
 
 func (s *MediaResourcePolicyParcel) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

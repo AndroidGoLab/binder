@@ -1,6 +1,7 @@
 package network
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -16,6 +17,7 @@ type LinkCapacityEstimate struct {
 var _ parcel.Parcelable = (*LinkCapacityEstimate)(nil)
 
 func (s *LinkCapacityEstimate) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

@@ -70,6 +70,7 @@ func (p *PingServiceProxy) Ping(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -116,6 +117,7 @@ func (p *PingServiceProxy) Echo(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 

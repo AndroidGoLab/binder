@@ -9,6 +9,8 @@ import (
 	"encoding/json"
 	"fmt"
 	"os"
+	"strconv"
+	"strings"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -16,6 +18,7 @@ import (
 	"github.com/AndroidGoLab/binder/cmd/bindercli/output"
 	"github.com/spf13/cobra"
 
+	common2 "github.com/AndroidGoLab/binder/android/hardware/common"
 	"github.com/AndroidGoLab/binder/android/hardware/graphics/common"
 	"github.com/AndroidGoLab/binder/android/hardware/graphics/composer3"
 )
@@ -588,11 +591,13 @@ func newCmdAndroidHardwareGraphicsComposer3IComposerClient() *cobra.Command {
 	}
 
 	cmd.AddCommand(newCmdAndroidHardwareGraphicsComposer3IComposerClient_CreateLayer())
+	cmd.AddCommand(newCmdAndroidHardwareGraphicsComposer3IComposerClient_CreateVirtualDisplay())
 	cmd.AddCommand(newCmdAndroidHardwareGraphicsComposer3IComposerClient_DestroyLayer())
 	cmd.AddCommand(newCmdAndroidHardwareGraphicsComposer3IComposerClient_DestroyVirtualDisplay())
 	cmd.AddCommand(newCmdAndroidHardwareGraphicsComposer3IComposerClient_ExecuteCommands())
 	cmd.AddCommand(newCmdAndroidHardwareGraphicsComposer3IComposerClient_GetActiveConfig())
 	cmd.AddCommand(newCmdAndroidHardwareGraphicsComposer3IComposerClient_GetColorModes())
+	cmd.AddCommand(newCmdAndroidHardwareGraphicsComposer3IComposerClient_GetDataspaceSaturationMatrix())
 	cmd.AddCommand(newCmdAndroidHardwareGraphicsComposer3IComposerClient_GetDisplayAttribute())
 	cmd.AddCommand(newCmdAndroidHardwareGraphicsComposer3IComposerClient_GetDisplayCapabilities())
 	cmd.AddCommand(newCmdAndroidHardwareGraphicsComposer3IComposerClient_GetDisplayConfigs())
@@ -623,6 +628,7 @@ func newCmdAndroidHardwareGraphicsComposer3IComposerClient() *cobra.Command {
 	cmd.AddCommand(newCmdAndroidHardwareGraphicsComposer3IComposerClient_SetContentType())
 	cmd.AddCommand(newCmdAndroidHardwareGraphicsComposer3IComposerClient_SetDisplayedContentSamplingEnabled())
 	cmd.AddCommand(newCmdAndroidHardwareGraphicsComposer3IComposerClient_SetPowerMode())
+	cmd.AddCommand(newCmdAndroidHardwareGraphicsComposer3IComposerClient_SetReadbackBuffer())
 	cmd.AddCommand(newCmdAndroidHardwareGraphicsComposer3IComposerClient_SetVsyncEnabled())
 	cmd.AddCommand(newCmdAndroidHardwareGraphicsComposer3IComposerClient_SetIdleTimerEnabled())
 	cmd.AddCommand(newCmdAndroidHardwareGraphicsComposer3IComposerClient_GetOverlaySupport())
@@ -688,6 +694,78 @@ func newCmdAndroidHardwareGraphicsComposer3IComposerClient_CreateLayer() *cobra.
 	_ = cmd.MarkFlagRequired("display")
 	cmd.Flags().Int32("bufferSlotCount", 0, "bufferSlotCount (int32)")
 	_ = cmd.MarkFlagRequired("bufferSlotCount")
+
+	return cmd
+}
+
+func newCmdAndroidHardwareGraphicsComposer3IComposerClient_CreateVirtualDisplay() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "create-virtual-display",
+		Short: "Call CreateVirtualDisplay(width int32, height int32, formatHint PixelFormat, outputBufferSlotCount int32) -> VirtualDisplay",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.hardware.graphics.composer3.IComposerClient")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := composer3.NewComposerClientProxy(svc)
+
+			flagWidth, err := cmd.Flags().GetInt32("width")
+			if err != nil {
+				return fmt.Errorf("reading flag width: %w", err)
+			}
+
+			flagHeight, err := cmd.Flags().GetInt32("height")
+			if err != nil {
+				return fmt.Errorf("reading flag height: %w", err)
+			}
+
+			flagFormatHintRaw, err := cmd.Flags().GetInt32("formatHint")
+			if err != nil {
+				return fmt.Errorf("reading flag formatHint: %w", err)
+			}
+			flagFormatHint := common.PixelFormat(flagFormatHintRaw)
+
+			flagOutputBufferSlotCount, err := cmd.Flags().GetInt32("outputBufferSlotCount")
+			if err != nil {
+				return fmt.Errorf("reading flag outputBufferSlotCount: %w", err)
+			}
+
+			result, err := svcProxy.CreateVirtualDisplay(ctx, flagWidth, flagHeight, flagFormatHint, flagOutputBufferSlotCount)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("width", 0, "width (int32)")
+	_ = cmd.MarkFlagRequired("width")
+	cmd.Flags().Int32("height", 0, "height (int32)")
+	_ = cmd.MarkFlagRequired("height")
+	cmd.Flags().Int32("formatHint", 0, "formatHint (PixelFormat enum)")
+	_ = cmd.MarkFlagRequired("formatHint")
+	cmd.Flags().Int32("outputBufferSlotCount", 0, "outputBufferSlotCount (int32)")
+	_ = cmd.MarkFlagRequired("outputBufferSlotCount")
 
 	return cmd
 }
@@ -951,6 +1029,57 @@ func newCmdAndroidHardwareGraphicsComposer3IComposerClient_GetColorModes() *cobr
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 	cmd.Flags().Int64("display", 0, "display (int64)")
 	_ = cmd.MarkFlagRequired("display")
+
+	return cmd
+}
+
+func newCmdAndroidHardwareGraphicsComposer3IComposerClient_GetDataspaceSaturationMatrix() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "get-dataspace-saturation-matrix",
+		Short: "Call GetDataspaceSaturationMatrix(dataspace Dataspace) -> []float32",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.hardware.graphics.composer3.IComposerClient")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := composer3.NewComposerClientProxy(svc)
+
+			flagDataspaceRaw, err := cmd.Flags().GetInt32("dataspace")
+			if err != nil {
+				return fmt.Errorf("reading flag dataspace: %w", err)
+			}
+			flagDataspace := common.Dataspace(flagDataspaceRaw)
+
+			result, err := svcProxy.GetDataspaceSaturationMatrix(ctx, flagDataspace)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("dataspace", 0, "dataspace (Dataspace enum)")
+	_ = cmd.MarkFlagRequired("dataspace")
 
 	return cmd
 }
@@ -2585,6 +2714,90 @@ func newCmdAndroidHardwareGraphicsComposer3IComposerClient_SetPowerMode() *cobra
 	return cmd
 }
 
+func newCmdAndroidHardwareGraphicsComposer3IComposerClient_SetReadbackBuffer() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-readback-buffer",
+		Short: "Call SetReadbackBuffer(display int64, buffer NativeHandle, releaseFence *int32)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.hardware.graphics.composer3.IComposerClient")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := composer3.NewComposerClientProxy(svc)
+
+			flagDisplay, err := cmd.Flags().GetInt64("display")
+			if err != nil {
+				return fmt.Errorf("reading flag display: %w", err)
+			}
+
+			var flagBuffer common2.NativeHandle
+			if _buffer_fds, _ := cmd.Flags().GetString("buffer-fds"); _buffer_fds != "" {
+				for _, _s := range strings.Split(_buffer_fds, ",") {
+					_v, _err := strconv.ParseInt(strings.TrimSpace(_s), 0, 32)
+					if _err != nil {
+						return fmt.Errorf("invalid int32 in buffer-fds: %w", _err)
+					}
+					flagBuffer.Fds = append(flagBuffer.Fds, int32(_v))
+				}
+			}
+			if _buffer_ints, _ := cmd.Flags().GetString("buffer-ints"); _buffer_ints != "" {
+				for _, _s := range strings.Split(_buffer_ints, ",") {
+					_v, _err := strconv.ParseInt(strings.TrimSpace(_s), 0, 32)
+					if _err != nil {
+						return fmt.Errorf("invalid int32 in buffer-ints: %w", _err)
+					}
+					flagBuffer.Ints = append(flagBuffer.Ints, int32(_v))
+				}
+			}
+
+			flagReleaseFenceStr, _ := cmd.Flags().GetString("releaseFence")
+			var flagReleaseFence *int32
+			if flagReleaseFenceStr != "" {
+				_v64, _err := strconv.ParseInt(flagReleaseFenceStr, 0, 32)
+				if _err != nil {
+					return fmt.Errorf("invalid int32 for releaseFence: %w", _err)
+				}
+				_v := int32(_v64)
+				flagReleaseFence = &_v
+			}
+
+			err = svcProxy.SetReadbackBuffer(ctx, flagDisplay, flagBuffer, flagReleaseFence)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int64("display", 0, "display (int64)")
+	_ = cmd.MarkFlagRequired("display")
+	cmd.Flags().String("buffer-fds", "", "buffer.Fds (comma-separated int32)")
+	cmd.Flags().String("buffer-ints", "", "buffer.Ints (comma-separated int32)")
+	cmd.Flags().String("releaseFence", "", "releaseFence (optional int32)")
+
+	return cmd
+}
+
 func newCmdAndroidHardwareGraphicsComposer3IComposerClient_SetVsyncEnabled() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "set-vsync-enabled",
@@ -2812,6 +3025,8 @@ func newCmdAndroidHardwareGraphicsComposer3IComposerClient_SetHdrConversionStrat
 			svcProxy := composer3.NewComposerClientProxy(svc)
 
 			var flagConversionStrategy common.HdrConversionStrategy
+			_conversionStrategy_tag, _ := cmd.Flags().GetInt32("conversionStrategy-tag")
+			flagConversionStrategy.Tag = common.HdrConversionStrategyTag(_conversionStrategy_tag)
 			flagConversionStrategy.Passthrough, _ = cmd.Flags().GetBool("conversionStrategy-passthrough")
 			if _conversionStrategy_auto_allowed_hdr_types, _ := cmd.Flags().GetString("conversionStrategy-auto-allowed-hdr-types"); _conversionStrategy_auto_allowed_hdr_types != "" {
 				if _err := json.Unmarshal([]byte(_conversionStrategy_auto_allowed_hdr_types), &flagConversionStrategy.AutoAllowedHdrTypes); _err != nil {
@@ -2834,6 +3049,7 @@ func newCmdAndroidHardwareGraphicsComposer3IComposerClient_SetHdrConversionStrat
 	}
 
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("conversionStrategy-tag", 0, "conversionStrategy.Tag (enum)")
 	cmd.Flags().Bool("conversionStrategy-passthrough", false, "conversionStrategy.Passthrough (bool)")
 	cmd.Flags().String("conversionStrategy-auto-allowed-hdr-types", "", "conversionStrategy.AutoAllowedHdrTypes (JSON)")
 	cmd.Flags().Int32("conversionStrategy-force-hdr-conversion", 0, "conversionStrategy.ForceHdrConversion (enum)")

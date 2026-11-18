@@ -1,6 +1,7 @@
 package modem
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,6 +16,7 @@ type ActivityStatsInfo struct {
 var _ parcel.Parcelable = (*ActivityStatsInfo)(nil)
 
 func (s *ActivityStatsInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -26,7 +28,7 @@ func (s *ActivityStatsInfo) MarshalParcel(
 		p.WriteInt32(int32(len(s.TechSpecificInfo)))
 		for _, _item := range s.TechSpecificInfo {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}

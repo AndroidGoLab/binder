@@ -1,6 +1,7 @@
 package euicc
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,6 +16,7 @@ type EuiccNotification struct {
 var _ parcel.Parcelable = (*EuiccNotification)(nil)
 
 func (s *EuiccNotification) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.Seq)

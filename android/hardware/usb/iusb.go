@@ -219,6 +219,10 @@ func (p *UsbProxy) SetCallback(
 	callback IUsbCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIUsb)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUsb, MethodIUsbSetCallback)
@@ -226,13 +230,17 @@ func (p *UsbProxy) SetCallback(
 		"Landroid/hardware/usb/IUsbCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -264,7 +272,7 @@ func (p *UsbProxy) SwitchRole(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(portName)
 		_data.WriteInt32(1)
-		if _err := role.MarshalParcel(_data); _err != nil {
+		if _err := role.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt64(transactionId)
@@ -276,7 +284,7 @@ func (p *UsbProxy) SwitchRole(
 				_data.WriteString16(portName)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := role.MarshalParcel(_data); _err != nil {
+				if _err := role.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
@@ -447,11 +455,13 @@ func (s *UsbStub) OnTransaction(
 	case TransactionIUsbSetCallback:
 		var _arg_callback IUsbCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewUsbCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewUsbCallbackProxy(_callbackBinder)
+			}
 		}
 		_err := s.Impl.SetCallback(ctx, _arg_callback)
 		return nil, _err

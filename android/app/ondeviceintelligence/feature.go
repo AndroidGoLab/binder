@@ -1,6 +1,7 @@
 package ondeviceintelligence
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -16,6 +17,7 @@ type Feature struct {
 var _ parcel.Parcelable = (*Feature)(nil)
 
 func (s *Feature) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.Flg)

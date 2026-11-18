@@ -3,7 +3,7 @@ package internal
 import (
 	"context"
 	"fmt"
-	os "github.com/AndroidGoLab/binder/android/os"
+	types "github.com/AndroidGoLab/binder/android/os/types"
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -68,7 +68,7 @@ type IImsUt interface {
 	QueryCLIP(ctx context.Context) (int32, error)
 	QueryCOLR(ctx context.Context) (int32, error)
 	QueryCOLP(ctx context.Context) (int32, error)
-	Transact(ctx context.Context, ssInfo os.Bundle) (int32, error)
+	Transact(ctx context.Context, ssInfo types.Bundle) (int32, error)
 	UpdateCallBarring(ctx context.Context, cbType int32, action int32, barrList []string) (int32, error)
 	UpdateCallForward(ctx context.Context, action int32, condition int32, number string, serviceClass int32, timeSeconds int32) (int32, error)
 	UpdateCallWaiting(ctx context.Context, enable bool, serviceClass int32) (int32, error)
@@ -166,6 +166,7 @@ func (p *ImsUtProxy) QueryCallBarring(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -217,6 +218,7 @@ func (p *ImsUtProxy) QueryCallForward(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -247,6 +249,7 @@ func (p *ImsUtProxy) QueryCallWaiting(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -277,6 +280,7 @@ func (p *ImsUtProxy) QueryCLIR(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -307,6 +311,7 @@ func (p *ImsUtProxy) QueryCLIP(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -337,6 +342,7 @@ func (p *ImsUtProxy) QueryCOLR(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -367,12 +373,13 @@ func (p *ImsUtProxy) QueryCOLP(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
 func (p *ImsUtProxy) Transact(
 	ctx context.Context,
-	ssInfo os.Bundle,
+	ssInfo types.Bundle,
 ) (int32, error) {
 	var _result int32
 	_data := parcel.New()
@@ -384,7 +391,7 @@ func (p *ImsUtProxy) Transact(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := ssInfo.MarshalParcel(_data); _err != nil {
+		if _err := ssInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -393,7 +400,7 @@ func (p *ImsUtProxy) Transact(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := ssInfo.MarshalParcel(_data); _err != nil {
+				if _err := ssInfo.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -419,6 +426,7 @@ func (p *ImsUtProxy) Transact(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -489,6 +497,7 @@ func (p *ImsUtProxy) UpdateCallBarring(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -555,6 +564,7 @@ func (p *ImsUtProxy) UpdateCallForward(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -606,6 +616,7 @@ func (p *ImsUtProxy) UpdateCallWaiting(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -652,6 +663,7 @@ func (p *ImsUtProxy) UpdateCLIR(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -698,6 +710,7 @@ func (p *ImsUtProxy) UpdateCLIP(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -744,6 +757,7 @@ func (p *ImsUtProxy) UpdateCOLR(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -790,6 +804,7 @@ func (p *ImsUtProxy) UpdateCOLP(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -798,6 +813,10 @@ func (p *ImsUtProxy) SetListener(
 	listener IImsUtListener,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImsUt)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsUt, MethodIImsUtSetListener)
@@ -805,13 +824,17 @@ func (p *ImsUtProxy) SetListener(
 		"Lcom/android/ims/internal/IImsUtListener;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -826,6 +849,11 @@ func (p *ImsUtProxy) SetListener(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -882,6 +910,7 @@ func (p *ImsUtProxy) QueryCallBarringForServiceClass(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -957,6 +986,7 @@ func (p *ImsUtProxy) UpdateCallBarringForServiceClass(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1037,6 +1067,7 @@ func (p *ImsUtProxy) UpdateCallBarringWithPassword(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1155,7 +1186,7 @@ func (s *ImsUtStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIImsUtTransact:
-		var _arg_ssInfo os.Bundle
+		var _arg_ssInfo types.Bundle
 		{
 			_nullInd, _err := _data.ReadInt32()
 			if _err != nil {
@@ -1320,19 +1351,32 @@ func (s *ImsUtStub) OnTransaction(
 	case TransactionIImsUtSetListener:
 		var _arg_listener IImsUtListener
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = NewImsUtListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = NewImsUtListenerProxy(_listenerBinder)
+			}
 		}
 		_err := s.Impl.SetListener(ctx, _arg_listener)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIImsUtQueryCallBarringForServiceClass:
 		_arg_cbType, _err := _data.ReadInt32()
@@ -1455,7 +1499,7 @@ type IImsUtServer interface {
 	QueryCLIP(ctx context.Context) (int32, error)
 	QueryCOLR(ctx context.Context) (int32, error)
 	QueryCOLP(ctx context.Context) (int32, error)
-	Transact(ctx context.Context, ssInfo os.Bundle) (int32, error)
+	Transact(ctx context.Context, ssInfo types.Bundle) (int32, error)
 	UpdateCallBarring(ctx context.Context, cbType int32, action int32, barrList []string) (int32, error)
 	UpdateCallForward(ctx context.Context, action int32, condition int32, number string, serviceClass int32, timeSeconds int32) (int32, error)
 	UpdateCallWaiting(ctx context.Context, enable bool, serviceClass int32) (int32, error)
@@ -1531,7 +1575,7 @@ func (w *imsUtStubWrapper) QueryCOLP(
 
 func (w *imsUtStubWrapper) Transact(
 	ctx context.Context,
-	ssInfo os.Bundle,
+	ssInfo types.Bundle,
 ) (int32, error) {
 	return w.impl.Transact(ctx, ssInfo)
 }

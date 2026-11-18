@@ -1,6 +1,7 @@
 package window
 
 import (
+	"context"
 	types "github.com/AndroidGoLab/binder/android/content/res/types"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -19,11 +20,14 @@ type TaskFragmentInfo struct {
 var _ parcel.Parcelable = (*TaskFragmentInfo)(nil)
 
 func (s *TaskFragmentInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
-	p.WriteNullStrongBinder() // null FragmentToken
-	p.WriteInt32(0)           // null Token
-	if _err := s.Configuration.MarshalParcel(p); _err != nil {
+	if _err := p.WriteBinderReference(ctx, parcel.BinderReference{}); _err != nil {
+		return _err
+	}
+	p.WriteInt32(0) // null Token
+	if _err := s.Configuration.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(s.RunningActivityCount)
@@ -42,7 +46,7 @@ func (s *TaskFragmentInfo) UnmarshalParcel(
 	p *parcel.Parcel,
 ) error {
 	var _err error
-	if _, _, _binderErr := p.ReadNullableStrongBinder(); _binderErr != nil {
+	if _, _binderErr := p.ReadBinderReference(); _binderErr != nil {
 		return _binderErr
 	}
 	{

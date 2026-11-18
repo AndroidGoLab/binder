@@ -8,22 +8,38 @@ parcelables:
         - name: challenge
           type:
             name: long
+            binding:
+                canonical: long
         - name: userId
           type:
             name: long
+            binding:
+                canonical: long
         - name: authenticatorId
           type:
             name: long
+            binding:
+                canonical: long
         - name: authenticatorType
           type:
             name: HardwareAuthenticatorType
+            binding:
+                canonical: android.hardware.keymaster.HardwareAuthenticatorType
+                package: android.hardware.keymaster
+                type: HardwareAuthenticatorType
           default_value: HardwareAuthenticatorType.NONE
         - name: timestamp
           type:
             name: Timestamp
+            binding:
+                canonical: android.hardware.keymaster.Timestamp
+                package: android.hardware.keymaster
+                type: Timestamp
         - name: mac
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
       annotations:
         - VintfStability
@@ -32,6 +48,8 @@ parcelables:
         - name: milliSeconds
           type:
             name: long
+            binding:
+                canonical: long
       annotations:
         - VintfStability
     - name: VerificationToken
@@ -39,16 +57,28 @@ parcelables:
         - name: challenge
           type:
             name: long
+            binding:
+                canonical: long
         - name: timestamp
           type:
             name: Timestamp
+            binding:
+                canonical: android.hardware.keymaster.Timestamp
+                package: android.hardware.keymaster
+                type: Timestamp
         - name: securityLevel
           type:
             name: SecurityLevel
+            binding:
+                canonical: android.hardware.keymaster.SecurityLevel
+                package: android.hardware.keymaster
+                type: SecurityLevel
           default_value: SecurityLevel.SOFTWARE
         - name: mac
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
       annotations:
         - VintfStability

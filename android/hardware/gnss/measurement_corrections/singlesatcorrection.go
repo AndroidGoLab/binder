@@ -1,6 +1,7 @@
 package measurement_corrections
 
 import (
+	"context"
 	types "github.com/AndroidGoLab/binder/android/hardware/gnss/types"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -29,6 +30,7 @@ const (
 var _ parcel.Parcelable = (*SingleSatCorrection)(nil)
 
 func (s *SingleSatCorrection) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -46,7 +48,7 @@ func (s *SingleSatCorrection) MarshalParcel(
 		p.WriteInt32(int32(len(s.ExcessPathInfos)))
 		for _, _item := range s.ExcessPathInfos {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}

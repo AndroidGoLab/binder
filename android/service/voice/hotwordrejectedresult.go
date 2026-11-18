@@ -1,6 +1,7 @@
 package voice
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -13,6 +14,7 @@ type HotwordRejectedResult struct {
 var _ parcel.Parcelable = (*HotwordRejectedResult)(nil)
 
 func (s *HotwordRejectedResult) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.ConfidenceLevel)

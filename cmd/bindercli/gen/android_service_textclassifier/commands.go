@@ -17,6 +17,7 @@ import (
 
 	os2 "github.com/AndroidGoLab/binder/android/os"
 	"github.com/AndroidGoLab/binder/android/service/textclassifier"
+	textclassifier2 "github.com/AndroidGoLab/binder/android/view/textclassifier"
 )
 
 // Register adds all generated commands for this AIDL package to root.
@@ -131,7 +132,497 @@ func newCmdAndroidServiceTextclassifierITextClassifierService() *cobra.Command {
 		Short: "android.service.textclassifier.ITextClassifierService methods",
 	}
 
+	cmd.AddCommand(newCmdAndroidServiceTextclassifierITextClassifierService_OnSuggestSelection())
+	cmd.AddCommand(newCmdAndroidServiceTextclassifierITextClassifierService_OnClassifyText())
+	cmd.AddCommand(newCmdAndroidServiceTextclassifierITextClassifierService_OnGenerateLinks())
+	cmd.AddCommand(newCmdAndroidServiceTextclassifierITextClassifierService_OnSelectionEvent())
+	cmd.AddCommand(newCmdAndroidServiceTextclassifierITextClassifierService_OnTextClassifierEvent())
+	cmd.AddCommand(newCmdAndroidServiceTextclassifierITextClassifierService_OnCreateTextClassificationSession())
+	cmd.AddCommand(newCmdAndroidServiceTextclassifierITextClassifierService_OnDestroyTextClassificationSession())
+	cmd.AddCommand(newCmdAndroidServiceTextclassifierITextClassifierService_OnDetectLanguage())
+	cmd.AddCommand(newCmdAndroidServiceTextclassifierITextClassifierService_OnSuggestConversationActions())
 	cmd.AddCommand(newCmdAndroidServiceTextclassifierITextClassifierService_OnConnectedStateChanged())
+
+	return cmd
+}
+
+func newCmdAndroidServiceTextclassifierITextClassifierService_OnSuggestSelection() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-suggest-selection",
+		Short: "Call OnSuggestSelection(sessionId TextClassificationSessionId, request TextSelectionRequest, callback ITextClassifierCallback)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.service.textclassifier.ITextClassifierService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := textclassifier.NewTextClassifierServiceProxy(svc)
+
+			var flagSessionId textclassifier2.TextClassificationSessionId
+
+			var flagRequest textclassifier2.TextSelectionRequest
+
+			flagCallbackName, err := cmd.Flags().GetString("callback")
+			if err != nil {
+				return fmt.Errorf("reading flag callback: %w", err)
+			}
+			flagCallbackBinder, err := conn.GetService(ctx, flagCallbackName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for callback: %w", flagCallbackName, err)
+			}
+			var flagCallback textclassifier.ITextClassifierCallback = textclassifier.NewTextClassifierCallbackProxy(flagCallbackBinder)
+
+			err = svcProxy.OnSuggestSelection(ctx, flagSessionId, flagRequest, flagCallback)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callback", "", "callback (service name for ITextClassifierCallback)")
+	_ = cmd.MarkFlagRequired("callback")
+
+	return cmd
+}
+
+func newCmdAndroidServiceTextclassifierITextClassifierService_OnClassifyText() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-classify-text",
+		Short: "Call OnClassifyText(sessionId TextClassificationSessionId, request TextClassificationRequest, callback ITextClassifierCallback)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.service.textclassifier.ITextClassifierService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := textclassifier.NewTextClassifierServiceProxy(svc)
+
+			var flagSessionId textclassifier2.TextClassificationSessionId
+
+			var flagRequest textclassifier2.TextClassificationRequest
+
+			flagCallbackName, err := cmd.Flags().GetString("callback")
+			if err != nil {
+				return fmt.Errorf("reading flag callback: %w", err)
+			}
+			flagCallbackBinder, err := conn.GetService(ctx, flagCallbackName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for callback: %w", flagCallbackName, err)
+			}
+			var flagCallback textclassifier.ITextClassifierCallback = textclassifier.NewTextClassifierCallbackProxy(flagCallbackBinder)
+
+			err = svcProxy.OnClassifyText(ctx, flagSessionId, flagRequest, flagCallback)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callback", "", "callback (service name for ITextClassifierCallback)")
+	_ = cmd.MarkFlagRequired("callback")
+
+	return cmd
+}
+
+func newCmdAndroidServiceTextclassifierITextClassifierService_OnGenerateLinks() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-generate-links",
+		Short: "Call OnGenerateLinks(sessionId TextClassificationSessionId, request TextLinksRequest, callback ITextClassifierCallback)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.service.textclassifier.ITextClassifierService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := textclassifier.NewTextClassifierServiceProxy(svc)
+
+			var flagSessionId textclassifier2.TextClassificationSessionId
+
+			var flagRequest textclassifier2.TextLinksRequest
+
+			flagCallbackName, err := cmd.Flags().GetString("callback")
+			if err != nil {
+				return fmt.Errorf("reading flag callback: %w", err)
+			}
+			flagCallbackBinder, err := conn.GetService(ctx, flagCallbackName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for callback: %w", flagCallbackName, err)
+			}
+			var flagCallback textclassifier.ITextClassifierCallback = textclassifier.NewTextClassifierCallbackProxy(flagCallbackBinder)
+
+			err = svcProxy.OnGenerateLinks(ctx, flagSessionId, flagRequest, flagCallback)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callback", "", "callback (service name for ITextClassifierCallback)")
+	_ = cmd.MarkFlagRequired("callback")
+
+	return cmd
+}
+
+func newCmdAndroidServiceTextclassifierITextClassifierService_OnSelectionEvent() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-selection-event",
+		Short: "Call OnSelectionEvent(sessionId TextClassificationSessionId, event SelectionEvent)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.service.textclassifier.ITextClassifierService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := textclassifier.NewTextClassifierServiceProxy(svc)
+
+			var flagSessionId textclassifier2.TextClassificationSessionId
+
+			var flagEvent textclassifier2.SelectionEvent
+
+			err = svcProxy.OnSelectionEvent(ctx, flagSessionId, flagEvent)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidServiceTextclassifierITextClassifierService_OnTextClassifierEvent() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-text-classifier-event",
+		Short: "Call OnTextClassifierEvent(sessionId TextClassificationSessionId, event TextClassifierEvent)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.service.textclassifier.ITextClassifierService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := textclassifier.NewTextClassifierServiceProxy(svc)
+
+			var flagSessionId textclassifier2.TextClassificationSessionId
+
+			var flagEvent textclassifier2.TextClassifierEvent
+
+			err = svcProxy.OnTextClassifierEvent(ctx, flagSessionId, flagEvent)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidServiceTextclassifierITextClassifierService_OnCreateTextClassificationSession() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-create-text-classification-session",
+		Short: "Call OnCreateTextClassificationSession(context_ TextClassificationContext, sessionId TextClassificationSessionId)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.service.textclassifier.ITextClassifierService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := textclassifier.NewTextClassifierServiceProxy(svc)
+
+			var flagContext_ textclassifier2.TextClassificationContext
+
+			var flagSessionId textclassifier2.TextClassificationSessionId
+
+			err = svcProxy.OnCreateTextClassificationSession(ctx, flagContext_, flagSessionId)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidServiceTextclassifierITextClassifierService_OnDestroyTextClassificationSession() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-destroy-text-classification-session",
+		Short: "Call OnDestroyTextClassificationSession(sessionId TextClassificationSessionId)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.service.textclassifier.ITextClassifierService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := textclassifier.NewTextClassifierServiceProxy(svc)
+
+			var flagSessionId textclassifier2.TextClassificationSessionId
+
+			err = svcProxy.OnDestroyTextClassificationSession(ctx, flagSessionId)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidServiceTextclassifierITextClassifierService_OnDetectLanguage() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-detect-language",
+		Short: "Call OnDetectLanguage(sessionId TextClassificationSessionId, request TextLanguageRequest, callback ITextClassifierCallback)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.service.textclassifier.ITextClassifierService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := textclassifier.NewTextClassifierServiceProxy(svc)
+
+			var flagSessionId textclassifier2.TextClassificationSessionId
+
+			var flagRequest textclassifier2.TextLanguageRequest
+
+			flagCallbackName, err := cmd.Flags().GetString("callback")
+			if err != nil {
+				return fmt.Errorf("reading flag callback: %w", err)
+			}
+			flagCallbackBinder, err := conn.GetService(ctx, flagCallbackName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for callback: %w", flagCallbackName, err)
+			}
+			var flagCallback textclassifier.ITextClassifierCallback = textclassifier.NewTextClassifierCallbackProxy(flagCallbackBinder)
+
+			err = svcProxy.OnDetectLanguage(ctx, flagSessionId, flagRequest, flagCallback)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callback", "", "callback (service name for ITextClassifierCallback)")
+	_ = cmd.MarkFlagRequired("callback")
+
+	return cmd
+}
+
+func newCmdAndroidServiceTextclassifierITextClassifierService_OnSuggestConversationActions() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-suggest-conversation-actions",
+		Short: "Call OnSuggestConversationActions(sessionId TextClassificationSessionId, request ConversationActionsRequest, callback ITextClassifierCallback)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.service.textclassifier.ITextClassifierService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := textclassifier.NewTextClassifierServiceProxy(svc)
+
+			var flagSessionId textclassifier2.TextClassificationSessionId
+
+			var flagRequest textclassifier2.ConversationActionsRequest
+
+			flagCallbackName, err := cmd.Flags().GetString("callback")
+			if err != nil {
+				return fmt.Errorf("reading flag callback: %w", err)
+			}
+			flagCallbackBinder, err := conn.GetService(ctx, flagCallbackName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for callback: %w", flagCallbackName, err)
+			}
+			var flagCallback textclassifier.ITextClassifierCallback = textclassifier.NewTextClassifierCallbackProxy(flagCallbackBinder)
+
+			err = svcProxy.OnSuggestConversationActions(ctx, flagSessionId, flagRequest, flagCallback)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callback", "", "callback (service name for ITextClassifierCallback)")
+	_ = cmd.MarkFlagRequired("callback")
 
 	return cmd
 }

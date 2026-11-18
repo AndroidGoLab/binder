@@ -118,7 +118,7 @@ func (p *NotificationListenerProxy) OnListenerConnected(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := update.MarshalParcel(_data); _err != nil {
+		if _err := update.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -127,7 +127,7 @@ func (p *NotificationListenerProxy) OnListenerConnected(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := update.MarshalParcel(_data); _err != nil {
+				if _err := update.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -149,6 +149,10 @@ func (p *NotificationListenerProxy) OnNotificationPosted(
 	update NotificationRankingUpdate,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorINotificationListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINotificationListener, MethodINotificationListenerOnNotificationPosted)
@@ -157,9 +161,11 @@ func (p *NotificationListenerProxy) OnNotificationPosted(
 		"Landroid/service/notification/NotificationRankingUpdate;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, notificationHolder.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(notificationHolder), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(1)
-		if _err := update.MarshalParcel(_data); _err != nil {
+		if _err := update.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -167,10 +173,12 @@ func (p *NotificationListenerProxy) OnNotificationPosted(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, notificationHolder.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(notificationHolder), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := update.MarshalParcel(_data); _err != nil {
+				if _err := update.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -226,6 +234,10 @@ func (p *NotificationListenerProxy) OnNotificationRemoved(
 	reason int32,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorINotificationListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINotificationListener, MethodINotificationListenerOnNotificationRemoved)
@@ -236,13 +248,15 @@ func (p *NotificationListenerProxy) OnNotificationRemoved(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, notificationHolder.AsBinder(), p.Remote.Transport())
-		_data.WriteInt32(1)
-		if _err := update.MarshalParcel(_data); _err != nil {
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(notificationHolder), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := stats.MarshalParcel(_data); _err != nil {
+		if _err := update.MarshalParcel(ctx, _data); _err != nil {
+			return _err
+		}
+		_data.WriteInt32(1)
+		if _err := stats.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(reason)
@@ -251,15 +265,17 @@ func (p *NotificationListenerProxy) OnNotificationRemoved(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, notificationHolder.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(notificationHolder), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := update.MarshalParcel(_data); _err != nil {
+				if _err := update.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
 				_data.WriteInt32(1)
-				if _err := stats.MarshalParcel(_data); _err != nil {
+				if _err := stats.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 3:
@@ -290,7 +306,7 @@ func (p *NotificationListenerProxy) OnNotificationRankingUpdate(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := update.MarshalParcel(_data); _err != nil {
+		if _err := update.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -299,7 +315,7 @@ func (p *NotificationListenerProxy) OnNotificationRankingUpdate(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := update.MarshalParcel(_data); _err != nil {
+				if _err := update.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -399,11 +415,11 @@ func (p *NotificationListenerProxy) OnNotificationChannelModification(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(pkgName)
 		_data.WriteInt32(1)
-		if _err := user.MarshalParcel(_data); _err != nil {
+		if _err := user.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := channel.MarshalParcel(_data); _err != nil {
+		if _err := channel.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(modificationType)
@@ -415,12 +431,12 @@ func (p *NotificationListenerProxy) OnNotificationChannelModification(
 				_data.WriteString16(pkgName)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := user.MarshalParcel(_data); _err != nil {
+				if _err := user.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
 				_data.WriteInt32(1)
-				if _err := channel.MarshalParcel(_data); _err != nil {
+				if _err := channel.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 3:
@@ -458,11 +474,11 @@ func (p *NotificationListenerProxy) OnNotificationChannelGroupModification(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(pkgName)
 		_data.WriteInt32(1)
-		if _err := user.MarshalParcel(_data); _err != nil {
+		if _err := user.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := group.MarshalParcel(_data); _err != nil {
+		if _err := group.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(modificationType)
@@ -474,12 +490,12 @@ func (p *NotificationListenerProxy) OnNotificationChannelGroupModification(
 				_data.WriteString16(pkgName)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := user.MarshalParcel(_data); _err != nil {
+				if _err := user.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
 				_data.WriteInt32(1)
-				if _err := group.MarshalParcel(_data); _err != nil {
+				if _err := group.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 3:
@@ -504,6 +520,10 @@ func (p *NotificationListenerProxy) OnNotificationEnqueuedWithChannel(
 	update NotificationRankingUpdate,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorINotificationListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINotificationListener, MethodINotificationListenerOnNotificationEnqueuedWithChannel)
@@ -513,13 +533,15 @@ func (p *NotificationListenerProxy) OnNotificationEnqueuedWithChannel(
 		"Landroid/service/notification/NotificationRankingUpdate;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, notificationHolder.AsBinder(), p.Remote.Transport())
-		_data.WriteInt32(1)
-		if _err := channel.MarshalParcel(_data); _err != nil {
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(notificationHolder), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := update.MarshalParcel(_data); _err != nil {
+		if _err := channel.MarshalParcel(ctx, _data); _err != nil {
+			return _err
+		}
+		_data.WriteInt32(1)
+		if _err := update.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -527,15 +549,17 @@ func (p *NotificationListenerProxy) OnNotificationEnqueuedWithChannel(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, notificationHolder.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(notificationHolder), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := channel.MarshalParcel(_data); _err != nil {
+				if _err := channel.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
 				_data.WriteInt32(1)
-				if _err := update.MarshalParcel(_data); _err != nil {
+				if _err := update.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -557,6 +581,10 @@ func (p *NotificationListenerProxy) OnNotificationSnoozedUntilContext(
 	snoozeCriterionId string,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorINotificationListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINotificationListener, MethodINotificationListenerOnNotificationSnoozedUntilContext)
@@ -565,14 +593,18 @@ func (p *NotificationListenerProxy) OnNotificationSnoozedUntilContext(
 		"Ljava/lang/String;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, notificationHolder.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(notificationHolder), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteString16(snoozeCriterionId)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, notificationHolder.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(notificationHolder), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteString16(snoozeCriterionId)
 			}
@@ -800,6 +832,10 @@ func (p *NotificationListenerProxy) OnSuggestedReplySent(
 	source int32,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorINotificationListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINotificationListener, MethodINotificationListenerOnSuggestedReplySent)
@@ -847,13 +883,13 @@ func (p *NotificationListenerProxy) OnActionClicked(
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINotificationListener, MethodINotificationListenerOnActionClicked)
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
-		"LNotification/Action;",
+		"Landroid/app/Notification$Action;",
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(key)
 		_data.WriteInt32(1)
-		if _err := action.MarshalParcel(_data); _err != nil {
+		if _err := action.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(source)
@@ -865,7 +901,7 @@ func (p *NotificationListenerProxy) OnActionClicked(
 				_data.WriteString16(key)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := action.MarshalParcel(_data); _err != nil {
+				if _err := action.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
@@ -949,11 +985,11 @@ func (p *NotificationListenerProxy) OnNotificationFeedbackReceived(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(key)
 		_data.WriteInt32(1)
-		if _err := update.MarshalParcel(_data); _err != nil {
+		if _err := update.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := feedback.MarshalParcel(_data); _err != nil {
+		if _err := feedback.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -964,12 +1000,12 @@ func (p *NotificationListenerProxy) OnNotificationFeedbackReceived(
 				_data.WriteString16(key)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := update.MarshalParcel(_data); _err != nil {
+				if _err := update.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
 				_data.WriteInt32(1)
-				if _err := feedback.MarshalParcel(_data); _err != nil {
+				if _err := feedback.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1026,11 +1062,13 @@ func (s *NotificationListenerStub) OnTransaction(
 	case TransactionINotificationListenerOnNotificationPosted:
 		var _arg_notificationHolder IStatusBarNotificationHolder
 		{
-			_notificationHolderHandle, _err := _data.ReadStrongBinder()
+			_notificationHolderBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_notificationHolder = NewStatusBarNotificationHolderProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _notificationHolderHandle))
+			if _notificationHolderBinder != nil {
+				_arg_notificationHolder = NewStatusBarNotificationHolderProxy(_notificationHolderBinder)
+			}
 		}
 		var _arg_update NotificationRankingUpdate
 		{
@@ -1056,11 +1094,13 @@ func (s *NotificationListenerStub) OnTransaction(
 	case TransactionINotificationListenerOnNotificationRemoved:
 		var _arg_notificationHolder IStatusBarNotificationHolder
 		{
-			_notificationHolderHandle, _err := _data.ReadStrongBinder()
+			_notificationHolderBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_notificationHolder = NewStatusBarNotificationHolderProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _notificationHolderHandle))
+			if _notificationHolderBinder != nil {
+				_arg_notificationHolder = NewStatusBarNotificationHolderProxy(_notificationHolderBinder)
+			}
 		}
 		var _arg_update NotificationRankingUpdate
 		{
@@ -1194,11 +1234,13 @@ func (s *NotificationListenerStub) OnTransaction(
 	case TransactionINotificationListenerOnNotificationEnqueuedWithChannel:
 		var _arg_notificationHolder IStatusBarNotificationHolder
 		{
-			_notificationHolderHandle, _err := _data.ReadStrongBinder()
+			_notificationHolderBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_notificationHolder = NewStatusBarNotificationHolderProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _notificationHolderHandle))
+			if _notificationHolderBinder != nil {
+				_arg_notificationHolder = NewStatusBarNotificationHolderProxy(_notificationHolderBinder)
+			}
 		}
 		var _arg_channel types.NotificationChannel
 		{
@@ -1229,11 +1271,13 @@ func (s *NotificationListenerStub) OnTransaction(
 	case TransactionINotificationListenerOnNotificationSnoozedUntilContext:
 		var _arg_notificationHolder IStatusBarNotificationHolder
 		{
-			_notificationHolderHandle, _err := _data.ReadStrongBinder()
+			_notificationHolderBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_notificationHolder = NewStatusBarNotificationHolderProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _notificationHolderHandle))
+			if _notificationHolderBinder != nil {
+				_arg_notificationHolder = NewStatusBarNotificationHolderProxy(_notificationHolderBinder)
+			}
 		}
 		_arg_snoozeCriterionId, _err := _data.ReadString16()
 		if _err != nil {

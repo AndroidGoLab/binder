@@ -1,6 +1,7 @@
 package job
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,9 +16,10 @@ type JobSnapshot struct {
 var _ parcel.Parcelable = (*JobSnapshot)(nil)
 
 func (s *JobSnapshot) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
-	if _err := s.Job.MarshalParcel(p); _err != nil {
+	if _err := s.Job.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(s.SatisfiedConstraints)

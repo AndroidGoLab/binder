@@ -1,6 +1,7 @@
 package occupant_awareness
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type PresenceDetection struct {
 var _ parcel.Parcelable = (*PresenceDetection)(nil)
 
 func (s *PresenceDetection) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

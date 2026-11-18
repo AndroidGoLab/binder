@@ -500,7 +500,7 @@ func newCmdAndroidServiceControlsIControlsSubscriber_OnNext() *cobra.Command {
 func newCmdAndroidServiceControlsIControlsSubscriber_OnError() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "on-error",
-		Short: "Call OnError(token binder.IBinder, s string)",
+		Short: "Call OnError(token binder.IBinder, s_ string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
 			ctx := context.Background()
 
@@ -532,12 +532,12 @@ func newCmdAndroidServiceControlsIControlsSubscriber_OnError() *cobra.Command {
 				return fmt.Errorf("resolving binder %q: %w", flagTokenName, err)
 			}
 
-			flagS, err := cmd.Flags().GetString("s")
+			flagS_, err := cmd.Flags().GetString("s_")
 			if err != nil {
-				return fmt.Errorf("reading flag s: %w", err)
+				return fmt.Errorf("reading flag s_: %w", err)
 			}
 
-			err = svcProxy.OnError(ctx, flagToken, flagS)
+			err = svcProxy.OnError(ctx, flagToken, flagS_)
 			if err != nil {
 				return err
 			}
@@ -552,8 +552,8 @@ func newCmdAndroidServiceControlsIControlsSubscriber_OnError() *cobra.Command {
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 	cmd.Flags().String("token", "", "token (service name)")
 	_ = cmd.MarkFlagRequired("token")
-	cmd.Flags().String("s", "", "s (string)")
-	_ = cmd.MarkFlagRequired("s")
+	cmd.Flags().String("s_", "", "s_ (string)")
+	_ = cmd.MarkFlagRequired("s_")
 
 	return cmd
 }

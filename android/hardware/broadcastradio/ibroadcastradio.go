@@ -127,6 +127,7 @@ func (p *BroadcastRadioProxy) GetProperties(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -178,6 +179,7 @@ func (p *BroadcastRadioProxy) GetAmFmRegionConfig(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -226,6 +228,7 @@ func (p *BroadcastRadioProxy) GetDabRegionConfig(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -234,6 +237,10 @@ func (p *BroadcastRadioProxy) SetTunerCallback(
 	callback ITunerCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIBroadcastRadio)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBroadcastRadio, MethodIBroadcastRadioSetTunerCallback)
@@ -241,13 +248,17 @@ func (p *BroadcastRadioProxy) SetTunerCallback(
 		"Landroid/hardware/broadcastradio/ITunerCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -262,6 +273,11 @@ func (p *BroadcastRadioProxy) SetTunerCallback(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -308,7 +324,7 @@ func (p *BroadcastRadioProxy) Tune(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := program.MarshalParcel(_data); _err != nil {
+		if _err := program.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -317,7 +333,7 @@ func (p *BroadcastRadioProxy) Tune(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := program.MarshalParcel(_data); _err != nil {
+				if _err := program.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -467,7 +483,7 @@ func (p *BroadcastRadioProxy) StartProgramListUpdates(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := filter.MarshalParcel(_data); _err != nil {
+		if _err := filter.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -476,7 +492,7 @@ func (p *BroadcastRadioProxy) StartProgramListUpdates(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := filter.MarshalParcel(_data); _err != nil {
+				if _err := filter.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -569,6 +585,7 @@ func (p *BroadcastRadioProxy) IsConfigFlagSet(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -637,7 +654,7 @@ func (p *BroadcastRadioProxy) SetParameters(
 			_data.WriteInt32(int32(len(parameters)))
 			for _, _item := range parameters {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -653,7 +670,7 @@ func (p *BroadcastRadioProxy) SetParameters(
 					_data.WriteInt32(int32(len(parameters)))
 					for _, _item := range parameters {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _result, _err
 						}
 					}
@@ -699,6 +716,7 @@ func (p *BroadcastRadioProxy) SetParameters(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -777,6 +795,7 @@ func (p *BroadcastRadioProxy) GetParameters(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -823,6 +842,7 @@ func (p *BroadcastRadioProxy) GetImage(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -833,6 +853,10 @@ func (p *BroadcastRadioProxy) RegisterAnnouncementListener(
 ) (ICloseHandle, error) {
 	var _result ICloseHandle
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIBroadcastRadio)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBroadcastRadio, MethodIBroadcastRadioRegisterAnnouncementListener)
@@ -841,7 +865,9 @@ func (p *BroadcastRadioProxy) RegisterAnnouncementListener(
 		"[B",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 		if enabled == nil {
 			_data.WriteInt32(-1)
 		} else {
@@ -855,7 +881,9 @@ func (p *BroadcastRadioProxy) RegisterAnnouncementListener(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			case 1:
 				if enabled == nil {
 					_data.WriteInt32(-1)
@@ -879,16 +907,24 @@ func (p *BroadcastRadioProxy) RegisterAnnouncementListener(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
 
-	_handle, _err := _reply.ReadStrongBinder()
+	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
 		return _result, _err
 	}
-	_result = NewCloseHandleProxy(binder.NewProxyBinder(p.Remote.Transport(), p.Remote.Identity(), _handle))
+	if _binder != nil {
+		_result = NewCloseHandleProxy(_binder)
+	}
+
 	return _result, nil
 }
 
@@ -924,7 +960,7 @@ func (s *BroadcastRadioStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -941,7 +977,7 @@ func (s *BroadcastRadioStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -959,7 +995,7 @@ func (s *BroadcastRadioStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -968,19 +1004,32 @@ func (s *BroadcastRadioStub) OnTransaction(
 	case TransactionIBroadcastRadioSetTunerCallback:
 		var _arg_callback ITunerCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewTunerCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewTunerCallbackProxy(_callbackBinder)
+			}
 		}
 		_err := s.Impl.SetTunerCallback(ctx, _arg_callback)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIBroadcastRadioUnsetTunerCallback:
 		_err := s.Impl.UnsetTunerCallback(ctx)
@@ -1149,7 +1198,7 @@ func (s *BroadcastRadioStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -1188,7 +1237,7 @@ func (s *BroadcastRadioStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -1211,11 +1260,13 @@ func (s *BroadcastRadioStub) OnTransaction(
 	case TransactionIBroadcastRadioRegisterAnnouncementListener:
 		var _arg_listener IAnnouncementListener
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = NewAnnouncementListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = NewAnnouncementListenerProxy(_listenerBinder)
+			}
 		}
 		var _arg_enabled []AnnouncementType
 		{
@@ -1239,12 +1290,25 @@ func (s *BroadcastRadioStub) OnTransaction(
 		}
 		_result, _err := s.Impl.RegisterAnnouncementListener(ctx, _arg_listener, _arg_enabled)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		binder.WriteBinderToParcel(ctx, _reply, _result.AsBinder(), s.Transport)
+		if _err := binder.WriteBinderToParcel(ctx, _reply, binder.InterfaceBinder(_result), s.Transport); _err != nil {
+			return nil, _err
+		}
+		_replyOwned = false
 		return _reply, nil
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

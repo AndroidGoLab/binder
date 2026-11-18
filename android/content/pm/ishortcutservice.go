@@ -130,7 +130,7 @@ func (p *ShortcutServiceProxy) SetDynamicShortcuts(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(1)
-		if _err := shortcutInfoList.MarshalParcel(_data); _err != nil {
+		if _err := shortcutInfoList.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(_identity.UserID)
@@ -142,7 +142,7 @@ func (p *ShortcutServiceProxy) SetDynamicShortcuts(
 				_data.WriteString16(packageName)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := shortcutInfoList.MarshalParcel(_data); _err != nil {
+				if _err := shortcutInfoList.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 2:
@@ -170,6 +170,7 @@ func (p *ShortcutServiceProxy) SetDynamicShortcuts(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -192,7 +193,7 @@ func (p *ShortcutServiceProxy) AddDynamicShortcuts(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(1)
-		if _err := shortcutInfoList.MarshalParcel(_data); _err != nil {
+		if _err := shortcutInfoList.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(_identity.UserID)
@@ -204,7 +205,7 @@ func (p *ShortcutServiceProxy) AddDynamicShortcuts(
 				_data.WriteString16(packageName)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := shortcutInfoList.MarshalParcel(_data); _err != nil {
+				if _err := shortcutInfoList.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 2:
@@ -232,6 +233,7 @@ func (p *ShortcutServiceProxy) AddDynamicShortcuts(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -365,7 +367,7 @@ func (p *ShortcutServiceProxy) UpdateShortcuts(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(1)
-		if _err := shortcuts.MarshalParcel(_data); _err != nil {
+		if _err := shortcuts.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(_identity.UserID)
@@ -377,7 +379,7 @@ func (p *ShortcutServiceProxy) UpdateShortcuts(
 				_data.WriteString16(packageName)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := shortcuts.MarshalParcel(_data); _err != nil {
+				if _err := shortcuts.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 2:
@@ -405,6 +407,7 @@ func (p *ShortcutServiceProxy) UpdateShortcuts(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -417,6 +420,10 @@ func (p *ShortcutServiceProxy) RequestPinShortcut(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIShortcutService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIShortcutService, MethodIShortcutServiceRequestPinShortcut)
@@ -430,16 +437,16 @@ func (p *ShortcutServiceProxy) RequestPinShortcut(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(1)
-		if _err := shortcut.MarshalParcel(_data); _err != nil {
+		if _err := shortcut.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := resultIntent.MarshalParcel(_data); _err != nil {
+		if _err := resultIntent.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt32(1)
-		if _err := ret.MarshalParcel(_data); _err != nil {
+		if _err := ret.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -450,19 +457,19 @@ func (p *ShortcutServiceProxy) RequestPinShortcut(
 				_data.WriteString16(packageName)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := shortcut.MarshalParcel(_data); _err != nil {
+				if _err := shortcut.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
 				_data.WriteInt32(1)
-				if _err := resultIntent.MarshalParcel(_data); _err != nil {
+				if _err := resultIntent.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 3:
 				_data.WriteInt32(_identity.UserID)
 			case 4:
 				_data.WriteInt32(1)
-				if _err := ret.MarshalParcel(_data); _err != nil {
+				if _err := ret.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -479,6 +486,11 @@ func (p *ShortcutServiceProxy) RequestPinShortcut(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -495,6 +507,10 @@ func (p *ShortcutServiceProxy) CreateShortcutResultIntent(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIShortcutService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIShortcutService, MethodIShortcutServiceCreateShortcutResultIntent)
@@ -507,12 +523,12 @@ func (p *ShortcutServiceProxy) CreateShortcutResultIntent(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(1)
-		if _err := shortcut.MarshalParcel(_data); _err != nil {
+		if _err := shortcut.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt32(1)
-		if _err := ret.MarshalParcel(_data); _err != nil {
+		if _err := ret.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -523,14 +539,14 @@ func (p *ShortcutServiceProxy) CreateShortcutResultIntent(
 				_data.WriteString16(packageName)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := shortcut.MarshalParcel(_data); _err != nil {
+				if _err := shortcut.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
 				_data.WriteInt32(_identity.UserID)
 			case 3:
 				_data.WriteInt32(1)
-				if _err := ret.MarshalParcel(_data); _err != nil {
+				if _err := ret.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -547,6 +563,11 @@ func (p *ShortcutServiceProxy) CreateShortcutResultIntent(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -564,6 +585,10 @@ func (p *ShortcutServiceProxy) DisableShortcuts(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIShortcutService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIShortcutService, MethodIShortcutServiceDisableShortcuts)
@@ -622,6 +647,11 @@ func (p *ShortcutServiceProxy) DisableShortcuts(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -743,6 +773,7 @@ func (p *ShortcutServiceProxy) GetMaxShortcutCountPerActivity(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -794,6 +825,7 @@ func (p *ShortcutServiceProxy) GetRemainingCallCount(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -845,6 +877,7 @@ func (p *ShortcutServiceProxy) GetRateLimitResetTime(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -896,6 +929,7 @@ func (p *ShortcutServiceProxy) GetIconMaxDimensions(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1055,6 +1089,7 @@ func (p *ShortcutServiceProxy) GetBackupPayload(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1152,6 +1187,7 @@ func (p *ShortcutServiceProxy) IsRequestPinItemSupported(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1174,7 +1210,7 @@ func (p *ShortcutServiceProxy) GetShareTargets(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(1)
-		if _err := filter.MarshalParcel(_data); _err != nil {
+		if _err := filter.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(_identity.UserID)
@@ -1186,7 +1222,7 @@ func (p *ShortcutServiceProxy) GetShareTargets(
 				_data.WriteString16(packageName)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := filter.MarshalParcel(_data); _err != nil {
+				if _err := filter.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 2:
@@ -1219,6 +1255,7 @@ func (p *ShortcutServiceProxy) GetShareTargets(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1275,6 +1312,7 @@ func (p *ShortcutServiceProxy) HasShareTargets(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1401,6 +1439,7 @@ func (p *ShortcutServiceProxy) GetShortcuts(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1422,7 +1461,7 @@ func (p *ShortcutServiceProxy) PushDynamicShortcut(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(1)
-		if _err := shortcut.MarshalParcel(_data); _err != nil {
+		if _err := shortcut.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(_identity.UserID)
@@ -1434,7 +1473,7 @@ func (p *ShortcutServiceProxy) PushDynamicShortcut(
 				_data.WriteString16(packageName)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := shortcut.MarshalParcel(_data); _err != nil {
+				if _err := shortcut.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
@@ -1668,11 +1707,22 @@ func (s *ShortcutServiceStub) OnTransaction(
 		}
 		_err = s.Impl.RequestPinShortcut(ctx, _arg_packageName, _arg_shortcut, _arg_resultIntent, _arg_ret)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIShortcutServiceCreateShortcutResultIntent:
 		_arg_packageName, _err := _data.ReadString16()
@@ -1708,11 +1758,22 @@ func (s *ShortcutServiceStub) OnTransaction(
 		}
 		_err = s.Impl.CreateShortcutResultIntent(ctx, _arg_packageName, _arg_shortcut, _arg_ret)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIShortcutServiceDisableShortcuts:
 		_arg_packageName, _err := _data.ReadString16()
@@ -1751,11 +1812,22 @@ func (s *ShortcutServiceStub) OnTransaction(
 		}
 		_err = s.Impl.DisableShortcuts(ctx, _arg_packageName, _arg_shortcutIds, _arg_disabledMessage, _arg_disabledMessageResId)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIShortcutServiceEnableShortcuts:
 		_arg_packageName, _err := _data.ReadString16()
@@ -1980,7 +2052,7 @@ func (s *ShortcutServiceStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -2060,7 +2132,7 @@ func (s *ShortcutServiceStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil

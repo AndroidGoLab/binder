@@ -110,7 +110,7 @@ func (p *OptionsListenerProxy) ServiceAvailable(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := statusCode.MarshalParcel(_data); _err != nil {
+		if _err := statusCode.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -119,7 +119,7 @@ func (p *OptionsListenerProxy) ServiceAvailable(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := statusCode.MarshalParcel(_data); _err != nil {
+				if _err := statusCode.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -157,7 +157,7 @@ func (p *OptionsListenerProxy) ServiceUnavailable(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := statusCode.MarshalParcel(_data); _err != nil {
+		if _err := statusCode.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -166,7 +166,7 @@ func (p *OptionsListenerProxy) ServiceUnavailable(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := statusCode.MarshalParcel(_data); _err != nil {
+				if _err := statusCode.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -209,11 +209,11 @@ func (p *OptionsListenerProxy) SipResponseReceived(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(uri)
 		_data.WriteInt32(1)
-		if _err := sipResponse.MarshalParcel(_data); _err != nil {
+		if _err := sipResponse.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := capInfo.MarshalParcel(_data); _err != nil {
+		if _err := capInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -224,12 +224,12 @@ func (p *OptionsListenerProxy) SipResponseReceived(
 				_data.WriteString16(uri)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := sipResponse.MarshalParcel(_data); _err != nil {
+				if _err := sipResponse.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
 				_data.WriteInt32(1)
-				if _err := capInfo.MarshalParcel(_data); _err != nil {
+				if _err := capInfo.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -267,7 +267,7 @@ func (p *OptionsListenerProxy) CmdStatus(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := cmdStatus.MarshalParcel(_data); _err != nil {
+		if _err := cmdStatus.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -276,7 +276,7 @@ func (p *OptionsListenerProxy) CmdStatus(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := cmdStatus.MarshalParcel(_data); _err != nil {
+				if _err := cmdStatus.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -319,7 +319,7 @@ func (p *OptionsListenerProxy) IncomingOptions(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(uri)
 		_data.WriteInt32(1)
-		if _err := capInfo.MarshalParcel(_data); _err != nil {
+		if _err := capInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(tID)
@@ -331,7 +331,7 @@ func (p *OptionsListenerProxy) IncomingOptions(
 				_data.WriteString16(uri)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := capInfo.MarshalParcel(_data); _err != nil {
+				if _err := capInfo.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:

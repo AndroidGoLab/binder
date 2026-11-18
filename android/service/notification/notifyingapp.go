@@ -1,6 +1,7 @@
 package notification
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,6 +16,7 @@ type NotifyingApp struct {
 var _ parcel.Parcelable = (*NotifyingApp)(nil)
 
 func (s *NotifyingApp) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.UserId)

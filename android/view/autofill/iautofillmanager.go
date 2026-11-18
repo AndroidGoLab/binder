@@ -119,6 +119,10 @@ func (p *AutoFillManagerProxy) AddClient(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAutoFillManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAutoFillManager, MethodIAutoFillManagerAddClient)
@@ -129,28 +133,36 @@ func (p *AutoFillManagerProxy) AddClient(
 		"Lcom/android/internal/os/IResultReceiver;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, client.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(1)
-		if _err := componentName.MarshalParcel(_data); _err != nil {
+		if _err := componentName.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(_identity.UserID)
-		binder.WriteBinderToParcel(ctx, _data, result.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(result), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, client.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := componentName.MarshalParcel(_data); _err != nil {
+				if _err := componentName.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
 				_data.WriteInt32(_identity.UserID)
 			case 3:
-				binder.WriteBinderToParcel(ctx, _data, result.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(result), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -170,6 +182,10 @@ func (p *AutoFillManagerProxy) RemoveClient(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAutoFillManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAutoFillManager, MethodIAutoFillManagerRemoveClient)
@@ -178,14 +194,18 @@ func (p *AutoFillManagerProxy) RemoveClient(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, client.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, client.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(client), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(_identity.UserID)
 			}
@@ -216,6 +236,10 @@ func (p *AutoFillManagerProxy) StartSession(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAutoFillManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAutoFillManager, MethodIAutoFillManagerStartSession)
@@ -233,50 +257,60 @@ func (p *AutoFillManagerProxy) StartSession(
 		"Lcom/android/internal/os/IResultReceiver;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, activityToken, p.Remote.Transport())
-		binder.WriteBinderToParcel(ctx, _data, appCallback, p.Remote.Transport())
-		_data.WriteInt32(1)
-		if _err := autoFillId.MarshalParcel(_data); _err != nil {
+		if _err := binder.WriteBinderToParcel(ctx, _data, activityToken, p.Remote.Transport()); _err != nil {
+			return _err
+		}
+		if _err := binder.WriteBinderToParcel(ctx, _data, appCallback, p.Remote.Transport()); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := bounds.MarshalParcel(_data); _err != nil {
+		if _err := autoFillId.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := value.MarshalParcel(_data); _err != nil {
+		if _err := bounds.MarshalParcel(ctx, _data); _err != nil {
+			return _err
+		}
+		_data.WriteInt32(1)
+		if _err := value.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteBool(hasCallback)
 		_data.WriteInt32(flags)
 		_data.WriteInt32(1)
-		if _err := componentName.MarshalParcel(_data); _err != nil {
+		if _err := componentName.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteBool(compatMode)
-		binder.WriteBinderToParcel(ctx, _data, result.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(result), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, activityToken, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, activityToken, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, appCallback, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, appCallback, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 2:
 				_data.WriteInt32(1)
-				if _err := autoFillId.MarshalParcel(_data); _err != nil {
+				if _err := autoFillId.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 3:
 				_data.WriteInt32(1)
-				if _err := bounds.MarshalParcel(_data); _err != nil {
+				if _err := bounds.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 4:
 				_data.WriteInt32(1)
-				if _err := value.MarshalParcel(_data); _err != nil {
+				if _err := value.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 5:
@@ -287,13 +321,15 @@ func (p *AutoFillManagerProxy) StartSession(
 				_data.WriteInt32(flags)
 			case 8:
 				_data.WriteInt32(1)
-				if _err := componentName.MarshalParcel(_data); _err != nil {
+				if _err := componentName.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 9:
 				_data.WriteBool(compatMode)
 			case 10:
-				binder.WriteBinderToParcel(ctx, _data, result.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(result), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -312,6 +348,10 @@ func (p *AutoFillManagerProxy) GetFillEventHistory(
 	result os.IResultReceiver,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAutoFillManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAutoFillManager, MethodIAutoFillManagerGetFillEventHistory)
@@ -319,13 +359,17 @@ func (p *AutoFillManagerProxy) GetFillEventHistory(
 		"Lcom/android/internal/os/IResultReceiver;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, result.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(result), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, result.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(result), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -347,6 +391,10 @@ func (p *AutoFillManagerProxy) RestoreSession(
 	result os.IResultReceiver,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAutoFillManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAutoFillManager, MethodIAutoFillManagerRestoreSession)
@@ -358,9 +406,15 @@ func (p *AutoFillManagerProxy) RestoreSession(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(sessionId)
-		binder.WriteBinderToParcel(ctx, _data, activityToken, p.Remote.Transport())
-		binder.WriteBinderToParcel(ctx, _data, appCallback, p.Remote.Transport())
-		binder.WriteBinderToParcel(ctx, _data, result.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, activityToken, p.Remote.Transport()); _err != nil {
+			return _err
+		}
+		if _err := binder.WriteBinderToParcel(ctx, _data, appCallback, p.Remote.Transport()); _err != nil {
+			return _err
+		}
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(result), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -368,11 +422,17 @@ func (p *AutoFillManagerProxy) RestoreSession(
 			case 0:
 				_data.WriteInt32(sessionId)
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, activityToken, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, activityToken, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 2:
-				binder.WriteBinderToParcel(ctx, _data, appCallback, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, appCallback, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 3:
-				binder.WriteBinderToParcel(ctx, _data, result.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(result), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -412,15 +472,15 @@ func (p *AutoFillManagerProxy) UpdateSession(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(sessionId)
 		_data.WriteInt32(1)
-		if _err := id.MarshalParcel(_data); _err != nil {
+		if _err := id.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := bounds.MarshalParcel(_data); _err != nil {
+		if _err := bounds.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := value.MarshalParcel(_data); _err != nil {
+		if _err := value.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(action)
@@ -434,17 +494,17 @@ func (p *AutoFillManagerProxy) UpdateSession(
 				_data.WriteInt32(sessionId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := id.MarshalParcel(_data); _err != nil {
+				if _err := id.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
 				_data.WriteInt32(1)
-				if _err := bounds.MarshalParcel(_data); _err != nil {
+				if _err := bounds.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 3:
 				_data.WriteInt32(1)
-				if _err := value.MarshalParcel(_data); _err != nil {
+				if _err := value.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 4:
@@ -489,7 +549,7 @@ func (p *AutoFillManagerProxy) SetAutofillFailure(
 			_data.WriteInt32(int32(len(ids)))
 			for _, _item := range ids {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -508,7 +568,7 @@ func (p *AutoFillManagerProxy) SetAutofillFailure(
 					_data.WriteInt32(int32(len(ids)))
 					for _, _item := range ids {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -626,7 +686,7 @@ func (p *AutoFillManagerProxy) SetAuthenticationResult(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := data.MarshalParcel(_data); _err != nil {
+		if _err := data.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(sessionId)
@@ -638,7 +698,7 @@ func (p *AutoFillManagerProxy) SetAuthenticationResult(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := data.MarshalParcel(_data); _err != nil {
+				if _err := data.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -740,6 +800,10 @@ func (p *AutoFillManagerProxy) IsServiceSupported(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAutoFillManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAutoFillManager, MethodIAutoFillManagerIsServiceSupported)
@@ -749,7 +813,9 @@ func (p *AutoFillManagerProxy) IsServiceSupported(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
-		binder.WriteBinderToParcel(ctx, _data, result.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(result), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -757,7 +823,9 @@ func (p *AutoFillManagerProxy) IsServiceSupported(
 			case 0:
 				_data.WriteInt32(_identity.UserID)
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, result.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(result), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -778,6 +846,10 @@ func (p *AutoFillManagerProxy) IsServiceEnabled(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAutoFillManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAutoFillManager, MethodIAutoFillManagerIsServiceEnabled)
@@ -789,7 +861,9 @@ func (p *AutoFillManagerProxy) IsServiceEnabled(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteString16(packageName)
-		binder.WriteBinderToParcel(ctx, _data, result.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(result), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -799,7 +873,9 @@ func (p *AutoFillManagerProxy) IsServiceEnabled(
 			case 1:
 				_data.WriteString16(packageName)
 			case 2:
-				binder.WriteBinderToParcel(ctx, _data, result.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(result), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -819,6 +895,10 @@ func (p *AutoFillManagerProxy) OnPendingSaveUi(
 	token binder.IBinder,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAutoFillManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAutoFillManager, MethodIAutoFillManagerOnPendingSaveUi)
@@ -828,7 +908,9 @@ func (p *AutoFillManagerProxy) OnPendingSaveUi(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(operation)
-		binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -836,7 +918,9 @@ func (p *AutoFillManagerProxy) OnPendingSaveUi(
 			case 0:
 				_data.WriteInt32(operation)
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -855,6 +939,10 @@ func (p *AutoFillManagerProxy) GetUserData(
 	result os.IResultReceiver,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAutoFillManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAutoFillManager, MethodIAutoFillManagerGetUserData)
@@ -862,13 +950,17 @@ func (p *AutoFillManagerProxy) GetUserData(
 		"Lcom/android/internal/os/IResultReceiver;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, result.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(result), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, result.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(result), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -887,6 +979,10 @@ func (p *AutoFillManagerProxy) GetUserDataId(
 	result os.IResultReceiver,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAutoFillManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAutoFillManager, MethodIAutoFillManagerGetUserDataId)
@@ -894,13 +990,17 @@ func (p *AutoFillManagerProxy) GetUserDataId(
 		"Lcom/android/internal/os/IResultReceiver;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, result.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(result), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, result.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(result), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -927,7 +1027,7 @@ func (p *AutoFillManagerProxy) SetUserData(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := userData.MarshalParcel(_data); _err != nil {
+		if _err := userData.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -936,7 +1036,7 @@ func (p *AutoFillManagerProxy) SetUserData(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := userData.MarshalParcel(_data); _err != nil {
+				if _err := userData.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -957,6 +1057,10 @@ func (p *AutoFillManagerProxy) IsFieldClassificationEnabled(
 	result os.IResultReceiver,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAutoFillManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAutoFillManager, MethodIAutoFillManagerIsFieldClassificationEnabled)
@@ -964,13 +1068,17 @@ func (p *AutoFillManagerProxy) IsFieldClassificationEnabled(
 		"Lcom/android/internal/os/IResultReceiver;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, result.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(result), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, result.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(result), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -989,6 +1097,10 @@ func (p *AutoFillManagerProxy) GetAutofillServiceComponentName(
 	result os.IResultReceiver,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAutoFillManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAutoFillManager, MethodIAutoFillManagerGetAutofillServiceComponentName)
@@ -996,13 +1108,17 @@ func (p *AutoFillManagerProxy) GetAutofillServiceComponentName(
 		"Lcom/android/internal/os/IResultReceiver;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, result.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(result), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, result.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(result), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -1021,6 +1137,10 @@ func (p *AutoFillManagerProxy) GetAvailableFieldClassificationAlgorithms(
 	result os.IResultReceiver,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAutoFillManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAutoFillManager, MethodIAutoFillManagerGetAvailableFieldClassificationAlgorithms)
@@ -1028,13 +1148,17 @@ func (p *AutoFillManagerProxy) GetAvailableFieldClassificationAlgorithms(
 		"Lcom/android/internal/os/IResultReceiver;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, result.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(result), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, result.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(result), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -1053,6 +1177,10 @@ func (p *AutoFillManagerProxy) GetDefaultFieldClassificationAlgorithm(
 	result os.IResultReceiver,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAutoFillManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAutoFillManager, MethodIAutoFillManagerGetDefaultFieldClassificationAlgorithm)
@@ -1060,13 +1188,17 @@ func (p *AutoFillManagerProxy) GetDefaultFieldClassificationAlgorithm(
 		"Lcom/android/internal/os/IResultReceiver;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, result.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(result), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, result.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(result), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -1087,6 +1219,10 @@ func (p *AutoFillManagerProxy) SetAugmentedAutofillWhitelist(
 	result os.IResultReceiver,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAutoFillManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAutoFillManager, MethodIAutoFillManagerSetAugmentedAutofillWhitelist)
@@ -1110,12 +1246,14 @@ func (p *AutoFillManagerProxy) SetAugmentedAutofillWhitelist(
 			_data.WriteInt32(int32(len(activities)))
 			for _, _item := range activities {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
 		}
-		binder.WriteBinderToParcel(ctx, _data, result.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(result), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -1136,13 +1274,15 @@ func (p *AutoFillManagerProxy) SetAugmentedAutofillWhitelist(
 					_data.WriteInt32(int32(len(activities)))
 					for _, _item := range activities {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
 				}
 			case 2:
-				binder.WriteBinderToParcel(ctx, _data, result.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(result), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -1182,11 +1322,13 @@ func (s *AutoFillManagerStub) OnTransaction(
 	case TransactionIAutoFillManagerAddClient:
 		var _arg_client IAutoFillManagerClient
 		{
-			_clientHandle, _err := _data.ReadStrongBinder()
+			_clientBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_client = NewAutoFillManagerClientProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _clientHandle))
+			if _clientBinder != nil {
+				_arg_client = NewAutoFillManagerClientProxy(_clientBinder)
+			}
 		}
 		var _arg_componentName content.ComponentName
 		{
@@ -1205,22 +1347,26 @@ func (s *AutoFillManagerStub) OnTransaction(
 		}
 		var _arg_result os.IResultReceiver
 		{
-			_resultHandle, _err := _data.ReadStrongBinder()
+			_resultBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_result = os.NewResultReceiverProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _resultHandle))
+			if _resultBinder != nil {
+				_arg_result = os.NewResultReceiverProxy(_resultBinder)
+			}
 		}
 		_err := s.Impl.AddClient(ctx, _arg_client, _arg_componentName, _arg_result)
 		return nil, _err
 	case TransactionIAutoFillManagerRemoveClient:
 		var _arg_client IAutoFillManagerClient
 		{
-			_clientHandle, _err := _data.ReadStrongBinder()
+			_clientBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_client = NewAutoFillManagerClientProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _clientHandle))
+			if _clientBinder != nil {
+				_arg_client = NewAutoFillManagerClientProxy(_clientBinder)
+			}
 		}
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
@@ -1230,19 +1376,19 @@ func (s *AutoFillManagerStub) OnTransaction(
 	case TransactionIAutoFillManagerStartSession:
 		var _arg_activityToken binder.IBinder
 		{
-			_activityTokenHandle, _err := _data.ReadStrongBinder()
+			_activityTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_activityToken = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _activityTokenHandle)
+			_arg_activityToken = _activityTokenBinder
 		}
 		var _arg_appCallback binder.IBinder
 		{
-			_appCallbackHandle, _err := _data.ReadStrongBinder()
+			_appCallbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_appCallback = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _appCallbackHandle)
+			_arg_appCallback = _appCallbackBinder
 		}
 		var _arg_autoFillId AutofillId
 		{
@@ -1309,22 +1455,26 @@ func (s *AutoFillManagerStub) OnTransaction(
 		}
 		var _arg_result os.IResultReceiver
 		{
-			_resultHandle, _err := _data.ReadStrongBinder()
+			_resultBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_result = os.NewResultReceiverProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _resultHandle))
+			if _resultBinder != nil {
+				_arg_result = os.NewResultReceiverProxy(_resultBinder)
+			}
 		}
 		_err = s.Impl.StartSession(ctx, _arg_activityToken, _arg_appCallback, _arg_autoFillId, _arg_bounds, _arg_value, _arg_hasCallback, _arg_flags, _arg_componentName, _arg_compatMode, _arg_result)
 		return nil, _err
 	case TransactionIAutoFillManagerGetFillEventHistory:
 		var _arg_result os.IResultReceiver
 		{
-			_resultHandle, _err := _data.ReadStrongBinder()
+			_resultBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_result = os.NewResultReceiverProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _resultHandle))
+			if _resultBinder != nil {
+				_arg_result = os.NewResultReceiverProxy(_resultBinder)
+			}
 		}
 		_err := s.Impl.GetFillEventHistory(ctx, _arg_result)
 		return nil, _err
@@ -1335,27 +1485,29 @@ func (s *AutoFillManagerStub) OnTransaction(
 		}
 		var _arg_activityToken binder.IBinder
 		{
-			_activityTokenHandle, _err := _data.ReadStrongBinder()
+			_activityTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_activityToken = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _activityTokenHandle)
+			_arg_activityToken = _activityTokenBinder
 		}
 		var _arg_appCallback binder.IBinder
 		{
-			_appCallbackHandle, _err := _data.ReadStrongBinder()
+			_appCallbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_appCallback = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _appCallbackHandle)
+			_arg_appCallback = _appCallbackBinder
 		}
 		var _arg_result os.IResultReceiver
 		{
-			_resultHandle, _err := _data.ReadStrongBinder()
+			_resultBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_result = os.NewResultReceiverProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _resultHandle))
+			if _resultBinder != nil {
+				_arg_result = os.NewResultReceiverProxy(_resultBinder)
+			}
 		}
 		_err = s.Impl.RestoreSession(ctx, _arg_sessionId, _arg_activityToken, _arg_appCallback, _arg_result)
 		return nil, _err
@@ -1520,11 +1672,13 @@ func (s *AutoFillManagerStub) OnTransaction(
 		}
 		var _arg_result os.IResultReceiver
 		{
-			_resultHandle, _err := _data.ReadStrongBinder()
+			_resultBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_result = os.NewResultReceiverProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _resultHandle))
+			if _resultBinder != nil {
+				_arg_result = os.NewResultReceiverProxy(_resultBinder)
+			}
 		}
 		_err := s.Impl.IsServiceSupported(ctx, _arg_result)
 		return nil, _err
@@ -1538,11 +1692,13 @@ func (s *AutoFillManagerStub) OnTransaction(
 		}
 		var _arg_result os.IResultReceiver
 		{
-			_resultHandle, _err := _data.ReadStrongBinder()
+			_resultBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_result = os.NewResultReceiverProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _resultHandle))
+			if _resultBinder != nil {
+				_arg_result = os.NewResultReceiverProxy(_resultBinder)
+			}
 		}
 		_err = s.Impl.IsServiceEnabled(ctx, _arg_packageName, _arg_result)
 		return nil, _err
@@ -1553,33 +1709,37 @@ func (s *AutoFillManagerStub) OnTransaction(
 		}
 		var _arg_token binder.IBinder
 		{
-			_tokenHandle, _err := _data.ReadStrongBinder()
+			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_token = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _tokenHandle)
+			_arg_token = _tokenBinder
 		}
 		_err = s.Impl.OnPendingSaveUi(ctx, _arg_operation, _arg_token)
 		return nil, _err
 	case TransactionIAutoFillManagerGetUserData:
 		var _arg_result os.IResultReceiver
 		{
-			_resultHandle, _err := _data.ReadStrongBinder()
+			_resultBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_result = os.NewResultReceiverProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _resultHandle))
+			if _resultBinder != nil {
+				_arg_result = os.NewResultReceiverProxy(_resultBinder)
+			}
 		}
 		_err := s.Impl.GetUserData(ctx, _arg_result)
 		return nil, _err
 	case TransactionIAutoFillManagerGetUserDataId:
 		var _arg_result os.IResultReceiver
 		{
-			_resultHandle, _err := _data.ReadStrongBinder()
+			_resultBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_result = os.NewResultReceiverProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _resultHandle))
+			if _resultBinder != nil {
+				_arg_result = os.NewResultReceiverProxy(_resultBinder)
+			}
 		}
 		_err := s.Impl.GetUserDataId(ctx, _arg_result)
 		return nil, _err
@@ -1601,44 +1761,52 @@ func (s *AutoFillManagerStub) OnTransaction(
 	case TransactionIAutoFillManagerIsFieldClassificationEnabled:
 		var _arg_result os.IResultReceiver
 		{
-			_resultHandle, _err := _data.ReadStrongBinder()
+			_resultBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_result = os.NewResultReceiverProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _resultHandle))
+			if _resultBinder != nil {
+				_arg_result = os.NewResultReceiverProxy(_resultBinder)
+			}
 		}
 		_err := s.Impl.IsFieldClassificationEnabled(ctx, _arg_result)
 		return nil, _err
 	case TransactionIAutoFillManagerGetAutofillServiceComponentName:
 		var _arg_result os.IResultReceiver
 		{
-			_resultHandle, _err := _data.ReadStrongBinder()
+			_resultBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_result = os.NewResultReceiverProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _resultHandle))
+			if _resultBinder != nil {
+				_arg_result = os.NewResultReceiverProxy(_resultBinder)
+			}
 		}
 		_err := s.Impl.GetAutofillServiceComponentName(ctx, _arg_result)
 		return nil, _err
 	case TransactionIAutoFillManagerGetAvailableFieldClassificationAlgorithms:
 		var _arg_result os.IResultReceiver
 		{
-			_resultHandle, _err := _data.ReadStrongBinder()
+			_resultBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_result = os.NewResultReceiverProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _resultHandle))
+			if _resultBinder != nil {
+				_arg_result = os.NewResultReceiverProxy(_resultBinder)
+			}
 		}
 		_err := s.Impl.GetAvailableFieldClassificationAlgorithms(ctx, _arg_result)
 		return nil, _err
 	case TransactionIAutoFillManagerGetDefaultFieldClassificationAlgorithm:
 		var _arg_result os.IResultReceiver
 		{
-			_resultHandle, _err := _data.ReadStrongBinder()
+			_resultBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_result = os.NewResultReceiverProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _resultHandle))
+			if _resultBinder != nil {
+				_arg_result = os.NewResultReceiverProxy(_resultBinder)
+			}
 		}
 		_err := s.Impl.GetDefaultFieldClassificationAlgorithm(ctx, _arg_result)
 		return nil, _err
@@ -1685,11 +1853,13 @@ func (s *AutoFillManagerStub) OnTransaction(
 		}
 		var _arg_result os.IResultReceiver
 		{
-			_resultHandle, _err := _data.ReadStrongBinder()
+			_resultBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_result = os.NewResultReceiverProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _resultHandle))
+			if _resultBinder != nil {
+				_arg_result = os.NewResultReceiverProxy(_resultBinder)
+			}
 		}
 		_err := s.Impl.SetAugmentedAutofillWhitelist(ctx, _arg_packages, _arg_activities, _arg_result)
 		return nil, _err

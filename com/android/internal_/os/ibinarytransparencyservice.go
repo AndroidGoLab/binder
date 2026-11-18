@@ -80,6 +80,7 @@ func (p *BinaryTransparencyServiceProxy) GetSignedImageInfo(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -169,6 +170,7 @@ func (p *BinaryTransparencyServiceProxy) CollectAllApexInfo(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -186,7 +188,7 @@ func (p *BinaryTransparencyServiceProxy) CollectAllUpdatedPreloadInfo(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := packagesToSkip.MarshalParcel(_data); _err != nil {
+		if _err := packagesToSkip.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -195,7 +197,7 @@ func (p *BinaryTransparencyServiceProxy) CollectAllUpdatedPreloadInfo(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := packagesToSkip.MarshalParcel(_data); _err != nil {
+				if _err := packagesToSkip.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -239,6 +241,7 @@ func (p *BinaryTransparencyServiceProxy) CollectAllUpdatedPreloadInfo(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -256,7 +259,7 @@ func (p *BinaryTransparencyServiceProxy) CollectAllSilentInstalledMbaInfo(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := packagesToSkip.MarshalParcel(_data); _err != nil {
+		if _err := packagesToSkip.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -265,7 +268,7 @@ func (p *BinaryTransparencyServiceProxy) CollectAllSilentInstalledMbaInfo(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := packagesToSkip.MarshalParcel(_data); _err != nil {
+				if _err := packagesToSkip.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -309,6 +312,7 @@ func (p *BinaryTransparencyServiceProxy) CollectAllSilentInstalledMbaInfo(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -372,7 +376,7 @@ func (s *BinaryTransparencyServiceStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -404,7 +408,7 @@ func (s *BinaryTransparencyServiceStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -436,7 +440,7 @@ func (s *BinaryTransparencyServiceStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}

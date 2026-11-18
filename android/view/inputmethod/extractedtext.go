@@ -1,6 +1,7 @@
 package inputmethod
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -20,6 +21,7 @@ type ExtractedText struct {
 var _ parcel.Parcelable = (*ExtractedText)(nil)
 
 func (s *ExtractedText) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	parcel.WritePlainCharSequence(p, s.Text)

@@ -97,6 +97,7 @@ func (p *TimeZoneDetectorServiceProxy) GetCapabilitiesAndConfig(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -105,6 +106,10 @@ func (p *TimeZoneDetectorServiceProxy) AddListener(
 	listener time.ITimeZoneDetectorListener,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITimeZoneDetectorService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITimeZoneDetectorService, MethodITimeZoneDetectorServiceAddListener)
@@ -112,13 +117,17 @@ func (p *TimeZoneDetectorServiceProxy) AddListener(
 		"Landroid/app/time/ITimeZoneDetectorListener;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -133,6 +142,11 @@ func (p *TimeZoneDetectorServiceProxy) AddListener(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -146,6 +160,10 @@ func (p *TimeZoneDetectorServiceProxy) RemoveListener(
 	listener time.ITimeZoneDetectorListener,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITimeZoneDetectorService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITimeZoneDetectorService, MethodITimeZoneDetectorServiceRemoveListener)
@@ -153,13 +171,17 @@ func (p *TimeZoneDetectorServiceProxy) RemoveListener(
 		"Landroid/app/time/ITimeZoneDetectorListener;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -174,6 +196,11 @@ func (p *TimeZoneDetectorServiceProxy) RemoveListener(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -196,7 +223,7 @@ func (p *TimeZoneDetectorServiceProxy) UpdateConfiguration(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := configuration.MarshalParcel(_data); _err != nil {
+		if _err := configuration.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -205,7 +232,7 @@ func (p *TimeZoneDetectorServiceProxy) UpdateConfiguration(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := configuration.MarshalParcel(_data); _err != nil {
+				if _err := configuration.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -231,6 +258,7 @@ func (p *TimeZoneDetectorServiceProxy) UpdateConfiguration(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -266,6 +294,7 @@ func (p *TimeZoneDetectorServiceProxy) GetTimeZoneState(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -312,6 +341,7 @@ func (p *TimeZoneDetectorServiceProxy) ConfirmTimeZone(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -329,7 +359,7 @@ func (p *TimeZoneDetectorServiceProxy) SetManualTimeZone(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := timeZoneSuggestion.MarshalParcel(_data); _err != nil {
+		if _err := timeZoneSuggestion.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -338,7 +368,7 @@ func (p *TimeZoneDetectorServiceProxy) SetManualTimeZone(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := timeZoneSuggestion.MarshalParcel(_data); _err != nil {
+				if _err := timeZoneSuggestion.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -364,6 +394,7 @@ func (p *TimeZoneDetectorServiceProxy) SetManualTimeZone(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -381,7 +412,7 @@ func (p *TimeZoneDetectorServiceProxy) SuggestManualTimeZone(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := timeZoneSuggestion.MarshalParcel(_data); _err != nil {
+		if _err := timeZoneSuggestion.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -390,7 +421,7 @@ func (p *TimeZoneDetectorServiceProxy) SuggestManualTimeZone(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := timeZoneSuggestion.MarshalParcel(_data); _err != nil {
+				if _err := timeZoneSuggestion.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -416,6 +447,7 @@ func (p *TimeZoneDetectorServiceProxy) SuggestManualTimeZone(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -432,7 +464,7 @@ func (p *TimeZoneDetectorServiceProxy) SuggestTelephonyTimeZone(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := timeZoneSuggestion.MarshalParcel(_data); _err != nil {
+		if _err := timeZoneSuggestion.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -441,7 +473,7 @@ func (p *TimeZoneDetectorServiceProxy) SuggestTelephonyTimeZone(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := timeZoneSuggestion.MarshalParcel(_data); _err != nil {
+				if _err := timeZoneSuggestion.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -498,43 +530,69 @@ func (s *TimeZoneDetectorServiceStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
 	case TransactionITimeZoneDetectorServiceAddListener:
 		var _arg_listener time.ITimeZoneDetectorListener
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = time.NewTimeZoneDetectorListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = time.NewTimeZoneDetectorListenerProxy(_listenerBinder)
+			}
 		}
 		_err := s.Impl.AddListener(ctx, _arg_listener)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionITimeZoneDetectorServiceRemoveListener:
 		var _arg_listener time.ITimeZoneDetectorListener
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = time.NewTimeZoneDetectorListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = time.NewTimeZoneDetectorListenerProxy(_listenerBinder)
+			}
 		}
 		_err := s.Impl.RemoveListener(ctx, _arg_listener)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionITimeZoneDetectorServiceUpdateConfiguration:
 		var _arg_configuration time.TimeZoneConfiguration
@@ -567,7 +625,7 @@ func (s *TimeZoneDetectorServiceStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil

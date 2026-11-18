@@ -12,45 +12,75 @@ interfaces:
             - name: clip
               type:
                 name: ClipData
+                binding:
+                    canonical: android.content.ClipData
+                    package: android.content
+                    type: ClipData
               direction: in
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: attributionTag
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: deviceId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setPrimaryClipAsPackage
           transaction_code_offset: 1
           params:
             - name: clip
               type:
                 name: ClipData
+                binding:
+                    canonical: android.content.ClipData
+                    package: android.content
+                    type: ClipData
               direction: in
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: attributionTag
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: deviceId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: sourcePackage
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: clearPrimaryClip
@@ -59,144 +89,236 @@ interfaces:
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: attributionTag
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: deviceId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getPrimaryClip
           transaction_code_offset: 3
           params:
             - name: pkg
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: attributionTag
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: deviceId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: ClipData
+            binding:
+                canonical: android.content.ClipData
+                package: android.content
+                type: ClipData
         - name: getPrimaryClipDescription
           transaction_code_offset: 4
           params:
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: attributionTag
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: deviceId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: ClipDescription
+            binding:
+                canonical: android.content.ClipDescription
+                package: android.content
+                type: ClipDescription
         - name: hasPrimaryClip
           transaction_code_offset: 5
           params:
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: attributionTag
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: deviceId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: addPrimaryClipChangedListener
           transaction_code_offset: 6
           params:
             - name: listener
               type:
                 name: IOnPrimaryClipChangedListener
+                binding:
+                    canonical: android.content.IOnPrimaryClipChangedListener
+                    package: android.content
+                    type: IOnPrimaryClipChangedListener
               direction: in
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: attributionTag
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: deviceId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: removePrimaryClipChangedListener
           transaction_code_offset: 7
           params:
             - name: listener
               type:
                 name: IOnPrimaryClipChangedListener
+                binding:
+                    canonical: android.content.IOnPrimaryClipChangedListener
+                    package: android.content
+                    type: IOnPrimaryClipChangedListener
               direction: in
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: attributionTag
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: deviceId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: hasClipboardText
           transaction_code_offset: 8
           params:
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: attributionTag
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: deviceId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: getPrimaryClipSource
           transaction_code_offset: 9
           params:
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: attributionTag
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: deviceId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: String
+            binding:
+                canonical: String
           annotations:
             - EnforcePermission
         - name: areClipboardAccessNotificationsEnabledForUser
@@ -205,19 +327,29 @@ interfaces:
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: setClipboardAccessNotificationsEnabledForUser
           transaction_code_offset: 11
           params:
             - name: enable
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IContentService
       descriptor: android.content.IContentService
       methods:
@@ -227,119 +359,205 @@ interfaces:
             - name: observer
               type:
                 name: IContentObserver
+                binding:
+                    canonical: android.database.IContentObserver
+                    package: android.database
+                    type: IContentObserver
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: registerContentObserver
           transaction_code_offset: 1
           params:
             - name: uri
               type:
                 name: Uri
+                binding:
+                    canonical: android.net.Uri
+                    package: android.net
+                    type: Uri
               direction: in
             - name: notifyForDescendants
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: observer
               type:
                 name: IContentObserver
+                binding:
+                    canonical: android.database.IContentObserver
+                    package: android.database
+                    type: IContentObserver
             - name: userHandle
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: targetSdkVersion
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: notifyChange
           transaction_code_offset: 2
           params:
             - name: uris
               type:
                 name: Uri
+                binding:
+                    canonical: android.net.Uri
+                    package: android.net
+                    type: Uri
                 is_array: true
               direction: in
             - name: observer
               type:
                 name: IContentObserver
+                binding:
+                    canonical: android.database.IContentObserver
+                    package: android.database
+                    type: IContentObserver
             - name: observerWantsSelfNotifications
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: flags
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: userHandle
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: targetSdkVersion
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: requestSync
           transaction_code_offset: 3
           params:
             - name: account
               type:
                 name: Account
+                binding:
+                    canonical: android.accounts.Account
+                    package: android.accounts
+                    type: Account
               direction: in
             - name: authority
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: extras
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: sync
           transaction_code_offset: 4
           params:
             - name: request
               type:
                 name: SyncRequest
+                binding:
+                    canonical: android.content.SyncRequest
+                    package: android.content
+                    type: SyncRequest
               direction: in
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: syncAsUser
           transaction_code_offset: 5
           params:
             - name: request
               type:
                 name: SyncRequest
+                binding:
+                    canonical: android.content.SyncRequest
+                    package: android.content
+                    type: SyncRequest
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: callingPackage
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: cancelSync
           transaction_code_offset: 6
           params:
             - name: account
               type:
                 name: Account
+                binding:
+                    canonical: android.accounts.Account
+                    package: android.accounts
+                    type: Account
               direction: in
             - name: authority
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: cname
               type:
                 name: ComponentName
+                binding:
+                    canonical: android.content.ComponentName
+                    package: android.content
+                    type: ComponentName
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - UnsupportedAppUsage
         - name: cancelSyncAsUser
@@ -348,153 +566,263 @@ interfaces:
             - name: account
               type:
                 name: Account
+                binding:
+                    canonical: android.accounts.Account
+                    package: android.accounts
+                    type: Account
               direction: in
             - name: authority
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: cname
               type:
                 name: ComponentName
+                binding:
+                    canonical: android.content.ComponentName
+                    package: android.content
+                    type: ComponentName
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: cancelRequest
           transaction_code_offset: 8
           params:
             - name: request
               type:
                 name: SyncRequest
+                binding:
+                    canonical: android.content.SyncRequest
+                    package: android.content
+                    type: SyncRequest
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getSyncAutomatically
           transaction_code_offset: 9
           params:
             - name: account
               type:
                 name: Account
+                binding:
+                    canonical: android.accounts.Account
+                    package: android.accounts
+                    type: Account
               direction: in
             - name: providerName
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: getSyncAutomaticallyAsUser
           transaction_code_offset: 10
           params:
             - name: account
               type:
                 name: Account
+                binding:
+                    canonical: android.accounts.Account
+                    package: android.accounts
+                    type: Account
               direction: in
             - name: providerName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: setSyncAutomatically
           transaction_code_offset: 11
           params:
             - name: account
               type:
                 name: Account
+                binding:
+                    canonical: android.accounts.Account
+                    package: android.accounts
+                    type: Account
               direction: in
             - name: providerName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: sync
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setSyncAutomaticallyAsUser
           transaction_code_offset: 12
           params:
             - name: account
               type:
                 name: Account
+                binding:
+                    canonical: android.accounts.Account
+                    package: android.accounts
+                    type: Account
               direction: in
             - name: providerName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: sync
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getPeriodicSyncs
           transaction_code_offset: 13
           params:
             - name: account
               type:
                 name: Account
+                binding:
+                    canonical: android.accounts.Account
+                    package: android.accounts
+                    type: Account
               direction: in
             - name: providerName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: cname
               type:
                 name: ComponentName
+                binding:
+                    canonical: android.content.ComponentName
+                    package: android.content
+                    type: ComponentName
               direction: in
           return_type:
             name: List
+            binding:
+                canonical: List
             type_args:
                 - name: PeriodicSync
+                  binding:
+                    canonical: android.content.PeriodicSync
+                    package: android.content
+                    type: PeriodicSync
         - name: addPeriodicSync
           transaction_code_offset: 14
           params:
             - name: account
               type:
                 name: Account
+                binding:
+                    canonical: android.accounts.Account
+                    package: android.accounts
+                    type: Account
               direction: in
             - name: providerName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: extras
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
             - name: pollFrequency
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: removePeriodicSync
           transaction_code_offset: 15
           params:
             - name: account
               type:
                 name: Account
+                binding:
+                    canonical: android.accounts.Account
+                    package: android.accounts
+                    type: Account
               direction: in
             - name: providerName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: extras
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getIsSyncable
           transaction_code_offset: 16
           params:
             - name: account
               type:
                 name: Account
+                binding:
+                    canonical: android.accounts.Account
+                    package: android.accounts
+                    type: Account
               direction: in
             - name: providerName
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: int
+            binding:
+                canonical: int
           annotations:
             - UnsupportedAppUsage
         - name: getIsSyncableAsUser
@@ -503,56 +831,92 @@ interfaces:
             - name: account
               type:
                 name: Account
+                binding:
+                    canonical: android.accounts.Account
+                    package: android.accounts
+                    type: Account
               direction: in
             - name: providerName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: setIsSyncable
           transaction_code_offset: 18
           params:
             - name: account
               type:
                 name: Account
+                binding:
+                    canonical: android.accounts.Account
+                    package: android.accounts
+                    type: Account
               direction: in
             - name: providerName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: syncable
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setIsSyncableAsUser
           transaction_code_offset: 19
           params:
             - name: account
               type:
                 name: Account
+                binding:
+                    canonical: android.accounts.Account
+                    package: android.accounts
+                    type: Account
               direction: in
             - name: providerName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: syncable
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setMasterSyncAutomatically
           transaction_code_offset: 20
           params:
             - name: flag
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - UnsupportedAppUsage
         - name: setMasterSyncAutomaticallyAsUser
@@ -561,15 +925,23 @@ interfaces:
             - name: flag
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getMasterSyncAutomatically
           transaction_code_offset: 22
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
           annotations:
             - UnsupportedAppUsage
         - name: getMasterSyncAutomaticallyAsUser
@@ -578,28 +950,50 @@ interfaces:
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: getCurrentSyncs
           transaction_code_offset: 24
           return_type:
             name: List
+            binding:
+                canonical: List
             type_args:
                 - name: SyncInfo
+                  binding:
+                    canonical: android.content.SyncInfo
+                    package: android.content
+                    type: SyncInfo
         - name: getCurrentSyncsAsUser
           transaction_code_offset: 25
           params:
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: List
+            binding:
+                canonical: List
             type_args:
                 - name: SyncInfo
+                  binding:
+                    canonical: android.content.SyncInfo
+                    package: android.content
+                    type: SyncInfo
         - name: getSyncAdapterTypes
           transaction_code_offset: 26
           return_type:
             name: SyncAdapterType
+            binding:
+                canonical: android.content.SyncAdapterType
+                package: android.content
+                type: SyncAdapterType
             is_array: true
           annotations:
             - UnsupportedAppUsage
@@ -609,8 +1003,14 @@ interfaces:
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: SyncAdapterType
+            binding:
+                canonical: android.content.SyncAdapterType
+                package: android.content
+                type: SyncAdapterType
             is_array: true
         - name: getSyncAdapterPackagesForAuthorityAsUser
           transaction_code_offset: 28
@@ -618,11 +1018,17 @@ interfaces:
             - name: authority
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: String
+            binding:
+                canonical: String
             is_array: true
         - name: getSyncAdapterPackageAsUser
           transaction_code_offset: 29
@@ -630,30 +1036,50 @@ interfaces:
             - name: accountType
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: authority
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: String
+            binding:
+                canonical: String
         - name: isSyncActive
           transaction_code_offset: 30
           params:
             - name: account
               type:
                 name: Account
+                binding:
+                    canonical: android.accounts.Account
+                    package: android.accounts
+                    type: Account
               direction: in
             - name: authority
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: cname
               type:
                 name: ComponentName
+                binding:
+                    canonical: android.content.ComponentName
+                    package: android.content
+                    type: ComponentName
               direction: in
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
           annotations:
             - EnforcePermission
             - UnsupportedAppUsage
@@ -663,70 +1089,126 @@ interfaces:
             - name: account
               type:
                 name: Account
+                binding:
+                    canonical: android.accounts.Account
+                    package: android.accounts
+                    type: Account
               direction: in
             - name: authority
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: cname
               type:
                 name: ComponentName
+                binding:
+                    canonical: android.content.ComponentName
+                    package: android.content
+                    type: ComponentName
               direction: in
           return_type:
             name: SyncStatusInfo
+            binding:
+                canonical: android.content.SyncStatusInfo
+                package: android.content
+                type: SyncStatusInfo
         - name: getSyncStatusAsUser
           transaction_code_offset: 32
           params:
             - name: account
               type:
                 name: Account
+                binding:
+                    canonical: android.accounts.Account
+                    package: android.accounts
+                    type: Account
               direction: in
             - name: authority
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: cname
               type:
                 name: ComponentName
+                binding:
+                    canonical: android.content.ComponentName
+                    package: android.content
+                    type: ComponentName
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: SyncStatusInfo
+            binding:
+                canonical: android.content.SyncStatusInfo
+                package: android.content
+                type: SyncStatusInfo
         - name: isSyncPending
           transaction_code_offset: 33
           params:
             - name: account
               type:
                 name: Account
+                binding:
+                    canonical: android.accounts.Account
+                    package: android.accounts
+                    type: Account
               direction: in
             - name: authority
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: cname
               type:
                 name: ComponentName
+                binding:
+                    canonical: android.content.ComponentName
+                    package: android.content
+                    type: ComponentName
               direction: in
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: isSyncPendingAsUser
           transaction_code_offset: 34
           params:
             - name: account
               type:
                 name: Account
+                binding:
+                    canonical: android.accounts.Account
+                    package: android.accounts
+                    type: Account
               direction: in
             - name: authority
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: cname
               type:
                 name: ComponentName
+                binding:
+                    canonical: android.content.ComponentName
+                    package: android.content
+                    type: ComponentName
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
           annotations:
             - EnforcePermission
         - name: addStatusChangeListener
@@ -735,73 +1217,123 @@ interfaces:
             - name: mask
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: callback
               type:
                 name: ISyncStatusObserver
+                binding:
+                    canonical: android.content.ISyncStatusObserver
+                    package: android.content
+                    type: ISyncStatusObserver
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: removeStatusChangeListener
           transaction_code_offset: 36
           params:
             - name: callback
               type:
                 name: ISyncStatusObserver
+                binding:
+                    canonical: android.content.ISyncStatusObserver
+                    package: android.content
+                    type: ISyncStatusObserver
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: putCache
           transaction_code_offset: 37
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: key
               type:
                 name: Uri
+                binding:
+                    canonical: android.net.Uri
+                    package: android.net
+                    type: Uri
               direction: in
             - name: value
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getCache
           transaction_code_offset: 38
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: key
               type:
                 name: Uri
+                binding:
+                    canonical: android.net.Uri
+                    package: android.net
+                    type: Uri
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: Bundle
+            binding:
+                canonical: android.os.Bundle
+                package: android.os
+                type: Bundle
         - name: resetTodayStats
           transaction_code_offset: 39
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onDbCorruption
           transaction_code_offset: 40
           params:
             - name: tag
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: message
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: stacktrace
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: ICrossUserContentService
       descriptor: android.content.ICrossUserContentService
       methods:
@@ -811,27 +1343,45 @@ interfaces:
             - name: uri
               type:
                 name: Uri
+                binding:
+                    canonical: android.net.Uri
+                    package: android.net
+                    type: Uri
               direction: in
             - name: key
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: value
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: notifyForUriAsUser
           transaction_code_offset: 1
           params:
             - name: uri
               type:
                 name: Uri
+                binding:
+                    canonical: android.net.Uri
+                    package: android.net
+                    type: Uri
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IIntentReceiver
       descriptor: android.content.IIntentReceiver
       oneway: true
@@ -842,28 +1392,48 @@ interfaces:
             - name: intent
               type:
                 name: Intent
+                binding:
+                    canonical: android.content.Intent
+                    package: android.content
+                    type: Intent
               direction: in
             - name: resultCode
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: data
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: extras
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
             - name: ordered
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: sticky
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: sendingUser
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - UnsupportedAppUsage
     - name: IIntentSender
@@ -876,29 +1446,51 @@ interfaces:
             - name: code
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: intent
               type:
                 name: Intent
+                binding:
+                    canonical: android.content.Intent
+                    package: android.content
+                    type: Intent
               direction: in
             - name: resolvedType
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: whitelistToken
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
               direction: in
             - name: finishedReceiver
               type:
                 name: IIntentReceiver
+                binding:
+                    canonical: android.content.IIntentReceiver
+                    package: android.content
+                    type: IIntentReceiver
             - name: requiredPermission
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: options
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IOnPrimaryClipChangedListener
       descriptor: android.content.IOnPrimaryClipChangedListener
       oneway: true
@@ -907,6 +1499,8 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IRestrictionsManager
       descriptor: android.content.IRestrictionsManager
       methods:
@@ -916,65 +1510,107 @@ interfaces:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: Bundle
+            binding:
+                canonical: android.os.Bundle
+                package: android.os
+                type: Bundle
         - name: getApplicationRestrictionsPerAdminForUser
           transaction_code_offset: 1
           params:
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: List
+            binding:
+                canonical: List
             type_args:
                 - name: Bundle
+                  binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
         - name: hasRestrictionsProvider
           transaction_code_offset: 2
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: requestPermission
           transaction_code_offset: 3
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: requestType
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: requestId
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: requestData
               type:
                 name: PersistableBundle
+                binding:
+                    canonical: android.os.PersistableBundle
+                    package: android.os
+                    type: PersistableBundle
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: notifyPermissionResponse
           transaction_code_offset: 4
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: response
               type:
                 name: PersistableBundle
+                binding:
+                    canonical: android.os.PersistableBundle
+                    package: android.os
+                    type: PersistableBundle
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: createLocalApprovalIntent
           transaction_code_offset: 5
           return_type:
             name: Intent
+            binding:
+                canonical: android.content.Intent
+                package: android.content
+                type: Intent
     - name: ISyncAdapter
       descriptor: android.content.ISyncAdapter
       oneway: true
@@ -985,8 +1621,14 @@ interfaces:
             - name: cb
               type:
                 name: ISyncAdapterUnsyncableAccountCallback
+                binding:
+                    canonical: android.content.ISyncAdapterUnsyncableAccountCallback
+                    package: android.content
+                    type: ISyncAdapterUnsyncableAccountCallback
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - UnsupportedAppUsage
         - name: startSync
@@ -995,19 +1637,35 @@ interfaces:
             - name: syncContext
               type:
                 name: ISyncContext
+                binding:
+                    canonical: android.content.ISyncContext
+                    package: android.content
+                    type: ISyncContext
             - name: authority
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: account
               type:
                 name: Account
+                binding:
+                    canonical: android.accounts.Account
+                    package: android.accounts
+                    type: Account
               direction: in
             - name: extras
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - UnsupportedAppUsage
         - name: cancelSync
@@ -1016,8 +1674,14 @@ interfaces:
             - name: syncContext
               type:
                 name: ISyncContext
+                binding:
+                    canonical: android.content.ISyncContext
+                    package: android.content
+                    type: ISyncContext
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - UnsupportedAppUsage
     - name: ISyncAdapterUnsyncableAccountCallback
@@ -1030,8 +1694,12 @@ interfaces:
             - name: isReady
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: ISyncContext
       descriptor: android.content.ISyncContext
       methods:
@@ -1039,15 +1707,23 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onFinished
           transaction_code_offset: 1
           params:
             - name: result
               type:
                 name: SyncResult
+                binding:
+                    canonical: android.content.SyncResult
+                    package: android.content
+                    type: SyncResult
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: ISyncServiceAdapter
       descriptor: android.content.ISyncServiceAdapter
       oneway: true
@@ -1058,12 +1734,22 @@ interfaces:
             - name: syncContext
               type:
                 name: ISyncContext
+                binding:
+                    canonical: android.content.ISyncContext
+                    package: android.content
+                    type: ISyncContext
             - name: extras
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - UnsupportedAppUsage
         - name: cancelSync
@@ -1072,8 +1758,14 @@ interfaces:
             - name: syncContext
               type:
                 name: ISyncContext
+                binding:
+                    canonical: android.content.ISyncContext
+                    package: android.content
+                    type: ISyncContext
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - UnsupportedAppUsage
     - name: ISyncStatusObserver
@@ -1086,8 +1778,12 @@ interfaces:
             - name: which
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - UnsupportedAppUsage
 parcelables:
@@ -1103,35 +1799,49 @@ parcelables:
         - name: pid
           type:
             name: int
+            binding:
+                canonical: int
           default_value: "-1"
         - name: uid
           type:
             name: int
+            binding:
+                canonical: int
           default_value: "-1"
         - name: deviceId
           type:
             name: int
+            binding:
+                canonical: int
           default_value: "0"
         - name: packageName
           type:
             name: String
+            binding:
+                canonical: String
           annotations:
             - nullable
             - utf8InCpp
         - name: attributionTag
           type:
             name: String
+            binding:
+                canonical: String
           annotations:
             - nullable
             - utf8InCpp
         - name: token
           type:
             name: IBinder
+            binding:
+                canonical: IBinder
           annotations:
             - nullable
         - name: renouncedPermissions
           type:
             name: String
+            binding:
+                canonical: String
             is_array: true
           annotations:
             - nullable
@@ -1139,6 +1849,10 @@ parcelables:
         - name: next
           type:
             name: AttributionSourceState
+            binding:
+                canonical: android.content.AttributionSourceState
+                package: android.content
+                type: AttributionSourceState
             is_array: true
     - name: AutofillOptions
       java_wire_format:
@@ -1556,19 +2270,33 @@ parcelables:
         - name: action
           type:
             name: int
+            binding:
+                canonical: int
         - name: filters
           type:
             name: List
+            binding:
+                canonical: List
             type_args:
                 - name: UriRelativeFilterParcel
+                  binding:
+                    canonical: android.content.UriRelativeFilterParcel
+                    package: android.content
+                    type: UriRelativeFilterParcel
     - name: UriRelativeFilterParcel
       fields:
         - name: uriPart
           type:
             name: int
+            binding:
+                canonical: int
         - name: patternType
           type:
             name: int
+            binding:
+                canonical: int
         - name: filter
           type:
             name: String
+            binding:
+                canonical: String

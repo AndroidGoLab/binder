@@ -1,6 +1,7 @@
 package audio
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -18,6 +19,7 @@ type LeAudioAseConfiguration struct {
 var _ parcel.Parcelable = (*LeAudioAseConfiguration)(nil)
 
 func (s *LeAudioAseConfiguration) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -27,7 +29,7 @@ func (s *LeAudioAseConfiguration) MarshalParcel(
 		p.WriteInt32(0)
 	} else {
 		p.WriteInt32(1)
-		if _err := s.CodecId.MarshalParcel(p); _err != nil {
+		if _err := s.CodecId.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	}
@@ -37,7 +39,7 @@ func (s *LeAudioAseConfiguration) MarshalParcel(
 		p.WriteInt32(int32(len(s.CodecConfiguration)))
 		for _, _item := range s.CodecConfiguration {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}
@@ -49,7 +51,7 @@ func (s *LeAudioAseConfiguration) MarshalParcel(
 		p.WriteInt32(int32(len(s.Metadata)))
 		for _, _item := range s.Metadata {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}

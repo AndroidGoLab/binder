@@ -83,6 +83,7 @@ func (p *SerialManagerProxy) GetSerialPorts(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -129,6 +130,7 @@ func (p *SerialManagerProxy) OpenSerialPort(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 

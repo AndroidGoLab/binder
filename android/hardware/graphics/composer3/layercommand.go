@@ -1,6 +1,7 @@
 package composer3
 
 import (
+	"context"
 	hardwareCommon "github.com/AndroidGoLab/binder/android/hardware/common"
 	common "github.com/AndroidGoLab/binder/android/hardware/graphics/common"
 	"github.com/AndroidGoLab/binder/parcel"
@@ -37,6 +38,7 @@ type LayerCommand struct {
 var _ parcel.Parcelable = (*LayerCommand)(nil)
 
 func (s *LayerCommand) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -45,7 +47,7 @@ func (s *LayerCommand) MarshalParcel(
 		p.WriteInt32(0)
 	} else {
 		p.WriteInt32(1)
-		if _err := s.CursorPosition.MarshalParcel(p); _err != nil {
+		if _err := s.CursorPosition.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	}
@@ -53,7 +55,7 @@ func (s *LayerCommand) MarshalParcel(
 		p.WriteInt32(0)
 	} else {
 		p.WriteInt32(1)
-		if _err := s.Buffer.MarshalParcel(p); _err != nil {
+		if _err := s.Buffer.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	}
@@ -63,7 +65,7 @@ func (s *LayerCommand) MarshalParcel(
 		p.WriteInt32(int32(len(s.Damage)))
 		for _, _item := range s.Damage {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}
@@ -72,7 +74,7 @@ func (s *LayerCommand) MarshalParcel(
 		p.WriteInt32(0)
 	} else {
 		p.WriteInt32(1)
-		if _err := s.BlendMode.MarshalParcel(p); _err != nil {
+		if _err := s.BlendMode.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	}
@@ -80,7 +82,7 @@ func (s *LayerCommand) MarshalParcel(
 		p.WriteInt32(0)
 	} else {
 		p.WriteInt32(1)
-		if _err := s.Color.MarshalParcel(p); _err != nil {
+		if _err := s.Color.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	}
@@ -88,7 +90,7 @@ func (s *LayerCommand) MarshalParcel(
 		p.WriteInt32(0)
 	} else {
 		p.WriteInt32(1)
-		if _err := s.Composition.MarshalParcel(p); _err != nil {
+		if _err := s.Composition.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	}
@@ -96,7 +98,7 @@ func (s *LayerCommand) MarshalParcel(
 		p.WriteInt32(0)
 	} else {
 		p.WriteInt32(1)
-		if _err := s.Dataspace.MarshalParcel(p); _err != nil {
+		if _err := s.Dataspace.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	}
@@ -104,7 +106,7 @@ func (s *LayerCommand) MarshalParcel(
 		p.WriteInt32(0)
 	} else {
 		p.WriteInt32(1)
-		if _err := s.DisplayFrame.MarshalParcel(p); _err != nil {
+		if _err := s.DisplayFrame.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	}
@@ -112,7 +114,7 @@ func (s *LayerCommand) MarshalParcel(
 		p.WriteInt32(0)
 	} else {
 		p.WriteInt32(1)
-		if _err := s.PlaneAlpha.MarshalParcel(p); _err != nil {
+		if _err := s.PlaneAlpha.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	}
@@ -120,7 +122,7 @@ func (s *LayerCommand) MarshalParcel(
 		p.WriteInt32(0)
 	} else {
 		p.WriteInt32(1)
-		if _err := s.SidebandStream.MarshalParcel(p); _err != nil {
+		if _err := s.SidebandStream.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	}
@@ -128,7 +130,7 @@ func (s *LayerCommand) MarshalParcel(
 		p.WriteInt32(0)
 	} else {
 		p.WriteInt32(1)
-		if _err := s.SourceCrop.MarshalParcel(p); _err != nil {
+		if _err := s.SourceCrop.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	}
@@ -136,7 +138,7 @@ func (s *LayerCommand) MarshalParcel(
 		p.WriteInt32(0)
 	} else {
 		p.WriteInt32(1)
-		if _err := s.Transform.MarshalParcel(p); _err != nil {
+		if _err := s.Transform.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	}
@@ -146,7 +148,7 @@ func (s *LayerCommand) MarshalParcel(
 		p.WriteInt32(int32(len(s.VisibleRegion)))
 		for _, _item := range s.VisibleRegion {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}
@@ -155,7 +157,7 @@ func (s *LayerCommand) MarshalParcel(
 		p.WriteInt32(0)
 	} else {
 		p.WriteInt32(1)
-		if _err := s.Z.MarshalParcel(p); _err != nil {
+		if _err := s.Z.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	}
@@ -171,7 +173,7 @@ func (s *LayerCommand) MarshalParcel(
 		p.WriteInt32(0)
 	} else {
 		p.WriteInt32(1)
-		if _err := s.Brightness.MarshalParcel(p); _err != nil {
+		if _err := s.Brightness.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	}
@@ -181,7 +183,7 @@ func (s *LayerCommand) MarshalParcel(
 		p.WriteInt32(int32(len(s.PerFrameMetadata)))
 		for _, _item := range s.PerFrameMetadata {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}
@@ -192,7 +194,7 @@ func (s *LayerCommand) MarshalParcel(
 		p.WriteInt32(int32(len(s.PerFrameMetadataBlob)))
 		for _, _item := range s.PerFrameMetadataBlob {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}
@@ -203,7 +205,7 @@ func (s *LayerCommand) MarshalParcel(
 		p.WriteInt32(int32(len(s.BlockingRegion)))
 		for _, _item := range s.BlockingRegion {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}

@@ -1,6 +1,7 @@
 package slice
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type SliceSpec struct {
 var _ parcel.Parcelable = (*SliceSpec)(nil)
 
 func (s *SliceSpec) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteString16(s.Type)

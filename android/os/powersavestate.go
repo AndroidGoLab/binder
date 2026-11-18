@@ -1,6 +1,7 @@
 package os
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,6 +16,7 @@ type PowerSaveState struct {
 var _ parcel.Parcelable = (*PowerSaveState)(nil)
 
 func (s *PowerSaveState) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(0) // placeholder (byte)(batterySaverEnabled?1:0)

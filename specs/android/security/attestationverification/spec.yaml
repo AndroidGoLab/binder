@@ -13,43 +13,75 @@ interfaces:
             - name: profile
               type:
                 name: AttestationProfile
+                binding:
+                    canonical: android.security.attestationverification.AttestationProfile
+                    package: android.security.attestationverification
+                    type: AttestationProfile
               direction: in
             - name: localBindingType
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: requirements
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
             - name: attestation
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: resultCallback
               type:
                 name: AndroidFuture
+                binding:
+                    canonical: com.android.internal.infra.AndroidFuture
+                    package: com.android.internal.infra
+                    type: AndroidFuture
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: verifyToken
           transaction_code_offset: 1
           params:
             - name: token
               type:
                 name: VerificationToken
+                binding:
+                    canonical: android.security.attestationverification.VerificationToken
+                    package: android.security.attestationverification
+                    type: VerificationToken
               direction: in
             - name: maximumTokenAge
               type:
                 name: ParcelDuration
+                binding:
+                    canonical: android.os.ParcelDuration
+                    package: android.os
+                    type: ParcelDuration
               direction: in
             - name: resultCallback
               type:
                 name: AndroidFuture
+                binding:
+                    canonical: com.android.internal.infra.AndroidFuture
+                    package: com.android.internal.infra
+                    type: AndroidFuture
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IAttestationVerificationService
       descriptor: android.security.attestationverification.IAttestationVerificationService
       oneway: true
@@ -60,18 +92,30 @@ interfaces:
             - name: requirements
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
             - name: attestation
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: callback
               type:
                 name: AndroidFuture
+                binding:
+                    canonical: com.android.internal.infra.AndroidFuture
+                    package: com.android.internal.infra
+                    type: AndroidFuture
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
 parcelables:
     - name: AttestationProfile
       java_wire_format:
@@ -90,9 +134,15 @@ parcelables:
         - name: resultCode
           type:
             name: int
+            binding:
+                canonical: int
         - name: token
           type:
             name: VerificationToken
+            binding:
+                canonical: android.security.attestationverification.VerificationToken
+                package: android.security.attestationverification
+                type: VerificationToken
     - name: VerificationToken
       java_wire_format:
         - name: AttestationProfile

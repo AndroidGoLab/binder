@@ -275,7 +275,7 @@ services:
       descriptor: ""
     - service_name: media_communication
       constant_name: MEDIA_COMMUNICATION_SERVICE
-      descriptor: ""
+      descriptor: IMediaCommunicationService
     - service_name: media_metrics
       constant_name: MEDIA_METRICS_SERVICE
       descriptor: android.media.metrics.IMediaMetricsManager

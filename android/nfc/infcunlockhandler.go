@@ -46,6 +46,10 @@ func (p *NfcUnlockHandlerProxy) OnUnlockAttempted(
 ) (bool, error) {
 	var _result bool
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorINfcUnlockHandler)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINfcUnlockHandler, MethodINfcUnlockHandlerOnUnlockAttempted)
@@ -54,7 +58,7 @@ func (p *NfcUnlockHandlerProxy) OnUnlockAttempted(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := tag.MarshalParcel(_data); _err != nil {
+		if _err := tag.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -63,7 +67,7 @@ func (p *NfcUnlockHandlerProxy) OnUnlockAttempted(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := tag.MarshalParcel(_data); _err != nil {
+				if _err := tag.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -80,6 +84,11 @@ func (p *NfcUnlockHandlerProxy) OnUnlockAttempted(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -89,6 +98,7 @@ func (p *NfcUnlockHandlerProxy) OnUnlockAttempted(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -130,12 +140,23 @@ func (s *NfcUnlockHandlerStub) OnTransaction(
 		}
 		_result, _err := s.Impl.OnUnlockAttempted(ctx, _arg_tag)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteBool(_result)
+		_replyOwned = false
 		return _reply, nil
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

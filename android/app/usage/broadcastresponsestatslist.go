@@ -1,6 +1,7 @@
 package usage
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -12,6 +13,7 @@ type BroadcastResponseStatsList struct {
 var _ parcel.Parcelable = (*BroadcastResponseStatsList)(nil)
 
 func (s *BroadcastResponseStatsList) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(-1) // null BroadcastResponseStats

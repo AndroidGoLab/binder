@@ -55,6 +55,10 @@ func (p *LocationProviderProxy) SetLocationProviderManager(
 	manager ILocationProviderManager,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorILocationProvider)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILocationProvider, MethodILocationProviderSetLocationProviderManager)
@@ -62,13 +66,17 @@ func (p *LocationProviderProxy) SetLocationProviderManager(
 		"Landroid/location/provider/ILocationProviderManager;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, manager.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(manager), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, manager.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(manager), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -95,7 +103,7 @@ func (p *LocationProviderProxy) SetRequest(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := request.MarshalParcel(_data); _err != nil {
+		if _err := request.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -104,7 +112,7 @@ func (p *LocationProviderProxy) SetRequest(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := request.MarshalParcel(_data); _err != nil {
+				if _err := request.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -152,7 +160,7 @@ func (p *LocationProviderProxy) SendExtraCommand(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(command)
 		_data.WriteInt32(1)
-		if _err := extras.MarshalParcel(_data); _err != nil {
+		if _err := extras.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -163,7 +171,7 @@ func (p *LocationProviderProxy) SendExtraCommand(
 				_data.WriteString16(command)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := extras.MarshalParcel(_data); _err != nil {
+				if _err := extras.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -205,11 +213,13 @@ func (s *LocationProviderStub) OnTransaction(
 	case TransactionILocationProviderSetLocationProviderManager:
 		var _arg_manager ILocationProviderManager
 		{
-			_managerHandle, _err := _data.ReadStrongBinder()
+			_managerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_manager = NewLocationProviderManagerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _managerHandle))
+			if _managerBinder != nil {
+				_arg_manager = NewLocationProviderManagerProxy(_managerBinder)
+			}
 		}
 		_err := s.Impl.SetLocationProviderManager(ctx, _arg_manager)
 		return nil, _err

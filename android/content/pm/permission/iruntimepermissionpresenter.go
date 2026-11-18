@@ -47,6 +47,10 @@ func (p *RuntimePermissionPresenterProxy) GetAppPermissions(
 	callback os.RemoteCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIRuntimePermissionPresenter)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRuntimePermissionPresenter, MethodIRuntimePermissionPresenterGetAppPermissions)
@@ -57,7 +61,7 @@ func (p *RuntimePermissionPresenterProxy) GetAppPermissions(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(1)
-		if _err := callback.MarshalParcel(_data); _err != nil {
+		if _err := callback.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -68,7 +72,7 @@ func (p *RuntimePermissionPresenterProxy) GetAppPermissions(
 				_data.WriteString16(packageName)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := callback.MarshalParcel(_data); _err != nil {
+				if _err := callback.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}

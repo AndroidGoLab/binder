@@ -1,6 +1,7 @@
 package supplicant
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -18,6 +19,7 @@ type DppConfigurationData struct {
 var _ parcel.Parcelable = (*DppConfigurationData)(nil)
 
 func (s *DppConfigurationData) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -26,7 +28,7 @@ func (s *DppConfigurationData) MarshalParcel(
 	p.WriteByteArray(s.Psk)
 	p.WriteInt32(int32(s.SecurityAkm))
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.DppConnectionKeys.MarshalParcel(p); _err != nil {
+	if _err := s.DppConnectionKeys.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteBool(s.ConnStatusRequested)

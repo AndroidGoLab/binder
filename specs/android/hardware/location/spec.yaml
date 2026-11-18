@@ -10,6 +10,8 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: String
+            binding:
+                canonical: String
             is_array: true
           annotations:
             - EnforcePermission
@@ -19,9 +21,13 @@ interfaces:
             - name: activityType
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
           annotations:
             - EnforcePermission
         - name: registerSink
@@ -30,9 +36,15 @@ interfaces:
             - name: sink
               type:
                 name: IActivityRecognitionHardwareSink
+                binding:
+                    canonical: android.hardware.location.IActivityRecognitionHardwareSink
+                    package: android.hardware.location
+                    type: IActivityRecognitionHardwareSink
               direction: in
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
           annotations:
             - EnforcePermission
         - name: unregisterSink
@@ -41,9 +53,15 @@ interfaces:
             - name: sink
               type:
                 name: IActivityRecognitionHardwareSink
+                binding:
+                    canonical: android.hardware.location.IActivityRecognitionHardwareSink
+                    package: android.hardware.location
+                    type: IActivityRecognitionHardwareSink
               direction: in
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
           annotations:
             - EnforcePermission
         - name: enableActivityEvent
@@ -52,15 +70,23 @@ interfaces:
             - name: activityType
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: eventType
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: reportLatencyNs
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
           annotations:
             - EnforcePermission
         - name: disableActivityEvent
@@ -69,18 +95,26 @@ interfaces:
             - name: activityType
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: eventType
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
           annotations:
             - EnforcePermission
         - name: flush
           transaction_code_offset: 6
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
           annotations:
             - EnforcePermission
     - name: IActivityRecognitionHardwareClient
@@ -93,13 +127,21 @@ interfaces:
             - name: isSupported
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
             - name: instance
               type:
                 name: IActivityRecognitionHardware
+                binding:
+                    canonical: android.hardware.location.IActivityRecognitionHardware
+                    package: android.hardware.location
+                    type: IActivityRecognitionHardware
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - UnsupportedAppUsage
     - name: IActivityRecognitionHardwareSink
@@ -111,9 +153,15 @@ interfaces:
             - name: event
               type:
                 name: ActivityChangedEvent
+                binding:
+                    canonical: android.hardware.location.ActivityChangedEvent
+                    package: android.hardware.location
+                    type: ActivityChangedEvent
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IActivityRecognitionHardwareWatcher
       descriptor: android.hardware.location.IActivityRecognitionHardwareWatcher
       methods:
@@ -123,9 +171,15 @@ interfaces:
             - name: instance
               type:
                 name: IActivityRecognitionHardware
+                binding:
+                    canonical: android.hardware.location.IActivityRecognitionHardware
+                    package: android.hardware.location
+                    type: IActivityRecognitionHardware
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IContextHubCallback
       descriptor: android.hardware.location.IContextHubCallback
       oneway: true
@@ -136,15 +190,25 @@ interfaces:
             - name: hubId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: nanoAppId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: msg
               type:
                 name: ContextHubMessage
+                binding:
+                    canonical: android.hardware.location.ContextHubMessage
+                    package: android.hardware.location
+                    type: ContextHubMessage
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IContextHubClient
       descriptor: android.hardware.location.IContextHubClient
       methods:
@@ -154,45 +218,73 @@ interfaces:
             - name: message
               type:
                 name: NanoAppMessage
+                binding:
+                    canonical: android.hardware.location.NanoAppMessage
+                    package: android.hardware.location
+                    type: NanoAppMessage
               direction: in
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: close
           transaction_code_offset: 1
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getId
           transaction_code_offset: 2
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: callbackFinished
           transaction_code_offset: 3
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: reliableMessageCallbackFinished
           transaction_code_offset: 4
           params:
             - name: messageSequenceNumber
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: errorCode
               type:
                 name: byte
+                binding:
+                    canonical: byte
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: sendReliableMessageToNanoApp
           transaction_code_offset: 5
           params:
             - name: message
               type:
                 name: NanoAppMessage
+                binding:
+                    canonical: android.hardware.location.NanoAppMessage
+                    package: android.hardware.location
+                    type: NanoAppMessage
               direction: in
             - name: transactionCallback
               type:
                 name: IContextHubTransactionCallback
+                binding:
+                    canonical: android.hardware.location.IContextHubTransactionCallback
+                    package: android.hardware.location
+                    type: IContextHubTransactionCallback
               direction: in
           return_type:
             name: int
+            binding:
+                canonical: int
     - name: IContextHubClientCallback
       descriptor: android.hardware.location.IContextHubClientCallback
       oneway: true
@@ -203,67 +295,103 @@ interfaces:
             - name: message
               type:
                 name: NanoAppMessage
+                binding:
+                    canonical: android.hardware.location.NanoAppMessage
+                    package: android.hardware.location
+                    type: NanoAppMessage
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onHubReset
           transaction_code_offset: 1
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onNanoAppAborted
           transaction_code_offset: 2
           params:
             - name: nanoAppId
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: abortCode
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onNanoAppLoaded
           transaction_code_offset: 3
           params:
             - name: nanoAppId
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onNanoAppUnloaded
           transaction_code_offset: 4
           params:
             - name: nanoAppId
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onNanoAppEnabled
           transaction_code_offset: 5
           params:
             - name: nanoAppId
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onNanoAppDisabled
           transaction_code_offset: 6
           params:
             - name: nanoAppId
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onClientAuthorizationChanged
           transaction_code_offset: 7
           params:
             - name: nanoAppId
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: authorization
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IContextHubService
       descriptor: android.hardware.location.IContextHubService
       methods:
@@ -273,15 +401,23 @@ interfaces:
             - name: callback
               type:
                 name: IContextHubCallback
+                binding:
+                    canonical: android.hardware.location.IContextHubCallback
+                    package: android.hardware.location
+                    type: IContextHubCallback
               direction: in
           return_type:
             name: int
+            binding:
+                canonical: int
           annotations:
             - EnforcePermission
         - name: getContextHubHandles
           transaction_code_offset: 1
           return_type:
             name: int
+            binding:
+                canonical: int
             is_array: true
           annotations:
             - EnforcePermission
@@ -291,8 +427,14 @@ interfaces:
             - name: contextHubHandle
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: ContextHubInfo
+            binding:
+                canonical: android.hardware.location.ContextHubInfo
+                package: android.hardware.location
+                type: ContextHubInfo
           annotations:
             - EnforcePermission
         - name: loadNanoApp
@@ -301,12 +443,20 @@ interfaces:
             - name: contextHubHandle
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: nanoApp
               type:
                 name: NanoApp
+                binding:
+                    canonical: android.hardware.location.NanoApp
+                    package: android.hardware.location
+                    type: NanoApp
               direction: in
           return_type:
             name: int
+            binding:
+                canonical: int
           annotations:
             - EnforcePermission
         - name: unloadNanoApp
@@ -315,8 +465,12 @@ interfaces:
             - name: nanoAppHandle
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: int
+            binding:
+                canonical: int
           annotations:
             - EnforcePermission
         - name: getNanoAppInstanceInfo
@@ -325,8 +479,14 @@ interfaces:
             - name: nanoAppHandle
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: NanoAppInstanceInfo
+            binding:
+                canonical: android.hardware.location.NanoAppInstanceInfo
+                package: android.hardware.location
+                type: NanoAppInstanceInfo
           annotations:
             - EnforcePermission
         - name: findNanoAppOnHub
@@ -335,12 +495,20 @@ interfaces:
             - name: contextHubHandle
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: filter
               type:
                 name: NanoAppFilter
+                binding:
+                    canonical: android.hardware.location.NanoAppFilter
+                    package: android.hardware.location
+                    type: NanoAppFilter
               direction: in
           return_type:
             name: int
+            binding:
+                canonical: int
             is_array: true
           annotations:
             - EnforcePermission
@@ -350,15 +518,25 @@ interfaces:
             - name: contextHubHandle
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: nanoAppHandle
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: msg
               type:
                 name: ContextHubMessage
+                binding:
+                    canonical: android.hardware.location.ContextHubMessage
+                    package: android.hardware.location
+                    type: ContextHubMessage
               direction: in
           return_type:
             name: int
+            binding:
+                canonical: int
           annotations:
             - EnforcePermission
         - name: createClient
@@ -367,20 +545,34 @@ interfaces:
             - name: contextHubId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: client
               type:
                 name: IContextHubClientCallback
+                binding:
+                    canonical: android.hardware.location.IContextHubClientCallback
+                    package: android.hardware.location
+                    type: IContextHubClientCallback
               direction: in
             - name: attributionTag
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: IContextHubClient
+            binding:
+                canonical: android.hardware.location.IContextHubClient
+                package: android.hardware.location
+                type: IContextHubClient
           annotations:
             - EnforcePermission
         - name: createPendingIntentClient
@@ -389,27 +581,47 @@ interfaces:
             - name: contextHubId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: pendingIntent
               type:
                 name: PendingIntent
+                binding:
+                    canonical: android.app.PendingIntent
+                    package: android.app
+                    type: PendingIntent
               direction: in
             - name: nanoAppId
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: attributionTag
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: IContextHubClient
+            binding:
+                canonical: android.hardware.location.IContextHubClient
+                package: android.hardware.location
+                type: IContextHubClient
           annotations:
             - EnforcePermission
         - name: getContextHubs
           transaction_code_offset: 10
           return_type:
             name: List
+            binding:
+                canonical: List
             type_args:
                 - name: ContextHubInfo
+                  binding:
+                    canonical: android.hardware.location.ContextHubInfo
+                    package: android.hardware.location
+                    type: ContextHubInfo
           annotations:
             - EnforcePermission
         - name: loadNanoAppOnHub
@@ -418,16 +630,28 @@ interfaces:
             - name: contextHubId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: transactionCallback
               type:
                 name: IContextHubTransactionCallback
+                binding:
+                    canonical: android.hardware.location.IContextHubTransactionCallback
+                    package: android.hardware.location
+                    type: IContextHubTransactionCallback
               direction: in
             - name: nanoAppBinary
               type:
                 name: NanoAppBinary
+                binding:
+                    canonical: android.hardware.location.NanoAppBinary
+                    package: android.hardware.location
+                    type: NanoAppBinary
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: unloadNanoAppFromHub
@@ -436,15 +660,25 @@ interfaces:
             - name: contextHubId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: transactionCallback
               type:
                 name: IContextHubTransactionCallback
+                binding:
+                    canonical: android.hardware.location.IContextHubTransactionCallback
+                    package: android.hardware.location
+                    type: IContextHubTransactionCallback
               direction: in
             - name: nanoAppId
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: enableNanoApp
@@ -453,15 +687,25 @@ interfaces:
             - name: contextHubId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: transactionCallback
               type:
                 name: IContextHubTransactionCallback
+                binding:
+                    canonical: android.hardware.location.IContextHubTransactionCallback
+                    package: android.hardware.location
+                    type: IContextHubTransactionCallback
               direction: in
             - name: nanoAppId
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: disableNanoApp
@@ -470,15 +714,25 @@ interfaces:
             - name: contextHubId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: transactionCallback
               type:
                 name: IContextHubTransactionCallback
+                binding:
+                    canonical: android.hardware.location.IContextHubTransactionCallback
+                    package: android.hardware.location
+                    type: IContextHubTransactionCallback
               direction: in
             - name: nanoAppId
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: queryNanoApps
@@ -487,12 +741,20 @@ interfaces:
             - name: contextHubId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: transactionCallback
               type:
                 name: IContextHubTransactionCallback
+                binding:
+                    canonical: android.hardware.location.IContextHubTransactionCallback
+                    package: android.hardware.location
+                    type: IContextHubTransactionCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: getPreloadedNanoAppIds
@@ -501,9 +763,15 @@ interfaces:
             - name: hubInfo
               type:
                 name: ContextHubInfo
+                binding:
+                    canonical: android.hardware.location.ContextHubInfo
+                    package: android.hardware.location
+                    type: ContextHubInfo
               direction: in
           return_type:
             name: long
+            binding:
+                canonical: long
             is_array: true
           annotations:
             - EnforcePermission
@@ -513,9 +781,13 @@ interfaces:
             - name: enable
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
           annotations:
             - EnforcePermission
     - name: IContextHubTransactionCallback
@@ -528,22 +800,36 @@ interfaces:
             - name: result
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: nanoappList
               type:
                 name: List
+                binding:
+                    canonical: List
                 type_args:
                     - name: NanoAppState
+                      binding:
+                        canonical: android.hardware.location.NanoAppState
+                        package: android.hardware.location
+                        type: NanoAppState
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onTransactionComplete
           transaction_code_offset: 1
           params:
             - name: result
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IGeofenceHardware
       descriptor: android.hardware.location.IGeofenceHardware
       methods:
@@ -553,22 +839,36 @@ interfaces:
             - name: service
               type:
                 name: IGpsGeofenceHardware
+                binding:
+                    canonical: android.location.IGpsGeofenceHardware
+                    package: android.location
+                    type: IGpsGeofenceHardware
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setFusedGeofenceHardware
           transaction_code_offset: 1
           params:
             - name: service
               type:
                 name: IFusedGeofenceHardware
+                binding:
+                    canonical: android.location.IFusedGeofenceHardware
+                    package: android.location
+                    type: IFusedGeofenceHardware
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getMonitoringTypes
           transaction_code_offset: 2
           return_type:
             name: int
+            binding:
+                canonical: int
             is_array: true
           annotations:
             - EnforcePermission
@@ -578,8 +878,12 @@ interfaces:
             - name: monitoringType
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: int
+            binding:
+                canonical: int
           annotations:
             - EnforcePermission
         - name: addCircularFence
@@ -588,16 +892,28 @@ interfaces:
             - name: monitoringType
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: request
               type:
                 name: GeofenceHardwareRequestParcelable
+                binding:
+                    canonical: android.hardware.location.GeofenceHardwareRequestParcelable
+                    package: android.hardware.location
+                    type: GeofenceHardwareRequestParcelable
               direction: in
             - name: callback
               type:
                 name: IGeofenceHardwareCallback
+                binding:
+                    canonical: android.hardware.location.IGeofenceHardwareCallback
+                    package: android.hardware.location
+                    type: IGeofenceHardwareCallback
               direction: in
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
           annotations:
             - EnforcePermission
         - name: removeGeofence
@@ -606,11 +922,17 @@ interfaces:
             - name: id
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: monitoringType
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
           annotations:
             - EnforcePermission
         - name: pauseGeofence
@@ -619,11 +941,17 @@ interfaces:
             - name: id
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: monitoringType
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
           annotations:
             - EnforcePermission
         - name: resumeGeofence
@@ -632,14 +960,22 @@ interfaces:
             - name: id
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: monitoringType
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: monitorTransitions
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
           annotations:
             - EnforcePermission
         - name: registerForMonitorStateChangeCallback
@@ -648,11 +984,19 @@ interfaces:
             - name: monitoringType
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: callback
               type:
                 name: IGeofenceHardwareMonitorCallback
+                binding:
+                    canonical: android.hardware.location.IGeofenceHardwareMonitorCallback
+                    package: android.hardware.location
+                    type: IGeofenceHardwareMonitorCallback
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
           annotations:
             - EnforcePermission
         - name: unregisterForMonitorStateChangeCallback
@@ -661,11 +1005,19 @@ interfaces:
             - name: monitoringType
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: callback
               type:
                 name: IGeofenceHardwareMonitorCallback
+                binding:
+                    canonical: android.hardware.location.IGeofenceHardwareMonitorCallback
+                    package: android.hardware.location
+                    type: IGeofenceHardwareMonitorCallback
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
           annotations:
             - EnforcePermission
     - name: IGeofenceHardwareCallback
@@ -678,65 +1030,103 @@ interfaces:
             - name: geofenceId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: transition
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: location
               type:
                 name: Location
+                binding:
+                    canonical: android.location.Location
+                    package: android.location
+                    type: Location
               direction: in
             - name: timestamp
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: monitoringType
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onGeofenceAdd
           transaction_code_offset: 1
           params:
             - name: geofenceId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: status
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onGeofenceRemove
           transaction_code_offset: 2
           params:
             - name: geofenceId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: status
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onGeofencePause
           transaction_code_offset: 3
           params:
             - name: geofenceId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: status
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onGeofenceResume
           transaction_code_offset: 4
           params:
             - name: geofenceId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: status
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IGeofenceHardwareMonitorCallback
       descriptor: android.hardware.location.IGeofenceHardwareMonitorCallback
       oneway: true
@@ -747,9 +1137,15 @@ interfaces:
             - name: event
               type:
                 name: GeofenceHardwareMonitorEvent
+                binding:
+                    canonical: android.hardware.location.GeofenceHardwareMonitorEvent
+                    package: android.hardware.location
+                    type: GeofenceHardwareMonitorEvent
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
 parcelables:
     - name: ActivityChangedEvent
       java_wire_format:

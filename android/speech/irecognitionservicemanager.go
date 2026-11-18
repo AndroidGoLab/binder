@@ -52,6 +52,10 @@ func (p *RecognitionServiceManagerProxy) CreateSession(
 	callback IRecognitionServiceManagerCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIRecognitionServiceManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRecognitionServiceManager, MethodIRecognitionServiceManagerCreateSession)
@@ -63,27 +67,35 @@ func (p *RecognitionServiceManagerProxy) CreateSession(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := componentName.MarshalParcel(_data); _err != nil {
+		if _err := componentName.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		binder.WriteBinderToParcel(ctx, _data, clientToken, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, clientToken, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteBool(onDevice)
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := componentName.MarshalParcel(_data); _err != nil {
+				if _err := componentName.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, clientToken, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, clientToken, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 2:
 				_data.WriteBool(onDevice)
 			case 3:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -110,7 +122,7 @@ func (p *RecognitionServiceManagerProxy) SetTemporaryComponent(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := componentName.MarshalParcel(_data); _err != nil {
+		if _err := componentName.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -119,7 +131,7 @@ func (p *RecognitionServiceManagerProxy) SetTemporaryComponent(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := componentName.MarshalParcel(_data); _err != nil {
+				if _err := componentName.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -173,11 +185,11 @@ func (s *RecognitionServiceManagerStub) OnTransaction(
 		}
 		var _arg_clientToken binder.IBinder
 		{
-			_clientTokenHandle, _err := _data.ReadStrongBinder()
+			_clientTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_clientToken = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _clientTokenHandle)
+			_arg_clientToken = _clientTokenBinder
 		}
 		_arg_onDevice, _err := _data.ReadBool()
 		if _err != nil {
@@ -185,11 +197,13 @@ func (s *RecognitionServiceManagerStub) OnTransaction(
 		}
 		var _arg_callback IRecognitionServiceManagerCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewRecognitionServiceManagerCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewRecognitionServiceManagerCallbackProxy(_callbackBinder)
+			}
 		}
 		_err = s.Impl.CreateSession(ctx, _arg_componentName, _arg_clientToken, _arg_onDevice, _arg_callback)
 		return nil, _err

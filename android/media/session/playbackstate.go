@@ -1,6 +1,7 @@
 package session
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -20,6 +21,7 @@ type PlaybackState struct {
 var _ parcel.Parcelable = (*PlaybackState)(nil)
 
 func (s *PlaybackState) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.State)

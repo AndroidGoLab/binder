@@ -1,6 +1,7 @@
 package types
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -12,6 +13,7 @@ type VoiceInteractorPickOptionRequestOption struct {
 var _ parcel.Parcelable = (*VoiceInteractorPickOptionRequestOption)(nil)
 
 func (s *VoiceInteractorPickOptionRequestOption) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

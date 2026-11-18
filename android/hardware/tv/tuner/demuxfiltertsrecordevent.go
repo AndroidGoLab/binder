@@ -1,6 +1,7 @@
 package tuner
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -18,16 +19,17 @@ type DemuxFilterTsRecordEvent struct {
 var _ parcel.Parcelable = (*DemuxFilterTsRecordEvent)(nil)
 
 func (s *DemuxFilterTsRecordEvent) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.Pid.MarshalParcel(p); _err != nil {
+	if _err := s.Pid.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(s.TsIndexMask)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.ScIndexMask.MarshalParcel(p); _err != nil {
+	if _err := s.ScIndexMask.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt64(s.ByteNumber)

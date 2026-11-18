@@ -89,7 +89,7 @@ func (p *PublishResponseCallbackProxy) OnNetworkResponse(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := details.MarshalParcel(_data); _err != nil {
+		if _err := details.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -98,7 +98,7 @@ func (p *PublishResponseCallbackProxy) OnNetworkResponse(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := details.MarshalParcel(_data); _err != nil {
+				if _err := details.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}

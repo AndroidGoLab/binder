@@ -1,6 +1,7 @@
 package nfc
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -21,6 +22,7 @@ type ProtocolDiscoveryConfig struct {
 var _ parcel.Parcelable = (*ProtocolDiscoveryConfig)(nil)
 
 func (s *ProtocolDiscoveryConfig) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

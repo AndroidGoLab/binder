@@ -1,6 +1,7 @@
 package extension
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -13,6 +14,7 @@ type OutputConfigId struct {
 var _ parcel.Parcelable = (*OutputConfigId)(nil)
 
 func (s *OutputConfigId) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

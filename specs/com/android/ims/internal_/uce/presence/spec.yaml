@@ -12,9 +12,13 @@ interfaces:
             - name: version
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - UnsupportedAppUsage
         - name: serviceAvailable
@@ -23,9 +27,15 @@ interfaces:
             - name: statusCode
               type:
                 name: StatusCode
+                binding:
+                    canonical: com.android.ims.internal.uce.common.StatusCode
+                    package: com.android.ims.internal.uce.common
+                    type: StatusCode
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - UnsupportedAppUsage
         - name: serviceUnAvailable
@@ -34,9 +44,15 @@ interfaces:
             - name: statusCode
               type:
                 name: StatusCode
+                binding:
+                    canonical: com.android.ims.internal.uce.common.StatusCode
+                    package: com.android.ims.internal.uce.common
+                    type: StatusCode
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - UnsupportedAppUsage
         - name: publishTriggering
@@ -45,9 +61,15 @@ interfaces:
             - name: publishTrigger
               type:
                 name: PresPublishTriggerType
+                binding:
+                    canonical: com.android.ims.internal.uce.presence.PresPublishTriggerType
+                    package: com.android.ims.internal.uce.presence
+                    type: PresPublishTriggerType
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - UnsupportedAppUsage
         - name: cmdStatus
@@ -56,9 +78,15 @@ interfaces:
             - name: cmdStatus
               type:
                 name: PresCmdStatus
+                binding:
+                    canonical: com.android.ims.internal.uce.presence.PresCmdStatus
+                    package: com.android.ims.internal.uce.presence
+                    type: PresCmdStatus
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - UnsupportedAppUsage
         - name: sipResponseReceived
@@ -67,9 +95,15 @@ interfaces:
             - name: sipResponse
               type:
                 name: PresSipResponse
+                binding:
+                    canonical: com.android.ims.internal.uce.presence.PresSipResponse
+                    package: com.android.ims.internal.uce.presence
+                    type: PresSipResponse
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - UnsupportedAppUsage
         - name: capInfoReceived
@@ -78,14 +112,22 @@ interfaces:
             - name: presentityURI
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: tupleInfo
               type:
                 name: PresTupleInfo
+                binding:
+                    canonical: com.android.ims.internal.uce.presence.PresTupleInfo
+                    package: com.android.ims.internal.uce.presence
+                    type: PresTupleInfo
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - UnsupportedAppUsage
         - name: listCapInfoReceived
@@ -94,20 +136,32 @@ interfaces:
             - name: rlmiInfo
               type:
                 name: PresRlmiInfo
+                binding:
+                    canonical: com.android.ims.internal.uce.presence.PresRlmiInfo
+                    package: com.android.ims.internal.uce.presence
+                    type: PresRlmiInfo
               direction: in
             - name: resInfo
               type:
                 name: PresResInfo
+                binding:
+                    canonical: com.android.ims.internal.uce.presence.PresResInfo
+                    package: com.android.ims.internal.uce.presence
+                    type: PresResInfo
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - UnsupportedAppUsage
         - name: unpublishMessageSent
           transaction_code_offset: 8
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - UnsupportedAppUsage
     - name: IPresenceService
@@ -119,8 +173,14 @@ interfaces:
             - name: presenceServiceHdl
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: StatusCode
+            binding:
+                canonical: com.android.ims.internal.uce.common.StatusCode
+                package: com.android.ims.internal.uce.common
+                type: StatusCode
           annotations:
             - UnsupportedAppUsage
         - name: addListener
@@ -129,15 +189,29 @@ interfaces:
             - name: presenceServiceHdl
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: presenceServiceListener
               type:
                 name: IPresenceListener
+                binding:
+                    canonical: com.android.ims.internal.uce.presence.IPresenceListener
+                    package: com.android.ims.internal.uce.presence
+                    type: IPresenceListener
             - name: presenceServiceListenerHdl
               type:
                 name: UceLong
+                binding:
+                    canonical: com.android.ims.internal.uce.common.UceLong
+                    package: com.android.ims.internal.uce.common
+                    type: UceLong
               direction: inout
           return_type:
             name: StatusCode
+            binding:
+                canonical: com.android.ims.internal.uce.common.StatusCode
+                package: com.android.ims.internal.uce.common
+                type: StatusCode
           annotations:
             - UnsupportedAppUsage
         - name: removeListener
@@ -146,12 +220,22 @@ interfaces:
             - name: presenceServiceHdl
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: presenceServiceListenerHdl
               type:
                 name: UceLong
+                binding:
+                    canonical: com.android.ims.internal.uce.common.UceLong
+                    package: com.android.ims.internal.uce.common
+                    type: UceLong
               direction: in
           return_type:
             name: StatusCode
+            binding:
+                canonical: com.android.ims.internal.uce.common.StatusCode
+                package: com.android.ims.internal.uce.common
+                type: StatusCode
           annotations:
             - UnsupportedAppUsage
         - name: reenableService
@@ -160,11 +244,19 @@ interfaces:
             - name: presenceServiceHdl
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: userData
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: StatusCode
+            binding:
+                canonical: com.android.ims.internal.uce.common.StatusCode
+                package: com.android.ims.internal.uce.common
+                type: StatusCode
           annotations:
             - UnsupportedAppUsage
         - name: publishMyCap
@@ -173,15 +265,27 @@ interfaces:
             - name: presenceServiceHdl
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: myCapInfo
               type:
                 name: PresCapInfo
+                binding:
+                    canonical: com.android.ims.internal.uce.presence.PresCapInfo
+                    package: com.android.ims.internal.uce.presence
+                    type: PresCapInfo
               direction: in
             - name: userData
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: StatusCode
+            binding:
+                canonical: com.android.ims.internal.uce.common.StatusCode
+                package: com.android.ims.internal.uce.common
+                type: StatusCode
           annotations:
             - UnsupportedAppUsage
         - name: getContactCap
@@ -190,14 +294,24 @@ interfaces:
             - name: presenceServiceHdl
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: remoteUri
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: userData
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: StatusCode
+            binding:
+                canonical: com.android.ims.internal.uce.common.StatusCode
+                package: com.android.ims.internal.uce.common
+                type: StatusCode
           annotations:
             - UnsupportedAppUsage
         - name: getContactListCap
@@ -206,16 +320,26 @@ interfaces:
             - name: presenceServiceHdl
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: remoteUriList
               type:
                 name: String
+                binding:
+                    canonical: String
                 is_array: true
               direction: in
             - name: userData
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: StatusCode
+            binding:
+                canonical: com.android.ims.internal.uce.common.StatusCode
+                package: com.android.ims.internal.uce.common
+                type: StatusCode
           annotations:
             - UnsupportedAppUsage
         - name: setNewFeatureTag
@@ -224,18 +348,32 @@ interfaces:
             - name: presenceServiceHdl
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: featureTag
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: serviceInfo
               type:
                 name: PresServiceInfo
+                binding:
+                    canonical: com.android.ims.internal.uce.presence.PresServiceInfo
+                    package: com.android.ims.internal.uce.presence
+                    type: PresServiceInfo
               direction: in
             - name: userData
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: StatusCode
+            binding:
+                canonical: com.android.ims.internal.uce.common.StatusCode
+                package: com.android.ims.internal.uce.common
+                type: StatusCode
           annotations:
             - UnsupportedAppUsage
 parcelables:

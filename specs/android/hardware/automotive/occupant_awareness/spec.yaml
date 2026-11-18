@@ -10,50 +10,86 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: OccupantAwarenessStatus
+            binding:
+                canonical: android.hardware.automotive.occupant_awareness.OccupantAwarenessStatus
+                package: android.hardware.automotive.occupant_awareness
+                type: OccupantAwarenessStatus
         - name: stopDetection
           transaction_code_offset: 1
           return_type:
             name: OccupantAwarenessStatus
+            binding:
+                canonical: android.hardware.automotive.occupant_awareness.OccupantAwarenessStatus
+                package: android.hardware.automotive.occupant_awareness
+                type: OccupantAwarenessStatus
         - name: getCapabilityForRole
           transaction_code_offset: 2
           params:
             - name: occupantRole
               type:
                 name: Role
+                binding:
+                    canonical: android.hardware.automotive.occupant_awareness.Role
+                    package: android.hardware.automotive.occupant_awareness
+                    type: Role
               direction: in
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: getState
           transaction_code_offset: 3
           params:
             - name: occupantRole
               type:
                 name: Role
+                binding:
+                    canonical: android.hardware.automotive.occupant_awareness.Role
+                    package: android.hardware.automotive.occupant_awareness
+                    type: Role
               direction: in
             - name: detectionCapability
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: OccupantAwarenessStatus
+            binding:
+                canonical: android.hardware.automotive.occupant_awareness.OccupantAwarenessStatus
+                package: android.hardware.automotive.occupant_awareness
+                type: OccupantAwarenessStatus
         - name: setCallback
           transaction_code_offset: 4
           params:
             - name: callback
               type:
                 name: IOccupantAwarenessClientCallback
+                binding:
+                    canonical: android.hardware.automotive.occupant_awareness.IOccupantAwarenessClientCallback
+                    package: android.hardware.automotive.occupant_awareness
+                    type: IOccupantAwarenessClientCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getLatestDetection
           transaction_code_offset: 5
           params:
             - name: detections
               type:
                 name: OccupantDetections
+                binding:
+                    canonical: android.hardware.automotive.occupant_awareness.OccupantDetections
+                    package: android.hardware.automotive.occupant_awareness
+                    type: OccupantDetections
               direction: out
           return_type:
             name: void
+            binding:
+                canonical: void
       constants:
         - name: CAP_NONE
           type: int
@@ -79,13 +115,21 @@ interfaces:
             - name: detectionFlags
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: status
               type:
                 name: OccupantAwarenessStatus
+                binding:
+                    canonical: android.hardware.automotive.occupant_awareness.OccupantAwarenessStatus
+                    package: android.hardware.automotive.occupant_awareness
+                    type: OccupantAwarenessStatus
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onDetectionEvent
           transaction_code_offset: 1
           oneway: true
@@ -93,9 +137,15 @@ interfaces:
             - name: detections
               type:
                 name: OccupantDetections
+                binding:
+                    canonical: android.hardware.automotive.occupant_awareness.OccupantDetections
+                    package: android.hardware.automotive.occupant_awareness
+                    type: OccupantDetections
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
 parcelables:
@@ -104,12 +154,20 @@ parcelables:
         - name: confidenceScore
           type:
             name: ConfidenceLevel
+            binding:
+                canonical: android.hardware.automotive.occupant_awareness.ConfidenceLevel
+                package: android.hardware.automotive.occupant_awareness
+                type: ConfidenceLevel
         - name: isLookingOnRoad
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: gazeDurationMillis
           type:
             name: long
+            binding:
+                canonical: long
       annotations:
         - VintfStability
     - name: GazeDetection
@@ -117,27 +175,45 @@ parcelables:
         - name: gazeConfidence
           type:
             name: ConfidenceLevel
+            binding:
+                canonical: android.hardware.automotive.occupant_awareness.ConfidenceLevel
+                package: android.hardware.automotive.occupant_awareness
+                type: ConfidenceLevel
         - name: headPosition
           type:
             name: double
+            binding:
+                canonical: double
             is_array: true
         - name: headAngleUnitVector
           type:
             name: double
+            binding:
+                canonical: double
             is_array: true
         - name: gazeAngleUnitVector
           type:
             name: double
+            binding:
+                canonical: double
             is_array: true
         - name: gazeTarget
           type:
             name: VehicleRegion
+            binding:
+                canonical: android.hardware.automotive.occupant_awareness.VehicleRegion
+                package: android.hardware.automotive.occupant_awareness
+                type: VehicleRegion
         - name: customGazeTarget
           type:
             name: String
+            binding:
+                canonical: String
         - name: timeOnTargetMillis
           type:
             name: long
+            binding:
+                canonical: long
       annotations:
         - VintfStability
     - name: OccupantDetection
@@ -145,17 +221,33 @@ parcelables:
         - name: role
           type:
             name: Role
+            binding:
+                canonical: android.hardware.automotive.occupant_awareness.Role
+                package: android.hardware.automotive.occupant_awareness
+                type: Role
         - name: presenceData
           type:
             name: PresenceDetection
+            binding:
+                canonical: android.hardware.automotive.occupant_awareness.PresenceDetection
+                package: android.hardware.automotive.occupant_awareness
+                type: PresenceDetection
             is_array: true
         - name: gazeData
           type:
             name: GazeDetection
+            binding:
+                canonical: android.hardware.automotive.occupant_awareness.GazeDetection
+                package: android.hardware.automotive.occupant_awareness
+                type: GazeDetection
             is_array: true
         - name: attentionData
           type:
             name: DriverMonitoringDetection
+            binding:
+                canonical: android.hardware.automotive.occupant_awareness.DriverMonitoringDetection
+                package: android.hardware.automotive.occupant_awareness
+                type: DriverMonitoringDetection
             is_array: true
       annotations:
         - VintfStability
@@ -164,9 +256,15 @@ parcelables:
         - name: timeStampMillis
           type:
             name: long
+            binding:
+                canonical: long
         - name: detections
           type:
             name: OccupantDetection
+            binding:
+                canonical: android.hardware.automotive.occupant_awareness.OccupantDetection
+                package: android.hardware.automotive.occupant_awareness
+                type: OccupantDetection
             is_array: true
       annotations:
         - VintfStability
@@ -175,9 +273,13 @@ parcelables:
         - name: isOccupantDetected
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: detectionDurationMillis
           type:
             name: long
+            binding:
+                canonical: long
       annotations:
         - VintfStability
 enums:

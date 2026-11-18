@@ -3,7 +3,7 @@ package internal
 import (
 	"context"
 	"fmt"
-	net "github.com/AndroidGoLab/binder/android/net"
+	types "github.com/AndroidGoLab/binder/android/net/types"
 	telecom "github.com/AndroidGoLab/binder/android/telecom"
 	view "github.com/AndroidGoLab/binder/android/view"
 	"github.com/AndroidGoLab/binder/binder"
@@ -54,7 +54,7 @@ type IImsVideoCallProvider interface {
 	SendSessionModifyResponse(ctx context.Context, responseProfile telecom.VideoProfile) error
 	RequestCameraCapabilities(ctx context.Context) error
 	RequestCallDataUsage(ctx context.Context) error
-	SetPauseImage(ctx context.Context, uri net.Uri) error
+	SetPauseImage(ctx context.Context, uri types.Uri) error
 }
 
 type ImsVideoCallProviderProxy struct {
@@ -78,6 +78,10 @@ func (p *ImsVideoCallProviderProxy) SetCallback(
 	callback IImsVideoCallCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImsVideoCallProvider)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsVideoCallProvider, MethodIImsVideoCallProviderSetCallback)
@@ -85,13 +89,17 @@ func (p *ImsVideoCallProviderProxy) SetCallback(
 		"Lcom/android/ims/internal/IImsVideoCallCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -155,7 +163,7 @@ func (p *ImsVideoCallProviderProxy) SetPreviewSurface(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := surface.MarshalParcel(_data); _err != nil {
+		if _err := surface.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -164,7 +172,7 @@ func (p *ImsVideoCallProviderProxy) SetPreviewSurface(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := surface.MarshalParcel(_data); _err != nil {
+				if _err := surface.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -193,7 +201,7 @@ func (p *ImsVideoCallProviderProxy) SetDisplaySurface(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := surface.MarshalParcel(_data); _err != nil {
+		if _err := surface.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -202,7 +210,7 @@ func (p *ImsVideoCallProviderProxy) SetDisplaySurface(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := surface.MarshalParcel(_data); _err != nil {
+				if _err := surface.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -297,11 +305,11 @@ func (p *ImsVideoCallProviderProxy) SendSessionModifyRequest(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := fromProfile.MarshalParcel(_data); _err != nil {
+		if _err := fromProfile.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := toProfile.MarshalParcel(_data); _err != nil {
+		if _err := toProfile.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -310,12 +318,12 @@ func (p *ImsVideoCallProviderProxy) SendSessionModifyRequest(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := fromProfile.MarshalParcel(_data); _err != nil {
+				if _err := fromProfile.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := toProfile.MarshalParcel(_data); _err != nil {
+				if _err := toProfile.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -344,7 +352,7 @@ func (p *ImsVideoCallProviderProxy) SendSessionModifyResponse(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := responseProfile.MarshalParcel(_data); _err != nil {
+		if _err := responseProfile.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -353,7 +361,7 @@ func (p *ImsVideoCallProviderProxy) SendSessionModifyResponse(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := responseProfile.MarshalParcel(_data); _err != nil {
+				if _err := responseProfile.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -403,7 +411,7 @@ func (p *ImsVideoCallProviderProxy) RequestCallDataUsage(
 
 func (p *ImsVideoCallProviderProxy) SetPauseImage(
 	ctx context.Context,
-	uri net.Uri,
+	uri types.Uri,
 ) error {
 	_data := parcel.New()
 	defer _data.Recycle()
@@ -414,7 +422,7 @@ func (p *ImsVideoCallProviderProxy) SetPauseImage(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := uri.MarshalParcel(_data); _err != nil {
+		if _err := uri.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -423,7 +431,7 @@ func (p *ImsVideoCallProviderProxy) SetPauseImage(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := uri.MarshalParcel(_data); _err != nil {
+				if _err := uri.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -465,11 +473,13 @@ func (s *ImsVideoCallProviderStub) OnTransaction(
 	case TransactionIImsVideoCallProviderSetCallback:
 		var _arg_callback IImsVideoCallCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewImsVideoCallCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewImsVideoCallCallbackProxy(_callbackBinder)
+			}
 		}
 		_err := s.Impl.SetCallback(ctx, _arg_callback)
 		return nil, _err
@@ -577,7 +587,7 @@ func (s *ImsVideoCallProviderStub) OnTransaction(
 		_err := s.Impl.RequestCallDataUsage(ctx)
 		return nil, _err
 	case TransactionIImsVideoCallProviderSetPauseImage:
-		var _arg_uri net.Uri
+		var _arg_uri types.Uri
 		{
 			_nullInd, _err := _data.ReadInt32()
 			if _err != nil {
@@ -610,7 +620,7 @@ type IImsVideoCallProviderServer interface {
 	SendSessionModifyResponse(ctx context.Context, responseProfile telecom.VideoProfile) error
 	RequestCameraCapabilities(ctx context.Context) error
 	RequestCallDataUsage(ctx context.Context) error
-	SetPauseImage(ctx context.Context, uri net.Uri) error
+	SetPauseImage(ctx context.Context, uri types.Uri) error
 }
 
 type imsVideoCallProviderStubWrapper struct {
@@ -694,7 +704,7 @@ func (w *imsVideoCallProviderStubWrapper) RequestCallDataUsage(
 
 func (w *imsVideoCallProviderStubWrapper) SetPauseImage(
 	ctx context.Context,
-	uri net.Uri,
+	uri types.Uri,
 ) error {
 	return w.impl.SetPauseImage(ctx, uri)
 }

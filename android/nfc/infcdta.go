@@ -171,6 +171,7 @@ func (p *NfcDtaProxy) EnableServer(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -257,6 +258,7 @@ func (p *NfcDtaProxy) EnableClient(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -328,6 +330,7 @@ func (p *NfcDtaProxy) RegisterMessageService(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 

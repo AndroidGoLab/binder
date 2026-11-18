@@ -1,6 +1,7 @@
 package sensors
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -13,6 +14,7 @@ type AdditionalInfoAdditionalInfoPayloadInt32Values struct {
 var _ parcel.Parcelable = (*AdditionalInfoAdditionalInfoPayloadInt32Values)(nil)
 
 func (s *AdditionalInfoAdditionalInfoPayloadInt32Values) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

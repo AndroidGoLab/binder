@@ -177,7 +177,7 @@ func (b *android14InfoBinder) Transact(
 	case 12:
 		r.WriteInt32(1)
 		value := StaticDisplayInfo{Density: 2.5, Secure: true}
-		if err := value.MarshalParcel(r); err != nil {
+		if err := value.MarshalParcel(ctx, r); err != nil {
 			return nil, err
 		}
 	case 7:
@@ -185,7 +185,7 @@ func (b *android14InfoBinder) Transact(
 	case 11:
 		r.WriteInt32(1)
 		value := DisplayState{LayerStack: 4, Orientation: RotationRotation90}
-		if err := value.MarshalParcel(r); err != nil {
+		if err := value.MarshalParcel(ctx, r); err != nil {
 			return nil, err
 		}
 	case 13:

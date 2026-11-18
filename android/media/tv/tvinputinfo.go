@@ -1,6 +1,7 @@
 package tv
 
 import (
+	"context"
 	pm "github.com/AndroidGoLab/binder/android/content/pm"
 	drawable "github.com/AndroidGoLab/binder/android/graphics/drawable"
 	hdmi "github.com/AndroidGoLab/binder/android/hardware/hdmi"
@@ -30,9 +31,10 @@ type TvInputInfo struct {
 var _ parcel.Parcelable = (*TvInputInfo)(nil)
 
 func (s *TvInputInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
-	if _err := s.Service.MarshalParcel(p); _err != nil {
+	if _err := s.Service.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteString16(s.Id)
@@ -43,7 +45,7 @@ func (s *TvInputInfo) MarshalParcel(
 	p.WriteInt32(s.LabelResId)
 	if s.Icon != nil {
 		p.WriteInt32(1)
-		if _err := s.Icon.MarshalParcel(p); _err != nil {
+		if _err := s.Icon.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {
@@ -57,7 +59,7 @@ func (s *TvInputInfo) MarshalParcel(
 	p.WriteInt32(s.TunerCount)
 	if s.HdmiDeviceInfo != nil {
 		p.WriteInt32(1)
-		if _err := s.HdmiDeviceInfo.MarshalParcel(p); _err != nil {
+		if _err := s.HdmiDeviceInfo.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {

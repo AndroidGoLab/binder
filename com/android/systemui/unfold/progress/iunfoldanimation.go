@@ -45,6 +45,10 @@ func (p *UnfoldAnimationProxy) SetListener(
 	listener IUnfoldTransitionListener,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIUnfoldAnimation)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUnfoldAnimation, MethodIUnfoldAnimationSetListener)
@@ -52,13 +56,17 @@ func (p *UnfoldAnimationProxy) SetListener(
 		"Lcom/android/systemui/unfold/progress/IUnfoldTransitionListener;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -98,11 +106,13 @@ func (s *UnfoldAnimationStub) OnTransaction(
 	case TransactionIUnfoldAnimationSetListener:
 		var _arg_listener IUnfoldTransitionListener
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = NewUnfoldTransitionListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = NewUnfoldTransitionListenerProxy(_listenerBinder)
+			}
 		}
 		_err := s.Impl.SetListener(ctx, _arg_listener)
 		return nil, _err

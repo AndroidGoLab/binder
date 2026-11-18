@@ -1,6 +1,7 @@
 package mbms
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -16,6 +17,7 @@ type DownloadRequest struct {
 var _ parcel.Parcelable = (*DownloadRequest)(nil)
 
 func (s *DownloadRequest) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteString16(s.FileServiceId)

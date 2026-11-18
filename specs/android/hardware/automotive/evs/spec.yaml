@@ -12,32 +12,52 @@ interfaces:
             - name: buffer
               type:
                 name: BufferDesc
+                binding:
+                    canonical: android.hardware.automotive.evs.BufferDesc
+                    package: android.hardware.automotive.evs
+                    type: BufferDesc
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: forcePrimaryClient
           transaction_code_offset: 1
           params:
             - name: display
               type:
                 name: IEvsDisplay
+                binding:
+                    canonical: android.hardware.automotive.evs.IEvsDisplay
+                    package: android.hardware.automotive.evs
+                    type: IEvsDisplay
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getCameraInfo
           transaction_code_offset: 2
           return_type:
             name: CameraDesc
+            binding:
+                canonical: android.hardware.automotive.evs.CameraDesc
+                package: android.hardware.automotive.evs
+                type: CameraDesc
         - name: getExtendedInfo
           transaction_code_offset: 3
           params:
             - name: opaqueIdentifier
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: getIntParameter
           transaction_code_offset: 4
@@ -45,9 +65,15 @@ interfaces:
             - name: id
               type:
                 name: CameraParam
+                binding:
+                    canonical: android.hardware.automotive.evs.CameraParam
+                    package: android.hardware.automotive.evs
+                    type: CameraParam
               direction: in
           return_type:
             name: int
+            binding:
+                canonical: int
             is_array: true
         - name: getIntParameterRange
           transaction_code_offset: 5
@@ -55,13 +81,25 @@ interfaces:
             - name: id
               type:
                 name: CameraParam
+                binding:
+                    canonical: android.hardware.automotive.evs.CameraParam
+                    package: android.hardware.automotive.evs
+                    type: CameraParam
               direction: in
           return_type:
             name: ParameterRange
+            binding:
+                canonical: android.hardware.automotive.evs.ParameterRange
+                package: android.hardware.automotive.evs
+                type: ParameterRange
         - name: getParameterList
           transaction_code_offset: 6
           return_type:
             name: CameraParam
+            binding:
+                canonical: android.hardware.automotive.evs.CameraParam
+                package: android.hardware.automotive.evs
+                type: CameraParam
             is_array: true
         - name: getPhysicalCameraInfo
           transaction_code_offset: 7
@@ -69,85 +107,131 @@ interfaces:
             - name: deviceId
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: CameraDesc
+            binding:
+                canonical: android.hardware.automotive.evs.CameraDesc
+                package: android.hardware.automotive.evs
+                type: CameraDesc
         - name: importExternalBuffers
           transaction_code_offset: 8
           params:
             - name: buffers
               type:
                 name: BufferDesc
+                binding:
+                    canonical: android.hardware.automotive.evs.BufferDesc
+                    package: android.hardware.automotive.evs
+                    type: BufferDesc
                 is_array: true
               direction: in
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: pauseVideoStream
           transaction_code_offset: 9
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: resumeVideoStream
           transaction_code_offset: 10
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setExtendedInfo
           transaction_code_offset: 11
           params:
             - name: opaqueIdentifier
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: opaqueValue
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setIntParameter
           transaction_code_offset: 12
           params:
             - name: id
               type:
                 name: CameraParam
+                binding:
+                    canonical: android.hardware.automotive.evs.CameraParam
+                    package: android.hardware.automotive.evs
+                    type: CameraParam
               direction: in
             - name: value
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: int
+            binding:
+                canonical: int
             is_array: true
         - name: setPrimaryClient
           transaction_code_offset: 13
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setMaxFramesInFlight
           transaction_code_offset: 14
           params:
             - name: bufferCount
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: startVideoStream
           transaction_code_offset: 15
           params:
             - name: receiver
               type:
                 name: IEvsCameraStream
+                binding:
+                    canonical: android.hardware.automotive.evs.IEvsCameraStream
+                    package: android.hardware.automotive.evs
+                    type: IEvsCameraStream
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: stopVideoStream
           transaction_code_offset: 16
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: unsetPrimaryClient
           transaction_code_offset: 17
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
     - name: IEvsCameraStream
@@ -160,19 +244,31 @@ interfaces:
             - name: buffer
               type:
                 name: BufferDesc
+                binding:
+                    canonical: android.hardware.automotive.evs.BufferDesc
+                    package: android.hardware.automotive.evs
+                    type: BufferDesc
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: notify
           transaction_code_offset: 1
           params:
             - name: event
               type:
                 name: EvsEventDesc
+                binding:
+                    canonical: android.hardware.automotive.evs.EvsEventDesc
+                    package: android.hardware.automotive.evs
+                    type: EvsEventDesc
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
     - name: IEvsDisplay
@@ -182,32 +278,56 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: DisplayDesc
+            binding:
+                canonical: android.hardware.automotive.evs.DisplayDesc
+                package: android.hardware.automotive.evs
+                type: DisplayDesc
         - name: getDisplayState
           transaction_code_offset: 1
           return_type:
             name: DisplayState
+            binding:
+                canonical: android.hardware.automotive.evs.DisplayState
+                package: android.hardware.automotive.evs
+                type: DisplayState
         - name: getTargetBuffer
           transaction_code_offset: 2
           return_type:
             name: BufferDesc
+            binding:
+                canonical: android.hardware.automotive.evs.BufferDesc
+                package: android.hardware.automotive.evs
+                type: BufferDesc
         - name: returnTargetBufferForDisplay
           transaction_code_offset: 3
           params:
             - name: buffer
               type:
                 name: BufferDesc
+                binding:
+                    canonical: android.hardware.automotive.evs.BufferDesc
+                    package: android.hardware.automotive.evs
+                    type: BufferDesc
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setDisplayState
           transaction_code_offset: 4
           params:
             - name: state
               type:
                 name: DisplayState
+                binding:
+                    canonical: android.hardware.automotive.evs.DisplayState
+                    package: android.hardware.automotive.evs
+                    type: DisplayState
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
     - name: IEvsEnumerator
@@ -219,109 +339,185 @@ interfaces:
             - name: carCamera
               type:
                 name: IEvsCamera
+                binding:
+                    canonical: android.hardware.automotive.evs.IEvsCamera
+                    package: android.hardware.automotive.evs
+                    type: IEvsCamera
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: closeDisplay
           transaction_code_offset: 1
           params:
             - name: display
               type:
                 name: IEvsDisplay
+                binding:
+                    canonical: android.hardware.automotive.evs.IEvsDisplay
+                    package: android.hardware.automotive.evs
+                    type: IEvsDisplay
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: closeUltrasonicsArray
           transaction_code_offset: 2
           params:
             - name: evsUltrasonicsArray
               type:
                 name: IEvsUltrasonicsArray
+                binding:
+                    canonical: android.hardware.automotive.evs.IEvsUltrasonicsArray
+                    package: android.hardware.automotive.evs
+                    type: IEvsUltrasonicsArray
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getCameraList
           transaction_code_offset: 3
           return_type:
             name: CameraDesc
+            binding:
+                canonical: android.hardware.automotive.evs.CameraDesc
+                package: android.hardware.automotive.evs
+                type: CameraDesc
             is_array: true
         - name: getDisplayIdList
           transaction_code_offset: 4
           return_type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: getDisplayState
           transaction_code_offset: 5
           return_type:
             name: DisplayState
+            binding:
+                canonical: android.hardware.automotive.evs.DisplayState
+                package: android.hardware.automotive.evs
+                type: DisplayState
         - name: getStreamList
           transaction_code_offset: 6
           params:
             - name: description
               type:
                 name: CameraDesc
+                binding:
+                    canonical: android.hardware.automotive.evs.CameraDesc
+                    package: android.hardware.automotive.evs
+                    type: CameraDesc
               direction: in
           return_type:
             name: Stream
+            binding:
+                canonical: android.hardware.automotive.evs.Stream
+                package: android.hardware.automotive.evs
+                type: Stream
             is_array: true
         - name: getUltrasonicsArrayList
           transaction_code_offset: 7
           return_type:
             name: UltrasonicsArrayDesc
+            binding:
+                canonical: android.hardware.automotive.evs.UltrasonicsArrayDesc
+                package: android.hardware.automotive.evs
+                type: UltrasonicsArrayDesc
             is_array: true
         - name: isHardware
           transaction_code_offset: 8
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: openCamera
           transaction_code_offset: 9
           params:
             - name: cameraId
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: streamCfg
               type:
                 name: Stream
+                binding:
+                    canonical: android.hardware.automotive.evs.Stream
+                    package: android.hardware.automotive.evs
+                    type: Stream
               direction: in
           return_type:
             name: IEvsCamera
+            binding:
+                canonical: android.hardware.automotive.evs.IEvsCamera
+                package: android.hardware.automotive.evs
+                type: IEvsCamera
         - name: openDisplay
           transaction_code_offset: 10
           params:
             - name: id
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: IEvsDisplay
+            binding:
+                canonical: android.hardware.automotive.evs.IEvsDisplay
+                package: android.hardware.automotive.evs
+                type: IEvsDisplay
         - name: openUltrasonicsArray
           transaction_code_offset: 11
           params:
             - name: ultrasonicsArrayId
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: IEvsUltrasonicsArray
+            binding:
+                canonical: android.hardware.automotive.evs.IEvsUltrasonicsArray
+                package: android.hardware.automotive.evs
+                type: IEvsUltrasonicsArray
         - name: registerStatusCallback
           transaction_code_offset: 12
           params:
             - name: callback
               type:
                 name: IEvsEnumeratorStatusCallback
+                binding:
+                    canonical: android.hardware.automotive.evs.IEvsEnumeratorStatusCallback
+                    package: android.hardware.automotive.evs
+                    type: IEvsEnumeratorStatusCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getDisplayStateById
           transaction_code_offset: 13
           params:
             - name: id
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: DisplayState
+            binding:
+                canonical: android.hardware.automotive.evs.DisplayState
+                package: android.hardware.automotive.evs
+                type: DisplayState
       annotations:
         - VintfStability
     - name: IEvsEnumeratorStatusCallback
@@ -334,10 +530,16 @@ interfaces:
             - name: status
               type:
                 name: DeviceStatus
+                binding:
+                    canonical: android.hardware.automotive.evs.DeviceStatus
+                    package: android.hardware.automotive.evs
+                    type: DeviceStatus
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
     - name: IEvsUltrasonicsArray
@@ -349,35 +551,57 @@ interfaces:
             - name: dataFrameDesc
               type:
                 name: UltrasonicsDataFrameDesc
+                binding:
+                    canonical: android.hardware.automotive.evs.UltrasonicsDataFrameDesc
+                    package: android.hardware.automotive.evs
+                    type: UltrasonicsDataFrameDesc
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getUltrasonicArrayInfo
           transaction_code_offset: 1
           return_type:
             name: UltrasonicsArrayDesc
+            binding:
+                canonical: android.hardware.automotive.evs.UltrasonicsArrayDesc
+                package: android.hardware.automotive.evs
+                type: UltrasonicsArrayDesc
         - name: setMaxFramesInFlight
           transaction_code_offset: 2
           params:
             - name: bufferCount
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: startStream
           transaction_code_offset: 3
           params:
             - name: stream
               type:
                 name: IEvsUltrasonicsArrayStream
+                binding:
+                    canonical: android.hardware.automotive.evs.IEvsUltrasonicsArrayStream
+                    package: android.hardware.automotive.evs
+                    type: IEvsUltrasonicsArrayStream
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: stopStream
           transaction_code_offset: 4
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
     - name: IEvsUltrasonicsArrayStream
@@ -390,9 +614,15 @@ interfaces:
             - name: dataFrameDesc
               type:
                 name: UltrasonicsDataFrameDesc
+                binding:
+                    canonical: android.hardware.automotive.evs.UltrasonicsDataFrameDesc
+                    package: android.hardware.automotive.evs
+                    type: UltrasonicsDataFrameDesc
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: notify
           transaction_code_offset: 1
           oneway: true
@@ -400,9 +630,15 @@ interfaces:
             - name: event
               type:
                 name: EvsEventDesc
+                binding:
+                    canonical: android.hardware.automotive.evs.EvsEventDesc
+                    package: android.hardware.automotive.evs
+                    type: EvsEventDesc
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
 parcelables:
@@ -411,45 +647,75 @@ parcelables:
         - name: buffer
           type:
             name: HardwareBuffer
+            binding:
+                canonical: android.hardware.graphics.common.HardwareBuffer
+                package: android.hardware.graphics.common
+                type: HardwareBuffer
         - name: pixelSizeBytes
           type:
             name: int
+            binding:
+                canonical: int
         - name: bufferId
           type:
             name: int
+            binding:
+                canonical: int
         - name: deviceId
           type:
             name: String
+            binding:
+                canonical: String
           annotations:
             - utf8InCpp
         - name: timestamp
           type:
             name: long
+            binding:
+                canonical: long
         - name: metadata
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: exposureSettings
           type:
             name: ExposureParameters
+            binding:
+                canonical: android.hardware.automotive.evs.ExposureParameters
+                package: android.hardware.automotive.evs
+                type: ExposureParameters
             is_array: true
           annotations:
             - nullable
         - name: histograms
           type:
             name: Histogram
+            binding:
+                canonical: android.hardware.automotive.evs.Histogram
+                package: android.hardware.automotive.evs
+                type: Histogram
             is_array: true
           annotations:
             - nullable
         - name: grids
           type:
             name: GridStatistics
+            binding:
+                canonical: android.hardware.automotive.evs.GridStatistics
+                package: android.hardware.automotive.evs
+                type: GridStatistics
             is_array: true
           annotations:
             - nullable
         - name: embeddedData
           type:
             name: EmbeddedData
+            binding:
+                canonical: android.hardware.automotive.evs.EmbeddedData
+                package: android.hardware.automotive.evs
+                type: EmbeddedData
           annotations:
             - nullable
       annotations:
@@ -459,14 +725,20 @@ parcelables:
         - name: id
           type:
             name: String
+            binding:
+                canonical: String
           annotations:
             - utf8InCpp
         - name: vendorFlags
           type:
             name: int
+            binding:
+                canonical: int
         - name: metadata
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
       annotations:
         - VintfStability
@@ -475,11 +747,17 @@ parcelables:
         - name: id
           type:
             name: String
+            binding:
+                canonical: String
           annotations:
             - utf8InCpp
         - name: status
           type:
             name: DeviceStatusType
+            binding:
+                canonical: android.hardware.automotive.evs.DeviceStatusType
+                package: android.hardware.automotive.evs
+                type: DeviceStatusType
       annotations:
         - VintfStability
     - name: DisplayDesc
@@ -487,20 +765,32 @@ parcelables:
         - name: id
           type:
             name: String
+            binding:
+                canonical: String
           annotations:
             - utf8InCpp
         - name: width
           type:
             name: int
+            binding:
+                canonical: int
         - name: height
           type:
             name: int
+            binding:
+                canonical: int
         - name: orientation
           type:
             name: Rotation
+            binding:
+                canonical: android.hardware.automotive.evs.Rotation
+                package: android.hardware.automotive.evs
+                type: Rotation
         - name: vendorFlags
           type:
             name: int
+            binding:
+                canonical: int
       annotations:
         - VintfStability
     - name: EmbeddedData
@@ -508,12 +798,20 @@ parcelables:
         - name: widthInBytes
           type:
             name: int
+            binding:
+                canonical: int
         - name: heightInLines
           type:
             name: int
+            binding:
+                canonical: int
         - name: data
           type:
             name: Ashmem
+            binding:
+                canonical: android.hardware.common.Ashmem
+                package: android.hardware.common
+                type: Ashmem
       annotations:
         - VintfStability
     - name: EvsEventDesc
@@ -521,14 +819,22 @@ parcelables:
         - name: aType
           type:
             name: EvsEventType
+            binding:
+                canonical: android.hardware.automotive.evs.EvsEventType
+                package: android.hardware.automotive.evs
+                type: EvsEventType
         - name: deviceId
           type:
             name: String
+            binding:
+                canonical: String
           annotations:
             - utf8InCpp
         - name: payload
           type:
             name: int
+            binding:
+                canonical: int
             is_array: true
       annotations:
         - VintfStability
@@ -537,22 +843,32 @@ parcelables:
         - name: analogGain
           type:
             name: float
+            binding:
+                canonical: float
             is_array: true
             fixed_size: "4"
         - name: digitalGain
           type:
             name: float
+            binding:
+                canonical: float
             is_array: true
             fixed_size: "4"
         - name: coarseIntegrationTimeInLines
           type:
             name: long
+            binding:
+                canonical: long
         - name: fineIntegrationTimeInPixelClocks
           type:
             name: long
+            binding:
+                canonical: long
         - name: coarseIntegrationTimeLShift
           type:
             name: int
+            binding:
+                canonical: int
       annotations:
         - VintfStability
     - name: GridStatisticDesc
@@ -560,18 +876,36 @@ parcelables:
         - name: channel
           type:
             name: ColorChannel
+            binding:
+                canonical: android.hardware.automotive.evs.ColorChannel
+                package: android.hardware.automotive.evs
+                type: ColorChannel
         - name: type
           type:
             name: GridStatisticType
+            binding:
+                canonical: android.hardware.automotive.evs.GridStatisticType
+                package: android.hardware.automotive.evs
+                type: GridStatisticType
         - name: roi
           type:
             name: Rect
+            binding:
+                canonical: android.hardware.graphics.common.Rect
+                package: android.hardware.graphics.common
+                type: Rect
         - name: cellSize
           type:
             name: Size
+            binding:
+                canonical: android.hardware.automotive.evs.Size
+                package: android.hardware.automotive.evs
+                type: Size
         - name: bitDepth
           type:
             name: int
+            binding:
+                canonical: int
       annotations:
         - VintfStability
     - name: GridStatistics
@@ -579,10 +913,18 @@ parcelables:
         - name: descriptors
           type:
             name: GridStatisticDesc
+            binding:
+                canonical: android.hardware.automotive.evs.GridStatisticDesc
+                package: android.hardware.automotive.evs
+                type: GridStatisticDesc
             is_array: true
         - name: data
           type:
             name: Ashmem
+            binding:
+                canonical: android.hardware.common.Ashmem
+                package: android.hardware.common
+                type: Ashmem
       annotations:
         - VintfStability
     - name: Histogram
@@ -590,18 +932,32 @@ parcelables:
         - name: channel
           type:
             name: ColorChannel
+            binding:
+                canonical: android.hardware.automotive.evs.ColorChannel
+                package: android.hardware.automotive.evs
+                type: ColorChannel
         - name: roi
           type:
             name: Rect
+            binding:
+                canonical: android.hardware.graphics.common.Rect
+                package: android.hardware.graphics.common
+                type: Rect
         - name: size
           type:
             name: int
+            binding:
+                canonical: int
         - name: capacity
           type:
             name: int
+            binding:
+                canonical: int
         - name: bins
           type:
             name: long
+            binding:
+                canonical: long
             is_array: true
       annotations:
         - VintfStability
@@ -610,12 +966,18 @@ parcelables:
         - name: min
           type:
             name: int
+            binding:
+                canonical: int
         - name: max
           type:
             name: int
+            binding:
+                canonical: int
         - name: step
           type:
             name: int
+            binding:
+                canonical: int
       annotations:
         - VintfStability
     - name: RotationQuaternion
@@ -623,15 +985,23 @@ parcelables:
         - name: x
           type:
             name: float
+            binding:
+                canonical: float
         - name: "y"
           type:
             name: float
+            binding:
+                canonical: float
         - name: z
           type:
             name: float
+            binding:
+                canonical: float
         - name: w
           type:
             name: float
+            binding:
+                canonical: float
       annotations:
         - VintfStability
     - name: SensorPose
@@ -639,9 +1009,17 @@ parcelables:
         - name: rotation
           type:
             name: RotationQuaternion
+            binding:
+                canonical: android.hardware.automotive.evs.RotationQuaternion
+                package: android.hardware.automotive.evs
+                type: RotationQuaternion
         - name: translation
           type:
             name: Translation
+            binding:
+                canonical: android.hardware.automotive.evs.Translation
+                package: android.hardware.automotive.evs
+                type: Translation
       annotations:
         - VintfStability
     - name: Size
@@ -649,10 +1027,14 @@ parcelables:
         - name: widthInPixels
           type:
             name: int
+            binding:
+                canonical: int
           default_value: "-1"
         - name: heightInPixels
           type:
             name: int
+            binding:
+                canonical: int
           default_value: "-1"
       annotations:
         - VintfStability
@@ -661,27 +1043,51 @@ parcelables:
         - name: id
           type:
             name: int
+            binding:
+                canonical: int
         - name: streamType
           type:
             name: StreamType
+            binding:
+                canonical: android.hardware.automotive.evs.StreamType
+                package: android.hardware.automotive.evs
+                type: StreamType
         - name: width
           type:
             name: int
+            binding:
+                canonical: int
         - name: height
           type:
             name: int
+            binding:
+                canonical: int
         - name: framerate
           type:
             name: int
+            binding:
+                canonical: int
         - name: format
           type:
             name: PixelFormat
+            binding:
+                canonical: android.hardware.graphics.common.PixelFormat
+                package: android.hardware.graphics.common
+                type: PixelFormat
         - name: usage
           type:
             name: BufferUsage
+            binding:
+                canonical: android.hardware.graphics.common.BufferUsage
+                package: android.hardware.graphics.common
+                type: BufferUsage
         - name: rotation
           type:
             name: Rotation
+            binding:
+                canonical: android.hardware.automotive.evs.Rotation
+                package: android.hardware.automotive.evs
+                type: Rotation
       annotations:
         - VintfStability
     - name: Translation
@@ -689,12 +1095,18 @@ parcelables:
         - name: x
           type:
             name: float
+            binding:
+                canonical: float
         - name: "y"
           type:
             name: float
+            binding:
+                canonical: float
         - name: z
           type:
             name: float
+            binding:
+                canonical: float
       annotations:
         - VintfStability
     - name: UltrasonicSensor
@@ -702,12 +1114,20 @@ parcelables:
         - name: pose
           type:
             name: SensorPose
+            binding:
+                canonical: android.hardware.automotive.evs.SensorPose
+                package: android.hardware.automotive.evs
+                type: SensorPose
         - name: maxRangeMm
           type:
             name: float
+            binding:
+                canonical: float
         - name: angleOfMeasurement
           type:
             name: float
+            binding:
+                canonical: float
       annotations:
         - VintfStability
     - name: UltrasonicsArrayDesc
@@ -715,17 +1135,27 @@ parcelables:
         - name: ultrasonicsArrayId
           type:
             name: String
+            binding:
+                canonical: String
           annotations:
             - utf8InCpp
         - name: maxReadingsPerSensorCount
           type:
             name: int
+            binding:
+                canonical: int
         - name: maxReceiversCount
           type:
             name: int
+            binding:
+                canonical: int
         - name: sensors
           type:
             name: UltrasonicSensor
+            binding:
+                canonical: android.hardware.automotive.evs.UltrasonicSensor
+                package: android.hardware.automotive.evs
+                type: UltrasonicSensor
             is_array: true
       annotations:
         - VintfStability
@@ -734,24 +1164,38 @@ parcelables:
         - name: timestampNs
           type:
             name: long
+            binding:
+                canonical: long
         - name: id
           type:
             name: int
+            binding:
+                canonical: int
         - name: transmittersIdList
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: receiversIdList
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: receiversReadingsCountList
           type:
             name: int
+            binding:
+                canonical: int
             is_array: true
         - name: waveformsData
           type:
             name: Ashmem
+            binding:
+                canonical: android.hardware.common.Ashmem
+                package: android.hardware.common
+                type: Ashmem
       annotations:
         - VintfStability
 enums:

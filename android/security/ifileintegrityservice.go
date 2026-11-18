@@ -77,6 +77,7 @@ func (p *FileIntegrityServiceProxy) IsApkVeritySupported(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -128,6 +129,7 @@ func (p *FileIntegrityServiceProxy) IsAppSourceCertificateTrusted(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -137,6 +139,10 @@ func (p *FileIntegrityServiceProxy) CreateAuthToken(
 ) (os.IInstalldIFsveritySetupAuthToken, error) {
 	var _result os.IInstalldIFsveritySetupAuthToken
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIFileIntegrityService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFileIntegrityService, MethodIFileIntegrityServiceCreateAuthToken)
@@ -165,16 +171,24 @@ func (p *FileIntegrityServiceProxy) CreateAuthToken(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
 
-	_handle, _err := _reply.ReadStrongBinder()
+	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
 		return _result, _err
 	}
-	_result = os.NewInstalldIFsveritySetupAuthTokenProxy(binder.NewProxyBinder(p.Remote.Transport(), p.Remote.Identity(), _handle))
+	if _binder != nil {
+		_result = os.NewInstalldIFsveritySetupAuthTokenProxy(_binder)
+	}
+
 	return _result, nil
 }
 
@@ -186,16 +200,22 @@ func (p *FileIntegrityServiceProxy) SetupFsverity(
 ) (int32, error) {
 	var _result int32
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIFileIntegrityService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFileIntegrityService, MethodIFileIntegrityServiceSetupFsverity)
 	_compiledDescs := []string{
-		"LIInstalld/IFsveritySetupAuthToken;",
+		"Landroid/os/IInstalld$IFsveritySetupAuthToken;",
 		"Ljava/lang/String;",
 		"Ljava/lang/String;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, authToken.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(authToken), p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 		_data.WriteString16(filePath)
 		_data.WriteString16(packageName)
 	} else {
@@ -203,7 +223,9 @@ func (p *FileIntegrityServiceProxy) SetupFsverity(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, authToken.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(authToken), p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			case 1:
 				_data.WriteString16(filePath)
 			case 2:
@@ -222,6 +244,11 @@ func (p *FileIntegrityServiceProxy) SetupFsverity(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -231,6 +258,7 @@ func (p *FileIntegrityServiceProxy) SetupFsverity(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -296,21 +324,36 @@ func (s *FileIntegrityServiceStub) OnTransaction(
 		}
 		_result, _err := s.Impl.CreateAuthToken(ctx, _arg_authFd)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		binder.WriteBinderToParcel(ctx, _reply, _result.AsBinder(), s.Transport)
+		if _err := binder.WriteBinderToParcel(ctx, _reply, binder.InterfaceBinder(_result), s.Transport); _err != nil {
+			return nil, _err
+		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIFileIntegrityServiceSetupFsverity:
 		var _arg_authToken os.IInstalldIFsveritySetupAuthToken
 		{
-			_authTokenHandle, _err := _data.ReadStrongBinder()
+			_authTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_authToken = os.NewInstalldIFsveritySetupAuthTokenProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _authTokenHandle))
+			if _authTokenBinder != nil {
+				_arg_authToken = os.NewInstalldIFsveritySetupAuthTokenProxy(_authTokenBinder)
+			}
 		}
 		_arg_filePath, _err := _data.ReadString16()
 		if _err != nil {
@@ -322,12 +365,23 @@ func (s *FileIntegrityServiceStub) OnTransaction(
 		}
 		_result, _err := s.Impl.SetupFsverity(ctx, _arg_authToken, _arg_filePath, _arg_packageName)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(_result)
+		_replyOwned = false
 		return _reply, nil
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

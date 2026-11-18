@@ -1,6 +1,7 @@
 package types
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -18,6 +19,7 @@ type RuntimeAppOpAccessMessage struct {
 var _ parcel.Parcelable = (*RuntimeAppOpAccessMessage)(nil)
 
 func (s *RuntimeAppOpAccessMessage) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.Flg)

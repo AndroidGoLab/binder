@@ -1,6 +1,7 @@
 package tuner
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -20,6 +21,7 @@ type FrontendDvbtCapabilities struct {
 var _ parcel.Parcelable = (*FrontendDvbtCapabilities)(nil)
 
 func (s *FrontendDvbtCapabilities) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

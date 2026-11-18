@@ -80,6 +80,10 @@ func (p *ClipboardProxy) SetPrimaryClip(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIClipboard)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIClipboard, MethodIClipboardSetPrimaryClip)
@@ -92,7 +96,7 @@ func (p *ClipboardProxy) SetPrimaryClip(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := clip.MarshalParcel(_data); _err != nil {
+		if _err := clip.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(_identity.PackageName)
@@ -105,7 +109,7 @@ func (p *ClipboardProxy) SetPrimaryClip(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := clip.MarshalParcel(_data); _err != nil {
+				if _err := clip.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -130,6 +134,11 @@ func (p *ClipboardProxy) SetPrimaryClip(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -146,6 +155,10 @@ func (p *ClipboardProxy) SetPrimaryClipAsPackage(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIClipboard)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIClipboard, MethodIClipboardSetPrimaryClipAsPackage)
@@ -159,7 +172,7 @@ func (p *ClipboardProxy) SetPrimaryClipAsPackage(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := clip.MarshalParcel(_data); _err != nil {
+		if _err := clip.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(_identity.PackageName)
@@ -173,7 +186,7 @@ func (p *ClipboardProxy) SetPrimaryClipAsPackage(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := clip.MarshalParcel(_data); _err != nil {
+				if _err := clip.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -200,6 +213,11 @@ func (p *ClipboardProxy) SetPrimaryClipAsPackage(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -270,6 +288,10 @@ func (p *ClipboardProxy) GetPrimaryClip(
 	var _result ClipData
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIClipboard)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIClipboard, MethodIClipboardGetPrimaryClip)
@@ -310,6 +332,11 @@ func (p *ClipboardProxy) GetPrimaryClip(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -324,6 +351,7 @@ func (p *ClipboardProxy) GetPrimaryClip(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -334,6 +362,10 @@ func (p *ClipboardProxy) GetPrimaryClipDescription(
 	var _result ClipDescription
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIClipboard)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIClipboard, MethodIClipboardGetPrimaryClipDescription)
@@ -374,6 +406,11 @@ func (p *ClipboardProxy) GetPrimaryClipDescription(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -388,6 +425,7 @@ func (p *ClipboardProxy) GetPrimaryClipDescription(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -447,6 +485,7 @@ func (p *ClipboardProxy) HasPrimaryClip(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -457,6 +496,10 @@ func (p *ClipboardProxy) AddPrimaryClipChangedListener(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIClipboard)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIClipboard, MethodIClipboardAddPrimaryClipChangedListener)
@@ -468,7 +511,9 @@ func (p *ClipboardProxy) AddPrimaryClipChangedListener(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteString16(_identity.AttributionTag)
 		_data.WriteInt32(_identity.UserID)
@@ -478,7 +523,9 @@ func (p *ClipboardProxy) AddPrimaryClipChangedListener(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteString16(_identity.PackageName)
 			case 2:
@@ -501,6 +548,11 @@ func (p *ClipboardProxy) AddPrimaryClipChangedListener(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -516,6 +568,10 @@ func (p *ClipboardProxy) RemovePrimaryClipChangedListener(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIClipboard)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIClipboard, MethodIClipboardRemovePrimaryClipChangedListener)
@@ -527,7 +583,9 @@ func (p *ClipboardProxy) RemovePrimaryClipChangedListener(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteString16(_identity.AttributionTag)
 		_data.WriteInt32(_identity.UserID)
@@ -537,7 +595,9 @@ func (p *ClipboardProxy) RemovePrimaryClipChangedListener(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteString16(_identity.PackageName)
 			case 2:
@@ -560,6 +620,11 @@ func (p *ClipboardProxy) RemovePrimaryClipChangedListener(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -624,6 +689,7 @@ func (p *ClipboardProxy) HasClipboardText(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -683,6 +749,7 @@ func (p *ClipboardProxy) GetPrimaryClipSource(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -729,6 +796,7 @@ func (p *ClipboardProxy) AreClipboardAccessNotificationsEnabledForUser(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -829,11 +897,22 @@ func (s *ClipboardStub) OnTransaction(
 		}
 		_err = s.Impl.SetPrimaryClip(ctx, _arg_clip, _arg_deviceId)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIClipboardSetPrimaryClipAsPackage:
 		var _arg_clip ClipData
@@ -867,11 +946,22 @@ func (s *ClipboardStub) OnTransaction(
 		}
 		_err = s.Impl.SetPrimaryClipAsPackage(ctx, _arg_clip, _arg_deviceId, _arg_sourcePackage)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIClipboardClearPrimaryClip:
 		if _, _err := _data.ReadString16(); _err != nil {
@@ -912,15 +1002,26 @@ func (s *ClipboardStub) OnTransaction(
 		}
 		_result, _err := s.Impl.GetPrimaryClip(ctx, _arg_pkg, _arg_deviceId)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIClipboardGetPrimaryClipDescription:
 		if _, _err := _data.ReadString16(); _err != nil {
@@ -938,15 +1039,26 @@ func (s *ClipboardStub) OnTransaction(
 		}
 		_result, _err := s.Impl.GetPrimaryClipDescription(ctx, _arg_deviceId)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIClipboardHasPrimaryClip:
 		if _, _err := _data.ReadString16(); _err != nil {
@@ -974,11 +1086,13 @@ func (s *ClipboardStub) OnTransaction(
 	case TransactionIClipboardAddPrimaryClipChangedListener:
 		var _arg_listener IOnPrimaryClipChangedListener
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = NewOnPrimaryClipChangedListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = NewOnPrimaryClipChangedListenerProxy(_listenerBinder)
+			}
 		}
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
@@ -995,20 +1109,33 @@ func (s *ClipboardStub) OnTransaction(
 		}
 		_err = s.Impl.AddPrimaryClipChangedListener(ctx, _arg_listener, _arg_deviceId)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIClipboardRemovePrimaryClipChangedListener:
 		var _arg_listener IOnPrimaryClipChangedListener
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = NewOnPrimaryClipChangedListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = NewOnPrimaryClipChangedListenerProxy(_listenerBinder)
+			}
 		}
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
@@ -1025,11 +1152,22 @@ func (s *ClipboardStub) OnTransaction(
 		}
 		_err = s.Impl.RemovePrimaryClipChangedListener(ctx, _arg_listener, _arg_deviceId)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIClipboardHasClipboardText:
 		if _, _err := _data.ReadString16(); _err != nil {

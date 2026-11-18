@@ -1,6 +1,7 @@
 package metrics
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -26,6 +27,7 @@ type PlaybackMetrics struct {
 var _ parcel.Parcelable = (*PlaybackMetrics)(nil)
 
 func (s *PlaybackMetrics) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt64(s.Flg)

@@ -74,7 +74,7 @@ func (p *LocationProviderManagerProxy) OnInitialize(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(allowed)
 		_data.WriteInt32(1)
-		if _err := properties.MarshalParcel(_data); _err != nil {
+		if _err := properties.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(_identity.AttributionTag)
@@ -86,7 +86,7 @@ func (p *LocationProviderManagerProxy) OnInitialize(
 				_data.WriteBool(allowed)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := properties.MarshalParcel(_data); _err != nil {
+				if _err := properties.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
@@ -167,7 +167,7 @@ func (p *LocationProviderManagerProxy) OnSetProperties(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := properties.MarshalParcel(_data); _err != nil {
+		if _err := properties.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -176,7 +176,7 @@ func (p *LocationProviderManagerProxy) OnSetProperties(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := properties.MarshalParcel(_data); _err != nil {
+				if _err := properties.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -214,7 +214,7 @@ func (p *LocationProviderManagerProxy) OnReportLocation(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := location.MarshalParcel(_data); _err != nil {
+		if _err := location.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -223,7 +223,7 @@ func (p *LocationProviderManagerProxy) OnReportLocation(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := location.MarshalParcel(_data); _err != nil {
+				if _err := location.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -266,7 +266,7 @@ func (p *LocationProviderManagerProxy) OnReportLocations(
 			_data.WriteInt32(int32(len(locations)))
 			for _, _item := range locations {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -282,7 +282,7 @@ func (p *LocationProviderManagerProxy) OnReportLocations(
 					_data.WriteInt32(int32(len(locations)))
 					for _, _item := range locations {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}

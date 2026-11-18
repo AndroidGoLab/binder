@@ -13,14 +13,20 @@ interfaces:
             - name: bufferId
               type:
                 name: long
+                binding:
+                    canonical: long
               direction: in
             - name: releaseFence
               type:
                 name: ParcelFileDescriptor
+                binding:
+                    canonical: ParcelFileDescriptor
                 is_nullable: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IBufferSubscriber
       descriptor: android.graphics.bufferstreams.IBufferSubscriber
       methods:
@@ -31,9 +37,15 @@ interfaces:
             - name: subscription
               type:
                 name: IBufferSubscription
+                binding:
+                    canonical: android.graphics.bufferstreams.IBufferSubscription
+                    package: android.graphics.bufferstreams
+                    type: IBufferSubscription
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onBufferCacheUpdate
           transaction_code_offset: 1
           oneway: true
@@ -41,9 +53,15 @@ interfaces:
             - name: update
               type:
                 name: BufferCacheUpdate
+                binding:
+                    canonical: android.graphics.bufferstreams.BufferCacheUpdate
+                    package: android.graphics.bufferstreams
+                    type: BufferCacheUpdate
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onNext
           transaction_code_offset: 2
           oneway: true
@@ -51,19 +69,29 @@ interfaces:
             - name: frame
               type:
                 name: Frame
+                binding:
+                    canonical: android.graphics.bufferstreams.Frame
+                    package: android.graphics.bufferstreams
+                    type: Frame
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onError
           transaction_code_offset: 3
           oneway: true
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onComplete
           transaction_code_offset: 4
           oneway: true
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IBufferSubscription
       descriptor: android.graphics.bufferstreams.IBufferSubscription
       methods:
@@ -74,59 +102,104 @@ interfaces:
             - name: "n"
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: cancel
           transaction_code_offset: 1
           oneway: true
           return_type:
             name: void
+            binding:
+                canonical: void
 parcelables:
     - name: BufferAttachment
       fields:
         - name: buffer
           type:
             name: HardwareBuffer
+            binding:
+                canonical: android.hardware.HardwareBuffer
+                package: android.hardware
+                type: HardwareBuffer
           annotations:
             - nullable
         - name: owner
           type:
             name: IBufferOwner
+            binding:
+                canonical: android.graphics.bufferstreams.IBufferOwner
+                package: android.graphics.bufferstreams
+                type: IBufferOwner
     - name: BufferCacheUpdate.CacheBuffers
       fields:
         - name: attachments
           type:
             name: List
+            binding:
+                canonical: List
             type_args:
                 - name: BufferAttachment
+                  binding:
+                    canonical: android.graphics.bufferstreams.BufferAttachment
+                    package: android.graphics.bufferstreams
+                    type: BufferAttachment
     - name: BufferCacheUpdate.ForgetBuffers
       fields:
         - name: bufferIds
           type:
             name: long
+            binding:
+                canonical: long
             is_array: true
     - name: Frame
       fields:
         - name: bufferId
           type:
             name: long
+            binding:
+                canonical: long
         - name: presentTimeNs
           type:
             name: long
+            binding:
+                canonical: long
         - name: fence
           type:
             name: ParcelFileDescriptor
+            binding:
+                canonical: ParcelFileDescriptor
           annotations:
             - nullable
+enums:
+    - name: BufferCacheUpdate.Tag
+      backing_type: int
+      values:
+        - name: cacheBuffers
+          value: ""
+        - name: forgetBuffers
+          value: ""
 unions:
     - name: BufferCacheUpdate
       fields:
         - name: cacheBuffers
           type:
             name: CacheBuffers
+            binding:
+                canonical: android.graphics.bufferstreams.BufferCacheUpdate.CacheBuffers
+                package: android.graphics.bufferstreams
+                type: BufferCacheUpdate.CacheBuffers
         - name: forgetBuffers
           type:
             name: ForgetBuffers
+            binding:
+                canonical: android.graphics.bufferstreams.BufferCacheUpdate.ForgetBuffers
+                package: android.graphics.bufferstreams
+                type: BufferCacheUpdate.ForgetBuffers
       nested_types:
         - BufferCacheUpdate.CacheBuffers
         - BufferCacheUpdate.ForgetBuffers
+        - BufferCacheUpdate.Tag

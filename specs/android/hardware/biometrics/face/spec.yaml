@@ -10,6 +10,10 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: SensorProps
+            binding:
+                canonical: android.hardware.biometrics.face.SensorProps
+                package: android.hardware.biometrics.face
+                type: SensorProps
             is_array: true
         - name: createSession
           transaction_code_offset: 1
@@ -17,17 +21,29 @@ interfaces:
             - name: sensorId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: cb
               type:
                 name: ISessionCallback
+                binding:
+                    canonical: android.hardware.biometrics.face.ISessionCallback
+                    package: android.hardware.biometrics.face
+                    type: ISessionCallback
               direction: in
           return_type:
             name: ISession
+            binding:
+                canonical: android.hardware.biometrics.face.ISession
+                package: android.hardware.biometrics.face
+                type: ISession
       annotations:
         - VintfStability
     - name: ISession
@@ -37,24 +53,38 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: revokeChallenge
           transaction_code_offset: 1
           params:
             - name: challenge
               type:
                 name: long
+                binding:
+                    canonical: long
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getEnrollmentConfig
           transaction_code_offset: 2
           params:
             - name: enrollmentType
               type:
                 name: EnrollmentType
+                binding:
+                    canonical: android.hardware.biometrics.face.EnrollmentType
+                    package: android.hardware.biometrics.face
+                    type: EnrollmentType
               direction: in
           return_type:
             name: EnrollmentStageConfig
+            binding:
+                canonical: android.hardware.biometrics.face.EnrollmentStageConfig
+                package: android.hardware.biometrics.face
+                type: EnrollmentStageConfig
             is_array: true
         - name: enroll
           transaction_code_offset: 3
@@ -62,158 +92,276 @@ interfaces:
             - name: hat
               type:
                 name: HardwareAuthToken
+                binding:
+                    canonical: android.hardware.keymaster.HardwareAuthToken
+                    package: android.hardware.keymaster
+                    type: HardwareAuthToken
               direction: in
             - name: type
               type:
                 name: EnrollmentType
+                binding:
+                    canonical: android.hardware.biometrics.face.EnrollmentType
+                    package: android.hardware.biometrics.face
+                    type: EnrollmentType
               direction: in
             - name: features
               type:
                 name: Feature
+                binding:
+                    canonical: android.hardware.biometrics.face.Feature
+                    package: android.hardware.biometrics.face
+                    type: Feature
                 is_array: true
               direction: in
             - name: previewSurface
               type:
                 name: NativeHandle
+                binding:
+                    canonical: android.hardware.common.NativeHandle
+                    package: android.hardware.common
+                    type: NativeHandle
                 is_nullable: true
               direction: in
           return_type:
             name: ICancellationSignal
+            binding:
+                canonical: android.hardware.biometrics.common.ICancellationSignal
+                package: android.hardware.biometrics.common
+                type: ICancellationSignal
         - name: authenticate
           transaction_code_offset: 4
           params:
             - name: operationId
               type:
                 name: long
+                binding:
+                    canonical: long
               direction: in
           return_type:
             name: ICancellationSignal
+            binding:
+                canonical: android.hardware.biometrics.common.ICancellationSignal
+                package: android.hardware.biometrics.common
+                type: ICancellationSignal
         - name: detectInteraction
           transaction_code_offset: 5
           return_type:
             name: ICancellationSignal
+            binding:
+                canonical: android.hardware.biometrics.common.ICancellationSignal
+                package: android.hardware.biometrics.common
+                type: ICancellationSignal
         - name: enumerateEnrollments
           transaction_code_offset: 6
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: removeEnrollments
           transaction_code_offset: 7
           params:
             - name: enrollmentIds
               type:
                 name: int
+                binding:
+                    canonical: int
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getFeatures
           transaction_code_offset: 8
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setFeature
           transaction_code_offset: 9
           params:
             - name: hat
               type:
                 name: HardwareAuthToken
+                binding:
+                    canonical: android.hardware.keymaster.HardwareAuthToken
+                    package: android.hardware.keymaster
+                    type: HardwareAuthToken
               direction: in
             - name: feature
               type:
                 name: Feature
+                binding:
+                    canonical: android.hardware.biometrics.face.Feature
+                    package: android.hardware.biometrics.face
+                    type: Feature
               direction: in
             - name: enabled
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getAuthenticatorId
           transaction_code_offset: 10
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: invalidateAuthenticatorId
           transaction_code_offset: 11
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: resetLockout
           transaction_code_offset: 12
           params:
             - name: hat
               type:
                 name: HardwareAuthToken
+                binding:
+                    canonical: android.hardware.keymaster.HardwareAuthToken
+                    package: android.hardware.keymaster
+                    type: HardwareAuthToken
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: close
           transaction_code_offset: 13
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: authenticateWithContext
           transaction_code_offset: 14
           params:
             - name: operationId
               type:
                 name: long
+                binding:
+                    canonical: long
               direction: in
             - name: context
               type:
                 name: OperationContext
+                binding:
+                    canonical: android.hardware.biometrics.common.OperationContext
+                    package: android.hardware.biometrics.common
+                    type: OperationContext
               direction: in
           return_type:
             name: ICancellationSignal
+            binding:
+                canonical: android.hardware.biometrics.common.ICancellationSignal
+                package: android.hardware.biometrics.common
+                type: ICancellationSignal
         - name: enrollWithContext
           transaction_code_offset: 15
           params:
             - name: hat
               type:
                 name: HardwareAuthToken
+                binding:
+                    canonical: android.hardware.keymaster.HardwareAuthToken
+                    package: android.hardware.keymaster
+                    type: HardwareAuthToken
               direction: in
             - name: type
               type:
                 name: EnrollmentType
+                binding:
+                    canonical: android.hardware.biometrics.face.EnrollmentType
+                    package: android.hardware.biometrics.face
+                    type: EnrollmentType
               direction: in
             - name: features
               type:
                 name: Feature
+                binding:
+                    canonical: android.hardware.biometrics.face.Feature
+                    package: android.hardware.biometrics.face
+                    type: Feature
                 is_array: true
               direction: in
             - name: previewSurface
               type:
                 name: NativeHandle
+                binding:
+                    canonical: android.hardware.common.NativeHandle
+                    package: android.hardware.common
+                    type: NativeHandle
                 is_nullable: true
               direction: in
             - name: context
               type:
                 name: OperationContext
+                binding:
+                    canonical: android.hardware.biometrics.common.OperationContext
+                    package: android.hardware.biometrics.common
+                    type: OperationContext
               direction: in
           return_type:
             name: ICancellationSignal
+            binding:
+                canonical: android.hardware.biometrics.common.ICancellationSignal
+                package: android.hardware.biometrics.common
+                type: ICancellationSignal
         - name: detectInteractionWithContext
           transaction_code_offset: 16
           params:
             - name: context
               type:
                 name: OperationContext
+                binding:
+                    canonical: android.hardware.biometrics.common.OperationContext
+                    package: android.hardware.biometrics.common
+                    type: OperationContext
               direction: in
           return_type:
             name: ICancellationSignal
+            binding:
+                canonical: android.hardware.biometrics.common.ICancellationSignal
+                package: android.hardware.biometrics.common
+                type: ICancellationSignal
         - name: onContextChanged
           transaction_code_offset: 17
           params:
             - name: context
               type:
                 name: OperationContext
+                binding:
+                    canonical: android.hardware.biometrics.common.OperationContext
+                    package: android.hardware.biometrics.common
+                    type: OperationContext
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: enrollWithOptions
           transaction_code_offset: 18
           params:
             - name: options
               type:
                 name: FaceEnrollOptions
+                binding:
+                    canonical: android.hardware.biometrics.face.FaceEnrollOptions
+                    package: android.hardware.biometrics.face
+                    type: FaceEnrollOptions
               direction: in
           return_type:
             name: ICancellationSignal
+            binding:
+                canonical: android.hardware.biometrics.common.ICancellationSignal
+                package: android.hardware.biometrics.common
+                type: ICancellationSignal
       annotations:
         - VintfStability
     - name: ISessionCallback
@@ -225,159 +373,243 @@ interfaces:
             - name: challenge
               type:
                 name: long
+                binding:
+                    canonical: long
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onChallengeRevoked
           transaction_code_offset: 1
           params:
             - name: challenge
               type:
                 name: long
+                binding:
+                    canonical: long
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onAuthenticationFrame
           transaction_code_offset: 2
           params:
             - name: frame
               type:
                 name: AuthenticationFrame
+                binding:
+                    canonical: android.hardware.biometrics.face.AuthenticationFrame
+                    package: android.hardware.biometrics.face
+                    type: AuthenticationFrame
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onEnrollmentFrame
           transaction_code_offset: 3
           params:
             - name: frame
               type:
                 name: EnrollmentFrame
+                binding:
+                    canonical: android.hardware.biometrics.face.EnrollmentFrame
+                    package: android.hardware.biometrics.face
+                    type: EnrollmentFrame
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onError
           transaction_code_offset: 4
           params:
             - name: error
               type:
                 name: Error
+                binding:
+                    canonical: android.hardware.biometrics.face.Error
+                    package: android.hardware.biometrics.face
+                    type: Error
               direction: in
             - name: vendorCode
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onEnrollmentProgress
           transaction_code_offset: 5
           params:
             - name: enrollmentId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: remaining
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onAuthenticationSucceeded
           transaction_code_offset: 6
           params:
             - name: enrollmentId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: hat
               type:
                 name: HardwareAuthToken
+                binding:
+                    canonical: android.hardware.keymaster.HardwareAuthToken
+                    package: android.hardware.keymaster
+                    type: HardwareAuthToken
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onAuthenticationFailed
           transaction_code_offset: 7
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onLockoutTimed
           transaction_code_offset: 8
           params:
             - name: durationMillis
               type:
                 name: long
+                binding:
+                    canonical: long
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onLockoutPermanent
           transaction_code_offset: 9
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onLockoutCleared
           transaction_code_offset: 10
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onInteractionDetected
           transaction_code_offset: 11
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onEnrollmentsEnumerated
           transaction_code_offset: 12
           params:
             - name: enrollmentIds
               type:
                 name: int
+                binding:
+                    canonical: int
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onFeaturesRetrieved
           transaction_code_offset: 13
           params:
             - name: features
               type:
                 name: Feature
+                binding:
+                    canonical: android.hardware.biometrics.face.Feature
+                    package: android.hardware.biometrics.face
+                    type: Feature
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onFeatureSet
           transaction_code_offset: 14
           params:
             - name: feature
               type:
                 name: Feature
+                binding:
+                    canonical: android.hardware.biometrics.face.Feature
+                    package: android.hardware.biometrics.face
+                    type: Feature
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onEnrollmentsRemoved
           transaction_code_offset: 15
           params:
             - name: enrollmentIds
               type:
                 name: int
+                binding:
+                    canonical: int
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onAuthenticatorIdRetrieved
           transaction_code_offset: 16
           params:
             - name: authenticatorId
               type:
                 name: long
+                binding:
+                    canonical: long
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onAuthenticatorIdInvalidated
           transaction_code_offset: 17
           params:
             - name: newAuthenticatorId
               type:
                 name: long
+                binding:
+                    canonical: long
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onSessionClosed
           transaction_code_offset: 18
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
 parcelables:
@@ -386,6 +618,10 @@ parcelables:
         - name: data
           type:
             name: BaseFrame
+            binding:
+                canonical: android.hardware.biometrics.face.BaseFrame
+                package: android.hardware.biometrics.face
+                type: BaseFrame
       annotations:
         - VintfStability
     - name: BaseFrame
@@ -393,22 +629,36 @@ parcelables:
         - name: acquiredInfo
           type:
             name: AcquiredInfo
+            binding:
+                canonical: android.hardware.biometrics.face.AcquiredInfo
+                package: android.hardware.biometrics.face
+                type: AcquiredInfo
           default_value: AcquiredInfo.UNKNOWN
         - name: vendorCode
           type:
             name: int
+            binding:
+                canonical: int
         - name: pan
           type:
             name: float
+            binding:
+                canonical: float
         - name: tilt
           type:
             name: float
+            binding:
+                canonical: float
         - name: distance
           type:
             name: float
+            binding:
+                canonical: float
         - name: isCancellable
           type:
             name: boolean
+            binding:
+                canonical: boolean
       annotations:
         - VintfStability
     - name: Cell
@@ -416,12 +666,18 @@ parcelables:
         - name: x
           type:
             name: int
+            binding:
+                canonical: int
         - name: "y"
           type:
             name: int
+            binding:
+                canonical: int
         - name: z
           type:
             name: int
+            binding:
+                canonical: int
       annotations:
         - VintfStability
     - name: EnrollmentFrame
@@ -429,15 +685,27 @@ parcelables:
         - name: cell
           type:
             name: Cell
+            binding:
+                canonical: android.hardware.biometrics.face.Cell
+                package: android.hardware.biometrics.face
+                type: Cell
           annotations:
             - nullable
         - name: stage
           type:
             name: EnrollmentStage
+            binding:
+                canonical: android.hardware.biometrics.face.EnrollmentStage
+                package: android.hardware.biometrics.face
+                type: EnrollmentStage
           default_value: EnrollmentStage.UNKNOWN
         - name: data
           type:
             name: BaseFrame
+            binding:
+                canonical: android.hardware.biometrics.face.BaseFrame
+                package: android.hardware.biometrics.face
+                type: BaseFrame
       annotations:
         - VintfStability
     - name: EnrollmentStageConfig
@@ -445,12 +713,22 @@ parcelables:
         - name: stage
           type:
             name: EnrollmentStage
+            binding:
+                canonical: android.hardware.biometrics.face.EnrollmentStage
+                package: android.hardware.biometrics.face
+                type: EnrollmentStage
           default_value: EnrollmentStage.UNKNOWN
         - name: cells
           type:
             name: List
+            binding:
+                canonical: List
             type_args:
                 - name: Cell
+                  binding:
+                    canonical: android.hardware.biometrics.face.Cell
+                    package: android.hardware.biometrics.face
+                    type: Cell
       annotations:
         - VintfStability
     - name: FaceEnrollOptions
@@ -458,26 +736,50 @@ parcelables:
         - name: hardwareAuthToken
           type:
             name: HardwareAuthToken
+            binding:
+                canonical: android.hardware.keymaster.HardwareAuthToken
+                package: android.hardware.keymaster
+                type: HardwareAuthToken
         - name: enrollmentType
           type:
             name: EnrollmentType
+            binding:
+                canonical: android.hardware.biometrics.face.EnrollmentType
+                package: android.hardware.biometrics.face
+                type: EnrollmentType
         - name: features
           type:
             name: Feature
+            binding:
+                canonical: android.hardware.biometrics.face.Feature
+                package: android.hardware.biometrics.face
+                type: Feature
             is_array: true
         - name: nativeHandlePreview
           type:
             name: NativeHandle
+            binding:
+                canonical: android.hardware.common.NativeHandle
+                package: android.hardware.common
+                type: NativeHandle
           annotations:
             - nullable
         - name: surfacePreview
           type:
             name: Surface
+            binding:
+                canonical: android.view.Surface
+                package: android.view
+                type: Surface
           annotations:
             - nullable
         - name: context
           type:
             name: OperationContext
+            binding:
+                canonical: android.hardware.biometrics.common.OperationContext
+                package: android.hardware.biometrics.common
+                type: OperationContext
           annotations:
             - nullable
       annotations:
@@ -487,34 +789,58 @@ parcelables:
         - name: commonProps
           type:
             name: CommonProps
+            binding:
+                canonical: android.hardware.biometrics.common.CommonProps
+                package: android.hardware.biometrics.common
+                type: CommonProps
         - name: sensorType
           type:
             name: FaceSensorType
+            binding:
+                canonical: android.hardware.biometrics.face.FaceSensorType
+                package: android.hardware.biometrics.face
+                type: FaceSensorType
           default_value: FaceSensorType.UNKNOWN
         - name: halControlsPreview
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: previewDisplayId
           type:
             name: int
+            binding:
+                canonical: int
         - name: enrollPreviewWidth
           type:
             name: int
+            binding:
+                canonical: int
         - name: enrollPreviewHeight
           type:
             name: int
+            binding:
+                canonical: int
         - name: enrollTranslationX
           type:
             name: float
+            binding:
+                canonical: float
         - name: enrollTranslationY
           type:
             name: float
+            binding:
+                canonical: float
         - name: enrollPreviewScale
           type:
             name: float
+            binding:
+                canonical: float
         - name: supportsDetectInteraction
           type:
             name: boolean
+            binding:
+                canonical: boolean
       annotations:
         - VintfStability
 enums:

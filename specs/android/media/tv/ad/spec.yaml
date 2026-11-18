@@ -13,120 +13,186 @@ interfaces:
             - name: serviceId
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: token
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
             - name: channel
               type:
                 name: InputChannel
+                binding:
+                    canonical: android.view.InputChannel
+                    package: android.view
+                    type: InputChannel
               direction: in
             - name: seq
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onSessionReleased
           transaction_code_offset: 1
           params:
             - name: seq
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onLayoutSurface
           transaction_code_offset: 2
           params:
             - name: left
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: top
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: right
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: bottom
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: seq
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onRequestCurrentVideoBounds
           transaction_code_offset: 3
           params:
             - name: seq
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onRequestCurrentChannelUri
           transaction_code_offset: 4
           params:
             - name: seq
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onRequestTrackInfoList
           transaction_code_offset: 5
           params:
             - name: seq
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onRequestCurrentTvInputId
           transaction_code_offset: 6
           params:
             - name: seq
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onRequestSigning
           transaction_code_offset: 7
           params:
             - name: id
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: algorithm
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: alias
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: data
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: seq
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onTvAdSessionData
           transaction_code_offset: 8
           params:
             - name: type
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: data
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
             - name: seq
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: ITvAdManager
       descriptor: android.media.tv.ad.ITvAdManager
       methods:
@@ -136,352 +202,560 @@ interfaces:
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: List
+            binding:
+                canonical: List
             type_args:
                 - name: TvAdServiceInfo
+                  binding:
+                    canonical: android.media.tv.ad.TvAdServiceInfo
+                    package: android.media.tv.ad
+                    type: TvAdServiceInfo
         - name: sendAppLinkCommand
           transaction_code_offset: 1
           params:
             - name: serviceId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: command
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: createSession
           transaction_code_offset: 2
           params:
             - name: client
               type:
                 name: ITvAdClient
+                binding:
+                    canonical: android.media.tv.ad.ITvAdClient
+                    package: android.media.tv.ad
+                    type: ITvAdClient
               direction: in
             - name: serviceId
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: type
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: seq
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: releaseSession
           transaction_code_offset: 3
           params:
             - name: sessionToken
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: startAdService
           transaction_code_offset: 4
           params:
             - name: sessionToken
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: stopAdService
           transaction_code_offset: 5
           params:
             - name: sessionToken
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: resetAdService
           transaction_code_offset: 6
           params:
             - name: sessionToken
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setSurface
           transaction_code_offset: 7
           params:
             - name: sessionToken
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
               direction: in
             - name: surface
               type:
                 name: Surface
+                binding:
+                    canonical: android.view.Surface
+                    package: android.view
+                    type: Surface
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: dispatchSurfaceChanged
           transaction_code_offset: 8
           params:
             - name: sessionToken
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
               direction: in
             - name: format
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: width
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: height
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: sendCurrentVideoBounds
           transaction_code_offset: 9
           params:
             - name: sessionToken
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
               direction: in
             - name: bounds
               type:
                 name: Rect
+                binding:
+                    canonical: android.graphics.Rect
+                    package: android.graphics
+                    type: Rect
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: sendCurrentChannelUri
           transaction_code_offset: 10
           params:
             - name: sessionToken
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
               direction: in
             - name: channelUri
               type:
                 name: Uri
+                binding:
+                    canonical: android.net.Uri
+                    package: android.net
+                    type: Uri
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: sendTrackInfoList
           transaction_code_offset: 11
           params:
             - name: sessionToken
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
               direction: in
             - name: tracks
               type:
                 name: List
+                binding:
+                    canonical: List
                 type_args:
                     - name: TvTrackInfo
+                      binding:
+                        canonical: android.media.tv.TvTrackInfo
+                        package: android.media.tv
+                        type: TvTrackInfo
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: sendCurrentTvInputId
           transaction_code_offset: 12
           params:
             - name: sessionToken
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
               direction: in
             - name: inputId
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: sendSigningResult
           transaction_code_offset: 13
           params:
             - name: sessionToken
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
               direction: in
             - name: signingId
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: result
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: notifyError
           transaction_code_offset: 14
           params:
             - name: sessionToken
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
               direction: in
             - name: errMsg
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: params
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: notifyTvMessage
           transaction_code_offset: 15
           params:
             - name: sessionToken
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
               direction: in
             - name: type
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: data
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: registerCallback
           transaction_code_offset: 16
           params:
             - name: callback
               type:
                 name: ITvAdManagerCallback
+                binding:
+                    canonical: android.media.tv.ad.ITvAdManagerCallback
+                    package: android.media.tv.ad
+                    type: ITvAdManagerCallback
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: unregisterCallback
           transaction_code_offset: 17
           params:
             - name: callback
               type:
                 name: ITvAdManagerCallback
+                binding:
+                    canonical: android.media.tv.ad.ITvAdManagerCallback
+                    package: android.media.tv.ad
+                    type: ITvAdManagerCallback
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: createMediaView
           transaction_code_offset: 18
           params:
             - name: sessionToken
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
               direction: in
             - name: windowToken
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
               direction: in
             - name: frame
               type:
                 name: Rect
+                binding:
+                    canonical: android.graphics.Rect
+                    package: android.graphics
+                    type: Rect
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: relayoutMediaView
           transaction_code_offset: 19
           params:
             - name: sessionToken
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
               direction: in
             - name: frame
               type:
                 name: Rect
+                binding:
+                    canonical: android.graphics.Rect
+                    package: android.graphics
+                    type: Rect
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: removeMediaView
           transaction_code_offset: 20
           params:
             - name: sessionToken
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: notifyTvInputSessionData
           transaction_code_offset: 21
           params:
             - name: sessionToken
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
               direction: in
             - name: type
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: data
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: ITvAdManagerCallback
       descriptor: android.media.tv.ad.ITvAdManagerCallback
       oneway: true
@@ -492,27 +766,39 @@ interfaces:
             - name: serviceId
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onAdServiceRemoved
           transaction_code_offset: 1
           params:
             - name: serviceId
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onAdServiceUpdated
           transaction_code_offset: 2
           params:
             - name: serviceId
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: ITvAdService
       descriptor: android.media.tv.ad.ITvAdService
       oneway: true
@@ -523,48 +809,80 @@ interfaces:
             - name: callback
               type:
                 name: ITvAdServiceCallback
+                binding:
+                    canonical: android.media.tv.ad.ITvAdServiceCallback
+                    package: android.media.tv.ad
+                    type: ITvAdServiceCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: unregisterCallback
           transaction_code_offset: 1
           params:
             - name: callback
               type:
                 name: ITvAdServiceCallback
+                binding:
+                    canonical: android.media.tv.ad.ITvAdServiceCallback
+                    package: android.media.tv.ad
+                    type: ITvAdServiceCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: createSession
           transaction_code_offset: 2
           params:
             - name: channel
               type:
                 name: InputChannel
+                binding:
+                    canonical: android.view.InputChannel
+                    package: android.view
+                    type: InputChannel
               direction: in
             - name: callback
               type:
                 name: ITvAdSessionCallback
+                binding:
+                    canonical: android.media.tv.ad.ITvAdSessionCallback
+                    package: android.media.tv.ad
+                    type: ITvAdSessionCallback
               direction: in
             - name: serviceId
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: type
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: sendAppLinkCommand
           transaction_code_offset: 3
           params:
             - name: command
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: ITvAdServiceCallback
       descriptor: android.media.tv.ad.ITvAdServiceCallback
       oneway: true
@@ -576,157 +894,249 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: startAdService
           transaction_code_offset: 1
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: stopAdService
           transaction_code_offset: 2
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: resetAdService
           transaction_code_offset: 3
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setSurface
           transaction_code_offset: 4
           params:
             - name: surface
               type:
                 name: Surface
+                binding:
+                    canonical: android.view.Surface
+                    package: android.view
+                    type: Surface
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: dispatchSurfaceChanged
           transaction_code_offset: 5
           params:
             - name: format
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: width
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: height
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: sendCurrentVideoBounds
           transaction_code_offset: 6
           params:
             - name: bounds
               type:
                 name: Rect
+                binding:
+                    canonical: android.graphics.Rect
+                    package: android.graphics
+                    type: Rect
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: sendCurrentChannelUri
           transaction_code_offset: 7
           params:
             - name: channelUri
               type:
                 name: Uri
+                binding:
+                    canonical: android.net.Uri
+                    package: android.net
+                    type: Uri
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: sendTrackInfoList
           transaction_code_offset: 8
           params:
             - name: tracks
               type:
                 name: List
+                binding:
+                    canonical: List
                 type_args:
                     - name: TvTrackInfo
+                      binding:
+                        canonical: android.media.tv.TvTrackInfo
+                        package: android.media.tv
+                        type: TvTrackInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: sendCurrentTvInputId
           transaction_code_offset: 9
           params:
             - name: inputId
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: sendSigningResult
           transaction_code_offset: 10
           params:
             - name: signingId
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: result
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: notifyError
           transaction_code_offset: 11
           params:
             - name: errMsg
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: params
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: notifyTvMessage
           transaction_code_offset: 12
           params:
             - name: type
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: data
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: createMediaView
           transaction_code_offset: 13
           params:
             - name: windowToken
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
               direction: in
             - name: frame
               type:
                 name: Rect
+                binding:
+                    canonical: android.graphics.Rect
+                    package: android.graphics
+                    type: Rect
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: relayoutMediaView
           transaction_code_offset: 14
           params:
             - name: frame
               type:
                 name: Rect
+                binding:
+                    canonical: android.graphics.Rect
+                    package: android.graphics
+                    type: Rect
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: removeMediaView
           transaction_code_offset: 15
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: notifyTvInputSessionData
           transaction_code_offset: 16
           params:
             - name: type
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: data
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: ITvAdSessionCallback
       descriptor: android.media.tv.ad.ITvAdSessionCallback
       oneway: true
@@ -737,77 +1147,119 @@ interfaces:
             - name: session
               type:
                 name: ITvAdSession
+                binding:
+                    canonical: android.media.tv.ad.ITvAdSession
+                    package: android.media.tv.ad
+                    type: ITvAdSession
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onLayoutSurface
           transaction_code_offset: 1
           params:
             - name: left
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: top
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: right
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: bottom
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onRequestCurrentVideoBounds
           transaction_code_offset: 2
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onRequestCurrentChannelUri
           transaction_code_offset: 3
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onRequestTrackInfoList
           transaction_code_offset: 4
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onRequestCurrentTvInputId
           transaction_code_offset: 5
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onRequestSigning
           transaction_code_offset: 6
           params:
             - name: id
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: algorithm
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: alias
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: data
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onTvAdSessionData
           transaction_code_offset: 7
           params:
             - name: type
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: data
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
 parcelables:
     - name: TvAdServiceInfo
       java_wire_format:

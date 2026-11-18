@@ -1,6 +1,7 @@
 package window
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -12,6 +13,7 @@ type ScreenCaptureCaptureArgs struct {
 var _ parcel.Parcelable = (*ScreenCaptureCaptureArgs)(nil)
 
 func (s *ScreenCaptureCaptureArgs) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

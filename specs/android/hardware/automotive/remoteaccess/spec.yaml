@@ -10,43 +10,69 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: String
+            binding:
+                canonical: String
         - name: getWakeupServiceName
           transaction_code_offset: 1
           return_type:
             name: String
+            binding:
+                canonical: String
         - name: getProcessorId
           transaction_code_offset: 2
           return_type:
             name: String
+            binding:
+                canonical: String
         - name: setRemoteTaskCallback
           transaction_code_offset: 3
           params:
             - name: callback
               type:
                 name: IRemoteTaskCallback
+                binding:
+                    canonical: android.hardware.automotive.remoteaccess.IRemoteTaskCallback
+                    package: android.hardware.automotive.remoteaccess
+                    type: IRemoteTaskCallback
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: clearRemoteTaskCallback
           transaction_code_offset: 4
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: notifyApStateChange
           transaction_code_offset: 5
           params:
             - name: state
               type:
                 name: ApState
+                binding:
+                    canonical: android.hardware.automotive.remoteaccess.ApState
+                    package: android.hardware.automotive.remoteaccess
+                    type: ApState
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: isTaskScheduleSupported
           transaction_code_offset: 6
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: getSupportedTaskTypesForScheduling
           transaction_code_offset: 7
           return_type:
             name: TaskType
+            binding:
+                canonical: android.hardware.automotive.remoteaccess.TaskType
+                package: android.hardware.automotive.remoteaccess
+                type: TaskType
             is_array: true
         - name: scheduleTask
           transaction_code_offset: 8
@@ -54,49 +80,79 @@ interfaces:
             - name: scheduleInfo
               type:
                 name: ScheduleInfo
+                binding:
+                    canonical: android.hardware.automotive.remoteaccess.ScheduleInfo
+                    package: android.hardware.automotive.remoteaccess
+                    type: ScheduleInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: unscheduleTask
           transaction_code_offset: 9
           params:
             - name: clientId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: scheduleId
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: unscheduleAllTasks
           transaction_code_offset: 10
           params:
             - name: clientId
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: isTaskScheduled
           transaction_code_offset: 11
           params:
             - name: clientId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: scheduleId
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: getAllPendingScheduledTasks
           transaction_code_offset: 12
           params:
             - name: clientId
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: List
+            binding:
+                canonical: List
             type_args:
                 - name: ScheduleInfo
+                  binding:
+                    canonical: android.hardware.automotive.remoteaccess.ScheduleInfo
+                    package: android.hardware.automotive.remoteaccess
+                    type: ScheduleInfo
       annotations:
         - VintfStability
     - name: IRemoteTaskCallback
@@ -109,13 +165,19 @@ interfaces:
             - name: clientId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: data
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
 parcelables:
@@ -124,9 +186,13 @@ parcelables:
         - name: isReadyForRemoteTask
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: isWakeupRequired
           type:
             name: boolean
+            binding:
+                canonical: boolean
       annotations:
         - VintfStability
     - name: ScheduleInfo
@@ -134,25 +200,41 @@ parcelables:
         - name: clientId
           type:
             name: String
+            binding:
+                canonical: String
         - name: scheduleId
           type:
             name: String
+            binding:
+                canonical: String
         - name: taskType
           type:
             name: TaskType
+            binding:
+                canonical: android.hardware.automotive.remoteaccess.TaskType
+                package: android.hardware.automotive.remoteaccess
+                type: TaskType
         - name: taskData
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: count
           type:
             name: int
+            binding:
+                canonical: int
         - name: startTimeInEpochSeconds
           type:
             name: long
+            binding:
+                canonical: long
         - name: periodicInSeconds
           type:
             name: long
+            binding:
+                canonical: long
       constants:
         - name: MAX_TASK_DATA_SIZE_IN_BYTES
           type: int

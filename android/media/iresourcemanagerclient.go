@@ -70,6 +70,7 @@ func (p *ResourceManagerClientProxy) ReclaimResource(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -100,6 +101,7 @@ func (p *ResourceManagerClientProxy) GetName(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 

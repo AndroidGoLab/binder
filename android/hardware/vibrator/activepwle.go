@@ -1,6 +1,7 @@
 package vibrator
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -17,6 +18,7 @@ type ActivePwle struct {
 var _ parcel.Parcelable = (*ActivePwle)(nil)
 
 func (s *ActivePwle) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

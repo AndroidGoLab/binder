@@ -1,6 +1,7 @@
 package telephony
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -39,6 +40,7 @@ type SubscriptionInfo struct {
 var _ parcel.Parcelable = (*SubscriptionInfo)(nil)
 
 func (s *SubscriptionInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.Id)

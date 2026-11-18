@@ -13,19 +13,31 @@ interfaces:
             - name: error
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onResults
           transaction_code_offset: 1
           params:
             - name: results
               type:
                 name: List
+                binding:
+                    canonical: List
                 type_args:
                     - name: Address
+                      binding:
+                        canonical: android.location.Address
+                        package: android.location
+                        type: Address
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IGeocodeProvider
       descriptor: android.location.provider.IGeocodeProvider
       oneway: true
@@ -36,26 +48,46 @@ interfaces:
             - name: request
               type:
                 name: ForwardGeocodeRequest
+                binding:
+                    canonical: android.location.provider.ForwardGeocodeRequest
+                    package: android.location.provider
+                    type: ForwardGeocodeRequest
               direction: in
             - name: callback
               type:
                 name: IGeocodeCallback
+                binding:
+                    canonical: android.location.provider.IGeocodeCallback
+                    package: android.location.provider
+                    type: IGeocodeCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: reverseGeocode
           transaction_code_offset: 1
           params:
             - name: request
               type:
                 name: ReverseGeocodeRequest
+                binding:
+                    canonical: android.location.provider.ReverseGeocodeRequest
+                    package: android.location.provider
+                    type: ReverseGeocodeRequest
               direction: in
             - name: callback
               type:
                 name: IGeocodeCallback
+                binding:
+                    canonical: android.location.provider.IGeocodeCallback
+                    package: android.location.provider
+                    type: IGeocodeCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: ILocationProvider
       descriptor: android.location.provider.ILocationProvider
       methods:
@@ -66,9 +98,15 @@ interfaces:
             - name: manager
               type:
                 name: ILocationProviderManager
+                binding:
+                    canonical: android.location.provider.ILocationProviderManager
+                    package: android.location.provider
+                    type: ILocationProviderManager
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setRequest
           transaction_code_offset: 1
           oneway: true
@@ -76,14 +114,22 @@ interfaces:
             - name: request
               type:
                 name: ProviderRequest
+                binding:
+                    canonical: android.location.provider.ProviderRequest
+                    package: android.location.provider
+                    type: ProviderRequest
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: flush
           transaction_code_offset: 2
           oneway: true
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: sendExtraCommand
           transaction_code_offset: 3
           oneway: true
@@ -91,12 +137,20 @@ interfaces:
             - name: command
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: extras
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: ILocationProviderManager
       descriptor: android.location.provider.ILocationProviderManager
       methods:
@@ -106,58 +160,94 @@ interfaces:
             - name: allowed
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: properties
               type:
                 name: ProviderProperties
+                binding:
+                    canonical: android.location.provider.ProviderProperties
+                    package: android.location.provider
+                    type: ProviderProperties
               direction: in
             - name: attributionTag
               type:
                 name: String
+                binding:
+                    canonical: String
               annotations:
                 - nullable
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onSetAllowed
           transaction_code_offset: 1
           params:
             - name: allowed
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onSetProperties
           transaction_code_offset: 2
           params:
             - name: properties
               type:
                 name: ProviderProperties
+                binding:
+                    canonical: android.location.provider.ProviderProperties
+                    package: android.location.provider
+                    type: ProviderProperties
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onReportLocation
           transaction_code_offset: 3
           params:
             - name: location
               type:
                 name: Location
+                binding:
+                    canonical: android.location.Location
+                    package: android.location
+                    type: Location
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onReportLocations
           transaction_code_offset: 4
           params:
             - name: locations
               type:
                 name: List
+                binding:
+                    canonical: List
                 type_args:
                     - name: Location
+                      binding:
+                        canonical: android.location.Location
+                        package: android.location
+                        type: Location
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onFlushComplete
           transaction_code_offset: 5
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IProviderRequestListener
       descriptor: android.location.provider.IProviderRequestListener
       oneway: true
@@ -168,12 +258,20 @@ interfaces:
             - name: provider
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: request
               type:
                 name: ProviderRequest
+                binding:
+                    canonical: android.location.provider.ProviderRequest
+                    package: android.location.provider
+                    type: ProviderRequest
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
 parcelables:
     - name: ForwardGeocodeRequest
       java_wire_format:

@@ -1,6 +1,7 @@
 package core
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -15,16 +16,15 @@ type IModuleOpenOutputStreamReturn struct {
 var _ parcel.Parcelable = (*IModuleOpenOutputStreamReturn)(nil)
 
 func (s *IModuleOpenOutputStreamReturn) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
-	if s.Stream == nil {
-		p.WriteNullStrongBinder()
-	} else {
-		p.WriteStrongBinder(s.Stream.AsBinder().Handle())
+	if _err := binder.WriteBinderToParcel(ctx, p, binder.InterfaceBinder(s.Stream), nil); _err != nil {
+		return _err
 	}
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.Desc.MarshalParcel(p); _err != nil {
+	if _err := s.Desc.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 
@@ -45,11 +45,14 @@ func (s *IModuleOpenOutputStreamReturn) UnmarshalParcel(
 		return nil
 	}
 
-	_streamHandle, _err := p.ReadStrongBinder()
+	_streamBinder, _err := binder.ReadBinderFromParcel(p, nil, binder.CallerIdentity{})
 	if _err != nil {
 		return _err
 	}
-	s.Stream = NewStreamOutProxy(binder.NewProxyBinder(nil, binder.CallerIdentity{}, _streamHandle))
+	s.Stream = nil
+	if _streamBinder != nil {
+		s.Stream = NewStreamOutProxy(_streamBinder)
+	}
 
 	if p.Position() >= _endPos {
 		parcel.SkipToParcelableEnd(p, _endPos)

@@ -1,6 +1,7 @@
 package telephony
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,12 +15,13 @@ type ThermalMitigationRequest struct {
 var _ parcel.Parcelable = (*ThermalMitigationRequest)(nil)
 
 func (s *ThermalMitigationRequest) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.ThermalMitigationAction)
 	if s.DataThrottlingRequest != nil {
 		p.WriteInt32(1)
-		if _err := s.DataThrottlingRequest.MarshalParcel(p); _err != nil {
+		if _err := s.DataThrottlingRequest.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {

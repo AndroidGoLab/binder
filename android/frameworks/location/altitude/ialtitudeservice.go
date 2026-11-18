@@ -57,7 +57,7 @@ func (p *AltitudeServiceProxy) AddMslAltitudeToLocation(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := request.MarshalParcel(_data); _err != nil {
+		if _err := request.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -66,7 +66,7 @@ func (p *AltitudeServiceProxy) AddMslAltitudeToLocation(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := request.MarshalParcel(_data); _err != nil {
+				if _err := request.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -97,6 +97,7 @@ func (p *AltitudeServiceProxy) AddMslAltitudeToLocation(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -114,7 +115,7 @@ func (p *AltitudeServiceProxy) GetGeoidHeight(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := request.MarshalParcel(_data); _err != nil {
+		if _err := request.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -123,7 +124,7 @@ func (p *AltitudeServiceProxy) GetGeoidHeight(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := request.MarshalParcel(_data); _err != nil {
+				if _err := request.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -154,6 +155,7 @@ func (p *AltitudeServiceProxy) GetGeoidHeight(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -201,7 +203,7 @@ func (s *AltitudeServiceStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -226,7 +228,7 @@ func (s *AltitudeServiceStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil

@@ -6,6 +6,7 @@ package android_hardware_input_processor
 
 import (
 	"context"
+	"encoding/json"
 	"fmt"
 	"os"
 
@@ -15,6 +16,7 @@ import (
 	"github.com/AndroidGoLab/binder/cmd/bindercli/output"
 	"github.com/spf13/cobra"
 
+	"github.com/AndroidGoLab/binder/android/hardware/input/common"
 	"github.com/AndroidGoLab/binder/android/hardware/input/processor"
 )
 
@@ -29,8 +31,112 @@ func newCmdAndroidHardwareInputProcessorIInputProcessor() *cobra.Command {
 		Short: "android.hardware.input.processor.IInputProcessor methods",
 	}
 
+	cmd.AddCommand(newCmdAndroidHardwareInputProcessorIInputProcessor_Classify())
 	cmd.AddCommand(newCmdAndroidHardwareInputProcessorIInputProcessor_Reset())
 	cmd.AddCommand(newCmdAndroidHardwareInputProcessorIInputProcessor_ResetDevice())
+
+	return cmd
+}
+
+func newCmdAndroidHardwareInputProcessorIInputProcessor_Classify() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "classify",
+		Short: "Call Classify(event MotionEvent) -> Classification",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.hardware.input.processor.IInputProcessor")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := processor.NewInputProcessorProxy(svc)
+
+			var flagEvent common.MotionEvent
+			flagEvent.DeviceId, _ = cmd.Flags().GetInt32("event-device-id")
+			_event_source, _ := cmd.Flags().GetInt32("event-source")
+			flagEvent.Source = common.Source(_event_source)
+			flagEvent.DisplayId, _ = cmd.Flags().GetInt32("event-display-id")
+			flagEvent.DownTime, _ = cmd.Flags().GetInt64("event-down-time")
+			flagEvent.EventTime, _ = cmd.Flags().GetInt64("event-event-time")
+			_event_action, _ := cmd.Flags().GetInt32("event-action")
+			flagEvent.Action = common.Action(_event_action)
+			flagEvent.ActionIndex, _ = cmd.Flags().GetUint8("event-action-index")
+			_event_action_button, _ := cmd.Flags().GetInt32("event-action-button")
+			flagEvent.ActionButton = common.Button(_event_action_button)
+			_event_flags, _ := cmd.Flags().GetInt32("event-flags")
+			flagEvent.Flags = common.Flag(_event_flags)
+			_event_policy_flags, _ := cmd.Flags().GetInt32("event-policy-flags")
+			flagEvent.PolicyFlags = common.PolicyFlag(_event_policy_flags)
+			_event_edge_flags, _ := cmd.Flags().GetInt32("event-edge-flags")
+			flagEvent.EdgeFlags = common.EdgeFlag(_event_edge_flags)
+			_event_meta_state, _ := cmd.Flags().GetInt32("event-meta-state")
+			flagEvent.MetaState = common.Meta(_event_meta_state)
+			_event_button_state, _ := cmd.Flags().GetInt32("event-button-state")
+			flagEvent.ButtonState = common.Button(_event_button_state)
+			flagEvent.XPrecision, _ = cmd.Flags().GetFloat32("event-x-precision")
+			flagEvent.YPrecision, _ = cmd.Flags().GetFloat32("event-y-precision")
+			if _event_pointer_properties, _ := cmd.Flags().GetString("event-pointer-properties"); _event_pointer_properties != "" {
+				if _err := json.Unmarshal([]byte(_event_pointer_properties), &flagEvent.PointerProperties); _err != nil {
+					return fmt.Errorf("invalid JSON for event-pointer-properties: %w", _err)
+				}
+			}
+			if _event_pointer_coords, _ := cmd.Flags().GetString("event-pointer-coords"); _event_pointer_coords != "" {
+				if _err := json.Unmarshal([]byte(_event_pointer_coords), &flagEvent.PointerCoords); _err != nil {
+					return fmt.Errorf("invalid JSON for event-pointer-coords: %w", _err)
+				}
+			}
+			flagEvent.DeviceTimestamp, _ = cmd.Flags().GetInt32("event-device-timestamp")
+			if _event_frames, _ := cmd.Flags().GetString("event-frames"); _event_frames != "" {
+				if _err := json.Unmarshal([]byte(_event_frames), &flagEvent.Frames); _err != nil {
+					return fmt.Errorf("invalid JSON for event-frames: %w", _err)
+				}
+			}
+
+			result, err := svcProxy.Classify(ctx, flagEvent)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("event-device-id", 0, "event.DeviceId (int32)")
+	cmd.Flags().Int32("event-source", 0, "event.Source (enum)")
+	cmd.Flags().Int32("event-display-id", 0, "event.DisplayId (int32)")
+	cmd.Flags().Int64("event-down-time", 0, "event.DownTime (int64)")
+	cmd.Flags().Int64("event-event-time", 0, "event.EventTime (int64)")
+	cmd.Flags().Int32("event-action", 0, "event.Action (enum)")
+	cmd.Flags().Uint8("event-action-index", 0, "event.ActionIndex (byte)")
+	cmd.Flags().Int32("event-action-button", 0, "event.ActionButton (enum)")
+	cmd.Flags().Int32("event-flags", 0, "event.Flags (enum)")
+	cmd.Flags().Int32("event-policy-flags", 0, "event.PolicyFlags (enum)")
+	cmd.Flags().Int32("event-edge-flags", 0, "event.EdgeFlags (enum)")
+	cmd.Flags().Int32("event-meta-state", 0, "event.MetaState (enum)")
+	cmd.Flags().Int32("event-button-state", 0, "event.ButtonState (enum)")
+	cmd.Flags().Float32("event-x-precision", 0, "event.XPrecision (float32)")
+	cmd.Flags().Float32("event-y-precision", 0, "event.YPrecision (float32)")
+	cmd.Flags().String("event-pointer-properties", "", "event.PointerProperties (JSON)")
+	cmd.Flags().String("event-pointer-coords", "", "event.PointerCoords (JSON)")
+	cmd.Flags().Int32("event-device-timestamp", 0, "event.DeviceTimestamp (int32)")
+	cmd.Flags().String("event-frames", "", "event.Frames (JSON)")
 
 	return cmd
 }

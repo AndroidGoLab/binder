@@ -12,14 +12,20 @@ interfaces:
             - name: kek
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: retrieveKey
           transaction_code_offset: 1
           return_type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
       annotations:
         - VintfStability

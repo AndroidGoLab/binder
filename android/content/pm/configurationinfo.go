@@ -1,6 +1,7 @@
 package pm
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -17,6 +18,7 @@ type ConfigurationInfo struct {
 var _ parcel.Parcelable = (*ConfigurationInfo)(nil)
 
 func (s *ConfigurationInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.ReqTouchScreen)

@@ -49,7 +49,7 @@ func (p *GnssAntennaInfoCallbackProxy) GnssAntennaInfoCb(
 	_data.WriteInterfaceToken(DescriptorIGnssAntennaInfoCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGnssAntennaInfoCallback, MethodIGnssAntennaInfoCallbackGnssAntennaInfoCb)
 	_compiledDescs := []string{
-		"[Landroid/hardware/gnss/IGnssAntennaInfoCallback/GnssAntennaInfo;",
+		"[Landroid/hardware/gnss/IGnssAntennaInfoCallback$GnssAntennaInfo;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if gnssAntennaInfos == nil {
@@ -58,7 +58,7 @@ func (p *GnssAntennaInfoCallbackProxy) GnssAntennaInfoCb(
 			_data.WriteInt32(int32(len(gnssAntennaInfos)))
 			for _, _item := range gnssAntennaInfos {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -74,7 +74,7 @@ func (p *GnssAntennaInfoCallbackProxy) GnssAntennaInfoCb(
 					_data.WriteInt32(int32(len(gnssAntennaInfos)))
 					for _, _item := range gnssAntennaInfos {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}

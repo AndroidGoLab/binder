@@ -164,6 +164,7 @@ func (p *SpatializerProxy) GetSupportedLevels(
 			_result[_i] = common.SpatializationLevel(_raw)
 		}
 	}
+
 	return _result, nil
 }
 
@@ -176,7 +177,7 @@ func (p *SpatializerProxy) SetLevel(
 	_data.WriteInterfaceToken(DescriptorISpatializer)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISpatializer, MethodISpatializerSetLevel)
 	_compiledDescs := []string{
-		"LSpatialization/Level;",
+		"B",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WritePaddedByte(byte(level))
@@ -236,6 +237,7 @@ func (p *SpatializerProxy) GetLevel(
 		return _result, _err
 	}
 	_result = common.SpatializationLevel(_raw)
+
 	return _result, nil
 }
 
@@ -266,6 +268,7 @@ func (p *SpatializerProxy) IsHeadTrackingSupported(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -310,6 +313,7 @@ func (p *SpatializerProxy) GetSupportedHeadTrackingModes(
 			_result[_i] = common.HeadTrackingMode(_raw)
 		}
 	}
+
 	return _result, nil
 }
 
@@ -322,7 +326,7 @@ func (p *SpatializerProxy) SetDesiredHeadTrackingMode(
 	_data.WriteInterfaceToken(DescriptorISpatializer)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISpatializer, MethodISpatializerSetDesiredHeadTrackingMode)
 	_compiledDescs := []string{
-		"LHeadTracking/Mode;",
+		"B",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WritePaddedByte(byte(mode))
@@ -382,6 +386,7 @@ func (p *SpatializerProxy) GetActualHeadTrackingMode(
 		return _result, _err
 	}
 	_result = common.HeadTrackingMode(_raw)
+
 	return _result, nil
 }
 
@@ -711,6 +716,7 @@ func (p *SpatializerProxy) GetSupportedModes(
 			_result[_i] = common.SpatializationMode(_raw)
 		}
 	}
+
 	return _result, nil
 }
 
@@ -719,6 +725,10 @@ func (p *SpatializerProxy) RegisterHeadTrackingCallback(
 	callback ISpatializerHeadTrackingCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISpatializer)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISpatializer, MethodISpatializerRegisterHeadTrackingCallback)
@@ -726,13 +736,17 @@ func (p *SpatializerProxy) RegisterHeadTrackingCallback(
 		"Landroid/media/ISpatializerHeadTrackingCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -747,6 +761,11 @@ func (p *SpatializerProxy) RegisterHeadTrackingCallback(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -878,6 +897,7 @@ func (p *SpatializerProxy) GetOutput(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1127,19 +1147,32 @@ func (s *SpatializerStub) OnTransaction(
 	case TransactionISpatializerRegisterHeadTrackingCallback:
 		var _arg_callback ISpatializerHeadTrackingCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewSpatializerHeadTrackingCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewSpatializerHeadTrackingCallbackProxy(_callbackBinder)
+			}
 		}
 		_err := s.Impl.RegisterHeadTrackingCallback(ctx, _arg_callback)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionISpatializerSetParameter:
 		_arg_key, _err := _data.ReadInt32()

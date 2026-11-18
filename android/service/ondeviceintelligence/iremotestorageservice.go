@@ -62,7 +62,7 @@ func (p *RemoteStorageServiceProxy) GetReadOnlyFileDescriptor(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(filePath)
 		_data.WriteInt32(1)
-		if _err := future.MarshalParcel(_data); _err != nil {
+		if _err := future.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -73,7 +73,7 @@ func (p *RemoteStorageServiceProxy) GetReadOnlyFileDescriptor(
 				_data.WriteString16(filePath)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := future.MarshalParcel(_data); _err != nil {
+				if _err := future.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -95,6 +95,10 @@ func (p *RemoteStorageServiceProxy) GetReadOnlyFeatureFileDescriptorMap(
 	remoteCallback os.RemoteCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIRemoteStorageService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIRemoteStorageService, MethodIRemoteStorageServiceGetReadOnlyFeatureFileDescriptorMap)
@@ -104,11 +108,11 @@ func (p *RemoteStorageServiceProxy) GetReadOnlyFeatureFileDescriptorMap(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := feature.MarshalParcel(_data); _err != nil {
+		if _err := feature.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := remoteCallback.MarshalParcel(_data); _err != nil {
+		if _err := remoteCallback.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -117,12 +121,12 @@ func (p *RemoteStorageServiceProxy) GetReadOnlyFeatureFileDescriptorMap(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := feature.MarshalParcel(_data); _err != nil {
+				if _err := feature.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := remoteCallback.MarshalParcel(_data); _err != nil {
+				if _err := remoteCallback.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}

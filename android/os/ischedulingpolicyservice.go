@@ -101,6 +101,7 @@ func (p *SchedulingPolicyServiceProxy) RequestPriority(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -111,6 +112,10 @@ func (p *SchedulingPolicyServiceProxy) RequestCpusetBoost(
 ) (int32, error) {
 	var _result int32
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISchedulingPolicyService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISchedulingPolicyService, MethodISchedulingPolicyServiceRequestCpusetBoost)
@@ -120,7 +125,9 @@ func (p *SchedulingPolicyServiceProxy) RequestCpusetBoost(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(enable)
-		binder.WriteBinderToParcel(ctx, _data, client, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, client, p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -128,7 +135,9 @@ func (p *SchedulingPolicyServiceProxy) RequestCpusetBoost(
 			case 0:
 				_data.WriteBool(enable)
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, client, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, client, p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -143,6 +152,11 @@ func (p *SchedulingPolicyServiceProxy) RequestCpusetBoost(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -152,6 +166,7 @@ func (p *SchedulingPolicyServiceProxy) RequestCpusetBoost(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -211,20 +226,31 @@ func (s *SchedulingPolicyServiceStub) OnTransaction(
 		}
 		var _arg_client binder.IBinder
 		{
-			_clientHandle, _err := _data.ReadStrongBinder()
+			_clientBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_client = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _clientHandle)
+			_arg_client = _clientBinder
 		}
 		_result, _err := s.Impl.RequestCpusetBoost(ctx, _arg_enable, _arg_client)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(_result)
+		_replyOwned = false
 		return _reply, nil
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

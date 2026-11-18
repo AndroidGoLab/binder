@@ -1,6 +1,7 @@
 package c2
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type IPooledGraphicBufferAllocatorAllocation struct {
 var _ parcel.Parcelable = (*IPooledGraphicBufferAllocatorAllocation)(nil)
 
 func (s *IPooledGraphicBufferAllocatorAllocation) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

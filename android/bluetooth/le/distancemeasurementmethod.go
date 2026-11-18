@@ -1,6 +1,7 @@
 package le
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,6 +16,7 @@ type DistanceMeasurementMethod struct {
 var _ parcel.Parcelable = (*DistanceMeasurementMethod)(nil)
 
 func (s *DistanceMeasurementMethod) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.Id)

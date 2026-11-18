@@ -1,6 +1,7 @@
 package media
 
 import (
+	"context"
 	content "github.com/AndroidGoLab/binder/android/content"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -15,12 +16,13 @@ type AudioClient struct {
 var _ parcel.Parcelable = (*AudioClient)(nil)
 
 func (s *AudioClient) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(s.ClientTid)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.AttributionSource.MarshalParcel(p); _err != nil {
+	if _err := s.AttributionSource.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 

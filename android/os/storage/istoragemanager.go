@@ -6,6 +6,7 @@ import (
 	appTypes "github.com/AndroidGoLab/binder/android/app/types"
 	types "github.com/AndroidGoLab/binder/android/content/pm/types"
 	res "github.com/AndroidGoLab/binder/android/content/res"
+	osTypes "github.com/AndroidGoLab/binder/android/os/types"
 	"github.com/AndroidGoLab/binder/binder"
 	os "github.com/AndroidGoLab/binder/com/android/internal_/os"
 	"github.com/AndroidGoLab/binder/parcel"
@@ -171,7 +172,7 @@ type IStorageManager interface {
 	ForgetAllVolumes(ctx context.Context) error
 	GetPrimaryStorageUuid(ctx context.Context) (string, error)
 	SetPrimaryStorageUuid(ctx context.Context, volumeUuid string, callback types.IPackageMoveObserver) error
-	Benchmark(ctx context.Context, volId string, listener any) error
+	Benchmark(ctx context.Context, volId string, listener osTypes.IVoldTaskListener) error
 	SetDebugFlags(ctx context.Context, flags int32, mask int32) error
 	CreateUserStorageKeys(ctx context.Context, ephemeral bool) error
 	DestroyUserStorageKeys(ctx context.Context) error
@@ -181,7 +182,7 @@ type IStorageManager interface {
 	PrepareUserStorage(ctx context.Context, volumeUuid string, flags int32) error
 	DestroyUserStorage(ctx context.Context, volumeUuid string, flags int32) error
 	SetCeStorageProtection(ctx context.Context, secret []byte) error
-	Fstrim(ctx context.Context, flags int32, listener any) error
+	Fstrim(ctx context.Context, flags int32, listener osTypes.IVoldTaskListener) error
 	MountProxyFileDescriptorBridge(ctx context.Context) (os.AppFuseMount, error)
 	OpenProxyFileDescriptor(ctx context.Context, mountPointId int32, fileId int32, mode int32) (int32, error)
 	GetCacheQuotaBytes(ctx context.Context, volumeUuid string, uid int32) (int64, error)
@@ -229,6 +230,10 @@ func (p *StorageManagerProxy) RegisterListener(
 	listener IStorageEventListener,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIStorageManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStorageManager, MethodIStorageManagerRegisterListener)
@@ -236,13 +241,17 @@ func (p *StorageManagerProxy) RegisterListener(
 		"Landroid/os/storage/IStorageEventListener;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -257,6 +266,11 @@ func (p *StorageManagerProxy) RegisterListener(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -270,6 +284,10 @@ func (p *StorageManagerProxy) UnregisterListener(
 	listener IStorageEventListener,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIStorageManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStorageManager, MethodIStorageManagerUnregisterListener)
@@ -277,13 +295,17 @@ func (p *StorageManagerProxy) UnregisterListener(
 		"Landroid/os/storage/IStorageEventListener;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -298,6 +320,11 @@ func (p *StorageManagerProxy) UnregisterListener(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -311,6 +338,10 @@ func (p *StorageManagerProxy) Shutdown(
 	observer IStorageShutdownObserver,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIStorageManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStorageManager, MethodIStorageManagerShutdown)
@@ -318,13 +349,17 @@ func (p *StorageManagerProxy) Shutdown(
 		"Landroid/os/storage/IStorageShutdownObserver;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, observer.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(observer), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, observer.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(observer), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -339,6 +374,11 @@ func (p *StorageManagerProxy) Shutdown(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -356,6 +396,10 @@ func (p *StorageManagerProxy) MountObb(
 	obbInfo res.ObbInfo,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIStorageManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStorageManager, MethodIStorageManagerMountObb)
@@ -369,10 +413,12 @@ func (p *StorageManagerProxy) MountObb(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(rawPath)
 		_data.WriteString16(canonicalPath)
-		binder.WriteBinderToParcel(ctx, _data, token.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(nonce)
 		_data.WriteInt32(1)
-		if _err := obbInfo.MarshalParcel(_data); _err != nil {
+		if _err := obbInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -384,12 +430,14 @@ func (p *StorageManagerProxy) MountObb(
 			case 1:
 				_data.WriteString16(canonicalPath)
 			case 2:
-				binder.WriteBinderToParcel(ctx, _data, token.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 3:
 				_data.WriteInt32(nonce)
 			case 4:
 				_data.WriteInt32(1)
-				if _err := obbInfo.MarshalParcel(_data); _err != nil {
+				if _err := obbInfo.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -406,6 +454,11 @@ func (p *StorageManagerProxy) MountObb(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -422,6 +475,10 @@ func (p *StorageManagerProxy) UnmountObb(
 	nonce int32,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIStorageManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStorageManager, MethodIStorageManagerUnmountObb)
@@ -434,7 +491,9 @@ func (p *StorageManagerProxy) UnmountObb(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(rawPath)
 		_data.WriteBool(force)
-		binder.WriteBinderToParcel(ctx, _data, token.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(nonce)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
@@ -445,7 +504,9 @@ func (p *StorageManagerProxy) UnmountObb(
 			case 1:
 				_data.WriteBool(force)
 			case 2:
-				binder.WriteBinderToParcel(ctx, _data, token.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 3:
 				_data.WriteInt32(nonce)
 			}
@@ -462,6 +523,11 @@ func (p *StorageManagerProxy) UnmountObb(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -513,6 +579,7 @@ func (p *StorageManagerProxy) IsObbMounted(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -559,6 +626,7 @@ func (p *StorageManagerProxy) GetMountedObbPath(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -632,6 +700,7 @@ func (p *StorageManagerProxy) GetVolumeList(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -708,6 +777,7 @@ func (p *StorageManagerProxy) LastMaintenance(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -781,6 +851,7 @@ func (p *StorageManagerProxy) GetDisks(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -845,6 +916,7 @@ func (p *StorageManagerProxy) GetVolumes(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -909,6 +981,7 @@ func (p *StorageManagerProxy) GetVolumeRecords(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1353,6 +1426,7 @@ func (p *StorageManagerProxy) GetPrimaryStorageUuid(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1362,6 +1436,10 @@ func (p *StorageManagerProxy) SetPrimaryStorageUuid(
 	callback types.IPackageMoveObserver,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIStorageManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStorageManager, MethodIStorageManagerSetPrimaryStorageUuid)
@@ -1371,7 +1449,9 @@ func (p *StorageManagerProxy) SetPrimaryStorageUuid(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(volumeUuid)
-		// WARNING: param callback (type types.IPackageMoveObserver) cannot be serialized — type not resolved
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -1379,7 +1459,9 @@ func (p *StorageManagerProxy) SetPrimaryStorageUuid(
 			case 0:
 				_data.WriteString16(volumeUuid)
 			case 1:
-				// WARNING: param callback (type types.IPackageMoveObserver) cannot be serialized — type not resolved
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -1394,6 +1476,11 @@ func (p *StorageManagerProxy) SetPrimaryStorageUuid(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1405,13 +1492,38 @@ func (p *StorageManagerProxy) SetPrimaryStorageUuid(
 func (p *StorageManagerProxy) Benchmark(
 	ctx context.Context,
 	volId string,
-	listener any,
+	listener osTypes.IVoldTaskListener,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIStorageManager)
-	_data.WriteString16(volId)
-	// WARNING: param listener (type any) cannot be serialized — type not resolved
+	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStorageManager, MethodIStorageManagerBenchmark)
+	_compiledDescs := []string{
+		"Ljava/lang/String;",
+		"Landroid/os/IVoldTaskListener;",
+	}
+	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+		_data.WriteString16(volId)
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _err
+		}
+	} else {
+		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _, _pi := range _paramMap {
+			switch _pi {
+			case 0:
+				_data.WriteString16(volId)
+			case 1:
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _err
+				}
+			}
+		}
+	}
 
 	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageManager, MethodIStorageManagerBenchmark)
 	if _err != nil {
@@ -1423,6 +1535,11 @@ func (p *StorageManagerProxy) Benchmark(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1694,6 +1811,7 @@ func (p *StorageManagerProxy) IsCeStorageUnlocked(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1848,13 +1966,38 @@ func (p *StorageManagerProxy) SetCeStorageProtection(
 func (p *StorageManagerProxy) Fstrim(
 	ctx context.Context,
 	flags int32,
-	listener any,
+	listener osTypes.IVoldTaskListener,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIStorageManager)
-	_data.WriteInt32(flags)
-	// WARNING: param listener (type any) cannot be serialized — type not resolved
+	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStorageManager, MethodIStorageManagerFstrim)
+	_compiledDescs := []string{
+		"I",
+		"Landroid/os/IVoldTaskListener;",
+	}
+	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+		_data.WriteInt32(flags)
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _err
+		}
+	} else {
+		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _, _pi := range _paramMap {
+			switch _pi {
+			case 0:
+				_data.WriteInt32(flags)
+			case 1:
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _err
+				}
+			}
+		}
+	}
 
 	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIStorageManager, MethodIStorageManagerFstrim)
 	if _err != nil {
@@ -1866,6 +2009,11 @@ func (p *StorageManagerProxy) Fstrim(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1906,6 +2054,7 @@ func (p *StorageManagerProxy) MountProxyFileDescriptorBridge(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1962,6 +2111,7 @@ func (p *StorageManagerProxy) OpenProxyFileDescriptor(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2013,6 +2163,7 @@ func (p *StorageManagerProxy) GetCacheQuotaBytes(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2064,6 +2215,7 @@ func (p *StorageManagerProxy) GetCacheSizeBytes(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2120,6 +2272,7 @@ func (p *StorageManagerProxy) GetAllocatableBytes(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2281,6 +2434,7 @@ func (p *StorageManagerProxy) SupportsCheckpoint(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2352,6 +2506,7 @@ func (p *StorageManagerProxy) NeedsCheckpoint(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2500,6 +2655,10 @@ func (p *StorageManagerProxy) GetManageSpaceActivityIntent(
 ) (appTypes.PendingIntent, error) {
 	var _result appTypes.PendingIntent
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIStorageManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIStorageManager, MethodIStorageManagerGetManageSpaceActivityIntent)
@@ -2532,6 +2691,11 @@ func (p *StorageManagerProxy) GetManageSpaceActivityIntent(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -2546,6 +2710,7 @@ func (p *StorageManagerProxy) GetManageSpaceActivityIntent(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -2709,6 +2874,7 @@ func (p *StorageManagerProxy) GetExternalStorageMountMode(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2770,6 +2936,7 @@ func (p *StorageManagerProxy) IsAppIoBlocked(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2841,6 +3008,7 @@ func (p *StorageManagerProxy) GetCloudMediaProvider(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2871,6 +3039,7 @@ func (p *StorageManagerProxy) GetInternalStorageBlockDeviceSize(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2901,6 +3070,7 @@ func (p *StorageManagerProxy) GetInternalStorageRemainingLifetime(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2930,36 +3100,62 @@ func (s *StorageManagerStub) OnTransaction(
 	case TransactionIStorageManagerRegisterListener:
 		var _arg_listener IStorageEventListener
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = NewStorageEventListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = NewStorageEventListenerProxy(_listenerBinder)
+			}
 		}
 		_err := s.Impl.RegisterListener(ctx, _arg_listener)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIStorageManagerShutdown:
 		var _arg_observer IStorageShutdownObserver
 		{
-			_observerHandle, _err := _data.ReadStrongBinder()
+			_observerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_observer = NewStorageShutdownObserverProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _observerHandle))
+			if _observerBinder != nil {
+				_arg_observer = NewStorageShutdownObserverProxy(_observerBinder)
+			}
 		}
 		_err := s.Impl.Shutdown(ctx, _arg_observer)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIStorageManagerMountObb:
 		_arg_rawPath, _err := _data.ReadString16()
@@ -2972,11 +3168,13 @@ func (s *StorageManagerStub) OnTransaction(
 		}
 		var _arg_token IObbActionListener
 		{
-			_tokenHandle, _err := _data.ReadStrongBinder()
+			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_token = NewObbActionListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _tokenHandle))
+			if _tokenBinder != nil {
+				_arg_token = NewObbActionListenerProxy(_tokenBinder)
+			}
 		}
 		_arg_nonce, _err := _data.ReadInt32()
 		if _err != nil {
@@ -2996,11 +3194,22 @@ func (s *StorageManagerStub) OnTransaction(
 		}
 		_err = s.Impl.MountObb(ctx, _arg_rawPath, _arg_canonicalPath, _arg_token, _arg_nonce, _arg_obbInfo)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIStorageManagerUnmountObb:
 		_arg_rawPath, _err := _data.ReadString16()
@@ -3013,11 +3222,13 @@ func (s *StorageManagerStub) OnTransaction(
 		}
 		var _arg_token IObbActionListener
 		{
-			_tokenHandle, _err := _data.ReadStrongBinder()
+			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_token = NewObbActionListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _tokenHandle))
+			if _tokenBinder != nil {
+				_arg_token = NewObbActionListenerProxy(_tokenBinder)
+			}
 		}
 		_arg_nonce, _err := _data.ReadInt32()
 		if _err != nil {
@@ -3025,11 +3236,22 @@ func (s *StorageManagerStub) OnTransaction(
 		}
 		_err = s.Impl.UnmountObb(ctx, _arg_rawPath, _arg_force, _arg_token, _arg_nonce)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIStorageManagerIsObbMounted:
 		_arg_rawPath, _err := _data.ReadString16()
@@ -3083,7 +3305,7 @@ func (s *StorageManagerStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -3139,7 +3361,7 @@ func (s *StorageManagerStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -3163,7 +3385,7 @@ func (s *StorageManagerStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -3187,7 +3409,7 @@ func (s *StorageManagerStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -3351,27 +3573,67 @@ func (s *StorageManagerStub) OnTransaction(
 			return nil, _err
 		}
 		var _arg_callback types.IPackageMoveObserver
+		{
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
+			if _err != nil {
+				return nil, _err
+			}
+			if _callbackBinder != nil {
+				_arg_callback = types.NewPackageMoveObserverProxy(_callbackBinder)
+			}
+		}
 		_err = s.Impl.SetPrimaryStorageUuid(ctx, _arg_volumeUuid, _arg_callback)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIStorageManagerBenchmark:
 		_arg_volId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
-		var _arg_listener any
+		var _arg_listener osTypes.IVoldTaskListener
+		{
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
+			if _err != nil {
+				return nil, _err
+			}
+			if _listenerBinder != nil {
+				_arg_listener = osTypes.NewVoldTaskListenerProxy(_listenerBinder)
+			}
+		}
 		_err = s.Impl.Benchmark(ctx, _arg_volId, _arg_listener)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIStorageManagerSetDebugFlags:
 		_arg_flags, _err := _data.ReadInt32()
@@ -3528,14 +3790,34 @@ func (s *StorageManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		var _arg_listener any
+		var _arg_listener osTypes.IVoldTaskListener
+		{
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
+			if _err != nil {
+				return nil, _err
+			}
+			if _listenerBinder != nil {
+				_arg_listener = osTypes.NewVoldTaskListenerProxy(_listenerBinder)
+			}
+		}
 		_err = s.Impl.Fstrim(ctx, _arg_flags, _arg_listener)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIStorageManagerMountProxyFileDescriptorBridge:
 		_result, _err := s.Impl.MountProxyFileDescriptorBridge(ctx)
@@ -3546,7 +3828,7 @@ func (s *StorageManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -3774,15 +4056,26 @@ func (s *StorageManagerStub) OnTransaction(
 		}
 		_result, _err := s.Impl.GetManageSpaceActivityIntent(ctx, _arg_packageName, _arg_requestCode)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIStorageManagerNotifyAppIoBlocked:
 		_arg_volumeUuid, _err := _data.ReadString16()
@@ -3956,7 +4249,7 @@ type IStorageManagerServer interface {
 	ForgetAllVolumes(ctx context.Context) error
 	GetPrimaryStorageUuid(ctx context.Context) (string, error)
 	SetPrimaryStorageUuid(ctx context.Context, volumeUuid string, callback types.IPackageMoveObserver) error
-	Benchmark(ctx context.Context, volId string, listener any) error
+	Benchmark(ctx context.Context, volId string, listener osTypes.IVoldTaskListener) error
 	SetDebugFlags(ctx context.Context, flags int32, mask int32) error
 	CreateUserStorageKeys(ctx context.Context, ephemeral bool) error
 	DestroyUserStorageKeys(ctx context.Context) error
@@ -3966,7 +4259,7 @@ type IStorageManagerServer interface {
 	PrepareUserStorage(ctx context.Context, volumeUuid string, flags int32) error
 	DestroyUserStorage(ctx context.Context, volumeUuid string, flags int32) error
 	SetCeStorageProtection(ctx context.Context, secret []byte) error
-	Fstrim(ctx context.Context, flags int32, listener any) error
+	Fstrim(ctx context.Context, flags int32, listener osTypes.IVoldTaskListener) error
 	MountProxyFileDescriptorBridge(ctx context.Context) (os.AppFuseMount, error)
 	OpenProxyFileDescriptor(ctx context.Context, mountPointId int32, fileId int32, mode int32) (int32, error)
 	GetCacheQuotaBytes(ctx context.Context, volumeUuid string, uid int32) (int64, error)
@@ -4195,7 +4488,7 @@ func (w *storageManagerStubWrapper) SetPrimaryStorageUuid(
 func (w *storageManagerStubWrapper) Benchmark(
 	ctx context.Context,
 	volId string,
-	listener any,
+	listener osTypes.IVoldTaskListener,
 ) error {
 	return w.impl.Benchmark(ctx, volId, listener)
 }
@@ -4266,7 +4559,7 @@ func (w *storageManagerStubWrapper) SetCeStorageProtection(
 func (w *storageManagerStubWrapper) Fstrim(
 	ctx context.Context,
 	flags int32,
-	listener any,
+	listener osTypes.IVoldTaskListener,
 ) error {
 	return w.impl.Fstrim(ctx, flags, listener)
 }

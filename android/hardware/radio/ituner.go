@@ -150,6 +150,7 @@ func (p *TunerProxy) IsClosed(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -162,11 +163,11 @@ func (p *TunerProxy) SetConfiguration(
 	_data.WriteInterfaceToken(DescriptorITuner)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITuner, MethodITunerSetConfiguration)
 	_compiledDescs := []string{
-		"LRadioManager/BandConfig;",
+		"Landroid/hardware/radio/RadioManager$BandConfig;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := config.MarshalParcel(_data); _err != nil {
+		if _err := config.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -175,7 +176,7 @@ func (p *TunerProxy) SetConfiguration(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := config.MarshalParcel(_data); _err != nil {
+				if _err := config.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -232,6 +233,7 @@ func (p *TunerProxy) GetConfiguration(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -303,6 +305,7 @@ func (p *TunerProxy) IsMuted(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -411,7 +414,7 @@ func (p *TunerProxy) Tune(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := selector.MarshalParcel(_data); _err != nil {
+		if _err := selector.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -420,7 +423,7 @@ func (p *TunerProxy) Tune(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := selector.MarshalParcel(_data); _err != nil {
+				if _err := selector.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -543,6 +546,7 @@ func (p *TunerProxy) GetImage(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -573,6 +577,7 @@ func (p *TunerProxy) StartBackgroundScan(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -585,11 +590,11 @@ func (p *TunerProxy) StartProgramListUpdates(
 	_data.WriteInterfaceToken(DescriptorITuner)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITuner, MethodITunerStartProgramListUpdates)
 	_compiledDescs := []string{
-		"LProgramList/Filter;",
+		"Landroid/hardware/radio/ProgramList$Filter;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := filter.MarshalParcel(_data); _err != nil {
+		if _err := filter.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -598,7 +603,7 @@ func (p *TunerProxy) StartProgramListUpdates(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := filter.MarshalParcel(_data); _err != nil {
+				if _err := filter.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -691,6 +696,7 @@ func (p *TunerProxy) IsConfigFlagSupported(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -737,6 +743,7 @@ func (p *TunerProxy) IsConfigFlagSet(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -861,6 +868,7 @@ func (p *TunerProxy) SetParameters(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -937,6 +945,7 @@ func (p *TunerProxy) GetParameters(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1012,7 +1021,7 @@ func (s *TunerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -1125,7 +1134,7 @@ func (s *TunerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil

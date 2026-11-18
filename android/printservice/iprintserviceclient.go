@@ -118,6 +118,7 @@ func (p *PrintServiceClientProxy) GetPrintJobInfos(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -135,7 +136,7 @@ func (p *PrintServiceClientProxy) GetPrintJobInfo(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := printJobId.MarshalParcel(_data); _err != nil {
+		if _err := printJobId.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -144,7 +145,7 @@ func (p *PrintServiceClientProxy) GetPrintJobInfo(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := printJobId.MarshalParcel(_data); _err != nil {
+				if _err := printJobId.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -175,6 +176,7 @@ func (p *PrintServiceClientProxy) GetPrintJobInfo(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -196,7 +198,7 @@ func (p *PrintServiceClientProxy) SetPrintJobState(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := printJobId.MarshalParcel(_data); _err != nil {
+		if _err := printJobId.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(state)
@@ -207,7 +209,7 @@ func (p *PrintServiceClientProxy) SetPrintJobState(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := printJobId.MarshalParcel(_data); _err != nil {
+				if _err := printJobId.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -237,6 +239,7 @@ func (p *PrintServiceClientProxy) SetPrintJobState(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -256,7 +259,7 @@ func (p *PrintServiceClientProxy) SetPrintJobTag(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := printJobId.MarshalParcel(_data); _err != nil {
+		if _err := printJobId.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(tag)
@@ -266,7 +269,7 @@ func (p *PrintServiceClientProxy) SetPrintJobTag(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := printJobId.MarshalParcel(_data); _err != nil {
+				if _err := printJobId.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -294,6 +297,7 @@ func (p *PrintServiceClientProxy) SetPrintJobTag(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -313,7 +317,7 @@ func (p *PrintServiceClientProxy) WritePrintJobData(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteParcelFileDescriptor(fd)
 		_data.WriteInt32(1)
-		if _err := printJobId.MarshalParcel(_data); _err != nil {
+		if _err := printJobId.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -324,7 +328,7 @@ func (p *PrintServiceClientProxy) WritePrintJobData(
 				_data.WriteParcelFileDescriptor(fd)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := printJobId.MarshalParcel(_data); _err != nil {
+				if _err := printJobId.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -355,7 +359,7 @@ func (p *PrintServiceClientProxy) SetProgress(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := printJobId.MarshalParcel(_data); _err != nil {
+		if _err := printJobId.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteFloat32(progress)
@@ -365,7 +369,7 @@ func (p *PrintServiceClientProxy) SetProgress(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := printJobId.MarshalParcel(_data); _err != nil {
+				if _err := printJobId.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -398,6 +402,10 @@ func (p *PrintServiceClientProxy) SetStatus(
 	status string,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPrintServiceClient)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPrintServiceClient, MethodIPrintServiceClientSetStatus)
@@ -407,7 +415,7 @@ func (p *PrintServiceClientProxy) SetStatus(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := printJobId.MarshalParcel(_data); _err != nil {
+		if _err := printJobId.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(status)
@@ -417,7 +425,7 @@ func (p *PrintServiceClientProxy) SetStatus(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := printJobId.MarshalParcel(_data); _err != nil {
+				if _err := printJobId.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -436,6 +444,11 @@ func (p *PrintServiceClientProxy) SetStatus(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -451,6 +464,10 @@ func (p *PrintServiceClientProxy) SetStatusRes(
 	appPackageName string,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPrintServiceClient)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPrintServiceClient, MethodIPrintServiceClientSetStatusRes)
@@ -461,7 +478,7 @@ func (p *PrintServiceClientProxy) SetStatusRes(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := printJobId.MarshalParcel(_data); _err != nil {
+		if _err := printJobId.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(status)
@@ -472,7 +489,7 @@ func (p *PrintServiceClientProxy) SetStatusRes(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := printJobId.MarshalParcel(_data); _err != nil {
+				if _err := printJobId.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -493,6 +510,11 @@ func (p *PrintServiceClientProxy) SetStatusRes(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -514,7 +536,7 @@ func (p *PrintServiceClientProxy) OnPrintersAdded(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := printers.MarshalParcel(_data); _err != nil {
+		if _err := printers.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -523,7 +545,7 @@ func (p *PrintServiceClientProxy) OnPrintersAdded(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := printers.MarshalParcel(_data); _err != nil {
+				if _err := printers.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -561,7 +583,7 @@ func (p *PrintServiceClientProxy) OnPrintersRemoved(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := printerIds.MarshalParcel(_data); _err != nil {
+		if _err := printerIds.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -570,7 +592,7 @@ func (p *PrintServiceClientProxy) OnPrintersRemoved(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := printerIds.MarshalParcel(_data); _err != nil {
+				if _err := printerIds.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -610,11 +632,11 @@ func (p *PrintServiceClientProxy) OnCustomPrinterIconLoaded(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := printerId.MarshalParcel(_data); _err != nil {
+		if _err := printerId.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := icon.MarshalParcel(_data); _err != nil {
+		if _err := icon.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -623,12 +645,12 @@ func (p *PrintServiceClientProxy) OnCustomPrinterIconLoaded(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := printerId.MarshalParcel(_data); _err != nil {
+				if _err := printerId.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := icon.MarshalParcel(_data); _err != nil {
+				if _err := icon.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -690,7 +712,7 @@ func (s *PrintServiceClientStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -717,7 +739,7 @@ func (s *PrintServiceClientStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -840,11 +862,22 @@ func (s *PrintServiceClientStub) OnTransaction(
 		}
 		_err = s.Impl.SetStatus(ctx, _arg_printJobId, _arg_status)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIPrintServiceClientSetStatusRes:
 		var _arg_printJobId types.PrintJobId
@@ -869,11 +902,22 @@ func (s *PrintServiceClientStub) OnTransaction(
 		}
 		_err = s.Impl.SetStatusRes(ctx, _arg_printJobId, _arg_status, _arg_appPackageName)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIPrintServiceClientOnPrintersAdded:
 		var _arg_printers pm.ParceledListSlice

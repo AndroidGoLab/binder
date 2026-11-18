@@ -1,6 +1,7 @@
 package neuralnetworks
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -15,13 +16,12 @@ type DeviceBuffer struct {
 var _ parcel.Parcelable = (*DeviceBuffer)(nil)
 
 func (s *DeviceBuffer) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
-	if s.Buffer == nil {
-		p.WriteNullStrongBinder()
-	} else {
-		p.WriteStrongBinder(s.Buffer.AsBinder().Handle())
+	if _err := binder.WriteBinderToParcel(ctx, p, binder.InterfaceBinder(s.Buffer), nil); _err != nil {
+		return _err
 	}
 	p.WriteInt32(s.Token)
 
@@ -42,11 +42,14 @@ func (s *DeviceBuffer) UnmarshalParcel(
 		return nil
 	}
 
-	_bufferHandle, _err := p.ReadStrongBinder()
+	_bufferBinder, _err := binder.ReadBinderFromParcel(p, nil, binder.CallerIdentity{})
 	if _err != nil {
 		return _err
 	}
-	s.Buffer = NewBufferProxy(binder.NewProxyBinder(nil, binder.CallerIdentity{}, _bufferHandle))
+	s.Buffer = nil
+	if _bufferBinder != nil {
+		s.Buffer = NewBufferProxy(_bufferBinder)
+	}
 
 	if p.Position() >= _endPos {
 		parcel.SkipToParcelableEnd(p, _endPos)

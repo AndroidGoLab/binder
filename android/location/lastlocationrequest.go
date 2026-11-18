@@ -1,6 +1,7 @@
 package location
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,6 +16,7 @@ type LastLocationRequest struct {
 var _ parcel.Parcelable = (*LastLocationRequest)(nil)
 
 func (s *LastLocationRequest) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteBool(s.HiddenFromAppOps)

@@ -1,6 +1,7 @@
 package window
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -12,17 +13,20 @@ type TaskFragmentTransaction struct {
 var _ parcel.Parcelable = (*TaskFragmentTransaction)(nil)
 
 func (s *TaskFragmentTransaction) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
-	p.WriteNullStrongBinder() // null TransactionToken
-	p.WriteInt32(-1)          // null Changes
+	if _err := p.WriteBinderReference(ctx, parcel.BinderReference{}); _err != nil {
+		return _err
+	}
+	p.WriteInt32(-1) // null Changes
 	return nil
 }
 
 func (s *TaskFragmentTransaction) UnmarshalParcel(
 	p *parcel.Parcel,
 ) error {
-	if _, _, _binderErr := p.ReadNullableStrongBinder(); _binderErr != nil {
+	if _, _binderErr := p.ReadBinderReference(); _binderErr != nil {
 		return _binderErr
 	}
 	return nil // opaque Changes: cannot skip without known wire format

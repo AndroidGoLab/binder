@@ -1,6 +1,7 @@
 package media
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -14,13 +15,12 @@ type GetSpatializerResponse struct {
 var _ parcel.Parcelable = (*GetSpatializerResponse)(nil)
 
 func (s *GetSpatializerResponse) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
-	if s.Spatializer == nil {
-		p.WriteNullStrongBinder()
-	} else {
-		p.WriteStrongBinder(s.Spatializer.AsBinder().Handle())
+	if _err := binder.WriteBinderToParcel(ctx, p, binder.InterfaceBinder(s.Spatializer), nil); _err != nil {
+		return _err
 	}
 
 	parcel.WriteParcelableFooter(p, _headerPos)
@@ -40,11 +40,14 @@ func (s *GetSpatializerResponse) UnmarshalParcel(
 		return nil
 	}
 
-	_spatializerHandle, _err := p.ReadStrongBinder()
+	_spatializerBinder, _err := binder.ReadBinderFromParcel(p, nil, binder.CallerIdentity{})
 	if _err != nil {
 		return _err
 	}
-	s.Spatializer = NewSpatializerProxy(binder.NewProxyBinder(nil, binder.CallerIdentity{}, _spatializerHandle))
+	s.Spatializer = nil
+	if _spatializerBinder != nil {
+		s.Spatializer = NewSpatializerProxy(_spatializerBinder)
+	}
 
 	parcel.SkipToParcelableEnd(p, _endPos)
 	return nil

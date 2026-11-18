@@ -13,10 +13,16 @@ interfaces:
             - name: conditions
               type:
                 name: Condition
+                binding:
+                    canonical: android.service.notification.Condition
+                    package: android.service.notification
+                    type: Condition
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IConditionProvider
       descriptor: android.service.notification.IConditionProvider
       oneway: true
@@ -25,24 +31,38 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onSubscribe
           transaction_code_offset: 1
           params:
             - name: conditionId
               type:
                 name: Uri
+                binding:
+                    canonical: android.net.Uri
+                    package: android.net
+                    type: Uri
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onUnsubscribe
           transaction_code_offset: 2
           params:
             - name: conditionId
               type:
                 name: Uri
+                binding:
+                    canonical: android.net.Uri
+                    package: android.net
+                    type: Uri
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: INotificationListener
       descriptor: android.service.notification.INotificationListener
       oneway: true
@@ -53,256 +73,422 @@ interfaces:
             - name: update
               type:
                 name: NotificationRankingUpdate
+                binding:
+                    canonical: android.service.notification.NotificationRankingUpdate
+                    package: android.service.notification
+                    type: NotificationRankingUpdate
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onNotificationPosted
           transaction_code_offset: 1
           params:
             - name: notificationHolder
               type:
                 name: IStatusBarNotificationHolder
+                binding:
+                    canonical: android.service.notification.IStatusBarNotificationHolder
+                    package: android.service.notification
+                    type: IStatusBarNotificationHolder
               direction: in
             - name: update
               type:
                 name: NotificationRankingUpdate
+                binding:
+                    canonical: android.service.notification.NotificationRankingUpdate
+                    package: android.service.notification
+                    type: NotificationRankingUpdate
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onStatusBarIconsBehaviorChanged
           transaction_code_offset: 2
           params:
             - name: hideSilentStatusIcons
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onNotificationRemoved
           transaction_code_offset: 3
           params:
             - name: notificationHolder
               type:
                 name: IStatusBarNotificationHolder
+                binding:
+                    canonical: android.service.notification.IStatusBarNotificationHolder
+                    package: android.service.notification
+                    type: IStatusBarNotificationHolder
               direction: in
             - name: update
               type:
                 name: NotificationRankingUpdate
+                binding:
+                    canonical: android.service.notification.NotificationRankingUpdate
+                    package: android.service.notification
+                    type: NotificationRankingUpdate
               direction: in
             - name: stats
               type:
                 name: NotificationStats
+                binding:
+                    canonical: android.service.notification.NotificationStats
+                    package: android.service.notification
+                    type: NotificationStats
               direction: in
             - name: reason
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onNotificationRankingUpdate
           transaction_code_offset: 4
           params:
             - name: update
               type:
                 name: NotificationRankingUpdate
+                binding:
+                    canonical: android.service.notification.NotificationRankingUpdate
+                    package: android.service.notification
+                    type: NotificationRankingUpdate
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onListenerHintsChanged
           transaction_code_offset: 5
           params:
             - name: hints
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onInterruptionFilterChanged
           transaction_code_offset: 6
           params:
             - name: interruptionFilter
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onNotificationChannelModification
           transaction_code_offset: 7
           params:
             - name: pkgName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: user
               type:
                 name: UserHandle
+                binding:
+                    canonical: android.os.UserHandle
+                    package: android.os
+                    type: UserHandle
               direction: in
             - name: channel
               type:
                 name: NotificationChannel
+                binding:
+                    canonical: android.app.NotificationChannel
+                    package: android.app
+                    type: NotificationChannel
               direction: in
             - name: modificationType
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onNotificationChannelGroupModification
           transaction_code_offset: 8
           params:
             - name: pkgName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: user
               type:
                 name: UserHandle
+                binding:
+                    canonical: android.os.UserHandle
+                    package: android.os
+                    type: UserHandle
               direction: in
             - name: group
               type:
                 name: NotificationChannelGroup
+                binding:
+                    canonical: android.app.NotificationChannelGroup
+                    package: android.app
+                    type: NotificationChannelGroup
               direction: in
             - name: modificationType
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onNotificationEnqueuedWithChannel
           transaction_code_offset: 9
           params:
             - name: notificationHolder
               type:
                 name: IStatusBarNotificationHolder
+                binding:
+                    canonical: android.service.notification.IStatusBarNotificationHolder
+                    package: android.service.notification
+                    type: IStatusBarNotificationHolder
               direction: in
             - name: channel
               type:
                 name: NotificationChannel
+                binding:
+                    canonical: android.app.NotificationChannel
+                    package: android.app
+                    type: NotificationChannel
               direction: in
             - name: update
               type:
                 name: NotificationRankingUpdate
+                binding:
+                    canonical: android.service.notification.NotificationRankingUpdate
+                    package: android.service.notification
+                    type: NotificationRankingUpdate
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onNotificationSnoozedUntilContext
           transaction_code_offset: 10
           params:
             - name: notificationHolder
               type:
                 name: IStatusBarNotificationHolder
+                binding:
+                    canonical: android.service.notification.IStatusBarNotificationHolder
+                    package: android.service.notification
+                    type: IStatusBarNotificationHolder
               direction: in
             - name: snoozeCriterionId
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onNotificationsSeen
           transaction_code_offset: 11
           params:
             - name: keys
               type:
                 name: List
+                binding:
+                    canonical: List
                 type_args:
                     - name: String
+                      binding:
+                        canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onPanelRevealed
           transaction_code_offset: 12
           params:
             - name: items
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onPanelHidden
           transaction_code_offset: 13
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onNotificationVisibilityChanged
           transaction_code_offset: 14
           params:
             - name: key
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: isVisible
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onNotificationExpansionChanged
           transaction_code_offset: 15
           params:
             - name: key
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: userAction
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: expanded
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onNotificationDirectReply
           transaction_code_offset: 16
           params:
             - name: key
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onSuggestedReplySent
           transaction_code_offset: 17
           params:
             - name: key
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: reply
               type:
                 name: CharSequence
+                binding:
+                    canonical: CharSequence
               direction: in
             - name: source
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onActionClicked
           transaction_code_offset: 18
           params:
             - name: key
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: action
               type:
                 name: Notification.Action
+                binding:
+                    canonical: android.app.Notification.Action
+                    package: android.app
+                    type: Notification.Action
               direction: in
             - name: source
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onNotificationClicked
           transaction_code_offset: 19
           params:
             - name: key
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onAllowedAdjustmentsChanged
           transaction_code_offset: 20
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onNotificationFeedbackReceived
           transaction_code_offset: 21
           params:
             - name: key
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: update
               type:
                 name: NotificationRankingUpdate
+                binding:
+                    canonical: android.service.notification.NotificationRankingUpdate
+                    package: android.service.notification
+                    type: NotificationRankingUpdate
               direction: in
             - name: feedback
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IStatusBarNotificationHolder
       descriptor: android.service.notification.IStatusBarNotificationHolder
       methods:
@@ -310,6 +496,10 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: StatusBarNotification
+            binding:
+                canonical: android.service.notification.StatusBarNotification
+                package: android.service.notification
+                type: StatusBarNotification
 parcelables:
     - name: Adjustment
       java_wire_format:

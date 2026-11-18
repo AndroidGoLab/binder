@@ -1,6 +1,7 @@
 package location
 
 import (
+	"context"
 	types "github.com/AndroidGoLab/binder/android/os/types"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -27,6 +28,7 @@ type LocationRequest struct {
 var _ parcel.Parcelable = (*LocationRequest)(nil)
 
 func (s *LocationRequest) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteString16(s.Provider)
@@ -44,7 +46,7 @@ func (s *LocationRequest) MarshalParcel(
 	p.WriteBool(s.LowPower)
 	if s.WorkSource != nil {
 		p.WriteInt32(1)
-		if _err := s.WorkSource.MarshalParcel(p); _err != nil {
+		if _err := s.WorkSource.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {

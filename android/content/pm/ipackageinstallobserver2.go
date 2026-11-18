@@ -50,6 +50,10 @@ func (p *PackageInstallObserver2Proxy) OnUserActionRequired(
 	intent content.Intent,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPackageInstallObserver2)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPackageInstallObserver2, MethodIPackageInstallObserver2OnUserActionRequired)
@@ -58,7 +62,7 @@ func (p *PackageInstallObserver2Proxy) OnUserActionRequired(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := intent.MarshalParcel(_data); _err != nil {
+		if _err := intent.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -67,7 +71,7 @@ func (p *PackageInstallObserver2Proxy) OnUserActionRequired(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := intent.MarshalParcel(_data); _err != nil {
+				if _err := intent.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -105,7 +109,7 @@ func (p *PackageInstallObserver2Proxy) OnPackageInstalled(
 		_data.WriteInt32(returnCode)
 		_data.WriteString16(msg)
 		_data.WriteInt32(1)
-		if _err := extras.MarshalParcel(_data); _err != nil {
+		if _err := extras.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -120,7 +124,7 @@ func (p *PackageInstallObserver2Proxy) OnPackageInstalled(
 				_data.WriteString16(msg)
 			case 3:
 				_data.WriteInt32(1)
-				if _err := extras.MarshalParcel(_data); _err != nil {
+				if _err := extras.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}

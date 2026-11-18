@@ -17,6 +17,8 @@ import (
 	"github.com/AndroidGoLab/binder/cmd/bindercli/output"
 	"github.com/spf13/cobra"
 
+	"github.com/AndroidGoLab/binder/android/content"
+	"github.com/AndroidGoLab/binder/android/content/pm"
 	"github.com/AndroidGoLab/binder/android/content/rollback"
 )
 
@@ -33,6 +35,7 @@ func newCmdAndroidContentRollbackIRollbackManager() *cobra.Command {
 
 	cmd.AddCommand(newCmdAndroidContentRollbackIRollbackManager_GetAvailableRollbacks())
 	cmd.AddCommand(newCmdAndroidContentRollbackIRollbackManager_GetRecentlyCommittedRollbacks())
+	cmd.AddCommand(newCmdAndroidContentRollbackIRollbackManager_CommitRollback())
 	cmd.AddCommand(newCmdAndroidContentRollbackIRollbackManager_SnapshotAndRestoreUserData())
 	cmd.AddCommand(newCmdAndroidContentRollbackIRollbackManager_ReloadPersistedData())
 	cmd.AddCommand(newCmdAndroidContentRollbackIRollbackManager_ExpireRollbackForPackage())
@@ -124,6 +127,67 @@ func newCmdAndroidContentRollbackIRollbackManager_GetRecentlyCommittedRollbacks(
 	}
 
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidContentRollbackIRollbackManager_CommitRollback() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "commit-rollback",
+		Short: "Call CommitRollback(rollbackId int32, causePackages ParceledListSlice, callerPackageName string, statusReceiver IntentSender)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.content.rollback.IRollbackManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := rollback.NewRollbackManagerProxy(svc)
+
+			flagRollbackId, err := cmd.Flags().GetInt32("rollbackId")
+			if err != nil {
+				return fmt.Errorf("reading flag rollbackId: %w", err)
+			}
+
+			var flagCausePackages pm.ParceledListSlice
+
+			flagCallerPackageName, err := cmd.Flags().GetString("callerPackageName")
+			if err != nil {
+				return fmt.Errorf("reading flag callerPackageName: %w", err)
+			}
+
+			var flagStatusReceiver content.IntentSender
+
+			err = svcProxy.CommitRollback(ctx, flagRollbackId, flagCausePackages, flagCallerPackageName, flagStatusReceiver)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("rollbackId", 0, "rollbackId (int32)")
+	_ = cmd.MarkFlagRequired("rollbackId")
+	cmd.Flags().String("callerPackageName", "", "callerPackageName (string)")
+	_ = cmd.MarkFlagRequired("callerPackageName")
 
 	return cmd
 }

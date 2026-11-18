@@ -1,6 +1,7 @@
 package tuner
 
 import (
+	"context"
 	common "github.com/AndroidGoLab/binder/android/hardware/common"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -27,6 +28,7 @@ type DemuxFilterMediaEvent struct {
 var _ parcel.Parcelable = (*DemuxFilterMediaEvent)(nil)
 
 func (s *DemuxFilterMediaEvent) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -38,7 +40,7 @@ func (s *DemuxFilterMediaEvent) MarshalParcel(
 	p.WriteInt64(s.DataLength)
 	p.WriteInt64(s.Offset)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.AvMemory.MarshalParcel(p); _err != nil {
+	if _err := s.AvMemory.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteBool(s.IsSecureMemory)
@@ -46,11 +48,11 @@ func (s *DemuxFilterMediaEvent) MarshalParcel(
 	p.WriteInt32(s.MpuSequenceNumber)
 	p.WriteBool(s.IsPesPrivateData)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.ExtraMetaData.MarshalParcel(p); _err != nil {
+	if _err := s.ExtraMetaData.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.ScIndexMask.MarshalParcel(p); _err != nil {
+	if _err := s.ScIndexMask.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 

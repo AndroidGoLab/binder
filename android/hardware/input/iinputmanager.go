@@ -284,6 +284,7 @@ func (p *InputManagerProxy) GetVelocityTrackerStrategy(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -344,6 +345,7 @@ func (p *InputManagerProxy) GetInputDevice(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -387,6 +389,7 @@ func (p *InputManagerProxy) GetInputDeviceIds(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -433,6 +436,7 @@ func (p *InputManagerProxy) IsInputDeviceEnabled(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -581,6 +585,11 @@ func (p *InputManagerProxy) HasKeys(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+
+	_result, _err = _reply.ReadBool()
+	if _err != nil {
+		return _result, _err
+	}
 	_outCount0, _err := _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
@@ -598,10 +607,6 @@ func (p *InputManagerProxy) HasKeys(
 		}
 	}
 
-	_result, _err = _reply.ReadBool()
-	if _err != nil {
-		return _result, _err
-	}
 	return _result, nil
 }
 
@@ -653,6 +658,7 @@ func (p *InputManagerProxy) GetKeyCodeForKeyLocation(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -713,6 +719,7 @@ func (p *InputManagerProxy) GetKeyCharacterMap(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -743,6 +750,7 @@ func (p *InputManagerProxy) GetMousePointerSpeed(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -803,7 +811,7 @@ func (p *InputManagerProxy) InjectInputEvent(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := ev.MarshalParcel(_data); _err != nil {
+		if _err := ev.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(mode)
@@ -813,7 +821,7 @@ func (p *InputManagerProxy) InjectInputEvent(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := ev.MarshalParcel(_data); _err != nil {
+				if _err := ev.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -841,6 +849,7 @@ func (p *InputManagerProxy) InjectInputEvent(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -862,7 +871,7 @@ func (p *InputManagerProxy) InjectInputEventToTarget(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := ev.MarshalParcel(_data); _err != nil {
+		if _err := ev.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(mode)
@@ -873,7 +882,7 @@ func (p *InputManagerProxy) InjectInputEventToTarget(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := ev.MarshalParcel(_data); _err != nil {
+				if _err := ev.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -903,6 +912,7 @@ func (p *InputManagerProxy) InjectInputEventToTarget(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -920,7 +930,7 @@ func (p *InputManagerProxy) VerifyInputEvent(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := ev.MarshalParcel(_data); _err != nil {
+		if _err := ev.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -929,7 +939,7 @@ func (p *InputManagerProxy) VerifyInputEvent(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := ev.MarshalParcel(_data); _err != nil {
+				if _err := ev.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -960,6 +970,7 @@ func (p *InputManagerProxy) VerifyInputEvent(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1016,6 +1027,7 @@ func (p *InputManagerProxy) GetTouchCalibrationForInputDevice(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1038,7 +1050,7 @@ func (p *InputManagerProxy) SetTouchCalibrationForInputDevice(
 		_data.WriteString16(inputDeviceDescriptor)
 		_data.WriteInt32(rotation)
 		_data.WriteInt32(1)
-		if _err := calibration.MarshalParcel(_data); _err != nil {
+		if _err := calibration.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -1051,7 +1063,7 @@ func (p *InputManagerProxy) SetTouchCalibrationForInputDevice(
 				_data.WriteInt32(rotation)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := calibration.MarshalParcel(_data); _err != nil {
+				if _err := calibration.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1121,6 +1133,7 @@ func (p *InputManagerProxy) GetKeyboardLayouts(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1138,7 +1151,7 @@ func (p *InputManagerProxy) GetKeyboardLayoutsForInputDevice(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := identifier.MarshalParcel(_data); _err != nil {
+		if _err := identifier.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -1147,7 +1160,7 @@ func (p *InputManagerProxy) GetKeyboardLayoutsForInputDevice(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := identifier.MarshalParcel(_data); _err != nil {
+				if _err := identifier.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -1191,6 +1204,7 @@ func (p *InputManagerProxy) GetKeyboardLayoutsForInputDevice(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1242,6 +1256,7 @@ func (p *InputManagerProxy) GetKeyboardLayout(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1259,7 +1274,7 @@ func (p *InputManagerProxy) GetCurrentKeyboardLayoutForInputDevice(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := identifier.MarshalParcel(_data); _err != nil {
+		if _err := identifier.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -1268,7 +1283,7 @@ func (p *InputManagerProxy) GetCurrentKeyboardLayoutForInputDevice(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := identifier.MarshalParcel(_data); _err != nil {
+				if _err := identifier.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -1294,6 +1309,7 @@ func (p *InputManagerProxy) GetCurrentKeyboardLayoutForInputDevice(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1312,7 +1328,7 @@ func (p *InputManagerProxy) SetCurrentKeyboardLayoutForInputDevice(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := identifier.MarshalParcel(_data); _err != nil {
+		if _err := identifier.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(keyboardLayoutDescriptor)
@@ -1322,7 +1338,7 @@ func (p *InputManagerProxy) SetCurrentKeyboardLayoutForInputDevice(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := identifier.MarshalParcel(_data); _err != nil {
+				if _err := identifier.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -1363,7 +1379,7 @@ func (p *InputManagerProxy) GetEnabledKeyboardLayoutsForInputDevice(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := identifier.MarshalParcel(_data); _err != nil {
+		if _err := identifier.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -1372,7 +1388,7 @@ func (p *InputManagerProxy) GetEnabledKeyboardLayoutsForInputDevice(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := identifier.MarshalParcel(_data); _err != nil {
+				if _err := identifier.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -1411,6 +1427,7 @@ func (p *InputManagerProxy) GetEnabledKeyboardLayoutsForInputDevice(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1429,7 +1446,7 @@ func (p *InputManagerProxy) AddKeyboardLayoutForInputDevice(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := identifier.MarshalParcel(_data); _err != nil {
+		if _err := identifier.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(keyboardLayoutDescriptor)
@@ -1439,7 +1456,7 @@ func (p *InputManagerProxy) AddKeyboardLayoutForInputDevice(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := identifier.MarshalParcel(_data); _err != nil {
+				if _err := identifier.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -1481,7 +1498,7 @@ func (p *InputManagerProxy) RemoveKeyboardLayoutForInputDevice(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := identifier.MarshalParcel(_data); _err != nil {
+		if _err := identifier.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(keyboardLayoutDescriptor)
@@ -1491,7 +1508,7 @@ func (p *InputManagerProxy) RemoveKeyboardLayoutForInputDevice(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := identifier.MarshalParcel(_data); _err != nil {
+				if _err := identifier.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -1527,6 +1544,10 @@ func (p *InputManagerProxy) GetKeyboardLayoutForInputDevice(
 	var _result KeyboardLayoutSelectionResult
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInputManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputManager, MethodIInputManagerGetKeyboardLayoutForInputDevice)
@@ -1538,16 +1559,16 @@ func (p *InputManagerProxy) GetKeyboardLayoutForInputDevice(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := identifier.MarshalParcel(_data); _err != nil {
+		if _err := identifier.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt32(1)
-		if _err := imeInfo.MarshalParcel(_data); _err != nil {
+		if _err := imeInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(1)
-		if _err := imeSubtype.MarshalParcel(_data); _err != nil {
+		if _err := imeSubtype.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -1556,19 +1577,19 @@ func (p *InputManagerProxy) GetKeyboardLayoutForInputDevice(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := identifier.MarshalParcel(_data); _err != nil {
+				if _err := identifier.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
 				_data.WriteInt32(_identity.UserID)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := imeInfo.MarshalParcel(_data); _err != nil {
+				if _err := imeInfo.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 3:
 				_data.WriteInt32(1)
-				if _err := imeSubtype.MarshalParcel(_data); _err != nil {
+				if _err := imeSubtype.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -1585,6 +1606,11 @@ func (p *InputManagerProxy) GetKeyboardLayoutForInputDevice(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1599,6 +1625,7 @@ func (p *InputManagerProxy) GetKeyboardLayoutForInputDevice(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1611,6 +1638,10 @@ func (p *InputManagerProxy) SetKeyboardLayoutForInputDevice(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInputManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputManager, MethodIInputManagerSetKeyboardLayoutForInputDevice)
@@ -1623,16 +1654,16 @@ func (p *InputManagerProxy) SetKeyboardLayoutForInputDevice(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := identifier.MarshalParcel(_data); _err != nil {
+		if _err := identifier.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt32(1)
-		if _err := imeInfo.MarshalParcel(_data); _err != nil {
+		if _err := imeInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := imeSubtype.MarshalParcel(_data); _err != nil {
+		if _err := imeSubtype.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(keyboardLayoutDescriptor)
@@ -1642,19 +1673,19 @@ func (p *InputManagerProxy) SetKeyboardLayoutForInputDevice(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := identifier.MarshalParcel(_data); _err != nil {
+				if _err := identifier.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteInt32(_identity.UserID)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := imeInfo.MarshalParcel(_data); _err != nil {
+				if _err := imeInfo.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 3:
 				_data.WriteInt32(1)
-				if _err := imeSubtype.MarshalParcel(_data); _err != nil {
+				if _err := imeSubtype.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 4:
@@ -1673,6 +1704,11 @@ func (p *InputManagerProxy) SetKeyboardLayoutForInputDevice(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1690,6 +1726,10 @@ func (p *InputManagerProxy) GetKeyboardLayoutListForInputDevice(
 	var _result []KeyboardLayout
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInputManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputManager, MethodIInputManagerGetKeyboardLayoutListForInputDevice)
@@ -1701,16 +1741,16 @@ func (p *InputManagerProxy) GetKeyboardLayoutListForInputDevice(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := identifier.MarshalParcel(_data); _err != nil {
+		if _err := identifier.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt32(1)
-		if _err := imeInfo.MarshalParcel(_data); _err != nil {
+		if _err := imeInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(1)
-		if _err := imeSubtype.MarshalParcel(_data); _err != nil {
+		if _err := imeSubtype.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -1719,19 +1759,19 @@ func (p *InputManagerProxy) GetKeyboardLayoutListForInputDevice(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := identifier.MarshalParcel(_data); _err != nil {
+				if _err := identifier.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
 				_data.WriteInt32(_identity.UserID)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := imeInfo.MarshalParcel(_data); _err != nil {
+				if _err := imeInfo.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 3:
 				_data.WriteInt32(1)
-				if _err := imeSubtype.MarshalParcel(_data); _err != nil {
+				if _err := imeSubtype.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -1748,6 +1788,11 @@ func (p *InputManagerProxy) GetKeyboardLayoutListForInputDevice(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1775,6 +1820,7 @@ func (p *InputManagerProxy) GetKeyboardLayoutListForInputDevice(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1892,6 +1938,7 @@ func (p *InputManagerProxy) GetModifierKeyRemapping(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1900,6 +1947,10 @@ func (p *InputManagerProxy) RegisterInputDevicesChangedListener(
 	listener IInputDevicesChangedListener,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInputManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputManager, MethodIInputManagerRegisterInputDevicesChangedListener)
@@ -1907,13 +1958,17 @@ func (p *InputManagerProxy) RegisterInputDevicesChangedListener(
 		"Landroid/hardware/input/IInputDevicesChangedListener;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -1928,6 +1983,11 @@ func (p *InputManagerProxy) RegisterInputDevicesChangedListener(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1963,6 +2023,7 @@ func (p *InputManagerProxy) IsInTabletMode(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1971,6 +2032,10 @@ func (p *InputManagerProxy) RegisterTabletModeChangedListener(
 	listener ITabletModeChangedListener,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInputManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputManager, MethodIInputManagerRegisterTabletModeChangedListener)
@@ -1978,13 +2043,17 @@ func (p *InputManagerProxy) RegisterTabletModeChangedListener(
 		"Landroid/hardware/input/ITabletModeChangedListener;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -1999,6 +2068,11 @@ func (p *InputManagerProxy) RegisterTabletModeChangedListener(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -2034,6 +2108,7 @@ func (p *InputManagerProxy) IsMicMuted(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2044,6 +2119,10 @@ func (p *InputManagerProxy) Vibrate(
 	token binder.IBinder,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInputManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputManager, MethodIInputManagerVibrate)
@@ -2055,10 +2134,12 @@ func (p *InputManagerProxy) Vibrate(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(deviceId)
 		_data.WriteInt32(1)
-		if _err := effect.MarshalParcel(_data); _err != nil {
+		if _err := effect.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -2067,11 +2148,13 @@ func (p *InputManagerProxy) Vibrate(
 				_data.WriteInt32(deviceId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := effect.MarshalParcel(_data); _err != nil {
+				if _err := effect.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
-				binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -2086,6 +2169,11 @@ func (p *InputManagerProxy) Vibrate(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -2101,6 +2189,10 @@ func (p *InputManagerProxy) VibrateCombined(
 	token binder.IBinder,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInputManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputManager, MethodIInputManagerVibrateCombined)
@@ -2112,10 +2204,12 @@ func (p *InputManagerProxy) VibrateCombined(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(deviceId)
 		_data.WriteInt32(1)
-		if _err := vibration.MarshalParcel(_data); _err != nil {
+		if _err := vibration.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -2124,11 +2218,13 @@ func (p *InputManagerProxy) VibrateCombined(
 				_data.WriteInt32(deviceId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := vibration.MarshalParcel(_data); _err != nil {
+				if _err := vibration.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
-				binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -2143,6 +2239,11 @@ func (p *InputManagerProxy) VibrateCombined(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -2157,6 +2258,10 @@ func (p *InputManagerProxy) CancelVibrate(
 	token binder.IBinder,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInputManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputManager, MethodIInputManagerCancelVibrate)
@@ -2166,7 +2271,9 @@ func (p *InputManagerProxy) CancelVibrate(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(deviceId)
-		binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -2174,7 +2281,9 @@ func (p *InputManagerProxy) CancelVibrate(
 			case 0:
 				_data.WriteInt32(deviceId)
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -2189,6 +2298,11 @@ func (p *InputManagerProxy) CancelVibrate(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -2253,6 +2367,7 @@ func (p *InputManagerProxy) GetVibratorIds(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -2299,6 +2414,7 @@ func (p *InputManagerProxy) IsVibrating(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2309,6 +2425,10 @@ func (p *InputManagerProxy) RegisterVibratorStateListener(
 ) (bool, error) {
 	var _result bool
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInputManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputManager, MethodIInputManagerRegisterVibratorStateListener)
@@ -2318,7 +2438,9 @@ func (p *InputManagerProxy) RegisterVibratorStateListener(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(deviceId)
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -2326,7 +2448,9 @@ func (p *InputManagerProxy) RegisterVibratorStateListener(
 			case 0:
 				_data.WriteInt32(deviceId)
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -2341,6 +2465,11 @@ func (p *InputManagerProxy) RegisterVibratorStateListener(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -2350,6 +2479,7 @@ func (p *InputManagerProxy) RegisterVibratorStateListener(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2360,6 +2490,10 @@ func (p *InputManagerProxy) UnregisterVibratorStateListener(
 ) (bool, error) {
 	var _result bool
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInputManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputManager, MethodIInputManagerUnregisterVibratorStateListener)
@@ -2369,7 +2503,9 @@ func (p *InputManagerProxy) UnregisterVibratorStateListener(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(deviceId)
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -2377,7 +2513,9 @@ func (p *InputManagerProxy) UnregisterVibratorStateListener(
 			case 0:
 				_data.WriteInt32(deviceId)
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -2392,6 +2530,11 @@ func (p *InputManagerProxy) UnregisterVibratorStateListener(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -2401,6 +2544,7 @@ func (p *InputManagerProxy) UnregisterVibratorStateListener(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2452,6 +2596,7 @@ func (p *InputManagerProxy) GetBatteryState(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -2509,7 +2654,7 @@ func (p *InputManagerProxy) SetCustomPointerIcon(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := icon.MarshalParcel(_data); _err != nil {
+		if _err := icon.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -2518,7 +2663,7 @@ func (p *InputManagerProxy) SetCustomPointerIcon(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := icon.MarshalParcel(_data); _err != nil {
+				if _err := icon.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -2553,6 +2698,10 @@ func (p *InputManagerProxy) SetPointerIcon(
 ) (bool, error) {
 	var _result bool
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInputManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputManager, MethodIInputManagerSetPointerIcon)
@@ -2565,20 +2714,22 @@ func (p *InputManagerProxy) SetPointerIcon(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := icon.MarshalParcel(_data); _err != nil {
+		if _err := icon.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(displayId)
 		_data.WriteInt32(deviceId)
 		_data.WriteInt32(pointerId)
-		binder.WriteBinderToParcel(ctx, _data, inputToken, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, inputToken, p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := icon.MarshalParcel(_data); _err != nil {
+				if _err := icon.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -2588,7 +2739,9 @@ func (p *InputManagerProxy) SetPointerIcon(
 			case 3:
 				_data.WriteInt32(pointerId)
 			case 4:
-				binder.WriteBinderToParcel(ctx, _data, inputToken, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, inputToken, p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -2603,6 +2756,11 @@ func (p *InputManagerProxy) SetPointerIcon(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -2612,6 +2770,7 @@ func (p *InputManagerProxy) SetPointerIcon(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2621,6 +2780,10 @@ func (p *InputManagerProxy) RequestPointerCapture(
 	enabled bool,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInputManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputManager, MethodIInputManagerRequestPointerCapture)
@@ -2629,14 +2792,18 @@ func (p *InputManagerProxy) RequestPointerCapture(
 		"Z",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, inputChannelToken, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, inputChannelToken, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteBool(enabled)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, inputChannelToken, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, inputChannelToken, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteBool(enabled)
 			}
@@ -2660,6 +2827,10 @@ func (p *InputManagerProxy) MonitorGestureInput(
 ) (view.InputMonitor, error) {
 	var _result view.InputMonitor
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInputManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputManager, MethodIInputManagerMonitorGestureInput)
@@ -2669,7 +2840,9 @@ func (p *InputManagerProxy) MonitorGestureInput(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 		_data.WriteString16(name)
 		_data.WriteInt32(displayId)
 	} else {
@@ -2677,7 +2850,9 @@ func (p *InputManagerProxy) MonitorGestureInput(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			case 1:
 				_data.WriteString16(name)
 			case 2:
@@ -2696,6 +2871,11 @@ func (p *InputManagerProxy) MonitorGestureInput(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -2710,6 +2890,7 @@ func (p *InputManagerProxy) MonitorGestureInput(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -2948,6 +3129,7 @@ func (p *InputManagerProxy) GetSensorList(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -2957,6 +3139,10 @@ func (p *InputManagerProxy) RegisterSensorListener(
 ) (bool, error) {
 	var _result bool
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInputManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputManager, MethodIInputManagerRegisterSensorListener)
@@ -2964,13 +3150,17 @@ func (p *InputManagerProxy) RegisterSensorListener(
 		"Landroid/hardware/input/IInputSensorEventListener;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -2985,6 +3175,11 @@ func (p *InputManagerProxy) RegisterSensorListener(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -2994,6 +3189,7 @@ func (p *InputManagerProxy) RegisterSensorListener(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -3002,6 +3198,10 @@ func (p *InputManagerProxy) UnregisterSensorListener(
 	listener IInputSensorEventListener,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInputManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputManager, MethodIInputManagerUnregisterSensorListener)
@@ -3009,13 +3209,17 @@ func (p *InputManagerProxy) UnregisterSensorListener(
 		"Landroid/hardware/input/IInputSensorEventListener;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -3030,6 +3234,11 @@ func (p *InputManagerProxy) UnregisterSensorListener(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -3096,6 +3305,7 @@ func (p *InputManagerProxy) EnableSensor(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -3193,6 +3403,7 @@ func (p *InputManagerProxy) FlushSensor(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -3257,6 +3468,7 @@ func (p *InputManagerProxy) GetLights(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -3313,6 +3525,7 @@ func (p *InputManagerProxy) GetLightState(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -3324,6 +3537,10 @@ func (p *InputManagerProxy) SetLightStates(
 	token binder.IBinder,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInputManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputManager, MethodIInputManagerSetLightStates)
@@ -3349,12 +3566,14 @@ func (p *InputManagerProxy) SetLightStates(
 			_data.WriteInt32(int32(len(states)))
 			for _, _item := range states {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
 		}
-		binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -3377,13 +3596,15 @@ func (p *InputManagerProxy) SetLightStates(
 					_data.WriteInt32(int32(len(states)))
 					for _, _item := range states {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
 				}
 			case 3:
-				binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -3398,6 +3619,11 @@ func (p *InputManagerProxy) SetLightStates(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -3413,6 +3639,10 @@ func (p *InputManagerProxy) OpenLightSession(
 	token binder.IBinder,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInputManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputManager, MethodIInputManagerOpenLightSession)
@@ -3424,7 +3654,9 @@ func (p *InputManagerProxy) OpenLightSession(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(deviceId)
 		_data.WriteString16(opPkg)
-		binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -3434,7 +3666,9 @@ func (p *InputManagerProxy) OpenLightSession(
 			case 1:
 				_data.WriteString16(opPkg)
 			case 2:
-				binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -3449,6 +3683,11 @@ func (p *InputManagerProxy) OpenLightSession(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -3463,6 +3702,10 @@ func (p *InputManagerProxy) CloseLightSession(
 	token binder.IBinder,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInputManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputManager, MethodIInputManagerCloseLightSession)
@@ -3472,7 +3715,9 @@ func (p *InputManagerProxy) CloseLightSession(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(deviceId)
-		binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -3480,7 +3725,9 @@ func (p *InputManagerProxy) CloseLightSession(
 			case 0:
 				_data.WriteInt32(deviceId)
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -3495,6 +3742,11 @@ func (p *InputManagerProxy) CloseLightSession(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -3534,6 +3786,10 @@ func (p *InputManagerProxy) RegisterBatteryListener(
 	listener IInputDeviceBatteryListener,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInputManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputManager, MethodIInputManagerRegisterBatteryListener)
@@ -3543,7 +3799,9 @@ func (p *InputManagerProxy) RegisterBatteryListener(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(deviceId)
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -3551,7 +3809,9 @@ func (p *InputManagerProxy) RegisterBatteryListener(
 			case 0:
 				_data.WriteInt32(deviceId)
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -3566,6 +3826,11 @@ func (p *InputManagerProxy) RegisterBatteryListener(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -3580,6 +3845,10 @@ func (p *InputManagerProxy) UnregisterBatteryListener(
 	listener IInputDeviceBatteryListener,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInputManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputManager, MethodIInputManagerUnregisterBatteryListener)
@@ -3589,7 +3858,9 @@ func (p *InputManagerProxy) UnregisterBatteryListener(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(deviceId)
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -3597,7 +3868,9 @@ func (p *InputManagerProxy) UnregisterBatteryListener(
 			case 0:
 				_data.WriteInt32(deviceId)
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -3612,6 +3885,11 @@ func (p *InputManagerProxy) UnregisterBatteryListener(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -3663,6 +3941,7 @@ func (p *InputManagerProxy) GetInputDeviceBluetoothAddress(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -3671,6 +3950,10 @@ func (p *InputManagerProxy) PilferPointers(
 	inputChannelToken binder.IBinder,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInputManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputManager, MethodIInputManagerPilferPointers)
@@ -3678,13 +3961,17 @@ func (p *InputManagerProxy) PilferPointers(
 		"Landroid/os/IBinder;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, inputChannelToken, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, inputChannelToken, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, inputChannelToken, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, inputChannelToken, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -3699,6 +3986,11 @@ func (p *InputManagerProxy) PilferPointers(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -3712,6 +4004,10 @@ func (p *InputManagerProxy) RegisterKeyboardBacklightListener(
 	listener IKeyboardBacklightListener,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInputManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputManager, MethodIInputManagerRegisterKeyboardBacklightListener)
@@ -3719,13 +4015,17 @@ func (p *InputManagerProxy) RegisterKeyboardBacklightListener(
 		"Landroid/hardware/input/IKeyboardBacklightListener;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -3740,6 +4040,11 @@ func (p *InputManagerProxy) RegisterKeyboardBacklightListener(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -3753,6 +4058,10 @@ func (p *InputManagerProxy) UnregisterKeyboardBacklightListener(
 	listener IKeyboardBacklightListener,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInputManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputManager, MethodIInputManagerUnregisterKeyboardBacklightListener)
@@ -3760,13 +4069,17 @@ func (p *InputManagerProxy) UnregisterKeyboardBacklightListener(
 		"Landroid/hardware/input/IKeyboardBacklightListener;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -3781,6 +4094,11 @@ func (p *InputManagerProxy) UnregisterKeyboardBacklightListener(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -3837,6 +4155,7 @@ func (p *InputManagerProxy) GetHostUsiVersionFromDisplayConfig(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -3845,6 +4164,10 @@ func (p *InputManagerProxy) RegisterStickyModifierStateListener(
 	listener IStickyModifierStateListener,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInputManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputManager, MethodIInputManagerRegisterStickyModifierStateListener)
@@ -3852,13 +4175,17 @@ func (p *InputManagerProxy) RegisterStickyModifierStateListener(
 		"Landroid/hardware/input/IStickyModifierStateListener;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -3873,6 +4200,11 @@ func (p *InputManagerProxy) RegisterStickyModifierStateListener(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -3886,6 +4218,10 @@ func (p *InputManagerProxy) UnregisterStickyModifierStateListener(
 	listener IStickyModifierStateListener,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIInputManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIInputManager, MethodIInputManagerUnregisterStickyModifierStateListener)
@@ -3893,13 +4229,17 @@ func (p *InputManagerProxy) UnregisterStickyModifierStateListener(
 		"Landroid/hardware/input/IStickyModifierStateListener;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -3914,6 +4254,11 @@ func (p *InputManagerProxy) UnregisterStickyModifierStateListener(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -3978,7 +4323,7 @@ func (s *InputManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		_replyOwned = false
@@ -4127,7 +4472,7 @@ func (s *InputManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		_replyOwned = false
@@ -4232,7 +4577,7 @@ func (s *InputManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -4253,7 +4598,7 @@ func (s *InputManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -4300,7 +4645,7 @@ func (s *InputManagerStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -4332,7 +4677,7 @@ func (s *InputManagerStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -4351,7 +4696,7 @@ func (s *InputManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -4523,15 +4868,26 @@ func (s *InputManagerStub) OnTransaction(
 		}
 		_result, _err := s.Impl.GetKeyboardLayoutForInputDevice(ctx, _arg_identifier, _arg_imeInfo, _arg_imeSubtype)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIInputManagerSetKeyboardLayoutForInputDevice:
 		var _arg_identifier InputDeviceIdentifier
@@ -4579,11 +4935,22 @@ func (s *InputManagerStub) OnTransaction(
 		}
 		_err = s.Impl.SetKeyboardLayoutForInputDevice(ctx, _arg_identifier, _arg_imeInfo, _arg_imeSubtype, _arg_keyboardLayoutDescriptor)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIInputManagerGetKeyboardLayoutListForInputDevice:
 		var _arg_identifier InputDeviceIdentifier
@@ -4627,8 +4994,18 @@ func (s *InputManagerStub) OnTransaction(
 		}
 		_result, _err := s.Impl.GetKeyboardLayoutListForInputDevice(ctx, _arg_identifier, _arg_imeInfo, _arg_imeSubtype)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
@@ -4638,11 +5015,12 @@ func (s *InputManagerStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIInputManagerRemapModifierKey:
 		_arg_fromKey, _err := _data.ReadInt32()
@@ -4691,19 +5069,32 @@ func (s *InputManagerStub) OnTransaction(
 	case TransactionIInputManagerRegisterInputDevicesChangedListener:
 		var _arg_listener IInputDevicesChangedListener
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = NewInputDevicesChangedListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = NewInputDevicesChangedListenerProxy(_listenerBinder)
+			}
 		}
 		_err := s.Impl.RegisterInputDevicesChangedListener(ctx, _arg_listener)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIInputManagerIsInTabletMode:
 		_result, _err := s.Impl.IsInTabletMode(ctx)
@@ -4718,19 +5109,32 @@ func (s *InputManagerStub) OnTransaction(
 	case TransactionIInputManagerRegisterTabletModeChangedListener:
 		var _arg_listener ITabletModeChangedListener
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = NewTabletModeChangedListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = NewTabletModeChangedListenerProxy(_listenerBinder)
+			}
 		}
 		_err := s.Impl.RegisterTabletModeChangedListener(ctx, _arg_listener)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIInputManagerIsMicMuted:
 		_result, _err := s.Impl.IsMicMuted(ctx)
@@ -4761,19 +5165,30 @@ func (s *InputManagerStub) OnTransaction(
 		}
 		var _arg_token binder.IBinder
 		{
-			_tokenHandle, _err := _data.ReadStrongBinder()
+			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_token = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _tokenHandle)
+			_arg_token = _tokenBinder
 		}
 		_err = s.Impl.Vibrate(ctx, _arg_deviceId, _arg_effect, _arg_token)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIInputManagerVibrateCombined:
 		_arg_deviceId, _err := _data.ReadInt32()
@@ -4794,19 +5209,30 @@ func (s *InputManagerStub) OnTransaction(
 		}
 		var _arg_token binder.IBinder
 		{
-			_tokenHandle, _err := _data.ReadStrongBinder()
+			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_token = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _tokenHandle)
+			_arg_token = _tokenBinder
 		}
 		_err = s.Impl.VibrateCombined(ctx, _arg_deviceId, _arg_vibration, _arg_token)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIInputManagerCancelVibrate:
 		_arg_deviceId, _err := _data.ReadInt32()
@@ -4815,19 +5241,30 @@ func (s *InputManagerStub) OnTransaction(
 		}
 		var _arg_token binder.IBinder
 		{
-			_tokenHandle, _err := _data.ReadStrongBinder()
+			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_token = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _tokenHandle)
+			_arg_token = _tokenBinder
 		}
 		_err = s.Impl.CancelVibrate(ctx, _arg_deviceId, _arg_token)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIInputManagerGetVibratorIds:
 		_arg_deviceId, _err := _data.ReadInt32()
@@ -4871,20 +5308,33 @@ func (s *InputManagerStub) OnTransaction(
 		}
 		var _arg_listener os.IVibratorStateListener
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = os.NewVibratorStateListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = os.NewVibratorStateListenerProxy(_listenerBinder)
+			}
 		}
 		_result, _err := s.Impl.RegisterVibratorStateListener(ctx, _arg_deviceId, _arg_listener)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteBool(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIInputManagerUnregisterVibratorStateListener:
 		_arg_deviceId, _err := _data.ReadInt32()
@@ -4893,20 +5343,33 @@ func (s *InputManagerStub) OnTransaction(
 		}
 		var _arg_listener os.IVibratorStateListener
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = os.NewVibratorStateListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = os.NewVibratorStateListenerProxy(_listenerBinder)
+			}
 		}
 		_result, _err := s.Impl.UnregisterVibratorStateListener(ctx, _arg_deviceId, _arg_listener)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteBool(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIInputManagerGetBatteryState:
 		_arg_deviceId, _err := _data.ReadInt32()
@@ -4921,7 +5384,7 @@ func (s *InputManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -4986,29 +5449,40 @@ func (s *InputManagerStub) OnTransaction(
 		}
 		var _arg_inputToken binder.IBinder
 		{
-			_inputTokenHandle, _err := _data.ReadStrongBinder()
+			_inputTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_inputToken = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _inputTokenHandle)
+			_arg_inputToken = _inputTokenBinder
 		}
 		_result, _err := s.Impl.SetPointerIcon(ctx, _arg_icon, _arg_displayId, _arg_deviceId, _arg_pointerId, _arg_inputToken)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteBool(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIInputManagerRequestPointerCapture:
 		var _arg_inputChannelToken binder.IBinder
 		{
-			_inputChannelTokenHandle, _err := _data.ReadStrongBinder()
+			_inputChannelTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_inputChannelToken = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _inputChannelTokenHandle)
+			_arg_inputChannelToken = _inputChannelTokenBinder
 		}
 		_arg_enabled, _err := _data.ReadBool()
 		if _err != nil {
@@ -5019,11 +5493,11 @@ func (s *InputManagerStub) OnTransaction(
 	case TransactionIInputManagerMonitorGestureInput:
 		var _arg_token binder.IBinder
 		{
-			_tokenHandle, _err := _data.ReadStrongBinder()
+			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_token = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _tokenHandle)
+			_arg_token = _tokenBinder
 		}
 		_arg_name, _err := _data.ReadString16()
 		if _err != nil {
@@ -5035,15 +5509,26 @@ func (s *InputManagerStub) OnTransaction(
 		}
 		_result, _err := s.Impl.MonitorGestureInput(ctx, _arg_token, _arg_name, _arg_displayId)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIInputManagerAddPortAssociation:
 		_arg_inputPort, _err := _data.ReadString16()
@@ -5123,7 +5608,7 @@ func (s *InputManagerStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -5132,37 +5617,63 @@ func (s *InputManagerStub) OnTransaction(
 	case TransactionIInputManagerRegisterSensorListener:
 		var _arg_listener IInputSensorEventListener
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = NewInputSensorEventListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = NewInputSensorEventListenerProxy(_listenerBinder)
+			}
 		}
 		_result, _err := s.Impl.RegisterSensorListener(ctx, _arg_listener)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteBool(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIInputManagerUnregisterSensorListener:
 		var _arg_listener IInputSensorEventListener
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = NewInputSensorEventListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = NewInputSensorEventListenerProxy(_listenerBinder)
+			}
 		}
 		_err := s.Impl.UnregisterSensorListener(ctx, _arg_listener)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIInputManagerEnableSensor:
 		_arg_deviceId, _err := _data.ReadInt32()
@@ -5243,7 +5754,7 @@ func (s *InputManagerStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -5266,7 +5777,7 @@ func (s *InputManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -5317,19 +5828,30 @@ func (s *InputManagerStub) OnTransaction(
 		}
 		var _arg_token binder.IBinder
 		{
-			_tokenHandle, _err := _data.ReadStrongBinder()
+			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_token = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _tokenHandle)
+			_arg_token = _tokenBinder
 		}
 		_err = s.Impl.SetLightStates(ctx, _arg_deviceId, _arg_lightIds, _arg_states, _arg_token)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIInputManagerOpenLightSession:
 		_arg_deviceId, _err := _data.ReadInt32()
@@ -5342,19 +5864,30 @@ func (s *InputManagerStub) OnTransaction(
 		}
 		var _arg_token binder.IBinder
 		{
-			_tokenHandle, _err := _data.ReadStrongBinder()
+			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_token = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _tokenHandle)
+			_arg_token = _tokenBinder
 		}
 		_err = s.Impl.OpenLightSession(ctx, _arg_deviceId, _arg_opPkg, _arg_token)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIInputManagerCloseLightSession:
 		_arg_deviceId, _err := _data.ReadInt32()
@@ -5363,19 +5896,30 @@ func (s *InputManagerStub) OnTransaction(
 		}
 		var _arg_token binder.IBinder
 		{
-			_tokenHandle, _err := _data.ReadStrongBinder()
+			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_token = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _tokenHandle)
+			_arg_token = _tokenBinder
 		}
 		_err = s.Impl.CloseLightSession(ctx, _arg_deviceId, _arg_token)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIInputManagerCancelCurrentTouch:
 		_err := s.Impl.CancelCurrentTouch(ctx)
@@ -5393,19 +5937,32 @@ func (s *InputManagerStub) OnTransaction(
 		}
 		var _arg_listener IInputDeviceBatteryListener
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = NewInputDeviceBatteryListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = NewInputDeviceBatteryListenerProxy(_listenerBinder)
+			}
 		}
 		_err = s.Impl.RegisterBatteryListener(ctx, _arg_deviceId, _arg_listener)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIInputManagerUnregisterBatteryListener:
 		_arg_deviceId, _err := _data.ReadInt32()
@@ -5414,19 +5971,32 @@ func (s *InputManagerStub) OnTransaction(
 		}
 		var _arg_listener IInputDeviceBatteryListener
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = NewInputDeviceBatteryListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = NewInputDeviceBatteryListenerProxy(_listenerBinder)
+			}
 		}
 		_err = s.Impl.UnregisterBatteryListener(ctx, _arg_deviceId, _arg_listener)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIInputManagerGetInputDeviceBluetoothAddress:
 		_arg_deviceId, _err := _data.ReadInt32()
@@ -5445,53 +6015,90 @@ func (s *InputManagerStub) OnTransaction(
 	case TransactionIInputManagerPilferPointers:
 		var _arg_inputChannelToken binder.IBinder
 		{
-			_inputChannelTokenHandle, _err := _data.ReadStrongBinder()
+			_inputChannelTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_inputChannelToken = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _inputChannelTokenHandle)
+			_arg_inputChannelToken = _inputChannelTokenBinder
 		}
 		_err := s.Impl.PilferPointers(ctx, _arg_inputChannelToken)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIInputManagerRegisterKeyboardBacklightListener:
 		var _arg_listener IKeyboardBacklightListener
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = NewKeyboardBacklightListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = NewKeyboardBacklightListenerProxy(_listenerBinder)
+			}
 		}
 		_err := s.Impl.RegisterKeyboardBacklightListener(ctx, _arg_listener)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIInputManagerUnregisterKeyboardBacklightListener:
 		var _arg_listener IKeyboardBacklightListener
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = NewKeyboardBacklightListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = NewKeyboardBacklightListenerProxy(_listenerBinder)
+			}
 		}
 		_err := s.Impl.UnregisterKeyboardBacklightListener(ctx, _arg_listener)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIInputManagerGetHostUsiVersionFromDisplayConfig:
 		_arg_displayId, _err := _data.ReadInt32()
@@ -5506,43 +6113,69 @@ func (s *InputManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
 	case TransactionIInputManagerRegisterStickyModifierStateListener:
 		var _arg_listener IStickyModifierStateListener
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = NewStickyModifierStateListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = NewStickyModifierStateListenerProxy(_listenerBinder)
+			}
 		}
 		_err := s.Impl.RegisterStickyModifierStateListener(ctx, _arg_listener)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIInputManagerUnregisterStickyModifierStateListener:
 		var _arg_listener IStickyModifierStateListener
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = NewStickyModifierStateListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = NewStickyModifierStateListenerProxy(_listenerBinder)
+			}
 		}
 		_err := s.Impl.UnregisterStickyModifierStateListener(ctx, _arg_listener)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

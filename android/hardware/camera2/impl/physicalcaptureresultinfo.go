@@ -1,6 +1,7 @@
 package impl
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,10 +15,11 @@ type PhysicalCaptureResultInfo struct {
 var _ parcel.Parcelable = (*PhysicalCaptureResultInfo)(nil)
 
 func (s *PhysicalCaptureResultInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteString16(s.CameraId)
-	if _err := s.CameraMetadata.MarshalParcel(p); _err != nil {
+	if _err := s.CameraMetadata.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	return nil

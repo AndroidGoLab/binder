@@ -1,6 +1,7 @@
 package bluetooth
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -12,6 +13,7 @@ type EncryptionStatusInnerParcel struct {
 var _ parcel.Parcelable = (*EncryptionStatusInnerParcel)(nil)
 
 func (s *EncryptionStatusInnerParcel) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

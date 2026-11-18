@@ -13,10 +13,13 @@ import (
 	"flag"
 	"fmt"
 	"go/format"
+	goparser "go/parser"
+	"go/token"
 	"os"
 	"os/exec"
 	"path/filepath"
 	"sort"
+	"strconv"
 	"strings"
 	"unicode"
 
@@ -81,6 +84,7 @@ type methodInfo struct {
 	Name       string
 	Params     []paramInfo // excluding ctx
 	ReturnType string      // empty if error-only
+	IncompleteResult bool // single confined return, not a list
 }
 
 type paramInfo struct {
@@ -143,12 +147,6 @@ var knownInterfaces map[string]*interfaceInfo
 // returning kindInterfaceType.
 var knownInterfaceGoTypes map[string]bool
 
-// subInterfaceDescriptors is the set of AIDL descriptors that are
-// returned by methods on other interfaces but are NOT registered with
-// ServiceManager. These cannot be discovered by findServiceByDescriptor
-// and are excluded from top-level CLI command generation.
-var subInterfaceDescriptors map[string]bool
-
 // knownGoProxyMethods maps "importPath:MethodName" -> param count
 // (excluding ctx) for every method found on proxy types in the Go
 // source. A value of -1 means the method exists but param count
@@ -164,10 +162,86 @@ var knownGoProxyConstructors map[string]bool
 // []any in the Go source.
 var goProxyMethodsWithInterfaceParams map[string]bool
 
-// goProxyMethodParamTypes maps "importPath:MethodName" -> list of Go
-// parameter type strings (excluding ctx). Used to validate that
-// generated code passes the correct types to proxy methods.
-var goProxyMethodParamTypes map[string][]string
+// proxyParamImports records the actual package of a qualified proxy parameter.
+//
+// Example: a cycle-redirected Session2Token comes from media/types.
+var proxyParamImports map[string]proxyParamSignature
+
+// proxyParamSignature retains the emitted type spellings and their imported packages.
+//
+// Example: []types.Session2Token uses the actual proxy import, not the AIDL package name.
+type proxyParamSignature struct {
+	Types []string
+	Imports map[string]string
+}
+
+// cliParamPackages stores Go import overrides without modifying canonical AIDL bindings.
+//
+// Example: a cycle-redirected parameter keeps its android.media.Session2Token binding.
+var cliParamPackages map[*spec.TypeRef]string
+
+// proxyImports resolves the aliases used by generated Go proxy signatures.
+//
+// Example: media types redirected for cycle breaking retain their exact import path.
+func proxyImports(path string, source []byte) map[string]string {
+	if !bytes.Contains(source, []byte("Proxy)")) {
+		return nil
+	}
+	file, err := goparser.ParseFile(token.NewFileSet(), path, source, goparser.ImportsOnly)
+	if err != nil {
+		return nil
+	}
+	result := make(map[string]string, len(file.Imports))
+	for _, item := range file.Imports {
+		imported, err := strconv.Unquote(item.Path.Value)
+		if err != nil {
+			continue
+		}
+		alias := filepath.Base(imported)
+		if item.Name != nil {
+			alias = item.Name.Name
+		}
+		result[alias] = imported
+	}
+	return result
+}
+
+// bindProxyParamPackages uses the emitted Go import for cycle-redirected nominal parameters.
+//
+// Example: a canonical Session2Token list binds to the media/types slice in the proxy.
+func bindProxyParamPackages(method *methodInfo, iface *interfaceInfo) {
+	signature := proxyParamImports[iface.ImportPath+":"+iface.ProxyType+":"+method.Name]
+	if len(signature.Types) != len(method.Params) {
+		return
+	}
+	for i, param := range method.Params {
+		ref := param.Ref
+		if strings.HasPrefix(param.Type, "[]") {
+			ref = arrayElementRef(ref)
+		}
+		if ref == nil || ref.Binding == nil {
+			continue
+		}
+		goType := signature.Types[i]
+		base := typeBaseName(goType)
+		if base != codegen.AIDLToGoName(ref.Binding.Type) {
+			continue
+		}
+		// Keep the proxy's slice/pointer envelope, replacing only its local alias.
+		qualified := base
+		if alias := typePkgAlias(goType); alias != "" {
+			qualified = alias + "." + base
+		}
+		if incompleteCLIParcelables[ref.Binding.Canonical] {
+			method.Params[i].Type = strings.TrimSuffix(goType, qualified) + base
+		}
+		canonicalPkg := modulePath + "/" + codegen.AIDLToGoPackage(ref.Binding.Package)
+		imported := signature.Imports[typePkgAlias(goType)]
+		if imported == canonicalPkg+"/types" {
+			cliParamPackages[ref] = imported
+		}
+	}
+}
 
 // knownGoTypes maps "importPath:TypeName" -> true for every type
 // declaration found in Go source files. Used to validate that spec
@@ -220,8 +294,9 @@ func scanGoProxyMethods(
 ) error {
 	knownGoProxyMethods = map[string]int{}
 	knownGoProxyConstructors = map[string]bool{}
-	goProxyMethodParamTypes = map[string][]string{}
 	goProxyMethodsWithInterfaceParams = map[string]bool{}
+	proxyParamImports = make(map[string]proxyParamSignature)
+	cliParamPackages = make(map[*spec.TypeRef]string)
 	knownGoTypes = map[string]string{}
 	return filepath.Walk(moduleRoot, func(path string, info os.FileInfo, err error) error {
 		if err != nil {
@@ -251,6 +326,7 @@ func scanGoProxyMethods(
 			return nil
 		}
 		lines := strings.Split(string(data), "\n")
+		imports := proxyImports(path, data)
 
 		for i, line := range lines {
 			switch {
@@ -280,7 +356,11 @@ func scanGoProxyMethods(
 
 				methodKey := importPath + ":" + methodName
 				knownGoProxyMethods[methodKey] = paramCount
-				goProxyMethodParamTypes[methodKey] = paramTypes
+				receiver := strings.Fields(line[:closeParen])
+				if len(receiver) == 3 {
+					key := importPath+":"+strings.TrimPrefix(receiver[2], "*")+":"+methodName
+					proxyParamImports[key] = proxyParamSignature{Types: paramTypes, Imports: imports}
+				}
 				// Check if any param uses any or []any (or legacy equivalents).
 				if methodHasInterfaceParam(lines, i) {
 					goProxyMethodsWithInterfaceParams[methodKey] = true
@@ -510,6 +590,11 @@ func run(
 	if err := normalizeCLITypeBindings(specs); err != nil {
 		return fmt.Errorf("normalizing spec identities: %w", err)
 	}
+	packages := make([]*spec.PackageSpec, 0, len(specs))
+	for _, pkg := range specs {
+		packages = append(packages, pkg)
+	}
+	incompleteCLIParcelables = codegen.IncompleteParcelables(packages)
 	fmt.Fprintf(os.Stderr, "Read %d package specs\n", len(specs))
 
 	// Detect module root and scan existing Go proxy methods.
@@ -588,47 +673,8 @@ func run(
 	fmt.Fprintf(os.Stderr, "Scanned enum types: %d\n", len(knownEnums))
 	fmt.Fprintf(os.Stderr, "Known service mappings: %d\n", len(knownServiceNames))
 
-	// Phase 2: build interface list and detect sub-interfaces.
-	//
-	// A sub-interface is one that appears as a return type of a method on
-	// another interface but is not registered with ServiceManager. These
-	// cannot be discovered via findServiceByDescriptor and should not get
-	// top-level CLI commands.
+	// Phase 2: build the interface list.
 	var interfaces []*interfaceInfo
-
-	// Collect all interface descriptors that appear as method return types.
-	// These are potential sub-interfaces (obtained via a parent, not via
-	// ServiceManager).
-	returnedDescriptors := map[string]bool{}
-	typeDescriptors := make([]string, 0)
-	for _, ps := range specs {
-		for _, iface := range ps.Interfaces {
-			typeDescriptors = append(typeDescriptors, iface.Descriptor)
-		}
-		for _, p := range ps.Parcelables {
-			typeDescriptors = append(typeDescriptors, ps.AIDLPackage+"."+p.Name)
-		}
-		for _, e := range ps.Enums {
-			typeDescriptors = append(typeDescriptors, ps.AIDLPackage+"."+e.Name)
-		}
-		for _, u := range ps.Unions {
-			typeDescriptors = append(typeDescriptors, ps.AIDLPackage+"."+u.Name)
-		}
-	}
-	sort.Strings(typeDescriptors)
-	for _, ps := range specs {
-		for _, iface := range ps.Interfaces {
-			for _, m := range iface.Methods {
-				rt, err := returnedTypeIdentity(m.ReturnType, typeDescriptors)
-				if err != nil {
-					return fmt.Errorf("%s.%s return type: %w", iface.Descriptor, m.Name, err)
-				}
-				if rt != "" {
-					returnedDescriptors[rt] = true
-				}
-			}
-		}
-	}
 
 	for _, ps := range specs {
 		importPath := modulePath + "/" + ps.GoPackage
@@ -655,19 +701,6 @@ func run(
 	sort.Slice(interfaces, func(i, j int) bool {
 		return interfaces[i].Descriptor < interfaces[j].Descriptor
 	})
-
-	// Identify sub-interfaces: descriptors that appear as method return
-	// types but have no ServiceManager registration.
-	subInterfaceDescriptors = map[string]bool{}
-	for _, ii := range interfaces {
-		if _, hasMapping := knownServiceNames[ii.Descriptor]; hasMapping {
-			continue
-		}
-		if returnedDescriptors[ii.Descriptor] {
-			subInterfaceDescriptors[ii.Descriptor] = true
-		}
-	}
-	fmt.Fprintf(os.Stderr, "Sub-interfaces (excluded from CLI): %d\n", len(subInterfaceDescriptors))
 
 	// Phase 3: promote unclassified Go types.
 	//
@@ -801,6 +834,9 @@ func run(
 func verifyAndExclude(outputDir string) int {
 	cmd := exec.Command("go", "build", "./"+outputDir)
 	out, err := cmd.CombinedOutput()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "CLI compile diagnostics:\n%s", out)
+	}
 	if err == nil {
 		return 0 // compiles fine
 	}
@@ -868,6 +904,7 @@ func verifyAndExclude(outputDir string) int {
 	}
 
 	for mk := range excluded {
+		fmt.Fprintf(os.Stderr, "CLI excluded %s\n", mk)
 		goProxyMethodsWithInterfaceParams[mk] = true
 	}
 
@@ -976,9 +1013,23 @@ func collectStructsAndEnums(
 	for _, union := range ps.Unions {
 		goName := codegen.AIDLToGoName(union.Name)
 		key := importPath + ":" + goName
+		tagName := union.Name + ".Tag"
+		tag := &spec.TypeRef{
+			Name: tagName,
+			Binding: &parser.TypeBinding{
+				Canonical: ps.AIDLPackage + "." + tagName,
+				Package:   ps.AIDLPackage,
+				Type:      tagName,
+			},
+		}
 		si := &structInfo{
 			ImportPath: importPath,
 			PkgName:    pkgName,
+			Fields: []structField{{
+				Name: "Tag",
+				Type: typeRefToGoType(*tag, ps.AIDLPackage),
+				Ref:  tag,
+			}},
 		}
 		for _, f := range union.Fields {
 			goFieldName := codegen.AIDLToGoName(f.Name)
@@ -1004,44 +1055,10 @@ func collectServiceMappings(
 	}
 }
 
-// returnedTypeIdentity identifies a scalar returned AIDL type without guessing imports.
+// incompleteCLIParcelables identifies nominal types requiring nullable CLI inputs.
 //
-// Example: an imported interface retains its fully qualified descriptor.
-func returnedTypeIdentity(
-	ref spec.TypeRef,
-	descriptors []string,
-) (string, error) {
-	if ref.Name == "" || ref.Name == "void" || ref.IsArray || len(ref.TypeArgs) != 0 {
-		return "", nil
-	}
-	if ref.Binding != nil {
-		if ref.Binding.Unresolved || ref.Binding.Canonical == "" {
-			return "", fmt.Errorf("type %q has unresolved identity", ref.Name)
-		}
-		return ref.Binding.Canonical, nil
-	}
-	switch ref.Name {
-	case "boolean", "byte", "char", "int", "long", "float", "double", "String", "CharSequence", "IBinder", "ParcelFileDescriptor":
-		return "", nil
-	}
-	var matches []string
-	for _, descriptor := range descriptors {
-		if descriptor == ref.Name {
-			return descriptor, nil
-		}
-	}
-	for _, descriptor := range descriptors {
-		if strings.HasSuffix(descriptor, "."+ref.Name) {
-			if len(matches) == 0 || matches[len(matches)-1] != descriptor {
-				matches = append(matches, descriptor)
-			}
-		}
-	}
-	if len(matches) == 1 {
-		return matches[0], nil
-	}
-	return "", fmt.Errorf("type %q has no unique identity (candidates: %s); regenerate the spec from AIDL", ref.Name, strings.Join(matches, ", "))
-}
+// Example: ProxyInfo uses a pointer even without an AIDL nullable annotation.
+var incompleteCLIParcelables map[string]bool
 
 // typeRefToGoType converts a spec.TypeRef to a Go type string,
 // using the same logic as codegen.AIDLTypeToGo but working from specs.
@@ -1054,7 +1071,7 @@ func typeRefToGoType(
 		if tr.IsArray {
 			return "[]" + name
 		}
-		if tr.IsNullable {
+		if tr.IsNullable || incompleteCLIParcelables[tr.Binding.Canonical] {
 			return "*" + name
 		}
 		return name
@@ -1062,6 +1079,9 @@ func typeRefToGoType(
 	name := tr.Name
 	if tr.Binding != nil && !tr.Binding.Unresolved {
 		name = tr.Binding.Canonical
+	}
+	if name == "IBinder" && !tr.IsArray {
+		return "binder.IBinder"
 	}
 	switch name {
 	case "List", "java.util.List":
@@ -1157,6 +1177,7 @@ func convertInterfaceSpec(
 
 	for _, m := range iface.Methods {
 		mi := convertMethodSpec(m, aidlPackage)
+		bindProxyParamPackages(&mi, ii)
 		ii.Methods = append(ii.Methods, mi)
 	}
 
@@ -1226,6 +1247,13 @@ func convertMethodSpec(
 	mi := methodInfo{
 		Name: codegen.AIDLToGoName(m.Name),
 	}
+	var publicParams []*parser.ParamDecl
+	for _, p := range m.Params {
+		if !isIdentityParam(p) {
+			publicParams = append(publicParams, &parser.ParamDecl{ParamName: p.Name, MinAPILevel: p.MinAPILevel, MaxAPILevel: p.MaxAPILevel})
+		}
+	}
+	names := codegen.DisambiguatedParamNames(publicParams)
 
 	for _, p := range m.Params {
 		// Skip identity parameters that are auto-filled by the proxy.
@@ -1238,7 +1266,7 @@ func convertMethodSpec(
 		// the generated Go proxy method signatures. The Go proxy uses
 		// lowercase camelCase param names, not PascalCase.
 		mi.Params = append(mi.Params, paramInfo{
-			Name:  sanitizeGoIdent(p.Name),
+			Name:  names[len(mi.Params)],
 			Type:  goType,
 			Ref:   &p.Type,
 			IsOut: p.Direction == spec.DirectionOut,
@@ -1251,9 +1279,18 @@ func convertMethodSpec(
 	}
 	if returnName != "" && returnName != "void" {
 		mi.ReturnType = typeRefToGoType(m.ReturnType, aidlPackage)
+		mi.IncompleteResult = isIncompleteCLIScalar(&m.ReturnType)
 	}
 
 	return mi
+}
+
+// isIncompleteCLIScalar identifies a single nominal parcelable.
+//
+// Example: Display.Mode qualifies, while Display.Mode[] does not.
+func isIncompleteCLIScalar(ref *spec.TypeRef) bool {
+	return ref != nil && ref.Binding != nil && !ref.IsArray && len(ref.TypeArgs) == 0 &&
+		incompleteCLIParcelables[ref.Binding.Canonical]
 }
 
 // ---- Type classification ----
@@ -1278,9 +1315,9 @@ func normalizeCLITypeBindings(specs map[string]*spec.PackageSpec) error {
 	for name := range definitions { names = append(names, name) }
 	sort.Strings(names)
 	var errs []error
-	var visit func(string, *spec.TypeRef)
-	visit = func(owner string, ref *spec.TypeRef) {
-		for i := range ref.TypeArgs { visit(owner, &ref.TypeArgs[i]) }
+	var visit func(string, *spec.TypeRef, bool)
+	visit = func(owner string, ref *spec.TypeRef, parcelableField bool) {
+		for i := range ref.TypeArgs { visit(owner, &ref.TypeArgs[i], false) }
 		name := ref.Name
 		if ref.Binding != nil {
 			if err := ref.Binding.Validate(); err != nil {
@@ -1297,7 +1334,7 @@ func normalizeCLITypeBindings(specs map[string]*spec.PackageSpec) error {
 			return
 		}
 		builtin := parser.BuiltinTypeIdentity(name)
-		if builtin == "ParcelableHolder" {
+		if builtin == "ParcelableHolder" && (!parcelableField || ref.IsArray || len(ref.TypeArgs) != 0) {
 			errs = append(errs, fmt.Errorf("%s: builtin ParcelableHolder is unsupported by CLI generation", owner))
 			return
 		}
@@ -1344,17 +1381,17 @@ func normalizeCLITypeBindings(specs map[string]*spec.PackageSpec) error {
 			for j := range d.Methods {
 				m := &d.Methods[j]
 				owner := ps.AIDLPackage + "." + d.Name + "." + m.Name
-				visit(owner+" return", &m.ReturnType)
-				for k := range m.Params { visit(owner+" parameter "+m.Params[k].Name, &m.Params[k].Type) }
+				visit(owner+" return", &m.ReturnType, false)
+				for k := range m.Params { visit(owner+" parameter "+m.Params[k].Name, &m.Params[k].Type, false) }
 			}
 		}
 		for i := range ps.Parcelables {
 			d := &ps.Parcelables[i]
-			for j := range d.Fields { visit(ps.AIDLPackage+"."+d.Name+"."+d.Fields[j].Name, &d.Fields[j].Type) }
+			for j := range d.Fields { visit(ps.AIDLPackage+"."+d.Name+"."+d.Fields[j].Name, &d.Fields[j].Type, true) }
 		}
 		for i := range ps.Unions {
 			d := &ps.Unions[i]
-			for j := range d.Fields { visit(ps.AIDLPackage+"."+d.Name+"."+d.Fields[j].Name, &d.Fields[j].Type) }
+			for j := range d.Fields { visit(ps.AIDLPackage+"."+d.Name+"."+d.Fields[j].Name, &d.Fields[j].Type, false) }
 		}
 	}
 	return errors.Join(errs...)
@@ -1403,6 +1440,9 @@ func resolveTypeKey(
 			name.WriteString(codegen.AIDLToGoName(part))
 		}
 		pkg := codegen.AIDLToGoPackage(binding.Package)
+		if imported := cliParamPackages[refs[0]]; imported != "" {
+			return imported + ":" + name.String()
+		}
 		return modulePath + "/" + pkg + ":" + name.String()
 	}
 	bare := typeStr
@@ -1509,7 +1549,7 @@ func classifyType(
 			if len(typeName) >= 2 && typeName[0] == 'I' && typeName[1] >= 'A' && typeName[1] <= 'Z' {
 				proxyBase = typeName[1:]
 			}
-			constructorKey := parts[0] + ":New" + proxyBase + "Proxy"
+			constructorKey := strings.TrimSuffix(parts[0], "/types") + ":New" + proxyBase + "Proxy"
 			if knownGoProxyConstructors[constructorKey] {
 				return kindInterfaceType
 			}
@@ -1534,7 +1574,7 @@ func classifyType(
 		constructorKey := key
 		if strings.Contains(constructorKey, ":") {
 			parts := strings.SplitN(constructorKey, ":", 2)
-			constructorKey = parts[0] + ":" + constructorName
+			constructorKey = strings.TrimSuffix(parts[0], "/types") + ":" + constructorName
 		} else {
 			constructorKey = iface.ImportPath + ":" + constructorName
 		}
@@ -1586,7 +1626,8 @@ func allParamsSupported(
 	}
 
 	// Check if the Go proxy method exists with matching param count.
-	goParamTypes := goProxyMethodParamTypes[methodKey]
+	signature := proxyParamImports[iface.ImportPath+":"+iface.ProxyType+":"+m.Name]
+	goParamTypes := signature.Types
 
 	for _, p := range effectiveParams {
 		kind := classifyType(p.Type, iface, p.Ref)
@@ -1620,12 +1661,15 @@ func allParamsSupported(
 				continue
 			}
 
-			specKey := resolveTypeKey(p.Type, iface.ImportPath, p.Ref)
+			ref := p.Ref
+			if strings.HasPrefix(p.Type, "[]") {
+				ref = arrayElementRef(ref)
+			}
+			specKey := resolveTypeKey(p.Type, iface.ImportPath, ref)
 			if !strings.Contains(specKey, ":") {
 				continue
 			}
 			parts := strings.SplitN(specKey, ":", 2)
-			specPkg := filepath.Base(parts[0])
 			specBase := typeBaseName(parts[1])
 
 			// If Go proxy's type base name doesn't match the
@@ -1634,8 +1678,8 @@ func allParamsSupported(
 				return false
 			}
 
-			// Same base name but different package: wrong resolution.
-			if goTypePkg != "" && specPkg != goTypePkg {
+			// An import alias is not a package identity (e.g. contentTypes).
+			if goTypePkg != "" && signature.Imports[goTypePkg] != parts[0] {
 				return false
 			}
 		}
@@ -2106,9 +2150,6 @@ func writeCommandsGenPackages(
 	groups := map[string]*pkgGroup{}
 
 	for _, iface := range interfaces {
-		if subInterfaceDescriptors[iface.Descriptor] {
-			continue
-		}
 		if iface.ImportPath == modulePath {
 			continue
 		}
@@ -2661,24 +2702,37 @@ func writeMethodCmd(
 		writeParamExtraction(buf, p, gc)
 	}
 
-	if m.ReturnType != "" {
+	switch {
+	case m.IncompleteResult:
+		fmt.Fprintf(buf, "\t\t\t_, err = svcProxy.%s(ctx", m.Name)
+	case m.ReturnType != "":
 		fmt.Fprintf(buf, "\t\t\tresult, err := svcProxy.%s(ctx", m.Name)
-	} else {
+	default:
 		fmt.Fprintf(buf, "\t\t\terr = svcProxy.%s(ctx", m.Name)
 	}
 	for _, p := range m.Params {
 		fmt.Fprintf(buf, ", %s", paramVarName(p))
 	}
 	buf.WriteString(")\n")
-	buf.WriteString("\t\t\tif err != nil {\n")
+	if m.IncompleteResult {
+		errorsAlias := gc.ensureImport("errors")
+		parcelAlias := gc.ensureImport(modulePath + "/parcel")
+		fmt.Fprintf(buf, "\t\t\tpresent := %s.Is(err, %s.ErrIncompleteResult)\n", errorsAlias, parcelAlias)
+		buf.WriteString("\t\t\tif err != nil && !present {\n")
+	} else {
+		buf.WriteString("\t\t\tif err != nil {\n")
+	}
 	buf.WriteString("\t\t\t\treturn err\n")
 	buf.WriteString("\t\t\t}\n\n")
 
 	buf.WriteString("\t\t\tmode, _ := cmd.Root().PersistentFlags().GetString(\"format\")\n")
 	buf.WriteString("\t\t\tf := output.NewFormatter(mode, os.Stdout)\n")
-	if m.ReturnType != "" {
+	switch {
+	case m.IncompleteResult:
+		buf.WriteString("\t\t\tf.Value(\"present\", present)\n")
+	case m.ReturnType != "":
 		buf.WriteString("\t\t\tf.Value(\"result\", result)\n")
-	} else {
+	default:
 		buf.WriteString("\t\t\tf.Value(\"status\", \"ok\")\n")
 	}
 
@@ -2706,6 +2760,9 @@ func writeParamFlag(
 	p paramInfo,
 	gc *genContext,
 ) {
+	if strings.HasPrefix(p.Type, "*") && isIncompleteCLIScalar(p.Ref) {
+		return
+	}
 	kind := classifyType(p.Type, gc.iface, p.Ref)
 	flagName := p.Name
 
@@ -3165,7 +3222,7 @@ func writeInterfaceTypeExtraction(
 	key := resolveTypeKey(typeStr, gc.iface.ImportPath, refs...)
 	if strings.Contains(key, ":") {
 		parts := strings.SplitN(key, ":", 2)
-		importPath := parts[0]
+		importPath := strings.TrimSuffix(parts[0], "/types")
 		if importPath != gc.iface.ImportPath {
 			proxyPkg = gc.ensureImport(importPath)
 		}
@@ -3200,6 +3257,10 @@ func writeNullableExtraction(
 	refs ...*spec.TypeRef,
 ) {
 	inner := typeStr[1:]
+	if len(refs) != 0 && isIncompleteCLIScalar(refs[0]) {
+		fmt.Fprintf(buf, "\t\t\tvar %s *%s\n", varName, gc.resolveGoType(inner, refs...))
+		return
+	}
 	innerKind := classifyType(inner, gc.iface, refs...)
 
 	switch innerKind {

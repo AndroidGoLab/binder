@@ -16,6 +16,7 @@ import (
 	"github.com/spf13/cobra"
 
 	"github.com/AndroidGoLab/binder/android/content/pm"
+	"github.com/AndroidGoLab/binder/android/media/session"
 	os2 "github.com/AndroidGoLab/binder/android/os"
 	"github.com/AndroidGoLab/binder/android/service/media"
 )
@@ -504,9 +505,64 @@ func newCmdAndroidServiceMediaIMediaBrowserServiceCallbacks() *cobra.Command {
 		Short: "android.service.media.IMediaBrowserServiceCallbacks methods",
 	}
 
+	cmd.AddCommand(newCmdAndroidServiceMediaIMediaBrowserServiceCallbacks_OnConnect())
 	cmd.AddCommand(newCmdAndroidServiceMediaIMediaBrowserServiceCallbacks_OnConnectFailed())
 	cmd.AddCommand(newCmdAndroidServiceMediaIMediaBrowserServiceCallbacks_OnLoadChildren())
 	cmd.AddCommand(newCmdAndroidServiceMediaIMediaBrowserServiceCallbacks_OnDisconnect())
+
+	return cmd
+}
+
+func newCmdAndroidServiceMediaIMediaBrowserServiceCallbacks_OnConnect() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-connect",
+		Short: "Call OnConnect(root string, session MediaSessionToken, extras Bundle)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.service.media.IMediaBrowserServiceCallbacks")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := media.NewMediaBrowserServiceCallbacksProxy(svc)
+
+			flagRoot, err := cmd.Flags().GetString("root")
+			if err != nil {
+				return fmt.Errorf("reading flag root: %w", err)
+			}
+
+			var flagSession session.MediaSessionToken
+
+			var flagExtras os2.Bundle
+
+			err = svcProxy.OnConnect(ctx, flagRoot, flagSession, flagExtras)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("root", "", "root (string)")
+	_ = cmd.MarkFlagRequired("root")
 
 	return cmd
 }

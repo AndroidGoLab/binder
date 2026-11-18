@@ -1,6 +1,7 @@
 package gui
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type DisplayDecorationSupport struct {
 var _ parcel.Parcelable = (*DisplayDecorationSupport)(nil)
 
 func (s *DisplayDecorationSupport) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

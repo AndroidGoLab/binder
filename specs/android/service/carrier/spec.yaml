@@ -12,8 +12,14 @@ interfaces:
             - name: subId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: ContentValues
+            binding:
+                canonical: android.content.ContentValues
+                package: android.content
+                type: ContentValues
             is_array: true
     - name: ICarrierMessagingCallback
       descriptor: android.service.carrier.ICarrierMessagingCallback
@@ -25,53 +31,79 @@ interfaces:
             - name: result
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onSendSmsComplete
           transaction_code_offset: 1
           params:
             - name: result
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: messageRef
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onSendMultipartSmsComplete
           transaction_code_offset: 2
           params:
             - name: result
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: messageRefs
               type:
                 name: int
+                binding:
+                    canonical: int
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onSendMmsComplete
           transaction_code_offset: 3
           params:
             - name: result
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: sendConfPdu
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onDownloadMmsComplete
           transaction_code_offset: 4
           params:
             - name: result
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: ICarrierMessagingClientService
       descriptor: android.service.carrier.ICarrierMessagingClientService
     - name: ICarrierMessagingService
@@ -84,22 +116,38 @@ interfaces:
             - name: pdu
               type:
                 name: MessagePdu
+                binding:
+                    canonical: android.service.carrier.MessagePdu
+                    package: android.service.carrier
+                    type: MessagePdu
               direction: in
             - name: format
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: destPort
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: subId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: callback
               type:
                 name: ICarrierMessagingCallback
+                binding:
+                    canonical: android.service.carrier.ICarrierMessagingCallback
+                    package: android.service.carrier
+                    type: ICarrierMessagingCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - UnsupportedAppUsage
         - name: sendTextSms
@@ -108,111 +156,189 @@ interfaces:
             - name: text
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: subId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: destAddress
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: sendSmsFlag
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: callback
               type:
                 name: ICarrierMessagingCallback
+                binding:
+                    canonical: android.service.carrier.ICarrierMessagingCallback
+                    package: android.service.carrier
+                    type: ICarrierMessagingCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: sendDataSms
           transaction_code_offset: 2
           params:
             - name: data
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: subId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: destAddress
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: destPort
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: sendSmsFlag
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: callback
               type:
                 name: ICarrierMessagingCallback
+                binding:
+                    canonical: android.service.carrier.ICarrierMessagingCallback
+                    package: android.service.carrier
+                    type: ICarrierMessagingCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: sendMultipartTextSms
           transaction_code_offset: 3
           params:
             - name: parts
               type:
                 name: List
+                binding:
+                    canonical: List
                 type_args:
                     - name: String
+                      binding:
+                        canonical: String
               direction: in
             - name: subId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: destAddress
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: sendSmsFlag
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: callback
               type:
                 name: ICarrierMessagingCallback
+                binding:
+                    canonical: android.service.carrier.ICarrierMessagingCallback
+                    package: android.service.carrier
+                    type: ICarrierMessagingCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: sendMms
           transaction_code_offset: 4
           params:
             - name: pduUri
               type:
                 name: Uri
+                binding:
+                    canonical: android.net.Uri
+                    package: android.net
+                    type: Uri
               direction: in
             - name: subId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: location
               type:
                 name: Uri
+                binding:
+                    canonical: android.net.Uri
+                    package: android.net
+                    type: Uri
               direction: in
             - name: callback
               type:
                 name: ICarrierMessagingCallback
+                binding:
+                    canonical: android.service.carrier.ICarrierMessagingCallback
+                    package: android.service.carrier
+                    type: ICarrierMessagingCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: downloadMms
           transaction_code_offset: 5
           params:
             - name: pduUri
               type:
                 name: Uri
+                binding:
+                    canonical: android.net.Uri
+                    package: android.net
+                    type: Uri
               direction: in
             - name: subId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: location
               type:
                 name: Uri
+                binding:
+                    canonical: android.net.Uri
+                    package: android.net
+                    type: Uri
               direction: in
             - name: callback
               type:
                 name: ICarrierMessagingCallback
+                binding:
+                    canonical: android.service.carrier.ICarrierMessagingCallback
+                    package: android.service.carrier
+                    type: ICarrierMessagingCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: ICarrierService
       descriptor: android.service.carrier.ICarrierService
       methods:
@@ -223,17 +349,29 @@ interfaces:
             - name: phoneId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: id
               type:
                 name: CarrierIdentifier
+                binding:
+                    canonical: android.service.carrier.CarrierIdentifier
+                    package: android.service.carrier
+                    type: CarrierIdentifier
               direction: in
             - name: result
               type:
                 name: ResultReceiver
+                binding:
+                    canonical: android.os.ResultReceiver
+                    package: android.os
+                    type: ResultReceiver
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
 parcelables:
     - name: CarrierIdentifier
       java_wire_format:

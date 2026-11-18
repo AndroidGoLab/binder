@@ -10,8 +10,14 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: List
+            binding:
+                canonical: List
             type_args:
                 - name: Light
+                  binding:
+                    canonical: android.hardware.lights.Light
+                    package: android.hardware.lights
+                    type: Light
           annotations:
             - EnforcePermission
         - name: getLightState
@@ -20,8 +26,14 @@ interfaces:
             - name: lightId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: LightState
+            binding:
+                canonical: android.hardware.lights.LightState
+                package: android.hardware.lights
+                type: LightState
           annotations:
             - EnforcePermission
         - name: openSession
@@ -30,13 +42,19 @@ interfaces:
             - name: sessionToken
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
               direction: in
             - name: priority
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: closeSession
@@ -45,9 +63,13 @@ interfaces:
             - name: sessionToken
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: setLightStates
@@ -56,19 +78,29 @@ interfaces:
             - name: sessionToken
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
               direction: in
             - name: lightIds
               type:
                 name: int
+                binding:
+                    canonical: int
                 is_array: true
               direction: in
             - name: states
               type:
                 name: LightState
+                binding:
+                    canonical: android.hardware.lights.LightState
+                    package: android.hardware.lights
+                    type: LightState
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
 parcelables:

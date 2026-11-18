@@ -13,528 +13,802 @@ interfaces:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: changeIccPin2ForApp
           transaction_code_offset: 1
           params:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: oldPin2
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: newPin2
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: aid
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: changeIccPinForApp
           transaction_code_offset: 2
           params:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: oldPin
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: newPin
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: aid
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: enableUiccApplications
           transaction_code_offset: 3
           params:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: enable
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getAllowedCarriers
           transaction_code_offset: 4
           params:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getCdmaSubscription
           transaction_code_offset: 5
           params:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getCdmaSubscriptionSource
           transaction_code_offset: 6
           params:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getFacilityLockForApp
           transaction_code_offset: 7
           params:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: facility
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: password
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: serviceClass
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: appId
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getIccCardStatus
           transaction_code_offset: 8
           params:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getImsiForApp
           transaction_code_offset: 9
           params:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: aid
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getSimPhonebookCapacity
           transaction_code_offset: 10
           params:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getSimPhonebookRecords
           transaction_code_offset: 11
           params:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: iccCloseLogicalChannel
           transaction_code_offset: 12
           params:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: channelId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: iccIoForApp
           transaction_code_offset: 13
           params:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: iccIo
               type:
                 name: IccIo
+                binding:
+                    canonical: android.hardware.radio.sim.IccIo
+                    package: android.hardware.radio.sim
+                    type: IccIo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: iccOpenLogicalChannel
           transaction_code_offset: 14
           params:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: aid
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: p2
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: iccTransmitApduBasicChannel
           transaction_code_offset: 15
           params:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: message
               type:
                 name: SimApdu
+                binding:
+                    canonical: android.hardware.radio.sim.SimApdu
+                    package: android.hardware.radio.sim
+                    type: SimApdu
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: iccTransmitApduLogicalChannel
           transaction_code_offset: 16
           params:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: message
               type:
                 name: SimApdu
+                binding:
+                    canonical: android.hardware.radio.sim.SimApdu
+                    package: android.hardware.radio.sim
+                    type: SimApdu
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: reportStkServiceIsRunning
           transaction_code_offset: 17
           params:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: requestIccSimAuthentication
           transaction_code_offset: 18
           params:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: authContext
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: authData
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: aid
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: responseAcknowledgement
           transaction_code_offset: 19
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: sendEnvelope
           transaction_code_offset: 20
           params:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: contents
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: sendEnvelopeWithStatus
           transaction_code_offset: 21
           params:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: contents
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: sendTerminalResponseToSim
           transaction_code_offset: 22
           params:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: contents
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setAllowedCarriers
           transaction_code_offset: 23
           params:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: carriers
               type:
                 name: CarrierRestrictions
+                binding:
+                    canonical: android.hardware.radio.sim.CarrierRestrictions
+                    package: android.hardware.radio.sim
+                    type: CarrierRestrictions
               direction: in
             - name: multiSimPolicy
               type:
                 name: SimLockMultiSimPolicy
+                binding:
+                    canonical: android.hardware.radio.sim.SimLockMultiSimPolicy
+                    package: android.hardware.radio.sim
+                    type: SimLockMultiSimPolicy
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setCarrierInfoForImsiEncryption
           transaction_code_offset: 24
           params:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: imsiEncryptionInfo
               type:
                 name: ImsiEncryptionInfo
+                binding:
+                    canonical: android.hardware.radio.sim.ImsiEncryptionInfo
+                    package: android.hardware.radio.sim
+                    type: ImsiEncryptionInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setCdmaSubscriptionSource
           transaction_code_offset: 25
           params:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: cdmaSub
               type:
                 name: CdmaSubscriptionSource
+                binding:
+                    canonical: android.hardware.radio.sim.CdmaSubscriptionSource
+                    package: android.hardware.radio.sim
+                    type: CdmaSubscriptionSource
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setFacilityLockForApp
           transaction_code_offset: 26
           params:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: facility
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: lockState
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
             - name: password
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: serviceClass
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: appId
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setResponseFunctions
           transaction_code_offset: 27
           params:
             - name: radioSimResponse
               type:
                 name: IRadioSimResponse
+                binding:
+                    canonical: android.hardware.radio.sim.IRadioSimResponse
+                    package: android.hardware.radio.sim
+                    type: IRadioSimResponse
               direction: in
             - name: radioSimIndication
               type:
                 name: IRadioSimIndication
+                binding:
+                    canonical: android.hardware.radio.sim.IRadioSimIndication
+                    package: android.hardware.radio.sim
+                    type: IRadioSimIndication
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setSimCardPower
           transaction_code_offset: 28
           params:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: powerUp
               type:
                 name: CardPowerState
+                binding:
+                    canonical: android.hardware.radio.sim.CardPowerState
+                    package: android.hardware.radio.sim
+                    type: CardPowerState
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setUiccSubscription
           transaction_code_offset: 29
           params:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: uiccSub
               type:
                 name: SelectUiccSub
+                binding:
+                    canonical: android.hardware.radio.sim.SelectUiccSub
+                    package: android.hardware.radio.sim
+                    type: SelectUiccSub
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: supplyIccPin2ForApp
           transaction_code_offset: 30
           params:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: pin2
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: aid
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: supplyIccPinForApp
           transaction_code_offset: 31
           params:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: pin
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: aid
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: supplyIccPuk2ForApp
           transaction_code_offset: 32
           params:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: puk2
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: pin2
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: aid
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: supplyIccPukForApp
           transaction_code_offset: 33
           params:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: puk
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: pin
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: aid
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: supplySimDepersonalization
           transaction_code_offset: 34
           params:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: persoType
               type:
                 name: PersoSubstate
+                binding:
+                    canonical: android.hardware.radio.sim.PersoSubstate
+                    package: android.hardware.radio.sim
+                    type: PersoSubstate
               direction: in
             - name: controlKey
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: updateSimPhonebookRecords
           transaction_code_offset: 35
           params:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: recordInfo
               type:
                 name: PhonebookRecordInfo
+                binding:
+                    canonical: android.hardware.radio.sim.PhonebookRecordInfo
+                    package: android.hardware.radio.sim
+                    type: PhonebookRecordInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: iccCloseLogicalChannelWithSessionInfo
           transaction_code_offset: 36
           params:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: sessionInfo
               type:
                 name: SessionInfo
+                binding:
+                    canonical: android.hardware.radio.sim.SessionInfo
+                    package: android.hardware.radio.sim
+                    type: SessionInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
     - name: IRadioSimIndication
@@ -547,132 +821,222 @@ interfaces:
             - name: info
               type:
                 name: RadioIndicationType
+                binding:
+                    canonical: android.hardware.radio.RadioIndicationType
+                    package: android.hardware.radio
+                    type: RadioIndicationType
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: cdmaSubscriptionSourceChanged
           transaction_code_offset: 1
           params:
             - name: type
               type:
                 name: RadioIndicationType
+                binding:
+                    canonical: android.hardware.radio.RadioIndicationType
+                    package: android.hardware.radio
+                    type: RadioIndicationType
               direction: in
             - name: cdmaSource
               type:
                 name: CdmaSubscriptionSource
+                binding:
+                    canonical: android.hardware.radio.sim.CdmaSubscriptionSource
+                    package: android.hardware.radio.sim
+                    type: CdmaSubscriptionSource
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: simPhonebookChanged
           transaction_code_offset: 2
           params:
             - name: type
               type:
                 name: RadioIndicationType
+                binding:
+                    canonical: android.hardware.radio.RadioIndicationType
+                    package: android.hardware.radio
+                    type: RadioIndicationType
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: simPhonebookRecordsReceived
           transaction_code_offset: 3
           params:
             - name: type
               type:
                 name: RadioIndicationType
+                binding:
+                    canonical: android.hardware.radio.RadioIndicationType
+                    package: android.hardware.radio
+                    type: RadioIndicationType
               direction: in
             - name: status
               type:
                 name: PbReceivedStatus
+                binding:
+                    canonical: android.hardware.radio.sim.PbReceivedStatus
+                    package: android.hardware.radio.sim
+                    type: PbReceivedStatus
               direction: in
             - name: records
               type:
                 name: PhonebookRecordInfo
+                binding:
+                    canonical: android.hardware.radio.sim.PhonebookRecordInfo
+                    package: android.hardware.radio.sim
+                    type: PhonebookRecordInfo
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: simRefresh
           transaction_code_offset: 4
           params:
             - name: type
               type:
                 name: RadioIndicationType
+                binding:
+                    canonical: android.hardware.radio.RadioIndicationType
+                    package: android.hardware.radio
+                    type: RadioIndicationType
               direction: in
             - name: refreshResult
               type:
                 name: SimRefreshResult
+                binding:
+                    canonical: android.hardware.radio.sim.SimRefreshResult
+                    package: android.hardware.radio.sim
+                    type: SimRefreshResult
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: simStatusChanged
           transaction_code_offset: 5
           params:
             - name: type
               type:
                 name: RadioIndicationType
+                binding:
+                    canonical: android.hardware.radio.RadioIndicationType
+                    package: android.hardware.radio
+                    type: RadioIndicationType
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: stkEventNotify
           transaction_code_offset: 6
           params:
             - name: type
               type:
                 name: RadioIndicationType
+                binding:
+                    canonical: android.hardware.radio.RadioIndicationType
+                    package: android.hardware.radio
+                    type: RadioIndicationType
               direction: in
             - name: cmd
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: stkProactiveCommand
           transaction_code_offset: 7
           params:
             - name: type
               type:
                 name: RadioIndicationType
+                binding:
+                    canonical: android.hardware.radio.RadioIndicationType
+                    package: android.hardware.radio
+                    type: RadioIndicationType
               direction: in
             - name: cmd
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: stkSessionEnd
           transaction_code_offset: 8
           params:
             - name: type
               type:
                 name: RadioIndicationType
+                binding:
+                    canonical: android.hardware.radio.RadioIndicationType
+                    package: android.hardware.radio
+                    type: RadioIndicationType
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: subscriptionStatusChanged
           transaction_code_offset: 9
           params:
             - name: type
               type:
                 name: RadioIndicationType
+                binding:
+                    canonical: android.hardware.radio.RadioIndicationType
+                    package: android.hardware.radio
+                    type: RadioIndicationType
               direction: in
             - name: activate
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: uiccApplicationsEnablementChanged
           transaction_code_offset: 10
           params:
             - name: type
               type:
                 name: RadioIndicationType
+                binding:
+                    canonical: android.hardware.radio.RadioIndicationType
+                    package: android.hardware.radio
+                    type: RadioIndicationType
               direction: in
             - name: enabled
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
     - name: IRadioSimResponse
@@ -685,449 +1049,747 @@ interfaces:
             - name: serial
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: areUiccApplicationsEnabledResponse
           transaction_code_offset: 1
           params:
             - name: info
               type:
                 name: RadioResponseInfo
+                binding:
+                    canonical: android.hardware.radio.RadioResponseInfo
+                    package: android.hardware.radio
+                    type: RadioResponseInfo
               direction: in
             - name: enabled
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: changeIccPin2ForAppResponse
           transaction_code_offset: 2
           params:
             - name: info
               type:
                 name: RadioResponseInfo
+                binding:
+                    canonical: android.hardware.radio.RadioResponseInfo
+                    package: android.hardware.radio
+                    type: RadioResponseInfo
               direction: in
             - name: remainingRetries
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: changeIccPinForAppResponse
           transaction_code_offset: 3
           params:
             - name: info
               type:
                 name: RadioResponseInfo
+                binding:
+                    canonical: android.hardware.radio.RadioResponseInfo
+                    package: android.hardware.radio
+                    type: RadioResponseInfo
               direction: in
             - name: remainingRetries
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: enableUiccApplicationsResponse
           transaction_code_offset: 4
           params:
             - name: info
               type:
                 name: RadioResponseInfo
+                binding:
+                    canonical: android.hardware.radio.RadioResponseInfo
+                    package: android.hardware.radio
+                    type: RadioResponseInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getAllowedCarriersResponse
           transaction_code_offset: 5
           params:
             - name: info
               type:
                 name: RadioResponseInfo
+                binding:
+                    canonical: android.hardware.radio.RadioResponseInfo
+                    package: android.hardware.radio
+                    type: RadioResponseInfo
               direction: in
             - name: carriers
               type:
                 name: CarrierRestrictions
+                binding:
+                    canonical: android.hardware.radio.sim.CarrierRestrictions
+                    package: android.hardware.radio.sim
+                    type: CarrierRestrictions
               direction: in
             - name: multiSimPolicy
               type:
                 name: SimLockMultiSimPolicy
+                binding:
+                    canonical: android.hardware.radio.sim.SimLockMultiSimPolicy
+                    package: android.hardware.radio.sim
+                    type: SimLockMultiSimPolicy
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getCdmaSubscriptionResponse
           transaction_code_offset: 6
           params:
             - name: info
               type:
                 name: RadioResponseInfo
+                binding:
+                    canonical: android.hardware.radio.RadioResponseInfo
+                    package: android.hardware.radio
+                    type: RadioResponseInfo
               direction: in
             - name: mdn
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: hSid
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: hNid
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: min
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: prl
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getCdmaSubscriptionSourceResponse
           transaction_code_offset: 7
           params:
             - name: info
               type:
                 name: RadioResponseInfo
+                binding:
+                    canonical: android.hardware.radio.RadioResponseInfo
+                    package: android.hardware.radio
+                    type: RadioResponseInfo
               direction: in
             - name: source
               type:
                 name: CdmaSubscriptionSource
+                binding:
+                    canonical: android.hardware.radio.sim.CdmaSubscriptionSource
+                    package: android.hardware.radio.sim
+                    type: CdmaSubscriptionSource
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getFacilityLockForAppResponse
           transaction_code_offset: 8
           params:
             - name: info
               type:
                 name: RadioResponseInfo
+                binding:
+                    canonical: android.hardware.radio.RadioResponseInfo
+                    package: android.hardware.radio
+                    type: RadioResponseInfo
               direction: in
             - name: response
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getIccCardStatusResponse
           transaction_code_offset: 9
           params:
             - name: info
               type:
                 name: RadioResponseInfo
+                binding:
+                    canonical: android.hardware.radio.RadioResponseInfo
+                    package: android.hardware.radio
+                    type: RadioResponseInfo
               direction: in
             - name: cardStatus
               type:
                 name: CardStatus
+                binding:
+                    canonical: android.hardware.radio.sim.CardStatus
+                    package: android.hardware.radio.sim
+                    type: CardStatus
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getImsiForAppResponse
           transaction_code_offset: 10
           params:
             - name: info
               type:
                 name: RadioResponseInfo
+                binding:
+                    canonical: android.hardware.radio.RadioResponseInfo
+                    package: android.hardware.radio
+                    type: RadioResponseInfo
               direction: in
             - name: imsi
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getSimPhonebookCapacityResponse
           transaction_code_offset: 11
           params:
             - name: info
               type:
                 name: RadioResponseInfo
+                binding:
+                    canonical: android.hardware.radio.RadioResponseInfo
+                    package: android.hardware.radio
+                    type: RadioResponseInfo
               direction: in
             - name: capacity
               type:
                 name: PhonebookCapacity
+                binding:
+                    canonical: android.hardware.radio.sim.PhonebookCapacity
+                    package: android.hardware.radio.sim
+                    type: PhonebookCapacity
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getSimPhonebookRecordsResponse
           transaction_code_offset: 12
           params:
             - name: info
               type:
                 name: RadioResponseInfo
+                binding:
+                    canonical: android.hardware.radio.RadioResponseInfo
+                    package: android.hardware.radio
+                    type: RadioResponseInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: iccCloseLogicalChannelResponse
           transaction_code_offset: 13
           params:
             - name: info
               type:
                 name: RadioResponseInfo
+                binding:
+                    canonical: android.hardware.radio.RadioResponseInfo
+                    package: android.hardware.radio
+                    type: RadioResponseInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: iccIoForAppResponse
           transaction_code_offset: 14
           params:
             - name: info
               type:
                 name: RadioResponseInfo
+                binding:
+                    canonical: android.hardware.radio.RadioResponseInfo
+                    package: android.hardware.radio
+                    type: RadioResponseInfo
               direction: in
             - name: iccIo
               type:
                 name: IccIoResult
+                binding:
+                    canonical: android.hardware.radio.sim.IccIoResult
+                    package: android.hardware.radio.sim
+                    type: IccIoResult
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: iccOpenLogicalChannelResponse
           transaction_code_offset: 15
           params:
             - name: info
               type:
                 name: RadioResponseInfo
+                binding:
+                    canonical: android.hardware.radio.RadioResponseInfo
+                    package: android.hardware.radio
+                    type: RadioResponseInfo
               direction: in
             - name: channelId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: selectResponse
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: iccTransmitApduBasicChannelResponse
           transaction_code_offset: 16
           params:
             - name: info
               type:
                 name: RadioResponseInfo
+                binding:
+                    canonical: android.hardware.radio.RadioResponseInfo
+                    package: android.hardware.radio
+                    type: RadioResponseInfo
               direction: in
             - name: result
               type:
                 name: IccIoResult
+                binding:
+                    canonical: android.hardware.radio.sim.IccIoResult
+                    package: android.hardware.radio.sim
+                    type: IccIoResult
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: iccTransmitApduLogicalChannelResponse
           transaction_code_offset: 17
           params:
             - name: info
               type:
                 name: RadioResponseInfo
+                binding:
+                    canonical: android.hardware.radio.RadioResponseInfo
+                    package: android.hardware.radio
+                    type: RadioResponseInfo
               direction: in
             - name: result
               type:
                 name: IccIoResult
+                binding:
+                    canonical: android.hardware.radio.sim.IccIoResult
+                    package: android.hardware.radio.sim
+                    type: IccIoResult
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: reportStkServiceIsRunningResponse
           transaction_code_offset: 18
           params:
             - name: info
               type:
                 name: RadioResponseInfo
+                binding:
+                    canonical: android.hardware.radio.RadioResponseInfo
+                    package: android.hardware.radio
+                    type: RadioResponseInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: requestIccSimAuthenticationResponse
           transaction_code_offset: 19
           params:
             - name: info
               type:
                 name: RadioResponseInfo
+                binding:
+                    canonical: android.hardware.radio.RadioResponseInfo
+                    package: android.hardware.radio
+                    type: RadioResponseInfo
               direction: in
             - name: result
               type:
                 name: IccIoResult
+                binding:
+                    canonical: android.hardware.radio.sim.IccIoResult
+                    package: android.hardware.radio.sim
+                    type: IccIoResult
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: sendEnvelopeResponse
           transaction_code_offset: 20
           params:
             - name: info
               type:
                 name: RadioResponseInfo
+                binding:
+                    canonical: android.hardware.radio.RadioResponseInfo
+                    package: android.hardware.radio
+                    type: RadioResponseInfo
               direction: in
             - name: commandResponse
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: sendEnvelopeWithStatusResponse
           transaction_code_offset: 21
           params:
             - name: info
               type:
                 name: RadioResponseInfo
+                binding:
+                    canonical: android.hardware.radio.RadioResponseInfo
+                    package: android.hardware.radio
+                    type: RadioResponseInfo
               direction: in
             - name: iccIo
               type:
                 name: IccIoResult
+                binding:
+                    canonical: android.hardware.radio.sim.IccIoResult
+                    package: android.hardware.radio.sim
+                    type: IccIoResult
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: sendTerminalResponseToSimResponse
           transaction_code_offset: 22
           params:
             - name: info
               type:
                 name: RadioResponseInfo
+                binding:
+                    canonical: android.hardware.radio.RadioResponseInfo
+                    package: android.hardware.radio
+                    type: RadioResponseInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setAllowedCarriersResponse
           transaction_code_offset: 23
           params:
             - name: info
               type:
                 name: RadioResponseInfo
+                binding:
+                    canonical: android.hardware.radio.RadioResponseInfo
+                    package: android.hardware.radio
+                    type: RadioResponseInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setCarrierInfoForImsiEncryptionResponse
           transaction_code_offset: 24
           params:
             - name: info
               type:
                 name: RadioResponseInfo
+                binding:
+                    canonical: android.hardware.radio.RadioResponseInfo
+                    package: android.hardware.radio
+                    type: RadioResponseInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setCdmaSubscriptionSourceResponse
           transaction_code_offset: 25
           params:
             - name: info
               type:
                 name: RadioResponseInfo
+                binding:
+                    canonical: android.hardware.radio.RadioResponseInfo
+                    package: android.hardware.radio
+                    type: RadioResponseInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setFacilityLockForAppResponse
           transaction_code_offset: 26
           params:
             - name: info
               type:
                 name: RadioResponseInfo
+                binding:
+                    canonical: android.hardware.radio.RadioResponseInfo
+                    package: android.hardware.radio
+                    type: RadioResponseInfo
               direction: in
             - name: retry
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setSimCardPowerResponse
           transaction_code_offset: 27
           params:
             - name: info
               type:
                 name: RadioResponseInfo
+                binding:
+                    canonical: android.hardware.radio.RadioResponseInfo
+                    package: android.hardware.radio
+                    type: RadioResponseInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setUiccSubscriptionResponse
           transaction_code_offset: 28
           params:
             - name: info
               type:
                 name: RadioResponseInfo
+                binding:
+                    canonical: android.hardware.radio.RadioResponseInfo
+                    package: android.hardware.radio
+                    type: RadioResponseInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: supplyIccPin2ForAppResponse
           transaction_code_offset: 29
           params:
             - name: info
               type:
                 name: RadioResponseInfo
+                binding:
+                    canonical: android.hardware.radio.RadioResponseInfo
+                    package: android.hardware.radio
+                    type: RadioResponseInfo
               direction: in
             - name: remainingRetries
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: supplyIccPinForAppResponse
           transaction_code_offset: 30
           params:
             - name: info
               type:
                 name: RadioResponseInfo
+                binding:
+                    canonical: android.hardware.radio.RadioResponseInfo
+                    package: android.hardware.radio
+                    type: RadioResponseInfo
               direction: in
             - name: remainingRetries
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: supplyIccPuk2ForAppResponse
           transaction_code_offset: 31
           params:
             - name: info
               type:
                 name: RadioResponseInfo
+                binding:
+                    canonical: android.hardware.radio.RadioResponseInfo
+                    package: android.hardware.radio
+                    type: RadioResponseInfo
               direction: in
             - name: remainingRetries
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: supplyIccPukForAppResponse
           transaction_code_offset: 32
           params:
             - name: info
               type:
                 name: RadioResponseInfo
+                binding:
+                    canonical: android.hardware.radio.RadioResponseInfo
+                    package: android.hardware.radio
+                    type: RadioResponseInfo
               direction: in
             - name: remainingRetries
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: supplySimDepersonalizationResponse
           transaction_code_offset: 33
           params:
             - name: info
               type:
                 name: RadioResponseInfo
+                binding:
+                    canonical: android.hardware.radio.RadioResponseInfo
+                    package: android.hardware.radio
+                    type: RadioResponseInfo
               direction: in
             - name: persoType
               type:
                 name: PersoSubstate
+                binding:
+                    canonical: android.hardware.radio.sim.PersoSubstate
+                    package: android.hardware.radio.sim
+                    type: PersoSubstate
               direction: in
             - name: remainingRetries
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: updateSimPhonebookRecordsResponse
           transaction_code_offset: 34
           params:
             - name: info
               type:
                 name: RadioResponseInfo
+                binding:
+                    canonical: android.hardware.radio.RadioResponseInfo
+                    package: android.hardware.radio
+                    type: RadioResponseInfo
               direction: in
             - name: updatedRecordIndex
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: iccCloseLogicalChannelWithSessionInfoResponse
           transaction_code_offset: 35
           params:
             - name: info
               type:
                 name: RadioResponseInfo
+                binding:
+                    canonical: android.hardware.radio.RadioResponseInfo
+                    package: android.hardware.radio
+                    type: RadioResponseInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
 parcelables:
@@ -1136,27 +1798,49 @@ parcelables:
         - name: appType
           type:
             name: int
+            binding:
+                canonical: int
         - name: appState
           type:
             name: int
+            binding:
+                canonical: int
         - name: persoSubstate
           type:
             name: PersoSubstate
+            binding:
+                canonical: android.hardware.radio.sim.PersoSubstate
+                package: android.hardware.radio.sim
+                type: PersoSubstate
         - name: aidPtr
           type:
             name: String
+            binding:
+                canonical: String
         - name: appLabelPtr
           type:
             name: String
+            binding:
+                canonical: String
         - name: pin1Replaced
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: pin1
           type:
             name: PinState
+            binding:
+                canonical: android.hardware.radio.sim.PinState
+                package: android.hardware.radio.sim
+                type: PinState
         - name: pin2
           type:
             name: PinState
+            binding:
+                canonical: android.hardware.radio.sim.PinState
+                package: android.hardware.radio.sim
+                type: PinState
       constants:
         - name: APP_STATE_UNKNOWN
           type: int
@@ -1202,37 +1886,67 @@ parcelables:
         - name: cardState
           type:
             name: int
+            binding:
+                canonical: int
         - name: universalPinState
           type:
             name: PinState
+            binding:
+                canonical: android.hardware.radio.sim.PinState
+                package: android.hardware.radio.sim
+                type: PinState
         - name: gsmUmtsSubscriptionAppIndex
           type:
             name: int
+            binding:
+                canonical: int
         - name: cdmaSubscriptionAppIndex
           type:
             name: int
+            binding:
+                canonical: int
         - name: imsSubscriptionAppIndex
           type:
             name: int
+            binding:
+                canonical: int
         - name: applications
           type:
             name: AppStatus
+            binding:
+                canonical: android.hardware.radio.sim.AppStatus
+                package: android.hardware.radio.sim
+                type: AppStatus
             is_array: true
         - name: atr
           type:
             name: String
+            binding:
+                canonical: String
         - name: iccid
           type:
             name: String
+            binding:
+                canonical: String
         - name: eid
           type:
             name: String
+            binding:
+                canonical: String
         - name: slotMap
           type:
             name: SlotPortMapping
+            binding:
+                canonical: android.hardware.radio.config.SlotPortMapping
+                package: android.hardware.radio.config
+                type: SlotPortMapping
         - name: supportedMepMode
           type:
             name: MultipleEnabledProfilesMode
+            binding:
+                canonical: android.hardware.radio.config.MultipleEnabledProfilesMode
+                package: android.hardware.radio.config
+                type: MultipleEnabledProfilesMode
           default_value: MultipleEnabledProfilesMode.NONE
       constants:
         - name: STATE_ABSENT
@@ -1255,15 +1969,23 @@ parcelables:
         - name: mcc
           type:
             name: String
+            binding:
+                canonical: String
         - name: mnc
           type:
             name: String
+            binding:
+                canonical: String
         - name: matchType
           type:
             name: int
+            binding:
+                canonical: int
         - name: matchData
           type:
             name: String
+            binding:
+                canonical: String
       constants:
         - name: MATCH_TYPE_ALL
           type: int
@@ -1288,44 +2010,66 @@ parcelables:
         - name: mcc
           type:
             name: String
+            binding:
+                canonical: String
         - name: mnc
           type:
             name: String
+            binding:
+                canonical: String
         - name: spn
           type:
             name: String
+            binding:
+                canonical: String
           annotations:
             - nullable
         - name: gid1
           type:
             name: String
+            binding:
+                canonical: String
           annotations:
             - nullable
         - name: gid2
           type:
             name: String
+            binding:
+                canonical: String
           annotations:
             - nullable
         - name: imsiPrefix
           type:
             name: String
+            binding:
+                canonical: String
           annotations:
             - nullable
         - name: ehplmn
           type:
             name: List
+            binding:
+                canonical: List
             type_args:
                 - name: Plmn
+                  binding:
+                    canonical: android.hardware.radio.sim.Plmn
+                    package: android.hardware.radio.sim
+                    type: Plmn
           annotations:
             - nullable
         - name: iccid
           type:
             name: String
+            binding:
+                canonical: String
           annotations:
             - nullable
         - name: impi
           type:
             name: String
+            binding:
+                canonical: String
           annotations:
             - nullable
       annotations:
@@ -1336,25 +2080,47 @@ parcelables:
         - name: allowedCarriers
           type:
             name: Carrier
+            binding:
+                canonical: android.hardware.radio.sim.Carrier
+                package: android.hardware.radio.sim
+                type: Carrier
             is_array: true
         - name: excludedCarriers
           type:
             name: Carrier
+            binding:
+                canonical: android.hardware.radio.sim.Carrier
+                package: android.hardware.radio.sim
+                type: Carrier
             is_array: true
         - name: allowedCarriersPrioritized
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: status
           type:
             name: CarrierRestrictionStatus
+            binding:
+                canonical: android.hardware.radio.sim.CarrierRestrictions.CarrierRestrictionStatus
+                package: android.hardware.radio.sim
+                type: CarrierRestrictions.CarrierRestrictionStatus
         - name: allowedCarrierInfoList
           type:
             name: CarrierInfo
+            binding:
+                canonical: android.hardware.radio.sim.CarrierInfo
+                package: android.hardware.radio.sim
+                type: CarrierInfo
             is_array: true
           default_value: '{}'
         - name: excludedCarrierInfoList
           type:
             name: CarrierInfo
+            binding:
+                canonical: android.hardware.radio.sim.CarrierInfo
+                package: android.hardware.radio.sim
+                type: CarrierInfo
             is_array: true
           default_value: '{}'
       nested_types:
@@ -1367,30 +2133,48 @@ parcelables:
         - name: command
           type:
             name: int
+            binding:
+                canonical: int
         - name: fileId
           type:
             name: int
+            binding:
+                canonical: int
         - name: path
           type:
             name: String
+            binding:
+                canonical: String
         - name: p1
           type:
             name: int
+            binding:
+                canonical: int
         - name: p2
           type:
             name: int
+            binding:
+                canonical: int
         - name: p3
           type:
             name: int
+            binding:
+                canonical: int
         - name: data
           type:
             name: String
+            binding:
+                canonical: String
         - name: pin2
           type:
             name: String
+            binding:
+                canonical: String
         - name: aid
           type:
             name: String
+            binding:
+                canonical: String
       annotations:
         - VintfStability
         - JavaDerive
@@ -1399,12 +2183,18 @@ parcelables:
         - name: sw1
           type:
             name: int
+            binding:
+                canonical: int
         - name: sw2
           type:
             name: int
+            binding:
+                canonical: int
         - name: simResponse
           type:
             name: String
+            binding:
+                canonical: String
       annotations:
         - VintfStability
         - JavaDerive
@@ -1413,22 +2203,34 @@ parcelables:
         - name: mcc
           type:
             name: String
+            binding:
+                canonical: String
         - name: mnc
           type:
             name: String
+            binding:
+                canonical: String
         - name: carrierKey
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: keyIdentifier
           type:
             name: String
+            binding:
+                canonical: String
         - name: expirationTime
           type:
             name: long
+            binding:
+                canonical: long
         - name: keyType
           type:
             name: byte
+            binding:
+                canonical: byte
       constants:
         - name: PUBLIC_KEY_TYPE_EPDG
           type: byte
@@ -1444,33 +2246,53 @@ parcelables:
         - name: maxAdnRecords
           type:
             name: int
+            binding:
+                canonical: int
         - name: usedAdnRecords
           type:
             name: int
+            binding:
+                canonical: int
         - name: maxEmailRecords
           type:
             name: int
+            binding:
+                canonical: int
         - name: usedEmailRecords
           type:
             name: int
+            binding:
+                canonical: int
         - name: maxAdditionalNumberRecords
           type:
             name: int
+            binding:
+                canonical: int
         - name: usedAdditionalNumberRecords
           type:
             name: int
+            binding:
+                canonical: int
         - name: maxNameLen
           type:
             name: int
+            binding:
+                canonical: int
         - name: maxNumberLen
           type:
             name: int
+            binding:
+                canonical: int
         - name: maxEmailLen
           type:
             name: int
+            binding:
+                canonical: int
         - name: maxAdditionalNumberLen
           type:
             name: int
+            binding:
+                canonical: int
       annotations:
         - VintfStability
         - JavaDerive
@@ -1479,19 +2301,29 @@ parcelables:
         - name: recordId
           type:
             name: int
+            binding:
+                canonical: int
         - name: name
           type:
             name: String
+            binding:
+                canonical: String
         - name: number
           type:
             name: String
+            binding:
+                canonical: String
         - name: emails
           type:
             name: String
+            binding:
+                canonical: String
             is_array: true
         - name: additionalNumbers
           type:
             name: String
+            binding:
+                canonical: String
             is_array: true
       annotations:
         - VintfStability
@@ -1501,9 +2333,13 @@ parcelables:
         - name: mcc
           type:
             name: String
+            binding:
+                canonical: String
         - name: mnc
           type:
             name: String
+            binding:
+                canonical: String
       annotations:
         - VintfStability
         - JavaDerive
@@ -1512,15 +2348,23 @@ parcelables:
         - name: slot
           type:
             name: int
+            binding:
+                canonical: int
         - name: appIndex
           type:
             name: int
+            binding:
+                canonical: int
         - name: subType
           type:
             name: int
+            binding:
+                canonical: int
         - name: actStatus
           type:
             name: int
+            binding:
+                canonical: int
       constants:
         - name: SUBSCRIPTION_TYPE_1
           type: int
@@ -1545,9 +2389,13 @@ parcelables:
         - name: sessionId
           type:
             name: int
+            binding:
+                canonical: int
         - name: isEs10
           type:
             name: boolean
+            binding:
+                canonical: boolean
           default_value: "false"
       annotations:
         - VintfStability
@@ -1557,27 +2405,43 @@ parcelables:
         - name: sessionId
           type:
             name: int
+            binding:
+                canonical: int
         - name: cla
           type:
             name: int
+            binding:
+                canonical: int
         - name: instruction
           type:
             name: int
+            binding:
+                canonical: int
         - name: p1
           type:
             name: int
+            binding:
+                canonical: int
         - name: p2
           type:
             name: int
+            binding:
+                canonical: int
         - name: p3
           type:
             name: int
+            binding:
+                canonical: int
         - name: data
           type:
             name: String
+            binding:
+                canonical: String
         - name: isEs10
           type:
             name: boolean
+            binding:
+                canonical: boolean
           default_value: "false"
       annotations:
         - VintfStability
@@ -1587,12 +2451,18 @@ parcelables:
         - name: type
           type:
             name: int
+            binding:
+                canonical: int
         - name: efId
           type:
             name: int
+            binding:
+                canonical: int
         - name: aid
           type:
             name: String
+            binding:
+                canonical: String
       constants:
         - name: TYPE_SIM_FILE_UPDATE
           type: int

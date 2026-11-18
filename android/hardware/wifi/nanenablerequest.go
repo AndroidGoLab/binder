@@ -1,6 +1,7 @@
 package wifi
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -16,6 +17,7 @@ type NanEnableRequest struct {
 var _ parcel.Parcelable = (*NanEnableRequest)(nil)
 
 func (s *NanEnableRequest) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -29,11 +31,11 @@ func (s *NanEnableRequest) MarshalParcel(
 	}
 	p.WritePaddedByte(s.HopCountMax)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.ConfigParams.MarshalParcel(p); _err != nil {
+	if _err := s.ConfigParams.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.DebugConfigs.MarshalParcel(p); _err != nil {
+	if _err := s.DebugConfigs.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 

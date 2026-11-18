@@ -1,6 +1,7 @@
 package supplicant
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type QosPolicyScsRequestStatus struct {
 var _ parcel.Parcelable = (*QosPolicyScsRequestStatus)(nil)
 
 func (s *QosPolicyScsRequestStatus) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

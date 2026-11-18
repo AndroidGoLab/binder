@@ -97,6 +97,36 @@ func ValidateNativeGoFlags(flags string) error {
 	return nil
 }
 
+// splitGoFlags matches Go's cmd/internal/quoted.Split grammar for GOFLAGS.
+//
+// Example: '-tags=one two' is one field, with no shell escape processing.
+func splitGoFlags(flags string) ([]string, error) {
+	const fieldSpace = " \t\n\r"
+	var fields []string
+	for {
+		flags = strings.TrimLeft(flags, fieldSpace)
+		if flags == "" {
+			return fields, nil
+		}
+		switch quote := flags[0]; quote {
+		case '\'', '"':
+			end := strings.IndexByte(flags[1:], quote)
+			if end < 0 {
+				return nil, fmt.Errorf("unterminated %c string", quote)
+			}
+			fields = append(fields, flags[1:end+1])
+			flags = flags[end+2:]
+		default:
+			end := strings.IndexAny(flags, fieldSpace)
+			if end < 0 {
+				return append(fields, flags), nil
+			}
+			fields = append(fields, flags[:end])
+			flags = flags[end:]
+		}
+	}
+}
+
 // ValidateNativeModuleContext binds active metadata to the actual retained module.
 // Active workspace needs its real isolated mapping; it is not forced off silently.
 // Missing/inactive/mismatched module fails before project compilation.

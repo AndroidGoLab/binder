@@ -13,9 +13,15 @@ interfaces:
             - name: callbacks
               type:
                 name: IRecommendationServiceCallbacks
+                binding:
+                    canonical: android.printservice.recommendation.IRecommendationServiceCallbacks
+                    package: android.printservice.recommendation
+                    type: IRecommendationServiceCallbacks
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IRecommendationServiceCallbacks
       descriptor: android.printservice.recommendation.IRecommendationServiceCallbacks
       oneway: true
@@ -26,11 +32,19 @@ interfaces:
             - name: recommendations
               type:
                 name: List
+                binding:
+                    canonical: List
                 type_args:
                     - name: RecommendationInfo
+                      binding:
+                        canonical: android.printservice.recommendation.RecommendationInfo
+                        package: android.printservice.recommendation
+                        type: RecommendationInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IRecommendationsChangeListener
       descriptor: android.printservice.recommendation.IRecommendationsChangeListener
       oneway: true
@@ -39,6 +53,8 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: void
+            binding:
+                canonical: void
 parcelables:
     - name: RecommendationInfo
       java_wire_format:

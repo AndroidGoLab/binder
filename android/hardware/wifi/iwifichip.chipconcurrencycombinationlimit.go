@@ -1,6 +1,7 @@
 package wifi
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type IWifiChipChipConcurrencyCombinationLimit struct {
 var _ parcel.Parcelable = (*IWifiChipChipConcurrencyCombinationLimit)(nil)
 
 func (s *IWifiChipChipConcurrencyCombinationLimit) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

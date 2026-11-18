@@ -1,6 +1,7 @@
 package smartspace
 
 import (
+	"context"
 	content "github.com/AndroidGoLab/binder/android/content"
 	os "github.com/AndroidGoLab/binder/android/os"
 	widget "github.com/AndroidGoLab/binder/android/widget"
@@ -27,6 +28,7 @@ type SmartspaceTarget struct {
 var _ parcel.Parcelable = (*SmartspaceTarget)(nil)
 
 func (s *SmartspaceTarget) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteString16(s.SmartspaceTargetId)
@@ -43,7 +45,7 @@ func (s *SmartspaceTarget) MarshalParcel(
 	p.WriteString16(s.SourceNotificationKey)
 	if s.ComponentName != nil {
 		p.WriteInt32(1)
-		if _err := s.ComponentName.MarshalParcel(p); _err != nil {
+		if _err := s.ComponentName.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {
@@ -51,7 +53,7 @@ func (s *SmartspaceTarget) MarshalParcel(
 	}
 	if s.UserHandle != nil {
 		p.WriteInt32(1)
-		if _err := s.UserHandle.MarshalParcel(p); _err != nil {
+		if _err := s.UserHandle.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {
@@ -63,7 +65,7 @@ func (s *SmartspaceTarget) MarshalParcel(
 	p.WriteInt32(0) // null TemplateData
 	if s.RemoteViews != nil {
 		p.WriteInt32(1)
-		if _err := s.RemoteViews.MarshalParcel(p); _err != nil {
+		if _err := s.RemoteViews.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {

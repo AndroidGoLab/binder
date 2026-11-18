@@ -1,6 +1,7 @@
 package search
 
 import (
+	"context"
 	appwidget "github.com/AndroidGoLab/binder/android/appwidget"
 	pm "github.com/AndroidGoLab/binder/android/content/pm"
 	"github.com/AndroidGoLab/binder/parcel"
@@ -23,6 +24,7 @@ type SearchTarget struct {
 var _ parcel.Parcelable = (*SearchTarget)(nil)
 
 func (s *SearchTarget) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.ResultType)
@@ -36,7 +38,7 @@ func (s *SearchTarget) MarshalParcel(
 	p.WriteInt32(0) // null SearchAction
 	if s.ShortcutInfo != nil {
 		p.WriteInt32(1)
-		if _err := s.ShortcutInfo.MarshalParcel(p); _err != nil {
+		if _err := s.ShortcutInfo.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {
@@ -44,7 +46,7 @@ func (s *SearchTarget) MarshalParcel(
 	}
 	if s.AppWidgetProviderInfo != nil {
 		p.WriteInt32(1)
-		if _err := s.AppWidgetProviderInfo.MarshalParcel(p); _err != nil {
+		if _err := s.AppWidgetProviderInfo.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {

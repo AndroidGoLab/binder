@@ -1,6 +1,7 @@
 package bluetooth
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -14,13 +15,12 @@ type SystemServiceMessageRegisterAdapterReply struct {
 var _ parcel.Parcelable = (*SystemServiceMessageRegisterAdapterReply)(nil)
 
 func (s *SystemServiceMessageRegisterAdapterReply) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
-	if s.Value == nil {
-		p.WriteNullStrongBinder()
-	} else {
-		p.WriteStrongBinder(s.Value.Handle())
+	if _err := binder.WriteBinderToParcel(ctx, p, s.Value, nil); _err != nil {
+		return _err
 	}
 
 	parcel.WriteParcelableFooter(p, _headerPos)
@@ -40,13 +40,11 @@ func (s *SystemServiceMessageRegisterAdapterReply) UnmarshalParcel(
 		return nil
 	}
 
-	_valueHandle, _err := p.ReadStrongBinder()
+	_valueBinder, _err := binder.ReadBinderFromParcel(p, nil, binder.CallerIdentity{})
 	if _err != nil {
 		return _err
 	}
-	if _valueHandle != 0 {
-		s.Value = binder.NewProxyBinder(nil, binder.CallerIdentity{}, _valueHandle)
-	}
+	s.Value = _valueBinder
 
 	parcel.SkipToParcelableEnd(p, _endPos)
 	return nil

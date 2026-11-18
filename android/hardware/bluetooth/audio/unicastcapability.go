@@ -1,6 +1,7 @@
 package audio
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -17,6 +18,7 @@ type UnicastCapability struct {
 var _ parcel.Parcelable = (*UnicastCapability)(nil)
 
 func (s *UnicastCapability) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -25,7 +27,7 @@ func (s *UnicastCapability) MarshalParcel(
 	p.WriteInt32(s.DeviceCount)
 	p.WriteInt32(s.ChannelCountPerDevice)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.LeAudioCodecCapabilities.MarshalParcel(p); _err != nil {
+	if _err := s.LeAudioCodecCapabilities.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 

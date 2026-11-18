@@ -10,10 +10,14 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: getOtherDeviceIds
           transaction_code_offset: 1
           return_type:
             name: int
+            binding:
+                canonical: int
             is_array: true
         - name: getDeviceIdForOccupantZone
           transaction_code_offset: 2
@@ -21,29 +25,49 @@ interfaces:
             - name: zoneId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: getOccupantZonesForDevice
           transaction_code_offset: 3
           params:
             - name: androidDeviceId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: OccupantZoneInfo
+            binding:
+                canonical: android.hardware.automotive.ivn.OccupantZoneInfo
+                package: android.hardware.automotive.ivn
+                type: OccupantZoneInfo
             is_array: true
         - name: getMyEndpointInfo
           transaction_code_offset: 4
           return_type:
             name: EndpointInfo
+            binding:
+                canonical: android.hardware.automotive.ivn.EndpointInfo
+                package: android.hardware.automotive.ivn
+                type: EndpointInfo
         - name: getEndpointInfoForDevice
           transaction_code_offset: 5
           params:
             - name: androidDeviceId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: EndpointInfo
+            binding:
+                canonical: android.hardware.automotive.ivn.EndpointInfo
+                package: android.hardware.automotive.ivn
+                type: EndpointInfo
       annotations:
         - VintfStability
 parcelables:
@@ -52,15 +76,27 @@ parcelables:
         - name: connectProtocol
           type:
             name: ConnectProtocol
+            binding:
+                canonical: android.hardware.automotive.ivn.ConnectProtocol
+                package: android.hardware.automotive.ivn
+                type: ConnectProtocol
         - name: ipAddress
           type:
             name: String
+            binding:
+                canonical: String
         - name: portNumber
           type:
             name: int
+            binding:
+                canonical: int
         - name: hardwareId
           type:
             name: HardwareIdentifiers
+            binding:
+                canonical: android.hardware.automotive.ivn.HardwareIdentifiers
+                package: android.hardware.automotive.ivn
+                type: HardwareIdentifiers
       annotations:
         - JavaDerive
         - VintfStability
@@ -69,31 +105,43 @@ parcelables:
         - name: brandName
           type:
             name: String
+            binding:
+                canonical: String
           annotations:
             - nullable
         - name: deviceName
           type:
             name: String
+            binding:
+                canonical: String
           annotations:
             - nullable
         - name: productName
           type:
             name: String
+            binding:
+                canonical: String
           annotations:
             - nullable
         - name: manufacturerName
           type:
             name: String
+            binding:
+                canonical: String
           annotations:
             - nullable
         - name: modelName
           type:
             name: String
+            binding:
+                canonical: String
           annotations:
             - nullable
         - name: serialNumber
           type:
             name: String
+            binding:
+                canonical: String
           annotations:
             - nullable
       annotations:
@@ -104,12 +152,20 @@ parcelables:
         - name: zoneId
           type:
             name: int
+            binding:
+                canonical: int
         - name: occupantType
           type:
             name: OccupantType
+            binding:
+                canonical: android.hardware.automotive.ivn.OccupantType
+                package: android.hardware.automotive.ivn
+                type: OccupantType
         - name: seat
           type:
             name: int
+            binding:
+                canonical: int
       annotations:
         - JavaDerive
         - VintfStability

@@ -1,6 +1,7 @@
 package app
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -12,6 +13,7 @@ type ActivityManagerPendingIntentInfo struct {
 var _ parcel.Parcelable = (*ActivityManagerPendingIntentInfo)(nil)
 
 func (s *ActivityManagerPendingIntentInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

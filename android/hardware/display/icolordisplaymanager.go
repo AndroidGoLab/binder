@@ -139,6 +139,7 @@ func (p *ColorDisplayManagerProxy) IsDeviceColorManaged(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -185,6 +186,7 @@ func (p *ColorDisplayManagerProxy) SetSaturationLevel(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -236,6 +238,7 @@ func (p *ColorDisplayManagerProxy) SetAppSaturationLevel(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -266,6 +269,7 @@ func (p *ColorDisplayManagerProxy) IsSaturationActivated(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -296,6 +300,7 @@ func (p *ColorDisplayManagerProxy) GetTransformCapabilities(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -326,6 +331,7 @@ func (p *ColorDisplayManagerProxy) IsNightDisplayActivated(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -372,6 +378,7 @@ func (p *ColorDisplayManagerProxy) SetNightDisplayActivated(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -402,6 +409,7 @@ func (p *ColorDisplayManagerProxy) GetNightDisplayColorTemperature(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -448,6 +456,7 @@ func (p *ColorDisplayManagerProxy) SetNightDisplayColorTemperature(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -478,6 +487,7 @@ func (p *ColorDisplayManagerProxy) GetNightDisplayAutoMode(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -508,6 +518,7 @@ func (p *ColorDisplayManagerProxy) GetNightDisplayAutoModeRaw(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -554,6 +565,7 @@ func (p *ColorDisplayManagerProxy) SetNightDisplayAutoMode(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -589,6 +601,7 @@ func (p *ColorDisplayManagerProxy) GetNightDisplayCustomStartTime(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -606,7 +619,7 @@ func (p *ColorDisplayManagerProxy) SetNightDisplayCustomStartTime(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := time.MarshalParcel(_data); _err != nil {
+		if _err := time.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -615,7 +628,7 @@ func (p *ColorDisplayManagerProxy) SetNightDisplayCustomStartTime(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := time.MarshalParcel(_data); _err != nil {
+				if _err := time.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -641,6 +654,7 @@ func (p *ColorDisplayManagerProxy) SetNightDisplayCustomStartTime(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -676,6 +690,7 @@ func (p *ColorDisplayManagerProxy) GetNightDisplayCustomEndTime(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -693,7 +708,7 @@ func (p *ColorDisplayManagerProxy) SetNightDisplayCustomEndTime(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := time.MarshalParcel(_data); _err != nil {
+		if _err := time.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -702,7 +717,7 @@ func (p *ColorDisplayManagerProxy) SetNightDisplayCustomEndTime(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := time.MarshalParcel(_data); _err != nil {
+				if _err := time.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -728,6 +743,7 @@ func (p *ColorDisplayManagerProxy) SetNightDisplayCustomEndTime(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -758,6 +774,7 @@ func (p *ColorDisplayManagerProxy) GetColorMode(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -829,6 +846,7 @@ func (p *ColorDisplayManagerProxy) IsDisplayWhiteBalanceEnabled(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -875,6 +893,7 @@ func (p *ColorDisplayManagerProxy) SetDisplayWhiteBalanceEnabled(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -905,6 +924,7 @@ func (p *ColorDisplayManagerProxy) IsReduceBrightColorsActivated(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -951,6 +971,7 @@ func (p *ColorDisplayManagerProxy) SetReduceBrightColorsActivated(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -981,6 +1002,7 @@ func (p *ColorDisplayManagerProxy) GetReduceBrightColorsStrength(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1027,6 +1049,7 @@ func (p *ColorDisplayManagerProxy) SetReduceBrightColorsStrength(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1057,6 +1080,7 @@ func (p *ColorDisplayManagerProxy) GetReduceBrightColorsOffsetFactor(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1236,7 +1260,7 @@ func (s *ColorDisplayManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -1271,7 +1295,7 @@ func (s *ColorDisplayManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil

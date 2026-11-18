@@ -1,6 +1,7 @@
 package remoteaccess
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type ApState struct {
 var _ parcel.Parcelable = (*ApState)(nil)
 
 func (s *ApState) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

@@ -1,6 +1,7 @@
 package print
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type PrintAttributes struct {
 var _ parcel.Parcelable = (*PrintAttributes)(nil)
 
 func (s *PrintAttributes) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(-1) // null MediaSize

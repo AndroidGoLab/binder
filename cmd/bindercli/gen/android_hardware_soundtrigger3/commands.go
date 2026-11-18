@@ -40,6 +40,7 @@ func newCmdAndroidHardwareSoundtrigger3ISoundTriggerHw() *cobra.Command {
 	cmd.AddCommand(newCmdAndroidHardwareSoundtrigger3ISoundTriggerHw_LoadSoundModel())
 	cmd.AddCommand(newCmdAndroidHardwareSoundtrigger3ISoundTriggerHw_LoadPhraseSoundModel())
 	cmd.AddCommand(newCmdAndroidHardwareSoundtrigger3ISoundTriggerHw_UnloadSoundModel())
+	cmd.AddCommand(newCmdAndroidHardwareSoundtrigger3ISoundTriggerHw_StartRecognition())
 	cmd.AddCommand(newCmdAndroidHardwareSoundtrigger3ISoundTriggerHw_StopRecognition())
 	cmd.AddCommand(newCmdAndroidHardwareSoundtrigger3ISoundTriggerHw_ForceRecognitionEvent())
 	cmd.AddCommand(newCmdAndroidHardwareSoundtrigger3ISoundTriggerHw_QueryParameter())
@@ -339,6 +340,90 @@ func newCmdAndroidHardwareSoundtrigger3ISoundTriggerHw_UnloadSoundModel() *cobra
 	return cmd
 }
 
+func newCmdAndroidHardwareSoundtrigger3ISoundTriggerHw_StartRecognition() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "start-recognition",
+		Short: "Call StartRecognition(modelHandle int32, deviceHandle int32, ioHandle int32, config RecognitionConfig)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.hardware.soundtrigger3.ISoundTriggerHw")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := soundtrigger3.NewSoundTriggerHwProxy(svc)
+
+			flagModelHandle, err := cmd.Flags().GetInt32("modelHandle")
+			if err != nil {
+				return fmt.Errorf("reading flag modelHandle: %w", err)
+			}
+
+			flagDeviceHandle, err := cmd.Flags().GetInt32("deviceHandle")
+			if err != nil {
+				return fmt.Errorf("reading flag deviceHandle: %w", err)
+			}
+
+			flagIoHandle, err := cmd.Flags().GetInt32("ioHandle")
+			if err != nil {
+				return fmt.Errorf("reading flag ioHandle: %w", err)
+			}
+
+			var flagConfig soundtrigger.RecognitionConfig
+			flagConfig.CaptureRequested, _ = cmd.Flags().GetBool("config-capture-requested")
+			if _config_phrase_recognition_extras, _ := cmd.Flags().GetString("config-phrase-recognition-extras"); _config_phrase_recognition_extras != "" {
+				if _err := json.Unmarshal([]byte(_config_phrase_recognition_extras), &flagConfig.PhraseRecognitionExtras); _err != nil {
+					return fmt.Errorf("invalid JSON for config-phrase-recognition-extras: %w", _err)
+				}
+			}
+			flagConfig.AudioCapabilities, _ = cmd.Flags().GetInt32("config-audio-capabilities")
+			if _config_data, _ := cmd.Flags().GetString("config-data"); _config_data != "" {
+				_decoded, _err := hex.DecodeString(_config_data)
+				if _err != nil {
+					return fmt.Errorf("invalid hex for config-data: %w", _err)
+				}
+				flagConfig.Data = _decoded
+			}
+
+			err = svcProxy.StartRecognition(ctx, flagModelHandle, flagDeviceHandle, flagIoHandle, flagConfig)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("modelHandle", 0, "modelHandle (int32)")
+	_ = cmd.MarkFlagRequired("modelHandle")
+	cmd.Flags().Int32("deviceHandle", 0, "deviceHandle (int32)")
+	_ = cmd.MarkFlagRequired("deviceHandle")
+	cmd.Flags().Int32("ioHandle", 0, "ioHandle (int32)")
+	_ = cmd.MarkFlagRequired("ioHandle")
+	cmd.Flags().Bool("config-capture-requested", false, "config.CaptureRequested (bool)")
+	cmd.Flags().String("config-phrase-recognition-extras", "", "config.PhraseRecognitionExtras (JSON)")
+	cmd.Flags().Int32("config-audio-capabilities", 0, "config.AudioCapabilities (int32)")
+	cmd.Flags().String("config-data", "", "config.Data (hex bytes)")
+
+	return cmd
+}
+
 func newCmdAndroidHardwareSoundtrigger3ISoundTriggerHw_StopRecognition() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "stop-recognition",
@@ -628,6 +713,7 @@ func newCmdAndroidHardwareSoundtrigger3ISoundTriggerHwCallback() *cobra.Command 
 
 	cmd.AddCommand(newCmdAndroidHardwareSoundtrigger3ISoundTriggerHwCallback_ModelUnloaded())
 	cmd.AddCommand(newCmdAndroidHardwareSoundtrigger3ISoundTriggerHwCallback_PhraseRecognitionCallback())
+	cmd.AddCommand(newCmdAndroidHardwareSoundtrigger3ISoundTriggerHwCallback_RecognitionCallback())
 
 	return cmd
 }
@@ -807,6 +893,146 @@ func newCmdAndroidHardwareSoundtrigger3ISoundTriggerHwCallback_PhraseRecognition
 	cmd.Flags().String("event-common-data", "", "event-common.Data (hex bytes)")
 	cmd.Flags().Bool("event-common-recognition-still-active", false, "event-common.RecognitionStillActive (bool)")
 	cmd.Flags().String("event-phrase-extras", "", "event.PhraseExtras (JSON)")
+
+	return cmd
+}
+
+func newCmdAndroidHardwareSoundtrigger3ISoundTriggerHwCallback_RecognitionCallback() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "recognition-callback",
+		Short: "Call RecognitionCallback(model int32, event RecognitionEvent)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.hardware.soundtrigger3.ISoundTriggerHwCallback")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := soundtrigger3.NewSoundTriggerHwCallbackProxy(svc)
+
+			flagModel, err := cmd.Flags().GetInt32("model")
+			if err != nil {
+				return fmt.Errorf("reading flag model: %w", err)
+			}
+
+			var flagEvent soundtrigger.RecognitionEvent
+			_event_status, _ := cmd.Flags().GetInt32("event-status")
+			flagEvent.Status = soundtrigger.RecognitionStatus(_event_status)
+			_event_type, _ := cmd.Flags().GetInt32("event-type")
+			flagEvent.Type = soundtrigger.SoundModelType(_event_type)
+			flagEvent.CaptureAvailable, _ = cmd.Flags().GetBool("event-capture-available")
+			flagEvent.CaptureDelayMs, _ = cmd.Flags().GetInt32("event-capture-delay-ms")
+			flagEvent.CapturePreambleMs, _ = cmd.Flags().GetInt32("event-capture-preamble-ms")
+			flagEvent.TriggerInData, _ = cmd.Flags().GetBool("event-trigger-in-data")
+			flagEvent.AudioConfig.Base.SampleRate, _ = cmd.Flags().GetInt32("event-audio-config-base-sample-rate")
+			_event_audio_config_base_channel_mask_tag, _ := cmd.Flags().GetInt32("event-audio-config-base-channel-mask-tag")
+			flagEvent.AudioConfig.Base.ChannelMask.Tag = common.AudioChannelLayoutTag(_event_audio_config_base_channel_mask_tag)
+			flagEvent.AudioConfig.Base.ChannelMask.None, _ = cmd.Flags().GetInt32("event-audio-config-base-channel-mask-none")
+			flagEvent.AudioConfig.Base.ChannelMask.Invalid, _ = cmd.Flags().GetInt32("event-audio-config-base-channel-mask-invalid")
+			flagEvent.AudioConfig.Base.ChannelMask.IndexMask, _ = cmd.Flags().GetInt32("event-audio-config-base-channel-mask-index-mask")
+			flagEvent.AudioConfig.Base.ChannelMask.LayoutMask, _ = cmd.Flags().GetInt32("event-audio-config-base-channel-mask-layout-mask")
+			flagEvent.AudioConfig.Base.ChannelMask.VoiceMask, _ = cmd.Flags().GetInt32("event-audio-config-base-channel-mask-voice-mask")
+			_event_audio_config_base_format_type, _ := cmd.Flags().GetInt32("event-audio-config-base-format-type")
+			flagEvent.AudioConfig.Base.Format.Type = common.AudioFormatType(_event_audio_config_base_format_type)
+			_event_audio_config_base_format_pcm, _ := cmd.Flags().GetInt32("event-audio-config-base-format-pcm")
+			flagEvent.AudioConfig.Base.Format.Pcm = common.PcmType(_event_audio_config_base_format_pcm)
+			flagEvent.AudioConfig.Base.Format.Encoding, _ = cmd.Flags().GetString("event-audio-config-base-format-encoding")
+			flagEvent.AudioConfig.OffloadInfo.Base.SampleRate, _ = cmd.Flags().GetInt32("event-audio-config-offload-info-base-sample-rate")
+			if _event_audio_config_offload_info_base_channel_mask, _ := cmd.Flags().GetString("event-audio-config-offload-info-base-channel-mask"); _event_audio_config_offload_info_base_channel_mask != "" {
+				if _err := json.Unmarshal([]byte(_event_audio_config_offload_info_base_channel_mask), &flagEvent.AudioConfig.OffloadInfo.Base.ChannelMask); _err != nil {
+					return fmt.Errorf("invalid JSON for event-audio-config-offload-info-base-channel-mask: %w", _err)
+				}
+			}
+			if _event_audio_config_offload_info_base_format, _ := cmd.Flags().GetString("event-audio-config-offload-info-base-format"); _event_audio_config_offload_info_base_format != "" {
+				if _err := json.Unmarshal([]byte(_event_audio_config_offload_info_base_format), &flagEvent.AudioConfig.OffloadInfo.Base.Format); _err != nil {
+					return fmt.Errorf("invalid JSON for event-audio-config-offload-info-base-format: %w", _err)
+				}
+			}
+			_event_audio_config_offload_info_stream_type, _ := cmd.Flags().GetInt32("event-audio-config-offload-info-stream-type")
+			flagEvent.AudioConfig.OffloadInfo.StreamType = common.AudioStreamType(_event_audio_config_offload_info_stream_type)
+			flagEvent.AudioConfig.OffloadInfo.BitRatePerSecond, _ = cmd.Flags().GetInt32("event-audio-config-offload-info-bit-rate-per-second")
+			flagEvent.AudioConfig.OffloadInfo.DurationUs, _ = cmd.Flags().GetInt64("event-audio-config-offload-info-duration-us")
+			flagEvent.AudioConfig.OffloadInfo.HasVideo, _ = cmd.Flags().GetBool("event-audio-config-offload-info-has-video")
+			flagEvent.AudioConfig.OffloadInfo.IsStreaming, _ = cmd.Flags().GetBool("event-audio-config-offload-info-is-streaming")
+			flagEvent.AudioConfig.OffloadInfo.BitWidth, _ = cmd.Flags().GetInt32("event-audio-config-offload-info-bit-width")
+			flagEvent.AudioConfig.OffloadInfo.OffloadBufferSize, _ = cmd.Flags().GetInt32("event-audio-config-offload-info-offload-buffer-size")
+			_event_audio_config_offload_info_usage, _ := cmd.Flags().GetInt32("event-audio-config-offload-info-usage")
+			flagEvent.AudioConfig.OffloadInfo.Usage = common.AudioUsage(_event_audio_config_offload_info_usage)
+			_event_audio_config_offload_info_encapsulation_mode, _ := cmd.Flags().GetInt32("event-audio-config-offload-info-encapsulation-mode")
+			flagEvent.AudioConfig.OffloadInfo.EncapsulationMode = common.AudioEncapsulationMode(_event_audio_config_offload_info_encapsulation_mode)
+			flagEvent.AudioConfig.OffloadInfo.ContentId, _ = cmd.Flags().GetInt32("event-audio-config-offload-info-content-id")
+			flagEvent.AudioConfig.OffloadInfo.SyncId, _ = cmd.Flags().GetInt32("event-audio-config-offload-info-sync-id")
+			flagEvent.AudioConfig.FrameCount, _ = cmd.Flags().GetInt64("event-audio-config-frame-count")
+			if _event_data, _ := cmd.Flags().GetString("event-data"); _event_data != "" {
+				_decoded, _err := hex.DecodeString(_event_data)
+				if _err != nil {
+					return fmt.Errorf("invalid hex for event-data: %w", _err)
+				}
+				flagEvent.Data = _decoded
+			}
+			flagEvent.RecognitionStillActive, _ = cmd.Flags().GetBool("event-recognition-still-active")
+
+			err = svcProxy.RecognitionCallback(ctx, flagModel, flagEvent)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("model", 0, "model (int32)")
+	_ = cmd.MarkFlagRequired("model")
+	cmd.Flags().Int32("event-status", 0, "event.Status (enum)")
+	cmd.Flags().Int32("event-type", 0, "event.Type (enum)")
+	cmd.Flags().Bool("event-capture-available", false, "event.CaptureAvailable (bool)")
+	cmd.Flags().Int32("event-capture-delay-ms", 0, "event.CaptureDelayMs (int32)")
+	cmd.Flags().Int32("event-capture-preamble-ms", 0, "event.CapturePreambleMs (int32)")
+	cmd.Flags().Bool("event-trigger-in-data", false, "event.TriggerInData (bool)")
+	cmd.Flags().Int32("event-audio-config-base-sample-rate", 0, "event-audio-config-base.SampleRate (int32)")
+	cmd.Flags().Int32("event-audio-config-base-channel-mask-tag", 0, "event-audio-config-base-channel-mask.Tag (enum)")
+	cmd.Flags().Int32("event-audio-config-base-channel-mask-none", 0, "event-audio-config-base-channel-mask.None (int32)")
+	cmd.Flags().Int32("event-audio-config-base-channel-mask-invalid", 0, "event-audio-config-base-channel-mask.Invalid (int32)")
+	cmd.Flags().Int32("event-audio-config-base-channel-mask-index-mask", 0, "event-audio-config-base-channel-mask.IndexMask (int32)")
+	cmd.Flags().Int32("event-audio-config-base-channel-mask-layout-mask", 0, "event-audio-config-base-channel-mask.LayoutMask (int32)")
+	cmd.Flags().Int32("event-audio-config-base-channel-mask-voice-mask", 0, "event-audio-config-base-channel-mask.VoiceMask (int32)")
+	cmd.Flags().Int32("event-audio-config-base-format-type", 0, "event-audio-config-base-format.Type (enum)")
+	cmd.Flags().Int32("event-audio-config-base-format-pcm", 0, "event-audio-config-base-format.Pcm (enum)")
+	cmd.Flags().String("event-audio-config-base-format-encoding", "", "event-audio-config-base-format.Encoding (string)")
+	cmd.Flags().Int32("event-audio-config-offload-info-base-sample-rate", 0, "event-audio-config-offload-info-base.SampleRate (int32)")
+	cmd.Flags().String("event-audio-config-offload-info-base-channel-mask", "", "event-audio-config-offload-info-base-channel-mask (JSON)")
+	cmd.Flags().String("event-audio-config-offload-info-base-format", "", "event-audio-config-offload-info-base-format (JSON)")
+	cmd.Flags().Int32("event-audio-config-offload-info-stream-type", 0, "event-audio-config-offload-info.StreamType (enum)")
+	cmd.Flags().Int32("event-audio-config-offload-info-bit-rate-per-second", 0, "event-audio-config-offload-info.BitRatePerSecond (int32)")
+	cmd.Flags().Int64("event-audio-config-offload-info-duration-us", 0, "event-audio-config-offload-info.DurationUs (int64)")
+	cmd.Flags().Bool("event-audio-config-offload-info-has-video", false, "event-audio-config-offload-info.HasVideo (bool)")
+	cmd.Flags().Bool("event-audio-config-offload-info-is-streaming", false, "event-audio-config-offload-info.IsStreaming (bool)")
+	cmd.Flags().Int32("event-audio-config-offload-info-bit-width", 0, "event-audio-config-offload-info.BitWidth (int32)")
+	cmd.Flags().Int32("event-audio-config-offload-info-offload-buffer-size", 0, "event-audio-config-offload-info.OffloadBufferSize (int32)")
+	cmd.Flags().Int32("event-audio-config-offload-info-usage", 0, "event-audio-config-offload-info.Usage (enum)")
+	cmd.Flags().Int32("event-audio-config-offload-info-encapsulation-mode", 0, "event-audio-config-offload-info.EncapsulationMode (enum)")
+	cmd.Flags().Int32("event-audio-config-offload-info-content-id", 0, "event-audio-config-offload-info.ContentId (int32)")
+	cmd.Flags().Int32("event-audio-config-offload-info-sync-id", 0, "event-audio-config-offload-info.SyncId (int32)")
+	cmd.Flags().Int64("event-audio-config-frame-count", 0, "event-audio-config.FrameCount (int64)")
+	cmd.Flags().String("event-data", "", "event.Data (hex bytes)")
+	cmd.Flags().Bool("event-recognition-still-active", false, "event.RecognitionStillActive (bool)")
 
 	return cmd
 }

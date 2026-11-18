@@ -1,6 +1,7 @@
 package stub
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -13,6 +14,7 @@ type NtnSignalStrength struct {
 var _ parcel.Parcelable = (*NtnSignalStrength)(nil)
 
 func (s *NtnSignalStrength) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

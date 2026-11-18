@@ -50,12 +50,12 @@ func (p *TransactionReadyCallbackProxy) OnTransactionReady(
 	_data.WriteInterfaceToken(DescriptorITransactionReadyCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITransactionReadyCallback, MethodITransactionReadyCallbackOnTransactionReady)
 	_compiledDescs := []string{
-		"Landroid/view/SurfaceControl/Transaction;",
+		"Landroid/view/SurfaceControl$Transaction;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if t != nil {
 			_data.WriteInt32(1)
-			if _err := (*t).MarshalParcel(_data); _err != nil {
+			if _err := (*t).MarshalParcel(ctx, _data); _err != nil {
 				return _err
 			}
 		} else {
@@ -68,7 +68,7 @@ func (p *TransactionReadyCallbackProxy) OnTransactionReady(
 			case 0:
 				if t != nil {
 					_data.WriteInt32(1)
-					if _err := (*t).MarshalParcel(_data); _err != nil {
+					if _err := (*t).MarshalParcel(ctx, _data); _err != nil {
 						return _err
 					}
 				} else {

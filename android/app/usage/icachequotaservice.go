@@ -47,6 +47,10 @@ func (p *CacheQuotaServiceProxy) ComputeCacheQuotaHints(
 	requests []CacheQuotaHint,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorICacheQuotaService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICacheQuotaService, MethodICacheQuotaServiceComputeCacheQuotaHints)
@@ -56,7 +60,7 @@ func (p *CacheQuotaServiceProxy) ComputeCacheQuotaHints(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := callback.MarshalParcel(_data); _err != nil {
+		if _err := callback.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		if requests == nil {
@@ -65,7 +69,7 @@ func (p *CacheQuotaServiceProxy) ComputeCacheQuotaHints(
 			_data.WriteInt32(int32(len(requests)))
 			for _, _item := range requests {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -76,7 +80,7 @@ func (p *CacheQuotaServiceProxy) ComputeCacheQuotaHints(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := callback.MarshalParcel(_data); _err != nil {
+				if _err := callback.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -86,7 +90,7 @@ func (p *CacheQuotaServiceProxy) ComputeCacheQuotaHints(
 					_data.WriteInt32(int32(len(requests)))
 					for _, _item := range requests {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}

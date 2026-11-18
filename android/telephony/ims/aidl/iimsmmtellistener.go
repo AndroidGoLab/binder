@@ -3,7 +3,7 @@ package aidl
 import (
 	"context"
 	"fmt"
-	os "github.com/AndroidGoLab/binder/android/os"
+	types "github.com/AndroidGoLab/binder/android/os/types"
 	ims "github.com/AndroidGoLab/binder/android/telephony/ims"
 	"github.com/AndroidGoLab/binder/binder"
 	internal "github.com/AndroidGoLab/binder/com/android/ims/internal_"
@@ -40,7 +40,7 @@ const (
 
 type IImsMmTelListener interface {
 	AsBinder() binder.IBinder
-	OnIncomingCall(ctx context.Context, c internal.IImsCallSession, callId string, extras os.Bundle) (IImsCallSessionListener, error)
+	OnIncomingCall(ctx context.Context, c internal.IImsCallSession, callId string, extras types.Bundle) (IImsCallSessionListener, error)
 	OnRejectedCall(ctx context.Context, callProfile ims.ImsCallProfile, reason ims.ImsReasonInfo) error
 	OnVoiceMessageCountUpdate(ctx context.Context, count int32) error
 	OnAudioModeIsVoipChanged(ctx context.Context, imsAudioHandler int32) error
@@ -71,10 +71,14 @@ func (p *ImsMmTelListenerProxy) OnIncomingCall(
 	ctx context.Context,
 	c internal.IImsCallSession,
 	callId string,
-	extras os.Bundle,
+	extras types.Bundle,
 ) (IImsCallSessionListener, error) {
 	var _result IImsCallSessionListener
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImsMmTelListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsMmTelListener, MethodIImsMmTelListenerOnIncomingCall)
@@ -84,10 +88,12 @@ func (p *ImsMmTelListenerProxy) OnIncomingCall(
 		"Landroid/os/Bundle;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, c.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(c), p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 		_data.WriteString16(callId)
 		_data.WriteInt32(1)
-		if _err := extras.MarshalParcel(_data); _err != nil {
+		if _err := extras.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -95,12 +101,14 @@ func (p *ImsMmTelListenerProxy) OnIncomingCall(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, c.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(c), p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			case 1:
 				_data.WriteString16(callId)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := extras.MarshalParcel(_data); _err != nil {
+				if _err := extras.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -117,16 +125,24 @@ func (p *ImsMmTelListenerProxy) OnIncomingCall(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
 
-	_handle, _err := _reply.ReadStrongBinder()
+	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
 		return _result, _err
 	}
-	_result = NewImsCallSessionListenerProxy(binder.NewProxyBinder(p.Remote.Transport(), p.Remote.Identity(), _handle))
+	if _binder != nil {
+		_result = NewImsCallSessionListenerProxy(_binder)
+	}
+
 	return _result, nil
 }
 
@@ -145,11 +161,11 @@ func (p *ImsMmTelListenerProxy) OnRejectedCall(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := callProfile.MarshalParcel(_data); _err != nil {
+		if _err := callProfile.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := reason.MarshalParcel(_data); _err != nil {
+		if _err := reason.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -158,12 +174,12 @@ func (p *ImsMmTelListenerProxy) OnRejectedCall(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := callProfile.MarshalParcel(_data); _err != nil {
+				if _err := callProfile.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := reason.MarshalParcel(_data); _err != nil {
+				if _err := reason.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -293,6 +309,10 @@ func (p *ImsMmTelListenerProxy) OnStartImsTrafficSession(
 	callback IImsTrafficSessionCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImsMmTelListener)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsMmTelListener, MethodIImsMmTelListenerOnStartImsTrafficSession)
@@ -308,7 +328,9 @@ func (p *ImsMmTelListenerProxy) OnStartImsTrafficSession(
 		_data.WriteInt32(trafficType)
 		_data.WriteInt32(accessNetworkType)
 		_data.WriteInt32(trafficDirection)
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -322,7 +344,9 @@ func (p *ImsMmTelListenerProxy) OnStartImsTrafficSession(
 			case 3:
 				_data.WriteInt32(trafficDirection)
 			case 4:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -418,7 +442,7 @@ func (p *ImsMmTelListenerProxy) OnMediaQualityStatusChanged(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := status.MarshalParcel(_data); _err != nil {
+		if _err := status.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -427,7 +451,7 @@ func (p *ImsMmTelListenerProxy) OnMediaQualityStatusChanged(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := status.MarshalParcel(_data); _err != nil {
+				if _err := status.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -469,17 +493,19 @@ func (s *ImsMmTelListenerStub) OnTransaction(
 	case TransactionIImsMmTelListenerOnIncomingCall:
 		var _arg_c internal.IImsCallSession
 		{
-			_cHandle, _err := _data.ReadStrongBinder()
+			_cBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_c = internal.NewImsCallSessionProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _cHandle))
+			if _cBinder != nil {
+				_arg_c = internal.NewImsCallSessionProxy(_cBinder)
+			}
 		}
 		_arg_callId, _err := _data.ReadString16()
 		if _err != nil {
 			return nil, _err
 		}
-		var _arg_extras os.Bundle
+		var _arg_extras types.Bundle
 		{
 			_nullInd, _err := _data.ReadInt32()
 			if _err != nil {
@@ -493,12 +519,25 @@ func (s *ImsMmTelListenerStub) OnTransaction(
 		}
 		_result, _err := s.Impl.OnIncomingCall(ctx, _arg_c, _arg_callId, _arg_extras)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		binder.WriteBinderToParcel(ctx, _reply, _result.AsBinder(), s.Transport)
+		if _err := binder.WriteBinderToParcel(ctx, _reply, binder.InterfaceBinder(_result), s.Transport); _err != nil {
+			return nil, _err
+		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIImsMmTelListenerOnRejectedCall:
 		var _arg_callProfile ims.ImsCallProfile
@@ -573,11 +612,13 @@ func (s *ImsMmTelListenerStub) OnTransaction(
 		}
 		var _arg_callback IImsTrafficSessionCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewImsTrafficSessionCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewImsTrafficSessionCallbackProxy(_callbackBinder)
+			}
 		}
 		_err = s.Impl.OnStartImsTrafficSession(ctx, _arg_token, _arg_trafficType, _arg_accessNetworkType, _arg_trafficDirection, _arg_callback)
 		return nil, _err
@@ -623,7 +664,7 @@ func (s *ImsMmTelListenerStub) OnTransaction(
 // provide to NewImsMmTelListenerStub. It contains only the business methods,
 // without AsBinder (which is provided by the stub itself).
 type IImsMmTelListenerServer interface {
-	OnIncomingCall(ctx context.Context, c internal.IImsCallSession, callId string, extras os.Bundle) (IImsCallSessionListener, error)
+	OnIncomingCall(ctx context.Context, c internal.IImsCallSession, callId string, extras types.Bundle) (IImsCallSessionListener, error)
 	OnRejectedCall(ctx context.Context, callProfile ims.ImsCallProfile, reason ims.ImsReasonInfo) error
 	OnVoiceMessageCountUpdate(ctx context.Context, count int32) error
 	OnAudioModeIsVoipChanged(ctx context.Context, imsAudioHandler int32) error
@@ -647,7 +688,7 @@ func (w *imsMmTelListenerStubWrapper) OnIncomingCall(
 	ctx context.Context,
 	c internal.IImsCallSession,
 	callId string,
-	extras os.Bundle,
+	extras types.Bundle,
 ) (IImsCallSessionListener, error) {
 	return w.impl.OnIncomingCall(ctx, c, callId, extras)
 }

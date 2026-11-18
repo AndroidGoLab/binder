@@ -1,6 +1,7 @@
 package keystore2
 
 import (
+	"context"
 	keymint "github.com/AndroidGoLab/binder/android/hardware/security/keymint"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -14,6 +15,7 @@ type KeyParameters struct {
 var _ parcel.Parcelable = (*KeyParameters)(nil)
 
 func (s *KeyParameters) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -23,7 +25,7 @@ func (s *KeyParameters) MarshalParcel(
 		p.WriteInt32(int32(len(s.KeyParameter)))
 		for _, _item := range s.KeyParameter {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}

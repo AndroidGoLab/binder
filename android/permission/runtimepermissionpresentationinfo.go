@@ -1,6 +1,7 @@
 package permission
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -13,6 +14,7 @@ type RuntimePermissionPresentationInfo struct {
 var _ parcel.Parcelable = (*RuntimePermissionPresentationInfo)(nil)
 
 func (s *RuntimePermissionPresentationInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(-1) // null Label

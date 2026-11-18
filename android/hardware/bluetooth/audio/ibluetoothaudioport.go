@@ -91,6 +91,7 @@ func (p *BluetoothAudioPortProxy) GetPresentationPosition(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -198,7 +199,7 @@ func (p *BluetoothAudioPortProxy) UpdateSourceMetadata(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := sourceMetadata.MarshalParcel(_data); _err != nil {
+		if _err := sourceMetadata.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -207,7 +208,7 @@ func (p *BluetoothAudioPortProxy) UpdateSourceMetadata(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := sourceMetadata.MarshalParcel(_data); _err != nil {
+				if _err := sourceMetadata.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -245,7 +246,7 @@ func (p *BluetoothAudioPortProxy) UpdateSinkMetadata(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := sinkMetadata.MarshalParcel(_data); _err != nil {
+		if _err := sinkMetadata.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -254,7 +255,7 @@ func (p *BluetoothAudioPortProxy) UpdateSinkMetadata(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := sinkMetadata.MarshalParcel(_data); _err != nil {
+				if _err := sinkMetadata.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -352,7 +353,7 @@ func (s *BluetoothAudioPortStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil

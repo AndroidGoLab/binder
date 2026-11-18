@@ -69,6 +69,10 @@ func (p *ImsMediaSessionProxy) SetListener(
 	sessionListener IImsMediaSessionListener,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImsMediaSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsMediaSession, MethodIImsMediaSessionSetListener)
@@ -76,13 +80,17 @@ func (p *ImsMediaSessionProxy) SetListener(
 		"Landroid/hardware/radio/ims/media/IImsMediaSessionListener;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, sessionListener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(sessionListener), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, sessionListener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(sessionListener), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -109,7 +117,7 @@ func (p *ImsMediaSessionProxy) ModifySession(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := config.MarshalParcel(_data); _err != nil {
+		if _err := config.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -118,7 +126,7 @@ func (p *ImsMediaSessionProxy) ModifySession(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := config.MarshalParcel(_data); _err != nil {
+				if _err := config.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -237,7 +245,7 @@ func (p *ImsMediaSessionProxy) SendHeaderExtension(
 			_data.WriteInt32(int32(len(extensions)))
 			for _, _item := range extensions {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -253,7 +261,7 @@ func (p *ImsMediaSessionProxy) SendHeaderExtension(
 					_data.WriteInt32(int32(len(extensions)))
 					for _, _item := range extensions {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -284,7 +292,7 @@ func (p *ImsMediaSessionProxy) SetMediaQualityThreshold(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := threshold.MarshalParcel(_data); _err != nil {
+		if _err := threshold.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -293,7 +301,7 @@ func (p *ImsMediaSessionProxy) SetMediaQualityThreshold(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := threshold.MarshalParcel(_data); _err != nil {
+				if _err := threshold.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -399,11 +407,13 @@ func (s *ImsMediaSessionStub) OnTransaction(
 	case TransactionIImsMediaSessionSetListener:
 		var _arg_sessionListener IImsMediaSessionListener
 		{
-			_sessionListenerHandle, _err := _data.ReadStrongBinder()
+			_sessionListenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_sessionListener = NewImsMediaSessionListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _sessionListenerHandle))
+			if _sessionListenerBinder != nil {
+				_arg_sessionListener = NewImsMediaSessionListenerProxy(_sessionListenerBinder)
+			}
 		}
 		_err := s.Impl.SetListener(ctx, _arg_sessionListener)
 		return nil, _err

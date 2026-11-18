@@ -102,6 +102,7 @@ func (p *FastbootProxy) DoOemCommand(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -157,6 +158,7 @@ func (p *FastbootProxy) GetBatteryVoltageFlashingThreshold(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -187,6 +189,7 @@ func (p *FastbootProxy) GetOffModeChargeState(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -234,6 +237,7 @@ func (p *FastbootProxy) GetPartitionType(
 		return _result, _err
 	}
 	_result = FileSystemType(_raw)
+
 	return _result, nil
 }
 
@@ -264,6 +268,7 @@ func (p *FastbootProxy) GetVariant(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 

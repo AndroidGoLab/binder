@@ -1,6 +1,7 @@
 package common
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -42,6 +43,7 @@ type CapInfo struct {
 var _ parcel.Parcelable = (*CapInfo)(nil)
 
 func (s *CapInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteBool(s.ImSupported)

@@ -1,6 +1,7 @@
 package content
 
 import (
+	"context"
 	types "github.com/AndroidGoLab/binder/android/accounts/types"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -17,11 +18,12 @@ type PeriodicSync struct {
 var _ parcel.Parcelable = (*PeriodicSync)(nil)
 
 func (s *PeriodicSync) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	if s.Account != nil {
 		p.WriteInt32(1)
-		if _err := s.Account.MarshalParcel(p); _err != nil {
+		if _err := s.Account.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {

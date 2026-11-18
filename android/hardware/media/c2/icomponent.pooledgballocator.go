@@ -1,6 +1,7 @@
 package c2
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -16,15 +17,14 @@ type IComponentPooledGbAllocator struct {
 var _ parcel.Parcelable = (*IComponentPooledGbAllocator)(nil)
 
 func (s *IComponentPooledGbAllocator) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteParcelFileDescriptor(s.WaitableFd)
 	p.WriteInt64(s.ReceiverId)
-	if s.Ipgba == nil {
-		p.WriteNullStrongBinder()
-	} else {
-		p.WriteStrongBinder(s.Ipgba.AsBinder().Handle())
+	if _err := binder.WriteBinderToParcel(ctx, p, binder.InterfaceBinder(s.Ipgba), nil); _err != nil {
+		return _err
 	}
 
 	parcel.WriteParcelableFooter(p, _headerPos)
@@ -64,11 +64,14 @@ func (s *IComponentPooledGbAllocator) UnmarshalParcel(
 		return nil
 	}
 
-	_ipgbaHandle, _err := p.ReadStrongBinder()
+	_ipgbaBinder, _err := binder.ReadBinderFromParcel(p, nil, binder.CallerIdentity{})
 	if _err != nil {
 		return _err
 	}
-	s.Ipgba = NewPooledGraphicBufferAllocatorProxy(binder.NewProxyBinder(nil, binder.CallerIdentity{}, _ipgbaHandle))
+	s.Ipgba = nil
+	if _ipgbaBinder != nil {
+		s.Ipgba = NewPooledGraphicBufferAllocatorProxy(_ipgbaBinder)
+	}
 
 	parcel.SkipToParcelableEnd(p, _endPos)
 	return nil

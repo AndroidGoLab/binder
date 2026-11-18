@@ -67,7 +67,7 @@ func (p *ResourceObserverProxy) OnStatusChanged(
 			_data.WriteInt32(int32(len(observables)))
 			for _, _item := range observables {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -89,7 +89,7 @@ func (p *ResourceObserverProxy) OnStatusChanged(
 					_data.WriteInt32(int32(len(observables)))
 					for _, _item := range observables {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}

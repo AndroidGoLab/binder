@@ -1,6 +1,7 @@
 package audio
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -18,13 +19,14 @@ type LeAudioBroadcastConfigurationBroadcastStreamMap struct {
 var _ parcel.Parcelable = (*LeAudioBroadcastConfigurationBroadcastStreamMap)(nil)
 
 func (s *LeAudioBroadcastConfigurationBroadcastStreamMap) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(int32(s.StreamHandle))
 	p.WriteInt32(s.AudioChannelAllocation)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.LeAudioCodecConfig.MarshalParcel(p); _err != nil {
+	if _err := s.LeAudioCodecConfig.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(int32(s.PcmStreamId))
@@ -32,7 +34,7 @@ func (s *LeAudioBroadcastConfigurationBroadcastStreamMap) MarshalParcel(
 		p.WriteInt32(0)
 	} else {
 		p.WriteInt32(1)
-		if _err := s.BisConfiguration.MarshalParcel(p); _err != nil {
+		if _err := s.BisConfiguration.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	}
@@ -40,7 +42,7 @@ func (s *LeAudioBroadcastConfigurationBroadcastStreamMap) MarshalParcel(
 		p.WriteInt32(0)
 	} else {
 		p.WriteInt32(1)
-		if _err := s.Flags.MarshalParcel(p); _err != nil {
+		if _err := s.Flags.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	}

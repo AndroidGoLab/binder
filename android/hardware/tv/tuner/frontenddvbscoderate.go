@@ -1,6 +1,7 @@
 package tuner
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -16,6 +17,7 @@ type FrontendDvbsCodeRate struct {
 var _ parcel.Parcelable = (*FrontendDvbsCodeRate)(nil)
 
 func (s *FrontendDvbsCodeRate) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

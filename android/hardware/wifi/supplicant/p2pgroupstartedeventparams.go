@@ -1,6 +1,7 @@
 package supplicant
 
 import (
+	"context"
 	common "github.com/AndroidGoLab/binder/android/hardware/wifi/common"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -25,6 +26,7 @@ type P2pGroupStartedEventParams struct {
 var _ parcel.Parcelable = (*P2pGroupStartedEventParams)(nil)
 
 func (s *P2pGroupStartedEventParams) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -39,7 +41,7 @@ func (s *P2pGroupStartedEventParams) MarshalParcel(
 	p.WriteFixedByteArray(s.GoInterfaceAddress, 6)
 	p.WriteBool(s.IsP2pClientEapolIpAddressInfoPresent)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.P2pClientIpInfo.MarshalParcel(p); _err != nil {
+	if _err := s.P2pClientIpInfo.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	if s.VendorData == nil {
@@ -48,7 +50,7 @@ func (s *P2pGroupStartedEventParams) MarshalParcel(
 		p.WriteInt32(int32(len(s.VendorData)))
 		for _, _item := range s.VendorData {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}

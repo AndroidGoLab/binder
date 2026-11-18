@@ -1,6 +1,7 @@
 package identity
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -18,6 +19,7 @@ type HardwareInformation struct {
 var _ parcel.Parcelable = (*HardwareInformation)(nil)
 
 func (s *HardwareInformation) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

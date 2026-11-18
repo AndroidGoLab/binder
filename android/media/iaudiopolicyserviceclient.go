@@ -193,11 +193,11 @@ func (p *AudioPolicyServiceClientProxy) OnRecordingConfigurationUpdate(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(event)
 		_data.WriteInt32(1)
-		if _err := clientInfo.MarshalParcel(_data); _err != nil {
+		if _err := clientInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := clientConfig.MarshalParcel(_data); _err != nil {
+		if _err := clientConfig.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		if clientEffects == nil {
@@ -206,13 +206,13 @@ func (p *AudioPolicyServiceClientProxy) OnRecordingConfigurationUpdate(
 			_data.WriteInt32(int32(len(clientEffects)))
 			for _, _item := range clientEffects {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
 		}
 		_data.WriteInt32(1)
-		if _err := deviceConfig.MarshalParcel(_data); _err != nil {
+		if _err := deviceConfig.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		if effects == nil {
@@ -221,7 +221,7 @@ func (p *AudioPolicyServiceClientProxy) OnRecordingConfigurationUpdate(
 			_data.WriteInt32(int32(len(effects)))
 			for _, _item := range effects {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -236,12 +236,12 @@ func (p *AudioPolicyServiceClientProxy) OnRecordingConfigurationUpdate(
 				_data.WriteInt32(event)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := clientInfo.MarshalParcel(_data); _err != nil {
+				if _err := clientInfo.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
 				_data.WriteInt32(1)
-				if _err := clientConfig.MarshalParcel(_data); _err != nil {
+				if _err := clientConfig.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 3:
@@ -251,14 +251,14 @@ func (p *AudioPolicyServiceClientProxy) OnRecordingConfigurationUpdate(
 					_data.WriteInt32(int32(len(clientEffects)))
 					for _, _item := range clientEffects {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
 				}
 			case 4:
 				_data.WriteInt32(1)
-				if _err := deviceConfig.MarshalParcel(_data); _err != nil {
+				if _err := deviceConfig.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 5:
@@ -268,7 +268,7 @@ func (p *AudioPolicyServiceClientProxy) OnRecordingConfigurationUpdate(
 					_data.WriteInt32(int32(len(effects)))
 					for _, _item := range effects {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}

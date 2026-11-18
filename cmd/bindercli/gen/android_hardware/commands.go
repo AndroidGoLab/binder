@@ -1507,11 +1507,8 @@ func newCmdAndroidHardwareICameraService_ReportExtensionSessionStats() *cobra.Co
 			flagStats.Key, _ = cmd.Flags().GetString("stats-key")
 			flagStats.CameraId, _ = cmd.Flags().GetString("stats-camera-id")
 			flagStats.ClientName, _ = cmd.Flags().GetString("stats-client-name")
-			if _stats_type, _ := cmd.Flags().GetString("stats-type"); _stats_type != "" {
-				if _err := json.Unmarshal([]byte(_stats_type), &flagStats.Type); _err != nil {
-					return fmt.Errorf("invalid JSON for stats-type: %w", _err)
-				}
-			}
+			_stats_type, _ := cmd.Flags().GetInt32("stats-type")
+			flagStats.Type = hardware.CameraExtensionSessionStatsType(_stats_type)
 			flagStats.IsAdvanced, _ = cmd.Flags().GetBool("stats-is-advanced")
 
 			result, err := svcProxy.ReportExtensionSessionStats(ctx, flagStats)
@@ -1530,7 +1527,7 @@ func newCmdAndroidHardwareICameraService_ReportExtensionSessionStats() *cobra.Co
 	cmd.Flags().String("stats-key", "", "stats.Key (string)")
 	cmd.Flags().String("stats-camera-id", "", "stats.CameraId (string)")
 	cmd.Flags().String("stats-client-name", "", "stats.ClientName (string)")
-	cmd.Flags().String("stats-type", "", "stats.Type (JSON)")
+	cmd.Flags().Int32("stats-type", 0, "stats.Type (enum)")
 	cmd.Flags().Bool("stats-is-advanced", false, "stats.IsAdvanced (bool)")
 
 	return cmd

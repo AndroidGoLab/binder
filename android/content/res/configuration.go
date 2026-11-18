@@ -1,6 +1,7 @@
 package res
 
 import (
+	"context"
 	appTypes "github.com/AndroidGoLab/binder/android/app/types"
 	types "github.com/AndroidGoLab/binder/android/os/types"
 	"github.com/AndroidGoLab/binder/parcel"
@@ -40,6 +41,7 @@ type Configuration struct {
 var _ parcel.Parcelable = (*Configuration)(nil)
 
 func (s *Configuration) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteFloat32(s.FontScale)
@@ -47,7 +49,7 @@ func (s *Configuration) MarshalParcel(
 	p.WriteInt32(s.Mnc)
 	if s.LocaleList != nil {
 		p.WriteInt32(1)
-		if _err := s.LocaleList.MarshalParcel(p); _err != nil {
+		if _err := s.LocaleList.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {
@@ -71,7 +73,7 @@ func (s *Configuration) MarshalParcel(
 	p.WriteInt32(s.CompatScreenWidthDp)
 	p.WriteInt32(s.CompatScreenHeightDp)
 	p.WriteInt32(s.CompatSmallestScreenWidthDp)
-	if _err := s.WindowConfiguration.MarshalParcel(p); _err != nil {
+	if _err := s.WindowConfiguration.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(s.AssetsSeq)

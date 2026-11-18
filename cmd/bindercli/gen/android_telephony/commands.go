@@ -17,7 +17,9 @@ import (
 	"github.com/AndroidGoLab/binder/cmd/bindercli/output"
 	"github.com/spf13/cobra"
 
+	"github.com/AndroidGoLab/binder/android/os/types"
 	"github.com/AndroidGoLab/binder/android/telephony"
+	"github.com/AndroidGoLab/binder/android/telephony/cdma"
 )
 
 // Register adds all generated commands for this AIDL package to root.
@@ -237,6 +239,7 @@ func newCmdAndroidTelephonyICellBroadcastService() *cobra.Command {
 
 	cmd.AddCommand(newCmdAndroidTelephonyICellBroadcastService_HandleGsmCellBroadcastSms())
 	cmd.AddCommand(newCmdAndroidTelephonyICellBroadcastService_HandleCdmaCellBroadcastSms())
+	cmd.AddCommand(newCmdAndroidTelephonyICellBroadcastService_HandleCdmaScpMessage())
 	cmd.AddCommand(newCmdAndroidTelephonyICellBroadcastService_GetCellBroadcastAreaInfo())
 
 	return cmd
@@ -367,6 +370,78 @@ func newCmdAndroidTelephonyICellBroadcastService_HandleCdmaCellBroadcastSms() *c
 	_ = cmd.MarkFlagRequired("bearerData")
 	cmd.Flags().Int32("serviceCategory", 0, "serviceCategory (int32)")
 	_ = cmd.MarkFlagRequired("serviceCategory")
+
+	return cmd
+}
+
+func newCmdAndroidTelephonyICellBroadcastService_HandleCdmaScpMessage() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "handle-cdma-scp-message",
+		Short: "Call HandleCdmaScpMessage(slotId int32, programData []CdmaSmsCbProgramData, originatingAddress string, callback RemoteCallback)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.telephony.ICellBroadcastService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := telephony.NewCellBroadcastServiceProxy(svc)
+
+			flagSlotId, err := cmd.Flags().GetInt32("slotId")
+			if err != nil {
+				return fmt.Errorf("reading flag slotId: %w", err)
+			}
+
+			flagProgramDataJSON, err := cmd.Flags().GetString("programData")
+			if err != nil {
+				return fmt.Errorf("reading flag programData: %w", err)
+			}
+			var flagProgramData []cdma.CdmaSmsCbProgramData
+			if flagProgramDataJSON != "" {
+				if err := json.Unmarshal([]byte(flagProgramDataJSON), &flagProgramData); err != nil {
+					return fmt.Errorf("invalid JSON for programData: %w", err)
+				}
+			}
+
+			flagOriginatingAddress, err := cmd.Flags().GetString("originatingAddress")
+			if err != nil {
+				return fmt.Errorf("reading flag originatingAddress: %w", err)
+			}
+
+			var flagCallback types.RemoteCallback
+
+			err = svcProxy.HandleCdmaScpMessage(ctx, flagSlotId, flagProgramData, flagOriginatingAddress, flagCallback)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("slotId", 0, "slotId (int32)")
+	_ = cmd.MarkFlagRequired("slotId")
+	cmd.Flags().String("programData", "", "programData (JSON []CdmaSmsCbProgramData)")
+	_ = cmd.MarkFlagRequired("programData")
+	cmd.Flags().String("originatingAddress", "", "originatingAddress (string)")
+	_ = cmd.MarkFlagRequired("originatingAddress")
 
 	return cmd
 }

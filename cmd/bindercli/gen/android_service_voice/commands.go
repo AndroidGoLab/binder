@@ -1913,6 +1913,8 @@ func newCmdAndroidServiceVoiceIVoiceInteractionSession() *cobra.Command {
 	cmd.AddCommand(newCmdAndroidServiceVoiceIVoiceInteractionSession_Hide())
 	cmd.AddCommand(newCmdAndroidServiceVoiceIVoiceInteractionSession_HandleAssist())
 	cmd.AddCommand(newCmdAndroidServiceVoiceIVoiceInteractionSession_HandleScreenshot())
+	cmd.AddCommand(newCmdAndroidServiceVoiceIVoiceInteractionSession_TaskStarted())
+	cmd.AddCommand(newCmdAndroidServiceVoiceIVoiceInteractionSession_TaskFinished())
 	cmd.AddCommand(newCmdAndroidServiceVoiceIVoiceInteractionSession_CloseSystemDialogs())
 	cmd.AddCommand(newCmdAndroidServiceVoiceIVoiceInteractionSession_OnLockscreenShown())
 	cmd.AddCommand(newCmdAndroidServiceVoiceIVoiceInteractionSession_Destroy())
@@ -2150,6 +2152,110 @@ func newCmdAndroidServiceVoiceIVoiceInteractionSession_HandleScreenshot() *cobra
 	}
 
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidServiceVoiceIVoiceInteractionSession_TaskStarted() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "task-started",
+		Short: "Call TaskStarted(intent Intent, taskId int32)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.service.voice.IVoiceInteractionSession")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := voice.NewVoiceInteractionSessionProxy(svc)
+
+			var flagIntent content.Intent
+
+			flagTaskId, err := cmd.Flags().GetInt32("taskId")
+			if err != nil {
+				return fmt.Errorf("reading flag taskId: %w", err)
+			}
+
+			err = svcProxy.TaskStarted(ctx, flagIntent, flagTaskId)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("taskId", 0, "taskId (int32)")
+	_ = cmd.MarkFlagRequired("taskId")
+
+	return cmd
+}
+
+func newCmdAndroidServiceVoiceIVoiceInteractionSession_TaskFinished() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "task-finished",
+		Short: "Call TaskFinished(intent Intent, taskId int32)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.service.voice.IVoiceInteractionSession")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := voice.NewVoiceInteractionSessionProxy(svc)
+
+			var flagIntent content.Intent
+
+			flagTaskId, err := cmd.Flags().GetInt32("taskId")
+			if err != nil {
+				return fmt.Errorf("reading flag taskId: %w", err)
+			}
+
+			err = svcProxy.TaskFinished(ctx, flagIntent, flagTaskId)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("taskId", 0, "taskId (int32)")
+	_ = cmd.MarkFlagRequired("taskId")
 
 	return cmd
 }

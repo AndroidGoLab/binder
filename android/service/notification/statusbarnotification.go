@@ -1,6 +1,7 @@
 package notification
 
 import (
+	"context"
 	types "github.com/AndroidGoLab/binder/android/app/types"
 	osTypes "github.com/AndroidGoLab/binder/android/os/types"
 	logging "github.com/AndroidGoLab/binder/com/android/internal_/logging"
@@ -26,6 +27,7 @@ type StatusBarNotification struct {
 var _ parcel.Parcelable = (*StatusBarNotification)(nil)
 
 func (s *StatusBarNotification) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteString16(s.Pkg)
@@ -39,10 +41,10 @@ func (s *StatusBarNotification) MarshalParcel(
 	}
 	p.WriteInt32(s.Uid)
 	p.WriteInt32(s.InitialPid)
-	if _err := s.Notification.MarshalParcel(p); _err != nil {
+	if _err := s.Notification.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
-	if _err := s.User.MarshalParcel(p); _err != nil {
+	if _err := s.User.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt64(s.PostTime)
@@ -54,7 +56,7 @@ func (s *StatusBarNotification) MarshalParcel(
 	}
 	if s.InstanceId != nil {
 		p.WriteInt32(1)
-		if _err := s.InstanceId.MarshalParcel(p); _err != nil {
+		if _err := s.InstanceId.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {

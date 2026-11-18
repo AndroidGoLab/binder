@@ -13,213 +13,369 @@ interfaces:
             - name: slotId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: removeDataServiceProvider
           transaction_code_offset: 1
           params:
             - name: slotId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setupDataCall
           transaction_code_offset: 2
           params:
             - name: slotId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: accessNetwork
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: dataProfile
               type:
                 name: DataProfile
+                binding:
+                    canonical: android.telephony.data.DataProfile
+                    package: android.telephony.data
+                    type: DataProfile
               direction: in
             - name: isRoaming
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: allowRoaming
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: reason
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: linkProperties
               type:
                 name: LinkProperties
+                binding:
+                    canonical: android.net.LinkProperties
+                    package: android.net
+                    type: LinkProperties
               direction: in
             - name: pduSessionId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: sliceInfo
               type:
                 name: NetworkSliceInfo
+                binding:
+                    canonical: android.telephony.data.NetworkSliceInfo
+                    package: android.telephony.data
+                    type: NetworkSliceInfo
               direction: in
             - name: trafficDescriptor
               type:
                 name: TrafficDescriptor
+                binding:
+                    canonical: android.telephony.data.TrafficDescriptor
+                    package: android.telephony.data
+                    type: TrafficDescriptor
               direction: in
             - name: matchAllRuleAllowed
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: callback
               type:
                 name: IDataServiceCallback
+                binding:
+                    canonical: android.telephony.data.IDataServiceCallback
+                    package: android.telephony.data
+                    type: IDataServiceCallback
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: deactivateDataCall
           transaction_code_offset: 3
           params:
             - name: slotId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: cid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: reason
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: callback
               type:
                 name: IDataServiceCallback
+                binding:
+                    canonical: android.telephony.data.IDataServiceCallback
+                    package: android.telephony.data
+                    type: IDataServiceCallback
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setInitialAttachApn
           transaction_code_offset: 4
           params:
             - name: slotId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: dataProfile
               type:
                 name: DataProfile
+                binding:
+                    canonical: android.telephony.data.DataProfile
+                    package: android.telephony.data
+                    type: DataProfile
               direction: in
             - name: isRoaming
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: callback
               type:
                 name: IDataServiceCallback
+                binding:
+                    canonical: android.telephony.data.IDataServiceCallback
+                    package: android.telephony.data
+                    type: IDataServiceCallback
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setDataProfile
           transaction_code_offset: 5
           params:
             - name: slotId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: dps
               type:
                 name: List
+                binding:
+                    canonical: List
                 type_args:
                     - name: DataProfile
+                      binding:
+                        canonical: android.telephony.data.DataProfile
+                        package: android.telephony.data
+                        type: DataProfile
               direction: in
             - name: isRoaming
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: callback
               type:
                 name: IDataServiceCallback
+                binding:
+                    canonical: android.telephony.data.IDataServiceCallback
+                    package: android.telephony.data
+                    type: IDataServiceCallback
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: requestDataCallList
           transaction_code_offset: 6
           params:
             - name: slotId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: callback
               type:
                 name: IDataServiceCallback
+                binding:
+                    canonical: android.telephony.data.IDataServiceCallback
+                    package: android.telephony.data
+                    type: IDataServiceCallback
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: registerForDataCallListChanged
           transaction_code_offset: 7
           params:
             - name: slotId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: callback
               type:
                 name: IDataServiceCallback
+                binding:
+                    canonical: android.telephony.data.IDataServiceCallback
+                    package: android.telephony.data
+                    type: IDataServiceCallback
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: unregisterForDataCallListChanged
           transaction_code_offset: 8
           params:
             - name: slotId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: callback
               type:
                 name: IDataServiceCallback
+                binding:
+                    canonical: android.telephony.data.IDataServiceCallback
+                    package: android.telephony.data
+                    type: IDataServiceCallback
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: startHandover
           transaction_code_offset: 9
           params:
             - name: slotId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: cid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: callback
               type:
                 name: IDataServiceCallback
+                binding:
+                    canonical: android.telephony.data.IDataServiceCallback
+                    package: android.telephony.data
+                    type: IDataServiceCallback
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: cancelHandover
           transaction_code_offset: 10
           params:
             - name: slotId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: cid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: callback
               type:
                 name: IDataServiceCallback
+                binding:
+                    canonical: android.telephony.data.IDataServiceCallback
+                    package: android.telephony.data
+                    type: IDataServiceCallback
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: registerForUnthrottleApn
           transaction_code_offset: 11
           params:
             - name: slotIndex
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: callback
               type:
                 name: IDataServiceCallback
+                binding:
+                    canonical: android.telephony.data.IDataServiceCallback
+                    package: android.telephony.data
+                    type: IDataServiceCallback
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: unregisterForUnthrottleApn
           transaction_code_offset: 12
           params:
             - name: slotIndex
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: callback
               type:
                 name: IDataServiceCallback
+                binding:
+                    canonical: android.telephony.data.IDataServiceCallback
+                    package: android.telephony.data
+                    type: IDataServiceCallback
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: requestNetworkValidation
           transaction_code_offset: 13
           params:
             - name: slotId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: cid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: callback
               type:
                 name: IIntegerConsumer
+                binding:
+                    canonical: com.android.internal.telephony.IIntegerConsumer
+                    package: com.android.internal.telephony
+                    type: IIntegerConsumer
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IDataServiceCallback
       descriptor: android.telephony.data.IDataServiceCallback
       oneway: true
@@ -230,95 +386,151 @@ interfaces:
             - name: result
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: dataCallResponse
               type:
                 name: DataCallResponse
+                binding:
+                    canonical: android.telephony.data.DataCallResponse
+                    package: android.telephony.data
+                    type: DataCallResponse
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onDeactivateDataCallComplete
           transaction_code_offset: 1
           params:
             - name: result
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onSetInitialAttachApnComplete
           transaction_code_offset: 2
           params:
             - name: result
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onSetDataProfileComplete
           transaction_code_offset: 3
           params:
             - name: result
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onRequestDataCallListComplete
           transaction_code_offset: 4
           params:
             - name: result
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: dataCallList
               type:
                 name: List
+                binding:
+                    canonical: List
                 type_args:
                     - name: DataCallResponse
+                      binding:
+                        canonical: android.telephony.data.DataCallResponse
+                        package: android.telephony.data
+                        type: DataCallResponse
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onDataCallListChanged
           transaction_code_offset: 5
           params:
             - name: dataCallList
               type:
                 name: List
+                binding:
+                    canonical: List
                 type_args:
                     - name: DataCallResponse
+                      binding:
+                        canonical: android.telephony.data.DataCallResponse
+                        package: android.telephony.data
+                        type: DataCallResponse
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onHandoverStarted
           transaction_code_offset: 6
           params:
             - name: result
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onHandoverCancelled
           transaction_code_offset: 7
           params:
             - name: result
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onApnUnthrottled
           transaction_code_offset: 8
           params:
             - name: apn
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onDataProfileUnthrottled
           transaction_code_offset: 9
           params:
             - name: dp
               type:
                 name: DataProfile
+                binding:
+                    canonical: android.telephony.data.DataProfile
+                    package: android.telephony.data
+                    type: DataProfile
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IQualifiedNetworksService
       descriptor: android.telephony.data.IQualifiedNetworksService
       methods:
@@ -329,11 +541,19 @@ interfaces:
             - name: slotId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: callback
               type:
                 name: IQualifiedNetworksServiceCallback
+                binding:
+                    canonical: android.telephony.data.IQualifiedNetworksServiceCallback
+                    package: android.telephony.data
+                    type: IQualifiedNetworksServiceCallback
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: removeNetworkAvailabilityProvider
           transaction_code_offset: 1
           oneway: true
@@ -341,8 +561,12 @@ interfaces:
             - name: slotId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: reportThrottleStatusChanged
           transaction_code_offset: 2
           oneway: true
@@ -350,14 +574,24 @@ interfaces:
             - name: slotId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: statuses
               type:
                 name: List
+                binding:
+                    canonical: List
                 type_args:
                     - name: ThrottleStatus
+                      binding:
+                        canonical: android.telephony.data.ThrottleStatus
+                        package: android.telephony.data
+                        type: ThrottleStatus
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: reportEmergencyDataNetworkPreferredTransportChanged
           transaction_code_offset: 3
           oneway: true
@@ -365,11 +599,17 @@ interfaces:
             - name: slotId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: transportType
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IQualifiedNetworksServiceCallback
       descriptor: android.telephony.data.IQualifiedNetworksServiceCallback
       oneway: true
@@ -380,35 +620,55 @@ interfaces:
             - name: apnTypes
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: qualifiedNetworkTypes
               type:
                 name: int
+                binding:
+                    canonical: int
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onNetworkValidationRequested
           transaction_code_offset: 1
           params:
             - name: networkCapability
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: callback
               type:
                 name: IIntegerConsumer
+                binding:
+                    canonical: com.android.internal.telephony.IIntegerConsumer
+                    package: com.android.internal.telephony
+                    type: IIntegerConsumer
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onReconnectQualifedNetworkType
           transaction_code_offset: 2
           params:
             - name: apnTypes
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: qualifiedNetworkType
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
 parcelables:
     - name: ApnSetting
       java_wire_format:

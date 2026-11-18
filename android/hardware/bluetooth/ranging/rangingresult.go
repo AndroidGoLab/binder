@@ -1,6 +1,7 @@
 package ranging
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -23,6 +24,7 @@ type RangingResult struct {
 var _ parcel.Parcelable = (*RangingResult)(nil)
 
 func (s *RangingResult) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

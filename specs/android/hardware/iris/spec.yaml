@@ -12,10 +12,18 @@ interfaces:
             - name: hidlSensors
               type:
                 name: List
+                binding:
+                    canonical: List
                 type_args:
                     - name: SensorPropertiesInternal
+                      binding:
+                        canonical: android.hardware.biometrics.SensorPropertiesInternal
+                        package: android.hardware.biometrics
+                        type: SensorPropertiesInternal
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission

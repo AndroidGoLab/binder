@@ -12,14 +12,22 @@ import (
 
 // GenOptions holds optional parameters for code generation functions.
 type GenOptions struct {
-	Registry    *resolver.TypeRegistry
-	CurrentPkg  string // AIDL package of the type being generated
-	CurrentDef  string // fully qualified name of the definition being generated (for nested type resolution)
-	ImportGraph *ImportGraph
+	Registry         *resolver.TypeRegistry
+	CurrentPkg       string // AIDL package of the type being generated
+	CurrentDef       string // fully qualified name of the definition being generated (for nested type resolution)
+	ImportGraph      *ImportGraph
+	IncompleteCodecs map[string]bool
 	// CycleTypeCallback is called when a type is redirected to a "types"
 	// sub-package to break an import cycle. The callback receives the
 	// qualified AIDL name and the types sub-package AIDL name.
 	CycleTypeCallback func(qualifiedName, typesPkg string)
+}
+
+// IsIncompleteParcelable identifies a confined nominal type by canonical binding.
+//
+// Example: android.net.LinkAddress is distinct from a radio parcelable with the same short name.
+func (opts GenOptions) IsIncompleteParcelable(ref *parser.TypeSpecifier) bool {
+	return ref != nil && opts.IncompleteCodecs[typeIdentityName(ref)]
 }
 
 // typeIdentityName returns the bound identity or the legacy source spelling.
@@ -51,16 +59,16 @@ func NormalizeTypeBindings(registry *resolver.TypeRegistry) error {
 	sort.Strings(names)
 	var errs []error
 	pending := make(map[*parser.TypeSpecifier]*parser.TypeBinding)
-	var visit func(string, *parser.TypeSpecifier)
+	var visit func(string, *parser.TypeSpecifier, bool)
 	// visit normalizes one reference and its recursively nested type arguments.
 	//
 	// Example: List<Item> visits Item before resolving List.
-	visit = func(owner string, ts *parser.TypeSpecifier) {
+	visit = func(owner string, ts *parser.TypeSpecifier, allowHolder bool) {
 		if ts == nil {
 			return
 		}
 		for _, arg := range ts.TypeArgs {
-			visit(owner, arg)
+			visit(owner, arg, false)
 		}
 		name := ts.Name
 		if ts.Binding != nil {
@@ -78,7 +86,11 @@ func NormalizeTypeBindings(registry *resolver.TypeRegistry) error {
 			name = builtin
 		}
 		if name == "ParcelableHolder" {
-			errs = append(errs, fmt.Errorf("%s: unsupported ParcelableHolder generation: implement its wire semantics before generating this type", owner))
+			if !allowHolder || ts.IsArray || len(ts.TypeArgs) != 0 {
+				errs = append(errs, fmt.Errorf("%s: ParcelableHolder requires a scalar parcelable field", owner))
+				return
+			}
+			pending[ts] = &parser.TypeBinding{Canonical: name}
 			return
 		}
 		if _, ok := aidlPrimitiveToGo[name]; ok || name == "List" || name == "Map" {
@@ -126,29 +138,29 @@ func NormalizeTypeBindings(registry *resolver.TypeRegistry) error {
 		switch d := defs[name].(type) {
 		case *parser.InterfaceDecl:
 			for _, m := range d.Methods {
-				visit(name, m.ReturnType)
+				visit(name, m.ReturnType, false)
 				for _, p := range m.Params {
-					visit(name, p.Type)
+					visit(name, p.Type, false)
 				}
 			}
 			for _, c := range d.Constants {
-				visit(name, c.Type)
+				visit(name, c.Type, false)
 			}
 		case *parser.ParcelableDecl:
 			for _, f := range d.Fields {
-				visit(name, f.Type)
+				visit(name, f.Type, len(d.JavaWireFormat) == 0)
 			}
 			for _, c := range d.Constants {
-				visit(name, c.Type)
+				visit(name, c.Type, false)
 			}
 		case *parser.EnumDecl:
-			visit(name, d.BackingType)
+			visit(name, d.BackingType, false)
 		case *parser.UnionDecl:
 			for _, f := range d.Fields {
-				visit(name, f.Type)
+				visit(name, f.Type, false)
 			}
 			for _, c := range d.Constants {
-				visit(name, c.Type)
+				visit(name, c.Type, false)
 			}
 		}
 	}
@@ -222,16 +234,6 @@ func marshalForTypeWithCycleCheck(
 		}
 	}
 	if typeRef != nil {
-		if typeRef.IsCycleBroken(name) {
-			// Cycle-broken interfaces must stay opaque: their proxy
-			// constructor (NewXxxProxy) lives in the original package,
-			// not the types sub-package. Cycle-broken parcelables are
-			// fine — MarshalParcel/UnmarshalParcel exist in the types
-			// sub-package.
-			if typeRef.isInterfaceType(name) {
-				return opaqueTypeMarshalInfo
-			}
-		}
 		// If the type would resolve to any (unknown, forward-declared,
 		// or cycle-broken without a types sub-package), it cannot be
 		// marshaled/unmarshaled.

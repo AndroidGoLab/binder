@@ -4,8 +4,88 @@ package: android.net.wifi.sharedconnectivity.app
 go_package: android/net/wifi/sharedconnectivity/app
 parcelables:
     - name: HotspotNetwork
+      java_wire_format:
+        - name: DeviceId
+          write_method: int64
+        - name: NetworkProviderInfo
+          write_method: delegate
+          delegate_type: NetworkProviderInfo
+        - name: NetworkType
+          write_method: int32
+        - name: NetworkName
+          write_method: string16
+        - name: HotspotSsid
+          write_method: string16
+        - name: HotspotBssid
+          write_method: string16
+        - name: HotspotSecurityTypes
+          write_method: array_set
+        - name: Extras
+          write_method: bundle
+      confined_java_codec: true
     - name: HotspotNetworkConnectionStatus
+      java_wire_format:
+        - name: Status
+          write_method: int32
+        - name: HotspotNetwork
+          write_method: delegate
+          delegate_type: HotspotNetwork
+        - name: Extras
+          write_method: bundle
+      confined_java_codec: true
     - name: KnownNetwork
+      java_wire_format:
+        - name: NetworkSource
+          write_method: int32
+        - name: Ssid
+          write_method: string16
+        - name: SecurityTypes
+          write_method: array_set
+        - name: "True"
+          write_method: bool
+          condition: mNetworkProviderInfo!=null
+        - name: NetworkProviderInfo
+          write_method: delegate
+          condition: mNetworkProviderInfo!=null
+          delegate_type: NetworkProviderInfo
+        - name: Extras
+          write_method: bundle
+      confined_java_codec: true
     - name: KnownNetworkConnectionStatus
+      java_wire_format:
+        - name: Status
+          write_method: int32
+        - name: KnownNetwork
+          write_method: delegate
+          delegate_type: KnownNetwork
+        - name: Extras
+          write_method: bundle
+      confined_java_codec: true
     - name: NetworkProviderInfo
+      java_wire_format:
+        - name: DeviceType
+          write_method: int32
+        - name: DeviceName
+          write_method: string16
+        - name: ModelName
+          write_method: string16
+        - name: BatteryPercentage
+          write_method: int32
+        - name: IsBatteryCharging
+          write_method: bool
+        - name: ConnectionStrength
+          write_method: int32
+        - name: Extras
+          write_method: bundle
+      confined_java_codec: true
     - name: SharedConnectivitySettingsState
+      java_wire_format:
+        - name: InstantTetherSettingsPendingIntent
+          write_method: opaque
+        - name: InstantTetherEnabled
+          write_method: bool
+        - name: Extras
+          write_method: bundle
+      confined_java_codec: true
+      java_wire_notes:
+        - uncertain PendingIntent.writePendingIntentOrNullToParcel(mInstantTetherSettingsPendingIntent,dest)

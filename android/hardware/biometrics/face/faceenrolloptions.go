@@ -1,6 +1,7 @@
 package face
 
 import (
+	"context"
 	biometricsCommon "github.com/AndroidGoLab/binder/android/hardware/biometrics/common"
 	common "github.com/AndroidGoLab/binder/android/hardware/common"
 	keymaster "github.com/AndroidGoLab/binder/android/hardware/keymaster"
@@ -22,11 +23,12 @@ type FaceEnrollOptions struct {
 var _ parcel.Parcelable = (*FaceEnrollOptions)(nil)
 
 func (s *FaceEnrollOptions) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.HardwareAuthToken.MarshalParcel(p); _err != nil {
+	if _err := s.HardwareAuthToken.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WritePaddedByte(byte(s.EnrollmentType))
@@ -42,7 +44,7 @@ func (s *FaceEnrollOptions) MarshalParcel(
 		p.WriteInt32(0)
 	} else {
 		p.WriteInt32(1)
-		if _err := s.NativeHandlePreview.MarshalParcel(p); _err != nil {
+		if _err := s.NativeHandlePreview.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	}
@@ -50,7 +52,7 @@ func (s *FaceEnrollOptions) MarshalParcel(
 		p.WriteInt32(0)
 	} else {
 		p.WriteInt32(1)
-		if _err := s.SurfacePreview.MarshalParcel(p); _err != nil {
+		if _err := s.SurfacePreview.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	}
@@ -58,7 +60,7 @@ func (s *FaceEnrollOptions) MarshalParcel(
 		p.WriteInt32(0)
 	} else {
 		p.WriteInt32(1)
-		if _err := s.Context.MarshalParcel(p); _err != nil {
+		if _err := s.Context.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	}

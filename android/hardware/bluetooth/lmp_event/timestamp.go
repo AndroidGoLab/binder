@@ -1,6 +1,7 @@
 package lmp_event
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type Timestamp struct {
 var _ parcel.Parcelable = (*Timestamp)(nil)
 
 func (s *Timestamp) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

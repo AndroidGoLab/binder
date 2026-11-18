@@ -79,6 +79,7 @@ func (p *NetworkWatchlistManagerProxy) StartWatchlistLogging(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -109,6 +110,7 @@ func (p *NetworkWatchlistManagerProxy) StopWatchlistLogging(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -189,6 +191,7 @@ func (p *NetworkWatchlistManagerProxy) GetWatchlistConfigHash(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 

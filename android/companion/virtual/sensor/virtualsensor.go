@@ -1,6 +1,7 @@
 package sensor
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,13 +16,18 @@ type VirtualSensor struct {
 var _ parcel.Parcelable = (*VirtualSensor)(nil)
 
 func (s *VirtualSensor) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.Handle)
 	p.WriteInt32(s.Type)
 	p.WriteString(s.Name)
-	p.WriteNullStrongBinder() // null AsBinder()
-	p.WriteNullStrongBinder() // null Token
+	if _err := p.WriteBinderReference(ctx, parcel.BinderReference{}); _err != nil {
+		return _err
+	}
+	if _err := p.WriteBinderReference(ctx, parcel.BinderReference{}); _err != nil {
+		return _err
+	}
 	return nil
 }
 
@@ -41,10 +47,10 @@ func (s *VirtualSensor) UnmarshalParcel(
 	if _err != nil {
 		return _err
 	}
-	if _, _, _binderErr := p.ReadNullableStrongBinder(); _binderErr != nil {
+	if _, _binderErr := p.ReadBinderReference(); _binderErr != nil {
 		return _binderErr
 	}
-	if _, _, _binderErr := p.ReadNullableStrongBinder(); _binderErr != nil {
+	if _, _binderErr := p.ReadBinderReference(); _binderErr != nil {
 		return _binderErr
 	}
 	return nil

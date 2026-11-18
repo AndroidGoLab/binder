@@ -1,6 +1,7 @@
 package can
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -13,6 +14,7 @@ type IndexedInterface struct {
 var _ parcel.Parcelable = (*IndexedInterface)(nil)
 
 func (s *IndexedInterface) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

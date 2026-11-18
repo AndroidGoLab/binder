@@ -2942,6 +2942,7 @@ func newCmdAndroidNfcINfcCardEmulation() *cobra.Command {
 	cmd.AddCommand(newCmdAndroidNfcINfcCardEmulation_IsDefaultServiceForAid())
 	cmd.AddCommand(newCmdAndroidNfcINfcCardEmulation_SetDefaultServiceForCategory())
 	cmd.AddCommand(newCmdAndroidNfcINfcCardEmulation_SetDefaultForNextTap())
+	cmd.AddCommand(newCmdAndroidNfcINfcCardEmulation_SetShouldDefaultToObserveModeForService())
 	cmd.AddCommand(newCmdAndroidNfcINfcCardEmulation_RegisterAidGroupForService())
 	cmd.AddCommand(newCmdAndroidNfcINfcCardEmulation_RegisterPollingLoopFilterForService())
 	cmd.AddCommand(newCmdAndroidNfcINfcCardEmulation_SetOffHostForService())
@@ -3158,6 +3159,58 @@ func newCmdAndroidNfcINfcCardEmulation_SetDefaultForNextTap() *cobra.Command {
 	}
 
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidNfcINfcCardEmulation_SetShouldDefaultToObserveModeForService() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-should-default-to-observe-mode-for-service",
+		Short: "Call SetShouldDefaultToObserveModeForService(service ComponentName, enable bool) -> bool",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.nfc.INfcCardEmulation")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := nfc.NewNfcCardEmulationProxy(svc)
+
+			var flagService content.ComponentName
+
+			flagEnable, err := cmd.Flags().GetBool("enable")
+			if err != nil {
+				return fmt.Errorf("reading flag enable: %w", err)
+			}
+
+			result, err := svcProxy.SetShouldDefaultToObserveModeForService(ctx, flagService, flagEnable)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Bool("enable", false, "enable (bool)")
+	_ = cmd.MarkFlagRequired("enable")
 
 	return cmd
 }

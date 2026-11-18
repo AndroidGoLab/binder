@@ -12,21 +12,33 @@ interfaces:
             - name: rs2ValueDbA
               type:
                 name: float
+                binding:
+                    canonical: float
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getOutputRs2UpperBound
           transaction_code_offset: 1
           return_type:
             name: float
+            binding:
+                canonical: float
         - name: registerSoundDoseCallback
           transaction_code_offset: 2
           params:
             - name: callback
               type:
                 name: IHalSoundDoseCallback
+                binding:
+                    canonical: android.hardware.audio.core.sounddose.ISoundDose.IHalSoundDoseCallback
+                    package: android.hardware.audio.core.sounddose
+                    type: ISoundDose.IHalSoundDoseCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       constants:
         - name: DEFAULT_MAX_RS2
           type: int
@@ -48,25 +60,43 @@ interfaces:
             - name: currentDbA
               type:
                 name: float
+                binding:
+                    canonical: float
             - name: audioDevice
               type:
                 name: AudioDevice
+                binding:
+                    canonical: android.media.audio.common.AudioDevice
+                    package: android.media.audio.common
+                    type: AudioDevice
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onNewMelValues
           transaction_code_offset: 1
           params:
             - name: melRecord
               type:
                 name: MelRecord
+                binding:
+                    canonical: android.hardware.audio.core.sounddose.ISoundDose.IHalSoundDoseCallback.MelRecord
+                    package: android.hardware.audio.core.sounddose
+                    type: ISoundDose.IHalSoundDoseCallback.MelRecord
               direction: in
             - name: audioDevice
               type:
                 name: AudioDevice
+                binding:
+                    canonical: android.media.audio.common.AudioDevice
+                    package: android.media.audio.common
+                    type: AudioDevice
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       nested_types:
         - ISoundDose.IHalSoundDoseCallback.MelRecord
       annotations:
@@ -77,9 +107,13 @@ parcelables:
         - name: melValues
           type:
             name: float
+            binding:
+                canonical: float
             is_array: true
         - name: timestamp
           type:
             name: long
+            binding:
+                canonical: long
       annotations:
         - VintfStability

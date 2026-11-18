@@ -1,6 +1,7 @@
 package params
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -12,6 +13,7 @@ type VendorTagDescriptorCache struct {
 var _ parcel.Parcelable = (*VendorTagDescriptorCache)(nil)
 
 func (s *VendorTagDescriptorCache) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

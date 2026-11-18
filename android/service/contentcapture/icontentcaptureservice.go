@@ -70,6 +70,10 @@ func (p *ContentCaptureServiceProxy) OnConnected(
 	debug bool,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIContentCaptureService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentCaptureService, MethodIContentCaptureServiceOnConnected)
@@ -79,7 +83,9 @@ func (p *ContentCaptureServiceProxy) OnConnected(
 		"Z",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, callback, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, callback, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteBool(verbose)
 		_data.WriteBool(debug)
 	} else {
@@ -87,7 +93,9 @@ func (p *ContentCaptureServiceProxy) OnConnected(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, callback, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, callback, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteBool(verbose)
 			case 2:
@@ -130,6 +138,10 @@ func (p *ContentCaptureServiceProxy) OnSessionStarted(
 	initialState int32,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIContentCaptureService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentCaptureService, MethodIContentCaptureServiceOnSessionStarted)
@@ -142,12 +154,14 @@ func (p *ContentCaptureServiceProxy) OnSessionStarted(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := context_.MarshalParcel(_data); _err != nil {
+		if _err := context_.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(sessionId)
 		_data.WriteInt32(uid)
-		binder.WriteBinderToParcel(ctx, _data, clientReceiver.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(clientReceiver), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(initialState)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
@@ -155,7 +169,7 @@ func (p *ContentCaptureServiceProxy) OnSessionStarted(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := context_.MarshalParcel(_data); _err != nil {
+				if _err := context_.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -163,7 +177,9 @@ func (p *ContentCaptureServiceProxy) OnSessionStarted(
 			case 2:
 				_data.WriteInt32(uid)
 			case 3:
-				binder.WriteBinderToParcel(ctx, _data, clientReceiver.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(clientReceiver), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 4:
 				_data.WriteInt32(initialState)
 			}
@@ -217,6 +233,10 @@ func (p *ContentCaptureServiceProxy) OnActivitySnapshot(
 	snapshotData SnapshotData,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIContentCaptureService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentCaptureService, MethodIContentCaptureServiceOnActivitySnapshot)
@@ -227,7 +247,7 @@ func (p *ContentCaptureServiceProxy) OnActivitySnapshot(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(sessionId)
 		_data.WriteInt32(1)
-		if _err := snapshotData.MarshalParcel(_data); _err != nil {
+		if _err := snapshotData.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -238,7 +258,7 @@ func (p *ContentCaptureServiceProxy) OnActivitySnapshot(
 				_data.WriteInt32(sessionId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := snapshotData.MarshalParcel(_data); _err != nil {
+				if _err := snapshotData.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -267,7 +287,7 @@ func (p *ContentCaptureServiceProxy) OnDataRemovalRequest(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := request.MarshalParcel(_data); _err != nil {
+		if _err := request.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -276,7 +296,7 @@ func (p *ContentCaptureServiceProxy) OnDataRemovalRequest(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := request.MarshalParcel(_data); _err != nil {
+				if _err := request.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -298,6 +318,10 @@ func (p *ContentCaptureServiceProxy) OnDataShared(
 	callback IDataShareCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIContentCaptureService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContentCaptureService, MethodIContentCaptureServiceOnDataShared)
@@ -307,21 +331,25 @@ func (p *ContentCaptureServiceProxy) OnDataShared(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := request.MarshalParcel(_data); _err != nil {
+		if _err := request.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := request.MarshalParcel(_data); _err != nil {
+				if _err := request.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -348,7 +376,7 @@ func (p *ContentCaptureServiceProxy) OnActivityEvent(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := event.MarshalParcel(_data); _err != nil {
+		if _err := event.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -357,7 +385,7 @@ func (p *ContentCaptureServiceProxy) OnActivityEvent(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := event.MarshalParcel(_data); _err != nil {
+				if _err := event.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -399,11 +427,11 @@ func (s *ContentCaptureServiceStub) OnTransaction(
 	case TransactionIContentCaptureServiceOnConnected:
 		var _arg_callback binder.IBinder
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle)
+			_arg_callback = _callbackBinder
 		}
 		_arg_verbose, _err := _data.ReadBool()
 		if _err != nil {
@@ -441,11 +469,13 @@ func (s *ContentCaptureServiceStub) OnTransaction(
 		}
 		var _arg_clientReceiver os.IResultReceiver
 		{
-			_clientReceiverHandle, _err := _data.ReadStrongBinder()
+			_clientReceiverBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_clientReceiver = os.NewResultReceiverProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _clientReceiverHandle))
+			if _clientReceiverBinder != nil {
+				_arg_clientReceiver = os.NewResultReceiverProxy(_clientReceiverBinder)
+			}
 		}
 		_arg_initialState, _err := _data.ReadInt32()
 		if _err != nil {
@@ -509,11 +539,13 @@ func (s *ContentCaptureServiceStub) OnTransaction(
 		}
 		var _arg_callback IDataShareCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewDataShareCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewDataShareCallbackProxy(_callbackBinder)
+			}
 		}
 		_err := s.Impl.OnDataShared(ctx, _arg_request, _arg_callback)
 		return nil, _err

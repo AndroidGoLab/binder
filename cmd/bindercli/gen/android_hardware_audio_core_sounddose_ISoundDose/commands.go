@@ -34,6 +34,7 @@ func newCmdAndroidHardwareAudioCoreSounddoseISoundDoseIHalSoundDoseCallback() *c
 	}
 
 	cmd.AddCommand(newCmdAndroidHardwareAudioCoreSounddoseISoundDoseIHalSoundDoseCallback_OnMomentaryExposureWarning())
+	cmd.AddCommand(newCmdAndroidHardwareAudioCoreSounddoseISoundDoseIHalSoundDoseCallback_OnNewMelValues())
 
 	return cmd
 }
@@ -73,6 +74,8 @@ func newCmdAndroidHardwareAudioCoreSounddoseISoundDoseIHalSoundDoseCallback_OnMo
 			_audioDevice_type_type, _ := cmd.Flags().GetInt32("audioDevice-type-type")
 			flagAudioDevice.Type.Type = common.AudioDeviceType(_audioDevice_type_type)
 			flagAudioDevice.Type.Connection, _ = cmd.Flags().GetString("audioDevice-type-connection")
+			_audioDevice_address_tag, _ := cmd.Flags().GetInt32("audioDevice-address-tag")
+			flagAudioDevice.Address.Tag = common.AudioDeviceAddressTag(_audioDevice_address_tag)
 			flagAudioDevice.Address.Id, _ = cmd.Flags().GetString("audioDevice-address-id")
 			if _audioDevice_address_mac, _ := cmd.Flags().GetString("audioDevice-address-mac"); _audioDevice_address_mac != "" {
 				_decoded, _err := hex.DecodeString(_audioDevice_address_mac)
@@ -124,6 +127,112 @@ func newCmdAndroidHardwareAudioCoreSounddoseISoundDoseIHalSoundDoseCallback_OnMo
 	_ = cmd.MarkFlagRequired("currentDbA")
 	cmd.Flags().Int32("audioDevice-type-type", 0, "audioDevice-type.Type (enum)")
 	cmd.Flags().String("audioDevice-type-connection", "", "audioDevice-type.Connection (string)")
+	cmd.Flags().Int32("audioDevice-address-tag", 0, "audioDevice-address.Tag (enum)")
+	cmd.Flags().String("audioDevice-address-id", "", "audioDevice-address.Id (string)")
+	cmd.Flags().String("audioDevice-address-mac", "", "audioDevice-address.Mac (hex bytes)")
+	cmd.Flags().String("audioDevice-address-ipv4", "", "audioDevice-address.Ipv4 (hex bytes)")
+	cmd.Flags().String("audioDevice-address-ipv6", "", "audioDevice-address.Ipv6 (comma-separated int32)")
+	cmd.Flags().String("audioDevice-address-alsa", "", "audioDevice-address.Alsa (comma-separated int32)")
+
+	return cmd
+}
+
+func newCmdAndroidHardwareAudioCoreSounddoseISoundDoseIHalSoundDoseCallback_OnNewMelValues() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-new-mel-values",
+		Short: "Call OnNewMelValues(melRecord ISoundDoseIHalSoundDoseCallbackMelRecord, audioDevice AudioDevice)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.hardware.audio.core.sounddose.ISoundDose.IHalSoundDoseCallback")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := sounddose.NewSoundDoseIHalSoundDoseCallbackProxy(svc)
+
+			var flagMelRecord sounddose.ISoundDoseIHalSoundDoseCallbackMelRecord
+			if _melRecord_mel_values, _ := cmd.Flags().GetString("melRecord-mel-values"); _melRecord_mel_values != "" {
+				for _, _s := range strings.Split(_melRecord_mel_values, ",") {
+					_v, _err := strconv.ParseFloat(strings.TrimSpace(_s), 32)
+					if _err != nil {
+						return fmt.Errorf("invalid float32 in melRecord-mel-values: %w", _err)
+					}
+					flagMelRecord.MelValues = append(flagMelRecord.MelValues, float32(_v))
+				}
+			}
+			flagMelRecord.Timestamp, _ = cmd.Flags().GetInt64("melRecord-timestamp")
+
+			var flagAudioDevice common.AudioDevice
+			_audioDevice_type_type, _ := cmd.Flags().GetInt32("audioDevice-type-type")
+			flagAudioDevice.Type.Type = common.AudioDeviceType(_audioDevice_type_type)
+			flagAudioDevice.Type.Connection, _ = cmd.Flags().GetString("audioDevice-type-connection")
+			_audioDevice_address_tag, _ := cmd.Flags().GetInt32("audioDevice-address-tag")
+			flagAudioDevice.Address.Tag = common.AudioDeviceAddressTag(_audioDevice_address_tag)
+			flagAudioDevice.Address.Id, _ = cmd.Flags().GetString("audioDevice-address-id")
+			if _audioDevice_address_mac, _ := cmd.Flags().GetString("audioDevice-address-mac"); _audioDevice_address_mac != "" {
+				_decoded, _err := hex.DecodeString(_audioDevice_address_mac)
+				if _err != nil {
+					return fmt.Errorf("invalid hex for audioDevice-address-mac: %w", _err)
+				}
+				flagAudioDevice.Address.Mac = _decoded
+			}
+			if _audioDevice_address_ipv4, _ := cmd.Flags().GetString("audioDevice-address-ipv4"); _audioDevice_address_ipv4 != "" {
+				_decoded, _err := hex.DecodeString(_audioDevice_address_ipv4)
+				if _err != nil {
+					return fmt.Errorf("invalid hex for audioDevice-address-ipv4: %w", _err)
+				}
+				flagAudioDevice.Address.Ipv4 = _decoded
+			}
+			if _audioDevice_address_ipv6, _ := cmd.Flags().GetString("audioDevice-address-ipv6"); _audioDevice_address_ipv6 != "" {
+				for _, _s := range strings.Split(_audioDevice_address_ipv6, ",") {
+					_v, _err := strconv.ParseInt(strings.TrimSpace(_s), 0, 32)
+					if _err != nil {
+						return fmt.Errorf("invalid int32 in audioDevice-address-ipv6: %w", _err)
+					}
+					flagAudioDevice.Address.Ipv6 = append(flagAudioDevice.Address.Ipv6, int32(_v))
+				}
+			}
+			if _audioDevice_address_alsa, _ := cmd.Flags().GetString("audioDevice-address-alsa"); _audioDevice_address_alsa != "" {
+				for _, _s := range strings.Split(_audioDevice_address_alsa, ",") {
+					_v, _err := strconv.ParseInt(strings.TrimSpace(_s), 0, 32)
+					if _err != nil {
+						return fmt.Errorf("invalid int32 in audioDevice-address-alsa: %w", _err)
+					}
+					flagAudioDevice.Address.Alsa = append(flagAudioDevice.Address.Alsa, int32(_v))
+				}
+			}
+
+			err = svcProxy.OnNewMelValues(ctx, flagMelRecord, flagAudioDevice)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("melRecord-mel-values", "", "melRecord.MelValues (comma-separated float32)")
+	cmd.Flags().Int64("melRecord-timestamp", 0, "melRecord.Timestamp (int64)")
+	cmd.Flags().Int32("audioDevice-type-type", 0, "audioDevice-type.Type (enum)")
+	cmd.Flags().String("audioDevice-type-connection", "", "audioDevice-type.Connection (string)")
+	cmd.Flags().Int32("audioDevice-address-tag", 0, "audioDevice-address.Tag (enum)")
 	cmd.Flags().String("audioDevice-address-id", "", "audioDevice-address.Id (string)")
 	cmd.Flags().String("audioDevice-address-mac", "", "audioDevice-address.Mac (hex bytes)")
 	cmd.Flags().String("audioDevice-address-ipv4", "", "audioDevice-address.Ipv4 (hex bytes)")

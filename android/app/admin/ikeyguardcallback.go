@@ -53,11 +53,11 @@ func (p *KeyguardCallbackProxy) OnRemoteContentReady(
 	_data.WriteInterfaceToken(DescriptorIKeyguardCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeyguardCallback, MethodIKeyguardCallbackOnRemoteContentReady)
 	_compiledDescs := []string{
-		"LSurfaceControlViewHost/SurfacePackage;",
+		"Landroid/view/SurfaceControlViewHost$SurfacePackage;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := surfacePackage.MarshalParcel(_data); _err != nil {
+		if _err := surfacePackage.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -66,7 +66,7 @@ func (p *KeyguardCallbackProxy) OnRemoteContentReady(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := surfacePackage.MarshalParcel(_data); _err != nil {
+				if _err := surfacePackage.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}

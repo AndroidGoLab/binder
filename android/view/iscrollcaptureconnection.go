@@ -4,7 +4,7 @@ import (
 	"context"
 	"fmt"
 	graphics "github.com/AndroidGoLab/binder/android/graphics"
-	os "github.com/AndroidGoLab/binder/android/os"
+	types "github.com/AndroidGoLab/binder/android/os/types"
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -29,9 +29,9 @@ const (
 
 type IScrollCaptureConnection interface {
 	AsBinder() binder.IBinder
-	StartCapture(ctx context.Context, surface Surface, callbacks IScrollCaptureCallbacks) (os.ICancellationSignal, error)
-	RequestImage(ctx context.Context, captureArea graphics.Rect) (os.ICancellationSignal, error)
-	EndCapture(ctx context.Context) (os.ICancellationSignal, error)
+	StartCapture(ctx context.Context, surface Surface, callbacks IScrollCaptureCallbacks) (types.ICancellationSignal, error)
+	RequestImage(ctx context.Context, captureArea graphics.Rect) (types.ICancellationSignal, error)
+	EndCapture(ctx context.Context) (types.ICancellationSignal, error)
 	Close(ctx context.Context) error
 }
 
@@ -55,9 +55,13 @@ func (p *ScrollCaptureConnectionProxy) StartCapture(
 	ctx context.Context,
 	surface Surface,
 	callbacks IScrollCaptureCallbacks,
-) (os.ICancellationSignal, error) {
-	var _result os.ICancellationSignal
+) (types.ICancellationSignal, error) {
+	var _result types.ICancellationSignal
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIScrollCaptureConnection)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIScrollCaptureConnection, MethodIScrollCaptureConnectionStartCapture)
@@ -67,21 +71,25 @@ func (p *ScrollCaptureConnectionProxy) StartCapture(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := surface.MarshalParcel(_data); _err != nil {
+		if _err := surface.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
-		binder.WriteBinderToParcel(ctx, _data, callbacks.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callbacks), p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := surface.MarshalParcel(_data); _err != nil {
+				if _err := surface.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, callbacks.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callbacks), p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -96,25 +104,37 @@ func (p *ScrollCaptureConnectionProxy) StartCapture(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
 
-	_handle, _err := _reply.ReadStrongBinder()
+	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
 		return _result, _err
 	}
-	_result = os.NewCancellationSignalProxy(binder.NewProxyBinder(p.Remote.Transport(), p.Remote.Identity(), _handle))
+	if _binder != nil {
+		_result = types.NewCancellationSignalProxy(_binder)
+	}
+
 	return _result, nil
 }
 
 func (p *ScrollCaptureConnectionProxy) RequestImage(
 	ctx context.Context,
 	captureArea graphics.Rect,
-) (os.ICancellationSignal, error) {
-	var _result os.ICancellationSignal
+) (types.ICancellationSignal, error) {
+	var _result types.ICancellationSignal
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIScrollCaptureConnection)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIScrollCaptureConnection, MethodIScrollCaptureConnectionRequestImage)
@@ -123,7 +143,7 @@ func (p *ScrollCaptureConnectionProxy) RequestImage(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := captureArea.MarshalParcel(_data); _err != nil {
+		if _err := captureArea.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -132,7 +152,7 @@ func (p *ScrollCaptureConnectionProxy) RequestImage(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := captureArea.MarshalParcel(_data); _err != nil {
+				if _err := captureArea.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -149,24 +169,36 @@ func (p *ScrollCaptureConnectionProxy) RequestImage(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
 
-	_handle, _err := _reply.ReadStrongBinder()
+	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
 		return _result, _err
 	}
-	_result = os.NewCancellationSignalProxy(binder.NewProxyBinder(p.Remote.Transport(), p.Remote.Identity(), _handle))
+	if _binder != nil {
+		_result = types.NewCancellationSignalProxy(_binder)
+	}
+
 	return _result, nil
 }
 
 func (p *ScrollCaptureConnectionProxy) EndCapture(
 	ctx context.Context,
-) (os.ICancellationSignal, error) {
-	var _result os.ICancellationSignal
+) (types.ICancellationSignal, error) {
+	var _result types.ICancellationSignal
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIScrollCaptureConnection)
 
@@ -180,16 +212,24 @@ func (p *ScrollCaptureConnectionProxy) EndCapture(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
 
-	_handle, _err := _reply.ReadStrongBinder()
+	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
 		return _result, _err
 	}
-	_result = os.NewCancellationSignalProxy(binder.NewProxyBinder(p.Remote.Transport(), p.Remote.Identity(), _handle))
+	if _binder != nil {
+		_result = types.NewCancellationSignalProxy(_binder)
+	}
+
 	return _result, nil
 }
 
@@ -247,20 +287,35 @@ func (s *ScrollCaptureConnectionStub) OnTransaction(
 		}
 		var _arg_callbacks IScrollCaptureCallbacks
 		{
-			_callbacksHandle, _err := _data.ReadStrongBinder()
+			_callbacksBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callbacks = NewScrollCaptureCallbacksProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbacksHandle))
+			if _callbacksBinder != nil {
+				_arg_callbacks = NewScrollCaptureCallbacksProxy(_callbacksBinder)
+			}
 		}
 		_result, _err := s.Impl.StartCapture(ctx, _arg_surface, _arg_callbacks)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		binder.WriteBinderToParcel(ctx, _reply, _result.AsBinder(), s.Transport)
+		if _err := binder.WriteBinderToParcel(ctx, _reply, binder.InterfaceBinder(_result), s.Transport); _err != nil {
+			return nil, _err
+		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIScrollCaptureConnectionRequestImage:
 		var _arg_captureArea graphics.Rect
@@ -277,22 +332,48 @@ func (s *ScrollCaptureConnectionStub) OnTransaction(
 		}
 		_result, _err := s.Impl.RequestImage(ctx, _arg_captureArea)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		binder.WriteBinderToParcel(ctx, _reply, _result.AsBinder(), s.Transport)
+		if _err := binder.WriteBinderToParcel(ctx, _reply, binder.InterfaceBinder(_result), s.Transport); _err != nil {
+			return nil, _err
+		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIScrollCaptureConnectionEndCapture:
 		_result, _err := s.Impl.EndCapture(ctx)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		binder.WriteBinderToParcel(ctx, _reply, _result.AsBinder(), s.Transport)
+		if _err := binder.WriteBinderToParcel(ctx, _reply, binder.InterfaceBinder(_result), s.Transport); _err != nil {
+			return nil, _err
+		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIScrollCaptureConnectionClose:
 		_err := s.Impl.Close(ctx)
@@ -306,9 +387,9 @@ func (s *ScrollCaptureConnectionStub) OnTransaction(
 // provide to NewScrollCaptureConnectionStub. It contains only the business methods,
 // without AsBinder (which is provided by the stub itself).
 type IScrollCaptureConnectionServer interface {
-	StartCapture(ctx context.Context, surface Surface, callbacks IScrollCaptureCallbacks) (os.ICancellationSignal, error)
-	RequestImage(ctx context.Context, captureArea graphics.Rect) (os.ICancellationSignal, error)
-	EndCapture(ctx context.Context) (os.ICancellationSignal, error)
+	StartCapture(ctx context.Context, surface Surface, callbacks IScrollCaptureCallbacks) (types.ICancellationSignal, error)
+	RequestImage(ctx context.Context, captureArea graphics.Rect) (types.ICancellationSignal, error)
+	EndCapture(ctx context.Context) (types.ICancellationSignal, error)
 	Close(ctx context.Context) error
 }
 
@@ -325,20 +406,20 @@ func (w *scrollCaptureConnectionStubWrapper) StartCapture(
 	ctx context.Context,
 	surface Surface,
 	callbacks IScrollCaptureCallbacks,
-) (os.ICancellationSignal, error) {
+) (types.ICancellationSignal, error) {
 	return w.impl.StartCapture(ctx, surface, callbacks)
 }
 
 func (w *scrollCaptureConnectionStubWrapper) RequestImage(
 	ctx context.Context,
 	captureArea graphics.Rect,
-) (os.ICancellationSignal, error) {
+) (types.ICancellationSignal, error) {
 	return w.impl.RequestImage(ctx, captureArea)
 }
 
 func (w *scrollCaptureConnectionStubWrapper) EndCapture(
 	ctx context.Context,
-) (os.ICancellationSignal, error) {
+) (types.ICancellationSignal, error) {
 	return w.impl.EndCapture(ctx)
 }
 

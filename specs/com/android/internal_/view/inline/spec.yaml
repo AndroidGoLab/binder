@@ -13,23 +13,37 @@ interfaces:
             - name: content
               type:
                 name: SurfaceControlViewHost.SurfacePackage
+                binding:
+                    canonical: android.view.SurfaceControlViewHost.SurfacePackage
+                    package: android.view
+                    type: SurfaceControlViewHost.SurfacePackage
               direction: in
             - name: width
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: height
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onClick
           transaction_code_offset: 1
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onLongClick
           transaction_code_offset: 2
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IInlineContentProvider
       descriptor: com.android.internal.view.inline.IInlineContentProvider
       oneway: true
@@ -40,20 +54,34 @@ interfaces:
             - name: width
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: height
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: callback
               type:
                 name: IInlineContentCallback
+                binding:
+                    canonical: com.android.internal.view.inline.IInlineContentCallback
+                    package: com.android.internal.view.inline
+                    type: IInlineContentCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: requestSurfacePackage
           transaction_code_offset: 1
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onSurfacePackageReleased
           transaction_code_offset: 2
           return_type:
             name: void
+            binding:
+                canonical: void

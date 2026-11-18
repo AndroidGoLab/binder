@@ -14,10 +14,10 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
-// TestReturnedInterfaceIdentityControlsCommands checks that a returned
-// interface is not treated as a top-level service, without hiding its namesake.
+// TestReturnedInterfaceIdentityControlsCommands preserves direct CLI targeting
+// for returned interfaces and for their namesakes.
 //
-// Example: returning two.IChild must not suppress other.IChild.
+// Example: both two.IChild and other.IChild retain their commands.
 func TestReturnedInterfaceIdentityControlsCommands(t *testing.T) {
 	if os.Getenv("BINDER_CLI_IDENTITY_CHILD") == "1" {
 		require.NoError(t, run("specs", "output"))
@@ -72,7 +72,7 @@ func (p *ChildProxy) Ping(
 	require.NoError(t, err, "%s", output)
 
 	_, err = os.Stat(filepath.Join(root, "output", "gen", "two", "commands.go"))
-	require.ErrorIs(t, err, os.ErrNotExist)
+	require.NoError(t, err)
 	_, err = os.Stat(filepath.Join(root, "output", "gen", "other", "commands.go"))
 	require.NoError(t, err)
 }

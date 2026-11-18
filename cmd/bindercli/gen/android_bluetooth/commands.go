@@ -19,9 +19,11 @@ import (
 	"github.com/AndroidGoLab/binder/cmd/bindercli/output"
 	"github.com/spf13/cobra"
 
+	"github.com/AndroidGoLab/binder/android/app/types"
 	"github.com/AndroidGoLab/binder/android/bluetooth"
 	"github.com/AndroidGoLab/binder/android/bluetooth/le"
 	"github.com/AndroidGoLab/binder/android/content"
+	"github.com/AndroidGoLab/binder/android/net"
 	os2 "github.com/AndroidGoLab/binder/android/os"
 )
 
@@ -811,6 +813,7 @@ func newCmdAndroidBluetoothIBluetooth() *cobra.Command {
 	cmd.AddCommand(newCmdAndroidBluetoothIBluetooth_GetAdapterConnectionState())
 	cmd.AddCommand(newCmdAndroidBluetoothIBluetooth_GetProfileConnectionState())
 	cmd.AddCommand(newCmdAndroidBluetoothIBluetooth_GetBondedDevices())
+	cmd.AddCommand(newCmdAndroidBluetoothIBluetooth_CreateBond())
 	cmd.AddCommand(newCmdAndroidBluetoothIBluetooth_CreateBondOutOfBand())
 	cmd.AddCommand(newCmdAndroidBluetoothIBluetooth_CancelBondProcess())
 	cmd.AddCommand(newCmdAndroidBluetoothIBluetooth_RemoveBond())
@@ -857,6 +860,7 @@ func newCmdAndroidBluetoothIBluetooth() *cobra.Command {
 	cmd.AddCommand(newCmdAndroidBluetoothIBluetooth_IsDistanceMeasurementSupported())
 	cmd.AddCommand(newCmdAndroidBluetoothIBluetooth_GetLeMaximumAdvertisingDataLength())
 	cmd.AddCommand(newCmdAndroidBluetoothIBluetooth_RegisterMetadataListener())
+	cmd.AddCommand(newCmdAndroidBluetoothIBluetooth_UnregisterMetadataListener())
 	cmd.AddCommand(newCmdAndroidBluetoothIBluetooth_SetMetadata())
 	cmd.AddCommand(newCmdAndroidBluetoothIBluetooth_GetMetadata())
 	cmd.AddCommand(newCmdAndroidBluetoothIBluetooth_RequestActivityInfo())
@@ -875,6 +879,7 @@ func newCmdAndroidBluetoothIBluetooth() *cobra.Command {
 	cmd.AddCommand(newCmdAndroidBluetoothIBluetooth_IsRequestAudioPolicyAsSinkSupported())
 	cmd.AddCommand(newCmdAndroidBluetoothIBluetooth_RequestAudioPolicyAsSink())
 	cmd.AddCommand(newCmdAndroidBluetoothIBluetooth_GetRequestedAudioPolicyAsSink())
+	cmd.AddCommand(newCmdAndroidBluetoothIBluetooth_StartRfcommListener())
 	cmd.AddCommand(newCmdAndroidBluetoothIBluetooth_StopRfcommListener())
 	cmd.AddCommand(newCmdAndroidBluetoothIBluetooth_RetrievePendingSocketForServiceRecord())
 	cmd.AddCommand(newCmdAndroidBluetoothIBluetooth_SetPreferredAudioProfiles())
@@ -1707,6 +1712,66 @@ func newCmdAndroidBluetoothIBluetooth_GetBondedDevices() *cobra.Command {
 	}
 
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidBluetoothIBluetooth_CreateBond() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "create-bond",
+		Short: "Call CreateBond(device BluetoothDevice, transport int32, p192Data OobData, attributionSource_sinceAPI36 AttributionSource, p256Data OobData, attributionSource_untilAPI35 AttributionSource) -> bool",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.bluetooth.IBluetooth")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := bluetooth.NewBluetoothProxy(svc)
+
+			var flagDevice bluetooth.BluetoothDevice
+
+			flagTransport, err := cmd.Flags().GetInt32("transport")
+			if err != nil {
+				return fmt.Errorf("reading flag transport: %w", err)
+			}
+
+			var flagP192Data bluetooth.OobData
+
+			var flagAttributionSource_sinceAPI36 content.AttributionSource
+
+			var flagP256Data bluetooth.OobData
+
+			var flagAttributionSource_untilAPI35 content.AttributionSource
+
+			result, err := svcProxy.CreateBond(ctx, flagDevice, flagTransport, flagP192Data, flagAttributionSource_sinceAPI36, flagP256Data, flagAttributionSource_untilAPI35)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("transport", 0, "transport (int32)")
+	_ = cmd.MarkFlagRequired("transport")
 
 	return cmd
 }
@@ -4033,6 +4098,69 @@ func newCmdAndroidBluetoothIBluetooth_RegisterMetadataListener() *cobra.Command 
 	return cmd
 }
 
+func newCmdAndroidBluetoothIBluetooth_UnregisterMetadataListener() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "unregister-metadata-listener",
+		Short: "Call UnregisterMetadataListener(device_untilAPI35 BluetoothDevice, listener IBluetoothMetadataListener, attributionSource_untilAPI35 AttributionSource, device_sinceAPI36 BluetoothDevice, attributionSource_sinceAPI36 AttributionSource) -> bool",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.bluetooth.IBluetooth")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := bluetooth.NewBluetoothProxy(svc)
+
+			var flagDevice_untilAPI35 bluetooth.BluetoothDevice
+
+			flagListenerName, err := cmd.Flags().GetString("listener")
+			if err != nil {
+				return fmt.Errorf("reading flag listener: %w", err)
+			}
+			flagListenerBinder, err := conn.GetService(ctx, flagListenerName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for listener: %w", flagListenerName, err)
+			}
+			var flagListener bluetooth.IBluetoothMetadataListener = bluetooth.NewBluetoothMetadataListenerProxy(flagListenerBinder)
+
+			var flagAttributionSource_untilAPI35 content.AttributionSource
+
+			var flagDevice_sinceAPI36 bluetooth.BluetoothDevice
+
+			var flagAttributionSource_sinceAPI36 content.AttributionSource
+
+			result, err := svcProxy.UnregisterMetadataListener(ctx, flagDevice_untilAPI35, flagListener, flagAttributionSource_untilAPI35, flagDevice_sinceAPI36, flagAttributionSource_sinceAPI36)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("listener", "", "listener (service name for IBluetoothMetadataListener)")
+	_ = cmd.MarkFlagRequired("listener")
+
+	return cmd
+}
+
 func newCmdAndroidBluetoothIBluetooth_SetMetadata() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "set-metadata",
@@ -4969,6 +5097,62 @@ func newCmdAndroidBluetoothIBluetooth_GetRequestedAudioPolicyAsSink() *cobra.Com
 	}
 
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidBluetoothIBluetooth_StartRfcommListener() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "start-rfcomm-listener",
+		Short: "Call StartRfcommListener(name string, uuid ParcelUuid, intent PendingIntent, attributionSource AttributionSource) -> int32",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.bluetooth.IBluetooth")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := bluetooth.NewBluetoothProxy(svc)
+
+			flagName, err := cmd.Flags().GetString("name")
+			if err != nil {
+				return fmt.Errorf("reading flag name: %w", err)
+			}
+
+			var flagUuid os2.ParcelUuid
+
+			var flagIntent types.PendingIntent
+
+			var flagAttributionSource content.AttributionSource
+
+			result, err := svcProxy.StartRfcommListener(ctx, flagName, flagUuid, flagIntent, flagAttributionSource)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("name", "", "name (string)")
+	_ = cmd.MarkFlagRequired("name")
 
 	return cmd
 }
@@ -10093,6 +10277,7 @@ func newCmdAndroidBluetoothIBluetoothGatt() *cobra.Command {
 	}
 
 	cmd.AddCommand(newCmdAndroidBluetoothIBluetoothGatt_GetDevicesMatchingConnectionStates())
+	cmd.AddCommand(newCmdAndroidBluetoothIBluetoothGatt_RegisterClient())
 	cmd.AddCommand(newCmdAndroidBluetoothIBluetoothGatt_UnregisterClient())
 	cmd.AddCommand(newCmdAndroidBluetoothIBluetoothGatt_ClientConnect())
 	cmd.AddCommand(newCmdAndroidBluetoothIBluetoothGatt_ClientDisconnect())
@@ -10107,11 +10292,13 @@ func newCmdAndroidBluetoothIBluetoothGatt() *cobra.Command {
 	cmd.AddCommand(newCmdAndroidBluetoothIBluetoothGatt_ReadDescriptor())
 	cmd.AddCommand(newCmdAndroidBluetoothIBluetoothGatt_WriteDescriptor())
 	cmd.AddCommand(newCmdAndroidBluetoothIBluetoothGatt_RegisterForNotification())
+	cmd.AddCommand(newCmdAndroidBluetoothIBluetoothGatt_BeginReliableWrite())
 	cmd.AddCommand(newCmdAndroidBluetoothIBluetoothGatt_EndReliableWrite())
 	cmd.AddCommand(newCmdAndroidBluetoothIBluetoothGatt_ReadRemoteRssi())
 	cmd.AddCommand(newCmdAndroidBluetoothIBluetoothGatt_ConfigureMTU())
 	cmd.AddCommand(newCmdAndroidBluetoothIBluetoothGatt_ConnectionParameterUpdate())
 	cmd.AddCommand(newCmdAndroidBluetoothIBluetoothGatt_LeConnectionUpdate())
+	cmd.AddCommand(newCmdAndroidBluetoothIBluetoothGatt_RegisterServer())
 	cmd.AddCommand(newCmdAndroidBluetoothIBluetoothGatt_UnregisterServer())
 	cmd.AddCommand(newCmdAndroidBluetoothIBluetoothGatt_ServerConnect())
 	cmd.AddCommand(newCmdAndroidBluetoothIBluetoothGatt_ServerDisconnect())
@@ -10186,6 +10373,81 @@ func newCmdAndroidBluetoothIBluetoothGatt_GetDevicesMatchingConnectionStates() *
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 	cmd.Flags().String("states", "", "states (comma-separated int32)")
 	_ = cmd.MarkFlagRequired("states")
+
+	return cmd
+}
+
+func newCmdAndroidBluetoothIBluetoothGatt_RegisterClient() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "register-client",
+		Short: "Call RegisterClient(appId ParcelUuid, callback IBluetoothGattCallback, eatt_support bool, attributionSource_untilAPI35 AttributionSource, transport int32, attributionSource_sinceAPI36 AttributionSource)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.bluetooth.IBluetoothGatt")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := bluetooth.NewBluetoothGattProxy(svc)
+
+			var flagAppId os2.ParcelUuid
+
+			flagCallbackName, err := cmd.Flags().GetString("callback")
+			if err != nil {
+				return fmt.Errorf("reading flag callback: %w", err)
+			}
+			flagCallbackBinder, err := conn.GetService(ctx, flagCallbackName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for callback: %w", flagCallbackName, err)
+			}
+			var flagCallback bluetooth.IBluetoothGattCallback = bluetooth.NewBluetoothGattCallbackProxy(flagCallbackBinder)
+
+			flagEatt_support, err := cmd.Flags().GetBool("eatt_support")
+			if err != nil {
+				return fmt.Errorf("reading flag eatt_support: %w", err)
+			}
+
+			var flagAttributionSource_untilAPI35 content.AttributionSource
+
+			flagTransport, err := cmd.Flags().GetInt32("transport")
+			if err != nil {
+				return fmt.Errorf("reading flag transport: %w", err)
+			}
+
+			var flagAttributionSource_sinceAPI36 content.AttributionSource
+
+			err = svcProxy.RegisterClient(ctx, flagAppId, flagCallback, flagEatt_support, flagAttributionSource_untilAPI35, flagTransport, flagAttributionSource_sinceAPI36)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callback", "", "callback (service name for IBluetoothGattCallback)")
+	_ = cmd.MarkFlagRequired("callback")
+	cmd.Flags().Bool("eatt_support", false, "eatt_support (bool)")
+	_ = cmd.MarkFlagRequired("eatt_support")
+	cmd.Flags().Int32("transport", 0, "transport (int32)")
+	_ = cmd.MarkFlagRequired("transport")
 
 	return cmd
 }
@@ -11383,6 +11645,69 @@ func newCmdAndroidBluetoothIBluetoothGatt_RegisterForNotification() *cobra.Comma
 	return cmd
 }
 
+func newCmdAndroidBluetoothIBluetoothGatt_BeginReliableWrite() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "begin-reliable-write",
+		Short: "Call BeginReliableWrite(clientIf int32, device BluetoothDevice, address string, attributionSource_sinceAPI36 AttributionSource, attributionSource_untilAPI35 AttributionSource)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.bluetooth.IBluetoothGatt")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := bluetooth.NewBluetoothGattProxy(svc)
+
+			flagClientIf, err := cmd.Flags().GetInt32("clientIf")
+			if err != nil {
+				return fmt.Errorf("reading flag clientIf: %w", err)
+			}
+
+			var flagDevice bluetooth.BluetoothDevice
+
+			flagAddress, err := cmd.Flags().GetString("address")
+			if err != nil {
+				return fmt.Errorf("reading flag address: %w", err)
+			}
+
+			var flagAttributionSource_sinceAPI36 content.AttributionSource
+
+			var flagAttributionSource_untilAPI35 content.AttributionSource
+
+			err = svcProxy.BeginReliableWrite(ctx, flagClientIf, flagDevice, flagAddress, flagAttributionSource_sinceAPI36, flagAttributionSource_untilAPI35)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("clientIf", 0, "clientIf (int32)")
+	_ = cmd.MarkFlagRequired("clientIf")
+	cmd.Flags().String("address", "", "address (string)")
+	_ = cmd.MarkFlagRequired("address")
+
+	return cmd
+}
+
 func newCmdAndroidBluetoothIBluetoothGatt_EndReliableWrite() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "end-reliable-write",
@@ -11807,6 +12132,81 @@ func newCmdAndroidBluetoothIBluetoothGatt_LeConnectionUpdate() *cobra.Command {
 	_ = cmd.MarkFlagRequired("minConnectionEventLen")
 	cmd.Flags().Int32("maxConnectionEventLen", 0, "maxConnectionEventLen (int32)")
 	_ = cmd.MarkFlagRequired("maxConnectionEventLen")
+
+	return cmd
+}
+
+func newCmdAndroidBluetoothIBluetoothGatt_RegisterServer() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "register-server",
+		Short: "Call RegisterServer(appId ParcelUuid, callback IBluetoothGattServerCallback, eatt_support bool, attributionSource_untilAPI35 AttributionSource, transport int32, attributionSource_sinceAPI36 AttributionSource)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.bluetooth.IBluetoothGatt")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := bluetooth.NewBluetoothGattProxy(svc)
+
+			var flagAppId os2.ParcelUuid
+
+			flagCallbackName, err := cmd.Flags().GetString("callback")
+			if err != nil {
+				return fmt.Errorf("reading flag callback: %w", err)
+			}
+			flagCallbackBinder, err := conn.GetService(ctx, flagCallbackName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for callback: %w", flagCallbackName, err)
+			}
+			var flagCallback bluetooth.IBluetoothGattServerCallback = bluetooth.NewBluetoothGattServerCallbackProxy(flagCallbackBinder)
+
+			flagEatt_support, err := cmd.Flags().GetBool("eatt_support")
+			if err != nil {
+				return fmt.Errorf("reading flag eatt_support: %w", err)
+			}
+
+			var flagAttributionSource_untilAPI35 content.AttributionSource
+
+			flagTransport, err := cmd.Flags().GetInt32("transport")
+			if err != nil {
+				return fmt.Errorf("reading flag transport: %w", err)
+			}
+
+			var flagAttributionSource_sinceAPI36 content.AttributionSource
+
+			err = svcProxy.RegisterServer(ctx, flagAppId, flagCallback, flagEatt_support, flagAttributionSource_untilAPI35, flagTransport, flagAttributionSource_sinceAPI36)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callback", "", "callback (service name for IBluetoothGattServerCallback)")
+	_ = cmd.MarkFlagRequired("callback")
+	cmd.Flags().Bool("eatt_support", false, "eatt_support (bool)")
+	_ = cmd.MarkFlagRequired("eatt_support")
+	cmd.Flags().Int32("transport", 0, "transport (int32)")
+	_ = cmd.MarkFlagRequired("transport")
 
 	return cmd
 }
@@ -12745,6 +13145,7 @@ func newCmdAndroidBluetoothIBluetoothGattCallback() *cobra.Command {
 	}
 
 	cmd.AddCommand(newCmdAndroidBluetoothIBluetoothGattCallback_OnClientRegistered())
+	cmd.AddCommand(newCmdAndroidBluetoothIBluetoothGattCallback_OnClientConnectionState())
 	cmd.AddCommand(newCmdAndroidBluetoothIBluetoothGattCallback_OnPhyUpdate())
 	cmd.AddCommand(newCmdAndroidBluetoothIBluetoothGattCallback_OnPhyRead())
 	cmd.AddCommand(newCmdAndroidBluetoothIBluetoothGattCallback_OnSearchComplete())
@@ -12758,6 +13159,7 @@ func newCmdAndroidBluetoothIBluetoothGattCallback() *cobra.Command {
 	cmd.AddCommand(newCmdAndroidBluetoothIBluetoothGattCallback_OnConfigureMTU())
 	cmd.AddCommand(newCmdAndroidBluetoothIBluetoothGattCallback_OnConnectionUpdated())
 	cmd.AddCommand(newCmdAndroidBluetoothIBluetoothGattCallback_OnServiceChanged())
+	cmd.AddCommand(newCmdAndroidBluetoothIBluetoothGattCallback_OnSubrateChange())
 
 	return cmd
 }
@@ -12815,6 +13217,86 @@ func newCmdAndroidBluetoothIBluetoothGattCallback_OnClientRegistered() *cobra.Co
 	_ = cmd.MarkFlagRequired("status")
 	cmd.Flags().Int32("clientIf", 0, "clientIf (int32)")
 	_ = cmd.MarkFlagRequired("clientIf")
+
+	return cmd
+}
+
+func newCmdAndroidBluetoothIBluetoothGattCallback_OnClientConnectionState() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-client-connection-state",
+		Short: "Call OnClientConnectionState(status int32, clientIf int32, connected_sinceAPI36 bool, connected_untilAPI35 bool, device BluetoothDevice, address string)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.bluetooth.IBluetoothGattCallback")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := bluetooth.NewBluetoothGattCallbackProxy(svc)
+
+			flagStatus, err := cmd.Flags().GetInt32("status")
+			if err != nil {
+				return fmt.Errorf("reading flag status: %w", err)
+			}
+
+			flagClientIf, err := cmd.Flags().GetInt32("clientIf")
+			if err != nil {
+				return fmt.Errorf("reading flag clientIf: %w", err)
+			}
+
+			flagConnected_sinceAPI36, err := cmd.Flags().GetBool("connected_sinceAPI36")
+			if err != nil {
+				return fmt.Errorf("reading flag connected_sinceAPI36: %w", err)
+			}
+
+			flagConnected_untilAPI35, err := cmd.Flags().GetBool("connected_untilAPI35")
+			if err != nil {
+				return fmt.Errorf("reading flag connected_untilAPI35: %w", err)
+			}
+
+			var flagDevice bluetooth.BluetoothDevice
+
+			flagAddress, err := cmd.Flags().GetString("address")
+			if err != nil {
+				return fmt.Errorf("reading flag address: %w", err)
+			}
+
+			err = svcProxy.OnClientConnectionState(ctx, flagStatus, flagClientIf, flagConnected_sinceAPI36, flagConnected_untilAPI35, flagDevice, flagAddress)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("status", 0, "status (int32)")
+	_ = cmd.MarkFlagRequired("status")
+	cmd.Flags().Int32("clientIf", 0, "clientIf (int32)")
+	_ = cmd.MarkFlagRequired("clientIf")
+	cmd.Flags().Bool("connected_sinceAPI36", false, "connected_sinceAPI36 (bool)")
+	_ = cmd.MarkFlagRequired("connected_sinceAPI36")
+	cmd.Flags().Bool("connected_untilAPI35", false, "connected_untilAPI35 (bool)")
+	_ = cmd.MarkFlagRequired("connected_untilAPI35")
+	cmd.Flags().String("address", "", "address (string)")
+	_ = cmd.MarkFlagRequired("address")
 
 	return cmd
 }
@@ -13738,6 +14220,93 @@ func newCmdAndroidBluetoothIBluetoothGattCallback_OnServiceChanged() *cobra.Comm
 	return cmd
 }
 
+func newCmdAndroidBluetoothIBluetoothGattCallback_OnSubrateChange() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-subrate-change",
+		Short: "Call OnSubrateChange(address string, device BluetoothDevice, subrateMode int32, status_param3 int32, contNum int32, timeout int32, status_untilAPI35 int32)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.bluetooth.IBluetoothGattCallback")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := bluetooth.NewBluetoothGattCallbackProxy(svc)
+
+			flagAddress, err := cmd.Flags().GetString("address")
+			if err != nil {
+				return fmt.Errorf("reading flag address: %w", err)
+			}
+
+			var flagDevice bluetooth.BluetoothDevice
+
+			flagSubrateMode, err := cmd.Flags().GetInt32("subrateMode")
+			if err != nil {
+				return fmt.Errorf("reading flag subrateMode: %w", err)
+			}
+
+			flagStatus_param3, err := cmd.Flags().GetInt32("status_param3")
+			if err != nil {
+				return fmt.Errorf("reading flag status_param3: %w", err)
+			}
+
+			flagContNum, err := cmd.Flags().GetInt32("contNum")
+			if err != nil {
+				return fmt.Errorf("reading flag contNum: %w", err)
+			}
+
+			flagTimeout, err := cmd.Flags().GetInt32("timeout")
+			if err != nil {
+				return fmt.Errorf("reading flag timeout: %w", err)
+			}
+
+			flagStatus_untilAPI35, err := cmd.Flags().GetInt32("status_untilAPI35")
+			if err != nil {
+				return fmt.Errorf("reading flag status_untilAPI35: %w", err)
+			}
+
+			err = svcProxy.OnSubrateChange(ctx, flagAddress, flagDevice, flagSubrateMode, flagStatus_param3, flagContNum, flagTimeout, flagStatus_untilAPI35)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("address", "", "address (string)")
+	_ = cmd.MarkFlagRequired("address")
+	cmd.Flags().Int32("subrateMode", 0, "subrateMode (int32)")
+	_ = cmd.MarkFlagRequired("subrateMode")
+	cmd.Flags().Int32("status_param3", 0, "status_param3 (int32)")
+	_ = cmd.MarkFlagRequired("status_param3")
+	cmd.Flags().Int32("contNum", 0, "contNum (int32)")
+	_ = cmd.MarkFlagRequired("contNum")
+	cmd.Flags().Int32("timeout", 0, "timeout (int32)")
+	_ = cmd.MarkFlagRequired("timeout")
+	cmd.Flags().Int32("status_untilAPI35", 0, "status_untilAPI35 (int32)")
+	_ = cmd.MarkFlagRequired("status_untilAPI35")
+
+	return cmd
+}
+
 func newCmdAndroidBluetoothIBluetoothGattServerCallback() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "android.bluetooth.IBluetoothGattServerCallback",
@@ -13745,6 +14314,7 @@ func newCmdAndroidBluetoothIBluetoothGattServerCallback() *cobra.Command {
 	}
 
 	cmd.AddCommand(newCmdAndroidBluetoothIBluetoothGattServerCallback_OnServerRegistered())
+	cmd.AddCommand(newCmdAndroidBluetoothIBluetoothGattServerCallback_OnServerConnectionState())
 	cmd.AddCommand(newCmdAndroidBluetoothIBluetoothGattServerCallback_OnServiceAdded())
 	cmd.AddCommand(newCmdAndroidBluetoothIBluetoothGattServerCallback_OnCharacteristicReadRequest())
 	cmd.AddCommand(newCmdAndroidBluetoothIBluetoothGattServerCallback_OnDescriptorReadRequest())
@@ -13756,6 +14326,7 @@ func newCmdAndroidBluetoothIBluetoothGattServerCallback() *cobra.Command {
 	cmd.AddCommand(newCmdAndroidBluetoothIBluetoothGattServerCallback_OnPhyUpdate())
 	cmd.AddCommand(newCmdAndroidBluetoothIBluetoothGattServerCallback_OnPhyRead())
 	cmd.AddCommand(newCmdAndroidBluetoothIBluetoothGattServerCallback_OnConnectionUpdated())
+	cmd.AddCommand(newCmdAndroidBluetoothIBluetoothGattServerCallback_OnSubrateChange())
 
 	return cmd
 }
@@ -13813,6 +14384,86 @@ func newCmdAndroidBluetoothIBluetoothGattServerCallback_OnServerRegistered() *co
 	_ = cmd.MarkFlagRequired("status")
 	cmd.Flags().Int32("serverIf", 0, "serverIf (int32)")
 	_ = cmd.MarkFlagRequired("serverIf")
+
+	return cmd
+}
+
+func newCmdAndroidBluetoothIBluetoothGattServerCallback_OnServerConnectionState() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-server-connection-state",
+		Short: "Call OnServerConnectionState(status int32, serverIf int32, connected_sinceAPI36 bool, connected_untilAPI35 bool, device BluetoothDevice, address string)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.bluetooth.IBluetoothGattServerCallback")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := bluetooth.NewBluetoothGattServerCallbackProxy(svc)
+
+			flagStatus, err := cmd.Flags().GetInt32("status")
+			if err != nil {
+				return fmt.Errorf("reading flag status: %w", err)
+			}
+
+			flagServerIf, err := cmd.Flags().GetInt32("serverIf")
+			if err != nil {
+				return fmt.Errorf("reading flag serverIf: %w", err)
+			}
+
+			flagConnected_sinceAPI36, err := cmd.Flags().GetBool("connected_sinceAPI36")
+			if err != nil {
+				return fmt.Errorf("reading flag connected_sinceAPI36: %w", err)
+			}
+
+			flagConnected_untilAPI35, err := cmd.Flags().GetBool("connected_untilAPI35")
+			if err != nil {
+				return fmt.Errorf("reading flag connected_untilAPI35: %w", err)
+			}
+
+			var flagDevice bluetooth.BluetoothDevice
+
+			flagAddress, err := cmd.Flags().GetString("address")
+			if err != nil {
+				return fmt.Errorf("reading flag address: %w", err)
+			}
+
+			err = svcProxy.OnServerConnectionState(ctx, flagStatus, flagServerIf, flagConnected_sinceAPI36, flagConnected_untilAPI35, flagDevice, flagAddress)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("status", 0, "status (int32)")
+	_ = cmd.MarkFlagRequired("status")
+	cmd.Flags().Int32("serverIf", 0, "serverIf (int32)")
+	_ = cmd.MarkFlagRequired("serverIf")
+	cmd.Flags().Bool("connected_sinceAPI36", false, "connected_sinceAPI36 (bool)")
+	_ = cmd.MarkFlagRequired("connected_sinceAPI36")
+	cmd.Flags().Bool("connected_untilAPI35", false, "connected_untilAPI35 (bool)")
+	_ = cmd.MarkFlagRequired("connected_untilAPI35")
+	cmd.Flags().String("address", "", "address (string)")
+	_ = cmd.MarkFlagRequired("address")
 
 	return cmd
 }
@@ -14649,6 +15300,93 @@ func newCmdAndroidBluetoothIBluetoothGattServerCallback_OnConnectionUpdated() *c
 	return cmd
 }
 
+func newCmdAndroidBluetoothIBluetoothGattServerCallback_OnSubrateChange() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-subrate-change",
+		Short: "Call OnSubrateChange(address string, device BluetoothDevice, subrateMode int32, status_param3 int32, contNum int32, timeout int32, status_untilAPI35 int32)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.bluetooth.IBluetoothGattServerCallback")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := bluetooth.NewBluetoothGattServerCallbackProxy(svc)
+
+			flagAddress, err := cmd.Flags().GetString("address")
+			if err != nil {
+				return fmt.Errorf("reading flag address: %w", err)
+			}
+
+			var flagDevice bluetooth.BluetoothDevice
+
+			flagSubrateMode, err := cmd.Flags().GetInt32("subrateMode")
+			if err != nil {
+				return fmt.Errorf("reading flag subrateMode: %w", err)
+			}
+
+			flagStatus_param3, err := cmd.Flags().GetInt32("status_param3")
+			if err != nil {
+				return fmt.Errorf("reading flag status_param3: %w", err)
+			}
+
+			flagContNum, err := cmd.Flags().GetInt32("contNum")
+			if err != nil {
+				return fmt.Errorf("reading flag contNum: %w", err)
+			}
+
+			flagTimeout, err := cmd.Flags().GetInt32("timeout")
+			if err != nil {
+				return fmt.Errorf("reading flag timeout: %w", err)
+			}
+
+			flagStatus_untilAPI35, err := cmd.Flags().GetInt32("status_untilAPI35")
+			if err != nil {
+				return fmt.Errorf("reading flag status_untilAPI35: %w", err)
+			}
+
+			err = svcProxy.OnSubrateChange(ctx, flagAddress, flagDevice, flagSubrateMode, flagStatus_param3, flagContNum, flagTimeout, flagStatus_untilAPI35)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("address", "", "address (string)")
+	_ = cmd.MarkFlagRequired("address")
+	cmd.Flags().Int32("subrateMode", 0, "subrateMode (int32)")
+	_ = cmd.MarkFlagRequired("subrateMode")
+	cmd.Flags().Int32("status_param3", 0, "status_param3 (int32)")
+	_ = cmd.MarkFlagRequired("status_param3")
+	cmd.Flags().Int32("contNum", 0, "contNum (int32)")
+	_ = cmd.MarkFlagRequired("contNum")
+	cmd.Flags().Int32("timeout", 0, "timeout (int32)")
+	_ = cmd.MarkFlagRequired("timeout")
+	cmd.Flags().Int32("status_untilAPI35", 0, "status_untilAPI35 (int32)")
+	_ = cmd.MarkFlagRequired("status_untilAPI35")
+
+	return cmd
+}
+
 func newCmdAndroidBluetoothIBluetoothHapClient() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "android.bluetooth.IBluetoothHapClient",
@@ -14674,6 +15412,8 @@ func newCmdAndroidBluetoothIBluetoothHapClient() *cobra.Command {
 	cmd.AddCommand(newCmdAndroidBluetoothIBluetoothHapClient_GetFeatures())
 	cmd.AddCommand(newCmdAndroidBluetoothIBluetoothHapClient_SetPresetName())
 	cmd.AddCommand(newCmdAndroidBluetoothIBluetoothHapClient_SetPresetNameForGroup())
+	cmd.AddCommand(newCmdAndroidBluetoothIBluetoothHapClient_RegisterCallback())
+	cmd.AddCommand(newCmdAndroidBluetoothIBluetoothHapClient_UnregisterCallback())
 
 	return cmd
 }
@@ -15656,6 +16396,120 @@ func newCmdAndroidBluetoothIBluetoothHapClient_SetPresetNameForGroup() *cobra.Co
 	_ = cmd.MarkFlagRequired("presetIndex")
 	cmd.Flags().String("name", "", "name (string)")
 	_ = cmd.MarkFlagRequired("name")
+
+	return cmd
+}
+
+func newCmdAndroidBluetoothIBluetoothHapClient_RegisterCallback() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "register-callback",
+		Short: "Call RegisterCallback(callback IBluetoothHapClientCallback, attributionSource AttributionSource)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.bluetooth.IBluetoothHapClient")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := bluetooth.NewBluetoothHapClientProxy(svc)
+
+			flagCallbackName, err := cmd.Flags().GetString("callback")
+			if err != nil {
+				return fmt.Errorf("reading flag callback: %w", err)
+			}
+			flagCallbackBinder, err := conn.GetService(ctx, flagCallbackName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for callback: %w", flagCallbackName, err)
+			}
+			var flagCallback bluetooth.IBluetoothHapClientCallback = bluetooth.NewBluetoothHapClientCallbackProxy(flagCallbackBinder)
+
+			var flagAttributionSource content.AttributionSource
+
+			err = svcProxy.RegisterCallback(ctx, flagCallback, flagAttributionSource)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callback", "", "callback (service name for IBluetoothHapClientCallback)")
+	_ = cmd.MarkFlagRequired("callback")
+
+	return cmd
+}
+
+func newCmdAndroidBluetoothIBluetoothHapClient_UnregisterCallback() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "unregister-callback",
+		Short: "Call UnregisterCallback(callback IBluetoothHapClientCallback, attributionSource AttributionSource)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.bluetooth.IBluetoothHapClient")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := bluetooth.NewBluetoothHapClientProxy(svc)
+
+			flagCallbackName, err := cmd.Flags().GetString("callback")
+			if err != nil {
+				return fmt.Errorf("reading flag callback: %w", err)
+			}
+			flagCallbackBinder, err := conn.GetService(ctx, flagCallbackName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for callback: %w", flagCallbackName, err)
+			}
+			var flagCallback bluetooth.IBluetoothHapClientCallback = bluetooth.NewBluetoothHapClientCallbackProxy(flagCallbackBinder)
+
+			var flagAttributionSource content.AttributionSource
+
+			err = svcProxy.UnregisterCallback(ctx, flagCallback, flagAttributionSource)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callback", "", "callback (service name for IBluetoothHapClientCallback)")
+	_ = cmd.MarkFlagRequired("callback")
 
 	return cmd
 }
@@ -19440,7 +20294,7 @@ func newCmdAndroidBluetoothIBluetoothHearingAid_GetDeviceMode() *cobra.Command {
 func newCmdAndroidBluetoothIBluetoothHearingAid_GetAdvertisementServiceData() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "get-advertisement-service-data",
-		Short: "Call GetAdvertisementServiceData(device BluetoothDevice, attributionSource AttributionSource) -> AdvertisementServiceData",
+		Short: "Call GetAdvertisementServiceData(device BluetoothDevice, attributionSource AttributionSource) -> BluetoothHearingAidAdvertisementServiceData",
 		RunE: func(cmd *cobra.Command, args []string) error {
 			ctx := context.Background()
 
@@ -21546,6 +22400,8 @@ func newCmdAndroidBluetoothIBluetoothLeAudio() *cobra.Command {
 	cmd.AddCommand(newCmdAndroidBluetoothIBluetoothLeAudio_SetCodecConfigPreference())
 	cmd.AddCommand(newCmdAndroidBluetoothIBluetoothLeAudio_SetBroadcastToUnicastFallbackGroup())
 	cmd.AddCommand(newCmdAndroidBluetoothIBluetoothLeAudio_GetBroadcastToUnicastFallbackGroup())
+	cmd.AddCommand(newCmdAndroidBluetoothIBluetoothLeAudio_RegisterCallback())
+	cmd.AddCommand(newCmdAndroidBluetoothIBluetoothLeAudio_UnregisterCallback())
 	cmd.AddCommand(newCmdAndroidBluetoothIBluetoothLeAudio_SetCcidInformation())
 	cmd.AddCommand(newCmdAndroidBluetoothIBluetoothLeAudio_SetInCall())
 	cmd.AddCommand(newCmdAndroidBluetoothIBluetoothLeAudio_SetInactiveForHfpHandover())
@@ -22264,6 +23120,120 @@ func newCmdAndroidBluetoothIBluetoothLeAudio_GetBroadcastToUnicastFallbackGroup(
 	}
 
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidBluetoothIBluetoothLeAudio_RegisterCallback() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "register-callback",
+		Short: "Call RegisterCallback(callback IBluetoothLeAudioCallback, attributionSource AttributionSource)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.bluetooth.IBluetoothLeAudio")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := bluetooth.NewBluetoothLeAudioProxy(svc)
+
+			flagCallbackName, err := cmd.Flags().GetString("callback")
+			if err != nil {
+				return fmt.Errorf("reading flag callback: %w", err)
+			}
+			flagCallbackBinder, err := conn.GetService(ctx, flagCallbackName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for callback: %w", flagCallbackName, err)
+			}
+			var flagCallback bluetooth.IBluetoothLeAudioCallback = bluetooth.NewBluetoothLeAudioCallbackProxy(flagCallbackBinder)
+
+			var flagAttributionSource content.AttributionSource
+
+			err = svcProxy.RegisterCallback(ctx, flagCallback, flagAttributionSource)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callback", "", "callback (service name for IBluetoothLeAudioCallback)")
+	_ = cmd.MarkFlagRequired("callback")
+
+	return cmd
+}
+
+func newCmdAndroidBluetoothIBluetoothLeAudio_UnregisterCallback() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "unregister-callback",
+		Short: "Call UnregisterCallback(callback IBluetoothLeAudioCallback, attributionSource AttributionSource)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.bluetooth.IBluetoothLeAudio")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := bluetooth.NewBluetoothLeAudioProxy(svc)
+
+			flagCallbackName, err := cmd.Flags().GetString("callback")
+			if err != nil {
+				return fmt.Errorf("reading flag callback: %w", err)
+			}
+			flagCallbackBinder, err := conn.GetService(ctx, flagCallbackName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for callback: %w", flagCallbackName, err)
+			}
+			var flagCallback bluetooth.IBluetoothLeAudioCallback = bluetooth.NewBluetoothLeAudioCallbackProxy(flagCallbackBinder)
+
+			var flagAttributionSource content.AttributionSource
+
+			err = svcProxy.UnregisterCallback(ctx, flagCallback, flagAttributionSource)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callback", "", "callback (service name for IBluetoothLeAudioCallback)")
+	_ = cmd.MarkFlagRequired("callback")
 
 	return cmd
 }
@@ -23625,6 +24595,8 @@ func newCmdAndroidBluetoothIBluetoothLeBroadcastAssistant() *cobra.Command {
 	cmd.AddCommand(newCmdAndroidBluetoothIBluetoothLeBroadcastAssistant_GetConnectedDevices())
 	cmd.AddCommand(newCmdAndroidBluetoothIBluetoothLeBroadcastAssistant_SetConnectionPolicy())
 	cmd.AddCommand(newCmdAndroidBluetoothIBluetoothLeBroadcastAssistant_GetConnectionPolicy())
+	cmd.AddCommand(newCmdAndroidBluetoothIBluetoothLeBroadcastAssistant_RegisterCallback())
+	cmd.AddCommand(newCmdAndroidBluetoothIBluetoothLeBroadcastAssistant_UnregisterCallback())
 	cmd.AddCommand(newCmdAndroidBluetoothIBluetoothLeBroadcastAssistant_StartSearchingForSources())
 	cmd.AddCommand(newCmdAndroidBluetoothIBluetoothLeBroadcastAssistant_StopSearchingForSources())
 	cmd.AddCommand(newCmdAndroidBluetoothIBluetoothLeBroadcastAssistant_IsSearchInProgress())
@@ -23889,6 +24861,120 @@ func newCmdAndroidBluetoothIBluetoothLeBroadcastAssistant_GetConnectionPolicy() 
 	}
 
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidBluetoothIBluetoothLeBroadcastAssistant_RegisterCallback() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "register-callback",
+		Short: "Call RegisterCallback(cb IBluetoothLeBroadcastAssistantCallback, source AttributionSource)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.bluetooth.IBluetoothLeBroadcastAssistant")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := bluetooth.NewBluetoothLeBroadcastAssistantProxy(svc)
+
+			flagCbName, err := cmd.Flags().GetString("cb")
+			if err != nil {
+				return fmt.Errorf("reading flag cb: %w", err)
+			}
+			flagCbBinder, err := conn.GetService(ctx, flagCbName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for cb: %w", flagCbName, err)
+			}
+			var flagCb bluetooth.IBluetoothLeBroadcastAssistantCallback = bluetooth.NewBluetoothLeBroadcastAssistantCallbackProxy(flagCbBinder)
+
+			var flagSource content.AttributionSource
+
+			err = svcProxy.RegisterCallback(ctx, flagCb, flagSource)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("cb", "", "cb (service name for IBluetoothLeBroadcastAssistantCallback)")
+	_ = cmd.MarkFlagRequired("cb")
+
+	return cmd
+}
+
+func newCmdAndroidBluetoothIBluetoothLeBroadcastAssistant_UnregisterCallback() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "unregister-callback",
+		Short: "Call UnregisterCallback(cb IBluetoothLeBroadcastAssistantCallback, source AttributionSource)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.bluetooth.IBluetoothLeBroadcastAssistant")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := bluetooth.NewBluetoothLeBroadcastAssistantProxy(svc)
+
+			flagCbName, err := cmd.Flags().GetString("cb")
+			if err != nil {
+				return fmt.Errorf("reading flag cb: %w", err)
+			}
+			flagCbBinder, err := conn.GetService(ctx, flagCbName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for cb: %w", flagCbName, err)
+			}
+			var flagCb bluetooth.IBluetoothLeBroadcastAssistantCallback = bluetooth.NewBluetoothLeBroadcastAssistantCallbackProxy(flagCbBinder)
+
+			var flagSource content.AttributionSource
+
+			err = svcProxy.UnregisterCallback(ctx, flagCb, flagSource)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("cb", "", "cb (service name for IBluetoothLeBroadcastAssistantCallback)")
+	_ = cmd.MarkFlagRequired("cb")
 
 	return cmd
 }
@@ -27186,6 +28272,7 @@ func newCmdAndroidBluetoothIBluetoothMapClient() *cobra.Command {
 	cmd.AddCommand(newCmdAndroidBluetoothIBluetoothMapClient_GetConnectionState())
 	cmd.AddCommand(newCmdAndroidBluetoothIBluetoothMapClient_SetConnectionPolicy())
 	cmd.AddCommand(newCmdAndroidBluetoothIBluetoothMapClient_GetConnectionPolicy())
+	cmd.AddCommand(newCmdAndroidBluetoothIBluetoothMapClient_SendMessage())
 
 	return cmd
 }
@@ -27535,6 +28622,77 @@ func newCmdAndroidBluetoothIBluetoothMapClient_GetConnectionPolicy() *cobra.Comm
 	}
 
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidBluetoothIBluetoothMapClient_SendMessage() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "send-message",
+		Short: "Call SendMessage(device BluetoothDevice, contacts []Uri, message string, sentIntent PendingIntent, deliveryIntent PendingIntent, attributionSource AttributionSource) -> bool",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.bluetooth.IBluetoothMapClient")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := bluetooth.NewBluetoothMapClientProxy(svc)
+
+			var flagDevice bluetooth.BluetoothDevice
+
+			flagContactsJSON, err := cmd.Flags().GetString("contacts")
+			if err != nil {
+				return fmt.Errorf("reading flag contacts: %w", err)
+			}
+			var flagContacts []net.Uri
+			if flagContactsJSON != "" {
+				if err := json.Unmarshal([]byte(flagContactsJSON), &flagContacts); err != nil {
+					return fmt.Errorf("invalid JSON for contacts: %w", err)
+				}
+			}
+
+			flagMessage, err := cmd.Flags().GetString("message")
+			if err != nil {
+				return fmt.Errorf("reading flag message: %w", err)
+			}
+
+			var flagSentIntent types.PendingIntent
+
+			var flagDeliveryIntent types.PendingIntent
+
+			var flagAttributionSource content.AttributionSource
+
+			result, err := svcProxy.SendMessage(ctx, flagDevice, flagContacts, flagMessage, flagSentIntent, flagDeliveryIntent, flagAttributionSource)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("contacts", "", "contacts (JSON []Uri)")
+	_ = cmd.MarkFlagRequired("contacts")
+	cmd.Flags().String("message", "", "message (string)")
+	_ = cmd.MarkFlagRequired("message")
 
 	return cmd
 }
@@ -28983,7 +30141,7 @@ func newCmdAndroidBluetoothIBluetoothProfileCallback() *cobra.Command {
 func newCmdAndroidBluetoothIBluetoothProfileCallback_GetProfileReply() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "get-profile-reply",
-		Short: "Call GetProfileReply(binder binder.IBinder)",
+		Short: "Call GetProfileReply(binder_ binder.IBinder)",
 		RunE: func(cmd *cobra.Command, args []string) error {
 			ctx := context.Background()
 
@@ -29006,16 +30164,16 @@ func newCmdAndroidBluetoothIBluetoothProfileCallback_GetProfileReply() *cobra.Co
 
 			svcProxy := bluetooth.NewBluetoothProfileCallbackProxy(svc)
 
-			flagBinderName, err := cmd.Flags().GetString("binder")
+			flagBinder_Name, err := cmd.Flags().GetString("binder_")
 			if err != nil {
-				return fmt.Errorf("reading flag binder: %w", err)
+				return fmt.Errorf("reading flag binder_: %w", err)
 			}
-			flagBinder, err := conn.GetService(ctx, flagBinderName)
+			flagBinder_, err := conn.GetService(ctx, flagBinder_Name)
 			if err != nil {
-				return fmt.Errorf("resolving binder %q: %w", flagBinderName, err)
+				return fmt.Errorf("resolving binder %q: %w", flagBinder_Name, err)
 			}
 
-			err = svcProxy.GetProfileReply(ctx, flagBinder)
+			err = svcProxy.GetProfileReply(ctx, flagBinder_)
 			if err != nil {
 				return err
 			}
@@ -29028,8 +30186,8 @@ func newCmdAndroidBluetoothIBluetoothProfileCallback_GetProfileReply() *cobra.Co
 	}
 
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
-	cmd.Flags().String("binder", "", "binder (service name)")
-	_ = cmd.MarkFlagRequired("binder")
+	cmd.Flags().String("binder_", "", "binder_ (service name)")
+	_ = cmd.MarkFlagRequired("binder_")
 
 	return cmd
 }
@@ -29679,7 +30837,9 @@ func newCmdAndroidBluetoothIBluetoothScan() *cobra.Command {
 	cmd.AddCommand(newCmdAndroidBluetoothIBluetoothScan_RegisterScanner())
 	cmd.AddCommand(newCmdAndroidBluetoothIBluetoothScan_UnregisterScanner())
 	cmd.AddCommand(newCmdAndroidBluetoothIBluetoothScan_StartScan())
+	cmd.AddCommand(newCmdAndroidBluetoothIBluetoothScan_RegisterPiAndStartScan())
 	cmd.AddCommand(newCmdAndroidBluetoothIBluetoothScan_StopScan())
+	cmd.AddCommand(newCmdAndroidBluetoothIBluetoothScan_StopScanForIntent())
 	cmd.AddCommand(newCmdAndroidBluetoothIBluetoothScan_FlushPendingBatchResults())
 	cmd.AddCommand(newCmdAndroidBluetoothIBluetoothScan_RegisterSync())
 	cmd.AddCommand(newCmdAndroidBluetoothIBluetoothScan_UnregisterSync())
@@ -29868,6 +31028,68 @@ func newCmdAndroidBluetoothIBluetoothScan_StartScan() *cobra.Command {
 	return cmd
 }
 
+func newCmdAndroidBluetoothIBluetoothScan_RegisterPiAndStartScan() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "register-pi-and-start-scan",
+		Short: "Call RegisterPiAndStartScan(intent PendingIntent, settings ScanSettings, filters []ScanFilter, attributionSource AttributionSource)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.bluetooth.IBluetoothScan")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := bluetooth.NewBluetoothScanProxy(svc)
+
+			var flagIntent types.PendingIntent
+
+			var flagSettings le.ScanSettings
+
+			flagFiltersJSON, err := cmd.Flags().GetString("filters")
+			if err != nil {
+				return fmt.Errorf("reading flag filters: %w", err)
+			}
+			var flagFilters []le.ScanFilter
+			if flagFiltersJSON != "" {
+				if err := json.Unmarshal([]byte(flagFiltersJSON), &flagFilters); err != nil {
+					return fmt.Errorf("invalid JSON for filters: %w", err)
+				}
+			}
+
+			var flagAttributionSource content.AttributionSource
+
+			err = svcProxy.RegisterPiAndStartScan(ctx, flagIntent, flagSettings, flagFilters, flagAttributionSource)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("filters", "", "filters (JSON []ScanFilter)")
+	_ = cmd.MarkFlagRequired("filters")
+
+	return cmd
+}
+
 func newCmdAndroidBluetoothIBluetoothScan_StopScan() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "stop-scan",
@@ -29916,6 +31138,53 @@ func newCmdAndroidBluetoothIBluetoothScan_StopScan() *cobra.Command {
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 	cmd.Flags().Int32("scannerId", 0, "scannerId (int32)")
 	_ = cmd.MarkFlagRequired("scannerId")
+
+	return cmd
+}
+
+func newCmdAndroidBluetoothIBluetoothScan_StopScanForIntent() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "stop-scan-for-intent",
+		Short: "Call StopScanForIntent(intent PendingIntent, attributionSource AttributionSource)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.bluetooth.IBluetoothScan")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := bluetooth.NewBluetoothScanProxy(svc)
+
+			var flagIntent types.PendingIntent
+
+			var flagAttributionSource content.AttributionSource
+
+			err = svcProxy.StopScanForIntent(ctx, flagIntent, flagAttributionSource)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 
 	return cmd
 }

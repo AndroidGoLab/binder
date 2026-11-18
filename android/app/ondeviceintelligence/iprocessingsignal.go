@@ -54,7 +54,7 @@ func (p *ProcessingSignalProxy) SendSignal(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := actionParams.MarshalParcel(_data); _err != nil {
+		if _err := actionParams.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -63,7 +63,7 @@ func (p *ProcessingSignalProxy) SendSignal(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := actionParams.MarshalParcel(_data); _err != nil {
+				if _err := actionParams.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}

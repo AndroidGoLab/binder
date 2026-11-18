@@ -1,6 +1,7 @@
 package keystore2
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -15,16 +16,15 @@ type KeyEntryResponse struct {
 var _ parcel.Parcelable = (*KeyEntryResponse)(nil)
 
 func (s *KeyEntryResponse) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
-	if s.ISecurityLevel == nil {
-		p.WriteNullStrongBinder()
-	} else {
-		p.WriteStrongBinder(s.ISecurityLevel.AsBinder().Handle())
+	if _err := binder.WriteBinderToParcel(ctx, p, binder.InterfaceBinder(s.ISecurityLevel), nil); _err != nil {
+		return _err
 	}
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.Metadata.MarshalParcel(p); _err != nil {
+	if _err := s.Metadata.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 
@@ -45,11 +45,14 @@ func (s *KeyEntryResponse) UnmarshalParcel(
 		return nil
 	}
 
-	_iSecurityLevelHandle, _err := p.ReadStrongBinder()
+	_iSecurityLevelBinder, _err := binder.ReadBinderFromParcel(p, nil, binder.CallerIdentity{})
 	if _err != nil {
 		return _err
 	}
-	s.ISecurityLevel = NewKeystoreSecurityLevelProxy(binder.NewProxyBinder(nil, binder.CallerIdentity{}, _iSecurityLevelHandle))
+	s.ISecurityLevel = nil
+	if _iSecurityLevelBinder != nil {
+		s.ISecurityLevel = NewKeystoreSecurityLevelProxy(_iSecurityLevelBinder)
+	}
 
 	if p.Position() >= _endPos {
 		parcel.SkipToParcelableEnd(p, _endPos)

@@ -12,11 +12,19 @@ interfaces:
             - name: cards
               type:
                 name: List
+                binding:
+                    canonical: List
                 type_args:
                     - name: WalletCard
+                      binding:
+                        canonical: android.service.quickaccesswallet.WalletCard
+                        package: android.service.quickaccesswallet
+                        type: WalletCard
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IWalletContextualLocationsService
       descriptor: com.android.systemui.wallet.controller.IWalletContextualLocationsService
       methods:
@@ -26,17 +34,29 @@ interfaces:
             - name: listener
               type:
                 name: IWalletCardsUpdatedListener
+                binding:
+                    canonical: com.android.systemui.wallet.controller.IWalletCardsUpdatedListener
+                    package: com.android.systemui.wallet.controller
+                    type: IWalletCardsUpdatedListener
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onWalletContextualLocationsStateUpdated
           transaction_code_offset: 1
           params:
             - name: storeLocations
               type:
                 name: List
+                binding:
+                    canonical: List
                 type_args:
                     - name: String
+                      binding:
+                        canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void

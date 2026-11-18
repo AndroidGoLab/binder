@@ -1,6 +1,7 @@
 package altitude
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type GetGeoidHeightRequest struct {
 var _ parcel.Parcelable = (*GetGeoidHeightRequest)(nil)
 
 func (s *GetGeoidHeightRequest) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

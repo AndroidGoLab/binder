@@ -12,13 +12,21 @@ interfaces:
             - name: sensorHandle
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: rate
               type:
                 name: RateLevel
+                binding:
+                    canonical: android.hardware.sensors.ISensors.RateLevel
+                    package: android.hardware.sensors
+                    type: ISensors.RateLevel
               direction: in
           return_type:
             name: int
+            binding:
+                canonical: int
       annotations:
         - VintfStability
     - name: IEventQueue
@@ -30,26 +38,38 @@ interfaces:
             - name: sensorHandle
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: enableSensor
           transaction_code_offset: 1
           params:
             - name: sensorHandle
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: samplingPeriodUs
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: maxBatchReportLatencyUs
               type:
                 name: long
+                binding:
+                    canonical: long
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
     - name: IEventQueueCallback
@@ -62,9 +82,15 @@ interfaces:
             - name: event
               type:
                 name: Event
+                binding:
+                    canonical: android.hardware.sensors.Event
+                    package: android.hardware.sensors
+                    type: Event
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
     - name: ISensorManager
@@ -76,48 +102,86 @@ interfaces:
             - name: mem
               type:
                 name: Ashmem
+                binding:
+                    canonical: android.hardware.common.Ashmem
+                    package: android.hardware.common
+                    type: Ashmem
               direction: in
             - name: size
               type:
                 name: long
+                binding:
+                    canonical: long
               direction: in
           return_type:
             name: IDirectReportChannel
+            binding:
+                canonical: android.frameworks.sensorservice.IDirectReportChannel
+                package: android.frameworks.sensorservice
+                type: IDirectReportChannel
         - name: createEventQueue
           transaction_code_offset: 1
           params:
             - name: callback
               type:
                 name: IEventQueueCallback
+                binding:
+                    canonical: android.frameworks.sensorservice.IEventQueueCallback
+                    package: android.frameworks.sensorservice
+                    type: IEventQueueCallback
               direction: in
           return_type:
             name: IEventQueue
+            binding:
+                canonical: android.frameworks.sensorservice.IEventQueue
+                package: android.frameworks.sensorservice
+                type: IEventQueue
         - name: createGrallocDirectChannel
           transaction_code_offset: 2
           params:
             - name: buffer
               type:
                 name: ParcelFileDescriptor
+                binding:
+                    canonical: ParcelFileDescriptor
               direction: in
             - name: size
               type:
                 name: long
+                binding:
+                    canonical: long
               direction: in
           return_type:
             name: IDirectReportChannel
+            binding:
+                canonical: android.frameworks.sensorservice.IDirectReportChannel
+                package: android.frameworks.sensorservice
+                type: IDirectReportChannel
         - name: getDefaultSensor
           transaction_code_offset: 3
           params:
             - name: type
               type:
                 name: SensorType
+                binding:
+                    canonical: android.hardware.sensors.SensorType
+                    package: android.hardware.sensors
+                    type: SensorType
               direction: in
           return_type:
             name: SensorInfo
+            binding:
+                canonical: android.hardware.sensors.SensorInfo
+                package: android.hardware.sensors
+                type: SensorInfo
         - name: getSensorList
           transaction_code_offset: 4
           return_type:
             name: SensorInfo
+            binding:
+                canonical: android.hardware.sensors.SensorInfo
+                package: android.hardware.sensors
+                type: SensorInfo
             is_array: true
       constants:
         - name: RESULT_NOT_EXIST

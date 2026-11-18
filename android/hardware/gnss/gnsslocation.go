@@ -1,6 +1,7 @@
 package gnss
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -35,6 +36,7 @@ const (
 var _ parcel.Parcelable = (*GnssLocation)(nil)
 
 func (s *GnssLocation) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -50,7 +52,7 @@ func (s *GnssLocation) MarshalParcel(
 	p.WriteFloat64(s.BearingAccuracyDegrees)
 	p.WriteInt64(s.TimestampMillis)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.ElapsedRealtime.MarshalParcel(p); _err != nil {
+	if _err := s.ElapsedRealtime.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 

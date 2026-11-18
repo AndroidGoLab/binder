@@ -107,6 +107,7 @@ func (p *InterceptorProxy) CreateSocket(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -123,7 +124,7 @@ func (p *InterceptorProxy) CloseSocket(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := handle.MarshalParcel(_data); _err != nil {
+		if _err := handle.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -132,7 +133,7 @@ func (p *InterceptorProxy) CloseSocket(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := handle.MarshalParcel(_data); _err != nil {
+				if _err := handle.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -172,7 +173,7 @@ func (p *InterceptorProxy) SubscribeGroup(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := handle.MarshalParcel(_data); _err != nil {
+		if _err := handle.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(nlGroup)
@@ -182,7 +183,7 @@ func (p *InterceptorProxy) SubscribeGroup(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := handle.MarshalParcel(_data); _err != nil {
+				if _err := handle.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -224,7 +225,7 @@ func (p *InterceptorProxy) UnsubscribeGroup(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := handle.MarshalParcel(_data); _err != nil {
+		if _err := handle.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(nlGroup)
@@ -234,7 +235,7 @@ func (p *InterceptorProxy) UnsubscribeGroup(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := handle.MarshalParcel(_data); _err != nil {
+				if _err := handle.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -305,7 +306,7 @@ func (s *InterceptorStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil

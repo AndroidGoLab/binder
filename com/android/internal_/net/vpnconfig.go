@@ -1,6 +1,9 @@
 package net
 
 import (
+	"context"
+	"fmt"
+	types "github.com/AndroidGoLab/binder/android/net/types"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -24,11 +27,13 @@ type VpnConfig struct {
 	SearchDomains              []string
 	AllowedApplications        []string
 	DisallowedApplications     []string
+	ProxyInfo                  *types.ProxyInfo
 }
 
 var _ parcel.Parcelable = (*VpnConfig)(nil)
 
 func (s *VpnConfig) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteString16(s.User)
@@ -52,7 +57,10 @@ func (s *VpnConfig) MarshalParcel(
 	p.WriteBool(s.RequiresInternetValidation)
 	p.WriteBool(s.ExcludeLocalRoutes)
 	p.WriteInt32(-1) // null UnderlyingNetworks
-	p.WriteInt32(0)  // null ProxyInfo
+	if s.ProxyInfo != nil {
+		return fmt.Errorf("android.net.ProxyInfo VpnConfig.ProxyInfo: %w", parcel.ErrIncompleteCodec)
+	}
+	p.WriteInt32(0)
 	return nil
 }
 

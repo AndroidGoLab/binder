@@ -10,6 +10,10 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: PowerEntity
+            binding:
+                canonical: android.hardware.power.stats.PowerEntity
+                package: android.hardware.power.stats
+                type: PowerEntity
             is_array: true
         - name: getStateResidency
           transaction_code_offset: 1
@@ -17,15 +21,25 @@ interfaces:
             - name: powerEntityIds
               type:
                 name: int
+                binding:
+                    canonical: int
                 is_array: true
               direction: in
           return_type:
             name: StateResidencyResult
+            binding:
+                canonical: android.hardware.power.stats.StateResidencyResult
+                package: android.hardware.power.stats
+                type: StateResidencyResult
             is_array: true
         - name: getEnergyConsumerInfo
           transaction_code_offset: 2
           return_type:
             name: EnergyConsumer
+            binding:
+                canonical: android.hardware.power.stats.EnergyConsumer
+                package: android.hardware.power.stats
+                type: EnergyConsumer
             is_array: true
         - name: getEnergyConsumed
           transaction_code_offset: 3
@@ -33,15 +47,25 @@ interfaces:
             - name: energyConsumerIds
               type:
                 name: int
+                binding:
+                    canonical: int
                 is_array: true
               direction: in
           return_type:
             name: EnergyConsumerResult
+            binding:
+                canonical: android.hardware.power.stats.EnergyConsumerResult
+                package: android.hardware.power.stats
+                type: EnergyConsumerResult
             is_array: true
         - name: getEnergyMeterInfo
           transaction_code_offset: 4
           return_type:
             name: Channel
+            binding:
+                canonical: android.hardware.power.stats.Channel
+                package: android.hardware.power.stats
+                type: Channel
             is_array: true
         - name: readEnergyMeter
           transaction_code_offset: 5
@@ -49,10 +73,16 @@ interfaces:
             - name: channelIds
               type:
                 name: int
+                binding:
+                    canonical: int
                 is_array: true
               direction: in
           return_type:
             name: EnergyMeasurement
+            binding:
+                canonical: android.hardware.power.stats.EnergyMeasurement
+                package: android.hardware.power.stats
+                type: EnergyMeasurement
             is_array: true
       annotations:
         - VintfStability
@@ -62,14 +92,20 @@ parcelables:
         - name: id
           type:
             name: int
+            binding:
+                canonical: int
         - name: name
           type:
             name: String
+            binding:
+                canonical: String
           annotations:
             - utf8InCpp
         - name: subsystem
           type:
             name: String
+            binding:
+                canonical: String
           annotations:
             - utf8InCpp
       annotations:
@@ -79,16 +115,26 @@ parcelables:
         - name: id
           type:
             name: int
+            binding:
+                canonical: int
         - name: ordinal
           type:
             name: int
+            binding:
+                canonical: int
         - name: type
           type:
             name: EnergyConsumerType
+            binding:
+                canonical: android.hardware.power.stats.EnergyConsumerType
+                package: android.hardware.power.stats
+                type: EnergyConsumerType
           default_value: EnergyConsumerType.OTHER
         - name: name
           type:
             name: String
+            binding:
+                canonical: String
           annotations:
             - utf8InCpp
       annotations:
@@ -98,9 +144,13 @@ parcelables:
         - name: uid
           type:
             name: int
+            binding:
+                canonical: int
         - name: energyUWs
           type:
             name: long
+            binding:
+                canonical: long
       annotations:
         - VintfStability
     - name: EnergyConsumerResult
@@ -108,15 +158,25 @@ parcelables:
         - name: id
           type:
             name: int
+            binding:
+                canonical: int
         - name: timestampMs
           type:
             name: long
+            binding:
+                canonical: long
         - name: energyUWs
           type:
             name: long
+            binding:
+                canonical: long
         - name: attribution
           type:
             name: EnergyConsumerAttribution
+            binding:
+                canonical: android.hardware.power.stats.EnergyConsumerAttribution
+                package: android.hardware.power.stats
+                type: EnergyConsumerAttribution
             is_array: true
       annotations:
         - VintfStability
@@ -125,15 +185,23 @@ parcelables:
         - name: id
           type:
             name: int
+            binding:
+                canonical: int
         - name: timestampMs
           type:
             name: long
+            binding:
+                canonical: long
         - name: durationMs
           type:
             name: long
+            binding:
+                canonical: long
         - name: energyUWs
           type:
             name: long
+            binding:
+                canonical: long
       annotations:
         - VintfStability
     - name: PowerEntity
@@ -141,14 +209,22 @@ parcelables:
         - name: id
           type:
             name: int
+            binding:
+                canonical: int
         - name: name
           type:
             name: String
+            binding:
+                canonical: String
           annotations:
             - utf8InCpp
         - name: states
           type:
             name: State
+            binding:
+                canonical: android.hardware.power.stats.State
+                package: android.hardware.power.stats
+                type: State
             is_array: true
       annotations:
         - VintfStability
@@ -157,9 +233,13 @@ parcelables:
         - name: id
           type:
             name: int
+            binding:
+                canonical: int
         - name: name
           type:
             name: String
+            binding:
+                canonical: String
           annotations:
             - utf8InCpp
       annotations:
@@ -169,15 +249,23 @@ parcelables:
         - name: id
           type:
             name: int
+            binding:
+                canonical: int
         - name: totalTimeInStateMs
           type:
             name: long
+            binding:
+                canonical: long
         - name: totalStateEntryCount
           type:
             name: long
+            binding:
+                canonical: long
         - name: lastEntryTimestampMs
           type:
             name: long
+            binding:
+                canonical: long
       annotations:
         - VintfStability
     - name: StateResidencyResult
@@ -185,9 +273,15 @@ parcelables:
         - name: id
           type:
             name: int
+            binding:
+                canonical: int
         - name: stateResidencyData
           type:
             name: StateResidency
+            binding:
+                canonical: android.hardware.power.stats.StateResidency
+                package: android.hardware.power.stats
+                type: StateResidency
             is_array: true
       annotations:
         - VintfStability

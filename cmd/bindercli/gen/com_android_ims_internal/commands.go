@@ -18,12 +18,14 @@ import (
 	"github.com/AndroidGoLab/binder/cmd/bindercli/output"
 	"github.com/spf13/cobra"
 
-	"github.com/AndroidGoLab/binder/android/app"
-	"github.com/AndroidGoLab/binder/android/net"
-	os2 "github.com/AndroidGoLab/binder/android/os"
+	types3 "github.com/AndroidGoLab/binder/android/app/types"
+	types4 "github.com/AndroidGoLab/binder/android/net/types"
+	types2 "github.com/AndroidGoLab/binder/android/os/types"
 	"github.com/AndroidGoLab/binder/android/telecom"
 	"github.com/AndroidGoLab/binder/android/telephony"
 	"github.com/AndroidGoLab/binder/android/telephony/ims"
+	"github.com/AndroidGoLab/binder/android/telephony/ims/aidl"
+	"github.com/AndroidGoLab/binder/android/telephony/ims/aidl/types"
 	"github.com/AndroidGoLab/binder/android/view"
 	ims2 "github.com/AndroidGoLab/binder/com/android/ims"
 	internal_ "github.com/AndroidGoLab/binder/com/android/ims/internal_"
@@ -65,6 +67,7 @@ func newCmdComAndroidImsInternalIImsCallSession() *cobra.Command {
 	cmd.AddCommand(newCmdComAndroidImsInternalIImsCallSession_GetProperty())
 	cmd.AddCommand(newCmdComAndroidImsInternalIImsCallSession_GetState())
 	cmd.AddCommand(newCmdComAndroidImsInternalIImsCallSession_IsInCall())
+	cmd.AddCommand(newCmdComAndroidImsInternalIImsCallSession_SetListener())
 	cmd.AddCommand(newCmdComAndroidImsInternalIImsCallSession_SetMute())
 	cmd.AddCommand(newCmdComAndroidImsInternalIImsCallSession_Start())
 	cmd.AddCommand(newCmdComAndroidImsInternalIImsCallSession_StartConference())
@@ -443,6 +446,61 @@ func newCmdComAndroidImsInternalIImsCallSession_IsInCall() *cobra.Command {
 	}
 
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdComAndroidImsInternalIImsCallSession_SetListener() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-listener",
+		Short: "Call SetListener(listener IImsCallSessionListener)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.ims.internal.IImsCallSession")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := internal_.NewImsCallSessionProxy(svc)
+
+			flagListenerName, err := cmd.Flags().GetString("listener")
+			if err != nil {
+				return fmt.Errorf("reading flag listener: %w", err)
+			}
+			flagListenerBinder, err := conn.GetService(ctx, flagListenerName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for listener: %w", flagListenerName, err)
+			}
+			var flagListener types.IImsCallSessionListener = aidl.NewImsCallSessionListenerProxy(flagListenerBinder)
+
+			err = svcProxy.SetListener(ctx, flagListener)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("listener", "", "listener (service name for IImsCallSessionListener)")
+	_ = cmd.MarkFlagRequired("listener")
 
 	return cmd
 }
@@ -1297,7 +1355,7 @@ func newCmdComAndroidImsInternalIImsCallSession_SendDtmf() *cobra.Command {
 				return fmt.Errorf("reading flag c: %w", err)
 			}
 
-			var flagResult os2.Message
+			var flagResult types2.Message
 
 			err = svcProxy.SendDtmf(ctx, flagC, flagResult)
 			if err != nil {
@@ -4397,7 +4455,63 @@ func newCmdComAndroidImsInternalIImsEcbm() *cobra.Command {
 		Short: "com.android.ims.internal.IImsEcbm methods",
 	}
 
+	cmd.AddCommand(newCmdComAndroidImsInternalIImsEcbm_SetListener())
 	cmd.AddCommand(newCmdComAndroidImsInternalIImsEcbm_ExitEmergencyCallbackMode())
+
+	return cmd
+}
+
+func newCmdComAndroidImsInternalIImsEcbm_SetListener() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-listener",
+		Short: "Call SetListener(listener IImsEcbmListener)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.ims.internal.IImsEcbm")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := internal_.NewImsEcbmProxy(svc)
+
+			flagListenerName, err := cmd.Flags().GetString("listener")
+			if err != nil {
+				return fmt.Errorf("reading flag listener: %w", err)
+			}
+			flagListenerBinder, err := conn.GetService(ctx, flagListenerName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for listener: %w", flagListenerName, err)
+			}
+			var flagListener internal_.IImsEcbmListener = internal_.NewImsEcbmListenerProxy(flagListenerBinder)
+
+			err = svcProxy.SetListener(ctx, flagListener)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("listener", "", "listener (service name for IImsEcbmListener)")
+	_ = cmd.MarkFlagRequired("listener")
 
 	return cmd
 }
@@ -4724,7 +4838,7 @@ func newCmdComAndroidImsInternalIImsMMTelFeature_StartSession() *cobra.Command {
 
 			svcProxy := internal_.NewImsMMTelFeatureProxy(svc)
 
-			var flagIncomingCallIntent app.PendingIntent
+			var flagIncomingCallIntent types3.PendingIntent
 
 			flagListenerName, err := cmd.Flags().GetString("listener")
 			if err != nil {
@@ -5477,7 +5591,7 @@ func newCmdComAndroidImsInternalIImsMMTelFeature_SetUiTTYMode() *cobra.Command {
 				return fmt.Errorf("reading flag uiTtyMode: %w", err)
 			}
 
-			var flagOnComplete os2.Message
+			var flagOnComplete types2.Message
 
 			err = svcProxy.SetUiTTYMode(ctx, flagUiTtyMode, flagOnComplete)
 			if err != nil {
@@ -5547,7 +5661,63 @@ func newCmdComAndroidImsInternalIImsMultiEndpoint() *cobra.Command {
 		Short: "com.android.ims.internal.IImsMultiEndpoint methods",
 	}
 
+	cmd.AddCommand(newCmdComAndroidImsInternalIImsMultiEndpoint_SetListener())
 	cmd.AddCommand(newCmdComAndroidImsInternalIImsMultiEndpoint_RequestImsExternalCallStateInfo())
+
+	return cmd
+}
+
+func newCmdComAndroidImsInternalIImsMultiEndpoint_SetListener() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-listener",
+		Short: "Call SetListener(listener IImsExternalCallStateListener)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.ims.internal.IImsMultiEndpoint")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := internal_.NewImsMultiEndpointProxy(svc)
+
+			flagListenerName, err := cmd.Flags().GetString("listener")
+			if err != nil {
+				return fmt.Errorf("reading flag listener: %w", err)
+			}
+			flagListenerBinder, err := conn.GetService(ctx, flagListenerName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for listener: %w", flagListenerName, err)
+			}
+			var flagListener internal_.IImsExternalCallStateListener = internal_.NewImsExternalCallStateListenerProxy(flagListenerBinder)
+
+			err = svcProxy.SetListener(ctx, flagListener)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("listener", "", "listener (service name for IImsExternalCallStateListener)")
+	_ = cmd.MarkFlagRequired("listener")
 
 	return cmd
 }
@@ -6155,7 +6325,7 @@ func newCmdComAndroidImsInternalIImsRegistrationListener_RegistrationAssociatedU
 			if err != nil {
 				return fmt.Errorf("reading flag uris: %w", err)
 			}
-			var flagUris []net.Uri
+			var flagUris []types4.Uri
 			if flagUrisJSON != "" {
 				if err := json.Unmarshal([]byte(flagUrisJSON), &flagUris); err != nil {
 					return fmt.Errorf("invalid JSON for uris: %w", err)
@@ -6295,7 +6465,7 @@ func newCmdComAndroidImsInternalIImsService_Open() *cobra.Command {
 				return fmt.Errorf("reading flag serviceClass: %w", err)
 			}
 
-			var flagIncomingCallIntent app.PendingIntent
+			var flagIncomingCallIntent types3.PendingIntent
 
 			flagListenerName, err := cmd.Flags().GetString("listener")
 			if err != nil {
@@ -7096,7 +7266,7 @@ func newCmdComAndroidImsInternalIImsService_SetUiTTYMode() *cobra.Command {
 				return fmt.Errorf("reading flag uiTtyMode: %w", err)
 			}
 
-			var flagOnComplete os2.Message
+			var flagOnComplete types2.Message
 
 			err = svcProxy.SetUiTTYMode(ctx, flagServiceId, flagUiTtyMode, flagOnComplete)
 			if err != nil {
@@ -8228,7 +8398,7 @@ func newCmdComAndroidImsInternalIImsUt_Transact() *cobra.Command {
 
 			svcProxy := internal_.NewImsUtProxy(svc)
 
-			var flagSsInfo os2.Bundle
+			var flagSsInfo types2.Bundle
 
 			result, err := svcProxy.Transact(ctx, flagSsInfo)
 			if err != nil {
@@ -9105,7 +9275,7 @@ func newCmdComAndroidImsInternalIImsUtListener_UtConfigurationQueried() *cobra.C
 				return fmt.Errorf("reading flag id: %w", err)
 			}
 
-			var flagSsInfo os2.Bundle
+			var flagSsInfo types2.Bundle
 
 			err = svcProxy.UtConfigurationQueried(ctx, flagUt, flagId, flagSsInfo)
 			if err != nil {
@@ -10409,7 +10579,7 @@ func newCmdComAndroidImsInternalIImsVideoCallProvider_SetPauseImage() *cobra.Com
 
 			svcProxy := internal_.NewImsVideoCallProviderProxy(svc)
 
-			var flagUri net.Uri
+			var flagUri types4.Uri
 
 			err = svcProxy.SetPauseImage(ctx, flagUri)
 			if err != nil {

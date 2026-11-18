@@ -13,8 +13,12 @@ interfaces:
             - name: result
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - UnsupportedAppUsage
     - name: IDownloadSubscriptionCallback
@@ -27,9 +31,15 @@ interfaces:
             - name: result
               type:
                 name: DownloadSubscriptionResult
+                binding:
+                    canonical: android.service.euicc.DownloadSubscriptionResult
+                    package: android.service.euicc
+                    type: DownloadSubscriptionResult
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IEraseSubscriptionsCallback
       descriptor: android.service.euicc.IEraseSubscriptionsCallback
       oneway: true
@@ -40,8 +50,12 @@ interfaces:
             - name: result
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - UnsupportedAppUsage
     - name: IEuiccService
@@ -54,246 +68,414 @@ interfaces:
             - name: slotId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: portIndex
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: subscription
               type:
                 name: DownloadableSubscription
+                binding:
+                    canonical: android.telephony.euicc.DownloadableSubscription
+                    package: android.telephony.euicc
+                    type: DownloadableSubscription
               direction: in
             - name: switchAfterDownload
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: forceDeactivateSim
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: resolvedBundle
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
             - name: callback
               type:
                 name: IDownloadSubscriptionCallback
+                binding:
+                    canonical: android.service.euicc.IDownloadSubscriptionCallback
+                    package: android.service.euicc
+                    type: IDownloadSubscriptionCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getDownloadableSubscriptionMetadata
           transaction_code_offset: 1
           params:
             - name: slotId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: portIndex
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: subscription
               type:
                 name: DownloadableSubscription
+                binding:
+                    canonical: android.telephony.euicc.DownloadableSubscription
+                    package: android.telephony.euicc
+                    type: DownloadableSubscription
               direction: in
             - name: switchAfterDownload
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: forceDeactivateSim
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: callback
               type:
                 name: IGetDownloadableSubscriptionMetadataCallback
+                binding:
+                    canonical: android.service.euicc.IGetDownloadableSubscriptionMetadataCallback
+                    package: android.service.euicc
+                    type: IGetDownloadableSubscriptionMetadataCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getEid
           transaction_code_offset: 2
           params:
             - name: slotId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: callback
               type:
                 name: IGetEidCallback
+                binding:
+                    canonical: android.service.euicc.IGetEidCallback
+                    package: android.service.euicc
+                    type: IGetEidCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getOtaStatus
           transaction_code_offset: 3
           params:
             - name: slotId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: callback
               type:
                 name: IGetOtaStatusCallback
+                binding:
+                    canonical: android.service.euicc.IGetOtaStatusCallback
+                    package: android.service.euicc
+                    type: IGetOtaStatusCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: startOtaIfNecessary
           transaction_code_offset: 4
           params:
             - name: slotId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: statusChangedCallback
               type:
                 name: IOtaStatusChangedCallback
+                binding:
+                    canonical: android.service.euicc.IOtaStatusChangedCallback
+                    package: android.service.euicc
+                    type: IOtaStatusChangedCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getEuiccProfileInfoList
           transaction_code_offset: 5
           params:
             - name: slotId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: callback
               type:
                 name: IGetEuiccProfileInfoListCallback
+                binding:
+                    canonical: android.service.euicc.IGetEuiccProfileInfoListCallback
+                    package: android.service.euicc
+                    type: IGetEuiccProfileInfoListCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getDefaultDownloadableSubscriptionList
           transaction_code_offset: 6
           params:
             - name: slotId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: forceDeactivateSim
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: callback
               type:
                 name: IGetDefaultDownloadableSubscriptionListCallback
+                binding:
+                    canonical: android.service.euicc.IGetDefaultDownloadableSubscriptionListCallback
+                    package: android.service.euicc
+                    type: IGetDefaultDownloadableSubscriptionListCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getEuiccInfo
           transaction_code_offset: 7
           params:
             - name: slotId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: callback
               type:
                 name: IGetEuiccInfoCallback
+                binding:
+                    canonical: android.service.euicc.IGetEuiccInfoCallback
+                    package: android.service.euicc
+                    type: IGetEuiccInfoCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: deleteSubscription
           transaction_code_offset: 8
           params:
             - name: slotId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: iccid
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: callback
               type:
                 name: IDeleteSubscriptionCallback
+                binding:
+                    canonical: android.service.euicc.IDeleteSubscriptionCallback
+                    package: android.service.euicc
+                    type: IDeleteSubscriptionCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: switchToSubscription
           transaction_code_offset: 9
           params:
             - name: slotId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: portIndex
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: iccid
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: forceDeactivateSim
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: callback
               type:
                 name: ISwitchToSubscriptionCallback
+                binding:
+                    canonical: android.service.euicc.ISwitchToSubscriptionCallback
+                    package: android.service.euicc
+                    type: ISwitchToSubscriptionCallback
               direction: in
             - name: useLegacyApi
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: updateSubscriptionNickname
           transaction_code_offset: 10
           params:
             - name: slotId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: iccid
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: nickname
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: callback
               type:
                 name: IUpdateSubscriptionNicknameCallback
+                binding:
+                    canonical: android.service.euicc.IUpdateSubscriptionNicknameCallback
+                    package: android.service.euicc
+                    type: IUpdateSubscriptionNicknameCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: eraseSubscriptions
           transaction_code_offset: 11
           params:
             - name: slotId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: callback
               type:
                 name: IEraseSubscriptionsCallback
+                binding:
+                    canonical: android.service.euicc.IEraseSubscriptionsCallback
+                    package: android.service.euicc
+                    type: IEraseSubscriptionsCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: eraseSubscriptionsWithOptions
           transaction_code_offset: 12
           params:
             - name: slotIndex
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: options
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: callback
               type:
                 name: IEraseSubscriptionsCallback
+                binding:
+                    canonical: android.service.euicc.IEraseSubscriptionsCallback
+                    package: android.service.euicc
+                    type: IEraseSubscriptionsCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: retainSubscriptionsForFactoryReset
           transaction_code_offset: 13
           params:
             - name: slotId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: callback
               type:
                 name: IRetainSubscriptionsForFactoryResetCallback
+                binding:
+                    canonical: android.service.euicc.IRetainSubscriptionsForFactoryResetCallback
+                    package: android.service.euicc
+                    type: IRetainSubscriptionsForFactoryResetCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: dump
           transaction_code_offset: 14
           params:
             - name: callback
               type:
                 name: IEuiccServiceDumpResultCallback
+                binding:
+                    canonical: android.service.euicc.IEuiccServiceDumpResultCallback
+                    package: android.service.euicc
+                    type: IEuiccServiceDumpResultCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getAvailableMemoryInBytes
           transaction_code_offset: 15
           params:
             - name: slotId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: callback
               type:
                 name: IGetAvailableMemoryInBytesCallback
+                binding:
+                    canonical: android.service.euicc.IGetAvailableMemoryInBytesCallback
+                    package: android.service.euicc
+                    type: IGetAvailableMemoryInBytesCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IEuiccServiceDumpResultCallback
       descriptor: android.service.euicc.IEuiccServiceDumpResultCallback
       oneway: true
@@ -304,9 +486,13 @@ interfaces:
             - name: logs
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IGetAvailableMemoryInBytesCallback
       descriptor: android.service.euicc.IGetAvailableMemoryInBytesCallback
       oneway: true
@@ -317,16 +503,24 @@ interfaces:
             - name: availableMemoryInBytes
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onUnsupportedOperationException
           transaction_code_offset: 1
           params:
             - name: message
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IGetDefaultDownloadableSubscriptionListCallback
       descriptor: android.service.euicc.IGetDefaultDownloadableSubscriptionListCallback
       oneway: true
@@ -337,9 +531,15 @@ interfaces:
             - name: result
               type:
                 name: GetDefaultDownloadableSubscriptionListResult
+                binding:
+                    canonical: android.service.euicc.GetDefaultDownloadableSubscriptionListResult
+                    package: android.service.euicc
+                    type: GetDefaultDownloadableSubscriptionListResult
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - UnsupportedAppUsage
     - name: IGetDownloadableSubscriptionMetadataCallback
@@ -352,9 +552,15 @@ interfaces:
             - name: result
               type:
                 name: GetDownloadableSubscriptionMetadataResult
+                binding:
+                    canonical: android.service.euicc.GetDownloadableSubscriptionMetadataResult
+                    package: android.service.euicc
+                    type: GetDownloadableSubscriptionMetadataResult
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - UnsupportedAppUsage
     - name: IGetEidCallback
@@ -367,8 +573,12 @@ interfaces:
             - name: eid
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - UnsupportedAppUsage
     - name: IGetEuiccInfoCallback
@@ -381,9 +591,15 @@ interfaces:
             - name: euiccInfo
               type:
                 name: EuiccInfo
+                binding:
+                    canonical: android.telephony.euicc.EuiccInfo
+                    package: android.telephony.euicc
+                    type: EuiccInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - UnsupportedAppUsage
     - name: IGetEuiccProfileInfoListCallback
@@ -396,9 +612,15 @@ interfaces:
             - name: result
               type:
                 name: GetEuiccProfileInfoListResult
+                binding:
+                    canonical: android.service.euicc.GetEuiccProfileInfoListResult
+                    package: android.service.euicc
+                    type: GetEuiccProfileInfoListResult
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - UnsupportedAppUsage
     - name: IGetOtaStatusCallback
@@ -411,8 +633,12 @@ interfaces:
             - name: status
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IOtaStatusChangedCallback
       descriptor: android.service.euicc.IOtaStatusChangedCallback
       oneway: true
@@ -423,8 +649,12 @@ interfaces:
             - name: status
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IRetainSubscriptionsForFactoryResetCallback
       descriptor: android.service.euicc.IRetainSubscriptionsForFactoryResetCallback
       oneway: true
@@ -435,8 +665,12 @@ interfaces:
             - name: result
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - UnsupportedAppUsage
     - name: ISwitchToSubscriptionCallback
@@ -449,8 +683,12 @@ interfaces:
             - name: result
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - UnsupportedAppUsage
     - name: IUpdateSubscriptionNicknameCallback
@@ -463,8 +701,12 @@ interfaces:
             - name: result
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - UnsupportedAppUsage
 parcelables:

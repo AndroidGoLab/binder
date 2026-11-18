@@ -87,6 +87,10 @@ func (p *MbmsDownloadServiceProxy) Initialize(
 ) (int32, error) {
 	var _result int32
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMbmsDownloadService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceInitialize)
@@ -96,7 +100,9 @@ func (p *MbmsDownloadServiceProxy) Initialize(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(subId)
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -104,7 +110,9 @@ func (p *MbmsDownloadServiceProxy) Initialize(
 			case 0:
 				_data.WriteInt32(subId)
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -119,6 +127,11 @@ func (p *MbmsDownloadServiceProxy) Initialize(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -128,6 +141,7 @@ func (p *MbmsDownloadServiceProxy) Initialize(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -193,6 +207,7 @@ func (p *MbmsDownloadServiceProxy) RequestUpdateFileServices(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -244,6 +259,7 @@ func (p *MbmsDownloadServiceProxy) SetTempFileRootDirectory(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -295,6 +311,7 @@ func (p *MbmsDownloadServiceProxy) AddServiceAnnouncement(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -312,7 +329,7 @@ func (p *MbmsDownloadServiceProxy) Download(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := downloadRequest.MarshalParcel(_data); _err != nil {
+		if _err := downloadRequest.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -321,7 +338,7 @@ func (p *MbmsDownloadServiceProxy) Download(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := downloadRequest.MarshalParcel(_data); _err != nil {
+				if _err := downloadRequest.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -347,6 +364,7 @@ func (p *MbmsDownloadServiceProxy) Download(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -357,6 +375,10 @@ func (p *MbmsDownloadServiceProxy) AddStatusListener(
 ) (int32, error) {
 	var _result int32
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMbmsDownloadService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceAddStatusListener)
@@ -366,21 +388,25 @@ func (p *MbmsDownloadServiceProxy) AddStatusListener(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := downloadRequest.MarshalParcel(_data); _err != nil {
+		if _err := downloadRequest.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := downloadRequest.MarshalParcel(_data); _err != nil {
+				if _err := downloadRequest.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -395,6 +421,11 @@ func (p *MbmsDownloadServiceProxy) AddStatusListener(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -404,6 +435,7 @@ func (p *MbmsDownloadServiceProxy) AddStatusListener(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -414,6 +446,10 @@ func (p *MbmsDownloadServiceProxy) RemoveStatusListener(
 ) (int32, error) {
 	var _result int32
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMbmsDownloadService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceRemoveStatusListener)
@@ -423,21 +459,25 @@ func (p *MbmsDownloadServiceProxy) RemoveStatusListener(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := downloadRequest.MarshalParcel(_data); _err != nil {
+		if _err := downloadRequest.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := downloadRequest.MarshalParcel(_data); _err != nil {
+				if _err := downloadRequest.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -452,6 +492,11 @@ func (p *MbmsDownloadServiceProxy) RemoveStatusListener(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -461,6 +506,7 @@ func (p *MbmsDownloadServiceProxy) RemoveStatusListener(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -471,6 +517,10 @@ func (p *MbmsDownloadServiceProxy) AddProgressListener(
 ) (int32, error) {
 	var _result int32
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMbmsDownloadService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceAddProgressListener)
@@ -480,21 +530,25 @@ func (p *MbmsDownloadServiceProxy) AddProgressListener(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := downloadRequest.MarshalParcel(_data); _err != nil {
+		if _err := downloadRequest.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := downloadRequest.MarshalParcel(_data); _err != nil {
+				if _err := downloadRequest.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -509,6 +563,11 @@ func (p *MbmsDownloadServiceProxy) AddProgressListener(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -518,6 +577,7 @@ func (p *MbmsDownloadServiceProxy) AddProgressListener(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -528,6 +588,10 @@ func (p *MbmsDownloadServiceProxy) RemoveProgressListener(
 ) (int32, error) {
 	var _result int32
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMbmsDownloadService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMbmsDownloadService, MethodIMbmsDownloadServiceRemoveProgressListener)
@@ -537,21 +601,25 @@ func (p *MbmsDownloadServiceProxy) RemoveProgressListener(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := downloadRequest.MarshalParcel(_data); _err != nil {
+		if _err := downloadRequest.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := downloadRequest.MarshalParcel(_data); _err != nil {
+				if _err := downloadRequest.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -566,6 +634,11 @@ func (p *MbmsDownloadServiceProxy) RemoveProgressListener(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -575,6 +648,7 @@ func (p *MbmsDownloadServiceProxy) RemoveProgressListener(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -639,6 +713,7 @@ func (p *MbmsDownloadServiceProxy) ListPendingDownloads(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -656,7 +731,7 @@ func (p *MbmsDownloadServiceProxy) CancelDownload(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := downloadRequest.MarshalParcel(_data); _err != nil {
+		if _err := downloadRequest.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -665,7 +740,7 @@ func (p *MbmsDownloadServiceProxy) CancelDownload(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := downloadRequest.MarshalParcel(_data); _err != nil {
+				if _err := downloadRequest.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -691,6 +766,7 @@ func (p *MbmsDownloadServiceProxy) CancelDownload(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -710,11 +786,11 @@ func (p *MbmsDownloadServiceProxy) RequestDownloadState(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := downloadRequest.MarshalParcel(_data); _err != nil {
+		if _err := downloadRequest.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(1)
-		if _err := fileInfo.MarshalParcel(_data); _err != nil {
+		if _err := fileInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -723,12 +799,12 @@ func (p *MbmsDownloadServiceProxy) RequestDownloadState(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := downloadRequest.MarshalParcel(_data); _err != nil {
+				if _err := downloadRequest.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := fileInfo.MarshalParcel(_data); _err != nil {
+				if _err := fileInfo.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -754,6 +830,7 @@ func (p *MbmsDownloadServiceProxy) RequestDownloadState(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -771,7 +848,7 @@ func (p *MbmsDownloadServiceProxy) ResetDownloadKnowledge(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := downloadRequest.MarshalParcel(_data); _err != nil {
+		if _err := downloadRequest.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -780,7 +857,7 @@ func (p *MbmsDownloadServiceProxy) ResetDownloadKnowledge(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := downloadRequest.MarshalParcel(_data); _err != nil {
+				if _err := downloadRequest.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -806,6 +883,7 @@ func (p *MbmsDownloadServiceProxy) ResetDownloadKnowledge(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -880,20 +958,33 @@ func (s *MbmsDownloadServiceStub) OnTransaction(
 		}
 		var _arg_listener mbms.IMbmsDownloadSessionCallback
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = mbms.NewMbmsDownloadSessionCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = mbms.NewMbmsDownloadSessionCallbackProxy(_listenerBinder)
+			}
 		}
 		_result, _err := s.Impl.Initialize(ctx, _arg_subId, _arg_listener)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIMbmsDownloadServiceRequestUpdateFileServices:
 		_arg_subId, _err := _data.ReadInt32()
@@ -1005,20 +1096,33 @@ func (s *MbmsDownloadServiceStub) OnTransaction(
 		}
 		var _arg_listener mbms.IDownloadStatusListener
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = mbms.NewDownloadStatusListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = mbms.NewDownloadStatusListenerProxy(_listenerBinder)
+			}
 		}
 		_result, _err := s.Impl.AddStatusListener(ctx, _arg_downloadRequest, _arg_listener)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIMbmsDownloadServiceRemoveStatusListener:
 		var _arg_downloadRequest mbms.DownloadRequest
@@ -1035,20 +1139,33 @@ func (s *MbmsDownloadServiceStub) OnTransaction(
 		}
 		var _arg_listener mbms.IDownloadStatusListener
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = mbms.NewDownloadStatusListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = mbms.NewDownloadStatusListenerProxy(_listenerBinder)
+			}
 		}
 		_result, _err := s.Impl.RemoveStatusListener(ctx, _arg_downloadRequest, _arg_listener)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIMbmsDownloadServiceAddProgressListener:
 		var _arg_downloadRequest mbms.DownloadRequest
@@ -1065,20 +1182,33 @@ func (s *MbmsDownloadServiceStub) OnTransaction(
 		}
 		var _arg_listener mbms.IDownloadProgressListener
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = mbms.NewDownloadProgressListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = mbms.NewDownloadProgressListenerProxy(_listenerBinder)
+			}
 		}
 		_result, _err := s.Impl.AddProgressListener(ctx, _arg_downloadRequest, _arg_listener)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIMbmsDownloadServiceRemoveProgressListener:
 		var _arg_downloadRequest mbms.DownloadRequest
@@ -1095,20 +1225,33 @@ func (s *MbmsDownloadServiceStub) OnTransaction(
 		}
 		var _arg_listener mbms.IDownloadProgressListener
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = mbms.NewDownloadProgressListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = mbms.NewDownloadProgressListenerProxy(_listenerBinder)
+			}
 		}
 		_result, _err := s.Impl.RemoveProgressListener(ctx, _arg_downloadRequest, _arg_listener)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIMbmsDownloadServiceListPendingDownloads:
 		_arg_subscriptionId, _err := _data.ReadInt32()
@@ -1128,7 +1271,7 @@ func (s *MbmsDownloadServiceStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}

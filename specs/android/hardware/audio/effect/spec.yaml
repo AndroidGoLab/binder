@@ -12,57 +12,103 @@ interfaces:
             - name: common
               type:
                 name: Parameter.Common
+                binding:
+                    canonical: android.hardware.audio.effect.Parameter.Common
+                    package: android.hardware.audio.effect
+                    type: Parameter.Common
               direction: in
             - name: specific
               type:
                 name: Parameter.Specific
+                binding:
+                    canonical: android.hardware.audio.effect.Parameter.Specific
+                    package: android.hardware.audio.effect
+                    type: Parameter.Specific
                 is_nullable: true
               direction: in
           return_type:
             name: OpenEffectReturn
+            binding:
+                canonical: android.hardware.audio.effect.IEffect.OpenEffectReturn
+                package: android.hardware.audio.effect
+                type: IEffect.OpenEffectReturn
         - name: close
           transaction_code_offset: 1
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getDescriptor
           transaction_code_offset: 2
           return_type:
             name: Descriptor
+            binding:
+                canonical: android.hardware.audio.effect.Descriptor
+                package: android.hardware.audio.effect
+                type: Descriptor
         - name: command
           transaction_code_offset: 3
           params:
             - name: commandId
               type:
                 name: CommandId
+                binding:
+                    canonical: android.hardware.audio.effect.CommandId
+                    package: android.hardware.audio.effect
+                    type: CommandId
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getState
           transaction_code_offset: 4
           return_type:
             name: State
+            binding:
+                canonical: android.hardware.audio.effect.State
+                package: android.hardware.audio.effect
+                type: State
         - name: setParameter
           transaction_code_offset: 5
           params:
             - name: param
               type:
                 name: Parameter
+                binding:
+                    canonical: android.hardware.audio.effect.Parameter
+                    package: android.hardware.audio.effect
+                    type: Parameter
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getParameter
           transaction_code_offset: 6
           params:
             - name: paramId
               type:
                 name: Parameter.Id
+                binding:
+                    canonical: android.hardware.audio.effect.Parameter.Id
+                    package: android.hardware.audio.effect
+                    type: Parameter.Id
               direction: in
           return_type:
             name: Parameter
+            binding:
+                canonical: android.hardware.audio.effect.Parameter
+                package: android.hardware.audio.effect
+                type: Parameter
         - name: reopen
           transaction_code_offset: 7
           return_type:
             name: OpenEffectReturn
+            binding:
+                canonical: android.hardware.audio.effect.IEffect.OpenEffectReturn
+                package: android.hardware.audio.effect
+                type: IEffect.OpenEffectReturn
       nested_types:
         - IEffect.Status
         - IEffect.OpenEffectReturn
@@ -77,20 +123,36 @@ interfaces:
             - name: type
               type:
                 name: AudioUuid
+                binding:
+                    canonical: android.media.audio.common.AudioUuid
+                    package: android.media.audio.common
+                    type: AudioUuid
                 is_nullable: true
               direction: in
             - name: implementation
               type:
                 name: AudioUuid
+                binding:
+                    canonical: android.media.audio.common.AudioUuid
+                    package: android.media.audio.common
+                    type: AudioUuid
                 is_nullable: true
               direction: in
             - name: proxy
               type:
                 name: AudioUuid
+                binding:
+                    canonical: android.media.audio.common.AudioUuid
+                    package: android.media.audio.common
+                    type: AudioUuid
                 is_nullable: true
               direction: in
           return_type:
             name: Descriptor
+            binding:
+                canonical: android.hardware.audio.effect.Descriptor
+                package: android.hardware.audio.effect
+                type: Descriptor
             is_array: true
         - name: queryProcessing
           transaction_code_offset: 1
@@ -98,10 +160,18 @@ interfaces:
             - name: type
               type:
                 name: Processing.Type
+                binding:
+                    canonical: android.hardware.audio.effect.Processing.Type
+                    package: android.hardware.audio.effect
+                    type: Processing.Type
                 is_nullable: true
               direction: in
           return_type:
             name: Processing
+            binding:
+                canonical: android.hardware.audio.effect.Processing
+                package: android.hardware.audio.effect
+                type: Processing
             is_array: true
         - name: createEffect
           transaction_code_offset: 2
@@ -109,18 +179,32 @@ interfaces:
             - name: implUuid
               type:
                 name: AudioUuid
+                binding:
+                    canonical: android.media.audio.common.AudioUuid
+                    package: android.media.audio.common
+                    type: AudioUuid
               direction: in
           return_type:
             name: IEffect
+            binding:
+                canonical: android.hardware.audio.effect.IEffect
+                package: android.hardware.audio.effect
+                type: IEffect
         - name: destroyEffect
           transaction_code_offset: 3
           params:
             - name: handle
               type:
                 name: IEffect
+                binding:
+                    canonical: android.hardware.audio.effect.IEffect
+                    package: android.hardware.audio.effect
+                    type: IEffect
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
 parcelables:
@@ -129,9 +213,17 @@ parcelables:
         - name: vendorExtension
           type:
             name: VendorExtension
+            binding:
+                canonical: android.hardware.audio.effect.VendorExtension
+                package: android.hardware.audio.effect
+                type: VendorExtension
         - name: range
           type:
             name: Range
+            binding:
+                canonical: android.hardware.audio.effect.Range
+                package: android.hardware.audio.effect
+                type: Range
       annotations:
         - VintfStability
     - name: DefaultExtension
@@ -139,6 +231,8 @@ parcelables:
         - name: bytes
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
       annotations:
         - VintfStability
@@ -147,9 +241,17 @@ parcelables:
         - name: common
           type:
             name: Common
+            binding:
+                canonical: android.hardware.audio.effect.Descriptor.Common
+                package: android.hardware.audio.effect
+                type: Descriptor.Common
         - name: capability
           type:
             name: Capability
+            binding:
+                canonical: android.hardware.audio.effect.Capability
+                package: android.hardware.audio.effect
+                type: Capability
       constants:
         - name: EFFECT_TYPE_UUID_AEC
           type: String
@@ -209,23 +311,39 @@ parcelables:
         - name: id
           type:
             name: Identity
+            binding:
+                canonical: android.hardware.audio.effect.Descriptor.Identity
+                package: android.hardware.audio.effect
+                type: Descriptor.Identity
         - name: flags
           type:
             name: Flags
+            binding:
+                canonical: android.hardware.audio.effect.Flags
+                package: android.hardware.audio.effect
+                type: Flags
         - name: cpuLoad
           type:
             name: int
+            binding:
+                canonical: int
         - name: memoryUsage
           type:
             name: int
+            binding:
+                canonical: int
         - name: name
           type:
             name: String
+            binding:
+                canonical: String
           annotations:
             - utf8InCpp
         - name: implementor
           type:
             name: String
+            binding:
+                canonical: String
           annotations:
             - utf8InCpp
       annotations:
@@ -235,12 +353,24 @@ parcelables:
         - name: type
           type:
             name: AudioUuid
+            binding:
+                canonical: android.media.audio.common.AudioUuid
+                package: android.media.audio.common
+                type: AudioUuid
         - name: uuid
           type:
             name: AudioUuid
+            binding:
+                canonical: android.media.audio.common.AudioUuid
+                package: android.media.audio.common
+                type: AudioUuid
         - name: proxy
           type:
             name: AudioUuid
+            binding:
+                canonical: android.media.audio.common.AudioUuid
+                package: android.media.audio.common
+                type: AudioUuid
           annotations:
             - nullable
       annotations:
@@ -250,9 +380,13 @@ parcelables:
         - name: channel
           type:
             name: int
+            binding:
+                canonical: int
         - name: enable
           type:
             name: boolean
+            binding:
+                canonical: boolean
       annotations:
         - VintfStability
     - name: DynamicsProcessing.EngineArchitecture
@@ -260,22 +394,42 @@ parcelables:
         - name: resolutionPreference
           type:
             name: ResolutionPreference
+            binding:
+                canonical: android.hardware.audio.effect.DynamicsProcessing.ResolutionPreference
+                package: android.hardware.audio.effect
+                type: DynamicsProcessing.ResolutionPreference
           default_value: ResolutionPreference.FAVOR_FREQUENCY_RESOLUTION
         - name: preferredProcessingDurationMs
           type:
             name: float
+            binding:
+                canonical: float
         - name: preEqStage
           type:
             name: StageEnablement
+            binding:
+                canonical: android.hardware.audio.effect.DynamicsProcessing.StageEnablement
+                package: android.hardware.audio.effect
+                type: DynamicsProcessing.StageEnablement
         - name: postEqStage
           type:
             name: StageEnablement
+            binding:
+                canonical: android.hardware.audio.effect.DynamicsProcessing.StageEnablement
+                package: android.hardware.audio.effect
+                type: DynamicsProcessing.StageEnablement
         - name: mbcStage
           type:
             name: StageEnablement
+            binding:
+                canonical: android.hardware.audio.effect.DynamicsProcessing.StageEnablement
+                package: android.hardware.audio.effect
+                type: DynamicsProcessing.StageEnablement
         - name: limiterInUse
           type:
             name: boolean
+            binding:
+                canonical: boolean
       annotations:
         - VintfStability
     - name: DynamicsProcessing.EqBandConfig
@@ -283,18 +437,28 @@ parcelables:
         - name: channel
           type:
             name: int
+            binding:
+                canonical: int
         - name: band
           type:
             name: int
+            binding:
+                canonical: int
         - name: enable
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: cutoffFrequencyHz
           type:
             name: float
+            binding:
+                canonical: float
         - name: gainDb
           type:
             name: float
+            binding:
+                canonical: float
       annotations:
         - VintfStability
     - name: DynamicsProcessing.InputGain
@@ -302,9 +466,13 @@ parcelables:
         - name: channel
           type:
             name: int
+            binding:
+                canonical: int
         - name: gainDb
           type:
             name: float
+            binding:
+                canonical: float
       annotations:
         - VintfStability
     - name: DynamicsProcessing.LimiterConfig
@@ -312,27 +480,43 @@ parcelables:
         - name: channel
           type:
             name: int
+            binding:
+                canonical: int
         - name: enable
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: linkGroup
           type:
             name: int
+            binding:
+                canonical: int
         - name: attackTimeMs
           type:
             name: float
+            binding:
+                canonical: float
         - name: releaseTimeMs
           type:
             name: float
+            binding:
+                canonical: float
         - name: ratio
           type:
             name: float
+            binding:
+                canonical: float
         - name: thresholdDb
           type:
             name: float
+            binding:
+                canonical: float
         - name: postGainDb
           type:
             name: float
+            binding:
+                canonical: float
       annotations:
         - VintfStability
     - name: DynamicsProcessing.MbcBandConfig
@@ -340,42 +524,68 @@ parcelables:
         - name: channel
           type:
             name: int
+            binding:
+                canonical: int
         - name: band
           type:
             name: int
+            binding:
+                canonical: int
         - name: enable
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: cutoffFrequencyHz
           type:
             name: float
+            binding:
+                canonical: float
         - name: attackTimeMs
           type:
             name: float
+            binding:
+                canonical: float
         - name: releaseTimeMs
           type:
             name: float
+            binding:
+                canonical: float
         - name: ratio
           type:
             name: float
+            binding:
+                canonical: float
         - name: thresholdDb
           type:
             name: float
+            binding:
+                canonical: float
         - name: kneeWidthDb
           type:
             name: float
+            binding:
+                canonical: float
         - name: noiseGateThresholdDb
           type:
             name: float
+            binding:
+                canonical: float
         - name: expanderRatio
           type:
             name: float
+            binding:
+                canonical: float
         - name: preGainDb
           type:
             name: float
+            binding:
+                canonical: float
         - name: postGainDb
           type:
             name: float
+            binding:
+                canonical: float
       annotations:
         - VintfStability
     - name: DynamicsProcessing.StageEnablement
@@ -383,9 +593,13 @@ parcelables:
         - name: inUse
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: bandCount
           type:
             name: int
+            binding:
+                canonical: int
       annotations:
         - VintfStability
     - name: Equalizer.BandFrequency
@@ -393,12 +607,18 @@ parcelables:
         - name: index
           type:
             name: int
+            binding:
+                canonical: int
         - name: minMh
           type:
             name: int
+            binding:
+                canonical: int
         - name: maxMh
           type:
             name: int
+            binding:
+                canonical: int
       annotations:
         - VintfStability
     - name: Equalizer.BandLevel
@@ -406,9 +626,13 @@ parcelables:
         - name: index
           type:
             name: int
+            binding:
+                canonical: int
         - name: levelMb
           type:
             name: int
+            binding:
+                canonical: int
       annotations:
         - VintfStability
     - name: Equalizer.Preset
@@ -416,9 +640,13 @@ parcelables:
         - name: index
           type:
             name: int
+            binding:
+                canonical: int
         - name: name
           type:
             name: String
+            binding:
+                canonical: String
           annotations:
             - utf8InCpp
       annotations:
@@ -428,40 +656,70 @@ parcelables:
         - name: type
           type:
             name: Type
+            binding:
+                canonical: android.hardware.audio.effect.Flags.Type
+                package: android.hardware.audio.effect
+                type: Flags.Type
           default_value: Type.INSERT
         - name: insert
           type:
             name: Insert
+            binding:
+                canonical: android.hardware.audio.effect.Flags.Insert
+                package: android.hardware.audio.effect
+                type: Flags.Insert
           default_value: Insert.ANY
         - name: volume
           type:
             name: Volume
+            binding:
+                canonical: android.hardware.audio.effect.Flags.Volume
+                package: android.hardware.audio.effect
+                type: Flags.Volume
           default_value: Volume.NONE
         - name: hwAcceleratorMode
           type:
             name: HardwareAccelerator
+            binding:
+                canonical: android.hardware.audio.effect.Flags.HardwareAccelerator
+                package: android.hardware.audio.effect
+                type: Flags.HardwareAccelerator
           default_value: HardwareAccelerator.NONE
         - name: offloadIndication
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: deviceIndication
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: audioModeIndication
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: audioSourceIndication
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: bypass
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: sinkMetadataIndication
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: sourceMetadataIndication
           type:
             name: boolean
+            binding:
+                canonical: boolean
       nested_types:
         - Flags.Type
         - Flags.Insert
@@ -474,9 +732,15 @@ parcelables:
         - name: id
           type:
             name: int
+            binding:
+                canonical: int
         - name: scale
           type:
             name: VibratorScale
+            binding:
+                canonical: android.hardware.audio.effect.HapticGenerator.VibratorScale
+                package: android.hardware.audio.effect
+                type: HapticGenerator.VibratorScale
           default_value: VibratorScale.MUTE
       annotations:
         - VintfStability
@@ -485,12 +749,18 @@ parcelables:
         - name: resonantFrequencyHz
           type:
             name: float
+            binding:
+                canonical: float
         - name: qFactor
           type:
             name: float
+            binding:
+                canonical: float
         - name: maxAmplitude
           type:
             name: float
+            binding:
+                canonical: float
       annotations:
         - VintfStability
     - name: IEffect.OpenEffectReturn
@@ -498,21 +768,53 @@ parcelables:
         - name: statusMQ
           type:
             name: MQDescriptor
+            binding:
+                canonical: android.hardware.common.fmq.MQDescriptor
+                package: android.hardware.common.fmq
+                type: MQDescriptor
             type_args:
                 - name: Status
+                  binding:
+                    canonical: android.hardware.audio.effect.IEffect.Status
+                    package: android.hardware.audio.effect
+                    type: IEffect.Status
                 - name: SynchronizedReadWrite
+                  binding:
+                    canonical: android.hardware.common.fmq.SynchronizedReadWrite
+                    package: android.hardware.common.fmq
+                    type: SynchronizedReadWrite
         - name: inputDataMQ
           type:
             name: MQDescriptor
+            binding:
+                canonical: android.hardware.common.fmq.MQDescriptor
+                package: android.hardware.common.fmq
+                type: MQDescriptor
             type_args:
                 - name: float
+                  binding:
+                    canonical: float
                 - name: SynchronizedReadWrite
+                  binding:
+                    canonical: android.hardware.common.fmq.SynchronizedReadWrite
+                    package: android.hardware.common.fmq
+                    type: SynchronizedReadWrite
         - name: outputDataMQ
           type:
             name: MQDescriptor
+            binding:
+                canonical: android.hardware.common.fmq.MQDescriptor
+                package: android.hardware.common.fmq
+                type: MQDescriptor
             type_args:
                 - name: float
+                  binding:
+                    canonical: float
                 - name: SynchronizedReadWrite
+                  binding:
+                    canonical: android.hardware.common.fmq.SynchronizedReadWrite
+                    package: android.hardware.common.fmq
+                    type: SynchronizedReadWrite
       annotations:
         - VintfStability
     - name: IEffect.Status
@@ -520,12 +822,18 @@ parcelables:
         - name: status
           type:
             name: int
+            binding:
+                canonical: int
         - name: fmqConsumed
           type:
             name: int
+            binding:
+                canonical: int
         - name: fmqProduced
           type:
             name: int
+            binding:
+                canonical: int
       annotations:
         - VintfStability
         - FixedSize
@@ -534,15 +842,27 @@ parcelables:
         - name: session
           type:
             name: int
+            binding:
+                canonical: int
         - name: ioHandle
           type:
             name: int
+            binding:
+                canonical: int
         - name: input
           type:
             name: AudioConfig
+            binding:
+                canonical: android.media.audio.common.AudioConfig
+                package: android.media.audio.common
+                type: AudioConfig
         - name: output
           type:
             name: AudioConfig
+            binding:
+                canonical: android.media.audio.common.AudioConfig
+                package: android.media.audio.common
+                type: AudioConfig
       annotations:
         - VintfStability
     - name: Parameter.VolumeStereo
@@ -550,9 +870,13 @@ parcelables:
         - name: left
           type:
             name: float
+            binding:
+                canonical: float
         - name: right
           type:
             name: float
+            binding:
+                canonical: float
       annotations:
         - VintfStability
     - name: Processing
@@ -560,9 +884,17 @@ parcelables:
         - name: type
           type:
             name: Type
+            binding:
+                canonical: android.hardware.audio.effect.Processing.Type
+                package: android.hardware.audio.effect
+                type: Processing.Type
         - name: ids
           type:
             name: Descriptor
+            binding:
+                canonical: android.hardware.audio.effect.Descriptor
+                package: android.hardware.audio.effect
+                type: Descriptor
             is_array: true
       nested_types:
         - Processing.Type
@@ -573,9 +905,17 @@ parcelables:
         - name: min
           type:
             name: AcousticEchoCanceler
+            binding:
+                canonical: android.hardware.audio.effect.AcousticEchoCanceler
+                package: android.hardware.audio.effect
+                type: AcousticEchoCanceler
         - name: max
           type:
             name: AcousticEchoCanceler
+            binding:
+                canonical: android.hardware.audio.effect.AcousticEchoCanceler
+                package: android.hardware.audio.effect
+                type: AcousticEchoCanceler
       annotations:
         - VintfStability
     - name: Range.AutomaticGainControlV1Range
@@ -583,9 +923,17 @@ parcelables:
         - name: min
           type:
             name: AutomaticGainControlV1
+            binding:
+                canonical: android.hardware.audio.effect.AutomaticGainControlV1
+                package: android.hardware.audio.effect
+                type: AutomaticGainControlV1
         - name: max
           type:
             name: AutomaticGainControlV1
+            binding:
+                canonical: android.hardware.audio.effect.AutomaticGainControlV1
+                package: android.hardware.audio.effect
+                type: AutomaticGainControlV1
       annotations:
         - VintfStability
     - name: Range.AutomaticGainControlV2Range
@@ -593,9 +941,17 @@ parcelables:
         - name: min
           type:
             name: AutomaticGainControlV2
+            binding:
+                canonical: android.hardware.audio.effect.AutomaticGainControlV2
+                package: android.hardware.audio.effect
+                type: AutomaticGainControlV2
         - name: max
           type:
             name: AutomaticGainControlV2
+            binding:
+                canonical: android.hardware.audio.effect.AutomaticGainControlV2
+                package: android.hardware.audio.effect
+                type: AutomaticGainControlV2
       annotations:
         - VintfStability
     - name: Range.BassBoostRange
@@ -603,9 +959,17 @@ parcelables:
         - name: min
           type:
             name: BassBoost
+            binding:
+                canonical: android.hardware.audio.effect.BassBoost
+                package: android.hardware.audio.effect
+                type: BassBoost
         - name: max
           type:
             name: BassBoost
+            binding:
+                canonical: android.hardware.audio.effect.BassBoost
+                package: android.hardware.audio.effect
+                type: BassBoost
       annotations:
         - VintfStability
     - name: Range.DownmixRange
@@ -613,9 +977,17 @@ parcelables:
         - name: min
           type:
             name: Downmix
+            binding:
+                canonical: android.hardware.audio.effect.Downmix
+                package: android.hardware.audio.effect
+                type: Downmix
         - name: max
           type:
             name: Downmix
+            binding:
+                canonical: android.hardware.audio.effect.Downmix
+                package: android.hardware.audio.effect
+                type: Downmix
       annotations:
         - VintfStability
     - name: Range.DynamicsProcessingRange
@@ -623,9 +995,17 @@ parcelables:
         - name: min
           type:
             name: DynamicsProcessing
+            binding:
+                canonical: android.hardware.audio.effect.DynamicsProcessing
+                package: android.hardware.audio.effect
+                type: DynamicsProcessing
         - name: max
           type:
             name: DynamicsProcessing
+            binding:
+                canonical: android.hardware.audio.effect.DynamicsProcessing
+                package: android.hardware.audio.effect
+                type: DynamicsProcessing
       annotations:
         - VintfStability
     - name: Range.EnvironmentalReverbRange
@@ -633,9 +1013,17 @@ parcelables:
         - name: min
           type:
             name: EnvironmentalReverb
+            binding:
+                canonical: android.hardware.audio.effect.EnvironmentalReverb
+                package: android.hardware.audio.effect
+                type: EnvironmentalReverb
         - name: max
           type:
             name: EnvironmentalReverb
+            binding:
+                canonical: android.hardware.audio.effect.EnvironmentalReverb
+                package: android.hardware.audio.effect
+                type: EnvironmentalReverb
       annotations:
         - VintfStability
     - name: Range.EqualizerRange
@@ -643,9 +1031,17 @@ parcelables:
         - name: min
           type:
             name: Equalizer
+            binding:
+                canonical: android.hardware.audio.effect.Equalizer
+                package: android.hardware.audio.effect
+                type: Equalizer
         - name: max
           type:
             name: Equalizer
+            binding:
+                canonical: android.hardware.audio.effect.Equalizer
+                package: android.hardware.audio.effect
+                type: Equalizer
       annotations:
         - VintfStability
     - name: Range.HapticGeneratorRange
@@ -653,9 +1049,17 @@ parcelables:
         - name: min
           type:
             name: HapticGenerator
+            binding:
+                canonical: android.hardware.audio.effect.HapticGenerator
+                package: android.hardware.audio.effect
+                type: HapticGenerator
         - name: max
           type:
             name: HapticGenerator
+            binding:
+                canonical: android.hardware.audio.effect.HapticGenerator
+                package: android.hardware.audio.effect
+                type: HapticGenerator
       annotations:
         - VintfStability
     - name: Range.LoudnessEnhancerRange
@@ -663,9 +1067,17 @@ parcelables:
         - name: min
           type:
             name: LoudnessEnhancer
+            binding:
+                canonical: android.hardware.audio.effect.LoudnessEnhancer
+                package: android.hardware.audio.effect
+                type: LoudnessEnhancer
         - name: max
           type:
             name: LoudnessEnhancer
+            binding:
+                canonical: android.hardware.audio.effect.LoudnessEnhancer
+                package: android.hardware.audio.effect
+                type: LoudnessEnhancer
       annotations:
         - VintfStability
     - name: Range.NoiseSuppressionRange
@@ -673,9 +1085,17 @@ parcelables:
         - name: min
           type:
             name: NoiseSuppression
+            binding:
+                canonical: android.hardware.audio.effect.NoiseSuppression
+                package: android.hardware.audio.effect
+                type: NoiseSuppression
         - name: max
           type:
             name: NoiseSuppression
+            binding:
+                canonical: android.hardware.audio.effect.NoiseSuppression
+                package: android.hardware.audio.effect
+                type: NoiseSuppression
       annotations:
         - VintfStability
     - name: Range.PresetReverbRange
@@ -683,9 +1103,17 @@ parcelables:
         - name: min
           type:
             name: PresetReverb
+            binding:
+                canonical: android.hardware.audio.effect.PresetReverb
+                package: android.hardware.audio.effect
+                type: PresetReverb
         - name: max
           type:
             name: PresetReverb
+            binding:
+                canonical: android.hardware.audio.effect.PresetReverb
+                package: android.hardware.audio.effect
+                type: PresetReverb
       annotations:
         - VintfStability
     - name: Range.SpatializerRange
@@ -693,9 +1121,17 @@ parcelables:
         - name: min
           type:
             name: Spatializer
+            binding:
+                canonical: android.hardware.audio.effect.Spatializer
+                package: android.hardware.audio.effect
+                type: Spatializer
         - name: max
           type:
             name: Spatializer
+            binding:
+                canonical: android.hardware.audio.effect.Spatializer
+                package: android.hardware.audio.effect
+                type: Spatializer
       annotations:
         - VintfStability
     - name: Range.VendorExtensionRange
@@ -703,9 +1139,17 @@ parcelables:
         - name: min
           type:
             name: VendorExtension
+            binding:
+                canonical: android.hardware.audio.effect.VendorExtension
+                package: android.hardware.audio.effect
+                type: VendorExtension
         - name: max
           type:
             name: VendorExtension
+            binding:
+                canonical: android.hardware.audio.effect.VendorExtension
+                package: android.hardware.audio.effect
+                type: VendorExtension
       annotations:
         - VintfStability
     - name: Range.VirtualizerRange
@@ -713,9 +1157,17 @@ parcelables:
         - name: min
           type:
             name: Virtualizer
+            binding:
+                canonical: android.hardware.audio.effect.Virtualizer
+                package: android.hardware.audio.effect
+                type: Virtualizer
         - name: max
           type:
             name: Virtualizer
+            binding:
+                canonical: android.hardware.audio.effect.Virtualizer
+                package: android.hardware.audio.effect
+                type: Virtualizer
       annotations:
         - VintfStability
     - name: Range.VisualizerRange
@@ -723,9 +1175,17 @@ parcelables:
         - name: min
           type:
             name: Visualizer
+            binding:
+                canonical: android.hardware.audio.effect.Visualizer
+                package: android.hardware.audio.effect
+                type: Visualizer
         - name: max
           type:
             name: Visualizer
+            binding:
+                canonical: android.hardware.audio.effect.Visualizer
+                package: android.hardware.audio.effect
+                type: Visualizer
       annotations:
         - VintfStability
     - name: Range.VolumeRange
@@ -733,9 +1193,17 @@ parcelables:
         - name: min
           type:
             name: Volume
+            binding:
+                canonical: android.hardware.audio.effect.Volume
+                package: android.hardware.audio.effect
+                type: Volume
         - name: max
           type:
             name: Volume
+            binding:
+                canonical: android.hardware.audio.effect.Volume
+                package: android.hardware.audio.effect
+                type: Volume
       annotations:
         - VintfStability
     - name: VendorExtension
@@ -743,6 +1211,8 @@ parcelables:
         - name: extension
           type:
             name: ParcelableHolder
+            binding:
+                canonical: ParcelableHolder
       annotations:
         - VintfStability
     - name: Virtualizer.ChannelAngle
@@ -750,12 +1220,18 @@ parcelables:
         - name: channel
           type:
             name: int
+            binding:
+                canonical: int
         - name: azimuthDegree
           type:
             name: int
+            binding:
+                canonical: int
         - name: elevationDegree
           type:
             name: int
+            binding:
+                canonical: int
       annotations:
         - VintfStability
     - name: Virtualizer.SpeakerAnglesPayload
@@ -763,9 +1239,17 @@ parcelables:
         - name: layout
           type:
             name: AudioChannelLayout
+            binding:
+                canonical: android.media.audio.common.AudioChannelLayout
+                package: android.media.audio.common
+                type: AudioChannelLayout
         - name: device
           type:
             name: AudioDeviceDescription
+            binding:
+                canonical: android.media.audio.common.AudioDeviceDescription
+                package: android.media.audio.common
+                type: AudioDeviceDescription
       annotations:
         - VintfStability
     - name: Visualizer.Measurement
@@ -773,12 +1257,57 @@ parcelables:
         - name: rms
           type:
             name: int
+            binding:
+                canonical: int
         - name: peak
           type:
             name: int
+            binding:
+                canonical: int
       annotations:
         - VintfStability
 enums:
+    - name: AcousticEchoCanceler.Id.Tag
+      backing_type: int
+      values:
+        - name: vendorExtensionTag
+          value: ""
+        - name: commonTag
+          value: ""
+    - name: AcousticEchoCanceler.Tag
+      backing_type: int
+      values:
+        - name: vendor
+          value: ""
+        - name: echoDelayUs
+          value: ""
+        - name: mobileMode
+          value: ""
+    - name: AutomaticGainControlV1.Id.Tag
+      backing_type: int
+      values:
+        - name: vendorExtensionTag
+          value: ""
+        - name: commonTag
+          value: ""
+    - name: AutomaticGainControlV1.Tag
+      backing_type: int
+      values:
+        - name: vendor
+          value: ""
+        - name: targetPeakLevelDbFs
+          value: ""
+        - name: maxCompressionGainDb
+          value: ""
+        - name: enableLimiter
+          value: ""
+    - name: AutomaticGainControlV2.Id.Tag
+      backing_type: int
+      values:
+        - name: vendorExtensionTag
+          value: ""
+        - name: commonTag
+          value: ""
     - name: AutomaticGainControlV2.LevelEstimator
       backing_type: int
       values:
@@ -789,6 +1318,31 @@ enums:
       annotations:
         - VintfStability
         - Backing
+    - name: AutomaticGainControlV2.Tag
+      backing_type: int
+      values:
+        - name: vendor
+          value: ""
+        - name: fixedDigitalGainMb
+          value: ""
+        - name: levelEstimator
+          value: ""
+        - name: saturationMarginMb
+          value: ""
+    - name: BassBoost.Id.Tag
+      backing_type: int
+      values:
+        - name: vendorExtensionTag
+          value: ""
+        - name: commonTag
+          value: ""
+    - name: BassBoost.Tag
+      backing_type: int
+      values:
+        - name: vendor
+          value: ""
+        - name: strengthPm
+          value: ""
     - name: CommandId
       backing_type: int
       values:
@@ -821,6 +1375,20 @@ enums:
       annotations:
         - VintfStability
         - Backing
+    - name: Downmix.Id.Tag
+      backing_type: int
+      values:
+        - name: vendorExtensionTag
+          value: ""
+        - name: commonTag
+          value: ""
+    - name: Downmix.Tag
+      backing_type: int
+      values:
+        - name: vendor
+          value: ""
+        - name: type
+          value: ""
     - name: Downmix.Type
       backing_type: ""
       values:
@@ -830,12 +1398,98 @@ enums:
           value: ""
       annotations:
         - VintfStability
+    - name: DynamicsProcessing.Id.Tag
+      backing_type: int
+      values:
+        - name: vendorExtensionTag
+          value: ""
+        - name: commonTag
+          value: ""
     - name: DynamicsProcessing.ResolutionPreference
       backing_type: ""
       values:
         - name: FAVOR_FREQUENCY_RESOLUTION
           value: ""
         - name: FAVOR_TIME_RESOLUTION
+          value: ""
+    - name: DynamicsProcessing.Tag
+      backing_type: int
+      values:
+        - name: vendor
+          value: ""
+        - name: engineArchitecture
+          value: ""
+        - name: preEq
+          value: ""
+        - name: postEq
+          value: ""
+        - name: preEqBand
+          value: ""
+        - name: postEqBand
+          value: ""
+        - name: mbc
+          value: ""
+        - name: mbcBand
+          value: ""
+        - name: limiter
+          value: ""
+        - name: inputGain
+          value: ""
+    - name: EnvironmentalReverb.Id.Tag
+      backing_type: int
+      values:
+        - name: vendorExtensionTag
+          value: ""
+        - name: commonTag
+          value: ""
+    - name: EnvironmentalReverb.Tag
+      backing_type: int
+      values:
+        - name: vendor
+          value: ""
+        - name: roomLevelMb
+          value: ""
+        - name: roomHfLevelMb
+          value: ""
+        - name: decayTimeMs
+          value: ""
+        - name: decayHfRatioPm
+          value: ""
+        - name: reflectionsLevelMb
+          value: ""
+        - name: reflectionsDelayMs
+          value: ""
+        - name: levelMb
+          value: ""
+        - name: delayMs
+          value: ""
+        - name: diffusionPm
+          value: ""
+        - name: densityPm
+          value: ""
+        - name: bypass
+          value: ""
+    - name: Equalizer.Id.Tag
+      backing_type: int
+      values:
+        - name: vendorExtensionTag
+          value: ""
+        - name: commonTag
+          value: ""
+    - name: Equalizer.Tag
+      backing_type: int
+      values:
+        - name: vendor
+          value: ""
+        - name: bandLevels
+          value: ""
+        - name: preset
+          value: ""
+        - name: centerFreqMh
+          value: ""
+        - name: bandFrequencies
+          value: ""
+        - name: presets
           value: ""
     - name: Flags.HardwareAccelerator
       backing_type: byte
@@ -893,6 +1547,22 @@ enums:
       annotations:
         - VintfStability
         - Backing
+    - name: HapticGenerator.Id.Tag
+      backing_type: int
+      values:
+        - name: vendorExtensionTag
+          value: ""
+        - name: commonTag
+          value: ""
+    - name: HapticGenerator.Tag
+      backing_type: int
+      values:
+        - name: vendor
+          value: ""
+        - name: hapticScales
+          value: ""
+        - name: vibratorInfo
+          value: ""
     - name: HapticGenerator.VibratorScale
       backing_type: int
       values:
@@ -911,6 +1581,27 @@ enums:
       annotations:
         - VintfStability
         - Backing
+    - name: LoudnessEnhancer.Id.Tag
+      backing_type: int
+      values:
+        - name: vendorExtensionTag
+          value: ""
+        - name: commonTag
+          value: ""
+    - name: LoudnessEnhancer.Tag
+      backing_type: int
+      values:
+        - name: vendor
+          value: ""
+        - name: gainMb
+          value: ""
+    - name: NoiseSuppression.Id.Tag
+      backing_type: int
+      values:
+        - name: vendorExtensionTag
+          value: ""
+        - name: commonTag
+          value: ""
     - name: NoiseSuppression.Level
       backing_type: int
       values:
@@ -925,6 +1616,15 @@ enums:
       annotations:
         - VintfStability
         - Backing
+    - name: NoiseSuppression.Tag
+      backing_type: int
+      values:
+        - name: vendor
+          value: ""
+        - name: level
+          value: ""
+        - name: type
+          value: ""
     - name: NoiseSuppression.Type
       backing_type: int
       values:
@@ -935,6 +1635,110 @@ enums:
       annotations:
         - VintfStability
         - Backing
+    - name: Parameter.Id.Tag
+      backing_type: int
+      values:
+        - name: vendorEffectTag
+          value: ""
+        - name: acousticEchoCancelerTag
+          value: ""
+        - name: automaticGainControlV1Tag
+          value: ""
+        - name: automaticGainControlV2Tag
+          value: ""
+        - name: bassBoostTag
+          value: ""
+        - name: downmixTag
+          value: ""
+        - name: dynamicsProcessingTag
+          value: ""
+        - name: environmentalReverbTag
+          value: ""
+        - name: equalizerTag
+          value: ""
+        - name: hapticGeneratorTag
+          value: ""
+        - name: loudnessEnhancerTag
+          value: ""
+        - name: noiseSuppressionTag
+          value: ""
+        - name: presetReverbTag
+          value: ""
+        - name: virtualizerTag
+          value: ""
+        - name: visualizerTag
+          value: ""
+        - name: volumeTag
+          value: ""
+        - name: commonTag
+          value: ""
+        - name: spatializerTag
+          value: ""
+    - name: Parameter.Specific.Tag
+      backing_type: int
+      values:
+        - name: vendorEffect
+          value: ""
+        - name: acousticEchoCanceler
+          value: ""
+        - name: automaticGainControlV1
+          value: ""
+        - name: automaticGainControlV2
+          value: ""
+        - name: bassBoost
+          value: ""
+        - name: downmix
+          value: ""
+        - name: dynamicsProcessing
+          value: ""
+        - name: environmentalReverb
+          value: ""
+        - name: equalizer
+          value: ""
+        - name: hapticGenerator
+          value: ""
+        - name: loudnessEnhancer
+          value: ""
+        - name: noiseSuppression
+          value: ""
+        - name: presetReverb
+          value: ""
+        - name: virtualizer
+          value: ""
+        - name: visualizer
+          value: ""
+        - name: volume
+          value: ""
+        - name: spatializer
+          value: ""
+    - name: Parameter.Tag
+      backing_type: int
+      values:
+        - name: common
+          value: ""
+        - name: deviceDescription
+          value: ""
+        - name: mode
+          value: ""
+        - name: source
+          value: ""
+        - name: offload
+          value: ""
+        - name: volumeStereo
+          value: ""
+        - name: specific
+          value: ""
+        - name: sinkMetadata
+          value: ""
+        - name: sourceMetadata
+          value: ""
+    - name: PresetReverb.Id.Tag
+      backing_type: int
+      values:
+        - name: vendorExtensionTag
+          value: ""
+        - name: commonTag
+          value: ""
     - name: PresetReverb.Presets
       backing_type: int
       values:
@@ -955,6 +1759,85 @@ enums:
       annotations:
         - VintfStability
         - Backing
+    - name: PresetReverb.Tag
+      backing_type: int
+      values:
+        - name: vendor
+          value: ""
+        - name: supportedPresets
+          value: ""
+        - name: preset
+          value: ""
+    - name: Processing.Type.Tag
+      backing_type: int
+      values:
+        - name: streamType
+          value: ""
+        - name: source
+          value: ""
+    - name: Range.Tag
+      backing_type: int
+      values:
+        - name: vendorExtension
+          value: ""
+        - name: acousticEchoCanceler
+          value: ""
+        - name: automaticGainControlV1
+          value: ""
+        - name: automaticGainControlV2
+          value: ""
+        - name: bassBoost
+          value: ""
+        - name: downmix
+          value: ""
+        - name: dynamicsProcessing
+          value: ""
+        - name: environmentalReverb
+          value: ""
+        - name: equalizer
+          value: ""
+        - name: hapticGenerator
+          value: ""
+        - name: loudnessEnhancer
+          value: ""
+        - name: noiseSuppression
+          value: ""
+        - name: presetReverb
+          value: ""
+        - name: virtualizer
+          value: ""
+        - name: visualizer
+          value: ""
+        - name: volume
+          value: ""
+        - name: spatializer
+          value: ""
+    - name: Spatializer.Id.Tag
+      backing_type: int
+      values:
+        - name: vendorExtensionTag
+          value: ""
+        - name: commonTag
+          value: ""
+    - name: Spatializer.Tag
+      backing_type: int
+      values:
+        - name: vendor
+          value: ""
+        - name: supportedChannelLayout
+          value: ""
+        - name: spatializationLevel
+          value: ""
+        - name: spatializationMode
+          value: ""
+        - name: headTrackingSensorId
+          value: ""
+        - name: headTrackingMode
+          value: ""
+        - name: headTrackingConnectionMode
+          value: ""
+        - name: headTrackingSensorData
+          value: ""
     - name: State
       backing_type: byte
       values:
@@ -967,6 +1850,33 @@ enums:
       annotations:
         - VintfStability
         - Backing
+    - name: Virtualizer.Id.Tag
+      backing_type: int
+      values:
+        - name: vendorExtensionTag
+          value: ""
+        - name: commonTag
+          value: ""
+        - name: speakerAnglesPayload
+          value: ""
+    - name: Virtualizer.Tag
+      backing_type: int
+      values:
+        - name: vendor
+          value: ""
+        - name: strengthPm
+          value: ""
+        - name: speakerAngles
+          value: ""
+        - name: device
+          value: ""
+    - name: Visualizer.Id.Tag
+      backing_type: int
+      values:
+        - name: vendorExtensionTag
+          value: ""
+        - name: commonTag
+          value: ""
     - name: Visualizer.MeasurementMode
       backing_type: ""
       values:
@@ -985,20 +1895,64 @@ enums:
           value: ""
       annotations:
         - VintfStability
+    - name: Visualizer.Tag
+      backing_type: int
+      values:
+        - name: id
+          value: ""
+        - name: vendor
+          value: ""
+        - name: measurement
+          value: ""
+        - name: captureSampleBuffer
+          value: ""
+        - name: latencyMs
+          value: ""
+        - name: captureSamples
+          value: ""
+        - name: scalingMode
+          value: ""
+        - name: measurementMode
+          value: ""
+    - name: Volume.Id.Tag
+      backing_type: int
+      values:
+        - name: vendorExtensionTag
+          value: ""
+        - name: commonTag
+          value: ""
+    - name: Volume.Tag
+      backing_type: int
+      values:
+        - name: vendor
+          value: ""
+        - name: levelDb
+          value: ""
+        - name: mute
+          value: ""
 unions:
     - name: AcousticEchoCanceler
       fields:
         - name: vendor
           type:
             name: VendorExtension
+            binding:
+                canonical: android.hardware.audio.effect.VendorExtension
+                package: android.hardware.audio.effect
+                type: VendorExtension
         - name: echoDelayUs
           type:
             name: int
+            binding:
+                canonical: int
         - name: mobileMode
           type:
             name: boolean
+            binding:
+                canonical: boolean
       nested_types:
         - AcousticEchoCanceler.Id
+        - AcousticEchoCanceler.Tag
       annotations:
         - VintfStability
     - name: AcousticEchoCanceler.Id
@@ -1006,9 +1960,19 @@ unions:
         - name: vendorExtensionTag
           type:
             name: VendorExtension
+            binding:
+                canonical: android.hardware.audio.effect.VendorExtension
+                package: android.hardware.audio.effect
+                type: VendorExtension
         - name: commonTag
           type:
             name: AcousticEchoCanceler.Tag
+            binding:
+                canonical: android.hardware.audio.effect.AcousticEchoCanceler.Tag
+                package: android.hardware.audio.effect
+                type: AcousticEchoCanceler.Tag
+      nested_types:
+        - AcousticEchoCanceler.Id.Tag
       annotations:
         - VintfStability
     - name: AutomaticGainControlV1
@@ -1016,17 +1980,28 @@ unions:
         - name: vendor
           type:
             name: VendorExtension
+            binding:
+                canonical: android.hardware.audio.effect.VendorExtension
+                package: android.hardware.audio.effect
+                type: VendorExtension
         - name: targetPeakLevelDbFs
           type:
             name: int
+            binding:
+                canonical: int
         - name: maxCompressionGainDb
           type:
             name: int
+            binding:
+                canonical: int
         - name: enableLimiter
           type:
             name: boolean
+            binding:
+                canonical: boolean
       nested_types:
         - AutomaticGainControlV1.Id
+        - AutomaticGainControlV1.Tag
       annotations:
         - VintfStability
     - name: AutomaticGainControlV1.Id
@@ -1034,9 +2009,19 @@ unions:
         - name: vendorExtensionTag
           type:
             name: VendorExtension
+            binding:
+                canonical: android.hardware.audio.effect.VendorExtension
+                package: android.hardware.audio.effect
+                type: VendorExtension
         - name: commonTag
           type:
             name: AutomaticGainControlV1.Tag
+            binding:
+                canonical: android.hardware.audio.effect.AutomaticGainControlV1.Tag
+                package: android.hardware.audio.effect
+                type: AutomaticGainControlV1.Tag
+      nested_types:
+        - AutomaticGainControlV1.Id.Tag
       annotations:
         - VintfStability
     - name: AutomaticGainControlV2
@@ -1044,18 +2029,31 @@ unions:
         - name: vendor
           type:
             name: VendorExtension
+            binding:
+                canonical: android.hardware.audio.effect.VendorExtension
+                package: android.hardware.audio.effect
+                type: VendorExtension
         - name: fixedDigitalGainMb
           type:
             name: int
+            binding:
+                canonical: int
         - name: levelEstimator
           type:
             name: LevelEstimator
+            binding:
+                canonical: android.hardware.audio.effect.AutomaticGainControlV2.LevelEstimator
+                package: android.hardware.audio.effect
+                type: AutomaticGainControlV2.LevelEstimator
         - name: saturationMarginMb
           type:
             name: int
+            binding:
+                canonical: int
       nested_types:
         - AutomaticGainControlV2.Id
         - AutomaticGainControlV2.LevelEstimator
+        - AutomaticGainControlV2.Tag
       annotations:
         - VintfStability
     - name: AutomaticGainControlV2.Id
@@ -1063,9 +2061,19 @@ unions:
         - name: vendorExtensionTag
           type:
             name: VendorExtension
+            binding:
+                canonical: android.hardware.audio.effect.VendorExtension
+                package: android.hardware.audio.effect
+                type: VendorExtension
         - name: commonTag
           type:
             name: AutomaticGainControlV2.Tag
+            binding:
+                canonical: android.hardware.audio.effect.AutomaticGainControlV2.Tag
+                package: android.hardware.audio.effect
+                type: AutomaticGainControlV2.Tag
+      nested_types:
+        - AutomaticGainControlV2.Id.Tag
       annotations:
         - VintfStability
     - name: BassBoost
@@ -1073,11 +2081,18 @@ unions:
         - name: vendor
           type:
             name: VendorExtension
+            binding:
+                canonical: android.hardware.audio.effect.VendorExtension
+                package: android.hardware.audio.effect
+                type: VendorExtension
         - name: strengthPm
           type:
             name: int
+            binding:
+                canonical: int
       nested_types:
         - BassBoost.Id
+        - BassBoost.Tag
       annotations:
         - VintfStability
     - name: BassBoost.Id
@@ -1085,9 +2100,19 @@ unions:
         - name: vendorExtensionTag
           type:
             name: VendorExtension
+            binding:
+                canonical: android.hardware.audio.effect.VendorExtension
+                package: android.hardware.audio.effect
+                type: VendorExtension
         - name: commonTag
           type:
             name: BassBoost.Tag
+            binding:
+                canonical: android.hardware.audio.effect.BassBoost.Tag
+                package: android.hardware.audio.effect
+                type: BassBoost.Tag
+      nested_types:
+        - BassBoost.Id.Tag
       annotations:
         - VintfStability
     - name: Downmix
@@ -1095,12 +2120,21 @@ unions:
         - name: vendor
           type:
             name: VendorExtension
+            binding:
+                canonical: android.hardware.audio.effect.VendorExtension
+                package: android.hardware.audio.effect
+                type: VendorExtension
         - name: type
           type:
             name: Type
+            binding:
+                canonical: android.hardware.audio.effect.Downmix.Type
+                package: android.hardware.audio.effect
+                type: Downmix.Type
       nested_types:
         - Downmix.Id
         - Downmix.Type
+        - Downmix.Tag
       annotations:
         - VintfStability
     - name: Downmix.Id
@@ -1108,9 +2142,19 @@ unions:
         - name: vendorExtensionTag
           type:
             name: VendorExtension
+            binding:
+                canonical: android.hardware.audio.effect.VendorExtension
+                package: android.hardware.audio.effect
+                type: VendorExtension
         - name: commonTag
           type:
             name: Downmix.Tag
+            binding:
+                canonical: android.hardware.audio.effect.Downmix.Tag
+                package: android.hardware.audio.effect
+                type: Downmix.Tag
+      nested_types:
+        - Downmix.Id.Tag
       annotations:
         - VintfStability
     - name: DynamicsProcessing
@@ -1118,40 +2162,80 @@ unions:
         - name: vendor
           type:
             name: VendorExtension
+            binding:
+                canonical: android.hardware.audio.effect.VendorExtension
+                package: android.hardware.audio.effect
+                type: VendorExtension
         - name: engineArchitecture
           type:
             name: EngineArchitecture
+            binding:
+                canonical: android.hardware.audio.effect.DynamicsProcessing.EngineArchitecture
+                package: android.hardware.audio.effect
+                type: DynamicsProcessing.EngineArchitecture
         - name: preEq
           type:
             name: ChannelConfig
+            binding:
+                canonical: android.hardware.audio.effect.DynamicsProcessing.ChannelConfig
+                package: android.hardware.audio.effect
+                type: DynamicsProcessing.ChannelConfig
             is_array: true
         - name: postEq
           type:
             name: ChannelConfig
+            binding:
+                canonical: android.hardware.audio.effect.DynamicsProcessing.ChannelConfig
+                package: android.hardware.audio.effect
+                type: DynamicsProcessing.ChannelConfig
             is_array: true
         - name: preEqBand
           type:
             name: EqBandConfig
+            binding:
+                canonical: android.hardware.audio.effect.DynamicsProcessing.EqBandConfig
+                package: android.hardware.audio.effect
+                type: DynamicsProcessing.EqBandConfig
             is_array: true
         - name: postEqBand
           type:
             name: EqBandConfig
+            binding:
+                canonical: android.hardware.audio.effect.DynamicsProcessing.EqBandConfig
+                package: android.hardware.audio.effect
+                type: DynamicsProcessing.EqBandConfig
             is_array: true
         - name: mbc
           type:
             name: ChannelConfig
+            binding:
+                canonical: android.hardware.audio.effect.DynamicsProcessing.ChannelConfig
+                package: android.hardware.audio.effect
+                type: DynamicsProcessing.ChannelConfig
             is_array: true
         - name: mbcBand
           type:
             name: MbcBandConfig
+            binding:
+                canonical: android.hardware.audio.effect.DynamicsProcessing.MbcBandConfig
+                package: android.hardware.audio.effect
+                type: DynamicsProcessing.MbcBandConfig
             is_array: true
         - name: limiter
           type:
             name: LimiterConfig
+            binding:
+                canonical: android.hardware.audio.effect.DynamicsProcessing.LimiterConfig
+                package: android.hardware.audio.effect
+                type: DynamicsProcessing.LimiterConfig
             is_array: true
         - name: inputGain
           type:
             name: InputGain
+            binding:
+                canonical: android.hardware.audio.effect.DynamicsProcessing.InputGain
+                package: android.hardware.audio.effect
+                type: DynamicsProcessing.InputGain
             is_array: true
       nested_types:
         - DynamicsProcessing.Id
@@ -1163,6 +2247,7 @@ unions:
         - DynamicsProcessing.MbcBandConfig
         - DynamicsProcessing.LimiterConfig
         - DynamicsProcessing.InputGain
+        - DynamicsProcessing.Tag
       annotations:
         - VintfStability
     - name: DynamicsProcessing.Id
@@ -1170,9 +2255,19 @@ unions:
         - name: vendorExtensionTag
           type:
             name: VendorExtension
+            binding:
+                canonical: android.hardware.audio.effect.VendorExtension
+                package: android.hardware.audio.effect
+                type: VendorExtension
         - name: commonTag
           type:
             name: DynamicsProcessing.Tag
+            binding:
+                canonical: android.hardware.audio.effect.DynamicsProcessing.Tag
+                package: android.hardware.audio.effect
+                type: DynamicsProcessing.Tag
+      nested_types:
+        - DynamicsProcessing.Id.Tag
       annotations:
         - VintfStability
     - name: EnvironmentalReverb
@@ -1180,41 +2275,68 @@ unions:
         - name: vendor
           type:
             name: VendorExtension
+            binding:
+                canonical: android.hardware.audio.effect.VendorExtension
+                package: android.hardware.audio.effect
+                type: VendorExtension
         - name: roomLevelMb
           type:
             name: int
+            binding:
+                canonical: int
         - name: roomHfLevelMb
           type:
             name: int
+            binding:
+                canonical: int
         - name: decayTimeMs
           type:
             name: int
+            binding:
+                canonical: int
         - name: decayHfRatioPm
           type:
             name: int
+            binding:
+                canonical: int
         - name: reflectionsLevelMb
           type:
             name: int
+            binding:
+                canonical: int
         - name: reflectionsDelayMs
           type:
             name: int
+            binding:
+                canonical: int
         - name: levelMb
           type:
             name: int
+            binding:
+                canonical: int
         - name: delayMs
           type:
             name: int
+            binding:
+                canonical: int
         - name: diffusionPm
           type:
             name: int
+            binding:
+                canonical: int
         - name: densityPm
           type:
             name: int
+            binding:
+                canonical: int
         - name: bypass
           type:
             name: boolean
+            binding:
+                canonical: boolean
       nested_types:
         - EnvironmentalReverb.Id
+        - EnvironmentalReverb.Tag
       annotations:
         - VintfStability
     - name: EnvironmentalReverb.Id
@@ -1222,9 +2344,19 @@ unions:
         - name: vendorExtensionTag
           type:
             name: VendorExtension
+            binding:
+                canonical: android.hardware.audio.effect.VendorExtension
+                package: android.hardware.audio.effect
+                type: VendorExtension
         - name: commonTag
           type:
             name: EnvironmentalReverb.Tag
+            binding:
+                canonical: android.hardware.audio.effect.EnvironmentalReverb.Tag
+                package: android.hardware.audio.effect
+                type: EnvironmentalReverb.Tag
+      nested_types:
+        - EnvironmentalReverb.Id.Tag
       annotations:
         - VintfStability
     - name: Equalizer
@@ -1232,30 +2364,51 @@ unions:
         - name: vendor
           type:
             name: VendorExtension
+            binding:
+                canonical: android.hardware.audio.effect.VendorExtension
+                package: android.hardware.audio.effect
+                type: VendorExtension
         - name: bandLevels
           type:
             name: BandLevel
+            binding:
+                canonical: android.hardware.audio.effect.Equalizer.BandLevel
+                package: android.hardware.audio.effect
+                type: Equalizer.BandLevel
             is_array: true
         - name: preset
           type:
             name: int
+            binding:
+                canonical: int
         - name: centerFreqMh
           type:
             name: int
+            binding:
+                canonical: int
             is_array: true
         - name: bandFrequencies
           type:
             name: BandFrequency
+            binding:
+                canonical: android.hardware.audio.effect.Equalizer.BandFrequency
+                package: android.hardware.audio.effect
+                type: Equalizer.BandFrequency
             is_array: true
         - name: presets
           type:
             name: Preset
+            binding:
+                canonical: android.hardware.audio.effect.Equalizer.Preset
+                package: android.hardware.audio.effect
+                type: Equalizer.Preset
             is_array: true
       nested_types:
         - Equalizer.Id
         - Equalizer.BandLevel
         - Equalizer.BandFrequency
         - Equalizer.Preset
+        - Equalizer.Tag
       annotations:
         - VintfStability
     - name: Equalizer.Id
@@ -1263,9 +2416,19 @@ unions:
         - name: vendorExtensionTag
           type:
             name: VendorExtension
+            binding:
+                canonical: android.hardware.audio.effect.VendorExtension
+                package: android.hardware.audio.effect
+                type: VendorExtension
         - name: commonTag
           type:
             name: Equalizer.Tag
+            binding:
+                canonical: android.hardware.audio.effect.Equalizer.Tag
+                package: android.hardware.audio.effect
+                type: Equalizer.Tag
+      nested_types:
+        - Equalizer.Id.Tag
       annotations:
         - VintfStability
     - name: HapticGenerator
@@ -1273,18 +2436,31 @@ unions:
         - name: vendor
           type:
             name: VendorExtension
+            binding:
+                canonical: android.hardware.audio.effect.VendorExtension
+                package: android.hardware.audio.effect
+                type: VendorExtension
         - name: hapticScales
           type:
             name: HapticScale
+            binding:
+                canonical: android.hardware.audio.effect.HapticGenerator.HapticScale
+                package: android.hardware.audio.effect
+                type: HapticGenerator.HapticScale
             is_array: true
         - name: vibratorInfo
           type:
             name: VibratorInformation
+            binding:
+                canonical: android.hardware.audio.effect.HapticGenerator.VibratorInformation
+                package: android.hardware.audio.effect
+                type: HapticGenerator.VibratorInformation
       nested_types:
         - HapticGenerator.Id
         - HapticGenerator.VibratorScale
         - HapticGenerator.HapticScale
         - HapticGenerator.VibratorInformation
+        - HapticGenerator.Tag
       annotations:
         - VintfStability
     - name: HapticGenerator.Id
@@ -1292,9 +2468,19 @@ unions:
         - name: vendorExtensionTag
           type:
             name: VendorExtension
+            binding:
+                canonical: android.hardware.audio.effect.VendorExtension
+                package: android.hardware.audio.effect
+                type: VendorExtension
         - name: commonTag
           type:
             name: HapticGenerator.Tag
+            binding:
+                canonical: android.hardware.audio.effect.HapticGenerator.Tag
+                package: android.hardware.audio.effect
+                type: HapticGenerator.Tag
+      nested_types:
+        - HapticGenerator.Id.Tag
       annotations:
         - VintfStability
     - name: LoudnessEnhancer
@@ -1302,11 +2488,18 @@ unions:
         - name: vendor
           type:
             name: VendorExtension
+            binding:
+                canonical: android.hardware.audio.effect.VendorExtension
+                package: android.hardware.audio.effect
+                type: VendorExtension
         - name: gainMb
           type:
             name: int
+            binding:
+                canonical: int
       nested_types:
         - LoudnessEnhancer.Id
+        - LoudnessEnhancer.Tag
       annotations:
         - VintfStability
     - name: LoudnessEnhancer.Id
@@ -1314,9 +2507,19 @@ unions:
         - name: vendorExtensionTag
           type:
             name: VendorExtension
+            binding:
+                canonical: android.hardware.audio.effect.VendorExtension
+                package: android.hardware.audio.effect
+                type: VendorExtension
         - name: commonTag
           type:
             name: LoudnessEnhancer.Tag
+            binding:
+                canonical: android.hardware.audio.effect.LoudnessEnhancer.Tag
+                package: android.hardware.audio.effect
+                type: LoudnessEnhancer.Tag
+      nested_types:
+        - LoudnessEnhancer.Id.Tag
       annotations:
         - VintfStability
     - name: NoiseSuppression
@@ -1324,16 +2527,29 @@ unions:
         - name: vendor
           type:
             name: VendorExtension
+            binding:
+                canonical: android.hardware.audio.effect.VendorExtension
+                package: android.hardware.audio.effect
+                type: VendorExtension
         - name: level
           type:
             name: Level
+            binding:
+                canonical: android.hardware.audio.effect.NoiseSuppression.Level
+                package: android.hardware.audio.effect
+                type: NoiseSuppression.Level
         - name: type
           type:
             name: Type
+            binding:
+                canonical: android.hardware.audio.effect.NoiseSuppression.Type
+                package: android.hardware.audio.effect
+                type: NoiseSuppression.Type
       nested_types:
         - NoiseSuppression.Id
         - NoiseSuppression.Level
         - NoiseSuppression.Type
+        - NoiseSuppression.Tag
       annotations:
         - VintfStability
     - name: NoiseSuppression.Id
@@ -1341,9 +2557,19 @@ unions:
         - name: vendorExtensionTag
           type:
             name: VendorExtension
+            binding:
+                canonical: android.hardware.audio.effect.VendorExtension
+                package: android.hardware.audio.effect
+                type: VendorExtension
         - name: commonTag
           type:
             name: NoiseSuppression.Tag
+            binding:
+                canonical: android.hardware.audio.effect.NoiseSuppression.Tag
+                package: android.hardware.audio.effect
+                type: NoiseSuppression.Tag
+      nested_types:
+        - NoiseSuppression.Id.Tag
       annotations:
         - VintfStability
     - name: Parameter
@@ -1351,36 +2577,71 @@ unions:
         - name: common
           type:
             name: Common
+            binding:
+                canonical: android.hardware.audio.effect.Parameter.Common
+                package: android.hardware.audio.effect
+                type: Parameter.Common
         - name: deviceDescription
           type:
             name: AudioDeviceDescription
+            binding:
+                canonical: android.media.audio.common.AudioDeviceDescription
+                package: android.media.audio.common
+                type: AudioDeviceDescription
             is_array: true
         - name: mode
           type:
             name: AudioMode
+            binding:
+                canonical: android.media.audio.common.AudioMode
+                package: android.media.audio.common
+                type: AudioMode
         - name: source
           type:
             name: AudioSource
+            binding:
+                canonical: android.media.audio.common.AudioSource
+                package: android.media.audio.common
+                type: AudioSource
         - name: offload
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: volumeStereo
           type:
             name: VolumeStereo
+            binding:
+                canonical: android.hardware.audio.effect.Parameter.VolumeStereo
+                package: android.hardware.audio.effect
+                type: Parameter.VolumeStereo
         - name: specific
           type:
             name: Specific
+            binding:
+                canonical: android.hardware.audio.effect.Parameter.Specific
+                package: android.hardware.audio.effect
+                type: Parameter.Specific
         - name: sinkMetadata
           type:
             name: SinkMetadata
+            binding:
+                canonical: android.hardware.audio.common.SinkMetadata
+                package: android.hardware.audio.common
+                type: SinkMetadata
         - name: sourceMetadata
           type:
             name: SourceMetadata
+            binding:
+                canonical: android.hardware.audio.common.SourceMetadata
+                package: android.hardware.audio.common
+                type: SourceMetadata
       nested_types:
         - Parameter.Id
         - Parameter.Common
         - Parameter.VolumeStereo
         - Parameter.Specific
+        - Parameter.Tag
       annotations:
         - VintfStability
     - name: Parameter.Id
@@ -1388,57 +2649,131 @@ unions:
         - name: vendorEffectTag
           type:
             name: VendorExtension
+            binding:
+                canonical: android.hardware.audio.effect.VendorExtension
+                package: android.hardware.audio.effect
+                type: VendorExtension
         - name: acousticEchoCancelerTag
           type:
             name: AcousticEchoCanceler.Id
+            binding:
+                canonical: android.hardware.audio.effect.AcousticEchoCanceler.Id
+                package: android.hardware.audio.effect
+                type: AcousticEchoCanceler.Id
         - name: automaticGainControlV1Tag
           type:
             name: AutomaticGainControlV1.Id
+            binding:
+                canonical: android.hardware.audio.effect.AutomaticGainControlV1.Id
+                package: android.hardware.audio.effect
+                type: AutomaticGainControlV1.Id
         - name: automaticGainControlV2Tag
           type:
             name: AutomaticGainControlV2.Id
+            binding:
+                canonical: android.hardware.audio.effect.AutomaticGainControlV2.Id
+                package: android.hardware.audio.effect
+                type: AutomaticGainControlV2.Id
         - name: bassBoostTag
           type:
             name: BassBoost.Id
+            binding:
+                canonical: android.hardware.audio.effect.BassBoost.Id
+                package: android.hardware.audio.effect
+                type: BassBoost.Id
         - name: downmixTag
           type:
             name: Downmix.Id
+            binding:
+                canonical: android.hardware.audio.effect.Downmix.Id
+                package: android.hardware.audio.effect
+                type: Downmix.Id
         - name: dynamicsProcessingTag
           type:
             name: DynamicsProcessing.Id
+            binding:
+                canonical: android.hardware.audio.effect.DynamicsProcessing.Id
+                package: android.hardware.audio.effect
+                type: DynamicsProcessing.Id
         - name: environmentalReverbTag
           type:
             name: EnvironmentalReverb.Id
+            binding:
+                canonical: android.hardware.audio.effect.EnvironmentalReverb.Id
+                package: android.hardware.audio.effect
+                type: EnvironmentalReverb.Id
         - name: equalizerTag
           type:
             name: Equalizer.Id
+            binding:
+                canonical: android.hardware.audio.effect.Equalizer.Id
+                package: android.hardware.audio.effect
+                type: Equalizer.Id
         - name: hapticGeneratorTag
           type:
             name: HapticGenerator.Id
+            binding:
+                canonical: android.hardware.audio.effect.HapticGenerator.Id
+                package: android.hardware.audio.effect
+                type: HapticGenerator.Id
         - name: loudnessEnhancerTag
           type:
             name: LoudnessEnhancer.Id
+            binding:
+                canonical: android.hardware.audio.effect.LoudnessEnhancer.Id
+                package: android.hardware.audio.effect
+                type: LoudnessEnhancer.Id
         - name: noiseSuppressionTag
           type:
             name: NoiseSuppression.Id
+            binding:
+                canonical: android.hardware.audio.effect.NoiseSuppression.Id
+                package: android.hardware.audio.effect
+                type: NoiseSuppression.Id
         - name: presetReverbTag
           type:
             name: PresetReverb.Id
+            binding:
+                canonical: android.hardware.audio.effect.PresetReverb.Id
+                package: android.hardware.audio.effect
+                type: PresetReverb.Id
         - name: virtualizerTag
           type:
             name: Virtualizer.Id
+            binding:
+                canonical: android.hardware.audio.effect.Virtualizer.Id
+                package: android.hardware.audio.effect
+                type: Virtualizer.Id
         - name: visualizerTag
           type:
             name: Visualizer.Id
+            binding:
+                canonical: android.hardware.audio.effect.Visualizer.Id
+                package: android.hardware.audio.effect
+                type: Visualizer.Id
         - name: volumeTag
           type:
             name: Volume.Id
+            binding:
+                canonical: android.hardware.audio.effect.Volume.Id
+                package: android.hardware.audio.effect
+                type: Volume.Id
         - name: commonTag
           type:
             name: Parameter.Tag
+            binding:
+                canonical: android.hardware.audio.effect.Parameter.Tag
+                package: android.hardware.audio.effect
+                type: Parameter.Tag
         - name: spatializerTag
           type:
             name: Spatializer.Id
+            binding:
+                canonical: android.hardware.audio.effect.Spatializer.Id
+                package: android.hardware.audio.effect
+                type: Spatializer.Id
+      nested_types:
+        - Parameter.Id.Tag
       annotations:
         - VintfStability
     - name: Parameter.Specific
@@ -1446,54 +2781,124 @@ unions:
         - name: vendorEffect
           type:
             name: VendorExtension
+            binding:
+                canonical: android.hardware.audio.effect.VendorExtension
+                package: android.hardware.audio.effect
+                type: VendorExtension
         - name: acousticEchoCanceler
           type:
             name: AcousticEchoCanceler
+            binding:
+                canonical: android.hardware.audio.effect.AcousticEchoCanceler
+                package: android.hardware.audio.effect
+                type: AcousticEchoCanceler
         - name: automaticGainControlV1
           type:
             name: AutomaticGainControlV1
+            binding:
+                canonical: android.hardware.audio.effect.AutomaticGainControlV1
+                package: android.hardware.audio.effect
+                type: AutomaticGainControlV1
         - name: automaticGainControlV2
           type:
             name: AutomaticGainControlV2
+            binding:
+                canonical: android.hardware.audio.effect.AutomaticGainControlV2
+                package: android.hardware.audio.effect
+                type: AutomaticGainControlV2
         - name: bassBoost
           type:
             name: BassBoost
+            binding:
+                canonical: android.hardware.audio.effect.BassBoost
+                package: android.hardware.audio.effect
+                type: BassBoost
         - name: downmix
           type:
             name: Downmix
+            binding:
+                canonical: android.hardware.audio.effect.Downmix
+                package: android.hardware.audio.effect
+                type: Downmix
         - name: dynamicsProcessing
           type:
             name: DynamicsProcessing
+            binding:
+                canonical: android.hardware.audio.effect.DynamicsProcessing
+                package: android.hardware.audio.effect
+                type: DynamicsProcessing
         - name: environmentalReverb
           type:
             name: EnvironmentalReverb
+            binding:
+                canonical: android.hardware.audio.effect.EnvironmentalReverb
+                package: android.hardware.audio.effect
+                type: EnvironmentalReverb
         - name: equalizer
           type:
             name: Equalizer
+            binding:
+                canonical: android.hardware.audio.effect.Equalizer
+                package: android.hardware.audio.effect
+                type: Equalizer
         - name: hapticGenerator
           type:
             name: HapticGenerator
+            binding:
+                canonical: android.hardware.audio.effect.HapticGenerator
+                package: android.hardware.audio.effect
+                type: HapticGenerator
         - name: loudnessEnhancer
           type:
             name: LoudnessEnhancer
+            binding:
+                canonical: android.hardware.audio.effect.LoudnessEnhancer
+                package: android.hardware.audio.effect
+                type: LoudnessEnhancer
         - name: noiseSuppression
           type:
             name: NoiseSuppression
+            binding:
+                canonical: android.hardware.audio.effect.NoiseSuppression
+                package: android.hardware.audio.effect
+                type: NoiseSuppression
         - name: presetReverb
           type:
             name: PresetReverb
+            binding:
+                canonical: android.hardware.audio.effect.PresetReverb
+                package: android.hardware.audio.effect
+                type: PresetReverb
         - name: virtualizer
           type:
             name: Virtualizer
+            binding:
+                canonical: android.hardware.audio.effect.Virtualizer
+                package: android.hardware.audio.effect
+                type: Virtualizer
         - name: visualizer
           type:
             name: Visualizer
+            binding:
+                canonical: android.hardware.audio.effect.Visualizer
+                package: android.hardware.audio.effect
+                type: Visualizer
         - name: volume
           type:
             name: Volume
+            binding:
+                canonical: android.hardware.audio.effect.Volume
+                package: android.hardware.audio.effect
+                type: Volume
         - name: spatializer
           type:
             name: Spatializer
+            binding:
+                canonical: android.hardware.audio.effect.Spatializer
+                package: android.hardware.audio.effect
+                type: Spatializer
+      nested_types:
+        - Parameter.Specific.Tag
       annotations:
         - VintfStability
     - name: PresetReverb
@@ -1501,16 +2906,29 @@ unions:
         - name: vendor
           type:
             name: VendorExtension
+            binding:
+                canonical: android.hardware.audio.effect.VendorExtension
+                package: android.hardware.audio.effect
+                type: VendorExtension
         - name: supportedPresets
           type:
             name: Presets
+            binding:
+                canonical: android.hardware.audio.effect.PresetReverb.Presets
+                package: android.hardware.audio.effect
+                type: PresetReverb.Presets
             is_array: true
         - name: preset
           type:
             name: Presets
+            binding:
+                canonical: android.hardware.audio.effect.PresetReverb.Presets
+                package: android.hardware.audio.effect
+                type: PresetReverb.Presets
       nested_types:
         - PresetReverb.Presets
         - PresetReverb.Id
+        - PresetReverb.Tag
       annotations:
         - VintfStability
     - name: PresetReverb.Id
@@ -1518,9 +2936,19 @@ unions:
         - name: vendorExtensionTag
           type:
             name: VendorExtension
+            binding:
+                canonical: android.hardware.audio.effect.VendorExtension
+                package: android.hardware.audio.effect
+                type: VendorExtension
         - name: commonTag
           type:
             name: PresetReverb.Tag
+            binding:
+                canonical: android.hardware.audio.effect.PresetReverb.Tag
+                package: android.hardware.audio.effect
+                type: PresetReverb.Tag
+      nested_types:
+        - PresetReverb.Id.Tag
       annotations:
         - VintfStability
     - name: Processing.Type
@@ -1528,10 +2956,20 @@ unions:
         - name: streamType
           type:
             name: AudioStreamType
+            binding:
+                canonical: android.media.audio.common.AudioStreamType
+                package: android.media.audio.common
+                type: AudioStreamType
           default_value: AudioStreamType.INVALID
         - name: source
           type:
             name: AudioSource
+            binding:
+                canonical: android.media.audio.common.AudioSource
+                package: android.media.audio.common
+                type: AudioSource
+      nested_types:
+        - Processing.Type.Tag
       annotations:
         - VintfStability
     - name: Range
@@ -1539,71 +2977,139 @@ unions:
         - name: vendorExtension
           type:
             name: VendorExtensionRange
+            binding:
+                canonical: android.hardware.audio.effect.Range.VendorExtensionRange
+                package: android.hardware.audio.effect
+                type: Range.VendorExtensionRange
             is_array: true
           default_value: '{}'
         - name: acousticEchoCanceler
           type:
             name: AcousticEchoCancelerRange
+            binding:
+                canonical: android.hardware.audio.effect.Range.AcousticEchoCancelerRange
+                package: android.hardware.audio.effect
+                type: Range.AcousticEchoCancelerRange
             is_array: true
         - name: automaticGainControlV1
           type:
             name: AutomaticGainControlV1Range
+            binding:
+                canonical: android.hardware.audio.effect.Range.AutomaticGainControlV1Range
+                package: android.hardware.audio.effect
+                type: Range.AutomaticGainControlV1Range
             is_array: true
         - name: automaticGainControlV2
           type:
             name: AutomaticGainControlV2Range
+            binding:
+                canonical: android.hardware.audio.effect.Range.AutomaticGainControlV2Range
+                package: android.hardware.audio.effect
+                type: Range.AutomaticGainControlV2Range
             is_array: true
         - name: bassBoost
           type:
             name: BassBoostRange
+            binding:
+                canonical: android.hardware.audio.effect.Range.BassBoostRange
+                package: android.hardware.audio.effect
+                type: Range.BassBoostRange
             is_array: true
         - name: downmix
           type:
             name: DownmixRange
+            binding:
+                canonical: android.hardware.audio.effect.Range.DownmixRange
+                package: android.hardware.audio.effect
+                type: Range.DownmixRange
             is_array: true
         - name: dynamicsProcessing
           type:
             name: DynamicsProcessingRange
+            binding:
+                canonical: android.hardware.audio.effect.Range.DynamicsProcessingRange
+                package: android.hardware.audio.effect
+                type: Range.DynamicsProcessingRange
             is_array: true
         - name: environmentalReverb
           type:
             name: EnvironmentalReverbRange
+            binding:
+                canonical: android.hardware.audio.effect.Range.EnvironmentalReverbRange
+                package: android.hardware.audio.effect
+                type: Range.EnvironmentalReverbRange
             is_array: true
         - name: equalizer
           type:
             name: EqualizerRange
+            binding:
+                canonical: android.hardware.audio.effect.Range.EqualizerRange
+                package: android.hardware.audio.effect
+                type: Range.EqualizerRange
             is_array: true
         - name: hapticGenerator
           type:
             name: HapticGeneratorRange
+            binding:
+                canonical: android.hardware.audio.effect.Range.HapticGeneratorRange
+                package: android.hardware.audio.effect
+                type: Range.HapticGeneratorRange
             is_array: true
         - name: loudnessEnhancer
           type:
             name: LoudnessEnhancerRange
+            binding:
+                canonical: android.hardware.audio.effect.Range.LoudnessEnhancerRange
+                package: android.hardware.audio.effect
+                type: Range.LoudnessEnhancerRange
             is_array: true
         - name: noiseSuppression
           type:
             name: NoiseSuppressionRange
+            binding:
+                canonical: android.hardware.audio.effect.Range.NoiseSuppressionRange
+                package: android.hardware.audio.effect
+                type: Range.NoiseSuppressionRange
             is_array: true
         - name: presetReverb
           type:
             name: PresetReverbRange
+            binding:
+                canonical: android.hardware.audio.effect.Range.PresetReverbRange
+                package: android.hardware.audio.effect
+                type: Range.PresetReverbRange
             is_array: true
         - name: virtualizer
           type:
             name: VirtualizerRange
+            binding:
+                canonical: android.hardware.audio.effect.Range.VirtualizerRange
+                package: android.hardware.audio.effect
+                type: Range.VirtualizerRange
             is_array: true
         - name: visualizer
           type:
             name: VisualizerRange
+            binding:
+                canonical: android.hardware.audio.effect.Range.VisualizerRange
+                package: android.hardware.audio.effect
+                type: Range.VisualizerRange
             is_array: true
         - name: volume
           type:
             name: VolumeRange
+            binding:
+                canonical: android.hardware.audio.effect.Range.VolumeRange
+                package: android.hardware.audio.effect
+                type: Range.VolumeRange
             is_array: true
         - name: spatializer
           type:
             name: SpatializerRange
+            binding:
+                canonical: android.hardware.audio.effect.Range.SpatializerRange
+                package: android.hardware.audio.effect
+                type: Range.SpatializerRange
             is_array: true
       nested_types:
         - Range.AcousticEchoCancelerRange
@@ -1623,6 +3129,7 @@ unions:
         - Range.VirtualizerRange
         - Range.VisualizerRange
         - Range.VolumeRange
+        - Range.Tag
       annotations:
         - VintfStability
     - name: Spatializer
@@ -1630,30 +3137,61 @@ unions:
         - name: vendor
           type:
             name: VendorExtension
+            binding:
+                canonical: android.hardware.audio.effect.VendorExtension
+                package: android.hardware.audio.effect
+                type: VendorExtension
         - name: supportedChannelLayout
           type:
             name: AudioChannelLayout
+            binding:
+                canonical: android.media.audio.common.AudioChannelLayout
+                package: android.media.audio.common
+                type: AudioChannelLayout
             is_array: true
         - name: spatializationLevel
           type:
             name: Spatialization.Level
+            binding:
+                canonical: android.media.audio.common.Spatialization.Level
+                package: android.media.audio.common
+                type: Spatialization.Level
         - name: spatializationMode
           type:
             name: Spatialization.Mode
+            binding:
+                canonical: android.media.audio.common.Spatialization.Mode
+                package: android.media.audio.common
+                type: Spatialization.Mode
         - name: headTrackingSensorId
           type:
             name: int
+            binding:
+                canonical: int
         - name: headTrackingMode
           type:
             name: HeadTracking.Mode
+            binding:
+                canonical: android.media.audio.common.HeadTracking.Mode
+                package: android.media.audio.common
+                type: HeadTracking.Mode
         - name: headTrackingConnectionMode
           type:
             name: HeadTracking.ConnectionMode
+            binding:
+                canonical: android.media.audio.common.HeadTracking.ConnectionMode
+                package: android.media.audio.common
+                type: HeadTracking.ConnectionMode
         - name: headTrackingSensorData
           type:
             name: HeadTracking.SensorData
+            binding:
+                canonical: android.media.audio.common.HeadTracking.SensorData
+                package: android.media.audio.common
+                type: HeadTracking.SensorData
       nested_types:
         - Spatializer.Id
+        - Spatializer.Tag
       annotations:
         - VintfStability
     - name: Spatializer.Id
@@ -1661,9 +3199,19 @@ unions:
         - name: vendorExtensionTag
           type:
             name: VendorExtension
+            binding:
+                canonical: android.hardware.audio.effect.VendorExtension
+                package: android.hardware.audio.effect
+                type: VendorExtension
         - name: commonTag
           type:
             name: Spatializer.Tag
+            binding:
+                canonical: android.hardware.audio.effect.Spatializer.Tag
+                package: android.hardware.audio.effect
+                type: Spatializer.Tag
+      nested_types:
+        - Spatializer.Id.Tag
       annotations:
         - VintfStability
     - name: Virtualizer
@@ -1671,20 +3219,35 @@ unions:
         - name: vendor
           type:
             name: VendorExtension
+            binding:
+                canonical: android.hardware.audio.effect.VendorExtension
+                package: android.hardware.audio.effect
+                type: VendorExtension
         - name: strengthPm
           type:
             name: int
+            binding:
+                canonical: int
         - name: speakerAngles
           type:
             name: ChannelAngle
+            binding:
+                canonical: android.hardware.audio.effect.Virtualizer.ChannelAngle
+                package: android.hardware.audio.effect
+                type: Virtualizer.ChannelAngle
             is_array: true
         - name: device
           type:
             name: AudioDeviceDescription
+            binding:
+                canonical: android.media.audio.common.AudioDeviceDescription
+                package: android.media.audio.common
+                type: AudioDeviceDescription
       nested_types:
         - Virtualizer.Id
         - Virtualizer.SpeakerAnglesPayload
         - Virtualizer.ChannelAngle
+        - Virtualizer.Tag
       annotations:
         - VintfStability
     - name: Virtualizer.Id
@@ -1692,12 +3255,26 @@ unions:
         - name: vendorExtensionTag
           type:
             name: VendorExtension
+            binding:
+                canonical: android.hardware.audio.effect.VendorExtension
+                package: android.hardware.audio.effect
+                type: VendorExtension
         - name: commonTag
           type:
             name: Virtualizer.Tag
+            binding:
+                canonical: android.hardware.audio.effect.Virtualizer.Tag
+                package: android.hardware.audio.effect
+                type: Virtualizer.Tag
         - name: speakerAnglesPayload
           type:
             name: SpeakerAnglesPayload
+            binding:
+                canonical: android.hardware.audio.effect.Virtualizer.SpeakerAnglesPayload
+                package: android.hardware.audio.effect
+                type: Virtualizer.SpeakerAnglesPayload
+      nested_types:
+        - Virtualizer.Id.Tag
       annotations:
         - VintfStability
     - name: Visualizer
@@ -1705,33 +3282,60 @@ unions:
         - name: id
           type:
             name: Id
+            binding:
+                canonical: android.hardware.audio.effect.Visualizer.Id
+                package: android.hardware.audio.effect
+                type: Visualizer.Id
         - name: vendor
           type:
             name: VendorExtension
+            binding:
+                canonical: android.hardware.audio.effect.VendorExtension
+                package: android.hardware.audio.effect
+                type: VendorExtension
         - name: measurement
           type:
             name: Measurement
+            binding:
+                canonical: android.hardware.audio.effect.Visualizer.Measurement
+                package: android.hardware.audio.effect
+                type: Visualizer.Measurement
         - name: captureSampleBuffer
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: latencyMs
           type:
             name: int
+            binding:
+                canonical: int
         - name: captureSamples
           type:
             name: int
+            binding:
+                canonical: int
         - name: scalingMode
           type:
             name: ScalingMode
+            binding:
+                canonical: android.hardware.audio.effect.Visualizer.ScalingMode
+                package: android.hardware.audio.effect
+                type: Visualizer.ScalingMode
         - name: measurementMode
           type:
             name: MeasurementMode
+            binding:
+                canonical: android.hardware.audio.effect.Visualizer.MeasurementMode
+                package: android.hardware.audio.effect
+                type: Visualizer.MeasurementMode
       nested_types:
         - Visualizer.Id
         - Visualizer.ScalingMode
         - Visualizer.MeasurementMode
         - Visualizer.Measurement
+        - Visualizer.Tag
       annotations:
         - VintfStability
     - name: Visualizer.Id
@@ -1739,9 +3343,19 @@ unions:
         - name: vendorExtensionTag
           type:
             name: VendorExtension
+            binding:
+                canonical: android.hardware.audio.effect.VendorExtension
+                package: android.hardware.audio.effect
+                type: VendorExtension
         - name: commonTag
           type:
             name: Visualizer.Tag
+            binding:
+                canonical: android.hardware.audio.effect.Visualizer.Tag
+                package: android.hardware.audio.effect
+                type: Visualizer.Tag
+      nested_types:
+        - Visualizer.Id.Tag
       annotations:
         - VintfStability
     - name: Volume
@@ -1749,14 +3363,23 @@ unions:
         - name: vendor
           type:
             name: VendorExtension
+            binding:
+                canonical: android.hardware.audio.effect.VendorExtension
+                package: android.hardware.audio.effect
+                type: VendorExtension
         - name: levelDb
           type:
             name: int
+            binding:
+                canonical: int
         - name: mute
           type:
             name: boolean
+            binding:
+                canonical: boolean
       nested_types:
         - Volume.Id
+        - Volume.Tag
       annotations:
         - VintfStability
     - name: Volume.Id
@@ -1764,8 +3387,18 @@ unions:
         - name: vendorExtensionTag
           type:
             name: VendorExtension
+            binding:
+                canonical: android.hardware.audio.effect.VendorExtension
+                package: android.hardware.audio.effect
+                type: VendorExtension
         - name: commonTag
           type:
             name: Volume.Tag
+            binding:
+                canonical: android.hardware.audio.effect.Volume.Tag
+                package: android.hardware.audio.effect
+                type: Volume.Tag
+      nested_types:
+        - Volume.Id.Tag
       annotations:
         - VintfStability

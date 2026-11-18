@@ -101,6 +101,7 @@ func (p *OnsProxy) SetEnable(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -147,6 +148,7 @@ func (p *OnsProxy) IsEnabled(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -158,6 +160,10 @@ func (p *OnsProxy) SetPreferredDataSubscriptionId(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIOns)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOns, MethodIOnsSetPreferredDataSubscriptionId)
@@ -170,7 +176,9 @@ func (p *OnsProxy) SetPreferredDataSubscriptionId(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(subId)
 		_data.WriteBool(needValidation)
-		binder.WriteBinderToParcel(ctx, _data, callbackStub.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callbackStub), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteString16(_identity.PackageName)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
@@ -181,7 +189,9 @@ func (p *OnsProxy) SetPreferredDataSubscriptionId(
 			case 1:
 				_data.WriteBool(needValidation)
 			case 2:
-				binder.WriteBinderToParcel(ctx, _data, callbackStub.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callbackStub), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 3:
 				_data.WriteString16(_identity.PackageName)
 			}
@@ -198,6 +208,11 @@ func (p *OnsProxy) SetPreferredDataSubscriptionId(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -253,6 +268,7 @@ func (p *OnsProxy) GetPreferredDataSubscriptionId(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -263,6 +279,10 @@ func (p *OnsProxy) UpdateAvailableNetworks(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIOns)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIOns, MethodIOnsUpdateAvailableNetworks)
@@ -278,12 +298,14 @@ func (p *OnsProxy) UpdateAvailableNetworks(
 			_data.WriteInt32(int32(len(availableNetworks)))
 			for _, _item := range availableNetworks {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
 		}
-		binder.WriteBinderToParcel(ctx, _data, callbackStub.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callbackStub), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteString16(_identity.PackageName)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
@@ -296,13 +318,15 @@ func (p *OnsProxy) UpdateAvailableNetworks(
 					_data.WriteInt32(int32(len(availableNetworks)))
 					for _, _item := range availableNetworks {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
 				}
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, callbackStub.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callbackStub), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 2:
 				_data.WriteString16(_identity.PackageName)
 			}
@@ -319,6 +343,11 @@ func (p *OnsProxy) UpdateAvailableNetworks(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -391,22 +420,35 @@ func (s *OnsStub) OnTransaction(
 		}
 		var _arg_callbackStub ISetOpportunisticDataCallback
 		{
-			_callbackStubHandle, _err := _data.ReadStrongBinder()
+			_callbackStubBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callbackStub = NewSetOpportunisticDataCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackStubHandle))
+			if _callbackStubBinder != nil {
+				_arg_callbackStub = NewSetOpportunisticDataCallbackProxy(_callbackStubBinder)
+			}
 		}
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
 		_err = s.Impl.SetPreferredDataSubscriptionId(ctx, _arg_subId, _arg_needValidation, _arg_callbackStub)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIOnsGetPreferredDataSubscriptionId:
 		if _, _err := _data.ReadString16(); _err != nil {
@@ -448,22 +490,35 @@ func (s *OnsStub) OnTransaction(
 		}
 		var _arg_callbackStub IUpdateAvailableNetworksCallback
 		{
-			_callbackStubHandle, _err := _data.ReadStrongBinder()
+			_callbackStubBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callbackStub = NewUpdateAvailableNetworksCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackStubHandle))
+			if _callbackStubBinder != nil {
+				_arg_callbackStub = NewUpdateAvailableNetworksCallbackProxy(_callbackStubBinder)
+			}
 		}
 		if _, _err := _data.ReadString16(); _err != nil {
 			return nil, _err
 		}
 		_err := s.Impl.UpdateAvailableNetworks(ctx, _arg_availableNetworks, _arg_callbackStub)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

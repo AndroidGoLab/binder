@@ -51,6 +51,10 @@ func (p *ResumeOnRebootServiceProxy) WrapSecret(
 	resultCallback os.RemoteCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIResumeOnRebootService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIResumeOnRebootService, MethodIResumeOnRebootServiceWrapSecret)
@@ -63,7 +67,7 @@ func (p *ResumeOnRebootServiceProxy) WrapSecret(
 		_data.WriteByteArray(unwrappedBlob)
 		_data.WriteInt64(lifeTimeInMillis)
 		_data.WriteInt32(1)
-		if _err := resultCallback.MarshalParcel(_data); _err != nil {
+		if _err := resultCallback.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -76,7 +80,7 @@ func (p *ResumeOnRebootServiceProxy) WrapSecret(
 				_data.WriteInt64(lifeTimeInMillis)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := resultCallback.MarshalParcel(_data); _err != nil {
+				if _err := resultCallback.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -98,6 +102,10 @@ func (p *ResumeOnRebootServiceProxy) Unwrap(
 	resultCallback os.RemoteCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIResumeOnRebootService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIResumeOnRebootService, MethodIResumeOnRebootServiceUnwrap)
@@ -108,7 +116,7 @@ func (p *ResumeOnRebootServiceProxy) Unwrap(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteByteArray(wrappedBlob)
 		_data.WriteInt32(1)
-		if _err := resultCallback.MarshalParcel(_data); _err != nil {
+		if _err := resultCallback.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -119,7 +127,7 @@ func (p *ResumeOnRebootServiceProxy) Unwrap(
 				_data.WriteByteArray(wrappedBlob)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := resultCallback.MarshalParcel(_data); _err != nil {
+				if _err := resultCallback.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}

@@ -69,7 +69,7 @@ func (p *FactoryProxy) QueryEffects(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if type_ != nil {
 			_data.WriteInt32(1)
-			if _err := (*type_).MarshalParcel(_data); _err != nil {
+			if _err := (*type_).MarshalParcel(ctx, _data); _err != nil {
 				return _result, _err
 			}
 		} else {
@@ -77,7 +77,7 @@ func (p *FactoryProxy) QueryEffects(
 		}
 		if implementation != nil {
 			_data.WriteInt32(1)
-			if _err := (*implementation).MarshalParcel(_data); _err != nil {
+			if _err := (*implementation).MarshalParcel(ctx, _data); _err != nil {
 				return _result, _err
 			}
 		} else {
@@ -85,7 +85,7 @@ func (p *FactoryProxy) QueryEffects(
 		}
 		if proxy != nil {
 			_data.WriteInt32(1)
-			if _err := (*proxy).MarshalParcel(_data); _err != nil {
+			if _err := (*proxy).MarshalParcel(ctx, _data); _err != nil {
 				return _result, _err
 			}
 		} else {
@@ -98,7 +98,7 @@ func (p *FactoryProxy) QueryEffects(
 			case 0:
 				if type_ != nil {
 					_data.WriteInt32(1)
-					if _err := (*type_).MarshalParcel(_data); _err != nil {
+					if _err := (*type_).MarshalParcel(ctx, _data); _err != nil {
 						return _result, _err
 					}
 				} else {
@@ -107,7 +107,7 @@ func (p *FactoryProxy) QueryEffects(
 			case 1:
 				if implementation != nil {
 					_data.WriteInt32(1)
-					if _err := (*implementation).MarshalParcel(_data); _err != nil {
+					if _err := (*implementation).MarshalParcel(ctx, _data); _err != nil {
 						return _result, _err
 					}
 				} else {
@@ -116,7 +116,7 @@ func (p *FactoryProxy) QueryEffects(
 			case 2:
 				if proxy != nil {
 					_data.WriteInt32(1)
-					if _err := (*proxy).MarshalParcel(_data); _err != nil {
+					if _err := (*proxy).MarshalParcel(ctx, _data); _err != nil {
 						return _result, _err
 					}
 				} else {
@@ -163,6 +163,7 @@ func (p *FactoryProxy) QueryEffects(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -176,12 +177,12 @@ func (p *FactoryProxy) QueryProcessing(
 	_data.WriteInterfaceToken(DescriptorIFactory)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFactory, MethodIFactoryQueryProcessing)
 	_compiledDescs := []string{
-		"LProcessing/Type;",
+		"Landroid/hardware/audio/effect/Processing$Type;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		if type_ != nil {
 			_data.WriteInt32(1)
-			if _err := (*type_).MarshalParcel(_data); _err != nil {
+			if _err := (*type_).MarshalParcel(ctx, _data); _err != nil {
 				return _result, _err
 			}
 		} else {
@@ -194,7 +195,7 @@ func (p *FactoryProxy) QueryProcessing(
 			case 0:
 				if type_ != nil {
 					_data.WriteInt32(1)
-					if _err := (*type_).MarshalParcel(_data); _err != nil {
+					if _err := (*type_).MarshalParcel(ctx, _data); _err != nil {
 						return _result, _err
 					}
 				} else {
@@ -241,6 +242,7 @@ func (p *FactoryProxy) QueryProcessing(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -250,6 +252,10 @@ func (p *FactoryProxy) CreateEffect(
 ) (IEffect, error) {
 	var _result IEffect
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIFactory)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFactory, MethodIFactoryCreateEffect)
@@ -258,7 +264,7 @@ func (p *FactoryProxy) CreateEffect(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := implUuid.MarshalParcel(_data); _err != nil {
+		if _err := implUuid.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -267,7 +273,7 @@ func (p *FactoryProxy) CreateEffect(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := implUuid.MarshalParcel(_data); _err != nil {
+				if _err := implUuid.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -284,16 +290,24 @@ func (p *FactoryProxy) CreateEffect(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
 
-	_handle, _err := _reply.ReadStrongBinder()
+	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
 		return _result, _err
 	}
-	_result = NewEffectProxy(binder.NewProxyBinder(p.Remote.Transport(), p.Remote.Identity(), _handle))
+	if _binder != nil {
+		_result = NewEffectProxy(_binder)
+	}
+
 	return _result, nil
 }
 
@@ -302,6 +316,10 @@ func (p *FactoryProxy) DestroyEffect(
 	handle IEffect,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIFactory)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIFactory, MethodIFactoryDestroyEffect)
@@ -309,13 +327,17 @@ func (p *FactoryProxy) DestroyEffect(
 		"Landroid/hardware/audio/effect/IEffect;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, handle.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(handle), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, handle.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(handle), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -330,6 +352,11 @@ func (p *FactoryProxy) DestroyEffect(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -414,7 +441,7 @@ func (s *FactoryStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -447,7 +474,7 @@ func (s *FactoryStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -468,29 +495,55 @@ func (s *FactoryStub) OnTransaction(
 		}
 		_result, _err := s.Impl.CreateEffect(ctx, _arg_implUuid)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		binder.WriteBinderToParcel(ctx, _reply, _result.AsBinder(), s.Transport)
+		if _err := binder.WriteBinderToParcel(ctx, _reply, binder.InterfaceBinder(_result), s.Transport); _err != nil {
+			return nil, _err
+		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIFactoryDestroyEffect:
 		var _arg_handle IEffect
 		{
-			_handleHandle, _err := _data.ReadStrongBinder()
+			_handleBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_handle = NewEffectProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _handleHandle))
+			if _handleBinder != nil {
+				_arg_handle = NewEffectProxy(_handleBinder)
+			}
 		}
 		_err := s.Impl.DestroyEffect(ctx, _arg_handle)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

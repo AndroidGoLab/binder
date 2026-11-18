@@ -39,6 +39,7 @@ func newCmdAndroidHardwareRadioVoiceIRadioVoice() *cobra.Command {
 	cmd.AddCommand(newCmdAndroidHardwareRadioVoiceIRadioVoice_Conference())
 	cmd.AddCommand(newCmdAndroidHardwareRadioVoiceIRadioVoice_Dial())
 	cmd.AddCommand(newCmdAndroidHardwareRadioVoiceIRadioVoice_EmergencyDial())
+	cmd.AddCommand(newCmdAndroidHardwareRadioVoiceIRadioVoice_ExitEmergencyCallbackMode())
 	cmd.AddCommand(newCmdAndroidHardwareRadioVoiceIRadioVoice_ExplicitCallTransfer())
 	cmd.AddCommand(newCmdAndroidHardwareRadioVoiceIRadioVoice_GetCallForwardStatus())
 	cmd.AddCommand(newCmdAndroidHardwareRadioVoiceIRadioVoice_GetCallWaiting())
@@ -386,6 +387,56 @@ func newCmdAndroidHardwareRadioVoiceIRadioVoice_EmergencyDial() *cobra.Command {
 	_ = cmd.MarkFlagRequired("hasKnownUserIntentEmergency")
 	cmd.Flags().Bool("isTesting", false, "isTesting (bool)")
 	_ = cmd.MarkFlagRequired("isTesting")
+
+	return cmd
+}
+
+func newCmdAndroidHardwareRadioVoiceIRadioVoice_ExitEmergencyCallbackMode() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "exit-emergency-callback-mode",
+		Short: "Call ExitEmergencyCallbackMode(serial int32)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.hardware.radio.voice.IRadioVoice")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := voice.NewRadioVoiceProxy(svc)
+
+			flagSerial, err := cmd.Flags().GetInt32("serial")
+			if err != nil {
+				return fmt.Errorf("reading flag serial: %w", err)
+			}
+
+			err = svcProxy.ExitEmergencyCallbackMode(ctx, flagSerial)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("serial", 0, "serial (int32)")
+	_ = cmd.MarkFlagRequired("serial")
 
 	return cmd
 }
@@ -1399,7 +1450,7 @@ func newCmdAndroidHardwareRadioVoiceIRadioVoice_SendCdmaFeatureCode() *cobra.Com
 func newCmdAndroidHardwareRadioVoiceIRadioVoice_SendDtmf() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "send-dtmf",
-		Short: "Call SendDtmf(serial int32, s string)",
+		Short: "Call SendDtmf(serial int32, s_ string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
 			ctx := context.Background()
 
@@ -1427,12 +1478,12 @@ func newCmdAndroidHardwareRadioVoiceIRadioVoice_SendDtmf() *cobra.Command {
 				return fmt.Errorf("reading flag serial: %w", err)
 			}
 
-			flagS, err := cmd.Flags().GetString("s")
+			flagS_, err := cmd.Flags().GetString("s_")
 			if err != nil {
-				return fmt.Errorf("reading flag s: %w", err)
+				return fmt.Errorf("reading flag s_: %w", err)
 			}
 
-			err = svcProxy.SendDtmf(ctx, flagSerial, flagS)
+			err = svcProxy.SendDtmf(ctx, flagSerial, flagS_)
 			if err != nil {
 				return err
 			}
@@ -1447,8 +1498,8 @@ func newCmdAndroidHardwareRadioVoiceIRadioVoice_SendDtmf() *cobra.Command {
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 	cmd.Flags().Int32("serial", 0, "serial (int32)")
 	_ = cmd.MarkFlagRequired("serial")
-	cmd.Flags().String("s", "", "s (string)")
-	_ = cmd.MarkFlagRequired("s")
+	cmd.Flags().String("s_", "", "s_ (string)")
+	_ = cmd.MarkFlagRequired("s_")
 
 	return cmd
 }
@@ -2051,7 +2102,7 @@ func newCmdAndroidHardwareRadioVoiceIRadioVoice_SetVoNrEnabled() *cobra.Command 
 func newCmdAndroidHardwareRadioVoiceIRadioVoice_StartDtmf() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "start-dtmf",
-		Short: "Call StartDtmf(serial int32, s string)",
+		Short: "Call StartDtmf(serial int32, s_ string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
 			ctx := context.Background()
 
@@ -2079,12 +2130,12 @@ func newCmdAndroidHardwareRadioVoiceIRadioVoice_StartDtmf() *cobra.Command {
 				return fmt.Errorf("reading flag serial: %w", err)
 			}
 
-			flagS, err := cmd.Flags().GetString("s")
+			flagS_, err := cmd.Flags().GetString("s_")
 			if err != nil {
-				return fmt.Errorf("reading flag s: %w", err)
+				return fmt.Errorf("reading flag s_: %w", err)
 			}
 
-			err = svcProxy.StartDtmf(ctx, flagSerial, flagS)
+			err = svcProxy.StartDtmf(ctx, flagSerial, flagS_)
 			if err != nil {
 				return err
 			}
@@ -2099,8 +2150,8 @@ func newCmdAndroidHardwareRadioVoiceIRadioVoice_StartDtmf() *cobra.Command {
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 	cmd.Flags().Int32("serial", 0, "serial (int32)")
 	_ = cmd.MarkFlagRequired("serial")
-	cmd.Flags().String("s", "", "s (string)")
-	_ = cmd.MarkFlagRequired("s")
+	cmd.Flags().String("s_", "", "s_ (string)")
+	_ = cmd.MarkFlagRequired("s_")
 
 	return cmd
 }

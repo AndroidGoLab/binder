@@ -1,6 +1,7 @@
 package c2
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type IConfigurableQuerySupportedValuesResult struct {
 var _ parcel.Parcelable = (*IConfigurableQuerySupportedValuesResult)(nil)
 
 func (s *IConfigurableQuerySupportedValuesResult) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -23,13 +25,13 @@ func (s *IConfigurableQuerySupportedValuesResult) MarshalParcel(
 		p.WriteInt32(int32(len(s.Values)))
 		for _, _item := range s.Values {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}
 	}
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.Status.MarshalParcel(p); _err != nil {
+	if _err := s.Status.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 

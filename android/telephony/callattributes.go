@@ -1,6 +1,7 @@
 package telephony
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,11 +15,12 @@ type CallAttributes struct {
 var _ parcel.Parcelable = (*CallAttributes)(nil)
 
 func (s *CallAttributes) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	if s.PreciseCallState != nil {
 		p.WriteInt32(1)
-		if _err := s.PreciseCallState.MarshalParcel(p); _err != nil {
+		if _err := s.PreciseCallState.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {

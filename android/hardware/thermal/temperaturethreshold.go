@@ -1,6 +1,7 @@
 package thermal
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -16,6 +17,7 @@ type TemperatureThreshold struct {
 var _ parcel.Parcelable = (*TemperatureThreshold)(nil)
 
 func (s *TemperatureThreshold) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

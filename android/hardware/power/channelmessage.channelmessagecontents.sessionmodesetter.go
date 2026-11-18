@@ -1,6 +1,7 @@
 package power
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type ChannelMessageChannelMessageContentsSessionModeSetter struct {
 var _ parcel.Parcelable = (*ChannelMessageChannelMessageContentsSessionModeSetter)(nil)
 
 func (s *ChannelMessageChannelMessageContentsSessionModeSetter) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

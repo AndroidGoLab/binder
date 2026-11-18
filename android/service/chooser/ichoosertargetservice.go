@@ -48,6 +48,10 @@ func (p *ChooserTargetServiceProxy) GetChooserTargets(
 	result IChooserTargetResult,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIChooserTargetService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIChooserTargetService, MethodIChooserTargetServiceGetChooserTargets)
@@ -58,30 +62,34 @@ func (p *ChooserTargetServiceProxy) GetChooserTargets(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := targetComponentName.MarshalParcel(_data); _err != nil {
+		if _err := targetComponentName.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := matchedFilter.MarshalParcel(_data); _err != nil {
+		if _err := matchedFilter.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		binder.WriteBinderToParcel(ctx, _data, result.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(result), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := targetComponentName.MarshalParcel(_data); _err != nil {
+				if _err := targetComponentName.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := matchedFilter.MarshalParcel(_data); _err != nil {
+				if _err := matchedFilter.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
-				binder.WriteBinderToParcel(ctx, _data, result.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(result), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -145,11 +153,13 @@ func (s *ChooserTargetServiceStub) OnTransaction(
 		}
 		var _arg_result IChooserTargetResult
 		{
-			_resultHandle, _err := _data.ReadStrongBinder()
+			_resultBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_result = NewChooserTargetResultProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _resultHandle))
+			if _resultBinder != nil {
+				_arg_result = NewChooserTargetResultProxy(_resultBinder)
+			}
 		}
 		_err := s.Impl.GetChooserTargets(ctx, _arg_targetComponentName, _arg_matchedFilter, _arg_result)
 		return nil, _err

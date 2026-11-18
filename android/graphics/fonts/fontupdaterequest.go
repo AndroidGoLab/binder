@@ -1,6 +1,7 @@
 package fonts
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -13,6 +14,7 @@ type FontUpdateRequest struct {
 var _ parcel.Parcelable = (*FontUpdateRequest)(nil)
 
 func (s *FontUpdateRequest) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.Type)

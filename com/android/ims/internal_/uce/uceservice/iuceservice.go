@@ -88,6 +88,10 @@ func (p *UceServiceProxy) StartService(
 ) (bool, error) {
 	var _result bool
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIUceService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUceService, MethodIUceServiceStartService)
@@ -95,13 +99,17 @@ func (p *UceServiceProxy) StartService(
 		"Lcom/android/ims/internal/uce/uceservice/IUceListener;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, uceListener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(uceListener), p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, uceListener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(uceListener), p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -116,6 +124,11 @@ func (p *UceServiceProxy) StartService(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -125,6 +138,7 @@ func (p *UceServiceProxy) StartService(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -155,6 +169,7 @@ func (p *UceServiceProxy) StopService(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -185,6 +200,7 @@ func (p *UceServiceProxy) IsServiceStarted(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -195,6 +211,10 @@ func (p *UceServiceProxy) CreateOptionsService(
 ) (int32, error) {
 	var _result int32
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIUceService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUceService, MethodIUceServiceCreateOptionsService)
@@ -203,9 +223,11 @@ func (p *UceServiceProxy) CreateOptionsService(
 		"Lcom/android/ims/internal/uce/common/UceLong;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, optionsListener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(optionsListener), p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 		_data.WriteInt32(1)
-		if _err := optionsServiceListenerHdl.MarshalParcel(_data); _err != nil {
+		if _err := optionsServiceListenerHdl.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -213,10 +235,12 @@ func (p *UceServiceProxy) CreateOptionsService(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, optionsListener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(optionsListener), p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := optionsServiceListenerHdl.MarshalParcel(_data); _err != nil {
+				if _err := optionsServiceListenerHdl.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -233,8 +257,18 @@ func (p *UceServiceProxy) CreateOptionsService(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
+		return _result, _err
+	}
+
+	_result, _err = _reply.ReadInt32()
+	if _err != nil {
 		return _result, _err
 	}
 	{
@@ -249,10 +283,6 @@ func (p *UceServiceProxy) CreateOptionsService(
 		}
 	}
 
-	_result, _err = _reply.ReadInt32()
-	if _err != nil {
-		return _result, _err
-	}
 	return _result, nil
 }
 
@@ -264,6 +294,10 @@ func (p *UceServiceProxy) CreateOptionsServiceForSubscription(
 ) (int32, error) {
 	var _result int32
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIUceService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUceService, MethodIUceServiceCreateOptionsServiceForSubscription)
@@ -273,9 +307,11 @@ func (p *UceServiceProxy) CreateOptionsServiceForSubscription(
 		"Ljava/lang/String;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, optionsListener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(optionsListener), p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 		_data.WriteInt32(1)
-		if _err := optionsServiceListenerHdl.MarshalParcel(_data); _err != nil {
+		if _err := optionsServiceListenerHdl.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(iccId)
@@ -284,10 +320,12 @@ func (p *UceServiceProxy) CreateOptionsServiceForSubscription(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, optionsListener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(optionsListener), p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := optionsServiceListenerHdl.MarshalParcel(_data); _err != nil {
+				if _err := optionsServiceListenerHdl.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 2:
@@ -306,8 +344,18 @@ func (p *UceServiceProxy) CreateOptionsServiceForSubscription(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
+		return _result, _err
+	}
+
+	_result, _err = _reply.ReadInt32()
+	if _err != nil {
 		return _result, _err
 	}
 	{
@@ -322,10 +370,6 @@ func (p *UceServiceProxy) CreateOptionsServiceForSubscription(
 		}
 	}
 
-	_result, _err = _reply.ReadInt32()
-	if _err != nil {
-		return _result, _err
-	}
 	return _result, nil
 }
 
@@ -377,6 +421,10 @@ func (p *UceServiceProxy) CreatePresenceService(
 ) (int32, error) {
 	var _result int32
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIUceService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUceService, MethodIUceServiceCreatePresenceService)
@@ -385,9 +433,11 @@ func (p *UceServiceProxy) CreatePresenceService(
 		"Lcom/android/ims/internal/uce/common/UceLong;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, presenceServiceListener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(presenceServiceListener), p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 		_data.WriteInt32(1)
-		if _err := presenceServiceListenerHdl.MarshalParcel(_data); _err != nil {
+		if _err := presenceServiceListenerHdl.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -395,10 +445,12 @@ func (p *UceServiceProxy) CreatePresenceService(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, presenceServiceListener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(presenceServiceListener), p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := presenceServiceListenerHdl.MarshalParcel(_data); _err != nil {
+				if _err := presenceServiceListenerHdl.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -415,8 +467,18 @@ func (p *UceServiceProxy) CreatePresenceService(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
+		return _result, _err
+	}
+
+	_result, _err = _reply.ReadInt32()
+	if _err != nil {
 		return _result, _err
 	}
 	{
@@ -431,10 +493,6 @@ func (p *UceServiceProxy) CreatePresenceService(
 		}
 	}
 
-	_result, _err = _reply.ReadInt32()
-	if _err != nil {
-		return _result, _err
-	}
 	return _result, nil
 }
 
@@ -446,6 +504,10 @@ func (p *UceServiceProxy) CreatePresenceServiceForSubscription(
 ) (int32, error) {
 	var _result int32
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIUceService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUceService, MethodIUceServiceCreatePresenceServiceForSubscription)
@@ -455,9 +517,11 @@ func (p *UceServiceProxy) CreatePresenceServiceForSubscription(
 		"Ljava/lang/String;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, presenceServiceListener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(presenceServiceListener), p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 		_data.WriteInt32(1)
-		if _err := presenceServiceListenerHdl.MarshalParcel(_data); _err != nil {
+		if _err := presenceServiceListenerHdl.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(iccId)
@@ -466,10 +530,12 @@ func (p *UceServiceProxy) CreatePresenceServiceForSubscription(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, presenceServiceListener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(presenceServiceListener), p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := presenceServiceListenerHdl.MarshalParcel(_data); _err != nil {
+				if _err := presenceServiceListenerHdl.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 2:
@@ -488,8 +554,18 @@ func (p *UceServiceProxy) CreatePresenceServiceForSubscription(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
+		return _result, _err
+	}
+
+	_result, _err = _reply.ReadInt32()
+	if _err != nil {
 		return _result, _err
 	}
 	{
@@ -504,10 +580,6 @@ func (p *UceServiceProxy) CreatePresenceServiceForSubscription(
 		}
 	}
 
-	_result, _err = _reply.ReadInt32()
-	if _err != nil {
-		return _result, _err
-	}
 	return _result, nil
 }
 
@@ -579,6 +651,7 @@ func (p *UceServiceProxy) GetServiceStatus(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -587,6 +660,10 @@ func (p *UceServiceProxy) GetPresenceService(
 ) (presence.IPresenceService, error) {
 	var _result presence.IPresenceService
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIUceService)
 
@@ -600,16 +677,24 @@ func (p *UceServiceProxy) GetPresenceService(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
 
-	_handle, _err := _reply.ReadStrongBinder()
+	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
 		return _result, _err
 	}
-	_result = presence.NewPresenceServiceProxy(binder.NewProxyBinder(p.Remote.Transport(), p.Remote.Identity(), _handle))
+	if _binder != nil {
+		_result = presence.NewPresenceServiceProxy(_binder)
+	}
+
 	return _result, nil
 }
 
@@ -619,6 +704,10 @@ func (p *UceServiceProxy) GetPresenceServiceForSubscription(
 ) (presence.IPresenceService, error) {
 	var _result presence.IPresenceService
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIUceService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUceService, MethodIUceServiceGetPresenceServiceForSubscription)
@@ -647,16 +736,24 @@ func (p *UceServiceProxy) GetPresenceServiceForSubscription(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
 
-	_handle, _err := _reply.ReadStrongBinder()
+	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
 		return _result, _err
 	}
-	_result = presence.NewPresenceServiceProxy(binder.NewProxyBinder(p.Remote.Transport(), p.Remote.Identity(), _handle))
+	if _binder != nil {
+		_result = presence.NewPresenceServiceProxy(_binder)
+	}
+
 	return _result, nil
 }
 
@@ -665,6 +762,10 @@ func (p *UceServiceProxy) GetOptionsService(
 ) (options.IOptionsService, error) {
 	var _result options.IOptionsService
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIUceService)
 
@@ -678,16 +779,24 @@ func (p *UceServiceProxy) GetOptionsService(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
 
-	_handle, _err := _reply.ReadStrongBinder()
+	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
 		return _result, _err
 	}
-	_result = options.NewOptionsServiceProxy(binder.NewProxyBinder(p.Remote.Transport(), p.Remote.Identity(), _handle))
+	if _binder != nil {
+		_result = options.NewOptionsServiceProxy(_binder)
+	}
+
 	return _result, nil
 }
 
@@ -697,6 +806,10 @@ func (p *UceServiceProxy) GetOptionsServiceForSubscription(
 ) (options.IOptionsService, error) {
 	var _result options.IOptionsService
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIUceService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIUceService, MethodIUceServiceGetOptionsServiceForSubscription)
@@ -725,16 +838,24 @@ func (p *UceServiceProxy) GetOptionsServiceForSubscription(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
 
-	_handle, _err := _reply.ReadStrongBinder()
+	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
 		return _result, _err
 	}
-	_result = options.NewOptionsServiceProxy(binder.NewProxyBinder(p.Remote.Transport(), p.Remote.Identity(), _handle))
+	if _binder != nil {
+		_result = options.NewOptionsServiceProxy(_binder)
+	}
+
 	return _result, nil
 }
 
@@ -764,20 +885,33 @@ func (s *UceServiceStub) OnTransaction(
 	case TransactionIUceServiceStartService:
 		var _arg_uceListener IUceListener
 		{
-			_uceListenerHandle, _err := _data.ReadStrongBinder()
+			_uceListenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_uceListener = NewUceListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _uceListenerHandle))
+			if _uceListenerBinder != nil {
+				_arg_uceListener = NewUceListenerProxy(_uceListenerBinder)
+			}
 		}
 		_result, _err := s.Impl.StartService(ctx, _arg_uceListener)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteBool(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIUceServiceStopService:
 		_result, _err := s.Impl.StopService(ctx)
@@ -802,11 +936,13 @@ func (s *UceServiceStub) OnTransaction(
 	case TransactionIUceServiceCreateOptionsService:
 		var _arg_optionsListener options.IOptionsListener
 		{
-			_optionsListenerHandle, _err := _data.ReadStrongBinder()
+			_optionsListenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_optionsListener = options.NewOptionsListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _optionsListenerHandle))
+			if _optionsListenerBinder != nil {
+				_arg_optionsListener = options.NewOptionsListenerProxy(_optionsListenerBinder)
+			}
 		}
 		var _arg_optionsServiceListenerHdl common.UceLong
 		{
@@ -822,25 +958,38 @@ func (s *UceServiceStub) OnTransaction(
 		}
 		_result, _err := s.Impl.CreateOptionsService(ctx, _arg_optionsListener, _arg_optionsServiceListenerHdl)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(_result)
 		_reply.WriteInt32(1)
-		if _err := _arg_optionsServiceListenerHdl.MarshalParcel(_reply); _err != nil {
+		if _err := _arg_optionsServiceListenerHdl.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIUceServiceCreateOptionsServiceForSubscription:
 		var _arg_optionsListener options.IOptionsListener
 		{
-			_optionsListenerHandle, _err := _data.ReadStrongBinder()
+			_optionsListenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_optionsListener = options.NewOptionsListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _optionsListenerHandle))
+			if _optionsListenerBinder != nil {
+				_arg_optionsListener = options.NewOptionsListenerProxy(_optionsListenerBinder)
+			}
 		}
 		var _arg_optionsServiceListenerHdl common.UceLong
 		{
@@ -860,16 +1009,27 @@ func (s *UceServiceStub) OnTransaction(
 		}
 		_result, _err := s.Impl.CreateOptionsServiceForSubscription(ctx, _arg_optionsListener, _arg_optionsServiceListenerHdl, _arg_iccId)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(_result)
 		_reply.WriteInt32(1)
-		if _err := _arg_optionsServiceListenerHdl.MarshalParcel(_reply); _err != nil {
+		if _err := _arg_optionsServiceListenerHdl.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIUceServiceDestroyOptionsService:
 		_arg_optionsServiceHandle, _err := _data.ReadInt32()
@@ -887,11 +1047,13 @@ func (s *UceServiceStub) OnTransaction(
 	case TransactionIUceServiceCreatePresenceService:
 		var _arg_presenceServiceListener presence.IPresenceListener
 		{
-			_presenceServiceListenerHandle, _err := _data.ReadStrongBinder()
+			_presenceServiceListenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_presenceServiceListener = presence.NewPresenceListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _presenceServiceListenerHandle))
+			if _presenceServiceListenerBinder != nil {
+				_arg_presenceServiceListener = presence.NewPresenceListenerProxy(_presenceServiceListenerBinder)
+			}
 		}
 		var _arg_presenceServiceListenerHdl common.UceLong
 		{
@@ -907,25 +1069,38 @@ func (s *UceServiceStub) OnTransaction(
 		}
 		_result, _err := s.Impl.CreatePresenceService(ctx, _arg_presenceServiceListener, _arg_presenceServiceListenerHdl)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(_result)
 		_reply.WriteInt32(1)
-		if _err := _arg_presenceServiceListenerHdl.MarshalParcel(_reply); _err != nil {
+		if _err := _arg_presenceServiceListenerHdl.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIUceServiceCreatePresenceServiceForSubscription:
 		var _arg_presenceServiceListener presence.IPresenceListener
 		{
-			_presenceServiceListenerHandle, _err := _data.ReadStrongBinder()
+			_presenceServiceListenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_presenceServiceListener = presence.NewPresenceListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _presenceServiceListenerHandle))
+			if _presenceServiceListenerBinder != nil {
+				_arg_presenceServiceListener = presence.NewPresenceListenerProxy(_presenceServiceListenerBinder)
+			}
 		}
 		var _arg_presenceServiceListenerHdl common.UceLong
 		{
@@ -945,16 +1120,27 @@ func (s *UceServiceStub) OnTransaction(
 		}
 		_result, _err := s.Impl.CreatePresenceServiceForSubscription(ctx, _arg_presenceServiceListener, _arg_presenceServiceListenerHdl, _arg_iccId)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(_result)
 		_reply.WriteInt32(1)
-		if _err := _arg_presenceServiceListenerHdl.MarshalParcel(_reply); _err != nil {
+		if _err := _arg_presenceServiceListenerHdl.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIUceServiceDestroyPresenceService:
 		_arg_presenceServiceHdl, _err := _data.ReadInt32()
@@ -982,12 +1168,25 @@ func (s *UceServiceStub) OnTransaction(
 	case TransactionIUceServiceGetPresenceService:
 		_result, _err := s.Impl.GetPresenceService(ctx)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		binder.WriteBinderToParcel(ctx, _reply, _result.AsBinder(), s.Transport)
+		if _err := binder.WriteBinderToParcel(ctx, _reply, binder.InterfaceBinder(_result), s.Transport); _err != nil {
+			return nil, _err
+		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIUceServiceGetPresenceServiceForSubscription:
 		_arg_iccId, _err := _data.ReadString16()
@@ -996,22 +1195,48 @@ func (s *UceServiceStub) OnTransaction(
 		}
 		_result, _err := s.Impl.GetPresenceServiceForSubscription(ctx, _arg_iccId)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		binder.WriteBinderToParcel(ctx, _reply, _result.AsBinder(), s.Transport)
+		if _err := binder.WriteBinderToParcel(ctx, _reply, binder.InterfaceBinder(_result), s.Transport); _err != nil {
+			return nil, _err
+		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIUceServiceGetOptionsService:
 		_result, _err := s.Impl.GetOptionsService(ctx)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		binder.WriteBinderToParcel(ctx, _reply, _result.AsBinder(), s.Transport)
+		if _err := binder.WriteBinderToParcel(ctx, _reply, binder.InterfaceBinder(_result), s.Transport); _err != nil {
+			return nil, _err
+		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIUceServiceGetOptionsServiceForSubscription:
 		_arg_iccId, _err := _data.ReadString16()
@@ -1020,12 +1245,25 @@ func (s *UceServiceStub) OnTransaction(
 		}
 		_result, _err := s.Impl.GetOptionsServiceForSubscription(ctx, _arg_iccId)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		binder.WriteBinderToParcel(ctx, _reply, _result.AsBinder(), s.Transport)
+		if _err := binder.WriteBinderToParcel(ctx, _reply, binder.InterfaceBinder(_result), s.Transport); _err != nil {
+			return nil, _err
+		}
+		_replyOwned = false
 		return _reply, nil
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

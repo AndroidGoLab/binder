@@ -1,6 +1,7 @@
 package network
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,6 +16,7 @@ type ClosedSubscriberGroupInfo struct {
 var _ parcel.Parcelable = (*ClosedSubscriberGroupInfo)(nil)
 
 func (s *ClosedSubscriberGroupInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

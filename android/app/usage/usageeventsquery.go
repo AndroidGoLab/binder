@@ -1,6 +1,7 @@
 package usage
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -17,6 +18,7 @@ type UsageEventsQuery struct {
 var _ parcel.Parcelable = (*UsageEventsQuery)(nil)
 
 func (s *UsageEventsQuery) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt64(s.BeginTimeMillis)

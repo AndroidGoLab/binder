@@ -2227,6 +2227,8 @@ func newCmdAndroidHardwareRadioDataIRadioDataResponse_SetupDataCallResponse() *c
 			}
 			flagDcResponse.MtuV4, _ = cmd.Flags().GetInt32("dcResponse-mtu-v4")
 			flagDcResponse.MtuV6, _ = cmd.Flags().GetInt32("dcResponse-mtu-v6")
+			_dcResponse_default_qos_tag, _ := cmd.Flags().GetInt32("dcResponse-default-qos-tag")
+			flagDcResponse.DefaultQos.Tag = data.QosTag(_dcResponse_default_qos_tag)
 			flagDcResponse.DefaultQos.Noinit, _ = cmd.Flags().GetBool("dcResponse-default-qos-noinit")
 			flagDcResponse.DefaultQos.Eps.Qci, _ = cmd.Flags().GetInt32("dcResponse-default-qos-eps-qci")
 			flagDcResponse.DefaultQos.Eps.Downlink.MaxBitrateKbps, _ = cmd.Flags().GetInt32("dcResponse-default-qos-eps-downlink-max-bitrate-kbps")
@@ -2287,6 +2289,7 @@ func newCmdAndroidHardwareRadioDataIRadioDataResponse_SetupDataCallResponse() *c
 	cmd.Flags().String("dcResponse-pcscf", "", "dcResponse.Pcscf (comma-separated)")
 	cmd.Flags().Int32("dcResponse-mtu-v4", 0, "dcResponse.MtuV4 (int32)")
 	cmd.Flags().Int32("dcResponse-mtu-v6", 0, "dcResponse.MtuV6 (int32)")
+	cmd.Flags().Int32("dcResponse-default-qos-tag", 0, "dcResponse-default-qos.Tag (enum)")
 	cmd.Flags().Bool("dcResponse-default-qos-noinit", false, "dcResponse-default-qos.Noinit (bool)")
 	cmd.Flags().Int32("dcResponse-default-qos-eps-qci", 0, "dcResponse-default-qos-eps.Qci (int32)")
 	cmd.Flags().Int32("dcResponse-default-qos-eps-downlink-max-bitrate-kbps", 0, "dcResponse-default-qos-eps-downlink.MaxBitrateKbps (int32)")

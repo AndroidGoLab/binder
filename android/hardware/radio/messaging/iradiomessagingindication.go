@@ -75,7 +75,7 @@ func (p *RadioMessagingIndicationProxy) CdmaNewSms(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(type_))
 		_data.WriteInt32(1)
-		if _err := msg.MarshalParcel(_data); _err != nil {
+		if _err := msg.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -86,7 +86,7 @@ func (p *RadioMessagingIndicationProxy) CdmaNewSms(
 				_data.WriteInt32(int32(type_))
 			case 1:
 				_data.WriteInt32(1)
-				if _err := msg.MarshalParcel(_data); _err != nil {
+				if _err := msg.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}

@@ -10,62 +10,92 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: deleteUser
           transaction_code_offset: 1
           params:
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: enroll
           transaction_code_offset: 2
           params:
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: currentPasswordHandle
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: currentPassword
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: desiredPassword
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: GatekeeperEnrollResponse
+            binding:
+                canonical: android.hardware.gatekeeper.GatekeeperEnrollResponse
+                package: android.hardware.gatekeeper
+                type: GatekeeperEnrollResponse
         - name: verify
           transaction_code_offset: 3
           params:
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: challenge
               type:
                 name: long
+                binding:
+                    canonical: long
               direction: in
             - name: enrolledPasswordHandle
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: providedPassword
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: GatekeeperVerifyResponse
+            binding:
+                canonical: android.hardware.gatekeeper.GatekeeperVerifyResponse
+                package: android.hardware.gatekeeper
+                type: GatekeeperVerifyResponse
       constants:
         - name: STATUS_REENROLL
           type: int
@@ -91,15 +121,23 @@ parcelables:
         - name: statusCode
           type:
             name: int
+            binding:
+                canonical: int
         - name: timeoutMs
           type:
             name: int
+            binding:
+                canonical: int
         - name: secureUserId
           type:
             name: long
+            binding:
+                canonical: long
         - name: data
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
       annotations:
         - VintfStability
@@ -108,11 +146,19 @@ parcelables:
         - name: statusCode
           type:
             name: int
+            binding:
+                canonical: int
         - name: timeoutMs
           type:
             name: int
+            binding:
+                canonical: int
         - name: hardwareAuthToken
           type:
             name: HardwareAuthToken
+            binding:
+                canonical: android.hardware.security.keymint.HardwareAuthToken
+                package: android.hardware.security.keymint
+                type: HardwareAuthToken
       annotations:
         - VintfStability

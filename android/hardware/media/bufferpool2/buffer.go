@@ -1,8 +1,9 @@
 package bufferpool2
 
 import (
+	"context"
+	hardware "github.com/AndroidGoLab/binder/android/hardware"
 	common "github.com/AndroidGoLab/binder/android/hardware/common"
-	graphicsCommon "github.com/AndroidGoLab/binder/android/hardware/graphics/common"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -11,12 +12,13 @@ import (
 type Buffer struct {
 	Id        int32
 	Buffer    *common.NativeHandle
-	HwbBuffer *graphicsCommon.HardwareBuffer
+	HwbBuffer *hardware.HardwareBuffer
 }
 
 var _ parcel.Parcelable = (*Buffer)(nil)
 
 func (s *Buffer) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -25,7 +27,7 @@ func (s *Buffer) MarshalParcel(
 		p.WriteInt32(0)
 	} else {
 		p.WriteInt32(1)
-		if _err := s.Buffer.MarshalParcel(p); _err != nil {
+		if _err := s.Buffer.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	}
@@ -33,7 +35,7 @@ func (s *Buffer) MarshalParcel(
 		p.WriteInt32(0)
 	} else {
 		p.WriteInt32(1)
-		if _err := s.HwbBuffer.MarshalParcel(p); _err != nil {
+		if _err := s.HwbBuffer.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	}
@@ -90,7 +92,7 @@ func (s *Buffer) UnmarshalParcel(
 			return _nullErr
 		}
 		if _nullInd != 0 {
-			var _val graphicsCommon.HardwareBuffer
+			var _val hardware.HardwareBuffer
 			if _err = _val.UnmarshalParcel(p); _err != nil {
 				return _err
 			}

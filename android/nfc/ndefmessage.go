@@ -1,6 +1,7 @@
 package nfc
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -13,6 +14,7 @@ type NdefMessage struct {
 var _ parcel.Parcelable = (*NdefMessage)(nil)
 
 func (s *NdefMessage) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.Length)

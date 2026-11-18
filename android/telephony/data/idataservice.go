@@ -3,8 +3,9 @@ package data
 import (
 	"context"
 	"fmt"
-	telephony "github.com/AndroidGoLab/binder/android/telephony"
+	types "github.com/AndroidGoLab/binder/android/net/types"
 	"github.com/AndroidGoLab/binder/binder"
+	telephony "github.com/AndroidGoLab/binder/com/android/internal_/telephony"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -50,7 +51,7 @@ type IDataService interface {
 	AsBinder() binder.IBinder
 	CreateDataServiceProvider(ctx context.Context, slotId int32) error
 	RemoveDataServiceProvider(ctx context.Context, slotId int32) error
-	SetupDataCall(ctx context.Context, slotId int32, accessNetwork int32, dataProfile DataProfile, isRoaming bool, allowRoaming bool, reason int32, linkProperties any, pduSessionId int32, sliceInfo NetworkSliceInfo, trafficDescriptor TrafficDescriptor, matchAllRuleAllowed bool, callback IDataServiceCallback) error
+	SetupDataCall(ctx context.Context, slotId int32, accessNetwork int32, dataProfile DataProfile, isRoaming bool, allowRoaming bool, reason int32, linkProperties *types.LinkProperties, pduSessionId int32, sliceInfo NetworkSliceInfo, trafficDescriptor TrafficDescriptor, matchAllRuleAllowed bool, callback IDataServiceCallback) error
 	DeactivateDataCall(ctx context.Context, slotId int32, cid int32, reason int32, callback IDataServiceCallback) error
 	SetInitialAttachApn(ctx context.Context, slotId int32, dataProfile DataProfile, isRoaming bool, callback IDataServiceCallback) error
 	SetDataProfile(ctx context.Context, slotId int32, dps []DataProfile, isRoaming bool, callback IDataServiceCallback) error
@@ -152,37 +153,104 @@ func (p *DataServiceProxy) SetupDataCall(
 	isRoaming bool,
 	allowRoaming bool,
 	reason int32,
-	linkProperties any,
+	linkProperties *types.LinkProperties,
 	pduSessionId int32,
 	sliceInfo NetworkSliceInfo,
 	trafficDescriptor TrafficDescriptor,
 	matchAllRuleAllowed bool,
 	callback IDataServiceCallback,
 ) error {
+	if linkProperties != nil {
+		return fmt.Errorf("android.net.LinkProperties linkProperties: %w", parcel.ErrIncompleteCodec)
+	}
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIDataService)
-	_data.WriteInt32(slotId)
-	_data.WriteInt32(accessNetwork)
-	_data.WriteInt32(1)
-	if _err := dataProfile.MarshalParcel(_data); _err != nil {
-		return _err
+	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDataService, MethodIDataServiceSetupDataCall)
+	_compiledDescs := []string{
+		"I",
+		"I",
+		"Landroid/telephony/data/DataProfile;",
+		"Z",
+		"Z",
+		"I",
+		"Landroid/net/LinkProperties;",
+		"I",
+		"Landroid/telephony/data/NetworkSliceInfo;",
+		"Landroid/telephony/data/TrafficDescriptor;",
+		"Z",
+		"Landroid/telephony/data/IDataServiceCallback;",
 	}
-	_data.WriteBool(isRoaming)
-	_data.WriteBool(allowRoaming)
-	_data.WriteInt32(reason)
-	// WARNING: param linkProperties (type any) cannot be serialized — type not resolved
-	_data.WriteInt32(pduSessionId)
-	_data.WriteInt32(1)
-	if _err := sliceInfo.MarshalParcel(_data); _err != nil {
-		return _err
+	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+		_data.WriteInt32(slotId)
+		_data.WriteInt32(accessNetwork)
+		_data.WriteInt32(1)
+		if _err := dataProfile.MarshalParcel(ctx, _data); _err != nil {
+			return _err
+		}
+		_data.WriteBool(isRoaming)
+		_data.WriteBool(allowRoaming)
+		_data.WriteInt32(reason)
+		_data.WriteInt32(0)
+		_data.WriteInt32(pduSessionId)
+		_data.WriteInt32(1)
+		if _err := sliceInfo.MarshalParcel(ctx, _data); _err != nil {
+			return _err
+		}
+		_data.WriteInt32(1)
+		if _err := trafficDescriptor.MarshalParcel(ctx, _data); _err != nil {
+			return _err
+		}
+		_data.WriteBool(matchAllRuleAllowed)
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
+	} else {
+		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _, _pi := range _paramMap {
+			switch _pi {
+			case 0:
+				_data.WriteInt32(slotId)
+			case 1:
+				_data.WriteInt32(accessNetwork)
+			case 2:
+				_data.WriteInt32(1)
+				if _err := dataProfile.MarshalParcel(ctx, _data); _err != nil {
+					return _err
+				}
+			case 3:
+				_data.WriteBool(isRoaming)
+			case 4:
+				_data.WriteBool(allowRoaming)
+			case 5:
+				_data.WriteInt32(reason)
+			case 6:
+				_data.WriteInt32(0)
+			case 7:
+				_data.WriteInt32(pduSessionId)
+			case 8:
+				_data.WriteInt32(1)
+				if _err := sliceInfo.MarshalParcel(ctx, _data); _err != nil {
+					return _err
+				}
+			case 9:
+				_data.WriteInt32(1)
+				if _err := trafficDescriptor.MarshalParcel(ctx, _data); _err != nil {
+					return _err
+				}
+			case 10:
+				_data.WriteBool(matchAllRuleAllowed)
+			case 11:
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
+			}
+		}
 	}
-	_data.WriteInt32(1)
-	if _err := trafficDescriptor.MarshalParcel(_data); _err != nil {
-		return _err
-	}
-	_data.WriteBool(matchAllRuleAllowed)
-	binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
 
 	_code, _err := p.Remote.ResolveCode(ctx, DescriptorIDataService, MethodIDataServiceSetupDataCall)
 	if _err != nil {
@@ -201,6 +269,10 @@ func (p *DataServiceProxy) DeactivateDataCall(
 	callback IDataServiceCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIDataService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDataService, MethodIDataServiceDeactivateDataCall)
@@ -214,7 +286,9 @@ func (p *DataServiceProxy) DeactivateDataCall(
 		_data.WriteInt32(slotId)
 		_data.WriteInt32(cid)
 		_data.WriteInt32(reason)
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -226,7 +300,9 @@ func (p *DataServiceProxy) DeactivateDataCall(
 			case 2:
 				_data.WriteInt32(reason)
 			case 3:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -248,6 +324,10 @@ func (p *DataServiceProxy) SetInitialAttachApn(
 	callback IDataServiceCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIDataService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDataService, MethodIDataServiceSetInitialAttachApn)
@@ -260,11 +340,13 @@ func (p *DataServiceProxy) SetInitialAttachApn(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(slotId)
 		_data.WriteInt32(1)
-		if _err := dataProfile.MarshalParcel(_data); _err != nil {
+		if _err := dataProfile.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteBool(isRoaming)
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -273,13 +355,15 @@ func (p *DataServiceProxy) SetInitialAttachApn(
 				_data.WriteInt32(slotId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := dataProfile.MarshalParcel(_data); _err != nil {
+				if _err := dataProfile.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
 				_data.WriteBool(isRoaming)
 			case 3:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -301,6 +385,10 @@ func (p *DataServiceProxy) SetDataProfile(
 	callback IDataServiceCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIDataService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDataService, MethodIDataServiceSetDataProfile)
@@ -318,13 +406,15 @@ func (p *DataServiceProxy) SetDataProfile(
 			_data.WriteInt32(int32(len(dps)))
 			for _, _item := range dps {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
 		}
 		_data.WriteBool(isRoaming)
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -338,7 +428,7 @@ func (p *DataServiceProxy) SetDataProfile(
 					_data.WriteInt32(int32(len(dps)))
 					for _, _item := range dps {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -346,7 +436,9 @@ func (p *DataServiceProxy) SetDataProfile(
 			case 2:
 				_data.WriteBool(isRoaming)
 			case 3:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -366,6 +458,10 @@ func (p *DataServiceProxy) RequestDataCallList(
 	callback IDataServiceCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIDataService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDataService, MethodIDataServiceRequestDataCallList)
@@ -375,7 +471,9 @@ func (p *DataServiceProxy) RequestDataCallList(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(slotId)
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -383,7 +481,9 @@ func (p *DataServiceProxy) RequestDataCallList(
 			case 0:
 				_data.WriteInt32(slotId)
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -403,6 +503,10 @@ func (p *DataServiceProxy) RegisterForDataCallListChanged(
 	callback IDataServiceCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIDataService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDataService, MethodIDataServiceRegisterForDataCallListChanged)
@@ -412,7 +516,9 @@ func (p *DataServiceProxy) RegisterForDataCallListChanged(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(slotId)
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -420,7 +526,9 @@ func (p *DataServiceProxy) RegisterForDataCallListChanged(
 			case 0:
 				_data.WriteInt32(slotId)
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -440,6 +548,10 @@ func (p *DataServiceProxy) UnregisterForDataCallListChanged(
 	callback IDataServiceCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIDataService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDataService, MethodIDataServiceUnregisterForDataCallListChanged)
@@ -449,7 +561,9 @@ func (p *DataServiceProxy) UnregisterForDataCallListChanged(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(slotId)
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -457,7 +571,9 @@ func (p *DataServiceProxy) UnregisterForDataCallListChanged(
 			case 0:
 				_data.WriteInt32(slotId)
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -478,6 +594,10 @@ func (p *DataServiceProxy) StartHandover(
 	callback IDataServiceCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIDataService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDataService, MethodIDataServiceStartHandover)
@@ -489,7 +609,9 @@ func (p *DataServiceProxy) StartHandover(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(slotId)
 		_data.WriteInt32(cid)
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -499,7 +621,9 @@ func (p *DataServiceProxy) StartHandover(
 			case 1:
 				_data.WriteInt32(cid)
 			case 2:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -520,6 +644,10 @@ func (p *DataServiceProxy) CancelHandover(
 	callback IDataServiceCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIDataService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDataService, MethodIDataServiceCancelHandover)
@@ -531,7 +659,9 @@ func (p *DataServiceProxy) CancelHandover(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(slotId)
 		_data.WriteInt32(cid)
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -541,7 +671,9 @@ func (p *DataServiceProxy) CancelHandover(
 			case 1:
 				_data.WriteInt32(cid)
 			case 2:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -561,6 +693,10 @@ func (p *DataServiceProxy) RegisterForUnthrottleApn(
 	callback IDataServiceCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIDataService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDataService, MethodIDataServiceRegisterForUnthrottleApn)
@@ -570,7 +706,9 @@ func (p *DataServiceProxy) RegisterForUnthrottleApn(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(slotIndex)
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -578,7 +716,9 @@ func (p *DataServiceProxy) RegisterForUnthrottleApn(
 			case 0:
 				_data.WriteInt32(slotIndex)
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -598,6 +738,10 @@ func (p *DataServiceProxy) UnregisterForUnthrottleApn(
 	callback IDataServiceCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIDataService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDataService, MethodIDataServiceUnregisterForUnthrottleApn)
@@ -607,7 +751,9 @@ func (p *DataServiceProxy) UnregisterForUnthrottleApn(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(slotIndex)
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -615,7 +761,9 @@ func (p *DataServiceProxy) UnregisterForUnthrottleApn(
 			case 0:
 				_data.WriteInt32(slotIndex)
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -636,18 +784,24 @@ func (p *DataServiceProxy) RequestNetworkValidation(
 	callback telephony.IIntegerConsumer,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIDataService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDataService, MethodIDataServiceRequestNetworkValidation)
 	_compiledDescs := []string{
 		"I",
 		"I",
-		"Landroid/telephony/IIntegerConsumer;",
+		"Lcom/android/internal/telephony/IIntegerConsumer;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(slotId)
 		_data.WriteInt32(cid)
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -657,7 +811,9 @@ func (p *DataServiceProxy) RequestNetworkValidation(
 			case 1:
 				_data.WriteInt32(cid)
 			case 2:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -741,7 +897,16 @@ func (s *DataServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		var _arg_linkProperties any
+		var _arg_linkProperties *types.LinkProperties
+		{
+			_marker, _err := _data.ReadInt32()
+			if _err != nil {
+				return nil, _err
+			}
+			if _marker != 0 {
+				return nil, fmt.Errorf("android.net.LinkProperties _arg_linkProperties: %w", parcel.ErrIncompleteCodec)
+			}
+		}
 		_arg_pduSessionId, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
@@ -776,11 +941,13 @@ func (s *DataServiceStub) OnTransaction(
 		}
 		var _arg_callback IDataServiceCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewDataServiceCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewDataServiceCallbackProxy(_callbackBinder)
+			}
 		}
 		_err = s.Impl.SetupDataCall(ctx, _arg_slotId, _arg_accessNetwork, _arg_dataProfile, _arg_isRoaming, _arg_allowRoaming, _arg_reason, _arg_linkProperties, _arg_pduSessionId, _arg_sliceInfo, _arg_trafficDescriptor, _arg_matchAllRuleAllowed, _arg_callback)
 		return nil, _err
@@ -799,11 +966,13 @@ func (s *DataServiceStub) OnTransaction(
 		}
 		var _arg_callback IDataServiceCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewDataServiceCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewDataServiceCallbackProxy(_callbackBinder)
+			}
 		}
 		_err = s.Impl.DeactivateDataCall(ctx, _arg_slotId, _arg_cid, _arg_reason, _arg_callback)
 		return nil, _err
@@ -830,11 +999,13 @@ func (s *DataServiceStub) OnTransaction(
 		}
 		var _arg_callback IDataServiceCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewDataServiceCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewDataServiceCallbackProxy(_callbackBinder)
+			}
 		}
 		_err = s.Impl.SetInitialAttachApn(ctx, _arg_slotId, _arg_dataProfile, _arg_isRoaming, _arg_callback)
 		return nil, _err
@@ -870,11 +1041,13 @@ func (s *DataServiceStub) OnTransaction(
 		}
 		var _arg_callback IDataServiceCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewDataServiceCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewDataServiceCallbackProxy(_callbackBinder)
+			}
 		}
 		_err = s.Impl.SetDataProfile(ctx, _arg_slotId, _arg_dps, _arg_isRoaming, _arg_callback)
 		return nil, _err
@@ -885,11 +1058,13 @@ func (s *DataServiceStub) OnTransaction(
 		}
 		var _arg_callback IDataServiceCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewDataServiceCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewDataServiceCallbackProxy(_callbackBinder)
+			}
 		}
 		_err = s.Impl.RequestDataCallList(ctx, _arg_slotId, _arg_callback)
 		return nil, _err
@@ -900,11 +1075,13 @@ func (s *DataServiceStub) OnTransaction(
 		}
 		var _arg_callback IDataServiceCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewDataServiceCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewDataServiceCallbackProxy(_callbackBinder)
+			}
 		}
 		_err = s.Impl.RegisterForDataCallListChanged(ctx, _arg_slotId, _arg_callback)
 		return nil, _err
@@ -915,11 +1092,13 @@ func (s *DataServiceStub) OnTransaction(
 		}
 		var _arg_callback IDataServiceCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewDataServiceCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewDataServiceCallbackProxy(_callbackBinder)
+			}
 		}
 		_err = s.Impl.UnregisterForDataCallListChanged(ctx, _arg_slotId, _arg_callback)
 		return nil, _err
@@ -934,11 +1113,13 @@ func (s *DataServiceStub) OnTransaction(
 		}
 		var _arg_callback IDataServiceCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewDataServiceCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewDataServiceCallbackProxy(_callbackBinder)
+			}
 		}
 		_err = s.Impl.StartHandover(ctx, _arg_slotId, _arg_cid, _arg_callback)
 		return nil, _err
@@ -953,11 +1134,13 @@ func (s *DataServiceStub) OnTransaction(
 		}
 		var _arg_callback IDataServiceCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewDataServiceCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewDataServiceCallbackProxy(_callbackBinder)
+			}
 		}
 		_err = s.Impl.CancelHandover(ctx, _arg_slotId, _arg_cid, _arg_callback)
 		return nil, _err
@@ -968,11 +1151,13 @@ func (s *DataServiceStub) OnTransaction(
 		}
 		var _arg_callback IDataServiceCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewDataServiceCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewDataServiceCallbackProxy(_callbackBinder)
+			}
 		}
 		_err = s.Impl.RegisterForUnthrottleApn(ctx, _arg_slotIndex, _arg_callback)
 		return nil, _err
@@ -983,11 +1168,13 @@ func (s *DataServiceStub) OnTransaction(
 		}
 		var _arg_callback IDataServiceCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewDataServiceCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewDataServiceCallbackProxy(_callbackBinder)
+			}
 		}
 		_err = s.Impl.UnregisterForUnthrottleApn(ctx, _arg_slotIndex, _arg_callback)
 		return nil, _err
@@ -1002,11 +1189,13 @@ func (s *DataServiceStub) OnTransaction(
 		}
 		var _arg_callback telephony.IIntegerConsumer
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = telephony.NewIntegerConsumerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = telephony.NewIntegerConsumerProxy(_callbackBinder)
+			}
 		}
 		_err = s.Impl.RequestNetworkValidation(ctx, _arg_slotId, _arg_cid, _arg_callback)
 		return nil, _err
@@ -1021,7 +1210,7 @@ func (s *DataServiceStub) OnTransaction(
 type IDataServiceServer interface {
 	CreateDataServiceProvider(ctx context.Context, slotId int32) error
 	RemoveDataServiceProvider(ctx context.Context, slotId int32) error
-	SetupDataCall(ctx context.Context, slotId int32, accessNetwork int32, dataProfile DataProfile, isRoaming bool, allowRoaming bool, reason int32, linkProperties any, pduSessionId int32, sliceInfo NetworkSliceInfo, trafficDescriptor TrafficDescriptor, matchAllRuleAllowed bool, callback IDataServiceCallback) error
+	SetupDataCall(ctx context.Context, slotId int32, accessNetwork int32, dataProfile DataProfile, isRoaming bool, allowRoaming bool, reason int32, linkProperties *types.LinkProperties, pduSessionId int32, sliceInfo NetworkSliceInfo, trafficDescriptor TrafficDescriptor, matchAllRuleAllowed bool, callback IDataServiceCallback) error
 	DeactivateDataCall(ctx context.Context, slotId int32, cid int32, reason int32, callback IDataServiceCallback) error
 	SetInitialAttachApn(ctx context.Context, slotId int32, dataProfile DataProfile, isRoaming bool, callback IDataServiceCallback) error
 	SetDataProfile(ctx context.Context, slotId int32, dps []DataProfile, isRoaming bool, callback IDataServiceCallback) error
@@ -1066,7 +1255,7 @@ func (w *dataServiceStubWrapper) SetupDataCall(
 	isRoaming bool,
 	allowRoaming bool,
 	reason int32,
-	linkProperties any,
+	linkProperties *types.LinkProperties,
 	pduSessionId int32,
 	sliceInfo NetworkSliceInfo,
 	trafficDescriptor TrafficDescriptor,

@@ -52,11 +52,11 @@ func (p *GnssVisibilityControlCallbackProxy) NfwNotifyCb(
 	_data.WriteInterfaceToken(DescriptorIGnssVisibilityControlCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIGnssVisibilityControlCallback, MethodIGnssVisibilityControlCallbackNfwNotifyCb)
 	_compiledDescs := []string{
-		"Landroid/hardware/gnss/visibility_control/IGnssVisibilityControlCallback/NfwNotification;",
+		"Landroid/hardware/gnss/visibility_control/IGnssVisibilityControlCallback$NfwNotification;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := notification.MarshalParcel(_data); _err != nil {
+		if _err := notification.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -65,7 +65,7 @@ func (p *GnssVisibilityControlCallbackProxy) NfwNotifyCb(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := notification.MarshalParcel(_data); _err != nil {
+				if _err := notification.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -117,6 +117,7 @@ func (p *GnssVisibilityControlCallbackProxy) IsInEmergencySession(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 

@@ -86,6 +86,10 @@ func (p *CallEventCallbackProxy) OnAddCallControl(
 	exception androidTelecom.CallException,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorICallEventCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICallEventCallback, MethodICallEventCallbackOnAddCallControl)
@@ -98,9 +102,11 @@ func (p *CallEventCallbackProxy) OnAddCallControl(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callId)
 		_data.WriteInt32(resultCode)
-		binder.WriteBinderToParcel(ctx, _data, callControl.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callControl), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(1)
-		if _err := exception.MarshalParcel(_data); _err != nil {
+		if _err := exception.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -112,10 +118,12 @@ func (p *CallEventCallbackProxy) OnAddCallControl(
 			case 1:
 				_data.WriteInt32(resultCode)
 			case 2:
-				binder.WriteBinderToParcel(ctx, _data, callControl.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callControl), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 3:
 				_data.WriteInt32(1)
-				if _err := exception.MarshalParcel(_data); _err != nil {
+				if _err := exception.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -137,6 +145,10 @@ func (p *CallEventCallbackProxy) OnSetActive(
 	callback os.ResultReceiver,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorICallEventCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICallEventCallback, MethodICallEventCallbackOnSetActive)
@@ -147,7 +159,7 @@ func (p *CallEventCallbackProxy) OnSetActive(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callId)
 		_data.WriteInt32(1)
-		if _err := callback.MarshalParcel(_data); _err != nil {
+		if _err := callback.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -158,7 +170,7 @@ func (p *CallEventCallbackProxy) OnSetActive(
 				_data.WriteString16(callId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := callback.MarshalParcel(_data); _err != nil {
+				if _err := callback.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -180,6 +192,10 @@ func (p *CallEventCallbackProxy) OnSetInactive(
 	callback os.ResultReceiver,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorICallEventCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICallEventCallback, MethodICallEventCallbackOnSetInactive)
@@ -190,7 +206,7 @@ func (p *CallEventCallbackProxy) OnSetInactive(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callId)
 		_data.WriteInt32(1)
-		if _err := callback.MarshalParcel(_data); _err != nil {
+		if _err := callback.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -201,7 +217,7 @@ func (p *CallEventCallbackProxy) OnSetInactive(
 				_data.WriteString16(callId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := callback.MarshalParcel(_data); _err != nil {
+				if _err := callback.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -224,6 +240,10 @@ func (p *CallEventCallbackProxy) OnAnswer(
 	callback os.ResultReceiver,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorICallEventCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICallEventCallback, MethodICallEventCallbackOnAnswer)
@@ -236,7 +256,7 @@ func (p *CallEventCallbackProxy) OnAnswer(
 		_data.WriteString16(callId)
 		_data.WriteInt32(videoState)
 		_data.WriteInt32(1)
-		if _err := callback.MarshalParcel(_data); _err != nil {
+		if _err := callback.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -249,7 +269,7 @@ func (p *CallEventCallbackProxy) OnAnswer(
 				_data.WriteInt32(videoState)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := callback.MarshalParcel(_data); _err != nil {
+				if _err := callback.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -272,6 +292,10 @@ func (p *CallEventCallbackProxy) OnDisconnect(
 	callback os.ResultReceiver,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorICallEventCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICallEventCallback, MethodICallEventCallbackOnDisconnect)
@@ -283,11 +307,11 @@ func (p *CallEventCallbackProxy) OnDisconnect(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callId)
 		_data.WriteInt32(1)
-		if _err := cause.MarshalParcel(_data); _err != nil {
+		if _err := cause.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := callback.MarshalParcel(_data); _err != nil {
+		if _err := callback.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -298,12 +322,12 @@ func (p *CallEventCallbackProxy) OnDisconnect(
 				_data.WriteString16(callId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := cause.MarshalParcel(_data); _err != nil {
+				if _err := cause.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
 				_data.WriteInt32(1)
-				if _err := callback.MarshalParcel(_data); _err != nil {
+				if _err := callback.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -325,6 +349,10 @@ func (p *CallEventCallbackProxy) OnCallStreamingStarted(
 	callback os.ResultReceiver,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorICallEventCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorICallEventCallback, MethodICallEventCallbackOnCallStreamingStarted)
@@ -335,7 +363,7 @@ func (p *CallEventCallbackProxy) OnCallStreamingStarted(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callId)
 		_data.WriteInt32(1)
-		if _err := callback.MarshalParcel(_data); _err != nil {
+		if _err := callback.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -346,7 +374,7 @@ func (p *CallEventCallbackProxy) OnCallStreamingStarted(
 				_data.WriteString16(callId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := callback.MarshalParcel(_data); _err != nil {
+				if _err := callback.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -415,7 +443,7 @@ func (p *CallEventCallbackProxy) OnCallEndpointChanged(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(callId)
 		_data.WriteInt32(1)
-		if _err := endpoint.MarshalParcel(_data); _err != nil {
+		if _err := endpoint.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -426,7 +454,7 @@ func (p *CallEventCallbackProxy) OnCallEndpointChanged(
 				_data.WriteString16(callId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := endpoint.MarshalParcel(_data); _err != nil {
+				if _err := endpoint.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -463,7 +491,7 @@ func (p *CallEventCallbackProxy) OnAvailableCallEndpointsChanged(
 			_data.WriteInt32(int32(len(endpoint)))
 			for _, _item := range endpoint {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -481,7 +509,7 @@ func (p *CallEventCallbackProxy) OnAvailableCallEndpointsChanged(
 					_data.WriteInt32(int32(len(endpoint)))
 					for _, _item := range endpoint {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -592,7 +620,7 @@ func (p *CallEventCallbackProxy) OnEvent(
 		_data.WriteString16(callId)
 		_data.WriteString16(event)
 		_data.WriteInt32(1)
-		if _err := extras.MarshalParcel(_data); _err != nil {
+		if _err := extras.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -605,7 +633,7 @@ func (p *CallEventCallbackProxy) OnEvent(
 				_data.WriteString16(event)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := extras.MarshalParcel(_data); _err != nil {
+				if _err := extras.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -687,11 +715,13 @@ func (s *CallEventCallbackStub) OnTransaction(
 		}
 		var _arg_callControl ICallControl
 		{
-			_callControlHandle, _err := _data.ReadStrongBinder()
+			_callControlBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callControl = NewCallControlProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callControlHandle))
+			if _callControlBinder != nil {
+				_arg_callControl = NewCallControlProxy(_callControlBinder)
+			}
 		}
 		var _arg_exception androidTelecom.CallException
 		{

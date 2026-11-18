@@ -1,6 +1,7 @@
 package procstats
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -42,6 +43,7 @@ type ProcessStats struct {
 var _ parcel.Parcelable = (*ProcessStats)(nil)
 
 func (s *ProcessStats) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.MAGIC)

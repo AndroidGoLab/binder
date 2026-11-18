@@ -1,6 +1,7 @@
 package audio
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -16,19 +17,20 @@ type A2dpConfigurationHint struct {
 var _ parcel.Parcelable = (*A2dpConfigurationHint)(nil)
 
 func (s *A2dpConfigurationHint) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteFixedByteArray(s.BdAddr, 6)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.AudioContext.MarshalParcel(p); _err != nil {
+	if _err := s.AudioContext.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	if s.CodecId == nil {
 		p.WriteInt32(0)
 	} else {
 		p.WriteInt32(1)
-		if _err := s.CodecId.MarshalParcel(p); _err != nil {
+		if _err := s.CodecId.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	}
@@ -36,7 +38,7 @@ func (s *A2dpConfigurationHint) MarshalParcel(
 		p.WriteInt32(0)
 	} else {
 		p.WriteInt32(1)
-		if _err := s.CodecParameters.MarshalParcel(p); _err != nil {
+		if _err := s.CodecParameters.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	}

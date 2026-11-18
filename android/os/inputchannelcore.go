@@ -1,6 +1,7 @@
 package os
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -16,15 +17,14 @@ type InputChannelCore struct {
 var _ parcel.Parcelable = (*InputChannelCore)(nil)
 
 func (s *InputChannelCore) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteString16(s.Name)
 	p.WriteParcelFileDescriptor(s.Fd)
-	if s.Token == nil {
-		p.WriteNullStrongBinder()
-	} else {
-		p.WriteStrongBinder(s.Token.Handle())
+	if _err := binder.WriteBinderToParcel(ctx, p, s.Token, nil); _err != nil {
+		return _err
 	}
 
 	parcel.WriteParcelableFooter(p, _headerPos)
@@ -64,13 +64,11 @@ func (s *InputChannelCore) UnmarshalParcel(
 		return nil
 	}
 
-	_tokenHandle, _err := p.ReadStrongBinder()
+	_tokenBinder, _err := binder.ReadBinderFromParcel(p, nil, binder.CallerIdentity{})
 	if _err != nil {
 		return _err
 	}
-	if _tokenHandle != 0 {
-		s.Token = binder.NewProxyBinder(nil, binder.CallerIdentity{}, _tokenHandle)
-	}
+	s.Token = _tokenBinder
 
 	parcel.SkipToParcelableEnd(p, _endPos)
 	return nil

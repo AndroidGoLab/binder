@@ -10,71 +10,119 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: TimeZoneCapabilitiesAndConfig
+            binding:
+                canonical: android.app.time.TimeZoneCapabilitiesAndConfig
+                package: android.app.time
+                type: TimeZoneCapabilitiesAndConfig
         - name: addListener
           transaction_code_offset: 1
           params:
             - name: listener
               type:
                 name: ITimeZoneDetectorListener
+                binding:
+                    canonical: android.app.time.ITimeZoneDetectorListener
+                    package: android.app.time
+                    type: ITimeZoneDetectorListener
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: removeListener
           transaction_code_offset: 2
           params:
             - name: listener
               type:
                 name: ITimeZoneDetectorListener
+                binding:
+                    canonical: android.app.time.ITimeZoneDetectorListener
+                    package: android.app.time
+                    type: ITimeZoneDetectorListener
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: updateConfiguration
           transaction_code_offset: 3
           params:
             - name: configuration
               type:
                 name: TimeZoneConfiguration
+                binding:
+                    canonical: android.app.time.TimeZoneConfiguration
+                    package: android.app.time
+                    type: TimeZoneConfiguration
               direction: in
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: getTimeZoneState
           transaction_code_offset: 4
           return_type:
             name: TimeZoneState
+            binding:
+                canonical: android.app.time.TimeZoneState
+                package: android.app.time
+                type: TimeZoneState
         - name: confirmTimeZone
           transaction_code_offset: 5
           params:
             - name: timeZoneId
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: setManualTimeZone
           transaction_code_offset: 6
           params:
             - name: timeZoneSuggestion
               type:
                 name: ManualTimeZoneSuggestion
+                binding:
+                    canonical: android.app.timezonedetector.ManualTimeZoneSuggestion
+                    package: android.app.timezonedetector
+                    type: ManualTimeZoneSuggestion
               direction: in
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: suggestManualTimeZone
           transaction_code_offset: 7
           params:
             - name: timeZoneSuggestion
               type:
                 name: ManualTimeZoneSuggestion
+                binding:
+                    canonical: android.app.timezonedetector.ManualTimeZoneSuggestion
+                    package: android.app.timezonedetector
+                    type: ManualTimeZoneSuggestion
               direction: in
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: suggestTelephonyTimeZone
           transaction_code_offset: 8
           params:
             - name: timeZoneSuggestion
               type:
                 name: TelephonyTimeZoneSuggestion
+                binding:
+                    canonical: android.app.timezonedetector.TelephonyTimeZoneSuggestion
+                    package: android.app.timezonedetector
+                    type: TelephonyTimeZoneSuggestion
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
 parcelables:
     - name: ManualTimeZoneSuggestion
       java_wire_format:

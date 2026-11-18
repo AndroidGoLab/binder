@@ -15,6 +15,7 @@ import (
 	"github.com/AndroidGoLab/binder/cmd/bindercli/output"
 	"github.com/spf13/cobra"
 
+	"github.com/AndroidGoLab/binder/android/net"
 	"github.com/AndroidGoLab/binder/android/net/vcn"
 	os2 "github.com/AndroidGoLab/binder/android/os"
 )
@@ -37,6 +38,7 @@ func newCmdAndroidNetVcnIVcnManagementService() *cobra.Command {
 	cmd.AddCommand(newCmdAndroidNetVcnIVcnManagementService_GetConfiguredSubscriptionGroups())
 	cmd.AddCommand(newCmdAndroidNetVcnIVcnManagementService_AddVcnUnderlyingNetworkPolicyListener())
 	cmd.AddCommand(newCmdAndroidNetVcnIVcnManagementService_RemoveVcnUnderlyingNetworkPolicyListener())
+	cmd.AddCommand(newCmdAndroidNetVcnIVcnManagementService_GetUnderlyingNetworkPolicy())
 	cmd.AddCommand(newCmdAndroidNetVcnIVcnManagementService_RegisterVcnStatusCallback())
 	cmd.AddCommand(newCmdAndroidNetVcnIVcnManagementService_UnregisterVcnStatusCallback())
 
@@ -305,6 +307,51 @@ func newCmdAndroidNetVcnIVcnManagementService_RemoveVcnUnderlyingNetworkPolicyLi
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 	cmd.Flags().String("listener", "", "listener (service name for IVcnUnderlyingNetworkPolicyListener)")
 	_ = cmd.MarkFlagRequired("listener")
+
+	return cmd
+}
+
+func newCmdAndroidNetVcnIVcnManagementService_GetUnderlyingNetworkPolicy() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "get-underlying-network-policy",
+		Short: "Call GetUnderlyingNetworkPolicy(nc *NetworkCapabilities, lp *LinkProperties) -> VcnUnderlyingNetworkPolicy",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.vcn.IVcnManagementService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := vcn.NewVcnManagementServiceProxy(svc)
+
+			var flagNc *net.NetworkCapabilities
+			var flagLp *net.LinkProperties
+			result, err := svcProxy.GetUnderlyingNetworkPolicy(ctx, flagNc, flagLp)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 
 	return cmd
 }

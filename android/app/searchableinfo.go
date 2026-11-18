@@ -1,6 +1,7 @@
 package app
 
 import (
+	"context"
 	types "github.com/AndroidGoLab/binder/android/content/types"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -37,10 +38,11 @@ type SearchableInfo struct {
 var _ parcel.Parcelable = (*SearchableInfo)(nil)
 
 func (s *SearchableInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.LabelId)
-	if _err := s.SearchActivity.MarshalParcel(p); _err != nil {
+	if _err := s.SearchActivity.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(s.HintId)

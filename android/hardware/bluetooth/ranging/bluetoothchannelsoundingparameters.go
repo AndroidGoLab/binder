@@ -1,6 +1,7 @@
 package ranging
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -24,6 +25,7 @@ type BluetoothChannelSoundingParameters struct {
 var _ parcel.Parcelable = (*BluetoothChannelSoundingParameters)(nil)
 
 func (s *BluetoothChannelSoundingParameters) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -35,11 +37,11 @@ func (s *BluetoothChannelSoundingParameters) MarshalParcel(
 	p.WriteBool(s.LocalSupportsSoundingPhaseBasedRanging)
 	p.WriteBool(s.RemoteSupportsSoundingPhaseBaseRanging)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.Config.MarshalParcel(p); _err != nil {
+	if _err := s.Config.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.Address.MarshalParcel(p); _err != nil {
+	if _err := s.Address.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	if s.VendorSpecificData == nil {
@@ -48,7 +50,7 @@ func (s *BluetoothChannelSoundingParameters) MarshalParcel(
 		p.WriteInt32(int32(len(s.VendorSpecificData)))
 		for _, _item := range s.VendorSpecificData {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}

@@ -196,7 +196,7 @@ func (p *RadioSimIndicationProxy) SimPhonebookRecordsReceived(
 			_data.WriteInt32(int32(len(records)))
 			for _, _item := range records {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -216,7 +216,7 @@ func (p *RadioSimIndicationProxy) SimPhonebookRecordsReceived(
 					_data.WriteInt32(int32(len(records)))
 					for _, _item := range records {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -250,7 +250,7 @@ func (p *RadioSimIndicationProxy) SimRefresh(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(int32(type_))
 		_data.WriteInt32(1)
-		if _err := refreshResult.MarshalParcel(_data); _err != nil {
+		if _err := refreshResult.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -261,7 +261,7 @@ func (p *RadioSimIndicationProxy) SimRefresh(
 				_data.WriteInt32(int32(type_))
 			case 1:
 				_data.WriteInt32(1)
-				if _err := refreshResult.MarshalParcel(_data); _err != nil {
+				if _err := refreshResult.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}

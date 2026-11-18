@@ -24,6 +24,7 @@ import (
 	os2 "github.com/AndroidGoLab/binder/android/os"
 	"github.com/AndroidGoLab/binder/android/view"
 	"github.com/AndroidGoLab/binder/android/view/accessibility"
+	inputmethod2 "github.com/AndroidGoLab/binder/android/view/inputmethod"
 	"github.com/AndroidGoLab/binder/android/window"
 	"github.com/AndroidGoLab/binder/com/android/internal_/inputmethod"
 )
@@ -62,6 +63,7 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceClient() *cobra.Comma
 	cmd.AddCommand(newCmdAndroidAccessibilityserviceIAccessibilityServiceClient_SetImeSessionEnabled())
 	cmd.AddCommand(newCmdAndroidAccessibilityserviceIAccessibilityServiceClient_BindInput())
 	cmd.AddCommand(newCmdAndroidAccessibilityserviceIAccessibilityServiceClient_UnbindInput())
+	cmd.AddCommand(newCmdAndroidAccessibilityserviceIAccessibilityServiceClient_StartInput())
 
 	return cmd
 }
@@ -1079,6 +1081,70 @@ func newCmdAndroidAccessibilityserviceIAccessibilityServiceClient_UnbindInput() 
 	}
 
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidAccessibilityserviceIAccessibilityServiceClient_StartInput() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "start-input",
+		Short: "Call StartInput(connection IRemoteAccessibilityInputConnection, editorInfo EditorInfo, restarting bool)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.accessibilityservice.IAccessibilityServiceClient")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := accessibilityservice.NewAccessibilityServiceClientProxy(svc)
+
+			flagConnectionName, err := cmd.Flags().GetString("connection")
+			if err != nil {
+				return fmt.Errorf("reading flag connection: %w", err)
+			}
+			flagConnectionBinder, err := conn.GetService(ctx, flagConnectionName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for connection: %w", flagConnectionName, err)
+			}
+			var flagConnection inputmethod.IRemoteAccessibilityInputConnection = inputmethod.NewRemoteAccessibilityInputConnectionProxy(flagConnectionBinder)
+
+			var flagEditorInfo inputmethod2.EditorInfo
+
+			flagRestarting, err := cmd.Flags().GetBool("restarting")
+			if err != nil {
+				return fmt.Errorf("reading flag restarting: %w", err)
+			}
+
+			err = svcProxy.StartInput(ctx, flagConnection, flagEditorInfo, flagRestarting)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("connection", "", "connection (service name for IRemoteAccessibilityInputConnection)")
+	_ = cmd.MarkFlagRequired("connection")
+	cmd.Flags().Bool("restarting", false, "restarting (bool)")
+	_ = cmd.MarkFlagRequired("restarting")
 
 	return cmd
 }

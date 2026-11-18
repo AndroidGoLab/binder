@@ -26,14 +26,22 @@ parcelables:
         - name: attributionSource
           type:
             name: AttributionSource
+            binding:
+                canonical: android.content.AttributionSource
+                package: android.content
+                type: AttributionSource
         - name: bleToken
           type:
             name: IBinder
+            binding:
+                canonical: IBinder
           annotations:
             - nullable
         - name: persist
           type:
             name: boolean
+            binding:
+                canonical: boolean
       nested_types:
         - SystemServiceMessage.Disable.Reply
     - name: SystemServiceMessage.Disable.Reply
@@ -41,19 +49,29 @@ parcelables:
         - name: value
           type:
             name: boolean
+            binding:
+                canonical: boolean
     - name: SystemServiceMessage.Enable
       fields:
         - name: attributionSource
           type:
             name: AttributionSource
+            binding:
+                canonical: android.content.AttributionSource
+                package: android.content
+                type: AttributionSource
         - name: bleToken
           type:
             name: IBinder
+            binding:
+                canonical: IBinder
           annotations:
             - nullable
         - name: isQuiet
           type:
             name: boolean
+            binding:
+                canonical: boolean
       nested_types:
         - SystemServiceMessage.Enable.Reply
     - name: SystemServiceMessage.Enable.Reply
@@ -61,11 +79,17 @@ parcelables:
         - name: value
           type:
             name: boolean
+            binding:
+                canonical: boolean
     - name: SystemServiceMessage.FactoryReset
       fields:
         - name: attributionSource
           type:
             name: AttributionSource
+            binding:
+                canonical: android.content.AttributionSource
+                package: android.content
+                type: AttributionSource
       nested_types:
         - SystemServiceMessage.FactoryReset.Reply
     - name: SystemServiceMessage.FactoryReset.Reply
@@ -73,11 +97,17 @@ parcelables:
         - name: value
           type:
             name: boolean
+            binding:
+                canonical: boolean
     - name: SystemServiceMessage.GetAddress
       fields:
         - name: attributionSource
           type:
             name: AttributionSource
+            binding:
+                canonical: android.content.AttributionSource
+                package: android.content
+                type: AttributionSource
       nested_types:
         - SystemServiceMessage.GetAddress.Reply
     - name: SystemServiceMessage.GetAddress.Reply
@@ -85,11 +115,17 @@ parcelables:
         - name: value
           type:
             name: String
+            binding:
+                canonical: String
     - name: SystemServiceMessage.GetName
       fields:
         - name: attributionSource
           type:
             name: AttributionSource
+            binding:
+                canonical: android.content.AttributionSource
+                package: android.content
+                type: AttributionSource
       nested_types:
         - SystemServiceMessage.GetName.Reply
     - name: SystemServiceMessage.GetName.Reply
@@ -97,6 +133,8 @@ parcelables:
         - name: value
           type:
             name: String
+            binding:
+                canonical: String
     - name: SystemServiceMessage.GetSnoopLog
       nested_types:
         - SystemServiceMessage.GetSnoopLog.Reply
@@ -105,6 +143,8 @@ parcelables:
         - name: value
           type:
             name: int
+            binding:
+                canonical: int
     - name: SystemServiceMessage.IsAutoEnabled
       nested_types:
         - SystemServiceMessage.IsAutoEnabled.Reply
@@ -113,6 +153,8 @@ parcelables:
         - name: value
           type:
             name: boolean
+            binding:
+                canonical: boolean
     - name: SystemServiceMessage.IsAutoSupported
       nested_types:
         - SystemServiceMessage.IsAutoSupported.Reply
@@ -121,6 +163,8 @@ parcelables:
         - name: value
           type:
             name: boolean
+            binding:
+                canonical: boolean
     - name: SystemServiceMessage.IsBleScanAvailable
       nested_types:
         - SystemServiceMessage.IsBleScanAvailable.Reply
@@ -129,6 +173,8 @@ parcelables:
         - name: value
           type:
             name: boolean
+            binding:
+                canonical: boolean
     - name: SystemServiceMessage.IsHearingAidSupported
       nested_types:
         - SystemServiceMessage.IsHearingAidSupported.Reply
@@ -137,11 +183,17 @@ parcelables:
         - name: value
           type:
             name: boolean
+            binding:
+                canonical: boolean
     - name: SystemServiceMessage.RegisterAdapter
       fields:
         - name: binder
           type:
             name: IBluetoothManagerCallback
+            binding:
+                canonical: android.bluetooth.IBluetoothManagerCallback
+                package: android.bluetooth
+                type: IBluetoothManagerCallback
       nested_types:
         - SystemServiceMessage.RegisterAdapter.Reply
     - name: SystemServiceMessage.RegisterAdapter.Reply
@@ -149,6 +201,8 @@ parcelables:
         - name: value
           type:
             name: IBinder
+            binding:
+                canonical: IBinder
           annotations:
             - nullable
     - name: SystemServiceMessage.SetAutoOnEnabled
@@ -156,6 +210,8 @@ parcelables:
         - name: enabledStatus
           type:
             name: boolean
+            binding:
+                canonical: boolean
       nested_types:
         - SystemServiceMessage.SetAutoOnEnabled.Reply
     - name: SystemServiceMessage.SetAutoOnEnabled.Reply
@@ -164,6 +220,8 @@ parcelables:
         - name: mode
           type:
             name: int
+            binding:
+                canonical: int
       nested_types:
         - SystemServiceMessage.SetSnoopLog.Reply
     - name: SystemServiceMessage.SetSnoopLog.Reply
@@ -172,6 +230,10 @@ parcelables:
         - name: binder
           type:
             name: IBluetoothManagerCallback
+            binding:
+                canonical: android.bluetooth.IBluetoothManagerCallback
+                package: android.bluetooth
+                type: IBluetoothManagerCallback
       nested_types:
         - SystemServiceMessage.UnregisterAdapter.Reply
     - name: SystemServiceMessage.UnregisterAdapter.Reply

@@ -8,62 +8,122 @@ parcelables:
         - name: deviceId
           type:
             name: int
+            binding:
+                canonical: int
         - name: source
           type:
             name: Source
+            binding:
+                canonical: android.hardware.input.common.Source
+                package: android.hardware.input.common
+                type: Source
         - name: displayId
           type:
             name: int
+            binding:
+                canonical: int
         - name: downTime
           type:
             name: long
+            binding:
+                canonical: long
         - name: eventTime
           type:
             name: long
+            binding:
+                canonical: long
         - name: action
           type:
             name: Action
+            binding:
+                canonical: android.hardware.input.common.Action
+                package: android.hardware.input.common
+                type: Action
         - name: actionIndex
           type:
             name: byte
+            binding:
+                canonical: byte
         - name: actionButton
           type:
             name: Button
+            binding:
+                canonical: android.hardware.input.common.Button
+                package: android.hardware.input.common
+                type: Button
         - name: flags
           type:
             name: Flag
+            binding:
+                canonical: android.hardware.input.common.Flag
+                package: android.hardware.input.common
+                type: Flag
         - name: policyFlags
           type:
             name: PolicyFlag
+            binding:
+                canonical: android.hardware.input.common.PolicyFlag
+                package: android.hardware.input.common
+                type: PolicyFlag
         - name: edgeFlags
           type:
             name: EdgeFlag
+            binding:
+                canonical: android.hardware.input.common.EdgeFlag
+                package: android.hardware.input.common
+                type: EdgeFlag
         - name: metaState
           type:
             name: Meta
+            binding:
+                canonical: android.hardware.input.common.Meta
+                package: android.hardware.input.common
+                type: Meta
         - name: buttonState
           type:
             name: Button
+            binding:
+                canonical: android.hardware.input.common.Button
+                package: android.hardware.input.common
+                type: Button
         - name: xPrecision
           type:
             name: float
+            binding:
+                canonical: float
         - name: yPrecision
           type:
             name: float
+            binding:
+                canonical: float
         - name: pointerProperties
           type:
             name: PointerProperties
+            binding:
+                canonical: android.hardware.input.common.PointerProperties
+                package: android.hardware.input.common
+                type: PointerProperties
             is_array: true
         - name: pointerCoords
           type:
             name: PointerCoords
+            binding:
+                canonical: android.hardware.input.common.PointerCoords
+                package: android.hardware.input.common
+                type: PointerCoords
             is_array: true
         - name: deviceTimestamp
           type:
             name: int
+            binding:
+                canonical: int
         - name: frames
           type:
             name: VideoFrame
+            binding:
+                canonical: android.hardware.input.common.VideoFrame
+                package: android.hardware.input.common
+                type: VideoFrame
             is_array: true
       annotations:
         - VintfStability
@@ -72,9 +132,13 @@ parcelables:
         - name: bits
           type:
             name: long
+            binding:
+                canonical: long
         - name: values
           type:
             name: float
+            binding:
+                canonical: float
             is_array: true
       annotations:
         - VintfStability
@@ -83,9 +147,15 @@ parcelables:
         - name: id
           type:
             name: int
+            binding:
+                canonical: int
         - name: toolType
           type:
             name: ToolType
+            binding:
+                canonical: android.hardware.input.common.ToolType
+                package: android.hardware.input.common
+                type: ToolType
       annotations:
         - VintfStability
     - name: VideoFrame
@@ -93,16 +163,24 @@ parcelables:
         - name: data
           type:
             name: char
+            binding:
+                canonical: char
             is_array: true
         - name: height
           type:
             name: int
+            binding:
+                canonical: int
         - name: width
           type:
             name: int
+            binding:
+                canonical: int
         - name: timestamp
           type:
             name: long
+            binding:
+                canonical: long
       annotations:
         - VintfStability
 enums:

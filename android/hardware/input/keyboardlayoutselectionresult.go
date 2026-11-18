@@ -1,6 +1,7 @@
 package input
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type KeyboardLayoutSelectionResult struct {
 var _ parcel.Parcelable = (*KeyboardLayoutSelectionResult)(nil)
 
 func (s *KeyboardLayoutSelectionResult) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.Flg)

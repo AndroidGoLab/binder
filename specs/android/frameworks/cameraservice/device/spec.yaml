@@ -13,70 +13,114 @@ interfaces:
             - name: resultExtras
               type:
                 name: CaptureResultExtras
+                binding:
+                    canonical: android.frameworks.cameraservice.device.CaptureResultExtras
+                    package: android.frameworks.cameraservice.device
+                    type: CaptureResultExtras
               direction: in
             - name: timestamp
               type:
                 name: long
+                binding:
+                    canonical: long
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onDeviceError
           transaction_code_offset: 1
           params:
             - name: errorCode
               type:
                 name: ErrorCode
+                binding:
+                    canonical: android.frameworks.cameraservice.device.ErrorCode
+                    package: android.frameworks.cameraservice.device
+                    type: ErrorCode
               direction: in
             - name: resultExtras
               type:
                 name: CaptureResultExtras
+                binding:
+                    canonical: android.frameworks.cameraservice.device.CaptureResultExtras
+                    package: android.frameworks.cameraservice.device
+                    type: CaptureResultExtras
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onDeviceIdle
           transaction_code_offset: 2
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onPrepared
           transaction_code_offset: 3
           params:
             - name: streamId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onRepeatingRequestError
           transaction_code_offset: 4
           params:
             - name: lastFrameNumber
               type:
                 name: long
+                binding:
+                    canonical: long
               direction: in
             - name: repeatingRequestId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onResultReceived
           transaction_code_offset: 5
           params:
             - name: result
               type:
                 name: CaptureMetadataInfo
+                binding:
+                    canonical: android.frameworks.cameraservice.device.CaptureMetadataInfo
+                    package: android.frameworks.cameraservice.device
+                    type: CaptureMetadataInfo
               direction: in
             - name: resultExtras
               type:
                 name: CaptureResultExtras
+                binding:
+                    canonical: android.frameworks.cameraservice.device.CaptureResultExtras
+                    package: android.frameworks.cameraservice.device
+                    type: CaptureResultExtras
               direction: in
             - name: physicalCaptureResultInfos
               type:
                 name: PhysicalCaptureResultInfo
+                binding:
+                    canonical: android.frameworks.cameraservice.device.PhysicalCaptureResultInfo
+                    package: android.frameworks.cameraservice.device
+                    type: PhysicalCaptureResultInfo
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
     - name: ICameraDeviceUser
@@ -86,125 +130,213 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: cancelRepeatingRequest
           transaction_code_offset: 1
           return_type:
             name: long
+            binding:
+                canonical: long
         - name: createDefaultRequest
           transaction_code_offset: 2
           params:
             - name: templateId
               type:
                 name: TemplateId
+                binding:
+                    canonical: android.frameworks.cameraservice.device.TemplateId
+                    package: android.frameworks.cameraservice.device
+                    type: TemplateId
               direction: in
           return_type:
             name: CameraMetadata
+            binding:
+                canonical: android.frameworks.cameraservice.device.CameraMetadata
+                package: android.frameworks.cameraservice.device
+                type: CameraMetadata
         - name: createStream
           transaction_code_offset: 3
           params:
             - name: outputConfiguration
               type:
                 name: OutputConfiguration
+                binding:
+                    canonical: android.frameworks.cameraservice.device.OutputConfiguration
+                    package: android.frameworks.cameraservice.device
+                    type: OutputConfiguration
               direction: in
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: deleteStream
           transaction_code_offset: 4
           params:
             - name: streamId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: disconnect
           transaction_code_offset: 5
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: endConfigure
           transaction_code_offset: 6
           params:
             - name: operatingMode
               type:
                 name: StreamConfigurationMode
+                binding:
+                    canonical: android.frameworks.cameraservice.device.StreamConfigurationMode
+                    package: android.frameworks.cameraservice.device
+                    type: StreamConfigurationMode
               direction: in
             - name: sessionParams
               type:
                 name: CameraMetadata
+                binding:
+                    canonical: android.frameworks.cameraservice.device.CameraMetadata
+                    package: android.frameworks.cameraservice.device
+                    type: CameraMetadata
               direction: in
             - name: startTimeNs
               type:
                 name: long
+                binding:
+                    canonical: long
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: flush
           transaction_code_offset: 7
           return_type:
             name: long
+            binding:
+                canonical: long
         - name: getCaptureRequestMetadataQueue
           transaction_code_offset: 8
           return_type:
             name: MQDescriptor
+            binding:
+                canonical: android.hardware.common.fmq.MQDescriptor
+                package: android.hardware.common.fmq
+                type: MQDescriptor
             type_args:
                 - name: byte
+                  binding:
+                    canonical: byte
                 - name: SynchronizedReadWrite
+                  binding:
+                    canonical: android.hardware.common.fmq.SynchronizedReadWrite
+                    package: android.hardware.common.fmq
+                    type: SynchronizedReadWrite
         - name: getCaptureResultMetadataQueue
           transaction_code_offset: 9
           return_type:
             name: MQDescriptor
+            binding:
+                canonical: android.hardware.common.fmq.MQDescriptor
+                package: android.hardware.common.fmq
+                type: MQDescriptor
             type_args:
                 - name: byte
+                  binding:
+                    canonical: byte
                 - name: SynchronizedReadWrite
+                  binding:
+                    canonical: android.hardware.common.fmq.SynchronizedReadWrite
+                    package: android.hardware.common.fmq
+                    type: SynchronizedReadWrite
         - name: isSessionConfigurationSupported
           transaction_code_offset: 10
           params:
             - name: sessionConfiguration
               type:
                 name: SessionConfiguration
+                binding:
+                    canonical: android.frameworks.cameraservice.device.SessionConfiguration
+                    package: android.frameworks.cameraservice.device
+                    type: SessionConfiguration
               direction: in
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: prepare
           transaction_code_offset: 11
           params:
             - name: streamId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: submitRequestList
           transaction_code_offset: 12
           params:
             - name: requestList
               type:
                 name: CaptureRequest
+                binding:
+                    canonical: android.frameworks.cameraservice.device.CaptureRequest
+                    package: android.frameworks.cameraservice.device
+                    type: CaptureRequest
                 is_array: true
               direction: in
             - name: isRepeating
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
           return_type:
             name: SubmitInfo
+            binding:
+                canonical: android.frameworks.cameraservice.device.SubmitInfo
+                package: android.frameworks.cameraservice.device
+                type: SubmitInfo
         - name: updateOutputConfiguration
           transaction_code_offset: 13
           params:
             - name: streamId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: outputConfiguration
               type:
                 name: OutputConfiguration
+                binding:
+                    canonical: android.frameworks.cameraservice.device.OutputConfiguration
+                    package: android.frameworks.cameraservice.device
+                    type: OutputConfiguration
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: waitUntilIdle
           transaction_code_offset: 14
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
 parcelables:
@@ -213,6 +345,8 @@ parcelables:
         - name: metadata
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
       annotations:
         - VintfStability
@@ -221,10 +355,18 @@ parcelables:
         - name: physicalCameraSettings
           type:
             name: PhysicalCameraSettings
+            binding:
+                canonical: android.frameworks.cameraservice.device.PhysicalCameraSettings
+                package: android.frameworks.cameraservice.device
+                type: PhysicalCameraSettings
             is_array: true
         - name: streamAndWindowIds
           type:
             name: StreamAndWindowId
+            binding:
+                canonical: android.frameworks.cameraservice.device.StreamAndWindowId
+                package: android.frameworks.cameraservice.device
+                type: StreamAndWindowId
             is_array: true
       annotations:
         - VintfStability
@@ -233,21 +375,33 @@ parcelables:
         - name: requestId
           type:
             name: int
+            binding:
+                canonical: int
         - name: burstId
           type:
             name: int
+            binding:
+                canonical: int
         - name: frameNumber
           type:
             name: long
+            binding:
+                canonical: long
         - name: partialResultCount
           type:
             name: int
+            binding:
+                canonical: int
         - name: errorStreamId
           type:
             name: int
+            binding:
+                canonical: int
         - name: errorPhysicalCameraId
           type:
             name: String
+            binding:
+                canonical: String
       annotations:
         - VintfStability
     - name: OutputConfiguration
@@ -255,28 +409,50 @@ parcelables:
         - name: windowHandles
           type:
             name: NativeHandle
+            binding:
+                canonical: android.hardware.common.NativeHandle
+                package: android.hardware.common
+                type: NativeHandle
             is_array: true
         - name: rotation
           type:
             name: Rotation
+            binding:
+                canonical: android.frameworks.cameraservice.device.OutputConfiguration.Rotation
+                package: android.frameworks.cameraservice.device
+                type: OutputConfiguration.Rotation
         - name: windowGroupId
           type:
             name: int
+            binding:
+                canonical: int
         - name: physicalCameraId
           type:
             name: String
+            binding:
+                canonical: String
         - name: width
           type:
             name: int
+            binding:
+                canonical: int
         - name: height
           type:
             name: int
+            binding:
+                canonical: int
         - name: isDeferred
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: surfaces
           type:
             name: Surface
+            binding:
+                canonical: android.view.Surface
+                package: android.view
+                type: Surface
             is_array: true
           default_value: '{}'
       nested_types:
@@ -289,9 +465,15 @@ parcelables:
         - name: id
           type:
             name: String
+            binding:
+                canonical: String
         - name: settings
           type:
             name: CaptureMetadataInfo
+            binding:
+                canonical: android.frameworks.cameraservice.device.CaptureMetadataInfo
+                package: android.frameworks.cameraservice.device
+                type: CaptureMetadataInfo
       annotations:
         - VintfStability
     - name: PhysicalCaptureResultInfo
@@ -299,9 +481,15 @@ parcelables:
         - name: physicalCameraId
           type:
             name: String
+            binding:
+                canonical: String
         - name: physicalCameraMetadata
           type:
             name: CaptureMetadataInfo
+            binding:
+                canonical: android.frameworks.cameraservice.device.CaptureMetadataInfo
+                package: android.frameworks.cameraservice.device
+                type: CaptureMetadataInfo
       annotations:
         - VintfStability
     - name: SessionConfiguration
@@ -309,19 +497,33 @@ parcelables:
         - name: outputStreams
           type:
             name: OutputConfiguration
+            binding:
+                canonical: android.frameworks.cameraservice.device.OutputConfiguration
+                package: android.frameworks.cameraservice.device
+                type: OutputConfiguration
             is_array: true
         - name: inputWidth
           type:
             name: int
+            binding:
+                canonical: int
         - name: inputHeight
           type:
             name: int
+            binding:
+                canonical: int
         - name: inputFormat
           type:
             name: int
+            binding:
+                canonical: int
         - name: operationMode
           type:
             name: StreamConfigurationMode
+            binding:
+                canonical: android.frameworks.cameraservice.device.StreamConfigurationMode
+                package: android.frameworks.cameraservice.device
+                type: StreamConfigurationMode
       annotations:
         - VintfStability
     - name: StreamAndWindowId
@@ -329,9 +531,13 @@ parcelables:
         - name: streamId
           type:
             name: int
+            binding:
+                canonical: int
         - name: windowId
           type:
             name: int
+            binding:
+                canonical: int
       annotations:
         - VintfStability
     - name: SubmitInfo
@@ -339,12 +545,23 @@ parcelables:
         - name: requestId
           type:
             name: int
+            binding:
+                canonical: int
         - name: lastFrameNumber
           type:
             name: long
+            binding:
+                canonical: long
       annotations:
         - VintfStability
 enums:
+    - name: CaptureMetadataInfo.Tag
+      backing_type: int
+      values:
+        - name: fmqMetadataSize
+          value: ""
+        - name: metadata
+          value: ""
     - name: ErrorCode
       backing_type: int
       values:
@@ -441,8 +658,16 @@ unions:
         - name: fmqMetadataSize
           type:
             name: long
+            binding:
+                canonical: long
         - name: metadata
           type:
             name: CameraMetadata
+            binding:
+                canonical: android.frameworks.cameraservice.device.CameraMetadata
+                package: android.frameworks.cameraservice.device
+                type: CameraMetadata
+      nested_types:
+        - CaptureMetadataInfo.Tag
       annotations:
         - VintfStability

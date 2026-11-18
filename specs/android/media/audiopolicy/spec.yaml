@@ -13,69 +13,111 @@ interfaces:
             - name: afi
               type:
                 name: AudioFocusInfo
+                binding:
+                    canonical: android.media.AudioFocusInfo
+                    package: android.media
+                    type: AudioFocusInfo
               direction: in
             - name: requestResult
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: notifyAudioFocusLoss
           transaction_code_offset: 1
           params:
             - name: afi
               type:
                 name: AudioFocusInfo
+                binding:
+                    canonical: android.media.AudioFocusInfo
+                    package: android.media
+                    type: AudioFocusInfo
               direction: in
             - name: wasNotified
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: notifyAudioFocusRequest
           transaction_code_offset: 2
           params:
             - name: afi
               type:
                 name: AudioFocusInfo
+                binding:
+                    canonical: android.media.AudioFocusInfo
+                    package: android.media
+                    type: AudioFocusInfo
               direction: in
             - name: requestResult
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: notifyAudioFocusAbandon
           transaction_code_offset: 3
           params:
             - name: afi
               type:
                 name: AudioFocusInfo
+                binding:
+                    canonical: android.media.AudioFocusInfo
+                    package: android.media
+                    type: AudioFocusInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: notifyMixStateUpdate
           transaction_code_offset: 4
           params:
             - name: regId
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: state
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: notifyVolumeAdjust
           transaction_code_offset: 5
           params:
             - name: adjustment
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: notifyUnregistration
           transaction_code_offset: 6
           return_type:
             name: void
+            binding:
+                canonical: void
 parcelables:
     - name: AudioMix
       java_wire_format:

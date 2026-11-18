@@ -12,12 +12,20 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: IFoo
+            binding:
+                canonical: com.android.test.binder.IFoo
+                package: com.android.test.binder
+                type: IFoo
         - name: isFooGarbageCollected
           transaction_code_offset: 1
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: killProcess
           transaction_code_offset: 2
           oneway: true
           return_type:
             name: void
+            binding:
+                canonical: void

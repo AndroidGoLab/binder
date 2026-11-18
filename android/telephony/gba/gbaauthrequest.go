@@ -1,6 +1,7 @@
 package gba
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -17,6 +18,7 @@ type GbaAuthRequest struct {
 var _ parcel.Parcelable = (*GbaAuthRequest)(nil)
 
 func (s *GbaAuthRequest) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.Token)

@@ -1,7 +1,8 @@
 package telecom
 
 import (
-	ims "github.com/AndroidGoLab/binder/android/telephony/ims"
+	"context"
+	types "github.com/AndroidGoLab/binder/android/telephony/ims/types"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,12 +16,13 @@ type DisconnectCause struct {
 	TelephonyPreciseDisconnectCause int32
 	DisconnectLabel                 *string
 	DisconnectDescription           *string
-	ImsReasonInfo                   *ims.ImsReasonInfo
+	ImsReasonInfo                   *types.ImsReasonInfo
 }
 
 var _ parcel.Parcelable = (*DisconnectCause)(nil)
 
 func (s *DisconnectCause) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.DisconnectCode)
@@ -32,7 +34,7 @@ func (s *DisconnectCause) MarshalParcel(
 	p.WriteInt32(s.TelephonyPreciseDisconnectCause)
 	if s.ImsReasonInfo != nil {
 		p.WriteInt32(1)
-		if _err := s.ImsReasonInfo.MarshalParcel(p); _err != nil {
+		if _err := s.ImsReasonInfo.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {
@@ -85,7 +87,7 @@ func (s *DisconnectCause) UnmarshalParcel(
 			return _err
 		}
 		if _flag != 0 {
-			s.ImsReasonInfo = &ims.ImsReasonInfo{}
+			s.ImsReasonInfo = &types.ImsReasonInfo{}
 			if _err = s.ImsReasonInfo.UnmarshalParcel(p); _err != nil {
 				return _err
 			}

@@ -18,6 +18,8 @@ import (
 	"github.com/AndroidGoLab/binder/cmd/bindercli/output"
 	"github.com/spf13/cobra"
 
+	"github.com/AndroidGoLab/binder/android/accessibilityservice"
+	"github.com/AndroidGoLab/binder/android/accessibilityservice/types"
 	"github.com/AndroidGoLab/binder/android/app"
 	"github.com/AndroidGoLab/binder/android/content"
 	"github.com/AndroidGoLab/binder/android/graphics"
@@ -231,6 +233,7 @@ func newCmdAndroidViewAccessibilityIAccessibilityInteractionConnection() *cobra.
 	cmd.AddCommand(newCmdAndroidViewAccessibilityIAccessibilityInteractionConnection_ClearAccessibilityFocus())
 	cmd.AddCommand(newCmdAndroidViewAccessibilityIAccessibilityInteractionConnection_NotifyOutsideTouch())
 	cmd.AddCommand(newCmdAndroidViewAccessibilityIAccessibilityInteractionConnection_TakeScreenshotOfWindow())
+	cmd.AddCommand(newCmdAndroidViewAccessibilityIAccessibilityInteractionConnection_AttachAccessibilityOverlayToWindow())
 
 	return cmd
 }
@@ -1069,6 +1072,70 @@ func newCmdAndroidViewAccessibilityIAccessibilityInteractionConnection_TakeScree
 	return cmd
 }
 
+func newCmdAndroidViewAccessibilityIAccessibilityInteractionConnection_AttachAccessibilityOverlayToWindow() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "attach-accessibility-overlay-to-window",
+		Short: "Call AttachAccessibilityOverlayToWindow(sc SurfaceControl, interactionId int32, callback IAccessibilityInteractionConnectionCallback)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.view.accessibility.IAccessibilityInteractionConnection")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := accessibility.NewAccessibilityInteractionConnectionProxy(svc)
+
+			var flagSc view.SurfaceControl
+
+			flagInteractionId, err := cmd.Flags().GetInt32("interactionId")
+			if err != nil {
+				return fmt.Errorf("reading flag interactionId: %w", err)
+			}
+
+			flagCallbackName, err := cmd.Flags().GetString("callback")
+			if err != nil {
+				return fmt.Errorf("reading flag callback: %w", err)
+			}
+			flagCallbackBinder, err := conn.GetService(ctx, flagCallbackName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for callback: %w", flagCallbackName, err)
+			}
+			var flagCallback accessibility.IAccessibilityInteractionConnectionCallback = accessibility.NewAccessibilityInteractionConnectionCallbackProxy(flagCallbackBinder)
+
+			err = svcProxy.AttachAccessibilityOverlayToWindow(ctx, flagSc, flagInteractionId, flagCallback)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("interactionId", 0, "interactionId (int32)")
+	_ = cmd.MarkFlagRequired("interactionId")
+	cmd.Flags().String("callback", "", "callback (service name for IAccessibilityInteractionConnectionCallback)")
+	_ = cmd.MarkFlagRequired("callback")
+
+	return cmd
+}
+
 func newCmdAndroidViewAccessibilityIAccessibilityInteractionConnectionCallback() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "android.view.accessibility.IAccessibilityInteractionConnectionCallback",
@@ -1449,6 +1516,8 @@ func newCmdAndroidViewAccessibilityIAccessibilityManager() *cobra.Command {
 	cmd.AddCommand(newCmdAndroidViewAccessibilityIAccessibilityManager_AddAccessibilityInteractionConnection())
 	cmd.AddCommand(newCmdAndroidViewAccessibilityIAccessibilityManager_RemoveAccessibilityInteractionConnection())
 	cmd.AddCommand(newCmdAndroidViewAccessibilityIAccessibilityManager_SetPictureInPictureActionReplacingConnection())
+	cmd.AddCommand(newCmdAndroidViewAccessibilityIAccessibilityManager_RegisterUiTestAutomationService())
+	cmd.AddCommand(newCmdAndroidViewAccessibilityIAccessibilityManager_UnregisterUiTestAutomationService())
 	cmd.AddCommand(newCmdAndroidViewAccessibilityIAccessibilityManager_GetWindowToken())
 	cmd.AddCommand(newCmdAndroidViewAccessibilityIAccessibilityManager_NotifyAccessibilityButtonClicked())
 	cmd.AddCommand(newCmdAndroidViewAccessibilityIAccessibilityManager_NotifyAccessibilityButtonVisibilityChanged())
@@ -1469,6 +1538,7 @@ func newCmdAndroidViewAccessibilityIAccessibilityManager() *cobra.Command {
 	cmd.AddCommand(newCmdAndroidViewAccessibilityIAccessibilityManager_IsSystemAudioCaptioningUiEnabled())
 	cmd.AddCommand(newCmdAndroidViewAccessibilityIAccessibilityManager_SetSystemAudioCaptioningUiEnabled())
 	cmd.AddCommand(newCmdAndroidViewAccessibilityIAccessibilityManager_SetAccessibilityWindowAttributes())
+	cmd.AddCommand(newCmdAndroidViewAccessibilityIAccessibilityManager_RegisterProxyForDisplay())
 	cmd.AddCommand(newCmdAndroidViewAccessibilityIAccessibilityManager_UnregisterProxyForDisplay())
 	cmd.AddCommand(newCmdAndroidViewAccessibilityIAccessibilityManager_InjectInputEventToInputFilter())
 	cmd.AddCommand(newCmdAndroidViewAccessibilityIAccessibilityManager_StartFlashNotificationSequence())
@@ -1476,7 +1546,9 @@ func newCmdAndroidViewAccessibilityIAccessibilityManager() *cobra.Command {
 	cmd.AddCommand(newCmdAndroidViewAccessibilityIAccessibilityManager_StartFlashNotificationEvent())
 	cmd.AddCommand(newCmdAndroidViewAccessibilityIAccessibilityManager_IsAccessibilityTargetAllowed())
 	cmd.AddCommand(newCmdAndroidViewAccessibilityIAccessibilityManager_SendRestrictedDialogIntent())
+	cmd.AddCommand(newCmdAndroidViewAccessibilityIAccessibilityManager_IsAccessibilityServiceWarningRequired())
 	cmd.AddCommand(newCmdAndroidViewAccessibilityIAccessibilityManager_GetWindowTransformationSpec())
+	cmd.AddCommand(newCmdAndroidViewAccessibilityIAccessibilityManager_AttachAccessibilityOverlayToDisplay())
 	cmd.AddCommand(newCmdAndroidViewAccessibilityIAccessibilityManager_NotifyQuickSettingsTilesChanged())
 
 	return cmd
@@ -1964,6 +2036,136 @@ func newCmdAndroidViewAccessibilityIAccessibilityManager_SetPictureInPictureActi
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 	cmd.Flags().String("connection", "", "connection (service name for IAccessibilityInteractionConnection)")
 	_ = cmd.MarkFlagRequired("connection")
+
+	return cmd
+}
+
+func newCmdAndroidViewAccessibilityIAccessibilityManager_RegisterUiTestAutomationService() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "register-ui-test-automation-service",
+		Short: "Call RegisterUiTestAutomationService(owner binder.IBinder, client IAccessibilityServiceClient, info AccessibilityServiceInfo, flags int32)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.view.accessibility.IAccessibilityManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := accessibility.NewAccessibilityManagerProxy(svc)
+
+			flagOwnerName, err := cmd.Flags().GetString("owner")
+			if err != nil {
+				return fmt.Errorf("reading flag owner: %w", err)
+			}
+			flagOwner, err := conn.GetService(ctx, flagOwnerName)
+			if err != nil {
+				return fmt.Errorf("resolving binder %q: %w", flagOwnerName, err)
+			}
+
+			flagClientName, err := cmd.Flags().GetString("client")
+			if err != nil {
+				return fmt.Errorf("reading flag client: %w", err)
+			}
+			flagClientBinder, err := conn.GetService(ctx, flagClientName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for client: %w", flagClientName, err)
+			}
+			var flagClient types.IAccessibilityServiceClient = accessibilityservice.NewAccessibilityServiceClientProxy(flagClientBinder)
+
+			var flagInfo types.AccessibilityServiceInfo
+
+			flagFlags, err := cmd.Flags().GetInt32("flags")
+			if err != nil {
+				return fmt.Errorf("reading flag flags: %w", err)
+			}
+
+			err = svcProxy.RegisterUiTestAutomationService(ctx, flagOwner, flagClient, flagInfo, flagFlags)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("owner", "", "owner (service name)")
+	_ = cmd.MarkFlagRequired("owner")
+	cmd.Flags().String("client", "", "client (service name for IAccessibilityServiceClient)")
+	_ = cmd.MarkFlagRequired("client")
+	cmd.Flags().Int32("flags", 0, "flags (int32)")
+	_ = cmd.MarkFlagRequired("flags")
+
+	return cmd
+}
+
+func newCmdAndroidViewAccessibilityIAccessibilityManager_UnregisterUiTestAutomationService() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "unregister-ui-test-automation-service",
+		Short: "Call UnregisterUiTestAutomationService(client IAccessibilityServiceClient)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.view.accessibility.IAccessibilityManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := accessibility.NewAccessibilityManagerProxy(svc)
+
+			flagClientName, err := cmd.Flags().GetString("client")
+			if err != nil {
+				return fmt.Errorf("reading flag client: %w", err)
+			}
+			flagClientBinder, err := conn.GetService(ctx, flagClientName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for client: %w", flagClientName, err)
+			}
+			var flagClient types.IAccessibilityServiceClient = accessibilityservice.NewAccessibilityServiceClientProxy(flagClientBinder)
+
+			err = svcProxy.UnregisterUiTestAutomationService(ctx, flagClient)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("client", "", "client (service name for IAccessibilityServiceClient)")
+	_ = cmd.MarkFlagRequired("client")
 
 	return cmd
 }
@@ -2979,6 +3181,68 @@ func newCmdAndroidViewAccessibilityIAccessibilityManager_SetAccessibilityWindowA
 	return cmd
 }
 
+func newCmdAndroidViewAccessibilityIAccessibilityManager_RegisterProxyForDisplay() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "register-proxy-for-display",
+		Short: "Call RegisterProxyForDisplay(proxy IAccessibilityServiceClient, displayId int32) -> bool",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.view.accessibility.IAccessibilityManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := accessibility.NewAccessibilityManagerProxy(svc)
+
+			flagProxyName, err := cmd.Flags().GetString("proxy")
+			if err != nil {
+				return fmt.Errorf("reading flag proxy: %w", err)
+			}
+			flagProxyBinder, err := conn.GetService(ctx, flagProxyName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for proxy: %w", flagProxyName, err)
+			}
+			var flagProxy types.IAccessibilityServiceClient = accessibilityservice.NewAccessibilityServiceClientProxy(flagProxyBinder)
+
+			flagDisplayId, err := cmd.Flags().GetInt32("displayId")
+			if err != nil {
+				return fmt.Errorf("reading flag displayId: %w", err)
+			}
+
+			result, err := svcProxy.RegisterProxyForDisplay(ctx, flagProxy, flagDisplayId)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("proxy", "", "proxy (service name for IAccessibilityServiceClient)")
+	_ = cmd.MarkFlagRequired("proxy")
+	cmd.Flags().Int32("displayId", 0, "displayId (int32)")
+	_ = cmd.MarkFlagRequired("displayId")
+
+	return cmd
+}
+
 func newCmdAndroidViewAccessibilityIAccessibilityManager_UnregisterProxyForDisplay() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "unregister-proxy-for-display",
@@ -3370,10 +3634,55 @@ func newCmdAndroidViewAccessibilityIAccessibilityManager_SendRestrictedDialogInt
 	return cmd
 }
 
+func newCmdAndroidViewAccessibilityIAccessibilityManager_IsAccessibilityServiceWarningRequired() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "is-accessibility-service-warning-required",
+		Short: "Call IsAccessibilityServiceWarningRequired(info AccessibilityServiceInfo) -> bool",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.view.accessibility.IAccessibilityManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := accessibility.NewAccessibilityManagerProxy(svc)
+
+			var flagInfo types.AccessibilityServiceInfo
+
+			result, err := svcProxy.IsAccessibilityServiceWarningRequired(ctx, flagInfo)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
 func newCmdAndroidViewAccessibilityIAccessibilityManager_GetWindowTransformationSpec() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "get-window-transformation-spec",
-		Short: "Call GetWindowTransformationSpec(windowId int32) -> WindowTransformationSpec",
+		Short: "Call GetWindowTransformationSpec(windowId int32) -> IAccessibilityManagerWindowTransformationSpec",
 		RunE: func(cmd *cobra.Command, args []string) error {
 			ctx := context.Background()
 
@@ -3416,6 +3725,58 @@ func newCmdAndroidViewAccessibilityIAccessibilityManager_GetWindowTransformation
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 	cmd.Flags().Int32("windowId", 0, "windowId (int32)")
 	_ = cmd.MarkFlagRequired("windowId")
+
+	return cmd
+}
+
+func newCmdAndroidViewAccessibilityIAccessibilityManager_AttachAccessibilityOverlayToDisplay() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "attach-accessibility-overlay-to-display",
+		Short: "Call AttachAccessibilityOverlayToDisplay(displayId int32, surfaceControl SurfaceControl)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.view.accessibility.IAccessibilityManager")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := accessibility.NewAccessibilityManagerProxy(svc)
+
+			flagDisplayId, err := cmd.Flags().GetInt32("displayId")
+			if err != nil {
+				return fmt.Errorf("reading flag displayId: %w", err)
+			}
+
+			var flagSurfaceControl view.SurfaceControl
+
+			err = svcProxy.AttachAccessibilityOverlayToDisplay(ctx, flagDisplayId, flagSurfaceControl)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("displayId", 0, "displayId (int32)")
+	_ = cmd.MarkFlagRequired("displayId")
 
 	return cmd
 }

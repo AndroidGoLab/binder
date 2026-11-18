@@ -1,6 +1,7 @@
 package vehicle
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -16,17 +17,18 @@ type CreateUserRequest struct {
 var _ parcel.Parcelable = (*CreateUserRequest)(nil)
 
 func (s *CreateUserRequest) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(s.RequestId)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.NewUserInfo.MarshalParcel(p); _err != nil {
+	if _err := s.NewUserInfo.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteString16(s.NewUserName)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.UsersInfo.MarshalParcel(p); _err != nil {
+	if _err := s.UsersInfo.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 

@@ -59,6 +59,10 @@ func (p *MediaContainerServiceProxy) CopyPackage(
 ) (int32, error) {
 	var _result int32
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMediaContainerService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaContainerService, MethodIMediaContainerServiceCopyPackage)
@@ -68,7 +72,9 @@ func (p *MediaContainerServiceProxy) CopyPackage(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packagePath)
-		binder.WriteBinderToParcel(ctx, _data, target.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(target), p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -76,7 +82,9 @@ func (p *MediaContainerServiceProxy) CopyPackage(
 			case 0:
 				_data.WriteString16(packagePath)
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, target.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(target), p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -91,6 +99,11 @@ func (p *MediaContainerServiceProxy) CopyPackage(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -100,6 +113,7 @@ func (p *MediaContainerServiceProxy) CopyPackage(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -161,6 +175,7 @@ func (p *MediaContainerServiceProxy) GetMinimalPackageInfo(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -212,6 +227,7 @@ func (p *MediaContainerServiceProxy) GetObbInfo(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -263,6 +279,7 @@ func (p *MediaContainerServiceProxy) CalculateInstalledSize(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -296,20 +313,33 @@ func (s *MediaContainerServiceStub) OnTransaction(
 		}
 		var _arg_target os.IParcelFileDescriptorFactory
 		{
-			_targetHandle, _err := _data.ReadStrongBinder()
+			_targetBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_target = os.NewParcelFileDescriptorFactoryProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _targetHandle))
+			if _targetBinder != nil {
+				_arg_target = os.NewParcelFileDescriptorFactoryProxy(_targetBinder)
+			}
 		}
 		_result, _err := s.Impl.CopyPackage(ctx, _arg_packagePath, _arg_target)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIMediaContainerServiceGetMinimalPackageInfo:
 		_arg_packagePath, _err := _data.ReadString16()
@@ -332,7 +362,7 @@ func (s *MediaContainerServiceStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -349,7 +379,7 @@ func (s *MediaContainerServiceStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil

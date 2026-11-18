@@ -1,6 +1,7 @@
 package view
 
 import (
+	"context"
 	types "github.com/AndroidGoLab/binder/android/hardware/input/types"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -42,9 +43,10 @@ type InputDevice struct {
 var _ parcel.Parcelable = (*InputDevice)(nil)
 
 func (s *InputDevice) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
-	if _err := s.KeyCharacterMap.MarshalParcel(p); _err != nil {
+	if _err := s.KeyCharacterMap.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(s.Id)
@@ -65,7 +67,7 @@ func (s *InputDevice) MarshalParcel(
 	p.WriteBool(s.HasButtonUnderPad)
 	p.WriteBool(s.HasSensor)
 	p.WriteBool(s.HasBattery)
-	if _err := s.HostUsiVersion.MarshalParcel(p); _err != nil {
+	if _err := s.HostUsiVersion.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(s.AssociatedDisplayId)

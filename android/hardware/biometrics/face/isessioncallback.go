@@ -190,7 +190,7 @@ func (p *SessionCallbackProxy) OnAuthenticationFrame(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := frame.MarshalParcel(_data); _err != nil {
+		if _err := frame.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -199,7 +199,7 @@ func (p *SessionCallbackProxy) OnAuthenticationFrame(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := frame.MarshalParcel(_data); _err != nil {
+				if _err := frame.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -237,7 +237,7 @@ func (p *SessionCallbackProxy) OnEnrollmentFrame(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := frame.MarshalParcel(_data); _err != nil {
+		if _err := frame.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -246,7 +246,7 @@ func (p *SessionCallbackProxy) OnEnrollmentFrame(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := frame.MarshalParcel(_data); _err != nil {
+				if _err := frame.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -379,7 +379,7 @@ func (p *SessionCallbackProxy) OnAuthenticationSucceeded(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(enrollmentId)
 		_data.WriteInt32(1)
-		if _err := hat.MarshalParcel(_data); _err != nil {
+		if _err := hat.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -390,7 +390,7 @@ func (p *SessionCallbackProxy) OnAuthenticationSucceeded(
 				_data.WriteInt32(enrollmentId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := hat.MarshalParcel(_data); _err != nil {
+				if _err := hat.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}

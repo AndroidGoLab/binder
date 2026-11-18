@@ -34,33 +34,51 @@ func NewJavaExtractor() *JavaExtractor {
 	}
 }
 
-// ExtractSpecs parses a Java source file and returns ParcelableSpecs
-// for each class that contains a writeToParcel method.
-// Reuses the internal lexer/parser for DFA cache efficiency.
-func (e *JavaExtractor) ExtractSpecs(
-	javaSrc string,
-	packageName string,
-) []ParcelableSpec {
+// JavaLayout is an extracted layout together with source evidence of omissions.
+//
+// Example: an unrecognized method call makes only its own layout uncertain.
+type JavaLayout struct {
+	ParcelableSpec
+	Notes []string
+}
+
+// ExtractSpecs parses parcelable layouts using the package declared in Java.
+//
+// Example: a class under framework/src belongs to its declared package.
+func (e *JavaExtractor) ExtractSpecs(javaSrc string) []ParcelableSpec {
+	layouts := e.ExtractSpecsWithNotes(javaSrc)
+	result := make([]ParcelableSpec, 0, len(layouts))
+	for _, layout := range layouts {
+		result = append(result, layout.ParcelableSpec)
+	}
+	return result
+}
+
+// ExtractSpecsWithNotes preserves diagnostics separately from projected fields.
+//
+// Example: a delegated write can be flagged without changing the projected YAML.
+func (e *JavaExtractor) ExtractSpecsWithNotes(javaSrc string) []JavaLayout {
 	input := antlr.NewInputStream(javaSrc)
 	e.lexer.SetInputStream(input)
 	e.stream.SetTokenSource(e.lexer)
 	e.parser.SetTokenStream(e.stream)
 
 	tree := e.parser.CompilationUnit()
+	declaration := tree.PackageDeclaration()
+	if declaration == nil || declaration.QualifiedName() == nil {
+		return nil
+	}
 
-	listener := newParcelableListener(packageName)
+	listener := newParcelableListener(declaration.QualifiedName().GetText())
 	antlr.ParseTreeWalkerDefault.Walk(listener, tree)
-
-	return listener.specs
+	return listener.layouts
 }
 
-// ExtractSpecs is a convenience function that creates a one-shot extractor.
-// For batch processing, use NewJavaExtractor() and call its ExtractSpecs method.
-func ExtractSpecs(
-	javaSrc string,
-	packageName string,
-) []ParcelableSpec {
-	return NewJavaExtractor().ExtractSpecs(javaSrc, packageName)
+// ExtractSpecs is a convenience function for one-shot extraction.
+//
+// Example: inspect the declared layouts in one Java source file.
+func ExtractSpecs(javaSrc string) []ParcelableSpec {
+	return NewJavaExtractor().ExtractSpecs(javaSrc)
 }
 
 // javaWriteMethodToSpecType maps Java Parcel write method names
@@ -75,6 +93,7 @@ var javaWriteMethodToSpecType = map[string]string{
 	"writeDouble":            "float64",
 	"writeBoolean":           "bool",
 	"writeBundle":            "bundle",
+	// TODO: distinguish class-named writeParcelable framing from writeTypedObject.
 	"writeParcelable":        "typed_object",
 	"writeTypedObject":       "typed_object",
 	"writeByte":              "int32",

@@ -1,6 +1,7 @@
 package inputmethod
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -16,18 +17,15 @@ type IInputMethodInitParams struct {
 var _ parcel.Parcelable = (*IInputMethodInitParams)(nil)
 
 func (s *IInputMethodInitParams) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
-	if s.Token == nil {
-		p.WriteNullStrongBinder()
-	} else {
-		p.WriteStrongBinder(s.Token.Handle())
+	if _err := binder.WriteBinderToParcel(ctx, p, s.Token, nil); _err != nil {
+		return _err
 	}
-	if s.PrivilegedOperations == nil {
-		p.WriteNullStrongBinder()
-	} else {
-		p.WriteStrongBinder(s.PrivilegedOperations.AsBinder().Handle())
+	if _err := binder.WriteBinderToParcel(ctx, p, binder.InterfaceBinder(s.PrivilegedOperations), nil); _err != nil {
+		return _err
 	}
 	p.WriteInt32(s.NavigationBarFlags)
 
@@ -48,24 +46,25 @@ func (s *IInputMethodInitParams) UnmarshalParcel(
 		return nil
 	}
 
-	_tokenHandle, _err := p.ReadStrongBinder()
+	_tokenBinder, _err := binder.ReadBinderFromParcel(p, nil, binder.CallerIdentity{})
 	if _err != nil {
 		return _err
 	}
-	if _tokenHandle != 0 {
-		s.Token = binder.NewProxyBinder(nil, binder.CallerIdentity{}, _tokenHandle)
-	}
+	s.Token = _tokenBinder
 
 	if p.Position() >= _endPos {
 		parcel.SkipToParcelableEnd(p, _endPos)
 		return nil
 	}
 
-	_privilegedOperationsHandle, _err := p.ReadStrongBinder()
+	_privilegedOperationsBinder, _err := binder.ReadBinderFromParcel(p, nil, binder.CallerIdentity{})
 	if _err != nil {
 		return _err
 	}
-	s.PrivilegedOperations = NewInputMethodPrivilegedOperationsProxy(binder.NewProxyBinder(nil, binder.CallerIdentity{}, _privilegedOperationsHandle))
+	s.PrivilegedOperations = nil
+	if _privilegedOperationsBinder != nil {
+		s.PrivilegedOperations = NewInputMethodPrivilegedOperationsProxy(_privilegedOperationsBinder)
+	}
 
 	if p.Position() >= _endPos {
 		parcel.SkipToParcelableEnd(p, _endPos)

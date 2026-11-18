@@ -1,6 +1,7 @@
 package permission
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -16,6 +17,7 @@ type AdminPermissionControlParams struct {
 var _ parcel.Parcelable = (*AdminPermissionControlParams)(nil)
 
 func (s *AdminPermissionControlParams) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteString16(s.GranteePackageName)

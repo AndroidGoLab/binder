@@ -10,83 +10,141 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: VehiclePropConfigs
+            binding:
+                canonical: android.hardware.automotive.vehicle.VehiclePropConfigs
+                package: android.hardware.automotive.vehicle
+                type: VehiclePropConfigs
         - name: getPropConfigs
           transaction_code_offset: 1
           params:
             - name: props
               type:
                 name: int
+                binding:
+                    canonical: int
                 is_array: true
               direction: in
           return_type:
             name: VehiclePropConfigs
+            binding:
+                canonical: android.hardware.automotive.vehicle.VehiclePropConfigs
+                package: android.hardware.automotive.vehicle
+                type: VehiclePropConfigs
         - name: getValues
           transaction_code_offset: 2
           params:
             - name: callback
               type:
                 name: IVehicleCallback
+                binding:
+                    canonical: android.hardware.automotive.vehicle.IVehicleCallback
+                    package: android.hardware.automotive.vehicle
+                    type: IVehicleCallback
             - name: requests
               type:
                 name: GetValueRequests
+                binding:
+                    canonical: android.hardware.automotive.vehicle.GetValueRequests
+                    package: android.hardware.automotive.vehicle
+                    type: GetValueRequests
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setValues
           transaction_code_offset: 3
           params:
             - name: callback
               type:
                 name: IVehicleCallback
+                binding:
+                    canonical: android.hardware.automotive.vehicle.IVehicleCallback
+                    package: android.hardware.automotive.vehicle
+                    type: IVehicleCallback
             - name: requests
               type:
                 name: SetValueRequests
+                binding:
+                    canonical: android.hardware.automotive.vehicle.SetValueRequests
+                    package: android.hardware.automotive.vehicle
+                    type: SetValueRequests
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: subscribe
           transaction_code_offset: 4
           params:
             - name: callback
               type:
                 name: IVehicleCallback
+                binding:
+                    canonical: android.hardware.automotive.vehicle.IVehicleCallback
+                    package: android.hardware.automotive.vehicle
+                    type: IVehicleCallback
               direction: in
             - name: options
               type:
                 name: SubscribeOptions
+                binding:
+                    canonical: android.hardware.automotive.vehicle.SubscribeOptions
+                    package: android.hardware.automotive.vehicle
+                    type: SubscribeOptions
                 is_array: true
               direction: in
             - name: maxSharedMemoryFileCount
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: unsubscribe
           transaction_code_offset: 5
           params:
             - name: callback
               type:
                 name: IVehicleCallback
+                binding:
+                    canonical: android.hardware.automotive.vehicle.IVehicleCallback
+                    package: android.hardware.automotive.vehicle
+                    type: IVehicleCallback
               direction: in
             - name: propIds
               type:
                 name: int
+                binding:
+                    canonical: int
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: returnSharedMemory
           transaction_code_offset: 6
           params:
             - name: callback
               type:
                 name: IVehicleCallback
+                binding:
+                    canonical: android.hardware.automotive.vehicle.IVehicleCallback
+                    package: android.hardware.automotive.vehicle
+                    type: IVehicleCallback
               direction: in
             - name: sharedMemoryId
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: void
+            binding:
+                canonical: void
       constants:
         - name: INVALID_MEMORY_ID
           type: long
@@ -106,9 +164,15 @@ interfaces:
             - name: responses
               type:
                 name: GetValueResults
+                binding:
+                    canonical: android.hardware.automotive.vehicle.GetValueResults
+                    package: android.hardware.automotive.vehicle
+                    type: GetValueResults
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onSetValues
           transaction_code_offset: 1
           oneway: true
@@ -116,9 +180,15 @@ interfaces:
             - name: responses
               type:
                 name: SetValueResults
+                binding:
+                    canonical: android.hardware.automotive.vehicle.SetValueResults
+                    package: android.hardware.automotive.vehicle
+                    type: SetValueResults
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onPropertyEvent
           transaction_code_offset: 2
           oneway: true
@@ -126,12 +196,20 @@ interfaces:
             - name: propValues
               type:
                 name: VehiclePropValues
+                binding:
+                    canonical: android.hardware.automotive.vehicle.VehiclePropValues
+                    package: android.hardware.automotive.vehicle
+                    type: VehiclePropValues
               direction: in
             - name: sharedMemoryFileCount
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onPropertySetError
           transaction_code_offset: 3
           oneway: true
@@ -139,9 +217,15 @@ interfaces:
             - name: errors
               type:
                 name: VehiclePropErrors
+                binding:
+                    canonical: android.hardware.automotive.vehicle.VehiclePropErrors
+                    package: android.hardware.automotive.vehicle
+                    type: VehiclePropErrors
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
 parcelables:
@@ -150,17 +234,29 @@ parcelables:
         - name: requestId
           type:
             name: int
+            binding:
+                canonical: int
         - name: newUserInfo
           type:
             name: UserInfo
+            binding:
+                canonical: android.hardware.automotive.vehicle.UserInfo
+                package: android.hardware.automotive.vehicle
+                type: UserInfo
         - name: newUserName
           type:
             name: String
+            binding:
+                canonical: String
           annotations:
             - utf8InCpp
         - name: usersInfo
           type:
             name: UsersInfo
+            binding:
+                canonical: android.hardware.automotive.vehicle.UsersInfo
+                package: android.hardware.automotive.vehicle
+                type: UsersInfo
       annotations:
         - VintfStability
         - JavaDerive
@@ -169,13 +265,21 @@ parcelables:
         - name: requestId
           type:
             name: int
+            binding:
+                canonical: int
         - name: status
           type:
             name: CreateUserStatus
+            binding:
+                canonical: android.hardware.automotive.vehicle.CreateUserStatus
+                package: android.hardware.automotive.vehicle
+                type: CreateUserStatus
           default_value: CreateUserStatus.SUCCESS
         - name: errorMessage
           type:
             name: String
+            binding:
+                canonical: String
           annotations:
             - utf8InCpp
       annotations:
@@ -186,9 +290,15 @@ parcelables:
         - name: requestId
           type:
             name: long
+            binding:
+                canonical: long
         - name: prop
           type:
             name: VehiclePropValue
+            binding:
+                canonical: android.hardware.automotive.vehicle.VehiclePropValue
+                package: android.hardware.automotive.vehicle
+                type: VehiclePropValue
       annotations:
         - VintfStability
         - JavaDerive
@@ -197,10 +307,16 @@ parcelables:
         - name: payloads
           type:
             name: GetValueRequest
+            binding:
+                canonical: android.hardware.automotive.vehicle.GetValueRequest
+                package: android.hardware.automotive.vehicle
+                type: GetValueRequest
             is_array: true
         - name: sharedMemoryFd
           type:
             name: ParcelFileDescriptor
+            binding:
+                canonical: ParcelFileDescriptor
           annotations:
             - nullable
       annotations:
@@ -211,13 +327,23 @@ parcelables:
         - name: requestId
           type:
             name: long
+            binding:
+                canonical: long
         - name: status
           type:
             name: StatusCode
+            binding:
+                canonical: android.hardware.automotive.vehicle.StatusCode
+                package: android.hardware.automotive.vehicle
+                type: StatusCode
           default_value: StatusCode.OK
         - name: prop
           type:
             name: VehiclePropValue
+            binding:
+                canonical: android.hardware.automotive.vehicle.VehiclePropValue
+                package: android.hardware.automotive.vehicle
+                type: VehiclePropValue
           annotations:
             - nullable
       annotations:
@@ -228,10 +354,16 @@ parcelables:
         - name: payloads
           type:
             name: GetValueResult
+            binding:
+                canonical: android.hardware.automotive.vehicle.GetValueResult
+                package: android.hardware.automotive.vehicle
+                type: GetValueResult
             is_array: true
         - name: sharedMemoryFd
           type:
             name: ParcelFileDescriptor
+            binding:
+                canonical: ParcelFileDescriptor
           annotations:
             - nullable
       annotations:
@@ -242,13 +374,23 @@ parcelables:
         - name: requestId
           type:
             name: int
+            binding:
+                canonical: int
         - name: requestType
           type:
             name: InitialUserInfoRequestType
+            binding:
+                canonical: android.hardware.automotive.vehicle.InitialUserInfoRequestType
+                package: android.hardware.automotive.vehicle
+                type: InitialUserInfoRequestType
           default_value: InitialUserInfoRequestType.UNKNOWN
         - name: usersInfo
           type:
             name: UsersInfo
+            binding:
+                canonical: android.hardware.automotive.vehicle.UsersInfo
+                package: android.hardware.automotive.vehicle
+                type: UsersInfo
       annotations:
         - VintfStability
         - JavaDerive
@@ -257,21 +399,35 @@ parcelables:
         - name: requestId
           type:
             name: int
+            binding:
+                canonical: int
         - name: action
           type:
             name: InitialUserInfoResponseAction
+            binding:
+                canonical: android.hardware.automotive.vehicle.InitialUserInfoResponseAction
+                package: android.hardware.automotive.vehicle
+                type: InitialUserInfoResponseAction
           default_value: InitialUserInfoResponseAction.DEFAULT
         - name: userToSwitchOrCreate
           type:
             name: UserInfo
+            binding:
+                canonical: android.hardware.automotive.vehicle.UserInfo
+                package: android.hardware.automotive.vehicle
+                type: UserInfo
         - name: userLocales
           type:
             name: String
+            binding:
+                canonical: String
           annotations:
             - utf8InCpp
         - name: userNameToCreate
           type:
             name: String
+            binding:
+                canonical: String
           annotations:
             - utf8InCpp
       annotations:
@@ -282,23 +438,33 @@ parcelables:
         - name: int32Values
           type:
             name: int
+            binding:
+                canonical: int
             is_array: true
           default_value: '{}'
         - name: floatValues
           type:
             name: float
+            binding:
+                canonical: float
             is_array: true
         - name: int64Values
           type:
             name: long
+            binding:
+                canonical: long
             is_array: true
         - name: byteValues
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: stringValue
           type:
             name: String
+            binding:
+                canonical: String
           annotations:
             - utf8InCpp
       annotations:
@@ -309,12 +475,22 @@ parcelables:
         - name: requestId
           type:
             name: int
+            binding:
+                canonical: int
         - name: removedUserInfo
           type:
             name: UserInfo
+            binding:
+                canonical: android.hardware.automotive.vehicle.UserInfo
+                package: android.hardware.automotive.vehicle
+                type: UserInfo
         - name: usersInfo
           type:
             name: UsersInfo
+            binding:
+                canonical: android.hardware.automotive.vehicle.UsersInfo
+                package: android.hardware.automotive.vehicle
+                type: UsersInfo
       annotations:
         - VintfStability
         - JavaDerive
@@ -323,9 +499,15 @@ parcelables:
         - name: requestId
           type:
             name: long
+            binding:
+                canonical: long
         - name: value
           type:
             name: VehiclePropValue
+            binding:
+                canonical: android.hardware.automotive.vehicle.VehiclePropValue
+                package: android.hardware.automotive.vehicle
+                type: VehiclePropValue
       annotations:
         - VintfStability
         - JavaDerive
@@ -334,10 +516,16 @@ parcelables:
         - name: payloads
           type:
             name: SetValueRequest
+            binding:
+                canonical: android.hardware.automotive.vehicle.SetValueRequest
+                package: android.hardware.automotive.vehicle
+                type: SetValueRequest
             is_array: true
         - name: sharedMemoryFd
           type:
             name: ParcelFileDescriptor
+            binding:
+                canonical: ParcelFileDescriptor
           annotations:
             - nullable
       annotations:
@@ -348,9 +536,15 @@ parcelables:
         - name: requestId
           type:
             name: long
+            binding:
+                canonical: long
         - name: status
           type:
             name: StatusCode
+            binding:
+                canonical: android.hardware.automotive.vehicle.StatusCode
+                package: android.hardware.automotive.vehicle
+                type: StatusCode
           default_value: StatusCode.OK
       annotations:
         - VintfStability
@@ -360,10 +554,16 @@ parcelables:
         - name: payloads
           type:
             name: SetValueResult
+            binding:
+                canonical: android.hardware.automotive.vehicle.SetValueResult
+                package: android.hardware.automotive.vehicle
+                type: SetValueResult
             is_array: true
         - name: sharedMemoryFd
           type:
             name: ParcelFileDescriptor
+            binding:
+                canonical: ParcelFileDescriptor
           annotations:
             - nullable
       annotations:
@@ -374,20 +574,30 @@ parcelables:
         - name: propId
           type:
             name: int
+            binding:
+                canonical: int
         - name: areaIds
           type:
             name: int
+            binding:
+                canonical: int
             is_array: true
         - name: sampleRate
           type:
             name: float
+            binding:
+                canonical: float
         - name: resolution
           type:
             name: float
+            binding:
+                canonical: float
           default_value: 0.0f
         - name: enableVariableUpdateRate
           type:
             name: boolean
+            binding:
+                canonical: boolean
       annotations:
         - VintfStability
         - JavaDerive
@@ -396,16 +606,30 @@ parcelables:
         - name: requestId
           type:
             name: int
+            binding:
+                canonical: int
         - name: messageType
           type:
             name: SwitchUserMessageType
+            binding:
+                canonical: android.hardware.automotive.vehicle.SwitchUserMessageType
+                package: android.hardware.automotive.vehicle
+                type: SwitchUserMessageType
           default_value: SwitchUserMessageType.UNKNOWN
         - name: targetUser
           type:
             name: UserInfo
+            binding:
+                canonical: android.hardware.automotive.vehicle.UserInfo
+                package: android.hardware.automotive.vehicle
+                type: UserInfo
         - name: usersInfo
           type:
             name: UsersInfo
+            binding:
+                canonical: android.hardware.automotive.vehicle.UsersInfo
+                package: android.hardware.automotive.vehicle
+                type: UsersInfo
       annotations:
         - VintfStability
         - JavaDerive
@@ -414,17 +638,29 @@ parcelables:
         - name: requestId
           type:
             name: int
+            binding:
+                canonical: int
         - name: messageType
           type:
             name: SwitchUserMessageType
+            binding:
+                canonical: android.hardware.automotive.vehicle.SwitchUserMessageType
+                package: android.hardware.automotive.vehicle
+                type: SwitchUserMessageType
           default_value: SwitchUserMessageType.UNKNOWN
         - name: status
           type:
             name: SwitchUserStatus
+            binding:
+                canonical: android.hardware.automotive.vehicle.SwitchUserStatus
+                package: android.hardware.automotive.vehicle
+                type: SwitchUserStatus
           default_value: SwitchUserStatus.SUCCESS
         - name: errorMessage
           type:
             name: String
+            binding:
+                canonical: String
           annotations:
             - utf8InCpp
       annotations:
@@ -435,10 +671,18 @@ parcelables:
         - name: type
           type:
             name: UserIdentificationAssociationType
+            binding:
+                canonical: android.hardware.automotive.vehicle.UserIdentificationAssociationType
+                package: android.hardware.automotive.vehicle
+                type: UserIdentificationAssociationType
           default_value: UserIdentificationAssociationType.INVALID
         - name: value
           type:
             name: UserIdentificationAssociationValue
+            binding:
+                canonical: android.hardware.automotive.vehicle.UserIdentificationAssociationValue
+                package: android.hardware.automotive.vehicle
+                type: UserIdentificationAssociationValue
           default_value: UserIdentificationAssociationValue.UNKNOWN
       annotations:
         - VintfStability
@@ -448,15 +692,27 @@ parcelables:
         - name: requestId
           type:
             name: int
+            binding:
+                canonical: int
         - name: userInfo
           type:
             name: UserInfo
+            binding:
+                canonical: android.hardware.automotive.vehicle.UserInfo
+                package: android.hardware.automotive.vehicle
+                type: UserInfo
         - name: numberAssociationTypes
           type:
             name: int
+            binding:
+                canonical: int
         - name: associationTypes
           type:
             name: UserIdentificationAssociationType
+            binding:
+                canonical: android.hardware.automotive.vehicle.UserIdentificationAssociationType
+                package: android.hardware.automotive.vehicle
+                type: UserIdentificationAssociationType
             is_array: true
       annotations:
         - VintfStability
@@ -466,16 +722,26 @@ parcelables:
         - name: requestId
           type:
             name: int
+            binding:
+                canonical: int
         - name: numberAssociation
           type:
             name: int
+            binding:
+                canonical: int
         - name: associations
           type:
             name: UserIdentificationAssociation
+            binding:
+                canonical: android.hardware.automotive.vehicle.UserIdentificationAssociation
+                package: android.hardware.automotive.vehicle
+                type: UserIdentificationAssociation
             is_array: true
         - name: errorMessage
           type:
             name: String
+            binding:
+                canonical: String
           annotations:
             - utf8InCpp
       annotations:
@@ -486,10 +752,18 @@ parcelables:
         - name: type
           type:
             name: UserIdentificationAssociationType
+            binding:
+                canonical: android.hardware.automotive.vehicle.UserIdentificationAssociationType
+                package: android.hardware.automotive.vehicle
+                type: UserIdentificationAssociationType
           default_value: UserIdentificationAssociationType.INVALID
         - name: value
           type:
             name: UserIdentificationAssociationSetValue
+            binding:
+                canonical: android.hardware.automotive.vehicle.UserIdentificationAssociationSetValue
+                package: android.hardware.automotive.vehicle
+                type: UserIdentificationAssociationSetValue
           default_value: UserIdentificationAssociationSetValue.INVALID
       annotations:
         - VintfStability
@@ -499,15 +773,27 @@ parcelables:
         - name: requestId
           type:
             name: int
+            binding:
+                canonical: int
         - name: userInfo
           type:
             name: UserInfo
+            binding:
+                canonical: android.hardware.automotive.vehicle.UserInfo
+                package: android.hardware.automotive.vehicle
+                type: UserInfo
         - name: numberAssociations
           type:
             name: int
+            binding:
+                canonical: int
         - name: associations
           type:
             name: UserIdentificationSetAssociation
+            binding:
+                canonical: android.hardware.automotive.vehicle.UserIdentificationSetAssociation
+                package: android.hardware.automotive.vehicle
+                type: UserIdentificationSetAssociation
             is_array: true
       annotations:
         - VintfStability
@@ -517,10 +803,14 @@ parcelables:
         - name: userId
           type:
             name: int
+            binding:
+                canonical: int
           default_value: "0"
         - name: flags
           type:
             name: int
+            binding:
+                canonical: int
       constants:
         - name: USER_FLAG_SYSTEM
           type: int
@@ -548,12 +838,22 @@ parcelables:
         - name: currentUser
           type:
             name: UserInfo
+            binding:
+                canonical: android.hardware.automotive.vehicle.UserInfo
+                package: android.hardware.automotive.vehicle
+                type: UserInfo
         - name: numberUsers
           type:
             name: int
+            binding:
+                canonical: int
         - name: existingUsers
           type:
             name: UserInfo
+            binding:
+                canonical: android.hardware.automotive.vehicle.UserInfo
+                package: android.hardware.automotive.vehicle
+                type: UserInfo
             is_array: true
       annotations:
         - VintfStability
@@ -563,37 +863,59 @@ parcelables:
         - name: areaId
           type:
             name: int
+            binding:
+                canonical: int
         - name: minInt32Value
           type:
             name: int
+            binding:
+                canonical: int
         - name: maxInt32Value
           type:
             name: int
+            binding:
+                canonical: int
         - name: minInt64Value
           type:
             name: long
+            binding:
+                canonical: long
         - name: maxInt64Value
           type:
             name: long
+            binding:
+                canonical: long
         - name: minFloatValue
           type:
             name: float
+            binding:
+                canonical: float
         - name: maxFloatValue
           type:
             name: float
+            binding:
+                canonical: float
         - name: supportedEnumValues
           type:
             name: long
+            binding:
+                canonical: long
             is_array: true
           annotations:
             - nullable
         - name: access
           type:
             name: VehiclePropertyAccess
+            binding:
+                canonical: android.hardware.automotive.vehicle.VehiclePropertyAccess
+                package: android.hardware.automotive.vehicle
+                type: VehiclePropertyAccess
           default_value: VehiclePropertyAccess.NONE
         - name: supportVariableUpdateRate
           type:
             name: boolean
+            binding:
+                canonical: boolean
       annotations:
         - VintfStability
         - JavaDerive
@@ -602,33 +924,55 @@ parcelables:
         - name: prop
           type:
             name: int
+            binding:
+                canonical: int
         - name: access
           type:
             name: VehiclePropertyAccess
+            binding:
+                canonical: android.hardware.automotive.vehicle.VehiclePropertyAccess
+                package: android.hardware.automotive.vehicle
+                type: VehiclePropertyAccess
           default_value: VehiclePropertyAccess.NONE
         - name: changeMode
           type:
             name: VehiclePropertyChangeMode
+            binding:
+                canonical: android.hardware.automotive.vehicle.VehiclePropertyChangeMode
+                package: android.hardware.automotive.vehicle
+                type: VehiclePropertyChangeMode
           default_value: VehiclePropertyChangeMode.STATIC
         - name: areaConfigs
           type:
             name: VehicleAreaConfig
+            binding:
+                canonical: android.hardware.automotive.vehicle.VehicleAreaConfig
+                package: android.hardware.automotive.vehicle
+                type: VehicleAreaConfig
             is_array: true
         - name: configArray
           type:
             name: int
+            binding:
+                canonical: int
             is_array: true
         - name: configString
           type:
             name: String
+            binding:
+                canonical: String
           annotations:
             - utf8InCpp
         - name: minSampleRate
           type:
             name: float
+            binding:
+                canonical: float
         - name: maxSampleRate
           type:
             name: float
+            binding:
+                canonical: float
       annotations:
         - VintfStability
         - JavaDerive
@@ -637,10 +981,16 @@ parcelables:
         - name: payloads
           type:
             name: VehiclePropConfig
+            binding:
+                canonical: android.hardware.automotive.vehicle.VehiclePropConfig
+                package: android.hardware.automotive.vehicle
+                type: VehiclePropConfig
             is_array: true
         - name: sharedMemoryFd
           type:
             name: ParcelFileDescriptor
+            binding:
+                canonical: ParcelFileDescriptor
           annotations:
             - nullable
       annotations:
@@ -651,12 +1001,20 @@ parcelables:
         - name: propId
           type:
             name: int
+            binding:
+                canonical: int
         - name: areaId
           type:
             name: int
+            binding:
+                canonical: int
         - name: errorCode
           type:
             name: StatusCode
+            binding:
+                canonical: android.hardware.automotive.vehicle.StatusCode
+                package: android.hardware.automotive.vehicle
+                type: StatusCode
           default_value: StatusCode.OK
       annotations:
         - VintfStability
@@ -666,10 +1024,16 @@ parcelables:
         - name: payloads
           type:
             name: VehiclePropError
+            binding:
+                canonical: android.hardware.automotive.vehicle.VehiclePropError
+                package: android.hardware.automotive.vehicle
+                type: VehiclePropError
             is_array: true
         - name: sharedMemoryFd
           type:
             name: ParcelFileDescriptor
+            binding:
+                canonical: ParcelFileDescriptor
           annotations:
             - nullable
       annotations:
@@ -680,19 +1044,33 @@ parcelables:
         - name: timestamp
           type:
             name: long
+            binding:
+                canonical: long
         - name: areaId
           type:
             name: int
+            binding:
+                canonical: int
         - name: prop
           type:
             name: int
+            binding:
+                canonical: int
         - name: status
           type:
             name: VehiclePropertyStatus
+            binding:
+                canonical: android.hardware.automotive.vehicle.VehiclePropertyStatus
+                package: android.hardware.automotive.vehicle
+                type: VehiclePropertyStatus
           default_value: VehiclePropertyStatus.AVAILABLE
         - name: value
           type:
             name: RawPropValues
+            binding:
+                canonical: android.hardware.automotive.vehicle.RawPropValues
+                package: android.hardware.automotive.vehicle
+                type: RawPropValues
       annotations:
         - VintfStability
         - JavaDerive
@@ -701,13 +1079,21 @@ parcelables:
         - name: payloads
           type:
             name: VehiclePropValue
+            binding:
+                canonical: android.hardware.automotive.vehicle.VehiclePropValue
+                package: android.hardware.automotive.vehicle
+                type: VehiclePropValue
             is_array: true
         - name: sharedMemoryId
           type:
             name: long
+            binding:
+                canonical: long
         - name: sharedMemoryFd
           type:
             name: ParcelFileDescriptor
+            binding:
+                canonical: ParcelFileDescriptor
           annotations:
             - nullable
       annotations:

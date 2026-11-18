@@ -72,7 +72,7 @@ func (p *SearchManagerProxy) GetSearchableInfo(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := launchActivity.MarshalParcel(_data); _err != nil {
+		if _err := launchActivity.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -81,7 +81,7 @@ func (p *SearchManagerProxy) GetSearchableInfo(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := launchActivity.MarshalParcel(_data); _err != nil {
+				if _err := launchActivity.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -112,6 +112,7 @@ func (p *SearchManagerProxy) GetSearchableInfo(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -160,6 +161,7 @@ func (p *SearchManagerProxy) GetSearchablesInGlobalSearch(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -168,6 +170,10 @@ func (p *SearchManagerProxy) GetGlobalSearchActivities(
 ) ([]types.ResolveInfo, error) {
 	var _result []types.ResolveInfo
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISearchManager)
 
@@ -181,6 +187,11 @@ func (p *SearchManagerProxy) GetGlobalSearchActivities(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -208,6 +219,7 @@ func (p *SearchManagerProxy) GetGlobalSearchActivities(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -243,6 +255,7 @@ func (p *SearchManagerProxy) GetGlobalSearchActivity(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -278,6 +291,7 @@ func (p *SearchManagerProxy) GetWebSearchActivity(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -297,7 +311,7 @@ func (p *SearchManagerProxy) LaunchAssist(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt32(1)
-		if _err := args.MarshalParcel(_data); _err != nil {
+		if _err := args.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -308,7 +322,7 @@ func (p *SearchManagerProxy) LaunchAssist(
 				_data.WriteInt32(_identity.UserID)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := args.MarshalParcel(_data); _err != nil {
+				if _err := args.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -377,7 +391,7 @@ func (s *SearchManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -395,7 +409,7 @@ func (s *SearchManagerStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -404,8 +418,18 @@ func (s *SearchManagerStub) OnTransaction(
 	case TransactionISearchManagerGetGlobalSearchActivities:
 		_result, _err := s.Impl.GetGlobalSearchActivities(ctx)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
@@ -415,11 +439,12 @@ func (s *SearchManagerStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionISearchManagerGetGlobalSearchActivity:
 		_result, _err := s.Impl.GetGlobalSearchActivity(ctx)
@@ -430,7 +455,7 @@ func (s *SearchManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -443,7 +468,7 @@ func (s *SearchManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil

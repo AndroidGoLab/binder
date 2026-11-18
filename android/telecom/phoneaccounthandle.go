@@ -1,8 +1,9 @@
 package telecom
 
 import (
-	content "github.com/AndroidGoLab/binder/android/content"
-	os "github.com/AndroidGoLab/binder/android/os"
+	"context"
+	types "github.com/AndroidGoLab/binder/android/content/types"
+	osTypes "github.com/AndroidGoLab/binder/android/os/types"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -10,20 +11,21 @@ import (
 
 type PhoneAccountHandle struct {
 	Id            string
-	ComponentName content.ComponentName
-	UserHandle    os.UserHandle
+	ComponentName types.ComponentName
+	UserHandle    osTypes.UserHandle
 }
 
 var _ parcel.Parcelable = (*PhoneAccountHandle)(nil)
 
 func (s *PhoneAccountHandle) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
-	if _err := s.ComponentName.MarshalParcel(p); _err != nil {
+	if _err := s.ComponentName.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteString16(s.Id)
-	if _err := s.UserHandle.MarshalParcel(p); _err != nil {
+	if _err := s.UserHandle.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	return nil

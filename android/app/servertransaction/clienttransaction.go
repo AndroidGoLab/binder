@@ -1,6 +1,7 @@
 package servertransaction
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -13,6 +14,7 @@ type ClientTransaction struct {
 var _ parcel.Parcelable = (*ClientTransaction)(nil)
 
 func (s *ClientTransaction) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteBool(s.WriteTransactionItems)

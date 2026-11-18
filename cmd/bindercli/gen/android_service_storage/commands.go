@@ -16,6 +16,7 @@ import (
 	"github.com/spf13/cobra"
 
 	os2 "github.com/AndroidGoLab/binder/android/os"
+	storage2 "github.com/AndroidGoLab/binder/android/os/storage"
 	"github.com/AndroidGoLab/binder/android/service/storage"
 )
 
@@ -32,6 +33,7 @@ func newCmdAndroidServiceStorageIExternalStorageService() *cobra.Command {
 
 	cmd.AddCommand(newCmdAndroidServiceStorageIExternalStorageService_StartSession())
 	cmd.AddCommand(newCmdAndroidServiceStorageIExternalStorageService_EndSession())
+	cmd.AddCommand(newCmdAndroidServiceStorageIExternalStorageService_NotifyVolumeStateChanged())
 	cmd.AddCommand(newCmdAndroidServiceStorageIExternalStorageService_FreeCache())
 	cmd.AddCommand(newCmdAndroidServiceStorageIExternalStorageService_NotifyAnrDelayStarted())
 
@@ -152,6 +154,60 @@ func newCmdAndroidServiceStorageIExternalStorageService_EndSession() *cobra.Comm
 			var flagCallback os2.RemoteCallback
 
 			err = svcProxy.EndSession(ctx, flagSessionId, flagCallback)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("sessionId", "", "sessionId (string)")
+	_ = cmd.MarkFlagRequired("sessionId")
+
+	return cmd
+}
+
+func newCmdAndroidServiceStorageIExternalStorageService_NotifyVolumeStateChanged() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "notify-volume-state-changed",
+		Short: "Call NotifyVolumeStateChanged(sessionId string, vol StorageVolume, callback RemoteCallback)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.service.storage.IExternalStorageService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := storage.NewExternalStorageServiceProxy(svc)
+
+			flagSessionId, err := cmd.Flags().GetString("sessionId")
+			if err != nil {
+				return fmt.Errorf("reading flag sessionId: %w", err)
+			}
+
+			var flagVol storage2.StorageVolume
+
+			var flagCallback os2.RemoteCallback
+
+			err = svcProxy.NotifyVolumeStateChanged(ctx, flagSessionId, flagVol, flagCallback)
 			if err != nil {
 				return err
 			}

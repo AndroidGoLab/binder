@@ -67,6 +67,10 @@ func (p *WearableSensingManagerProxy) ProvideConnection(
 	callback os.RemoteCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWearableSensingManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWearableSensingManager, MethodIWearableSensingManagerProvideConnection)
@@ -77,7 +81,7 @@ func (p *WearableSensingManagerProxy) ProvideConnection(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteParcelFileDescriptor(parcelFileDescriptor)
 		_data.WriteInt32(1)
-		if _err := callback.MarshalParcel(_data); _err != nil {
+		if _err := callback.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -88,7 +92,7 @@ func (p *WearableSensingManagerProxy) ProvideConnection(
 				_data.WriteParcelFileDescriptor(parcelFileDescriptor)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := callback.MarshalParcel(_data); _err != nil {
+				if _err := callback.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -105,6 +109,11 @@ func (p *WearableSensingManagerProxy) ProvideConnection(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -119,6 +128,10 @@ func (p *WearableSensingManagerProxy) ProvideDataStream(
 	callback os.RemoteCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWearableSensingManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWearableSensingManager, MethodIWearableSensingManagerProvideDataStream)
@@ -129,7 +142,7 @@ func (p *WearableSensingManagerProxy) ProvideDataStream(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteParcelFileDescriptor(parcelFileDescriptor)
 		_data.WriteInt32(1)
-		if _err := callback.MarshalParcel(_data); _err != nil {
+		if _err := callback.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -140,7 +153,7 @@ func (p *WearableSensingManagerProxy) ProvideDataStream(
 				_data.WriteParcelFileDescriptor(parcelFileDescriptor)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := callback.MarshalParcel(_data); _err != nil {
+				if _err := callback.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -157,6 +170,11 @@ func (p *WearableSensingManagerProxy) ProvideDataStream(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -172,6 +190,10 @@ func (p *WearableSensingManagerProxy) ProvideData(
 	callback os.RemoteCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWearableSensingManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWearableSensingManager, MethodIWearableSensingManagerProvideData)
@@ -182,15 +204,15 @@ func (p *WearableSensingManagerProxy) ProvideData(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := data.MarshalParcel(_data); _err != nil {
+		if _err := data.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := sharedMemory.MarshalParcel(_data); _err != nil {
+		if _err := sharedMemory.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := callback.MarshalParcel(_data); _err != nil {
+		if _err := callback.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -199,17 +221,17 @@ func (p *WearableSensingManagerProxy) ProvideData(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := data.MarshalParcel(_data); _err != nil {
+				if _err := data.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := sharedMemory.MarshalParcel(_data); _err != nil {
+				if _err := sharedMemory.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
 				_data.WriteInt32(1)
-				if _err := callback.MarshalParcel(_data); _err != nil {
+				if _err := callback.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -226,6 +248,11 @@ func (p *WearableSensingManagerProxy) ProvideData(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -241,6 +268,10 @@ func (p *WearableSensingManagerProxy) RegisterDataRequestObserver(
 	statusCallback os.RemoteCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWearableSensingManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWearableSensingManager, MethodIWearableSensingManagerRegisterDataRequestObserver)
@@ -252,11 +283,11 @@ func (p *WearableSensingManagerProxy) RegisterDataRequestObserver(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(dataType)
 		_data.WriteInt32(1)
-		if _err := dataRequestPendingIntent.MarshalParcel(_data); _err != nil {
+		if _err := dataRequestPendingIntent.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := statusCallback.MarshalParcel(_data); _err != nil {
+		if _err := statusCallback.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -267,12 +298,12 @@ func (p *WearableSensingManagerProxy) RegisterDataRequestObserver(
 				_data.WriteInt32(dataType)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := dataRequestPendingIntent.MarshalParcel(_data); _err != nil {
+				if _err := dataRequestPendingIntent.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
 				_data.WriteInt32(1)
-				if _err := statusCallback.MarshalParcel(_data); _err != nil {
+				if _err := statusCallback.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -289,6 +320,11 @@ func (p *WearableSensingManagerProxy) RegisterDataRequestObserver(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -304,6 +340,10 @@ func (p *WearableSensingManagerProxy) UnregisterDataRequestObserver(
 	statusCallback os.RemoteCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWearableSensingManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWearableSensingManager, MethodIWearableSensingManagerUnregisterDataRequestObserver)
@@ -315,11 +355,11 @@ func (p *WearableSensingManagerProxy) UnregisterDataRequestObserver(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(dataType)
 		_data.WriteInt32(1)
-		if _err := dataRequestPendingIntent.MarshalParcel(_data); _err != nil {
+		if _err := dataRequestPendingIntent.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := statusCallback.MarshalParcel(_data); _err != nil {
+		if _err := statusCallback.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -330,12 +370,12 @@ func (p *WearableSensingManagerProxy) UnregisterDataRequestObserver(
 				_data.WriteInt32(dataType)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := dataRequestPendingIntent.MarshalParcel(_data); _err != nil {
+				if _err := dataRequestPendingIntent.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
 				_data.WriteInt32(1)
-				if _err := statusCallback.MarshalParcel(_data); _err != nil {
+				if _err := statusCallback.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -352,6 +392,11 @@ func (p *WearableSensingManagerProxy) UnregisterDataRequestObserver(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -366,6 +411,10 @@ func (p *WearableSensingManagerProxy) StartHotwordRecognition(
 	statusCallback os.RemoteCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWearableSensingManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWearableSensingManager, MethodIWearableSensingManagerStartHotwordRecognition)
@@ -375,11 +424,11 @@ func (p *WearableSensingManagerProxy) StartHotwordRecognition(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := targetVisComponentName.MarshalParcel(_data); _err != nil {
+		if _err := targetVisComponentName.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := statusCallback.MarshalParcel(_data); _err != nil {
+		if _err := statusCallback.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -388,12 +437,12 @@ func (p *WearableSensingManagerProxy) StartHotwordRecognition(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := targetVisComponentName.MarshalParcel(_data); _err != nil {
+				if _err := targetVisComponentName.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := statusCallback.MarshalParcel(_data); _err != nil {
+				if _err := statusCallback.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -410,6 +459,11 @@ func (p *WearableSensingManagerProxy) StartHotwordRecognition(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -423,6 +477,10 @@ func (p *WearableSensingManagerProxy) StopHotwordRecognition(
 	statusCallback os.RemoteCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWearableSensingManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWearableSensingManager, MethodIWearableSensingManagerStopHotwordRecognition)
@@ -431,7 +489,7 @@ func (p *WearableSensingManagerProxy) StopHotwordRecognition(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := statusCallback.MarshalParcel(_data); _err != nil {
+		if _err := statusCallback.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -440,7 +498,7 @@ func (p *WearableSensingManagerProxy) StopHotwordRecognition(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := statusCallback.MarshalParcel(_data); _err != nil {
+				if _err := statusCallback.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -457,6 +515,11 @@ func (p *WearableSensingManagerProxy) StopHotwordRecognition(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -507,11 +570,22 @@ func (s *WearableSensingManagerStub) OnTransaction(
 		}
 		_err = s.Impl.ProvideConnection(ctx, _arg_parcelFileDescriptor, _arg_callback)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIWearableSensingManagerProvideDataStream:
 		_arg_parcelFileDescriptor, _err := _data.ReadParcelFileDescriptor()
@@ -532,11 +606,22 @@ func (s *WearableSensingManagerStub) OnTransaction(
 		}
 		_err = s.Impl.ProvideDataStream(ctx, _arg_parcelFileDescriptor, _arg_callback)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIWearableSensingManagerProvideData:
 		var _arg_data os.PersistableBundle
@@ -577,11 +662,22 @@ func (s *WearableSensingManagerStub) OnTransaction(
 		}
 		_err := s.Impl.ProvideData(ctx, _arg_data, _arg_sharedMemory, _arg_callback)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIWearableSensingManagerRegisterDataRequestObserver:
 		_arg_dataType, _err := _data.ReadInt32()
@@ -614,11 +710,22 @@ func (s *WearableSensingManagerStub) OnTransaction(
 		}
 		_err = s.Impl.RegisterDataRequestObserver(ctx, _arg_dataType, _arg_dataRequestPendingIntent, _arg_statusCallback)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIWearableSensingManagerUnregisterDataRequestObserver:
 		_arg_dataType, _err := _data.ReadInt32()
@@ -651,11 +758,22 @@ func (s *WearableSensingManagerStub) OnTransaction(
 		}
 		_err = s.Impl.UnregisterDataRequestObserver(ctx, _arg_dataType, _arg_dataRequestPendingIntent, _arg_statusCallback)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIWearableSensingManagerStartHotwordRecognition:
 		var _arg_targetVisComponentName content.ComponentName
@@ -684,11 +802,22 @@ func (s *WearableSensingManagerStub) OnTransaction(
 		}
 		_err := s.Impl.StartHotwordRecognition(ctx, _arg_targetVisComponentName, _arg_statusCallback)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIWearableSensingManagerStopHotwordRecognition:
 		var _arg_statusCallback os.RemoteCallback
@@ -705,11 +834,22 @@ func (s *WearableSensingManagerStub) OnTransaction(
 		}
 		_err := s.Impl.StopHotwordRecognition(ctx, _arg_statusCallback)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

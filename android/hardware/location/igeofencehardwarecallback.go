@@ -3,7 +3,7 @@ package location
 import (
 	"context"
 	"fmt"
-	types "github.com/AndroidGoLab/binder/android/location/types"
+	androidLocation "github.com/AndroidGoLab/binder/android/location"
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -30,7 +30,7 @@ const (
 
 type IGeofenceHardwareCallback interface {
 	AsBinder() binder.IBinder
-	OnGeofenceTransition(ctx context.Context, geofenceId int32, transition int32, location types.Location, timestamp int64, monitoringType int32) error
+	OnGeofenceTransition(ctx context.Context, geofenceId int32, transition int32, location androidLocation.Location, timestamp int64, monitoringType int32) error
 	OnGeofenceAdd(ctx context.Context, geofenceId int32, status int32) error
 	OnGeofenceRemove(ctx context.Context, geofenceId int32, status int32) error
 	OnGeofencePause(ctx context.Context, geofenceId int32, status int32) error
@@ -57,7 +57,7 @@ func (p *GeofenceHardwareCallbackProxy) OnGeofenceTransition(
 	ctx context.Context,
 	geofenceId int32,
 	transition int32,
-	location types.Location,
+	location androidLocation.Location,
 	timestamp int64,
 	monitoringType int32,
 ) error {
@@ -76,7 +76,7 @@ func (p *GeofenceHardwareCallbackProxy) OnGeofenceTransition(
 		_data.WriteInt32(geofenceId)
 		_data.WriteInt32(transition)
 		_data.WriteInt32(1)
-		if _err := location.MarshalParcel(_data); _err != nil {
+		if _err := location.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt64(timestamp)
@@ -91,7 +91,7 @@ func (p *GeofenceHardwareCallbackProxy) OnGeofenceTransition(
 				_data.WriteInt32(transition)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := location.MarshalParcel(_data); _err != nil {
+				if _err := location.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 3:
@@ -291,7 +291,7 @@ func (s *GeofenceHardwareCallbackStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		var _arg_location types.Location
+		var _arg_location androidLocation.Location
 		{
 			_nullInd, _err := _data.ReadInt32()
 			if _err != nil {
@@ -366,7 +366,7 @@ func (s *GeofenceHardwareCallbackStub) OnTransaction(
 // provide to NewGeofenceHardwareCallbackStub. It contains only the business methods,
 // without AsBinder (which is provided by the stub itself).
 type IGeofenceHardwareCallbackServer interface {
-	OnGeofenceTransition(ctx context.Context, geofenceId int32, transition int32, location types.Location, timestamp int64, monitoringType int32) error
+	OnGeofenceTransition(ctx context.Context, geofenceId int32, transition int32, location androidLocation.Location, timestamp int64, monitoringType int32) error
 	OnGeofenceAdd(ctx context.Context, geofenceId int32, status int32) error
 	OnGeofenceRemove(ctx context.Context, geofenceId int32, status int32) error
 	OnGeofencePause(ctx context.Context, geofenceId int32, status int32) error
@@ -386,7 +386,7 @@ func (w *geofenceHardwareCallbackStubWrapper) OnGeofenceTransition(
 	ctx context.Context,
 	geofenceId int32,
 	transition int32,
-	location types.Location,
+	location androidLocation.Location,
 	timestamp int64,
 	monitoringType int32,
 ) error {

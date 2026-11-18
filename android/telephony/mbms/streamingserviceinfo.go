@@ -1,6 +1,7 @@
 package mbms
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -12,6 +13,7 @@ type StreamingServiceInfo struct {
 var _ parcel.Parcelable = (*StreamingServiceInfo)(nil)
 
 func (s *StreamingServiceInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(-1) // null Super

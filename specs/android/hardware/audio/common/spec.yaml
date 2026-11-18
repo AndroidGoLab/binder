@@ -8,18 +8,30 @@ parcelables:
         - name: sampleRate
           type:
             name: int
+            binding:
+                canonical: int
         - name: channelMask
           type:
             name: AudioChannelLayout
+            binding:
+                canonical: android.media.audio.common.AudioChannelLayout
+                package: android.media.audio.common
+                type: AudioChannelLayout
         - name: averageBitRatePerSecond
           type:
             name: int
+            binding:
+                canonical: int
         - name: delayFrames
           type:
             name: int
+            binding:
+                canonical: int
         - name: paddingFrames
           type:
             name: int
+            binding:
+                canonical: int
       annotations:
         - JavaDerive
         - VintfStability
@@ -28,25 +40,45 @@ parcelables:
         - name: usage
           type:
             name: AudioUsage
+            binding:
+                canonical: android.media.audio.common.AudioUsage
+                package: android.media.audio.common
+                type: AudioUsage
           default_value: AudioUsage.INVALID
         - name: contentType
           type:
             name: AudioContentType
+            binding:
+                canonical: android.media.audio.common.AudioContentType
+                package: android.media.audio.common
+                type: AudioContentType
           default_value: AudioContentType.UNKNOWN
         - name: gain
           type:
             name: float
+            binding:
+                canonical: float
         - name: channelMask
           type:
             name: AudioChannelLayout
+            binding:
+                canonical: android.media.audio.common.AudioChannelLayout
+                package: android.media.audio.common
+                type: AudioChannelLayout
         - name: sourceDevice
           type:
             name: AudioDevice
+            binding:
+                canonical: android.media.audio.common.AudioDevice
+                package: android.media.audio.common
+                type: AudioDevice
           annotations:
             - nullable
         - name: tags
           type:
             name: String
+            binding:
+                canonical: String
             is_array: true
           annotations:
             - utf8InCpp
@@ -58,21 +90,37 @@ parcelables:
         - name: source
           type:
             name: AudioSource
+            binding:
+                canonical: android.media.audio.common.AudioSource
+                package: android.media.audio.common
+                type: AudioSource
           default_value: AudioSource.SYS_RESERVED_INVALID
         - name: gain
           type:
             name: float
+            binding:
+                canonical: float
         - name: destinationDevice
           type:
             name: AudioDevice
+            binding:
+                canonical: android.media.audio.common.AudioDevice
+                package: android.media.audio.common
+                type: AudioDevice
           annotations:
             - nullable
         - name: channelMask
           type:
             name: AudioChannelLayout
+            binding:
+                canonical: android.media.audio.common.AudioChannelLayout
+                package: android.media.audio.common
+                type: AudioChannelLayout
         - name: tags
           type:
             name: String
+            binding:
+                canonical: String
             is_array: true
           annotations:
             - utf8InCpp
@@ -84,6 +132,10 @@ parcelables:
         - name: tracks
           type:
             name: RecordTrackMetadata
+            binding:
+                canonical: android.hardware.audio.common.RecordTrackMetadata
+                package: android.hardware.audio.common
+                type: RecordTrackMetadata
             is_array: true
       annotations:
         - JavaDerive
@@ -93,6 +145,10 @@ parcelables:
         - name: tracks
           type:
             name: PlaybackTrackMetadata
+            binding:
+                canonical: android.hardware.audio.common.PlaybackTrackMetadata
+                package: android.hardware.audio.common
+                type: PlaybackTrackMetadata
             is_array: true
       annotations:
         - JavaDerive

@@ -1,6 +1,7 @@
 package os
 
 import (
+	"context"
 	types "github.com/AndroidGoLab/binder/android/database/types"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -26,6 +27,7 @@ type BatteryUsageStats struct {
 var _ parcel.Parcelable = (*BatteryUsageStats)(nil)
 
 func (s *BatteryUsageStats) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt64(s.StatsStartTimestampMs)
@@ -41,7 +43,7 @@ func (s *BatteryUsageStats) MarshalParcel(
 	p.WriteInt32(-1) // null CustomPowerComponentNames
 	p.WriteBool(s.IncludesPowerModels)
 	p.WriteBool(s.IncludesProcessStateData)
-	if _err := s.BatteryConsumersCursorWindow.MarshalParcel(p); _err != nil {
+	if _err := s.BatteryConsumersCursorWindow.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(0)  // null True

@@ -1,6 +1,7 @@
 package keymint
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -16,6 +17,7 @@ type BeginResult struct {
 var _ parcel.Parcelable = (*BeginResult)(nil)
 
 func (s *BeginResult) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -26,15 +28,13 @@ func (s *BeginResult) MarshalParcel(
 		p.WriteInt32(int32(len(s.Params)))
 		for _, _item := range s.Params {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}
 	}
-	if s.Operation == nil {
-		p.WriteNullStrongBinder()
-	} else {
-		p.WriteStrongBinder(s.Operation.AsBinder().Handle())
+	if _err := binder.WriteBinderToParcel(ctx, p, binder.InterfaceBinder(s.Operation), nil); _err != nil {
+		return _err
 	}
 
 	parcel.WriteParcelableFooter(p, _headerPos)
@@ -86,11 +86,14 @@ func (s *BeginResult) UnmarshalParcel(
 		return nil
 	}
 
-	_operationHandle, _err := p.ReadStrongBinder()
+	_operationBinder, _err := binder.ReadBinderFromParcel(p, nil, binder.CallerIdentity{})
 	if _err != nil {
 		return _err
 	}
-	s.Operation = NewKeyMintOperationProxy(binder.NewProxyBinder(nil, binder.CallerIdentity{}, _operationHandle))
+	s.Operation = nil
+	if _operationBinder != nil {
+		s.Operation = NewKeyMintOperationProxy(_operationBinder)
+	}
 
 	parcel.SkipToParcelableEnd(p, _endPos)
 	return nil

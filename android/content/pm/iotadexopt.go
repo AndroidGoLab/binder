@@ -132,6 +132,7 @@ func (p *OtaDexoptProxy) IsDone(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -162,6 +163,7 @@ func (p *OtaDexoptProxy) GetProgress(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -217,6 +219,7 @@ func (p *OtaDexoptProxy) NextDexoptCommand(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 

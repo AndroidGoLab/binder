@@ -60,7 +60,7 @@ func (p *SoundDoseIHalSoundDoseCallbackProxy) OnMomentaryExposureWarning(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteFloat32(currentDbA)
 		_data.WriteInt32(1)
-		if _err := audioDevice.MarshalParcel(_data); _err != nil {
+		if _err := audioDevice.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -71,7 +71,7 @@ func (p *SoundDoseIHalSoundDoseCallbackProxy) OnMomentaryExposureWarning(
 				_data.WriteFloat32(currentDbA)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := audioDevice.MarshalParcel(_data); _err != nil {
+				if _err := audioDevice.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -97,16 +97,16 @@ func (p *SoundDoseIHalSoundDoseCallbackProxy) OnNewMelValues(
 	_data.WriteInterfaceToken(DescriptorISoundDoseIHalSoundDoseCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISoundDoseIHalSoundDoseCallback, MethodISoundDoseIHalSoundDoseCallbackOnNewMelValues)
 	_compiledDescs := []string{
-		"Landroid/hardware/audio/core/sounddose/ISoundDose/IHalSoundDoseCallback/MelRecord;",
+		"Landroid/hardware/audio/core/sounddose/ISoundDose$IHalSoundDoseCallback$MelRecord;",
 		"Landroid/media/audio/common/AudioDevice;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := melRecord.MarshalParcel(_data); _err != nil {
+		if _err := melRecord.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := audioDevice.MarshalParcel(_data); _err != nil {
+		if _err := audioDevice.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -115,12 +115,12 @@ func (p *SoundDoseIHalSoundDoseCallbackProxy) OnNewMelValues(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := melRecord.MarshalParcel(_data); _err != nil {
+				if _err := melRecord.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := audioDevice.MarshalParcel(_data); _err != nil {
+				if _err := audioDevice.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}

@@ -1,6 +1,7 @@
 package media
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -17,6 +18,7 @@ type VolumeShaperConfiguration struct {
 var _ parcel.Parcelable = (*VolumeShaperConfiguration)(nil)
 
 func (s *VolumeShaperConfiguration) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -28,7 +30,7 @@ func (s *VolumeShaperConfiguration) MarshalParcel(
 		p.WriteInt32(0)
 	} else {
 		p.WriteInt32(1)
-		if _err := s.InterpolatorConfig.MarshalParcel(p); _err != nil {
+		if _err := s.InterpolatorConfig.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	}

@@ -1,6 +1,7 @@
 package radio
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -12,6 +13,7 @@ type RadioManagerProgramInfo struct {
 var _ parcel.Parcelable = (*RadioManagerProgramInfo)(nil)
 
 func (s *RadioManagerProgramInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

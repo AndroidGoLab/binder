@@ -89,7 +89,7 @@ func (p *NetworkScoreServiceProxy) UpdateScores(
 			_data.WriteInt32(int32(len(networks)))
 			for _, _item := range networks {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -105,7 +105,7 @@ func (p *NetworkScoreServiceProxy) UpdateScores(
 					_data.WriteInt32(int32(len(networks)))
 					for _, _item := range networks {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _result, _err
 						}
 					}
@@ -133,6 +133,7 @@ func (p *NetworkScoreServiceProxy) UpdateScores(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -163,6 +164,7 @@ func (p *NetworkScoreServiceProxy) ClearScores(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -209,6 +211,7 @@ func (p *NetworkScoreServiceProxy) SetActiveScorer(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -244,6 +247,10 @@ func (p *NetworkScoreServiceProxy) RegisterNetworkScoreCache(
 	filterType int32,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorINetworkScoreService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkScoreService, MethodINetworkScoreServiceRegisterNetworkScoreCache)
@@ -254,7 +261,9 @@ func (p *NetworkScoreServiceProxy) RegisterNetworkScoreCache(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(networkType)
-		binder.WriteBinderToParcel(ctx, _data, scoreCache.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(scoreCache), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(filterType)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
@@ -263,7 +272,9 @@ func (p *NetworkScoreServiceProxy) RegisterNetworkScoreCache(
 			case 0:
 				_data.WriteInt32(networkType)
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, scoreCache.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(scoreCache), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 2:
 				_data.WriteInt32(filterType)
 			}
@@ -280,6 +291,11 @@ func (p *NetworkScoreServiceProxy) RegisterNetworkScoreCache(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -294,6 +310,10 @@ func (p *NetworkScoreServiceProxy) UnregisterNetworkScoreCache(
 	scoreCache INetworkScoreCache,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorINetworkScoreService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkScoreService, MethodINetworkScoreServiceUnregisterNetworkScoreCache)
@@ -303,7 +323,9 @@ func (p *NetworkScoreServiceProxy) UnregisterNetworkScoreCache(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(networkType)
-		binder.WriteBinderToParcel(ctx, _data, scoreCache.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(scoreCache), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -311,7 +333,9 @@ func (p *NetworkScoreServiceProxy) UnregisterNetworkScoreCache(
 			case 0:
 				_data.WriteInt32(networkType)
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, scoreCache.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(scoreCache), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -326,6 +350,11 @@ func (p *NetworkScoreServiceProxy) UnregisterNetworkScoreCache(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -353,7 +382,7 @@ func (p *NetworkScoreServiceProxy) RequestScores(
 			_data.WriteInt32(int32(len(networks)))
 			for _, _item := range networks {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -369,7 +398,7 @@ func (p *NetworkScoreServiceProxy) RequestScores(
 					_data.WriteInt32(int32(len(networks)))
 					for _, _item := range networks {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _result, _err
 						}
 					}
@@ -397,6 +426,7 @@ func (p *NetworkScoreServiceProxy) RequestScores(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -443,6 +473,7 @@ func (p *NetworkScoreServiceProxy) IsCallerActiveScorer(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -473,6 +504,7 @@ func (p *NetworkScoreServiceProxy) GetActiveScorerPackage(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -508,6 +540,7 @@ func (p *NetworkScoreServiceProxy) GetActiveScorer(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -556,6 +589,7 @@ func (p *NetworkScoreServiceProxy) GetAllValidScorers(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -653,11 +687,13 @@ func (s *NetworkScoreServiceStub) OnTransaction(
 		}
 		var _arg_scoreCache INetworkScoreCache
 		{
-			_scoreCacheHandle, _err := _data.ReadStrongBinder()
+			_scoreCacheBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_scoreCache = NewNetworkScoreCacheProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _scoreCacheHandle))
+			if _scoreCacheBinder != nil {
+				_arg_scoreCache = NewNetworkScoreCacheProxy(_scoreCacheBinder)
+			}
 		}
 		_arg_filterType, _err := _data.ReadInt32()
 		if _err != nil {
@@ -665,11 +701,22 @@ func (s *NetworkScoreServiceStub) OnTransaction(
 		}
 		_err = s.Impl.RegisterNetworkScoreCache(ctx, _arg_networkType, _arg_scoreCache, _arg_filterType)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionINetworkScoreServiceUnregisterNetworkScoreCache:
 		_arg_networkType, _err := _data.ReadInt32()
@@ -678,19 +725,32 @@ func (s *NetworkScoreServiceStub) OnTransaction(
 		}
 		var _arg_scoreCache INetworkScoreCache
 		{
-			_scoreCacheHandle, _err := _data.ReadStrongBinder()
+			_scoreCacheBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_scoreCache = NewNetworkScoreCacheProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _scoreCacheHandle))
+			if _scoreCacheBinder != nil {
+				_arg_scoreCache = NewNetworkScoreCacheProxy(_scoreCacheBinder)
+			}
 		}
 		_err = s.Impl.UnregisterNetworkScoreCache(ctx, _arg_networkType, _arg_scoreCache)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionINetworkScoreServiceRequestScores:
 		var _arg_networks []NetworkKey
@@ -755,7 +815,7 @@ func (s *NetworkScoreServiceStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -773,7 +833,7 @@ func (s *NetworkScoreServiceStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}

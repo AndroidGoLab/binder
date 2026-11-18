@@ -1,6 +1,7 @@
 package core
 
 import (
+	"context"
 	common "github.com/AndroidGoLab/binder/android/media/audio/common"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -17,6 +18,7 @@ type IBluetoothScoConfig struct {
 var _ parcel.Parcelable = (*IBluetoothScoConfig)(nil)
 
 func (s *IBluetoothScoConfig) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -24,7 +26,7 @@ func (s *IBluetoothScoConfig) MarshalParcel(
 		p.WriteInt32(0)
 	} else {
 		p.WriteInt32(1)
-		if _err := s.IsEnabled.MarshalParcel(p); _err != nil {
+		if _err := s.IsEnabled.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	}
@@ -32,7 +34,7 @@ func (s *IBluetoothScoConfig) MarshalParcel(
 		p.WriteInt32(0)
 	} else {
 		p.WriteInt32(1)
-		if _err := s.IsNrecEnabled.MarshalParcel(p); _err != nil {
+		if _err := s.IsNrecEnabled.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	}

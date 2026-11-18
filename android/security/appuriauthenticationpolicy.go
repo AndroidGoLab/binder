@@ -1,6 +1,7 @@
 package security
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -12,6 +13,7 @@ type AppUriAuthenticationPolicy struct {
 var _ parcel.Parcelable = (*AppUriAuthenticationPolicy)(nil)
 
 func (s *AppUriAuthenticationPolicy) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(-1) // null AppToUris

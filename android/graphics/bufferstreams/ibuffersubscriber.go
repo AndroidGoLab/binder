@@ -57,6 +57,10 @@ func (p *BufferSubscriberProxy) OnSubscribe(
 	subscription IBufferSubscription,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIBufferSubscriber)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBufferSubscriber, MethodIBufferSubscriberOnSubscribe)
@@ -64,13 +68,17 @@ func (p *BufferSubscriberProxy) OnSubscribe(
 		"Landroid/graphics/bufferstreams/IBufferSubscription;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, subscription.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(subscription), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, subscription.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(subscription), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -89,6 +97,10 @@ func (p *BufferSubscriberProxy) OnBufferCacheUpdate(
 	update BufferCacheUpdate,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIBufferSubscriber)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBufferSubscriber, MethodIBufferSubscriberOnBufferCacheUpdate)
@@ -97,7 +109,7 @@ func (p *BufferSubscriberProxy) OnBufferCacheUpdate(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := update.MarshalParcel(_data); _err != nil {
+		if _err := update.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -106,7 +118,7 @@ func (p *BufferSubscriberProxy) OnBufferCacheUpdate(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := update.MarshalParcel(_data); _err != nil {
+				if _err := update.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -135,7 +147,7 @@ func (p *BufferSubscriberProxy) OnNext(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := frame.MarshalParcel(_data); _err != nil {
+		if _err := frame.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -144,7 +156,7 @@ func (p *BufferSubscriberProxy) OnNext(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := frame.MarshalParcel(_data); _err != nil {
+				if _err := frame.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -218,11 +230,13 @@ func (s *BufferSubscriberStub) OnTransaction(
 	case TransactionIBufferSubscriberOnSubscribe:
 		var _arg_subscription IBufferSubscription
 		{
-			_subscriptionHandle, _err := _data.ReadStrongBinder()
+			_subscriptionBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_subscription = NewBufferSubscriptionProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _subscriptionHandle))
+			if _subscriptionBinder != nil {
+				_arg_subscription = NewBufferSubscriptionProxy(_subscriptionBinder)
+			}
 		}
 		_err := s.Impl.OnSubscribe(ctx, _arg_subscription)
 		return nil, _err

@@ -25,10 +25,12 @@ import (
 // Register adds all generated commands for this AIDL package to root.
 func Register(root *cobra.Command) {
 	root.AddCommand(newCmdAndroidHardwareGnssIAGnss())
+	root.AddCommand(newCmdAndroidHardwareGnssIAGnssCallback())
 	root.AddCommand(newCmdAndroidHardwareGnssIAGnssRil())
 	root.AddCommand(newCmdAndroidHardwareGnssIAGnssRilCallback())
 	root.AddCommand(newCmdAndroidHardwareGnssIGnss())
 	root.AddCommand(newCmdAndroidHardwareGnssIGnssAntennaInfo())
+	root.AddCommand(newCmdAndroidHardwareGnssIGnssAntennaInfoCallback())
 	root.AddCommand(newCmdAndroidHardwareGnssIGnssBatching())
 	root.AddCommand(newCmdAndroidHardwareGnssIGnssBatchingCallback())
 	root.AddCommand(newCmdAndroidHardwareGnssIGnssCallback())
@@ -38,6 +40,7 @@ func Register(root *cobra.Command) {
 	root.AddCommand(newCmdAndroidHardwareGnssIGnssGeofenceCallback())
 	root.AddCommand(newCmdAndroidHardwareGnssIGnssMeasurementCallback())
 	root.AddCommand(newCmdAndroidHardwareGnssIGnssMeasurementInterface())
+	root.AddCommand(newCmdAndroidHardwareGnssIGnssNavigationMessageCallback())
 	root.AddCommand(newCmdAndroidHardwareGnssIGnssNavigationMessageInterface())
 	root.AddCommand(newCmdAndroidHardwareGnssIGnssPowerIndication())
 	root.AddCommand(newCmdAndroidHardwareGnssIGnssPowerIndicationCallback())
@@ -51,8 +54,66 @@ func newCmdAndroidHardwareGnssIAGnss() *cobra.Command {
 		Short: "android.hardware.gnss.IAGnss methods",
 	}
 
+	cmd.AddCommand(newCmdAndroidHardwareGnssIAGnss_SetCallback())
 	cmd.AddCommand(newCmdAndroidHardwareGnssIAGnss_DataConnClosed())
 	cmd.AddCommand(newCmdAndroidHardwareGnssIAGnss_DataConnFailed())
+	cmd.AddCommand(newCmdAndroidHardwareGnssIAGnss_SetServer())
+	cmd.AddCommand(newCmdAndroidHardwareGnssIAGnss_DataConnOpen())
+
+	return cmd
+}
+
+func newCmdAndroidHardwareGnssIAGnss_SetCallback() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-callback",
+		Short: "Call SetCallback(callback IAGnssCallback)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.hardware.gnss.IAGnss")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := gnss.NewAGnssProxy(svc)
+
+			flagCallbackName, err := cmd.Flags().GetString("callback")
+			if err != nil {
+				return fmt.Errorf("reading flag callback: %w", err)
+			}
+			flagCallbackBinder, err := conn.GetService(ctx, flagCallbackName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for callback: %w", flagCallbackName, err)
+			}
+			var flagCallback gnss.IAGnssCallback = gnss.NewAGnssCallbackProxy(flagCallbackBinder)
+
+			err = svcProxy.SetCallback(ctx, flagCallback)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callback", "", "callback (service name for IAGnssCallback)")
+	_ = cmd.MarkFlagRequired("callback")
 
 	return cmd
 }
@@ -143,13 +204,448 @@ func newCmdAndroidHardwareGnssIAGnss_DataConnFailed() *cobra.Command {
 	return cmd
 }
 
+func newCmdAndroidHardwareGnssIAGnss_SetServer() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-server",
+		Short: "Call SetServer(type_ IAGnssCallbackAGnssType, hostname string, port int32)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.hardware.gnss.IAGnss")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := gnss.NewAGnssProxy(svc)
+
+			flagType_Raw, err := cmd.Flags().GetInt32("type_")
+			if err != nil {
+				return fmt.Errorf("reading flag type_: %w", err)
+			}
+			flagType_ := gnss.IAGnssCallbackAGnssType(flagType_Raw)
+
+			flagHostname, err := cmd.Flags().GetString("hostname")
+			if err != nil {
+				return fmt.Errorf("reading flag hostname: %w", err)
+			}
+
+			flagPort, err := cmd.Flags().GetInt32("port")
+			if err != nil {
+				return fmt.Errorf("reading flag port: %w", err)
+			}
+
+			err = svcProxy.SetServer(ctx, flagType_, flagHostname, flagPort)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("type_", 0, "type_ (IAGnssCallbackAGnssType enum)")
+	_ = cmd.MarkFlagRequired("type_")
+	cmd.Flags().String("hostname", "", "hostname (string)")
+	_ = cmd.MarkFlagRequired("hostname")
+	cmd.Flags().Int32("port", 0, "port (int32)")
+	_ = cmd.MarkFlagRequired("port")
+
+	return cmd
+}
+
+func newCmdAndroidHardwareGnssIAGnss_DataConnOpen() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "data-conn-open",
+		Short: "Call DataConnOpen(networkHandle int64, apn string, apnIpType IAGnssApnIpType)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.hardware.gnss.IAGnss")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := gnss.NewAGnssProxy(svc)
+
+			flagNetworkHandle, err := cmd.Flags().GetInt64("networkHandle")
+			if err != nil {
+				return fmt.Errorf("reading flag networkHandle: %w", err)
+			}
+
+			flagApn, err := cmd.Flags().GetString("apn")
+			if err != nil {
+				return fmt.Errorf("reading flag apn: %w", err)
+			}
+
+			flagApnIpTypeRaw, err := cmd.Flags().GetInt32("apnIpType")
+			if err != nil {
+				return fmt.Errorf("reading flag apnIpType: %w", err)
+			}
+			flagApnIpType := gnss.IAGnssApnIpType(flagApnIpTypeRaw)
+
+			err = svcProxy.DataConnOpen(ctx, flagNetworkHandle, flagApn, flagApnIpType)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int64("networkHandle", 0, "networkHandle (int64)")
+	_ = cmd.MarkFlagRequired("networkHandle")
+	cmd.Flags().String("apn", "", "apn (string)")
+	_ = cmd.MarkFlagRequired("apn")
+	cmd.Flags().Int32("apnIpType", 0, "apnIpType (IAGnssApnIpType enum)")
+	_ = cmd.MarkFlagRequired("apnIpType")
+
+	return cmd
+}
+
+func newCmdAndroidHardwareGnssIAGnssCallback() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "android.hardware.gnss.IAGnssCallback",
+		Short: "android.hardware.gnss.IAGnssCallback methods",
+	}
+
+	cmd.AddCommand(newCmdAndroidHardwareGnssIAGnssCallback_AgnssStatusCb())
+
+	return cmd
+}
+
+func newCmdAndroidHardwareGnssIAGnssCallback_AgnssStatusCb() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "agnss-status-cb",
+		Short: "Call AgnssStatusCb(type_ IAGnssCallbackAGnssType, status IAGnssCallbackAGnssStatusValue)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.hardware.gnss.IAGnssCallback")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := gnss.NewAGnssCallbackProxy(svc)
+
+			flagType_Raw, err := cmd.Flags().GetInt32("type_")
+			if err != nil {
+				return fmt.Errorf("reading flag type_: %w", err)
+			}
+			flagType_ := gnss.IAGnssCallbackAGnssType(flagType_Raw)
+
+			flagStatusRaw, err := cmd.Flags().GetInt32("status")
+			if err != nil {
+				return fmt.Errorf("reading flag status: %w", err)
+			}
+			flagStatus := gnss.IAGnssCallbackAGnssStatusValue(flagStatusRaw)
+
+			err = svcProxy.AgnssStatusCb(ctx, flagType_, flagStatus)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("type_", 0, "type_ (IAGnssCallbackAGnssType enum)")
+	_ = cmd.MarkFlagRequired("type_")
+	cmd.Flags().Int32("status", 0, "status (IAGnssCallbackAGnssStatusValue enum)")
+	_ = cmd.MarkFlagRequired("status")
+
+	return cmd
+}
+
 func newCmdAndroidHardwareGnssIAGnssRil() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "android.hardware.gnss.IAGnssRil",
 		Short: "android.hardware.gnss.IAGnssRil methods",
 	}
 
+	cmd.AddCommand(newCmdAndroidHardwareGnssIAGnssRil_SetCallback())
+	cmd.AddCommand(newCmdAndroidHardwareGnssIAGnssRil_SetRefLocation())
+	cmd.AddCommand(newCmdAndroidHardwareGnssIAGnssRil_SetSetId())
+	cmd.AddCommand(newCmdAndroidHardwareGnssIAGnssRil_UpdateNetworkState())
 	cmd.AddCommand(newCmdAndroidHardwareGnssIAGnssRil_InjectNiSuplMessageData())
+
+	return cmd
+}
+
+func newCmdAndroidHardwareGnssIAGnssRil_SetCallback() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-callback",
+		Short: "Call SetCallback(callback IAGnssRilCallback)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.hardware.gnss.IAGnssRil")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := gnss.NewAGnssRilProxy(svc)
+
+			flagCallbackName, err := cmd.Flags().GetString("callback")
+			if err != nil {
+				return fmt.Errorf("reading flag callback: %w", err)
+			}
+			flagCallbackBinder, err := conn.GetService(ctx, flagCallbackName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for callback: %w", flagCallbackName, err)
+			}
+			var flagCallback gnss.IAGnssRilCallback = gnss.NewAGnssRilCallbackProxy(flagCallbackBinder)
+
+			err = svcProxy.SetCallback(ctx, flagCallback)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callback", "", "callback (service name for IAGnssRilCallback)")
+	_ = cmd.MarkFlagRequired("callback")
+
+	return cmd
+}
+
+func newCmdAndroidHardwareGnssIAGnssRil_SetRefLocation() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-ref-location",
+		Short: "Call SetRefLocation(agnssReflocation IAGnssRilAGnssRefLocation)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.hardware.gnss.IAGnssRil")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := gnss.NewAGnssRilProxy(svc)
+
+			var flagAgnssReflocation gnss.IAGnssRilAGnssRefLocation
+			_agnssReflocation_type, _ := cmd.Flags().GetInt32("agnssReflocation-type")
+			flagAgnssReflocation.Type = gnss.IAGnssRilAGnssRefLocationType(_agnssReflocation_type)
+			_agnssReflocation_cell_i_d_type, _ := cmd.Flags().GetInt32("agnssReflocation-cell-i-d-type")
+			flagAgnssReflocation.CellID.Type = gnss.IAGnssRilAGnssRefLocationType(_agnssReflocation_cell_i_d_type)
+			flagAgnssReflocation.CellID.Mcc, _ = cmd.Flags().GetInt32("agnssReflocation-cell-i-d-mcc")
+			flagAgnssReflocation.CellID.Mnc, _ = cmd.Flags().GetInt32("agnssReflocation-cell-i-d-mnc")
+			flagAgnssReflocation.CellID.Lac, _ = cmd.Flags().GetInt32("agnssReflocation-cell-i-d-lac")
+			flagAgnssReflocation.CellID.Cid, _ = cmd.Flags().GetInt64("agnssReflocation-cell-i-d-cid")
+			flagAgnssReflocation.CellID.Tac, _ = cmd.Flags().GetInt32("agnssReflocation-cell-i-d-tac")
+			flagAgnssReflocation.CellID.Pcid, _ = cmd.Flags().GetInt32("agnssReflocation-cell-i-d-pcid")
+			flagAgnssReflocation.CellID.Arfcn, _ = cmd.Flags().GetInt32("agnssReflocation-cell-i-d-arfcn")
+
+			err = svcProxy.SetRefLocation(ctx, flagAgnssReflocation)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("agnssReflocation-type", 0, "agnssReflocation.Type (enum)")
+	cmd.Flags().Int32("agnssReflocation-cell-i-d-type", 0, "agnssReflocation-cell-i-d.Type (enum)")
+	cmd.Flags().Int32("agnssReflocation-cell-i-d-mcc", 0, "agnssReflocation-cell-i-d.Mcc (int32)")
+	cmd.Flags().Int32("agnssReflocation-cell-i-d-mnc", 0, "agnssReflocation-cell-i-d.Mnc (int32)")
+	cmd.Flags().Int32("agnssReflocation-cell-i-d-lac", 0, "agnssReflocation-cell-i-d.Lac (int32)")
+	cmd.Flags().Int64("agnssReflocation-cell-i-d-cid", 0, "agnssReflocation-cell-i-d.Cid (int64)")
+	cmd.Flags().Int32("agnssReflocation-cell-i-d-tac", 0, "agnssReflocation-cell-i-d.Tac (int32)")
+	cmd.Flags().Int32("agnssReflocation-cell-i-d-pcid", 0, "agnssReflocation-cell-i-d.Pcid (int32)")
+	cmd.Flags().Int32("agnssReflocation-cell-i-d-arfcn", 0, "agnssReflocation-cell-i-d.Arfcn (int32)")
+
+	return cmd
+}
+
+func newCmdAndroidHardwareGnssIAGnssRil_SetSetId() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-set-id",
+		Short: "Call SetSetId(type_ IAGnssRilSetIdType, setid string)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.hardware.gnss.IAGnssRil")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := gnss.NewAGnssRilProxy(svc)
+
+			flagType_Raw, err := cmd.Flags().GetInt32("type_")
+			if err != nil {
+				return fmt.Errorf("reading flag type_: %w", err)
+			}
+			flagType_ := gnss.IAGnssRilSetIdType(flagType_Raw)
+
+			flagSetid, err := cmd.Flags().GetString("setid")
+			if err != nil {
+				return fmt.Errorf("reading flag setid: %w", err)
+			}
+
+			err = svcProxy.SetSetId(ctx, flagType_, flagSetid)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("type_", 0, "type_ (IAGnssRilSetIdType enum)")
+	_ = cmd.MarkFlagRequired("type_")
+	cmd.Flags().String("setid", "", "setid (string)")
+	_ = cmd.MarkFlagRequired("setid")
+
+	return cmd
+}
+
+func newCmdAndroidHardwareGnssIAGnssRil_UpdateNetworkState() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "update-network-state",
+		Short: "Call UpdateNetworkState(attributes IAGnssRilNetworkAttributes)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.hardware.gnss.IAGnssRil")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := gnss.NewAGnssRilProxy(svc)
+
+			var flagAttributes gnss.IAGnssRilNetworkAttributes
+			flagAttributes.NetworkHandle, _ = cmd.Flags().GetInt64("attributes-network-handle")
+			flagAttributes.IsConnected, _ = cmd.Flags().GetBool("attributes-is-connected")
+			flagAttributes.Capabilities, _ = cmd.Flags().GetInt32("attributes-capabilities")
+			flagAttributes.Apn, _ = cmd.Flags().GetString("attributes-apn")
+
+			err = svcProxy.UpdateNetworkState(ctx, flagAttributes)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int64("attributes-network-handle", 0, "attributes.NetworkHandle (int64)")
+	cmd.Flags().Bool("attributes-is-connected", false, "attributes.IsConnected (bool)")
+	cmd.Flags().Int32("attributes-capabilities", 0, "attributes.Capabilities (int32)")
+	cmd.Flags().String("attributes-apn", "", "attributes.Apn (string)")
 
 	return cmd
 }
@@ -326,6 +822,7 @@ func newCmdAndroidHardwareGnssIGnss() *cobra.Command {
 		Short: "android.hardware.gnss.IGnss methods",
 	}
 
+	cmd.AddCommand(newCmdAndroidHardwareGnssIGnss_SetCallback())
 	cmd.AddCommand(newCmdAndroidHardwareGnssIGnss_Close())
 	cmd.AddCommand(newCmdAndroidHardwareGnssIGnss_GetExtensionPsds())
 	cmd.AddCommand(newCmdAndroidHardwareGnssIGnss_GetExtensionGnssConfiguration())
@@ -343,12 +840,69 @@ func newCmdAndroidHardwareGnssIGnss() *cobra.Command {
 	cmd.AddCommand(newCmdAndroidHardwareGnssIGnss_InjectTime())
 	cmd.AddCommand(newCmdAndroidHardwareGnssIGnss_InjectLocation())
 	cmd.AddCommand(newCmdAndroidHardwareGnssIGnss_InjectBestLocation())
+	cmd.AddCommand(newCmdAndroidHardwareGnssIGnss_DeleteAidingData())
+	cmd.AddCommand(newCmdAndroidHardwareGnssIGnss_SetPositionMode())
 	cmd.AddCommand(newCmdAndroidHardwareGnssIGnss_GetExtensionGnssAntennaInfo())
 	cmd.AddCommand(newCmdAndroidHardwareGnssIGnss_GetExtensionMeasurementCorrections())
 	cmd.AddCommand(newCmdAndroidHardwareGnssIGnss_StartSvStatus())
 	cmd.AddCommand(newCmdAndroidHardwareGnssIGnss_StopSvStatus())
 	cmd.AddCommand(newCmdAndroidHardwareGnssIGnss_StartNmea())
 	cmd.AddCommand(newCmdAndroidHardwareGnssIGnss_StopNmea())
+
+	return cmd
+}
+
+func newCmdAndroidHardwareGnssIGnss_SetCallback() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-callback",
+		Short: "Call SetCallback(callback IGnssCallback)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.hardware.gnss.IGnss")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := gnss.NewGnssProxy(svc)
+
+			flagCallbackName, err := cmd.Flags().GetString("callback")
+			if err != nil {
+				return fmt.Errorf("reading flag callback: %w", err)
+			}
+			flagCallbackBinder, err := conn.GetService(ctx, flagCallbackName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for callback: %w", flagCallbackName, err)
+			}
+			var flagCallback gnss.IGnssCallback = gnss.NewGnssCallbackProxy(flagCallbackBinder)
+
+			err = svcProxy.SetCallback(ctx, flagCallback)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callback", "", "callback (service name for IGnssCallback)")
+	_ = cmd.MarkFlagRequired("callback")
 
 	return cmd
 }
@@ -1165,6 +1719,116 @@ func newCmdAndroidHardwareGnssIGnss_InjectBestLocation() *cobra.Command {
 	return cmd
 }
 
+func newCmdAndroidHardwareGnssIGnss_DeleteAidingData() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "delete-aiding-data",
+		Short: "Call DeleteAidingData(aidingDataFlags IGnssGnssAidingData)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.hardware.gnss.IGnss")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := gnss.NewGnssProxy(svc)
+
+			flagAidingDataFlagsRaw, err := cmd.Flags().GetInt32("aidingDataFlags")
+			if err != nil {
+				return fmt.Errorf("reading flag aidingDataFlags: %w", err)
+			}
+			flagAidingDataFlags := gnss.IGnssGnssAidingData(flagAidingDataFlagsRaw)
+
+			err = svcProxy.DeleteAidingData(ctx, flagAidingDataFlags)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("aidingDataFlags", 0, "aidingDataFlags (IGnssGnssAidingData enum)")
+	_ = cmd.MarkFlagRequired("aidingDataFlags")
+
+	return cmd
+}
+
+func newCmdAndroidHardwareGnssIGnss_SetPositionMode() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-position-mode",
+		Short: "Call SetPositionMode(options IGnssPositionModeOptions)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.hardware.gnss.IGnss")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := gnss.NewGnssProxy(svc)
+
+			var flagOptions gnss.IGnssPositionModeOptions
+			_options_mode, _ := cmd.Flags().GetInt32("options-mode")
+			flagOptions.Mode = gnss.IGnssGnssPositionMode(_options_mode)
+			_options_recurrence, _ := cmd.Flags().GetInt32("options-recurrence")
+			flagOptions.Recurrence = gnss.IGnssGnssPositionRecurrence(_options_recurrence)
+			flagOptions.MinIntervalMs, _ = cmd.Flags().GetInt32("options-min-interval-ms")
+			flagOptions.PreferredAccuracyMeters, _ = cmd.Flags().GetInt32("options-preferred-accuracy-meters")
+			flagOptions.PreferredTimeMs, _ = cmd.Flags().GetInt32("options-preferred-time-ms")
+			flagOptions.LowPowerMode, _ = cmd.Flags().GetBool("options-low-power-mode")
+
+			err = svcProxy.SetPositionMode(ctx, flagOptions)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("options-mode", 0, "options.Mode (enum)")
+	cmd.Flags().Int32("options-recurrence", 0, "options.Recurrence (enum)")
+	cmd.Flags().Int32("options-min-interval-ms", 0, "options.MinIntervalMs (int32)")
+	cmd.Flags().Int32("options-preferred-accuracy-meters", 0, "options.PreferredAccuracyMeters (int32)")
+	cmd.Flags().Int32("options-preferred-time-ms", 0, "options.PreferredTimeMs (int32)")
+	cmd.Flags().Bool("options-low-power-mode", false, "options.LowPowerMode (bool)")
+
+	return cmd
+}
+
 func newCmdAndroidHardwareGnssIGnss_GetExtensionGnssAntennaInfo() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "get-extension-gnss-antenna-info",
@@ -1429,7 +2093,63 @@ func newCmdAndroidHardwareGnssIGnssAntennaInfo() *cobra.Command {
 		Short: "android.hardware.gnss.IGnssAntennaInfo methods",
 	}
 
+	cmd.AddCommand(newCmdAndroidHardwareGnssIGnssAntennaInfo_SetCallback())
 	cmd.AddCommand(newCmdAndroidHardwareGnssIGnssAntennaInfo_Close())
+
+	return cmd
+}
+
+func newCmdAndroidHardwareGnssIGnssAntennaInfo_SetCallback() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-callback",
+		Short: "Call SetCallback(callback IGnssAntennaInfoCallback)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.hardware.gnss.IGnssAntennaInfo")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := gnss.NewGnssAntennaInfoProxy(svc)
+
+			flagCallbackName, err := cmd.Flags().GetString("callback")
+			if err != nil {
+				return fmt.Errorf("reading flag callback: %w", err)
+			}
+			flagCallbackBinder, err := conn.GetService(ctx, flagCallbackName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for callback: %w", flagCallbackName, err)
+			}
+			var flagCallback gnss.IGnssAntennaInfoCallback = gnss.NewGnssAntennaInfoCallbackProxy(flagCallbackBinder)
+
+			err = svcProxy.SetCallback(ctx, flagCallback)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callback", "", "callback (service name for IGnssAntennaInfoCallback)")
+	_ = cmd.MarkFlagRequired("callback")
 
 	return cmd
 }
@@ -1477,6 +2197,73 @@ func newCmdAndroidHardwareGnssIGnssAntennaInfo_Close() *cobra.Command {
 	return cmd
 }
 
+func newCmdAndroidHardwareGnssIGnssAntennaInfoCallback() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "android.hardware.gnss.IGnssAntennaInfoCallback",
+		Short: "android.hardware.gnss.IGnssAntennaInfoCallback methods",
+	}
+
+	cmd.AddCommand(newCmdAndroidHardwareGnssIGnssAntennaInfoCallback_GnssAntennaInfoCb())
+
+	return cmd
+}
+
+func newCmdAndroidHardwareGnssIGnssAntennaInfoCallback_GnssAntennaInfoCb() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "gnss-antenna-info-cb",
+		Short: "Call GnssAntennaInfoCb(gnssAntennaInfos []IGnssAntennaInfoCallbackGnssAntennaInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.hardware.gnss.IGnssAntennaInfoCallback")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := gnss.NewGnssAntennaInfoCallbackProxy(svc)
+
+			flagGnssAntennaInfosJSON, err := cmd.Flags().GetString("gnssAntennaInfos")
+			if err != nil {
+				return fmt.Errorf("reading flag gnssAntennaInfos: %w", err)
+			}
+			var flagGnssAntennaInfos []gnss.IGnssAntennaInfoCallbackGnssAntennaInfo
+			if flagGnssAntennaInfosJSON != "" {
+				if err := json.Unmarshal([]byte(flagGnssAntennaInfosJSON), &flagGnssAntennaInfos); err != nil {
+					return fmt.Errorf("invalid JSON for gnssAntennaInfos: %w", err)
+				}
+			}
+
+			err = svcProxy.GnssAntennaInfoCb(ctx, flagGnssAntennaInfos)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("gnssAntennaInfos", "", "gnssAntennaInfos (JSON []IGnssAntennaInfoCallbackGnssAntennaInfo)")
+	_ = cmd.MarkFlagRequired("gnssAntennaInfos")
+
+	return cmd
+}
+
 func newCmdAndroidHardwareGnssIGnssBatching() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "android.hardware.gnss.IGnssBatching",
@@ -1485,6 +2272,7 @@ func newCmdAndroidHardwareGnssIGnssBatching() *cobra.Command {
 
 	cmd.AddCommand(newCmdAndroidHardwareGnssIGnssBatching_Init())
 	cmd.AddCommand(newCmdAndroidHardwareGnssIGnssBatching_GetBatchSize())
+	cmd.AddCommand(newCmdAndroidHardwareGnssIGnssBatching_Start())
 	cmd.AddCommand(newCmdAndroidHardwareGnssIGnssBatching_Flush())
 	cmd.AddCommand(newCmdAndroidHardwareGnssIGnssBatching_Stop())
 	cmd.AddCommand(newCmdAndroidHardwareGnssIGnssBatching_Cleanup())
@@ -1586,6 +2374,57 @@ func newCmdAndroidHardwareGnssIGnssBatching_GetBatchSize() *cobra.Command {
 	}
 
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidHardwareGnssIGnssBatching_Start() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "start",
+		Short: "Call Start(options IGnssBatchingOptions)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.hardware.gnss.IGnssBatching")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := gnss.NewGnssBatchingProxy(svc)
+
+			var flagOptions gnss.IGnssBatchingOptions
+			flagOptions.PeriodNanos, _ = cmd.Flags().GetInt64("options-period-nanos")
+			flagOptions.MinDistanceMeters, _ = cmd.Flags().GetFloat32("options-min-distance-meters")
+			flagOptions.Flags, _ = cmd.Flags().GetInt32("options-flags")
+
+			err = svcProxy.Start(ctx, flagOptions)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int64("options-period-nanos", 0, "options.PeriodNanos (int64)")
+	cmd.Flags().Float32("options-min-distance-meters", 0, "options.MinDistanceMeters (float32)")
+	cmd.Flags().Int32("options-flags", 0, "options.Flags (int32)")
 
 	return cmd
 }
@@ -1793,10 +2632,13 @@ func newCmdAndroidHardwareGnssIGnssCallback() *cobra.Command {
 	}
 
 	cmd.AddCommand(newCmdAndroidHardwareGnssIGnssCallback_GnssSetCapabilitiesCb())
+	cmd.AddCommand(newCmdAndroidHardwareGnssIGnssCallback_GnssStatusCb())
+	cmd.AddCommand(newCmdAndroidHardwareGnssIGnssCallback_GnssSvStatusCb())
 	cmd.AddCommand(newCmdAndroidHardwareGnssIGnssCallback_GnssLocationCb())
 	cmd.AddCommand(newCmdAndroidHardwareGnssIGnssCallback_GnssNmeaCb())
 	cmd.AddCommand(newCmdAndroidHardwareGnssIGnssCallback_GnssAcquireWakelockCb())
 	cmd.AddCommand(newCmdAndroidHardwareGnssIGnssCallback_GnssReleaseWakelockCb())
+	cmd.AddCommand(newCmdAndroidHardwareGnssIGnssCallback_GnssSetSystemInfoCb())
 	cmd.AddCommand(newCmdAndroidHardwareGnssIGnssCallback_GnssRequestTimeCb())
 	cmd.AddCommand(newCmdAndroidHardwareGnssIGnssCallback_GnssRequestLocationCb())
 	cmd.AddCommand(newCmdAndroidHardwareGnssIGnssCallback_GnssSetSignalTypeCapabilitiesCb())
@@ -1850,6 +2692,113 @@ func newCmdAndroidHardwareGnssIGnssCallback_GnssSetCapabilitiesCb() *cobra.Comma
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 	cmd.Flags().Int32("capabilities", 0, "capabilities (int32)")
 	_ = cmd.MarkFlagRequired("capabilities")
+
+	return cmd
+}
+
+func newCmdAndroidHardwareGnssIGnssCallback_GnssStatusCb() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "gnss-status-cb",
+		Short: "Call GnssStatusCb(status IGnssCallbackGnssStatusValue)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.hardware.gnss.IGnssCallback")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := gnss.NewGnssCallbackProxy(svc)
+
+			flagStatusRaw, err := cmd.Flags().GetInt32("status")
+			if err != nil {
+				return fmt.Errorf("reading flag status: %w", err)
+			}
+			flagStatus := gnss.IGnssCallbackGnssStatusValue(flagStatusRaw)
+
+			err = svcProxy.GnssStatusCb(ctx, flagStatus)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("status", 0, "status (IGnssCallbackGnssStatusValue enum)")
+	_ = cmd.MarkFlagRequired("status")
+
+	return cmd
+}
+
+func newCmdAndroidHardwareGnssIGnssCallback_GnssSvStatusCb() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "gnss-sv-status-cb",
+		Short: "Call GnssSvStatusCb(svInfoList []IGnssCallbackGnssSvInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.hardware.gnss.IGnssCallback")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := gnss.NewGnssCallbackProxy(svc)
+
+			flagSvInfoListJSON, err := cmd.Flags().GetString("svInfoList")
+			if err != nil {
+				return fmt.Errorf("reading flag svInfoList: %w", err)
+			}
+			var flagSvInfoList []gnss.IGnssCallbackGnssSvInfo
+			if flagSvInfoListJSON != "" {
+				if err := json.Unmarshal([]byte(flagSvInfoListJSON), &flagSvInfoList); err != nil {
+					return fmt.Errorf("invalid JSON for svInfoList: %w", err)
+				}
+			}
+
+			err = svcProxy.GnssSvStatusCb(ctx, flagSvInfoList)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("svInfoList", "", "svInfoList (JSON []IGnssCallbackGnssSvInfo)")
+	_ = cmd.MarkFlagRequired("svInfoList")
 
 	return cmd
 }
@@ -2066,6 +3015,55 @@ func newCmdAndroidHardwareGnssIGnssCallback_GnssReleaseWakelockCb() *cobra.Comma
 	}
 
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidHardwareGnssIGnssCallback_GnssSetSystemInfoCb() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "gnss-set-system-info-cb",
+		Short: "Call GnssSetSystemInfoCb(info IGnssCallbackGnssSystemInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.hardware.gnss.IGnssCallback")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := gnss.NewGnssCallbackProxy(svc)
+
+			var flagInfo gnss.IGnssCallbackGnssSystemInfo
+			flagInfo.YearOfHw, _ = cmd.Flags().GetInt32("info-year-of-hw")
+			flagInfo.Name, _ = cmd.Flags().GetString("info-name")
+
+			err = svcProxy.GnssSetSystemInfoCb(ctx, flagInfo)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("info-year-of-hw", 0, "info.YearOfHw (int32)")
+	cmd.Flags().String("info-name", "", "info.Name (string)")
 
 	return cmd
 }
@@ -2613,7 +3611,7 @@ func newCmdAndroidHardwareGnssIGnssDebug() *cobra.Command {
 func newCmdAndroidHardwareGnssIGnssDebug_GetDebugData() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "get-debug-data",
-		Short: "Call GetDebugData() -> DebugData",
+		Short: "Call GetDebugData() -> IGnssDebugDebugData",
 		RunE: func(cmd *cobra.Command, args []string) error {
 			ctx := context.Background()
 
@@ -2659,10 +3657,66 @@ func newCmdAndroidHardwareGnssIGnssGeofence() *cobra.Command {
 		Short: "android.hardware.gnss.IGnssGeofence methods",
 	}
 
+	cmd.AddCommand(newCmdAndroidHardwareGnssIGnssGeofence_SetCallback())
 	cmd.AddCommand(newCmdAndroidHardwareGnssIGnssGeofence_AddGeofence())
 	cmd.AddCommand(newCmdAndroidHardwareGnssIGnssGeofence_PauseGeofence())
 	cmd.AddCommand(newCmdAndroidHardwareGnssIGnssGeofence_ResumeGeofence())
 	cmd.AddCommand(newCmdAndroidHardwareGnssIGnssGeofence_RemoveGeofence())
+
+	return cmd
+}
+
+func newCmdAndroidHardwareGnssIGnssGeofence_SetCallback() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-callback",
+		Short: "Call SetCallback(callback IGnssGeofenceCallback)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.hardware.gnss.IGnssGeofence")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := gnss.NewGnssGeofenceProxy(svc)
+
+			flagCallbackName, err := cmd.Flags().GetString("callback")
+			if err != nil {
+				return fmt.Errorf("reading flag callback: %w", err)
+			}
+			flagCallbackBinder, err := conn.GetService(ctx, flagCallbackName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for callback: %w", flagCallbackName, err)
+			}
+			var flagCallback gnss.IGnssGeofenceCallback = gnss.NewGnssGeofenceCallbackProxy(flagCallbackBinder)
+
+			err = svcProxy.SetCallback(ctx, flagCallback)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callback", "", "callback (service name for IGnssGeofenceCallback)")
+	_ = cmd.MarkFlagRequired("callback")
 
 	return cmd
 }
@@ -3452,6 +4506,7 @@ func newCmdAndroidHardwareGnssIGnssMeasurementInterface() *cobra.Command {
 
 	cmd.AddCommand(newCmdAndroidHardwareGnssIGnssMeasurementInterface_SetCallback())
 	cmd.AddCommand(newCmdAndroidHardwareGnssIGnssMeasurementInterface_Close())
+	cmd.AddCommand(newCmdAndroidHardwareGnssIGnssMeasurementInterface_SetCallbackWithOptions())
 
 	return cmd
 }
@@ -3568,13 +4623,207 @@ func newCmdAndroidHardwareGnssIGnssMeasurementInterface_Close() *cobra.Command {
 	return cmd
 }
 
+func newCmdAndroidHardwareGnssIGnssMeasurementInterface_SetCallbackWithOptions() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-callback-with-options",
+		Short: "Call SetCallbackWithOptions(callback IGnssMeasurementCallback, options IGnssMeasurementInterfaceOptions)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.hardware.gnss.IGnssMeasurementInterface")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := gnss.NewGnssMeasurementInterfaceProxy(svc)
+
+			flagCallbackName, err := cmd.Flags().GetString("callback")
+			if err != nil {
+				return fmt.Errorf("reading flag callback: %w", err)
+			}
+			flagCallbackBinder, err := conn.GetService(ctx, flagCallbackName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for callback: %w", flagCallbackName, err)
+			}
+			var flagCallback gnss.IGnssMeasurementCallback = gnss.NewGnssMeasurementCallbackProxy(flagCallbackBinder)
+
+			var flagOptions gnss.IGnssMeasurementInterfaceOptions
+			flagOptions.EnableFullTracking, _ = cmd.Flags().GetBool("options-enable-full-tracking")
+			flagOptions.EnableCorrVecOutputs, _ = cmd.Flags().GetBool("options-enable-corr-vec-outputs")
+			flagOptions.IntervalMs, _ = cmd.Flags().GetInt32("options-interval-ms")
+
+			err = svcProxy.SetCallbackWithOptions(ctx, flagCallback, flagOptions)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callback", "", "callback (service name for IGnssMeasurementCallback)")
+	_ = cmd.MarkFlagRequired("callback")
+	cmd.Flags().Bool("options-enable-full-tracking", false, "options.EnableFullTracking (bool)")
+	cmd.Flags().Bool("options-enable-corr-vec-outputs", false, "options.EnableCorrVecOutputs (bool)")
+	cmd.Flags().Int32("options-interval-ms", 0, "options.IntervalMs (int32)")
+
+	return cmd
+}
+
+func newCmdAndroidHardwareGnssIGnssNavigationMessageCallback() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "android.hardware.gnss.IGnssNavigationMessageCallback",
+		Short: "android.hardware.gnss.IGnssNavigationMessageCallback methods",
+	}
+
+	cmd.AddCommand(newCmdAndroidHardwareGnssIGnssNavigationMessageCallback_GnssNavigationMessageCb())
+
+	return cmd
+}
+
+func newCmdAndroidHardwareGnssIGnssNavigationMessageCallback_GnssNavigationMessageCb() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "gnss-navigation-message-cb",
+		Short: "Call GnssNavigationMessageCb(message IGnssNavigationMessageCallbackGnssNavigationMessage)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.hardware.gnss.IGnssNavigationMessageCallback")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := gnss.NewGnssNavigationMessageCallbackProxy(svc)
+
+			var flagMessage gnss.IGnssNavigationMessageCallbackGnssNavigationMessage
+			flagMessage.Svid, _ = cmd.Flags().GetInt32("message-svid")
+			_message_type, _ := cmd.Flags().GetInt32("message-type")
+			flagMessage.Type = gnss.IGnssNavigationMessageCallbackGnssNavigationMessageGnssNavigationMessageType(_message_type)
+			flagMessage.Status, _ = cmd.Flags().GetInt32("message-status")
+			flagMessage.MessageId, _ = cmd.Flags().GetInt32("message-message-id")
+			flagMessage.SubmessageId, _ = cmd.Flags().GetInt32("message-submessage-id")
+			if _message_data, _ := cmd.Flags().GetString("message-data"); _message_data != "" {
+				_decoded, _err := hex.DecodeString(_message_data)
+				if _err != nil {
+					return fmt.Errorf("invalid hex for message-data: %w", _err)
+				}
+				flagMessage.Data = _decoded
+			}
+
+			err = svcProxy.GnssNavigationMessageCb(ctx, flagMessage)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("message-svid", 0, "message.Svid (int32)")
+	cmd.Flags().Int32("message-type", 0, "message.Type (enum)")
+	cmd.Flags().Int32("message-status", 0, "message.Status (int32)")
+	cmd.Flags().Int32("message-message-id", 0, "message.MessageId (int32)")
+	cmd.Flags().Int32("message-submessage-id", 0, "message.SubmessageId (int32)")
+	cmd.Flags().String("message-data", "", "message.Data (hex bytes)")
+
+	return cmd
+}
+
 func newCmdAndroidHardwareGnssIGnssNavigationMessageInterface() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "android.hardware.gnss.IGnssNavigationMessageInterface",
 		Short: "android.hardware.gnss.IGnssNavigationMessageInterface methods",
 	}
 
+	cmd.AddCommand(newCmdAndroidHardwareGnssIGnssNavigationMessageInterface_SetCallback())
 	cmd.AddCommand(newCmdAndroidHardwareGnssIGnssNavigationMessageInterface_Close())
+
+	return cmd
+}
+
+func newCmdAndroidHardwareGnssIGnssNavigationMessageInterface_SetCallback() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-callback",
+		Short: "Call SetCallback(callback IGnssNavigationMessageCallback)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.hardware.gnss.IGnssNavigationMessageInterface")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := gnss.NewGnssNavigationMessageInterfaceProxy(svc)
+
+			flagCallbackName, err := cmd.Flags().GetString("callback")
+			if err != nil {
+				return fmt.Errorf("reading flag callback: %w", err)
+			}
+			flagCallbackBinder, err := conn.GetService(ctx, flagCallbackName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for callback: %w", flagCallbackName, err)
+			}
+			var flagCallback gnss.IGnssNavigationMessageCallback = gnss.NewGnssNavigationMessageCallbackProxy(flagCallbackBinder)
+
+			err = svcProxy.SetCallback(ctx, flagCallback)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callback", "", "callback (service name for IGnssNavigationMessageCallback)")
+	_ = cmd.MarkFlagRequired("callback")
 
 	return cmd
 }
@@ -3628,7 +4877,63 @@ func newCmdAndroidHardwareGnssIGnssPowerIndication() *cobra.Command {
 		Short: "android.hardware.gnss.IGnssPowerIndication methods",
 	}
 
+	cmd.AddCommand(newCmdAndroidHardwareGnssIGnssPowerIndication_SetCallback())
 	cmd.AddCommand(newCmdAndroidHardwareGnssIGnssPowerIndication_RequestGnssPowerStats())
+
+	return cmd
+}
+
+func newCmdAndroidHardwareGnssIGnssPowerIndication_SetCallback() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-callback",
+		Short: "Call SetCallback(callback IGnssPowerIndicationCallback)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.hardware.gnss.IGnssPowerIndication")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := gnss.NewGnssPowerIndicationProxy(svc)
+
+			flagCallbackName, err := cmd.Flags().GetString("callback")
+			if err != nil {
+				return fmt.Errorf("reading flag callback: %w", err)
+			}
+			flagCallbackBinder, err := conn.GetService(ctx, flagCallbackName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for callback: %w", flagCallbackName, err)
+			}
+			var flagCallback gnss.IGnssPowerIndicationCallback = gnss.NewGnssPowerIndicationCallbackProxy(flagCallbackBinder)
+
+			err = svcProxy.SetCallback(ctx, flagCallback)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callback", "", "callback (service name for IGnssPowerIndicationCallback)")
+	_ = cmd.MarkFlagRequired("callback")
 
 	return cmd
 }

@@ -1,6 +1,7 @@
 package radio
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -13,6 +14,7 @@ type ProgramSelector struct {
 var _ parcel.Parcelable = (*ProgramSelector)(nil)
 
 func (s *ProgramSelector) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.ProgramType)

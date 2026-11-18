@@ -67,7 +67,7 @@ func (p *CameraDeviceCallbackProxy) Notify(
 			_data.WriteInt32(int32(len(msgs)))
 			for _, _item := range msgs {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -83,7 +83,7 @@ func (p *CameraDeviceCallbackProxy) Notify(
 					_data.WriteInt32(int32(len(msgs)))
 					for _, _item := range msgs {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -128,7 +128,7 @@ func (p *CameraDeviceCallbackProxy) ProcessCaptureResult(
 			_data.WriteInt32(int32(len(results)))
 			for _, _item := range results {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -144,7 +144,7 @@ func (p *CameraDeviceCallbackProxy) ProcessCaptureResult(
 					_data.WriteInt32(int32(len(results)))
 					for _, _item := range results {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -191,7 +191,7 @@ func (p *CameraDeviceCallbackProxy) RequestStreamBuffers(
 			_data.WriteInt32(int32(len(bufReqs)))
 			for _, _item := range bufReqs {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -207,7 +207,7 @@ func (p *CameraDeviceCallbackProxy) RequestStreamBuffers(
 					_data.WriteInt32(int32(len(bufReqs)))
 					for _, _item := range bufReqs {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _result, _err
 						}
 					}
@@ -230,6 +230,12 @@ func (p *CameraDeviceCallbackProxy) RequestStreamBuffers(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+
+	_raw, _err := _reply.ReadInt32()
+	if _err != nil {
+		return _result, _err
+	}
+	_result = BufferRequestStatus(_raw)
 	_outCount0, _err := _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
@@ -249,11 +255,6 @@ func (p *CameraDeviceCallbackProxy) RequestStreamBuffers(
 		}
 	}
 
-	_raw, _err := _reply.ReadInt32()
-	if _err != nil {
-		return _result, _err
-	}
-	_result = BufferRequestStatus(_raw)
 	return _result, nil
 }
 
@@ -275,7 +276,7 @@ func (p *CameraDeviceCallbackProxy) ReturnStreamBuffers(
 			_data.WriteInt32(int32(len(buffers)))
 			for _, _item := range buffers {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -291,7 +292,7 @@ func (p *CameraDeviceCallbackProxy) ReturnStreamBuffers(
 					_data.WriteInt32(int32(len(buffers)))
 					for _, _item := range buffers {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -438,7 +439,7 @@ func (s *CameraDeviceCallbackStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_arg_buffers)))
 			for _, _item := range _arg_buffers {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}

@@ -1,6 +1,7 @@
 package incremental
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,6 +16,7 @@ type StorageHealthCheckParams struct {
 var _ parcel.Parcelable = (*StorageHealthCheckParams)(nil)
 
 func (s *StorageHealthCheckParams) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

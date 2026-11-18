@@ -81,15 +81,15 @@ type INetworkPolicyManager interface {
 	UnregisterListener(ctx context.Context, listener INetworkPolicyListener) error
 	SetNetworkPolicies(ctx context.Context, policies []NetworkPolicy) error
 	GetNetworkPolicies(ctx context.Context) ([]NetworkPolicy, error)
-	SnoozeLimit(ctx context.Context, template any) error
+	SnoozeLimit(ctx context.Context, template *NetworkTemplate) error
 	SetRestrictBackground(ctx context.Context, restrictBackground bool) error
 	GetRestrictBackground(ctx context.Context) (bool, error)
 	GetRestrictBackgroundByCaller(ctx context.Context) (int32, error)
 	GetRestrictBackgroundStatus(ctx context.Context, uid int32) (int32, error)
 	SetDeviceIdleMode(ctx context.Context, enabled bool) error
 	SetWifiMeteredOverride(ctx context.Context, networkId string, meteredOverride int32) error
-	GetMultipathPreference(ctx context.Context, network any) (int32, error)
-	GetSubscriptionPlan(ctx context.Context, template any) (telephony.SubscriptionPlan, error)
+	GetMultipathPreference(ctx context.Context, network Network) (int32, error)
+	GetSubscriptionPlan(ctx context.Context, template *NetworkTemplate) (telephony.SubscriptionPlan, error)
 	NotifyStatsProviderWarningOrLimitReached(ctx context.Context) error
 	GetSubscriptionPlans(ctx context.Context, subId int32) ([]telephony.SubscriptionPlan, error)
 	SetSubscriptionPlans(ctx context.Context, subId int32, plans []telephony.SubscriptionPlan, expirationDurationMillis int64) error
@@ -297,6 +297,7 @@ func (p *NetworkPolicyManagerProxy) GetUidPolicy(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -356,6 +357,7 @@ func (p *NetworkPolicyManagerProxy) GetUidsWithPolicy(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -364,6 +366,10 @@ func (p *NetworkPolicyManagerProxy) RegisterListener(
 	listener INetworkPolicyListener,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorINetworkPolicyManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkPolicyManager, MethodINetworkPolicyManagerRegisterListener)
@@ -371,13 +377,17 @@ func (p *NetworkPolicyManagerProxy) RegisterListener(
 		"Landroid/net/INetworkPolicyListener;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -392,6 +402,11 @@ func (p *NetworkPolicyManagerProxy) RegisterListener(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -405,6 +420,10 @@ func (p *NetworkPolicyManagerProxy) UnregisterListener(
 	listener INetworkPolicyListener,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorINetworkPolicyManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkPolicyManager, MethodINetworkPolicyManagerUnregisterListener)
@@ -412,13 +431,17 @@ func (p *NetworkPolicyManagerProxy) UnregisterListener(
 		"Landroid/net/INetworkPolicyListener;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -433,6 +456,11 @@ func (p *NetworkPolicyManagerProxy) UnregisterListener(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -459,7 +487,7 @@ func (p *NetworkPolicyManagerProxy) SetNetworkPolicies(
 			_data.WriteInt32(int32(len(policies)))
 			for _, _item := range policies {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -475,7 +503,7 @@ func (p *NetworkPolicyManagerProxy) SetNetworkPolicies(
 					_data.WriteInt32(int32(len(policies)))
 					for _, _item := range policies {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -563,17 +591,35 @@ func (p *NetworkPolicyManagerProxy) GetNetworkPolicies(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
 func (p *NetworkPolicyManagerProxy) SnoozeLimit(
 	ctx context.Context,
-	template any,
+	template *NetworkTemplate,
 ) error {
+	if template != nil {
+		return fmt.Errorf("android.net.NetworkTemplate template: %w", parcel.ErrIncompleteCodec)
+	}
 	_data := parcel.New()
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorINetworkPolicyManager)
-	// WARNING: param template (type any) cannot be serialized — type not resolved
+	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkPolicyManager, MethodINetworkPolicyManagerSnoozeLimit)
+	_compiledDescs := []string{
+		"Landroid/net/NetworkTemplate;",
+	}
+	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+		_data.WriteInt32(0)
+	} else {
+		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _, _pi := range _paramMap {
+			switch _pi {
+			case 0:
+				_data.WriteInt32(0)
+			}
+		}
+	}
 
 	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkPolicyManager, MethodINetworkPolicyManagerSnoozeLimit)
 	if _err != nil {
@@ -661,6 +707,7 @@ func (p *NetworkPolicyManagerProxy) GetRestrictBackground(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -691,6 +738,7 @@ func (p *NetworkPolicyManagerProxy) GetRestrictBackgroundByCaller(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -737,6 +785,7 @@ func (p *NetworkPolicyManagerProxy) GetRestrictBackgroundStatus(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -829,13 +878,33 @@ func (p *NetworkPolicyManagerProxy) SetWifiMeteredOverride(
 
 func (p *NetworkPolicyManagerProxy) GetMultipathPreference(
 	ctx context.Context,
-	network any,
+	network Network,
 ) (int32, error) {
 	var _result int32
 	_data := parcel.New()
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorINetworkPolicyManager)
-	// WARNING: param network (type any) cannot be serialized — type not resolved
+	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkPolicyManager, MethodINetworkPolicyManagerGetMultipathPreference)
+	_compiledDescs := []string{
+		"Landroid/net/Network;",
+	}
+	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+		_data.WriteInt32(1)
+		if _err := network.MarshalParcel(ctx, _data); _err != nil {
+			return _result, _err
+		}
+	} else {
+		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _, _pi := range _paramMap {
+			switch _pi {
+			case 0:
+				_data.WriteInt32(1)
+				if _err := network.MarshalParcel(ctx, _data); _err != nil {
+					return _result, _err
+				}
+			}
+		}
+	}
 
 	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkPolicyManager, MethodINetworkPolicyManagerGetMultipathPreference)
 	if _err != nil {
@@ -856,18 +925,36 @@ func (p *NetworkPolicyManagerProxy) GetMultipathPreference(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
 func (p *NetworkPolicyManagerProxy) GetSubscriptionPlan(
 	ctx context.Context,
-	template any,
+	template *NetworkTemplate,
 ) (telephony.SubscriptionPlan, error) {
 	var _result telephony.SubscriptionPlan
+	if template != nil {
+		return _result, fmt.Errorf("android.net.NetworkTemplate template: %w", parcel.ErrIncompleteCodec)
+	}
 	_data := parcel.New()
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorINetworkPolicyManager)
-	// WARNING: param template (type any) cannot be serialized — type not resolved
+	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINetworkPolicyManager, MethodINetworkPolicyManagerGetSubscriptionPlan)
+	_compiledDescs := []string{
+		"Landroid/net/NetworkTemplate;",
+	}
+	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
+		_data.WriteInt32(0)
+	} else {
+		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
+		for _, _pi := range _paramMap {
+			switch _pi {
+			case 0:
+				_data.WriteInt32(0)
+			}
+		}
+	}
 
 	_code, _err := p.Remote.ResolveCode(ctx, DescriptorINetworkPolicyManager, MethodINetworkPolicyManagerGetSubscriptionPlan)
 	if _err != nil {
@@ -893,6 +980,7 @@ func (p *NetworkPolicyManagerProxy) GetSubscriptionPlan(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -987,6 +1075,7 @@ func (p *NetworkPolicyManagerProxy) GetSubscriptionPlans(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1015,7 +1104,7 @@ func (p *NetworkPolicyManagerProxy) SetSubscriptionPlans(
 			_data.WriteInt32(int32(len(plans)))
 			for _, _item := range plans {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1035,7 +1124,7 @@ func (p *NetworkPolicyManagerProxy) SetSubscriptionPlans(
 					_data.WriteInt32(int32(len(plans)))
 					for _, _item := range plans {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -1109,6 +1198,7 @@ func (p *NetworkPolicyManagerProxy) GetSubscriptionPlansOwner(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1281,6 +1371,7 @@ func (p *NetworkPolicyManagerProxy) IsUidNetworkingBlocked(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1327,6 +1418,7 @@ func (p *NetworkPolicyManagerProxy) IsUidRestrictedOnMeteredNetworks(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1442,36 +1534,62 @@ func (s *NetworkPolicyManagerStub) OnTransaction(
 	case TransactionINetworkPolicyManagerRegisterListener:
 		var _arg_listener INetworkPolicyListener
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = NewNetworkPolicyListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = NewNetworkPolicyListenerProxy(_listenerBinder)
+			}
 		}
 		_err := s.Impl.RegisterListener(ctx, _arg_listener)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionINetworkPolicyManagerUnregisterListener:
 		var _arg_listener INetworkPolicyListener
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = NewNetworkPolicyListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = NewNetworkPolicyListenerProxy(_listenerBinder)
+			}
 		}
 		_err := s.Impl.UnregisterListener(ctx, _arg_listener)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionINetworkPolicyManagerSetNetworkPolicies:
 		var _arg_policies []NetworkPolicy
@@ -1520,14 +1638,23 @@ func (s *NetworkPolicyManagerStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
 		}
 		return _reply, nil
 	case TransactionINetworkPolicyManagerSnoozeLimit:
-		var _arg_template any
+		var _arg_template *NetworkTemplate
+		{
+			_marker, _err := _data.ReadInt32()
+			if _err != nil {
+				return nil, _err
+			}
+			if _marker != 0 {
+				return nil, fmt.Errorf("android.net.NetworkTemplate _arg_template: %w", parcel.ErrIncompleteCodec)
+			}
+		}
 		_err := s.Impl.SnoozeLimit(ctx, _arg_template)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1614,7 +1741,18 @@ func (s *NetworkPolicyManagerStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionINetworkPolicyManagerGetMultipathPreference:
-		var _arg_network any
+		var _arg_network Network
+		{
+			_nullInd, _err := _data.ReadInt32()
+			if _err != nil {
+				return nil, _err
+			}
+			if _nullInd != 0 {
+				if _err = _arg_network.UnmarshalParcel(_data); _err != nil {
+					return nil, _err
+				}
+			}
+		}
 		_result, _err := s.Impl.GetMultipathPreference(ctx, _arg_network)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1625,7 +1763,16 @@ func (s *NetworkPolicyManagerStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionINetworkPolicyManagerGetSubscriptionPlan:
-		var _arg_template any
+		var _arg_template *NetworkTemplate
+		{
+			_marker, _err := _data.ReadInt32()
+			if _err != nil {
+				return nil, _err
+			}
+			if _marker != 0 {
+				return nil, fmt.Errorf("android.net.NetworkTemplate _arg_template: %w", parcel.ErrIncompleteCodec)
+			}
+		}
 		_result, _err := s.Impl.GetSubscriptionPlan(ctx, _arg_template)
 		_reply := parcel.New()
 		if _err != nil {
@@ -1634,7 +1781,7 @@ func (s *NetworkPolicyManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -1668,7 +1815,7 @@ func (s *NetworkPolicyManagerStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -1839,15 +1986,15 @@ type INetworkPolicyManagerServer interface {
 	UnregisterListener(ctx context.Context, listener INetworkPolicyListener) error
 	SetNetworkPolicies(ctx context.Context, policies []NetworkPolicy) error
 	GetNetworkPolicies(ctx context.Context) ([]NetworkPolicy, error)
-	SnoozeLimit(ctx context.Context, template any) error
+	SnoozeLimit(ctx context.Context, template *NetworkTemplate) error
 	SetRestrictBackground(ctx context.Context, restrictBackground bool) error
 	GetRestrictBackground(ctx context.Context) (bool, error)
 	GetRestrictBackgroundByCaller(ctx context.Context) (int32, error)
 	GetRestrictBackgroundStatus(ctx context.Context, uid int32) (int32, error)
 	SetDeviceIdleMode(ctx context.Context, enabled bool) error
 	SetWifiMeteredOverride(ctx context.Context, networkId string, meteredOverride int32) error
-	GetMultipathPreference(ctx context.Context, network any) (int32, error)
-	GetSubscriptionPlan(ctx context.Context, template any) (telephony.SubscriptionPlan, error)
+	GetMultipathPreference(ctx context.Context, network Network) (int32, error)
+	GetSubscriptionPlan(ctx context.Context, template *NetworkTemplate) (telephony.SubscriptionPlan, error)
 	NotifyStatsProviderWarningOrLimitReached(ctx context.Context) error
 	GetSubscriptionPlans(ctx context.Context, subId int32) ([]telephony.SubscriptionPlan, error)
 	SetSubscriptionPlans(ctx context.Context, subId int32, plans []telephony.SubscriptionPlan, expirationDurationMillis int64) error
@@ -1934,7 +2081,7 @@ func (w *networkPolicyManagerStubWrapper) GetNetworkPolicies(
 
 func (w *networkPolicyManagerStubWrapper) SnoozeLimit(
 	ctx context.Context,
-	template any,
+	template *NetworkTemplate,
 ) error {
 	return w.impl.SnoozeLimit(ctx, template)
 }
@@ -1982,14 +2129,14 @@ func (w *networkPolicyManagerStubWrapper) SetWifiMeteredOverride(
 
 func (w *networkPolicyManagerStubWrapper) GetMultipathPreference(
 	ctx context.Context,
-	network any,
+	network Network,
 ) (int32, error) {
 	return w.impl.GetMultipathPreference(ctx, network)
 }
 
 func (w *networkPolicyManagerStubWrapper) GetSubscriptionPlan(
 	ctx context.Context,
-	template any,
+	template *NetworkTemplate,
 ) (telephony.SubscriptionPlan, error) {
 	return w.impl.GetSubscriptionPlan(ctx, template)
 }

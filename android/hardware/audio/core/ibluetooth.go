@@ -53,11 +53,11 @@ func (p *BluetoothProxy) SetScoConfig(
 	_data.WriteInterfaceToken(DescriptorIBluetooth)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetooth, MethodIBluetoothSetScoConfig)
 	_compiledDescs := []string{
-		"Landroid/hardware/audio/core/IBluetooth/ScoConfig;",
+		"Landroid/hardware/audio/core/IBluetooth$ScoConfig;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := config.MarshalParcel(_data); _err != nil {
+		if _err := config.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -66,7 +66,7 @@ func (p *BluetoothProxy) SetScoConfig(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := config.MarshalParcel(_data); _err != nil {
+				if _err := config.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -97,6 +97,7 @@ func (p *BluetoothProxy) SetScoConfig(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -110,11 +111,11 @@ func (p *BluetoothProxy) SetHfpConfig(
 	_data.WriteInterfaceToken(DescriptorIBluetooth)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBluetooth, MethodIBluetoothSetHfpConfig)
 	_compiledDescs := []string{
-		"Landroid/hardware/audio/core/IBluetooth/HfpConfig;",
+		"Landroid/hardware/audio/core/IBluetooth$HfpConfig;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := config.MarshalParcel(_data); _err != nil {
+		if _err := config.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -123,7 +124,7 @@ func (p *BluetoothProxy) SetHfpConfig(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := config.MarshalParcel(_data); _err != nil {
+				if _err := config.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -154,6 +155,7 @@ func (p *BluetoothProxy) SetHfpConfig(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -201,7 +203,7 @@ func (s *BluetoothStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -226,7 +228,7 @@ func (s *BluetoothStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil

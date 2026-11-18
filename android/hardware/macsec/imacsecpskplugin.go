@@ -151,6 +151,7 @@ func (p *MacsecPskPluginProxy) CalcIcv(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -207,6 +208,7 @@ func (p *MacsecPskPluginProxy) GenerateSak(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -258,6 +260,7 @@ func (p *MacsecPskPluginProxy) WrapSak(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -309,6 +312,7 @@ func (p *MacsecPskPluginProxy) UnwrapSak(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 

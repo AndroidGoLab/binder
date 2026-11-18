@@ -13,34 +13,54 @@ interfaces:
             - name: feature
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: network
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: value
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: status
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onSetFeatureResponse
           transaction_code_offset: 1
           params:
             - name: feature
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: network
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: value
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: status
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - UnsupportedAppUsage
         - name: onGetVideoQuality
@@ -49,19 +69,29 @@ interfaces:
             - name: status
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: quality
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onSetVideoQuality
           transaction_code_offset: 3
           params:
             - name: status
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
 parcelables:
     - name: ImsFeatureContainer
       java_wire_format:

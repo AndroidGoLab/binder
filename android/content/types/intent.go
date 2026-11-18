@@ -1,6 +1,7 @@
 package types
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -23,6 +24,7 @@ type Intent struct {
 var _ parcel.Parcelable = (*Intent)(nil)
 
 func (s *Intent) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteString(s.Action)
@@ -31,14 +33,14 @@ func (s *Intent) MarshalParcel(
 	p.WriteInt32(s.Flags)
 	p.WriteInt32(s.ExtendedFlags)
 	p.WriteString(s.Package)
-	if _err := s.ComponentName.MarshalParcel(p); _err != nil {
+	if _err := s.ComponentName.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(-1) // null SourceBounds
 	p.WriteInt32(0)  // null N
 	if s.Selector != nil {
 		p.WriteInt32(1)
-		if _err := s.Selector.MarshalParcel(p); _err != nil {
+		if _err := s.Selector.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {
@@ -46,7 +48,7 @@ func (s *Intent) MarshalParcel(
 	}
 	if s.ClipData != nil {
 		p.WriteInt32(1)
-		if _err := s.ClipData.MarshalParcel(p); _err != nil {
+		if _err := s.ClipData.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {
@@ -56,7 +58,7 @@ func (s *Intent) MarshalParcel(
 	p.WriteInt32(-1) // null Extras
 	if s.OriginalIntent != nil {
 		p.WriteInt32(1)
-		if _err := s.OriginalIntent.MarshalParcel(p); _err != nil {
+		if _err := s.OriginalIntent.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {

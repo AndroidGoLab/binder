@@ -1,6 +1,7 @@
 package suggestions
 
 import (
+	"context"
 	app "github.com/AndroidGoLab/binder/android/app"
 	drawable "github.com/AndroidGoLab/binder/android/graphics/drawable"
 	"github.com/AndroidGoLab/binder/parcel"
@@ -18,6 +19,7 @@ type Suggestion struct {
 var _ parcel.Parcelable = (*Suggestion)(nil)
 
 func (s *Suggestion) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteString16(s.Id)
@@ -25,7 +27,7 @@ func (s *Suggestion) MarshalParcel(
 	p.WriteInt32(-1) // null Summary
 	if s.Icon != nil {
 		p.WriteInt32(1)
-		if _err := s.Icon.MarshalParcel(p); _err != nil {
+		if _err := s.Icon.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {
@@ -34,7 +36,7 @@ func (s *Suggestion) MarshalParcel(
 	p.WriteInt32(s.Flags)
 	if s.PendingIntent != nil {
 		p.WriteInt32(1)
-		if _err := s.PendingIntent.MarshalParcel(p); _err != nil {
+		if _err := s.PendingIntent.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {

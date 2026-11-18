@@ -57,6 +57,10 @@ func (p *TranslationServiceProxy) OnConnected(
 	callback binder.IBinder,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITranslationService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITranslationService, MethodITranslationServiceOnConnected)
@@ -64,13 +68,17 @@ func (p *TranslationServiceProxy) OnConnected(
 		"Landroid/os/IBinder;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, callback, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, callback, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, callback, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, callback, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -107,6 +115,10 @@ func (p *TranslationServiceProxy) OnCreateTranslationSession(
 	receiver os.IResultReceiver,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITranslationService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITranslationService, MethodITranslationServiceOnCreateTranslationSession)
@@ -117,24 +129,28 @@ func (p *TranslationServiceProxy) OnCreateTranslationSession(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := translationContext.MarshalParcel(_data); _err != nil {
+		if _err := translationContext.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(sessionId)
-		binder.WriteBinderToParcel(ctx, _data, receiver.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(receiver), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := translationContext.MarshalParcel(_data); _err != nil {
+				if _err := translationContext.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteInt32(sessionId)
 			case 2:
-				binder.WriteBinderToParcel(ctx, _data, receiver.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(receiver), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -155,6 +171,10 @@ func (p *TranslationServiceProxy) OnTranslationCapabilitiesRequest(
 	receiver androidOs.ResultReceiver,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITranslationService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITranslationService, MethodITranslationServiceOnTranslationCapabilitiesRequest)
@@ -167,7 +187,7 @@ func (p *TranslationServiceProxy) OnTranslationCapabilitiesRequest(
 		_data.WriteInt32(sourceFormat)
 		_data.WriteInt32(targetFormat)
 		_data.WriteInt32(1)
-		if _err := receiver.MarshalParcel(_data); _err != nil {
+		if _err := receiver.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -180,7 +200,7 @@ func (p *TranslationServiceProxy) OnTranslationCapabilitiesRequest(
 				_data.WriteInt32(targetFormat)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := receiver.MarshalParcel(_data); _err != nil {
+				if _err := receiver.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -222,11 +242,11 @@ func (s *TranslationServiceStub) OnTransaction(
 	case TransactionITranslationServiceOnConnected:
 		var _arg_callback binder.IBinder
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle)
+			_arg_callback = _callbackBinder
 		}
 		_err := s.Impl.OnConnected(ctx, _arg_callback)
 		return nil, _err
@@ -252,11 +272,13 @@ func (s *TranslationServiceStub) OnTransaction(
 		}
 		var _arg_receiver os.IResultReceiver
 		{
-			_receiverHandle, _err := _data.ReadStrongBinder()
+			_receiverBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_receiver = os.NewResultReceiverProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _receiverHandle))
+			if _receiverBinder != nil {
+				_arg_receiver = os.NewResultReceiverProxy(_receiverBinder)
+			}
 		}
 		_err = s.Impl.OnCreateTranslationSession(ctx, _arg_translationContext, _arg_sessionId, _arg_receiver)
 		return nil, _err

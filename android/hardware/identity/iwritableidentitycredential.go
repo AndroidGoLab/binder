@@ -127,6 +127,7 @@ func (p *WritableIdentityCredentialProxy) GetAttestationCertificate(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -213,7 +214,7 @@ func (p *WritableIdentityCredentialProxy) AddAccessControlProfile(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(id)
 		_data.WriteInt32(1)
-		if _err := readerCertificate.MarshalParcel(_data); _err != nil {
+		if _err := readerCertificate.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteBool(userAuthenticationRequired)
@@ -227,7 +228,7 @@ func (p *WritableIdentityCredentialProxy) AddAccessControlProfile(
 				_data.WriteInt32(id)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := readerCertificate.MarshalParcel(_data); _err != nil {
+				if _err := readerCertificate.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 2:
@@ -264,6 +265,7 @@ func (p *WritableIdentityCredentialProxy) AddAccessControlProfile(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -380,6 +382,7 @@ func (p *WritableIdentityCredentialProxy) AddEntryValue(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -558,7 +561,7 @@ func (s *WritableIdentityCredentialStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -633,7 +636,7 @@ func (s *WritableIdentityCredentialStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil

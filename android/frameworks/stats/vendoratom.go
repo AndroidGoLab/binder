@@ -1,6 +1,7 @@
 package stats
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -17,6 +18,7 @@ type VendorAtom struct {
 var _ parcel.Parcelable = (*VendorAtom)(nil)
 
 func (s *VendorAtom) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -28,7 +30,7 @@ func (s *VendorAtom) MarshalParcel(
 		p.WriteInt32(int32(len(s.Values)))
 		for _, _item := range s.Values {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}
@@ -39,7 +41,7 @@ func (s *VendorAtom) MarshalParcel(
 		p.WriteInt32(int32(len(s.ValuesAnnotations)))
 		for _, _item := range s.ValuesAnnotations {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}
@@ -50,7 +52,7 @@ func (s *VendorAtom) MarshalParcel(
 		p.WriteInt32(int32(len(s.AtomAnnotations)))
 		for _, _item := range s.AtomAnnotations {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}

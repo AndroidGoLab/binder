@@ -1,6 +1,7 @@
 package telephony
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type RadioAccessFamily struct {
 var _ parcel.Parcelable = (*RadioAccessFamily)(nil)
 
 func (s *RadioAccessFamily) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.PhoneId)

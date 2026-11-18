@@ -1,6 +1,7 @@
 package options
 
 import (
+	"context"
 	common "github.com/AndroidGoLab/binder/com/android/ims/internal_/uce/common"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -15,6 +16,7 @@ type OptionsCmdStatus struct {
 var _ parcel.Parcelable = (*OptionsCmdStatus)(nil)
 
 func (s *OptionsCmdStatus) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.UserData)
@@ -22,7 +24,7 @@ func (s *OptionsCmdStatus) MarshalParcel(
 	p.WriteInt32(0) // null Status
 	if s.CapInfo != nil {
 		p.WriteInt32(1)
-		if _err := s.CapInfo.MarshalParcel(p); _err != nil {
+		if _err := s.CapInfo.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {

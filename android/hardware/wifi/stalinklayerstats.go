@@ -1,6 +1,7 @@
 package wifi
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,11 +16,12 @@ type StaLinkLayerStats struct {
 var _ parcel.Parcelable = (*StaLinkLayerStats)(nil)
 
 func (s *StaLinkLayerStats) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.Iface.MarshalParcel(p); _err != nil {
+	if _err := s.Iface.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	if s.Radios == nil {
@@ -28,7 +30,7 @@ func (s *StaLinkLayerStats) MarshalParcel(
 		p.WriteInt32(int32(len(s.Radios)))
 		for _, _item := range s.Radios {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}

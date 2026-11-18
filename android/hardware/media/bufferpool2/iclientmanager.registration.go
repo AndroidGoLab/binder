@@ -1,6 +1,7 @@
 package bufferpool2
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type IClientManagerRegistration struct {
 var _ parcel.Parcelable = (*IClientManagerRegistration)(nil)
 
 func (s *IClientManagerRegistration) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

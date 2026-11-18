@@ -1,6 +1,7 @@
 package bluetooth
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -12,6 +13,7 @@ type BluetoothCodecStatus struct {
 var _ parcel.Parcelable = (*BluetoothCodecStatus)(nil)
 
 func (s *BluetoothCodecStatus) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(0)  // null CodecConfig

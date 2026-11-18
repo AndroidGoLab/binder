@@ -153,6 +153,10 @@ func (p *TvInteractiveAppManagerCallbackProxy) OnTvInteractiveAppServiceInfoUpda
 	tvIAppInfo TvInteractiveAppServiceInfo,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInteractiveAppManagerCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInteractiveAppManagerCallback, MethodITvInteractiveAppManagerCallbackOnTvInteractiveAppServiceInfoUpdated)
@@ -161,7 +165,7 @@ func (p *TvInteractiveAppManagerCallbackProxy) OnTvInteractiveAppServiceInfoUpda
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := tvIAppInfo.MarshalParcel(_data); _err != nil {
+		if _err := tvIAppInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -170,7 +174,7 @@ func (p *TvInteractiveAppManagerCallbackProxy) OnTvInteractiveAppServiceInfoUpda
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := tvIAppInfo.MarshalParcel(_data); _err != nil {
+				if _err := tvIAppInfo.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}

@@ -4,9 +4,8 @@ import (
 	"context"
 	"fmt"
 	pm "github.com/AndroidGoLab/binder/android/content/pm"
-	gui "github.com/AndroidGoLab/binder/android/gui"
+	graphics "github.com/AndroidGoLab/binder/android/graphics"
 	hardware "github.com/AndroidGoLab/binder/android/hardware"
-	drm "github.com/AndroidGoLab/binder/android/hardware/drm"
 	common "github.com/AndroidGoLab/binder/android/hardware/graphics/common"
 	projection "github.com/AndroidGoLab/binder/android/media/projection"
 	view "github.com/AndroidGoLab/binder/android/view"
@@ -140,7 +139,7 @@ const (
 
 type IDisplayManager interface {
 	AsBinder() binder.IBinder
-	GetDisplayInfo(ctx context.Context, displayId int32) (gui.DisplayInfo, error)
+	GetDisplayInfo(ctx context.Context, displayId int32) (view.DisplayInfo, error)
 	GetDisplayIds(ctx context.Context, includeDisabled bool) ([]int32, error)
 	IsUidPresentOnDisplay(ctx context.Context, uid int32, displayId int32) (bool, error)
 	RegisterCallback(ctx context.Context, callback IDisplayManagerCallback) error
@@ -165,7 +164,7 @@ type IDisplayManager interface {
 	SetVirtualDisplaySurface(ctx context.Context, token IVirtualDisplayCallback, surface view.Surface) error
 	ReleaseVirtualDisplay(ctx context.Context, token IVirtualDisplayCallback) error
 	SetVirtualDisplayState(ctx context.Context, token IVirtualDisplayCallback, isOn bool) error
-	GetStableDisplaySize(ctx context.Context) (common.Point, error)
+	GetStableDisplaySize(ctx context.Context) (graphics.Point, error)
 	GetBrightnessEvents(ctx context.Context) (pm.ParceledListSlice, error)
 	GetAmbientBrightnessStats(ctx context.Context) (pm.ParceledListSlice, error)
 	SetBrightnessConfigurationForUser(ctx context.Context, c BrightnessConfiguration, packageName string) error
@@ -181,9 +180,9 @@ type IDisplayManager interface {
 	GetMinimumBrightnessCurve(ctx context.Context) (Curve, error)
 	GetBrightnessInfo(ctx context.Context, displayId int32) (BrightnessInfo, error)
 	GetPreferredWideGamutColorSpaceId(ctx context.Context) (int32, error)
-	SetUserPreferredDisplayMode(ctx context.Context, displayId int32, mode drm.Mode) error
-	GetUserPreferredDisplayMode(ctx context.Context, displayId int32) (drm.Mode, error)
-	GetSystemPreferredDisplayMode(ctx context.Context, displayId int32) (drm.Mode, error)
+	SetUserPreferredDisplayMode(ctx context.Context, displayId int32, mode *view.DisplayMode) error
+	GetUserPreferredDisplayMode(ctx context.Context, displayId int32) (*view.DisplayMode, error)
+	GetSystemPreferredDisplayMode(ctx context.Context, displayId int32) (*view.DisplayMode, error)
 	SetHdrConversionMode(ctx context.Context, hdrConversionMode HdrConversionMode) error
 	GetHdrConversionModeSetting(ctx context.Context) (HdrConversionMode, error)
 	GetHdrConversionMode(ctx context.Context) (HdrConversionMode, error)
@@ -218,8 +217,8 @@ var _ IDisplayManager = (*DisplayManagerProxy)(nil)
 func (p *DisplayManagerProxy) GetDisplayInfo(
 	ctx context.Context,
 	displayId int32,
-) (gui.DisplayInfo, error) {
-	var _result gui.DisplayInfo
+) (view.DisplayInfo, error) {
+	var _result view.DisplayInfo
 	_data := parcel.New()
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
@@ -263,6 +262,7 @@ func (p *DisplayManagerProxy) GetDisplayInfo(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -322,6 +322,7 @@ func (p *DisplayManagerProxy) GetDisplayIds(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -373,6 +374,7 @@ func (p *DisplayManagerProxy) IsUidPresentOnDisplay(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -381,6 +383,10 @@ func (p *DisplayManagerProxy) RegisterCallback(
 	callback IDisplayManagerCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDisplayManager, MethodIDisplayManagerRegisterCallback)
@@ -388,13 +394,17 @@ func (p *DisplayManagerProxy) RegisterCallback(
 		"Landroid/hardware/display/IDisplayManagerCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -409,6 +419,11 @@ func (p *DisplayManagerProxy) RegisterCallback(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -423,6 +438,10 @@ func (p *DisplayManagerProxy) RegisterCallbackWithEventMask(
 	eventsMask int64,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDisplayManager, MethodIDisplayManagerRegisterCallbackWithEventMask)
@@ -431,14 +450,18 @@ func (p *DisplayManagerProxy) RegisterCallbackWithEventMask(
 		"J",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt64(eventsMask)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt64(eventsMask)
 			}
@@ -455,6 +478,11 @@ func (p *DisplayManagerProxy) RegisterCallbackWithEventMask(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -748,6 +776,7 @@ func (p *DisplayManagerProxy) GetWifiDisplayStatus(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -874,6 +903,7 @@ func (p *DisplayManagerProxy) AreUserDisabledHdrTypesAllowed(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -917,6 +947,7 @@ func (p *DisplayManagerProxy) GetUserDisabledHdrTypes(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1035,6 +1066,10 @@ func (p *DisplayManagerProxy) CreateVirtualDisplay(
 ) (int32, error) {
 	var _result int32
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDisplayManager, MethodIDisplayManagerCreateVirtualDisplay)
@@ -1046,11 +1081,15 @@ func (p *DisplayManagerProxy) CreateVirtualDisplay(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := virtualDisplayConfig.MarshalParcel(_data); _err != nil {
+		if _err := virtualDisplayConfig.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
-		binder.WriteBinderToParcel(ctx, _data, projectionToken.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(projectionToken), p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 		_data.WriteString16(packageName)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
@@ -1058,13 +1097,17 @@ func (p *DisplayManagerProxy) CreateVirtualDisplay(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := virtualDisplayConfig.MarshalParcel(_data); _err != nil {
+				if _err := virtualDisplayConfig.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			case 2:
-				binder.WriteBinderToParcel(ctx, _data, projectionToken.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(projectionToken), p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			case 3:
 				_data.WriteString16(packageName)
 			}
@@ -1081,6 +1124,11 @@ func (p *DisplayManagerProxy) CreateVirtualDisplay(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1090,6 +1138,7 @@ func (p *DisplayManagerProxy) CreateVirtualDisplay(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1101,6 +1150,10 @@ func (p *DisplayManagerProxy) ResizeVirtualDisplay(
 	densityDpi int32,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDisplayManager, MethodIDisplayManagerResizeVirtualDisplay)
@@ -1111,7 +1164,9 @@ func (p *DisplayManagerProxy) ResizeVirtualDisplay(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, token.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(width)
 		_data.WriteInt32(height)
 		_data.WriteInt32(densityDpi)
@@ -1120,7 +1175,9 @@ func (p *DisplayManagerProxy) ResizeVirtualDisplay(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, token.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(width)
 			case 2:
@@ -1141,6 +1198,11 @@ func (p *DisplayManagerProxy) ResizeVirtualDisplay(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1155,6 +1217,10 @@ func (p *DisplayManagerProxy) SetVirtualDisplaySurface(
 	surface view.Surface,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDisplayManager, MethodIDisplayManagerSetVirtualDisplaySurface)
@@ -1163,9 +1229,11 @@ func (p *DisplayManagerProxy) SetVirtualDisplaySurface(
 		"Landroid/view/Surface;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, token.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(1)
-		if _err := surface.MarshalParcel(_data); _err != nil {
+		if _err := surface.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -1173,10 +1241,12 @@ func (p *DisplayManagerProxy) SetVirtualDisplaySurface(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, token.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := surface.MarshalParcel(_data); _err != nil {
+				if _err := surface.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1193,6 +1263,11 @@ func (p *DisplayManagerProxy) SetVirtualDisplaySurface(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1206,6 +1281,10 @@ func (p *DisplayManagerProxy) ReleaseVirtualDisplay(
 	token IVirtualDisplayCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDisplayManager, MethodIDisplayManagerReleaseVirtualDisplay)
@@ -1213,13 +1292,17 @@ func (p *DisplayManagerProxy) ReleaseVirtualDisplay(
 		"Landroid/hardware/display/IVirtualDisplayCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, token.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, token.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -1234,6 +1317,11 @@ func (p *DisplayManagerProxy) ReleaseVirtualDisplay(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1248,6 +1336,10 @@ func (p *DisplayManagerProxy) SetVirtualDisplayState(
 	isOn bool,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDisplayManager, MethodIDisplayManagerSetVirtualDisplayState)
@@ -1256,14 +1348,18 @@ func (p *DisplayManagerProxy) SetVirtualDisplayState(
 		"Z",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, token.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteBool(isOn)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, token.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteBool(isOn)
 			}
@@ -1280,6 +1376,11 @@ func (p *DisplayManagerProxy) SetVirtualDisplayState(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1290,8 +1391,8 @@ func (p *DisplayManagerProxy) SetVirtualDisplayState(
 
 func (p *DisplayManagerProxy) GetStableDisplaySize(
 	ctx context.Context,
-) (common.Point, error) {
-	var _result common.Point
+) (graphics.Point, error) {
+	var _result graphics.Point
 	_data := parcel.New()
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
@@ -1320,6 +1421,7 @@ func (p *DisplayManagerProxy) GetStableDisplaySize(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1371,6 +1473,7 @@ func (p *DisplayManagerProxy) GetBrightnessEvents(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1406,6 +1509,7 @@ func (p *DisplayManagerProxy) GetAmbientBrightnessStats(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1426,7 +1530,7 @@ func (p *DisplayManagerProxy) SetBrightnessConfigurationForUser(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := c.MarshalParcel(_data); _err != nil {
+		if _err := c.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(_identity.UserID)
@@ -1437,7 +1541,7 @@ func (p *DisplayManagerProxy) SetBrightnessConfigurationForUser(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := c.MarshalParcel(_data); _err != nil {
+				if _err := c.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -1485,7 +1589,7 @@ func (p *DisplayManagerProxy) SetBrightnessConfigurationForDisplay(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := c.MarshalParcel(_data); _err != nil {
+		if _err := c.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(uniqueDisplayId)
@@ -1497,7 +1601,7 @@ func (p *DisplayManagerProxy) SetBrightnessConfigurationForDisplay(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := c.MarshalParcel(_data); _err != nil {
+				if _err := c.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -1581,6 +1685,7 @@ func (p *DisplayManagerProxy) GetBrightnessConfigurationForDisplay(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1632,6 +1737,7 @@ func (p *DisplayManagerProxy) GetBrightnessConfigurationForUser(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1667,6 +1773,7 @@ func (p *DisplayManagerProxy) GetDefaultBrightnessConfiguration(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1713,6 +1820,7 @@ func (p *DisplayManagerProxy) IsMinimalPostProcessingRequested(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1851,6 +1959,7 @@ func (p *DisplayManagerProxy) GetBrightness(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1927,6 +2036,7 @@ func (p *DisplayManagerProxy) GetMinimumBrightnessCurve(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1978,6 +2088,7 @@ func (p *DisplayManagerProxy) GetBrightnessInfo(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -2008,25 +2119,29 @@ func (p *DisplayManagerProxy) GetPreferredWideGamutColorSpaceId(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
 func (p *DisplayManagerProxy) SetUserPreferredDisplayMode(
 	ctx context.Context,
 	displayId int32,
-	mode drm.Mode,
+	mode *view.DisplayMode,
 ) error {
+	if mode != nil {
+		return fmt.Errorf("android.view.Display.Mode mode: %w", parcel.ErrIncompleteCodec)
+	}
 	_data := parcel.New()
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDisplayManager, MethodIDisplayManagerSetUserPreferredDisplayMode)
 	_compiledDescs := []string{
 		"I",
-		"Landroid/view/Display/Mode;",
+		"Landroid/view/Display$Mode;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(displayId)
-		_data.WriteInt32(int32(mode))
+		_data.WriteInt32(0)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -2034,7 +2149,7 @@ func (p *DisplayManagerProxy) SetUserPreferredDisplayMode(
 			case 0:
 				_data.WriteInt32(displayId)
 			case 1:
-				_data.WriteInt32(int32(mode))
+				_data.WriteInt32(0)
 			}
 		}
 	}
@@ -2060,8 +2175,8 @@ func (p *DisplayManagerProxy) SetUserPreferredDisplayMode(
 func (p *DisplayManagerProxy) GetUserPreferredDisplayMode(
 	ctx context.Context,
 	displayId int32,
-) (drm.Mode, error) {
-	var _result drm.Mode
+) (*view.DisplayMode, error) {
+	var _result *view.DisplayMode
 	_data := parcel.New()
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
@@ -2096,19 +2211,24 @@ func (p *DisplayManagerProxy) GetUserPreferredDisplayMode(
 		return _result, _err
 	}
 
-	_raw, _err := _reply.ReadInt32()
-	if _err != nil {
-		return _result, _err
+	{
+		_marker, _err := _reply.ReadInt32()
+		if _err != nil {
+			return _result, _err
+		}
+		if _marker != 0 {
+			return _result, fmt.Errorf("android.view.Display.Mode _result: %w", parcel.ErrIncompleteResult)
+		}
 	}
-	_result = drm.Mode(_raw)
+
 	return _result, nil
 }
 
 func (p *DisplayManagerProxy) GetSystemPreferredDisplayMode(
 	ctx context.Context,
 	displayId int32,
-) (drm.Mode, error) {
-	var _result drm.Mode
+) (*view.DisplayMode, error) {
+	var _result *view.DisplayMode
 	_data := parcel.New()
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
@@ -2143,11 +2263,16 @@ func (p *DisplayManagerProxy) GetSystemPreferredDisplayMode(
 		return _result, _err
 	}
 
-	_raw, _err := _reply.ReadInt32()
-	if _err != nil {
-		return _result, _err
+	{
+		_marker, _err := _reply.ReadInt32()
+		if _err != nil {
+			return _result, _err
+		}
+		if _marker != 0 {
+			return _result, fmt.Errorf("android.view.Display.Mode _result: %w", parcel.ErrIncompleteResult)
+		}
 	}
-	_result = drm.Mode(_raw)
+
 	return _result, nil
 }
 
@@ -2164,7 +2289,7 @@ func (p *DisplayManagerProxy) SetHdrConversionMode(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := hdrConversionMode.MarshalParcel(_data); _err != nil {
+		if _err := hdrConversionMode.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -2173,7 +2298,7 @@ func (p *DisplayManagerProxy) SetHdrConversionMode(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := hdrConversionMode.MarshalParcel(_data); _err != nil {
+				if _err := hdrConversionMode.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -2230,6 +2355,7 @@ func (p *DisplayManagerProxy) GetHdrConversionModeSetting(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -2265,6 +2391,7 @@ func (p *DisplayManagerProxy) GetHdrConversionMode(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -2308,6 +2435,7 @@ func (p *DisplayManagerProxy) GetSupportedHdrOutputTypes(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -2379,6 +2507,7 @@ func (p *DisplayManagerProxy) ShouldAlwaysRespectAppRequestedMode(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2450,6 +2579,7 @@ func (p *DisplayManagerProxy) GetRefreshRateSwitchingType(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2501,6 +2631,7 @@ func (p *DisplayManagerProxy) GetDisplayDecorationSupport(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -2510,6 +2641,10 @@ func (p *DisplayManagerProxy) SetDisplayIdToMirror(
 	displayId int32,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIDisplayManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIDisplayManager, MethodIDisplayManagerSetDisplayIdToMirror)
@@ -2518,14 +2653,18 @@ func (p *DisplayManagerProxy) SetDisplayIdToMirror(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(displayId)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(displayId)
 			}
@@ -2542,6 +2681,11 @@ func (p *DisplayManagerProxy) SetDisplayIdToMirror(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -2582,6 +2726,7 @@ func (p *DisplayManagerProxy) GetOverlaySupport(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -2703,7 +2848,7 @@ func (s *DisplayManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -2749,28 +2894,43 @@ func (s *DisplayManagerStub) OnTransaction(
 	case TransactionIDisplayManagerRegisterCallback:
 		var _arg_callback IDisplayManagerCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewDisplayManagerCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewDisplayManagerCallbackProxy(_callbackBinder)
+			}
 		}
 		_err := s.Impl.RegisterCallback(ctx, _arg_callback)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIDisplayManagerRegisterCallbackWithEventMask:
 		var _arg_callback IDisplayManagerCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewDisplayManagerCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewDisplayManagerCallbackProxy(_callbackBinder)
+			}
 		}
 		_arg_eventsMask, _err := _data.ReadInt64()
 		if _err != nil {
@@ -2778,11 +2938,22 @@ func (s *DisplayManagerStub) OnTransaction(
 		}
 		_err = s.Impl.RegisterCallbackWithEventMask(ctx, _arg_callback, _arg_eventsMask)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIDisplayManagerStartWifiDisplayScan:
 		_err := s.Impl.StartWifiDisplayScan(ctx)
@@ -2881,7 +3052,7 @@ func (s *DisplayManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -3017,19 +3188,23 @@ func (s *DisplayManagerStub) OnTransaction(
 		}
 		var _arg_callback IVirtualDisplayCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewVirtualDisplayCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewVirtualDisplayCallbackProxy(_callbackBinder)
+			}
 		}
 		var _arg_projectionToken projection.IMediaProjection
 		{
-			_projectionTokenHandle, _err := _data.ReadStrongBinder()
+			_projectionTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_projectionToken = projection.NewMediaProjectionProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _projectionTokenHandle))
+			if _projectionTokenBinder != nil {
+				_arg_projectionToken = projection.NewMediaProjectionProxy(_projectionTokenBinder)
+			}
 		}
 		_arg_packageName, _err := _data.ReadString16()
 		if _err != nil {
@@ -3037,21 +3212,34 @@ func (s *DisplayManagerStub) OnTransaction(
 		}
 		_result, _err := s.Impl.CreateVirtualDisplay(ctx, _arg_virtualDisplayConfig, _arg_callback, _arg_projectionToken, _arg_packageName)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIDisplayManagerResizeVirtualDisplay:
 		var _arg_token IVirtualDisplayCallback
 		{
-			_tokenHandle, _err := _data.ReadStrongBinder()
+			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_token = NewVirtualDisplayCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _tokenHandle))
+			if _tokenBinder != nil {
+				_arg_token = NewVirtualDisplayCallbackProxy(_tokenBinder)
+			}
 		}
 		_arg_width, _err := _data.ReadInt32()
 		if _err != nil {
@@ -3067,20 +3255,33 @@ func (s *DisplayManagerStub) OnTransaction(
 		}
 		_err = s.Impl.ResizeVirtualDisplay(ctx, _arg_token, _arg_width, _arg_height, _arg_densityDpi)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIDisplayManagerSetVirtualDisplaySurface:
 		var _arg_token IVirtualDisplayCallback
 		{
-			_tokenHandle, _err := _data.ReadStrongBinder()
+			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_token = NewVirtualDisplayCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _tokenHandle))
+			if _tokenBinder != nil {
+				_arg_token = NewVirtualDisplayCallbackProxy(_tokenBinder)
+			}
 		}
 		var _arg_surface view.Surface
 		{
@@ -3096,37 +3297,63 @@ func (s *DisplayManagerStub) OnTransaction(
 		}
 		_err := s.Impl.SetVirtualDisplaySurface(ctx, _arg_token, _arg_surface)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIDisplayManagerReleaseVirtualDisplay:
 		var _arg_token IVirtualDisplayCallback
 		{
-			_tokenHandle, _err := _data.ReadStrongBinder()
+			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_token = NewVirtualDisplayCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _tokenHandle))
+			if _tokenBinder != nil {
+				_arg_token = NewVirtualDisplayCallbackProxy(_tokenBinder)
+			}
 		}
 		_err := s.Impl.ReleaseVirtualDisplay(ctx, _arg_token)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIDisplayManagerSetVirtualDisplayState:
 		var _arg_token IVirtualDisplayCallback
 		{
-			_tokenHandle, _err := _data.ReadStrongBinder()
+			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_token = NewVirtualDisplayCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _tokenHandle))
+			if _tokenBinder != nil {
+				_arg_token = NewVirtualDisplayCallbackProxy(_tokenBinder)
+			}
 		}
 		_arg_isOn, _err := _data.ReadBool()
 		if _err != nil {
@@ -3134,11 +3361,22 @@ func (s *DisplayManagerStub) OnTransaction(
 		}
 		_err = s.Impl.SetVirtualDisplayState(ctx, _arg_token, _arg_isOn)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIDisplayManagerGetStableDisplaySize:
 		_result, _err := s.Impl.GetStableDisplaySize(ctx)
@@ -3149,7 +3387,7 @@ func (s *DisplayManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -3165,7 +3403,7 @@ func (s *DisplayManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -3178,7 +3416,7 @@ func (s *DisplayManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -3258,7 +3496,7 @@ func (s *DisplayManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -3274,7 +3512,7 @@ func (s *DisplayManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -3287,7 +3525,7 @@ func (s *DisplayManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -3375,7 +3613,7 @@ func (s *DisplayManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -3392,7 +3630,7 @@ func (s *DisplayManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -3411,11 +3649,16 @@ func (s *DisplayManagerStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_raw_mode, _err := _data.ReadInt32()
-		if _err != nil {
-			return nil, _err
+		var _arg_mode *view.DisplayMode
+		{
+			_marker, _err := _data.ReadInt32()
+			if _err != nil {
+				return nil, _err
+			}
+			if _marker != 0 {
+				return nil, fmt.Errorf("android.view.Display.Mode _arg_mode: %w", parcel.ErrIncompleteCodec)
+			}
 		}
-		_arg_mode := drm.Mode(_raw_mode)
 		_err = s.Impl.SetUserPreferredDisplayMode(ctx, _arg_displayId, _arg_mode)
 		_reply := parcel.New()
 		if _err != nil {
@@ -3436,7 +3679,10 @@ func (s *DisplayManagerStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		_reply.WriteInt32(int32(_result))
+		if _result != nil {
+			return nil, fmt.Errorf("android.view.Display.Mode _result: %w", parcel.ErrIncompleteCodec)
+		}
+		_reply.WriteInt32(0)
 		return _reply, nil
 	case TransactionIDisplayManagerGetSystemPreferredDisplayMode:
 		_arg_displayId, _err := _data.ReadInt32()
@@ -3450,7 +3696,10 @@ func (s *DisplayManagerStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		_reply.WriteInt32(int32(_result))
+		if _result != nil {
+			return nil, fmt.Errorf("android.view.Display.Mode _result: %w", parcel.ErrIncompleteCodec)
+		}
+		_reply.WriteInt32(0)
 		return _reply, nil
 	case TransactionIDisplayManagerSetHdrConversionMode:
 		var _arg_hdrConversionMode HdrConversionMode
@@ -3482,7 +3731,7 @@ func (s *DisplayManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -3495,7 +3744,7 @@ func (s *DisplayManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -3575,18 +3824,18 @@ func (s *DisplayManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
 	case TransactionIDisplayManagerSetDisplayIdToMirror:
 		var _arg_token binder.IBinder
 		{
-			_tokenHandle, _err := _data.ReadStrongBinder()
+			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_token = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _tokenHandle)
+			_arg_token = _tokenBinder
 		}
 		_arg_displayId, _err := _data.ReadInt32()
 		if _err != nil {
@@ -3594,11 +3843,22 @@ func (s *DisplayManagerStub) OnTransaction(
 		}
 		_err = s.Impl.SetDisplayIdToMirror(ctx, _arg_token, _arg_displayId)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIDisplayManagerGetOverlaySupport:
 		_result, _err := s.Impl.GetOverlaySupport(ctx)
@@ -3609,7 +3869,7 @@ func (s *DisplayManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -3648,7 +3908,7 @@ func (s *DisplayManagerStub) OnTransaction(
 // provide to NewDisplayManagerStub. It contains only the business methods,
 // without AsBinder (which is provided by the stub itself).
 type IDisplayManagerServer interface {
-	GetDisplayInfo(ctx context.Context, displayId int32) (gui.DisplayInfo, error)
+	GetDisplayInfo(ctx context.Context, displayId int32) (view.DisplayInfo, error)
 	GetDisplayIds(ctx context.Context, includeDisabled bool) ([]int32, error)
 	IsUidPresentOnDisplay(ctx context.Context, uid int32, displayId int32) (bool, error)
 	RegisterCallback(ctx context.Context, callback IDisplayManagerCallback) error
@@ -3673,7 +3933,7 @@ type IDisplayManagerServer interface {
 	SetVirtualDisplaySurface(ctx context.Context, token IVirtualDisplayCallback, surface view.Surface) error
 	ReleaseVirtualDisplay(ctx context.Context, token IVirtualDisplayCallback) error
 	SetVirtualDisplayState(ctx context.Context, token IVirtualDisplayCallback, isOn bool) error
-	GetStableDisplaySize(ctx context.Context) (common.Point, error)
+	GetStableDisplaySize(ctx context.Context) (graphics.Point, error)
 	GetBrightnessEvents(ctx context.Context) (pm.ParceledListSlice, error)
 	GetAmbientBrightnessStats(ctx context.Context) (pm.ParceledListSlice, error)
 	SetBrightnessConfigurationForUser(ctx context.Context, c BrightnessConfiguration, packageName string) error
@@ -3689,9 +3949,9 @@ type IDisplayManagerServer interface {
 	GetMinimumBrightnessCurve(ctx context.Context) (Curve, error)
 	GetBrightnessInfo(ctx context.Context, displayId int32) (BrightnessInfo, error)
 	GetPreferredWideGamutColorSpaceId(ctx context.Context) (int32, error)
-	SetUserPreferredDisplayMode(ctx context.Context, displayId int32, mode drm.Mode) error
-	GetUserPreferredDisplayMode(ctx context.Context, displayId int32) (drm.Mode, error)
-	GetSystemPreferredDisplayMode(ctx context.Context, displayId int32) (drm.Mode, error)
+	SetUserPreferredDisplayMode(ctx context.Context, displayId int32, mode *view.DisplayMode) error
+	GetUserPreferredDisplayMode(ctx context.Context, displayId int32) (*view.DisplayMode, error)
+	GetSystemPreferredDisplayMode(ctx context.Context, displayId int32) (*view.DisplayMode, error)
 	SetHdrConversionMode(ctx context.Context, hdrConversionMode HdrConversionMode) error
 	GetHdrConversionModeSetting(ctx context.Context) (HdrConversionMode, error)
 	GetHdrConversionMode(ctx context.Context) (HdrConversionMode, error)
@@ -3719,7 +3979,7 @@ func (w *displayManagerStubWrapper) AsBinder() binder.IBinder {
 func (w *displayManagerStubWrapper) GetDisplayInfo(
 	ctx context.Context,
 	displayId int32,
-) (gui.DisplayInfo, error) {
+) (view.DisplayInfo, error) {
 	return w.impl.GetDisplayInfo(ctx, displayId)
 }
 
@@ -3898,7 +4158,7 @@ func (w *displayManagerStubWrapper) SetVirtualDisplayState(
 
 func (w *displayManagerStubWrapper) GetStableDisplaySize(
 	ctx context.Context,
-) (common.Point, error) {
+) (graphics.Point, error) {
 	return w.impl.GetStableDisplaySize(ctx)
 }
 
@@ -4009,7 +4269,7 @@ func (w *displayManagerStubWrapper) GetPreferredWideGamutColorSpaceId(
 func (w *displayManagerStubWrapper) SetUserPreferredDisplayMode(
 	ctx context.Context,
 	displayId int32,
-	mode drm.Mode,
+	mode *view.DisplayMode,
 ) error {
 	return w.impl.SetUserPreferredDisplayMode(ctx, displayId, mode)
 }
@@ -4017,14 +4277,14 @@ func (w *displayManagerStubWrapper) SetUserPreferredDisplayMode(
 func (w *displayManagerStubWrapper) GetUserPreferredDisplayMode(
 	ctx context.Context,
 	displayId int32,
-) (drm.Mode, error) {
+) (*view.DisplayMode, error) {
 	return w.impl.GetUserPreferredDisplayMode(ctx, displayId)
 }
 
 func (w *displayManagerStubWrapper) GetSystemPreferredDisplayMode(
 	ctx context.Context,
 	displayId int32,
-) (drm.Mode, error) {
+) (*view.DisplayMode, error) {
 	return w.impl.GetSystemPreferredDisplayMode(ctx, displayId)
 }
 

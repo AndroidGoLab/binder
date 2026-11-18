@@ -72,7 +72,7 @@ func (p *VideoCallbackProxy) ReceiveSessionModifyRequest(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := videoProfile.MarshalParcel(_data); _err != nil {
+		if _err := videoProfile.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -81,7 +81,7 @@ func (p *VideoCallbackProxy) ReceiveSessionModifyRequest(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := videoProfile.MarshalParcel(_data); _err != nil {
+				if _err := videoProfile.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -115,11 +115,11 @@ func (p *VideoCallbackProxy) ReceiveSessionModifyResponse(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(status)
 		_data.WriteInt32(1)
-		if _err := requestedProfile.MarshalParcel(_data); _err != nil {
+		if _err := requestedProfile.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := responseProfile.MarshalParcel(_data); _err != nil {
+		if _err := responseProfile.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -130,12 +130,12 @@ func (p *VideoCallbackProxy) ReceiveSessionModifyResponse(
 				_data.WriteInt32(status)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := requestedProfile.MarshalParcel(_data); _err != nil {
+				if _err := requestedProfile.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
 				_data.WriteInt32(1)
-				if _err := responseProfile.MarshalParcel(_data); _err != nil {
+				if _err := responseProfile.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -261,11 +261,11 @@ func (p *VideoCallbackProxy) ChangeCameraCapabilities(
 	_data.WriteInterfaceToken(DescriptorIVideoCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIVideoCallback, MethodIVideoCallbackChangeCameraCapabilities)
 	_compiledDescs := []string{
-		"LVideoProfile/CameraCapabilities;",
+		"Landroid/telecom/VideoProfile$CameraCapabilities;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := cameraCapabilities.MarshalParcel(_data); _err != nil {
+		if _err := cameraCapabilities.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -274,7 +274,7 @@ func (p *VideoCallbackProxy) ChangeCameraCapabilities(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := cameraCapabilities.MarshalParcel(_data); _err != nil {
+				if _err := cameraCapabilities.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}

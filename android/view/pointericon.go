@@ -1,6 +1,7 @@
 package view
 
 import (
+	"context"
 	graphics "github.com/AndroidGoLab/binder/android/graphics"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -18,10 +19,11 @@ type PointerIcon struct {
 var _ parcel.Parcelable = (*PointerIcon)(nil)
 
 func (s *PointerIcon) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.Type)
-	if _err := s.Bitmap.MarshalParcel(p); _err != nil {
+	if _err := s.Bitmap.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteFloat32(s.HotSpotX)

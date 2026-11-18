@@ -1,6 +1,7 @@
 package permission
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -12,6 +13,7 @@ type PermissionManagerPermissionState struct {
 var _ parcel.Parcelable = (*PermissionManagerPermissionState)(nil)
 
 func (s *PermissionManagerPermissionState) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

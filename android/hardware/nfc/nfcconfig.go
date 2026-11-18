@@ -1,6 +1,7 @@
 package nfc
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -27,13 +28,14 @@ type NfcConfig struct {
 var _ parcel.Parcelable = (*NfcConfig)(nil)
 
 func (s *NfcConfig) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteBool(s.NfaPollBailOutMode)
 	p.WritePaddedByte(byte(s.PresenceCheckAlgorithm))
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.NfaProprietaryCfg.MarshalParcel(p); _err != nil {
+	if _err := s.NfaProprietaryCfg.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WritePaddedByte(s.DefaultOffHostRoute)

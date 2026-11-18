@@ -25,9 +25,69 @@ import (
 
 // Register adds all generated commands for this AIDL package to root.
 func Register(root *cobra.Command) {
+	root.AddCommand(newCmdAndroidTelephonySatelliteStubINtnSignalStrengthConsumer())
 	root.AddCommand(newCmdAndroidTelephonySatelliteStubISatellite())
 	root.AddCommand(newCmdAndroidTelephonySatelliteStubISatelliteCapabilitiesConsumer())
 	root.AddCommand(newCmdAndroidTelephonySatelliteStubISatelliteListener())
+}
+
+func newCmdAndroidTelephonySatelliteStubINtnSignalStrengthConsumer() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "android.telephony.satellite.stub.INtnSignalStrengthConsumer",
+		Short: "android.telephony.satellite.stub.INtnSignalStrengthConsumer methods",
+	}
+
+	cmd.AddCommand(newCmdAndroidTelephonySatelliteStubINtnSignalStrengthConsumer_Accept())
+
+	return cmd
+}
+
+func newCmdAndroidTelephonySatelliteStubINtnSignalStrengthConsumer_Accept() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "accept",
+		Short: "Call Accept(result NtnSignalStrength)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.telephony.satellite.stub.INtnSignalStrengthConsumer")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := stub.NewNtnSignalStrengthConsumerProxy(svc)
+
+			var flagResult stub.NtnSignalStrength
+			_result_signal_strength_level, _ := cmd.Flags().GetInt32("result-signal-strength-level")
+			flagResult.SignalStrengthLevel = stub.NtnSignalStrengthLevel(_result_signal_strength_level)
+
+			err = svcProxy.Accept(ctx, flagResult)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("result-signal-strength-level", 0, "result.SignalStrengthLevel (enum)")
+
+	return cmd
 }
 
 func newCmdAndroidTelephonySatelliteStubISatellite() *cobra.Command {

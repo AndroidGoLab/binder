@@ -1,6 +1,7 @@
 package c2
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -25,12 +26,13 @@ const (
 var _ parcel.Parcelable = (*FrameData)(nil)
 
 func (s *FrameData) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(s.Flags)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.Ordinal.MarshalParcel(p); _err != nil {
+	if _err := s.Ordinal.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	if s.Buffers == nil {
@@ -39,13 +41,13 @@ func (s *FrameData) MarshalParcel(
 		p.WriteInt32(int32(len(s.Buffers)))
 		for _, _item := range s.Buffers {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}
 	}
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.ConfigUpdate.MarshalParcel(p); _err != nil {
+	if _err := s.ConfigUpdate.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	if s.InfoBuffers == nil {
@@ -54,7 +56,7 @@ func (s *FrameData) MarshalParcel(
 		p.WriteInt32(int32(len(s.InfoBuffers)))
 		for _, _item := range s.InfoBuffers {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}

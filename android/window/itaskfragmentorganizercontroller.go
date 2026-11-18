@@ -65,6 +65,10 @@ func (p *TaskFragmentOrganizerControllerProxy) RegisterOrganizer(
 	isSystemOrganizer bool,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITaskFragmentOrganizerController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITaskFragmentOrganizerController, MethodITaskFragmentOrganizerControllerRegisterOrganizer)
@@ -73,14 +77,18 @@ func (p *TaskFragmentOrganizerControllerProxy) RegisterOrganizer(
 		"Z",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, organizer.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(organizer), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteBool(isSystemOrganizer)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, organizer.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(organizer), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteBool(isSystemOrganizer)
 			}
@@ -97,6 +105,11 @@ func (p *TaskFragmentOrganizerControllerProxy) RegisterOrganizer(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -110,6 +123,10 @@ func (p *TaskFragmentOrganizerControllerProxy) UnregisterOrganizer(
 	organizer ITaskFragmentOrganizer,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITaskFragmentOrganizerController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITaskFragmentOrganizerController, MethodITaskFragmentOrganizerControllerUnregisterOrganizer)
@@ -117,13 +134,17 @@ func (p *TaskFragmentOrganizerControllerProxy) UnregisterOrganizer(
 		"Landroid/window/ITaskFragmentOrganizer;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, organizer.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(organizer), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, organizer.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(organizer), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -138,6 +159,11 @@ func (p *TaskFragmentOrganizerControllerProxy) UnregisterOrganizer(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -152,6 +178,10 @@ func (p *TaskFragmentOrganizerControllerProxy) RegisterRemoteAnimations(
 	definition types.RemoteAnimationDefinition,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITaskFragmentOrganizerController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITaskFragmentOrganizerController, MethodITaskFragmentOrganizerControllerRegisterRemoteAnimations)
@@ -160,9 +190,11 @@ func (p *TaskFragmentOrganizerControllerProxy) RegisterRemoteAnimations(
 		"Landroid/view/RemoteAnimationDefinition;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, organizer.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(organizer), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(1)
-		if _err := definition.MarshalParcel(_data); _err != nil {
+		if _err := definition.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -170,10 +202,12 @@ func (p *TaskFragmentOrganizerControllerProxy) RegisterRemoteAnimations(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, organizer.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(organizer), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := definition.MarshalParcel(_data); _err != nil {
+				if _err := definition.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -190,6 +224,11 @@ func (p *TaskFragmentOrganizerControllerProxy) RegisterRemoteAnimations(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -203,6 +242,10 @@ func (p *TaskFragmentOrganizerControllerProxy) UnregisterRemoteAnimations(
 	organizer ITaskFragmentOrganizer,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITaskFragmentOrganizerController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITaskFragmentOrganizerController, MethodITaskFragmentOrganizerControllerUnregisterRemoteAnimations)
@@ -210,13 +253,17 @@ func (p *TaskFragmentOrganizerControllerProxy) UnregisterRemoteAnimations(
 		"Landroid/window/ITaskFragmentOrganizer;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, organizer.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(organizer), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, organizer.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(organizer), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -231,6 +278,11 @@ func (p *TaskFragmentOrganizerControllerProxy) UnregisterRemoteAnimations(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -245,6 +297,10 @@ func (p *TaskFragmentOrganizerControllerProxy) IsActivityEmbedded(
 ) (bool, error) {
 	var _result bool
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITaskFragmentOrganizerController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITaskFragmentOrganizerController, MethodITaskFragmentOrganizerControllerIsActivityEmbedded)
@@ -252,13 +308,17 @@ func (p *TaskFragmentOrganizerControllerProxy) IsActivityEmbedded(
 		"Landroid/os/IBinder;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, activityToken, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, activityToken, p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, activityToken, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, activityToken, p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -273,6 +333,11 @@ func (p *TaskFragmentOrganizerControllerProxy) IsActivityEmbedded(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -282,6 +347,7 @@ func (p *TaskFragmentOrganizerControllerProxy) IsActivityEmbedded(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -293,6 +359,10 @@ func (p *TaskFragmentOrganizerControllerProxy) OnTransactionHandled(
 	shouldApplyIndependently bool,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITaskFragmentOrganizerController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITaskFragmentOrganizerController, MethodITaskFragmentOrganizerControllerOnTransactionHandled)
@@ -303,9 +373,11 @@ func (p *TaskFragmentOrganizerControllerProxy) OnTransactionHandled(
 		"Z",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, transactionToken, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, transactionToken, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(1)
-		if _err := wct.MarshalParcel(_data); _err != nil {
+		if _err := wct.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(transitionType)
@@ -315,10 +387,12 @@ func (p *TaskFragmentOrganizerControllerProxy) OnTransactionHandled(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, transactionToken, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, transactionToken, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := wct.MarshalParcel(_data); _err != nil {
+				if _err := wct.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
@@ -339,6 +413,11 @@ func (p *TaskFragmentOrganizerControllerProxy) OnTransactionHandled(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -355,6 +434,10 @@ func (p *TaskFragmentOrganizerControllerProxy) ApplyTransaction(
 	remoteTransition RemoteTransition,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITaskFragmentOrganizerController)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITaskFragmentOrganizerController, MethodITaskFragmentOrganizerControllerApplyTransaction)
@@ -366,13 +449,13 @@ func (p *TaskFragmentOrganizerControllerProxy) ApplyTransaction(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := wct.MarshalParcel(_data); _err != nil {
+		if _err := wct.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(transitionType)
 		_data.WriteBool(shouldApplyIndependently)
 		_data.WriteInt32(1)
-		if _err := remoteTransition.MarshalParcel(_data); _err != nil {
+		if _err := remoteTransition.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -381,7 +464,7 @@ func (p *TaskFragmentOrganizerControllerProxy) ApplyTransaction(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := wct.MarshalParcel(_data); _err != nil {
+				if _err := wct.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -390,7 +473,7 @@ func (p *TaskFragmentOrganizerControllerProxy) ApplyTransaction(
 				_data.WriteBool(shouldApplyIndependently)
 			case 3:
 				_data.WriteInt32(1)
-				if _err := remoteTransition.MarshalParcel(_data); _err != nil {
+				if _err := remoteTransition.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -407,6 +490,11 @@ func (p *TaskFragmentOrganizerControllerProxy) ApplyTransaction(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -441,11 +529,13 @@ func (s *TaskFragmentOrganizerControllerStub) OnTransaction(
 	case TransactionITaskFragmentOrganizerControllerRegisterOrganizer:
 		var _arg_organizer ITaskFragmentOrganizer
 		{
-			_organizerHandle, _err := _data.ReadStrongBinder()
+			_organizerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_organizer = NewTaskFragmentOrganizerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _organizerHandle))
+			if _organizerBinder != nil {
+				_arg_organizer = NewTaskFragmentOrganizerProxy(_organizerBinder)
+			}
 		}
 		_arg_isSystemOrganizer, _err := _data.ReadBool()
 		if _err != nil {
@@ -453,37 +543,63 @@ func (s *TaskFragmentOrganizerControllerStub) OnTransaction(
 		}
 		_err = s.Impl.RegisterOrganizer(ctx, _arg_organizer, _arg_isSystemOrganizer)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionITaskFragmentOrganizerControllerUnregisterOrganizer:
 		var _arg_organizer ITaskFragmentOrganizer
 		{
-			_organizerHandle, _err := _data.ReadStrongBinder()
+			_organizerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_organizer = NewTaskFragmentOrganizerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _organizerHandle))
+			if _organizerBinder != nil {
+				_arg_organizer = NewTaskFragmentOrganizerProxy(_organizerBinder)
+			}
 		}
 		_err := s.Impl.UnregisterOrganizer(ctx, _arg_organizer)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionITaskFragmentOrganizerControllerRegisterRemoteAnimations:
 		var _arg_organizer ITaskFragmentOrganizer
 		{
-			_organizerHandle, _err := _data.ReadStrongBinder()
+			_organizerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_organizer = NewTaskFragmentOrganizerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _organizerHandle))
+			if _organizerBinder != nil {
+				_arg_organizer = NewTaskFragmentOrganizerProxy(_organizerBinder)
+			}
 		}
 		var _arg_definition types.RemoteAnimationDefinition
 		{
@@ -499,55 +615,90 @@ func (s *TaskFragmentOrganizerControllerStub) OnTransaction(
 		}
 		_err := s.Impl.RegisterRemoteAnimations(ctx, _arg_organizer, _arg_definition)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionITaskFragmentOrganizerControllerUnregisterRemoteAnimations:
 		var _arg_organizer ITaskFragmentOrganizer
 		{
-			_organizerHandle, _err := _data.ReadStrongBinder()
+			_organizerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_organizer = NewTaskFragmentOrganizerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _organizerHandle))
+			if _organizerBinder != nil {
+				_arg_organizer = NewTaskFragmentOrganizerProxy(_organizerBinder)
+			}
 		}
 		_err := s.Impl.UnregisterRemoteAnimations(ctx, _arg_organizer)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionITaskFragmentOrganizerControllerIsActivityEmbedded:
 		var _arg_activityToken binder.IBinder
 		{
-			_activityTokenHandle, _err := _data.ReadStrongBinder()
+			_activityTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_activityToken = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _activityTokenHandle)
+			_arg_activityToken = _activityTokenBinder
 		}
 		_result, _err := s.Impl.IsActivityEmbedded(ctx, _arg_activityToken)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteBool(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionITaskFragmentOrganizerControllerOnTransactionHandled:
 		var _arg_transactionToken binder.IBinder
 		{
-			_transactionTokenHandle, _err := _data.ReadStrongBinder()
+			_transactionTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_transactionToken = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _transactionTokenHandle)
+			_arg_transactionToken = _transactionTokenBinder
 		}
 		var _arg_wct WindowContainerTransaction
 		{
@@ -571,11 +722,22 @@ func (s *TaskFragmentOrganizerControllerStub) OnTransaction(
 		}
 		_err = s.Impl.OnTransactionHandled(ctx, _arg_transactionToken, _arg_wct, _arg_transitionType, _arg_shouldApplyIndependently)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionITaskFragmentOrganizerControllerApplyTransaction:
 		var _arg_wct WindowContainerTransaction
@@ -612,11 +774,22 @@ func (s *TaskFragmentOrganizerControllerStub) OnTransaction(
 		}
 		_err = s.Impl.ApplyTransaction(ctx, _arg_wct, _arg_transitionType, _arg_shouldApplyIndependently, _arg_remoteTransition)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

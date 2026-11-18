@@ -1,6 +1,7 @@
 package core
 
 import (
+	"context"
 	common "github.com/AndroidGoLab/binder/android/hardware/audio/common"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -16,12 +17,13 @@ type IModuleOpenInputStreamArguments struct {
 var _ parcel.Parcelable = (*IModuleOpenInputStreamArguments)(nil)
 
 func (s *IModuleOpenInputStreamArguments) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(s.PortConfigId)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.SinkMetadata.MarshalParcel(p); _err != nil {
+	if _err := s.SinkMetadata.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt64(s.BufferSizeFrames)

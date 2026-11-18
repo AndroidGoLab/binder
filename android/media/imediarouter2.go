@@ -62,6 +62,10 @@ func (p *MediaRouter2Proxy) NotifyRouterRegistered(
 	currentSystemSessionInfo RoutingSessionInfo,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMediaRouter2)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaRouter2, MethodIMediaRouter2NotifyRouterRegistered)
@@ -76,13 +80,13 @@ func (p *MediaRouter2Proxy) NotifyRouterRegistered(
 			_data.WriteInt32(int32(len(currentRoutes)))
 			for _, _item := range currentRoutes {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
 		}
 		_data.WriteInt32(1)
-		if _err := currentSystemSessionInfo.MarshalParcel(_data); _err != nil {
+		if _err := currentSystemSessionInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -96,14 +100,14 @@ func (p *MediaRouter2Proxy) NotifyRouterRegistered(
 					_data.WriteInt32(int32(len(currentRoutes)))
 					for _, _item := range currentRoutes {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := currentSystemSessionInfo.MarshalParcel(_data); _err != nil {
+				if _err := currentSystemSessionInfo.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -124,6 +128,10 @@ func (p *MediaRouter2Proxy) NotifyRoutesUpdated(
 	routes []MediaRoute2Info,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMediaRouter2)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaRouter2, MethodIMediaRouter2NotifyRoutesUpdated)
@@ -137,7 +145,7 @@ func (p *MediaRouter2Proxy) NotifyRoutesUpdated(
 			_data.WriteInt32(int32(len(routes)))
 			for _, _item := range routes {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -153,7 +161,7 @@ func (p *MediaRouter2Proxy) NotifyRoutesUpdated(
 					_data.WriteInt32(int32(len(routes)))
 					for _, _item := range routes {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -188,7 +196,7 @@ func (p *MediaRouter2Proxy) NotifySessionCreated(
 		_data.WriteInt32(requestId)
 		if sessionInfo != nil {
 			_data.WriteInt32(1)
-			if _err := (*sessionInfo).MarshalParcel(_data); _err != nil {
+			if _err := (*sessionInfo).MarshalParcel(ctx, _data); _err != nil {
 				return _err
 			}
 		} else {
@@ -203,7 +211,7 @@ func (p *MediaRouter2Proxy) NotifySessionCreated(
 			case 1:
 				if sessionInfo != nil {
 					_data.WriteInt32(1)
-					if _err := (*sessionInfo).MarshalParcel(_data); _err != nil {
+					if _err := (*sessionInfo).MarshalParcel(ctx, _data); _err != nil {
 						return _err
 					}
 				} else {
@@ -235,7 +243,7 @@ func (p *MediaRouter2Proxy) NotifySessionInfoChanged(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := sessionInfo.MarshalParcel(_data); _err != nil {
+		if _err := sessionInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -244,7 +252,7 @@ func (p *MediaRouter2Proxy) NotifySessionInfoChanged(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := sessionInfo.MarshalParcel(_data); _err != nil {
+				if _err := sessionInfo.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -273,7 +281,7 @@ func (p *MediaRouter2Proxy) NotifySessionReleased(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := sessionInfo.MarshalParcel(_data); _err != nil {
+		if _err := sessionInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -282,7 +290,7 @@ func (p *MediaRouter2Proxy) NotifySessionReleased(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := sessionInfo.MarshalParcel(_data); _err != nil {
+				if _err := sessionInfo.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -307,6 +315,10 @@ func (p *MediaRouter2Proxy) RequestCreateSessionByManager(
 	transferInitiatorPackageName string,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMediaRouter2)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaRouter2, MethodIMediaRouter2RequestCreateSessionByManager)
@@ -320,15 +332,15 @@ func (p *MediaRouter2Proxy) RequestCreateSessionByManager(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(uniqueRequestId)
 		_data.WriteInt32(1)
-		if _err := oldSession.MarshalParcel(_data); _err != nil {
+		if _err := oldSession.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := route.MarshalParcel(_data); _err != nil {
+		if _err := route.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := transferInitiatorUserHandle.MarshalParcel(_data); _err != nil {
+		if _err := transferInitiatorUserHandle.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(transferInitiatorPackageName)
@@ -340,17 +352,17 @@ func (p *MediaRouter2Proxy) RequestCreateSessionByManager(
 				_data.WriteInt64(uniqueRequestId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := oldSession.MarshalParcel(_data); _err != nil {
+				if _err := oldSession.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
 				_data.WriteInt32(1)
-				if _err := route.MarshalParcel(_data); _err != nil {
+				if _err := route.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 3:
 				_data.WriteInt32(1)
-				if _err := transferInitiatorUserHandle.MarshalParcel(_data); _err != nil {
+				if _err := transferInitiatorUserHandle.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 4:

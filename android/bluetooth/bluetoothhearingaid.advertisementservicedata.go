@@ -1,6 +1,7 @@
 package bluetooth
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -12,6 +13,7 @@ type BluetoothHearingAidAdvertisementServiceData struct {
 var _ parcel.Parcelable = (*BluetoothHearingAidAdvertisementServiceData)(nil)
 
 func (s *BluetoothHearingAidAdvertisementServiceData) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

@@ -1,6 +1,7 @@
 package evs
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,11 +16,12 @@ type UltrasonicSensor struct {
 var _ parcel.Parcelable = (*UltrasonicSensor)(nil)
 
 func (s *UltrasonicSensor) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.Pose.MarshalParcel(p); _err != nil {
+	if _err := s.Pose.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteFloat32(s.MaxRangeMm)

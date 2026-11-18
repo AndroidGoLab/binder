@@ -41,12 +41,14 @@ func newCmdAndroidAccountsIAccountAuthenticator() *cobra.Command {
 	cmd.AddCommand(newCmdAndroidAccountsIAccountAuthenticator_GetAuthTokenLabel())
 	cmd.AddCommand(newCmdAndroidAccountsIAccountAuthenticator_UpdateCredentials())
 	cmd.AddCommand(newCmdAndroidAccountsIAccountAuthenticator_EditProperties())
+	cmd.AddCommand(newCmdAndroidAccountsIAccountAuthenticator_HasFeatures())
 	cmd.AddCommand(newCmdAndroidAccountsIAccountAuthenticator_GetAccountRemovalAllowed())
 	cmd.AddCommand(newCmdAndroidAccountsIAccountAuthenticator_GetAccountCredentialsForCloning())
 	cmd.AddCommand(newCmdAndroidAccountsIAccountAuthenticator_AddAccountFromCredentials())
 	cmd.AddCommand(newCmdAndroidAccountsIAccountAuthenticator_StartAddAccountSession())
 	cmd.AddCommand(newCmdAndroidAccountsIAccountAuthenticator_StartUpdateCredentialsSession())
 	cmd.AddCommand(newCmdAndroidAccountsIAccountAuthenticator_FinishSession())
+	cmd.AddCommand(newCmdAndroidAccountsIAccountAuthenticator_IsCredentialsUpdateSuggested())
 
 	return cmd
 }
@@ -448,6 +450,74 @@ func newCmdAndroidAccountsIAccountAuthenticator_EditProperties() *cobra.Command 
 	return cmd
 }
 
+func newCmdAndroidAccountsIAccountAuthenticator_HasFeatures() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "has-features",
+		Short: "Call HasFeatures(response IAccountAuthenticatorResponse, account Account, features []string)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.accounts.IAccountAuthenticator")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := accounts.NewAccountAuthenticatorProxy(svc)
+
+			flagResponseName, err := cmd.Flags().GetString("response")
+			if err != nil {
+				return fmt.Errorf("reading flag response: %w", err)
+			}
+			flagResponseBinder, err := conn.GetService(ctx, flagResponseName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for response: %w", flagResponseName, err)
+			}
+			var flagResponse accounts.IAccountAuthenticatorResponse = accounts.NewAccountAuthenticatorResponseProxy(flagResponseBinder)
+
+			var flagAccount accounts.Account
+
+			flagFeaturesStr, err := cmd.Flags().GetString("features")
+			if err != nil {
+				return fmt.Errorf("reading flag features: %w", err)
+			}
+			var flagFeatures []string
+			if flagFeaturesStr != "" {
+				flagFeatures = strings.Split(flagFeaturesStr, ",")
+			}
+
+			err = svcProxy.HasFeatures(ctx, flagResponse, flagAccount, flagFeatures)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("response", "", "response (service name for IAccountAuthenticatorResponse)")
+	_ = cmd.MarkFlagRequired("response")
+	cmd.Flags().String("features", "", "features (comma-separated)")
+	_ = cmd.MarkFlagRequired("features")
+
+	return cmd
+}
+
 func newCmdAndroidAccountsIAccountAuthenticator_GetAccountRemovalAllowed() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "get-account-removal-allowed",
@@ -829,6 +899,70 @@ func newCmdAndroidAccountsIAccountAuthenticator_FinishSession() *cobra.Command {
 	_ = cmd.MarkFlagRequired("response")
 	cmd.Flags().String("accountType", "", "accountType (string)")
 	_ = cmd.MarkFlagRequired("accountType")
+
+	return cmd
+}
+
+func newCmdAndroidAccountsIAccountAuthenticator_IsCredentialsUpdateSuggested() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "is-credentials-update-suggested",
+		Short: "Call IsCredentialsUpdateSuggested(response IAccountAuthenticatorResponse, account Account, statusToken string)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.accounts.IAccountAuthenticator")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := accounts.NewAccountAuthenticatorProxy(svc)
+
+			flagResponseName, err := cmd.Flags().GetString("response")
+			if err != nil {
+				return fmt.Errorf("reading flag response: %w", err)
+			}
+			flagResponseBinder, err := conn.GetService(ctx, flagResponseName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for response: %w", flagResponseName, err)
+			}
+			var flagResponse accounts.IAccountAuthenticatorResponse = accounts.NewAccountAuthenticatorResponseProxy(flagResponseBinder)
+
+			var flagAccount accounts.Account
+
+			flagStatusToken, err := cmd.Flags().GetString("statusToken")
+			if err != nil {
+				return fmt.Errorf("reading flag statusToken: %w", err)
+			}
+
+			err = svcProxy.IsCredentialsUpdateSuggested(ctx, flagResponse, flagAccount, flagStatusToken)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("response", "", "response (service name for IAccountAuthenticatorResponse)")
+	_ = cmd.MarkFlagRequired("response")
+	cmd.Flags().String("statusToken", "", "statusToken (string)")
+	_ = cmd.MarkFlagRequired("statusToken")
 
 	return cmd
 }

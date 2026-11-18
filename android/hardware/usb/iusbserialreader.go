@@ -83,6 +83,7 @@ func (p *UsbSerialReaderProxy) GetSerial(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 

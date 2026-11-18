@@ -1,6 +1,7 @@
 package allocator
 
 import (
+	"context"
 	common "github.com/AndroidGoLab/binder/android/hardware/graphics/common"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -21,6 +22,7 @@ type BufferDescriptorInfo struct {
 var _ parcel.Parcelable = (*BufferDescriptorInfo)(nil)
 
 func (s *BufferDescriptorInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -37,7 +39,7 @@ func (s *BufferDescriptorInfo) MarshalParcel(
 		p.WriteInt32(int32(len(s.AdditionalOptions)))
 		for _, _item := range s.AdditionalOptions {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}

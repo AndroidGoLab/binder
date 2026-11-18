@@ -6,6 +6,7 @@ package android_hardware_media_bufferpool2
 
 import (
 	"context"
+	"encoding/json"
 	"fmt"
 	"os"
 
@@ -40,7 +41,7 @@ func newCmdAndroidHardwareMediaBufferpool2IAccessor() *cobra.Command {
 func newCmdAndroidHardwareMediaBufferpool2IAccessor_Connect() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "connect",
-		Short: "Call Connect(observer IObserver) -> ConnectionInfo",
+		Short: "Call Connect(observer IObserver) -> IAccessorConnectionInfo",
 		RunE: func(cmd *cobra.Command, args []string) error {
 			ctx := context.Background()
 
@@ -107,7 +108,7 @@ func newCmdAndroidHardwareMediaBufferpool2IClientManager() *cobra.Command {
 func newCmdAndroidHardwareMediaBufferpool2IClientManager_RegisterSender() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "register-sender",
-		Short: "Call RegisterSender(bufferPool IAccessor) -> Registration",
+		Short: "Call RegisterSender(bufferPool IAccessor) -> IClientManagerRegistration",
 		RunE: func(cmd *cobra.Command, args []string) error {
 			ctx := context.Background()
 
@@ -162,7 +163,7 @@ func newCmdAndroidHardwareMediaBufferpool2IClientManager_RegisterSender() *cobra
 func newCmdAndroidHardwareMediaBufferpool2IClientManager_RegisterPassiveSender() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "register-passive-sender",
-		Short: "Call RegisterPassiveSender(bufferPool IAccessor) -> Registration",
+		Short: "Call RegisterPassiveSender(bufferPool IAccessor) -> IClientManagerRegistration",
 		RunE: func(cmd *cobra.Command, args []string) error {
 			ctx := context.Background()
 
@@ -220,7 +221,64 @@ func newCmdAndroidHardwareMediaBufferpool2IConnection() *cobra.Command {
 		Short: "android.hardware.media.bufferpool2.IConnection methods",
 	}
 
+	cmd.AddCommand(newCmdAndroidHardwareMediaBufferpool2IConnection_Fetch())
 	cmd.AddCommand(newCmdAndroidHardwareMediaBufferpool2IConnection_Sync())
+
+	return cmd
+}
+
+func newCmdAndroidHardwareMediaBufferpool2IConnection_Fetch() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "fetch",
+		Short: "Call Fetch(fetchInfos []IConnectionFetchInfo) -> []IConnectionFetchResult",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.hardware.media.bufferpool2.IConnection")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := bufferpool2.NewConnectionProxy(svc)
+
+			flagFetchInfosJSON, err := cmd.Flags().GetString("fetchInfos")
+			if err != nil {
+				return fmt.Errorf("reading flag fetchInfos: %w", err)
+			}
+			var flagFetchInfos []bufferpool2.IConnectionFetchInfo
+			if flagFetchInfosJSON != "" {
+				if err := json.Unmarshal([]byte(flagFetchInfosJSON), &flagFetchInfos); err != nil {
+					return fmt.Errorf("invalid JSON for fetchInfos: %w", err)
+				}
+			}
+
+			result, err := svcProxy.Fetch(ctx, flagFetchInfos)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("fetchInfos", "", "fetchInfos (JSON []IConnectionFetchInfo)")
+	_ = cmd.MarkFlagRequired("fetchInfos")
 
 	return cmd
 }

@@ -29,6 +29,7 @@ func Register(root *cobra.Command) {
 	root.AddCommand(newCmdAndroidPrintILayoutResultCallback())
 	root.AddCommand(newCmdAndroidPrintIPrintDocumentAdapter())
 	root.AddCommand(newCmdAndroidPrintIPrintDocumentAdapterObserver())
+	root.AddCommand(newCmdAndroidPrintIPrintJobStateChangeListener())
 	root.AddCommand(newCmdAndroidPrintIPrintManager())
 	root.AddCommand(newCmdAndroidPrintIPrintServicesChangeListener())
 	root.AddCommand(newCmdAndroidPrintIPrintSpooler())
@@ -675,6 +676,62 @@ func newCmdAndroidPrintIPrintDocumentAdapterObserver_OnDestroy() *cobra.Command 
 			svcProxy := print.NewPrintDocumentAdapterObserverProxy(svc)
 
 			err = svcProxy.OnDestroy(ctx)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidPrintIPrintJobStateChangeListener() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "android.print.IPrintJobStateChangeListener",
+		Short: "android.print.IPrintJobStateChangeListener methods",
+	}
+
+	cmd.AddCommand(newCmdAndroidPrintIPrintJobStateChangeListener_OnPrintJobStateChanged())
+
+	return cmd
+}
+
+func newCmdAndroidPrintIPrintJobStateChangeListener_OnPrintJobStateChanged() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-print-job-state-changed",
+		Short: "Call OnPrintJobStateChanged(printJobId PrintJobId)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.print.IPrintJobStateChangeListener")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := print.NewPrintJobStateChangeListenerProxy(svc)
+
+			var flagPrintJobId print.PrintJobId
+
+			err = svcProxy.OnPrintJobStateChanged(ctx, flagPrintJobId)
 			if err != nil {
 				return err
 			}

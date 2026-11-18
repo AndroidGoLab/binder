@@ -348,6 +348,8 @@ func newCmdAndroidFrameworksCameraserviceDeviceICameraDeviceCallback_OnResultRec
 			svcProxy := device.NewCameraDeviceCallbackProxy(svc)
 
 			var flagResult device.CaptureMetadataInfo
+			_result_tag, _ := cmd.Flags().GetInt32("result-tag")
+			flagResult.Tag = device.CaptureMetadataInfoTag(_result_tag)
 			flagResult.FmqMetadataSize, _ = cmd.Flags().GetInt64("result-fmq-metadata-size")
 			if _result_metadata_metadata, _ := cmd.Flags().GetString("result-metadata-metadata"); _result_metadata_metadata != "" {
 				_decoded, _err := hex.DecodeString(_result_metadata_metadata)
@@ -389,6 +391,7 @@ func newCmdAndroidFrameworksCameraserviceDeviceICameraDeviceCallback_OnResultRec
 	}
 
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("result-tag", 0, "result.Tag (enum)")
 	cmd.Flags().Int64("result-fmq-metadata-size", 0, "result.FmqMetadataSize (int64)")
 	cmd.Flags().String("result-metadata-metadata", "", "result-metadata.Metadata (hex bytes)")
 	cmd.Flags().Int32("resultExtras-request-id", 0, "resultExtras.RequestId (int32)")
@@ -412,6 +415,7 @@ func newCmdAndroidFrameworksCameraserviceDeviceICameraDeviceUser() *cobra.Comman
 	cmd.AddCommand(newCmdAndroidFrameworksCameraserviceDeviceICameraDeviceUser_BeginConfigure())
 	cmd.AddCommand(newCmdAndroidFrameworksCameraserviceDeviceICameraDeviceUser_CancelRepeatingRequest())
 	cmd.AddCommand(newCmdAndroidFrameworksCameraserviceDeviceICameraDeviceUser_CreateDefaultRequest())
+	cmd.AddCommand(newCmdAndroidFrameworksCameraserviceDeviceICameraDeviceUser_CreateStream())
 	cmd.AddCommand(newCmdAndroidFrameworksCameraserviceDeviceICameraDeviceUser_DeleteStream())
 	cmd.AddCommand(newCmdAndroidFrameworksCameraserviceDeviceICameraDeviceUser_Disconnect())
 	cmd.AddCommand(newCmdAndroidFrameworksCameraserviceDeviceICameraDeviceUser_EndConfigure())
@@ -421,6 +425,7 @@ func newCmdAndroidFrameworksCameraserviceDeviceICameraDeviceUser() *cobra.Comman
 	cmd.AddCommand(newCmdAndroidFrameworksCameraserviceDeviceICameraDeviceUser_IsSessionConfigurationSupported())
 	cmd.AddCommand(newCmdAndroidFrameworksCameraserviceDeviceICameraDeviceUser_Prepare())
 	cmd.AddCommand(newCmdAndroidFrameworksCameraserviceDeviceICameraDeviceUser_SubmitRequestList())
+	cmd.AddCommand(newCmdAndroidFrameworksCameraserviceDeviceICameraDeviceUser_UpdateOutputConfiguration())
 	cmd.AddCommand(newCmdAndroidFrameworksCameraserviceDeviceICameraDeviceUser_WaitUntilIdle())
 
 	return cmd
@@ -559,6 +564,76 @@ func newCmdAndroidFrameworksCameraserviceDeviceICameraDeviceUser_CreateDefaultRe
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 	cmd.Flags().Int32("templateId", 0, "templateId (TemplateId enum)")
 	_ = cmd.MarkFlagRequired("templateId")
+
+	return cmd
+}
+
+func newCmdAndroidFrameworksCameraserviceDeviceICameraDeviceUser_CreateStream() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "create-stream",
+		Short: "Call CreateStream(outputConfiguration OutputConfiguration) -> int32",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.frameworks.cameraservice.device.ICameraDeviceUser")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := device.NewCameraDeviceUserProxy(svc)
+
+			var flagOutputConfiguration device.OutputConfiguration
+			if _outputConfiguration_window_handles, _ := cmd.Flags().GetString("outputConfiguration-window-handles"); _outputConfiguration_window_handles != "" {
+				if _err := json.Unmarshal([]byte(_outputConfiguration_window_handles), &flagOutputConfiguration.WindowHandles); _err != nil {
+					return fmt.Errorf("invalid JSON for outputConfiguration-window-handles: %w", _err)
+				}
+			}
+			_outputConfiguration_rotation, _ := cmd.Flags().GetInt32("outputConfiguration-rotation")
+			flagOutputConfiguration.Rotation = device.OutputConfigurationRotation(_outputConfiguration_rotation)
+			flagOutputConfiguration.WindowGroupId, _ = cmd.Flags().GetInt32("outputConfiguration-window-group-id")
+			flagOutputConfiguration.PhysicalCameraId, _ = cmd.Flags().GetString("outputConfiguration-physical-camera-id")
+			flagOutputConfiguration.Width, _ = cmd.Flags().GetInt32("outputConfiguration-width")
+			flagOutputConfiguration.Height, _ = cmd.Flags().GetInt32("outputConfiguration-height")
+			flagOutputConfiguration.IsDeferred, _ = cmd.Flags().GetBool("outputConfiguration-is-deferred")
+			if _outputConfiguration_surfaces, _ := cmd.Flags().GetString("outputConfiguration-surfaces"); _outputConfiguration_surfaces != "" {
+				if _err := json.Unmarshal([]byte(_outputConfiguration_surfaces), &flagOutputConfiguration.Surfaces); _err != nil {
+					return fmt.Errorf("invalid JSON for outputConfiguration-surfaces: %w", _err)
+				}
+			}
+
+			result, err := svcProxy.CreateStream(ctx, flagOutputConfiguration)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("outputConfiguration-window-handles", "", "outputConfiguration.WindowHandles (JSON)")
+	cmd.Flags().Int32("outputConfiguration-rotation", 0, "outputConfiguration.Rotation (enum)")
+	cmd.Flags().Int32("outputConfiguration-window-group-id", 0, "outputConfiguration.WindowGroupId (int32)")
+	cmd.Flags().String("outputConfiguration-physical-camera-id", "", "outputConfiguration.PhysicalCameraId (string)")
+	cmd.Flags().Int32("outputConfiguration-width", 0, "outputConfiguration.Width (int32)")
+	cmd.Flags().Int32("outputConfiguration-height", 0, "outputConfiguration.Height (int32)")
+	cmd.Flags().Bool("outputConfiguration-is-deferred", false, "outputConfiguration.IsDeferred (bool)")
+	cmd.Flags().String("outputConfiguration-surfaces", "", "outputConfiguration.Surfaces (JSON)")
 
 	return cmd
 }
@@ -1022,6 +1097,83 @@ func newCmdAndroidFrameworksCameraserviceDeviceICameraDeviceUser_SubmitRequestLi
 	_ = cmd.MarkFlagRequired("requestList")
 	cmd.Flags().Bool("isRepeating", false, "isRepeating (bool)")
 	_ = cmd.MarkFlagRequired("isRepeating")
+
+	return cmd
+}
+
+func newCmdAndroidFrameworksCameraserviceDeviceICameraDeviceUser_UpdateOutputConfiguration() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "update-output-configuration",
+		Short: "Call UpdateOutputConfiguration(streamId int32, outputConfiguration OutputConfiguration)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.frameworks.cameraservice.device.ICameraDeviceUser")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := device.NewCameraDeviceUserProxy(svc)
+
+			flagStreamId, err := cmd.Flags().GetInt32("streamId")
+			if err != nil {
+				return fmt.Errorf("reading flag streamId: %w", err)
+			}
+
+			var flagOutputConfiguration device.OutputConfiguration
+			if _outputConfiguration_window_handles, _ := cmd.Flags().GetString("outputConfiguration-window-handles"); _outputConfiguration_window_handles != "" {
+				if _err := json.Unmarshal([]byte(_outputConfiguration_window_handles), &flagOutputConfiguration.WindowHandles); _err != nil {
+					return fmt.Errorf("invalid JSON for outputConfiguration-window-handles: %w", _err)
+				}
+			}
+			_outputConfiguration_rotation, _ := cmd.Flags().GetInt32("outputConfiguration-rotation")
+			flagOutputConfiguration.Rotation = device.OutputConfigurationRotation(_outputConfiguration_rotation)
+			flagOutputConfiguration.WindowGroupId, _ = cmd.Flags().GetInt32("outputConfiguration-window-group-id")
+			flagOutputConfiguration.PhysicalCameraId, _ = cmd.Flags().GetString("outputConfiguration-physical-camera-id")
+			flagOutputConfiguration.Width, _ = cmd.Flags().GetInt32("outputConfiguration-width")
+			flagOutputConfiguration.Height, _ = cmd.Flags().GetInt32("outputConfiguration-height")
+			flagOutputConfiguration.IsDeferred, _ = cmd.Flags().GetBool("outputConfiguration-is-deferred")
+			if _outputConfiguration_surfaces, _ := cmd.Flags().GetString("outputConfiguration-surfaces"); _outputConfiguration_surfaces != "" {
+				if _err := json.Unmarshal([]byte(_outputConfiguration_surfaces), &flagOutputConfiguration.Surfaces); _err != nil {
+					return fmt.Errorf("invalid JSON for outputConfiguration-surfaces: %w", _err)
+				}
+			}
+
+			err = svcProxy.UpdateOutputConfiguration(ctx, flagStreamId, flagOutputConfiguration)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("streamId", 0, "streamId (int32)")
+	_ = cmd.MarkFlagRequired("streamId")
+	cmd.Flags().String("outputConfiguration-window-handles", "", "outputConfiguration.WindowHandles (JSON)")
+	cmd.Flags().Int32("outputConfiguration-rotation", 0, "outputConfiguration.Rotation (enum)")
+	cmd.Flags().Int32("outputConfiguration-window-group-id", 0, "outputConfiguration.WindowGroupId (int32)")
+	cmd.Flags().String("outputConfiguration-physical-camera-id", "", "outputConfiguration.PhysicalCameraId (string)")
+	cmd.Flags().Int32("outputConfiguration-width", 0, "outputConfiguration.Width (int32)")
+	cmd.Flags().Int32("outputConfiguration-height", 0, "outputConfiguration.Height (int32)")
+	cmd.Flags().Bool("outputConfiguration-is-deferred", false, "outputConfiguration.IsDeferred (bool)")
+	cmd.Flags().String("outputConfiguration-surfaces", "", "outputConfiguration.Surfaces (JSON)")
 
 	return cmd
 }

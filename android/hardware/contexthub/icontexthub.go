@@ -131,6 +131,7 @@ func (p *ContextHubProxy) GetContextHubs(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -152,7 +153,7 @@ func (p *ContextHubProxy) LoadNanoapp(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(contextHubId)
 		_data.WriteInt32(1)
-		if _err := appBinary.MarshalParcel(_data); _err != nil {
+		if _err := appBinary.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(transactionId)
@@ -164,7 +165,7 @@ func (p *ContextHubProxy) LoadNanoapp(
 				_data.WriteInt32(contextHubId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := appBinary.MarshalParcel(_data); _err != nil {
+				if _err := appBinary.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
@@ -437,6 +438,10 @@ func (p *ContextHubProxy) RegisterCallback(
 	cb IContextHubCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIContextHub)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIContextHub, MethodIContextHubRegisterCallback)
@@ -446,7 +451,9 @@ func (p *ContextHubProxy) RegisterCallback(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(contextHubId)
-		binder.WriteBinderToParcel(ctx, _data, cb.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(cb), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -454,7 +461,9 @@ func (p *ContextHubProxy) RegisterCallback(
 			case 0:
 				_data.WriteInt32(contextHubId)
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, cb.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(cb), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -469,6 +478,11 @@ func (p *ContextHubProxy) RegisterCallback(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -493,7 +507,7 @@ func (p *ContextHubProxy) SendMessageToHub(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(contextHubId)
 		_data.WriteInt32(1)
-		if _err := message.MarshalParcel(_data); _err != nil {
+		if _err := message.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -504,7 +518,7 @@ func (p *ContextHubProxy) SendMessageToHub(
 				_data.WriteInt32(contextHubId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := message.MarshalParcel(_data); _err != nil {
+				if _err := message.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -542,7 +556,7 @@ func (p *ContextHubProxy) OnHostEndpointConnected(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := hostEndpointInfo.MarshalParcel(_data); _err != nil {
+		if _err := hostEndpointInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -551,7 +565,7 @@ func (p *ContextHubProxy) OnHostEndpointConnected(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := hostEndpointInfo.MarshalParcel(_data); _err != nil {
+				if _err := hostEndpointInfo.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -673,6 +687,7 @@ func (p *ContextHubProxy) GetPreloadedNanoappIds(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -689,7 +704,7 @@ func (p *ContextHubProxy) OnNanSessionStateChanged(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := update.MarshalParcel(_data); _err != nil {
+		if _err := update.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -698,7 +713,7 @@ func (p *ContextHubProxy) OnNanSessionStateChanged(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := update.MarshalParcel(_data); _err != nil {
+				if _err := update.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -780,7 +795,7 @@ func (p *ContextHubProxy) SendMessageDeliveryStatusToHub(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(contextHubId)
 		_data.WriteInt32(1)
-		if _err := messageDeliveryStatus.MarshalParcel(_data); _err != nil {
+		if _err := messageDeliveryStatus.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -791,7 +806,7 @@ func (p *ContextHubProxy) SendMessageDeliveryStatusToHub(
 				_data.WriteInt32(contextHubId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := messageDeliveryStatus.MarshalParcel(_data); _err != nil {
+				if _err := messageDeliveryStatus.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -853,7 +868,7 @@ func (s *ContextHubStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -989,19 +1004,32 @@ func (s *ContextHubStub) OnTransaction(
 		}
 		var _arg_cb IContextHubCallback
 		{
-			_cbHandle, _err := _data.ReadStrongBinder()
+			_cbBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_cb = NewContextHubCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _cbHandle))
+			if _cbBinder != nil {
+				_arg_cb = NewContextHubCallbackProxy(_cbBinder)
+			}
 		}
 		_err = s.Impl.RegisterCallback(ctx, _arg_contextHubId, _arg_cb)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIContextHubSendMessageToHub:
 		_arg_contextHubId, _err := _data.ReadInt32()

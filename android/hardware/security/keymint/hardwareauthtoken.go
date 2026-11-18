@@ -1,6 +1,7 @@
 package keymint
 
 import (
+	"context"
 	secureclock "github.com/AndroidGoLab/binder/android/hardware/security/secureclock"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -19,6 +20,7 @@ type HardwareAuthToken struct {
 var _ parcel.Parcelable = (*HardwareAuthToken)(nil)
 
 func (s *HardwareAuthToken) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -27,7 +29,7 @@ func (s *HardwareAuthToken) MarshalParcel(
 	p.WriteInt64(s.AuthenticatorId)
 	p.WriteInt32(int32(s.AuthenticatorType))
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.Timestamp.MarshalParcel(p); _err != nil {
+	if _err := s.Timestamp.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteByteArray(s.Mac)

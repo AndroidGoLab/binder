@@ -23,6 +23,7 @@ import (
 // Register adds all generated commands for this AIDL package to root.
 func Register(root *cobra.Command) {
 	root.AddCommand(newCmdComAndroidTestViewembedIAttachEmbeddedWindow())
+	root.AddCommand(newCmdComAndroidTestViewembedIAttachEmbeddedWindowCallback())
 }
 
 func newCmdComAndroidTestViewembedIAttachEmbeddedWindow() *cobra.Command {
@@ -32,6 +33,7 @@ func newCmdComAndroidTestViewembedIAttachEmbeddedWindow() *cobra.Command {
 	}
 
 	cmd.AddCommand(newCmdComAndroidTestViewembedIAttachEmbeddedWindow_AttachEmbedded())
+	cmd.AddCommand(newCmdComAndroidTestViewembedIAttachEmbeddedWindow_Relayout())
 	cmd.AddCommand(newCmdComAndroidTestViewembedIAttachEmbeddedWindow_AttachEmbeddedSurfaceControl())
 	cmd.AddCommand(newCmdComAndroidTestViewembedIAttachEmbeddedWindow_TearDownEmbeddedSurfaceControl())
 
@@ -118,6 +120,51 @@ func newCmdComAndroidTestViewembedIAttachEmbeddedWindow_AttachEmbedded() *cobra.
 	return cmd
 }
 
+func newCmdComAndroidTestViewembedIAttachEmbeddedWindow_Relayout() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "relayout",
+		Short: "Call Relayout(lp WindowManagerLayoutParams)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.test.viewembed.IAttachEmbeddedWindow")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := viewembed.NewAttachEmbeddedWindowProxy(svc)
+
+			var flagLp view.WindowManagerLayoutParams
+
+			err = svcProxy.Relayout(ctx, flagLp)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
 func newCmdComAndroidTestViewembedIAttachEmbeddedWindow_AttachEmbeddedSurfaceControl() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "attach-embedded-surface-control",
@@ -199,6 +246,62 @@ func newCmdComAndroidTestViewembedIAttachEmbeddedWindow_TearDownEmbeddedSurfaceC
 			svcProxy := viewembed.NewAttachEmbeddedWindowProxy(svc)
 
 			err = svcProxy.TearDownEmbeddedSurfaceControl(ctx)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdComAndroidTestViewembedIAttachEmbeddedWindowCallback() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "com.android.test.viewembed.IAttachEmbeddedWindowCallback",
+		Short: "com.android.test.viewembed.IAttachEmbeddedWindowCallback methods",
+	}
+
+	cmd.AddCommand(newCmdComAndroidTestViewembedIAttachEmbeddedWindowCallback_OnEmbeddedWindowAttached())
+
+	return cmd
+}
+
+func newCmdComAndroidTestViewembedIAttachEmbeddedWindowCallback_OnEmbeddedWindowAttached() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-embedded-window-attached",
+		Short: "Call OnEmbeddedWindowAttached(surfacePackage SurfaceControlViewHostSurfacePackage)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "com.android.test.viewembed.IAttachEmbeddedWindowCallback")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := viewembed.NewAttachEmbeddedWindowCallbackProxy(svc)
+
+			var flagSurfacePackage view.SurfaceControlViewHostSurfacePackage
+
+			err = svcProxy.OnEmbeddedWindowAttached(ctx, flagSurfacePackage)
 			if err != nil {
 				return err
 			}

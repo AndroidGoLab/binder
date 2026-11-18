@@ -72,7 +72,7 @@ func (p *BluetoothHapClientCallbackProxy) OnPresetSelected(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := device.MarshalParcel(_data); _err != nil {
+		if _err := device.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(presetIndex)
@@ -83,7 +83,7 @@ func (p *BluetoothHapClientCallbackProxy) OnPresetSelected(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := device.MarshalParcel(_data); _err != nil {
+				if _err := device.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -118,7 +118,7 @@ func (p *BluetoothHapClientCallbackProxy) OnPresetSelectionFailed(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := device.MarshalParcel(_data); _err != nil {
+		if _err := device.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(statusCode)
@@ -128,7 +128,7 @@ func (p *BluetoothHapClientCallbackProxy) OnPresetSelectionFailed(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := device.MarshalParcel(_data); _err != nil {
+				if _err := device.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -200,7 +200,7 @@ func (p *BluetoothHapClientCallbackProxy) OnPresetInfoChanged(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := device.MarshalParcel(_data); _err != nil {
+		if _err := device.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		if presetInfoList == nil {
@@ -209,7 +209,7 @@ func (p *BluetoothHapClientCallbackProxy) OnPresetInfoChanged(
 			_data.WriteInt32(int32(len(presetInfoList)))
 			for _, _item := range presetInfoList {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -221,7 +221,7 @@ func (p *BluetoothHapClientCallbackProxy) OnPresetInfoChanged(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := device.MarshalParcel(_data); _err != nil {
+				if _err := device.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -231,7 +231,7 @@ func (p *BluetoothHapClientCallbackProxy) OnPresetInfoChanged(
 					_data.WriteInt32(int32(len(presetInfoList)))
 					for _, _item := range presetInfoList {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -266,7 +266,7 @@ func (p *BluetoothHapClientCallbackProxy) OnSetPresetNameFailed(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := device.MarshalParcel(_data); _err != nil {
+		if _err := device.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(status)
@@ -276,7 +276,7 @@ func (p *BluetoothHapClientCallbackProxy) OnSetPresetNameFailed(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := device.MarshalParcel(_data); _err != nil {
+				if _err := device.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:

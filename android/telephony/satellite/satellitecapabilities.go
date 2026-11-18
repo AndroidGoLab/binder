@@ -1,6 +1,7 @@
 package satellite
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type SatelliteCapabilities struct {
 var _ parcel.Parcelable = (*SatelliteCapabilities)(nil)
 
 func (s *SatelliteCapabilities) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(0) // placeholder Size()

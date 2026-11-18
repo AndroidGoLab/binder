@@ -1,7 +1,8 @@
 package telecom
 
 import (
-	location "github.com/AndroidGoLab/binder/android/location"
+	"context"
+	types "github.com/AndroidGoLab/binder/android/location/types"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -22,7 +23,7 @@ type ParcelableConnection struct {
 	CallDirection                  int32
 	CallerNumberVerificationStatus int32
 	PhoneAccount                   *PhoneAccount
-	Address                        *location.Address
+	Address                        *types.Address
 	StatusHints                    *StatusHints
 	DisconnectCause                *DisconnectCause
 	ConferenceableConnectionIds    []string
@@ -31,11 +32,12 @@ type ParcelableConnection struct {
 var _ parcel.Parcelable = (*ParcelableConnection)(nil)
 
 func (s *ParcelableConnection) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	if s.PhoneAccount != nil {
 		p.WriteInt32(1)
-		if _err := s.PhoneAccount.MarshalParcel(p); _err != nil {
+		if _err := s.PhoneAccount.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {
@@ -45,7 +47,7 @@ func (s *ParcelableConnection) MarshalParcel(
 	p.WriteInt32(s.ConnectionCapabilities)
 	if s.Address != nil {
 		p.WriteInt32(1)
-		if _err := s.Address.MarshalParcel(p); _err != nil {
+		if _err := s.Address.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {
@@ -54,14 +56,16 @@ func (s *ParcelableConnection) MarshalParcel(
 	p.WriteInt32(s.AddressPresentation)
 	p.WriteString16(s.CallerDisplayName)
 	p.WriteInt32(s.CallerDisplayNamePresentation)
-	p.WriteNullStrongBinder() // null AsBinder()
+	if _err := p.WriteBinderReference(ctx, parcel.BinderReference{}); _err != nil {
+		return _err
+	}
 	p.WriteInt32(s.VideoState)
 	p.WriteInt32(0) // placeholder (byte)(mRingbackRequested?1:0)
 	p.WriteInt32(0) // placeholder (byte)(mIsVoipAudioMode?1:0)
 	p.WriteInt64(s.ConnectTimeMillis)
 	if s.StatusHints != nil {
 		p.WriteInt32(1)
-		if _err := s.StatusHints.MarshalParcel(p); _err != nil {
+		if _err := s.StatusHints.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {
@@ -69,7 +73,7 @@ func (s *ParcelableConnection) MarshalParcel(
 	}
 	if s.DisconnectCause != nil {
 		p.WriteInt32(1)
-		if _err := s.DisconnectCause.MarshalParcel(p); _err != nil {
+		if _err := s.DisconnectCause.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {
@@ -116,7 +120,7 @@ func (s *ParcelableConnection) UnmarshalParcel(
 			return _err
 		}
 		if _flag != 0 {
-			s.Address = &location.Address{}
+			s.Address = &types.Address{}
 			if _err = s.Address.UnmarshalParcel(p); _err != nil {
 				return _err
 			}
@@ -134,7 +138,7 @@ func (s *ParcelableConnection) UnmarshalParcel(
 	if _err != nil {
 		return _err
 	}
-	if _, _, _binderErr := p.ReadNullableStrongBinder(); _binderErr != nil {
+	if _, _binderErr := p.ReadBinderReference(); _binderErr != nil {
 		return _binderErr
 	}
 	s.VideoState, _err = p.ReadInt32()

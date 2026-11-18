@@ -12,39 +12,61 @@ interfaces:
             - name: jobId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: workId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: transferredBytes
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: acknowledgeGetTransferredUploadBytesMessage
           transaction_code_offset: 1
           params:
             - name: jobId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: workId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: transferredBytes
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: acknowledgeStartMessage
           transaction_code_offset: 2
           params:
             - name: jobId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: ongoing
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - UnsupportedAppUsage
         - name: acknowledgeStopMessage
@@ -53,11 +75,17 @@ interfaces:
             - name: jobId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: reschedule
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - UnsupportedAppUsage
         - name: dequeueWork
@@ -66,8 +94,14 @@ interfaces:
             - name: jobId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: JobWorkItem
+            binding:
+                canonical: android.app.job.JobWorkItem
+                package: android.app.job
+                type: JobWorkItem
           annotations:
             - UnsupportedAppUsage
         - name: completeWork
@@ -76,11 +110,17 @@ interfaces:
             - name: jobId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: workId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
           annotations:
             - UnsupportedAppUsage
         - name: jobFinished
@@ -89,11 +129,17 @@ interfaces:
             - name: jobId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: reschedule
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - UnsupportedAppUsage
         - name: updateEstimatedNetworkBytes
@@ -102,54 +148,90 @@ interfaces:
             - name: jobId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: item
               type:
                 name: JobWorkItem
+                binding:
+                    canonical: android.app.job.JobWorkItem
+                    package: android.app.job
+                    type: JobWorkItem
               direction: in
             - name: downloadBytes
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: uploadBytes
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: updateTransferredNetworkBytes
           transaction_code_offset: 8
           params:
             - name: jobId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: item
               type:
                 name: JobWorkItem
+                binding:
+                    canonical: android.app.job.JobWorkItem
+                    package: android.app.job
+                    type: JobWorkItem
               direction: in
             - name: transferredDownloadBytes
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: transferredUploadBytes
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setNotification
           transaction_code_offset: 9
           params:
             - name: jobId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: notificationId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: notification
               type:
                 name: Notification
+                binding:
+                    canonical: android.app.Notification
+                    package: android.app
+                    type: Notification
               direction: in
             - name: jobEndNotificationPolicy
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IJobScheduler
       descriptor: android.app.job.IJobScheduler
       methods:
@@ -159,151 +241,259 @@ interfaces:
             - name: namespace
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: job
               type:
                 name: JobInfo
+                binding:
+                    canonical: android.app.job.JobInfo
+                    package: android.app.job
+                    type: JobInfo
               direction: in
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: enqueue
           transaction_code_offset: 1
           params:
             - name: namespace
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: job
               type:
                 name: JobInfo
+                binding:
+                    canonical: android.app.job.JobInfo
+                    package: android.app.job
+                    type: JobInfo
               direction: in
             - name: work
               type:
                 name: JobWorkItem
+                binding:
+                    canonical: android.app.job.JobWorkItem
+                    package: android.app.job
+                    type: JobWorkItem
               direction: in
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: scheduleAsPackage
           transaction_code_offset: 2
           params:
             - name: namespace
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: job
               type:
                 name: JobInfo
+                binding:
+                    canonical: android.app.job.JobInfo
+                    package: android.app.job
+                    type: JobInfo
               direction: in
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: tag
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: cancel
           transaction_code_offset: 3
           params:
             - name: namespace
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: jobId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: cancelAll
           transaction_code_offset: 4
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: cancelAllInNamespace
           transaction_code_offset: 5
           params:
             - name: namespace
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getAllPendingJobs
           transaction_code_offset: 6
           return_type:
             name: Map
+            binding:
+                canonical: Map
             type_args:
                 - name: String
+                  binding:
+                    canonical: String
                 - name: ParceledListSlice
+                  binding:
+                    canonical: android.content.pm.ParceledListSlice
+                    package: android.content.pm
+                    type: ParceledListSlice
                   type_args:
                     - name: JobInfo
+                      binding:
+                        canonical: android.app.job.JobInfo
+                        package: android.app.job
+                        type: JobInfo
         - name: getAllPendingJobsInNamespace
           transaction_code_offset: 7
           params:
             - name: namespace
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: ParceledListSlice
+            binding:
+                canonical: android.content.pm.ParceledListSlice
+                package: android.content.pm
+                type: ParceledListSlice
             type_args:
                 - name: JobInfo
+                  binding:
+                    canonical: android.app.job.JobInfo
+                    package: android.app.job
+                    type: JobInfo
         - name: getPendingJob
           transaction_code_offset: 8
           params:
             - name: namespace
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: jobId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: JobInfo
+            binding:
+                canonical: android.app.job.JobInfo
+                package: android.app.job
+                type: JobInfo
         - name: getPendingJobReason
           transaction_code_offset: 9
           params:
             - name: namespace
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: jobId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: canRunUserInitiatedJobs
           transaction_code_offset: 10
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: hasRunUserInitiatedJobsPermission
           transaction_code_offset: 11
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: getStartedJobs
           transaction_code_offset: 12
           return_type:
             name: List
+            binding:
+                canonical: List
             type_args:
                 - name: JobInfo
+                  binding:
+                    canonical: android.app.job.JobInfo
+                    package: android.app.job
+                    type: JobInfo
         - name: getAllJobSnapshots
           transaction_code_offset: 13
           return_type:
             name: ParceledListSlice
+            binding:
+                canonical: android.content.pm.ParceledListSlice
+                package: android.content.pm
+                type: ParceledListSlice
         - name: registerUserVisibleJobObserver
           transaction_code_offset: 14
           params:
             - name: observer
               type:
                 name: IUserVisibleJobObserver
+                binding:
+                    canonical: android.app.job.IUserVisibleJobObserver
+                    package: android.app.job
+                    type: IUserVisibleJobObserver
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: unregisterUserVisibleJobObserver
@@ -312,9 +502,15 @@ interfaces:
             - name: observer
               type:
                 name: IUserVisibleJobObserver
+                binding:
+                    canonical: android.app.job.IUserVisibleJobObserver
+                    package: android.app.job
+                    type: IUserVisibleJobObserver
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
         - name: notePendingUserRequestedAppStop
@@ -323,14 +519,22 @@ interfaces:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: debugReason
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
     - name: IJobService
@@ -343,9 +547,15 @@ interfaces:
             - name: jobParams
               type:
                 name: JobParameters
+                binding:
+                    canonical: android.app.job.JobParameters
+                    package: android.app.job
+                    type: JobParameters
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - UnsupportedAppUsage
         - name: stopJob
@@ -354,9 +564,15 @@ interfaces:
             - name: jobParams
               type:
                 name: JobParameters
+                binding:
+                    canonical: android.app.job.JobParameters
+                    package: android.app.job
+                    type: JobParameters
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - UnsupportedAppUsage
         - name: onNetworkChanged
@@ -365,35 +581,61 @@ interfaces:
             - name: jobParams
               type:
                 name: JobParameters
+                binding:
+                    canonical: android.app.job.JobParameters
+                    package: android.app.job
+                    type: JobParameters
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getTransferredDownloadBytes
           transaction_code_offset: 3
           params:
             - name: jobParams
               type:
                 name: JobParameters
+                binding:
+                    canonical: android.app.job.JobParameters
+                    package: android.app.job
+                    type: JobParameters
               direction: in
             - name: jobWorkItem
               type:
                 name: JobWorkItem
+                binding:
+                    canonical: android.app.job.JobWorkItem
+                    package: android.app.job
+                    type: JobWorkItem
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getTransferredUploadBytes
           transaction_code_offset: 4
           params:
             - name: jobParams
               type:
                 name: JobParameters
+                binding:
+                    canonical: android.app.job.JobParameters
+                    package: android.app.job
+                    type: JobParameters
               direction: in
             - name: jobWorkItem
               type:
                 name: JobWorkItem
+                binding:
+                    canonical: android.app.job.JobWorkItem
+                    package: android.app.job
+                    type: JobWorkItem
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IUserVisibleJobObserver
       descriptor: android.app.job.IUserVisibleJobObserver
       oneway: true
@@ -404,12 +646,20 @@ interfaces:
             - name: summary
               type:
                 name: UserVisibleJobSummary
+                binding:
+                    canonical: android.app.job.UserVisibleJobSummary
+                    package: android.app.job
+                    type: UserVisibleJobSummary
               direction: in
             - name: isRunning
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
 parcelables:
     - name: JobInfo
       java_wire_format:

@@ -1,6 +1,7 @@
 package messaging
 
 import (
+	"context"
 	radio "github.com/AndroidGoLab/binder/android/hardware/radio"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -18,6 +19,7 @@ type ImsSmsMessage struct {
 var _ parcel.Parcelable = (*ImsSmsMessage)(nil)
 
 func (s *ImsSmsMessage) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -30,7 +32,7 @@ func (s *ImsSmsMessage) MarshalParcel(
 		p.WriteInt32(int32(len(s.CdmaMessage)))
 		for _, _item := range s.CdmaMessage {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}
@@ -41,7 +43,7 @@ func (s *ImsSmsMessage) MarshalParcel(
 		p.WriteInt32(int32(len(s.GsmMessage)))
 		for _, _item := range s.GsmMessage {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}

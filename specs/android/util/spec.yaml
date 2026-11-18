@@ -10,58 +10,90 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: MemoryIntArray
+            binding:
+                canonical: android.util.MemoryIntArray
+                package: android.util
+                type: MemoryIntArray
         - name: create
           transaction_code_offset: 1
           params:
             - name: size
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: isWritable
           transaction_code_offset: 2
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: get
           transaction_code_offset: 3
           params:
             - name: index
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: set
           transaction_code_offset: 4
           params:
             - name: index
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: value
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: size
           transaction_code_offset: 5
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: close
           transaction_code_offset: 6
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: isClosed
           transaction_code_offset: 7
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: accessLastElementInRemoteProcess
           transaction_code_offset: 8
           params:
             - name: array
               type:
                 name: MemoryIntArray
+                binding:
+                    canonical: android.util.MemoryIntArray
+                    package: android.util
+                    type: MemoryIntArray
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
 parcelables:
     - name: MemoryIntArray
       java_wire_format:

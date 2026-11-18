@@ -1,6 +1,7 @@
 package content
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -20,6 +21,7 @@ type SyncAdapterType struct {
 var _ parcel.Parcelable = (*SyncAdapterType)(nil)
 
 func (s *SyncAdapterType) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteString16(s.Authority)

@@ -1,6 +1,7 @@
 package app
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -12,6 +13,7 @@ type ActivityManagerRunningAppProcessInfo struct {
 var _ parcel.Parcelable = (*ActivityManagerRunningAppProcessInfo)(nil)
 
 func (s *ActivityManagerRunningAppProcessInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

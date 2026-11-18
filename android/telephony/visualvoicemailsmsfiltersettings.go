@@ -1,6 +1,7 @@
 package telephony
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -16,6 +17,7 @@ type VisualVoicemailSmsFilterSettings struct {
 var _ parcel.Parcelable = (*VisualVoicemailSmsFilterSettings)(nil)
 
 func (s *VisualVoicemailSmsFilterSettings) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteString16(s.ClientPrefix)

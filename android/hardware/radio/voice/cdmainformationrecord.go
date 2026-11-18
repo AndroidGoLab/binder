@@ -1,6 +1,7 @@
 package voice
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -35,6 +36,7 @@ const (
 var _ parcel.Parcelable = (*CdmaInformationRecord)(nil)
 
 func (s *CdmaInformationRecord) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -45,7 +47,7 @@ func (s *CdmaInformationRecord) MarshalParcel(
 		p.WriteInt32(int32(len(s.Display)))
 		for _, _item := range s.Display {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}
@@ -56,7 +58,7 @@ func (s *CdmaInformationRecord) MarshalParcel(
 		p.WriteInt32(int32(len(s.Number)))
 		for _, _item := range s.Number {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}
@@ -67,7 +69,7 @@ func (s *CdmaInformationRecord) MarshalParcel(
 		p.WriteInt32(int32(len(s.Signal)))
 		for _, _item := range s.Signal {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}
@@ -78,7 +80,7 @@ func (s *CdmaInformationRecord) MarshalParcel(
 		p.WriteInt32(int32(len(s.Redir)))
 		for _, _item := range s.Redir {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}
@@ -89,7 +91,7 @@ func (s *CdmaInformationRecord) MarshalParcel(
 		p.WriteInt32(int32(len(s.LineCtrl)))
 		for _, _item := range s.LineCtrl {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}
@@ -100,7 +102,7 @@ func (s *CdmaInformationRecord) MarshalParcel(
 		p.WriteInt32(int32(len(s.Clir)))
 		for _, _item := range s.Clir {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}
@@ -111,7 +113,7 @@ func (s *CdmaInformationRecord) MarshalParcel(
 		p.WriteInt32(int32(len(s.AudioCtrl)))
 		for _, _item := range s.AudioCtrl {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}

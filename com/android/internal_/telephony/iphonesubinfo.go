@@ -3,7 +3,7 @@ package telephony
 import (
 	"context"
 	"fmt"
-	net "github.com/AndroidGoLab/binder/android/net"
+	types "github.com/AndroidGoLab/binder/android/net/types"
 	androidTelephony "github.com/AndroidGoLab/binder/android/telephony"
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/parcel"
@@ -126,11 +126,11 @@ type IPhoneSubInfo interface {
 	GetImsPrivateUserIdentity(ctx context.Context, subId int32) (string, error)
 	GetIsimDomain(ctx context.Context, subId int32) (string, error)
 	GetIsimImpu(ctx context.Context, subId int32) ([]string, error)
-	GetImsPublicUserIdentities(ctx context.Context, subId int32) ([]net.Uri, error)
+	GetImsPublicUserIdentities(ctx context.Context, subId int32) ([]types.Uri, error)
 	GetIsimIst(ctx context.Context, subId int32) (string, error)
 	GetIsimPcscf(ctx context.Context, subId int32) ([]string, error)
 	GetIccSimChallengeResponse(ctx context.Context, subId int32, appType int32, authType int32, data string) (string, error)
-	GetSmscIdentity(ctx context.Context, subId int32, appType int32) (net.Uri, error)
+	GetSmscIdentity(ctx context.Context, subId int32, appType int32) (types.Uri, error)
 	GetSimServiceTable(ctx context.Context, subId int32, appType int32) (string, error)
 }
 
@@ -193,6 +193,7 @@ func (p *PhoneSubInfoProxy) GetDeviceId(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -243,6 +244,7 @@ func (p *PhoneSubInfoProxy) GetDeviceIdWithFeature(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -298,6 +300,7 @@ func (p *PhoneSubInfoProxy) GetNaiForSubscriber(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -353,6 +356,7 @@ func (p *PhoneSubInfoProxy) GetDeviceIdForPhone(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -408,6 +412,7 @@ func (p *PhoneSubInfoProxy) GetImeiForSubscriber(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -458,6 +463,7 @@ func (p *PhoneSubInfoProxy) GetDeviceSvn(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -513,6 +519,7 @@ func (p *PhoneSubInfoProxy) GetDeviceSvnUsingSubId(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -559,6 +566,7 @@ func (p *PhoneSubInfoProxy) GetSubscriberId(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -610,6 +618,7 @@ func (p *PhoneSubInfoProxy) GetSubscriberIdWithFeature(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -665,6 +674,7 @@ func (p *PhoneSubInfoProxy) GetSubscriberIdForSubscriber(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -720,6 +730,7 @@ func (p *PhoneSubInfoProxy) GetGroupIdLevel1ForSubscriber(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -766,6 +777,7 @@ func (p *PhoneSubInfoProxy) GetIccSerialNumber(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -816,6 +828,7 @@ func (p *PhoneSubInfoProxy) GetIccSerialNumberWithFeature(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -871,6 +884,7 @@ func (p *PhoneSubInfoProxy) GetIccSerialNumberForSubscriber(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -921,6 +935,7 @@ func (p *PhoneSubInfoProxy) GetLine1Number(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -976,6 +991,7 @@ func (p *PhoneSubInfoProxy) GetLine1NumberForSubscriber(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1026,6 +1042,7 @@ func (p *PhoneSubInfoProxy) GetLine1AlphaTag(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1081,6 +1098,7 @@ func (p *PhoneSubInfoProxy) GetLine1AlphaTagForSubscriber(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1131,6 +1149,7 @@ func (p *PhoneSubInfoProxy) GetMsisdn(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1186,6 +1205,7 @@ func (p *PhoneSubInfoProxy) GetMsisdnForSubscriber(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1236,6 +1256,7 @@ func (p *PhoneSubInfoProxy) GetVoiceMailNumber(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1291,6 +1312,7 @@ func (p *PhoneSubInfoProxy) GetVoiceMailNumberForSubscriber(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1352,6 +1374,7 @@ func (p *PhoneSubInfoProxy) GetCarrierInfoForImsiEncryption(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1368,13 +1391,13 @@ func (p *PhoneSubInfoProxy) SetCarrierInfoForImsiEncryption(
 	_compiledDescs := []string{
 		"I",
 		"Ljava/lang/String;",
-		"Landroid/hardware/radio/sim/ImsiEncryptionInfo;",
+		"Landroid/telephony/ImsiEncryptionInfo;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(subId)
 		_data.WriteString16(_identity.PackageName)
 		_data.WriteInt32(1)
-		if _err := imsiEncryptionInfo.MarshalParcel(_data); _err != nil {
+		if _err := imsiEncryptionInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -1387,7 +1410,7 @@ func (p *PhoneSubInfoProxy) SetCarrierInfoForImsiEncryption(
 				_data.WriteString16(_identity.PackageName)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := imsiEncryptionInfo.MarshalParcel(_data); _err != nil {
+				if _err := imsiEncryptionInfo.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1505,6 +1528,7 @@ func (p *PhoneSubInfoProxy) GetVoiceMailAlphaTag(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1560,6 +1584,7 @@ func (p *PhoneSubInfoProxy) GetVoiceMailAlphaTagForSubscriber(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1606,6 +1631,7 @@ func (p *PhoneSubInfoProxy) GetIsimImpi(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1661,6 +1687,7 @@ func (p *PhoneSubInfoProxy) GetImsPrivateUserIdentity(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1707,6 +1734,7 @@ func (p *PhoneSubInfoProxy) GetIsimDomain(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1766,14 +1794,15 @@ func (p *PhoneSubInfoProxy) GetIsimImpu(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
 func (p *PhoneSubInfoProxy) GetImsPublicUserIdentities(
 	ctx context.Context,
 	subId int32,
-) ([]net.Uri, error) {
-	var _result []net.Uri
+) ([]types.Uri, error) {
+	var _result []types.Uri
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer _data.Recycle()
@@ -1826,7 +1855,7 @@ func (p *PhoneSubInfoProxy) GetImsPublicUserIdentities(
 	}
 
 	if _count >= 0 {
-		_result = make([]net.Uri, _count)
+		_result = make([]types.Uri, _count)
 		for _i := int32(0); _i < _count; _i++ {
 			_nonNull, _err := _reply.ReadInt32()
 			if _err != nil {
@@ -1839,6 +1868,7 @@ func (p *PhoneSubInfoProxy) GetImsPublicUserIdentities(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1885,6 +1915,7 @@ func (p *PhoneSubInfoProxy) GetIsimIst(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1944,6 +1975,7 @@ func (p *PhoneSubInfoProxy) GetIsimPcscf(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -2014,6 +2046,7 @@ func (p *PhoneSubInfoProxy) GetIccSimChallengeResponse(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2021,8 +2054,8 @@ func (p *PhoneSubInfoProxy) GetSmscIdentity(
 	ctx context.Context,
 	subId int32,
 	appType int32,
-) (net.Uri, error) {
-	var _result net.Uri
+) (types.Uri, error) {
+	var _result types.Uri
 	_data := parcel.New()
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPhoneSubInfo)
@@ -2070,6 +2103,7 @@ func (p *PhoneSubInfoProxy) GetSmscIdentity(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -2121,6 +2155,7 @@ func (p *PhoneSubInfoProxy) GetSimServiceTable(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2555,7 +2590,7 @@ func (s *PhoneSubInfoStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -2732,7 +2767,7 @@ func (s *PhoneSubInfoStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -2822,7 +2857,7 @@ func (s *PhoneSubInfoStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -2884,11 +2919,11 @@ type IPhoneSubInfoServer interface {
 	GetImsPrivateUserIdentity(ctx context.Context, subId int32) (string, error)
 	GetIsimDomain(ctx context.Context, subId int32) (string, error)
 	GetIsimImpu(ctx context.Context, subId int32) ([]string, error)
-	GetImsPublicUserIdentities(ctx context.Context, subId int32) ([]net.Uri, error)
+	GetImsPublicUserIdentities(ctx context.Context, subId int32) ([]types.Uri, error)
 	GetIsimIst(ctx context.Context, subId int32) (string, error)
 	GetIsimPcscf(ctx context.Context, subId int32) ([]string, error)
 	GetIccSimChallengeResponse(ctx context.Context, subId int32, appType int32, authType int32, data string) (string, error)
-	GetSmscIdentity(ctx context.Context, subId int32, appType int32) (net.Uri, error)
+	GetSmscIdentity(ctx context.Context, subId int32, appType int32) (types.Uri, error)
 	GetSimServiceTable(ctx context.Context, subId int32, appType int32) (string, error)
 }
 
@@ -3112,7 +3147,7 @@ func (w *phoneSubInfoStubWrapper) GetIsimImpu(
 func (w *phoneSubInfoStubWrapper) GetImsPublicUserIdentities(
 	ctx context.Context,
 	subId int32,
-) ([]net.Uri, error) {
+) ([]types.Uri, error) {
 	return w.impl.GetImsPublicUserIdentities(ctx, subId)
 }
 
@@ -3144,7 +3179,7 @@ func (w *phoneSubInfoStubWrapper) GetSmscIdentity(
 	ctx context.Context,
 	subId int32,
 	appType int32,
-) (net.Uri, error) {
+) (types.Uri, error) {
 	return w.impl.GetSmscIdentity(ctx, subId, appType)
 }
 

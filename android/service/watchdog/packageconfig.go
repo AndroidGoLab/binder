@@ -1,6 +1,7 @@
 package watchdog
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -12,6 +13,7 @@ type PackageConfig struct {
 var _ parcel.Parcelable = (*PackageConfig)(nil)
 
 func (s *PackageConfig) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

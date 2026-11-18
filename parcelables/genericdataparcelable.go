@@ -1,6 +1,7 @@
 package parcelables
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -27,16 +28,15 @@ const (
 var _ parcel.Parcelable = (*GenericDataParcelable)(nil)
 
 func (s *GenericDataParcelable) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(s.Data)
 	p.WriteFloat32(s.MajorVersion)
 	p.WriteFloat32(s.MinorVersion)
-	if s.Binder == nil {
-		p.WriteNullStrongBinder()
-	} else {
-		p.WriteStrongBinder(s.Binder.Handle())
+	if _err := binder.WriteBinderToParcel(ctx, p, s.Binder, nil); _err != nil {
+		return _err
 	}
 	p.WriteParcelFileDescriptor(s.FileDescriptor)
 	if s.Array == nil {
@@ -99,13 +99,11 @@ func (s *GenericDataParcelable) UnmarshalParcel(
 		return nil
 	}
 
-	_binderHandle, _err := p.ReadStrongBinder()
+	_binderBinder, _err := binder.ReadBinderFromParcel(p, nil, binder.CallerIdentity{})
 	if _err != nil {
 		return _err
 	}
-	if _binderHandle != 0 {
-		s.Binder = binder.NewProxyBinder(nil, binder.CallerIdentity{}, _binderHandle)
-	}
+	s.Binder = _binderBinder
 
 	if p.Position() >= _endPos {
 		parcel.SkipToParcelableEnd(p, _endPos)

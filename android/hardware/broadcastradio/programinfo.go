@@ -1,6 +1,7 @@
 package broadcastradio
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -32,19 +33,20 @@ const (
 var _ parcel.Parcelable = (*ProgramInfo)(nil)
 
 func (s *ProgramInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.Selector.MarshalParcel(p); _err != nil {
+	if _err := s.Selector.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.LogicallyTunedTo.MarshalParcel(p); _err != nil {
+	if _err := s.LogicallyTunedTo.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.PhysicallyTunedTo.MarshalParcel(p); _err != nil {
+	if _err := s.PhysicallyTunedTo.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	if s.RelatedContent == nil {
@@ -53,7 +55,7 @@ func (s *ProgramInfo) MarshalParcel(
 		p.WriteInt32(int32(len(s.RelatedContent)))
 		for _, _item := range s.RelatedContent {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}
@@ -66,7 +68,7 @@ func (s *ProgramInfo) MarshalParcel(
 		p.WriteInt32(int32(len(s.Metadata)))
 		for _, _item := range s.Metadata {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}
@@ -77,7 +79,7 @@ func (s *ProgramInfo) MarshalParcel(
 		p.WriteInt32(int32(len(s.VendorInfo)))
 		for _, _item := range s.VendorInfo {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}

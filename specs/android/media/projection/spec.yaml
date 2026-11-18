@@ -12,32 +12,50 @@ interfaces:
             - name: callback
               type:
                 name: IMediaProjectionCallback
+                binding:
+                    canonical: android.media.projection.IMediaProjectionCallback
+                    package: android.media.projection
+                    type: IMediaProjectionCallback
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: stop
           transaction_code_offset: 1
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: canProjectAudio
           transaction_code_offset: 2
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: canProjectVideo
           transaction_code_offset: 3
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: canProjectSecureVideo
           transaction_code_offset: 4
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: applyVirtualDisplayFlags
           transaction_code_offset: 5
           params:
             - name: flags
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: int
+            binding:
+                canonical: int
           annotations:
             - EnforcePermission
             - JavaPassthrough
@@ -47,20 +65,36 @@ interfaces:
             - name: callback
               type:
                 name: IMediaProjectionCallback
+                binding:
+                    canonical: android.media.projection.IMediaProjectionCallback
+                    package: android.media.projection
+                    type: IMediaProjectionCallback
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: unregisterCallback
           transaction_code_offset: 7
           params:
             - name: callback
               type:
                 name: IMediaProjectionCallback
+                binding:
+                    canonical: android.media.projection.IMediaProjectionCallback
+                    package: android.media.projection
+                    type: IMediaProjectionCallback
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getLaunchCookie
           transaction_code_offset: 8
           return_type:
             name: LaunchCookie
+            binding:
+                canonical: android.app.ActivityOptions.LaunchCookie
+                package: android.app
+                type: ActivityOptions.LaunchCookie
           annotations:
             - EnforcePermission
             - JavaPassthrough
@@ -70,9 +104,15 @@ interfaces:
             - name: launchCookie
               type:
                 name: LaunchCookie
+                binding:
+                    canonical: android.app.ActivityOptions.LaunchCookie
+                    package: android.app
+                    type: ActivityOptions.LaunchCookie
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
             - JavaPassthrough
@@ -80,6 +120,8 @@ interfaces:
           transaction_code_offset: 10
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
           annotations:
             - EnforcePermission
             - JavaPassthrough
@@ -89,8 +131,12 @@ interfaces:
             - name: displayId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
             - JavaPassthrough
@@ -102,25 +148,37 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onCapturedContentResize
           transaction_code_offset: 1
           params:
             - name: width
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: height
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onCapturedContentVisibilityChanged
           transaction_code_offset: 2
           params:
             - name: isVisible
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IMediaProjectionManager
       descriptor: android.media.projection.IMediaProjectionManager
       methods:
@@ -130,11 +188,17 @@ interfaces:
             - name: processUid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
           annotations:
             - UnsupportedAppUsage
         - name: createProjection
@@ -143,17 +207,29 @@ interfaces:
             - name: processUid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: type
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: permanentGrant
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: IMediaProjection
+            binding:
+                canonical: android.media.projection.IMediaProjection
+                package: android.media.projection
+                type: IMediaProjection
           annotations:
             - JavaPassthrough
         - name: getProjection
@@ -162,11 +238,19 @@ interfaces:
             - name: processUid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: IMediaProjection
+            binding:
+                canonical: android.media.projection.IMediaProjection
+                package: android.media.projection
+                type: IMediaProjection
           annotations:
             - EnforcePermission
             - JavaPassthrough
@@ -176,8 +260,14 @@ interfaces:
             - name: projection
               type:
                 name: IMediaProjection
+                binding:
+                    canonical: android.media.projection.IMediaProjection
+                    package: android.media.projection
+                    type: IMediaProjection
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
           annotations:
             - EnforcePermission
             - JavaPassthrough
@@ -187,9 +277,15 @@ interfaces:
             - name: projection
               type:
                 name: IMediaProjection
+                binding:
+                    canonical: android.media.projection.IMediaProjection
+                    package: android.media.projection
+                    type: IMediaProjection
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
             - JavaPassthrough
@@ -197,12 +293,18 @@ interfaces:
           transaction_code_offset: 5
           return_type:
             name: MediaProjectionInfo
+            binding:
+                canonical: android.media.projection.MediaProjectionInfo
+                package: android.media.projection
+                type: MediaProjectionInfo
           annotations:
             - JavaPassthrough
         - name: stopActiveProjection
           transaction_code_offset: 6
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
             - JavaPassthrough
@@ -212,11 +314,17 @@ interfaces:
             - name: width
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: height
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
             - JavaPassthrough
@@ -226,8 +334,12 @@ interfaces:
             - name: isVisible
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
             - JavaPassthrough
@@ -237,8 +349,16 @@ interfaces:
             - name: callback
               type:
                 name: IMediaProjectionWatcherCallback
+                binding:
+                    canonical: android.media.projection.IMediaProjectionWatcherCallback
+                    package: android.media.projection
+                    type: IMediaProjectionWatcherCallback
           return_type:
             name: MediaProjectionInfo
+            binding:
+                canonical: android.media.projection.MediaProjectionInfo
+                package: android.media.projection
+                type: MediaProjectionInfo
           annotations:
             - EnforcePermission
             - JavaPassthrough
@@ -248,8 +368,14 @@ interfaces:
             - name: callback
               type:
                 name: IMediaProjectionWatcherCallback
+                binding:
+                    canonical: android.media.projection.IMediaProjectionWatcherCallback
+                    package: android.media.projection
+                    type: IMediaProjectionWatcherCallback
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - JavaPassthrough
         - name: setContentRecordingSession
@@ -258,13 +384,23 @@ interfaces:
             - name: incomingSession
               type:
                 name: ContentRecordingSession
+                binding:
+                    canonical: android.view.ContentRecordingSession
+                    package: android.view
+                    type: ContentRecordingSession
               direction: in
             - name: projection
               type:
                 name: IMediaProjection
+                binding:
+                    canonical: android.media.projection.IMediaProjection
+                    package: android.media.projection
+                    type: IMediaProjection
               direction: in
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
           annotations:
             - EnforcePermission
             - JavaPassthrough
@@ -274,13 +410,23 @@ interfaces:
             - name: consentResult
               type:
                 name: ReviewGrantedConsentResult
+                binding:
+                    canonical: android.media.projection.ReviewGrantedConsentResult
+                    package: android.media.projection
+                    type: ReviewGrantedConsentResult
             - name: projection
               type:
                 name: IMediaProjection
+                binding:
+                    canonical: android.media.projection.IMediaProjection
+                    package: android.media.projection
+                    type: IMediaProjection
                 is_nullable: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
             - JavaPassthrough
@@ -291,11 +437,17 @@ interfaces:
             - name: hostProcessUid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: sessionCreationSource
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
             - JavaPassthrough
@@ -306,8 +458,12 @@ interfaces:
             - name: hostProcessUid
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
             - JavaPassthrough
@@ -318,8 +474,12 @@ interfaces:
             - name: hostProcessUid
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
             - JavaPassthrough
@@ -330,8 +490,12 @@ interfaces:
             - name: hostProcessUid
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
             - JavaPassthrough
@@ -341,14 +505,22 @@ interfaces:
             - name: contentToRecord
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: targetProcessUid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: windowingMode
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - EnforcePermission
             - JavaPassthrough
@@ -369,32 +541,54 @@ interfaces:
             - name: info
               type:
                 name: MediaProjectionInfo
+                binding:
+                    canonical: android.media.projection.MediaProjectionInfo
+                    package: android.media.projection
+                    type: MediaProjectionInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onStop
           transaction_code_offset: 1
           params:
             - name: info
               type:
                 name: MediaProjectionInfo
+                binding:
+                    canonical: android.media.projection.MediaProjectionInfo
+                    package: android.media.projection
+                    type: MediaProjectionInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onRecordingSessionSet
           transaction_code_offset: 2
           params:
             - name: info
               type:
                 name: MediaProjectionInfo
+                binding:
+                    canonical: android.media.projection.MediaProjectionInfo
+                    package: android.media.projection
+                    type: MediaProjectionInfo
               direction: in
             - name: session
               type:
                 name: ContentRecordingSession
+                binding:
+                    canonical: android.view.ContentRecordingSession
+                    package: android.view
+                    type: ContentRecordingSession
                 is_nullable: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
 parcelables:
     - name: MediaProjectionConfig
       java_wire_format:

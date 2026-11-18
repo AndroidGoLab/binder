@@ -1,6 +1,7 @@
 package ims
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -17,6 +18,7 @@ type RcsClientConfiguration struct {
 var _ parcel.Parcelable = (*RcsClientConfiguration)(nil)
 
 func (s *RcsClientConfiguration) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteString16(s.RcsVersion)

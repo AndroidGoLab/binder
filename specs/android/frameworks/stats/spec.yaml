@@ -13,9 +13,15 @@ interfaces:
             - name: vendorAtom
               type:
                 name: VendorAtom
+                binding:
+                    canonical: android.frameworks.stats.VendorAtom
+                    package: android.frameworks.stats
+                    type: VendorAtom
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
 parcelables:
@@ -24,10 +30,18 @@ parcelables:
         - name: annotationId
           type:
             name: AnnotationId
+            binding:
+                canonical: android.frameworks.stats.AnnotationId
+                package: android.frameworks.stats
+                type: AnnotationId
           default_value: AnnotationId.UNKNOWN
         - name: value
           type:
             name: AnnotationValue
+            binding:
+                canonical: android.frameworks.stats.AnnotationValue
+                package: android.frameworks.stats
+                type: AnnotationValue
       annotations:
         - VintfStability
     - name: AnnotationSet
@@ -35,9 +49,15 @@ parcelables:
         - name: valueIndex
           type:
             name: int
+            binding:
+                canonical: int
         - name: annotations
           type:
             name: Annotation
+            binding:
+                canonical: android.frameworks.stats.Annotation
+                package: android.frameworks.stats
+                type: Annotation
             is_array: true
       annotations:
         - VintfStability
@@ -46,22 +66,38 @@ parcelables:
         - name: reverseDomainName
           type:
             name: String
+            binding:
+                canonical: String
         - name: atomId
           type:
             name: int
+            binding:
+                canonical: int
         - name: values
           type:
             name: VendorAtomValue
+            binding:
+                canonical: android.frameworks.stats.VendorAtomValue
+                package: android.frameworks.stats
+                type: VendorAtomValue
             is_array: true
         - name: valuesAnnotations
           type:
             name: AnnotationSet
+            binding:
+                canonical: android.frameworks.stats.AnnotationSet
+                package: android.frameworks.stats
+                type: AnnotationSet
             is_array: true
           annotations:
             - nullable
         - name: atomAnnotations
           type:
             name: Annotation
+            binding:
+                canonical: android.frameworks.stats.Annotation
+                package: android.frameworks.stats
+                type: Annotation
             is_array: true
           annotations:
             - nullable
@@ -112,6 +148,13 @@ enums:
       annotations:
         - VintfStability
         - Backing
+    - name: AnnotationValue.Tag
+      backing_type: int
+      values:
+        - name: intValue
+          value: ""
+        - name: boolValue
+          value: ""
     - name: RestrictionCategory
       backing_type: int
       values:
@@ -128,15 +171,46 @@ enums:
       annotations:
         - VintfStability
         - Backing
+    - name: VendorAtomValue.Tag
+      backing_type: int
+      values:
+        - name: intValue
+          value: ""
+        - name: longValue
+          value: ""
+        - name: floatValue
+          value: ""
+        - name: stringValue
+          value: ""
+        - name: boolValue
+          value: ""
+        - name: repeatedIntValue
+          value: ""
+        - name: repeatedLongValue
+          value: ""
+        - name: repeatedFloatValue
+          value: ""
+        - name: repeatedStringValue
+          value: ""
+        - name: repeatedBoolValue
+          value: ""
+        - name: byteArrayValue
+          value: ""
 unions:
     - name: AnnotationValue
       fields:
         - name: intValue
           type:
             name: int
+            binding:
+                canonical: int
         - name: boolValue
           type:
             name: boolean
+            binding:
+                canonical: boolean
+      nested_types:
+        - AnnotationValue.Tag
       annotations:
         - VintfStability
     - name: VendorAtomValue
@@ -144,53 +218,77 @@ unions:
         - name: intValue
           type:
             name: int
+            binding:
+                canonical: int
         - name: longValue
           type:
             name: long
+            binding:
+                canonical: long
         - name: floatValue
           type:
             name: float
+            binding:
+                canonical: float
         - name: stringValue
           type:
             name: String
+            binding:
+                canonical: String
         - name: boolValue
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: repeatedIntValue
           type:
             name: int
+            binding:
+                canonical: int
             is_array: true
           annotations:
             - nullable
         - name: repeatedLongValue
           type:
             name: long
+            binding:
+                canonical: long
             is_array: true
           annotations:
             - nullable
         - name: repeatedFloatValue
           type:
             name: float
+            binding:
+                canonical: float
             is_array: true
           annotations:
             - nullable
         - name: repeatedStringValue
           type:
             name: String
+            binding:
+                canonical: String
             is_array: true
           annotations:
             - nullable
         - name: repeatedBoolValue
           type:
             name: boolean
+            binding:
+                canonical: boolean
             is_array: true
           annotations:
             - nullable
         - name: byteArrayValue
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
           annotations:
             - nullable
+      nested_types:
+        - VendorAtomValue.Tag
       annotations:
         - VintfStability

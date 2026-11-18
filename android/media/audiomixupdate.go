@@ -1,6 +1,7 @@
 package media
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,11 +15,12 @@ type AudioMixUpdate struct {
 var _ parcel.Parcelable = (*AudioMixUpdate)(nil)
 
 func (s *AudioMixUpdate) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.AudioMix.MarshalParcel(p); _err != nil {
+	if _err := s.AudioMix.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	if s.NewCriteria == nil {
@@ -27,7 +29,7 @@ func (s *AudioMixUpdate) MarshalParcel(
 		p.WriteInt32(int32(len(s.NewCriteria)))
 		for _, _item := range s.NewCriteria {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}

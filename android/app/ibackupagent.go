@@ -85,6 +85,10 @@ func (p *BackupAgentProxy) DoBackup(
 	transportFlags int32,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIBackupAgent)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBackupAgent, MethodIBackupAgentDoBackup)
@@ -101,7 +105,9 @@ func (p *BackupAgentProxy) DoBackup(
 		_data.WriteParcelFileDescriptor(data)
 		_data.WriteParcelFileDescriptor(newState)
 		_data.WriteInt64(quotaBytes)
-		binder.WriteBinderToParcel(ctx, _data, callbackBinder.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callbackBinder), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(transportFlags)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
@@ -116,7 +122,9 @@ func (p *BackupAgentProxy) DoBackup(
 			case 3:
 				_data.WriteInt64(quotaBytes)
 			case 4:
-				binder.WriteBinderToParcel(ctx, _data, callbackBinder.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callbackBinder), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 5:
 				_data.WriteInt32(transportFlags)
 			}
@@ -141,6 +149,10 @@ func (p *BackupAgentProxy) DoRestore(
 	callbackBinder backup.IBackupManager,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIBackupAgent)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBackupAgent, MethodIBackupAgentDoRestore)
@@ -156,7 +168,9 @@ func (p *BackupAgentProxy) DoRestore(
 		_data.WriteInt64(appVersionCode)
 		_data.WriteParcelFileDescriptor(newState)
 		_data.WriteInt32(token)
-		binder.WriteBinderToParcel(ctx, _data, callbackBinder.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callbackBinder), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -170,7 +184,9 @@ func (p *BackupAgentProxy) DoRestore(
 			case 3:
 				_data.WriteInt32(token)
 			case 4:
-				binder.WriteBinderToParcel(ctx, _data, callbackBinder.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callbackBinder), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -194,6 +210,10 @@ func (p *BackupAgentProxy) DoRestoreWithExcludedKeys(
 	excludedKeys []string,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIBackupAgent)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBackupAgent, MethodIBackupAgentDoRestoreWithExcludedKeys)
@@ -210,7 +230,9 @@ func (p *BackupAgentProxy) DoRestoreWithExcludedKeys(
 		_data.WriteInt64(appVersionCode)
 		_data.WriteParcelFileDescriptor(newState)
 		_data.WriteInt32(token)
-		binder.WriteBinderToParcel(ctx, _data, callbackBinder.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callbackBinder), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		if excludedKeys == nil {
 			_data.WriteInt32(-1)
 		} else {
@@ -232,7 +254,9 @@ func (p *BackupAgentProxy) DoRestoreWithExcludedKeys(
 			case 3:
 				_data.WriteInt32(token)
 			case 4:
-				binder.WriteBinderToParcel(ctx, _data, callbackBinder.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callbackBinder), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 5:
 				if excludedKeys == nil {
 					_data.WriteInt32(-1)
@@ -264,6 +288,10 @@ func (p *BackupAgentProxy) DoFullBackup(
 	transportFlags int32,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIBackupAgent)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBackupAgent, MethodIBackupAgentDoFullBackup)
@@ -278,7 +306,9 @@ func (p *BackupAgentProxy) DoFullBackup(
 		_data.WriteParcelFileDescriptor(data)
 		_data.WriteInt64(quotaBytes)
 		_data.WriteInt32(token)
-		binder.WriteBinderToParcel(ctx, _data, callbackBinder.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callbackBinder), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(transportFlags)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
@@ -291,7 +321,9 @@ func (p *BackupAgentProxy) DoFullBackup(
 			case 2:
 				_data.WriteInt32(token)
 			case 3:
-				binder.WriteBinderToParcel(ctx, _data, callbackBinder.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callbackBinder), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 4:
 				_data.WriteInt32(transportFlags)
 			}
@@ -315,6 +347,10 @@ func (p *BackupAgentProxy) DoMeasureFullBackup(
 	transportFlags int32,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIBackupAgent)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBackupAgent, MethodIBackupAgentDoMeasureFullBackup)
@@ -327,7 +363,9 @@ func (p *BackupAgentProxy) DoMeasureFullBackup(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(quotaBytes)
 		_data.WriteInt32(token)
-		binder.WriteBinderToParcel(ctx, _data, callbackBinder.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callbackBinder), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(transportFlags)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
@@ -338,7 +376,9 @@ func (p *BackupAgentProxy) DoMeasureFullBackup(
 			case 1:
 				_data.WriteInt32(token)
 			case 2:
-				binder.WriteBinderToParcel(ctx, _data, callbackBinder.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callbackBinder), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 3:
 				_data.WriteInt32(transportFlags)
 			}
@@ -361,6 +401,10 @@ func (p *BackupAgentProxy) DoQuotaExceeded(
 	callbackBinder backup.IBackupCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIBackupAgent)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBackupAgent, MethodIBackupAgentDoQuotaExceeded)
@@ -372,7 +416,9 @@ func (p *BackupAgentProxy) DoQuotaExceeded(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt64(backupDataBytes)
 		_data.WriteInt64(quotaBytes)
-		binder.WriteBinderToParcel(ctx, _data, callbackBinder.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callbackBinder), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -382,7 +428,9 @@ func (p *BackupAgentProxy) DoQuotaExceeded(
 			case 1:
 				_data.WriteInt64(quotaBytes)
 			case 2:
-				binder.WriteBinderToParcel(ctx, _data, callbackBinder.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callbackBinder), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -409,6 +457,10 @@ func (p *BackupAgentProxy) DoRestoreFile(
 	callbackBinder backup.IBackupManager,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIBackupAgent)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBackupAgent, MethodIBackupAgentDoRestoreFile)
@@ -432,7 +484,9 @@ func (p *BackupAgentProxy) DoRestoreFile(
 		_data.WriteInt64(mode)
 		_data.WriteInt64(mtime)
 		_data.WriteInt32(token)
-		binder.WriteBinderToParcel(ctx, _data, callbackBinder.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callbackBinder), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -454,7 +508,9 @@ func (p *BackupAgentProxy) DoRestoreFile(
 			case 7:
 				_data.WriteInt32(token)
 			case 8:
-				binder.WriteBinderToParcel(ctx, _data, callbackBinder.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callbackBinder), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -474,6 +530,10 @@ func (p *BackupAgentProxy) DoRestoreFinished(
 	callbackBinder backup.IBackupManager,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIBackupAgent)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIBackupAgent, MethodIBackupAgentDoRestoreFinished)
@@ -483,7 +543,9 @@ func (p *BackupAgentProxy) DoRestoreFinished(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(token)
-		binder.WriteBinderToParcel(ctx, _data, callbackBinder.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callbackBinder), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -491,7 +553,9 @@ func (p *BackupAgentProxy) DoRestoreFinished(
 			case 0:
 				_data.WriteInt32(token)
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, callbackBinder.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callbackBinder), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -550,7 +614,7 @@ func (p *BackupAgentProxy) GetLoggerResults(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := resultsFuture.MarshalParcel(_data); _err != nil {
+		if _err := resultsFuture.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -559,7 +623,7 @@ func (p *BackupAgentProxy) GetLoggerResults(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := resultsFuture.MarshalParcel(_data); _err != nil {
+				if _err := resultsFuture.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -588,7 +652,7 @@ func (p *BackupAgentProxy) GetOperationType(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := operationTypeFuture.MarshalParcel(_data); _err != nil {
+		if _err := operationTypeFuture.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -597,7 +661,7 @@ func (p *BackupAgentProxy) GetOperationType(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := operationTypeFuture.MarshalParcel(_data); _err != nil {
+				if _err := operationTypeFuture.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -671,11 +735,13 @@ func (s *BackupAgentStub) OnTransaction(
 		}
 		var _arg_callbackBinder backup.IBackupCallback
 		{
-			_callbackBinderHandle, _err := _data.ReadStrongBinder()
+			_callbackBinderBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callbackBinder = backup.NewBackupCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackBinderHandle))
+			if _callbackBinderBinder != nil {
+				_arg_callbackBinder = backup.NewBackupCallbackProxy(_callbackBinderBinder)
+			}
 		}
 		_arg_transportFlags, _err := _data.ReadInt32()
 		if _err != nil {
@@ -702,11 +768,13 @@ func (s *BackupAgentStub) OnTransaction(
 		}
 		var _arg_callbackBinder backup.IBackupManager
 		{
-			_callbackBinderHandle, _err := _data.ReadStrongBinder()
+			_callbackBinderBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callbackBinder = backup.NewBackupManagerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackBinderHandle))
+			if _callbackBinderBinder != nil {
+				_arg_callbackBinder = backup.NewBackupManagerProxy(_callbackBinderBinder)
+			}
 		}
 		_err = s.Impl.DoRestore(ctx, _arg_data, _arg_appVersionCode, _arg_newState, _arg_token, _arg_callbackBinder)
 		return nil, _err
@@ -729,11 +797,13 @@ func (s *BackupAgentStub) OnTransaction(
 		}
 		var _arg_callbackBinder backup.IBackupManager
 		{
-			_callbackBinderHandle, _err := _data.ReadStrongBinder()
+			_callbackBinderBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callbackBinder = backup.NewBackupManagerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackBinderHandle))
+			if _callbackBinderBinder != nil {
+				_arg_callbackBinder = backup.NewBackupManagerProxy(_callbackBinderBinder)
+			}
 		}
 		var _arg_excludedKeys []string
 		{
@@ -771,11 +841,13 @@ func (s *BackupAgentStub) OnTransaction(
 		}
 		var _arg_callbackBinder backup.IBackupManager
 		{
-			_callbackBinderHandle, _err := _data.ReadStrongBinder()
+			_callbackBinderBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callbackBinder = backup.NewBackupManagerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackBinderHandle))
+			if _callbackBinderBinder != nil {
+				_arg_callbackBinder = backup.NewBackupManagerProxy(_callbackBinderBinder)
+			}
 		}
 		_arg_transportFlags, _err := _data.ReadInt32()
 		if _err != nil {
@@ -794,11 +866,13 @@ func (s *BackupAgentStub) OnTransaction(
 		}
 		var _arg_callbackBinder backup.IBackupManager
 		{
-			_callbackBinderHandle, _err := _data.ReadStrongBinder()
+			_callbackBinderBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callbackBinder = backup.NewBackupManagerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackBinderHandle))
+			if _callbackBinderBinder != nil {
+				_arg_callbackBinder = backup.NewBackupManagerProxy(_callbackBinderBinder)
+			}
 		}
 		_arg_transportFlags, _err := _data.ReadInt32()
 		if _err != nil {
@@ -817,11 +891,13 @@ func (s *BackupAgentStub) OnTransaction(
 		}
 		var _arg_callbackBinder backup.IBackupCallback
 		{
-			_callbackBinderHandle, _err := _data.ReadStrongBinder()
+			_callbackBinderBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callbackBinder = backup.NewBackupCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackBinderHandle))
+			if _callbackBinderBinder != nil {
+				_arg_callbackBinder = backup.NewBackupCallbackProxy(_callbackBinderBinder)
+			}
 		}
 		_err = s.Impl.DoQuotaExceeded(ctx, _arg_backupDataBytes, _arg_quotaBytes, _arg_callbackBinder)
 		return nil, _err
@@ -860,11 +936,13 @@ func (s *BackupAgentStub) OnTransaction(
 		}
 		var _arg_callbackBinder backup.IBackupManager
 		{
-			_callbackBinderHandle, _err := _data.ReadStrongBinder()
+			_callbackBinderBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callbackBinder = backup.NewBackupManagerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackBinderHandle))
+			if _callbackBinderBinder != nil {
+				_arg_callbackBinder = backup.NewBackupManagerProxy(_callbackBinderBinder)
+			}
 		}
 		_err = s.Impl.DoRestoreFile(ctx, _arg_data, _arg_size, _arg_type_, _arg_domain, _arg_path, _arg_mode, _arg_mtime, _arg_token, _arg_callbackBinder)
 		return nil, _err
@@ -875,11 +953,13 @@ func (s *BackupAgentStub) OnTransaction(
 		}
 		var _arg_callbackBinder backup.IBackupManager
 		{
-			_callbackBinderHandle, _err := _data.ReadStrongBinder()
+			_callbackBinderBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callbackBinder = backup.NewBackupManagerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackBinderHandle))
+			if _callbackBinderBinder != nil {
+				_arg_callbackBinder = backup.NewBackupManagerProxy(_callbackBinderBinder)
+			}
 		}
 		_err = s.Impl.DoRestoreFinished(ctx, _arg_token, _arg_callbackBinder)
 		return nil, _err

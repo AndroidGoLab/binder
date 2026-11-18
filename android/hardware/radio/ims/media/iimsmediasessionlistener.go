@@ -76,7 +76,7 @@ func (p *ImsMediaSessionListenerProxy) OnModifySessionResponse(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := config.MarshalParcel(_data); _err != nil {
+		if _err := config.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(int32(error_))
@@ -86,7 +86,7 @@ func (p *ImsMediaSessionListenerProxy) OnModifySessionResponse(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := config.MarshalParcel(_data); _err != nil {
+				if _err := config.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -117,7 +117,7 @@ func (p *ImsMediaSessionListenerProxy) OnFirstMediaPacketReceived(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := config.MarshalParcel(_data); _err != nil {
+		if _err := config.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -126,7 +126,7 @@ func (p *ImsMediaSessionListenerProxy) OnFirstMediaPacketReceived(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := config.MarshalParcel(_data); _err != nil {
+				if _err := config.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -160,7 +160,7 @@ func (p *ImsMediaSessionListenerProxy) OnHeaderExtensionReceived(
 			_data.WriteInt32(int32(len(extensions)))
 			for _, _item := range extensions {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -176,7 +176,7 @@ func (p *ImsMediaSessionListenerProxy) OnHeaderExtensionReceived(
 					_data.WriteInt32(int32(len(extensions)))
 					for _, _item := range extensions {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -207,7 +207,7 @@ func (p *ImsMediaSessionListenerProxy) NotifyMediaQualityStatus(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := quality.MarshalParcel(_data); _err != nil {
+		if _err := quality.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -216,7 +216,7 @@ func (p *ImsMediaSessionListenerProxy) NotifyMediaQualityStatus(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := quality.MarshalParcel(_data); _err != nil {
+				if _err := quality.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -245,7 +245,7 @@ func (p *ImsMediaSessionListenerProxy) TriggerAnbrQuery(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := config.MarshalParcel(_data); _err != nil {
+		if _err := config.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -254,7 +254,7 @@ func (p *ImsMediaSessionListenerProxy) TriggerAnbrQuery(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := config.MarshalParcel(_data); _err != nil {
+				if _err := config.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -320,7 +320,7 @@ func (p *ImsMediaSessionListenerProxy) OnCallQualityChanged(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := callQuality.MarshalParcel(_data); _err != nil {
+		if _err := callQuality.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -329,7 +329,7 @@ func (p *ImsMediaSessionListenerProxy) OnCallQualityChanged(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := callQuality.MarshalParcel(_data); _err != nil {
+				if _err := callQuality.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -358,7 +358,7 @@ func (p *ImsMediaSessionListenerProxy) NotifyRtpReceptionStats(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := stats.MarshalParcel(_data); _err != nil {
+		if _err := stats.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -367,7 +367,7 @@ func (p *ImsMediaSessionListenerProxy) NotifyRtpReceptionStats(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := stats.MarshalParcel(_data); _err != nil {
+				if _err := stats.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}

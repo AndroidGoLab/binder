@@ -1,6 +1,7 @@
 package midi
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -18,6 +19,7 @@ type MidiDeviceInfo struct {
 var _ parcel.Parcelable = (*MidiDeviceInfo)(nil)
 
 func (s *MidiDeviceInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.Type)

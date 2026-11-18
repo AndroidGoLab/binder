@@ -39,7 +39,63 @@ func newCmdAndroidNetWifiNl80211IApInterface() *cobra.Command {
 		Short: "android.net.wifi.nl80211.IApInterface methods",
 	}
 
+	cmd.AddCommand(newCmdAndroidNetWifiNl80211IApInterface_RegisterCallback())
 	cmd.AddCommand(newCmdAndroidNetWifiNl80211IApInterface_GetInterfaceName())
+
+	return cmd
+}
+
+func newCmdAndroidNetWifiNl80211IApInterface_RegisterCallback() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "register-callback",
+		Short: "Call RegisterCallback(callback IApInterfaceEventCallback) -> bool",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.net.wifi.nl80211.IApInterface")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := nl80211.NewApInterfaceProxy(svc)
+
+			flagCallbackName, err := cmd.Flags().GetString("callback")
+			if err != nil {
+				return fmt.Errorf("reading flag callback: %w", err)
+			}
+			flagCallbackBinder, err := conn.GetService(ctx, flagCallbackName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for callback: %w", flagCallbackName, err)
+			}
+			var flagCallback nl80211.IApInterfaceEventCallback = nl80211.NewApInterfaceEventCallbackProxy(flagCallbackBinder)
+
+			result, err := svcProxy.RegisterCallback(ctx, flagCallback)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("result", result)
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callback", "", "callback (service name for IApInterfaceEventCallback)")
+	_ = cmd.MarkFlagRequired("callback")
 
 	return cmd
 }
@@ -102,7 +158,7 @@ func newCmdAndroidNetWifiNl80211IApInterfaceEventCallback() *cobra.Command {
 func newCmdAndroidNetWifiNl80211IApInterfaceEventCallback_OnConnectedClientsChanged() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "on-connected-clients-changed",
-		Short: "Call OnConnectedClientsChanged(client NativeWifiClient, isConnected bool)",
+		Short: "Call OnConnectedClientsChanged(client *NativeWifiClient, isConnected bool)",
 		RunE: func(cmd *cobra.Command, args []string) error {
 			ctx := context.Background()
 
@@ -125,8 +181,7 @@ func newCmdAndroidNetWifiNl80211IApInterfaceEventCallback_OnConnectedClientsChan
 
 			svcProxy := nl80211.NewApInterfaceEventCallbackProxy(svc)
 
-			var flagClient nl80211.NativeWifiClient
-
+			var flagClient *nl80211.NativeWifiClient
 			flagIsConnected, err := cmd.Flags().GetBool("isConnected")
 			if err != nil {
 				return fmt.Errorf("reading flag isConnected: %w", err)
@@ -1259,7 +1314,7 @@ func newCmdAndroidNetWifiNl80211IWifiScannerImpl_GetMaxSsidsPerScan() *cobra.Com
 func newCmdAndroidNetWifiNl80211IWifiScannerImpl_Scan() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "scan",
-		Short: "Call Scan(scanSettings SingleScanSettings) -> bool",
+		Short: "Call Scan(scanSettings *SingleScanSettings) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
 			ctx := context.Background()
 
@@ -1282,8 +1337,7 @@ func newCmdAndroidNetWifiNl80211IWifiScannerImpl_Scan() *cobra.Command {
 
 			svcProxy := nl80211.NewWifiScannerImplProxy(svc)
 
-			var flagScanSettings nl80211.SingleScanSettings
-
+			var flagScanSettings *nl80211.SingleScanSettings
 			result, err := svcProxy.Scan(ctx, flagScanSettings)
 			if err != nil {
 				return err
@@ -1304,7 +1358,7 @@ func newCmdAndroidNetWifiNl80211IWifiScannerImpl_Scan() *cobra.Command {
 func newCmdAndroidNetWifiNl80211IWifiScannerImpl_ScanRequest() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "scan-request",
-		Short: "Call ScanRequest(scanSettings SingleScanSettings) -> int32",
+		Short: "Call ScanRequest(scanSettings *SingleScanSettings) -> int32",
 		RunE: func(cmd *cobra.Command, args []string) error {
 			ctx := context.Background()
 
@@ -1327,8 +1381,7 @@ func newCmdAndroidNetWifiNl80211IWifiScannerImpl_ScanRequest() *cobra.Command {
 
 			svcProxy := nl80211.NewWifiScannerImplProxy(svc)
 
-			var flagScanSettings nl80211.SingleScanSettings
-
+			var flagScanSettings *nl80211.SingleScanSettings
 			result, err := svcProxy.ScanRequest(ctx, flagScanSettings)
 			if err != nil {
 				return err
@@ -1545,7 +1598,7 @@ func newCmdAndroidNetWifiNl80211IWifiScannerImpl_UnsubscribePnoScanEvents() *cob
 func newCmdAndroidNetWifiNl80211IWifiScannerImpl_StartPnoScan() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "start-pno-scan",
-		Short: "Call StartPnoScan(pnoSettings PnoSettings) -> bool",
+		Short: "Call StartPnoScan(pnoSettings *PnoSettings) -> bool",
 		RunE: func(cmd *cobra.Command, args []string) error {
 			ctx := context.Background()
 
@@ -1568,8 +1621,7 @@ func newCmdAndroidNetWifiNl80211IWifiScannerImpl_StartPnoScan() *cobra.Command {
 
 			svcProxy := nl80211.NewWifiScannerImplProxy(svc)
 
-			var flagPnoSettings nl80211.PnoSettings
-
+			var flagPnoSettings *nl80211.PnoSettings
 			result, err := svcProxy.StartPnoScan(ctx, flagPnoSettings)
 			if err != nil {
 				return err

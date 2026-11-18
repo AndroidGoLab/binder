@@ -15,6 +15,8 @@ import (
 	"github.com/AndroidGoLab/binder/cmd/bindercli/output"
 	"github.com/spf13/cobra"
 
+	contentsuggestions2 "github.com/AndroidGoLab/binder/android/app/contentsuggestions"
+	"github.com/AndroidGoLab/binder/android/hardware"
 	os2 "github.com/AndroidGoLab/binder/android/os"
 	"github.com/AndroidGoLab/binder/android/service/contentsuggestions"
 )
@@ -30,7 +32,185 @@ func newCmdAndroidServiceContentsuggestionsIContentSuggestionsService() *cobra.C
 		Short: "android.service.contentsuggestions.IContentSuggestionsService methods",
 	}
 
+	cmd.AddCommand(newCmdAndroidServiceContentsuggestionsIContentSuggestionsService_ProvideContextImage())
+	cmd.AddCommand(newCmdAndroidServiceContentsuggestionsIContentSuggestionsService_SuggestContentSelections())
+	cmd.AddCommand(newCmdAndroidServiceContentsuggestionsIContentSuggestionsService_ClassifyContentSelections())
 	cmd.AddCommand(newCmdAndroidServiceContentsuggestionsIContentSuggestionsService_NotifyInteraction())
+
+	return cmd
+}
+
+func newCmdAndroidServiceContentsuggestionsIContentSuggestionsService_ProvideContextImage() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "provide-context-image",
+		Short: "Call ProvideContextImage(taskId int32, contextImage HardwareBuffer, colorSpaceId int32, imageContextRequestExtras Bundle)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.service.contentsuggestions.IContentSuggestionsService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := contentsuggestions.NewContentSuggestionsServiceProxy(svc)
+
+			flagTaskId, err := cmd.Flags().GetInt32("taskId")
+			if err != nil {
+				return fmt.Errorf("reading flag taskId: %w", err)
+			}
+
+			var flagContextImage hardware.HardwareBuffer
+
+			flagColorSpaceId, err := cmd.Flags().GetInt32("colorSpaceId")
+			if err != nil {
+				return fmt.Errorf("reading flag colorSpaceId: %w", err)
+			}
+
+			var flagImageContextRequestExtras os2.Bundle
+
+			err = svcProxy.ProvideContextImage(ctx, flagTaskId, flagContextImage, flagColorSpaceId, flagImageContextRequestExtras)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("taskId", 0, "taskId (int32)")
+	_ = cmd.MarkFlagRequired("taskId")
+	cmd.Flags().Int32("colorSpaceId", 0, "colorSpaceId (int32)")
+	_ = cmd.MarkFlagRequired("colorSpaceId")
+
+	return cmd
+}
+
+func newCmdAndroidServiceContentsuggestionsIContentSuggestionsService_SuggestContentSelections() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "suggest-content-selections",
+		Short: "Call SuggestContentSelections(request SelectionsRequest, callback ISelectionsCallback)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.service.contentsuggestions.IContentSuggestionsService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := contentsuggestions.NewContentSuggestionsServiceProxy(svc)
+
+			var flagRequest contentsuggestions2.SelectionsRequest
+
+			flagCallbackName, err := cmd.Flags().GetString("callback")
+			if err != nil {
+				return fmt.Errorf("reading flag callback: %w", err)
+			}
+			flagCallbackBinder, err := conn.GetService(ctx, flagCallbackName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for callback: %w", flagCallbackName, err)
+			}
+			var flagCallback contentsuggestions2.ISelectionsCallback = contentsuggestions2.NewSelectionsCallbackProxy(flagCallbackBinder)
+
+			err = svcProxy.SuggestContentSelections(ctx, flagRequest, flagCallback)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callback", "", "callback (service name for ISelectionsCallback)")
+	_ = cmd.MarkFlagRequired("callback")
+
+	return cmd
+}
+
+func newCmdAndroidServiceContentsuggestionsIContentSuggestionsService_ClassifyContentSelections() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "classify-content-selections",
+		Short: "Call ClassifyContentSelections(request ClassificationsRequest, callback IClassificationsCallback)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.service.contentsuggestions.IContentSuggestionsService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := contentsuggestions.NewContentSuggestionsServiceProxy(svc)
+
+			var flagRequest contentsuggestions2.ClassificationsRequest
+
+			flagCallbackName, err := cmd.Flags().GetString("callback")
+			if err != nil {
+				return fmt.Errorf("reading flag callback: %w", err)
+			}
+			flagCallbackBinder, err := conn.GetService(ctx, flagCallbackName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for callback: %w", flagCallbackName, err)
+			}
+			var flagCallback contentsuggestions2.IClassificationsCallback = contentsuggestions2.NewClassificationsCallbackProxy(flagCallbackBinder)
+
+			err = svcProxy.ClassifyContentSelections(ctx, flagRequest, flagCallback)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callback", "", "callback (service name for IClassificationsCallback)")
+	_ = cmd.MarkFlagRequired("callback")
 
 	return cmd
 }

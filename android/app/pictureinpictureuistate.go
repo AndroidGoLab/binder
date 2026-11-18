@@ -1,6 +1,7 @@
 package app
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type PictureInPictureUiState struct {
 var _ parcel.Parcelable = (*PictureInPictureUiState)(nil)
 
 func (s *PictureInPictureUiState) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteBool(s.IsStashed)

@@ -1,6 +1,7 @@
 package telephony
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -20,6 +21,7 @@ type UiccSlotInfo struct {
 var _ parcel.Parcelable = (*UiccSlotInfo)(nil)
 
 func (s *UiccSlotInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteBool(s.IsActive)

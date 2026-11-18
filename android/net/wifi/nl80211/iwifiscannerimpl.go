@@ -46,13 +46,13 @@ type IWifiScannerImpl interface {
 	GetScanResults(ctx context.Context) ([]NativeScanResult, error)
 	GetPnoScanResults(ctx context.Context) ([]NativeScanResult, error)
 	GetMaxSsidsPerScan(ctx context.Context) (int32, error)
-	Scan(ctx context.Context, scanSettings SingleScanSettings) (bool, error)
-	ScanRequest(ctx context.Context, scanSettings SingleScanSettings) (int32, error)
+	Scan(ctx context.Context, scanSettings *SingleScanSettings) (bool, error)
+	ScanRequest(ctx context.Context, scanSettings *SingleScanSettings) (int32, error)
 	SubscribeScanEvents(ctx context.Context, handler IScanEvent) error
 	UnsubscribeScanEvents(ctx context.Context) error
 	SubscribePnoScanEvents(ctx context.Context, handler IPnoScanEvent) error
 	UnsubscribePnoScanEvents(ctx context.Context) error
-	StartPnoScan(ctx context.Context, pnoSettings PnoSettings) (bool, error)
+	StartPnoScan(ctx context.Context, pnoSettings *PnoSettings) (bool, error)
 	StopPnoScan(ctx context.Context) (bool, error)
 	AbortScan(ctx context.Context) error
 }
@@ -109,28 +109,19 @@ func (p *WifiScannerImplProxy) GetScanResults(
 		return _result, _err
 	}
 
-	_count, _err := _reply.ReadInt32()
-	if _err != nil {
-		return _result, _err
-	}
-	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
-	}
-
-	if _count >= 0 {
-		_result = make([]NativeScanResult, _count)
-		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-					return _result, _err
-				}
-			}
+	{
+		_marker, _err := _reply.ReadInt32()
+		if _err != nil {
+			return _result, _err
+		}
+		if _marker != -1 && _marker != 0 {
+			return _result, fmt.Errorf("android.net.wifi.nl80211.NativeScanResult _result: %w", parcel.ErrIncompleteResult)
+		}
+		if _marker == 0 {
+			_result = []NativeScanResult{}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -157,28 +148,19 @@ func (p *WifiScannerImplProxy) GetPnoScanResults(
 		return _result, _err
 	}
 
-	_count, _err := _reply.ReadInt32()
-	if _err != nil {
-		return _result, _err
-	}
-	if _count > 1000000 {
-		return _result, fmt.Errorf("array count too large: %d", _count)
-	}
-
-	if _count >= 0 {
-		_result = make([]NativeScanResult, _count)
-		for _i := int32(0); _i < _count; _i++ {
-			_nonNull, _err := _reply.ReadInt32()
-			if _err != nil {
-				return _result, _err
-			}
-			if _nonNull != 0 {
-				if _err = _result[_i].UnmarshalParcel(_reply); _err != nil {
-					return _result, _err
-				}
-			}
+	{
+		_marker, _err := _reply.ReadInt32()
+		if _err != nil {
+			return _result, _err
+		}
+		if _marker != -1 && _marker != 0 {
+			return _result, fmt.Errorf("android.net.wifi.nl80211.NativeScanResult _result: %w", parcel.ErrIncompleteResult)
+		}
+		if _marker == 0 {
+			_result = []NativeScanResult{}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -209,14 +191,18 @@ func (p *WifiScannerImplProxy) GetMaxSsidsPerScan(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
 func (p *WifiScannerImplProxy) Scan(
 	ctx context.Context,
-	scanSettings SingleScanSettings,
+	scanSettings *SingleScanSettings,
 ) (bool, error) {
 	var _result bool
+	if scanSettings != nil {
+		return _result, fmt.Errorf("android.net.wifi.nl80211.SingleScanSettings scanSettings: %w", parcel.ErrIncompleteCodec)
+	}
 	_data := parcel.New()
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWifiScannerImpl)
@@ -225,19 +211,13 @@ func (p *WifiScannerImplProxy) Scan(
 		"Landroid/net/wifi/nl80211/SingleScanSettings;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		_data.WriteInt32(1)
-		if _err := scanSettings.MarshalParcel(_data); _err != nil {
-			return _result, _err
-		}
+		_data.WriteInt32(0)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				_data.WriteInt32(1)
-				if _err := scanSettings.MarshalParcel(_data); _err != nil {
-					return _result, _err
-				}
+				_data.WriteInt32(0)
 			}
 		}
 	}
@@ -261,14 +241,18 @@ func (p *WifiScannerImplProxy) Scan(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
 func (p *WifiScannerImplProxy) ScanRequest(
 	ctx context.Context,
-	scanSettings SingleScanSettings,
+	scanSettings *SingleScanSettings,
 ) (int32, error) {
 	var _result int32
+	if scanSettings != nil {
+		return _result, fmt.Errorf("android.net.wifi.nl80211.SingleScanSettings scanSettings: %w", parcel.ErrIncompleteCodec)
+	}
 	_data := parcel.New()
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWifiScannerImpl)
@@ -277,19 +261,13 @@ func (p *WifiScannerImplProxy) ScanRequest(
 		"Landroid/net/wifi/nl80211/SingleScanSettings;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		_data.WriteInt32(1)
-		if _err := scanSettings.MarshalParcel(_data); _err != nil {
-			return _result, _err
-		}
+		_data.WriteInt32(0)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				_data.WriteInt32(1)
-				if _err := scanSettings.MarshalParcel(_data); _err != nil {
-					return _result, _err
-				}
+				_data.WriteInt32(0)
 			}
 		}
 	}
@@ -313,6 +291,7 @@ func (p *WifiScannerImplProxy) ScanRequest(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -321,6 +300,10 @@ func (p *WifiScannerImplProxy) SubscribeScanEvents(
 	handler IScanEvent,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWifiScannerImpl)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWifiScannerImpl, MethodIWifiScannerImplSubscribeScanEvents)
@@ -328,13 +311,17 @@ func (p *WifiScannerImplProxy) SubscribeScanEvents(
 		"Landroid/net/wifi/nl80211/IScanEvent;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, handler.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(handler), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, handler.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(handler), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -369,6 +356,10 @@ func (p *WifiScannerImplProxy) SubscribePnoScanEvents(
 	handler IPnoScanEvent,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWifiScannerImpl)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIWifiScannerImpl, MethodIWifiScannerImplSubscribePnoScanEvents)
@@ -376,13 +367,17 @@ func (p *WifiScannerImplProxy) SubscribePnoScanEvents(
 		"Landroid/net/wifi/nl80211/IPnoScanEvent;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, handler.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(handler), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, handler.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(handler), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -414,9 +409,12 @@ func (p *WifiScannerImplProxy) UnsubscribePnoScanEvents(
 
 func (p *WifiScannerImplProxy) StartPnoScan(
 	ctx context.Context,
-	pnoSettings PnoSettings,
+	pnoSettings *PnoSettings,
 ) (bool, error) {
 	var _result bool
+	if pnoSettings != nil {
+		return _result, fmt.Errorf("android.net.wifi.nl80211.PnoSettings pnoSettings: %w", parcel.ErrIncompleteCodec)
+	}
 	_data := parcel.New()
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIWifiScannerImpl)
@@ -425,19 +423,13 @@ func (p *WifiScannerImplProxy) StartPnoScan(
 		"Landroid/net/wifi/nl80211/PnoSettings;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		_data.WriteInt32(1)
-		if _err := pnoSettings.MarshalParcel(_data); _err != nil {
-			return _result, _err
-		}
+		_data.WriteInt32(0)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				_data.WriteInt32(1)
-				if _err := pnoSettings.MarshalParcel(_data); _err != nil {
-					return _result, _err
-				}
+				_data.WriteInt32(0)
 			}
 		}
 	}
@@ -461,6 +453,7 @@ func (p *WifiScannerImplProxy) StartPnoScan(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -491,6 +484,7 @@ func (p *WifiScannerImplProxy) StopPnoScan(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -550,16 +544,13 @@ func (s *WifiScannerImplStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		if len(_result) != 0 {
+			return nil, fmt.Errorf("android.net.wifi.nl80211.NativeScanResult _result: %w", parcel.ErrIncompleteCodec)
+		}
 		if _result == nil {
 			_reply.WriteInt32(-1)
 		} else {
-			_reply.WriteInt32(int32(len(_result)))
-			for _, _item := range _result {
-				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
-					return nil, _err
-				}
-			}
+			_reply.WriteInt32(0)
 		}
 		return _reply, nil
 	case TransactionIWifiScannerImplGetPnoScanResults:
@@ -570,16 +561,13 @@ func (s *WifiScannerImplStub) OnTransaction(
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		if len(_result) != 0 {
+			return nil, fmt.Errorf("android.net.wifi.nl80211.NativeScanResult _result: %w", parcel.ErrIncompleteCodec)
+		}
 		if _result == nil {
 			_reply.WriteInt32(-1)
 		} else {
-			_reply.WriteInt32(int32(len(_result)))
-			for _, _item := range _result {
-				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
-					return nil, _err
-				}
-			}
+			_reply.WriteInt32(0)
 		}
 		return _reply, nil
 	case TransactionIWifiScannerImplGetMaxSsidsPerScan:
@@ -593,16 +581,14 @@ func (s *WifiScannerImplStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionIWifiScannerImplScan:
-		var _arg_scanSettings SingleScanSettings
+		var _arg_scanSettings *SingleScanSettings
 		{
-			_nullInd, _err := _data.ReadInt32()
+			_marker, _err := _data.ReadInt32()
 			if _err != nil {
 				return nil, _err
 			}
-			if _nullInd != 0 {
-				if _err = _arg_scanSettings.UnmarshalParcel(_data); _err != nil {
-					return nil, _err
-				}
+			if _marker != 0 {
+				return nil, fmt.Errorf("android.net.wifi.nl80211.SingleScanSettings _arg_scanSettings: %w", parcel.ErrIncompleteCodec)
 			}
 		}
 		_result, _err := s.Impl.Scan(ctx, _arg_scanSettings)
@@ -615,16 +601,14 @@ func (s *WifiScannerImplStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionIWifiScannerImplScanRequest:
-		var _arg_scanSettings SingleScanSettings
+		var _arg_scanSettings *SingleScanSettings
 		{
-			_nullInd, _err := _data.ReadInt32()
+			_marker, _err := _data.ReadInt32()
 			if _err != nil {
 				return nil, _err
 			}
-			if _nullInd != 0 {
-				if _err = _arg_scanSettings.UnmarshalParcel(_data); _err != nil {
-					return nil, _err
-				}
+			if _marker != 0 {
+				return nil, fmt.Errorf("android.net.wifi.nl80211.SingleScanSettings _arg_scanSettings: %w", parcel.ErrIncompleteCodec)
 			}
 		}
 		_result, _err := s.Impl.ScanRequest(ctx, _arg_scanSettings)
@@ -639,11 +623,13 @@ func (s *WifiScannerImplStub) OnTransaction(
 	case TransactionIWifiScannerImplSubscribeScanEvents:
 		var _arg_handler IScanEvent
 		{
-			_handlerHandle, _err := _data.ReadStrongBinder()
+			_handlerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_handler = NewScanEventProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _handlerHandle))
+			if _handlerBinder != nil {
+				_arg_handler = NewScanEventProxy(_handlerBinder)
+			}
 		}
 		_err := s.Impl.SubscribeScanEvents(ctx, _arg_handler)
 		return nil, _err
@@ -653,11 +639,13 @@ func (s *WifiScannerImplStub) OnTransaction(
 	case TransactionIWifiScannerImplSubscribePnoScanEvents:
 		var _arg_handler IPnoScanEvent
 		{
-			_handlerHandle, _err := _data.ReadStrongBinder()
+			_handlerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_handler = NewPnoScanEventProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _handlerHandle))
+			if _handlerBinder != nil {
+				_arg_handler = NewPnoScanEventProxy(_handlerBinder)
+			}
 		}
 		_err := s.Impl.SubscribePnoScanEvents(ctx, _arg_handler)
 		return nil, _err
@@ -665,16 +653,14 @@ func (s *WifiScannerImplStub) OnTransaction(
 		_err := s.Impl.UnsubscribePnoScanEvents(ctx)
 		return nil, _err
 	case TransactionIWifiScannerImplStartPnoScan:
-		var _arg_pnoSettings PnoSettings
+		var _arg_pnoSettings *PnoSettings
 		{
-			_nullInd, _err := _data.ReadInt32()
+			_marker, _err := _data.ReadInt32()
 			if _err != nil {
 				return nil, _err
 			}
-			if _nullInd != 0 {
-				if _err = _arg_pnoSettings.UnmarshalParcel(_data); _err != nil {
-					return nil, _err
-				}
+			if _marker != 0 {
+				return nil, fmt.Errorf("android.net.wifi.nl80211.PnoSettings _arg_pnoSettings: %w", parcel.ErrIncompleteCodec)
 			}
 		}
 		_result, _err := s.Impl.StartPnoScan(ctx, _arg_pnoSettings)
@@ -717,13 +703,13 @@ type IWifiScannerImplServer interface {
 	GetScanResults(ctx context.Context) ([]NativeScanResult, error)
 	GetPnoScanResults(ctx context.Context) ([]NativeScanResult, error)
 	GetMaxSsidsPerScan(ctx context.Context) (int32, error)
-	Scan(ctx context.Context, scanSettings SingleScanSettings) (bool, error)
-	ScanRequest(ctx context.Context, scanSettings SingleScanSettings) (int32, error)
+	Scan(ctx context.Context, scanSettings *SingleScanSettings) (bool, error)
+	ScanRequest(ctx context.Context, scanSettings *SingleScanSettings) (int32, error)
 	SubscribeScanEvents(ctx context.Context, handler IScanEvent) error
 	UnsubscribeScanEvents(ctx context.Context) error
 	SubscribePnoScanEvents(ctx context.Context, handler IPnoScanEvent) error
 	UnsubscribePnoScanEvents(ctx context.Context) error
-	StartPnoScan(ctx context.Context, pnoSettings PnoSettings) (bool, error)
+	StartPnoScan(ctx context.Context, pnoSettings *PnoSettings) (bool, error)
 	StopPnoScan(ctx context.Context) (bool, error)
 	AbortScan(ctx context.Context) error
 }
@@ -757,14 +743,14 @@ func (w *wifiScannerImplStubWrapper) GetMaxSsidsPerScan(
 
 func (w *wifiScannerImplStubWrapper) Scan(
 	ctx context.Context,
-	scanSettings SingleScanSettings,
+	scanSettings *SingleScanSettings,
 ) (bool, error) {
 	return w.impl.Scan(ctx, scanSettings)
 }
 
 func (w *wifiScannerImplStubWrapper) ScanRequest(
 	ctx context.Context,
-	scanSettings SingleScanSettings,
+	scanSettings *SingleScanSettings,
 ) (int32, error) {
 	return w.impl.ScanRequest(ctx, scanSettings)
 }
@@ -797,7 +783,7 @@ func (w *wifiScannerImplStubWrapper) UnsubscribePnoScanEvents(
 
 func (w *wifiScannerImplStubWrapper) StartPnoScan(
 	ctx context.Context,
-	pnoSettings PnoSettings,
+	pnoSettings *PnoSettings,
 ) (bool, error) {
 	return w.impl.StartPnoScan(ctx, pnoSettings)
 }

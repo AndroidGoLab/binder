@@ -149,7 +149,7 @@ func (p *BluetoothGattCallbackProxy) OnClientConnectionState(
 		_data.WriteBool(connected_sinceAPI36)
 		_data.WriteBool(connected_untilAPI35)
 		_data.WriteInt32(1)
-		if _err := device.MarshalParcel(_data); _err != nil {
+		if _err := device.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(address)
@@ -167,7 +167,7 @@ func (p *BluetoothGattCallbackProxy) OnClientConnectionState(
 				_data.WriteBool(connected_untilAPI35)
 			case 4:
 				_data.WriteInt32(1)
-				if _err := device.MarshalParcel(_data); _err != nil {
+				if _err := device.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 5:
@@ -207,7 +207,7 @@ func (p *BluetoothGattCallbackProxy) OnPhyUpdate(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(address)
 		_data.WriteInt32(1)
-		if _err := device.MarshalParcel(_data); _err != nil {
+		if _err := device.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(txPhy)
@@ -221,7 +221,7 @@ func (p *BluetoothGattCallbackProxy) OnPhyUpdate(
 				_data.WriteString16(address)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := device.MarshalParcel(_data); _err != nil {
+				if _err := device.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
@@ -265,7 +265,7 @@ func (p *BluetoothGattCallbackProxy) OnPhyRead(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(address)
 		_data.WriteInt32(1)
-		if _err := device.MarshalParcel(_data); _err != nil {
+		if _err := device.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(txPhy)
@@ -279,7 +279,7 @@ func (p *BluetoothGattCallbackProxy) OnPhyRead(
 				_data.WriteString16(address)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := device.MarshalParcel(_data); _err != nil {
+				if _err := device.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
@@ -321,7 +321,7 @@ func (p *BluetoothGattCallbackProxy) OnSearchComplete(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(address)
 		_data.WriteInt32(1)
-		if _err := device.MarshalParcel(_data); _err != nil {
+		if _err := device.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		if services == nil {
@@ -330,7 +330,7 @@ func (p *BluetoothGattCallbackProxy) OnSearchComplete(
 			_data.WriteInt32(int32(len(services)))
 			for _, _item := range services {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -344,7 +344,7 @@ func (p *BluetoothGattCallbackProxy) OnSearchComplete(
 				_data.WriteString16(address)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := device.MarshalParcel(_data); _err != nil {
+				if _err := device.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
@@ -354,7 +354,7 @@ func (p *BluetoothGattCallbackProxy) OnSearchComplete(
 					_data.WriteInt32(int32(len(services)))
 					for _, _item := range services {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -396,7 +396,7 @@ func (p *BluetoothGattCallbackProxy) OnCharacteristicRead(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(address)
 		_data.WriteInt32(1)
-		if _err := device.MarshalParcel(_data); _err != nil {
+		if _err := device.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(status)
@@ -410,7 +410,7 @@ func (p *BluetoothGattCallbackProxy) OnCharacteristicRead(
 				_data.WriteString16(address)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := device.MarshalParcel(_data); _err != nil {
+				if _err := device.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
@@ -454,7 +454,7 @@ func (p *BluetoothGattCallbackProxy) OnCharacteristicWrite(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(address)
 		_data.WriteInt32(1)
-		if _err := device.MarshalParcel(_data); _err != nil {
+		if _err := device.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(status)
@@ -468,7 +468,7 @@ func (p *BluetoothGattCallbackProxy) OnCharacteristicWrite(
 				_data.WriteString16(address)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := device.MarshalParcel(_data); _err != nil {
+				if _err := device.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
@@ -508,7 +508,7 @@ func (p *BluetoothGattCallbackProxy) OnExecuteWrite(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(address)
 		_data.WriteInt32(1)
-		if _err := device.MarshalParcel(_data); _err != nil {
+		if _err := device.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(status)
@@ -520,7 +520,7 @@ func (p *BluetoothGattCallbackProxy) OnExecuteWrite(
 				_data.WriteString16(address)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := device.MarshalParcel(_data); _err != nil {
+				if _err := device.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
@@ -560,7 +560,7 @@ func (p *BluetoothGattCallbackProxy) OnDescriptorRead(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(address)
 		_data.WriteInt32(1)
-		if _err := device.MarshalParcel(_data); _err != nil {
+		if _err := device.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(status)
@@ -574,7 +574,7 @@ func (p *BluetoothGattCallbackProxy) OnDescriptorRead(
 				_data.WriteString16(address)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := device.MarshalParcel(_data); _err != nil {
+				if _err := device.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
@@ -618,7 +618,7 @@ func (p *BluetoothGattCallbackProxy) OnDescriptorWrite(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(address)
 		_data.WriteInt32(1)
-		if _err := device.MarshalParcel(_data); _err != nil {
+		if _err := device.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(status)
@@ -632,7 +632,7 @@ func (p *BluetoothGattCallbackProxy) OnDescriptorWrite(
 				_data.WriteString16(address)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := device.MarshalParcel(_data); _err != nil {
+				if _err := device.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
@@ -674,7 +674,7 @@ func (p *BluetoothGattCallbackProxy) OnNotify(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(address)
 		_data.WriteInt32(1)
-		if _err := device.MarshalParcel(_data); _err != nil {
+		if _err := device.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(handle)
@@ -687,7 +687,7 @@ func (p *BluetoothGattCallbackProxy) OnNotify(
 				_data.WriteString16(address)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := device.MarshalParcel(_data); _err != nil {
+				if _err := device.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
@@ -727,7 +727,7 @@ func (p *BluetoothGattCallbackProxy) OnReadRemoteRssi(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(address)
 		_data.WriteInt32(1)
-		if _err := device.MarshalParcel(_data); _err != nil {
+		if _err := device.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(rssi)
@@ -740,7 +740,7 @@ func (p *BluetoothGattCallbackProxy) OnReadRemoteRssi(
 				_data.WriteString16(address)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := device.MarshalParcel(_data); _err != nil {
+				if _err := device.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
@@ -780,7 +780,7 @@ func (p *BluetoothGattCallbackProxy) OnConfigureMTU(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(address)
 		_data.WriteInt32(1)
-		if _err := device.MarshalParcel(_data); _err != nil {
+		if _err := device.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(mtu)
@@ -793,7 +793,7 @@ func (p *BluetoothGattCallbackProxy) OnConfigureMTU(
 				_data.WriteString16(address)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := device.MarshalParcel(_data); _err != nil {
+				if _err := device.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
@@ -837,7 +837,7 @@ func (p *BluetoothGattCallbackProxy) OnConnectionUpdated(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(address)
 		_data.WriteInt32(1)
-		if _err := device.MarshalParcel(_data); _err != nil {
+		if _err := device.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(interval)
@@ -852,7 +852,7 @@ func (p *BluetoothGattCallbackProxy) OnConnectionUpdated(
 				_data.WriteString16(address)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := device.MarshalParcel(_data); _err != nil {
+				if _err := device.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
@@ -892,7 +892,7 @@ func (p *BluetoothGattCallbackProxy) OnServiceChanged(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(address)
 		_data.WriteInt32(1)
-		if _err := device.MarshalParcel(_data); _err != nil {
+		if _err := device.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -903,7 +903,7 @@ func (p *BluetoothGattCallbackProxy) OnServiceChanged(
 				_data.WriteString16(address)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := device.MarshalParcel(_data); _err != nil {
+				if _err := device.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -945,7 +945,7 @@ func (p *BluetoothGattCallbackProxy) OnSubrateChange(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(address)
 		_data.WriteInt32(1)
-		if _err := device.MarshalParcel(_data); _err != nil {
+		if _err := device.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(subrateMode)
@@ -961,7 +961,7 @@ func (p *BluetoothGattCallbackProxy) OnSubrateChange(
 				_data.WriteString16(address)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := device.MarshalParcel(_data); _err != nil {
+				if _err := device.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:

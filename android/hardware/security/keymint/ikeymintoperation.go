@@ -69,7 +69,7 @@ func (p *KeyMintOperationProxy) UpdateAad(
 		_data.WriteByteArray(input)
 		if authToken != nil {
 			_data.WriteInt32(1)
-			if _err := (*authToken).MarshalParcel(_data); _err != nil {
+			if _err := (*authToken).MarshalParcel(ctx, _data); _err != nil {
 				return _err
 			}
 		} else {
@@ -77,7 +77,7 @@ func (p *KeyMintOperationProxy) UpdateAad(
 		}
 		if timeStampToken != nil {
 			_data.WriteInt32(1)
-			if _err := (*timeStampToken).MarshalParcel(_data); _err != nil {
+			if _err := (*timeStampToken).MarshalParcel(ctx, _data); _err != nil {
 				return _err
 			}
 		} else {
@@ -92,7 +92,7 @@ func (p *KeyMintOperationProxy) UpdateAad(
 			case 1:
 				if authToken != nil {
 					_data.WriteInt32(1)
-					if _err := (*authToken).MarshalParcel(_data); _err != nil {
+					if _err := (*authToken).MarshalParcel(ctx, _data); _err != nil {
 						return _err
 					}
 				} else {
@@ -101,7 +101,7 @@ func (p *KeyMintOperationProxy) UpdateAad(
 			case 2:
 				if timeStampToken != nil {
 					_data.WriteInt32(1)
-					if _err := (*timeStampToken).MarshalParcel(_data); _err != nil {
+					if _err := (*timeStampToken).MarshalParcel(ctx, _data); _err != nil {
 						return _err
 					}
 				} else {
@@ -149,7 +149,7 @@ func (p *KeyMintOperationProxy) Update(
 		_data.WriteByteArray(input)
 		if authToken != nil {
 			_data.WriteInt32(1)
-			if _err := (*authToken).MarshalParcel(_data); _err != nil {
+			if _err := (*authToken).MarshalParcel(ctx, _data); _err != nil {
 				return _result, _err
 			}
 		} else {
@@ -157,7 +157,7 @@ func (p *KeyMintOperationProxy) Update(
 		}
 		if timeStampToken != nil {
 			_data.WriteInt32(1)
-			if _err := (*timeStampToken).MarshalParcel(_data); _err != nil {
+			if _err := (*timeStampToken).MarshalParcel(ctx, _data); _err != nil {
 				return _result, _err
 			}
 		} else {
@@ -172,7 +172,7 @@ func (p *KeyMintOperationProxy) Update(
 			case 1:
 				if authToken != nil {
 					_data.WriteInt32(1)
-					if _err := (*authToken).MarshalParcel(_data); _err != nil {
+					if _err := (*authToken).MarshalParcel(ctx, _data); _err != nil {
 						return _result, _err
 					}
 				} else {
@@ -181,7 +181,7 @@ func (p *KeyMintOperationProxy) Update(
 			case 2:
 				if timeStampToken != nil {
 					_data.WriteInt32(1)
-					if _err := (*timeStampToken).MarshalParcel(_data); _err != nil {
+					if _err := (*timeStampToken).MarshalParcel(ctx, _data); _err != nil {
 						return _result, _err
 					}
 				} else {
@@ -210,6 +210,7 @@ func (p *KeyMintOperationProxy) Update(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -238,7 +239,7 @@ func (p *KeyMintOperationProxy) Finish(
 		_data.WriteByteArray(signature)
 		if authToken != nil {
 			_data.WriteInt32(1)
-			if _err := (*authToken).MarshalParcel(_data); _err != nil {
+			if _err := (*authToken).MarshalParcel(ctx, _data); _err != nil {
 				return _result, _err
 			}
 		} else {
@@ -246,7 +247,7 @@ func (p *KeyMintOperationProxy) Finish(
 		}
 		if timestampToken != nil {
 			_data.WriteInt32(1)
-			if _err := (*timestampToken).MarshalParcel(_data); _err != nil {
+			if _err := (*timestampToken).MarshalParcel(ctx, _data); _err != nil {
 				return _result, _err
 			}
 		} else {
@@ -264,7 +265,7 @@ func (p *KeyMintOperationProxy) Finish(
 			case 2:
 				if authToken != nil {
 					_data.WriteInt32(1)
-					if _err := (*authToken).MarshalParcel(_data); _err != nil {
+					if _err := (*authToken).MarshalParcel(ctx, _data); _err != nil {
 						return _result, _err
 					}
 				} else {
@@ -273,7 +274,7 @@ func (p *KeyMintOperationProxy) Finish(
 			case 3:
 				if timestampToken != nil {
 					_data.WriteInt32(1)
-					if _err := (*timestampToken).MarshalParcel(_data); _err != nil {
+					if _err := (*timestampToken).MarshalParcel(ctx, _data); _err != nil {
 						return _result, _err
 					}
 				} else {
@@ -304,6 +305,7 @@ func (p *KeyMintOperationProxy) Finish(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 

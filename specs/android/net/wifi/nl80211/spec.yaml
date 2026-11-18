@@ -12,12 +12,20 @@ interfaces:
             - name: callback
               type:
                 name: IApInterfaceEventCallback
+                binding:
+                    canonical: android.net.wifi.nl80211.IApInterfaceEventCallback
+                    package: android.net.wifi.nl80211
+                    type: IApInterfaceEventCallback
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: getInterfaceName
           transaction_code_offset: 1
           return_type:
             name: String
+            binding:
+                canonical: String
           annotations:
             - utf8InCpp
       constants:
@@ -40,24 +48,38 @@ interfaces:
             - name: client
               type:
                 name: NativeWifiClient
+                binding:
+                    canonical: android.net.wifi.nl80211.NativeWifiClient
+                    package: android.net.wifi.nl80211
+                    type: NativeWifiClient
               direction: in
             - name: isConnected
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onSoftApChannelSwitched
           transaction_code_offset: 1
           params:
             - name: frequency
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: bandwidth
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
       constants:
         - name: BANDWIDTH_INVALID
           type: int
@@ -90,27 +112,39 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: int
+            binding:
+                canonical: int
             is_array: true
         - name: signalPoll
           transaction_code_offset: 1
           return_type:
             name: int
+            binding:
+                canonical: int
             is_array: true
         - name: getMacAddress
           transaction_code_offset: 2
           return_type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: getInterfaceName
           transaction_code_offset: 3
           return_type:
             name: String
+            binding:
+                canonical: String
           annotations:
             - utf8InCpp
         - name: getWifiScannerImpl
           transaction_code_offset: 4
           return_type:
             name: IWifiScannerImpl
+            binding:
+                canonical: android.net.wifi.nl80211.IWifiScannerImpl
+                package: android.net.wifi.nl80211
+                type: IWifiScannerImpl
           annotations:
             - nullable
         - name: SendMgmtFrame
@@ -120,17 +154,27 @@ interfaces:
             - name: frame
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: callback
               type:
                 name: ISendMgmtFrameEvent
+                binding:
+                    canonical: android.net.wifi.nl80211.ISendMgmtFrameEvent
+                    package: android.net.wifi.nl80211
+                    type: ISendMgmtFrameEvent
               direction: in
             - name: mcs
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IInterfaceEventCallback
       descriptor: android.net.wifi.nl80211.IInterfaceEventCallback
       methods:
@@ -141,8 +185,14 @@ interfaces:
             - name: network_interface
               type:
                 name: IClientInterface
+                binding:
+                    canonical: android.net.wifi.nl80211.IClientInterface
+                    package: android.net.wifi.nl80211
+                    type: IClientInterface
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: OnApInterfaceReady
           transaction_code_offset: 1
           oneway: true
@@ -150,8 +200,14 @@ interfaces:
             - name: network_interface
               type:
                 name: IApInterface
+                binding:
+                    canonical: android.net.wifi.nl80211.IApInterface
+                    package: android.net.wifi.nl80211
+                    type: IApInterface
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: OnClientTorndownEvent
           transaction_code_offset: 2
           oneway: true
@@ -159,8 +215,14 @@ interfaces:
             - name: network_interface
               type:
                 name: IClientInterface
+                binding:
+                    canonical: android.net.wifi.nl80211.IClientInterface
+                    package: android.net.wifi.nl80211
+                    type: IClientInterface
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: OnApTorndownEvent
           transaction_code_offset: 3
           oneway: true
@@ -168,8 +230,14 @@ interfaces:
             - name: network_interface
               type:
                 name: IApInterface
+                binding:
+                    canonical: android.net.wifi.nl80211.IApInterface
+                    package: android.net.wifi.nl80211
+                    type: IApInterface
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IPnoScanEvent
       descriptor: android.net.wifi.nl80211.IPnoScanEvent
       methods:
@@ -178,11 +246,15 @@ interfaces:
           oneway: true
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: OnPnoScanFailed
           transaction_code_offset: 1
           oneway: true
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IScanEvent
       descriptor: android.net.wifi.nl80211.IScanEvent
       methods:
@@ -191,11 +263,15 @@ interfaces:
           oneway: true
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: OnScanFailed
           transaction_code_offset: 1
           oneway: true
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: OnScanRequestFailed
           transaction_code_offset: 2
           oneway: true
@@ -203,8 +279,12 @@ interfaces:
             - name: errorCode
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: ISendMgmtFrameEvent
       descriptor: android.net.wifi.nl80211.ISendMgmtFrameEvent
       methods:
@@ -215,8 +295,12 @@ interfaces:
             - name: elapsedTimeMs
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: OnFailure
           transaction_code_offset: 1
           oneway: true
@@ -224,8 +308,12 @@ interfaces:
             - name: reason
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
       constants:
         - name: SEND_MGMT_FRAME_ERROR_UNKNOWN
           type: int
@@ -249,34 +337,56 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: NativeScanResult
+            binding:
+                canonical: android.net.wifi.nl80211.NativeScanResult
+                package: android.net.wifi.nl80211
+                type: NativeScanResult
             is_array: true
         - name: getPnoScanResults
           transaction_code_offset: 1
           return_type:
             name: NativeScanResult
+            binding:
+                canonical: android.net.wifi.nl80211.NativeScanResult
+                package: android.net.wifi.nl80211
+                type: NativeScanResult
             is_array: true
         - name: getMaxSsidsPerScan
           transaction_code_offset: 2
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: scan
           transaction_code_offset: 3
           params:
             - name: scanSettings
               type:
                 name: SingleScanSettings
+                binding:
+                    canonical: android.net.wifi.nl80211.SingleScanSettings
+                    package: android.net.wifi.nl80211
+                    type: SingleScanSettings
               direction: in
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: scanRequest
           transaction_code_offset: 4
           params:
             - name: scanSettings
               type:
                 name: SingleScanSettings
+                binding:
+                    canonical: android.net.wifi.nl80211.SingleScanSettings
+                    package: android.net.wifi.nl80211
+                    type: SingleScanSettings
               direction: in
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: subscribeScanEvents
           transaction_code_offset: 5
           oneway: true
@@ -284,13 +394,21 @@ interfaces:
             - name: handler
               type:
                 name: IScanEvent
+                binding:
+                    canonical: android.net.wifi.nl80211.IScanEvent
+                    package: android.net.wifi.nl80211
+                    type: IScanEvent
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: unsubscribeScanEvents
           transaction_code_offset: 6
           oneway: true
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: subscribePnoScanEvents
           transaction_code_offset: 7
           oneway: true
@@ -298,30 +416,48 @@ interfaces:
             - name: handler
               type:
                 name: IPnoScanEvent
+                binding:
+                    canonical: android.net.wifi.nl80211.IPnoScanEvent
+                    package: android.net.wifi.nl80211
+                    type: IPnoScanEvent
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: unsubscribePnoScanEvents
           transaction_code_offset: 8
           oneway: true
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: startPnoScan
           transaction_code_offset: 9
           params:
             - name: pnoSettings
               type:
                 name: PnoSettings
+                binding:
+                    canonical: android.net.wifi.nl80211.PnoSettings
+                    package: android.net.wifi.nl80211
+                    type: PnoSettings
               direction: in
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: stopPnoScan
           transaction_code_offset: 10
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: abortScan
           transaction_code_offset: 11
           return_type:
             name: void
+            binding:
+                canonical: void
       constants:
         - name: SCAN_TYPE_LOW_SPAN
           type: int
@@ -362,10 +498,16 @@ interfaces:
             - name: iface_name
               type:
                 name: String
+                binding:
+                    canonical: String
               annotations:
                 - utf8InCpp
           return_type:
             name: IApInterface
+            binding:
+                canonical: android.net.wifi.nl80211.IApInterface
+                package: android.net.wifi.nl80211
+                type: IApInterface
           annotations:
             - nullable
         - name: createClientInterface
@@ -374,10 +516,16 @@ interfaces:
             - name: iface_name
               type:
                 name: String
+                binding:
+                    canonical: String
               annotations:
                 - utf8InCpp
           return_type:
             name: IClientInterface
+            binding:
+                canonical: android.net.wifi.nl80211.IClientInterface
+                package: android.net.wifi.nl80211
+                type: IClientInterface
           annotations:
             - nullable
         - name: tearDownApInterface
@@ -386,40 +534,60 @@ interfaces:
             - name: iface_name
               type:
                 name: String
+                binding:
+                    canonical: String
               annotations:
                 - utf8InCpp
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: tearDownClientInterface
           transaction_code_offset: 3
           params:
             - name: iface_name
               type:
                 name: String
+                binding:
+                    canonical: String
               annotations:
                 - utf8InCpp
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: tearDownInterfaces
           transaction_code_offset: 4
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: GetClientInterfaces
           transaction_code_offset: 5
           return_type:
             name: List
+            binding:
+                canonical: List
             type_args:
                 - name: IBinder
+                  binding:
+                    canonical: IBinder
         - name: GetApInterfaces
           transaction_code_offset: 6
           return_type:
             name: List
+            binding:
+                canonical: List
             type_args:
                 - name: IBinder
+                  binding:
+                    canonical: IBinder
         - name: getAvailable2gChannels
           transaction_code_offset: 7
           return_type:
             name: int
+            binding:
+                canonical: int
             is_array: true
           annotations:
             - nullable
@@ -427,6 +595,8 @@ interfaces:
           transaction_code_offset: 8
           return_type:
             name: int
+            binding:
+                canonical: int
             is_array: true
           annotations:
             - nullable
@@ -434,6 +604,8 @@ interfaces:
           transaction_code_offset: 9
           return_type:
             name: int
+            binding:
+                canonical: int
             is_array: true
           annotations:
             - nullable
@@ -441,6 +613,8 @@ interfaces:
           transaction_code_offset: 10
           return_type:
             name: int
+            binding:
+                canonical: int
             is_array: true
           annotations:
             - nullable
@@ -448,6 +622,8 @@ interfaces:
           transaction_code_offset: 11
           return_type:
             name: int
+            binding:
+                canonical: int
             is_array: true
           annotations:
             - nullable
@@ -458,8 +634,14 @@ interfaces:
             - name: callback
               type:
                 name: IInterfaceEventCallback
+                binding:
+                    canonical: android.net.wifi.nl80211.IInterfaceEventCallback
+                    package: android.net.wifi.nl80211
+                    type: IInterfaceEventCallback
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: UnregisterCallback
           transaction_code_offset: 13
           oneway: true
@@ -467,8 +649,14 @@ interfaces:
             - name: callback
               type:
                 name: IInterfaceEventCallback
+                binding:
+                    canonical: android.net.wifi.nl80211.IInterfaceEventCallback
+                    package: android.net.wifi.nl80211
+                    type: IInterfaceEventCallback
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: registerWificondEventCallback
           transaction_code_offset: 14
           oneway: true
@@ -476,8 +664,14 @@ interfaces:
             - name: callback
               type:
                 name: IWificondEventCallback
+                binding:
+                    canonical: android.net.wifi.nl80211.IWificondEventCallback
+                    package: android.net.wifi.nl80211
+                    type: IWificondEventCallback
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: unregisterWificondEventCallback
           transaction_code_offset: 15
           oneway: true
@@ -485,18 +679,30 @@ interfaces:
             - name: callback
               type:
                 name: IWificondEventCallback
+                binding:
+                    canonical: android.net.wifi.nl80211.IWificondEventCallback
+                    package: android.net.wifi.nl80211
+                    type: IWificondEventCallback
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getDeviceWiphyCapabilities
           transaction_code_offset: 16
           params:
             - name: iface_name
               type:
                 name: String
+                binding:
+                    canonical: String
               annotations:
                 - utf8InCpp
           return_type:
             name: DeviceWiphyCapabilities
+            binding:
+                canonical: android.net.wifi.nl80211.DeviceWiphyCapabilities
+                package: android.net.wifi.nl80211
+                type: DeviceWiphyCapabilities
           annotations:
             - nullable
         - name: notifyCountryCodeChanged
@@ -504,6 +710,8 @@ interfaces:
           oneway: true
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IWificondEventCallback
       descriptor: android.net.wifi.nl80211.IWificondEventCallback
       methods:
@@ -514,14 +722,115 @@ interfaces:
             - name: countryCode
               type:
                 name: String
+                binding:
+                    canonical: String
               annotations:
                 - utf8InCpp
           return_type:
             name: void
+            binding:
+                canonical: void
 parcelables:
     - name: DeviceWiphyCapabilities
+      java_wire_format:
+        - name: M80211nSupported
+          write_method: bool
+        - name: M80211acSupported
+          write_method: bool
+        - name: M80211axSupported
+          write_method: bool
+        - name: M80211beSupported
+          write_method: bool
+        - name: ChannelWidth160MhzSupported
+          write_method: bool
+        - name: ChannelWidth80p80MhzSupported
+          write_method: bool
+        - name: ChannelWidth320MhzSupported
+          write_method: bool
+        - name: MaxNumberTxSpatialStreams
+          write_method: int32
+        - name: MaxNumberRxSpatialStreams
+          write_method: int32
+        - name: MaxNumberAkms
+          write_method: int32
+      confined_java_codec: true
     - name: NativeScanResult
+      java_wire_format:
+        - name: Ssid
+          write_method: byte_array
+        - name: Bssid
+          write_method: byte_array
+        - name: InfoElement
+          write_method: byte_array
+        - name: Frequency
+          write_method: int32
+        - name: SignalMbm
+          write_method: int32
+        - name: Tsf
+          write_method: int64
+        - name: Capability
+          write_method: int32
+        - name: Associated
+          write_method: bool
+        - name: RadioChainInfos
+          write_method: opaque
+      confined_java_codec: true
+      java_wire_notes:
+        - ternary associated?1:0
+        - uncertain out.writeTypedList(radioChainInfos)
     - name: NativeWifiClient
+      java_wire_format:
+        - name: ToByteArray()
+          write_method: byte_array
+      confined_java_codec: true
+      java_wire_notes:
+        - expression-derived field ToByteArray()
     - name: PnoNetwork
+      java_wire_format:
+        - name: IsHidden
+          write_method: bool
+        - name: Ssid
+          write_method: byte_array
+        - name: Frequencies
+          write_method: int_array
+      confined_java_codec: true
+      java_wire_notes:
+        - ternary mIsHidden?1:0
     - name: PnoSettings
+      java_wire_format:
+        - name: IntervalMs
+          write_method: int64
+        - name: Min2gRssi
+          write_method: int32
+        - name: Min5gRssi
+          write_method: int32
+        - name: Min6gRssi
+          write_method: int32
+        - name: ScanIterations
+          write_method: int32
+        - name: ScanIntervalMultiplier
+          write_method: int32
+        - name: PnoNetworks
+          write_method: opaque
+      confined_java_codec: true
+      java_wire_notes:
+        - uncertain out.writeTypedList(mPnoNetworks)
     - name: SingleScanSettings
+      java_wire_format:
+        - name: ScanType
+          write_method: int32
+        - name: Enable6GhzRnr
+          write_method: bool
+        - name: ChannelSettings
+          write_method: opaque
+        - name: HiddenNetworks
+          write_method: opaque
+        - name: Newbyte[0]
+          write_method: byte_array
+          condition: vendorIes==null
+      confined_java_codec: true
+      java_wire_notes:
+        - skipped Log.wtf(TAG,"Invalid scan type "+scanType);
+        - skipped if(!isValidScanType(scanType)){Log.wtf(TAG,"Invalid scan type "+scanType);}
+        - uncertain out.writeTypedList(channelSettings)
+        - uncertain out.writeTypedList(hiddenNetworks)

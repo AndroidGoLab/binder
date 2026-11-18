@@ -105,6 +105,7 @@ func (p *DomainVerificationManagerProxy) QueryValidVerificationPackageNames(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -156,6 +157,7 @@ func (p *DomainVerificationManagerProxy) GetDomainVerificationInfo(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -212,6 +214,7 @@ func (p *DomainVerificationManagerProxy) GetDomainVerificationUserState(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -281,6 +284,7 @@ func (p *DomainVerificationManagerProxy) GetOwnersForDomain(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -303,7 +307,7 @@ func (p *DomainVerificationManagerProxy) SetDomainVerificationStatus(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(domainSetId)
 		_data.WriteInt32(1)
-		if _err := domains.MarshalParcel(_data); _err != nil {
+		if _err := domains.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(state)
@@ -315,7 +319,7 @@ func (p *DomainVerificationManagerProxy) SetDomainVerificationStatus(
 				_data.WriteString16(domainSetId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := domains.MarshalParcel(_data); _err != nil {
+				if _err := domains.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 2:
@@ -343,6 +347,7 @@ func (p *DomainVerificationManagerProxy) SetDomainVerificationStatus(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -418,7 +423,7 @@ func (p *DomainVerificationManagerProxy) SetDomainVerificationUserSelection(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(domainSetId)
 		_data.WriteInt32(1)
-		if _err := domains.MarshalParcel(_data); _err != nil {
+		if _err := domains.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteBool(enabled)
@@ -431,7 +436,7 @@ func (p *DomainVerificationManagerProxy) SetDomainVerificationUserSelection(
 				_data.WriteString16(domainSetId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := domains.MarshalParcel(_data); _err != nil {
+				if _err := domains.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 2:
@@ -461,6 +466,7 @@ func (p *DomainVerificationManagerProxy) SetDomainVerificationUserSelection(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -480,7 +486,7 @@ func (p *DomainVerificationManagerProxy) SetUriRelativeFilterGroups(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(1)
-		if _err := domainToGroupsBundle.MarshalParcel(_data); _err != nil {
+		if _err := domainToGroupsBundle.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -491,7 +497,7 @@ func (p *DomainVerificationManagerProxy) SetUriRelativeFilterGroups(
 				_data.WriteString16(packageName)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := domainToGroupsBundle.MarshalParcel(_data); _err != nil {
+				if _err := domainToGroupsBundle.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -583,6 +589,7 @@ func (p *DomainVerificationManagerProxy) GetUriRelativeFilterGroups(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -639,7 +646,7 @@ func (s *DomainVerificationManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -659,7 +666,7 @@ func (s *DomainVerificationManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -684,7 +691,7 @@ func (s *DomainVerificationManagerStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -830,7 +837,7 @@ func (s *DomainVerificationManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil

@@ -1,6 +1,7 @@
 package composer3
 
 import (
+	"context"
 	common "github.com/AndroidGoLab/binder/android/hardware/graphics/common"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -17,11 +18,12 @@ type ClientTarget struct {
 var _ parcel.Parcelable = (*ClientTarget)(nil)
 
 func (s *ClientTarget) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.Buffer.MarshalParcel(p); _err != nil {
+	if _err := s.Buffer.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(int32(s.Dataspace))
@@ -31,7 +33,7 @@ func (s *ClientTarget) MarshalParcel(
 		p.WriteInt32(int32(len(s.Damage)))
 		for _, _item := range s.Damage {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}

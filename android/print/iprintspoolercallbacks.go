@@ -82,7 +82,7 @@ func (p *PrintSpoolerCallbacksProxy) OnGetPrintJobInfosResult(
 			_data.WriteInt32(int32(len(printJob)))
 			for _, _item := range printJob {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -99,7 +99,7 @@ func (p *PrintSpoolerCallbacksProxy) OnGetPrintJobInfosResult(
 					_data.WriteInt32(int32(len(printJob)))
 					for _, _item := range printJob {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -245,7 +245,7 @@ func (p *PrintSpoolerCallbacksProxy) OnGetPrintJobInfoResult(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := printJob.MarshalParcel(_data); _err != nil {
+		if _err := printJob.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(sequence)
@@ -255,7 +255,7 @@ func (p *PrintSpoolerCallbacksProxy) OnGetPrintJobInfoResult(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := printJob.MarshalParcel(_data); _err != nil {
+				if _err := printJob.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -288,7 +288,7 @@ func (p *PrintSpoolerCallbacksProxy) OnGetCustomPrinterIconResult(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := icon.MarshalParcel(_data); _err != nil {
+		if _err := icon.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(sequence)
@@ -298,7 +298,7 @@ func (p *PrintSpoolerCallbacksProxy) OnGetCustomPrinterIconResult(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := icon.MarshalParcel(_data); _err != nil {
+				if _err := icon.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:

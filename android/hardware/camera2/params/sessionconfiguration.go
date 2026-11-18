@@ -1,6 +1,7 @@
 package params
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -13,6 +14,7 @@ type SessionConfiguration struct {
 var _ parcel.Parcelable = (*SessionConfiguration)(nil)
 
 func (s *SessionConfiguration) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.SessionType)

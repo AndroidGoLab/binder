@@ -74,7 +74,7 @@ func (p *LauncherUnlockAnimationControllerProxy) PrepareForUnlock(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(animateSmartspace)
 		_data.WriteInt32(1)
-		if _err := lockscreenSmartspaceBounds.MarshalParcel(_data); _err != nil {
+		if _err := lockscreenSmartspaceBounds.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(selectedPage)
@@ -86,7 +86,7 @@ func (p *LauncherUnlockAnimationControllerProxy) PrepareForUnlock(
 				_data.WriteBool(animateSmartspace)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := lockscreenSmartspaceBounds.MarshalParcel(_data); _err != nil {
+				if _err := lockscreenSmartspaceBounds.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:

@@ -1,6 +1,7 @@
 package bluetooth
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -13,6 +14,7 @@ type SystemServiceMessageIsAutoEnabledReply struct {
 var _ parcel.Parcelable = (*SystemServiceMessageIsAutoEnabledReply)(nil)
 
 func (s *SystemServiceMessageIsAutoEnabledReply) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

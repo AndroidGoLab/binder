@@ -1,6 +1,7 @@
 package composer3
 
 import (
+	"context"
 	common "github.com/AndroidGoLab/binder/android/hardware/common"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -16,6 +17,7 @@ type Buffer struct {
 var _ parcel.Parcelable = (*Buffer)(nil)
 
 func (s *Buffer) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -24,7 +26,7 @@ func (s *Buffer) MarshalParcel(
 		p.WriteInt32(0)
 	} else {
 		p.WriteInt32(1)
-		if _err := s.Handle.MarshalParcel(p); _err != nil {
+		if _err := s.Handle.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	}

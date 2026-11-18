@@ -1,6 +1,7 @@
 package app
 
 import (
+	"context"
 	types "github.com/AndroidGoLab/binder/android/net/types"
 	osTypes "github.com/AndroidGoLab/binder/android/os/types"
 	"github.com/AndroidGoLab/binder/parcel"
@@ -35,6 +36,7 @@ type NotificationChannel struct {
 var _ parcel.Parcelable = (*NotificationChannel)(nil)
 
 func (s *NotificationChannel) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(0) // placeholder (byte)1
@@ -47,14 +49,14 @@ func (s *NotificationChannel) MarshalParcel(
 	p.WriteBool(s.BypassDnd)
 	p.WriteInt32(s.LockscreenVisibility)
 	p.WriteInt32(0) // placeholder (byte)1
-	if _err := s.Sound.MarshalParcel(p); _err != nil {
+	if _err := s.Sound.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteBool(s.Lights)
 	p.WriteInt32(-1) // null VibrationPattern
 	if s.VibrationEffect != nil {
 		p.WriteInt32(1)
-		if _err := s.VibrationEffect.MarshalParcel(p); _err != nil {
+		if _err := s.VibrationEffect.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {

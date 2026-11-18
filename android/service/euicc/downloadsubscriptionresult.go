@@ -1,6 +1,7 @@
 package euicc
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,6 +16,7 @@ type DownloadSubscriptionResult struct {
 var _ parcel.Parcelable = (*DownloadSubscriptionResult)(nil)
 
 func (s *DownloadSubscriptionResult) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.Result)

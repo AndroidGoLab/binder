@@ -1,6 +1,7 @@
 package supplicant
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -17,13 +18,14 @@ type QosPolicyScsData struct {
 var _ parcel.Parcelable = (*QosPolicyScsData)(nil)
 
 func (s *QosPolicyScsData) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WritePaddedByte(s.PolicyId)
 	p.WritePaddedByte(s.UserPriority)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.ClassifierParams.MarshalParcel(p); _err != nil {
+	if _err := s.ClassifierParams.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WritePaddedByte(byte(s.Direction))
@@ -31,7 +33,7 @@ func (s *QosPolicyScsData) MarshalParcel(
 		p.WriteInt32(0)
 	} else {
 		p.WriteInt32(1)
-		if _err := s.QosCharacteristics.MarshalParcel(p); _err != nil {
+		if _err := s.QosCharacteristics.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	}

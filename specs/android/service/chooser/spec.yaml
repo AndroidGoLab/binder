@@ -13,11 +13,19 @@ interfaces:
             - name: targets
               type:
                 name: List
+                binding:
+                    canonical: List
                 type_args:
                     - name: ChooserTarget
+                      binding:
+                        canonical: android.service.chooser.ChooserTarget
+                        package: android.service.chooser
+                        type: ChooserTarget
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IChooserTargetService
       descriptor: android.service.chooser.IChooserTargetService
       oneway: true
@@ -28,16 +36,30 @@ interfaces:
             - name: targetComponentName
               type:
                 name: ComponentName
+                binding:
+                    canonical: android.content.ComponentName
+                    package: android.content
+                    type: ComponentName
               direction: in
             - name: matchedFilter
               type:
                 name: IntentFilter
+                binding:
+                    canonical: android.content.IntentFilter
+                    package: android.content
+                    type: IntentFilter
               direction: in
             - name: result
               type:
                 name: IChooserTargetResult
+                binding:
+                    canonical: android.service.chooser.IChooserTargetResult
+                    package: android.service.chooser
+                    type: IChooserTargetResult
           return_type:
             name: void
+            binding:
+                canonical: void
 parcelables:
     - name: ChooserTarget
       java_wire_format:

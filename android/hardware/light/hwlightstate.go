@@ -1,6 +1,7 @@
 package light
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -17,6 +18,7 @@ type HwLightState struct {
 var _ parcel.Parcelable = (*HwLightState)(nil)
 
 func (s *HwLightState) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

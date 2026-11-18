@@ -1,6 +1,7 @@
 package smartspace
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,6 +16,7 @@ type SmartspaceConfig struct {
 var _ parcel.Parcelable = (*SmartspaceConfig)(nil)
 
 func (s *SmartspaceConfig) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteString16(s.UiSurface)

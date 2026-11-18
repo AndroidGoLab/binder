@@ -1,7 +1,8 @@
 package telecom
 
 import (
-	location "github.com/AndroidGoLab/binder/android/location"
+	"context"
+	types "github.com/AndroidGoLab/binder/android/location/types"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -12,17 +13,18 @@ type CallAttributes struct {
 	CallType           int32
 	CallCapabilities   int32
 	PhoneAccountHandle *PhoneAccountHandle
-	Address            *location.Address
+	Address            *types.Address
 }
 
 var _ parcel.Parcelable = (*CallAttributes)(nil)
 
 func (s *CallAttributes) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	if s.PhoneAccountHandle != nil {
 		p.WriteInt32(1)
-		if _err := s.PhoneAccountHandle.MarshalParcel(p); _err != nil {
+		if _err := s.PhoneAccountHandle.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {
@@ -31,7 +33,7 @@ func (s *CallAttributes) MarshalParcel(
 	p.WriteInt32(-1) // null DisplayName
 	if s.Address != nil {
 		p.WriteInt32(1)
-		if _err := s.Address.MarshalParcel(p); _err != nil {
+		if _err := s.Address.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {

@@ -1,6 +1,7 @@
 package effect
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type DynamicsProcessingInputGain struct {
 var _ parcel.Parcelable = (*DynamicsProcessingInputGain)(nil)
 
 func (s *DynamicsProcessingInputGain) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

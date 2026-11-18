@@ -417,6 +417,7 @@ func (p *LockSettingsProxy) GetBoolean(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -473,6 +474,7 @@ func (p *LockSettingsProxy) GetLong(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -529,6 +531,7 @@ func (p *LockSettingsProxy) GetString(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -550,11 +553,11 @@ func (p *LockSettingsProxy) SetLockCredential(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := credential.MarshalParcel(_data); _err != nil {
+		if _err := credential.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(1)
-		if _err := savedCredential.MarshalParcel(_data); _err != nil {
+		if _err := savedCredential.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(_identity.UserID)
@@ -564,12 +567,12 @@ func (p *LockSettingsProxy) SetLockCredential(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := credential.MarshalParcel(_data); _err != nil {
+				if _err := credential.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := savedCredential.MarshalParcel(_data); _err != nil {
+				if _err := savedCredential.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 2:
@@ -597,6 +600,7 @@ func (p *LockSettingsProxy) SetLockCredential(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -649,6 +653,10 @@ func (p *LockSettingsProxy) CheckCredential(
 	var _result VerifyCredentialResponse
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorILockSettings)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILockSettings, MethodILockSettingsCheckCredential)
@@ -659,24 +667,28 @@ func (p *LockSettingsProxy) CheckCredential(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := credential.MarshalParcel(_data); _err != nil {
+		if _err := credential.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(_identity.UserID)
-		binder.WriteBinderToParcel(ctx, _data, progressCallback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(progressCallback), p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := credential.MarshalParcel(_data); _err != nil {
+				if _err := credential.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
 				_data.WriteInt32(_identity.UserID)
 			case 2:
-				binder.WriteBinderToParcel(ctx, _data, progressCallback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(progressCallback), p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -691,6 +703,11 @@ func (p *LockSettingsProxy) CheckCredential(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -705,6 +722,7 @@ func (p *LockSettingsProxy) CheckCredential(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -726,7 +744,7 @@ func (p *LockSettingsProxy) VerifyCredential(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := credential.MarshalParcel(_data); _err != nil {
+		if _err := credential.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(_identity.UserID)
@@ -737,7 +755,7 @@ func (p *LockSettingsProxy) VerifyCredential(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := credential.MarshalParcel(_data); _err != nil {
+				if _err := credential.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -772,6 +790,7 @@ func (p *LockSettingsProxy) VerifyCredential(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -793,7 +812,7 @@ func (p *LockSettingsProxy) VerifyTiedProfileChallenge(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := credential.MarshalParcel(_data); _err != nil {
+		if _err := credential.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(_identity.UserID)
@@ -804,7 +823,7 @@ func (p *LockSettingsProxy) VerifyTiedProfileChallenge(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := credential.MarshalParcel(_data); _err != nil {
+				if _err := credential.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -839,6 +858,7 @@ func (p *LockSettingsProxy) VerifyTiedProfileChallenge(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -900,6 +920,7 @@ func (p *LockSettingsProxy) VerifyGatekeeperPasswordHandle(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -987,6 +1008,7 @@ func (p *LockSettingsProxy) GetCredentialType(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1033,6 +1055,7 @@ func (p *LockSettingsProxy) GetPinLength(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1079,6 +1102,7 @@ func (p *LockSettingsProxy) RefreshStoredPinLength(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1098,7 +1122,7 @@ func (p *LockSettingsProxy) GetHashFactor(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := currentCredential.MarshalParcel(_data); _err != nil {
+		if _err := currentCredential.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(_identity.UserID)
@@ -1108,7 +1132,7 @@ func (p *LockSettingsProxy) GetHashFactor(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := currentCredential.MarshalParcel(_data); _err != nil {
+				if _err := currentCredential.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -1136,6 +1160,7 @@ func (p *LockSettingsProxy) GetHashFactor(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1158,7 +1183,7 @@ func (p *LockSettingsProxy) SetSeparateProfileChallengeEnabled(
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteBool(enabled)
 		_data.WriteInt32(1)
-		if _err := managedUserPassword.MarshalParcel(_data); _err != nil {
+		if _err := managedUserPassword.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -1171,7 +1196,7 @@ func (p *LockSettingsProxy) SetSeparateProfileChallengeEnabled(
 				_data.WriteBool(enabled)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := managedUserPassword.MarshalParcel(_data); _err != nil {
+				if _err := managedUserPassword.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1239,6 +1264,7 @@ func (p *LockSettingsProxy) GetSeparateProfileChallengeEnabled(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1247,6 +1273,10 @@ func (p *LockSettingsProxy) RegisterStrongAuthTracker(
 	tracker trust.IStrongAuthTracker,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorILockSettings)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILockSettings, MethodILockSettingsRegisterStrongAuthTracker)
@@ -1254,13 +1284,17 @@ func (p *LockSettingsProxy) RegisterStrongAuthTracker(
 		"Landroid/app/trust/IStrongAuthTracker;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, tracker.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(tracker), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, tracker.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(tracker), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -1275,6 +1309,11 @@ func (p *LockSettingsProxy) RegisterStrongAuthTracker(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1288,6 +1327,10 @@ func (p *LockSettingsProxy) UnregisterStrongAuthTracker(
 	tracker trust.IStrongAuthTracker,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorILockSettings)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILockSettings, MethodILockSettingsUnregisterStrongAuthTracker)
@@ -1295,13 +1338,17 @@ func (p *LockSettingsProxy) UnregisterStrongAuthTracker(
 		"Landroid/app/trust/IStrongAuthTracker;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, tracker.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(tracker), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, tracker.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(tracker), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -1316,6 +1363,11 @@ func (p *LockSettingsProxy) UnregisterStrongAuthTracker(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1566,6 +1618,7 @@ func (p *LockSettingsProxy) GetStrongAuthForUser(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1612,6 +1665,7 @@ func (p *LockSettingsProxy) HasPendingEscrowToken(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1698,6 +1752,7 @@ func (p *LockSettingsProxy) GetKeyChainSnapshot(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1744,6 +1799,7 @@ func (p *LockSettingsProxy) GenerateKey(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1795,6 +1851,7 @@ func (p *LockSettingsProxy) GenerateKeyWithMetadata(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1846,6 +1903,7 @@ func (p *LockSettingsProxy) ImportKey(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1902,6 +1960,7 @@ func (p *LockSettingsProxy) ImportKeyWithMetadata(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1948,6 +2007,7 @@ func (p *LockSettingsProxy) GetKey(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1997,6 +2057,10 @@ func (p *LockSettingsProxy) SetSnapshotCreatedPendingIntent(
 	intent app.PendingIntent,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorILockSettings)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILockSettings, MethodILockSettingsSetSnapshotCreatedPendingIntent)
@@ -2005,7 +2069,7 @@ func (p *LockSettingsProxy) SetSnapshotCreatedPendingIntent(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := intent.MarshalParcel(_data); _err != nil {
+		if _err := intent.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -2014,7 +2078,7 @@ func (p *LockSettingsProxy) SetSnapshotCreatedPendingIntent(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := intent.MarshalParcel(_data); _err != nil {
+				if _err := intent.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -2031,6 +2095,11 @@ func (p *LockSettingsProxy) SetSnapshotCreatedPendingIntent(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -2169,6 +2238,7 @@ func (p *LockSettingsProxy) GetRecoveryStatus(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -2267,6 +2337,7 @@ func (p *LockSettingsProxy) GetRecoverySecretTypes(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -2296,7 +2367,7 @@ func (p *LockSettingsProxy) StartRecoverySessionWithCertPath(
 		_data.WriteString16(sessionId)
 		_data.WriteString16(rootCertificateAlias)
 		_data.WriteInt32(1)
-		if _err := verifierCertPath.MarshalParcel(_data); _err != nil {
+		if _err := verifierCertPath.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteByteArray(vaultParams)
@@ -2307,7 +2378,7 @@ func (p *LockSettingsProxy) StartRecoverySessionWithCertPath(
 			_data.WriteInt32(int32(len(secrets)))
 			for _, _item := range secrets {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -2322,7 +2393,7 @@ func (p *LockSettingsProxy) StartRecoverySessionWithCertPath(
 				_data.WriteString16(rootCertificateAlias)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := verifierCertPath.MarshalParcel(_data); _err != nil {
+				if _err := verifierCertPath.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 3:
@@ -2336,7 +2407,7 @@ func (p *LockSettingsProxy) StartRecoverySessionWithCertPath(
 					_data.WriteInt32(int32(len(secrets)))
 					for _, _item := range secrets {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _result, _err
 						}
 					}
@@ -2364,6 +2435,7 @@ func (p *LockSettingsProxy) StartRecoverySessionWithCertPath(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2392,7 +2464,7 @@ func (p *LockSettingsProxy) RecoverKeyChainSnapshot(
 			_data.WriteInt32(int32(len(applicationKeys)))
 			for _, _item := range applicationKeys {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -2412,7 +2484,7 @@ func (p *LockSettingsProxy) RecoverKeyChainSnapshot(
 					_data.WriteInt32(int32(len(applicationKeys)))
 					for _, _item := range applicationKeys {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _result, _err
 						}
 					}
@@ -2456,6 +2528,7 @@ func (p *LockSettingsProxy) RecoverKeyChainSnapshot(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -2532,6 +2605,7 @@ func (p *LockSettingsProxy) StartRemoteLockscreenValidation(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -2583,6 +2657,7 @@ func (p *LockSettingsProxy) ValidateRemoteLockscreen(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -2613,6 +2688,7 @@ func (p *LockSettingsProxy) HasSecureLockScreen(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2659,6 +2735,7 @@ func (p *LockSettingsProxy) TryUnlockWithCachedUnifiedChallenge(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2709,6 +2786,10 @@ func (p *LockSettingsProxy) RegisterWeakEscrowTokenRemovedListener(
 ) (bool, error) {
 	var _result bool
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorILockSettings)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILockSettings, MethodILockSettingsRegisterWeakEscrowTokenRemovedListener)
@@ -2716,13 +2797,17 @@ func (p *LockSettingsProxy) RegisterWeakEscrowTokenRemovedListener(
 		"Lcom/android/internal/widget/IWeakEscrowTokenRemovedListener;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -2737,6 +2822,11 @@ func (p *LockSettingsProxy) RegisterWeakEscrowTokenRemovedListener(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -2746,6 +2836,7 @@ func (p *LockSettingsProxy) RegisterWeakEscrowTokenRemovedListener(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2755,6 +2846,10 @@ func (p *LockSettingsProxy) UnregisterWeakEscrowTokenRemovedListener(
 ) (bool, error) {
 	var _result bool
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorILockSettings)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILockSettings, MethodILockSettingsUnregisterWeakEscrowTokenRemovedListener)
@@ -2762,13 +2857,17 @@ func (p *LockSettingsProxy) UnregisterWeakEscrowTokenRemovedListener(
 		"Lcom/android/internal/widget/IWeakEscrowTokenRemovedListener;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -2783,6 +2882,11 @@ func (p *LockSettingsProxy) UnregisterWeakEscrowTokenRemovedListener(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -2792,6 +2896,7 @@ func (p *LockSettingsProxy) UnregisterWeakEscrowTokenRemovedListener(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2803,6 +2908,10 @@ func (p *LockSettingsProxy) AddWeakEscrowToken(
 	var _result int64
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorILockSettings)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILockSettings, MethodILockSettingsAddWeakEscrowToken)
@@ -2814,7 +2923,9 @@ func (p *LockSettingsProxy) AddWeakEscrowToken(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteByteArray(token)
 		_data.WriteInt32(_identity.UserID)
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -2824,7 +2935,9 @@ func (p *LockSettingsProxy) AddWeakEscrowToken(
 			case 1:
 				_data.WriteInt32(_identity.UserID)
 			case 2:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -2839,6 +2952,11 @@ func (p *LockSettingsProxy) AddWeakEscrowToken(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -2848,6 +2966,7 @@ func (p *LockSettingsProxy) AddWeakEscrowToken(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2899,6 +3018,7 @@ func (p *LockSettingsProxy) RemoveWeakEscrowToken(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2950,6 +3070,7 @@ func (p *LockSettingsProxy) IsWeakEscrowTokenActive(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -3006,6 +3127,7 @@ func (p *LockSettingsProxy) IsWeakEscrowTokenValid(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -3263,23 +3385,36 @@ func (s *LockSettingsStub) OnTransaction(
 		}
 		var _arg_progressCallback ICheckCredentialProgressCallback
 		{
-			_progressCallbackHandle, _err := _data.ReadStrongBinder()
+			_progressCallbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_progressCallback = NewCheckCredentialProgressCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _progressCallbackHandle))
+			if _progressCallbackBinder != nil {
+				_arg_progressCallback = NewCheckCredentialProgressCallbackProxy(_progressCallbackBinder)
+			}
 		}
 		_result, _err := s.Impl.CheckCredential(ctx, _arg_credential, _arg_progressCallback)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionILockSettingsVerifyCredential:
 		var _arg_credential LockscreenCredential
@@ -3309,7 +3444,7 @@ func (s *LockSettingsStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -3341,7 +3476,7 @@ func (s *LockSettingsStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -3365,7 +3500,7 @@ func (s *LockSettingsStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -3490,36 +3625,62 @@ func (s *LockSettingsStub) OnTransaction(
 	case TransactionILockSettingsRegisterStrongAuthTracker:
 		var _arg_tracker trust.IStrongAuthTracker
 		{
-			_trackerHandle, _err := _data.ReadStrongBinder()
+			_trackerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_tracker = trust.NewStrongAuthTrackerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _trackerHandle))
+			if _trackerBinder != nil {
+				_arg_tracker = trust.NewStrongAuthTrackerProxy(_trackerBinder)
+			}
 		}
 		_err := s.Impl.RegisterStrongAuthTracker(ctx, _arg_tracker)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionILockSettingsUnregisterStrongAuthTracker:
 		var _arg_tracker trust.IStrongAuthTracker
 		{
-			_trackerHandle, _err := _data.ReadStrongBinder()
+			_trackerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_tracker = trust.NewStrongAuthTrackerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _trackerHandle))
+			if _trackerBinder != nil {
+				_arg_tracker = trust.NewStrongAuthTrackerProxy(_trackerBinder)
+			}
 		}
 		_err := s.Impl.UnregisterStrongAuthTracker(ctx, _arg_tracker)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionILockSettingsRequireStrongAuth:
 		_arg_strongAuthReason, _err := _data.ReadInt32()
@@ -3650,7 +3811,7 @@ func (s *LockSettingsStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -3784,11 +3945,22 @@ func (s *LockSettingsStub) OnTransaction(
 		}
 		_err := s.Impl.SetSnapshotCreatedPendingIntent(ctx, _arg_intent)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionILockSettingsSetServerParams:
 		var _arg_serverParams []byte
@@ -4027,7 +4199,7 @@ func (s *LockSettingsStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -4048,7 +4220,7 @@ func (s *LockSettingsStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -4090,38 +4262,64 @@ func (s *LockSettingsStub) OnTransaction(
 	case TransactionILockSettingsRegisterWeakEscrowTokenRemovedListener:
 		var _arg_listener IWeakEscrowTokenRemovedListener
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = NewWeakEscrowTokenRemovedListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = NewWeakEscrowTokenRemovedListenerProxy(_listenerBinder)
+			}
 		}
 		_result, _err := s.Impl.RegisterWeakEscrowTokenRemovedListener(ctx, _arg_listener)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteBool(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionILockSettingsUnregisterWeakEscrowTokenRemovedListener:
 		var _arg_listener IWeakEscrowTokenRemovedListener
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = NewWeakEscrowTokenRemovedListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = NewWeakEscrowTokenRemovedListenerProxy(_listenerBinder)
+			}
 		}
 		_result, _err := s.Impl.UnregisterWeakEscrowTokenRemovedListener(ctx, _arg_listener)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteBool(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionILockSettingsAddWeakEscrowToken:
 		var _arg_token []byte
@@ -4137,20 +4335,33 @@ func (s *LockSettingsStub) OnTransaction(
 		}
 		var _arg_callback IWeakEscrowTokenActivatedListener
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewWeakEscrowTokenActivatedListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewWeakEscrowTokenActivatedListenerProxy(_callbackBinder)
+			}
 		}
 		_result, _err := s.Impl.AddWeakEscrowToken(ctx, _arg_token, _arg_callback)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt64(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionILockSettingsRemoveWeakEscrowToken:
 		_arg_handle, _err := _data.ReadInt64()

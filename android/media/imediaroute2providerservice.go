@@ -70,6 +70,10 @@ func (p *MediaRoute2ProviderServiceProxy) SetCallback(
 	callback IMediaRoute2ProviderServiceCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMediaRoute2ProviderService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaRoute2ProviderService, MethodIMediaRoute2ProviderServiceSetCallback)
@@ -77,13 +81,17 @@ func (p *MediaRoute2ProviderServiceProxy) SetCallback(
 		"Landroid/media/IMediaRoute2ProviderServiceCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -110,7 +118,7 @@ func (p *MediaRoute2ProviderServiceProxy) UpdateDiscoveryPreference(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := discoveryPreference.MarshalParcel(_data); _err != nil {
+		if _err := discoveryPreference.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -119,7 +127,7 @@ func (p *MediaRoute2ProviderServiceProxy) UpdateDiscoveryPreference(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := discoveryPreference.MarshalParcel(_data); _err != nil {
+				if _err := discoveryPreference.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -200,7 +208,7 @@ func (p *MediaRoute2ProviderServiceProxy) RequestCreateSession(
 		_data.WriteString16(routeId)
 		if sessionHints != nil {
 			_data.WriteInt32(1)
-			if _err := (*sessionHints).MarshalParcel(_data); _err != nil {
+			if _err := (*sessionHints).MarshalParcel(ctx, _data); _err != nil {
 				return _err
 			}
 		} else {
@@ -219,7 +227,7 @@ func (p *MediaRoute2ProviderServiceProxy) RequestCreateSession(
 			case 3:
 				if sessionHints != nil {
 					_data.WriteInt32(1)
-					if _err := (*sessionHints).MarshalParcel(_data); _err != nil {
+					if _err := (*sessionHints).MarshalParcel(ctx, _data); _err != nil {
 						return _err
 					}
 				} else {
@@ -469,11 +477,13 @@ func (s *MediaRoute2ProviderServiceStub) OnTransaction(
 	case TransactionIMediaRoute2ProviderServiceSetCallback:
 		var _arg_callback IMediaRoute2ProviderServiceCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewMediaRoute2ProviderServiceCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewMediaRoute2ProviderServiceCallbackProxy(_callbackBinder)
+			}
 		}
 		_err := s.Impl.SetCallback(ctx, _arg_callback)
 		return nil, _err

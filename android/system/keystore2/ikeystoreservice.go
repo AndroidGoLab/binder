@@ -3,7 +3,7 @@ package keystore2
 import (
 	"context"
 	"fmt"
-	drm "github.com/AndroidGoLab/binder/android/hardware/drm"
+	keymint "github.com/AndroidGoLab/binder/android/hardware/security/keymint"
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -38,7 +38,7 @@ const (
 
 type IKeystoreService interface {
 	AsBinder() binder.IBinder
-	GetSecurityLevel(ctx context.Context, securityLevel drm.SecurityLevel) (IKeystoreSecurityLevel, error)
+	GetSecurityLevel(ctx context.Context, securityLevel keymint.SecurityLevel) (IKeystoreSecurityLevel, error)
 	GetKeyEntry(ctx context.Context, key KeyDescriptor) (KeyEntryResponse, error)
 	UpdateSubcomponent(ctx context.Context, key KeyDescriptor, publicCert []byte, certificateChain []byte) error
 	ListEntries(ctx context.Context, domain Domain, nspace int64) ([]KeyDescriptor, error)
@@ -67,10 +67,14 @@ var _ IKeystoreService = (*KeystoreServiceProxy)(nil)
 
 func (p *KeystoreServiceProxy) GetSecurityLevel(
 	ctx context.Context,
-	securityLevel drm.SecurityLevel,
+	securityLevel keymint.SecurityLevel,
 ) (IKeystoreSecurityLevel, error) {
 	var _result IKeystoreSecurityLevel
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIKeystoreService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeystoreService, MethodIKeystoreServiceGetSecurityLevel)
@@ -99,16 +103,24 @@ func (p *KeystoreServiceProxy) GetSecurityLevel(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
 
-	_handle, _err := _reply.ReadStrongBinder()
+	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
 		return _result, _err
 	}
-	_result = NewKeystoreSecurityLevelProxy(binder.NewProxyBinder(p.Remote.Transport(), p.Remote.Identity(), _handle))
+	if _binder != nil {
+		_result = NewKeystoreSecurityLevelProxy(_binder)
+	}
+
 	return _result, nil
 }
 
@@ -118,6 +130,10 @@ func (p *KeystoreServiceProxy) GetKeyEntry(
 ) (KeyEntryResponse, error) {
 	var _result KeyEntryResponse
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIKeystoreService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIKeystoreService, MethodIKeystoreServiceGetKeyEntry)
@@ -126,7 +142,7 @@ func (p *KeystoreServiceProxy) GetKeyEntry(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := key.MarshalParcel(_data); _err != nil {
+		if _err := key.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -135,7 +151,7 @@ func (p *KeystoreServiceProxy) GetKeyEntry(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := key.MarshalParcel(_data); _err != nil {
+				if _err := key.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -152,6 +168,11 @@ func (p *KeystoreServiceProxy) GetKeyEntry(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -166,6 +187,7 @@ func (p *KeystoreServiceProxy) GetKeyEntry(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -186,7 +208,7 @@ func (p *KeystoreServiceProxy) UpdateSubcomponent(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := key.MarshalParcel(_data); _err != nil {
+		if _err := key.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteByteArray(publicCert)
@@ -197,7 +219,7 @@ func (p *KeystoreServiceProxy) UpdateSubcomponent(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := key.MarshalParcel(_data); _err != nil {
+				if _err := key.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -292,6 +314,7 @@ func (p *KeystoreServiceProxy) ListEntries(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -308,7 +331,7 @@ func (p *KeystoreServiceProxy) DeleteKey(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := key.MarshalParcel(_data); _err != nil {
+		if _err := key.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -317,7 +340,7 @@ func (p *KeystoreServiceProxy) DeleteKey(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := key.MarshalParcel(_data); _err != nil {
+				if _err := key.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -360,7 +383,7 @@ func (p *KeystoreServiceProxy) Grant(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := key.MarshalParcel(_data); _err != nil {
+		if _err := key.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(granteeUid)
@@ -371,7 +394,7 @@ func (p *KeystoreServiceProxy) Grant(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := key.MarshalParcel(_data); _err != nil {
+				if _err := key.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -406,6 +429,7 @@ func (p *KeystoreServiceProxy) Grant(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -424,7 +448,7 @@ func (p *KeystoreServiceProxy) Ungrant(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := key.MarshalParcel(_data); _err != nil {
+		if _err := key.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(granteeUid)
@@ -434,7 +458,7 @@ func (p *KeystoreServiceProxy) Ungrant(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := key.MarshalParcel(_data); _err != nil {
+				if _err := key.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -509,6 +533,7 @@ func (p *KeystoreServiceProxy) GetNumberOfEntries(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -583,6 +608,7 @@ func (p *KeystoreServiceProxy) ListEntriesBatched(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -614,15 +640,28 @@ func (s *KeystoreServiceStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		_arg_securityLevel := drm.SecurityLevel(_raw_securityLevel)
+		_arg_securityLevel := keymint.SecurityLevel(_raw_securityLevel)
 		_result, _err := s.Impl.GetSecurityLevel(ctx, _arg_securityLevel)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		binder.WriteBinderToParcel(ctx, _reply, _result.AsBinder(), s.Transport)
+		if _err := binder.WriteBinderToParcel(ctx, _reply, binder.InterfaceBinder(_result), s.Transport); _err != nil {
+			return nil, _err
+		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIKeystoreServiceGetKeyEntry:
 		var _arg_key KeyDescriptor
@@ -639,15 +678,26 @@ func (s *KeystoreServiceStub) OnTransaction(
 		}
 		_result, _err := s.Impl.GetKeyEntry(ctx, _arg_key)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIKeystoreServiceUpdateSubcomponent:
 		var _arg_key KeyDescriptor
@@ -709,7 +759,7 @@ func (s *KeystoreServiceStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -765,7 +815,7 @@ func (s *KeystoreServiceStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -840,7 +890,7 @@ func (s *KeystoreServiceStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -855,7 +905,7 @@ func (s *KeystoreServiceStub) OnTransaction(
 // provide to NewKeystoreServiceStub. It contains only the business methods,
 // without AsBinder (which is provided by the stub itself).
 type IKeystoreServiceServer interface {
-	GetSecurityLevel(ctx context.Context, securityLevel drm.SecurityLevel) (IKeystoreSecurityLevel, error)
+	GetSecurityLevel(ctx context.Context, securityLevel keymint.SecurityLevel) (IKeystoreSecurityLevel, error)
 	GetKeyEntry(ctx context.Context, key KeyDescriptor) (KeyEntryResponse, error)
 	UpdateSubcomponent(ctx context.Context, key KeyDescriptor, publicCert []byte, certificateChain []byte) error
 	ListEntries(ctx context.Context, domain Domain, nspace int64) ([]KeyDescriptor, error)
@@ -877,7 +927,7 @@ func (w *keystoreServiceStubWrapper) AsBinder() binder.IBinder {
 
 func (w *keystoreServiceStubWrapper) GetSecurityLevel(
 	ctx context.Context,
-	securityLevel drm.SecurityLevel,
+	securityLevel keymint.SecurityLevel,
 ) (IKeystoreSecurityLevel, error) {
 	return w.impl.GetSecurityLevel(ctx, securityLevel)
 }

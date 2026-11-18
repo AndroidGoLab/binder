@@ -1,6 +1,7 @@
 package core
 
 import (
+	"context"
 	common "github.com/AndroidGoLab/binder/android/hardware/audio/common"
 	audioCommon "github.com/AndroidGoLab/binder/android/media/audio/common"
 	"github.com/AndroidGoLab/binder/binder"
@@ -21,32 +22,29 @@ type IModuleOpenOutputStreamArguments struct {
 var _ parcel.Parcelable = (*IModuleOpenOutputStreamArguments)(nil)
 
 func (s *IModuleOpenOutputStreamArguments) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(s.PortConfigId)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.SourceMetadata.MarshalParcel(p); _err != nil {
+	if _err := s.SourceMetadata.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	if s.OffloadInfo == nil {
 		p.WriteInt32(0)
 	} else {
 		p.WriteInt32(1)
-		if _err := s.OffloadInfo.MarshalParcel(p); _err != nil {
+		if _err := s.OffloadInfo.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	}
 	p.WriteInt64(s.BufferSizeFrames)
-	if s.Callback == nil {
-		p.WriteNullStrongBinder()
-	} else {
-		p.WriteStrongBinder(s.Callback.AsBinder().Handle())
+	if _err := binder.WriteBinderToParcel(ctx, p, binder.InterfaceBinder(s.Callback), nil); _err != nil {
+		return _err
 	}
-	if s.EventCallback == nil {
-		p.WriteNullStrongBinder()
-	} else {
-		p.WriteStrongBinder(s.EventCallback.AsBinder().Handle())
+	if _err := binder.WriteBinderToParcel(ctx, p, binder.InterfaceBinder(s.EventCallback), nil); _err != nil {
+		return _err
 	}
 
 	parcel.WriteParcelableFooter(p, _headerPos)
@@ -117,22 +115,28 @@ func (s *IModuleOpenOutputStreamArguments) UnmarshalParcel(
 		return nil
 	}
 
-	_callbackHandle, _err := p.ReadStrongBinder()
+	_callbackBinder, _err := binder.ReadBinderFromParcel(p, nil, binder.CallerIdentity{})
 	if _err != nil {
 		return _err
 	}
-	s.Callback = NewStreamCallbackProxy(binder.NewProxyBinder(nil, binder.CallerIdentity{}, _callbackHandle))
+	s.Callback = nil
+	if _callbackBinder != nil {
+		s.Callback = NewStreamCallbackProxy(_callbackBinder)
+	}
 
 	if p.Position() >= _endPos {
 		parcel.SkipToParcelableEnd(p, _endPos)
 		return nil
 	}
 
-	_eventCallbackHandle, _err := p.ReadStrongBinder()
+	_eventCallbackBinder, _err := binder.ReadBinderFromParcel(p, nil, binder.CallerIdentity{})
 	if _err != nil {
 		return _err
 	}
-	s.EventCallback = NewStreamOutEventCallbackProxy(binder.NewProxyBinder(nil, binder.CallerIdentity{}, _eventCallbackHandle))
+	s.EventCallback = nil
+	if _eventCallbackBinder != nil {
+		s.EventCallback = NewStreamOutEventCallbackProxy(_eventCallbackBinder)
+	}
 
 	parcel.SkipToParcelableEnd(p, _endPos)
 	return nil

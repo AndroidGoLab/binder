@@ -1,6 +1,7 @@
 package sim
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -21,6 +22,7 @@ type CarrierInfo struct {
 var _ parcel.Parcelable = (*CarrierInfo)(nil)
 
 func (s *CarrierInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -36,7 +38,7 @@ func (s *CarrierInfo) MarshalParcel(
 		p.WriteInt32(int32(len(s.Ehplmn)))
 		for _, _item := range s.Ehplmn {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}

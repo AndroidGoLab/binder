@@ -1,6 +1,7 @@
 package accessibility
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -12,6 +13,7 @@ type AccessibilityRecord struct {
 var _ parcel.Parcelable = (*AccessibilityRecord)(nil)
 
 func (s *AccessibilityRecord) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

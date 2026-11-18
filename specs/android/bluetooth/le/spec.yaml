@@ -13,150 +13,220 @@ interfaces:
             - name: advertiseBinder
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
               direction: in
             - name: advertiserId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: tx_power
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: status
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onOwnAddressRead
           transaction_code_offset: 1
           params:
             - name: advertiserId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: addressType
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: address
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onAdvertisingSetStopped
           transaction_code_offset: 2
           params:
             - name: advertiserId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onAdvertisingEnabled
           transaction_code_offset: 3
           params:
             - name: advertiserId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: enable
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
             - name: status
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onAdvertisingDataSet
           transaction_code_offset: 4
           params:
             - name: advertiserId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: status
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onScanResponseDataSet
           transaction_code_offset: 5
           params:
             - name: advertiserId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: status
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onAdvertisingParametersUpdated
           transaction_code_offset: 6
           params:
             - name: advertiserId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: tx_power
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: status
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onPeriodicAdvertisingParametersUpdated
           transaction_code_offset: 7
           params:
             - name: advertiserId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: status
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onPeriodicAdvertisingDataSet
           transaction_code_offset: 8
           params:
             - name: advertiserId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: status
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onPeriodicAdvertisingEnabled
           transaction_code_offset: 9
           params:
             - name: advertiserId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: enable
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
             - name: status
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IDistanceMeasurementCallback
       descriptor: android.bluetooth.le.IDistanceMeasurementCallback
       oneway: true
@@ -167,48 +237,80 @@ interfaces:
             - name: device
               type:
                 name: BluetoothDevice
+                binding:
+                    canonical: android.bluetooth.BluetoothDevice
+                    package: android.bluetooth
+                    type: BluetoothDevice
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onStartFail
           transaction_code_offset: 1
           params:
             - name: device
               type:
                 name: BluetoothDevice
+                binding:
+                    canonical: android.bluetooth.BluetoothDevice
+                    package: android.bluetooth
+                    type: BluetoothDevice
               direction: in
             - name: reason
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onStopped
           transaction_code_offset: 2
           params:
             - name: device
               type:
                 name: BluetoothDevice
+                binding:
+                    canonical: android.bluetooth.BluetoothDevice
+                    package: android.bluetooth
+                    type: BluetoothDevice
               direction: in
             - name: reason
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onResult
           transaction_code_offset: 3
           params:
             - name: device
               type:
                 name: BluetoothDevice
+                binding:
+                    canonical: android.bluetooth.BluetoothDevice
+                    package: android.bluetooth
+                    type: BluetoothDevice
               direction: in
             - name: result
               type:
                 name: DistanceMeasurementResult
+                binding:
+                    canonical: android.bluetooth.le.DistanceMeasurementResult
+                    package: android.bluetooth.le
+                    type: DistanceMeasurementResult
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IPeriodicAdvertisingCallback
       descriptor: android.bluetooth.le.IPeriodicAdvertisingCallback
       oneway: true
@@ -219,73 +321,113 @@ interfaces:
             - name: syncHandle
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: device
               type:
                 name: BluetoothDevice
+                binding:
+                    canonical: android.bluetooth.BluetoothDevice
+                    package: android.bluetooth
+                    type: BluetoothDevice
               direction: in
             - name: advertisingSid
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: skip
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: timeout
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: status
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onPeriodicAdvertisingReport
           transaction_code_offset: 1
           params:
             - name: report
               type:
                 name: PeriodicAdvertisingReport
+                binding:
+                    canonical: android.bluetooth.le.PeriodicAdvertisingReport
+                    package: android.bluetooth.le
+                    type: PeriodicAdvertisingReport
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onSyncLost
           transaction_code_offset: 2
           params:
             - name: syncHandle
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onSyncTransferred
           transaction_code_offset: 3
           params:
             - name: device
               type:
                 name: BluetoothDevice
+                binding:
+                    canonical: android.bluetooth.BluetoothDevice
+                    package: android.bluetooth
+                    type: BluetoothDevice
               direction: in
             - name: status
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onBigInfoAdvertisingReport
           transaction_code_offset: 4
           params:
             - name: syncHandle
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: encrypted
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IScannerCallback
       descriptor: android.bluetooth.le.IScannerCallback
       oneway: true
@@ -296,55 +438,87 @@ interfaces:
             - name: status
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: scannerId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onScanResult
           transaction_code_offset: 1
           params:
             - name: scanResult
               type:
                 name: ScanResult
+                binding:
+                    canonical: android.bluetooth.le.ScanResult
+                    package: android.bluetooth.le
+                    type: ScanResult
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onBatchScanResults
           transaction_code_offset: 2
           params:
             - name: batchResults
               type:
                 name: List
+                binding:
+                    canonical: List
                 type_args:
                     - name: ScanResult
+                      binding:
+                        canonical: android.bluetooth.le.ScanResult
+                        package: android.bluetooth.le
+                        type: ScanResult
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onFoundOrLost
           transaction_code_offset: 3
           params:
             - name: onFound
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
             - name: scanResult
               type:
                 name: ScanResult
+                binding:
+                    canonical: android.bluetooth.le.ScanResult
+                    package: android.bluetooth.le
+                    type: ScanResult
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onScanManagerErrorCallback
           transaction_code_offset: 4
           params:
             - name: errorCode
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
 parcelables:
     - name: AdvertiseData
       java_wire_format:

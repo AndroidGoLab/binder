@@ -282,6 +282,7 @@ func (p *SupplicantStaIfaceProxy) AddDppPeerUri(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -338,6 +339,7 @@ func (p *SupplicantStaIfaceProxy) AddExtRadioWork(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -346,6 +348,10 @@ func (p *SupplicantStaIfaceProxy) AddNetwork(
 ) (ISupplicantStaNetwork, error) {
 	var _result ISupplicantStaNetwork
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISupplicantStaIface)
 
@@ -359,16 +365,24 @@ func (p *SupplicantStaIfaceProxy) AddNetwork(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
 
-	_handle, _err := _reply.ReadStrongBinder()
+	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
 		return _result, _err
 	}
-	_result = NewSupplicantStaNetworkProxy(binder.NewProxyBinder(p.Remote.Transport(), p.Remote.Identity(), _handle))
+	if _binder != nil {
+		_result = NewSupplicantStaNetworkProxy(_binder)
+	}
+
 	return _result, nil
 }
 
@@ -633,6 +647,7 @@ func (p *SupplicantStaIfaceProxy) GenerateDppBootstrapInfoForResponder(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -714,6 +729,7 @@ func (p *SupplicantStaIfaceProxy) GetConnectionCapabilities(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -749,6 +765,7 @@ func (p *SupplicantStaIfaceProxy) GetConnectionMloLinksInfo(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -780,6 +797,7 @@ func (p *SupplicantStaIfaceProxy) GetKeyMgmtCapabilities(
 		return _result, _err
 	}
 	_result = KeyMgmtMask(_raw)
+
 	return _result, nil
 }
 
@@ -810,6 +828,7 @@ func (p *SupplicantStaIfaceProxy) GetMacAddress(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -840,6 +859,7 @@ func (p *SupplicantStaIfaceProxy) GetName(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -849,6 +869,10 @@ func (p *SupplicantStaIfaceProxy) GetNetwork(
 ) (ISupplicantStaNetwork, error) {
 	var _result ISupplicantStaNetwork
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISupplicantStaIface)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISupplicantStaIface, MethodISupplicantStaIfaceGetNetwork)
@@ -877,16 +901,24 @@ func (p *SupplicantStaIfaceProxy) GetNetwork(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
 
-	_handle, _err := _reply.ReadStrongBinder()
+	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
 		return _result, _err
 	}
-	_result = NewSupplicantStaNetworkProxy(binder.NewProxyBinder(p.Remote.Transport(), p.Remote.Identity(), _handle))
+	if _binder != nil {
+		_result = NewSupplicantStaNetworkProxy(_binder)
+	}
+
 	return _result, nil
 }
 
@@ -918,6 +950,7 @@ func (p *SupplicantStaIfaceProxy) GetType(
 		return _result, _err
 	}
 	_result = IfaceType(_raw)
+
 	return _result, nil
 }
 
@@ -949,6 +982,7 @@ func (p *SupplicantStaIfaceProxy) GetWpaDriverCapabilities(
 		return _result, _err
 	}
 	_result = WpaDriverCapabilitiesMask(_raw)
+
 	return _result, nil
 }
 
@@ -1281,6 +1315,7 @@ func (p *SupplicantStaIfaceProxy) ListNetworks(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1339,6 +1374,10 @@ func (p *SupplicantStaIfaceProxy) RegisterCallback(
 	callback ISupplicantStaIfaceCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISupplicantStaIface)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISupplicantStaIface, MethodISupplicantStaIfaceRegisterCallback)
@@ -1346,13 +1385,17 @@ func (p *SupplicantStaIfaceProxy) RegisterCallback(
 		"Landroid/hardware/wifi/supplicant/ISupplicantStaIfaceCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -1367,6 +1410,11 @@ func (p *SupplicantStaIfaceProxy) RegisterCallback(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1440,7 +1488,7 @@ func (p *SupplicantStaIfaceProxy) SendQosPolicyResponse(
 			_data.WriteInt32(int32(len(qosPolicyStatusList)))
 			for _, _item := range qosPolicyStatusList {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1460,7 +1508,7 @@ func (p *SupplicantStaIfaceProxy) SendQosPolicyResponse(
 					_data.WriteInt32(int32(len(qosPolicyStatusList)))
 					for _, _item := range qosPolicyStatusList {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -2328,6 +2376,7 @@ func (p *SupplicantStaIfaceProxy) StartDppConfiguratorInitiator(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2527,6 +2576,7 @@ func (p *SupplicantStaIfaceProxy) StartWpsPinDisplay(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2753,6 +2803,7 @@ func (p *SupplicantStaIfaceProxy) GetSignalPollResults(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -2775,7 +2826,7 @@ func (p *SupplicantStaIfaceProxy) AddQosPolicyRequestForScs(
 			_data.WriteInt32(int32(len(qosPolicyData)))
 			for _, _item := range qosPolicyData {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -2791,7 +2842,7 @@ func (p *SupplicantStaIfaceProxy) AddQosPolicyRequestForScs(
 					_data.WriteInt32(int32(len(qosPolicyData)))
 					for _, _item := range qosPolicyData {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _result, _err
 						}
 					}
@@ -2837,6 +2888,7 @@ func (p *SupplicantStaIfaceProxy) AddQosPolicyRequestForScs(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -2901,6 +2953,7 @@ func (p *SupplicantStaIfaceProxy) RemoveQosPolicyForScs(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -2917,7 +2970,7 @@ func (p *SupplicantStaIfaceProxy) ConfigureMscs(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := params.MarshalParcel(_data); _err != nil {
+		if _err := params.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -2926,7 +2979,7 @@ func (p *SupplicantStaIfaceProxy) ConfigureMscs(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := params.MarshalParcel(_data); _err != nil {
+				if _err := params.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -3038,12 +3091,25 @@ func (s *SupplicantStaIfaceStub) OnTransaction(
 	case TransactionISupplicantStaIfaceAddNetwork:
 		_result, _err := s.Impl.AddNetwork(ctx)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		binder.WriteBinderToParcel(ctx, _reply, _result.AsBinder(), s.Transport)
+		if _err := binder.WriteBinderToParcel(ctx, _reply, binder.InterfaceBinder(_result), s.Transport); _err != nil {
+			return nil, _err
+		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionISupplicantStaIfaceAddRxFilter:
 		_raw_type_, _err := _data.ReadPaddedByte()
@@ -3150,7 +3216,7 @@ func (s *SupplicantStaIfaceStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -3184,7 +3250,7 @@ func (s *SupplicantStaIfaceStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -3197,7 +3263,7 @@ func (s *SupplicantStaIfaceStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -3238,12 +3304,25 @@ func (s *SupplicantStaIfaceStub) OnTransaction(
 		}
 		_result, _err := s.Impl.GetNetwork(ctx, _arg_id)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		binder.WriteBinderToParcel(ctx, _reply, _result.AsBinder(), s.Transport)
+		if _err := binder.WriteBinderToParcel(ctx, _reply, binder.InterfaceBinder(_result), s.Transport); _err != nil {
+			return nil, _err
+		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionISupplicantStaIfaceGetType:
 		_result, _err := s.Impl.GetType(ctx)
@@ -3449,19 +3528,32 @@ func (s *SupplicantStaIfaceStub) OnTransaction(
 	case TransactionISupplicantStaIfaceRegisterCallback:
 		var _arg_callback ISupplicantStaIfaceCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewSupplicantStaIfaceCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewSupplicantStaIfaceCallbackProxy(_callbackBinder)
+			}
 		}
 		_err := s.Impl.RegisterCallback(ctx, _arg_callback)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionISupplicantStaIfaceSetQosPolicyFeatureEnabled:
 		_arg_enable, _err := _data.ReadBool()
@@ -3969,7 +4061,7 @@ func (s *SupplicantStaIfaceStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -4010,7 +4102,7 @@ func (s *SupplicantStaIfaceStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -4038,7 +4130,7 @@ func (s *SupplicantStaIfaceStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}

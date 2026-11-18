@@ -1,6 +1,7 @@
 package nfc
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type NfcAntennaInfo struct {
 var _ parcel.Parcelable = (*NfcAntennaInfo)(nil)
 
 func (s *NfcAntennaInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.DeviceWidth)

@@ -13,11 +13,19 @@ interfaces:
             - name: networks
               type:
                 name: List
+                binding:
+                    canonical: List
                 type_args:
                     - name: HotspotNetwork
+                      binding:
+                        canonical: android.net.wifi.sharedconnectivity.app.HotspotNetwork
+                        package: android.net.wifi.sharedconnectivity.app
+                        type: HotspotNetwork
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onHotspotNetworkConnectionStatusChanged
           transaction_code_offset: 1
           oneway: true
@@ -25,9 +33,15 @@ interfaces:
             - name: status
               type:
                 name: HotspotNetworkConnectionStatus
+                binding:
+                    canonical: android.net.wifi.sharedconnectivity.app.HotspotNetworkConnectionStatus
+                    package: android.net.wifi.sharedconnectivity.app
+                    type: HotspotNetworkConnectionStatus
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onKnownNetworksUpdated
           transaction_code_offset: 2
           oneway: true
@@ -35,11 +49,19 @@ interfaces:
             - name: networks
               type:
                 name: List
+                binding:
+                    canonical: List
                 type_args:
                     - name: KnownNetwork
+                      binding:
+                        canonical: android.net.wifi.sharedconnectivity.app.KnownNetwork
+                        package: android.net.wifi.sharedconnectivity.app
+                        type: KnownNetwork
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onKnownNetworkConnectionStatusChanged
           transaction_code_offset: 3
           oneway: true
@@ -47,9 +69,15 @@ interfaces:
             - name: status
               type:
                 name: KnownNetworkConnectionStatus
+                binding:
+                    canonical: android.net.wifi.sharedconnectivity.app.KnownNetworkConnectionStatus
+                    package: android.net.wifi.sharedconnectivity.app
+                    type: KnownNetworkConnectionStatus
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onSharedConnectivitySettingsChanged
           transaction_code_offset: 4
           oneway: true
@@ -57,14 +85,22 @@ interfaces:
             - name: state
               type:
                 name: SharedConnectivitySettingsState
+                binding:
+                    canonical: android.net.wifi.sharedconnectivity.app.SharedConnectivitySettingsState
+                    package: android.net.wifi.sharedconnectivity.app
+                    type: SharedConnectivitySettingsState
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onServiceConnected
           transaction_code_offset: 5
           oneway: true
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: ISharedConnectivityService
       descriptor: android.net.wifi.sharedconnectivity.service.ISharedConnectivityService
       methods:
@@ -74,75 +110,135 @@ interfaces:
             - name: callback
               type:
                 name: ISharedConnectivityCallback
+                binding:
+                    canonical: android.net.wifi.sharedconnectivity.service.ISharedConnectivityCallback
+                    package: android.net.wifi.sharedconnectivity.service
+                    type: ISharedConnectivityCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: unregisterCallback
           transaction_code_offset: 1
           params:
             - name: callback
               type:
                 name: ISharedConnectivityCallback
+                binding:
+                    canonical: android.net.wifi.sharedconnectivity.service.ISharedConnectivityCallback
+                    package: android.net.wifi.sharedconnectivity.service
+                    type: ISharedConnectivityCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: connectHotspotNetwork
           transaction_code_offset: 2
           params:
             - name: network
               type:
                 name: HotspotNetwork
+                binding:
+                    canonical: android.net.wifi.sharedconnectivity.app.HotspotNetwork
+                    package: android.net.wifi.sharedconnectivity.app
+                    type: HotspotNetwork
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: disconnectHotspotNetwork
           transaction_code_offset: 3
           params:
             - name: network
               type:
                 name: HotspotNetwork
+                binding:
+                    canonical: android.net.wifi.sharedconnectivity.app.HotspotNetwork
+                    package: android.net.wifi.sharedconnectivity.app
+                    type: HotspotNetwork
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: connectKnownNetwork
           transaction_code_offset: 4
           params:
             - name: network
               type:
                 name: KnownNetwork
+                binding:
+                    canonical: android.net.wifi.sharedconnectivity.app.KnownNetwork
+                    package: android.net.wifi.sharedconnectivity.app
+                    type: KnownNetwork
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: forgetKnownNetwork
           transaction_code_offset: 5
           params:
             - name: network
               type:
                 name: KnownNetwork
+                binding:
+                    canonical: android.net.wifi.sharedconnectivity.app.KnownNetwork
+                    package: android.net.wifi.sharedconnectivity.app
+                    type: KnownNetwork
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getHotspotNetworks
           transaction_code_offset: 6
           return_type:
             name: List
+            binding:
+                canonical: List
             type_args:
                 - name: HotspotNetwork
+                  binding:
+                    canonical: android.net.wifi.sharedconnectivity.app.HotspotNetwork
+                    package: android.net.wifi.sharedconnectivity.app
+                    type: HotspotNetwork
         - name: getKnownNetworks
           transaction_code_offset: 7
           return_type:
             name: List
+            binding:
+                canonical: List
             type_args:
                 - name: KnownNetwork
+                  binding:
+                    canonical: android.net.wifi.sharedconnectivity.app.KnownNetwork
+                    package: android.net.wifi.sharedconnectivity.app
+                    type: KnownNetwork
         - name: getSettingsState
           transaction_code_offset: 8
           return_type:
             name: SharedConnectivitySettingsState
+            binding:
+                canonical: android.net.wifi.sharedconnectivity.app.SharedConnectivitySettingsState
+                package: android.net.wifi.sharedconnectivity.app
+                type: SharedConnectivitySettingsState
         - name: getHotspotNetworkConnectionStatus
           transaction_code_offset: 9
           return_type:
             name: HotspotNetworkConnectionStatus
+            binding:
+                canonical: android.net.wifi.sharedconnectivity.app.HotspotNetworkConnectionStatus
+                package: android.net.wifi.sharedconnectivity.app
+                type: HotspotNetworkConnectionStatus
         - name: getKnownNetworkConnectionStatus
           transaction_code_offset: 10
           return_type:
             name: KnownNetworkConnectionStatus
+            binding:
+                canonical: android.net.wifi.sharedconnectivity.app.KnownNetworkConnectionStatus
+                package: android.net.wifi.sharedconnectivity.app
+                type: KnownNetworkConnectionStatus

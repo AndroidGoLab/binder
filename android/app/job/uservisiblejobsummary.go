@@ -1,6 +1,7 @@
 package job
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -18,6 +19,7 @@ type UserVisibleJobSummary struct {
 var _ parcel.Parcelable = (*UserVisibleJobSummary)(nil)
 
 func (s *UserVisibleJobSummary) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.CallingUid)

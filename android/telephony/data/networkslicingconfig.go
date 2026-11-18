@@ -1,6 +1,7 @@
 package data
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -12,6 +13,7 @@ type NetworkSlicingConfig struct {
 var _ parcel.Parcelable = (*NetworkSlicingConfig)(nil)
 
 func (s *NetworkSlicingConfig) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(-1) // null UrspRules

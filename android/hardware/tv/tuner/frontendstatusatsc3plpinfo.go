@@ -1,6 +1,7 @@
 package tuner
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,6 +16,7 @@ type FrontendStatusAtsc3PlpInfo struct {
 var _ parcel.Parcelable = (*FrontendStatusAtsc3PlpInfo)(nil)
 
 func (s *FrontendStatusAtsc3PlpInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

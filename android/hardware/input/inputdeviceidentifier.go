@@ -1,6 +1,7 @@
 package input
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,6 +16,7 @@ type InputDeviceIdentifier struct {
 var _ parcel.Parcelable = (*InputDeviceIdentifier)(nil)
 
 func (s *InputDeviceIdentifier) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteString16(s.Descriptor)

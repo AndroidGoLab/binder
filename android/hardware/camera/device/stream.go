@@ -1,6 +1,7 @@
 package device
 
 import (
+	"context"
 	metadata "github.com/AndroidGoLab/binder/android/hardware/camera/metadata"
 	common "github.com/AndroidGoLab/binder/android/hardware/graphics/common"
 	"github.com/AndroidGoLab/binder/parcel"
@@ -29,6 +30,7 @@ type Stream struct {
 var _ parcel.Parcelable = (*Stream)(nil)
 
 func (s *Stream) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

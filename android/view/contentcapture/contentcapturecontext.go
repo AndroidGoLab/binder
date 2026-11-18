@@ -1,6 +1,7 @@
 package contentcapture
 
 import (
+	"context"
 	types "github.com/AndroidGoLab/binder/android/content/types"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -15,6 +16,7 @@ type ContentCaptureContext struct {
 var _ parcel.Parcelable = (*ContentCaptureContext)(nil)
 
 func (s *ContentCaptureContext) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteBool(s.HasClientContext)
@@ -22,16 +24,18 @@ func (s *ContentCaptureContext) MarshalParcel(
 	p.WriteInt32(-1) // null Extras
 	if s.ComponentName != nil {
 		p.WriteInt32(1)
-		if _err := s.ComponentName.MarshalParcel(p); _err != nil {
+		if _err := s.ComponentName.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {
 		p.WriteInt32(0)
 	}
-	p.WriteInt32(0)           // null DisplayId
-	p.WriteNullStrongBinder() // null WindowToken
-	p.WriteInt32(0)           // null Flags
-	p.WriteInt32(-1)          // null ActivityId
+	p.WriteInt32(0) // null DisplayId
+	if _err := p.WriteBinderReference(ctx, parcel.BinderReference{}); _err != nil {
+		return _err
+	}
+	p.WriteInt32(0)  // null Flags
+	p.WriteInt32(-1) // null ActivityId
 	return nil
 }
 
@@ -82,7 +86,7 @@ func (s *ContentCaptureContext) UnmarshalParcel(
 			return nil // non-null DisplayId: cannot skip unknown-size typed object
 		}
 	}
-	if _, _, _binderErr := p.ReadNullableStrongBinder(); _binderErr != nil {
+	if _, _binderErr := p.ReadBinderReference(); _binderErr != nil {
 		return _binderErr
 	}
 	{

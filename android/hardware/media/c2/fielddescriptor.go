@@ -1,6 +1,7 @@
 package c2
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -18,11 +19,12 @@ type FieldDescriptor struct {
 var _ parcel.Parcelable = (*FieldDescriptor)(nil)
 
 func (s *FieldDescriptor) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.FieldId.MarshalParcel(p); _err != nil {
+	if _err := s.FieldId.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(int32(s.Type))
@@ -35,7 +37,7 @@ func (s *FieldDescriptor) MarshalParcel(
 		p.WriteInt32(int32(len(s.NamedValues)))
 		for _, _item := range s.NamedValues {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}

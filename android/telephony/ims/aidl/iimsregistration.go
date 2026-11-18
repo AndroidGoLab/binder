@@ -91,6 +91,7 @@ func (p *ImsRegistrationProxy) GetRegistrationTechnology(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -99,6 +100,10 @@ func (p *ImsRegistrationProxy) AddRegistrationCallback(
 	c IImsRegistrationCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImsRegistration)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsRegistration, MethodIImsRegistrationAddRegistrationCallback)
@@ -106,13 +111,17 @@ func (p *ImsRegistrationProxy) AddRegistrationCallback(
 		"Landroid/telephony/ims/aidl/IImsRegistrationCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, c.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(c), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, c.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(c), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -131,6 +140,10 @@ func (p *ImsRegistrationProxy) RemoveRegistrationCallback(
 	c IImsRegistrationCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImsRegistration)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsRegistration, MethodIImsRegistrationRemoveRegistrationCallback)
@@ -138,13 +151,17 @@ func (p *ImsRegistrationProxy) RemoveRegistrationCallback(
 		"Landroid/telephony/ims/aidl/IImsRegistrationCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, c.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(c), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, c.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(c), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -163,6 +180,10 @@ func (p *ImsRegistrationProxy) AddEmergencyRegistrationCallback(
 	c IImsRegistrationCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImsRegistration)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsRegistration, MethodIImsRegistrationAddEmergencyRegistrationCallback)
@@ -170,13 +191,17 @@ func (p *ImsRegistrationProxy) AddEmergencyRegistrationCallback(
 		"Landroid/telephony/ims/aidl/IImsRegistrationCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, c.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(c), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, c.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(c), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -195,6 +220,10 @@ func (p *ImsRegistrationProxy) RemoveEmergencyRegistrationCallback(
 	c IImsRegistrationCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImsRegistration)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsRegistration, MethodIImsRegistrationRemoveEmergencyRegistrationCallback)
@@ -202,13 +231,17 @@ func (p *ImsRegistrationProxy) RemoveEmergencyRegistrationCallback(
 		"Landroid/telephony/ims/aidl/IImsRegistrationCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, c.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(c), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, c.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(c), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -359,44 +392,52 @@ func (s *ImsRegistrationStub) OnTransaction(
 	case TransactionIImsRegistrationAddRegistrationCallback:
 		var _arg_c IImsRegistrationCallback
 		{
-			_cHandle, _err := _data.ReadStrongBinder()
+			_cBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_c = NewImsRegistrationCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _cHandle))
+			if _cBinder != nil {
+				_arg_c = NewImsRegistrationCallbackProxy(_cBinder)
+			}
 		}
 		_err := s.Impl.AddRegistrationCallback(ctx, _arg_c)
 		return nil, _err
 	case TransactionIImsRegistrationRemoveRegistrationCallback:
 		var _arg_c IImsRegistrationCallback
 		{
-			_cHandle, _err := _data.ReadStrongBinder()
+			_cBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_c = NewImsRegistrationCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _cHandle))
+			if _cBinder != nil {
+				_arg_c = NewImsRegistrationCallbackProxy(_cBinder)
+			}
 		}
 		_err := s.Impl.RemoveRegistrationCallback(ctx, _arg_c)
 		return nil, _err
 	case TransactionIImsRegistrationAddEmergencyRegistrationCallback:
 		var _arg_c IImsRegistrationCallback
 		{
-			_cHandle, _err := _data.ReadStrongBinder()
+			_cBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_c = NewImsRegistrationCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _cHandle))
+			if _cBinder != nil {
+				_arg_c = NewImsRegistrationCallbackProxy(_cBinder)
+			}
 		}
 		_err := s.Impl.AddEmergencyRegistrationCallback(ctx, _arg_c)
 		return nil, _err
 	case TransactionIImsRegistrationRemoveEmergencyRegistrationCallback:
 		var _arg_c IImsRegistrationCallback
 		{
-			_cHandle, _err := _data.ReadStrongBinder()
+			_cBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_c = NewImsRegistrationCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _cHandle))
+			if _cBinder != nil {
+				_arg_c = NewImsRegistrationCallbackProxy(_cBinder)
+			}
 		}
 		_err := s.Impl.RemoveEmergencyRegistrationCallback(ctx, _arg_c)
 		return nil, _err

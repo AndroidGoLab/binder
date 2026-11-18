@@ -53,6 +53,10 @@ func (p *MediaExtractorServiceProxy) MakeExtractor(
 ) (IMediaExtractor, error) {
 	var _result IMediaExtractor
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMediaExtractorService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaExtractorService, MethodIMediaExtractorServiceMakeExtractor)
@@ -61,14 +65,18 @@ func (p *MediaExtractorServiceProxy) MakeExtractor(
 		"Ljava/lang/String;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, source.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(source), p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 		_data.WriteString16(mime)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, source.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(source), p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			case 1:
 				_data.WriteString16(mime)
 			}
@@ -85,16 +93,24 @@ func (p *MediaExtractorServiceProxy) MakeExtractor(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
 
-	_handle, _err := _reply.ReadStrongBinder()
+	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
 		return _result, _err
 	}
-	_result = NewMediaExtractorProxy(binder.NewProxyBinder(p.Remote.Transport(), p.Remote.Identity(), _handle))
+	if _binder != nil {
+		_result = NewMediaExtractorProxy(_binder)
+	}
+
 	return _result, nil
 }
 
@@ -106,6 +122,10 @@ func (p *MediaExtractorServiceProxy) MakeIDataSource(
 ) (IDataSource, error) {
 	var _result IDataSource
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIMediaExtractorService)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIMediaExtractorService, MethodIMediaExtractorServiceMakeIDataSource)
@@ -142,16 +162,24 @@ func (p *MediaExtractorServiceProxy) MakeIDataSource(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
 
-	_handle, _err := _reply.ReadStrongBinder()
+	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
 		return _result, _err
 	}
-	_result = NewDataSourceProxy(binder.NewProxyBinder(p.Remote.Transport(), p.Remote.Identity(), _handle))
+	if _binder != nil {
+		_result = NewDataSourceProxy(_binder)
+	}
+
 	return _result, nil
 }
 
@@ -195,6 +223,7 @@ func (p *MediaExtractorServiceProxy) GetSupportedTypes(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -224,11 +253,13 @@ func (s *MediaExtractorServiceStub) OnTransaction(
 	case TransactionIMediaExtractorServiceMakeExtractor:
 		var _arg_source IDataSource
 		{
-			_sourceHandle, _err := _data.ReadStrongBinder()
+			_sourceBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_source = NewDataSourceProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _sourceHandle))
+			if _sourceBinder != nil {
+				_arg_source = NewDataSourceProxy(_sourceBinder)
+			}
 		}
 		_arg_mime, _err := _data.ReadString16()
 		if _err != nil {
@@ -236,12 +267,25 @@ func (s *MediaExtractorServiceStub) OnTransaction(
 		}
 		_result, _err := s.Impl.MakeExtractor(ctx, _arg_source, _arg_mime)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		binder.WriteBinderToParcel(ctx, _reply, _result.AsBinder(), s.Transport)
+		if _err := binder.WriteBinderToParcel(ctx, _reply, binder.InterfaceBinder(_result), s.Transport); _err != nil {
+			return nil, _err
+		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIMediaExtractorServiceMakeIDataSource:
 		_arg_fd, _err := _data.ReadFileDescriptor()
@@ -258,12 +302,25 @@ func (s *MediaExtractorServiceStub) OnTransaction(
 		}
 		_result, _err := s.Impl.MakeIDataSource(ctx, _arg_fd, _arg_offset, _arg_length)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		binder.WriteBinderToParcel(ctx, _reply, _result.AsBinder(), s.Transport)
+		if _err := binder.WriteBinderToParcel(ctx, _reply, binder.InterfaceBinder(_result), s.Transport); _err != nil {
+			return nil, _err
+		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIMediaExtractorServiceGetSupportedTypes:
 		_result, _err := s.Impl.GetSupportedTypes(ctx)

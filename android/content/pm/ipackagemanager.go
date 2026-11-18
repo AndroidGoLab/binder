@@ -792,6 +792,7 @@ func (p *PackageManagerProxy) IsPackageAvailable(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -853,6 +854,7 @@ func (p *PackageManagerProxy) GetPackageInfo(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -874,7 +876,7 @@ func (p *PackageManagerProxy) GetPackageInfoVersioned(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := versionedPackage.MarshalParcel(_data); _err != nil {
+		if _err := versionedPackage.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt64(flags)
@@ -885,7 +887,7 @@ func (p *PackageManagerProxy) GetPackageInfoVersioned(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := versionedPackage.MarshalParcel(_data); _err != nil {
+				if _err := versionedPackage.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -920,6 +922,7 @@ func (p *PackageManagerProxy) GetPackageInfoVersioned(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -976,6 +979,7 @@ func (p *PackageManagerProxy) GetPackageUid(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1045,6 +1049,7 @@ func (p *PackageManagerProxy) GetPackageGids(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1118,6 +1123,7 @@ func (p *PackageManagerProxy) CurrentToCanonicalPackageNames(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1191,6 +1197,7 @@ func (p *PackageManagerProxy) CanonicalToCurrentPackageNames(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1252,6 +1259,7 @@ func (p *PackageManagerProxy) GetApplicationInfo(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1298,6 +1306,7 @@ func (p *PackageManagerProxy) GetTargetSdkVersion(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1319,7 +1328,7 @@ func (p *PackageManagerProxy) GetActivityInfo(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := className.MarshalParcel(_data); _err != nil {
+		if _err := className.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt64(flags)
@@ -1330,7 +1339,7 @@ func (p *PackageManagerProxy) GetActivityInfo(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := className.MarshalParcel(_data); _err != nil {
+				if _err := className.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -1365,6 +1374,7 @@ func (p *PackageManagerProxy) GetActivityInfo(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1377,6 +1387,10 @@ func (p *PackageManagerProxy) ActivitySupportsIntentAsUser(
 	var _result bool
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPackageManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPackageManager, MethodIPackageManagerActivitySupportsIntentAsUser)
@@ -1388,11 +1402,11 @@ func (p *PackageManagerProxy) ActivitySupportsIntentAsUser(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := className.MarshalParcel(_data); _err != nil {
+		if _err := className.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(1)
-		if _err := intent.MarshalParcel(_data); _err != nil {
+		if _err := intent.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(resolvedType)
@@ -1403,12 +1417,12 @@ func (p *PackageManagerProxy) ActivitySupportsIntentAsUser(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := className.MarshalParcel(_data); _err != nil {
+				if _err := className.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := intent.MarshalParcel(_data); _err != nil {
+				if _err := intent.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 2:
@@ -1429,6 +1443,11 @@ func (p *PackageManagerProxy) ActivitySupportsIntentAsUser(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1438,6 +1457,7 @@ func (p *PackageManagerProxy) ActivitySupportsIntentAsUser(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1459,7 +1479,7 @@ func (p *PackageManagerProxy) GetReceiverInfo(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := className.MarshalParcel(_data); _err != nil {
+		if _err := className.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt64(flags)
@@ -1470,7 +1490,7 @@ func (p *PackageManagerProxy) GetReceiverInfo(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := className.MarshalParcel(_data); _err != nil {
+				if _err := className.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -1505,6 +1525,7 @@ func (p *PackageManagerProxy) GetReceiverInfo(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1526,7 +1547,7 @@ func (p *PackageManagerProxy) GetServiceInfo(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := className.MarshalParcel(_data); _err != nil {
+		if _err := className.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt64(flags)
@@ -1537,7 +1558,7 @@ func (p *PackageManagerProxy) GetServiceInfo(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := className.MarshalParcel(_data); _err != nil {
+				if _err := className.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -1572,6 +1593,7 @@ func (p *PackageManagerProxy) GetServiceInfo(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1593,7 +1615,7 @@ func (p *PackageManagerProxy) GetProviderInfo(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := className.MarshalParcel(_data); _err != nil {
+		if _err := className.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt64(flags)
@@ -1604,7 +1626,7 @@ func (p *PackageManagerProxy) GetProviderInfo(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := className.MarshalParcel(_data); _err != nil {
+				if _err := className.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -1639,6 +1661,7 @@ func (p *PackageManagerProxy) GetProviderInfo(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1685,6 +1708,7 @@ func (p *PackageManagerProxy) IsProtectedBroadcast(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1741,6 +1765,7 @@ func (p *PackageManagerProxy) CheckSignatures(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1792,6 +1817,7 @@ func (p *PackageManagerProxy) CheckUidSignatures(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1835,6 +1861,7 @@ func (p *PackageManagerProxy) GetAllPackages(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1894,6 +1921,7 @@ func (p *PackageManagerProxy) GetPackagesForUid(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1940,6 +1968,7 @@ func (p *PackageManagerProxy) GetNameForUid(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2013,6 +2042,7 @@ func (p *PackageManagerProxy) GetNamesForUids(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -2059,6 +2089,7 @@ func (p *PackageManagerProxy) GetUidForSharedUser(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2105,6 +2136,7 @@ func (p *PackageManagerProxy) GetFlagsForUid(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2151,6 +2183,7 @@ func (p *PackageManagerProxy) GetPrivateFlagsForUid(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2197,6 +2230,7 @@ func (p *PackageManagerProxy) IsUidPrivileged(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2209,6 +2243,10 @@ func (p *PackageManagerProxy) ResolveIntent(
 	var _result ResolveInfo
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPackageManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPackageManager, MethodIPackageManagerResolveIntent)
@@ -2220,7 +2258,7 @@ func (p *PackageManagerProxy) ResolveIntent(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := intent.MarshalParcel(_data); _err != nil {
+		if _err := intent.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(resolvedType)
@@ -2232,7 +2270,7 @@ func (p *PackageManagerProxy) ResolveIntent(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := intent.MarshalParcel(_data); _err != nil {
+				if _err := intent.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -2255,6 +2293,11 @@ func (p *PackageManagerProxy) ResolveIntent(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -2269,6 +2312,7 @@ func (p *PackageManagerProxy) ResolveIntent(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -2279,6 +2323,10 @@ func (p *PackageManagerProxy) FindPersistentPreferredActivity(
 	var _result ResolveInfo
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPackageManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPackageManager, MethodIPackageManagerFindPersistentPreferredActivity)
@@ -2288,7 +2336,7 @@ func (p *PackageManagerProxy) FindPersistentPreferredActivity(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := intent.MarshalParcel(_data); _err != nil {
+		if _err := intent.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(_identity.UserID)
@@ -2298,7 +2346,7 @@ func (p *PackageManagerProxy) FindPersistentPreferredActivity(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := intent.MarshalParcel(_data); _err != nil {
+				if _err := intent.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -2317,6 +2365,11 @@ func (p *PackageManagerProxy) FindPersistentPreferredActivity(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -2331,6 +2384,7 @@ func (p *PackageManagerProxy) FindPersistentPreferredActivity(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -2343,6 +2397,10 @@ func (p *PackageManagerProxy) CanForwardTo(
 ) (bool, error) {
 	var _result bool
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPackageManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPackageManager, MethodIPackageManagerCanForwardTo)
@@ -2354,7 +2412,7 @@ func (p *PackageManagerProxy) CanForwardTo(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := intent.MarshalParcel(_data); _err != nil {
+		if _err := intent.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(resolvedType)
@@ -2366,7 +2424,7 @@ func (p *PackageManagerProxy) CanForwardTo(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := intent.MarshalParcel(_data); _err != nil {
+				if _err := intent.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -2389,6 +2447,11 @@ func (p *PackageManagerProxy) CanForwardTo(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -2398,6 +2461,7 @@ func (p *PackageManagerProxy) CanForwardTo(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2410,6 +2474,10 @@ func (p *PackageManagerProxy) QueryIntentActivities(
 	var _result ParceledListSlice
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPackageManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPackageManager, MethodIPackageManagerQueryIntentActivities)
@@ -2421,7 +2489,7 @@ func (p *PackageManagerProxy) QueryIntentActivities(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := intent.MarshalParcel(_data); _err != nil {
+		if _err := intent.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(resolvedType)
@@ -2433,7 +2501,7 @@ func (p *PackageManagerProxy) QueryIntentActivities(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := intent.MarshalParcel(_data); _err != nil {
+				if _err := intent.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -2456,6 +2524,11 @@ func (p *PackageManagerProxy) QueryIntentActivities(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -2470,6 +2543,7 @@ func (p *PackageManagerProxy) QueryIntentActivities(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -2485,6 +2559,10 @@ func (p *PackageManagerProxy) QueryIntentActivityOptions(
 	var _result ParceledListSlice
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPackageManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPackageManager, MethodIPackageManagerQueryIntentActivityOptions)
@@ -2499,7 +2577,7 @@ func (p *PackageManagerProxy) QueryIntentActivityOptions(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := caller.MarshalParcel(_data); _err != nil {
+		if _err := caller.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		if specifics == nil {
@@ -2508,7 +2586,7 @@ func (p *PackageManagerProxy) QueryIntentActivityOptions(
 			_data.WriteInt32(int32(len(specifics)))
 			for _, _item := range specifics {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -2522,7 +2600,7 @@ func (p *PackageManagerProxy) QueryIntentActivityOptions(
 			}
 		}
 		_data.WriteInt32(1)
-		if _err := intent.MarshalParcel(_data); _err != nil {
+		if _err := intent.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(resolvedType)
@@ -2534,7 +2612,7 @@ func (p *PackageManagerProxy) QueryIntentActivityOptions(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := caller.MarshalParcel(_data); _err != nil {
+				if _err := caller.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -2544,7 +2622,7 @@ func (p *PackageManagerProxy) QueryIntentActivityOptions(
 					_data.WriteInt32(int32(len(specifics)))
 					for _, _item := range specifics {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _result, _err
 						}
 					}
@@ -2560,7 +2638,7 @@ func (p *PackageManagerProxy) QueryIntentActivityOptions(
 				}
 			case 3:
 				_data.WriteInt32(1)
-				if _err := intent.MarshalParcel(_data); _err != nil {
+				if _err := intent.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 4:
@@ -2583,6 +2661,11 @@ func (p *PackageManagerProxy) QueryIntentActivityOptions(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -2597,6 +2680,7 @@ func (p *PackageManagerProxy) QueryIntentActivityOptions(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -2609,6 +2693,10 @@ func (p *PackageManagerProxy) QueryIntentReceivers(
 	var _result ParceledListSlice
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPackageManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPackageManager, MethodIPackageManagerQueryIntentReceivers)
@@ -2620,7 +2708,7 @@ func (p *PackageManagerProxy) QueryIntentReceivers(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := intent.MarshalParcel(_data); _err != nil {
+		if _err := intent.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(resolvedType)
@@ -2632,7 +2720,7 @@ func (p *PackageManagerProxy) QueryIntentReceivers(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := intent.MarshalParcel(_data); _err != nil {
+				if _err := intent.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -2655,6 +2743,11 @@ func (p *PackageManagerProxy) QueryIntentReceivers(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -2669,6 +2762,7 @@ func (p *PackageManagerProxy) QueryIntentReceivers(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -2681,6 +2775,10 @@ func (p *PackageManagerProxy) ResolveService(
 	var _result ResolveInfo
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPackageManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPackageManager, MethodIPackageManagerResolveService)
@@ -2692,7 +2790,7 @@ func (p *PackageManagerProxy) ResolveService(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := intent.MarshalParcel(_data); _err != nil {
+		if _err := intent.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(resolvedType)
@@ -2704,7 +2802,7 @@ func (p *PackageManagerProxy) ResolveService(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := intent.MarshalParcel(_data); _err != nil {
+				if _err := intent.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -2727,6 +2825,11 @@ func (p *PackageManagerProxy) ResolveService(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -2741,6 +2844,7 @@ func (p *PackageManagerProxy) ResolveService(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -2753,6 +2857,10 @@ func (p *PackageManagerProxy) QueryIntentServices(
 	var _result ParceledListSlice
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPackageManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPackageManager, MethodIPackageManagerQueryIntentServices)
@@ -2764,7 +2872,7 @@ func (p *PackageManagerProxy) QueryIntentServices(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := intent.MarshalParcel(_data); _err != nil {
+		if _err := intent.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(resolvedType)
@@ -2776,7 +2884,7 @@ func (p *PackageManagerProxy) QueryIntentServices(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := intent.MarshalParcel(_data); _err != nil {
+				if _err := intent.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -2799,6 +2907,11 @@ func (p *PackageManagerProxy) QueryIntentServices(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -2813,6 +2926,7 @@ func (p *PackageManagerProxy) QueryIntentServices(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -2825,6 +2939,10 @@ func (p *PackageManagerProxy) QueryIntentContentProviders(
 	var _result ParceledListSlice
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPackageManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPackageManager, MethodIPackageManagerQueryIntentContentProviders)
@@ -2836,7 +2954,7 @@ func (p *PackageManagerProxy) QueryIntentContentProviders(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := intent.MarshalParcel(_data); _err != nil {
+		if _err := intent.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(resolvedType)
@@ -2848,7 +2966,7 @@ func (p *PackageManagerProxy) QueryIntentContentProviders(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := intent.MarshalParcel(_data); _err != nil {
+				if _err := intent.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -2871,6 +2989,11 @@ func (p *PackageManagerProxy) QueryIntentContentProviders(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -2885,6 +3008,7 @@ func (p *PackageManagerProxy) QueryIntentContentProviders(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -2941,6 +3065,7 @@ func (p *PackageManagerProxy) GetInstalledPackages(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -2992,6 +3117,7 @@ func (p *PackageManagerProxy) GetAppMetadataFd(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -3067,6 +3193,7 @@ func (p *PackageManagerProxy) GetPackagesHoldingPermissions(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -3123,6 +3250,7 @@ func (p *PackageManagerProxy) GetInstalledApplications(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -3174,6 +3302,7 @@ func (p *PackageManagerProxy) GetPersistentApplications(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -3235,6 +3364,7 @@ func (p *PackageManagerProxy) ResolveContentProvider(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -3266,7 +3396,7 @@ func (p *PackageManagerProxy) QuerySyncProviders(
 			_data.WriteInt32(int32(len(outInfo)))
 			for _, _item := range outInfo {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -3291,7 +3421,7 @@ func (p *PackageManagerProxy) QuerySyncProviders(
 					_data.WriteInt32(int32(len(outInfo)))
 					for _, _item := range outInfo {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -3415,6 +3545,7 @@ func (p *PackageManagerProxy) QueryContentProviders(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -3436,7 +3567,7 @@ func (p *PackageManagerProxy) GetInstrumentationInfoAsUser(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := className.MarshalParcel(_data); _err != nil {
+		if _err := className.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(flags)
@@ -3447,7 +3578,7 @@ func (p *PackageManagerProxy) GetInstrumentationInfoAsUser(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := className.MarshalParcel(_data); _err != nil {
+				if _err := className.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -3482,6 +3613,7 @@ func (p *PackageManagerProxy) GetInstrumentationInfoAsUser(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -3543,6 +3675,7 @@ func (p *PackageManagerProxy) QueryInstrumentationAsUser(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -3739,6 +3872,10 @@ func (p *PackageManagerProxy) DeletePackageAsUser(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPackageManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPackageManager, MethodIPackageManagerDeletePackageAsUser)
@@ -3752,7 +3889,9 @@ func (p *PackageManagerProxy) DeletePackageAsUser(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(versionCode)
-		binder.WriteBinderToParcel(ctx, _data, observer.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(observer), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt32(flags)
 	} else {
@@ -3764,7 +3903,9 @@ func (p *PackageManagerProxy) DeletePackageAsUser(
 			case 1:
 				_data.WriteInt32(versionCode)
 			case 2:
-				binder.WriteBinderToParcel(ctx, _data, observer.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(observer), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 3:
 				_data.WriteInt32(_identity.UserID)
 			case 4:
@@ -3783,6 +3924,11 @@ func (p *PackageManagerProxy) DeletePackageAsUser(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -3799,6 +3945,10 @@ func (p *PackageManagerProxy) DeletePackageVersioned(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPackageManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPackageManager, MethodIPackageManagerDeletePackageVersioned)
@@ -3810,10 +3960,12 @@ func (p *PackageManagerProxy) DeletePackageVersioned(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := versionedPackage.MarshalParcel(_data); _err != nil {
+		if _err := versionedPackage.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		binder.WriteBinderToParcel(ctx, _data, observer.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(observer), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt32(flags)
 	} else {
@@ -3822,11 +3974,13 @@ func (p *PackageManagerProxy) DeletePackageVersioned(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := versionedPackage.MarshalParcel(_data); _err != nil {
+				if _err := versionedPackage.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, observer.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(observer), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 2:
 				_data.WriteInt32(_identity.UserID)
 			case 3:
@@ -3845,6 +3999,11 @@ func (p *PackageManagerProxy) DeletePackageVersioned(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -3860,6 +4019,10 @@ func (p *PackageManagerProxy) DeleteExistingPackageAsUser(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPackageManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPackageManager, MethodIPackageManagerDeleteExistingPackageAsUser)
@@ -3870,10 +4033,12 @@ func (p *PackageManagerProxy) DeleteExistingPackageAsUser(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := versionedPackage.MarshalParcel(_data); _err != nil {
+		if _err := versionedPackage.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		binder.WriteBinderToParcel(ctx, _data, observer.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(observer), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
@@ -3881,11 +4046,13 @@ func (p *PackageManagerProxy) DeleteExistingPackageAsUser(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := versionedPackage.MarshalParcel(_data); _err != nil {
+				if _err := versionedPackage.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, observer.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(observer), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 2:
 				_data.WriteInt32(_identity.UserID)
 			}
@@ -3902,6 +4069,11 @@ func (p *PackageManagerProxy) DeleteExistingPackageAsUser(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -3953,6 +4125,7 @@ func (p *PackageManagerProxy) GetInstallerPackageName(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -4009,6 +4182,7 @@ func (p *PackageManagerProxy) GetInstallSourceInfo(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -4061,6 +4235,10 @@ func (p *PackageManagerProxy) GetLastChosenActivity(
 ) (ResolveInfo, error) {
 	var _result ResolveInfo
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPackageManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPackageManager, MethodIPackageManagerGetLastChosenActivity)
@@ -4071,7 +4249,7 @@ func (p *PackageManagerProxy) GetLastChosenActivity(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := intent.MarshalParcel(_data); _err != nil {
+		if _err := intent.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(resolvedType)
@@ -4082,7 +4260,7 @@ func (p *PackageManagerProxy) GetLastChosenActivity(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := intent.MarshalParcel(_data); _err != nil {
+				if _err := intent.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -4103,6 +4281,11 @@ func (p *PackageManagerProxy) GetLastChosenActivity(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -4117,6 +4300,7 @@ func (p *PackageManagerProxy) GetLastChosenActivity(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -4130,6 +4314,10 @@ func (p *PackageManagerProxy) SetLastChosenActivity(
 	activity content.ComponentName,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPackageManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPackageManager, MethodIPackageManagerSetLastChosenActivity)
@@ -4143,18 +4331,18 @@ func (p *PackageManagerProxy) SetLastChosenActivity(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := intent.MarshalParcel(_data); _err != nil {
+		if _err := intent.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(resolvedType)
 		_data.WriteInt32(flags)
 		_data.WriteInt32(1)
-		if _err := filter.MarshalParcel(_data); _err != nil {
+		if _err := filter.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(match)
 		_data.WriteInt32(1)
-		if _err := activity.MarshalParcel(_data); _err != nil {
+		if _err := activity.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -4163,7 +4351,7 @@ func (p *PackageManagerProxy) SetLastChosenActivity(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := intent.MarshalParcel(_data); _err != nil {
+				if _err := intent.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -4172,14 +4360,14 @@ func (p *PackageManagerProxy) SetLastChosenActivity(
 				_data.WriteInt32(flags)
 			case 3:
 				_data.WriteInt32(1)
-				if _err := filter.MarshalParcel(_data); _err != nil {
+				if _err := filter.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 4:
 				_data.WriteInt32(match)
 			case 5:
 				_data.WriteInt32(1)
-				if _err := activity.MarshalParcel(_data); _err != nil {
+				if _err := activity.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -4196,6 +4384,11 @@ func (p *PackageManagerProxy) SetLastChosenActivity(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -4227,7 +4420,7 @@ func (p *PackageManagerProxy) AddPreferredActivity(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := filter.MarshalParcel(_data); _err != nil {
+		if _err := filter.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(match)
@@ -4237,13 +4430,13 @@ func (p *PackageManagerProxy) AddPreferredActivity(
 			_data.WriteInt32(int32(len(set)))
 			for _, _item := range set {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
 		}
 		_data.WriteInt32(1)
-		if _err := activity.MarshalParcel(_data); _err != nil {
+		if _err := activity.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(_identity.UserID)
@@ -4254,7 +4447,7 @@ func (p *PackageManagerProxy) AddPreferredActivity(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := filter.MarshalParcel(_data); _err != nil {
+				if _err := filter.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -4266,14 +4459,14 @@ func (p *PackageManagerProxy) AddPreferredActivity(
 					_data.WriteInt32(int32(len(set)))
 					for _, _item := range set {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
 				}
 			case 3:
 				_data.WriteInt32(1)
-				if _err := activity.MarshalParcel(_data); _err != nil {
+				if _err := activity.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 4:
@@ -4323,7 +4516,7 @@ func (p *PackageManagerProxy) ReplacePreferredActivity(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := filter.MarshalParcel(_data); _err != nil {
+		if _err := filter.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(match)
@@ -4333,13 +4526,13 @@ func (p *PackageManagerProxy) ReplacePreferredActivity(
 			_data.WriteInt32(int32(len(set)))
 			for _, _item := range set {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
 		}
 		_data.WriteInt32(1)
-		if _err := activity.MarshalParcel(_data); _err != nil {
+		if _err := activity.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(_identity.UserID)
@@ -4349,7 +4542,7 @@ func (p *PackageManagerProxy) ReplacePreferredActivity(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := filter.MarshalParcel(_data); _err != nil {
+				if _err := filter.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -4361,14 +4554,14 @@ func (p *PackageManagerProxy) ReplacePreferredActivity(
 					_data.WriteInt32(int32(len(set)))
 					for _, _item := range set {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
 				}
 			case 3:
 				_data.WriteInt32(1)
-				if _err := activity.MarshalParcel(_data); _err != nil {
+				if _err := activity.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 4:
@@ -4476,6 +4669,11 @@ func (p *PackageManagerProxy) GetPreferredActivities(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+
+	_result, _err = _reply.ReadInt32()
+	if _err != nil {
+		return _result, _err
+	}
 	_outCount0, _err := _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
@@ -4513,10 +4711,6 @@ func (p *PackageManagerProxy) GetPreferredActivities(
 		}
 	}
 
-	_result, _err = _reply.ReadInt32()
-	if _err != nil {
-		return _result, _err
-	}
 	return _result, nil
 }
 
@@ -4537,11 +4731,11 @@ func (p *PackageManagerProxy) AddPersistentPreferredActivity(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := filter.MarshalParcel(_data); _err != nil {
+		if _err := filter.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := activity.MarshalParcel(_data); _err != nil {
+		if _err := activity.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(_identity.UserID)
@@ -4551,12 +4745,12 @@ func (p *PackageManagerProxy) AddPersistentPreferredActivity(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := filter.MarshalParcel(_data); _err != nil {
+				if _err := filter.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := activity.MarshalParcel(_data); _err != nil {
+				if _err := activity.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
@@ -4644,7 +4838,7 @@ func (p *PackageManagerProxy) ClearPersistentPreferredActivity(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := filter.MarshalParcel(_data); _err != nil {
+		if _err := filter.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(_identity.UserID)
@@ -4654,7 +4848,7 @@ func (p *PackageManagerProxy) ClearPersistentPreferredActivity(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := filter.MarshalParcel(_data); _err != nil {
+				if _err := filter.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -4702,7 +4896,7 @@ func (p *PackageManagerProxy) AddCrossProfileIntentFilter(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := intentFilter.MarshalParcel(_data); _err != nil {
+		if _err := intentFilter.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(ownerPackage)
@@ -4715,7 +4909,7 @@ func (p *PackageManagerProxy) AddCrossProfileIntentFilter(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := intentFilter.MarshalParcel(_data); _err != nil {
+				if _err := intentFilter.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -4770,7 +4964,7 @@ func (p *PackageManagerProxy) RemoveCrossProfileIntentFilter(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := intentFilter.MarshalParcel(_data); _err != nil {
+		if _err := intentFilter.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(ownerPackage)
@@ -4783,7 +4977,7 @@ func (p *PackageManagerProxy) RemoveCrossProfileIntentFilter(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := intentFilter.MarshalParcel(_data); _err != nil {
+				if _err := intentFilter.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -4817,6 +5011,7 @@ func (p *PackageManagerProxy) RemoveCrossProfileIntentFilter(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -4946,6 +5141,7 @@ func (p *PackageManagerProxy) SetDistractingPackageRestrictionsAsUser(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -4988,15 +5184,15 @@ func (p *PackageManagerProxy) SetPackagesSuspendedAsUser(
 		}
 		_data.WriteBool(suspended)
 		_data.WriteInt32(1)
-		if _err := appExtras.MarshalParcel(_data); _err != nil {
+		if _err := appExtras.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(1)
-		if _err := launcherExtras.MarshalParcel(_data); _err != nil {
+		if _err := launcherExtras.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(1)
-		if _err := dialogInfo.MarshalParcel(_data); _err != nil {
+		if _err := dialogInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(flags)
@@ -5020,17 +5216,17 @@ func (p *PackageManagerProxy) SetPackagesSuspendedAsUser(
 				_data.WriteBool(suspended)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := appExtras.MarshalParcel(_data); _err != nil {
+				if _err := appExtras.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 3:
 				_data.WriteInt32(1)
-				if _err := launcherExtras.MarshalParcel(_data); _err != nil {
+				if _err := launcherExtras.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 4:
 				_data.WriteInt32(1)
-				if _err := dialogInfo.MarshalParcel(_data); _err != nil {
+				if _err := dialogInfo.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 5:
@@ -5077,6 +5273,7 @@ func (p *PackageManagerProxy) SetPackagesSuspendedAsUser(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -5155,6 +5352,7 @@ func (p *PackageManagerProxy) GetUnsuspendablePackagesForUser(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -5206,6 +5404,7 @@ func (p *PackageManagerProxy) IsPackageSuspendedForUser(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -5257,6 +5456,7 @@ func (p *PackageManagerProxy) IsPackageQuarantinedForUser(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -5308,6 +5508,7 @@ func (p *PackageManagerProxy) IsPackageStoppedForUser(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -5364,6 +5565,7 @@ func (p *PackageManagerProxy) GetSuspendedPackageAppExtras(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -5415,6 +5617,7 @@ func (p *PackageManagerProxy) GetSuspendingPackage(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -5461,6 +5664,7 @@ func (p *PackageManagerProxy) GetPreferredActivityBackup(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -5553,6 +5757,7 @@ func (p *PackageManagerProxy) GetDefaultAppsBackup(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -5645,6 +5850,7 @@ func (p *PackageManagerProxy) GetDomainVerificationBackup(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -5700,6 +5906,10 @@ func (p *PackageManagerProxy) GetHomeActivities(
 ) (content.ComponentName, error) {
 	var _result content.ComponentName
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPackageManager)
 
@@ -5713,9 +5923,24 @@ func (p *PackageManagerProxy) GetHomeActivities(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
+	}
+
+	_nullIndicator, _err := _reply.ReadInt32()
+	if _err != nil {
+		return _result, _err
+	}
+	if _nullIndicator != 0 {
+		if _err = _result.UnmarshalParcel(_reply); _err != nil {
+			return _result, _err
+		}
 	}
 	_outCount0, _err := _reply.ReadInt32()
 	if _err != nil {
@@ -5736,15 +5961,6 @@ func (p *PackageManagerProxy) GetHomeActivities(
 		}
 	}
 
-	_nullIndicator, _err := _reply.ReadInt32()
-	if _err != nil {
-		return _result, _err
-	}
-	if _nullIndicator != 0 {
-		if _err = _result.UnmarshalParcel(_reply); _err != nil {
-			return _result, _err
-		}
-	}
 	return _result, nil
 }
 
@@ -5763,7 +5979,7 @@ func (p *PackageManagerProxy) SetHomeActivity(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := className.MarshalParcel(_data); _err != nil {
+		if _err := className.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(_identity.UserID)
@@ -5773,7 +5989,7 @@ func (p *PackageManagerProxy) SetHomeActivity(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := className.MarshalParcel(_data); _err != nil {
+				if _err := className.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -5819,7 +6035,7 @@ func (p *PackageManagerProxy) OverrideLabelAndIcon(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := componentName.MarshalParcel(_data); _err != nil {
+		if _err := componentName.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(nonLocalizedLabel)
@@ -5831,7 +6047,7 @@ func (p *PackageManagerProxy) OverrideLabelAndIcon(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := componentName.MarshalParcel(_data); _err != nil {
+				if _err := componentName.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -5877,7 +6093,7 @@ func (p *PackageManagerProxy) RestoreLabelAndIcon(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := componentName.MarshalParcel(_data); _err != nil {
+		if _err := componentName.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(_identity.UserID)
@@ -5887,7 +6103,7 @@ func (p *PackageManagerProxy) RestoreLabelAndIcon(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := componentName.MarshalParcel(_data); _err != nil {
+				if _err := componentName.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -5934,7 +6150,7 @@ func (p *PackageManagerProxy) SetComponentEnabledSetting(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := componentName.MarshalParcel(_data); _err != nil {
+		if _err := componentName.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(newState)
@@ -5947,7 +6163,7 @@ func (p *PackageManagerProxy) SetComponentEnabledSetting(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := componentName.MarshalParcel(_data); _err != nil {
+				if _err := componentName.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -6001,7 +6217,7 @@ func (p *PackageManagerProxy) SetComponentEnabledSettings(
 			_data.WriteInt32(int32(len(settings)))
 			for _, _item := range settings {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -6019,7 +6235,7 @@ func (p *PackageManagerProxy) SetComponentEnabledSettings(
 					_data.WriteInt32(int32(len(settings)))
 					for _, _item := range settings {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -6066,7 +6282,7 @@ func (p *PackageManagerProxy) GetComponentEnabledSetting(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := componentName.MarshalParcel(_data); _err != nil {
+		if _err := componentName.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(_identity.UserID)
@@ -6076,7 +6292,7 @@ func (p *PackageManagerProxy) GetComponentEnabledSetting(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := componentName.MarshalParcel(_data); _err != nil {
+				if _err := componentName.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -6104,6 +6320,7 @@ func (p *PackageManagerProxy) GetComponentEnabledSetting(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -6215,6 +6432,7 @@ func (p *PackageManagerProxy) GetApplicationEnabledSetting(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -6384,6 +6602,10 @@ func (p *PackageManagerProxy) FreeStorageAndNotify(
 	observer IPackageDataObserver,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPackageManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPackageManager, MethodIPackageManagerFreeStorageAndNotify)
@@ -6397,7 +6619,9 @@ func (p *PackageManagerProxy) FreeStorageAndNotify(
 		_data.WriteString16(volumeUuid)
 		_data.WriteInt64(freeStorageSize)
 		_data.WriteInt32(storageFlags)
-		binder.WriteBinderToParcel(ctx, _data, observer.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(observer), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -6409,7 +6633,9 @@ func (p *PackageManagerProxy) FreeStorageAndNotify(
 			case 2:
 				_data.WriteInt32(storageFlags)
 			case 3:
-				binder.WriteBinderToParcel(ctx, _data, observer.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(observer), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -6424,6 +6650,11 @@ func (p *PackageManagerProxy) FreeStorageAndNotify(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -6440,6 +6671,10 @@ func (p *PackageManagerProxy) FreeStorage(
 	pi content.IntentSender,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPackageManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPackageManager, MethodIPackageManagerFreeStorage)
@@ -6454,7 +6689,7 @@ func (p *PackageManagerProxy) FreeStorage(
 		_data.WriteInt64(freeStorageSize)
 		_data.WriteInt32(storageFlags)
 		_data.WriteInt32(1)
-		if _err := pi.MarshalParcel(_data); _err != nil {
+		if _err := pi.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -6469,7 +6704,7 @@ func (p *PackageManagerProxy) FreeStorage(
 				_data.WriteInt32(storageFlags)
 			case 3:
 				_data.WriteInt32(1)
-				if _err := pi.MarshalParcel(_data); _err != nil {
+				if _err := pi.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -6486,6 +6721,11 @@ func (p *PackageManagerProxy) FreeStorage(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -6500,6 +6740,10 @@ func (p *PackageManagerProxy) DeleteApplicationCacheFiles(
 	observer IPackageDataObserver,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPackageManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPackageManager, MethodIPackageManagerDeleteApplicationCacheFiles)
@@ -6509,7 +6753,9 @@ func (p *PackageManagerProxy) DeleteApplicationCacheFiles(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
-		binder.WriteBinderToParcel(ctx, _data, observer.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(observer), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -6517,7 +6763,9 @@ func (p *PackageManagerProxy) DeleteApplicationCacheFiles(
 			case 0:
 				_data.WriteString16(packageName)
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, observer.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(observer), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -6532,6 +6780,11 @@ func (p *PackageManagerProxy) DeleteApplicationCacheFiles(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -6547,6 +6800,10 @@ func (p *PackageManagerProxy) DeleteApplicationCacheFilesAsUser(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPackageManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPackageManager, MethodIPackageManagerDeleteApplicationCacheFilesAsUser)
@@ -6558,7 +6815,9 @@ func (p *PackageManagerProxy) DeleteApplicationCacheFilesAsUser(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(_identity.UserID)
-		binder.WriteBinderToParcel(ctx, _data, observer.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(observer), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -6568,7 +6827,9 @@ func (p *PackageManagerProxy) DeleteApplicationCacheFilesAsUser(
 			case 1:
 				_data.WriteInt32(_identity.UserID)
 			case 2:
-				binder.WriteBinderToParcel(ctx, _data, observer.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(observer), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -6583,6 +6844,11 @@ func (p *PackageManagerProxy) DeleteApplicationCacheFilesAsUser(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -6598,6 +6864,10 @@ func (p *PackageManagerProxy) ClearApplicationUserData(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPackageManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPackageManager, MethodIPackageManagerClearApplicationUserData)
@@ -6608,7 +6878,9 @@ func (p *PackageManagerProxy) ClearApplicationUserData(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
-		binder.WriteBinderToParcel(ctx, _data, observer.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(observer), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
@@ -6617,7 +6889,9 @@ func (p *PackageManagerProxy) ClearApplicationUserData(
 			case 0:
 				_data.WriteString16(packageName)
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, observer.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(observer), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 2:
 				_data.WriteInt32(_identity.UserID)
 			}
@@ -6634,6 +6908,11 @@ func (p *PackageManagerProxy) ClearApplicationUserData(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -6690,6 +6969,10 @@ func (p *PackageManagerProxy) GetPackageSizeInfo(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPackageManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPackageManager, MethodIPackageManagerGetPackageSizeInfo)
@@ -6701,7 +6984,9 @@ func (p *PackageManagerProxy) GetPackageSizeInfo(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(_identity.UserID)
-		binder.WriteBinderToParcel(ctx, _data, observer.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(observer), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -6711,7 +6996,9 @@ func (p *PackageManagerProxy) GetPackageSizeInfo(
 			case 1:
 				_data.WriteInt32(_identity.UserID)
 			case 2:
-				binder.WriteBinderToParcel(ctx, _data, observer.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(observer), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -6726,6 +7013,11 @@ func (p *PackageManagerProxy) GetPackageSizeInfo(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -6774,6 +7066,7 @@ func (p *PackageManagerProxy) GetSystemSharedLibraryNames(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -6820,6 +7113,7 @@ func (p *PackageManagerProxy) GetSystemSharedLibraryNamesAndPaths(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -6855,6 +7149,7 @@ func (p *PackageManagerProxy) GetSystemAvailableFeatures(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -6906,6 +7201,7 @@ func (p *PackageManagerProxy) HasSystemFeature(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -6949,6 +7245,7 @@ func (p *PackageManagerProxy) GetInitialNonStoppedSystemPackages(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -7004,6 +7301,7 @@ func (p *PackageManagerProxy) IsSafeMode(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -7034,6 +7332,7 @@ func (p *PackageManagerProxy) HasSystemUidErrors(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -7140,6 +7439,10 @@ func (p *PackageManagerProxy) RegisterDexModule(
 	callback IDexModuleRegisterCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPackageManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPackageManager, MethodIPackageManagerRegisterDexModule)
@@ -7153,7 +7456,9 @@ func (p *PackageManagerProxy) RegisterDexModule(
 		_data.WriteString16(packageName)
 		_data.WriteString16(dexModulePath)
 		_data.WriteBool(isSharedModule)
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -7165,7 +7470,9 @@ func (p *PackageManagerProxy) RegisterDexModule(
 			case 2:
 				_data.WriteBool(isSharedModule)
 			case 3:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -7247,6 +7554,7 @@ func (p *PackageManagerProxy) PerformDexOptMode(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -7303,6 +7611,7 @@ func (p *PackageManagerProxy) PerformDexOptSecondary(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -7349,6 +7658,7 @@ func (p *PackageManagerProxy) GetMoveStatus(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -7357,6 +7667,10 @@ func (p *PackageManagerProxy) RegisterMoveCallback(
 	callback IPackageMoveObserver,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPackageManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPackageManager, MethodIPackageManagerRegisterMoveCallback)
@@ -7364,13 +7678,17 @@ func (p *PackageManagerProxy) RegisterMoveCallback(
 		"Landroid/content/pm/IPackageMoveObserver;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -7385,6 +7703,11 @@ func (p *PackageManagerProxy) RegisterMoveCallback(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -7398,6 +7721,10 @@ func (p *PackageManagerProxy) UnregisterMoveCallback(
 	callback IPackageMoveObserver,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPackageManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPackageManager, MethodIPackageManagerUnregisterMoveCallback)
@@ -7405,13 +7732,17 @@ func (p *PackageManagerProxy) UnregisterMoveCallback(
 		"Landroid/content/pm/IPackageMoveObserver;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -7426,6 +7757,11 @@ func (p *PackageManagerProxy) UnregisterMoveCallback(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -7482,6 +7818,7 @@ func (p *PackageManagerProxy) MovePackage(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -7528,6 +7865,7 @@ func (p *PackageManagerProxy) MovePrimaryStorage(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -7574,6 +7912,7 @@ func (p *PackageManagerProxy) SetInstallLocation(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -7604,6 +7943,7 @@ func (p *PackageManagerProxy) GetInstallLocation(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -7684,6 +8024,7 @@ func (p *PackageManagerProxy) InstallExistingPackageAsUser(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -7897,6 +8238,7 @@ func (p *PackageManagerProxy) GetIntentVerificationStatus(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -7953,6 +8295,7 @@ func (p *PackageManagerProxy) UpdateIntentVerificationStatus(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -8004,6 +8347,7 @@ func (p *PackageManagerProxy) GetIntentFilterVerifications(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -8055,6 +8399,7 @@ func (p *PackageManagerProxy) GetAllIntentFilters(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -8090,6 +8435,7 @@ func (p *PackageManagerProxy) GetVerifierDeviceIdentity(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -8120,6 +8466,7 @@ func (p *PackageManagerProxy) IsFirstBoot(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -8150,6 +8497,7 @@ func (p *PackageManagerProxy) IsDeviceUpgrading(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -8180,6 +8528,7 @@ func (p *PackageManagerProxy) IsStorageLow(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -8236,6 +8585,7 @@ func (p *PackageManagerProxy) SetApplicationHiddenSettingAsUser(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -8287,6 +8637,7 @@ func (p *PackageManagerProxy) GetApplicationHiddenSettingAsUser(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -8389,6 +8740,7 @@ func (p *PackageManagerProxy) SetSystemAppInstallState(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -8397,6 +8749,10 @@ func (p *PackageManagerProxy) GetPackageInstaller(
 ) (IPackageInstaller, error) {
 	var _result IPackageInstaller
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPackageManager)
 
@@ -8410,16 +8766,24 @@ func (p *PackageManagerProxy) GetPackageInstaller(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
 
-	_handle, _err := _reply.ReadStrongBinder()
+	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
 		return _result, _err
 	}
-	_result = NewPackageInstallerProxy(binder.NewProxyBinder(p.Remote.Transport(), p.Remote.Identity(), _handle))
+	if _binder != nil {
+		_result = NewPackageInstallerProxy(_binder)
+	}
+
 	return _result, nil
 }
 
@@ -8476,6 +8840,7 @@ func (p *PackageManagerProxy) SetBlockUninstallForUser(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -8527,6 +8892,7 @@ func (p *PackageManagerProxy) GetBlockUninstallForUser(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -8537,6 +8903,10 @@ func (p *PackageManagerProxy) GetKeySetByAlias(
 ) (KeySet, error) {
 	var _result KeySet
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPackageManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPackageManager, MethodIPackageManagerGetKeySetByAlias)
@@ -8569,6 +8939,11 @@ func (p *PackageManagerProxy) GetKeySetByAlias(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -8583,6 +8958,7 @@ func (p *PackageManagerProxy) GetKeySetByAlias(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -8592,6 +8968,10 @@ func (p *PackageManagerProxy) GetSigningKeySet(
 ) (KeySet, error) {
 	var _result KeySet
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPackageManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPackageManager, MethodIPackageManagerGetSigningKeySet)
@@ -8620,6 +9000,11 @@ func (p *PackageManagerProxy) GetSigningKeySet(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -8634,6 +9019,7 @@ func (p *PackageManagerProxy) GetSigningKeySet(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -8644,6 +9030,10 @@ func (p *PackageManagerProxy) IsPackageSignedByKeySet(
 ) (bool, error) {
 	var _result bool
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPackageManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPackageManager, MethodIPackageManagerIsPackageSignedByKeySet)
@@ -8654,7 +9044,7 @@ func (p *PackageManagerProxy) IsPackageSignedByKeySet(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(1)
-		if _err := ks.MarshalParcel(_data); _err != nil {
+		if _err := ks.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -8665,7 +9055,7 @@ func (p *PackageManagerProxy) IsPackageSignedByKeySet(
 				_data.WriteString16(packageName)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := ks.MarshalParcel(_data); _err != nil {
+				if _err := ks.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -8682,6 +9072,11 @@ func (p *PackageManagerProxy) IsPackageSignedByKeySet(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -8691,6 +9086,7 @@ func (p *PackageManagerProxy) IsPackageSignedByKeySet(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -8701,6 +9097,10 @@ func (p *PackageManagerProxy) IsPackageSignedByKeySetExactly(
 ) (bool, error) {
 	var _result bool
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPackageManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPackageManager, MethodIPackageManagerIsPackageSignedByKeySetExactly)
@@ -8711,7 +9111,7 @@ func (p *PackageManagerProxy) IsPackageSignedByKeySetExactly(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(1)
-		if _err := ks.MarshalParcel(_data); _err != nil {
+		if _err := ks.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -8722,7 +9122,7 @@ func (p *PackageManagerProxy) IsPackageSignedByKeySetExactly(
 				_data.WriteString16(packageName)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := ks.MarshalParcel(_data); _err != nil {
+				if _err := ks.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -8739,6 +9139,11 @@ func (p *PackageManagerProxy) IsPackageSignedByKeySetExactly(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -8748,6 +9153,7 @@ func (p *PackageManagerProxy) IsPackageSignedByKeySetExactly(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -8778,6 +9184,7 @@ func (p *PackageManagerProxy) GetPermissionControllerPackageName(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -8808,6 +9215,7 @@ func (p *PackageManagerProxy) GetSdkSandboxPackageName(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -8859,6 +9267,7 @@ func (p *PackageManagerProxy) GetInstantApps(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -8910,6 +9319,7 @@ func (p *PackageManagerProxy) GetInstantAppCookie(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -8966,6 +9376,7 @@ func (p *PackageManagerProxy) SetInstantAppCookie(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -9022,6 +9433,7 @@ func (p *PackageManagerProxy) GetInstantAppIcon(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -9073,6 +9485,7 @@ func (p *PackageManagerProxy) IsInstantApp(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -9124,6 +9537,7 @@ func (p *PackageManagerProxy) SetRequiredForSystemUser(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -9200,6 +9614,7 @@ func (p *PackageManagerProxy) GetServicesSystemSharedLibraryPackageName(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -9230,6 +9645,7 @@ func (p *PackageManagerProxy) GetSharedSystemSharedLibraryPackageName(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -9286,6 +9702,7 @@ func (p *PackageManagerProxy) GetChangedPackages(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -9332,6 +9749,7 @@ func (p *PackageManagerProxy) IsPackageDeviceAdminOnAnyUser(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -9383,6 +9801,7 @@ func (p *PackageManagerProxy) GetInstallReason(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -9444,6 +9863,7 @@ func (p *PackageManagerProxy) GetSharedLibraries(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -9505,6 +9925,7 @@ func (p *PackageManagerProxy) GetDeclaredSharedLibraries(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -9556,6 +9977,7 @@ func (p *PackageManagerProxy) CanRequestPackageInstalls(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -9616,6 +10038,7 @@ func (p *PackageManagerProxy) GetInstantAppResolverComponent(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -9651,6 +10074,7 @@ func (p *PackageManagerProxy) GetInstantAppResolverSettingsComponent(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -9686,6 +10110,7 @@ func (p *PackageManagerProxy) GetInstantAppInstallerComponent(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -9737,6 +10162,7 @@ func (p *PackageManagerProxy) GetInstantAppAndroidId(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -9745,6 +10171,10 @@ func (p *PackageManagerProxy) GetArtManager(
 ) (dex.IArtManager, error) {
 	var _result dex.IArtManager
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPackageManager)
 
@@ -9758,16 +10188,24 @@ func (p *PackageManagerProxy) GetArtManager(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
 
-	_handle, _err := _reply.ReadStrongBinder()
+	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
 		return _result, _err
 	}
-	_result = dex.NewArtManagerProxy(binder.NewProxyBinder(p.Remote.Transport(), p.Remote.Identity(), _handle))
+	if _binder != nil {
+		_result = dex.NewArtManagerProxy(_binder)
+	}
+
 	return _result, nil
 }
 
@@ -9778,6 +10216,10 @@ func (p *PackageManagerProxy) SetHarmfulAppWarning(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPackageManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPackageManager, MethodIPackageManagerSetHarmfulAppWarning)
@@ -9814,6 +10256,11 @@ func (p *PackageManagerProxy) SetHarmfulAppWarning(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -9829,6 +10276,10 @@ func (p *PackageManagerProxy) GetHarmfulAppWarning(
 	var _result string
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPackageManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPackageManager, MethodIPackageManagerGetHarmfulAppWarning)
@@ -9861,6 +10312,11 @@ func (p *PackageManagerProxy) GetHarmfulAppWarning(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -9870,6 +10326,7 @@ func (p *PackageManagerProxy) GetHarmfulAppWarning(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -9926,6 +10383,7 @@ func (p *PackageManagerProxy) HasSigningCertificate(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -9982,6 +10440,7 @@ func (p *PackageManagerProxy) HasUidSigningCertificate(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -10012,6 +10471,7 @@ func (p *PackageManagerProxy) GetDefaultTextClassifierPackageName(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -10042,6 +10502,7 @@ func (p *PackageManagerProxy) GetSystemTextClassifierPackageName(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -10072,6 +10533,7 @@ func (p *PackageManagerProxy) GetAttentionServicePackageName(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -10102,6 +10564,7 @@ func (p *PackageManagerProxy) GetRotationResolverPackageName(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -10132,6 +10595,7 @@ func (p *PackageManagerProxy) GetWellbeingPackageName(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -10162,6 +10626,7 @@ func (p *PackageManagerProxy) GetAppPredictionServicePackageName(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -10192,6 +10657,7 @@ func (p *PackageManagerProxy) GetSystemCaptionsServicePackageName(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -10222,6 +10688,7 @@ func (p *PackageManagerProxy) GetSetupWizardPackageName(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -10252,6 +10719,7 @@ func (p *PackageManagerProxy) GetIncidentReportApproverPackageName(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -10303,6 +10771,7 @@ func (p *PackageManagerProxy) IsPackageStateProtected(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -10392,6 +10861,7 @@ func (p *PackageManagerProxy) GetInstalledModules(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -10448,6 +10918,7 @@ func (p *PackageManagerProxy) GetModuleInfo(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -10494,6 +10965,7 @@ func (p *PackageManagerProxy) GetRuntimePermissionsVersion(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -10609,6 +11081,10 @@ func (p *PackageManagerProxy) RequestPackageChecksums(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPackageManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPackageManager, MethodIPackageManagerRequestPackageChecksums)
@@ -10631,7 +11107,9 @@ func (p *PackageManagerProxy) RequestPackageChecksums(
 		} else {
 			_data.WriteInt32(int32(len(trustedInstallers)))
 		}
-		binder.WriteBinderToParcel(ctx, _data, onChecksumsReadyListener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(onChecksumsReadyListener), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
@@ -10652,7 +11130,9 @@ func (p *PackageManagerProxy) RequestPackageChecksums(
 					_data.WriteInt32(int32(len(trustedInstallers)))
 				}
 			case 5:
-				binder.WriteBinderToParcel(ctx, _data, onChecksumsReadyListener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(onChecksumsReadyListener), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 6:
 				_data.WriteInt32(_identity.UserID)
 			}
@@ -10669,6 +11149,11 @@ func (p *PackageManagerProxy) RequestPackageChecksums(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -10685,6 +11170,10 @@ func (p *PackageManagerProxy) GetLaunchIntentSenderForPackage(
 	var _result content.IntentSender
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPackageManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPackageManager, MethodIPackageManagerGetLaunchIntentSenderForPackage)
@@ -10725,6 +11214,11 @@ func (p *PackageManagerProxy) GetLaunchIntentSenderForPackage(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -10739,6 +11233,7 @@ func (p *PackageManagerProxy) GetLaunchIntentSenderForPackage(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -10803,6 +11298,7 @@ func (p *PackageManagerProxy) GetAppOpPermissionPackages(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -10813,6 +11309,10 @@ func (p *PackageManagerProxy) GetPermissionGroupInfo(
 ) (PermissionGroupInfo, error) {
 	var _result PermissionGroupInfo
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPackageManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPackageManager, MethodIPackageManagerGetPermissionGroupInfo)
@@ -10845,6 +11345,11 @@ func (p *PackageManagerProxy) GetPermissionGroupInfo(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -10859,6 +11364,7 @@ func (p *PackageManagerProxy) GetPermissionGroupInfo(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -10868,6 +11374,10 @@ func (p *PackageManagerProxy) AddPermission(
 ) (bool, error) {
 	var _result bool
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPackageManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPackageManager, MethodIPackageManagerAddPermission)
@@ -10876,7 +11386,7 @@ func (p *PackageManagerProxy) AddPermission(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := info.MarshalParcel(_data); _err != nil {
+		if _err := info.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -10885,7 +11395,7 @@ func (p *PackageManagerProxy) AddPermission(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := info.MarshalParcel(_data); _err != nil {
+				if _err := info.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -10902,6 +11412,11 @@ func (p *PackageManagerProxy) AddPermission(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -10911,6 +11426,7 @@ func (p *PackageManagerProxy) AddPermission(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -10920,6 +11436,10 @@ func (p *PackageManagerProxy) AddPermissionAsync(
 ) (bool, error) {
 	var _result bool
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPackageManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPackageManager, MethodIPackageManagerAddPermissionAsync)
@@ -10928,7 +11448,7 @@ func (p *PackageManagerProxy) AddPermissionAsync(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := info.MarshalParcel(_data); _err != nil {
+		if _err := info.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -10937,7 +11457,7 @@ func (p *PackageManagerProxy) AddPermissionAsync(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := info.MarshalParcel(_data); _err != nil {
+				if _err := info.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -10954,6 +11474,11 @@ func (p *PackageManagerProxy) AddPermissionAsync(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -10963,6 +11488,7 @@ func (p *PackageManagerProxy) AddPermissionAsync(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -11060,6 +11586,7 @@ func (p *PackageManagerProxy) CheckPermission(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -11162,6 +11689,7 @@ func (p *PackageManagerProxy) CheckUidPermission(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -11278,6 +11806,7 @@ func (p *PackageManagerProxy) GetSplashScreenTheme(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -11380,6 +11909,7 @@ func (p *PackageManagerProxy) GetUserMinAspectRatio(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -11495,6 +12025,7 @@ func (p *PackageManagerProxy) GetMimeGroup(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -11541,6 +12072,7 @@ func (p *PackageManagerProxy) IsAutoRevokeWhitelisted(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -11641,6 +12173,10 @@ func (p *PackageManagerProxy) GetHoldLockToken(
 ) (binder.IBinder, error) {
 	var _result binder.IBinder
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPackageManager)
 
@@ -11654,16 +12190,22 @@ func (p *PackageManagerProxy) GetHoldLockToken(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
 
-	_handle, _err := _reply.ReadStrongBinder()
+	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
 		return _result, _err
 	}
-	_result = binder.NewProxyBinder(p.Remote.Transport(), p.Remote.Identity(), _handle)
+	_result = _binder
+
 	return _result, nil
 }
 
@@ -11673,6 +12215,10 @@ func (p *PackageManagerProxy) HoldLock(
 	durationMs int32,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPackageManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPackageManager, MethodIPackageManagerHoldLock)
@@ -11681,14 +12227,18 @@ func (p *PackageManagerProxy) HoldLock(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(durationMs)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(durationMs)
 			}
@@ -11705,6 +12255,11 @@ func (p *PackageManagerProxy) HoldLock(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -11776,6 +12331,7 @@ func (p *PackageManagerProxy) GetPropertyAsUser(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -11832,6 +12388,7 @@ func (p *PackageManagerProxy) QueryProperty(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -11970,6 +12527,7 @@ func (p *PackageManagerProxy) CanPackageQuery(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -12021,6 +12579,7 @@ func (p *PackageManagerProxy) WaitForHandler(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -12030,6 +12589,10 @@ func (p *PackageManagerProxy) RegisterPackageMonitorCallback(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPackageManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPackageManager, MethodIPackageManagerRegisterPackageMonitorCallback)
@@ -12038,14 +12601,18 @@ func (p *PackageManagerProxy) RegisterPackageMonitorCallback(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(_identity.UserID)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(_identity.UserID)
 			}
@@ -12062,6 +12629,11 @@ func (p *PackageManagerProxy) RegisterPackageMonitorCallback(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -12075,6 +12647,10 @@ func (p *PackageManagerProxy) UnregisterPackageMonitorCallback(
 	callback os.IRemoteCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIPackageManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIPackageManager, MethodIPackageManagerUnregisterPackageMonitorCallback)
@@ -12082,13 +12658,17 @@ func (p *PackageManagerProxy) UnregisterPackageMonitorCallback(
 		"Landroid/os/IRemoteCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -12103,6 +12683,11 @@ func (p *PackageManagerProxy) UnregisterPackageMonitorCallback(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -12164,6 +12749,7 @@ func (p *PackageManagerProxy) GetArchivedPackage(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -12186,7 +12772,7 @@ func (p *PackageManagerProxy) GetArchivedAppIcon(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(1)
-		if _err := user.MarshalParcel(_data); _err != nil {
+		if _err := user.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(callingPackageName)
@@ -12198,7 +12784,7 @@ func (p *PackageManagerProxy) GetArchivedAppIcon(
 				_data.WriteString16(packageName)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := user.MarshalParcel(_data); _err != nil {
+				if _err := user.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 2:
@@ -12231,6 +12817,7 @@ func (p *PackageManagerProxy) GetArchivedAppIcon(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -12251,7 +12838,7 @@ func (p *PackageManagerProxy) IsAppArchivable(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(1)
-		if _err := user.MarshalParcel(_data); _err != nil {
+		if _err := user.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -12262,7 +12849,7 @@ func (p *PackageManagerProxy) IsAppArchivable(
 				_data.WriteString16(packageName)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := user.MarshalParcel(_data); _err != nil {
+				if _err := user.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -12288,6 +12875,7 @@ func (p *PackageManagerProxy) IsAppArchivable(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -12339,6 +12927,7 @@ func (p *PackageManagerProxy) GetAppMetadataSource(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -12374,6 +12963,7 @@ func (p *PackageManagerProxy) GetDomainVerificationAgent(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -12453,7 +13043,7 @@ func (s *PackageManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -12485,7 +13075,7 @@ func (s *PackageManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -12630,7 +13220,7 @@ func (s *PackageManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -12676,7 +13266,7 @@ func (s *PackageManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -12714,12 +13304,23 @@ func (s *PackageManagerStub) OnTransaction(
 		}
 		_result, _err := s.Impl.ActivitySupportsIntentAsUser(ctx, _arg_className, _arg_intent, _arg_resolvedType)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteBool(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIPackageManagerGetReceiverInfo:
 		var _arg_className content.ComponentName
@@ -12749,7 +13350,7 @@ func (s *PackageManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -12781,7 +13382,7 @@ func (s *PackageManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -12813,7 +13414,7 @@ func (s *PackageManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -13040,15 +13641,26 @@ func (s *PackageManagerStub) OnTransaction(
 		}
 		_result, _err := s.Impl.ResolveIntent(ctx, _arg_intent, _arg_resolvedType, _arg_flags)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIPackageManagerFindPersistentPreferredActivity:
 		var _arg_intent content.Intent
@@ -13068,15 +13680,26 @@ func (s *PackageManagerStub) OnTransaction(
 		}
 		_result, _err := s.Impl.FindPersistentPreferredActivity(ctx, _arg_intent)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIPackageManagerCanForwardTo:
 		var _arg_intent content.Intent
@@ -13105,12 +13728,23 @@ func (s *PackageManagerStub) OnTransaction(
 		}
 		_result, _err := s.Impl.CanForwardTo(ctx, _arg_intent, _arg_resolvedType, _arg_sourceUserId, _arg_targetUserId)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteBool(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIPackageManagerQueryIntentActivities:
 		var _arg_intent content.Intent
@@ -13138,15 +13772,26 @@ func (s *PackageManagerStub) OnTransaction(
 		}
 		_result, _err := s.Impl.QueryIntentActivities(ctx, _arg_intent, _arg_resolvedType, _arg_flags)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIPackageManagerQueryIntentActivityOptions:
 		var _arg_caller content.ComponentName
@@ -13226,15 +13871,26 @@ func (s *PackageManagerStub) OnTransaction(
 		}
 		_result, _err := s.Impl.QueryIntentActivityOptions(ctx, _arg_caller, _arg_specifics, _arg_specificTypes, _arg_intent, _arg_resolvedType, _arg_flags)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIPackageManagerQueryIntentReceivers:
 		var _arg_intent content.Intent
@@ -13262,15 +13918,26 @@ func (s *PackageManagerStub) OnTransaction(
 		}
 		_result, _err := s.Impl.QueryIntentReceivers(ctx, _arg_intent, _arg_resolvedType, _arg_flags)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIPackageManagerResolveService:
 		var _arg_intent content.Intent
@@ -13298,15 +13965,26 @@ func (s *PackageManagerStub) OnTransaction(
 		}
 		_result, _err := s.Impl.ResolveService(ctx, _arg_intent, _arg_resolvedType, _arg_flags)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIPackageManagerQueryIntentServices:
 		var _arg_intent content.Intent
@@ -13334,15 +14012,26 @@ func (s *PackageManagerStub) OnTransaction(
 		}
 		_result, _err := s.Impl.QueryIntentServices(ctx, _arg_intent, _arg_resolvedType, _arg_flags)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIPackageManagerQueryIntentContentProviders:
 		var _arg_intent content.Intent
@@ -13370,15 +14059,26 @@ func (s *PackageManagerStub) OnTransaction(
 		}
 		_result, _err := s.Impl.QueryIntentContentProviders(ctx, _arg_intent, _arg_resolvedType, _arg_flags)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIPackageManagerGetInstalledPackages:
 		_arg_flags, _err := _data.ReadInt64()
@@ -13396,7 +14096,7 @@ func (s *PackageManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -13452,7 +14152,7 @@ func (s *PackageManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -13472,7 +14172,7 @@ func (s *PackageManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -13489,7 +14189,7 @@ func (s *PackageManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -13513,7 +14213,7 @@ func (s *PackageManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -13579,7 +14279,7 @@ func (s *PackageManagerStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_arg_outInfo)))
 			for _, _item := range _arg_outInfo {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -13610,7 +14310,7 @@ func (s *PackageManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -13642,7 +14342,7 @@ func (s *PackageManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -13666,7 +14366,7 @@ func (s *PackageManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -13749,11 +14449,13 @@ func (s *PackageManagerStub) OnTransaction(
 		}
 		var _arg_observer IPackageDeleteObserver
 		{
-			_observerHandle, _err := _data.ReadStrongBinder()
+			_observerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_observer = NewPackageDeleteObserverProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _observerHandle))
+			if _observerBinder != nil {
+				_arg_observer = NewPackageDeleteObserverProxy(_observerBinder)
+			}
 		}
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
@@ -13764,11 +14466,22 @@ func (s *PackageManagerStub) OnTransaction(
 		}
 		_err = s.Impl.DeletePackageAsUser(ctx, _arg_packageName, _arg_versionCode, _arg_observer, _arg_flags)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIPackageManagerDeletePackageVersioned:
 		var _arg_versionedPackage VersionedPackage
@@ -13785,11 +14498,13 @@ func (s *PackageManagerStub) OnTransaction(
 		}
 		var _arg_observer IPackageDeleteObserver2
 		{
-			_observerHandle, _err := _data.ReadStrongBinder()
+			_observerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_observer = NewPackageDeleteObserver2Proxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _observerHandle))
+			if _observerBinder != nil {
+				_arg_observer = NewPackageDeleteObserver2Proxy(_observerBinder)
+			}
 		}
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
@@ -13800,11 +14515,22 @@ func (s *PackageManagerStub) OnTransaction(
 		}
 		_err = s.Impl.DeletePackageVersioned(ctx, _arg_versionedPackage, _arg_observer, _arg_flags)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIPackageManagerDeleteExistingPackageAsUser:
 		var _arg_versionedPackage VersionedPackage
@@ -13821,22 +14547,35 @@ func (s *PackageManagerStub) OnTransaction(
 		}
 		var _arg_observer IPackageDeleteObserver2
 		{
-			_observerHandle, _err := _data.ReadStrongBinder()
+			_observerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_observer = NewPackageDeleteObserver2Proxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _observerHandle))
+			if _observerBinder != nil {
+				_arg_observer = NewPackageDeleteObserver2Proxy(_observerBinder)
+			}
 		}
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		_err := s.Impl.DeleteExistingPackageAsUser(ctx, _arg_versionedPackage, _arg_observer)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIPackageManagerGetInstallerPackageName:
 		_arg_packageName, _err := _data.ReadString16()
@@ -13868,7 +14607,7 @@ func (s *PackageManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -13907,15 +14646,26 @@ func (s *PackageManagerStub) OnTransaction(
 		}
 		_result, _err := s.Impl.GetLastChosenActivity(ctx, _arg_intent, _arg_resolvedType, _arg_flags)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIPackageManagerSetLastChosenActivity:
 		var _arg_intent content.Intent
@@ -13968,11 +14718,22 @@ func (s *PackageManagerStub) OnTransaction(
 		}
 		_err = s.Impl.SetLastChosenActivity(ctx, _arg_intent, _arg_resolvedType, _arg_flags, _arg_filter, _arg_match, _arg_activity)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIPackageManagerAddPreferredActivity:
 		var _arg_filter content.IntentFilter
@@ -14134,7 +14895,7 @@ func (s *PackageManagerStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_arg_outFilters)))
 			for _, _item := range _arg_outFilters {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -14145,7 +14906,7 @@ func (s *PackageManagerStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_arg_outActivities)))
 			for _, _item := range _arg_outActivities {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -14560,7 +15321,7 @@ func (s *PackageManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -14684,13 +15445,23 @@ func (s *PackageManagerStub) OnTransaction(
 		var _arg_outHomeCandidates []ResolveInfo
 		_result, _err := s.Impl.GetHomeActivities(ctx, _arg_outHomeCandidates)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		if _arg_outHomeCandidates == nil {
@@ -14699,11 +15470,12 @@ func (s *PackageManagerStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_arg_outHomeCandidates)))
 			for _, _item := range _arg_outHomeCandidates {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIPackageManagerSetHomeActivity:
 		var _arg_className content.ComponentName
@@ -15005,19 +15777,32 @@ func (s *PackageManagerStub) OnTransaction(
 		}
 		var _arg_observer IPackageDataObserver
 		{
-			_observerHandle, _err := _data.ReadStrongBinder()
+			_observerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_observer = NewPackageDataObserverProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _observerHandle))
+			if _observerBinder != nil {
+				_arg_observer = NewPackageDataObserverProxy(_observerBinder)
+			}
 		}
 		_err = s.Impl.FreeStorageAndNotify(ctx, _arg_volumeUuid, _arg_freeStorageSize, _arg_storageFlags, _arg_observer)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIPackageManagerFreeStorage:
 		_arg_volumeUuid, _err := _data.ReadString16()
@@ -15046,11 +15831,22 @@ func (s *PackageManagerStub) OnTransaction(
 		}
 		_err = s.Impl.FreeStorage(ctx, _arg_volumeUuid, _arg_freeStorageSize, _arg_storageFlags, _arg_pi)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIPackageManagerDeleteApplicationCacheFiles:
 		_arg_packageName, _err := _data.ReadString16()
@@ -15059,19 +15855,32 @@ func (s *PackageManagerStub) OnTransaction(
 		}
 		var _arg_observer IPackageDataObserver
 		{
-			_observerHandle, _err := _data.ReadStrongBinder()
+			_observerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_observer = NewPackageDataObserverProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _observerHandle))
+			if _observerBinder != nil {
+				_arg_observer = NewPackageDataObserverProxy(_observerBinder)
+			}
 		}
 		_err = s.Impl.DeleteApplicationCacheFiles(ctx, _arg_packageName, _arg_observer)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIPackageManagerDeleteApplicationCacheFilesAsUser:
 		_arg_packageName, _err := _data.ReadString16()
@@ -15083,19 +15892,32 @@ func (s *PackageManagerStub) OnTransaction(
 		}
 		var _arg_observer IPackageDataObserver
 		{
-			_observerHandle, _err := _data.ReadStrongBinder()
+			_observerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_observer = NewPackageDataObserverProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _observerHandle))
+			if _observerBinder != nil {
+				_arg_observer = NewPackageDataObserverProxy(_observerBinder)
+			}
 		}
 		_err = s.Impl.DeleteApplicationCacheFilesAsUser(ctx, _arg_packageName, _arg_observer)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIPackageManagerClearApplicationUserData:
 		_arg_packageName, _err := _data.ReadString16()
@@ -15104,22 +15926,35 @@ func (s *PackageManagerStub) OnTransaction(
 		}
 		var _arg_observer IPackageDataObserver
 		{
-			_observerHandle, _err := _data.ReadStrongBinder()
+			_observerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_observer = NewPackageDataObserverProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _observerHandle))
+			if _observerBinder != nil {
+				_arg_observer = NewPackageDataObserverProxy(_observerBinder)
+			}
 		}
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		_err = s.Impl.ClearApplicationUserData(ctx, _arg_packageName, _arg_observer)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIPackageManagerClearApplicationProfileData:
 		_arg_packageName, _err := _data.ReadString16()
@@ -15144,19 +15979,32 @@ func (s *PackageManagerStub) OnTransaction(
 		}
 		var _arg_observer IPackageStatsObserver
 		{
-			_observerHandle, _err := _data.ReadStrongBinder()
+			_observerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_observer = NewPackageStatsObserverProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _observerHandle))
+			if _observerBinder != nil {
+				_arg_observer = NewPackageStatsObserverProxy(_observerBinder)
+			}
 		}
 		_err = s.Impl.GetPackageSizeInfo(ctx, _arg_packageName, _arg_observer)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIPackageManagerGetSystemSharedLibraryNames:
 		_result, _err := s.Impl.GetSystemSharedLibraryNames(ctx)
@@ -15202,7 +16050,7 @@ func (s *PackageManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -15328,11 +16176,13 @@ func (s *PackageManagerStub) OnTransaction(
 		}
 		var _arg_callback IDexModuleRegisterCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewDexModuleRegisterCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewDexModuleRegisterCallbackProxy(_callbackBinder)
+			}
 		}
 		_err = s.Impl.RegisterDexModule(ctx, _arg_packageName, _arg_dexModulePath, _arg_isSharedModule, _arg_callback)
 		return nil, _err
@@ -15409,36 +16259,62 @@ func (s *PackageManagerStub) OnTransaction(
 	case TransactionIPackageManagerRegisterMoveCallback:
 		var _arg_callback IPackageMoveObserver
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewPackageMoveObserverProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewPackageMoveObserverProxy(_callbackBinder)
+			}
 		}
 		_err := s.Impl.RegisterMoveCallback(ctx, _arg_callback)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIPackageManagerUnregisterMoveCallback:
 		var _arg_callback IPackageMoveObserver
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewPackageMoveObserverProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewPackageMoveObserverProxy(_callbackBinder)
+			}
 		}
 		_err := s.Impl.UnregisterMoveCallback(ctx, _arg_callback)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIPackageManagerMovePackage:
 		_arg_packageName, _err := _data.ReadString16()
@@ -15665,7 +16541,7 @@ func (s *PackageManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -15682,7 +16558,7 @@ func (s *PackageManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -15695,7 +16571,7 @@ func (s *PackageManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -15808,12 +16684,25 @@ func (s *PackageManagerStub) OnTransaction(
 	case TransactionIPackageManagerGetPackageInstaller:
 		_result, _err := s.Impl.GetPackageInstaller(ctx)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		binder.WriteBinderToParcel(ctx, _reply, _result.AsBinder(), s.Transport)
+		if _err := binder.WriteBinderToParcel(ctx, _reply, binder.InterfaceBinder(_result), s.Transport); _err != nil {
+			return nil, _err
+		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIPackageManagerSetBlockUninstallForUser:
 		_arg_packageName, _err := _data.ReadString16()
@@ -15864,15 +16753,26 @@ func (s *PackageManagerStub) OnTransaction(
 		}
 		_result, _err := s.Impl.GetKeySetByAlias(ctx, _arg_packageName, _arg_alias)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIPackageManagerGetSigningKeySet:
 		_arg_packageName, _err := _data.ReadString16()
@@ -15881,15 +16781,26 @@ func (s *PackageManagerStub) OnTransaction(
 		}
 		_result, _err := s.Impl.GetSigningKeySet(ctx, _arg_packageName)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIPackageManagerIsPackageSignedByKeySet:
 		_arg_packageName, _err := _data.ReadString16()
@@ -15910,12 +16821,23 @@ func (s *PackageManagerStub) OnTransaction(
 		}
 		_result, _err := s.Impl.IsPackageSignedByKeySet(ctx, _arg_packageName, _arg_ks)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteBool(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIPackageManagerIsPackageSignedByKeySetExactly:
 		_arg_packageName, _err := _data.ReadString16()
@@ -15936,12 +16858,23 @@ func (s *PackageManagerStub) OnTransaction(
 		}
 		_result, _err := s.Impl.IsPackageSignedByKeySetExactly(ctx, _arg_packageName, _arg_ks)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteBool(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIPackageManagerGetPermissionControllerPackageName:
 		_result, _err := s.Impl.GetPermissionControllerPackageName(ctx)
@@ -15975,7 +16908,7 @@ func (s *PackageManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -16037,7 +16970,7 @@ func (s *PackageManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -16129,7 +17062,7 @@ func (s *PackageManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -16184,7 +17117,7 @@ func (s *PackageManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -16208,7 +17141,7 @@ func (s *PackageManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -16247,7 +17180,7 @@ func (s *PackageManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -16260,7 +17193,7 @@ func (s *PackageManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -16273,7 +17206,7 @@ func (s *PackageManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -16297,12 +17230,25 @@ func (s *PackageManagerStub) OnTransaction(
 	case TransactionIPackageManagerGetArtManager:
 		_result, _err := s.Impl.GetArtManager(ctx)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		binder.WriteBinderToParcel(ctx, _reply, _result.AsBinder(), s.Transport)
+		if _err := binder.WriteBinderToParcel(ctx, _reply, binder.InterfaceBinder(_result), s.Transport); _err != nil {
+			return nil, _err
+		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIPackageManagerSetHarmfulAppWarning:
 		_arg_packageName, _err := _data.ReadString16()
@@ -16318,11 +17264,22 @@ func (s *PackageManagerStub) OnTransaction(
 		}
 		_err = s.Impl.SetHarmfulAppWarning(ctx, _arg_packageName, _arg_warning)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIPackageManagerGetHarmfulAppWarning:
 		_arg_packageName, _err := _data.ReadString16()
@@ -16334,12 +17291,23 @@ func (s *PackageManagerStub) OnTransaction(
 		}
 		_result, _err := s.Impl.GetHarmfulAppWarning(ctx, _arg_packageName)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteString16(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIPackageManagerHasSigningCertificate:
 		_arg_packageName, _err := _data.ReadString16()
@@ -16527,7 +17495,7 @@ func (s *PackageManagerStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -16550,7 +17518,7 @@ func (s *PackageManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -16643,22 +17611,35 @@ func (s *PackageManagerStub) OnTransaction(
 		}
 		var _arg_onChecksumsReadyListener IOnChecksumsReadyListener
 		{
-			_onChecksumsReadyListenerHandle, _err := _data.ReadStrongBinder()
+			_onChecksumsReadyListenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_onChecksumsReadyListener = NewOnChecksumsReadyListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _onChecksumsReadyListenerHandle))
+			if _onChecksumsReadyListenerBinder != nil {
+				_arg_onChecksumsReadyListener = NewOnChecksumsReadyListenerProxy(_onChecksumsReadyListenerBinder)
+			}
 		}
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		_err = s.Impl.RequestPackageChecksums(ctx, _arg_packageName, _arg_includeSplits, _arg_optional, _arg_required, _arg_trustedInstallers, _arg_onChecksumsReadyListener)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIPackageManagerGetLaunchIntentSenderForPackage:
 		_arg_packageName, _err := _data.ReadString16()
@@ -16677,15 +17658,26 @@ func (s *PackageManagerStub) OnTransaction(
 		}
 		_result, _err := s.Impl.GetLaunchIntentSenderForPackage(ctx, _arg_packageName, _arg_featureId)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIPackageManagerGetAppOpPermissionPackages:
 		_arg_permissionName, _err := _data.ReadString16()
@@ -16722,15 +17714,26 @@ func (s *PackageManagerStub) OnTransaction(
 		}
 		_result, _err := s.Impl.GetPermissionGroupInfo(ctx, _arg_name, _arg_flags)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIPackageManagerAddPermission:
 		var _arg_info PermissionInfo
@@ -16747,12 +17750,23 @@ func (s *PackageManagerStub) OnTransaction(
 		}
 		_result, _err := s.Impl.AddPermission(ctx, _arg_info)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteBool(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIPackageManagerAddPermissionAsync:
 		var _arg_info PermissionInfo
@@ -16769,12 +17783,23 @@ func (s *PackageManagerStub) OnTransaction(
 		}
 		_result, _err := s.Impl.AddPermissionAsync(ctx, _arg_info)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteBool(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIPackageManagerRemovePermission:
 		_arg_name, _err := _data.ReadString16()
@@ -17034,21 +18059,34 @@ func (s *PackageManagerStub) OnTransaction(
 	case TransactionIPackageManagerGetHoldLockToken:
 		_result, _err := s.Impl.GetHoldLockToken(ctx)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		binder.WriteBinderToParcel(ctx, _reply, _result, s.Transport)
+		if _err := binder.WriteBinderToParcel(ctx, _reply, _result, s.Transport); _err != nil {
+			return nil, _err
+		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIPackageManagerHoldLock:
 		var _arg_token binder.IBinder
 		{
-			_tokenHandle, _err := _data.ReadStrongBinder()
+			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_token = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _tokenHandle)
+			_arg_token = _tokenBinder
 		}
 		_arg_durationMs, _err := _data.ReadInt32()
 		if _err != nil {
@@ -17056,11 +18094,22 @@ func (s *PackageManagerStub) OnTransaction(
 		}
 		_err = s.Impl.HoldLock(ctx, _arg_token, _arg_durationMs)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIPackageManagerGetPropertyAsUser:
 		_arg_propertyName, _err := _data.ReadString16()
@@ -17086,7 +18135,7 @@ func (s *PackageManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -17107,7 +18156,7 @@ func (s *PackageManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -17203,39 +18252,65 @@ func (s *PackageManagerStub) OnTransaction(
 	case TransactionIPackageManagerRegisterPackageMonitorCallback:
 		var _arg_callback os.IRemoteCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = os.NewRemoteCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = os.NewRemoteCallbackProxy(_callbackBinder)
+			}
 		}
 		if _, _err := _data.ReadInt32(); _err != nil {
 			return nil, _err
 		}
 		_err := s.Impl.RegisterPackageMonitorCallback(ctx, _arg_callback)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIPackageManagerUnregisterPackageMonitorCallback:
 		var _arg_callback os.IRemoteCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = os.NewRemoteCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = os.NewRemoteCallbackProxy(_callbackBinder)
+			}
 		}
 		_err := s.Impl.UnregisterPackageMonitorCallback(ctx, _arg_callback)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIPackageManagerGetArchivedPackage:
 		_arg_packageName, _err := _data.ReadString16()
@@ -17253,7 +18328,7 @@ func (s *PackageManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -17286,7 +18361,7 @@ func (s *PackageManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -17342,7 +18417,7 @@ func (s *PackageManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil

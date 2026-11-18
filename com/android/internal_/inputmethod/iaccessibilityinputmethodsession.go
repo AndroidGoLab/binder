@@ -146,6 +146,10 @@ func (p *AccessibilityInputMethodSessionProxy) InvalidateInput(
 	sessionId int32,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIAccessibilityInputMethodSession)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIAccessibilityInputMethodSession, MethodIAccessibilityInputMethodSessionInvalidateInput)
@@ -156,10 +160,12 @@ func (p *AccessibilityInputMethodSessionProxy) InvalidateInput(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := editorInfo.MarshalParcel(_data); _err != nil {
+		if _err := editorInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		binder.WriteBinderToParcel(ctx, _data, connection.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(connection), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(sessionId)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
@@ -167,11 +173,13 @@ func (p *AccessibilityInputMethodSessionProxy) InvalidateInput(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := editorInfo.MarshalParcel(_data); _err != nil {
+				if _err := editorInfo.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, connection.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(connection), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 2:
 				_data.WriteInt32(sessionId)
 			}
@@ -258,11 +266,13 @@ func (s *AccessibilityInputMethodSessionStub) OnTransaction(
 		}
 		var _arg_connection IRemoteAccessibilityInputConnection
 		{
-			_connectionHandle, _err := _data.ReadStrongBinder()
+			_connectionBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_connection = NewRemoteAccessibilityInputConnectionProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _connectionHandle))
+			if _connectionBinder != nil {
+				_arg_connection = NewRemoteAccessibilityInputConnectionProxy(_connectionBinder)
+			}
 		}
 		_arg_sessionId, _err := _data.ReadInt32()
 		if _err != nil {

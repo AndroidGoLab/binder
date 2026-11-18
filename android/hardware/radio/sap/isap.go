@@ -249,6 +249,10 @@ func (p *SapProxy) SetCallback(
 	sapCallback ISapCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISap)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISap, MethodISapSetCallback)
@@ -256,13 +260,17 @@ func (p *SapProxy) SetCallback(
 		"Landroid/hardware/radio/sap/ISapCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, sapCallback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(sapCallback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, sapCallback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(sapCallback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -459,11 +467,13 @@ func (s *SapStub) OnTransaction(
 	case TransactionISapSetCallback:
 		var _arg_sapCallback ISapCallback
 		{
-			_sapCallbackHandle, _err := _data.ReadStrongBinder()
+			_sapCallbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_sapCallback = NewSapCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _sapCallbackHandle))
+			if _sapCallbackBinder != nil {
+				_arg_sapCallback = NewSapCallbackProxy(_sapCallbackBinder)
+			}
 		}
 		_err := s.Impl.SetCallback(ctx, _arg_sapCallback)
 		return nil, _err

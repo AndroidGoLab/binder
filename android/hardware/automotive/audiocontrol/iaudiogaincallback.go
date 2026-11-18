@@ -68,7 +68,7 @@ func (p *AudioGainCallbackProxy) OnAudioDeviceGainsChanged(
 			_data.WriteInt32(int32(len(gains)))
 			for _, _item := range gains {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -93,7 +93,7 @@ func (p *AudioGainCallbackProxy) OnAudioDeviceGainsChanged(
 					_data.WriteInt32(int32(len(gains)))
 					for _, _item := range gains {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}

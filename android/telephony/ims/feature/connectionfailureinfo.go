@@ -1,6 +1,7 @@
 package feature
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,6 +16,7 @@ type ConnectionFailureInfo struct {
 var _ parcel.Parcelable = (*ConnectionFailureInfo)(nil)
 
 func (s *ConnectionFailureInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.Reason)

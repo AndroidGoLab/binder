@@ -13,15 +13,25 @@ interfaces:
             - name: selfUpdate
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: uri
               type:
                 name: Uri
+                binding:
+                    canonical: android.net.Uri
+                    package: android.net
+                    type: Uri
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - UnsupportedAppUsage
         - name: onChangeEtc
@@ -31,19 +41,31 @@ interfaces:
             - name: selfUpdate
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: uri
               type:
                 name: Uri
+                binding:
+                    canonical: android.net.Uri
+                    package: android.net
+                    type: Uri
                 is_array: true
               direction: in
             - name: flags
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
 parcelables:
     - name: CursorWindow
       java_wire_format:

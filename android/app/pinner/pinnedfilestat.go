@@ -1,6 +1,7 @@
 package pinner
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,6 +16,7 @@ type PinnedFileStat struct {
 var _ parcel.Parcelable = (*PinnedFileStat)(nil)
 
 func (s *PinnedFileStat) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteString(s.Filename)

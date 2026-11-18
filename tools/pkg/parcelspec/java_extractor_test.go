@@ -7,6 +7,28 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
+// TestExtractSpecsWithNotes ties diagnostics to the layout that produced them.
+//
+// Example: an opaque write in Foo does not disqualify Bar in the same source.
+func TestExtractSpecsWithNotes(t *testing.T) {
+	t.Parallel()
+	layouts := NewJavaExtractor().ExtractSpecsWithNotes(`
+package android.example;
+class Foo {
+	void writeToParcel(Parcel p, int flags) { p.writeInt(mValue); helper(p); }
+}
+class Bar {
+	void writeToParcel(Parcel p, int flags) { p.writeInt(mValue); }
+}
+`)
+	require.Len(t, layouts, 2)
+	require.Equal(t, "android.example", layouts[0].Package)
+	require.Equal(t, "Foo", layouts[0].Type)
+	require.Len(t, layouts[0].Notes, 1)
+	require.Equal(t, "Bar", layouts[1].Type)
+	require.Empty(t, layouts[1].Notes)
+}
+
 func TestExtractSpecs_SimpleWriteToParcel(t *testing.T) {
 	src := `
 package com.example;
@@ -23,7 +45,7 @@ public class Simple implements Parcelable {
 }
 `
 
-	specs := ExtractSpecs(src, "com.example")
+	specs := ExtractSpecs(src)
 	require.Len(t, specs, 1)
 
 	spec := specs[0]
@@ -59,7 +81,7 @@ public class AllTypes implements Parcelable {
 }
 `
 
-	specs := ExtractSpecs(src, "com.example")
+	specs := ExtractSpecs(src)
 	require.Len(t, specs, 1)
 
 	fields := specs[0].Fields
@@ -118,7 +140,7 @@ public class Conditional implements Parcelable {
 }
 `
 
-	specs := ExtractSpecs(src, "com.example")
+	specs := ExtractSpecs(src)
 	require.Len(t, specs, 1)
 
 	fields := specs[0].Fields
@@ -150,7 +172,7 @@ public class NoParcel {
 }
 `
 
-	specs := ExtractSpecs(src, "com.example")
+	specs := ExtractSpecs(src)
 	require.Empty(t, specs)
 }
 
@@ -162,7 +184,7 @@ func TestExtractSpec_LastLocationRequest(t *testing.T) {
 		t.Skip("3rdparty submodules not available")
 	}
 
-	specs := ExtractSpecs(string(src), "android.location")
+	specs := ExtractSpecs(string(src))
 	require.Len(t, specs, 1)
 
 	spec := specs[0]
@@ -191,7 +213,7 @@ func TestExtractSpec_Location(t *testing.T) {
 		t.Skip("3rdparty submodules not available")
 	}
 
-	specs := ExtractSpecs(string(src), "android.location")
+	specs := ExtractSpecs(string(src))
 	require.Len(t, specs, 1)
 
 	spec := specs[0]
@@ -263,7 +285,7 @@ public class Desc implements Parcelable {
 }
 `
 
-	specs := ExtractSpecs(src, "com.example")
+	specs := ExtractSpecs(src)
 	require.Len(t, specs, 1)
 
 	fields := specs[0].Fields
@@ -298,7 +320,7 @@ public class Container implements Parcelable {
 }
 `
 
-	specs := ExtractSpecs(src, "com.example")
+	specs := ExtractSpecs(src)
 	require.Len(t, specs, 1)
 
 	fields := specs[0].Fields
@@ -324,7 +346,7 @@ func TestExtractSpec_ClipDescription(t *testing.T) {
 		t.Skip("3rdparty submodules not available")
 	}
 
-	specs := ExtractSpecs(string(src), "android.content")
+	specs := ExtractSpecs(string(src))
 	require.Len(t, specs, 1)
 
 	spec := specs[0]
@@ -350,7 +372,7 @@ func TestExtractSpec_ClipData(t *testing.T) {
 		t.Skip("3rdparty submodules not available")
 	}
 
-	specs := ExtractSpecs(string(src), "android.content")
+	specs := ExtractSpecs(string(src))
 	require.NotEmpty(t, specs)
 
 	// Find the ClipData spec (might have inner classes too).

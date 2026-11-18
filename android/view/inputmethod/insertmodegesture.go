@@ -1,6 +1,7 @@
 package inputmethod
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -13,11 +14,14 @@ type InsertModeGesture struct {
 var _ parcel.Parcelable = (*InsertModeGesture)(nil)
 
 func (s *InsertModeGesture) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteString(s.FallbackText)
-	p.WriteInt32(0)           // null Point
-	p.WriteNullStrongBinder() // null BeamFromScope(mCancellationSignal)
+	p.WriteInt32(0) // null Point
+	if _err := p.WriteBinderReference(ctx, parcel.BinderReference{}); _err != nil {
+		return _err
+	}
 	return nil
 }
 
@@ -38,7 +42,7 @@ func (s *InsertModeGesture) UnmarshalParcel(
 			return nil // non-null Point: cannot skip unknown-size typed object
 		}
 	}
-	if _, _, _binderErr := p.ReadNullableStrongBinder(); _binderErr != nil {
+	if _, _binderErr := p.ReadBinderReference(); _binderErr != nil {
 		return _binderErr
 	}
 	return nil

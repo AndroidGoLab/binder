@@ -1,6 +1,7 @@
 package audiopolicy
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,6 +16,7 @@ type AudioMixingRule struct {
 var _ parcel.Parcelable = (*AudioMixingRule)(nil)
 
 func (s *AudioMixingRule) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteBool(s.AllowPrivilegedPlaybackCapture)

@@ -14,10 +14,17 @@ type parcelableListener struct {
 	javaparser.BaseJavaParserListener
 
 	packageName string
-	specs       []ParcelableSpec
+	layouts     []JavaLayout
+	javaClassFrame
+	parents []javaClassFrame
+}
 
-	// Per-class state, reset on each EnterClassDeclaration.
+// javaClassFrame holds extraction state for the active lexical class.
+//
+// Example: Session.Info has independent fields from Session.
+type javaClassFrame struct {
 	className string
+	notes []string
 
 	// constants maps constant names (e.g. "HAS_ALTITUDE_MASK") to their
 	// integer values, extracted from static final int fields.
@@ -31,45 +38,42 @@ type parcelableListener struct {
 	// declared Java type names. Used to resolve delegate types when the
 	// field name differs from the type name (e.g., mSmallIcon -> Icon).
 	fieldTypes map[string]string
-
-	// classDepth tracks nesting level so we can identify the outermost class.
-	classDepth int
 }
 
 func newParcelableListener(packageName string) *parcelableListener {
 	return &parcelableListener{
 		packageName: packageName,
-		constants:   make(map[string]int64),
-		hasMethods:  make(map[string]string),
-		fieldTypes:  make(map[string]string),
 	}
 }
 
 func (l *parcelableListener) EnterClassDeclaration(ctx *javaparser.ClassDeclarationContext) {
-	l.classDepth++
-	if l.classDepth > 1 {
-		return
+	l.parents = append(l.parents, l.javaClassFrame)
+	name := ""
+	if id := ctx.Identifier(); id != nil {
+		name = id.GetText()
+		if l.className != "" {
+			name = l.className + "." + name
+		}
 	}
-
-	id := ctx.Identifier()
-	if id == nil {
-		return
+	l.javaClassFrame = javaClassFrame{
+		className: name,
+		constants: make(map[string]int64),
+		hasMethods: make(map[string]string),
+		fieldTypes: make(map[string]string),
 	}
-
-	l.className = id.GetText()
-	l.constants = make(map[string]int64)
-	l.hasMethods = make(map[string]string)
 }
 
 func (l *parcelableListener) ExitClassDeclaration(_ *javaparser.ClassDeclarationContext) {
-	l.classDepth--
+	last := len(l.parents)-1
+	l.javaClassFrame = l.parents[last]
+	l.parents = l.parents[:last]
 }
 
 // EnterFieldDeclaration collects:
 // 1. "private static final int HAS_*_MASK = <value>" constants for mask resolution.
 // 2. Field name -> type mappings for delegate type resolution.
 func (l *parcelableListener) EnterFieldDeclaration(ctx *javaparser.FieldDeclarationContext) {
-	if l.classDepth != 1 {
+	if l.className == "" {
 		return
 	}
 
@@ -126,7 +130,7 @@ func (l *parcelableListener) EnterFieldDeclaration(ctx *javaparser.FieldDeclarat
 //  1. Collects hasXxx() method patterns to map to mask constants.
 //  2. Processes writeToParcel methods to extract field specs.
 func (l *parcelableListener) EnterMethodDeclaration(ctx *javaparser.MethodDeclarationContext) {
-	if l.classDepth != 1 {
+	if l.className == "" {
 		return
 	}
 
@@ -183,16 +187,16 @@ func (l *parcelableListener) processWriteToParcel(
 		return
 	}
 
+	l.notes = nil
 	fields := l.extractFieldsFromBlock(block, "")
 
 	if len(fields) == 0 {
 		return
 	}
 
-	l.specs = append(l.specs, ParcelableSpec{
-		Package: l.packageName,
-		Type:    l.className,
-		Fields:  fields,
+	l.layouts = append(l.layouts, JavaLayout{
+		ParcelableSpec: ParcelableSpec{Package: l.packageName, Type: l.className, Fields: fields},
+		Notes:          l.notes,
 	})
 }
 
@@ -258,7 +262,11 @@ func (l *parcelableListener) extractFieldsFromBlock(
 			}
 		}
 
-		fields = append(fields, l.extractFieldsFromStatement(stmt, condition)...)
+		projected := l.extractFieldsFromStatement(stmt, condition)
+		if len(projected) == 0 {
+			l.notes = append(l.notes, "skipped "+stmt.GetText())
+		}
+		fields = append(fields, projected...)
 	}
 
 	return fields
@@ -582,6 +590,9 @@ func (l *parcelableListener) extractFieldFromExpression(
 		specType = "opaque"
 	}
 
+	if methodName == "writeParcelable" || specType == "opaque" {
+		l.notes = append(l.notes, "uncertain "+expr.GetText())
+	}
 	// Extract the first argument text to derive the field name.
 	args := mc.Arguments()
 	if args == nil {
@@ -604,6 +615,7 @@ func (l *parcelableListener) extractFieldFromExpression(
 	//   writeInt(mFoo ? 1 : 0)  → bool field "Foo" (boolean-as-int)
 	//   writeTypedObject(cond ? val : null) → field from non-null branch
 	if ternary, ok := allExprs[0].(*javaparser.TernaryExpressionContext); ok {
+		l.notes = append(l.notes, "ternary "+allExprs[0].GetText())
 		falseText := ternary.Expression(2).GetText()
 		if falseText == "null" {
 			// Nullable pass-through: cond ? value : null.
@@ -625,6 +637,9 @@ func (l *parcelableListener) extractFieldFromExpression(
 	}
 
 	fieldName := deriveFieldName(argText)
+	if strings.Contains(fieldName, "(") {
+		l.notes = append(l.notes, "expression-derived field "+fieldName)
+	}
 
 	return &FieldSpec{
 		Name:      fieldName,

@@ -1,6 +1,7 @@
 package hardware
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,6 +16,7 @@ type CameraIdRemappingPackageIdRemapping struct {
 var _ parcel.Parcelable = (*CameraIdRemappingPackageIdRemapping)(nil)
 
 func (s *CameraIdRemappingPackageIdRemapping) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

@@ -83,7 +83,7 @@ func (p *InputMethodClientProxy) OnBindMethod(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := res.MarshalParcel(_data); _err != nil {
+		if _err := res.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -92,7 +92,7 @@ func (p *InputMethodClientProxy) OnBindMethod(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := res.MarshalParcel(_data); _err != nil {
+				if _err := res.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -123,7 +123,7 @@ func (p *InputMethodClientProxy) OnStartInputResult(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := res.MarshalParcel(_data); _err != nil {
+		if _err := res.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(startInputSeq)
@@ -133,7 +133,7 @@ func (p *InputMethodClientProxy) OnStartInputResult(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := res.MarshalParcel(_data); _err != nil {
+				if _err := res.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -166,7 +166,7 @@ func (p *InputMethodClientProxy) OnBindAccessibilityService(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := res.MarshalParcel(_data); _err != nil {
+		if _err := res.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(id)
@@ -176,7 +176,7 @@ func (p *InputMethodClientProxy) OnBindAccessibilityService(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := res.MarshalParcel(_data); _err != nil {
+				if _err := res.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:

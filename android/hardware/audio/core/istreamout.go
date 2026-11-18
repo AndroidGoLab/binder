@@ -92,6 +92,10 @@ func (p *StreamOutProxy) GetStreamCommon(
 ) (IStreamCommon, error) {
 	var _result IStreamCommon
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIStreamOut)
 
@@ -105,16 +109,24 @@ func (p *StreamOutProxy) GetStreamCommon(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
 
-	_handle, _err := _reply.ReadStrongBinder()
+	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
 		return _result, _err
 	}
-	_result = NewStreamCommonProxy(binder.NewProxyBinder(p.Remote.Transport(), p.Remote.Identity(), _handle))
+	if _binder != nil {
+		_result = NewStreamCommonProxy(_binder)
+	}
+
 	return _result, nil
 }
 
@@ -131,7 +143,7 @@ func (p *StreamOutProxy) UpdateMetadata(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := sourceMetadata.MarshalParcel(_data); _err != nil {
+		if _err := sourceMetadata.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -140,7 +152,7 @@ func (p *StreamOutProxy) UpdateMetadata(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := sourceMetadata.MarshalParcel(_data); _err != nil {
+				if _err := sourceMetadata.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -178,7 +190,7 @@ func (p *StreamOutProxy) UpdateOffloadMetadata(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := offloadMetadata.MarshalParcel(_data); _err != nil {
+		if _err := offloadMetadata.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -187,7 +199,7 @@ func (p *StreamOutProxy) UpdateOffloadMetadata(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := offloadMetadata.MarshalParcel(_data); _err != nil {
+				if _err := offloadMetadata.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -252,6 +264,7 @@ func (p *StreamOutProxy) GetHwVolume(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -337,6 +350,7 @@ func (p *StreamOutProxy) GetAudioDescriptionMixLevel(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -409,6 +423,7 @@ func (p *StreamOutProxy) GetDualMonoMode(
 		return _result, _err
 	}
 	_result = audioCommon.AudioDualMonoMode(_raw)
+
 	return _result, nil
 }
 
@@ -494,6 +509,7 @@ func (p *StreamOutProxy) GetRecommendedLatencyModes(
 			_result[_i] = audioCommon.AudioLatencyMode(_raw)
 		}
 	}
+
 	return _result, nil
 }
 
@@ -570,6 +586,7 @@ func (p *StreamOutProxy) GetPlaybackRateParameters(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -586,7 +603,7 @@ func (p *StreamOutProxy) SetPlaybackRateParameters(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := playbackRate.MarshalParcel(_data); _err != nil {
+		if _err := playbackRate.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -595,7 +612,7 @@ func (p *StreamOutProxy) SetPlaybackRateParameters(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := playbackRate.MarshalParcel(_data); _err != nil {
+				if _err := playbackRate.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -692,12 +709,25 @@ func (s *StreamOutStub) OnTransaction(
 	case TransactionIStreamOutGetStreamCommon:
 		_result, _err := s.Impl.GetStreamCommon(ctx)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		binder.WriteBinderToParcel(ctx, _reply, _result.AsBinder(), s.Transport)
+		if _err := binder.WriteBinderToParcel(ctx, _reply, binder.InterfaceBinder(_result), s.Transport); _err != nil {
+			return nil, _err
+		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIStreamOutUpdateMetadata:
 		var _arg_sourceMetadata common.SourceMetadata
@@ -873,7 +903,7 @@ func (s *StreamOutStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil

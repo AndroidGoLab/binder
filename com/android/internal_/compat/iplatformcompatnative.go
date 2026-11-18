@@ -199,6 +199,7 @@ func (p *PlatformCompatNativeProxy) IsChangeEnabledByPackageName(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -250,6 +251,7 @@ func (p *PlatformCompatNativeProxy) IsChangeEnabledByUid(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 

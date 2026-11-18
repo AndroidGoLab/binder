@@ -9,3 +9,18 @@ import (
 type IVoiceInteractionSession interface {
 	AsBinder() binder.IBinder
 }
+type VoiceInteractionSessionProxy struct {
+	Remote binder.IBinder
+}
+
+func NewVoiceInteractionSessionProxy(
+	remote binder.IBinder,
+) *VoiceInteractionSessionProxy {
+	return &VoiceInteractionSessionProxy{Remote: remote}
+}
+
+func (p *VoiceInteractionSessionProxy) AsBinder() binder.IBinder {
+	return p.Remote
+}
+
+var _ IVoiceInteractionSession = (*VoiceInteractionSessionProxy)(nil)

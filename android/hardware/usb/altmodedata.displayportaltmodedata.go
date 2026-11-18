@@ -1,6 +1,7 @@
 package usb
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -17,6 +18,7 @@ type AltModeDataDisplayPortAltModeData struct {
 var _ parcel.Parcelable = (*AltModeDataDisplayPortAltModeData)(nil)
 
 func (s *AltModeDataDisplayPortAltModeData) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

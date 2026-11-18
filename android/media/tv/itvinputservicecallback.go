@@ -52,6 +52,10 @@ func (p *TvInputServiceCallbackProxy) AddHardwareInput(
 	inputInfo TvInputInfo,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInputServiceCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInputServiceCallback, MethodITvInputServiceCallbackAddHardwareInput)
@@ -62,7 +66,7 @@ func (p *TvInputServiceCallbackProxy) AddHardwareInput(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(deviceId)
 		_data.WriteInt32(1)
-		if _err := inputInfo.MarshalParcel(_data); _err != nil {
+		if _err := inputInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -73,7 +77,7 @@ func (p *TvInputServiceCallbackProxy) AddHardwareInput(
 				_data.WriteInt32(deviceId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := inputInfo.MarshalParcel(_data); _err != nil {
+				if _err := inputInfo.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -95,6 +99,10 @@ func (p *TvInputServiceCallbackProxy) AddHdmiInput(
 	inputInfo TvInputInfo,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorITvInputServiceCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorITvInputServiceCallback, MethodITvInputServiceCallbackAddHdmiInput)
@@ -105,7 +113,7 @@ func (p *TvInputServiceCallbackProxy) AddHdmiInput(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(id)
 		_data.WriteInt32(1)
-		if _err := inputInfo.MarshalParcel(_data); _err != nil {
+		if _err := inputInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -116,7 +124,7 @@ func (p *TvInputServiceCallbackProxy) AddHdmiInput(
 				_data.WriteInt32(id)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := inputInfo.MarshalParcel(_data); _err != nil {
+				if _err := inputInfo.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}

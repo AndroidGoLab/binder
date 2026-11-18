@@ -3,7 +3,7 @@ package internal
 import (
 	"context"
 	"fmt"
-	net "github.com/AndroidGoLab/binder/android/net"
+	types "github.com/AndroidGoLab/binder/android/net/types"
 	ims "github.com/AndroidGoLab/binder/android/telephony/ims"
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/parcel"
@@ -55,7 +55,7 @@ type IImsRegistrationListener interface {
 	RegistrationServiceCapabilityChanged(ctx context.Context, serviceClass int32, event int32) error
 	RegistrationFeatureCapabilityChanged(ctx context.Context, serviceClass int32, enabledFeatures []int32, disabledFeatures []int32) error
 	VoiceMessageCountUpdate(ctx context.Context, count int32) error
-	RegistrationAssociatedUriChanged(ctx context.Context, uris []net.Uri) error
+	RegistrationAssociatedUriChanged(ctx context.Context, uris []types.Uri) error
 	RegistrationChangeFailed(ctx context.Context, targetAccessTech int32, imsReasonInfo ims.ImsReasonInfo) error
 }
 
@@ -184,7 +184,7 @@ func (p *ImsRegistrationListenerProxy) RegistrationDisconnected(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := imsReasonInfo.MarshalParcel(_data); _err != nil {
+		if _err := imsReasonInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -193,7 +193,7 @@ func (p *ImsRegistrationListenerProxy) RegistrationDisconnected(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := imsReasonInfo.MarshalParcel(_data); _err != nil {
+				if _err := imsReasonInfo.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -382,7 +382,7 @@ func (p *ImsRegistrationListenerProxy) VoiceMessageCountUpdate(
 
 func (p *ImsRegistrationListenerProxy) RegistrationAssociatedUriChanged(
 	ctx context.Context,
-	uris []net.Uri,
+	uris []types.Uri,
 ) error {
 	_data := parcel.New()
 	defer _data.Recycle()
@@ -398,7 +398,7 @@ func (p *ImsRegistrationListenerProxy) RegistrationAssociatedUriChanged(
 			_data.WriteInt32(int32(len(uris)))
 			for _, _item := range uris {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -414,7 +414,7 @@ func (p *ImsRegistrationListenerProxy) RegistrationAssociatedUriChanged(
 					_data.WriteInt32(int32(len(uris)))
 					for _, _item := range uris {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -448,7 +448,7 @@ func (p *ImsRegistrationListenerProxy) RegistrationChangeFailed(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(targetAccessTech)
 		_data.WriteInt32(1)
-		if _err := imsReasonInfo.MarshalParcel(_data); _err != nil {
+		if _err := imsReasonInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -459,7 +459,7 @@ func (p *ImsRegistrationListenerProxy) RegistrationChangeFailed(
 				_data.WriteInt32(targetAccessTech)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := imsReasonInfo.MarshalParcel(_data); _err != nil {
+				if _err := imsReasonInfo.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -603,7 +603,7 @@ func (s *ImsRegistrationListenerStub) OnTransaction(
 		_err = s.Impl.VoiceMessageCountUpdate(ctx, _arg_count)
 		return nil, _err
 	case TransactionIImsRegistrationListenerRegistrationAssociatedUriChanged:
-		var _arg_uris []net.Uri
+		var _arg_uris []types.Uri
 		{
 			_count, _err := _data.ReadInt32()
 			if _err != nil {
@@ -613,7 +613,7 @@ func (s *ImsRegistrationListenerStub) OnTransaction(
 				return nil, fmt.Errorf("array count too large: %d", _count)
 			}
 			if _count >= 0 {
-				_arg_uris = make([]net.Uri, _count)
+				_arg_uris = make([]types.Uri, _count)
 				for _i := int32(0); _i < _count; _i++ {
 					if _, _err = _data.ReadInt32(); _err != nil {
 						return nil, _err
@@ -664,7 +664,7 @@ type IImsRegistrationListenerServer interface {
 	RegistrationServiceCapabilityChanged(ctx context.Context, serviceClass int32, event int32) error
 	RegistrationFeatureCapabilityChanged(ctx context.Context, serviceClass int32, enabledFeatures []int32, disabledFeatures []int32) error
 	VoiceMessageCountUpdate(ctx context.Context, count int32) error
-	RegistrationAssociatedUriChanged(ctx context.Context, uris []net.Uri) error
+	RegistrationAssociatedUriChanged(ctx context.Context, uris []types.Uri) error
 	RegistrationChangeFailed(ctx context.Context, targetAccessTech int32, imsReasonInfo ims.ImsReasonInfo) error
 }
 
@@ -748,7 +748,7 @@ func (w *imsRegistrationListenerStubWrapper) VoiceMessageCountUpdate(
 
 func (w *imsRegistrationListenerStubWrapper) RegistrationAssociatedUriChanged(
 	ctx context.Context,
-	uris []net.Uri,
+	uris []types.Uri,
 ) error {
 	return w.impl.RegistrationAssociatedUriChanged(ctx, uris)
 }

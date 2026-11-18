@@ -1,6 +1,7 @@
 package ambientcontext
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -12,6 +13,7 @@ type AmbientContextEventRequest struct {
 var _ parcel.Parcelable = (*AmbientContextEventRequest)(nil)
 
 func (s *AmbientContextEventRequest) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(-1) // null NewArraySet<>(mEventTypes)

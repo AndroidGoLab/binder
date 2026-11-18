@@ -12,19 +12,27 @@ interfaces:
             - name: error
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: formattedMessage
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: confirmationToken
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
     - name: IConfirmationUI
@@ -34,45 +42,69 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: deliverSecureInputEvent
           transaction_code_offset: 1
           params:
             - name: secureInputToken
               type:
                 name: HardwareAuthToken
+                binding:
+                    canonical: android.hardware.security.keymint.HardwareAuthToken
+                    package: android.hardware.security.keymint
+                    type: HardwareAuthToken
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: promptUserConfirmation
           transaction_code_offset: 2
           params:
             - name: resultCB
               type:
                 name: IConfirmationResultCallback
+                binding:
+                    canonical: android.hardware.confirmationui.IConfirmationResultCallback
+                    package: android.hardware.confirmationui
+                    type: IConfirmationResultCallback
               direction: in
             - name: promptText
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: extraData
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: locale
               type:
                 name: String
+                binding:
+                    canonical: String
                 annotations:
                     - utf8InCpp
               direction: in
             - name: uiOptions
               type:
                 name: UIOption
+                binding:
+                    canonical: android.hardware.confirmationui.UIOption
+                    package: android.hardware.confirmationui
+                    type: UIOption
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       constants:
         - name: OK
           type: int

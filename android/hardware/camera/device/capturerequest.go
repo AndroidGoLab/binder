@@ -1,6 +1,7 @@
 package device
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -20,17 +21,18 @@ type CaptureRequest struct {
 var _ parcel.Parcelable = (*CaptureRequest)(nil)
 
 func (s *CaptureRequest) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(s.FrameNumber)
 	p.WriteInt64(s.FmqSettingsSize)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.Settings.MarshalParcel(p); _err != nil {
+	if _err := s.Settings.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.InputBuffer.MarshalParcel(p); _err != nil {
+	if _err := s.InputBuffer.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(s.InputWidth)
@@ -41,7 +43,7 @@ func (s *CaptureRequest) MarshalParcel(
 		p.WriteInt32(int32(len(s.OutputBuffers)))
 		for _, _item := range s.OutputBuffers {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}
@@ -52,7 +54,7 @@ func (s *CaptureRequest) MarshalParcel(
 		p.WriteInt32(int32(len(s.PhysicalCameraSettings)))
 		for _, _item := range s.PhysicalCameraSettings {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}

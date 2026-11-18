@@ -10,6 +10,7 @@ import (
 	"fmt"
 	"os"
 	"strconv"
+	"strings"
 
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/cmd/bindercli/conn"
@@ -197,14 +198,20 @@ func newCmdAndroidGraphicsBufferstreamsIBufferSubscriber_OnBufferCacheUpdate() *
 			svcProxy := bufferstreams.NewBufferSubscriberProxy(svc)
 
 			var flagUpdate bufferstreams.BufferCacheUpdate
-			if _update_cache_buffers, _ := cmd.Flags().GetString("update-cache-buffers"); _update_cache_buffers != "" {
-				if _err := json.Unmarshal([]byte(_update_cache_buffers), &flagUpdate.CacheBuffers); _err != nil {
-					return fmt.Errorf("invalid JSON for update-cache-buffers: %w", _err)
+			_update_tag, _ := cmd.Flags().GetInt32("update-tag")
+			flagUpdate.Tag = bufferstreams.BufferCacheUpdateTag(_update_tag)
+			if _update_cache_buffers_attachments, _ := cmd.Flags().GetString("update-cache-buffers-attachments"); _update_cache_buffers_attachments != "" {
+				if _err := json.Unmarshal([]byte(_update_cache_buffers_attachments), &flagUpdate.CacheBuffers.Attachments); _err != nil {
+					return fmt.Errorf("invalid JSON for update-cache-buffers-attachments: %w", _err)
 				}
 			}
-			if _update_forget_buffers, _ := cmd.Flags().GetString("update-forget-buffers"); _update_forget_buffers != "" {
-				if _err := json.Unmarshal([]byte(_update_forget_buffers), &flagUpdate.ForgetBuffers); _err != nil {
-					return fmt.Errorf("invalid JSON for update-forget-buffers: %w", _err)
+			if _update_forget_buffers_buffer_ids, _ := cmd.Flags().GetString("update-forget-buffers-buffer-ids"); _update_forget_buffers_buffer_ids != "" {
+				for _, _s := range strings.Split(_update_forget_buffers_buffer_ids, ",") {
+					_v, _err := strconv.ParseInt(strings.TrimSpace(_s), 0, 64)
+					if _err != nil {
+						return fmt.Errorf("invalid int64 in update-forget-buffers-buffer-ids: %w", _err)
+					}
+					flagUpdate.ForgetBuffers.BufferIds = append(flagUpdate.ForgetBuffers.BufferIds, int64(_v))
 				}
 			}
 
@@ -221,8 +228,9 @@ func newCmdAndroidGraphicsBufferstreamsIBufferSubscriber_OnBufferCacheUpdate() *
 	}
 
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
-	cmd.Flags().String("update-cache-buffers", "", "update.CacheBuffers (JSON)")
-	cmd.Flags().String("update-forget-buffers", "", "update.ForgetBuffers (JSON)")
+	cmd.Flags().Int32("update-tag", 0, "update.Tag (enum)")
+	cmd.Flags().String("update-cache-buffers-attachments", "", "update-cache-buffers.Attachments (JSON)")
+	cmd.Flags().String("update-forget-buffers-buffer-ids", "", "update-forget-buffers.BufferIds (comma-separated int64)")
 
 	return cmd
 }

@@ -1,6 +1,7 @@
 package templates
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -13,6 +14,7 @@ type ControlButton struct {
 var _ parcel.Parcelable = (*ControlButton)(nil)
 
 func (s *ControlButton) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteBool(s.Checked)

@@ -1,6 +1,7 @@
 package inputmethod
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -13,6 +14,7 @@ type TextAttribute struct {
 var _ parcel.Parcelable = (*TextAttribute)(nil)
 
 func (s *TextAttribute) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteStringList(s.TextConversionSuggestions)

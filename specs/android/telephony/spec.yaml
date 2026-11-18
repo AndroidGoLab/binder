@@ -13,8 +13,12 @@ interfaces:
             - name: result
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IBootstrapAuthenticationCallback
       descriptor: android.telephony.IBootstrapAuthenticationCallback
       oneway: true
@@ -25,27 +29,41 @@ interfaces:
             - name: token
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: gbaKey
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: btId
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onAuthenticationFailure
           transaction_code_offset: 1
           params:
             - name: token
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: reason
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: ICellBroadcastService
       descriptor: android.telephony.ICellBroadcastService
       methods:
@@ -56,13 +74,19 @@ interfaces:
             - name: slotId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: message
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: handleCdmaCellBroadcastSms
           transaction_code_offset: 1
           oneway: true
@@ -70,16 +94,24 @@ interfaces:
             - name: slotId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: bearerData
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: serviceCategory
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: handleCdmaScpMessage
           transaction_code_offset: 2
           oneway: true
@@ -87,29 +119,49 @@ interfaces:
             - name: slotId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: programData
               type:
                 name: List
+                binding:
+                    canonical: List
                 type_args:
                     - name: CdmaSmsCbProgramData
+                      binding:
+                        canonical: android.telephony.cdma.CdmaSmsCbProgramData
+                        package: android.telephony.cdma
+                        type: CdmaSmsCbProgramData
               direction: in
             - name: originatingAddress
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: callback
               type:
                 name: RemoteCallback
+                binding:
+                    canonical: android.os.RemoteCallback
+                    package: android.os
+                    type: RemoteCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getCellBroadcastAreaInfo
           transaction_code_offset: 3
           params:
             - name: slotIndex
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: CharSequence
+            binding:
+                canonical: CharSequence
     - name: ICellInfoCallback
       descriptor: android.telephony.ICellInfoCallback
       oneway: true
@@ -120,28 +172,44 @@ interfaces:
             - name: state
               type:
                 name: List
+                binding:
+                    canonical: List
                 type_args:
                     - name: CellInfo
+                      binding:
+                        canonical: android.telephony.CellInfo
+                        package: android.telephony
+                        type: CellInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onError
           transaction_code_offset: 1
           params:
             - name: errorCode
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: exceptionName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: message
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IIntegerConsumer
       descriptor: android.telephony.IIntegerConsumer
       oneway: true
@@ -152,8 +220,12 @@ interfaces:
             - name: result
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: INetworkService
       descriptor: android.telephony.INetworkService
       oneway: true
@@ -164,52 +236,86 @@ interfaces:
             - name: slotId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: removeNetworkServiceProvider
           transaction_code_offset: 1
           params:
             - name: slotId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: requestNetworkRegistrationInfo
           transaction_code_offset: 2
           params:
             - name: slotId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: domain
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: callback
               type:
                 name: INetworkServiceCallback
+                binding:
+                    canonical: android.telephony.INetworkServiceCallback
+                    package: android.telephony
+                    type: INetworkServiceCallback
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: registerForNetworkRegistrationInfoChanged
           transaction_code_offset: 3
           params:
             - name: slotId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: callback
               type:
                 name: INetworkServiceCallback
+                binding:
+                    canonical: android.telephony.INetworkServiceCallback
+                    package: android.telephony
+                    type: INetworkServiceCallback
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: unregisterForNetworkRegistrationInfoChanged
           transaction_code_offset: 4
           params:
             - name: slotId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: callback
               type:
                 name: INetworkServiceCallback
+                binding:
+                    canonical: android.telephony.INetworkServiceCallback
+                    package: android.telephony
+                    type: INetworkServiceCallback
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: INetworkServiceCallback
       descriptor: android.telephony.INetworkServiceCallback
       oneway: true
@@ -220,16 +326,26 @@ interfaces:
             - name: result
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: state
               type:
                 name: NetworkRegistrationInfo
+                binding:
+                    canonical: android.telephony.NetworkRegistrationInfo
+                    package: android.telephony
+                    type: NetworkRegistrationInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onNetworkStateChanged
           transaction_code_offset: 1
           return_type:
             name: void
+            binding:
+                canonical: void
 parcelables:
     - name: ActivityStatsTechSpecificInfo
       java_wire_format:

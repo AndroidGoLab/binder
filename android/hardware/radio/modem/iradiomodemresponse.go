@@ -134,7 +134,7 @@ func (p *RadioModemResponseProxy) EnableModemResponse(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := info.MarshalParcel(_data); _err != nil {
+		if _err := info.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -143,7 +143,7 @@ func (p *RadioModemResponseProxy) EnableModemResponse(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := info.MarshalParcel(_data); _err != nil {
+				if _err := info.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -174,7 +174,7 @@ func (p *RadioModemResponseProxy) GetBasebandVersionResponse(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := info.MarshalParcel(_data); _err != nil {
+		if _err := info.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(version)
@@ -184,7 +184,7 @@ func (p *RadioModemResponseProxy) GetBasebandVersionResponse(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := info.MarshalParcel(_data); _err != nil {
+				if _err := info.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -223,7 +223,7 @@ func (p *RadioModemResponseProxy) GetDeviceIdentityResponse(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := info.MarshalParcel(_data); _err != nil {
+		if _err := info.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(imei)
@@ -236,7 +236,7 @@ func (p *RadioModemResponseProxy) GetDeviceIdentityResponse(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := info.MarshalParcel(_data); _err != nil {
+				if _err := info.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -275,7 +275,7 @@ func (p *RadioModemResponseProxy) GetHardwareConfigResponse(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := info.MarshalParcel(_data); _err != nil {
+		if _err := info.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		if config == nil {
@@ -284,7 +284,7 @@ func (p *RadioModemResponseProxy) GetHardwareConfigResponse(
 			_data.WriteInt32(int32(len(config)))
 			for _, _item := range config {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -295,7 +295,7 @@ func (p *RadioModemResponseProxy) GetHardwareConfigResponse(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := info.MarshalParcel(_data); _err != nil {
+				if _err := info.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -305,7 +305,7 @@ func (p *RadioModemResponseProxy) GetHardwareConfigResponse(
 					_data.WriteInt32(int32(len(config)))
 					for _, _item := range config {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -338,11 +338,11 @@ func (p *RadioModemResponseProxy) GetModemActivityInfoResponse(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := info.MarshalParcel(_data); _err != nil {
+		if _err := info.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := activityInfo.MarshalParcel(_data); _err != nil {
+		if _err := activityInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -351,12 +351,12 @@ func (p *RadioModemResponseProxy) GetModemActivityInfoResponse(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := info.MarshalParcel(_data); _err != nil {
+				if _err := info.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := activityInfo.MarshalParcel(_data); _err != nil {
+				if _err := activityInfo.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -387,7 +387,7 @@ func (p *RadioModemResponseProxy) GetModemStackStatusResponse(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := info.MarshalParcel(_data); _err != nil {
+		if _err := info.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteBool(isEnabled)
@@ -397,7 +397,7 @@ func (p *RadioModemResponseProxy) GetModemStackStatusResponse(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := info.MarshalParcel(_data); _err != nil {
+				if _err := info.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -430,11 +430,11 @@ func (p *RadioModemResponseProxy) GetRadioCapabilityResponse(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := info.MarshalParcel(_data); _err != nil {
+		if _err := info.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := rc.MarshalParcel(_data); _err != nil {
+		if _err := rc.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -443,12 +443,12 @@ func (p *RadioModemResponseProxy) GetRadioCapabilityResponse(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := info.MarshalParcel(_data); _err != nil {
+				if _err := info.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := rc.MarshalParcel(_data); _err != nil {
+				if _err := rc.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -479,7 +479,7 @@ func (p *RadioModemResponseProxy) NvReadItemResponse(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := info.MarshalParcel(_data); _err != nil {
+		if _err := info.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(result)
@@ -489,7 +489,7 @@ func (p *RadioModemResponseProxy) NvReadItemResponse(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := info.MarshalParcel(_data); _err != nil {
+				if _err := info.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -520,7 +520,7 @@ func (p *RadioModemResponseProxy) NvResetConfigResponse(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := info.MarshalParcel(_data); _err != nil {
+		if _err := info.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -529,7 +529,7 @@ func (p *RadioModemResponseProxy) NvResetConfigResponse(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := info.MarshalParcel(_data); _err != nil {
+				if _err := info.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -558,7 +558,7 @@ func (p *RadioModemResponseProxy) NvWriteCdmaPrlResponse(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := info.MarshalParcel(_data); _err != nil {
+		if _err := info.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -567,7 +567,7 @@ func (p *RadioModemResponseProxy) NvWriteCdmaPrlResponse(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := info.MarshalParcel(_data); _err != nil {
+				if _err := info.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -596,7 +596,7 @@ func (p *RadioModemResponseProxy) NvWriteItemResponse(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := info.MarshalParcel(_data); _err != nil {
+		if _err := info.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -605,7 +605,7 @@ func (p *RadioModemResponseProxy) NvWriteItemResponse(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := info.MarshalParcel(_data); _err != nil {
+				if _err := info.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -634,7 +634,7 @@ func (p *RadioModemResponseProxy) RequestShutdownResponse(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := info.MarshalParcel(_data); _err != nil {
+		if _err := info.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -643,7 +643,7 @@ func (p *RadioModemResponseProxy) RequestShutdownResponse(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := info.MarshalParcel(_data); _err != nil {
+				if _err := info.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -672,7 +672,7 @@ func (p *RadioModemResponseProxy) SendDeviceStateResponse(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := info.MarshalParcel(_data); _err != nil {
+		if _err := info.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -681,7 +681,7 @@ func (p *RadioModemResponseProxy) SendDeviceStateResponse(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := info.MarshalParcel(_data); _err != nil {
+				if _err := info.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -712,11 +712,11 @@ func (p *RadioModemResponseProxy) SetRadioCapabilityResponse(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := info.MarshalParcel(_data); _err != nil {
+		if _err := info.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := rc.MarshalParcel(_data); _err != nil {
+		if _err := rc.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -725,12 +725,12 @@ func (p *RadioModemResponseProxy) SetRadioCapabilityResponse(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := info.MarshalParcel(_data); _err != nil {
+				if _err := info.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := rc.MarshalParcel(_data); _err != nil {
+				if _err := rc.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -759,7 +759,7 @@ func (p *RadioModemResponseProxy) SetRadioPowerResponse(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := info.MarshalParcel(_data); _err != nil {
+		if _err := info.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -768,7 +768,7 @@ func (p *RadioModemResponseProxy) SetRadioPowerResponse(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := info.MarshalParcel(_data); _err != nil {
+				if _err := info.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -799,12 +799,12 @@ func (p *RadioModemResponseProxy) GetImeiResponse(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := responseInfo.MarshalParcel(_data); _err != nil {
+		if _err := responseInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		if imeiInfo != nil {
 			_data.WriteInt32(1)
-			if _err := (*imeiInfo).MarshalParcel(_data); _err != nil {
+			if _err := (*imeiInfo).MarshalParcel(ctx, _data); _err != nil {
 				return _err
 			}
 		} else {
@@ -816,13 +816,13 @@ func (p *RadioModemResponseProxy) GetImeiResponse(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := responseInfo.MarshalParcel(_data); _err != nil {
+				if _err := responseInfo.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				if imeiInfo != nil {
 					_data.WriteInt32(1)
-					if _err := (*imeiInfo).MarshalParcel(_data); _err != nil {
+					if _err := (*imeiInfo).MarshalParcel(ctx, _data); _err != nil {
 						return _err
 					}
 				} else {

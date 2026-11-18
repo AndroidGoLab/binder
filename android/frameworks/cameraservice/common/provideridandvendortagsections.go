@@ -1,6 +1,7 @@
 package common
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type ProviderIdAndVendorTagSections struct {
 var _ parcel.Parcelable = (*ProviderIdAndVendorTagSections)(nil)
 
 func (s *ProviderIdAndVendorTagSections) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -24,7 +26,7 @@ func (s *ProviderIdAndVendorTagSections) MarshalParcel(
 		p.WriteInt32(int32(len(s.VendorTagSections)))
 		for _, _item := range s.VendorTagSections {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}

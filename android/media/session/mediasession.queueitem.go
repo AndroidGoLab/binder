@@ -1,6 +1,7 @@
 package session
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -12,6 +13,7 @@ type MediaSessionQueueItem struct {
 var _ parcel.Parcelable = (*MediaSessionQueueItem)(nil)
 
 func (s *MediaSessionQueueItem) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

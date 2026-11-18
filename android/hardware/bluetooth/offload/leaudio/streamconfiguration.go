@@ -1,6 +1,7 @@
 package leaudio
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -17,6 +18,7 @@ type StreamConfiguration struct {
 var _ parcel.Parcelable = (*StreamConfiguration)(nil)
 
 func (s *StreamConfiguration) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

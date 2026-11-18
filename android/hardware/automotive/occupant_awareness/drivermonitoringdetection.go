@@ -1,6 +1,7 @@
 package occupant_awareness
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,6 +16,7 @@ type DriverMonitoringDetection struct {
 var _ parcel.Parcelable = (*DriverMonitoringDetection)(nil)
 
 func (s *DriverMonitoringDetection) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

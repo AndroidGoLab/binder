@@ -18,6 +18,7 @@ import (
 	"github.com/spf13/cobra"
 
 	"github.com/AndroidGoLab/binder/android/hardware/biometrics"
+	fingerprint2 "github.com/AndroidGoLab/binder/android/hardware/biometrics/fingerprint"
 	"github.com/AndroidGoLab/binder/android/hardware/fingerprint"
 )
 
@@ -201,6 +202,8 @@ func newCmdAndroidHardwareFingerprintIFingerprintService() *cobra.Command {
 	cmd.AddCommand(newCmdAndroidHardwareFingerprintIFingerprintService_RegisterAuthenticatorsLegacy())
 	cmd.AddCommand(newCmdAndroidHardwareFingerprintIFingerprintService_RegisterAuthenticators())
 	cmd.AddCommand(newCmdAndroidHardwareFingerprintIFingerprintService_AddAuthenticatorsRegisteredCallback())
+	cmd.AddCommand(newCmdAndroidHardwareFingerprintIFingerprintService_OnPointerDown())
+	cmd.AddCommand(newCmdAndroidHardwareFingerprintIFingerprintService_OnPointerUp())
 	cmd.AddCommand(newCmdAndroidHardwareFingerprintIFingerprintService_OnUdfpsUiEvent())
 	cmd.AddCommand(newCmdAndroidHardwareFingerprintIFingerprintService_SetUdfpsOverlayController())
 	cmd.AddCommand(newCmdAndroidHardwareFingerprintIFingerprintService_SetSidefpsController())
@@ -2232,6 +2235,160 @@ func newCmdAndroidHardwareFingerprintIFingerprintService_AddAuthenticatorsRegist
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
 	cmd.Flags().String("callback", "", "callback (service name for IFingerprintAuthenticatorsRegisteredCallback)")
 	_ = cmd.MarkFlagRequired("callback")
+
+	return cmd
+}
+
+func newCmdAndroidHardwareFingerprintIFingerprintService_OnPointerDown() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-pointer-down",
+		Short: "Call OnPointerDown(requestId int64, sensorId int32, pc PointerContext)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.hardware.fingerprint.IFingerprintService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := fingerprint.NewFingerprintServiceProxy(svc)
+
+			flagRequestId, err := cmd.Flags().GetInt64("requestId")
+			if err != nil {
+				return fmt.Errorf("reading flag requestId: %w", err)
+			}
+
+			flagSensorId, err := cmd.Flags().GetInt32("sensorId")
+			if err != nil {
+				return fmt.Errorf("reading flag sensorId: %w", err)
+			}
+
+			var flagPc fingerprint2.PointerContext
+			flagPc.PointerId, _ = cmd.Flags().GetInt32("pc-pointer-id")
+			flagPc.X, _ = cmd.Flags().GetFloat32("pc-x")
+			flagPc.Y, _ = cmd.Flags().GetFloat32("pc-y")
+			flagPc.Minor, _ = cmd.Flags().GetFloat32("pc-minor")
+			flagPc.Major, _ = cmd.Flags().GetFloat32("pc-major")
+			flagPc.Orientation, _ = cmd.Flags().GetFloat32("pc-orientation")
+			flagPc.IsAod, _ = cmd.Flags().GetBool("pc-is-aod")
+			flagPc.Time, _ = cmd.Flags().GetInt64("pc-time")
+			flagPc.GestureStart, _ = cmd.Flags().GetInt64("pc-gesture-start")
+
+			err = svcProxy.OnPointerDown(ctx, flagRequestId, flagSensorId, flagPc)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int64("requestId", 0, "requestId (int64)")
+	_ = cmd.MarkFlagRequired("requestId")
+	cmd.Flags().Int32("sensorId", 0, "sensorId (int32)")
+	_ = cmd.MarkFlagRequired("sensorId")
+	cmd.Flags().Int32("pc-pointer-id", 0, "pc.PointerId (int32)")
+	cmd.Flags().Float32("pc-x", 0, "pc.X (float32)")
+	cmd.Flags().Float32("pc-y", 0, "pc.Y (float32)")
+	cmd.Flags().Float32("pc-minor", 0, "pc.Minor (float32)")
+	cmd.Flags().Float32("pc-major", 0, "pc.Major (float32)")
+	cmd.Flags().Float32("pc-orientation", 0, "pc.Orientation (float32)")
+	cmd.Flags().Bool("pc-is-aod", false, "pc.IsAod (bool)")
+	cmd.Flags().Int64("pc-time", 0, "pc.Time (int64)")
+	cmd.Flags().Int64("pc-gesture-start", 0, "pc.GestureStart (int64)")
+
+	return cmd
+}
+
+func newCmdAndroidHardwareFingerprintIFingerprintService_OnPointerUp() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "on-pointer-up",
+		Short: "Call OnPointerUp(requestId int64, sensorId int32, pc PointerContext)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.hardware.fingerprint.IFingerprintService")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := fingerprint.NewFingerprintServiceProxy(svc)
+
+			flagRequestId, err := cmd.Flags().GetInt64("requestId")
+			if err != nil {
+				return fmt.Errorf("reading flag requestId: %w", err)
+			}
+
+			flagSensorId, err := cmd.Flags().GetInt32("sensorId")
+			if err != nil {
+				return fmt.Errorf("reading flag sensorId: %w", err)
+			}
+
+			var flagPc fingerprint2.PointerContext
+			flagPc.PointerId, _ = cmd.Flags().GetInt32("pc-pointer-id")
+			flagPc.X, _ = cmd.Flags().GetFloat32("pc-x")
+			flagPc.Y, _ = cmd.Flags().GetFloat32("pc-y")
+			flagPc.Minor, _ = cmd.Flags().GetFloat32("pc-minor")
+			flagPc.Major, _ = cmd.Flags().GetFloat32("pc-major")
+			flagPc.Orientation, _ = cmd.Flags().GetFloat32("pc-orientation")
+			flagPc.IsAod, _ = cmd.Flags().GetBool("pc-is-aod")
+			flagPc.Time, _ = cmd.Flags().GetInt64("pc-time")
+			flagPc.GestureStart, _ = cmd.Flags().GetInt64("pc-gesture-start")
+
+			err = svcProxy.OnPointerUp(ctx, flagRequestId, flagSensorId, flagPc)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int64("requestId", 0, "requestId (int64)")
+	_ = cmd.MarkFlagRequired("requestId")
+	cmd.Flags().Int32("sensorId", 0, "sensorId (int32)")
+	_ = cmd.MarkFlagRequired("sensorId")
+	cmd.Flags().Int32("pc-pointer-id", 0, "pc.PointerId (int32)")
+	cmd.Flags().Float32("pc-x", 0, "pc.X (float32)")
+	cmd.Flags().Float32("pc-y", 0, "pc.Y (float32)")
+	cmd.Flags().Float32("pc-minor", 0, "pc.Minor (float32)")
+	cmd.Flags().Float32("pc-major", 0, "pc.Major (float32)")
+	cmd.Flags().Float32("pc-orientation", 0, "pc.Orientation (float32)")
+	cmd.Flags().Bool("pc-is-aod", false, "pc.IsAod (bool)")
+	cmd.Flags().Int64("pc-time", 0, "pc.Time (int64)")
+	cmd.Flags().Int64("pc-gesture-start", 0, "pc.GestureStart (int64)")
 
 	return cmd
 }

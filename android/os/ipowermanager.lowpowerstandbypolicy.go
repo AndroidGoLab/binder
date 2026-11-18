@@ -1,6 +1,7 @@
 package os
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -16,6 +17,7 @@ type IPowerManagerLowPowerStandbyPolicy struct {
 var _ parcel.Parcelable = (*IPowerManagerLowPowerStandbyPolicy)(nil)
 
 func (s *IPowerManagerLowPowerStandbyPolicy) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

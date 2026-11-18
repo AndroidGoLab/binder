@@ -1,6 +1,7 @@
 package sensors
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -21,6 +22,7 @@ type EventEventPayloadLimitedAxesImuUncal struct {
 var _ parcel.Parcelable = (*EventEventPayloadLimitedAxesImuUncal)(nil)
 
 func (s *EventEventPayloadLimitedAxesImuUncal) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

@@ -1,6 +1,7 @@
 package timezonedetector
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -16,6 +17,7 @@ type TelephonyTimeZoneSuggestion struct {
 var _ parcel.Parcelable = (*TelephonyTimeZoneSuggestion)(nil)
 
 func (s *TelephonyTimeZoneSuggestion) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.SlotIndex)

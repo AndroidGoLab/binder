@@ -56,22 +56,30 @@ func (p *LayoutResultCallbackProxy) OnLayoutStarted(
 	sequence int32,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorILayoutResultCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILayoutResultCallback, MethodILayoutResultCallbackOnLayoutStarted)
 	_compiledDescs := []string{
-		"Landroid/hardware/biometrics/common/ICancellationSignal;",
+		"Landroid/os/ICancellationSignal;",
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, cancellation.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(cancellation), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(sequence)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, cancellation.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(cancellation), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(sequence)
 			}
@@ -104,7 +112,7 @@ func (p *LayoutResultCallbackProxy) OnLayoutFinished(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := info.MarshalParcel(_data); _err != nil {
+		if _err := info.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteBool(changed)
@@ -115,7 +123,7 @@ func (p *LayoutResultCallbackProxy) OnLayoutFinished(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := info.MarshalParcel(_data); _err != nil {
+				if _err := info.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -141,6 +149,10 @@ func (p *LayoutResultCallbackProxy) OnLayoutFailed(
 	sequence int32,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorILayoutResultCallback)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorILayoutResultCallback, MethodILayoutResultCallbackOnLayoutFailed)
@@ -230,11 +242,13 @@ func (s *LayoutResultCallbackStub) OnTransaction(
 	case TransactionILayoutResultCallbackOnLayoutStarted:
 		var _arg_cancellation os.ICancellationSignal
 		{
-			_cancellationHandle, _err := _data.ReadStrongBinder()
+			_cancellationBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_cancellation = os.NewCancellationSignalProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _cancellationHandle))
+			if _cancellationBinder != nil {
+				_arg_cancellation = os.NewCancellationSignalProxy(_cancellationBinder)
+			}
 		}
 		_arg_sequence, _err := _data.ReadInt32()
 		if _err != nil {

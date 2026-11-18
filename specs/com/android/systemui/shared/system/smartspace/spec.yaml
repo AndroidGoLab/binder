@@ -12,15 +12,25 @@ interfaces:
             - name: animateSmartspace
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: lockscreenSmartspaceBounds
               type:
                 name: Rect
+                binding:
+                    canonical: android.graphics.Rect
+                    package: android.graphics
+                    type: Rect
               direction: in
             - name: selectedPage
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setUnlockAmount
           transaction_code_offset: 1
           oneway: true
@@ -28,11 +38,17 @@ interfaces:
             - name: amount
               type:
                 name: float
+                binding:
+                    canonical: float
             - name: forceIfAnimating
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: playUnlockAnimation
           transaction_code_offset: 2
           oneway: true
@@ -40,14 +56,22 @@ interfaces:
             - name: unlocked
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: duration
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: startDelay
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setSmartspaceSelectedPage
           transaction_code_offset: 3
           oneway: true
@@ -55,21 +79,31 @@ interfaces:
             - name: selectedPage
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setSmartspaceVisibility
           transaction_code_offset: 4
           params:
             - name: visibility
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: dispatchSmartspaceStateToSysui
           transaction_code_offset: 5
           oneway: true
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: ISysuiUnlockAnimationController
       descriptor: com.android.systemui.shared.system.smartspace.ISysuiUnlockAnimationController
       methods:
@@ -80,11 +114,19 @@ interfaces:
             - name: activityClass
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: callback
               type:
                 name: ILauncherUnlockAnimationController
+                binding:
+                    canonical: com.android.systemui.shared.system.smartspace.ILauncherUnlockAnimationController
+                    package: com.android.systemui.shared.system.smartspace
+                    type: ILauncherUnlockAnimationController
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onLauncherSmartspaceStateUpdated
           transaction_code_offset: 1
           oneway: true
@@ -92,8 +134,14 @@ interfaces:
             - name: state
               type:
                 name: SmartspaceState
+                binding:
+                    canonical: com.android.systemui.shared.system.smartspace.SmartspaceState
+                    package: com.android.systemui.shared.system.smartspace
+                    type: SmartspaceState
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
 parcelables:
     - name: SmartspaceState

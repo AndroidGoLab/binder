@@ -1,6 +1,7 @@
 package ivn
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,6 +16,7 @@ type OccupantZoneInfo struct {
 var _ parcel.Parcelable = (*OccupantZoneInfo)(nil)
 
 func (s *OccupantZoneInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

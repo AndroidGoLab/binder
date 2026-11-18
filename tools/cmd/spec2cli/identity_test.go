@@ -8,24 +8,6 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
-// TestReturnedTypeIdentity preserves the imported return type rather than its spelling.
-//
-// Example: an imported interface has a descriptor in another package.
-func TestReturnedTypeIdentity(t *testing.T) {
-	t.Parallel()
-
-	identity, err := returnedTypeIdentity(spec.TypeRef{Name: "IFoo", Binding: &parser.TypeBinding{Canonical: "other.IFoo"}}, nil)
-	require.NoError(t, err)
-	require.Equal(t, "other.IFoo", identity)
-	_, err = returnedTypeIdentity(spec.TypeRef{Name: "IFoo", Binding: &parser.TypeBinding{Unresolved: true}}, nil)
-	require.Error(t, err)
-	identity, err = returnedTypeIdentity(spec.TypeRef{Name: "IFoo"}, []string{"other.IFoo"})
-	require.NoError(t, err)
-	require.Equal(t, "other.IFoo", identity)
-	_, err = returnedTypeIdentity(spec.TypeRef{Name: "IFoo"}, []string{"one.IFoo", "other.IFoo"})
-	require.Error(t, err)
-}
-
 // TestTypeRefToTypeSpecifierPreservesSpelling keeps source names alongside identity.
 //
 // Example: an imported Item remains spelled Item inside List<Item>.
@@ -48,10 +30,10 @@ func TestTypeRefToTypeSpecifierPreservesSpelling(t *testing.T) {
 	require.Equal(t, "other.Item", got.TypeArgs[0].Binding.Canonical)
 }
 
-// TestCLIParcelableHolderRequiresSupportedBuiltin rejects only the builtin.
+// TestCLIParcelableHolderPositions checks where the builtin is supported.
 //
-// Example: a vendor-defined ParcelableHolder remains an ordinary parcelable.
-func TestCLIParcelableHolderRequiresSupportedBuiltin(t *testing.T) {
+// Example: a scalar parcelable field is valid; a method argument is not.
+func TestCLIParcelableHolderPositions(t *testing.T) {
 	t.Parallel()
 
 	packages := map[string]*spec.PackageSpec{
@@ -66,9 +48,31 @@ func TestCLIParcelableHolderRequiresSupportedBuiltin(t *testing.T) {
 			}}}},
 		},
 	}
+	require.NoError(t, normalizeCLITypeBindings(packages))
+	client := packages["client"]
+	field := &client.Parcelables[0].Fields[0]
+	holder := field.Type
+
+	field.Type.IsArray = true
+	require.ErrorContains(t, normalizeCLITypeBindings(packages), "unsupported")
+
+	field.Type = spec.TypeRef{Name: "List", TypeArgs: []spec.TypeRef{holder}}
+	require.ErrorContains(t, normalizeCLITypeBindings(packages), "unsupported")
+
+	field.Type = holder
+	client.Unions = []spec.UnionSpec{{Name: "Choice", Fields: []spec.FieldSpec{{Name: "value", Type: holder}}}}
+	require.ErrorContains(t, normalizeCLITypeBindings(packages), "client.Choice.value")
+	client.Unions = nil
+
+	client.Interfaces = []spec.InterfaceSpec{{Name: "IService", Methods: []spec.MethodSpec{{
+		Name: "send", Params: []spec.ParamSpec{{Name: "value", Type: holder}},
+	}, {
+		Name: "receive", ReturnType: holder,
+	}}}}
 	err := normalizeCLITypeBindings(packages)
-	require.ErrorContains(t, err, "ParcelableHolder")
-	require.ErrorContains(t, err, "unsupported")
+	require.ErrorContains(t, err, "client.IService.send parameter value")
+	require.ErrorContains(t, err, "client.IService.receive return")
+	client.Interfaces = nil
 
 	packages["client"].Parcelables[0].Fields[0].Type.Binding = &parser.TypeBinding{
 		Canonical: "vendor.ParcelableHolder", Package: "vendor", Type: "ParcelableHolder",

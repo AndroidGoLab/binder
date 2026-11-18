@@ -1,6 +1,7 @@
 package games
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type GameStartedEvent struct {
 var _ parcel.Parcelable = (*GameStartedEvent)(nil)
 
 func (s *GameStartedEvent) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.TaskId)

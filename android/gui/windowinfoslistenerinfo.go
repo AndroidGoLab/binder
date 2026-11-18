@@ -1,6 +1,7 @@
 package gui
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -15,14 +16,13 @@ type WindowInfosListenerInfo struct {
 var _ parcel.Parcelable = (*WindowInfosListenerInfo)(nil)
 
 func (s *WindowInfosListenerInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt64(s.ListenerId)
-	if s.WindowInfosPublisher == nil {
-		p.WriteNullStrongBinder()
-	} else {
-		p.WriteStrongBinder(s.WindowInfosPublisher.AsBinder().Handle())
+	if _err := binder.WriteBinderToParcel(ctx, p, binder.InterfaceBinder(s.WindowInfosPublisher), nil); _err != nil {
+		return _err
 	}
 
 	parcel.WriteParcelableFooter(p, _headerPos)
@@ -52,11 +52,14 @@ func (s *WindowInfosListenerInfo) UnmarshalParcel(
 		return nil
 	}
 
-	_windowInfosPublisherHandle, _err := p.ReadStrongBinder()
+	_windowInfosPublisherBinder, _err := binder.ReadBinderFromParcel(p, nil, binder.CallerIdentity{})
 	if _err != nil {
 		return _err
 	}
-	s.WindowInfosPublisher = NewWindowInfosPublisherProxy(binder.NewProxyBinder(nil, binder.CallerIdentity{}, _windowInfosPublisherHandle))
+	s.WindowInfosPublisher = nil
+	if _windowInfosPublisherBinder != nil {
+		s.WindowInfosPublisher = NewWindowInfosPublisherProxy(_windowInfosPublisherBinder)
+	}
 
 	parcel.SkipToParcelableEnd(p, _endPos)
 	return nil

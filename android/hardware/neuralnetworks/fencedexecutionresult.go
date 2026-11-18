@@ -1,6 +1,7 @@
 package neuralnetworks
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -15,13 +16,12 @@ type FencedExecutionResult struct {
 var _ parcel.Parcelable = (*FencedExecutionResult)(nil)
 
 func (s *FencedExecutionResult) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
-	if s.Callback == nil {
-		p.WriteNullStrongBinder()
-	} else {
-		p.WriteStrongBinder(s.Callback.AsBinder().Handle())
+	if _err := binder.WriteBinderToParcel(ctx, p, binder.InterfaceBinder(s.Callback), nil); _err != nil {
+		return _err
 	}
 	p.WriteParcelFileDescriptor(s.SyncFence)
 
@@ -42,11 +42,14 @@ func (s *FencedExecutionResult) UnmarshalParcel(
 		return nil
 	}
 
-	_callbackHandle, _err := p.ReadStrongBinder()
+	_callbackBinder, _err := binder.ReadBinderFromParcel(p, nil, binder.CallerIdentity{})
 	if _err != nil {
 		return _err
 	}
-	s.Callback = NewFencedExecutionCallbackProxy(binder.NewProxyBinder(nil, binder.CallerIdentity{}, _callbackHandle))
+	s.Callback = nil
+	if _callbackBinder != nil {
+		s.Callback = NewFencedExecutionCallbackProxy(_callbackBinder)
+	}
 
 	if p.Position() >= _endPos {
 		parcel.SkipToParcelableEnd(p, _endPos)

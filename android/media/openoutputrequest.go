@@ -1,6 +1,7 @@
 package media
 
 import (
+	"context"
 	common "github.com/AndroidGoLab/binder/android/media/audio/common"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -18,20 +19,21 @@ type OpenOutputRequest struct {
 var _ parcel.Parcelable = (*OpenOutputRequest)(nil)
 
 func (s *OpenOutputRequest) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(s.Module)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.HalConfig.MarshalParcel(p); _err != nil {
+	if _err := s.HalConfig.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.MixerConfig.MarshalParcel(p); _err != nil {
+	if _err := s.MixerConfig.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.Device.MarshalParcel(p); _err != nil {
+	if _err := s.Device.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(s.Flags)

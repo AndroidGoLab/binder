@@ -1,6 +1,7 @@
 package display
 
 import (
+	"context"
 	view "github.com/AndroidGoLab/binder/android/view"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -24,6 +25,7 @@ type VirtualDisplayConfig struct {
 var _ parcel.Parcelable = (*VirtualDisplayConfig)(nil)
 
 func (s *VirtualDisplayConfig) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteString(s.Name)
@@ -33,7 +35,7 @@ func (s *VirtualDisplayConfig) MarshalParcel(
 	p.WriteInt32(s.Flags)
 	if s.Surface != nil {
 		p.WriteInt32(1)
-		if _err := s.Surface.MarshalParcel(p); _err != nil {
+		if _err := s.Surface.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	} else {

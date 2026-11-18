@@ -6,6 +6,7 @@ package android_hardware_radio_config
 
 import (
 	"context"
+	"encoding/hex"
 	"encoding/json"
 	"fmt"
 	"os"
@@ -18,6 +19,7 @@ import (
 	"github.com/AndroidGoLab/binder/cmd/bindercli/output"
 	"github.com/spf13/cobra"
 
+	"github.com/AndroidGoLab/binder/android/hardware/radio"
 	"github.com/AndroidGoLab/binder/android/hardware/radio/config"
 )
 
@@ -25,6 +27,7 @@ import (
 func Register(root *cobra.Command) {
 	root.AddCommand(newCmdAndroidHardwareRadioConfigIRadioConfig())
 	root.AddCommand(newCmdAndroidHardwareRadioConfigIRadioConfigIndication())
+	root.AddCommand(newCmdAndroidHardwareRadioConfigIRadioConfigResponse())
 }
 
 func newCmdAndroidHardwareRadioConfigIRadioConfig() *cobra.Command {
@@ -546,7 +549,72 @@ func newCmdAndroidHardwareRadioConfigIRadioConfigIndication() *cobra.Command {
 		Short: "android.hardware.radio.config.IRadioConfigIndication methods",
 	}
 
+	cmd.AddCommand(newCmdAndroidHardwareRadioConfigIRadioConfigIndication_SimSlotsStatusChanged())
 	cmd.AddCommand(newCmdAndroidHardwareRadioConfigIRadioConfigIndication_OnSimultaneousCallingSupportChanged())
+
+	return cmd
+}
+
+func newCmdAndroidHardwareRadioConfigIRadioConfigIndication_SimSlotsStatusChanged() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "sim-slots-status-changed",
+		Short: "Call SimSlotsStatusChanged(type_ RadioIndicationType, slotStatus []SimSlotStatus)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.hardware.radio.config.IRadioConfigIndication")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := config.NewRadioConfigIndicationProxy(svc)
+
+			flagType_Raw, err := cmd.Flags().GetInt32("type_")
+			if err != nil {
+				return fmt.Errorf("reading flag type_: %w", err)
+			}
+			flagType_ := radio.RadioIndicationType(flagType_Raw)
+
+			flagSlotStatusJSON, err := cmd.Flags().GetString("slotStatus")
+			if err != nil {
+				return fmt.Errorf("reading flag slotStatus: %w", err)
+			}
+			var flagSlotStatus []config.SimSlotStatus
+			if flagSlotStatusJSON != "" {
+				if err := json.Unmarshal([]byte(flagSlotStatusJSON), &flagSlotStatus); err != nil {
+					return fmt.Errorf("invalid JSON for slotStatus: %w", err)
+				}
+			}
+
+			err = svcProxy.SimSlotsStatusChanged(ctx, flagType_, flagSlotStatus)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("type_", 0, "type_ (RadioIndicationType enum)")
+	_ = cmd.MarkFlagRequired("type_")
+	cmd.Flags().String("slotStatus", "", "slotStatus (JSON []SimSlotStatus)")
+	_ = cmd.MarkFlagRequired("slotStatus")
 
 	return cmd
 }
@@ -605,6 +673,510 @@ func newCmdAndroidHardwareRadioConfigIRadioConfigIndication_OnSimultaneousCallin
 	}
 
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("enabledLogicalSlots", "", "enabledLogicalSlots (comma-separated int32)")
+	_ = cmd.MarkFlagRequired("enabledLogicalSlots")
+
+	return cmd
+}
+
+func newCmdAndroidHardwareRadioConfigIRadioConfigResponse() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "android.hardware.radio.config.IRadioConfigResponse",
+		Short: "android.hardware.radio.config.IRadioConfigResponse methods",
+	}
+
+	cmd.AddCommand(newCmdAndroidHardwareRadioConfigIRadioConfigResponse_GetHalDeviceCapabilitiesResponse())
+	cmd.AddCommand(newCmdAndroidHardwareRadioConfigIRadioConfigResponse_GetNumOfLiveModemsResponse())
+	cmd.AddCommand(newCmdAndroidHardwareRadioConfigIRadioConfigResponse_GetPhoneCapabilityResponse())
+	cmd.AddCommand(newCmdAndroidHardwareRadioConfigIRadioConfigResponse_GetSimSlotsStatusResponse())
+	cmd.AddCommand(newCmdAndroidHardwareRadioConfigIRadioConfigResponse_SetNumOfLiveModemsResponse())
+	cmd.AddCommand(newCmdAndroidHardwareRadioConfigIRadioConfigResponse_SetPreferredDataModemResponse())
+	cmd.AddCommand(newCmdAndroidHardwareRadioConfigIRadioConfigResponse_SetSimSlotsMappingResponse())
+	cmd.AddCommand(newCmdAndroidHardwareRadioConfigIRadioConfigResponse_GetSimultaneousCallingSupportResponse())
+
+	return cmd
+}
+
+func newCmdAndroidHardwareRadioConfigIRadioConfigResponse_GetHalDeviceCapabilitiesResponse() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "get-hal-device-capabilities-response",
+		Short: "Call GetHalDeviceCapabilitiesResponse(info RadioResponseInfo, modemReducedFeatureSet1 bool)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.hardware.radio.config.IRadioConfigResponse")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := config.NewRadioConfigResponseProxy(svc)
+
+			var flagInfo radio.RadioResponseInfo
+			_info_type, _ := cmd.Flags().GetInt32("info-type")
+			flagInfo.Type = radio.RadioResponseType(_info_type)
+			flagInfo.Serial, _ = cmd.Flags().GetInt32("info-serial")
+			_info_error, _ := cmd.Flags().GetInt32("info-error")
+			flagInfo.Error = radio.RadioError(_info_error)
+
+			flagModemReducedFeatureSet1, err := cmd.Flags().GetBool("modemReducedFeatureSet1")
+			if err != nil {
+				return fmt.Errorf("reading flag modemReducedFeatureSet1: %w", err)
+			}
+
+			err = svcProxy.GetHalDeviceCapabilitiesResponse(ctx, flagInfo, flagModemReducedFeatureSet1)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("info-type", 0, "info.Type (enum)")
+	cmd.Flags().Int32("info-serial", 0, "info.Serial (int32)")
+	cmd.Flags().Int32("info-error", 0, "info.Error (enum)")
+	cmd.Flags().Bool("modemReducedFeatureSet1", false, "modemReducedFeatureSet1 (bool)")
+	_ = cmd.MarkFlagRequired("modemReducedFeatureSet1")
+
+	return cmd
+}
+
+func newCmdAndroidHardwareRadioConfigIRadioConfigResponse_GetNumOfLiveModemsResponse() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "get-num-of-live-modems-response",
+		Short: "Call GetNumOfLiveModemsResponse(info RadioResponseInfo, numOfLiveModems byte)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.hardware.radio.config.IRadioConfigResponse")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := config.NewRadioConfigResponseProxy(svc)
+
+			var flagInfo radio.RadioResponseInfo
+			_info_type, _ := cmd.Flags().GetInt32("info-type")
+			flagInfo.Type = radio.RadioResponseType(_info_type)
+			flagInfo.Serial, _ = cmd.Flags().GetInt32("info-serial")
+			_info_error, _ := cmd.Flags().GetInt32("info-error")
+			flagInfo.Error = radio.RadioError(_info_error)
+
+			flagNumOfLiveModems, err := cmd.Flags().GetUint8("numOfLiveModems")
+			if err != nil {
+				return fmt.Errorf("reading flag numOfLiveModems: %w", err)
+			}
+
+			err = svcProxy.GetNumOfLiveModemsResponse(ctx, flagInfo, flagNumOfLiveModems)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("info-type", 0, "info.Type (enum)")
+	cmd.Flags().Int32("info-serial", 0, "info.Serial (int32)")
+	cmd.Flags().Int32("info-error", 0, "info.Error (enum)")
+	cmd.Flags().Uint8("numOfLiveModems", 0, "numOfLiveModems (byte)")
+	_ = cmd.MarkFlagRequired("numOfLiveModems")
+
+	return cmd
+}
+
+func newCmdAndroidHardwareRadioConfigIRadioConfigResponse_GetPhoneCapabilityResponse() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "get-phone-capability-response",
+		Short: "Call GetPhoneCapabilityResponse(info RadioResponseInfo, phoneCapability PhoneCapability)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.hardware.radio.config.IRadioConfigResponse")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := config.NewRadioConfigResponseProxy(svc)
+
+			var flagInfo radio.RadioResponseInfo
+			_info_type, _ := cmd.Flags().GetInt32("info-type")
+			flagInfo.Type = radio.RadioResponseType(_info_type)
+			flagInfo.Serial, _ = cmd.Flags().GetInt32("info-serial")
+			_info_error, _ := cmd.Flags().GetInt32("info-error")
+			flagInfo.Error = radio.RadioError(_info_error)
+
+			var flagPhoneCapability config.PhoneCapability
+			flagPhoneCapability.MaxActiveData, _ = cmd.Flags().GetUint8("phoneCapability-max-active-data")
+			flagPhoneCapability.MaxActiveInternetData, _ = cmd.Flags().GetUint8("phoneCapability-max-active-internet-data")
+			flagPhoneCapability.IsInternetLingeringSupported, _ = cmd.Flags().GetBool("phoneCapability-is-internet-lingering-supported")
+			if _phoneCapability_logical_modem_ids, _ := cmd.Flags().GetString("phoneCapability-logical-modem-ids"); _phoneCapability_logical_modem_ids != "" {
+				_decoded, _err := hex.DecodeString(_phoneCapability_logical_modem_ids)
+				if _err != nil {
+					return fmt.Errorf("invalid hex for phoneCapability-logical-modem-ids: %w", _err)
+				}
+				flagPhoneCapability.LogicalModemIds = _decoded
+			}
+			flagPhoneCapability.MaxActiveVoice, _ = cmd.Flags().GetUint8("phoneCapability-max-active-voice")
+
+			err = svcProxy.GetPhoneCapabilityResponse(ctx, flagInfo, flagPhoneCapability)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("info-type", 0, "info.Type (enum)")
+	cmd.Flags().Int32("info-serial", 0, "info.Serial (int32)")
+	cmd.Flags().Int32("info-error", 0, "info.Error (enum)")
+	cmd.Flags().Uint8("phoneCapability-max-active-data", 0, "phoneCapability.MaxActiveData (byte)")
+	cmd.Flags().Uint8("phoneCapability-max-active-internet-data", 0, "phoneCapability.MaxActiveInternetData (byte)")
+	cmd.Flags().Bool("phoneCapability-is-internet-lingering-supported", false, "phoneCapability.IsInternetLingeringSupported (bool)")
+	cmd.Flags().String("phoneCapability-logical-modem-ids", "", "phoneCapability.LogicalModemIds (hex bytes)")
+	cmd.Flags().Uint8("phoneCapability-max-active-voice", 0, "phoneCapability.MaxActiveVoice (byte)")
+
+	return cmd
+}
+
+func newCmdAndroidHardwareRadioConfigIRadioConfigResponse_GetSimSlotsStatusResponse() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "get-sim-slots-status-response",
+		Short: "Call GetSimSlotsStatusResponse(info RadioResponseInfo, slotStatus []SimSlotStatus)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.hardware.radio.config.IRadioConfigResponse")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := config.NewRadioConfigResponseProxy(svc)
+
+			var flagInfo radio.RadioResponseInfo
+			_info_type, _ := cmd.Flags().GetInt32("info-type")
+			flagInfo.Type = radio.RadioResponseType(_info_type)
+			flagInfo.Serial, _ = cmd.Flags().GetInt32("info-serial")
+			_info_error, _ := cmd.Flags().GetInt32("info-error")
+			flagInfo.Error = radio.RadioError(_info_error)
+
+			flagSlotStatusJSON, err := cmd.Flags().GetString("slotStatus")
+			if err != nil {
+				return fmt.Errorf("reading flag slotStatus: %w", err)
+			}
+			var flagSlotStatus []config.SimSlotStatus
+			if flagSlotStatusJSON != "" {
+				if err := json.Unmarshal([]byte(flagSlotStatusJSON), &flagSlotStatus); err != nil {
+					return fmt.Errorf("invalid JSON for slotStatus: %w", err)
+				}
+			}
+
+			err = svcProxy.GetSimSlotsStatusResponse(ctx, flagInfo, flagSlotStatus)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("info-type", 0, "info.Type (enum)")
+	cmd.Flags().Int32("info-serial", 0, "info.Serial (int32)")
+	cmd.Flags().Int32("info-error", 0, "info.Error (enum)")
+	cmd.Flags().String("slotStatus", "", "slotStatus (JSON []SimSlotStatus)")
+	_ = cmd.MarkFlagRequired("slotStatus")
+
+	return cmd
+}
+
+func newCmdAndroidHardwareRadioConfigIRadioConfigResponse_SetNumOfLiveModemsResponse() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-num-of-live-modems-response",
+		Short: "Call SetNumOfLiveModemsResponse(info RadioResponseInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.hardware.radio.config.IRadioConfigResponse")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := config.NewRadioConfigResponseProxy(svc)
+
+			var flagInfo radio.RadioResponseInfo
+			_info_type, _ := cmd.Flags().GetInt32("info-type")
+			flagInfo.Type = radio.RadioResponseType(_info_type)
+			flagInfo.Serial, _ = cmd.Flags().GetInt32("info-serial")
+			_info_error, _ := cmd.Flags().GetInt32("info-error")
+			flagInfo.Error = radio.RadioError(_info_error)
+
+			err = svcProxy.SetNumOfLiveModemsResponse(ctx, flagInfo)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("info-type", 0, "info.Type (enum)")
+	cmd.Flags().Int32("info-serial", 0, "info.Serial (int32)")
+	cmd.Flags().Int32("info-error", 0, "info.Error (enum)")
+
+	return cmd
+}
+
+func newCmdAndroidHardwareRadioConfigIRadioConfigResponse_SetPreferredDataModemResponse() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-preferred-data-modem-response",
+		Short: "Call SetPreferredDataModemResponse(info RadioResponseInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.hardware.radio.config.IRadioConfigResponse")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := config.NewRadioConfigResponseProxy(svc)
+
+			var flagInfo radio.RadioResponseInfo
+			_info_type, _ := cmd.Flags().GetInt32("info-type")
+			flagInfo.Type = radio.RadioResponseType(_info_type)
+			flagInfo.Serial, _ = cmd.Flags().GetInt32("info-serial")
+			_info_error, _ := cmd.Flags().GetInt32("info-error")
+			flagInfo.Error = radio.RadioError(_info_error)
+
+			err = svcProxy.SetPreferredDataModemResponse(ctx, flagInfo)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("info-type", 0, "info.Type (enum)")
+	cmd.Flags().Int32("info-serial", 0, "info.Serial (int32)")
+	cmd.Flags().Int32("info-error", 0, "info.Error (enum)")
+
+	return cmd
+}
+
+func newCmdAndroidHardwareRadioConfigIRadioConfigResponse_SetSimSlotsMappingResponse() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "set-sim-slots-mapping-response",
+		Short: "Call SetSimSlotsMappingResponse(info RadioResponseInfo)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.hardware.radio.config.IRadioConfigResponse")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := config.NewRadioConfigResponseProxy(svc)
+
+			var flagInfo radio.RadioResponseInfo
+			_info_type, _ := cmd.Flags().GetInt32("info-type")
+			flagInfo.Type = radio.RadioResponseType(_info_type)
+			flagInfo.Serial, _ = cmd.Flags().GetInt32("info-serial")
+			_info_error, _ := cmd.Flags().GetInt32("info-error")
+			flagInfo.Error = radio.RadioError(_info_error)
+
+			err = svcProxy.SetSimSlotsMappingResponse(ctx, flagInfo)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("info-type", 0, "info.Type (enum)")
+	cmd.Flags().Int32("info-serial", 0, "info.Serial (int32)")
+	cmd.Flags().Int32("info-error", 0, "info.Error (enum)")
+
+	return cmd
+}
+
+func newCmdAndroidHardwareRadioConfigIRadioConfigResponse_GetSimultaneousCallingSupportResponse() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "get-simultaneous-calling-support-response",
+		Short: "Call GetSimultaneousCallingSupportResponse(info RadioResponseInfo, enabledLogicalSlots []int32)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.hardware.radio.config.IRadioConfigResponse")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := config.NewRadioConfigResponseProxy(svc)
+
+			var flagInfo radio.RadioResponseInfo
+			_info_type, _ := cmd.Flags().GetInt32("info-type")
+			flagInfo.Type = radio.RadioResponseType(_info_type)
+			flagInfo.Serial, _ = cmd.Flags().GetInt32("info-serial")
+			_info_error, _ := cmd.Flags().GetInt32("info-error")
+			flagInfo.Error = radio.RadioError(_info_error)
+
+			flagEnabledLogicalSlotsStr, err := cmd.Flags().GetString("enabledLogicalSlots")
+			if err != nil {
+				return fmt.Errorf("reading flag enabledLogicalSlots: %w", err)
+			}
+			var flagEnabledLogicalSlots []int32
+			if flagEnabledLogicalSlotsStr != "" {
+				for _, _s := range strings.Split(flagEnabledLogicalSlotsStr, ",") {
+					_v, _err := strconv.ParseInt(strings.TrimSpace(_s), 0, 32)
+					if _err != nil {
+						return fmt.Errorf("invalid int32 in enabledLogicalSlots: %w", _err)
+					}
+					flagEnabledLogicalSlots = append(flagEnabledLogicalSlots, int32(_v))
+				}
+			}
+
+			err = svcProxy.GetSimultaneousCallingSupportResponse(ctx, flagInfo, flagEnabledLogicalSlots)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().Int32("info-type", 0, "info.Type (enum)")
+	cmd.Flags().Int32("info-serial", 0, "info.Serial (int32)")
+	cmd.Flags().Int32("info-error", 0, "info.Error (enum)")
 	cmd.Flags().String("enabledLogicalSlots", "", "enabledLogicalSlots (comma-separated int32)")
 	_ = cmd.MarkFlagRequired("enabledLogicalSlots")
 

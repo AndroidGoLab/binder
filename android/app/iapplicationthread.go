@@ -251,6 +251,10 @@ func (p *ApplicationThreadProxy) ScheduleReceiver(
 	sentFromPackage string,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIApplicationThread)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIApplicationThread, MethodIApplicationThreadScheduleReceiver)
@@ -270,21 +274,21 @@ func (p *ApplicationThreadProxy) ScheduleReceiver(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := intent.MarshalParcel(_data); _err != nil {
+		if _err := intent.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := info.MarshalParcel(_data); _err != nil {
+		if _err := info.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := compatInfo.MarshalParcel(_data); _err != nil {
+		if _err := compatInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(resultCode)
 		_data.WriteString16(data)
 		_data.WriteInt32(1)
-		if _err := extras.MarshalParcel(_data); _err != nil {
+		if _err := extras.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteBool(ordered)
@@ -299,17 +303,17 @@ func (p *ApplicationThreadProxy) ScheduleReceiver(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := intent.MarshalParcel(_data); _err != nil {
+				if _err := intent.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := info.MarshalParcel(_data); _err != nil {
+				if _err := info.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
 				_data.WriteInt32(1)
-				if _err := compatInfo.MarshalParcel(_data); _err != nil {
+				if _err := compatInfo.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 3:
@@ -318,7 +322,7 @@ func (p *ApplicationThreadProxy) ScheduleReceiver(
 				_data.WriteString16(data)
 			case 5:
 				_data.WriteInt32(1)
-				if _err := extras.MarshalParcel(_data); _err != nil {
+				if _err := extras.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 6:
@@ -351,6 +355,10 @@ func (p *ApplicationThreadProxy) ScheduleReceiverList(
 	info []ReceiverInfo,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIApplicationThread)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIApplicationThread, MethodIApplicationThreadScheduleReceiverList)
@@ -364,7 +372,7 @@ func (p *ApplicationThreadProxy) ScheduleReceiverList(
 			_data.WriteInt32(int32(len(info)))
 			for _, _item := range info {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -380,7 +388,7 @@ func (p *ApplicationThreadProxy) ScheduleReceiverList(
 					_data.WriteInt32(int32(len(info)))
 					for _, _item := range info {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -406,6 +414,10 @@ func (p *ApplicationThreadProxy) ScheduleCreateService(
 	processState int32,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIApplicationThread)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIApplicationThread, MethodIApplicationThreadScheduleCreateService)
@@ -416,13 +428,15 @@ func (p *ApplicationThreadProxy) ScheduleCreateService(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
-		_data.WriteInt32(1)
-		if _err := info.MarshalParcel(_data); _err != nil {
+		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := compatInfo.MarshalParcel(_data); _err != nil {
+		if _err := info.MarshalParcel(ctx, _data); _err != nil {
+			return _err
+		}
+		_data.WriteInt32(1)
+		if _err := compatInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(processState)
@@ -431,15 +445,17 @@ func (p *ApplicationThreadProxy) ScheduleCreateService(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := info.MarshalParcel(_data); _err != nil {
+				if _err := info.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
 				_data.WriteInt32(1)
-				if _err := compatInfo.MarshalParcel(_data); _err != nil {
+				if _err := compatInfo.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 3:
@@ -462,6 +478,10 @@ func (p *ApplicationThreadProxy) ScheduleStopService(
 	token binder.IBinder,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIApplicationThread)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIApplicationThread, MethodIApplicationThreadScheduleStopService)
@@ -469,13 +489,17 @@ func (p *ApplicationThreadProxy) ScheduleStopService(
 		"Landroid/os/IBinder;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -520,6 +544,10 @@ func (p *ApplicationThreadProxy) BindApplication(
 	startRequestedUptime int64,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIApplicationThread)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIApplicationThread, MethodIApplicationThreadBindApplication)
@@ -555,41 +583,45 @@ func (p *ApplicationThreadProxy) BindApplication(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(1)
-		if _err := info.MarshalParcel(_data); _err != nil {
+		if _err := info.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(sdkSandboxClientAppVolumeUuid)
 		_data.WriteString16(sdkSandboxClientAppPackage)
 		_data.WriteBool(isSdkInSandbox)
 		_data.WriteInt32(1)
-		if _err := providerList.MarshalParcel(_data); _err != nil {
+		if _err := providerList.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := testName.MarshalParcel(_data); _err != nil {
+		if _err := testName.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := profilerInfo.MarshalParcel(_data); _err != nil {
+		if _err := profilerInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := testArguments.MarshalParcel(_data); _err != nil {
+		if _err := testArguments.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		binder.WriteBinderToParcel(ctx, _data, testWatcher.AsBinder(), p.Remote.Transport())
-		binder.WriteBinderToParcel(ctx, _data, uiAutomationConnection.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(testWatcher), p.Remote.Transport()); _err != nil {
+			return _err
+		}
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(uiAutomationConnection), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(debugMode)
 		_data.WriteBool(enableBinderTracking)
 		_data.WriteBool(trackAllocation)
 		_data.WriteBool(restrictedBackupMode)
 		_data.WriteBool(persistent)
 		_data.WriteInt32(1)
-		if _err := config.MarshalParcel(_data); _err != nil {
+		if _err := config.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := compatInfo.MarshalParcel(_data); _err != nil {
+		if _err := compatInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		if services == nil {
@@ -602,16 +634,16 @@ func (p *ApplicationThreadProxy) BindApplication(
 			}
 		}
 		_data.WriteInt32(1)
-		if _err := coreSettings.MarshalParcel(_data); _err != nil {
+		if _err := coreSettings.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(buildSerial)
 		_data.WriteInt32(1)
-		if _err := autofillOptions.MarshalParcel(_data); _err != nil {
+		if _err := autofillOptions.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := contentCaptureOptions.MarshalParcel(_data); _err != nil {
+		if _err := contentCaptureOptions.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		if disabledCompatChanges == nil {
@@ -623,7 +655,7 @@ func (p *ApplicationThreadProxy) BindApplication(
 			}
 		}
 		_data.WriteInt32(1)
-		if _err := serializedSystemFontMap.MarshalParcel(_data); _err != nil {
+		if _err := serializedSystemFontMap.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt64(startRequestedElapsedTime)
@@ -636,7 +668,7 @@ func (p *ApplicationThreadProxy) BindApplication(
 				_data.WriteString16(packageName)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := info.MarshalParcel(_data); _err != nil {
+				if _err := info.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
@@ -647,28 +679,32 @@ func (p *ApplicationThreadProxy) BindApplication(
 				_data.WriteBool(isSdkInSandbox)
 			case 5:
 				_data.WriteInt32(1)
-				if _err := providerList.MarshalParcel(_data); _err != nil {
+				if _err := providerList.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 6:
 				_data.WriteInt32(1)
-				if _err := testName.MarshalParcel(_data); _err != nil {
+				if _err := testName.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 7:
 				_data.WriteInt32(1)
-				if _err := profilerInfo.MarshalParcel(_data); _err != nil {
+				if _err := profilerInfo.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 8:
 				_data.WriteInt32(1)
-				if _err := testArguments.MarshalParcel(_data); _err != nil {
+				if _err := testArguments.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 9:
-				binder.WriteBinderToParcel(ctx, _data, testWatcher.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(testWatcher), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 10:
-				binder.WriteBinderToParcel(ctx, _data, uiAutomationConnection.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(uiAutomationConnection), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 11:
 				_data.WriteInt32(debugMode)
 			case 12:
@@ -681,12 +717,12 @@ func (p *ApplicationThreadProxy) BindApplication(
 				_data.WriteBool(persistent)
 			case 16:
 				_data.WriteInt32(1)
-				if _err := config.MarshalParcel(_data); _err != nil {
+				if _err := config.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 17:
 				_data.WriteInt32(1)
-				if _err := compatInfo.MarshalParcel(_data); _err != nil {
+				if _err := compatInfo.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 18:
@@ -701,19 +737,19 @@ func (p *ApplicationThreadProxy) BindApplication(
 				}
 			case 19:
 				_data.WriteInt32(1)
-				if _err := coreSettings.MarshalParcel(_data); _err != nil {
+				if _err := coreSettings.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 20:
 				_data.WriteString16(buildSerial)
 			case 21:
 				_data.WriteInt32(1)
-				if _err := autofillOptions.MarshalParcel(_data); _err != nil {
+				if _err := autofillOptions.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 22:
 				_data.WriteInt32(1)
-				if _err := contentCaptureOptions.MarshalParcel(_data); _err != nil {
+				if _err := contentCaptureOptions.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 23:
@@ -727,7 +763,7 @@ func (p *ApplicationThreadProxy) BindApplication(
 				}
 			case 24:
 				_data.WriteInt32(1)
-				if _err := serializedSystemFontMap.MarshalParcel(_data); _err != nil {
+				if _err := serializedSystemFontMap.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 25:
@@ -820,6 +856,10 @@ func (p *ApplicationThreadProxy) ScheduleServiceArgs(
 	args types.ParceledListSlice,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIApplicationThread)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIApplicationThread, MethodIApplicationThreadScheduleServiceArgs)
@@ -828,9 +868,11 @@ func (p *ApplicationThreadProxy) ScheduleServiceArgs(
 		"Landroid/content/pm/ParceledListSlice;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(1)
-		if _err := args.MarshalParcel(_data); _err != nil {
+		if _err := args.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -838,10 +880,12 @@ func (p *ApplicationThreadProxy) ScheduleServiceArgs(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := args.MarshalParcel(_data); _err != nil {
+				if _err := args.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -898,6 +942,10 @@ func (p *ApplicationThreadProxy) ScheduleBindService(
 	bindSeq int64,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIApplicationThread)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIApplicationThread, MethodIApplicationThreadScheduleBindService)
@@ -909,9 +957,11 @@ func (p *ApplicationThreadProxy) ScheduleBindService(
 		"J",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(1)
-		if _err := intent.MarshalParcel(_data); _err != nil {
+		if _err := intent.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteBool(rebind)
@@ -922,10 +972,12 @@ func (p *ApplicationThreadProxy) ScheduleBindService(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := intent.MarshalParcel(_data); _err != nil {
+				if _err := intent.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
@@ -953,6 +1005,10 @@ func (p *ApplicationThreadProxy) ScheduleUnbindService(
 	intent content.Intent,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIApplicationThread)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIApplicationThread, MethodIApplicationThreadScheduleUnbindService)
@@ -961,9 +1017,11 @@ func (p *ApplicationThreadProxy) ScheduleUnbindService(
 		"Landroid/content/Intent;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(1)
-		if _err := intent.MarshalParcel(_data); _err != nil {
+		if _err := intent.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -971,10 +1029,12 @@ func (p *ApplicationThreadProxy) ScheduleUnbindService(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := intent.MarshalParcel(_data); _err != nil {
+				if _err := intent.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -997,6 +1057,10 @@ func (p *ApplicationThreadProxy) DumpService(
 	args []string,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIApplicationThread)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIApplicationThread, MethodIApplicationThreadDumpService)
@@ -1007,7 +1071,9 @@ func (p *ApplicationThreadProxy) DumpService(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteParcelFileDescriptor(fd)
-		binder.WriteBinderToParcel(ctx, _data, servicetoken, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, servicetoken, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		if args == nil {
 			_data.WriteInt32(-1)
 		} else {
@@ -1023,7 +1089,9 @@ func (p *ApplicationThreadProxy) DumpService(
 			case 0:
 				_data.WriteParcelFileDescriptor(fd)
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, servicetoken, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, servicetoken, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 2:
 				if args == nil {
 					_data.WriteInt32(-1)
@@ -1062,6 +1130,10 @@ func (p *ApplicationThreadProxy) ScheduleRegisteredReceiver(
 	sentFromPackage string,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIApplicationThread)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIApplicationThread, MethodIApplicationThreadScheduleRegisteredReceiver)
@@ -1080,15 +1152,17 @@ func (p *ApplicationThreadProxy) ScheduleRegisteredReceiver(
 		"Ljava/lang/String;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, receiver.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(receiver), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(1)
-		if _err := intent.MarshalParcel(_data); _err != nil {
+		if _err := intent.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(resultCode)
 		_data.WriteString16(data)
 		_data.WriteInt32(1)
-		if _err := extras.MarshalParcel(_data); _err != nil {
+		if _err := extras.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteBool(ordered)
@@ -1103,10 +1177,12 @@ func (p *ApplicationThreadProxy) ScheduleRegisteredReceiver(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, receiver.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(receiver), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := intent.MarshalParcel(_data); _err != nil {
+				if _err := intent.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
@@ -1115,7 +1191,7 @@ func (p *ApplicationThreadProxy) ScheduleRegisteredReceiver(
 				_data.WriteString16(data)
 			case 4:
 				_data.WriteInt32(1)
-				if _err := extras.MarshalParcel(_data); _err != nil {
+				if _err := extras.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 5:
@@ -1179,7 +1255,7 @@ func (p *ApplicationThreadProxy) ProfilerControl(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteBool(start)
 		_data.WriteInt32(1)
-		if _err := profilerInfo.MarshalParcel(_data); _err != nil {
+		if _err := profilerInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(profileType)
@@ -1191,7 +1267,7 @@ func (p *ApplicationThreadProxy) ProfilerControl(
 				_data.WriteBool(start)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := profilerInfo.MarshalParcel(_data); _err != nil {
+				if _err := profilerInfo.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
@@ -1260,7 +1336,7 @@ func (p *ApplicationThreadProxy) ScheduleCreateBackupAgent(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := app.MarshalParcel(_data); _err != nil {
+		if _err := app.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(backupMode)
@@ -1272,7 +1348,7 @@ func (p *ApplicationThreadProxy) ScheduleCreateBackupAgent(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := app.MarshalParcel(_data); _err != nil {
+				if _err := app.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -1309,7 +1385,7 @@ func (p *ApplicationThreadProxy) ScheduleDestroyBackupAgent(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := app.MarshalParcel(_data); _err != nil {
+		if _err := app.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(_identity.UserID)
@@ -1319,7 +1395,7 @@ func (p *ApplicationThreadProxy) ScheduleDestroyBackupAgent(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := app.MarshalParcel(_data); _err != nil {
+				if _err := app.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -1343,17 +1419,23 @@ func (p *ApplicationThreadProxy) ScheduleOnNewSceneTransitionInfo(
 	info ActivityOptionsSceneTransitionInfo,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIApplicationThread)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIApplicationThread, MethodIApplicationThreadScheduleOnNewSceneTransitionInfo)
 	_compiledDescs := []string{
 		"Landroid/os/IBinder;",
-		"Landroid/app/ActivityOptions/SceneTransitionInfo;",
+		"Landroid/app/ActivityOptions$SceneTransitionInfo;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(1)
-		if _err := info.MarshalParcel(_data); _err != nil {
+		if _err := info.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -1361,10 +1443,12 @@ func (p *ApplicationThreadProxy) ScheduleOnNewSceneTransitionInfo(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := info.MarshalParcel(_data); _err != nil {
+				if _err := info.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1466,7 +1550,7 @@ func (p *ApplicationThreadProxy) ScheduleCrash(
 		_data.WriteString16(msg)
 		_data.WriteInt32(typeId)
 		_data.WriteInt32(1)
-		if _err := extras.MarshalParcel(_data); _err != nil {
+		if _err := extras.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -1479,7 +1563,7 @@ func (p *ApplicationThreadProxy) ScheduleCrash(
 				_data.WriteInt32(typeId)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := extras.MarshalParcel(_data); _err != nil {
+				if _err := extras.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1505,6 +1589,10 @@ func (p *ApplicationThreadProxy) DumpHeap(
 	finishCallback os.RemoteCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIApplicationThread)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIApplicationThread, MethodIApplicationThreadDumpHeap)
@@ -1523,7 +1611,7 @@ func (p *ApplicationThreadProxy) DumpHeap(
 		_data.WriteString16(path)
 		_data.WriteParcelFileDescriptor(fd)
 		_data.WriteInt32(1)
-		if _err := finishCallback.MarshalParcel(_data); _err != nil {
+		if _err := finishCallback.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -1542,7 +1630,7 @@ func (p *ApplicationThreadProxy) DumpHeap(
 				_data.WriteParcelFileDescriptor(fd)
 			case 5:
 				_data.WriteInt32(1)
-				if _err := finishCallback.MarshalParcel(_data); _err != nil {
+				if _err := finishCallback.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1566,6 +1654,10 @@ func (p *ApplicationThreadProxy) DumpActivity(
 	args []string,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIApplicationThread)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIApplicationThread, MethodIApplicationThreadDumpActivity)
@@ -1577,7 +1669,9 @@ func (p *ApplicationThreadProxy) DumpActivity(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteParcelFileDescriptor(fd)
-		binder.WriteBinderToParcel(ctx, _data, servicetoken, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, servicetoken, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteString16(prefix)
 		if args == nil {
 			_data.WriteInt32(-1)
@@ -1594,7 +1688,9 @@ func (p *ApplicationThreadProxy) DumpActivity(
 			case 0:
 				_data.WriteParcelFileDescriptor(fd)
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, servicetoken, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, servicetoken, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 2:
 				_data.WriteString16(prefix)
 			case 3:
@@ -1625,6 +1721,10 @@ func (p *ApplicationThreadProxy) DumpResources(
 	finishCallback os.RemoteCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIApplicationThread)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIApplicationThread, MethodIApplicationThreadDumpResources)
@@ -1635,7 +1735,7 @@ func (p *ApplicationThreadProxy) DumpResources(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteParcelFileDescriptor(fd)
 		_data.WriteInt32(1)
-		if _err := finishCallback.MarshalParcel(_data); _err != nil {
+		if _err := finishCallback.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -1646,7 +1746,7 @@ func (p *ApplicationThreadProxy) DumpResources(
 				_data.WriteParcelFileDescriptor(fd)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := finishCallback.MarshalParcel(_data); _err != nil {
+				if _err := finishCallback.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1707,7 +1807,7 @@ func (p *ApplicationThreadProxy) SetCoreSettings(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := coreSettings.MarshalParcel(_data); _err != nil {
+		if _err := coreSettings.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -1716,7 +1816,7 @@ func (p *ApplicationThreadProxy) SetCoreSettings(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := coreSettings.MarshalParcel(_data); _err != nil {
+				if _err := coreSettings.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1748,7 +1848,7 @@ func (p *ApplicationThreadProxy) UpdatePackageCompatibilityInfo(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(pkg)
 		_data.WriteInt32(1)
-		if _err := info.MarshalParcel(_data); _err != nil {
+		if _err := info.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -1759,7 +1859,7 @@ func (p *ApplicationThreadProxy) UpdatePackageCompatibilityInfo(
 				_data.WriteString16(pkg)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := info.MarshalParcel(_data); _err != nil {
+				if _err := info.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -1825,7 +1925,7 @@ func (p *ApplicationThreadProxy) DumpMemInfo(
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIApplicationThread, MethodIApplicationThreadDumpMemInfo)
 	_compiledDescs := []string{
 		"Landroid/os/ParcelFileDescriptor;",
-		"LDebug/MemoryInfo;",
+		"Landroid/os/Debug$MemoryInfo;",
 		"Z",
 		"Z",
 		"Z",
@@ -1837,7 +1937,7 @@ func (p *ApplicationThreadProxy) DumpMemInfo(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteParcelFileDescriptor(fd)
 		_data.WriteInt32(1)
-		if _err := mem.MarshalParcel(_data); _err != nil {
+		if _err := mem.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteBool(checkin)
@@ -1862,7 +1962,7 @@ func (p *ApplicationThreadProxy) DumpMemInfo(
 				_data.WriteParcelFileDescriptor(fd)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := mem.MarshalParcel(_data); _err != nil {
+				if _err := mem.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
@@ -1915,7 +2015,7 @@ func (p *ApplicationThreadProxy) DumpMemInfoProto(
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIApplicationThread, MethodIApplicationThreadDumpMemInfoProto)
 	_compiledDescs := []string{
 		"Landroid/os/ParcelFileDescriptor;",
-		"LDebug/MemoryInfo;",
+		"Landroid/os/Debug$MemoryInfo;",
 		"Z",
 		"Z",
 		"Z",
@@ -1925,7 +2025,7 @@ func (p *ApplicationThreadProxy) DumpMemInfoProto(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteParcelFileDescriptor(fd)
 		_data.WriteInt32(1)
-		if _err := mem.MarshalParcel(_data); _err != nil {
+		if _err := mem.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteBool(dumpInfo)
@@ -1948,7 +2048,7 @@ func (p *ApplicationThreadProxy) DumpMemInfoProto(
 				_data.WriteParcelFileDescriptor(fd)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := mem.MarshalParcel(_data); _err != nil {
+				if _err := mem.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
@@ -2090,6 +2190,10 @@ func (p *ApplicationThreadProxy) DumpProvider(
 	args []string,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIApplicationThread)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIApplicationThread, MethodIApplicationThreadDumpProvider)
@@ -2100,7 +2204,9 @@ func (p *ApplicationThreadProxy) DumpProvider(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteParcelFileDescriptor(fd)
-		binder.WriteBinderToParcel(ctx, _data, servicetoken, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, servicetoken, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		if args == nil {
 			_data.WriteInt32(-1)
 		} else {
@@ -2116,7 +2222,9 @@ func (p *ApplicationThreadProxy) DumpProvider(
 			case 0:
 				_data.WriteParcelFileDescriptor(fd)
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, servicetoken, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, servicetoken, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 2:
 				if args == nil {
 					_data.WriteInt32(-1)
@@ -2195,6 +2303,10 @@ func (p *ApplicationThreadProxy) UnstableProviderDied(
 	provider binder.IBinder,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIApplicationThread)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIApplicationThread, MethodIApplicationThreadUnstableProviderDied)
@@ -2202,13 +2314,17 @@ func (p *ApplicationThreadProxy) UnstableProviderDied(
 		"Landroid/os/IBinder;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, provider, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, provider, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, provider, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, provider, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -2231,6 +2347,10 @@ func (p *ApplicationThreadProxy) RequestAssistContextExtras(
 	flags int32,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIApplicationThread)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIApplicationThread, MethodIApplicationThreadRequestAssistContextExtras)
@@ -2242,8 +2362,12 @@ func (p *ApplicationThreadProxy) RequestAssistContextExtras(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, activityToken, p.Remote.Transport())
-		binder.WriteBinderToParcel(ctx, _data, requestToken, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, activityToken, p.Remote.Transport()); _err != nil {
+			return _err
+		}
+		if _err := binder.WriteBinderToParcel(ctx, _data, requestToken, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(requestType)
 		_data.WriteInt32(sessionId)
 		_data.WriteInt32(flags)
@@ -2252,9 +2376,13 @@ func (p *ApplicationThreadProxy) RequestAssistContextExtras(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, activityToken, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, activityToken, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, requestToken, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, requestToken, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 2:
 				_data.WriteInt32(requestType)
 			case 3:
@@ -2280,6 +2408,10 @@ func (p *ApplicationThreadProxy) ScheduleTranslucentConversionComplete(
 	timeout bool,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIApplicationThread)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIApplicationThread, MethodIApplicationThreadScheduleTranslucentConversionComplete)
@@ -2288,14 +2420,18 @@ func (p *ApplicationThreadProxy) ScheduleTranslucentConversionComplete(
 		"Z",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteBool(timeout)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteBool(timeout)
 			}
@@ -2356,7 +2492,7 @@ func (p *ApplicationThreadProxy) ScheduleInstallProvider(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := provider.MarshalParcel(_data); _err != nil {
+		if _err := provider.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -2365,7 +2501,7 @@ func (p *ApplicationThreadProxy) ScheduleInstallProvider(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := provider.MarshalParcel(_data); _err != nil {
+				if _err := provider.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -2418,6 +2554,10 @@ func (p *ApplicationThreadProxy) ScheduleEnterAnimationComplete(
 	token binder.IBinder,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIApplicationThread)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIApplicationThread, MethodIApplicationThreadScheduleEnterAnimationComplete)
@@ -2425,13 +2565,17 @@ func (p *ApplicationThreadProxy) ScheduleEnterAnimationComplete(
 		"Landroid/os/IBinder;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -2531,6 +2675,10 @@ func (p *ApplicationThreadProxy) ScheduleLocalVoiceInteractionStarted(
 	voiceInteractor internalApp.IVoiceInteractor,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIApplicationThread)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIApplicationThread, MethodIApplicationThreadScheduleLocalVoiceInteractionStarted)
@@ -2539,16 +2687,24 @@ func (p *ApplicationThreadProxy) ScheduleLocalVoiceInteractionStarted(
 		"Lcom/android/internal/app/IVoiceInteractor;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
-		binder.WriteBinderToParcel(ctx, _data, voiceInteractor.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+			return _err
+		}
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(voiceInteractor), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, voiceInteractor.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(voiceInteractor), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -2655,7 +2811,7 @@ func (p *ApplicationThreadProxy) ScheduleApplicationInfoChanged(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := ai.MarshalParcel(_data); _err != nil {
+		if _err := ai.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -2664,7 +2820,7 @@ func (p *ApplicationThreadProxy) ScheduleApplicationInfoChanged(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := ai.MarshalParcel(_data); _err != nil {
+				if _err := ai.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -2725,7 +2881,7 @@ func (p *ApplicationThreadProxy) ScheduleTransaction(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := transaction.MarshalParcel(_data); _err != nil {
+		if _err := transaction.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -2734,7 +2890,7 @@ func (p *ApplicationThreadProxy) ScheduleTransaction(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := transaction.MarshalParcel(_data); _err != nil {
+				if _err := transaction.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -2756,6 +2912,10 @@ func (p *ApplicationThreadProxy) ScheduleTaskFragmentTransaction(
 	transaction window.TaskFragmentTransaction,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIApplicationThread)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIApplicationThread, MethodIApplicationThreadScheduleTaskFragmentTransaction)
@@ -2764,9 +2924,11 @@ func (p *ApplicationThreadProxy) ScheduleTaskFragmentTransaction(
 		"Landroid/window/TaskFragmentTransaction;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, organizer.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(organizer), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(1)
-		if _err := transaction.MarshalParcel(_data); _err != nil {
+		if _err := transaction.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -2774,10 +2936,12 @@ func (p *ApplicationThreadProxy) ScheduleTaskFragmentTransaction(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, organizer.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(organizer), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := transaction.MarshalParcel(_data); _err != nil {
+				if _err := transaction.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -2801,6 +2965,10 @@ func (p *ApplicationThreadProxy) RequestDirectActions(
 	callback os.RemoteCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIApplicationThread)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIApplicationThread, MethodIApplicationThreadRequestDirectActions)
@@ -2811,14 +2979,18 @@ func (p *ApplicationThreadProxy) RequestDirectActions(
 		"Landroid/os/RemoteCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, activityToken, p.Remote.Transport())
-		binder.WriteBinderToParcel(ctx, _data, intractor.AsBinder(), p.Remote.Transport())
-		_data.WriteInt32(1)
-		if _err := cancellationCallback.MarshalParcel(_data); _err != nil {
+		if _err := binder.WriteBinderToParcel(ctx, _data, activityToken, p.Remote.Transport()); _err != nil {
+			return _err
+		}
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(intractor), p.Remote.Transport()); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := callback.MarshalParcel(_data); _err != nil {
+		if _err := cancellationCallback.MarshalParcel(ctx, _data); _err != nil {
+			return _err
+		}
+		_data.WriteInt32(1)
+		if _err := callback.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -2826,17 +2998,21 @@ func (p *ApplicationThreadProxy) RequestDirectActions(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, activityToken, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, activityToken, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, intractor.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(intractor), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 2:
 				_data.WriteInt32(1)
-				if _err := cancellationCallback.MarshalParcel(_data); _err != nil {
+				if _err := cancellationCallback.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 3:
 				_data.WriteInt32(1)
-				if _err := callback.MarshalParcel(_data); _err != nil {
+				if _err := callback.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -2861,6 +3037,10 @@ func (p *ApplicationThreadProxy) PerformDirectAction(
 	resultCallback os.RemoteCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIApplicationThread)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIApplicationThread, MethodIApplicationThreadPerformDirectAction)
@@ -2872,18 +3052,20 @@ func (p *ApplicationThreadProxy) PerformDirectAction(
 		"Landroid/os/RemoteCallback;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, activityToken, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, activityToken, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteString16(actionId)
 		_data.WriteInt32(1)
-		if _err := arguments.MarshalParcel(_data); _err != nil {
+		if _err := arguments.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := cancellationCallback.MarshalParcel(_data); _err != nil {
+		if _err := cancellationCallback.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := resultCallback.MarshalParcel(_data); _err != nil {
+		if _err := resultCallback.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -2891,22 +3073,24 @@ func (p *ApplicationThreadProxy) PerformDirectAction(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, activityToken, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, activityToken, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteString16(actionId)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := arguments.MarshalParcel(_data); _err != nil {
+				if _err := arguments.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 3:
 				_data.WriteInt32(1)
-				if _err := cancellationCallback.MarshalParcel(_data); _err != nil {
+				if _err := cancellationCallback.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 4:
 				_data.WriteInt32(1)
-				if _err := resultCallback.MarshalParcel(_data); _err != nil {
+				if _err := resultCallback.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -2930,6 +3114,10 @@ func (p *ApplicationThreadProxy) NotifyContentProviderPublishStatus(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIApplicationThread)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIApplicationThread, MethodIApplicationThreadNotifyContentProviderPublishStatus)
@@ -2941,7 +3129,7 @@ func (p *ApplicationThreadProxy) NotifyContentProviderPublishStatus(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := holder.MarshalParcel(_data); _err != nil {
+		if _err := holder.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(authorities)
@@ -2953,7 +3141,7 @@ func (p *ApplicationThreadProxy) NotifyContentProviderPublishStatus(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := holder.MarshalParcel(_data); _err != nil {
+				if _err := holder.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -2984,6 +3172,10 @@ func (p *ApplicationThreadProxy) InstrumentWithoutRestart(
 	targetInfo types.ApplicationInfo,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIApplicationThread)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIApplicationThread, MethodIApplicationThreadInstrumentWithoutRestart)
@@ -2996,17 +3188,21 @@ func (p *ApplicationThreadProxy) InstrumentWithoutRestart(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := instrumentationName.MarshalParcel(_data); _err != nil {
+		if _err := instrumentationName.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := instrumentationArgs.MarshalParcel(_data); _err != nil {
+		if _err := instrumentationArgs.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		binder.WriteBinderToParcel(ctx, _data, instrumentationWatcher.AsBinder(), p.Remote.Transport())
-		binder.WriteBinderToParcel(ctx, _data, instrumentationUiConnection.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(instrumentationWatcher), p.Remote.Transport()); _err != nil {
+			return _err
+		}
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(instrumentationUiConnection), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(1)
-		if _err := targetInfo.MarshalParcel(_data); _err != nil {
+		if _err := targetInfo.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -3015,21 +3211,25 @@ func (p *ApplicationThreadProxy) InstrumentWithoutRestart(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := instrumentationName.MarshalParcel(_data); _err != nil {
+				if _err := instrumentationName.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := instrumentationArgs.MarshalParcel(_data); _err != nil {
+				if _err := instrumentationArgs.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
-				binder.WriteBinderToParcel(ctx, _data, instrumentationWatcher.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(instrumentationWatcher), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 3:
-				binder.WriteBinderToParcel(ctx, _data, instrumentationUiConnection.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(instrumentationUiConnection), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 4:
 				_data.WriteInt32(1)
-				if _err := targetInfo.MarshalParcel(_data); _err != nil {
+				if _err := targetInfo.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -3055,6 +3255,10 @@ func (p *ApplicationThreadProxy) UpdateUiTranslationState(
 	uiTranslationSpec translation.UiTranslationSpec,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIApplicationThread)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIApplicationThread, MethodIApplicationThreadUpdateUiTranslationState)
@@ -3067,14 +3271,16 @@ func (p *ApplicationThreadProxy) UpdateUiTranslationState(
 		"Landroid/view/translation/UiTranslationSpec;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, activityToken, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, activityToken, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(state)
 		_data.WriteInt32(1)
-		if _err := sourceSpec.MarshalParcel(_data); _err != nil {
+		if _err := sourceSpec.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := targetSpec.MarshalParcel(_data); _err != nil {
+		if _err := targetSpec.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		if viewIds == nil {
@@ -3083,13 +3289,13 @@ func (p *ApplicationThreadProxy) UpdateUiTranslationState(
 			_data.WriteInt32(int32(len(viewIds)))
 			for _, _item := range viewIds {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
 		}
 		_data.WriteInt32(1)
-		if _err := uiTranslationSpec.MarshalParcel(_data); _err != nil {
+		if _err := uiTranslationSpec.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -3097,17 +3303,19 @@ func (p *ApplicationThreadProxy) UpdateUiTranslationState(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, activityToken, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, activityToken, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(state)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := sourceSpec.MarshalParcel(_data); _err != nil {
+				if _err := sourceSpec.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 3:
 				_data.WriteInt32(1)
-				if _err := targetSpec.MarshalParcel(_data); _err != nil {
+				if _err := targetSpec.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 4:
@@ -3117,14 +3325,14 @@ func (p *ApplicationThreadProxy) UpdateUiTranslationState(
 					_data.WriteInt32(int32(len(viewIds)))
 					for _, _item := range viewIds {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
 				}
 			case 5:
 				_data.WriteInt32(1)
-				if _err := uiTranslationSpec.MarshalParcel(_data); _err != nil {
+				if _err := uiTranslationSpec.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -3146,6 +3354,10 @@ func (p *ApplicationThreadProxy) ScheduleTimeoutService(
 	startId int32,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIApplicationThread)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIApplicationThread, MethodIApplicationThreadScheduleTimeoutService)
@@ -3154,14 +3366,18 @@ func (p *ApplicationThreadProxy) ScheduleTimeoutService(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(startId)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(startId)
 			}
@@ -3184,6 +3400,10 @@ func (p *ApplicationThreadProxy) ScheduleTimeoutServiceForType(
 	fgsType int32,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIApplicationThread)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIApplicationThread, MethodIApplicationThreadScheduleTimeoutServiceForType)
@@ -3193,7 +3413,9 @@ func (p *ApplicationThreadProxy) ScheduleTimeoutServiceForType(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(startId)
 		_data.WriteInt32(fgsType)
 	} else {
@@ -3201,7 +3423,9 @@ func (p *ApplicationThreadProxy) ScheduleTimeoutServiceForType(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(startId)
 			case 2:
@@ -3224,6 +3448,10 @@ func (p *ApplicationThreadProxy) SchedulePing(
 	pong os.RemoteCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIApplicationThread)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIApplicationThread, MethodIApplicationThreadSchedulePing)
@@ -3232,7 +3460,7 @@ func (p *ApplicationThreadProxy) SchedulePing(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := pong.MarshalParcel(_data); _err != nil {
+		if _err := pong.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -3241,7 +3469,7 @@ func (p *ApplicationThreadProxy) SchedulePing(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := pong.MarshalParcel(_data); _err != nil {
+				if _err := pong.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -3390,11 +3618,11 @@ func (s *ApplicationThreadStub) OnTransaction(
 	case TransactionIApplicationThreadScheduleCreateService:
 		var _arg_token binder.IBinder
 		{
-			_tokenHandle, _err := _data.ReadStrongBinder()
+			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_token = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _tokenHandle)
+			_arg_token = _tokenBinder
 		}
 		var _arg_info types.ServiceInfo
 		{
@@ -3429,11 +3657,11 @@ func (s *ApplicationThreadStub) OnTransaction(
 	case TransactionIApplicationThreadScheduleStopService:
 		var _arg_token binder.IBinder
 		{
-			_tokenHandle, _err := _data.ReadStrongBinder()
+			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_token = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _tokenHandle)
+			_arg_token = _tokenBinder
 		}
 		_err := s.Impl.ScheduleStopService(ctx, _arg_token)
 		return nil, _err
@@ -3516,19 +3744,23 @@ func (s *ApplicationThreadStub) OnTransaction(
 		}
 		var _arg_testWatcher IInstrumentationWatcher
 		{
-			_testWatcherHandle, _err := _data.ReadStrongBinder()
+			_testWatcherBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_testWatcher = NewInstrumentationWatcherProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _testWatcherHandle))
+			if _testWatcherBinder != nil {
+				_arg_testWatcher = NewInstrumentationWatcherProxy(_testWatcherBinder)
+			}
 		}
 		var _arg_uiAutomationConnection IUiAutomationConnection
 		{
-			_uiAutomationConnectionHandle, _err := _data.ReadStrongBinder()
+			_uiAutomationConnectionBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_uiAutomationConnection = NewUiAutomationConnectionProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _uiAutomationConnectionHandle))
+			if _uiAutomationConnectionBinder != nil {
+				_arg_uiAutomationConnection = NewUiAutomationConnectionProxy(_uiAutomationConnectionBinder)
+			}
 		}
 		_arg_debugMode, _err := _data.ReadInt32()
 		if _err != nil {
@@ -3708,11 +3940,11 @@ func (s *ApplicationThreadStub) OnTransaction(
 	case TransactionIApplicationThreadScheduleServiceArgs:
 		var _arg_token binder.IBinder
 		{
-			_tokenHandle, _err := _data.ReadStrongBinder()
+			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_token = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _tokenHandle)
+			_arg_token = _tokenBinder
 		}
 		var _arg_args types.ParceledListSlice
 		{
@@ -3737,11 +3969,11 @@ func (s *ApplicationThreadStub) OnTransaction(
 	case TransactionIApplicationThreadScheduleBindService:
 		var _arg_token binder.IBinder
 		{
-			_tokenHandle, _err := _data.ReadStrongBinder()
+			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_token = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _tokenHandle)
+			_arg_token = _tokenBinder
 		}
 		var _arg_intent content.Intent
 		{
@@ -3772,11 +4004,11 @@ func (s *ApplicationThreadStub) OnTransaction(
 	case TransactionIApplicationThreadScheduleUnbindService:
 		var _arg_token binder.IBinder
 		{
-			_tokenHandle, _err := _data.ReadStrongBinder()
+			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_token = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _tokenHandle)
+			_arg_token = _tokenBinder
 		}
 		var _arg_intent content.Intent
 		{
@@ -3799,11 +4031,11 @@ func (s *ApplicationThreadStub) OnTransaction(
 		}
 		var _arg_servicetoken binder.IBinder
 		{
-			_servicetokenHandle, _err := _data.ReadStrongBinder()
+			_servicetokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_servicetoken = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _servicetokenHandle)
+			_arg_servicetoken = _servicetokenBinder
 		}
 		var _arg_args []string
 		{
@@ -3829,11 +4061,13 @@ func (s *ApplicationThreadStub) OnTransaction(
 	case TransactionIApplicationThreadScheduleRegisteredReceiver:
 		var _arg_receiver content.IIntentReceiver
 		{
-			_receiverHandle, _err := _data.ReadStrongBinder()
+			_receiverBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_receiver = content.NewIntentReceiverProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _receiverHandle))
+			if _receiverBinder != nil {
+				_arg_receiver = content.NewIntentReceiverProxy(_receiverBinder)
+			}
 		}
 		var _arg_intent content.Intent
 		{
@@ -3977,11 +4211,11 @@ func (s *ApplicationThreadStub) OnTransaction(
 	case TransactionIApplicationThreadScheduleOnNewSceneTransitionInfo:
 		var _arg_token binder.IBinder
 		{
-			_tokenHandle, _err := _data.ReadStrongBinder()
+			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_token = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _tokenHandle)
+			_arg_token = _tokenBinder
 		}
 		var _arg_info ActivityOptionsSceneTransitionInfo
 		{
@@ -4091,11 +4325,11 @@ func (s *ApplicationThreadStub) OnTransaction(
 		}
 		var _arg_servicetoken binder.IBinder
 		{
-			_servicetokenHandle, _err := _data.ReadStrongBinder()
+			_servicetokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_servicetoken = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _servicetokenHandle)
+			_arg_servicetoken = _servicetokenBinder
 		}
 		_arg_prefix, _err := _data.ReadString16()
 		if _err != nil {
@@ -4363,11 +4597,11 @@ func (s *ApplicationThreadStub) OnTransaction(
 		}
 		var _arg_servicetoken binder.IBinder
 		{
-			_servicetokenHandle, _err := _data.ReadStrongBinder()
+			_servicetokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_servicetoken = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _servicetokenHandle)
+			_arg_servicetoken = _servicetokenBinder
 		}
 		var _arg_args []string
 		{
@@ -4419,30 +4653,30 @@ func (s *ApplicationThreadStub) OnTransaction(
 	case TransactionIApplicationThreadUnstableProviderDied:
 		var _arg_provider binder.IBinder
 		{
-			_providerHandle, _err := _data.ReadStrongBinder()
+			_providerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_provider = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _providerHandle)
+			_arg_provider = _providerBinder
 		}
 		_err := s.Impl.UnstableProviderDied(ctx, _arg_provider)
 		return nil, _err
 	case TransactionIApplicationThreadRequestAssistContextExtras:
 		var _arg_activityToken binder.IBinder
 		{
-			_activityTokenHandle, _err := _data.ReadStrongBinder()
+			_activityTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_activityToken = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _activityTokenHandle)
+			_arg_activityToken = _activityTokenBinder
 		}
 		var _arg_requestToken binder.IBinder
 		{
-			_requestTokenHandle, _err := _data.ReadStrongBinder()
+			_requestTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_requestToken = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _requestTokenHandle)
+			_arg_requestToken = _requestTokenBinder
 		}
 		_arg_requestType, _err := _data.ReadInt32()
 		if _err != nil {
@@ -4461,11 +4695,11 @@ func (s *ApplicationThreadStub) OnTransaction(
 	case TransactionIApplicationThreadScheduleTranslucentConversionComplete:
 		var _arg_token binder.IBinder
 		{
-			_tokenHandle, _err := _data.ReadStrongBinder()
+			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_token = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _tokenHandle)
+			_arg_token = _tokenBinder
 		}
 		_arg_timeout, _err := _data.ReadBool()
 		if _err != nil {
@@ -4505,11 +4739,11 @@ func (s *ApplicationThreadStub) OnTransaction(
 	case TransactionIApplicationThreadScheduleEnterAnimationComplete:
 		var _arg_token binder.IBinder
 		{
-			_tokenHandle, _err := _data.ReadStrongBinder()
+			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_token = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _tokenHandle)
+			_arg_token = _tokenBinder
 		}
 		_err := s.Impl.ScheduleEnterAnimationComplete(ctx, _arg_token)
 		return nil, _err
@@ -4537,19 +4771,21 @@ func (s *ApplicationThreadStub) OnTransaction(
 	case TransactionIApplicationThreadScheduleLocalVoiceInteractionStarted:
 		var _arg_token binder.IBinder
 		{
-			_tokenHandle, _err := _data.ReadStrongBinder()
+			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_token = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _tokenHandle)
+			_arg_token = _tokenBinder
 		}
 		var _arg_voiceInteractor internalApp.IVoiceInteractor
 		{
-			_voiceInteractorHandle, _err := _data.ReadStrongBinder()
+			_voiceInteractorBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_voiceInteractor = internalApp.NewVoiceInteractorProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _voiceInteractorHandle))
+			if _voiceInteractorBinder != nil {
+				_arg_voiceInteractor = internalApp.NewVoiceInteractorProxy(_voiceInteractorBinder)
+			}
 		}
 		_err := s.Impl.ScheduleLocalVoiceInteractionStarted(ctx, _arg_token, _arg_voiceInteractor)
 		return nil, _err
@@ -4610,11 +4846,13 @@ func (s *ApplicationThreadStub) OnTransaction(
 	case TransactionIApplicationThreadScheduleTaskFragmentTransaction:
 		var _arg_organizer window.ITaskFragmentOrganizer
 		{
-			_organizerHandle, _err := _data.ReadStrongBinder()
+			_organizerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_organizer = window.NewTaskFragmentOrganizerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _organizerHandle))
+			if _organizerBinder != nil {
+				_arg_organizer = window.NewTaskFragmentOrganizerProxy(_organizerBinder)
+			}
 		}
 		var _arg_transaction window.TaskFragmentTransaction
 		{
@@ -4633,19 +4871,21 @@ func (s *ApplicationThreadStub) OnTransaction(
 	case TransactionIApplicationThreadRequestDirectActions:
 		var _arg_activityToken binder.IBinder
 		{
-			_activityTokenHandle, _err := _data.ReadStrongBinder()
+			_activityTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_activityToken = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _activityTokenHandle)
+			_arg_activityToken = _activityTokenBinder
 		}
 		var _arg_intractor internalApp.IVoiceInteractor
 		{
-			_intractorHandle, _err := _data.ReadStrongBinder()
+			_intractorBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_intractor = internalApp.NewVoiceInteractorProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _intractorHandle))
+			if _intractorBinder != nil {
+				_arg_intractor = internalApp.NewVoiceInteractorProxy(_intractorBinder)
+			}
 		}
 		var _arg_cancellationCallback os.RemoteCallback
 		{
@@ -4676,11 +4916,11 @@ func (s *ApplicationThreadStub) OnTransaction(
 	case TransactionIApplicationThreadPerformDirectAction:
 		var _arg_activityToken binder.IBinder
 		{
-			_activityTokenHandle, _err := _data.ReadStrongBinder()
+			_activityTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_activityToken = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _activityTokenHandle)
+			_arg_activityToken = _activityTokenBinder
 		}
 		_arg_actionId, _err := _data.ReadString16()
 		if _err != nil {
@@ -4777,19 +5017,23 @@ func (s *ApplicationThreadStub) OnTransaction(
 		}
 		var _arg_instrumentationWatcher IInstrumentationWatcher
 		{
-			_instrumentationWatcherHandle, _err := _data.ReadStrongBinder()
+			_instrumentationWatcherBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_instrumentationWatcher = NewInstrumentationWatcherProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _instrumentationWatcherHandle))
+			if _instrumentationWatcherBinder != nil {
+				_arg_instrumentationWatcher = NewInstrumentationWatcherProxy(_instrumentationWatcherBinder)
+			}
 		}
 		var _arg_instrumentationUiConnection IUiAutomationConnection
 		{
-			_instrumentationUiConnectionHandle, _err := _data.ReadStrongBinder()
+			_instrumentationUiConnectionBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_instrumentationUiConnection = NewUiAutomationConnectionProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _instrumentationUiConnectionHandle))
+			if _instrumentationUiConnectionBinder != nil {
+				_arg_instrumentationUiConnection = NewUiAutomationConnectionProxy(_instrumentationUiConnectionBinder)
+			}
 		}
 		var _arg_targetInfo types.ApplicationInfo
 		{
@@ -4808,11 +5052,11 @@ func (s *ApplicationThreadStub) OnTransaction(
 	case TransactionIApplicationThreadUpdateUiTranslationState:
 		var _arg_activityToken binder.IBinder
 		{
-			_activityTokenHandle, _err := _data.ReadStrongBinder()
+			_activityTokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_activityToken = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _activityTokenHandle)
+			_arg_activityToken = _activityTokenBinder
 		}
 		_arg_state, _err := _data.ReadInt32()
 		if _err != nil {
@@ -4880,11 +5124,11 @@ func (s *ApplicationThreadStub) OnTransaction(
 	case TransactionIApplicationThreadScheduleTimeoutService:
 		var _arg_token binder.IBinder
 		{
-			_tokenHandle, _err := _data.ReadStrongBinder()
+			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_token = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _tokenHandle)
+			_arg_token = _tokenBinder
 		}
 		_arg_startId, _err := _data.ReadInt32()
 		if _err != nil {
@@ -4895,11 +5139,11 @@ func (s *ApplicationThreadStub) OnTransaction(
 	case TransactionIApplicationThreadScheduleTimeoutServiceForType:
 		var _arg_token binder.IBinder
 		{
-			_tokenHandle, _err := _data.ReadStrongBinder()
+			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_token = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _tokenHandle)
+			_arg_token = _tokenBinder
 		}
 		_arg_startId, _err := _data.ReadInt32()
 		if _err != nil {

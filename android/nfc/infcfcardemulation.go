@@ -83,7 +83,7 @@ func (p *NfcFCardEmulationProxy) GetSystemCodeForService(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt32(1)
-		if _err := service.MarshalParcel(_data); _err != nil {
+		if _err := service.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -94,7 +94,7 @@ func (p *NfcFCardEmulationProxy) GetSystemCodeForService(
 				_data.WriteInt32(_identity.UserID)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := service.MarshalParcel(_data); _err != nil {
+				if _err := service.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -120,6 +120,7 @@ func (p *NfcFCardEmulationProxy) GetSystemCodeForService(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -142,7 +143,7 @@ func (p *NfcFCardEmulationProxy) RegisterSystemCodeForService(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt32(1)
-		if _err := service.MarshalParcel(_data); _err != nil {
+		if _err := service.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(systemCode)
@@ -154,7 +155,7 @@ func (p *NfcFCardEmulationProxy) RegisterSystemCodeForService(
 				_data.WriteInt32(_identity.UserID)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := service.MarshalParcel(_data); _err != nil {
+				if _err := service.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 2:
@@ -182,6 +183,7 @@ func (p *NfcFCardEmulationProxy) RegisterSystemCodeForService(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -202,7 +204,7 @@ func (p *NfcFCardEmulationProxy) RemoveSystemCodeForService(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt32(1)
-		if _err := service.MarshalParcel(_data); _err != nil {
+		if _err := service.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -213,7 +215,7 @@ func (p *NfcFCardEmulationProxy) RemoveSystemCodeForService(
 				_data.WriteInt32(_identity.UserID)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := service.MarshalParcel(_data); _err != nil {
+				if _err := service.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -239,6 +241,7 @@ func (p *NfcFCardEmulationProxy) RemoveSystemCodeForService(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -259,7 +262,7 @@ func (p *NfcFCardEmulationProxy) GetNfcid2ForService(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt32(1)
-		if _err := service.MarshalParcel(_data); _err != nil {
+		if _err := service.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -270,7 +273,7 @@ func (p *NfcFCardEmulationProxy) GetNfcid2ForService(
 				_data.WriteInt32(_identity.UserID)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := service.MarshalParcel(_data); _err != nil {
+				if _err := service.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -296,6 +299,7 @@ func (p *NfcFCardEmulationProxy) GetNfcid2ForService(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -318,7 +322,7 @@ func (p *NfcFCardEmulationProxy) SetNfcid2ForService(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt32(1)
-		if _err := service.MarshalParcel(_data); _err != nil {
+		if _err := service.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(nfcid2)
@@ -330,7 +334,7 @@ func (p *NfcFCardEmulationProxy) SetNfcid2ForService(
 				_data.WriteInt32(_identity.UserID)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := service.MarshalParcel(_data); _err != nil {
+				if _err := service.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 2:
@@ -358,6 +362,7 @@ func (p *NfcFCardEmulationProxy) SetNfcid2ForService(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -375,7 +380,7 @@ func (p *NfcFCardEmulationProxy) EnableNfcFForegroundService(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := service.MarshalParcel(_data); _err != nil {
+		if _err := service.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -384,7 +389,7 @@ func (p *NfcFCardEmulationProxy) EnableNfcFForegroundService(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := service.MarshalParcel(_data); _err != nil {
+				if _err := service.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -410,6 +415,7 @@ func (p *NfcFCardEmulationProxy) EnableNfcFForegroundService(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -440,6 +446,7 @@ func (p *NfcFCardEmulationProxy) DisableNfcFForegroundService(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -449,6 +456,10 @@ func (p *NfcFCardEmulationProxy) GetNfcFServices(
 	var _result []cardemulation.NfcFServiceInfo
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorINfcFCardEmulation)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINfcFCardEmulation, MethodINfcFCardEmulationGetNfcFServices)
@@ -477,6 +488,11 @@ func (p *NfcFCardEmulationProxy) GetNfcFServices(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -504,6 +520,7 @@ func (p *NfcFCardEmulationProxy) GetNfcFServices(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -534,6 +551,7 @@ func (p *NfcFCardEmulationProxy) GetMaxNumOfRegisterableSystemCodes(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -731,8 +749,18 @@ func (s *NfcFCardEmulationStub) OnTransaction(
 		}
 		_result, _err := s.Impl.GetNfcFServices(ctx)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
@@ -742,11 +770,12 @@ func (s *NfcFCardEmulationStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionINfcFCardEmulationGetMaxNumOfRegisterableSystemCodes:
 		_result, _err := s.Impl.GetMaxNumOfRegisterableSystemCodes(ctx)

@@ -1,6 +1,7 @@
 package effect
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -20,6 +21,7 @@ type DynamicsProcessingLimiterConfig struct {
 var _ parcel.Parcelable = (*DynamicsProcessingLimiterConfig)(nil)
 
 func (s *DynamicsProcessingLimiterConfig) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

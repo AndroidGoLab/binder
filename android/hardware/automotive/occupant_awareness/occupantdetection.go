@@ -1,6 +1,7 @@
 package occupant_awareness
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -16,6 +17,7 @@ type OccupantDetection struct {
 var _ parcel.Parcelable = (*OccupantDetection)(nil)
 
 func (s *OccupantDetection) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -26,7 +28,7 @@ func (s *OccupantDetection) MarshalParcel(
 		p.WriteInt32(int32(len(s.PresenceData)))
 		for _, _item := range s.PresenceData {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}
@@ -37,7 +39,7 @@ func (s *OccupantDetection) MarshalParcel(
 		p.WriteInt32(int32(len(s.GazeData)))
 		for _, _item := range s.GazeData {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}
@@ -48,7 +50,7 @@ func (s *OccupantDetection) MarshalParcel(
 		p.WriteInt32(int32(len(s.AttentionData)))
 		for _, _item := range s.AttentionData {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}

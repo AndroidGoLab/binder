@@ -1,6 +1,7 @@
 package allocator
 
 import (
+	"context"
 	common "github.com/AndroidGoLab/binder/android/hardware/common"
 	"github.com/AndroidGoLab/binder/parcel"
 )
@@ -15,6 +16,7 @@ type AllocationResult struct {
 var _ parcel.Parcelable = (*AllocationResult)(nil)
 
 func (s *AllocationResult) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -25,7 +27,7 @@ func (s *AllocationResult) MarshalParcel(
 		p.WriteInt32(int32(len(s.Buffers)))
 		for _, _item := range s.Buffers {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}

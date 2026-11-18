@@ -1,6 +1,7 @@
 package domain
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -12,6 +13,7 @@ type DomainSet struct {
 var _ parcel.Parcelable = (*DomainSet)(nil)
 
 func (s *DomainSet) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

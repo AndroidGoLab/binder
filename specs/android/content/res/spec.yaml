@@ -12,17 +12,27 @@ interfaces:
             - name: process
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: fd
               type:
                 name: ParcelFileDescriptor
+                binding:
+                    canonical: ParcelFileDescriptor
               direction: in
             - name: finishCallback
               type:
                 name: RemoteCallback
+                binding:
+                    canonical: android.os.RemoteCallback
+                    package: android.os
+                    type: RemoteCallback
               direction: in
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
 parcelables:
     - name: CompatibilityInfo
       java_wire_format:

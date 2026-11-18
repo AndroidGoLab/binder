@@ -612,6 +612,10 @@ func (p *NotificationManagerProxy) EnqueueTextToast(
 	callback ITransientNotificationCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINotificationManager, MethodINotificationManagerEnqueueTextToast)
@@ -626,12 +630,16 @@ func (p *NotificationManagerProxy) EnqueueTextToast(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(pkg)
-		binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteString16(text)
 		_data.WriteInt32(duration)
 		_data.WriteBool(isUiContext)
 		_data.WriteInt32(displayId)
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -639,7 +647,9 @@ func (p *NotificationManagerProxy) EnqueueTextToast(
 			case 0:
 				_data.WriteString16(pkg)
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 2:
 				_data.WriteString16(text)
 			case 3:
@@ -649,7 +659,9 @@ func (p *NotificationManagerProxy) EnqueueTextToast(
 			case 5:
 				_data.WriteInt32(displayId)
 			case 6:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -664,6 +676,11 @@ func (p *NotificationManagerProxy) EnqueueTextToast(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -682,6 +699,10 @@ func (p *NotificationManagerProxy) EnqueueToast(
 	displayId int32,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINotificationManager, MethodINotificationManagerEnqueueToast)
@@ -695,8 +716,12 @@ func (p *NotificationManagerProxy) EnqueueToast(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(pkg)
-		binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+			return _err
+		}
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(duration)
 		_data.WriteBool(isUiContext)
 		_data.WriteInt32(displayId)
@@ -707,9 +732,13 @@ func (p *NotificationManagerProxy) EnqueueToast(
 			case 0:
 				_data.WriteString16(pkg)
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 2:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 3:
 				_data.WriteInt32(duration)
 			case 4:
@@ -730,6 +759,11 @@ func (p *NotificationManagerProxy) EnqueueToast(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -744,6 +778,10 @@ func (p *NotificationManagerProxy) CancelToast(
 	token binder.IBinder,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINotificationManager, MethodINotificationManagerCancelToast)
@@ -753,7 +791,9 @@ func (p *NotificationManagerProxy) CancelToast(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(pkg)
-		binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -761,7 +801,9 @@ func (p *NotificationManagerProxy) CancelToast(
 			case 0:
 				_data.WriteString16(pkg)
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -776,6 +818,11 @@ func (p *NotificationManagerProxy) CancelToast(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -790,6 +837,10 @@ func (p *NotificationManagerProxy) FinishToken(
 	token binder.IBinder,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINotificationManager, MethodINotificationManagerFinishToken)
@@ -799,7 +850,9 @@ func (p *NotificationManagerProxy) FinishToken(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(pkg)
-		binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -807,7 +860,9 @@ func (p *NotificationManagerProxy) FinishToken(
 			case 0:
 				_data.WriteString16(pkg)
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, token, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -822,6 +877,11 @@ func (p *NotificationManagerProxy) FinishToken(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -840,6 +900,10 @@ func (p *NotificationManagerProxy) EnqueueNotificationWithTag(
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINotificationManager, MethodINotificationManagerEnqueueNotificationWithTag)
@@ -857,7 +921,7 @@ func (p *NotificationManagerProxy) EnqueueNotificationWithTag(
 		_data.WriteString16(tag)
 		_data.WriteInt32(id)
 		_data.WriteInt32(1)
-		if _err := notification.MarshalParcel(_data); _err != nil {
+		if _err := notification.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(_identity.UserID)
@@ -875,7 +939,7 @@ func (p *NotificationManagerProxy) EnqueueNotificationWithTag(
 				_data.WriteInt32(id)
 			case 4:
 				_data.WriteInt32(1)
-				if _err := notification.MarshalParcel(_data); _err != nil {
+				if _err := notification.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 5:
@@ -894,6 +958,11 @@ func (p *NotificationManagerProxy) EnqueueNotificationWithTag(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1011,6 +1080,7 @@ func (p *NotificationManagerProxy) IsInCall(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1113,6 +1183,7 @@ func (p *NotificationManagerProxy) CanShowBadge(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1164,6 +1235,7 @@ func (p *NotificationManagerProxy) HasSentValidMsg(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1215,6 +1287,7 @@ func (p *NotificationManagerProxy) IsInInvalidMsgState(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1266,6 +1339,7 @@ func (p *NotificationManagerProxy) HasUserDemotedInvalidMsgApp(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1368,6 +1442,7 @@ func (p *NotificationManagerProxy) HasSentValidBubble(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1521,6 +1596,7 @@ func (p *NotificationManagerProxy) AreNotificationsEnabledForPackage(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1567,6 +1643,7 @@ func (p *NotificationManagerProxy) AreNotificationsEnabled(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1613,6 +1690,7 @@ func (p *NotificationManagerProxy) GetPackageImportance(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1664,6 +1742,7 @@ func (p *NotificationManagerProxy) IsImportanceLocked(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1723,6 +1802,7 @@ func (p *NotificationManagerProxy) GetAllowedAssistantAdjustments(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1769,6 +1849,7 @@ func (p *NotificationManagerProxy) ShouldHideSilentStatusIcons(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1907,6 +1988,7 @@ func (p *NotificationManagerProxy) AreBubblesAllowed(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1924,7 +2006,7 @@ func (p *NotificationManagerProxy) AreBubblesEnabled(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := user.MarshalParcel(_data); _err != nil {
+		if _err := user.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -1933,7 +2015,7 @@ func (p *NotificationManagerProxy) AreBubblesEnabled(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := user.MarshalParcel(_data); _err != nil {
+				if _err := user.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -1959,6 +2041,7 @@ func (p *NotificationManagerProxy) AreBubblesEnabled(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2010,6 +2093,7 @@ func (p *NotificationManagerProxy) GetBubblePreferenceForPackage(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2029,7 +2113,7 @@ func (p *NotificationManagerProxy) CreateNotificationChannelGroups(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(pkg)
 		_data.WriteInt32(1)
-		if _err := channelGroupList.MarshalParcel(_data); _err != nil {
+		if _err := channelGroupList.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -2040,7 +2124,7 @@ func (p *NotificationManagerProxy) CreateNotificationChannelGroups(
 				_data.WriteString16(pkg)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := channelGroupList.MarshalParcel(_data); _err != nil {
+				if _err := channelGroupList.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -2081,7 +2165,7 @@ func (p *NotificationManagerProxy) CreateNotificationChannels(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(pkg)
 		_data.WriteInt32(1)
-		if _err := channelsList.MarshalParcel(_data); _err != nil {
+		if _err := channelsList.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -2092,7 +2176,7 @@ func (p *NotificationManagerProxy) CreateNotificationChannels(
 				_data.WriteString16(pkg)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := channelsList.MarshalParcel(_data); _err != nil {
+				if _err := channelsList.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -2136,7 +2220,7 @@ func (p *NotificationManagerProxy) CreateNotificationChannelsForPackage(
 		_data.WriteString16(pkg)
 		_data.WriteInt32(uid)
 		_data.WriteInt32(1)
-		if _err := channelsList.MarshalParcel(_data); _err != nil {
+		if _err := channelsList.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -2149,7 +2233,7 @@ func (p *NotificationManagerProxy) CreateNotificationChannelsForPackage(
 				_data.WriteInt32(uid)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := channelsList.MarshalParcel(_data); _err != nil {
+				if _err := channelsList.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -2222,6 +2306,7 @@ func (p *NotificationManagerProxy) GetConversations(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -2278,6 +2363,7 @@ func (p *NotificationManagerProxy) GetConversationsForPackage(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -2339,6 +2425,7 @@ func (p *NotificationManagerProxy) GetNotificationChannelGroupsForPackage(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -2400,6 +2487,7 @@ func (p *NotificationManagerProxy) GetNotificationChannelGroupForPackage(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -2466,6 +2554,7 @@ func (p *NotificationManagerProxy) GetPopulatedNotificationChannelGroupForPackag
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -2522,6 +2611,7 @@ func (p *NotificationManagerProxy) GetRecentBlockedNotificationChannelGroupsForP
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -2544,7 +2634,7 @@ func (p *NotificationManagerProxy) UpdateNotificationChannelGroupForPackage(
 		_data.WriteString16(pkg)
 		_data.WriteInt32(uid)
 		_data.WriteInt32(1)
-		if _err := group.MarshalParcel(_data); _err != nil {
+		if _err := group.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -2557,7 +2647,7 @@ func (p *NotificationManagerProxy) UpdateNotificationChannelGroupForPackage(
 				_data.WriteInt32(uid)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := group.MarshalParcel(_data); _err != nil {
+				if _err := group.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -2601,7 +2691,7 @@ func (p *NotificationManagerProxy) UpdateNotificationChannelForPackage(
 		_data.WriteString16(pkg)
 		_data.WriteInt32(uid)
 		_data.WriteInt32(1)
-		if _err := channel.MarshalParcel(_data); _err != nil {
+		if _err := channel.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -2614,7 +2704,7 @@ func (p *NotificationManagerProxy) UpdateNotificationChannelForPackage(
 				_data.WriteInt32(uid)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := channel.MarshalParcel(_data); _err != nil {
+				if _err := channel.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -2778,6 +2868,7 @@ func (p *NotificationManagerProxy) GetNotificationChannel(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -2854,6 +2945,7 @@ func (p *NotificationManagerProxy) GetConversationNotificationChannel(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -2878,7 +2970,7 @@ func (p *NotificationManagerProxy) CreateConversationNotificationChannelForPacka
 		_data.WriteString16(pkg)
 		_data.WriteInt32(uid)
 		_data.WriteInt32(1)
-		if _err := parentChannel.MarshalParcel(_data); _err != nil {
+		if _err := parentChannel.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(conversationId)
@@ -2892,7 +2984,7 @@ func (p *NotificationManagerProxy) CreateConversationNotificationChannelForPacka
 				_data.WriteInt32(uid)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := parentChannel.MarshalParcel(_data); _err != nil {
+				if _err := parentChannel.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 3:
@@ -2987,6 +3079,7 @@ func (p *NotificationManagerProxy) GetNotificationChannelForPackage(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -3094,6 +3187,7 @@ func (p *NotificationManagerProxy) GetNotificationChannels(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -3155,6 +3249,7 @@ func (p *NotificationManagerProxy) GetNotificationChannelsForPackage(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -3211,6 +3306,7 @@ func (p *NotificationManagerProxy) GetNumNotificationChannelsForPackage(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -3262,6 +3358,7 @@ func (p *NotificationManagerProxy) GetDeletedChannelCount(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -3313,6 +3410,7 @@ func (p *NotificationManagerProxy) GetBlockedChannelCount(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -3415,6 +3513,7 @@ func (p *NotificationManagerProxy) GetNotificationChannelGroup(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -3466,6 +3565,7 @@ func (p *NotificationManagerProxy) GetNotificationChannelGroups(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -3517,6 +3617,7 @@ func (p *NotificationManagerProxy) OnlyHasDefaultChannel(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -3547,6 +3648,7 @@ func (p *NotificationManagerProxy) AreChannelsBypassingDnd(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -3603,6 +3705,7 @@ func (p *NotificationManagerProxy) GetNotificationChannelsBypassingDnd(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -3649,6 +3752,7 @@ func (p *NotificationManagerProxy) IsPackagePaused(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -3751,6 +3855,7 @@ func (p *NotificationManagerProxy) IsPermissionFixed(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -3785,6 +3890,10 @@ func (p *NotificationManagerProxy) GetActiveNotifications(
 ) ([]serviceNotification.StatusBarNotification, error) {
 	var _result []serviceNotification.StatusBarNotification
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINotificationManager, MethodINotificationManagerGetActiveNotifications)
@@ -3813,6 +3922,11 @@ func (p *NotificationManagerProxy) GetActiveNotifications(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -3840,6 +3954,7 @@ func (p *NotificationManagerProxy) GetActiveNotifications(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -3850,6 +3965,10 @@ func (p *NotificationManagerProxy) GetActiveNotificationsWithAttribution(
 ) ([]serviceNotification.StatusBarNotification, error) {
 	var _result []serviceNotification.StatusBarNotification
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINotificationManager, MethodINotificationManagerGetActiveNotificationsWithAttribution)
@@ -3882,6 +4001,11 @@ func (p *NotificationManagerProxy) GetActiveNotificationsWithAttribution(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -3909,6 +4033,7 @@ func (p *NotificationManagerProxy) GetActiveNotificationsWithAttribution(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -3920,6 +4045,10 @@ func (p *NotificationManagerProxy) GetHistoricalNotifications(
 ) ([]serviceNotification.StatusBarNotification, error) {
 	var _result []serviceNotification.StatusBarNotification
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINotificationManager, MethodINotificationManagerGetHistoricalNotifications)
@@ -3956,6 +4085,11 @@ func (p *NotificationManagerProxy) GetHistoricalNotifications(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -3983,6 +4117,7 @@ func (p *NotificationManagerProxy) GetHistoricalNotifications(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -3995,6 +4130,10 @@ func (p *NotificationManagerProxy) GetHistoricalNotificationsWithAttribution(
 ) ([]serviceNotification.StatusBarNotification, error) {
 	var _result []serviceNotification.StatusBarNotification
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINotificationManager, MethodINotificationManagerGetHistoricalNotificationsWithAttribution)
@@ -4035,6 +4174,11 @@ func (p *NotificationManagerProxy) GetHistoricalNotificationsWithAttribution(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -4062,6 +4206,7 @@ func (p *NotificationManagerProxy) GetHistoricalNotificationsWithAttribution(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -4118,6 +4263,7 @@ func (p *NotificationManagerProxy) GetNotificationHistory(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -4128,6 +4274,10 @@ func (p *NotificationManagerProxy) RegisterListener(
 	userid int32,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINotificationManager, MethodINotificationManagerRegisterListener)
@@ -4137,9 +4287,11 @@ func (p *NotificationManagerProxy) RegisterListener(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(1)
-		if _err := component.MarshalParcel(_data); _err != nil {
+		if _err := component.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(userid)
@@ -4148,10 +4300,12 @@ func (p *NotificationManagerProxy) RegisterListener(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := component.MarshalParcel(_data); _err != nil {
+				if _err := component.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
@@ -4170,6 +4324,11 @@ func (p *NotificationManagerProxy) RegisterListener(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -4184,6 +4343,10 @@ func (p *NotificationManagerProxy) UnregisterListener(
 	userid int32,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINotificationManager, MethodINotificationManagerUnregisterListener)
@@ -4192,14 +4355,18 @@ func (p *NotificationManagerProxy) UnregisterListener(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(userid)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(userid)
 			}
@@ -4216,6 +4383,11 @@ func (p *NotificationManagerProxy) UnregisterListener(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -4232,6 +4404,10 @@ func (p *NotificationManagerProxy) CancelNotificationFromListener(
 	id int32,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINotificationManager, MethodINotificationManagerCancelNotificationFromListener)
@@ -4242,7 +4418,9 @@ func (p *NotificationManagerProxy) CancelNotificationFromListener(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, token.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteString16(pkg)
 		_data.WriteString16(tag)
 		_data.WriteInt32(id)
@@ -4251,7 +4429,9 @@ func (p *NotificationManagerProxy) CancelNotificationFromListener(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, token.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteString16(pkg)
 			case 2:
@@ -4272,6 +4452,11 @@ func (p *NotificationManagerProxy) CancelNotificationFromListener(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -4286,6 +4471,10 @@ func (p *NotificationManagerProxy) CancelNotificationsFromListener(
 	keys []string,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINotificationManager, MethodINotificationManagerCancelNotificationsFromListener)
@@ -4294,7 +4483,9 @@ func (p *NotificationManagerProxy) CancelNotificationsFromListener(
 		"[Ljava/lang/String;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, token.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		if keys == nil {
 			_data.WriteInt32(-1)
 		} else {
@@ -4308,7 +4499,9 @@ func (p *NotificationManagerProxy) CancelNotificationsFromListener(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, token.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				if keys == nil {
 					_data.WriteInt32(-1)
@@ -4332,6 +4525,11 @@ func (p *NotificationManagerProxy) CancelNotificationsFromListener(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -4347,6 +4545,10 @@ func (p *NotificationManagerProxy) SnoozeNotificationUntilContextFromListener(
 	snoozeCriterionId string,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINotificationManager, MethodINotificationManagerSnoozeNotificationUntilContextFromListener)
@@ -4356,7 +4558,9 @@ func (p *NotificationManagerProxy) SnoozeNotificationUntilContextFromListener(
 		"Ljava/lang/String;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, token.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteString16(key)
 		_data.WriteString16(snoozeCriterionId)
 	} else {
@@ -4364,7 +4568,9 @@ func (p *NotificationManagerProxy) SnoozeNotificationUntilContextFromListener(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, token.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteString16(key)
 			case 2:
@@ -4383,6 +4589,11 @@ func (p *NotificationManagerProxy) SnoozeNotificationUntilContextFromListener(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -4398,6 +4609,10 @@ func (p *NotificationManagerProxy) SnoozeNotificationUntilFromListener(
 	until int64,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINotificationManager, MethodINotificationManagerSnoozeNotificationUntilFromListener)
@@ -4407,7 +4622,9 @@ func (p *NotificationManagerProxy) SnoozeNotificationUntilFromListener(
 		"J",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, token.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteString16(key)
 		_data.WriteInt64(until)
 	} else {
@@ -4415,7 +4632,9 @@ func (p *NotificationManagerProxy) SnoozeNotificationUntilFromListener(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, token.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteString16(key)
 			case 2:
@@ -4434,6 +4653,11 @@ func (p *NotificationManagerProxy) SnoozeNotificationUntilFromListener(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -4455,7 +4679,7 @@ func (p *NotificationManagerProxy) RequestBindListener(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := component.MarshalParcel(_data); _err != nil {
+		if _err := component.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -4464,7 +4688,7 @@ func (p *NotificationManagerProxy) RequestBindListener(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := component.MarshalParcel(_data); _err != nil {
+				if _err := component.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -4494,6 +4718,10 @@ func (p *NotificationManagerProxy) RequestUnbindListener(
 	token serviceNotification.INotificationListener,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINotificationManager, MethodINotificationManagerRequestUnbindListener)
@@ -4501,13 +4729,17 @@ func (p *NotificationManagerProxy) RequestUnbindListener(
 		"Landroid/service/notification/INotificationListener;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, token.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, token.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -4522,6 +4754,11 @@ func (p *NotificationManagerProxy) RequestUnbindListener(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -4543,7 +4780,7 @@ func (p *NotificationManagerProxy) RequestUnbindListenerComponent(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := component.MarshalParcel(_data); _err != nil {
+		if _err := component.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -4552,7 +4789,7 @@ func (p *NotificationManagerProxy) RequestUnbindListenerComponent(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := component.MarshalParcel(_data); _err != nil {
+				if _err := component.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -4590,7 +4827,7 @@ func (p *NotificationManagerProxy) RequestBindProvider(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := component.MarshalParcel(_data); _err != nil {
+		if _err := component.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -4599,7 +4836,7 @@ func (p *NotificationManagerProxy) RequestBindProvider(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := component.MarshalParcel(_data); _err != nil {
+				if _err := component.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -4629,6 +4866,10 @@ func (p *NotificationManagerProxy) RequestUnbindProvider(
 	token serviceNotification.IConditionProvider,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINotificationManager, MethodINotificationManagerRequestUnbindProvider)
@@ -4636,13 +4877,17 @@ func (p *NotificationManagerProxy) RequestUnbindProvider(
 		"Landroid/service/notification/IConditionProvider;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, token.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, token.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -4657,6 +4902,11 @@ func (p *NotificationManagerProxy) RequestUnbindProvider(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -4671,6 +4921,10 @@ func (p *NotificationManagerProxy) SetNotificationsShownFromListener(
 	keys []string,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINotificationManager, MethodINotificationManagerSetNotificationsShownFromListener)
@@ -4679,7 +4933,9 @@ func (p *NotificationManagerProxy) SetNotificationsShownFromListener(
 		"[Ljava/lang/String;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, token.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		if keys == nil {
 			_data.WriteInt32(-1)
 		} else {
@@ -4693,7 +4949,9 @@ func (p *NotificationManagerProxy) SetNotificationsShownFromListener(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, token.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				if keys == nil {
 					_data.WriteInt32(-1)
@@ -4717,6 +4975,11 @@ func (p *NotificationManagerProxy) SetNotificationsShownFromListener(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -4733,6 +4996,10 @@ func (p *NotificationManagerProxy) GetActiveNotificationsFromListener(
 ) (types.ParceledListSlice, error) {
 	var _result types.ParceledListSlice
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINotificationManager, MethodINotificationManagerGetActiveNotificationsFromListener)
@@ -4742,7 +5009,9 @@ func (p *NotificationManagerProxy) GetActiveNotificationsFromListener(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, token.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 		if keys == nil {
 			_data.WriteInt32(-1)
 		} else {
@@ -4757,7 +5026,9 @@ func (p *NotificationManagerProxy) GetActiveNotificationsFromListener(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, token.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			case 1:
 				if keys == nil {
 					_data.WriteInt32(-1)
@@ -4783,6 +5054,11 @@ func (p *NotificationManagerProxy) GetActiveNotificationsFromListener(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -4797,6 +5073,7 @@ func (p *NotificationManagerProxy) GetActiveNotificationsFromListener(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -4807,6 +5084,10 @@ func (p *NotificationManagerProxy) GetSnoozedNotificationsFromListener(
 ) (types.ParceledListSlice, error) {
 	var _result types.ParceledListSlice
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINotificationManager, MethodINotificationManagerGetSnoozedNotificationsFromListener)
@@ -4815,14 +5096,18 @@ func (p *NotificationManagerProxy) GetSnoozedNotificationsFromListener(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, token.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 		_data.WriteInt32(trim)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, token.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			case 1:
 				_data.WriteInt32(trim)
 			}
@@ -4839,6 +5124,11 @@ func (p *NotificationManagerProxy) GetSnoozedNotificationsFromListener(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -4853,6 +5143,7 @@ func (p *NotificationManagerProxy) GetSnoozedNotificationsFromListener(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -4861,6 +5152,10 @@ func (p *NotificationManagerProxy) ClearRequestedListenerHints(
 	token serviceNotification.INotificationListener,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINotificationManager, MethodINotificationManagerClearRequestedListenerHints)
@@ -4868,13 +5163,17 @@ func (p *NotificationManagerProxy) ClearRequestedListenerHints(
 		"Landroid/service/notification/INotificationListener;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, token.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, token.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -4889,6 +5188,11 @@ func (p *NotificationManagerProxy) ClearRequestedListenerHints(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -4903,6 +5207,10 @@ func (p *NotificationManagerProxy) RequestHintsFromListener(
 	hints int32,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINotificationManager, MethodINotificationManagerRequestHintsFromListener)
@@ -4911,14 +5219,18 @@ func (p *NotificationManagerProxy) RequestHintsFromListener(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, token.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(hints)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, token.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(hints)
 			}
@@ -4935,6 +5247,11 @@ func (p *NotificationManagerProxy) RequestHintsFromListener(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -4949,6 +5266,10 @@ func (p *NotificationManagerProxy) GetHintsFromListener(
 ) (int32, error) {
 	var _result int32
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINotificationManager, MethodINotificationManagerGetHintsFromListener)
@@ -4956,13 +5277,17 @@ func (p *NotificationManagerProxy) GetHintsFromListener(
 		"Landroid/service/notification/INotificationListener;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, token.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, token.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -4977,6 +5302,11 @@ func (p *NotificationManagerProxy) GetHintsFromListener(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -4986,6 +5316,7 @@ func (p *NotificationManagerProxy) GetHintsFromListener(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -5016,6 +5347,7 @@ func (p *NotificationManagerProxy) GetHintsFromListenerNoToken(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -5025,6 +5357,10 @@ func (p *NotificationManagerProxy) RequestInterruptionFilterFromListener(
 	interruptionFilter int32,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINotificationManager, MethodINotificationManagerRequestInterruptionFilterFromListener)
@@ -5033,14 +5369,18 @@ func (p *NotificationManagerProxy) RequestInterruptionFilterFromListener(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, token.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(interruptionFilter)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, token.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(interruptionFilter)
 			}
@@ -5057,6 +5397,11 @@ func (p *NotificationManagerProxy) RequestInterruptionFilterFromListener(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -5071,6 +5416,10 @@ func (p *NotificationManagerProxy) GetInterruptionFilterFromListener(
 ) (int32, error) {
 	var _result int32
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINotificationManager, MethodINotificationManagerGetInterruptionFilterFromListener)
@@ -5078,13 +5427,17 @@ func (p *NotificationManagerProxy) GetInterruptionFilterFromListener(
 		"Landroid/service/notification/INotificationListener;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, token.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, token.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -5099,6 +5452,11 @@ func (p *NotificationManagerProxy) GetInterruptionFilterFromListener(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -5108,6 +5466,7 @@ func (p *NotificationManagerProxy) GetInterruptionFilterFromListener(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -5117,6 +5476,10 @@ func (p *NotificationManagerProxy) SetOnNotificationPostedTrimFromListener(
 	trim int32,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINotificationManager, MethodINotificationManagerSetOnNotificationPostedTrimFromListener)
@@ -5125,14 +5488,18 @@ func (p *NotificationManagerProxy) SetOnNotificationPostedTrimFromListener(
 		"I",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, token.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(trim)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, token.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(trim)
 			}
@@ -5149,6 +5516,11 @@ func (p *NotificationManagerProxy) SetOnNotificationPostedTrimFromListener(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -5216,6 +5588,10 @@ func (p *NotificationManagerProxy) UpdateNotificationChannelGroupFromPrivilegedL
 	group NotificationChannelGroup,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINotificationManager, MethodINotificationManagerUpdateNotificationChannelGroupFromPrivilegedListener)
@@ -5226,14 +5602,16 @@ func (p *NotificationManagerProxy) UpdateNotificationChannelGroupFromPrivilegedL
 		"Landroid/app/NotificationChannelGroup;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, token.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteString16(pkg)
 		_data.WriteInt32(1)
-		if _err := user.MarshalParcel(_data); _err != nil {
+		if _err := user.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := group.MarshalParcel(_data); _err != nil {
+		if _err := group.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -5241,17 +5619,19 @@ func (p *NotificationManagerProxy) UpdateNotificationChannelGroupFromPrivilegedL
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, token.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteString16(pkg)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := user.MarshalParcel(_data); _err != nil {
+				if _err := user.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 3:
 				_data.WriteInt32(1)
-				if _err := group.MarshalParcel(_data); _err != nil {
+				if _err := group.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -5268,6 +5648,11 @@ func (p *NotificationManagerProxy) UpdateNotificationChannelGroupFromPrivilegedL
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -5284,6 +5669,10 @@ func (p *NotificationManagerProxy) UpdateNotificationChannelFromPrivilegedListen
 	channel NotificationChannel,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINotificationManager, MethodINotificationManagerUpdateNotificationChannelFromPrivilegedListener)
@@ -5294,14 +5683,16 @@ func (p *NotificationManagerProxy) UpdateNotificationChannelFromPrivilegedListen
 		"Landroid/app/NotificationChannel;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, token.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteString16(pkg)
 		_data.WriteInt32(1)
-		if _err := user.MarshalParcel(_data); _err != nil {
+		if _err := user.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(1)
-		if _err := channel.MarshalParcel(_data); _err != nil {
+		if _err := channel.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -5309,17 +5700,19 @@ func (p *NotificationManagerProxy) UpdateNotificationChannelFromPrivilegedListen
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, token.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteString16(pkg)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := user.MarshalParcel(_data); _err != nil {
+				if _err := user.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 3:
 				_data.WriteInt32(1)
-				if _err := channel.MarshalParcel(_data); _err != nil {
+				if _err := channel.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -5336,6 +5729,11 @@ func (p *NotificationManagerProxy) UpdateNotificationChannelFromPrivilegedListen
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -5352,6 +5750,10 @@ func (p *NotificationManagerProxy) GetNotificationChannelsFromPrivilegedListener
 ) (types.ParceledListSlice, error) {
 	var _result types.ParceledListSlice
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINotificationManager, MethodINotificationManagerGetNotificationChannelsFromPrivilegedListener)
@@ -5361,10 +5763,12 @@ func (p *NotificationManagerProxy) GetNotificationChannelsFromPrivilegedListener
 		"Landroid/os/UserHandle;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, token.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 		_data.WriteString16(pkg)
 		_data.WriteInt32(1)
-		if _err := user.MarshalParcel(_data); _err != nil {
+		if _err := user.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -5372,12 +5776,14 @@ func (p *NotificationManagerProxy) GetNotificationChannelsFromPrivilegedListener
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, token.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			case 1:
 				_data.WriteString16(pkg)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := user.MarshalParcel(_data); _err != nil {
+				if _err := user.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -5394,6 +5800,11 @@ func (p *NotificationManagerProxy) GetNotificationChannelsFromPrivilegedListener
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -5408,6 +5819,7 @@ func (p *NotificationManagerProxy) GetNotificationChannelsFromPrivilegedListener
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -5419,6 +5831,10 @@ func (p *NotificationManagerProxy) GetNotificationChannelGroupsFromPrivilegedLis
 ) (types.ParceledListSlice, error) {
 	var _result types.ParceledListSlice
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINotificationManager, MethodINotificationManagerGetNotificationChannelGroupsFromPrivilegedListener)
@@ -5428,10 +5844,12 @@ func (p *NotificationManagerProxy) GetNotificationChannelGroupsFromPrivilegedLis
 		"Landroid/os/UserHandle;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, token.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 		_data.WriteString16(pkg)
 		_data.WriteInt32(1)
-		if _err := user.MarshalParcel(_data); _err != nil {
+		if _err := user.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -5439,12 +5857,14 @@ func (p *NotificationManagerProxy) GetNotificationChannelGroupsFromPrivilegedLis
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, token.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			case 1:
 				_data.WriteString16(pkg)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := user.MarshalParcel(_data); _err != nil {
+				if _err := user.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -5461,6 +5881,11 @@ func (p *NotificationManagerProxy) GetNotificationChannelGroupsFromPrivilegedLis
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -5475,6 +5900,7 @@ func (p *NotificationManagerProxy) GetNotificationChannelGroupsFromPrivilegedLis
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -5484,6 +5910,10 @@ func (p *NotificationManagerProxy) ApplyEnqueuedAdjustmentFromAssistant(
 	adjustment serviceNotification.Adjustment,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINotificationManager, MethodINotificationManagerApplyEnqueuedAdjustmentFromAssistant)
@@ -5492,9 +5922,11 @@ func (p *NotificationManagerProxy) ApplyEnqueuedAdjustmentFromAssistant(
 		"Landroid/service/notification/Adjustment;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, token.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(1)
-		if _err := adjustment.MarshalParcel(_data); _err != nil {
+		if _err := adjustment.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -5502,10 +5934,12 @@ func (p *NotificationManagerProxy) ApplyEnqueuedAdjustmentFromAssistant(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, token.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := adjustment.MarshalParcel(_data); _err != nil {
+				if _err := adjustment.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -5522,6 +5956,11 @@ func (p *NotificationManagerProxy) ApplyEnqueuedAdjustmentFromAssistant(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -5536,6 +5975,10 @@ func (p *NotificationManagerProxy) ApplyAdjustmentFromAssistant(
 	adjustment serviceNotification.Adjustment,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINotificationManager, MethodINotificationManagerApplyAdjustmentFromAssistant)
@@ -5544,9 +5987,11 @@ func (p *NotificationManagerProxy) ApplyAdjustmentFromAssistant(
 		"Landroid/service/notification/Adjustment;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, token.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(1)
-		if _err := adjustment.MarshalParcel(_data); _err != nil {
+		if _err := adjustment.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -5554,10 +5999,12 @@ func (p *NotificationManagerProxy) ApplyAdjustmentFromAssistant(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, token.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := adjustment.MarshalParcel(_data); _err != nil {
+				if _err := adjustment.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -5574,6 +6021,11 @@ func (p *NotificationManagerProxy) ApplyAdjustmentFromAssistant(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -5588,6 +6040,10 @@ func (p *NotificationManagerProxy) ApplyAdjustmentsFromAssistant(
 	adjustments []serviceNotification.Adjustment,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINotificationManager, MethodINotificationManagerApplyAdjustmentsFromAssistant)
@@ -5596,14 +6052,16 @@ func (p *NotificationManagerProxy) ApplyAdjustmentsFromAssistant(
 		"Ljava/util/List;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, token.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		if adjustments == nil {
 			_data.WriteInt32(-1)
 		} else {
 			_data.WriteInt32(int32(len(adjustments)))
 			for _, _item := range adjustments {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -5613,7 +6071,9 @@ func (p *NotificationManagerProxy) ApplyAdjustmentsFromAssistant(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, token.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				if adjustments == nil {
 					_data.WriteInt32(-1)
@@ -5621,7 +6081,7 @@ func (p *NotificationManagerProxy) ApplyAdjustmentsFromAssistant(
 					_data.WriteInt32(int32(len(adjustments)))
 					for _, _item := range adjustments {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -5640,6 +6100,11 @@ func (p *NotificationManagerProxy) ApplyAdjustmentsFromAssistant(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -5654,6 +6119,10 @@ func (p *NotificationManagerProxy) UnsnoozeNotificationFromAssistant(
 	key string,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINotificationManager, MethodINotificationManagerUnsnoozeNotificationFromAssistant)
@@ -5662,14 +6131,18 @@ func (p *NotificationManagerProxy) UnsnoozeNotificationFromAssistant(
 		"Ljava/lang/String;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, token.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteString16(key)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, token.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteString16(key)
 			}
@@ -5686,6 +6159,11 @@ func (p *NotificationManagerProxy) UnsnoozeNotificationFromAssistant(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -5700,6 +6178,10 @@ func (p *NotificationManagerProxy) UnsnoozeNotificationFromSystemListener(
 	key string,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINotificationManager, MethodINotificationManagerUnsnoozeNotificationFromSystemListener)
@@ -5708,14 +6190,18 @@ func (p *NotificationManagerProxy) UnsnoozeNotificationFromSystemListener(
 		"Ljava/lang/String;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, token.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteString16(key)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, token.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteString16(key)
 			}
@@ -5732,6 +6218,11 @@ func (p *NotificationManagerProxy) UnsnoozeNotificationFromSystemListener(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -5772,6 +6263,7 @@ func (p *NotificationManagerProxy) GetEffectsSuppressor(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -5789,7 +6281,7 @@ func (p *NotificationManagerProxy) MatchesCallFilter(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := extras.MarshalParcel(_data); _err != nil {
+		if _err := extras.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -5798,7 +6290,7 @@ func (p *NotificationManagerProxy) MatchesCallFilter(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := extras.MarshalParcel(_data); _err != nil {
+				if _err := extras.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -5824,6 +6316,7 @@ func (p *NotificationManagerProxy) MatchesCallFilter(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -5911,6 +6404,7 @@ func (p *NotificationManagerProxy) IsSystemConditionProviderEnabled(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -5928,7 +6422,7 @@ func (p *NotificationManagerProxy) IsNotificationListenerAccessGranted(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := listener.MarshalParcel(_data); _err != nil {
+		if _err := listener.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -5937,7 +6431,7 @@ func (p *NotificationManagerProxy) IsNotificationListenerAccessGranted(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := listener.MarshalParcel(_data); _err != nil {
+				if _err := listener.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -5963,6 +6457,7 @@ func (p *NotificationManagerProxy) IsNotificationListenerAccessGranted(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -5982,7 +6477,7 @@ func (p *NotificationManagerProxy) IsNotificationListenerAccessGrantedForUser(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := listener.MarshalParcel(_data); _err != nil {
+		if _err := listener.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(_identity.UserID)
@@ -5992,7 +6487,7 @@ func (p *NotificationManagerProxy) IsNotificationListenerAccessGrantedForUser(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := listener.MarshalParcel(_data); _err != nil {
+				if _err := listener.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -6020,6 +6515,7 @@ func (p *NotificationManagerProxy) IsNotificationListenerAccessGrantedForUser(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -6037,7 +6533,7 @@ func (p *NotificationManagerProxy) IsNotificationAssistantAccessGranted(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := assistant.MarshalParcel(_data); _err != nil {
+		if _err := assistant.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -6046,7 +6542,7 @@ func (p *NotificationManagerProxy) IsNotificationAssistantAccessGranted(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := assistant.MarshalParcel(_data); _err != nil {
+				if _err := assistant.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -6072,6 +6568,7 @@ func (p *NotificationManagerProxy) IsNotificationAssistantAccessGranted(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -6092,7 +6589,7 @@ func (p *NotificationManagerProxy) SetNotificationListenerAccessGranted(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := listener.MarshalParcel(_data); _err != nil {
+		if _err := listener.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteBool(enabled)
@@ -6103,7 +6600,7 @@ func (p *NotificationManagerProxy) SetNotificationListenerAccessGranted(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := listener.MarshalParcel(_data); _err != nil {
+				if _err := listener.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -6147,7 +6644,7 @@ func (p *NotificationManagerProxy) SetNotificationAssistantAccessGranted(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := assistant.MarshalParcel(_data); _err != nil {
+		if _err := assistant.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteBool(enabled)
@@ -6157,7 +6654,7 @@ func (p *NotificationManagerProxy) SetNotificationAssistantAccessGranted(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := assistant.MarshalParcel(_data); _err != nil {
+				if _err := assistant.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -6203,7 +6700,7 @@ func (p *NotificationManagerProxy) SetNotificationListenerAccessGrantedForUser(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := listener.MarshalParcel(_data); _err != nil {
+		if _err := listener.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(_identity.UserID)
@@ -6215,7 +6712,7 @@ func (p *NotificationManagerProxy) SetNotificationListenerAccessGrantedForUser(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := listener.MarshalParcel(_data); _err != nil {
+				if _err := listener.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -6263,7 +6760,7 @@ func (p *NotificationManagerProxy) SetNotificationAssistantAccessGrantedForUser(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := assistant.MarshalParcel(_data); _err != nil {
+		if _err := assistant.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(_identity.UserID)
@@ -6274,7 +6771,7 @@ func (p *NotificationManagerProxy) SetNotificationAssistantAccessGrantedForUser(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := assistant.MarshalParcel(_data); _err != nil {
+				if _err := assistant.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
@@ -6343,6 +6840,7 @@ func (p *NotificationManagerProxy) GetEnabledNotificationListenerPackages(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -6407,6 +6905,7 @@ func (p *NotificationManagerProxy) GetEnabledNotificationListeners(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -6458,6 +6957,7 @@ func (p *NotificationManagerProxy) GetAllowedNotificationAssistantForUser(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -6493,6 +6993,7 @@ func (p *NotificationManagerProxy) GetAllowedNotificationAssistant(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -6528,6 +7029,7 @@ func (p *NotificationManagerProxy) GetDefaultNotificationAssistant(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -6625,6 +7127,7 @@ func (p *NotificationManagerProxy) HasEnabledNotificationListener(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -6655,6 +7158,7 @@ func (p *NotificationManagerProxy) GetZenMode(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -6690,6 +7194,7 @@ func (p *NotificationManagerProxy) GetZenModeConfig(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -6725,6 +7230,7 @@ func (p *NotificationManagerProxy) GetConsolidatedNotificationPolicy(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -6748,7 +7254,7 @@ func (p *NotificationManagerProxy) SetZenMode(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(mode)
 		_data.WriteInt32(1)
-		if _err := conditionId.MarshalParcel(_data); _err != nil {
+		if _err := conditionId.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(reason)
@@ -6761,7 +7267,7 @@ func (p *NotificationManagerProxy) SetZenMode(
 				_data.WriteInt32(mode)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := conditionId.MarshalParcel(_data); _err != nil {
+				if _err := conditionId.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
@@ -6788,6 +7294,10 @@ func (p *NotificationManagerProxy) NotifyConditions(
 	conditions []serviceNotification.Condition,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINotificationManager, MethodINotificationManagerNotifyConditions)
@@ -6798,14 +7308,16 @@ func (p *NotificationManagerProxy) NotifyConditions(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(pkg)
-		binder.WriteBinderToParcel(ctx, _data, provider.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(provider), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		if conditions == nil {
 			_data.WriteInt32(-1)
 		} else {
 			_data.WriteInt32(int32(len(conditions)))
 			for _, _item := range conditions {
 				_data.WriteInt32(1)
-				if _err := _item.MarshalParcel(_data); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -6817,7 +7329,9 @@ func (p *NotificationManagerProxy) NotifyConditions(
 			case 0:
 				_data.WriteString16(pkg)
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, provider.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(provider), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 2:
 				if conditions == nil {
 					_data.WriteInt32(-1)
@@ -6825,7 +7339,7 @@ func (p *NotificationManagerProxy) NotifyConditions(
 					_data.WriteInt32(int32(len(conditions)))
 					for _, _item := range conditions {
 						_data.WriteInt32(1)
-						if _err := _item.MarshalParcel(_data); _err != nil {
+						if _err := _item.MarshalParcel(ctx, _data); _err != nil {
 							return _err
 						}
 					}
@@ -6886,6 +7400,7 @@ func (p *NotificationManagerProxy) IsNotificationPolicyAccessGranted(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -6937,6 +7452,7 @@ func (p *NotificationManagerProxy) GetNotificationPolicy(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -6952,13 +7468,13 @@ func (p *NotificationManagerProxy) SetNotificationPolicy(
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINotificationManager, MethodINotificationManagerSetNotificationPolicy)
 	_compiledDescs := []string{
 		"Ljava/lang/String;",
-		"LNotificationManager/Policy;",
+		"Landroid/app/NotificationManager$Policy;",
 		"Z",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(pkg)
 		_data.WriteInt32(1)
-		if _err := policy.MarshalParcel(_data); _err != nil {
+		if _err := policy.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteBool(fromUser)
@@ -6970,7 +7486,7 @@ func (p *NotificationManagerProxy) SetNotificationPolicy(
 				_data.WriteString16(pkg)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := policy.MarshalParcel(_data); _err != nil {
+				if _err := policy.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
@@ -7040,6 +7556,7 @@ func (p *NotificationManagerProxy) IsNotificationPolicyAccessGrantedForPackage(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -7172,6 +7689,7 @@ func (p *NotificationManagerProxy) GetDefaultZenPolicy(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -7223,6 +7741,7 @@ func (p *NotificationManagerProxy) GetAutomaticZenRule(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -7272,6 +7791,7 @@ func (p *NotificationManagerProxy) GetAutomaticZenRules(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -7320,6 +7840,7 @@ func (p *NotificationManagerProxy) GetZenRules(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -7341,7 +7862,7 @@ func (p *NotificationManagerProxy) AddAutomaticZenRule(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := automaticZenRule.MarshalParcel(_data); _err != nil {
+		if _err := automaticZenRule.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(pkg)
@@ -7352,7 +7873,7 @@ func (p *NotificationManagerProxy) AddAutomaticZenRule(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := automaticZenRule.MarshalParcel(_data); _err != nil {
+				if _err := automaticZenRule.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -7382,6 +7903,7 @@ func (p *NotificationManagerProxy) AddAutomaticZenRule(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -7404,7 +7926,7 @@ func (p *NotificationManagerProxy) UpdateAutomaticZenRule(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(id)
 		_data.WriteInt32(1)
-		if _err := automaticZenRule.MarshalParcel(_data); _err != nil {
+		if _err := automaticZenRule.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteBool(fromUser)
@@ -7416,7 +7938,7 @@ func (p *NotificationManagerProxy) UpdateAutomaticZenRule(
 				_data.WriteString16(id)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := automaticZenRule.MarshalParcel(_data); _err != nil {
+				if _err := automaticZenRule.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 2:
@@ -7444,6 +7966,7 @@ func (p *NotificationManagerProxy) UpdateAutomaticZenRule(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -7495,6 +8018,7 @@ func (p *NotificationManagerProxy) RemoveAutomaticZenRule(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -7546,6 +8070,7 @@ func (p *NotificationManagerProxy) RemoveAutomaticZenRules(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -7563,7 +8088,7 @@ func (p *NotificationManagerProxy) GetRuleInstanceCount(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := owner.MarshalParcel(_data); _err != nil {
+		if _err := owner.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -7572,7 +8097,7 @@ func (p *NotificationManagerProxy) GetRuleInstanceCount(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := owner.MarshalParcel(_data); _err != nil {
+				if _err := owner.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -7598,6 +8123,7 @@ func (p *NotificationManagerProxy) GetRuleInstanceCount(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -7644,6 +8170,7 @@ func (p *NotificationManagerProxy) GetAutomaticZenRuleState(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -7663,7 +8190,7 @@ func (p *NotificationManagerProxy) SetAutomaticZenRuleState(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(id)
 		_data.WriteInt32(1)
-		if _err := condition.MarshalParcel(_data); _err != nil {
+		if _err := condition.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -7674,7 +8201,7 @@ func (p *NotificationManagerProxy) SetAutomaticZenRuleState(
 				_data.WriteString16(id)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := condition.MarshalParcel(_data); _err != nil {
+				if _err := condition.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -7742,6 +8269,7 @@ func (p *NotificationManagerProxy) GetBackupPayload(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -7844,6 +8372,7 @@ func (p *NotificationManagerProxy) GetAppActiveNotifications(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -7936,6 +8465,7 @@ func (p *NotificationManagerProxy) GetNotificationDelegate(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -7992,6 +8522,7 @@ func (p *NotificationManagerProxy) CanNotifyAsPackage(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -8001,6 +8532,10 @@ func (p *NotificationManagerProxy) CanUseFullScreenIntent(
 ) (bool, error) {
 	var _result bool
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINotificationManager, MethodINotificationManagerCanUseFullScreenIntent)
@@ -8009,7 +8544,7 @@ func (p *NotificationManagerProxy) CanUseFullScreenIntent(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := attributionSource.MarshalParcel(_data); _err != nil {
+		if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -8018,7 +8553,7 @@ func (p *NotificationManagerProxy) CanUseFullScreenIntent(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := attributionSource.MarshalParcel(_data); _err != nil {
+				if _err := attributionSource.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -8035,6 +8570,11 @@ func (p *NotificationManagerProxy) CanUseFullScreenIntent(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -8044,6 +8584,7 @@ func (p *NotificationManagerProxy) CanUseFullScreenIntent(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -8115,6 +8656,7 @@ func (p *NotificationManagerProxy) GetPrivateNotificationsAllowed(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -8167,6 +8709,11 @@ func (p *NotificationManagerProxy) PullStats(
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
+
+	_result, _err = _reply.ReadInt64()
+	if _err != nil {
+		return _result, _err
+	}
 	_outCount0, _err := _reply.ReadInt32()
 	if _err != nil {
 		return _result, _err
@@ -8184,10 +8731,6 @@ func (p *NotificationManagerProxy) PullStats(
 		}
 	}
 
-	_result, _err = _reply.ReadInt64()
-	if _err != nil {
-		return _result, _err
-	}
 	return _result, nil
 }
 
@@ -8207,7 +8750,7 @@ func (p *NotificationManagerProxy) GetListenerFilter(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := cn.MarshalParcel(_data); _err != nil {
+		if _err := cn.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(_identity.UserID)
@@ -8217,7 +8760,7 @@ func (p *NotificationManagerProxy) GetListenerFilter(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := cn.MarshalParcel(_data); _err != nil {
+				if _err := cn.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -8250,6 +8793,7 @@ func (p *NotificationManagerProxy) GetListenerFilter(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -8270,12 +8814,12 @@ func (p *NotificationManagerProxy) SetListenerFilter(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := cn.MarshalParcel(_data); _err != nil {
+		if _err := cn.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteInt32(_identity.UserID)
 		_data.WriteInt32(1)
-		if _err := nlf.MarshalParcel(_data); _err != nil {
+		if _err := nlf.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -8284,14 +8828,14 @@ func (p *NotificationManagerProxy) SetListenerFilter(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := cn.MarshalParcel(_data); _err != nil {
+				if _err := cn.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
 				_data.WriteInt32(_identity.UserID)
 			case 2:
 				_data.WriteInt32(1)
-				if _err := nlf.MarshalParcel(_data); _err != nil {
+				if _err := nlf.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -8323,6 +8867,10 @@ func (p *NotificationManagerProxy) MigrateNotificationFilter(
 	disallowedPkgs []string,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINotificationManager, MethodINotificationManagerMigrateNotificationFilter)
@@ -8332,7 +8880,9 @@ func (p *NotificationManagerProxy) MigrateNotificationFilter(
 		"Ljava/util/List;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, token.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteInt32(defaultTypes)
 		if disallowedPkgs == nil {
 			_data.WriteInt32(-1)
@@ -8347,7 +8897,9 @@ func (p *NotificationManagerProxy) MigrateNotificationFilter(
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, token.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(token), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 1:
 				_data.WriteInt32(defaultTypes)
 			case 2:
@@ -8373,6 +8925,11 @@ func (p *NotificationManagerProxy) MigrateNotificationFilter(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -8429,6 +8986,10 @@ func (p *NotificationManagerProxy) RegisterCallNotificationEventListener(
 	listener ICallNotificationEventCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINotificationManager, MethodINotificationManagerRegisterCallNotificationEventListener)
@@ -8440,10 +9001,12 @@ func (p *NotificationManagerProxy) RegisterCallNotificationEventListener(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(1)
-		if _err := userHandle.MarshalParcel(_data); _err != nil {
+		if _err := userHandle.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -8452,11 +9015,13 @@ func (p *NotificationManagerProxy) RegisterCallNotificationEventListener(
 				_data.WriteString16(packageName)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := userHandle.MarshalParcel(_data); _err != nil {
+				if _err := userHandle.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -8471,6 +9036,11 @@ func (p *NotificationManagerProxy) RegisterCallNotificationEventListener(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -8486,6 +9056,10 @@ func (p *NotificationManagerProxy) UnregisterCallNotificationEventListener(
 	listener ICallNotificationEventCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorINotificationManager)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorINotificationManager, MethodINotificationManagerUnregisterCallNotificationEventListener)
@@ -8497,10 +9071,12 @@ func (p *NotificationManagerProxy) UnregisterCallNotificationEventListener(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(packageName)
 		_data.WriteInt32(1)
-		if _err := userHandle.MarshalParcel(_data); _err != nil {
+		if _err := userHandle.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -8509,11 +9085,13 @@ func (p *NotificationManagerProxy) UnregisterCallNotificationEventListener(
 				_data.WriteString16(packageName)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := userHandle.MarshalParcel(_data); _err != nil {
+				if _err := userHandle.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -8528,6 +9106,11 @@ func (p *NotificationManagerProxy) UnregisterCallNotificationEventListener(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -8603,11 +9186,11 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		var _arg_token binder.IBinder
 		{
-			_tokenHandle, _err := _data.ReadStrongBinder()
+			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_token = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _tokenHandle)
+			_arg_token = _tokenBinder
 		}
 		_arg_text, _err := _data.ReadString16()
 		if _err != nil {
@@ -8627,19 +9210,32 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		var _arg_callback ITransientNotificationCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewTransientNotificationCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewTransientNotificationCallbackProxy(_callbackBinder)
+			}
 		}
 		_err = s.Impl.EnqueueTextToast(ctx, _arg_pkg, _arg_token, _arg_text, _arg_duration, _arg_isUiContext, _arg_displayId, _arg_callback)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionINotificationManagerEnqueueToast:
 		_arg_pkg, _err := _data.ReadString16()
@@ -8648,19 +9244,21 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		var _arg_token binder.IBinder
 		{
-			_tokenHandle, _err := _data.ReadStrongBinder()
+			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_token = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _tokenHandle)
+			_arg_token = _tokenBinder
 		}
 		var _arg_callback ITransientNotification
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewTransientNotificationProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewTransientNotificationProxy(_callbackBinder)
+			}
 		}
 		_arg_duration, _err := _data.ReadInt32()
 		if _err != nil {
@@ -8676,11 +9274,22 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		_err = s.Impl.EnqueueToast(ctx, _arg_pkg, _arg_token, _arg_callback, _arg_duration, _arg_isUiContext, _arg_displayId)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionINotificationManagerCancelToast:
 		_arg_pkg, _err := _data.ReadString16()
@@ -8689,19 +9298,30 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		var _arg_token binder.IBinder
 		{
-			_tokenHandle, _err := _data.ReadStrongBinder()
+			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_token = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _tokenHandle)
+			_arg_token = _tokenBinder
 		}
 		_err = s.Impl.CancelToast(ctx, _arg_pkg, _arg_token)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionINotificationManagerFinishToken:
 		_arg_pkg, _err := _data.ReadString16()
@@ -8710,19 +9330,30 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		var _arg_token binder.IBinder
 		{
-			_tokenHandle, _err := _data.ReadStrongBinder()
+			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_token = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _tokenHandle)
+			_arg_token = _tokenBinder
 		}
 		_err = s.Impl.FinishToken(ctx, _arg_pkg, _arg_token)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionINotificationManagerEnqueueNotificationWithTag:
 		_arg_pkg, _err := _data.ReadString16()
@@ -8758,11 +9389,22 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		_err = s.Impl.EnqueueNotificationWithTag(ctx, _arg_pkg, _arg_opPkg, _arg_tag, _arg_id, _arg_notification)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionINotificationManagerCancelNotificationWithTag:
 		_arg_pkg, _err := _data.ReadString16()
@@ -9263,7 +9905,7 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -9284,7 +9926,7 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -9309,7 +9951,7 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -9334,7 +9976,7 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -9363,7 +10005,7 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -9384,7 +10026,7 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -9500,7 +10142,7 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -9536,7 +10178,7 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -9602,7 +10244,7 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -9643,7 +10285,7 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -9668,7 +10310,7 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -9764,7 +10406,7 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -9781,7 +10423,7 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -9830,7 +10472,7 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -9902,8 +10544,18 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		_result, _err := s.Impl.GetActiveNotifications(ctx, _arg_callingPkg)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
@@ -9913,11 +10565,12 @@ func (s *NotificationManagerStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionINotificationManagerGetActiveNotificationsWithAttribution:
 		_arg_callingPkg, _err := _data.ReadString16()
@@ -9930,8 +10583,18 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		_result, _err := s.Impl.GetActiveNotificationsWithAttribution(ctx, _arg_callingPkg, _arg_callingAttributionTag)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
@@ -9941,11 +10604,12 @@ func (s *NotificationManagerStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionINotificationManagerGetHistoricalNotifications:
 		_arg_callingPkg, _err := _data.ReadString16()
@@ -9962,8 +10626,18 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		_result, _err := s.Impl.GetHistoricalNotifications(ctx, _arg_callingPkg, _arg_count, _arg_includeSnoozed)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
@@ -9973,11 +10647,12 @@ func (s *NotificationManagerStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionINotificationManagerGetHistoricalNotificationsWithAttribution:
 		_arg_callingPkg, _err := _data.ReadString16()
@@ -9998,8 +10673,18 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		_result, _err := s.Impl.GetHistoricalNotificationsWithAttribution(ctx, _arg_callingPkg, _arg_callingAttributionTag, _arg_count, _arg_includeSnoozed)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
@@ -10009,11 +10694,12 @@ func (s *NotificationManagerStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionINotificationManagerGetNotificationHistory:
 		_arg_callingPkg, _err := _data.ReadString16()
@@ -10032,18 +10718,20 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
 	case TransactionINotificationManagerRegisterListener:
 		var _arg_listener serviceNotification.INotificationListener
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = serviceNotification.NewNotificationListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = serviceNotification.NewNotificationListenerProxy(_listenerBinder)
+			}
 		}
 		var _arg_component content.ComponentName
 		{
@@ -10063,20 +10751,33 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		_err = s.Impl.RegisterListener(ctx, _arg_listener, _arg_component, _arg_userid)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionINotificationManagerUnregisterListener:
 		var _arg_listener serviceNotification.INotificationListener
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = serviceNotification.NewNotificationListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = serviceNotification.NewNotificationListenerProxy(_listenerBinder)
+			}
 		}
 		_arg_userid, _err := _data.ReadInt32()
 		if _err != nil {
@@ -10084,20 +10785,33 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		_err = s.Impl.UnregisterListener(ctx, _arg_listener, _arg_userid)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionINotificationManagerCancelNotificationFromListener:
 		var _arg_token serviceNotification.INotificationListener
 		{
-			_tokenHandle, _err := _data.ReadStrongBinder()
+			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_token = serviceNotification.NewNotificationListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _tokenHandle))
+			if _tokenBinder != nil {
+				_arg_token = serviceNotification.NewNotificationListenerProxy(_tokenBinder)
+			}
 		}
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
@@ -10113,20 +10827,33 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		_err = s.Impl.CancelNotificationFromListener(ctx, _arg_token, _arg_pkg, _arg_tag, _arg_id)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionINotificationManagerCancelNotificationsFromListener:
 		var _arg_token serviceNotification.INotificationListener
 		{
-			_tokenHandle, _err := _data.ReadStrongBinder()
+			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_token = serviceNotification.NewNotificationListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _tokenHandle))
+			if _tokenBinder != nil {
+				_arg_token = serviceNotification.NewNotificationListenerProxy(_tokenBinder)
+			}
 		}
 		var _arg_keys []string
 		{
@@ -10149,20 +10876,33 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		_err := s.Impl.CancelNotificationsFromListener(ctx, _arg_token, _arg_keys)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionINotificationManagerSnoozeNotificationUntilContextFromListener:
 		var _arg_token serviceNotification.INotificationListener
 		{
-			_tokenHandle, _err := _data.ReadStrongBinder()
+			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_token = serviceNotification.NewNotificationListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _tokenHandle))
+			if _tokenBinder != nil {
+				_arg_token = serviceNotification.NewNotificationListenerProxy(_tokenBinder)
+			}
 		}
 		_arg_key, _err := _data.ReadString16()
 		if _err != nil {
@@ -10174,20 +10914,33 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		_err = s.Impl.SnoozeNotificationUntilContextFromListener(ctx, _arg_token, _arg_key, _arg_snoozeCriterionId)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionINotificationManagerSnoozeNotificationUntilFromListener:
 		var _arg_token serviceNotification.INotificationListener
 		{
-			_tokenHandle, _err := _data.ReadStrongBinder()
+			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_token = serviceNotification.NewNotificationListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _tokenHandle))
+			if _tokenBinder != nil {
+				_arg_token = serviceNotification.NewNotificationListenerProxy(_tokenBinder)
+			}
 		}
 		_arg_key, _err := _data.ReadString16()
 		if _err != nil {
@@ -10199,11 +10952,22 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		_err = s.Impl.SnoozeNotificationUntilFromListener(ctx, _arg_token, _arg_key, _arg_until)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionINotificationManagerRequestBindListener:
 		var _arg_component content.ComponentName
@@ -10229,19 +10993,32 @@ func (s *NotificationManagerStub) OnTransaction(
 	case TransactionINotificationManagerRequestUnbindListener:
 		var _arg_token serviceNotification.INotificationListener
 		{
-			_tokenHandle, _err := _data.ReadStrongBinder()
+			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_token = serviceNotification.NewNotificationListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _tokenHandle))
+			if _tokenBinder != nil {
+				_arg_token = serviceNotification.NewNotificationListenerProxy(_tokenBinder)
+			}
 		}
 		_err := s.Impl.RequestUnbindListener(ctx, _arg_token)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionINotificationManagerRequestUnbindListenerComponent:
 		var _arg_component content.ComponentName
@@ -10288,28 +11065,43 @@ func (s *NotificationManagerStub) OnTransaction(
 	case TransactionINotificationManagerRequestUnbindProvider:
 		var _arg_token serviceNotification.IConditionProvider
 		{
-			_tokenHandle, _err := _data.ReadStrongBinder()
+			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_token = serviceNotification.NewConditionProviderProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _tokenHandle))
+			if _tokenBinder != nil {
+				_arg_token = serviceNotification.NewConditionProviderProxy(_tokenBinder)
+			}
 		}
 		_err := s.Impl.RequestUnbindProvider(ctx, _arg_token)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionINotificationManagerSetNotificationsShownFromListener:
 		var _arg_token serviceNotification.INotificationListener
 		{
-			_tokenHandle, _err := _data.ReadStrongBinder()
+			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_token = serviceNotification.NewNotificationListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _tokenHandle))
+			if _tokenBinder != nil {
+				_arg_token = serviceNotification.NewNotificationListenerProxy(_tokenBinder)
+			}
 		}
 		var _arg_keys []string
 		{
@@ -10332,20 +11124,33 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		_err := s.Impl.SetNotificationsShownFromListener(ctx, _arg_token, _arg_keys)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionINotificationManagerGetActiveNotificationsFromListener:
 		var _arg_token serviceNotification.INotificationListener
 		{
-			_tokenHandle, _err := _data.ReadStrongBinder()
+			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_token = serviceNotification.NewNotificationListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _tokenHandle))
+			if _tokenBinder != nil {
+				_arg_token = serviceNotification.NewNotificationListenerProxy(_tokenBinder)
+			}
 		}
 		var _arg_keys []string
 		{
@@ -10372,24 +11177,37 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		_result, _err := s.Impl.GetActiveNotificationsFromListener(ctx, _arg_token, _arg_keys, _arg_trim)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionINotificationManagerGetSnoozedNotificationsFromListener:
 		var _arg_token serviceNotification.INotificationListener
 		{
-			_tokenHandle, _err := _data.ReadStrongBinder()
+			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_token = serviceNotification.NewNotificationListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _tokenHandle))
+			if _tokenBinder != nil {
+				_arg_token = serviceNotification.NewNotificationListenerProxy(_tokenBinder)
+			}
 		}
 		_arg_trim, _err := _data.ReadInt32()
 		if _err != nil {
@@ -10397,41 +11215,67 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		_result, _err := s.Impl.GetSnoozedNotificationsFromListener(ctx, _arg_token, _arg_trim)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionINotificationManagerClearRequestedListenerHints:
 		var _arg_token serviceNotification.INotificationListener
 		{
-			_tokenHandle, _err := _data.ReadStrongBinder()
+			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_token = serviceNotification.NewNotificationListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _tokenHandle))
+			if _tokenBinder != nil {
+				_arg_token = serviceNotification.NewNotificationListenerProxy(_tokenBinder)
+			}
 		}
 		_err := s.Impl.ClearRequestedListenerHints(ctx, _arg_token)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionINotificationManagerRequestHintsFromListener:
 		var _arg_token serviceNotification.INotificationListener
 		{
-			_tokenHandle, _err := _data.ReadStrongBinder()
+			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_token = serviceNotification.NewNotificationListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _tokenHandle))
+			if _tokenBinder != nil {
+				_arg_token = serviceNotification.NewNotificationListenerProxy(_tokenBinder)
+			}
 		}
 		_arg_hints, _err := _data.ReadInt32()
 		if _err != nil {
@@ -10439,29 +11283,53 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		_err = s.Impl.RequestHintsFromListener(ctx, _arg_token, _arg_hints)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionINotificationManagerGetHintsFromListener:
 		var _arg_token serviceNotification.INotificationListener
 		{
-			_tokenHandle, _err := _data.ReadStrongBinder()
+			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_token = serviceNotification.NewNotificationListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _tokenHandle))
+			if _tokenBinder != nil {
+				_arg_token = serviceNotification.NewNotificationListenerProxy(_tokenBinder)
+			}
 		}
 		_result, _err := s.Impl.GetHintsFromListener(ctx, _arg_token)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionINotificationManagerGetHintsFromListenerNoToken:
 		_result, _err := s.Impl.GetHintsFromListenerNoToken(ctx)
@@ -10476,11 +11344,13 @@ func (s *NotificationManagerStub) OnTransaction(
 	case TransactionINotificationManagerRequestInterruptionFilterFromListener:
 		var _arg_token serviceNotification.INotificationListener
 		{
-			_tokenHandle, _err := _data.ReadStrongBinder()
+			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_token = serviceNotification.NewNotificationListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _tokenHandle))
+			if _tokenBinder != nil {
+				_arg_token = serviceNotification.NewNotificationListenerProxy(_tokenBinder)
+			}
 		}
 		_arg_interruptionFilter, _err := _data.ReadInt32()
 		if _err != nil {
@@ -10488,38 +11358,64 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		_err = s.Impl.RequestInterruptionFilterFromListener(ctx, _arg_token, _arg_interruptionFilter)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionINotificationManagerGetInterruptionFilterFromListener:
 		var _arg_token serviceNotification.INotificationListener
 		{
-			_tokenHandle, _err := _data.ReadStrongBinder()
+			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_token = serviceNotification.NewNotificationListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _tokenHandle))
+			if _tokenBinder != nil {
+				_arg_token = serviceNotification.NewNotificationListenerProxy(_tokenBinder)
+			}
 		}
 		_result, _err := s.Impl.GetInterruptionFilterFromListener(ctx, _arg_token)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionINotificationManagerSetOnNotificationPostedTrimFromListener:
 		var _arg_token serviceNotification.INotificationListener
 		{
-			_tokenHandle, _err := _data.ReadStrongBinder()
+			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_token = serviceNotification.NewNotificationListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _tokenHandle))
+			if _tokenBinder != nil {
+				_arg_token = serviceNotification.NewNotificationListenerProxy(_tokenBinder)
+			}
 		}
 		_arg_trim, _err := _data.ReadInt32()
 		if _err != nil {
@@ -10527,11 +11423,22 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		_err = s.Impl.SetOnNotificationPostedTrimFromListener(ctx, _arg_token, _arg_trim)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionINotificationManagerSetInterruptionFilter:
 		_arg_pkg, _err := _data.ReadString16()
@@ -10557,11 +11464,13 @@ func (s *NotificationManagerStub) OnTransaction(
 	case TransactionINotificationManagerUpdateNotificationChannelGroupFromPrivilegedListener:
 		var _arg_token serviceNotification.INotificationListener
 		{
-			_tokenHandle, _err := _data.ReadStrongBinder()
+			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_token = serviceNotification.NewNotificationListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _tokenHandle))
+			if _tokenBinder != nil {
+				_arg_token = serviceNotification.NewNotificationListenerProxy(_tokenBinder)
+			}
 		}
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
@@ -10593,20 +11502,33 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		_err = s.Impl.UpdateNotificationChannelGroupFromPrivilegedListener(ctx, _arg_token, _arg_pkg, _arg_user, _arg_group)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionINotificationManagerUpdateNotificationChannelFromPrivilegedListener:
 		var _arg_token serviceNotification.INotificationListener
 		{
-			_tokenHandle, _err := _data.ReadStrongBinder()
+			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_token = serviceNotification.NewNotificationListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _tokenHandle))
+			if _tokenBinder != nil {
+				_arg_token = serviceNotification.NewNotificationListenerProxy(_tokenBinder)
+			}
 		}
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
@@ -10638,20 +11560,33 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		_err = s.Impl.UpdateNotificationChannelFromPrivilegedListener(ctx, _arg_token, _arg_pkg, _arg_user, _arg_channel)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionINotificationManagerGetNotificationChannelsFromPrivilegedListener:
 		var _arg_token serviceNotification.INotificationListener
 		{
-			_tokenHandle, _err := _data.ReadStrongBinder()
+			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_token = serviceNotification.NewNotificationListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _tokenHandle))
+			if _tokenBinder != nil {
+				_arg_token = serviceNotification.NewNotificationListenerProxy(_tokenBinder)
+			}
 		}
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
@@ -10671,24 +11606,37 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		_result, _err := s.Impl.GetNotificationChannelsFromPrivilegedListener(ctx, _arg_token, _arg_pkg, _arg_user)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionINotificationManagerGetNotificationChannelGroupsFromPrivilegedListener:
 		var _arg_token serviceNotification.INotificationListener
 		{
-			_tokenHandle, _err := _data.ReadStrongBinder()
+			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_token = serviceNotification.NewNotificationListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _tokenHandle))
+			if _tokenBinder != nil {
+				_arg_token = serviceNotification.NewNotificationListenerProxy(_tokenBinder)
+			}
 		}
 		_arg_pkg, _err := _data.ReadString16()
 		if _err != nil {
@@ -10708,24 +11656,37 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		_result, _err := s.Impl.GetNotificationChannelGroupsFromPrivilegedListener(ctx, _arg_token, _arg_pkg, _arg_user)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionINotificationManagerApplyEnqueuedAdjustmentFromAssistant:
 		var _arg_token serviceNotification.INotificationListener
 		{
-			_tokenHandle, _err := _data.ReadStrongBinder()
+			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_token = serviceNotification.NewNotificationListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _tokenHandle))
+			if _tokenBinder != nil {
+				_arg_token = serviceNotification.NewNotificationListenerProxy(_tokenBinder)
+			}
 		}
 		var _arg_adjustment serviceNotification.Adjustment
 		{
@@ -10741,20 +11702,33 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		_err := s.Impl.ApplyEnqueuedAdjustmentFromAssistant(ctx, _arg_token, _arg_adjustment)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionINotificationManagerApplyAdjustmentFromAssistant:
 		var _arg_token serviceNotification.INotificationListener
 		{
-			_tokenHandle, _err := _data.ReadStrongBinder()
+			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_token = serviceNotification.NewNotificationListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _tokenHandle))
+			if _tokenBinder != nil {
+				_arg_token = serviceNotification.NewNotificationListenerProxy(_tokenBinder)
+			}
 		}
 		var _arg_adjustment serviceNotification.Adjustment
 		{
@@ -10770,20 +11744,33 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		_err := s.Impl.ApplyAdjustmentFromAssistant(ctx, _arg_token, _arg_adjustment)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionINotificationManagerApplyAdjustmentsFromAssistant:
 		var _arg_token serviceNotification.INotificationListener
 		{
-			_tokenHandle, _err := _data.ReadStrongBinder()
+			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_token = serviceNotification.NewNotificationListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _tokenHandle))
+			if _tokenBinder != nil {
+				_arg_token = serviceNotification.NewNotificationListenerProxy(_tokenBinder)
+			}
 		}
 		var _arg_adjustments []serviceNotification.Adjustment
 		{
@@ -10808,20 +11795,33 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		_err := s.Impl.ApplyAdjustmentsFromAssistant(ctx, _arg_token, _arg_adjustments)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionINotificationManagerUnsnoozeNotificationFromAssistant:
 		var _arg_token serviceNotification.INotificationListener
 		{
-			_tokenHandle, _err := _data.ReadStrongBinder()
+			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_token = serviceNotification.NewNotificationListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _tokenHandle))
+			if _tokenBinder != nil {
+				_arg_token = serviceNotification.NewNotificationListenerProxy(_tokenBinder)
+			}
 		}
 		_arg_key, _err := _data.ReadString16()
 		if _err != nil {
@@ -10829,20 +11829,33 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		_err = s.Impl.UnsnoozeNotificationFromAssistant(ctx, _arg_token, _arg_key)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionINotificationManagerUnsnoozeNotificationFromSystemListener:
 		var _arg_token serviceNotification.INotificationListener
 		{
-			_tokenHandle, _err := _data.ReadStrongBinder()
+			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_token = serviceNotification.NewNotificationListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _tokenHandle))
+			if _tokenBinder != nil {
+				_arg_token = serviceNotification.NewNotificationListenerProxy(_tokenBinder)
+			}
 		}
 		_arg_key, _err := _data.ReadString16()
 		if _err != nil {
@@ -10850,11 +11863,22 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		_err = s.Impl.UnsnoozeNotificationFromSystemListener(ctx, _arg_token, _arg_key)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionINotificationManagerGetEffectsSuppressor:
 		_result, _err := s.Impl.GetEffectsSuppressor(ctx)
@@ -10865,7 +11889,7 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -11135,7 +12159,7 @@ func (s *NotificationManagerStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -11153,7 +12177,7 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -11166,7 +12190,7 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -11179,7 +12203,7 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -11235,7 +12259,7 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -11248,7 +12272,7 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -11286,11 +12310,13 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		var _arg_provider serviceNotification.IConditionProvider
 		{
-			_providerHandle, _err := _data.ReadStrongBinder()
+			_providerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_provider = serviceNotification.NewConditionProviderProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _providerHandle))
+			if _providerBinder != nil {
+				_arg_provider = serviceNotification.NewConditionProviderProxy(_providerBinder)
+			}
 		}
 		var _arg_conditions []serviceNotification.Condition
 		{
@@ -11342,7 +12368,7 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -11435,7 +12461,7 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -11452,7 +12478,7 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -11471,7 +12497,7 @@ func (s *NotificationManagerStub) OnTransaction(
 			for _k, _v := range _result {
 				_reply.WriteString16(_k)
 				_reply.WriteInt32(1)
-				if _err := _v.MarshalParcel(_reply); _err != nil {
+				if _err := _v.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -11491,7 +12517,7 @@ func (s *NotificationManagerStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -11705,7 +12731,7 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -11776,12 +12802,23 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		_result, _err := s.Impl.CanUseFullScreenIntent(ctx, _arg_attributionSource)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteBool(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionINotificationManagerSetPrivateNotificationsAllowed:
 		_arg_allow, _err := _data.ReadBool()
@@ -11861,7 +12898,7 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -11904,11 +12941,13 @@ func (s *NotificationManagerStub) OnTransaction(
 	case TransactionINotificationManagerMigrateNotificationFilter:
 		var _arg_token serviceNotification.INotificationListener
 		{
-			_tokenHandle, _err := _data.ReadStrongBinder()
+			_tokenBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_token = serviceNotification.NewNotificationListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _tokenHandle))
+			if _tokenBinder != nil {
+				_arg_token = serviceNotification.NewNotificationListenerProxy(_tokenBinder)
+			}
 		}
 		_arg_defaultTypes, _err := _data.ReadInt32()
 		if _err != nil {
@@ -11935,11 +12974,22 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		_err = s.Impl.MigrateNotificationFilter(ctx, _arg_token, _arg_defaultTypes, _arg_disallowedPkgs)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionINotificationManagerSetToastRateLimitingEnabled:
 		_arg_enable, _err := _data.ReadBool()
@@ -11973,19 +13023,32 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		var _arg_listener ICallNotificationEventCallback
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = NewCallNotificationEventCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = NewCallNotificationEventCallbackProxy(_listenerBinder)
+			}
 		}
 		_err = s.Impl.RegisterCallNotificationEventListener(ctx, _arg_packageName, _arg_userHandle, _arg_listener)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionINotificationManagerUnregisterCallNotificationEventListener:
 		_arg_packageName, _err := _data.ReadString16()
@@ -12006,19 +13069,32 @@ func (s *NotificationManagerStub) OnTransaction(
 		}
 		var _arg_listener ICallNotificationEventCallback
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = NewCallNotificationEventCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = NewCallNotificationEventCallbackProxy(_listenerBinder)
+			}
 		}
 		_err = s.Impl.UnregisterCallNotificationEventListener(ctx, _arg_packageName, _arg_userHandle, _arg_listener)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)

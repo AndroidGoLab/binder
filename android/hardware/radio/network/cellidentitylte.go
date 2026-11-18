@@ -1,6 +1,7 @@
 package network
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -23,6 +24,7 @@ type CellIdentityLte struct {
 var _ parcel.Parcelable = (*CellIdentityLte)(nil)
 
 func (s *CellIdentityLte) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
@@ -33,7 +35,7 @@ func (s *CellIdentityLte) MarshalParcel(
 	p.WriteInt32(s.Tac)
 	p.WriteInt32(s.Earfcn)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.OperatorNames.MarshalParcel(p); _err != nil {
+	if _err := s.OperatorNames.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(s.Bandwidth)
@@ -49,7 +51,7 @@ func (s *CellIdentityLte) MarshalParcel(
 		p.WriteInt32(0)
 	} else {
 		p.WriteInt32(1)
-		if _err := s.CsgInfo.MarshalParcel(p); _err != nil {
+		if _err := s.CsgInfo.MarshalParcel(ctx, p); _err != nil {
 			return _err
 		}
 	}

@@ -1,6 +1,7 @@
 package ims
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,6 +15,7 @@ type FeatureTagState struct {
 var _ parcel.Parcelable = (*FeatureTagState)(nil)
 
 func (s *FeatureTagState) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteString16(s.FeatureTag)

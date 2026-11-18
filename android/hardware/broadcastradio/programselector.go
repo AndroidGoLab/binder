@@ -1,6 +1,7 @@
 package broadcastradio
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -14,11 +15,12 @@ type ProgramSelector struct {
 var _ parcel.Parcelable = (*ProgramSelector)(nil)
 
 func (s *ProgramSelector) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.PrimaryId.MarshalParcel(p); _err != nil {
+	if _err := s.PrimaryId.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	if s.SecondaryIds == nil {
@@ -27,7 +29,7 @@ func (s *ProgramSelector) MarshalParcel(
 		p.WriteInt32(int32(len(s.SecondaryIds)))
 		for _, _item := range s.SecondaryIds {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}

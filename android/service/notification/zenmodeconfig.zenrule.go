@@ -1,6 +1,7 @@
 package notification
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -12,6 +13,7 @@ type ZenModeConfigZenRule struct {
 var _ parcel.Parcelable = (*ZenModeConfigZenRule)(nil)
 
 func (s *ZenModeConfigZenRule) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

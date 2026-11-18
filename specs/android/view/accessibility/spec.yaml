@@ -12,15 +12,23 @@ interfaces:
             - name: hostToken
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
             - name: sourceId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: IBinder
+            binding:
+                canonical: IBinder
         - name: disassociateEmbeddedHierarchy
           transaction_code_offset: 1
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setWindowMatrix
           transaction_code_offset: 2
           oneway: true
@@ -28,10 +36,14 @@ interfaces:
             - name: matrixValues
               type:
                 name: float
+                binding:
+                    canonical: float
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IAccessibilityInteractionConnection
       descriptor: android.view.accessibility.IAccessibilityInteractionConnection
       oneway: true
@@ -42,265 +54,457 @@ interfaces:
             - name: accessibilityNodeId
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: bounds
               type:
                 name: Region
+                binding:
+                    canonical: android.graphics.Region
+                    package: android.graphics
+                    type: Region
               direction: in
             - name: interactionId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: callback
               type:
                 name: IAccessibilityInteractionConnectionCallback
+                binding:
+                    canonical: android.view.accessibility.IAccessibilityInteractionConnectionCallback
+                    package: android.view.accessibility
+                    type: IAccessibilityInteractionConnectionCallback
             - name: flags
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: interrogatingPid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: interrogatingTid
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: spec
               type:
                 name: MagnificationSpec
+                binding:
+                    canonical: android.view.MagnificationSpec
+                    package: android.view
+                    type: MagnificationSpec
               direction: in
             - name: matrixValues
               type:
                 name: float
+                binding:
+                    canonical: float
                 is_array: true
               direction: in
             - name: arguments
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: findAccessibilityNodeInfosByViewId
           transaction_code_offset: 1
           params:
             - name: accessibilityNodeId
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: viewId
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: bounds
               type:
                 name: Region
+                binding:
+                    canonical: android.graphics.Region
+                    package: android.graphics
+                    type: Region
               direction: in
             - name: interactionId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: callback
               type:
                 name: IAccessibilityInteractionConnectionCallback
+                binding:
+                    canonical: android.view.accessibility.IAccessibilityInteractionConnectionCallback
+                    package: android.view.accessibility
+                    type: IAccessibilityInteractionConnectionCallback
             - name: flags
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: interrogatingPid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: interrogatingTid
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: spec
               type:
                 name: MagnificationSpec
+                binding:
+                    canonical: android.view.MagnificationSpec
+                    package: android.view
+                    type: MagnificationSpec
               direction: in
             - name: matrix
               type:
                 name: float
+                binding:
+                    canonical: float
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: findAccessibilityNodeInfosByText
           transaction_code_offset: 2
           params:
             - name: accessibilityNodeId
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: text
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: bounds
               type:
                 name: Region
+                binding:
+                    canonical: android.graphics.Region
+                    package: android.graphics
+                    type: Region
               direction: in
             - name: interactionId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: callback
               type:
                 name: IAccessibilityInteractionConnectionCallback
+                binding:
+                    canonical: android.view.accessibility.IAccessibilityInteractionConnectionCallback
+                    package: android.view.accessibility
+                    type: IAccessibilityInteractionConnectionCallback
             - name: flags
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: interrogatingPid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: interrogatingTid
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: spec
               type:
                 name: MagnificationSpec
+                binding:
+                    canonical: android.view.MagnificationSpec
+                    package: android.view
+                    type: MagnificationSpec
               direction: in
             - name: matrixValues
               type:
                 name: float
+                binding:
+                    canonical: float
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: findFocus
           transaction_code_offset: 3
           params:
             - name: accessibilityNodeId
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: focusType
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: bounds
               type:
                 name: Region
+                binding:
+                    canonical: android.graphics.Region
+                    package: android.graphics
+                    type: Region
               direction: in
             - name: interactionId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: callback
               type:
                 name: IAccessibilityInteractionConnectionCallback
+                binding:
+                    canonical: android.view.accessibility.IAccessibilityInteractionConnectionCallback
+                    package: android.view.accessibility
+                    type: IAccessibilityInteractionConnectionCallback
             - name: flags
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: interrogatingPid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: interrogatingTid
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: spec
               type:
                 name: MagnificationSpec
+                binding:
+                    canonical: android.view.MagnificationSpec
+                    package: android.view
+                    type: MagnificationSpec
               direction: in
             - name: matrixValues
               type:
                 name: float
+                binding:
+                    canonical: float
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: focusSearch
           transaction_code_offset: 4
           params:
             - name: accessibilityNodeId
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: direction
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: bounds
               type:
                 name: Region
+                binding:
+                    canonical: android.graphics.Region
+                    package: android.graphics
+                    type: Region
               direction: in
             - name: interactionId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: callback
               type:
                 name: IAccessibilityInteractionConnectionCallback
+                binding:
+                    canonical: android.view.accessibility.IAccessibilityInteractionConnectionCallback
+                    package: android.view.accessibility
+                    type: IAccessibilityInteractionConnectionCallback
             - name: flags
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: interrogatingPid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: interrogatingTid
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: spec
               type:
                 name: MagnificationSpec
+                binding:
+                    canonical: android.view.MagnificationSpec
+                    package: android.view
+                    type: MagnificationSpec
               direction: in
             - name: matrixValues
               type:
                 name: float
+                binding:
+                    canonical: float
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: performAccessibilityAction
           transaction_code_offset: 5
           params:
             - name: accessibilityNodeId
               type:
                 name: long
+                binding:
+                    canonical: long
             - name: action
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: arguments
               type:
                 name: Bundle
+                binding:
+                    canonical: android.os.Bundle
+                    package: android.os
+                    type: Bundle
               direction: in
             - name: interactionId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: callback
               type:
                 name: IAccessibilityInteractionConnectionCallback
+                binding:
+                    canonical: android.view.accessibility.IAccessibilityInteractionConnectionCallback
+                    package: android.view.accessibility
+                    type: IAccessibilityInteractionConnectionCallback
             - name: flags
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: interrogatingPid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: interrogatingTid
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: clearAccessibilityFocus
           transaction_code_offset: 6
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: notifyOutsideTouch
           transaction_code_offset: 7
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: takeScreenshotOfWindow
           transaction_code_offset: 8
           params:
             - name: interactionId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: listener
               type:
                 name: ScreenCapture.ScreenCaptureListener
+                binding:
+                    canonical: android.window.ScreenCapture.ScreenCaptureListener
+                    package: android.window
+                    type: ScreenCapture.ScreenCaptureListener
               direction: in
             - name: callback
               type:
                 name: IAccessibilityInteractionConnectionCallback
+                binding:
+                    canonical: android.view.accessibility.IAccessibilityInteractionConnectionCallback
+                    package: android.view.accessibility
+                    type: IAccessibilityInteractionConnectionCallback
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: attachAccessibilityOverlayToWindow
           transaction_code_offset: 9
           params:
             - name: sc
               type:
                 name: SurfaceControl
+                binding:
+                    canonical: android.view.SurfaceControl
+                    package: android.view
+                    type: SurfaceControl
               direction: in
             - name: interactionId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: callback
               type:
                 name: IAccessibilityInteractionConnectionCallback
+                binding:
+                    canonical: android.view.accessibility.IAccessibilityInteractionConnectionCallback
+                    package: android.view.accessibility
+                    type: IAccessibilityInteractionConnectionCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IAccessibilityInteractionConnectionCallback
       descriptor: android.view.accessibility.IAccessibilityInteractionConnectionCallback
       oneway: true
@@ -311,12 +515,20 @@ interfaces:
             - name: info
               type:
                 name: AccessibilityNodeInfo
+                binding:
+                    canonical: android.view.accessibility.AccessibilityNodeInfo
+                    package: android.view.accessibility
+                    type: AccessibilityNodeInfo
               direction: in
             - name: interactionId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - UnsupportedAppUsage
         - name: setFindAccessibilityNodeInfosResult
@@ -325,14 +537,24 @@ interfaces:
             - name: infos
               type:
                 name: List
+                binding:
+                    canonical: List
                 type_args:
                     - name: AccessibilityNodeInfo
+                      binding:
+                        canonical: android.view.accessibility.AccessibilityNodeInfo
+                        package: android.view.accessibility
+                        type: AccessibilityNodeInfo
               direction: in
             - name: interactionId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - UnsupportedAppUsage
         - name: setPrefetchAccessibilityNodeInfoResult
@@ -341,25 +563,41 @@ interfaces:
             - name: infos
               type:
                 name: List
+                binding:
+                    canonical: List
                 type_args:
                     - name: AccessibilityNodeInfo
+                      binding:
+                        canonical: android.view.accessibility.AccessibilityNodeInfo
+                        package: android.view.accessibility
+                        type: AccessibilityNodeInfo
               direction: in
             - name: interactionId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setPerformAccessibilityActionResult
           transaction_code_offset: 3
           params:
             - name: succeeded
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: interactionId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - UnsupportedAppUsage
         - name: sendTakeScreenshotOfWindowError
@@ -368,22 +606,34 @@ interfaces:
             - name: errorCode
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: interactionId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: sendAttachOverlayResult
           transaction_code_offset: 5
           params:
             - name: result
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: interactionId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IAccessibilityManager
       descriptor: android.view.accessibility.IAccessibilityManager
       methods:
@@ -394,8 +644,12 @@ interfaces:
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: sendAccessibilityEvent
           transaction_code_offset: 1
           oneway: true
@@ -403,57 +657,101 @@ interfaces:
             - name: uiEvent
               type:
                 name: AccessibilityEvent
+                binding:
+                    canonical: android.view.accessibility.AccessibilityEvent
+                    package: android.view.accessibility
+                    type: AccessibilityEvent
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: addClient
           transaction_code_offset: 2
           params:
             - name: client
               type:
                 name: IAccessibilityManagerClient
+                binding:
+                    canonical: android.view.accessibility.IAccessibilityManagerClient
+                    package: android.view.accessibility
+                    type: IAccessibilityManagerClient
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: long
+            binding:
+                canonical: long
         - name: removeClient
           transaction_code_offset: 3
           params:
             - name: client
               type:
                 name: IAccessibilityManagerClient
+                binding:
+                    canonical: android.view.accessibility.IAccessibilityManagerClient
+                    package: android.view.accessibility
+                    type: IAccessibilityManagerClient
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: getInstalledAccessibilityServiceList
           transaction_code_offset: 4
           params:
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: ParceledListSlice
+            binding:
+                canonical: android.content.pm.ParceledListSlice
+                package: android.content.pm
+                type: ParceledListSlice
             type_args:
                 - name: AccessibilityServiceInfo
+                  binding:
+                    canonical: android.accessibilityservice.AccessibilityServiceInfo
+                    package: android.accessibilityservice
+                    type: AccessibilityServiceInfo
         - name: getEnabledAccessibilityServiceList
           transaction_code_offset: 5
           params:
             - name: feedbackType
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: List
+            binding:
+                canonical: List
             type_args:
                 - name: AccessibilityServiceInfo
+                  binding:
+                    canonical: android.accessibilityservice.AccessibilityServiceInfo
+                    package: android.accessibilityservice
+                    type: AccessibilityServiceInfo
           annotations:
             - UnsupportedAppUsage
         - name: addAccessibilityInteractionConnection
@@ -462,135 +760,221 @@ interfaces:
             - name: windowToken
               type:
                 name: IWindow
+                binding:
+                    canonical: android.view.IWindow
+                    package: android.view
+                    type: IWindow
             - name: leashToken
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
             - name: connection
               type:
                 name: IAccessibilityInteractionConnection
+                binding:
+                    canonical: android.view.accessibility.IAccessibilityInteractionConnection
+                    package: android.view.accessibility
+                    type: IAccessibilityInteractionConnection
               direction: in
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: removeAccessibilityInteractionConnection
           transaction_code_offset: 7
           params:
             - name: windowToken
               type:
                 name: IWindow
+                binding:
+                    canonical: android.view.IWindow
+                    package: android.view
+                    type: IWindow
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setPictureInPictureActionReplacingConnection
           transaction_code_offset: 8
           params:
             - name: connection
               type:
                 name: IAccessibilityInteractionConnection
+                binding:
+                    canonical: android.view.accessibility.IAccessibilityInteractionConnection
+                    package: android.view.accessibility
+                    type: IAccessibilityInteractionConnection
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: registerUiTestAutomationService
           transaction_code_offset: 9
           params:
             - name: owner
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
             - name: client
               type:
                 name: IAccessibilityServiceClient
+                binding:
+                    canonical: android.accessibilityservice.IAccessibilityServiceClient
+                    package: android.accessibilityservice
+                    type: IAccessibilityServiceClient
             - name: info
               type:
                 name: AccessibilityServiceInfo
+                binding:
+                    canonical: android.accessibilityservice.AccessibilityServiceInfo
+                    package: android.accessibilityservice
+                    type: AccessibilityServiceInfo
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: flags
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: unregisterUiTestAutomationService
           transaction_code_offset: 10
           params:
             - name: client
               type:
                 name: IAccessibilityServiceClient
+                binding:
+                    canonical: android.accessibilityservice.IAccessibilityServiceClient
+                    package: android.accessibilityservice
+                    type: IAccessibilityServiceClient
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getWindowToken
           transaction_code_offset: 11
           params:
             - name: windowId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: IBinder
+            binding:
+                canonical: IBinder
         - name: notifyAccessibilityButtonClicked
           transaction_code_offset: 12
           params:
             - name: displayId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: targetName
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: notifyAccessibilityButtonVisibilityChanged
           transaction_code_offset: 13
           params:
             - name: available
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: performAccessibilityShortcut
           transaction_code_offset: 14
           params:
             - name: targetName
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getAccessibilityShortcutTargets
           transaction_code_offset: 15
           params:
             - name: shortcutType
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: List
+            binding:
+                canonical: List
             type_args:
                 - name: String
+                  binding:
+                    canonical: String
         - name: sendFingerprintGesture
           transaction_code_offset: 16
           params:
             - name: gestureKeyCode
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: getAccessibilityWindowId
           transaction_code_offset: 17
           params:
             - name: windowToken
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: getRecommendedTimeoutMillis
           transaction_code_offset: 18
           return_type:
             name: long
+            binding:
+                canonical: long
         - name: registerSystemAction
           transaction_code_offset: 19
           oneway: true
@@ -598,12 +982,20 @@ interfaces:
             - name: action
               type:
                 name: RemoteAction
+                binding:
+                    canonical: android.app.RemoteAction
+                    package: android.app
+                    type: RemoteAction
               direction: in
             - name: actionId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: unregisterSystemAction
           transaction_code_offset: 20
           oneway: true
@@ -611,8 +1003,12 @@ interfaces:
             - name: actionId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setMagnificationConnection
           transaction_code_offset: 21
           oneway: true
@@ -620,51 +1016,79 @@ interfaces:
             - name: connection
               type:
                 name: IMagnificationConnection
+                binding:
+                    canonical: android.view.accessibility.IMagnificationConnection
+                    package: android.view.accessibility
+                    type: IMagnificationConnection
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: associateEmbeddedHierarchy
           transaction_code_offset: 22
           params:
             - name: host
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
             - name: embedded
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: disassociateEmbeddedHierarchy
           transaction_code_offset: 23
           params:
             - name: token
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getFocusStrokeWidth
           transaction_code_offset: 24
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: getFocusColor
           transaction_code_offset: 25
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: isAudioDescriptionByDefaultEnabled
           transaction_code_offset: 26
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: setSystemAudioCaptioningEnabled
           transaction_code_offset: 27
           params:
             - name: isEnabled
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - JavaPassthrough
         - name: isSystemAudioCaptioningUiEnabled
@@ -673,19 +1097,29 @@ interfaces:
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: setSystemAudioCaptioningUiEnabled
           transaction_code_offset: 29
           params:
             - name: isEnabled
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - JavaPassthrough
         - name: setAccessibilityWindowAttributes
@@ -695,29 +1129,49 @@ interfaces:
             - name: displayId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: windowId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: attributes
               type:
                 name: AccessibilityWindowAttributes
+                binding:
+                    canonical: android.view.accessibility.AccessibilityWindowAttributes
+                    package: android.view.accessibility
+                    type: AccessibilityWindowAttributes
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: registerProxyForDisplay
           transaction_code_offset: 31
           params:
             - name: proxy
               type:
                 name: IAccessibilityServiceClient
+                binding:
+                    canonical: android.accessibilityservice.IAccessibilityServiceClient
+                    package: android.accessibilityservice
+                    type: IAccessibilityServiceClient
             - name: displayId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
           annotations:
             - JavaPassthrough
         - name: unregisterProxyForDisplay
@@ -726,8 +1180,12 @@ interfaces:
             - name: displayId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
           annotations:
             - JavaPassthrough
         - name: injectInputEventToInputFilter
@@ -736,82 +1194,130 @@ interfaces:
             - name: event
               type:
                 name: InputEvent
+                binding:
+                    canonical: android.view.InputEvent
+                    package: android.view
+                    type: InputEvent
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: startFlashNotificationSequence
           transaction_code_offset: 34
           params:
             - name: opPkg
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: reason
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: token
               type:
                 name: IBinder
+                binding:
+                    canonical: IBinder
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: stopFlashNotificationSequence
           transaction_code_offset: 35
           params:
             - name: opPkg
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: startFlashNotificationEvent
           transaction_code_offset: 36
           params:
             - name: opPkg
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: reason
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: reasonPkg
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: isAccessibilityTargetAllowed
           transaction_code_offset: 37
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: sendRestrictedDialogIntent
           transaction_code_offset: 38
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
             - name: uid
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: isAccessibilityServiceWarningRequired
           transaction_code_offset: 39
           params:
             - name: info
               type:
                 name: AccessibilityServiceInfo
+                binding:
+                    canonical: android.accessibilityservice.AccessibilityServiceInfo
+                    package: android.accessibilityservice
+                    type: AccessibilityServiceInfo
               direction: in
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
           annotations:
             - JavaPassthrough
         - name: getWindowTransformationSpec
@@ -820,20 +1326,34 @@ interfaces:
             - name: windowId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: WindowTransformationSpec
+            binding:
+                canonical: android.view.accessibility.IAccessibilityManager.WindowTransformationSpec
+                package: android.view.accessibility
+                type: IAccessibilityManager.WindowTransformationSpec
         - name: attachAccessibilityOverlayToDisplay
           transaction_code_offset: 41
           params:
             - name: displayId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: surfaceControl
               type:
                 name: SurfaceControl
+                binding:
+                    canonical: android.view.SurfaceControl
+                    package: android.view
+                    type: SurfaceControl
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - JavaPassthrough
         - name: notifyQuickSettingsTilesChanged
@@ -843,14 +1363,24 @@ interfaces:
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: tileComponentNames
               type:
                 name: List
+                binding:
+                    canonical: List
                 type_args:
                     - name: ComponentName
+                      binding:
+                        canonical: android.content.ComponentName
+                        package: android.content
+                        type: ComponentName
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
           annotations:
             - JavaPassthrough
       nested_types:
@@ -865,35 +1395,53 @@ interfaces:
             - name: stateFlags
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: notifyServicesStateChanged
           transaction_code_offset: 1
           params:
             - name: updatedUiTimeout
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setRelevantEventTypes
           transaction_code_offset: 2
           params:
             - name: eventTypes
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setFocusAppearance
           transaction_code_offset: 3
           params:
             - name: strokeWidth
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: color
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IMagnificationConnection
       descriptor: android.view.accessibility.IMagnificationConnection
       oneway: true
@@ -904,143 +1452,229 @@ interfaces:
             - name: displayId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: scale
               type:
                 name: float
+                binding:
+                    canonical: float
             - name: centerX
               type:
                 name: float
+                binding:
+                    canonical: float
             - name: centerY
               type:
                 name: float
+                binding:
+                    canonical: float
             - name: magnificationFrameOffsetRatioX
               type:
                 name: float
+                binding:
+                    canonical: float
             - name: magnificationFrameOffsetRatioY
               type:
                 name: float
+                binding:
+                    canonical: float
             - name: callback
               type:
                 name: IRemoteMagnificationAnimationCallback
+                binding:
+                    canonical: android.view.accessibility.IRemoteMagnificationAnimationCallback
+                    package: android.view.accessibility
+                    type: IRemoteMagnificationAnimationCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setScaleForWindowMagnification
           transaction_code_offset: 1
           params:
             - name: displayId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: scale
               type:
                 name: float
+                binding:
+                    canonical: float
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: disableWindowMagnification
           transaction_code_offset: 2
           params:
             - name: displayId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: callback
               type:
                 name: IRemoteMagnificationAnimationCallback
+                binding:
+                    canonical: android.view.accessibility.IRemoteMagnificationAnimationCallback
+                    package: android.view.accessibility
+                    type: IRemoteMagnificationAnimationCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: moveWindowMagnifier
           transaction_code_offset: 3
           params:
             - name: displayId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: offsetX
               type:
                 name: float
+                binding:
+                    canonical: float
             - name: offsetY
               type:
                 name: float
+                binding:
+                    canonical: float
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: moveWindowMagnifierToPosition
           transaction_code_offset: 4
           params:
             - name: displayId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: positionX
               type:
                 name: float
+                binding:
+                    canonical: float
             - name: positionY
               type:
                 name: float
+                binding:
+                    canonical: float
             - name: callback
               type:
                 name: IRemoteMagnificationAnimationCallback
+                binding:
+                    canonical: android.view.accessibility.IRemoteMagnificationAnimationCallback
+                    package: android.view.accessibility
+                    type: IRemoteMagnificationAnimationCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: showMagnificationButton
           transaction_code_offset: 5
           params:
             - name: displayId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: magnificationMode
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: removeMagnificationButton
           transaction_code_offset: 6
           params:
             - name: displayId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: removeMagnificationSettingsPanel
           transaction_code_offset: 7
           params:
             - name: displayId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setConnectionCallback
           transaction_code_offset: 8
           params:
             - name: callback
               type:
                 name: IMagnificationConnectionCallback
+                binding:
+                    canonical: android.view.accessibility.IMagnificationConnectionCallback
+                    package: android.view.accessibility
+                    type: IMagnificationConnectionCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onUserMagnificationScaleChanged
           transaction_code_offset: 9
           params:
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: displayId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: scale
               type:
                 name: float
+                binding:
+                    canonical: float
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onFullscreenMagnificationActivationChanged
           transaction_code_offset: 10
           params:
             - name: displayId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: activated
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IMagnificationConnectionCallback
       descriptor: android.view.accessibility.IMagnificationConnectionCallback
       oneway: true
@@ -1051,65 +1685,103 @@ interfaces:
             - name: displayId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: bounds
               type:
                 name: Rect
+                binding:
+                    canonical: android.graphics.Rect
+                    package: android.graphics
+                    type: Rect
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onChangeMagnificationMode
           transaction_code_offset: 1
           params:
             - name: displayId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: magnificationMode
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onSourceBoundsChanged
           transaction_code_offset: 2
           params:
             - name: displayId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: sourceBounds
               type:
                 name: Rect
+                binding:
+                    canonical: android.graphics.Rect
+                    package: android.graphics
+                    type: Rect
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onPerformScaleAction
           transaction_code_offset: 3
           params:
             - name: displayId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: scale
               type:
                 name: float
+                binding:
+                    canonical: float
             - name: updatePersistence
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onAccessibilityActionPerformed
           transaction_code_offset: 4
           params:
             - name: displayId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onMove
           transaction_code_offset: 5
           params:
             - name: displayId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IRemoteMagnificationAnimationCallback
       descriptor: android.view.accessibility.IRemoteMagnificationAnimationCallback
       oneway: true
@@ -1120,8 +1792,12 @@ interfaces:
             - name: success
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
           return_type:
             name: void
+            binding:
+                canonical: void
 parcelables:
     - name: AccessibilityEvent
       java_wire_format:
@@ -1198,7 +1874,13 @@ parcelables:
         - name: transformationMatrix
           type:
             name: float
+            binding:
+                canonical: float
             is_array: true
         - name: magnificationSpec
           type:
             name: MagnificationSpec
+            binding:
+                canonical: android.view.MagnificationSpec
+                package: android.view
+                type: MagnificationSpec

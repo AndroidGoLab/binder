@@ -10,6 +10,10 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: VendorSpecificData
+            binding:
+                canonical: android.hardware.bluetooth.ranging.VendorSpecificData
+                package: android.hardware.bluetooth.ranging
+                type: VendorSpecificData
             is_array: true
           annotations:
             - nullable
@@ -17,6 +21,10 @@ interfaces:
           transaction_code_offset: 1
           return_type:
             name: SessionType
+            binding:
+                canonical: android.hardware.bluetooth.ranging.SessionType
+                package: android.hardware.bluetooth.ranging
+                type: SessionType
             is_array: true
           annotations:
             - nullable
@@ -24,19 +32,35 @@ interfaces:
           transaction_code_offset: 2
           return_type:
             name: CsSecurityLevel
+            binding:
+                canonical: android.hardware.bluetooth.ranging.CsSecurityLevel
+                package: android.hardware.bluetooth.ranging
+                type: CsSecurityLevel
         - name: openSession
           transaction_code_offset: 3
           params:
             - name: params
               type:
                 name: BluetoothChannelSoundingParameters
+                binding:
+                    canonical: android.hardware.bluetooth.ranging.BluetoothChannelSoundingParameters
+                    package: android.hardware.bluetooth.ranging
+                    type: BluetoothChannelSoundingParameters
               direction: in
             - name: callback
               type:
                 name: IBluetoothChannelSoundingSessionCallback
+                binding:
+                    canonical: android.hardware.bluetooth.ranging.IBluetoothChannelSoundingSessionCallback
+                    package: android.hardware.bluetooth.ranging
+                    type: IBluetoothChannelSoundingSessionCallback
               direction: in
           return_type:
             name: IBluetoothChannelSoundingSession
+            binding:
+                canonical: android.hardware.bluetooth.ranging.IBluetoothChannelSoundingSession
+                package: android.hardware.bluetooth.ranging
+                type: IBluetoothChannelSoundingSession
           annotations:
             - nullable
       annotations:
@@ -48,6 +72,10 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: VendorSpecificData
+            binding:
+                canonical: android.hardware.bluetooth.ranging.VendorSpecificData
+                package: android.hardware.bluetooth.ranging
+                type: VendorSpecificData
             is_array: true
           annotations:
             - nullable
@@ -55,28 +83,46 @@ interfaces:
           transaction_code_offset: 1
           return_type:
             name: ResultType
+            binding:
+                canonical: android.hardware.bluetooth.ranging.ResultType
+                package: android.hardware.bluetooth.ranging
+                type: ResultType
             is_array: true
         - name: isAbortedProcedureRequired
           transaction_code_offset: 2
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: writeRawData
           transaction_code_offset: 3
           params:
             - name: rawData
               type:
                 name: ChannelSoudingRawData
+                binding:
+                    canonical: android.hardware.bluetooth.ranging.ChannelSoudingRawData
+                    package: android.hardware.bluetooth.ranging
+                    type: ChannelSoudingRawData
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: close
           transaction_code_offset: 4
           params:
             - name: reason
               type:
                 name: Reason
+                binding:
+                    canonical: android.hardware.bluetooth.ranging.Reason
+                    package: android.hardware.bluetooth.ranging
+                    type: Reason
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
     - name: IBluetoothChannelSoundingSessionCallback
@@ -88,41 +134,71 @@ interfaces:
             - name: reason
               type:
                 name: Reason
+                binding:
+                    canonical: android.hardware.bluetooth.ranging.Reason
+                    package: android.hardware.bluetooth.ranging
+                    type: Reason
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onOpenFailed
           transaction_code_offset: 1
           params:
             - name: reason
               type:
                 name: Reason
+                binding:
+                    canonical: android.hardware.bluetooth.ranging.Reason
+                    package: android.hardware.bluetooth.ranging
+                    type: Reason
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onResult
           transaction_code_offset: 2
           params:
             - name: result
               type:
                 name: RangingResult
+                binding:
+                    canonical: android.hardware.bluetooth.ranging.RangingResult
+                    package: android.hardware.bluetooth.ranging
+                    type: RangingResult
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onClose
           transaction_code_offset: 3
           params:
             - name: reason
               type:
                 name: Reason
+                binding:
+                    canonical: android.hardware.bluetooth.ranging.Reason
+                    package: android.hardware.bluetooth.ranging
+                    type: Reason
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onCloseFailed
           transaction_code_offset: 4
           params:
             - name: reason
               type:
                 name: Reason
+                binding:
+                    canonical: android.hardware.bluetooth.ranging.Reason
+                    package: android.hardware.bluetooth.ranging
+                    type: Reason
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
 parcelables:
@@ -131,42 +207,80 @@ parcelables:
         - name: sessionType
           type:
             name: SessionType
+            binding:
+                canonical: android.hardware.bluetooth.ranging.SessionType
+                package: android.hardware.bluetooth.ranging
+                type: SessionType
         - name: aclHandle
           type:
             name: int
+            binding:
+                canonical: int
         - name: l2capCid
           type:
             name: int
+            binding:
+                canonical: int
         - name: realTimeProcedureDataAttHandle
           type:
             name: int
+            binding:
+                canonical: int
         - name: role
           type:
             name: Role
+            binding:
+                canonical: android.hardware.bluetooth.ranging.Role
+                package: android.hardware.bluetooth.ranging
+                type: Role
         - name: localSupportsSoundingPhaseBasedRanging
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: remoteSupportsSoundingPhaseBaseRanging
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: config
           type:
             name: Config
+            binding:
+                canonical: android.hardware.bluetooth.ranging.Config
+                package: android.hardware.bluetooth.ranging
+                type: Config
         - name: address
           type:
             name: DeviceAddress
+            binding:
+                canonical: android.hardware.bluetooth.ranging.DeviceAddress
+                package: android.hardware.bluetooth.ranging
+                type: DeviceAddress
         - name: vendorSpecificData
           type:
             name: VendorSpecificData
+            binding:
+                canonical: android.hardware.bluetooth.ranging.VendorSpecificData
+                package: android.hardware.bluetooth.ranging
+                type: VendorSpecificData
             is_array: true
           annotations:
             - nullable
         - name: locationType
           type:
             name: LocationType
+            binding:
+                canonical: android.hardware.bluetooth.ranging.LocationType
+                package: android.hardware.bluetooth.ranging
+                type: LocationType
         - name: sightType
           type:
             name: SightType
+            binding:
+                canonical: android.hardware.bluetooth.ranging.SightType
+                package: android.hardware.bluetooth.ranging
+                type: SightType
       annotations:
         - VintfStability
     - name: ChannelSoudingRawData
@@ -174,45 +288,73 @@ parcelables:
         - name: procedureCounter
           type:
             name: int
+            binding:
+                canonical: int
         - name: frequencyCompensation
           type:
             name: int
+            binding:
+                canonical: int
             is_array: true
         - name: aborted
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: initiatorData
           type:
             name: ChannelSoundingSingleSideData
+            binding:
+                canonical: android.hardware.bluetooth.ranging.ChannelSoundingSingleSideData
+                package: android.hardware.bluetooth.ranging
+                type: ChannelSoundingSingleSideData
         - name: reflectorData
           type:
             name: ChannelSoundingSingleSideData
+            binding:
+                canonical: android.hardware.bluetooth.ranging.ChannelSoundingSingleSideData
+                package: android.hardware.bluetooth.ranging
+                type: ChannelSoundingSingleSideData
         - name: stepChannels
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: toaTodInitiator
           type:
             name: int
+            binding:
+                canonical: int
             is_array: true
           annotations:
             - nullable
         - name: todToaReflector
           type:
             name: int
+            binding:
+                canonical: int
             is_array: true
           annotations:
             - nullable
         - name: stepMode
           type:
             name: ModeType
+            binding:
+                canonical: android.hardware.bluetooth.ranging.ModeType
+                package: android.hardware.bluetooth.ranging
+                type: ModeType
             is_array: true
         - name: numAntennaPaths
           type:
             name: byte
+            binding:
+                canonical: byte
         - name: timestampMs
           type:
             name: long
+            binding:
+                canonical: long
       annotations:
         - VintfStability
     - name: ChannelSoundingSingleSideData
@@ -220,51 +362,77 @@ parcelables:
         - name: stepTonePcts
           type:
             name: StepTonePct
+            binding:
+                canonical: android.hardware.bluetooth.ranging.StepTonePct
+                package: android.hardware.bluetooth.ranging
+                type: StepTonePct
             is_array: true
           annotations:
             - nullable
         - name: packetQuality
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
           annotations:
             - nullable
         - name: packetRssiDbm
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
           annotations:
             - nullable
         - name: packetNadm
           type:
             name: Nadm
+            binding:
+                canonical: android.hardware.bluetooth.ranging.Nadm
+                package: android.hardware.bluetooth.ranging
+                type: Nadm
             is_array: true
           annotations:
             - nullable
         - name: measuredFreqOffset
           type:
             name: int
+            binding:
+                canonical: int
             is_array: true
           annotations:
             - nullable
         - name: packetPct1
           type:
             name: ComplexNumber
+            binding:
+                canonical: android.hardware.bluetooth.ranging.ComplexNumber
+                package: android.hardware.bluetooth.ranging
+                type: ComplexNumber
             is_array: true
           annotations:
             - nullable
         - name: packetPct2
           type:
             name: ComplexNumber
+            binding:
+                canonical: android.hardware.bluetooth.ranging.ComplexNumber
+                package: android.hardware.bluetooth.ranging
+                type: ComplexNumber
             is_array: true
           annotations:
             - nullable
         - name: referencePowerDbm
           type:
             name: byte
+            binding:
+                canonical: byte
         - name: vendorSpecificCsSingleSidedata
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
           annotations:
             - nullable
@@ -275,9 +443,13 @@ parcelables:
         - name: real
           type:
             name: double
+            binding:
+                canonical: double
         - name: imaginary
           type:
             name: double
+            binding:
+                canonical: double
       annotations:
         - VintfStability
     - name: Config
@@ -285,15 +457,29 @@ parcelables:
         - name: modeType
           type:
             name: ModeType
+            binding:
+                canonical: android.hardware.bluetooth.ranging.ModeType
+                package: android.hardware.bluetooth.ranging
+                type: ModeType
         - name: subModeType
           type:
             name: SubModeType
+            binding:
+                canonical: android.hardware.bluetooth.ranging.SubModeType
+                package: android.hardware.bluetooth.ranging
+                type: SubModeType
         - name: rttType
           type:
             name: RttType
+            binding:
+                canonical: android.hardware.bluetooth.ranging.RttType
+                package: android.hardware.bluetooth.ranging
+                type: RttType
         - name: channelMap
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
             fixed_size: "10"
       annotations:
@@ -303,9 +489,15 @@ parcelables:
         - name: addressType
           type:
             name: AddressType
+            binding:
+                canonical: android.hardware.bluetooth.ranging.AddressType
+                package: android.hardware.bluetooth.ranging
+                type: AddressType
         - name: address
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
             fixed_size: "6"
       annotations:
@@ -315,36 +507,60 @@ parcelables:
         - name: resultMeters
           type:
             name: double
+            binding:
+                canonical: double
         - name: errorMeters
           type:
             name: double
+            binding:
+                canonical: double
         - name: azimuthDegrees
           type:
             name: double
+            binding:
+                canonical: double
         - name: errorAzimuthDegrees
           type:
             name: double
+            binding:
+                canonical: double
         - name: altitudeDegrees
           type:
             name: double
+            binding:
+                canonical: double
         - name: errorAltitudeDegrees
           type:
             name: double
+            binding:
+                canonical: double
         - name: delaySpreadMeters
           type:
             name: double
+            binding:
+                canonical: double
         - name: confidenceLevel
           type:
             name: byte
+            binding:
+                canonical: byte
         - name: detectedAttackLevel
           type:
             name: Nadm
+            binding:
+                canonical: android.hardware.bluetooth.ranging.Nadm
+                package: android.hardware.bluetooth.ranging
+                type: Nadm
         - name: velocityMetersPerSecond
           type:
             name: double
+            binding:
+                canonical: double
         - name: vendorSpecificCsRangingResultsData
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
           annotations:
             - nullable
@@ -355,15 +571,25 @@ parcelables:
         - name: tonePcts
           type:
             name: List
+            binding:
+                canonical: List
             type_args:
                 - name: ComplexNumber
+                  binding:
+                    canonical: android.hardware.bluetooth.ranging.ComplexNumber
+                    package: android.hardware.bluetooth.ranging
+                    type: ComplexNumber
         - name: toneQualityIndicator
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: toneExtensionAntennaIndex
           type:
             name: byte
+            binding:
+                canonical: byte
       constants:
         - name: TONE_QUALITY_GOOD
           type: int
@@ -411,11 +637,15 @@ parcelables:
         - name: characteristicUuid
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
             fixed_size: "16"
         - name: opaqueValue
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
       annotations:
         - VintfStability

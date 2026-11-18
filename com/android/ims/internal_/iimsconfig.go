@@ -108,6 +108,7 @@ func (p *ImsConfigProxy) GetProvisionedValue(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -154,6 +155,7 @@ func (p *ImsConfigProxy) GetProvisionedStringValue(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -205,6 +207,7 @@ func (p *ImsConfigProxy) SetProvisionedValue(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -256,6 +259,7 @@ func (p *ImsConfigProxy) SetProvisionedStringValue(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -266,6 +270,10 @@ func (p *ImsConfigProxy) GetFeatureValue(
 	listener ims.ImsConfigListener,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImsConfig)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsConfig, MethodIImsConfigGetFeatureValue)
@@ -277,7 +285,9 @@ func (p *ImsConfigProxy) GetFeatureValue(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(feature)
 		_data.WriteInt32(network)
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -287,7 +297,9 @@ func (p *ImsConfigProxy) GetFeatureValue(
 			case 1:
 				_data.WriteInt32(network)
 			case 2:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -309,6 +321,10 @@ func (p *ImsConfigProxy) SetFeatureValue(
 	listener ims.ImsConfigListener,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImsConfig)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsConfig, MethodIImsConfigSetFeatureValue)
@@ -322,7 +338,9 @@ func (p *ImsConfigProxy) SetFeatureValue(
 		_data.WriteInt32(feature)
 		_data.WriteInt32(network)
 		_data.WriteInt32(value)
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -334,7 +352,9 @@ func (p *ImsConfigProxy) SetFeatureValue(
 			case 2:
 				_data.WriteInt32(value)
 			case 3:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -375,6 +395,7 @@ func (p *ImsConfigProxy) GetVolteProvisioned(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -383,6 +404,10 @@ func (p *ImsConfigProxy) GetVideoQuality(
 	listener ims.ImsConfigListener,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImsConfig)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsConfig, MethodIImsConfigGetVideoQuality)
@@ -390,13 +415,17 @@ func (p *ImsConfigProxy) GetVideoQuality(
 		"Lcom/android/ims/ImsConfigListener;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -416,6 +445,10 @@ func (p *ImsConfigProxy) SetVideoQuality(
 	listener ims.ImsConfigListener,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImsConfig)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsConfig, MethodIImsConfigSetVideoQuality)
@@ -425,7 +458,9 @@ func (p *ImsConfigProxy) SetVideoQuality(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(quality)
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -433,7 +468,9 @@ func (p *ImsConfigProxy) SetVideoQuality(
 			case 0:
 				_data.WriteInt32(quality)
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -545,11 +582,13 @@ func (s *ImsConfigStub) OnTransaction(
 		}
 		var _arg_listener ims.ImsConfigListener
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = ims.NewmsConfigListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = ims.NewmsConfigListenerProxy(_listenerBinder)
+			}
 		}
 		_err = s.Impl.GetFeatureValue(ctx, _arg_feature, _arg_network, _arg_listener)
 		return nil, _err
@@ -568,11 +607,13 @@ func (s *ImsConfigStub) OnTransaction(
 		}
 		var _arg_listener ims.ImsConfigListener
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = ims.NewmsConfigListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = ims.NewmsConfigListenerProxy(_listenerBinder)
+			}
 		}
 		_err = s.Impl.SetFeatureValue(ctx, _arg_feature, _arg_network, _arg_value, _arg_listener)
 		return nil, _err
@@ -589,11 +630,13 @@ func (s *ImsConfigStub) OnTransaction(
 	case TransactionIImsConfigGetVideoQuality:
 		var _arg_listener ims.ImsConfigListener
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = ims.NewmsConfigListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = ims.NewmsConfigListenerProxy(_listenerBinder)
+			}
 		}
 		_err := s.Impl.GetVideoQuality(ctx, _arg_listener)
 		return nil, _err
@@ -604,11 +647,13 @@ func (s *ImsConfigStub) OnTransaction(
 		}
 		var _arg_listener ims.ImsConfigListener
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = ims.NewmsConfigListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = ims.NewmsConfigListenerProxy(_listenerBinder)
+			}
 		}
 		_err = s.Impl.SetVideoQuality(ctx, _arg_quality, _arg_listener)
 		return nil, _err

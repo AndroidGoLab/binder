@@ -31,6 +31,7 @@ func newCmdAndroidHardwareAudioCoreSounddoseISoundDose() *cobra.Command {
 
 	cmd.AddCommand(newCmdAndroidHardwareAudioCoreSounddoseISoundDose_SetOutputRs2UpperBound())
 	cmd.AddCommand(newCmdAndroidHardwareAudioCoreSounddoseISoundDose_GetOutputRs2UpperBound())
+	cmd.AddCommand(newCmdAndroidHardwareAudioCoreSounddoseISoundDose_RegisterSoundDoseCallback())
 
 	return cmd
 }
@@ -124,6 +125,61 @@ func newCmdAndroidHardwareAudioCoreSounddoseISoundDose_GetOutputRs2UpperBound() 
 	}
 
 	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+
+	return cmd
+}
+
+func newCmdAndroidHardwareAudioCoreSounddoseISoundDose_RegisterSoundDoseCallback() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "register-sound-dose-callback",
+		Short: "Call RegisterSoundDoseCallback(callback ISoundDoseIHalSoundDoseCallback)",
+		RunE: func(cmd *cobra.Command, args []string) error {
+			ctx := context.Background()
+
+			conn, err := conn.Open(ctx, cmd)
+			if err != nil {
+				return err
+			}
+			defer conn.Close(ctx)
+
+			serviceName, _ := cmd.Flags().GetString("service-name")
+			var svc binder.IBinder
+			if serviceName != "" {
+				svc, err = conn.GetService(ctx, serviceName)
+			} else {
+				svc, err = discovery.FindServiceByDescriptor(ctx, conn, "android.hardware.audio.core.sounddose.ISoundDose")
+			}
+			if err != nil {
+				return err
+			}
+
+			svcProxy := sounddose.NewSoundDoseProxy(svc)
+
+			flagCallbackName, err := cmd.Flags().GetString("callback")
+			if err != nil {
+				return fmt.Errorf("reading flag callback: %w", err)
+			}
+			flagCallbackBinder, err := conn.GetService(ctx, flagCallbackName)
+			if err != nil {
+				return fmt.Errorf("resolving service %q for callback: %w", flagCallbackName, err)
+			}
+			var flagCallback sounddose.ISoundDoseIHalSoundDoseCallback = sounddose.NewSoundDoseIHalSoundDoseCallbackProxy(flagCallbackBinder)
+
+			err = svcProxy.RegisterSoundDoseCallback(ctx, flagCallback)
+			if err != nil {
+				return err
+			}
+
+			mode, _ := cmd.Root().PersistentFlags().GetString("format")
+			f := output.NewFormatter(mode, os.Stdout)
+			f.Value("status", "ok")
+			return nil
+		},
+	}
+
+	cmd.Flags().String("service-name", "", "ServiceManager name to use instead of descriptor discovery")
+	cmd.Flags().String("callback", "", "callback (service name for ISoundDoseIHalSoundDoseCallback)")
+	_ = cmd.MarkFlagRequired("callback")
 
 	return cmd
 }

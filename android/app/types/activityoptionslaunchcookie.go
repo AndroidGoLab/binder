@@ -1,6 +1,7 @@
 package types
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -12,6 +13,7 @@ type ActivityOptionsLaunchCookie struct {
 var _ parcel.Parcelable = (*ActivityOptionsLaunchCookie)(nil)
 
 func (s *ActivityOptionsLaunchCookie) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

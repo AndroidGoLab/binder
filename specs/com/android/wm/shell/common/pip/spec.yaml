@@ -12,24 +12,46 @@ interfaces:
             - name: componentName
               type:
                 name: ComponentName
+                binding:
+                    canonical: android.content.ComponentName
+                    package: android.content
+                    type: ComponentName
               direction: in
             - name: activityInfo
               type:
                 name: ActivityInfo
+                binding:
+                    canonical: android.content.pm.ActivityInfo
+                    package: android.content.pm
+                    type: ActivityInfo
               direction: in
             - name: pictureInPictureParams
               type:
                 name: PictureInPictureParams
+                binding:
+                    canonical: android.app.PictureInPictureParams
+                    package: android.app
+                    type: PictureInPictureParams
               direction: in
             - name: launcherRotation
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: hotseatKeepClearArea
               type:
                 name: Rect
+                binding:
+                    canonical: android.graphics.Rect
+                    package: android.graphics
+                    type: Rect
               direction: in
           return_type:
             name: Rect
+            binding:
+                canonical: android.graphics.Rect
+                package: android.graphics
+                type: Rect
         - name: stopSwipePipToHome
           transaction_code_offset: 1
           oneway: true
@@ -37,28 +59,52 @@ interfaces:
             - name: taskId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: componentName
               type:
                 name: ComponentName
+                binding:
+                    canonical: android.content.ComponentName
+                    package: android.content
+                    type: ComponentName
               direction: in
             - name: destinationBounds
               type:
                 name: Rect
+                binding:
+                    canonical: android.graphics.Rect
+                    package: android.graphics
+                    type: Rect
               direction: in
             - name: overlay
               type:
                 name: SurfaceControl
+                binding:
+                    canonical: android.view.SurfaceControl
+                    package: android.view
+                    type: SurfaceControl
               direction: in
             - name: appBounds
               type:
                 name: Rect
+                binding:
+                    canonical: android.graphics.Rect
+                    package: android.graphics
+                    type: Rect
               direction: in
             - name: sourceRectHint
               type:
                 name: Rect
+                binding:
+                    canonical: android.graphics.Rect
+                    package: android.graphics
+                    type: Rect
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: abortSwipePipToHome
           transaction_code_offset: 2
           oneway: true
@@ -66,12 +112,20 @@ interfaces:
             - name: taskId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: componentName
               type:
                 name: ComponentName
+                binding:
+                    canonical: android.content.ComponentName
+                    package: android.content
+                    type: ComponentName
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setPipAnimationListener
           transaction_code_offset: 3
           oneway: true
@@ -79,8 +133,14 @@ interfaces:
             - name: listener
               type:
                 name: IPipAnimationListener
+                binding:
+                    canonical: com.android.wm.shell.common.pip.IPipAnimationListener
+                    package: com.android.wm.shell.common.pip
+                    type: IPipAnimationListener
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setShelfHeight
           transaction_code_offset: 4
           oneway: true
@@ -88,16 +148,24 @@ interfaces:
             - name: visible
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: shelfHeight
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setPipAnimationTypeToAlpha
           transaction_code_offset: 5
           oneway: true
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setLauncherKeepClearAreaHeight
           transaction_code_offset: 6
           oneway: true
@@ -105,11 +173,17 @@ interfaces:
             - name: visible
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
             - name: height
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setLauncherAppIconSize
           transaction_code_offset: 7
           oneway: true
@@ -117,8 +191,12 @@ interfaces:
             - name: iconSizePx
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IPipAnimationListener
       descriptor: com.android.wm.shell.common.pip.IPipAnimationListener
       oneway: true
@@ -127,18 +205,28 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onPipResourceDimensionsChanged
           transaction_code_offset: 1
           params:
             - name: cornerRadius
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: shadowRadius
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onExpandPip
           transaction_code_offset: 2
           return_type:
             name: void
+            binding:
+                canonical: void

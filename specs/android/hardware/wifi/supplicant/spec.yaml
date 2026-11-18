@@ -12,9 +12,13 @@ interfaces:
             - name: alias
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: listAliases
           transaction_code_offset: 1
@@ -22,9 +26,13 @@ interfaces:
             - name: prefix
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: String
+            binding:
+                canonical: String
             is_array: true
       annotations:
         - VintfStability
@@ -37,9 +45,15 @@ interfaces:
             - name: ifName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: ISupplicantP2pIface
+            binding:
+                canonical: android.hardware.wifi.supplicant.ISupplicantP2pIface
+                package: android.hardware.wifi.supplicant
+                type: ISupplicantP2pIface
           annotations:
             - PropagateAllowBlocking
         - name: addStaInterface
@@ -48,24 +62,40 @@ interfaces:
             - name: ifName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: ISupplicantStaIface
+            binding:
+                canonical: android.hardware.wifi.supplicant.ISupplicantStaIface
+                package: android.hardware.wifi.supplicant
+                type: ISupplicantStaIface
           annotations:
             - PropagateAllowBlocking
         - name: getDebugLevel
           transaction_code_offset: 2
           return_type:
             name: DebugLevel
+            binding:
+                canonical: android.hardware.wifi.supplicant.DebugLevel
+                package: android.hardware.wifi.supplicant
+                type: DebugLevel
         - name: getP2pInterface
           transaction_code_offset: 3
           params:
             - name: ifName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: ISupplicantP2pIface
+            binding:
+                canonical: android.hardware.wifi.supplicant.ISupplicantP2pIface
+                package: android.hardware.wifi.supplicant
+                type: ISupplicantP2pIface
           annotations:
             - PropagateAllowBlocking
         - name: getStaInterface
@@ -74,23 +104,37 @@ interfaces:
             - name: ifName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: ISupplicantStaIface
+            binding:
+                canonical: android.hardware.wifi.supplicant.ISupplicantStaIface
+                package: android.hardware.wifi.supplicant
+                type: ISupplicantStaIface
           annotations:
             - PropagateAllowBlocking
         - name: isDebugShowKeysEnabled
           transaction_code_offset: 5
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: isDebugShowTimestampEnabled
           transaction_code_offset: 6
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: listInterfaces
           transaction_code_offset: 7
           return_type:
             name: IfaceInfo
+            binding:
+                canonical: android.hardware.wifi.supplicant.IfaceInfo
+                package: android.hardware.wifi.supplicant
+                type: IfaceInfo
             is_array: true
         - name: registerCallback
           transaction_code_offset: 8
@@ -98,58 +142,94 @@ interfaces:
             - name: callback
               type:
                 name: ISupplicantCallback
+                binding:
+                    canonical: android.hardware.wifi.supplicant.ISupplicantCallback
+                    package: android.hardware.wifi.supplicant
+                    type: ISupplicantCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: removeInterface
           transaction_code_offset: 9
           params:
             - name: ifaceInfo
               type:
                 name: IfaceInfo
+                binding:
+                    canonical: android.hardware.wifi.supplicant.IfaceInfo
+                    package: android.hardware.wifi.supplicant
+                    type: IfaceInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setConcurrencyPriority
           transaction_code_offset: 10
           params:
             - name: type
               type:
                 name: IfaceType
+                binding:
+                    canonical: android.hardware.wifi.supplicant.IfaceType
+                    package: android.hardware.wifi.supplicant
+                    type: IfaceType
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setDebugParams
           transaction_code_offset: 11
           params:
             - name: level
               type:
                 name: DebugLevel
+                binding:
+                    canonical: android.hardware.wifi.supplicant.DebugLevel
+                    package: android.hardware.wifi.supplicant
+                    type: DebugLevel
               direction: in
             - name: showTimestamp
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
             - name: showKeys
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: terminate
           transaction_code_offset: 12
           oneway: true
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: registerNonStandardCertCallback
           transaction_code_offset: 13
           params:
             - name: callback
               type:
                 name: INonStandardCertCallback
+                binding:
+                    canonical: android.hardware.wifi.supplicant.INonStandardCertCallback
+                    package: android.hardware.wifi.supplicant
+                    type: INonStandardCertCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       constants:
         - name: EXT_RADIO_WORK_TIMEOUT_IN_SECS
           type: int
@@ -166,18 +246,26 @@ interfaces:
             - name: ifaceName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onInterfaceRemoved
           transaction_code_offset: 1
           params:
             - name: ifaceName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
     - name: ISupplicantP2pIface
@@ -189,63 +277,93 @@ interfaces:
             - name: query
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: response
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: addGroup
           transaction_code_offset: 1
           params:
             - name: persistent
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
             - name: persistentNetworkId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: addGroupWithConfig
           transaction_code_offset: 2
           params:
             - name: ssid
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: pskPassphrase
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: persistent
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
             - name: freq
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: peerAddress
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: joinExistingGroup
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: addNetwork
           transaction_code_offset: 3
           return_type:
             name: ISupplicantP2pNetwork
+            binding:
+                canonical: android.hardware.wifi.supplicant.ISupplicantP2pNetwork
+                package: android.hardware.wifi.supplicant
+                type: ISupplicantP2pNetwork
           annotations:
             - PropagateAllowBlocking
         - name: addUpnpService
@@ -254,87 +372,129 @@ interfaces:
             - name: version
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: serviceName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: cancelConnect
           transaction_code_offset: 5
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: cancelServiceDiscovery
           transaction_code_offset: 6
           params:
             - name: identifier
               type:
                 name: long
+                binding:
+                    canonical: long
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: cancelWps
           transaction_code_offset: 7
           params:
             - name: groupIfName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: configureExtListen
           transaction_code_offset: 8
           params:
             - name: periodInMillis
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: intervalInMillis
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: connect
           transaction_code_offset: 9
           params:
             - name: peerAddress
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: provisionMethod
               type:
                 name: WpsProvisionMethod
+                binding:
+                    canonical: android.hardware.wifi.supplicant.WpsProvisionMethod
+                    package: android.hardware.wifi.supplicant
+                    type: WpsProvisionMethod
               direction: in
             - name: preSelectedPin
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: joinExistingGroup
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
             - name: persistent
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
             - name: goIntent
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: String
+            binding:
+                canonical: String
         - name: createNfcHandoverRequestMessage
           transaction_code_offset: 10
           return_type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: createNfcHandoverSelectMessage
           transaction_code_offset: 11
           return_type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: enableWfd
           transaction_code_offset: 12
@@ -342,58 +502,88 @@ interfaces:
             - name: enable
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: find
           transaction_code_offset: 13
           params:
             - name: timeoutInSec
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: flush
           transaction_code_offset: 14
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: flushServices
           transaction_code_offset: 15
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getDeviceAddress
           transaction_code_offset: 16
           return_type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: getEdmg
           transaction_code_offset: 17
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: getGroupCapability
           transaction_code_offset: 18
           params:
             - name: peerAddress
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: P2pGroupCapabilityMask
+            binding:
+                canonical: android.hardware.wifi.supplicant.P2pGroupCapabilityMask
+                package: android.hardware.wifi.supplicant
+                type: P2pGroupCapabilityMask
         - name: getName
           transaction_code_offset: 19
           return_type:
             name: String
+            binding:
+                canonical: String
         - name: getNetwork
           transaction_code_offset: 20
           params:
             - name: id
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: ISupplicantP2pNetwork
+            binding:
+                canonical: android.hardware.wifi.supplicant.ISupplicantP2pNetwork
+                package: android.hardware.wifi.supplicant
+                type: ISupplicantP2pNetwork
           annotations:
             - PropagateAllowBlocking
         - name: getSsid
@@ -402,38 +592,56 @@ interfaces:
             - name: peerAddress
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: getType
           transaction_code_offset: 22
           return_type:
             name: IfaceType
+            binding:
+                canonical: android.hardware.wifi.supplicant.IfaceType
+                package: android.hardware.wifi.supplicant
+                type: IfaceType
         - name: invite
           transaction_code_offset: 23
           params:
             - name: groupIfName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: goDeviceAddress
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: peerAddress
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: listNetworks
           transaction_code_offset: 24
           return_type:
             name: int
+            binding:
+                canonical: int
             is_array: true
         - name: provisionDiscovery
           transaction_code_offset: 25
@@ -441,458 +649,680 @@ interfaces:
             - name: peerAddress
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: provisionMethod
               type:
                 name: WpsProvisionMethod
+                binding:
+                    canonical: android.hardware.wifi.supplicant.WpsProvisionMethod
+                    package: android.hardware.wifi.supplicant
+                    type: WpsProvisionMethod
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: registerCallback
           transaction_code_offset: 26
           params:
             - name: callback
               type:
                 name: ISupplicantP2pIfaceCallback
+                binding:
+                    canonical: android.hardware.wifi.supplicant.ISupplicantP2pIfaceCallback
+                    package: android.hardware.wifi.supplicant
+                    type: ISupplicantP2pIfaceCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: reinvoke
           transaction_code_offset: 27
           params:
             - name: persistentNetworkId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: peerAddress
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: reject
           transaction_code_offset: 28
           params:
             - name: peerAddress
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: removeBonjourService
           transaction_code_offset: 29
           params:
             - name: query
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: removeGroup
           transaction_code_offset: 30
           params:
             - name: groupIfName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: removeNetwork
           transaction_code_offset: 31
           params:
             - name: id
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: removeUpnpService
           transaction_code_offset: 32
           params:
             - name: version
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: serviceName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: reportNfcHandoverInitiation
           transaction_code_offset: 33
           params:
             - name: select
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: reportNfcHandoverResponse
           transaction_code_offset: 34
           params:
             - name: request
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: requestServiceDiscovery
           transaction_code_offset: 35
           params:
             - name: peerAddress
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: query
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: long
+            binding:
+                canonical: long
         - name: saveConfig
           transaction_code_offset: 36
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setDisallowedFrequencies
           transaction_code_offset: 37
           params:
             - name: ranges
               type:
                 name: FreqRange
+                binding:
+                    canonical: android.hardware.wifi.supplicant.FreqRange
+                    package: android.hardware.wifi.supplicant
+                    type: FreqRange
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setEdmg
           transaction_code_offset: 38
           params:
             - name: enable
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setGroupIdle
           transaction_code_offset: 39
           params:
             - name: groupIfName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: timeoutInSec
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setListenChannel
           transaction_code_offset: 40
           params:
             - name: channel
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: operatingClass
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setMacRandomization
           transaction_code_offset: 41
           params:
             - name: enable
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setMiracastMode
           transaction_code_offset: 42
           params:
             - name: mode
               type:
                 name: MiracastMode
+                binding:
+                    canonical: android.hardware.wifi.supplicant.MiracastMode
+                    package: android.hardware.wifi.supplicant
+                    type: MiracastMode
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setPowerSave
           transaction_code_offset: 43
           params:
             - name: groupIfName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: enable
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setSsidPostfix
           transaction_code_offset: 44
           params:
             - name: postfix
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setWfdDeviceInfo
           transaction_code_offset: 45
           params:
             - name: info
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setWfdR2DeviceInfo
           transaction_code_offset: 46
           params:
             - name: info
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: removeClient
           transaction_code_offset: 47
           params:
             - name: peerAddress
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: isLegacyClient
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setWpsConfigMethods
           transaction_code_offset: 48
           params:
             - name: configMethods
               type:
                 name: WpsConfigMethods
+                binding:
+                    canonical: android.hardware.wifi.supplicant.WpsConfigMethods
+                    package: android.hardware.wifi.supplicant
+                    type: WpsConfigMethods
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setWpsDeviceName
           transaction_code_offset: 49
           params:
             - name: name
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setWpsDeviceType
           transaction_code_offset: 50
           params:
             - name: type
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setWpsManufacturer
           transaction_code_offset: 51
           params:
             - name: manufacturer
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setWpsModelName
           transaction_code_offset: 52
           params:
             - name: modelName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setWpsModelNumber
           transaction_code_offset: 53
           params:
             - name: modelNumber
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setWpsSerialNumber
           transaction_code_offset: 54
           params:
             - name: serialNumber
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: startWpsPbc
           transaction_code_offset: 55
           params:
             - name: groupIfName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: bssid
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: startWpsPinDisplay
           transaction_code_offset: 56
           params:
             - name: groupIfName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: bssid
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: String
+            binding:
+                canonical: String
         - name: startWpsPinKeypad
           transaction_code_offset: 57
           params:
             - name: groupIfName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: pin
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: stopFind
           transaction_code_offset: 58
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: findOnSocialChannels
           transaction_code_offset: 59
           params:
             - name: timeoutInSec
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: findOnSpecificFrequency
           transaction_code_offset: 60
           params:
             - name: freqInHz
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: timeoutInSec
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setVendorElements
           transaction_code_offset: 61
           params:
             - name: frameTypeMask
               type:
                 name: P2pFrameTypeMask
+                binding:
+                    canonical: android.hardware.wifi.supplicant.P2pFrameTypeMask
+                    package: android.hardware.wifi.supplicant
+                    type: P2pFrameTypeMask
               direction: in
             - name: vendorElemBytes
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: configureEapolIpAddressAllocationParams
           transaction_code_offset: 62
           params:
             - name: ipAddressGo
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: ipAddressMask
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: ipAddressStart
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: ipAddressEnd
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: connectWithParams
           transaction_code_offset: 63
           params:
             - name: connectInfo
               type:
                 name: P2pConnectInfo
+                binding:
+                    canonical: android.hardware.wifi.supplicant.P2pConnectInfo
+                    package: android.hardware.wifi.supplicant
+                    type: P2pConnectInfo
               direction: in
           return_type:
             name: String
+            binding:
+                canonical: String
         - name: findWithParams
           transaction_code_offset: 64
           params:
             - name: discoveryInfo
               type:
                 name: P2pDiscoveryInfo
+                binding:
+                    canonical: android.hardware.wifi.supplicant.P2pDiscoveryInfo
+                    package: android.hardware.wifi.supplicant
+                    type: P2pDiscoveryInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: configureExtListenWithParams
           transaction_code_offset: 65
           params:
             - name: extListenInfo
               type:
                 name: P2pExtListenInfo
+                binding:
+                    canonical: android.hardware.wifi.supplicant.P2pExtListenInfo
+                    package: android.hardware.wifi.supplicant
+                    type: P2pExtListenInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: addGroupWithConfigurationParams
           transaction_code_offset: 66
           params:
             - name: groupConfigurationParams
               type:
                 name: P2pAddGroupConfigurationParams
+                binding:
+                    canonical: android.hardware.wifi.supplicant.P2pAddGroupConfigurationParams
+                    package: android.hardware.wifi.supplicant
+                    type: P2pAddGroupConfigurationParams
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: createGroupOwner
           transaction_code_offset: 67
           params:
             - name: groupOwnerInfo
               type:
                 name: P2pCreateGroupOwnerInfo
+                binding:
+                    canonical: android.hardware.wifi.supplicant.P2pCreateGroupOwnerInfo
+                    package: android.hardware.wifi.supplicant
+                    type: P2pCreateGroupOwnerInfo
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
     - name: ISupplicantP2pIfaceCallback
@@ -905,434 +1335,660 @@ interfaces:
             - name: srcAddress
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: p2pDeviceAddress
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: primaryDeviceType
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: deviceName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: configMethods
               type:
                 name: WpsConfigMethods
+                binding:
+                    canonical: android.hardware.wifi.supplicant.WpsConfigMethods
+                    package: android.hardware.wifi.supplicant
+                    type: WpsConfigMethods
               direction: in
             - name: deviceCapabilities
               type:
                 name: byte
+                binding:
+                    canonical: byte
               direction: in
             - name: groupCapabilities
               type:
                 name: P2pGroupCapabilityMask
+                binding:
+                    canonical: android.hardware.wifi.supplicant.P2pGroupCapabilityMask
+                    package: android.hardware.wifi.supplicant
+                    type: P2pGroupCapabilityMask
               direction: in
             - name: wfdDeviceInfo
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onDeviceLost
           transaction_code_offset: 1
           params:
             - name: p2pDeviceAddress
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onFindStopped
           transaction_code_offset: 2
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onGoNegotiationCompleted
           transaction_code_offset: 3
           params:
             - name: status
               type:
                 name: P2pStatusCode
+                binding:
+                    canonical: android.hardware.wifi.supplicant.P2pStatusCode
+                    package: android.hardware.wifi.supplicant
+                    type: P2pStatusCode
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onGoNegotiationRequest
           transaction_code_offset: 4
           params:
             - name: srcAddress
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: passwordId
               type:
                 name: WpsDevPasswordId
+                binding:
+                    canonical: android.hardware.wifi.supplicant.WpsDevPasswordId
+                    package: android.hardware.wifi.supplicant
+                    type: WpsDevPasswordId
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onGroupFormationFailure
           transaction_code_offset: 5
           params:
             - name: failureReason
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onGroupFormationSuccess
           transaction_code_offset: 6
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onGroupRemoved
           transaction_code_offset: 7
           params:
             - name: groupIfname
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: isGroupOwner
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onGroupStarted
           transaction_code_offset: 8
           params:
             - name: groupIfname
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: isGroupOwner
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
             - name: ssid
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: frequency
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: psk
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: passphrase
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: goDeviceAddress
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: isPersistent
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onInvitationReceived
           transaction_code_offset: 9
           params:
             - name: srcAddress
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: goDeviceAddress
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: bssid
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: persistentNetworkId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: operatingFrequency
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onInvitationResult
           transaction_code_offset: 10
           params:
             - name: bssid
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: status
               type:
                 name: P2pStatusCode
+                binding:
+                    canonical: android.hardware.wifi.supplicant.P2pStatusCode
+                    package: android.hardware.wifi.supplicant
+                    type: P2pStatusCode
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onProvisionDiscoveryCompleted
           transaction_code_offset: 11
           params:
             - name: p2pDeviceAddress
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: isRequest
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
             - name: status
               type:
                 name: P2pProvDiscStatusCode
+                binding:
+                    canonical: android.hardware.wifi.supplicant.P2pProvDiscStatusCode
+                    package: android.hardware.wifi.supplicant
+                    type: P2pProvDiscStatusCode
               direction: in
             - name: configMethods
               type:
                 name: WpsConfigMethods
+                binding:
+                    canonical: android.hardware.wifi.supplicant.WpsConfigMethods
+                    package: android.hardware.wifi.supplicant
+                    type: WpsConfigMethods
               direction: in
             - name: generatedPin
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onR2DeviceFound
           transaction_code_offset: 12
           params:
             - name: srcAddress
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: p2pDeviceAddress
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: primaryDeviceType
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: deviceName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: configMethods
               type:
                 name: WpsConfigMethods
+                binding:
+                    canonical: android.hardware.wifi.supplicant.WpsConfigMethods
+                    package: android.hardware.wifi.supplicant
+                    type: WpsConfigMethods
               direction: in
             - name: deviceCapabilities
               type:
                 name: byte
+                binding:
+                    canonical: byte
               direction: in
             - name: groupCapabilities
               type:
                 name: P2pGroupCapabilityMask
+                binding:
+                    canonical: android.hardware.wifi.supplicant.P2pGroupCapabilityMask
+                    package: android.hardware.wifi.supplicant
+                    type: P2pGroupCapabilityMask
               direction: in
             - name: wfdDeviceInfo
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: wfdR2DeviceInfo
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onServiceDiscoveryResponse
           transaction_code_offset: 13
           params:
             - name: srcAddress
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: updateIndicator
               type:
                 name: char
+                binding:
+                    canonical: char
               direction: in
             - name: tlvs
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onStaAuthorized
           transaction_code_offset: 14
           params:
             - name: srcAddress
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: p2pDeviceAddress
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onStaDeauthorized
           transaction_code_offset: 15
           params:
             - name: srcAddress
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: p2pDeviceAddress
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onGroupFrequencyChanged
           transaction_code_offset: 16
           params:
             - name: groupIfname
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: frequency
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onDeviceFoundWithVendorElements
           transaction_code_offset: 17
           params:
             - name: srcAddress
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: p2pDeviceAddress
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: primaryDeviceType
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: deviceName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: configMethods
               type:
                 name: WpsConfigMethods
+                binding:
+                    canonical: android.hardware.wifi.supplicant.WpsConfigMethods
+                    package: android.hardware.wifi.supplicant
+                    type: WpsConfigMethods
               direction: in
             - name: deviceCapabilities
               type:
                 name: byte
+                binding:
+                    canonical: byte
               direction: in
             - name: groupCapabilities
               type:
                 name: P2pGroupCapabilityMask
+                binding:
+                    canonical: android.hardware.wifi.supplicant.P2pGroupCapabilityMask
+                    package: android.hardware.wifi.supplicant
+                    type: P2pGroupCapabilityMask
               direction: in
             - name: wfdDeviceInfo
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: wfdR2DeviceInfo
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: vendorElemBytes
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onGroupStartedWithParams
           transaction_code_offset: 18
           params:
             - name: groupStartedEventParams
               type:
                 name: P2pGroupStartedEventParams
+                binding:
+                    canonical: android.hardware.wifi.supplicant.P2pGroupStartedEventParams
+                    package: android.hardware.wifi.supplicant
+                    type: P2pGroupStartedEventParams
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onPeerClientJoined
           transaction_code_offset: 19
           params:
             - name: clientJoinedEventParams
               type:
                 name: P2pPeerClientJoinedEventParams
+                binding:
+                    canonical: android.hardware.wifi.supplicant.P2pPeerClientJoinedEventParams
+                    package: android.hardware.wifi.supplicant
+                    type: P2pPeerClientJoinedEventParams
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onPeerClientDisconnected
           transaction_code_offset: 20
           params:
             - name: clientDisconnectedEventParams
               type:
                 name: P2pPeerClientDisconnectedEventParams
+                binding:
+                    canonical: android.hardware.wifi.supplicant.P2pPeerClientDisconnectedEventParams
+                    package: android.hardware.wifi.supplicant
+                    type: P2pPeerClientDisconnectedEventParams
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onProvisionDiscoveryCompletedEvent
           transaction_code_offset: 21
           params:
             - name: provisionDiscoveryCompletedEventParams
               type:
                 name: P2pProvisionDiscoveryCompletedEventParams
+                binding:
+                    canonical: android.hardware.wifi.supplicant.P2pProvisionDiscoveryCompletedEventParams
+                    package: android.hardware.wifi.supplicant
+                    type: P2pProvisionDiscoveryCompletedEventParams
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onDeviceFoundWithParams
           transaction_code_offset: 22
           params:
             - name: deviceFoundEventParams
               type:
                 name: P2pDeviceFoundEventParams
+                binding:
+                    canonical: android.hardware.wifi.supplicant.P2pDeviceFoundEventParams
+                    package: android.hardware.wifi.supplicant
+                    type: P2pDeviceFoundEventParams
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onGoNegotiationRequestWithParams
           transaction_code_offset: 23
           params:
             - name: params
               type:
                 name: P2pGoNegotiationReqEventParams
+                binding:
+                    canonical: android.hardware.wifi.supplicant.P2pGoNegotiationReqEventParams
+                    package: android.hardware.wifi.supplicant
+                    type: P2pGoNegotiationReqEventParams
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onInvitationReceivedWithParams
           transaction_code_offset: 24
           params:
             - name: params
               type:
                 name: P2pInvitationEventParams
+                binding:
+                    canonical: android.hardware.wifi.supplicant.P2pInvitationEventParams
+                    package: android.hardware.wifi.supplicant
+                    type: P2pInvitationEventParams
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
     - name: ISupplicantP2pNetwork
@@ -1342,51 +1998,79 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: getClientList
           transaction_code_offset: 1
           return_type:
             name: MacAddress
+            binding:
+                canonical: android.hardware.wifi.supplicant.MacAddress
+                package: android.hardware.wifi.supplicant
+                type: MacAddress
             is_array: true
         - name: getId
           transaction_code_offset: 2
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: getInterfaceName
           transaction_code_offset: 3
           return_type:
             name: String
+            binding:
+                canonical: String
         - name: getSsid
           transaction_code_offset: 4
           return_type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: getType
           transaction_code_offset: 5
           return_type:
             name: IfaceType
+            binding:
+                canonical: android.hardware.wifi.supplicant.IfaceType
+                package: android.hardware.wifi.supplicant
+                type: IfaceType
         - name: isCurrent
           transaction_code_offset: 6
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: isGroupOwner
           transaction_code_offset: 7
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: isPersistent
           transaction_code_offset: 8
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: setClientList
           transaction_code_offset: 9
           params:
             - name: clients
               type:
                 name: MacAddress
+                binding:
+                    canonical: android.hardware.wifi.supplicant.MacAddress
+                    package: android.hardware.wifi.supplicant
+                    type: MacAddress
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
     - name: ISupplicantStaIface
@@ -1398,30 +2082,46 @@ interfaces:
             - name: uri
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: addExtRadioWork
           transaction_code_offset: 1
           params:
             - name: name
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: freqInMhz
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: timeoutInSec
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: addNetwork
           transaction_code_offset: 2
           return_type:
             name: ISupplicantStaNetwork
+            binding:
+                canonical: android.hardware.wifi.supplicant.ISupplicantStaNetwork
+                package: android.hardware.wifi.supplicant
+                type: ISupplicantStaNetwork
           annotations:
             - PropagateAllowBlocking
         - name: addRxFilter
@@ -1430,446 +2130,678 @@ interfaces:
             - name: type
               type:
                 name: RxFilterType
+                binding:
+                    canonical: android.hardware.wifi.supplicant.RxFilterType
+                    package: android.hardware.wifi.supplicant
+                    type: RxFilterType
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: cancelWps
           transaction_code_offset: 4
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: disconnect
           transaction_code_offset: 5
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: enableAutoReconnect
           transaction_code_offset: 6
           params:
             - name: enable
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: filsHlpAddRequest
           transaction_code_offset: 7
           params:
             - name: dst_mac
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: pkt
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: filsHlpFlushRequest
           transaction_code_offset: 8
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: generateDppBootstrapInfoForResponder
           transaction_code_offset: 9
           params:
             - name: macAddress
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: deviceInfo
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: curve
               type:
                 name: DppCurve
+                binding:
+                    canonical: android.hardware.wifi.supplicant.DppCurve
+                    package: android.hardware.wifi.supplicant
+                    type: DppCurve
               direction: in
           return_type:
             name: DppResponderBootstrapInfo
+            binding:
+                canonical: android.hardware.wifi.supplicant.DppResponderBootstrapInfo
+                package: android.hardware.wifi.supplicant
+                type: DppResponderBootstrapInfo
         - name: generateSelfDppConfiguration
           transaction_code_offset: 10
           params:
             - name: ssid
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: privEcKey
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getConnectionCapabilities
           transaction_code_offset: 11
           return_type:
             name: ConnectionCapabilities
+            binding:
+                canonical: android.hardware.wifi.supplicant.ConnectionCapabilities
+                package: android.hardware.wifi.supplicant
+                type: ConnectionCapabilities
         - name: getConnectionMloLinksInfo
           transaction_code_offset: 12
           return_type:
             name: MloLinksInfo
+            binding:
+                canonical: android.hardware.wifi.supplicant.MloLinksInfo
+                package: android.hardware.wifi.supplicant
+                type: MloLinksInfo
         - name: getKeyMgmtCapabilities
           transaction_code_offset: 13
           return_type:
             name: KeyMgmtMask
+            binding:
+                canonical: android.hardware.wifi.supplicant.KeyMgmtMask
+                package: android.hardware.wifi.supplicant
+                type: KeyMgmtMask
         - name: getMacAddress
           transaction_code_offset: 14
           return_type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: getName
           transaction_code_offset: 15
           return_type:
             name: String
+            binding:
+                canonical: String
         - name: getNetwork
           transaction_code_offset: 16
           params:
             - name: id
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: ISupplicantStaNetwork
+            binding:
+                canonical: android.hardware.wifi.supplicant.ISupplicantStaNetwork
+                package: android.hardware.wifi.supplicant
+                type: ISupplicantStaNetwork
           annotations:
             - PropagateAllowBlocking
         - name: getType
           transaction_code_offset: 17
           return_type:
             name: IfaceType
+            binding:
+                canonical: android.hardware.wifi.supplicant.IfaceType
+                package: android.hardware.wifi.supplicant
+                type: IfaceType
         - name: getWpaDriverCapabilities
           transaction_code_offset: 18
           return_type:
             name: WpaDriverCapabilitiesMask
+            binding:
+                canonical: android.hardware.wifi.supplicant.WpaDriverCapabilitiesMask
+                package: android.hardware.wifi.supplicant
+                type: WpaDriverCapabilitiesMask
         - name: initiateAnqpQuery
           transaction_code_offset: 19
           params:
             - name: macAddress
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: infoElements
               type:
                 name: AnqpInfoId
+                binding:
+                    canonical: android.hardware.wifi.supplicant.AnqpInfoId
+                    package: android.hardware.wifi.supplicant
+                    type: AnqpInfoId
                 is_array: true
               direction: in
             - name: subTypes
               type:
                 name: Hs20AnqpSubtypes
+                binding:
+                    canonical: android.hardware.wifi.supplicant.Hs20AnqpSubtypes
+                    package: android.hardware.wifi.supplicant
+                    type: Hs20AnqpSubtypes
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: initiateHs20IconQuery
           transaction_code_offset: 20
           params:
             - name: macAddress
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: fileName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: initiateTdlsDiscover
           transaction_code_offset: 21
           params:
             - name: macAddress
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: initiateTdlsSetup
           transaction_code_offset: 22
           params:
             - name: macAddress
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: initiateTdlsTeardown
           transaction_code_offset: 23
           params:
             - name: macAddress
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: initiateVenueUrlAnqpQuery
           transaction_code_offset: 24
           params:
             - name: macAddress
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: listNetworks
           transaction_code_offset: 25
           return_type:
             name: int
+            binding:
+                canonical: int
             is_array: true
         - name: reassociate
           transaction_code_offset: 26
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: reconnect
           transaction_code_offset: 27
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: registerCallback
           transaction_code_offset: 28
           params:
             - name: callback
               type:
                 name: ISupplicantStaIfaceCallback
+                binding:
+                    canonical: android.hardware.wifi.supplicant.ISupplicantStaIfaceCallback
+                    package: android.hardware.wifi.supplicant
+                    type: ISupplicantStaIfaceCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setQosPolicyFeatureEnabled
           transaction_code_offset: 29
           params:
             - name: enable
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: sendQosPolicyResponse
           transaction_code_offset: 30
           params:
             - name: qosPolicyRequestId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: morePolicies
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
             - name: qosPolicyStatusList
               type:
                 name: QosPolicyStatus
+                binding:
+                    canonical: android.hardware.wifi.supplicant.QosPolicyStatus
+                    package: android.hardware.wifi.supplicant
+                    type: QosPolicyStatus
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: removeAllQosPolicies
           transaction_code_offset: 31
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: removeDppUri
           transaction_code_offset: 32
           params:
             - name: id
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: removeExtRadioWork
           transaction_code_offset: 33
           params:
             - name: id
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: removeNetwork
           transaction_code_offset: 34
           params:
             - name: id
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: removeRxFilter
           transaction_code_offset: 35
           params:
             - name: type
               type:
                 name: RxFilterType
+                binding:
+                    canonical: android.hardware.wifi.supplicant.RxFilterType
+                    package: android.hardware.wifi.supplicant
+                    type: RxFilterType
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setBtCoexistenceMode
           transaction_code_offset: 36
           params:
             - name: mode
               type:
                 name: BtCoexistenceMode
+                binding:
+                    canonical: android.hardware.wifi.supplicant.BtCoexistenceMode
+                    package: android.hardware.wifi.supplicant
+                    type: BtCoexistenceMode
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setBtCoexistenceScanModeEnabled
           transaction_code_offset: 37
           params:
             - name: enable
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setCountryCode
           transaction_code_offset: 38
           params:
             - name: code
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setExternalSim
           transaction_code_offset: 39
           params:
             - name: useExternalSim
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setMboCellularDataStatus
           transaction_code_offset: 40
           params:
             - name: available
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setPowerSave
           transaction_code_offset: 41
           params:
             - name: enable
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setSuspendModeEnabled
           transaction_code_offset: 42
           params:
             - name: enable
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setWpsConfigMethods
           transaction_code_offset: 43
           params:
             - name: configMethods
               type:
                 name: WpsConfigMethods
+                binding:
+                    canonical: android.hardware.wifi.supplicant.WpsConfigMethods
+                    package: android.hardware.wifi.supplicant
+                    type: WpsConfigMethods
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setWpsDeviceName
           transaction_code_offset: 44
           params:
             - name: name
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setWpsDeviceType
           transaction_code_offset: 45
           params:
             - name: type
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setWpsManufacturer
           transaction_code_offset: 46
           params:
             - name: manufacturer
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setWpsModelName
           transaction_code_offset: 47
           params:
             - name: modelName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setWpsModelNumber
           transaction_code_offset: 48
           params:
             - name: modelNumber
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setWpsSerialNumber
           transaction_code_offset: 49
           params:
             - name: serialNumber
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: startDppConfiguratorInitiator
           transaction_code_offset: 50
           params:
             - name: peerBootstrapId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: ownBootstrapId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: ssid
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: password
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: psk
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: netRole
               type:
                 name: DppNetRole
+                binding:
+                    canonical: android.hardware.wifi.supplicant.DppNetRole
+                    package: android.hardware.wifi.supplicant
+                    type: DppNetRole
               direction: in
             - name: securityAkm
               type:
                 name: DppAkm
+                binding:
+                    canonical: android.hardware.wifi.supplicant.DppAkm
+                    package: android.hardware.wifi.supplicant
+                    type: DppAkm
               direction: in
             - name: privEcKey
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: startDppEnrolleeInitiator
           transaction_code_offset: 51
@@ -1877,90 +2809,132 @@ interfaces:
             - name: peerBootstrapId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: ownBootstrapId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: startDppEnrolleeResponder
           transaction_code_offset: 52
           params:
             - name: listenChannel
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: startRxFilter
           transaction_code_offset: 53
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: startWpsPbc
           transaction_code_offset: 54
           params:
             - name: bssid
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: startWpsPinDisplay
           transaction_code_offset: 55
           params:
             - name: bssid
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: String
+            binding:
+                canonical: String
         - name: startWpsPinKeypad
           transaction_code_offset: 56
           params:
             - name: pin
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: startWpsRegistrar
           transaction_code_offset: 57
           params:
             - name: bssid
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: pin
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: stopDppInitiator
           transaction_code_offset: 58
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: stopDppResponder
           transaction_code_offset: 59
           params:
             - name: ownBootstrapId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: stopRxFilter
           transaction_code_offset: 60
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getSignalPollResults
           transaction_code_offset: 61
           return_type:
             name: SignalPollResult
+            binding:
+                canonical: android.hardware.wifi.supplicant.SignalPollResult
+                package: android.hardware.wifi.supplicant
+                type: SignalPollResult
             is_array: true
         - name: addQosPolicyRequestForScs
           transaction_code_offset: 62
@@ -1968,10 +2942,18 @@ interfaces:
             - name: qosPolicyData
               type:
                 name: QosPolicyScsData
+                binding:
+                    canonical: android.hardware.wifi.supplicant.QosPolicyScsData
+                    package: android.hardware.wifi.supplicant
+                    type: QosPolicyScsData
                 is_array: true
               direction: in
           return_type:
             name: QosPolicyScsRequestStatus
+            binding:
+                canonical: android.hardware.wifi.supplicant.QosPolicyScsRequestStatus
+                package: android.hardware.wifi.supplicant
+                type: QosPolicyScsRequestStatus
             is_array: true
         - name: removeQosPolicyForScs
           transaction_code_offset: 63
@@ -1979,10 +2961,16 @@ interfaces:
             - name: scsPolicyIds
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: QosPolicyScsRequestStatus
+            binding:
+                canonical: android.hardware.wifi.supplicant.QosPolicyScsRequestStatus
+                package: android.hardware.wifi.supplicant
+                type: QosPolicyScsRequestStatus
             is_array: true
         - name: configureMscs
           transaction_code_offset: 64
@@ -1990,13 +2978,21 @@ interfaces:
             - name: params
               type:
                 name: MscsParams
+                binding:
+                    canonical: android.hardware.wifi.supplicant.MscsParams
+                    package: android.hardware.wifi.supplicant
+                    type: MscsParams
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: disableMscs
           transaction_code_offset: 65
           return_type:
             name: void
+            binding:
+                canonical: void
       constants:
         - name: MAX_POLICIES_PER_QOS_SCS_REQUEST
           type: int
@@ -2013,449 +3009,693 @@ interfaces:
             - name: bssid
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: data
               type:
                 name: AnqpData
+                binding:
+                    canonical: android.hardware.wifi.supplicant.AnqpData
+                    package: android.hardware.wifi.supplicant
+                    type: AnqpData
               direction: in
             - name: hs20Data
               type:
                 name: Hs20AnqpData
+                binding:
+                    canonical: android.hardware.wifi.supplicant.Hs20AnqpData
+                    package: android.hardware.wifi.supplicant
+                    type: Hs20AnqpData
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onAssociationRejected
           transaction_code_offset: 1
           params:
             - name: assocRejectData
               type:
                 name: AssociationRejectionData
+                binding:
+                    canonical: android.hardware.wifi.supplicant.AssociationRejectionData
+                    package: android.hardware.wifi.supplicant
+                    type: AssociationRejectionData
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onAuthenticationTimeout
           transaction_code_offset: 2
           params:
             - name: bssid
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onAuxiliarySupplicantEvent
           transaction_code_offset: 3
           params:
             - name: eventCode
               type:
                 name: AuxiliarySupplicantEventCode
+                binding:
+                    canonical: android.hardware.wifi.supplicant.AuxiliarySupplicantEventCode
+                    package: android.hardware.wifi.supplicant
+                    type: AuxiliarySupplicantEventCode
               direction: in
             - name: bssid
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: reasonString
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onBssTmHandlingDone
           transaction_code_offset: 4
           params:
             - name: tmData
               type:
                 name: BssTmData
+                binding:
+                    canonical: android.hardware.wifi.supplicant.BssTmData
+                    package: android.hardware.wifi.supplicant
+                    type: BssTmData
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onBssidChanged
           transaction_code_offset: 5
           params:
             - name: reason
               type:
                 name: BssidChangeReason
+                binding:
+                    canonical: android.hardware.wifi.supplicant.BssidChangeReason
+                    package: android.hardware.wifi.supplicant
+                    type: BssidChangeReason
               direction: in
             - name: bssid
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onDisconnected
           transaction_code_offset: 6
           params:
             - name: bssid
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: locallyGenerated
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
             - name: reasonCode
               type:
                 name: StaIfaceReasonCode
+                binding:
+                    canonical: android.hardware.wifi.supplicant.StaIfaceReasonCode
+                    package: android.hardware.wifi.supplicant
+                    type: StaIfaceReasonCode
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onDppFailure
           transaction_code_offset: 7
           params:
             - name: code
               type:
                 name: DppFailureCode
+                binding:
+                    canonical: android.hardware.wifi.supplicant.DppFailureCode
+                    package: android.hardware.wifi.supplicant
+                    type: DppFailureCode
               direction: in
             - name: ssid
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: channelList
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: bandList
               type:
                 name: char
+                binding:
+                    canonical: char
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onDppProgress
           transaction_code_offset: 8
           params:
             - name: code
               type:
                 name: DppProgressCode
+                binding:
+                    canonical: android.hardware.wifi.supplicant.DppProgressCode
+                    package: android.hardware.wifi.supplicant
+                    type: DppProgressCode
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onDppSuccess
           transaction_code_offset: 9
           params:
             - name: event
               type:
                 name: DppEventType
+                binding:
+                    canonical: android.hardware.wifi.supplicant.DppEventType
+                    package: android.hardware.wifi.supplicant
+                    type: DppEventType
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onDppSuccessConfigReceived
           transaction_code_offset: 10
           params:
             - name: ssid
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: password
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: psk
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: securityAkm
               type:
                 name: DppAkm
+                binding:
+                    canonical: android.hardware.wifi.supplicant.DppAkm
+                    package: android.hardware.wifi.supplicant
+                    type: DppAkm
               direction: in
             - name: dppConnectionKeys
               type:
                 name: DppConnectionKeys
+                binding:
+                    canonical: android.hardware.wifi.supplicant.DppConnectionKeys
+                    package: android.hardware.wifi.supplicant
+                    type: DppConnectionKeys
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onDppSuccessConfigSent
           transaction_code_offset: 11
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onEapFailure
           transaction_code_offset: 12
           params:
             - name: bssid
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: errorCode
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onExtRadioWorkStart
           transaction_code_offset: 13
           params:
             - name: id
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onExtRadioWorkTimeout
           transaction_code_offset: 14
           params:
             - name: id
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onHs20DeauthImminentNotice
           transaction_code_offset: 15
           params:
             - name: bssid
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: reasonCode
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: reAuthDelayInSec
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: url
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onHs20IconQueryDone
           transaction_code_offset: 16
           params:
             - name: bssid
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: fileName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: data
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onHs20SubscriptionRemediation
           transaction_code_offset: 17
           params:
             - name: bssid
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: osuMethod
               type:
                 name: OsuMethod
+                binding:
+                    canonical: android.hardware.wifi.supplicant.OsuMethod
+                    package: android.hardware.wifi.supplicant
+                    type: OsuMethod
               direction: in
             - name: url
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onHs20TermsAndConditionsAcceptanceRequestedNotification
           transaction_code_offset: 18
           params:
             - name: bssid
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: url
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onNetworkAdded
           transaction_code_offset: 19
           params:
             - name: id
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onNetworkNotFound
           transaction_code_offset: 20
           params:
             - name: ssid
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onNetworkRemoved
           transaction_code_offset: 21
           params:
             - name: id
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onPmkCacheAdded
           transaction_code_offset: 22
           params:
             - name: expirationTimeInSec
               type:
                 name: long
+                binding:
+                    canonical: long
               direction: in
             - name: serializedEntry
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onStateChanged
           transaction_code_offset: 23
           params:
             - name: newState
               type:
                 name: StaIfaceCallbackState
+                binding:
+                    canonical: android.hardware.wifi.supplicant.StaIfaceCallbackState
+                    package: android.hardware.wifi.supplicant
+                    type: StaIfaceCallbackState
               direction: in
             - name: bssid
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: id
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: ssid
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: filsHlpSent
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onWpsEventFail
           transaction_code_offset: 24
           params:
             - name: bssid
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: configError
               type:
                 name: WpsConfigError
+                binding:
+                    canonical: android.hardware.wifi.supplicant.WpsConfigError
+                    package: android.hardware.wifi.supplicant
+                    type: WpsConfigError
               direction: in
             - name: errorInd
               type:
                 name: WpsErrorIndication
+                binding:
+                    canonical: android.hardware.wifi.supplicant.WpsErrorIndication
+                    package: android.hardware.wifi.supplicant
+                    type: WpsErrorIndication
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onWpsEventPbcOverlap
           transaction_code_offset: 25
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onWpsEventSuccess
           transaction_code_offset: 26
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onQosPolicyReset
           transaction_code_offset: 27
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onQosPolicyRequest
           transaction_code_offset: 28
           params:
             - name: qosPolicyRequestId
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: qosPolicyData
               type:
                 name: QosPolicyData
+                binding:
+                    canonical: android.hardware.wifi.supplicant.QosPolicyData
+                    package: android.hardware.wifi.supplicant
+                    type: QosPolicyData
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onMloLinksInfoChanged
           transaction_code_offset: 29
           params:
             - name: reason
               type:
                 name: MloLinkInfoChangeReason
+                binding:
+                    canonical: android.hardware.wifi.supplicant.ISupplicantStaIfaceCallback.MloLinkInfoChangeReason
+                    package: android.hardware.wifi.supplicant
+                    type: ISupplicantStaIfaceCallback.MloLinkInfoChangeReason
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onDppConfigReceived
           transaction_code_offset: 30
           params:
             - name: configData
               type:
                 name: DppConfigurationData
+                binding:
+                    canonical: android.hardware.wifi.supplicant.DppConfigurationData
+                    package: android.hardware.wifi.supplicant
+                    type: DppConfigurationData
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onDppConnectionStatusResultSent
           transaction_code_offset: 31
           params:
             - name: code
               type:
                 name: DppStatusErrorCode
+                binding:
+                    canonical: android.hardware.wifi.supplicant.DppStatusErrorCode
+                    package: android.hardware.wifi.supplicant
+                    type: DppStatusErrorCode
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onBssFrequencyChanged
           transaction_code_offset: 32
           params:
             - name: frequencyMhz
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onSupplicantStateChanged
           transaction_code_offset: 33
           params:
             - name: stateChangeData
               type:
                 name: SupplicantStateChangeData
+                binding:
+                    canonical: android.hardware.wifi.supplicant.SupplicantStateChangeData
+                    package: android.hardware.wifi.supplicant
+                    type: SupplicantStateChangeData
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onQosPolicyResponseForScs
           transaction_code_offset: 34
           params:
             - name: qosPolicyScsResponseStatus
               type:
                 name: QosPolicyScsResponseStatus
+                binding:
+                    canonical: android.hardware.wifi.supplicant.QosPolicyScsResponseStatus
+                    package: android.hardware.wifi.supplicant
+                    type: QosPolicyScsResponseStatus
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onPmkSaCacheAdded
           transaction_code_offset: 35
           params:
             - name: pmkSaData
               type:
                 name: PmkSaCacheData
+                binding:
+                    canonical: android.hardware.wifi.supplicant.PmkSaCacheData
+                    package: android.hardware.wifi.supplicant
+                    type: PmkSaCacheData
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       nested_types:
         - ISupplicantStaIfaceCallback.MloLinkInfoChangeReason
       annotations:
@@ -2467,201 +3707,315 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: enable
           transaction_code_offset: 1
           params:
             - name: noConnect
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: enableSaePkOnlyMode
           transaction_code_offset: 2
           params:
             - name: enable
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: enableSuiteBEapOpenSslCiphers
           transaction_code_offset: 3
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: enableTlsSuiteBEapPhase1Param
           transaction_code_offset: 4
           params:
             - name: enable
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getAuthAlg
           transaction_code_offset: 5
           return_type:
             name: AuthAlgMask
+            binding:
+                canonical: android.hardware.wifi.supplicant.AuthAlgMask
+                package: android.hardware.wifi.supplicant
+                type: AuthAlgMask
         - name: getBssid
           transaction_code_offset: 6
           return_type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: getEapAltSubjectMatch
           transaction_code_offset: 7
           return_type:
             name: String
+            binding:
+                canonical: String
         - name: getEapAnonymousIdentity
           transaction_code_offset: 8
           return_type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: getEapCACert
           transaction_code_offset: 9
           return_type:
             name: String
+            binding:
+                canonical: String
         - name: getEapCAPath
           transaction_code_offset: 10
           return_type:
             name: String
+            binding:
+                canonical: String
         - name: getEapClientCert
           transaction_code_offset: 11
           return_type:
             name: String
+            binding:
+                canonical: String
         - name: getEapDomainSuffixMatch
           transaction_code_offset: 12
           return_type:
             name: String
+            binding:
+                canonical: String
         - name: getEapEngine
           transaction_code_offset: 13
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: getEapEngineId
           transaction_code_offset: 14
           return_type:
             name: String
+            binding:
+                canonical: String
         - name: getEapIdentity
           transaction_code_offset: 15
           return_type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: getEapMethod
           transaction_code_offset: 16
           return_type:
             name: EapMethod
+            binding:
+                canonical: android.hardware.wifi.supplicant.EapMethod
+                package: android.hardware.wifi.supplicant
+                type: EapMethod
         - name: getEapPassword
           transaction_code_offset: 17
           return_type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: getEapPhase2Method
           transaction_code_offset: 18
           return_type:
             name: EapPhase2Method
+            binding:
+                canonical: android.hardware.wifi.supplicant.EapPhase2Method
+                package: android.hardware.wifi.supplicant
+                type: EapPhase2Method
         - name: getEapPrivateKeyId
           transaction_code_offset: 19
           return_type:
             name: String
+            binding:
+                canonical: String
         - name: getEapSubjectMatch
           transaction_code_offset: 20
           return_type:
             name: String
+            binding:
+                canonical: String
         - name: getEdmg
           transaction_code_offset: 21
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: getGroupCipher
           transaction_code_offset: 22
           return_type:
             name: GroupCipherMask
+            binding:
+                canonical: android.hardware.wifi.supplicant.GroupCipherMask
+                package: android.hardware.wifi.supplicant
+                type: GroupCipherMask
         - name: getGroupMgmtCipher
           transaction_code_offset: 23
           return_type:
             name: GroupMgmtCipherMask
+            binding:
+                canonical: android.hardware.wifi.supplicant.GroupMgmtCipherMask
+                package: android.hardware.wifi.supplicant
+                type: GroupMgmtCipherMask
         - name: getId
           transaction_code_offset: 24
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: getIdStr
           transaction_code_offset: 25
           return_type:
             name: String
+            binding:
+                canonical: String
         - name: getInterfaceName
           transaction_code_offset: 26
           return_type:
             name: String
+            binding:
+                canonical: String
         - name: getKeyMgmt
           transaction_code_offset: 27
           return_type:
             name: KeyMgmtMask
+            binding:
+                canonical: android.hardware.wifi.supplicant.KeyMgmtMask
+                package: android.hardware.wifi.supplicant
+                type: KeyMgmtMask
         - name: getOcsp
           transaction_code_offset: 28
           return_type:
             name: OcspType
+            binding:
+                canonical: android.hardware.wifi.supplicant.OcspType
+                package: android.hardware.wifi.supplicant
+                type: OcspType
         - name: getPairwiseCipher
           transaction_code_offset: 29
           return_type:
             name: PairwiseCipherMask
+            binding:
+                canonical: android.hardware.wifi.supplicant.PairwiseCipherMask
+                package: android.hardware.wifi.supplicant
+                type: PairwiseCipherMask
         - name: getProto
           transaction_code_offset: 30
           return_type:
             name: ProtoMask
+            binding:
+                canonical: android.hardware.wifi.supplicant.ProtoMask
+                package: android.hardware.wifi.supplicant
+                type: ProtoMask
         - name: getPsk
           transaction_code_offset: 31
           return_type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: getPskPassphrase
           transaction_code_offset: 32
           return_type:
             name: String
+            binding:
+                canonical: String
         - name: getRequirePmf
           transaction_code_offset: 33
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: getSaePassword
           transaction_code_offset: 34
           return_type:
             name: String
+            binding:
+                canonical: String
         - name: getSaePasswordId
           transaction_code_offset: 35
           return_type:
             name: String
+            binding:
+                canonical: String
         - name: getScanSsid
           transaction_code_offset: 36
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: getSsid
           transaction_code_offset: 37
           return_type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: getType
           transaction_code_offset: 38
           return_type:
             name: IfaceType
+            binding:
+                canonical: android.hardware.wifi.supplicant.IfaceType
+                package: android.hardware.wifi.supplicant
+                type: IfaceType
         - name: getWapiCertSuite
           transaction_code_offset: 39
           return_type:
             name: String
+            binding:
+                canonical: String
         - name: getWepKey
           transaction_code_offset: 40
           params:
             - name: keyIdx
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: getWepTxKeyIdx
           transaction_code_offset: 41
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: getWpsNfcConfigurationToken
           transaction_code_offset: 42
           return_type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: registerCallback
           transaction_code_offset: 43
@@ -2669,488 +4023,732 @@ interfaces:
             - name: callback
               type:
                 name: ISupplicantStaNetworkCallback
+                binding:
+                    canonical: android.hardware.wifi.supplicant.ISupplicantStaNetworkCallback
+                    package: android.hardware.wifi.supplicant
+                    type: ISupplicantStaNetworkCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: select
           transaction_code_offset: 44
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: sendNetworkEapIdentityResponse
           transaction_code_offset: 45
           params:
             - name: identity
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: encryptedIdentity
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: sendNetworkEapSimGsmAuthFailure
           transaction_code_offset: 46
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: sendNetworkEapSimGsmAuthResponse
           transaction_code_offset: 47
           params:
             - name: params
               type:
                 name: NetworkResponseEapSimGsmAuthParams
+                binding:
+                    canonical: android.hardware.wifi.supplicant.NetworkResponseEapSimGsmAuthParams
+                    package: android.hardware.wifi.supplicant
+                    type: NetworkResponseEapSimGsmAuthParams
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: sendNetworkEapSimUmtsAuthFailure
           transaction_code_offset: 48
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: sendNetworkEapSimUmtsAuthResponse
           transaction_code_offset: 49
           params:
             - name: params
               type:
                 name: NetworkResponseEapSimUmtsAuthParams
+                binding:
+                    canonical: android.hardware.wifi.supplicant.NetworkResponseEapSimUmtsAuthParams
+                    package: android.hardware.wifi.supplicant
+                    type: NetworkResponseEapSimUmtsAuthParams
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: sendNetworkEapSimUmtsAutsResponse
           transaction_code_offset: 50
           params:
             - name: auts
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setAuthAlg
           transaction_code_offset: 51
           params:
             - name: authAlgMask
               type:
                 name: AuthAlgMask
+                binding:
+                    canonical: android.hardware.wifi.supplicant.AuthAlgMask
+                    package: android.hardware.wifi.supplicant
+                    type: AuthAlgMask
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setBssid
           transaction_code_offset: 52
           params:
             - name: bssid
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setDppKeys
           transaction_code_offset: 53
           params:
             - name: keys
               type:
                 name: DppConnectionKeys
+                binding:
+                    canonical: android.hardware.wifi.supplicant.DppConnectionKeys
+                    package: android.hardware.wifi.supplicant
+                    type: DppConnectionKeys
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setEapAltSubjectMatch
           transaction_code_offset: 54
           params:
             - name: match
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setEapAnonymousIdentity
           transaction_code_offset: 55
           params:
             - name: identity
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setEapCACert
           transaction_code_offset: 56
           params:
             - name: path
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setEapCAPath
           transaction_code_offset: 57
           params:
             - name: path
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setEapClientCert
           transaction_code_offset: 58
           params:
             - name: path
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setEapDomainSuffixMatch
           transaction_code_offset: 59
           params:
             - name: match
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setEapEncryptedImsiIdentity
           transaction_code_offset: 60
           params:
             - name: identity
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setEapEngine
           transaction_code_offset: 61
           params:
             - name: enable
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setEapEngineID
           transaction_code_offset: 62
           params:
             - name: id
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setEapErp
           transaction_code_offset: 63
           params:
             - name: enable
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setEapIdentity
           transaction_code_offset: 64
           params:
             - name: identity
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setEapMethod
           transaction_code_offset: 65
           params:
             - name: method
               type:
                 name: EapMethod
+                binding:
+                    canonical: android.hardware.wifi.supplicant.EapMethod
+                    package: android.hardware.wifi.supplicant
+                    type: EapMethod
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setEapPassword
           transaction_code_offset: 66
           params:
             - name: password
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setEapPhase2Method
           transaction_code_offset: 67
           params:
             - name: method
               type:
                 name: EapPhase2Method
+                binding:
+                    canonical: android.hardware.wifi.supplicant.EapPhase2Method
+                    package: android.hardware.wifi.supplicant
+                    type: EapPhase2Method
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setEapPrivateKeyId
           transaction_code_offset: 68
           params:
             - name: id
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setEapSubjectMatch
           transaction_code_offset: 69
           params:
             - name: match
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setEdmg
           transaction_code_offset: 70
           params:
             - name: enable
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setGroupCipher
           transaction_code_offset: 71
           params:
             - name: groupCipherMask
               type:
                 name: GroupCipherMask
+                binding:
+                    canonical: android.hardware.wifi.supplicant.GroupCipherMask
+                    package: android.hardware.wifi.supplicant
+                    type: GroupCipherMask
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setGroupMgmtCipher
           transaction_code_offset: 72
           params:
             - name: groupMgmtCipherMask
               type:
                 name: GroupMgmtCipherMask
+                binding:
+                    canonical: android.hardware.wifi.supplicant.GroupMgmtCipherMask
+                    package: android.hardware.wifi.supplicant
+                    type: GroupMgmtCipherMask
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setIdStr
           transaction_code_offset: 73
           params:
             - name: idStr
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setKeyMgmt
           transaction_code_offset: 74
           params:
             - name: keyMgmtMask
               type:
                 name: KeyMgmtMask
+                binding:
+                    canonical: android.hardware.wifi.supplicant.KeyMgmtMask
+                    package: android.hardware.wifi.supplicant
+                    type: KeyMgmtMask
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setOcsp
           transaction_code_offset: 75
           params:
             - name: ocspType
               type:
                 name: OcspType
+                binding:
+                    canonical: android.hardware.wifi.supplicant.OcspType
+                    package: android.hardware.wifi.supplicant
+                    type: OcspType
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setPairwiseCipher
           transaction_code_offset: 76
           params:
             - name: pairwiseCipherMask
               type:
                 name: PairwiseCipherMask
+                binding:
+                    canonical: android.hardware.wifi.supplicant.PairwiseCipherMask
+                    package: android.hardware.wifi.supplicant
+                    type: PairwiseCipherMask
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setPmkCache
           transaction_code_offset: 77
           params:
             - name: serializedEntry
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setProactiveKeyCaching
           transaction_code_offset: 78
           params:
             - name: enable
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setProto
           transaction_code_offset: 79
           params:
             - name: protoMask
               type:
                 name: ProtoMask
+                binding:
+                    canonical: android.hardware.wifi.supplicant.ProtoMask
+                    package: android.hardware.wifi.supplicant
+                    type: ProtoMask
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setPsk
           transaction_code_offset: 80
           params:
             - name: psk
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setPskPassphrase
           transaction_code_offset: 81
           params:
             - name: psk
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setRequirePmf
           transaction_code_offset: 82
           params:
             - name: enable
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setSaeH2eMode
           transaction_code_offset: 83
           params:
             - name: mode
               type:
                 name: SaeH2eMode
+                binding:
+                    canonical: android.hardware.wifi.supplicant.SaeH2eMode
+                    package: android.hardware.wifi.supplicant
+                    type: SaeH2eMode
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setSaePassword
           transaction_code_offset: 84
           params:
             - name: saePassword
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setSaePasswordId
           transaction_code_offset: 85
           params:
             - name: saePasswordId
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setScanSsid
           transaction_code_offset: 86
           params:
             - name: enable
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setSsid
           transaction_code_offset: 87
           params:
             - name: ssid
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setUpdateIdentifier
           transaction_code_offset: 88
           params:
             - name: id
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setWapiCertSuite
           transaction_code_offset: 89
           params:
             - name: suite
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setWepKey
           transaction_code_offset: 90
           params:
             - name: keyIdx
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: wepKey
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setWepTxKeyIdx
           transaction_code_offset: 91
           params:
             - name: keyIdx
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setRoamingConsortiumSelection
           transaction_code_offset: 92
           params:
             - name: selectedRcoi
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setMinimumTlsVersionEapPhase1Param
           transaction_code_offset: 93
           params:
             - name: tlsVersion
               type:
                 name: TlsVersion
+                binding:
+                    canonical: android.hardware.wifi.supplicant.TlsVersion
+                    package: android.hardware.wifi.supplicant
+                    type: TlsVersion
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setStrictConservativePeerMode
           transaction_code_offset: 94
           params:
             - name: enable
               type:
                 name: boolean
+                binding:
+                    canonical: boolean
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: disableEht
           transaction_code_offset: 95
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: setVendorData
           transaction_code_offset: 96
           params:
             - name: vendorData
               type:
                 name: OuiKeyedData
+                binding:
+                    canonical: android.hardware.wifi.common.OuiKeyedData
+                    package: android.hardware.wifi.common
+                    type: OuiKeyedData
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       constants:
         - name: SSID_MAX_LEN_IN_BYTES
           type: int
@@ -3180,61 +4778,93 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onNetworkEapSimGsmAuthRequest
           transaction_code_offset: 1
           params:
             - name: params
               type:
                 name: NetworkRequestEapSimGsmAuthParams
+                binding:
+                    canonical: android.hardware.wifi.supplicant.NetworkRequestEapSimGsmAuthParams
+                    package: android.hardware.wifi.supplicant
+                    type: NetworkRequestEapSimGsmAuthParams
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onNetworkEapSimUmtsAuthRequest
           transaction_code_offset: 2
           params:
             - name: params
               type:
                 name: NetworkRequestEapSimUmtsAuthParams
+                binding:
+                    canonical: android.hardware.wifi.supplicant.NetworkRequestEapSimUmtsAuthParams
+                    package: android.hardware.wifi.supplicant
+                    type: NetworkRequestEapSimUmtsAuthParams
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onTransitionDisable
           transaction_code_offset: 3
           params:
             - name: ind
               type:
                 name: TransitionDisableIndication
+                binding:
+                    canonical: android.hardware.wifi.supplicant.TransitionDisableIndication
+                    package: android.hardware.wifi.supplicant
+                    type: TransitionDisableIndication
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onServerCertificateAvailable
           transaction_code_offset: 4
           params:
             - name: depth
               type:
                 name: int
+                binding:
+                    canonical: int
               direction: in
             - name: subject
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: certHash
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
             - name: certBlob
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onPermanentIdReqDenied
           transaction_code_offset: 5
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
 parcelables:
@@ -3243,30 +4873,44 @@ parcelables:
         - name: venueName
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: roamingConsortium
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: ipAddrTypeAvailability
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: naiRealm
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: anqp3gppCellularNetwork
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: domainName
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: venueUrl
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
       annotations:
         - VintfStability
@@ -3275,29 +4919,51 @@ parcelables:
         - name: ssid
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: bssid
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: statusCode
           type:
             name: StaIfaceStatusCode
+            binding:
+                canonical: android.hardware.wifi.supplicant.StaIfaceStatusCode
+                package: android.hardware.wifi.supplicant
+                type: StaIfaceStatusCode
         - name: timedOut
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: isMboAssocDisallowedReasonCodePresent
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: mboAssocDisallowedReason
           type:
             name: MboAssocDisallowedReasonCode
+            binding:
+                canonical: android.hardware.wifi.supplicant.MboAssocDisallowedReasonCode
+                package: android.hardware.wifi.supplicant
+                type: MboAssocDisallowedReasonCode
         - name: isOceRssiBasedAssocRejectAttrPresent
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: oceRssiBasedAssocRejectData
           type:
             name: OceRssiBasedAssocRejectAttr
+            binding:
+                canonical: android.hardware.wifi.supplicant.OceRssiBasedAssocRejectAttr
+                package: android.hardware.wifi.supplicant
+                type: OceRssiBasedAssocRejectAttr
       annotations:
         - VintfStability
     - name: BssTmData
@@ -3305,18 +4971,36 @@ parcelables:
         - name: status
           type:
             name: BssTmStatusCode
+            binding:
+                canonical: android.hardware.wifi.supplicant.BssTmStatusCode
+                package: android.hardware.wifi.supplicant
+                type: BssTmStatusCode
         - name: flags
           type:
             name: BssTmDataFlagsMask
+            binding:
+                canonical: android.hardware.wifi.supplicant.BssTmDataFlagsMask
+                package: android.hardware.wifi.supplicant
+                type: BssTmDataFlagsMask
         - name: assocRetryDelayMs
           type:
             name: int
+            binding:
+                canonical: int
         - name: mboTransitionReason
           type:
             name: MboTransitionReasonCode
+            binding:
+                canonical: android.hardware.wifi.supplicant.MboTransitionReasonCode
+                package: android.hardware.wifi.supplicant
+                type: MboTransitionReasonCode
         - name: mboCellPreference
           type:
             name: MboCellularDataConnectionPrefValue
+            binding:
+                canonical: android.hardware.wifi.supplicant.MboCellularDataConnectionPrefValue
+                package: android.hardware.wifi.supplicant
+                type: MboCellularDataConnectionPrefValue
       annotations:
         - VintfStability
     - name: ConnectionCapabilities
@@ -3324,24 +5008,44 @@ parcelables:
         - name: technology
           type:
             name: WifiTechnology
+            binding:
+                canonical: android.hardware.wifi.supplicant.WifiTechnology
+                package: android.hardware.wifi.supplicant
+                type: WifiTechnology
         - name: channelBandwidth
           type:
             name: int
+            binding:
+                canonical: int
         - name: maxNumberTxSpatialStreams
           type:
             name: int
+            binding:
+                canonical: int
         - name: maxNumberRxSpatialStreams
           type:
             name: int
+            binding:
+                canonical: int
         - name: legacyMode
           type:
             name: LegacyMode
+            binding:
+                canonical: android.hardware.wifi.supplicant.LegacyMode
+                package: android.hardware.wifi.supplicant
+                type: LegacyMode
         - name: apTidToLinkMapNegotiationSupported
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: vendorData
           type:
             name: OuiKeyedData
+            binding:
+                canonical: android.hardware.wifi.common.OuiKeyedData
+                package: android.hardware.wifi.common
+                type: OuiKeyedData
             is_array: true
           annotations:
             - nullable
@@ -3352,23 +5056,39 @@ parcelables:
         - name: ssid
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: password
           type:
             name: String
+            binding:
+                canonical: String
         - name: psk
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: securityAkm
           type:
             name: DppAkm
+            binding:
+                canonical: android.hardware.wifi.supplicant.DppAkm
+                package: android.hardware.wifi.supplicant
+                type: DppAkm
         - name: dppConnectionKeys
           type:
             name: DppConnectionKeys
+            binding:
+                canonical: android.hardware.wifi.supplicant.DppConnectionKeys
+                package: android.hardware.wifi.supplicant
+                type: DppConnectionKeys
         - name: connStatusRequested
           type:
             name: boolean
+            binding:
+                canonical: boolean
       annotations:
         - VintfStability
     - name: DppConnectionKeys
@@ -3376,14 +5096,20 @@ parcelables:
         - name: connector
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: cSign
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: netAccessKey
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
       annotations:
         - VintfStability
@@ -3392,12 +5118,18 @@ parcelables:
         - name: bootstrapId
           type:
             name: int
+            binding:
+                canonical: int
         - name: listenChannel
           type:
             name: int
+            binding:
+                canonical: int
         - name: uri
           type:
             name: String
+            binding:
+                canonical: String
       annotations:
         - VintfStability
     - name: FreqRange
@@ -3405,9 +5137,13 @@ parcelables:
         - name: min
           type:
             name: int
+            binding:
+                canonical: int
         - name: max
           type:
             name: int
+            binding:
+                canonical: int
       annotations:
         - VintfStability
     - name: GsmRand
@@ -3415,6 +5151,8 @@ parcelables:
         - name: data
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
       annotations:
         - VintfStability
@@ -3423,18 +5161,26 @@ parcelables:
         - name: operatorFriendlyName
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: wanMetrics
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: connectionCapability
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: osuProvidersList
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
       annotations:
         - VintfStability
@@ -3443,9 +5189,15 @@ parcelables:
         - name: type
           type:
             name: IfaceType
+            binding:
+                canonical: android.hardware.wifi.supplicant.IfaceType
+                package: android.hardware.wifi.supplicant
+                type: IfaceType
         - name: name
           type:
             name: String
+            binding:
+                canonical: String
       annotations:
         - VintfStability
     - name: MacAddress
@@ -3453,6 +5205,8 @@ parcelables:
         - name: data
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
       annotations:
         - VintfStability
@@ -3461,19 +5215,29 @@ parcelables:
         - name: linkId
           type:
             name: byte
+            binding:
+                canonical: byte
         - name: staLinkMacAddress
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: tidsUplinkMap
           type:
             name: byte
+            binding:
+                canonical: byte
         - name: tidsDownlinkMap
           type:
             name: byte
+            binding:
+                canonical: byte
         - name: apLinkMacAddress
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
             fixed_size: "6"
           annotations:
@@ -3481,6 +5245,8 @@ parcelables:
         - name: frequencyMHz
           type:
             name: int
+            binding:
+                canonical: int
       annotations:
         - VintfStability
     - name: MloLinksInfo
@@ -3488,13 +5254,21 @@ parcelables:
         - name: links
           type:
             name: MloLink
+            binding:
+                canonical: android.hardware.wifi.supplicant.MloLink
+                package: android.hardware.wifi.supplicant
+                type: MloLink
             is_array: true
         - name: apMloLinkId
           type:
             name: int
+            binding:
+                canonical: int
         - name: apMldMacAddress
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
             fixed_size: "6"
           annotations:
@@ -3506,15 +5280,23 @@ parcelables:
         - name: upBitmap
           type:
             name: byte
+            binding:
+                canonical: byte
         - name: upLimit
           type:
             name: byte
+            binding:
+                canonical: byte
         - name: streamTimeoutUs
           type:
             name: int
+            binding:
+                canonical: int
         - name: frameClassifierMask
           type:
             name: byte
+            binding:
+                canonical: byte
       nested_types:
         - MscsParams.FrameClassifierFields
       annotations:
@@ -3524,9 +5306,15 @@ parcelables:
         - name: deliveryRatio
           type:
             name: DeliveryRatio
+            binding:
+                canonical: android.hardware.wifi.supplicant.MsduDeliveryInfo.DeliveryRatio
+                package: android.hardware.wifi.supplicant
+                type: MsduDeliveryInfo.DeliveryRatio
         - name: countExponent
           type:
             name: byte
+            binding:
+                canonical: byte
       nested_types:
         - MsduDeliveryInfo.DeliveryRatio
       annotations:
@@ -3536,6 +5324,10 @@ parcelables:
         - name: rands
           type:
             name: GsmRand
+            binding:
+                canonical: android.hardware.wifi.supplicant.GsmRand
+                package: android.hardware.wifi.supplicant
+                type: GsmRand
             is_array: true
       annotations:
         - VintfStability
@@ -3544,10 +5336,14 @@ parcelables:
         - name: rand
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: autn
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
       annotations:
         - VintfStability
@@ -3556,10 +5352,14 @@ parcelables:
         - name: kc
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: sres
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
       annotations:
         - VintfStability
@@ -3568,14 +5368,20 @@ parcelables:
         - name: res
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: ik
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: ck
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
       annotations:
         - VintfStability
@@ -3584,9 +5390,13 @@ parcelables:
         - name: deltaRssi
           type:
             name: int
+            binding:
+                canonical: int
         - name: retryDelayS
           type:
             name: int
+            binding:
+                canonical: int
       annotations:
         - VintfStability
     - name: P2pAddGroupConfigurationParams
@@ -3594,30 +5404,48 @@ parcelables:
         - name: ssid
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: passphrase
           type:
             name: String
+            binding:
+                canonical: String
         - name: isPersistent
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: frequencyMHzOrBand
           type:
             name: int
+            binding:
+                canonical: int
         - name: goInterfaceAddress
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
             fixed_size: "6"
         - name: joinExistingGroup
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: keyMgmtMask
           type:
             name: int
+            binding:
+                canonical: int
         - name: vendorData
           type:
             name: OuiKeyedData
+            binding:
+                canonical: android.hardware.wifi.common.OuiKeyedData
+                package: android.hardware.wifi.common
+                type: OuiKeyedData
             is_array: true
           annotations:
             - nullable
@@ -3628,12 +5456,18 @@ parcelables:
         - name: ipAddressClient
           type:
             name: int
+            binding:
+                canonical: int
         - name: ipAddressMask
           type:
             name: int
+            binding:
+                canonical: int
         - name: ipAddressGo
           type:
             name: int
+            binding:
+                canonical: int
       annotations:
         - VintfStability
     - name: P2pConnectInfo
@@ -3641,26 +5475,44 @@ parcelables:
         - name: peerAddress
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
             fixed_size: "6"
         - name: provisionMethod
           type:
             name: WpsProvisionMethod
+            binding:
+                canonical: android.hardware.wifi.supplicant.WpsProvisionMethod
+                package: android.hardware.wifi.supplicant
+                type: WpsProvisionMethod
         - name: preSelectedPin
           type:
             name: String
+            binding:
+                canonical: String
         - name: joinExistingGroup
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: persistent
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: goIntent
           type:
             name: int
+            binding:
+                canonical: int
         - name: vendorData
           type:
             name: OuiKeyedData
+            binding:
+                canonical: android.hardware.wifi.common.OuiKeyedData
+                package: android.hardware.wifi.common
+                type: OuiKeyedData
             is_array: true
           annotations:
             - nullable
@@ -3671,12 +5523,20 @@ parcelables:
         - name: persistent
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: persistentNetworkId
           type:
             name: int
+            binding:
+                canonical: int
         - name: vendorData
           type:
             name: OuiKeyedData
+            binding:
+                canonical: android.hardware.wifi.common.OuiKeyedData
+                package: android.hardware.wifi.common
+                type: OuiKeyedData
             is_array: true
           annotations:
             - nullable
@@ -3687,44 +5547,68 @@ parcelables:
         - name: srcAddress
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
             fixed_size: "6"
         - name: p2pDeviceAddress
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
             fixed_size: "6"
         - name: primaryDeviceType
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: deviceName
           type:
             name: String
+            binding:
+                canonical: String
         - name: configMethods
           type:
             name: int
+            binding:
+                canonical: int
         - name: deviceCapabilities
           type:
             name: byte
+            binding:
+                canonical: byte
         - name: groupCapabilities
           type:
             name: int
+            binding:
+                canonical: int
         - name: wfdDeviceInfo
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: wfdR2DeviceInfo
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: vendorElemBytes
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: vendorData
           type:
             name: OuiKeyedData
+            binding:
+                canonical: android.hardware.wifi.common.OuiKeyedData
+                package: android.hardware.wifi.common
+                type: OuiKeyedData
             is_array: true
           annotations:
             - nullable
@@ -3735,15 +5619,27 @@ parcelables:
         - name: scanType
           type:
             name: P2pScanType
+            binding:
+                canonical: android.hardware.wifi.supplicant.P2pScanType
+                package: android.hardware.wifi.supplicant
+                type: P2pScanType
         - name: frequencyMhz
           type:
             name: int
+            binding:
+                canonical: int
         - name: timeoutInSec
           type:
             name: int
+            binding:
+                canonical: int
         - name: vendorData
           type:
             name: OuiKeyedData
+            binding:
+                canonical: android.hardware.wifi.common.OuiKeyedData
+                package: android.hardware.wifi.common
+                type: OuiKeyedData
             is_array: true
           annotations:
             - nullable
@@ -3754,12 +5650,20 @@ parcelables:
         - name: periodMs
           type:
             name: int
+            binding:
+                canonical: int
         - name: intervalMs
           type:
             name: int
+            binding:
+                canonical: int
         - name: vendorData
           type:
             name: OuiKeyedData
+            binding:
+                canonical: android.hardware.wifi.common.OuiKeyedData
+                package: android.hardware.wifi.common
+                type: OuiKeyedData
             is_array: true
           annotations:
             - nullable
@@ -3770,14 +5674,24 @@ parcelables:
         - name: srcAddress
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
             fixed_size: "6"
         - name: passwordId
           type:
             name: WpsDevPasswordId
+            binding:
+                canonical: android.hardware.wifi.supplicant.WpsDevPasswordId
+                package: android.hardware.wifi.supplicant
+                type: WpsDevPasswordId
         - name: vendorData
           type:
             name: OuiKeyedData
+            binding:
+                canonical: android.hardware.wifi.common.OuiKeyedData
+                package: android.hardware.wifi.common
+                type: OuiKeyedData
             is_array: true
           annotations:
             - nullable
@@ -3788,45 +5702,73 @@ parcelables:
         - name: groupInterfaceName
           type:
             name: String
+            binding:
+                canonical: String
         - name: isGroupOwner
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: ssid
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: frequencyMHz
           type:
             name: int
+            binding:
+                canonical: int
         - name: psk
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: passphrase
           type:
             name: String
+            binding:
+                canonical: String
         - name: isPersistent
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: goDeviceAddress
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
             fixed_size: "6"
         - name: goInterfaceAddress
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
             fixed_size: "6"
         - name: isP2pClientEapolIpAddressInfoPresent
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: p2pClientIpInfo
           type:
             name: P2pClientEapolIpAddressInfo
+            binding:
+                canonical: android.hardware.wifi.supplicant.P2pClientEapolIpAddressInfo
+                package: android.hardware.wifi.supplicant
+                type: P2pClientEapolIpAddressInfo
         - name: vendorData
           type:
             name: OuiKeyedData
+            binding:
+                canonical: android.hardware.wifi.common.OuiKeyedData
+                package: android.hardware.wifi.common
+                type: OuiKeyedData
             is_array: true
           annotations:
             - nullable
@@ -3837,27 +5779,41 @@ parcelables:
         - name: srcAddress
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
             fixed_size: "6"
         - name: goDeviceAddress
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
             fixed_size: "6"
         - name: bssid
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
             fixed_size: "6"
         - name: persistentNetworkId
           type:
             name: int
+            binding:
+                canonical: int
         - name: operatingFrequencyMHz
           type:
             name: int
+            binding:
+                canonical: int
         - name: vendorData
           type:
             name: OuiKeyedData
+            binding:
+                canonical: android.hardware.wifi.common.OuiKeyedData
+                package: android.hardware.wifi.common
+                type: OuiKeyedData
             is_array: true
           annotations:
             - nullable
@@ -3868,19 +5824,29 @@ parcelables:
         - name: groupInterfaceName
           type:
             name: String
+            binding:
+                canonical: String
         - name: clientInterfaceAddress
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
             fixed_size: "6"
         - name: clientDeviceAddress
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
             fixed_size: "6"
         - name: vendorData
           type:
             name: OuiKeyedData
+            binding:
+                canonical: android.hardware.wifi.common.OuiKeyedData
+                package: android.hardware.wifi.common
+                type: OuiKeyedData
             is_array: true
           annotations:
             - nullable
@@ -3891,22 +5857,34 @@ parcelables:
         - name: groupInterfaceName
           type:
             name: String
+            binding:
+                canonical: String
         - name: clientInterfaceAddress
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
             fixed_size: "6"
         - name: clientDeviceAddress
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
             fixed_size: "6"
         - name: clientIpAddress
           type:
             name: int
+            binding:
+                canonical: int
         - name: vendorData
           type:
             name: OuiKeyedData
+            binding:
+                canonical: android.hardware.wifi.common.OuiKeyedData
+                package: android.hardware.wifi.common
+                type: OuiKeyedData
             is_array: true
           annotations:
             - nullable
@@ -3917,26 +5895,44 @@ parcelables:
         - name: p2pDeviceAddress
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
             fixed_size: "6"
         - name: isRequest
           type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: status
           type:
             name: P2pProvDiscStatusCode
+            binding:
+                canonical: android.hardware.wifi.supplicant.P2pProvDiscStatusCode
+                package: android.hardware.wifi.supplicant
+                type: P2pProvDiscStatusCode
         - name: configMethods
           type:
             name: int
+            binding:
+                canonical: int
         - name: generatedPin
           type:
             name: String
+            binding:
+                canonical: String
         - name: groupInterfaceName
           type:
             name: String
+            binding:
+                canonical: String
         - name: vendorData
           type:
             name: OuiKeyedData
+            binding:
+                canonical: android.hardware.wifi.common.OuiKeyedData
+                package: android.hardware.wifi.common
+                type: OuiKeyedData
             is_array: true
           annotations:
             - nullable
@@ -3947,14 +5943,20 @@ parcelables:
         - name: bssid
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
             fixed_size: "6"
         - name: expirationTimeInSec
           type:
             name: long
+            binding:
+                canonical: long
         - name: serializedEntry
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
       annotations:
         - VintfStability
@@ -3963,9 +5965,13 @@ parcelables:
         - name: startPort
           type:
             name: int
+            binding:
+                canonical: int
         - name: endPort
           type:
             name: int
+            binding:
+                canonical: int
       annotations:
         - VintfStability
     - name: QosCharacteristics
@@ -3973,39 +5979,65 @@ parcelables:
         - name: minServiceIntervalUs
           type:
             name: int
+            binding:
+                canonical: int
         - name: maxServiceIntervalUs
           type:
             name: int
+            binding:
+                canonical: int
         - name: minDataRateKbps
           type:
             name: int
+            binding:
+                canonical: int
         - name: delayBoundUs
           type:
             name: int
+            binding:
+                canonical: int
         - name: optionalFieldMask
           type:
             name: int
+            binding:
+                canonical: int
         - name: maxMsduSizeOctets
           type:
             name: char
+            binding:
+                canonical: char
         - name: serviceStartTimeUs
           type:
             name: int
+            binding:
+                canonical: int
         - name: serviceStartTimeLinkId
           type:
             name: byte
+            binding:
+                canonical: byte
         - name: meanDataRateKbps
           type:
             name: int
+            binding:
+                canonical: int
         - name: burstSizeOctets
           type:
             name: int
+            binding:
+                canonical: int
         - name: msduLifetimeMs
           type:
             name: char
+            binding:
+                canonical: char
         - name: msduDeliveryInfo
           type:
             name: MsduDeliveryInfo
+            binding:
+                canonical: android.hardware.wifi.supplicant.MsduDeliveryInfo
+                package: android.hardware.wifi.supplicant
+                type: MsduDeliveryInfo
       nested_types:
         - QosCharacteristics.QosCharacteristicsMask
       annotations:
@@ -4015,36 +6047,64 @@ parcelables:
         - name: ipVersion
           type:
             name: IpVersion
+            binding:
+                canonical: android.hardware.wifi.supplicant.IpVersion
+                package: android.hardware.wifi.supplicant
+                type: IpVersion
         - name: classifierParamMask
           type:
             name: QosPolicyClassifierParamsMask
+            binding:
+                canonical: android.hardware.wifi.supplicant.QosPolicyClassifierParamsMask
+                package: android.hardware.wifi.supplicant
+                type: QosPolicyClassifierParamsMask
         - name: srcIp
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: dstIp
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: srcPort
           type:
             name: int
+            binding:
+                canonical: int
         - name: dstPortRange
           type:
             name: PortRange
+            binding:
+                canonical: android.hardware.wifi.supplicant.PortRange
+                package: android.hardware.wifi.supplicant
+                type: PortRange
         - name: protocolNextHdr
           type:
             name: ProtocolNextHeader
+            binding:
+                canonical: android.hardware.wifi.supplicant.ProtocolNextHeader
+                package: android.hardware.wifi.supplicant
+                type: ProtocolNextHeader
         - name: flowLabelIpv6
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: domainName
           type:
             name: String
+            binding:
+                canonical: String
         - name: dscp
           type:
             name: byte
+            binding:
+                canonical: byte
       annotations:
         - VintfStability
     - name: QosPolicyData
@@ -4052,15 +6112,27 @@ parcelables:
         - name: policyId
           type:
             name: byte
+            binding:
+                canonical: byte
         - name: requestType
           type:
             name: QosPolicyRequestType
+            binding:
+                canonical: android.hardware.wifi.supplicant.QosPolicyRequestType
+                package: android.hardware.wifi.supplicant
+                type: QosPolicyRequestType
         - name: dscp
           type:
             name: byte
+            binding:
+                canonical: byte
         - name: classifierParams
           type:
             name: QosPolicyClassifierParams
+            binding:
+                canonical: android.hardware.wifi.supplicant.QosPolicyClassifierParams
+                package: android.hardware.wifi.supplicant
+                type: QosPolicyClassifierParams
       annotations:
         - VintfStability
     - name: QosPolicyScsData
@@ -4068,18 +6140,34 @@ parcelables:
         - name: policyId
           type:
             name: byte
+            binding:
+                canonical: byte
         - name: userPriority
           type:
             name: byte
+            binding:
+                canonical: byte
         - name: classifierParams
           type:
             name: QosPolicyClassifierParams
+            binding:
+                canonical: android.hardware.wifi.supplicant.QosPolicyClassifierParams
+                package: android.hardware.wifi.supplicant
+                type: QosPolicyClassifierParams
         - name: direction
           type:
             name: LinkDirection
+            binding:
+                canonical: android.hardware.wifi.supplicant.QosPolicyScsData.LinkDirection
+                package: android.hardware.wifi.supplicant
+                type: QosPolicyScsData.LinkDirection
         - name: QosCharacteristics
           type:
             name: QosCharacteristics
+            binding:
+                canonical: android.hardware.wifi.supplicant.QosCharacteristics
+                package: android.hardware.wifi.supplicant
+                type: QosCharacteristics
           annotations:
             - nullable
       nested_types:
@@ -4091,9 +6179,15 @@ parcelables:
         - name: policyId
           type:
             name: byte
+            binding:
+                canonical: byte
         - name: qosPolicyScsRequestStatusCode
           type:
             name: QosPolicyScsRequestStatusCode
+            binding:
+                canonical: android.hardware.wifi.supplicant.QosPolicyScsRequestStatusCode
+                package: android.hardware.wifi.supplicant
+                type: QosPolicyScsRequestStatusCode
       annotations:
         - VintfStability
     - name: QosPolicyScsResponseStatus
@@ -4101,9 +6195,15 @@ parcelables:
         - name: policyId
           type:
             name: byte
+            binding:
+                canonical: byte
         - name: qosPolicyScsResponseStatusCode
           type:
             name: QosPolicyScsResponseStatusCode
+            binding:
+                canonical: android.hardware.wifi.supplicant.QosPolicyScsResponseStatusCode
+                package: android.hardware.wifi.supplicant
+                type: QosPolicyScsResponseStatusCode
       annotations:
         - VintfStability
     - name: QosPolicyStatus
@@ -4111,9 +6211,15 @@ parcelables:
         - name: policyId
           type:
             name: byte
+            binding:
+                canonical: byte
         - name: status
           type:
             name: QosPolicyStatusCode
+            binding:
+                canonical: android.hardware.wifi.supplicant.QosPolicyStatusCode
+                package: android.hardware.wifi.supplicant
+                type: QosPolicyStatusCode
       annotations:
         - VintfStability
     - name: SignalPollResult
@@ -4121,18 +6227,28 @@ parcelables:
         - name: linkId
           type:
             name: int
+            binding:
+                canonical: int
         - name: currentRssiDbm
           type:
             name: int
+            binding:
+                canonical: int
         - name: txBitrateMbps
           type:
             name: int
+            binding:
+                canonical: int
         - name: rxBitrateMbps
           type:
             name: int
+            binding:
+                canonical: int
         - name: frequencyMhz
           type:
             name: int
+            binding:
+                canonical: int
       annotations:
         - VintfStability
     - name: SupplicantStateChangeData
@@ -4140,27 +6256,45 @@ parcelables:
         - name: newState
           type:
             name: StaIfaceCallbackState
+            binding:
+                canonical: android.hardware.wifi.supplicant.StaIfaceCallbackState
+                package: android.hardware.wifi.supplicant
+                type: StaIfaceCallbackState
         - name: id
           type:
             name: int
+            binding:
+                canonical: int
         - name: ssid
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
         - name: bssid
           type:
             name: byte
+            binding:
+                canonical: byte
             is_array: true
             fixed_size: "6"
         - name: keyMgmtMask
           type:
             name: KeyMgmtMask
+            binding:
+                canonical: android.hardware.wifi.supplicant.KeyMgmtMask
+                package: android.hardware.wifi.supplicant
+                type: KeyMgmtMask
         - name: frequencyMhz
           type:
             name: int
+            binding:
+                canonical: int
         - name: filsHlpSent
           type:
             name: boolean
+            binding:
+                canonical: boolean
       annotations:
         - VintfStability
 enums:

@@ -55,6 +55,10 @@ func (p *ControlsProviderProxy) Load(
 	subscriber IControlsSubscriber,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIControlsProvider)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIControlsProvider, MethodIControlsProviderLoad)
@@ -62,13 +66,17 @@ func (p *ControlsProviderProxy) Load(
 		"Landroid/service/controls/IControlsSubscriber;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, subscriber.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(subscriber), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, subscriber.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(subscriber), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -87,6 +95,10 @@ func (p *ControlsProviderProxy) LoadSuggested(
 	subscriber IControlsSubscriber,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIControlsProvider)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIControlsProvider, MethodIControlsProviderLoadSuggested)
@@ -94,13 +106,17 @@ func (p *ControlsProviderProxy) LoadSuggested(
 		"Landroid/service/controls/IControlsSubscriber;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, subscriber.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(subscriber), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, subscriber.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(subscriber), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -120,6 +136,10 @@ func (p *ControlsProviderProxy) Subscribe(
 	subscriber IControlsSubscriber,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIControlsProvider)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIControlsProvider, MethodIControlsProviderSubscribe)
@@ -136,7 +156,9 @@ func (p *ControlsProviderProxy) Subscribe(
 				_data.WriteString16(_item)
 			}
 		}
-		binder.WriteBinderToParcel(ctx, _data, subscriber.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(subscriber), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -151,7 +173,9 @@ func (p *ControlsProviderProxy) Subscribe(
 					}
 				}
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, subscriber.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(subscriber), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -172,6 +196,10 @@ func (p *ControlsProviderProxy) Action(
 	cb IControlsActionCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIControlsProvider)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIControlsProvider, MethodIControlsProviderAction)
@@ -183,10 +211,12 @@ func (p *ControlsProviderProxy) Action(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteString16(controlId)
 		_data.WriteInt32(1)
-		if _err := action.MarshalParcel(_data); _err != nil {
+		if _err := action.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		binder.WriteBinderToParcel(ctx, _data, cb.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(cb), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -195,11 +225,13 @@ func (p *ControlsProviderProxy) Action(
 				_data.WriteString16(controlId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := action.MarshalParcel(_data); _err != nil {
+				if _err := action.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
-				binder.WriteBinderToParcel(ctx, _data, cb.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(cb), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -239,22 +271,26 @@ func (s *ControlsProviderStub) OnTransaction(
 	case TransactionIControlsProviderLoad:
 		var _arg_subscriber IControlsSubscriber
 		{
-			_subscriberHandle, _err := _data.ReadStrongBinder()
+			_subscriberBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_subscriber = NewControlsSubscriberProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _subscriberHandle))
+			if _subscriberBinder != nil {
+				_arg_subscriber = NewControlsSubscriberProxy(_subscriberBinder)
+			}
 		}
 		_err := s.Impl.Load(ctx, _arg_subscriber)
 		return nil, _err
 	case TransactionIControlsProviderLoadSuggested:
 		var _arg_subscriber IControlsSubscriber
 		{
-			_subscriberHandle, _err := _data.ReadStrongBinder()
+			_subscriberBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_subscriber = NewControlsSubscriberProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _subscriberHandle))
+			if _subscriberBinder != nil {
+				_arg_subscriber = NewControlsSubscriberProxy(_subscriberBinder)
+			}
 		}
 		_err := s.Impl.LoadSuggested(ctx, _arg_subscriber)
 		return nil, _err
@@ -280,11 +316,13 @@ func (s *ControlsProviderStub) OnTransaction(
 		}
 		var _arg_subscriber IControlsSubscriber
 		{
-			_subscriberHandle, _err := _data.ReadStrongBinder()
+			_subscriberBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_subscriber = NewControlsSubscriberProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _subscriberHandle))
+			if _subscriberBinder != nil {
+				_arg_subscriber = NewControlsSubscriberProxy(_subscriberBinder)
+			}
 		}
 		_err := s.Impl.Subscribe(ctx, _arg_controlIds, _arg_subscriber)
 		return nil, _err
@@ -307,11 +345,13 @@ func (s *ControlsProviderStub) OnTransaction(
 		}
 		var _arg_cb IControlsActionCallback
 		{
-			_cbHandle, _err := _data.ReadStrongBinder()
+			_cbBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_cb = NewControlsActionCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _cbHandle))
+			if _cbBinder != nil {
+				_arg_cb = NewControlsActionCallbackProxy(_cbBinder)
+			}
 		}
 		_err = s.Impl.Action(ctx, _arg_controlId, _arg_action, _arg_cb)
 		return nil, _err

@@ -1,6 +1,7 @@
 package app
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -23,6 +24,7 @@ type ApplicationStartInfo struct {
 var _ parcel.Parcelable = (*ApplicationStartInfo)(nil)
 
 func (s *ApplicationStartInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt32(s.StartupState)

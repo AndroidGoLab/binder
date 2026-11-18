@@ -3,7 +3,7 @@ package telephony
 import (
 	"context"
 	"fmt"
-	os "github.com/AndroidGoLab/binder/android/os"
+	types "github.com/AndroidGoLab/binder/android/os/types"
 	androidTelephony "github.com/AndroidGoLab/binder/android/telephony"
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/parcel"
@@ -156,13 +156,13 @@ type ISub interface {
 	SetDisplayNumber(ctx context.Context, number string, subId int32) (int32, error)
 	SetDataRoaming(ctx context.Context, roaming int32, subId int32) (int32, error)
 	SetOpportunistic(ctx context.Context, opportunistic bool, subId int32) (int32, error)
-	CreateSubscriptionGroup(ctx context.Context, subIdList []int32) (os.ParcelUuid, error)
+	CreateSubscriptionGroup(ctx context.Context, subIdList []int32) (types.ParcelUuid, error)
 	SetPreferredDataSubscriptionId(ctx context.Context, subId int32, needValidation bool, callback ISetOpportunisticDataCallback) error
 	GetPreferredDataSubscriptionId(ctx context.Context) (int32, error)
 	GetOpportunisticSubscriptions(ctx context.Context) ([]androidTelephony.SubscriptionInfo, error)
-	RemoveSubscriptionsFromGroup(ctx context.Context, subIdList []int32, groupUuid os.ParcelUuid) error
-	AddSubscriptionsIntoGroup(ctx context.Context, subIdList []int32, groupUuid os.ParcelUuid) error
-	GetSubscriptionsInGroup(ctx context.Context, groupUuid os.ParcelUuid) ([]androidTelephony.SubscriptionInfo, error)
+	RemoveSubscriptionsFromGroup(ctx context.Context, subIdList []int32, groupUuid types.ParcelUuid) error
+	AddSubscriptionsIntoGroup(ctx context.Context, subIdList []int32, groupUuid types.ParcelUuid) error
+	GetSubscriptionsInGroup(ctx context.Context, groupUuid types.ParcelUuid) ([]androidTelephony.SubscriptionInfo, error)
 	GetSlotIndex(ctx context.Context, subId int32) (int32, error)
 	GetSubId(ctx context.Context, slotIndex int32) (int32, error)
 	GetDefaultSubId(ctx context.Context) (int32, error)
@@ -191,11 +191,11 @@ type ISub interface {
 	GetPhoneNumberFromFirstAvailableSource(ctx context.Context, subId int32) (string, error)
 	SetPhoneNumber(ctx context.Context, subId int32, source int32, number string) error
 	SetUsageSetting(ctx context.Context, usageSetting int32, subId int32) (int32, error)
-	SetSubscriptionUserHandle(ctx context.Context, userHandle os.UserHandle, subId int32) (int32, error)
-	GetSubscriptionUserHandle(ctx context.Context, subId int32) (os.UserHandle, error)
+	SetSubscriptionUserHandle(ctx context.Context, userHandle types.UserHandle, subId int32) (int32, error)
+	GetSubscriptionUserHandle(ctx context.Context, subId int32) (types.UserHandle, error)
 	IsSubscriptionAssociatedWithCallingUser(ctx context.Context, subscriptionId int32) (bool, error)
-	IsSubscriptionAssociatedWithUser(ctx context.Context, subscriptionId int32, userHandle os.UserHandle) (bool, error)
-	GetSubscriptionInfoListAssociatedWithUser(ctx context.Context, userHandle os.UserHandle) ([]androidTelephony.SubscriptionInfo, error)
+	IsSubscriptionAssociatedWithUser(ctx context.Context, subscriptionId int32, userHandle types.UserHandle) (bool, error)
+	GetSubscriptionInfoListAssociatedWithUser(ctx context.Context, userHandle types.UserHandle) ([]androidTelephony.SubscriptionInfo, error)
 	RestoreAllSimSpecificSettingsFromBackup(ctx context.Context, data []byte) error
 	SetTransferStatus(ctx context.Context, subId int32, status int32) error
 }
@@ -222,6 +222,10 @@ func (p *SubProxy) GetAllSubInfoList(
 	var _result []androidTelephony.SubscriptionInfo
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISub)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISub, MethodISubGetAllSubInfoList)
@@ -254,6 +258,11 @@ func (p *SubProxy) GetAllSubInfoList(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -281,6 +290,7 @@ func (p *SubProxy) GetAllSubInfoList(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -291,6 +301,10 @@ func (p *SubProxy) GetActiveSubscriptionInfo(
 	var _result androidTelephony.SubscriptionInfo
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISub)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISub, MethodISubGetActiveSubscriptionInfo)
@@ -327,6 +341,11 @@ func (p *SubProxy) GetActiveSubscriptionInfo(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -341,6 +360,7 @@ func (p *SubProxy) GetActiveSubscriptionInfo(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -351,6 +371,10 @@ func (p *SubProxy) GetActiveSubscriptionInfoForIccId(
 	var _result androidTelephony.SubscriptionInfo
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISub)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISub, MethodISubGetActiveSubscriptionInfoForIccId)
@@ -387,6 +411,11 @@ func (p *SubProxy) GetActiveSubscriptionInfoForIccId(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -401,6 +430,7 @@ func (p *SubProxy) GetActiveSubscriptionInfoForIccId(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -411,6 +441,10 @@ func (p *SubProxy) GetActiveSubscriptionInfoForSimSlotIndex(
 	var _result androidTelephony.SubscriptionInfo
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISub)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISub, MethodISubGetActiveSubscriptionInfoForSimSlotIndex)
@@ -447,6 +481,11 @@ func (p *SubProxy) GetActiveSubscriptionInfoForSimSlotIndex(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -461,6 +500,7 @@ func (p *SubProxy) GetActiveSubscriptionInfoForSimSlotIndex(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -471,6 +511,10 @@ func (p *SubProxy) GetActiveSubscriptionInfoList(
 	var _result []androidTelephony.SubscriptionInfo
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISub)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISub, MethodISubGetActiveSubscriptionInfoList)
@@ -507,6 +551,11 @@ func (p *SubProxy) GetActiveSubscriptionInfoList(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -534,6 +583,7 @@ func (p *SubProxy) GetActiveSubscriptionInfoList(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -589,6 +639,7 @@ func (p *SubProxy) GetActiveSubInfoCount(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -619,6 +670,7 @@ func (p *SubProxy) GetActiveSubInfoCountMax(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -628,6 +680,10 @@ func (p *SubProxy) GetAvailableSubscriptionInfoList(
 	var _result []androidTelephony.SubscriptionInfo
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISub)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISub, MethodISubGetAvailableSubscriptionInfoList)
@@ -660,6 +716,11 @@ func (p *SubProxy) GetAvailableSubscriptionInfoList(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -687,6 +748,7 @@ func (p *SubProxy) GetAvailableSubscriptionInfoList(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -696,6 +758,10 @@ func (p *SubProxy) GetAccessibleSubscriptionInfoList(
 	var _result []androidTelephony.SubscriptionInfo
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISub)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISub, MethodISubGetAccessibleSubscriptionInfoList)
@@ -724,6 +790,11 @@ func (p *SubProxy) GetAccessibleSubscriptionInfoList(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -751,6 +822,7 @@ func (p *SubProxy) GetAccessibleSubscriptionInfoList(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -844,6 +916,7 @@ func (p *SubProxy) AddSubInfo(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -895,6 +968,7 @@ func (p *SubProxy) RemoveSubInfo(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -946,6 +1020,7 @@ func (p *SubProxy) SetIconTint(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1002,6 +1077,7 @@ func (p *SubProxy) SetDisplayNameUsingSrc(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1053,6 +1129,7 @@ func (p *SubProxy) SetDisplayNumber(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1104,6 +1181,7 @@ func (p *SubProxy) SetDataRoaming(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1160,14 +1238,15 @@ func (p *SubProxy) SetOpportunistic(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
 func (p *SubProxy) CreateSubscriptionGroup(
 	ctx context.Context,
 	subIdList []int32,
-) (os.ParcelUuid, error) {
-	var _result os.ParcelUuid
+) (types.ParcelUuid, error) {
+	var _result types.ParcelUuid
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
 	defer _data.Recycle()
@@ -1230,6 +1309,7 @@ func (p *SubProxy) CreateSubscriptionGroup(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1240,6 +1320,10 @@ func (p *SubProxy) SetPreferredDataSubscriptionId(
 	callback ISetOpportunisticDataCallback,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISub)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISub, MethodISubSetPreferredDataSubscriptionId)
@@ -1251,7 +1335,9 @@ func (p *SubProxy) SetPreferredDataSubscriptionId(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(subId)
 		_data.WriteBool(needValidation)
-		binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
@@ -1261,7 +1347,9 @@ func (p *SubProxy) SetPreferredDataSubscriptionId(
 			case 1:
 				_data.WriteBool(needValidation)
 			case 2:
-				binder.WriteBinderToParcel(ctx, _data, callback.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(callback), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -1276,6 +1364,11 @@ func (p *SubProxy) SetPreferredDataSubscriptionId(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -1311,6 +1404,7 @@ func (p *SubProxy) GetPreferredDataSubscriptionId(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1320,6 +1414,10 @@ func (p *SubProxy) GetOpportunisticSubscriptions(
 	var _result []androidTelephony.SubscriptionInfo
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISub)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISub, MethodISubGetOpportunisticSubscriptions)
@@ -1352,6 +1450,11 @@ func (p *SubProxy) GetOpportunisticSubscriptions(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1379,13 +1482,14 @@ func (p *SubProxy) GetOpportunisticSubscriptions(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
 func (p *SubProxy) RemoveSubscriptionsFromGroup(
 	ctx context.Context,
 	subIdList []int32,
-	groupUuid os.ParcelUuid,
+	groupUuid types.ParcelUuid,
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -1407,7 +1511,7 @@ func (p *SubProxy) RemoveSubscriptionsFromGroup(
 			}
 		}
 		_data.WriteInt32(1)
-		if _err := groupUuid.MarshalParcel(_data); _err != nil {
+		if _err := groupUuid.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(_identity.PackageName)
@@ -1426,7 +1530,7 @@ func (p *SubProxy) RemoveSubscriptionsFromGroup(
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := groupUuid.MarshalParcel(_data); _err != nil {
+				if _err := groupUuid.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
@@ -1456,7 +1560,7 @@ func (p *SubProxy) RemoveSubscriptionsFromGroup(
 func (p *SubProxy) AddSubscriptionsIntoGroup(
 	ctx context.Context,
 	subIdList []int32,
-	groupUuid os.ParcelUuid,
+	groupUuid types.ParcelUuid,
 ) error {
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
@@ -1478,7 +1582,7 @@ func (p *SubProxy) AddSubscriptionsIntoGroup(
 			}
 		}
 		_data.WriteInt32(1)
-		if _err := groupUuid.MarshalParcel(_data); _err != nil {
+		if _err := groupUuid.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 		_data.WriteString16(_identity.PackageName)
@@ -1497,7 +1601,7 @@ func (p *SubProxy) AddSubscriptionsIntoGroup(
 				}
 			case 1:
 				_data.WriteInt32(1)
-				if _err := groupUuid.MarshalParcel(_data); _err != nil {
+				if _err := groupUuid.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 2:
@@ -1526,11 +1630,15 @@ func (p *SubProxy) AddSubscriptionsIntoGroup(
 
 func (p *SubProxy) GetSubscriptionsInGroup(
 	ctx context.Context,
-	groupUuid os.ParcelUuid,
+	groupUuid types.ParcelUuid,
 ) ([]androidTelephony.SubscriptionInfo, error) {
 	var _result []androidTelephony.SubscriptionInfo
 	_identity := p.Remote.Identity()
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISub)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISub, MethodISubGetSubscriptionsInGroup)
@@ -1541,7 +1649,7 @@ func (p *SubProxy) GetSubscriptionsInGroup(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := groupUuid.MarshalParcel(_data); _err != nil {
+		if _err := groupUuid.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteString16(_identity.PackageName)
@@ -1552,7 +1660,7 @@ func (p *SubProxy) GetSubscriptionsInGroup(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := groupUuid.MarshalParcel(_data); _err != nil {
+				if _err := groupUuid.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -1573,6 +1681,11 @@ func (p *SubProxy) GetSubscriptionsInGroup(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -1600,6 +1713,7 @@ func (p *SubProxy) GetSubscriptionsInGroup(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -1646,6 +1760,7 @@ func (p *SubProxy) GetSlotIndex(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1692,6 +1807,7 @@ func (p *SubProxy) GetSubId(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1722,6 +1838,7 @@ func (p *SubProxy) GetDefaultSubId(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1768,6 +1885,7 @@ func (p *SubProxy) GetDefaultSubIdAsUser(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1814,6 +1932,7 @@ func (p *SubProxy) GetPhoneId(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1844,6 +1963,7 @@ func (p *SubProxy) GetDefaultDataSubId(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1915,6 +2035,7 @@ func (p *SubProxy) GetDefaultVoiceSubId(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -1961,6 +2082,7 @@ func (p *SubProxy) GetDefaultVoiceSubIdAsUser(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2032,6 +2154,7 @@ func (p *SubProxy) GetDefaultSmsSubId(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2078,6 +2201,7 @@ func (p *SubProxy) GetDefaultSmsSubIdAsUser(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2178,6 +2302,7 @@ func (p *SubProxy) GetActiveSubIdList(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -2289,6 +2414,7 @@ func (p *SubProxy) GetSubscriptionProperty(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2335,6 +2461,7 @@ func (p *SubProxy) IsSubscriptionEnabled(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2381,6 +2508,7 @@ func (p *SubProxy) GetEnabledSubscriptionId(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2436,6 +2564,7 @@ func (p *SubProxy) IsActiveSubId(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2466,6 +2595,7 @@ func (p *SubProxy) GetActiveDataSubscriptionId(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2496,6 +2626,7 @@ func (p *SubProxy) CanDisablePhysicalSubscription(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2593,6 +2724,7 @@ func (p *SubProxy) SetDeviceToDeviceStatusSharing(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2644,6 +2776,7 @@ func (p *SubProxy) SetDeviceToDeviceStatusSharingContacts(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2704,6 +2837,7 @@ func (p *SubProxy) GetPhoneNumber(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2759,6 +2893,7 @@ func (p *SubProxy) GetPhoneNumberFromFirstAvailableSource(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -2875,12 +3010,13 @@ func (p *SubProxy) SetUsageSetting(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
 func (p *SubProxy) SetSubscriptionUserHandle(
 	ctx context.Context,
-	userHandle os.UserHandle,
+	userHandle types.UserHandle,
 	subId int32,
 ) (int32, error) {
 	var _result int32
@@ -2894,7 +3030,7 @@ func (p *SubProxy) SetSubscriptionUserHandle(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := userHandle.MarshalParcel(_data); _err != nil {
+		if _err := userHandle.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 		_data.WriteInt32(subId)
@@ -2904,7 +3040,7 @@ func (p *SubProxy) SetSubscriptionUserHandle(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := userHandle.MarshalParcel(_data); _err != nil {
+				if _err := userHandle.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
@@ -2932,14 +3068,15 @@ func (p *SubProxy) SetSubscriptionUserHandle(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
 func (p *SubProxy) GetSubscriptionUserHandle(
 	ctx context.Context,
 	subId int32,
-) (os.UserHandle, error) {
-	var _result os.UserHandle
+) (types.UserHandle, error) {
+	var _result types.UserHandle
 	_data := parcel.New()
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISub)
@@ -2983,6 +3120,7 @@ func (p *SubProxy) GetSubscriptionUserHandle(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -3029,13 +3167,14 @@ func (p *SubProxy) IsSubscriptionAssociatedWithCallingUser(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
 func (p *SubProxy) IsSubscriptionAssociatedWithUser(
 	ctx context.Context,
 	subscriptionId int32,
-	userHandle os.UserHandle,
+	userHandle types.UserHandle,
 ) (bool, error) {
 	var _result bool
 	_data := parcel.New()
@@ -3049,7 +3188,7 @@ func (p *SubProxy) IsSubscriptionAssociatedWithUser(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(subscriptionId)
 		_data.WriteInt32(1)
-		if _err := userHandle.MarshalParcel(_data); _err != nil {
+		if _err := userHandle.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -3060,7 +3199,7 @@ func (p *SubProxy) IsSubscriptionAssociatedWithUser(
 				_data.WriteInt32(subscriptionId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := userHandle.MarshalParcel(_data); _err != nil {
+				if _err := userHandle.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -3086,15 +3225,20 @@ func (p *SubProxy) IsSubscriptionAssociatedWithUser(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
 func (p *SubProxy) GetSubscriptionInfoListAssociatedWithUser(
 	ctx context.Context,
-	userHandle os.UserHandle,
+	userHandle types.UserHandle,
 ) ([]androidTelephony.SubscriptionInfo, error) {
 	var _result []androidTelephony.SubscriptionInfo
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorISub)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorISub, MethodISubGetSubscriptionInfoListAssociatedWithUser)
@@ -3103,7 +3247,7 @@ func (p *SubProxy) GetSubscriptionInfoListAssociatedWithUser(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := userHandle.MarshalParcel(_data); _err != nil {
+		if _err := userHandle.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -3112,7 +3256,7 @@ func (p *SubProxy) GetSubscriptionInfoListAssociatedWithUser(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := userHandle.MarshalParcel(_data); _err != nil {
+				if _err := userHandle.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -3129,6 +3273,11 @@ func (p *SubProxy) GetSubscriptionInfoListAssociatedWithUser(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -3156,6 +3305,7 @@ func (p *SubProxy) GetSubscriptionInfoListAssociatedWithUser(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -3278,8 +3428,18 @@ func (s *SubStub) OnTransaction(
 		}
 		_result, _err := s.Impl.GetAllSubInfoList(ctx)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
@@ -3289,11 +3449,12 @@ func (s *SubStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionISubGetActiveSubscriptionInfo:
 		_arg_subId, _err := _data.ReadInt32()
@@ -3308,15 +3469,26 @@ func (s *SubStub) OnTransaction(
 		}
 		_result, _err := s.Impl.GetActiveSubscriptionInfo(ctx, _arg_subId)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionISubGetActiveSubscriptionInfoForIccId:
 		_arg_iccId, _err := _data.ReadString16()
@@ -3331,15 +3503,26 @@ func (s *SubStub) OnTransaction(
 		}
 		_result, _err := s.Impl.GetActiveSubscriptionInfoForIccId(ctx, _arg_iccId)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionISubGetActiveSubscriptionInfoForSimSlotIndex:
 		_arg_slotIndex, _err := _data.ReadInt32()
@@ -3354,15 +3537,26 @@ func (s *SubStub) OnTransaction(
 		}
 		_result, _err := s.Impl.GetActiveSubscriptionInfoForSimSlotIndex(ctx, _arg_slotIndex)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionISubGetActiveSubscriptionInfoList:
 		if _, _err := _data.ReadString16(); _err != nil {
@@ -3377,8 +3571,18 @@ func (s *SubStub) OnTransaction(
 		}
 		_result, _err := s.Impl.GetActiveSubscriptionInfoList(ctx, _arg_isForAllProfiles)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
@@ -3388,11 +3592,12 @@ func (s *SubStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionISubGetActiveSubInfoCount:
 		if _, _err := _data.ReadString16(); _err != nil {
@@ -3433,8 +3638,18 @@ func (s *SubStub) OnTransaction(
 		}
 		_result, _err := s.Impl.GetAvailableSubscriptionInfoList(ctx)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
@@ -3444,11 +3659,12 @@ func (s *SubStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionISubGetAccessibleSubscriptionInfoList:
 		if _, _err := _data.ReadString16(); _err != nil {
@@ -3456,8 +3672,18 @@ func (s *SubStub) OnTransaction(
 		}
 		_result, _err := s.Impl.GetAccessibleSubscriptionInfoList(ctx)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
@@ -3467,11 +3693,12 @@ func (s *SubStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionISubRequestEmbeddedSubscriptionInfoListRefresh:
 		_arg_cardId, _err := _data.ReadInt32()
@@ -3652,7 +3879,7 @@ func (s *SubStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -3667,19 +3894,32 @@ func (s *SubStub) OnTransaction(
 		}
 		var _arg_callback ISetOpportunisticDataCallback
 		{
-			_callbackHandle, _err := _data.ReadStrongBinder()
+			_callbackBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_callback = NewSetOpportunisticDataCallbackProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _callbackHandle))
+			if _callbackBinder != nil {
+				_arg_callback = NewSetOpportunisticDataCallbackProxy(_callbackBinder)
+			}
 		}
 		_err = s.Impl.SetPreferredDataSubscriptionId(ctx, _arg_subId, _arg_needValidation, _arg_callback)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionISubGetPreferredDataSubscriptionId:
 		_result, _err := s.Impl.GetPreferredDataSubscriptionId(ctx)
@@ -3700,8 +3940,18 @@ func (s *SubStub) OnTransaction(
 		}
 		_result, _err := s.Impl.GetOpportunisticSubscriptions(ctx)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
@@ -3711,11 +3961,12 @@ func (s *SubStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionISubRemoveSubscriptionsFromGroup:
 		var _arg_subIdList []int32
@@ -3737,7 +3988,7 @@ func (s *SubStub) OnTransaction(
 				}
 			}
 		}
-		var _arg_groupUuid os.ParcelUuid
+		var _arg_groupUuid types.ParcelUuid
 		{
 			_nullInd, _err := _data.ReadInt32()
 			if _err != nil {
@@ -3780,7 +4031,7 @@ func (s *SubStub) OnTransaction(
 				}
 			}
 		}
-		var _arg_groupUuid os.ParcelUuid
+		var _arg_groupUuid types.ParcelUuid
 		{
 			_nullInd, _err := _data.ReadInt32()
 			if _err != nil {
@@ -3804,7 +4055,7 @@ func (s *SubStub) OnTransaction(
 		binder.WriteStatus(_reply, nil)
 		return _reply, nil
 	case TransactionISubGetSubscriptionsInGroup:
-		var _arg_groupUuid os.ParcelUuid
+		var _arg_groupUuid types.ParcelUuid
 		{
 			_nullInd, _err := _data.ReadInt32()
 			if _err != nil {
@@ -3824,8 +4075,18 @@ func (s *SubStub) OnTransaction(
 		}
 		_result, _err := s.Impl.GetSubscriptionsInGroup(ctx, _arg_groupUuid)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
@@ -3835,11 +4096,12 @@ func (s *SubStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionISubGetSlotIndex:
 		_arg_subId, _err := _data.ReadInt32()
@@ -4281,7 +4543,7 @@ func (s *SubStub) OnTransaction(
 		_reply.WriteInt32(_result)
 		return _reply, nil
 	case TransactionISubSetSubscriptionUserHandle:
-		var _arg_userHandle os.UserHandle
+		var _arg_userHandle types.UserHandle
 		{
 			_nullInd, _err := _data.ReadInt32()
 			if _err != nil {
@@ -4319,7 +4581,7 @@ func (s *SubStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -4342,7 +4604,7 @@ func (s *SubStub) OnTransaction(
 		if _err != nil {
 			return nil, _err
 		}
-		var _arg_userHandle os.UserHandle
+		var _arg_userHandle types.UserHandle
 		{
 			_nullInd, _err := _data.ReadInt32()
 			if _err != nil {
@@ -4364,7 +4626,7 @@ func (s *SubStub) OnTransaction(
 		_reply.WriteBool(_result)
 		return _reply, nil
 	case TransactionISubGetSubscriptionInfoListAssociatedWithUser:
-		var _arg_userHandle os.UserHandle
+		var _arg_userHandle types.UserHandle
 		{
 			_nullInd, _err := _data.ReadInt32()
 			if _err != nil {
@@ -4378,8 +4640,18 @@ func (s *SubStub) OnTransaction(
 		}
 		_result, _err := s.Impl.GetSubscriptionInfoListAssociatedWithUser(ctx, _arg_userHandle)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
@@ -4389,11 +4661,12 @@ func (s *SubStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
 		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionISubRestoreAllSimSpecificSettingsFromBackup:
 		var _arg_data []byte
@@ -4455,13 +4728,13 @@ type ISubServer interface {
 	SetDisplayNumber(ctx context.Context, number string, subId int32) (int32, error)
 	SetDataRoaming(ctx context.Context, roaming int32, subId int32) (int32, error)
 	SetOpportunistic(ctx context.Context, opportunistic bool, subId int32) (int32, error)
-	CreateSubscriptionGroup(ctx context.Context, subIdList []int32) (os.ParcelUuid, error)
+	CreateSubscriptionGroup(ctx context.Context, subIdList []int32) (types.ParcelUuid, error)
 	SetPreferredDataSubscriptionId(ctx context.Context, subId int32, needValidation bool, callback ISetOpportunisticDataCallback) error
 	GetPreferredDataSubscriptionId(ctx context.Context) (int32, error)
 	GetOpportunisticSubscriptions(ctx context.Context) ([]androidTelephony.SubscriptionInfo, error)
-	RemoveSubscriptionsFromGroup(ctx context.Context, subIdList []int32, groupUuid os.ParcelUuid) error
-	AddSubscriptionsIntoGroup(ctx context.Context, subIdList []int32, groupUuid os.ParcelUuid) error
-	GetSubscriptionsInGroup(ctx context.Context, groupUuid os.ParcelUuid) ([]androidTelephony.SubscriptionInfo, error)
+	RemoveSubscriptionsFromGroup(ctx context.Context, subIdList []int32, groupUuid types.ParcelUuid) error
+	AddSubscriptionsIntoGroup(ctx context.Context, subIdList []int32, groupUuid types.ParcelUuid) error
+	GetSubscriptionsInGroup(ctx context.Context, groupUuid types.ParcelUuid) ([]androidTelephony.SubscriptionInfo, error)
 	GetSlotIndex(ctx context.Context, subId int32) (int32, error)
 	GetSubId(ctx context.Context, slotIndex int32) (int32, error)
 	GetDefaultSubId(ctx context.Context) (int32, error)
@@ -4490,11 +4763,11 @@ type ISubServer interface {
 	GetPhoneNumberFromFirstAvailableSource(ctx context.Context, subId int32) (string, error)
 	SetPhoneNumber(ctx context.Context, subId int32, source int32, number string) error
 	SetUsageSetting(ctx context.Context, usageSetting int32, subId int32) (int32, error)
-	SetSubscriptionUserHandle(ctx context.Context, userHandle os.UserHandle, subId int32) (int32, error)
-	GetSubscriptionUserHandle(ctx context.Context, subId int32) (os.UserHandle, error)
+	SetSubscriptionUserHandle(ctx context.Context, userHandle types.UserHandle, subId int32) (int32, error)
+	GetSubscriptionUserHandle(ctx context.Context, subId int32) (types.UserHandle, error)
 	IsSubscriptionAssociatedWithCallingUser(ctx context.Context, subscriptionId int32) (bool, error)
-	IsSubscriptionAssociatedWithUser(ctx context.Context, subscriptionId int32, userHandle os.UserHandle) (bool, error)
-	GetSubscriptionInfoListAssociatedWithUser(ctx context.Context, userHandle os.UserHandle) ([]androidTelephony.SubscriptionInfo, error)
+	IsSubscriptionAssociatedWithUser(ctx context.Context, subscriptionId int32, userHandle types.UserHandle) (bool, error)
+	GetSubscriptionInfoListAssociatedWithUser(ctx context.Context, userHandle types.UserHandle) ([]androidTelephony.SubscriptionInfo, error)
 	RestoreAllSimSpecificSettingsFromBackup(ctx context.Context, data []byte) error
 	SetTransferStatus(ctx context.Context, subId int32, status int32) error
 }
@@ -4636,7 +4909,7 @@ func (w *subStubWrapper) SetOpportunistic(
 func (w *subStubWrapper) CreateSubscriptionGroup(
 	ctx context.Context,
 	subIdList []int32,
-) (os.ParcelUuid, error) {
+) (types.ParcelUuid, error) {
 	return w.impl.CreateSubscriptionGroup(ctx, subIdList)
 }
 
@@ -4664,7 +4937,7 @@ func (w *subStubWrapper) GetOpportunisticSubscriptions(
 func (w *subStubWrapper) RemoveSubscriptionsFromGroup(
 	ctx context.Context,
 	subIdList []int32,
-	groupUuid os.ParcelUuid,
+	groupUuid types.ParcelUuid,
 ) error {
 	return w.impl.RemoveSubscriptionsFromGroup(ctx, subIdList, groupUuid)
 }
@@ -4672,14 +4945,14 @@ func (w *subStubWrapper) RemoveSubscriptionsFromGroup(
 func (w *subStubWrapper) AddSubscriptionsIntoGroup(
 	ctx context.Context,
 	subIdList []int32,
-	groupUuid os.ParcelUuid,
+	groupUuid types.ParcelUuid,
 ) error {
 	return w.impl.AddSubscriptionsIntoGroup(ctx, subIdList, groupUuid)
 }
 
 func (w *subStubWrapper) GetSubscriptionsInGroup(
 	ctx context.Context,
-	groupUuid os.ParcelUuid,
+	groupUuid types.ParcelUuid,
 ) ([]androidTelephony.SubscriptionInfo, error) {
 	return w.impl.GetSubscriptionsInGroup(ctx, groupUuid)
 }
@@ -4883,7 +5156,7 @@ func (w *subStubWrapper) SetUsageSetting(
 
 func (w *subStubWrapper) SetSubscriptionUserHandle(
 	ctx context.Context,
-	userHandle os.UserHandle,
+	userHandle types.UserHandle,
 	subId int32,
 ) (int32, error) {
 	return w.impl.SetSubscriptionUserHandle(ctx, userHandle, subId)
@@ -4892,7 +5165,7 @@ func (w *subStubWrapper) SetSubscriptionUserHandle(
 func (w *subStubWrapper) GetSubscriptionUserHandle(
 	ctx context.Context,
 	subId int32,
-) (os.UserHandle, error) {
+) (types.UserHandle, error) {
 	return w.impl.GetSubscriptionUserHandle(ctx, subId)
 }
 
@@ -4906,14 +5179,14 @@ func (w *subStubWrapper) IsSubscriptionAssociatedWithCallingUser(
 func (w *subStubWrapper) IsSubscriptionAssociatedWithUser(
 	ctx context.Context,
 	subscriptionId int32,
-	userHandle os.UserHandle,
+	userHandle types.UserHandle,
 ) (bool, error) {
 	return w.impl.IsSubscriptionAssociatedWithUser(ctx, subscriptionId, userHandle)
 }
 
 func (w *subStubWrapper) GetSubscriptionInfoListAssociatedWithUser(
 	ctx context.Context,
-	userHandle os.UserHandle,
+	userHandle types.UserHandle,
 ) ([]androidTelephony.SubscriptionInfo, error) {
 	return w.impl.GetSubscriptionInfoListAssociatedWithUser(ctx, userHandle)
 }

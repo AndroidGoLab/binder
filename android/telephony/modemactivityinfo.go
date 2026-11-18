@@ -1,6 +1,7 @@
 package telephony
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,6 +16,7 @@ type ModemActivityInfo struct {
 var _ parcel.Parcelable = (*ModemActivityInfo)(nil)
 
 func (s *ModemActivityInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	p.WriteInt64(s.Timestamp)

@@ -1,6 +1,7 @@
 package gnss
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -18,12 +19,13 @@ type IGnssAntennaInfoCallbackGnssAntennaInfo struct {
 var _ parcel.Parcelable = (*IGnssAntennaInfoCallbackGnssAntennaInfo)(nil)
 
 func (s *IGnssAntennaInfoCallbackGnssAntennaInfo) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt64(s.CarrierFrequencyHz)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.PhaseCenterOffsetCoordinateMillimeters.MarshalParcel(p); _err != nil {
+	if _err := s.PhaseCenterOffsetCoordinateMillimeters.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	if s.PhaseCenterVariationCorrectionMillimeters == nil {
@@ -32,7 +34,7 @@ func (s *IGnssAntennaInfoCallbackGnssAntennaInfo) MarshalParcel(
 		p.WriteInt32(int32(len(s.PhaseCenterVariationCorrectionMillimeters)))
 		for _, _item := range s.PhaseCenterVariationCorrectionMillimeters {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}
@@ -43,7 +45,7 @@ func (s *IGnssAntennaInfoCallbackGnssAntennaInfo) MarshalParcel(
 		p.WriteInt32(int32(len(s.PhaseCenterVariationCorrectionUncertaintyMillimeters)))
 		for _, _item := range s.PhaseCenterVariationCorrectionUncertaintyMillimeters {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}
@@ -54,7 +56,7 @@ func (s *IGnssAntennaInfoCallbackGnssAntennaInfo) MarshalParcel(
 		p.WriteInt32(int32(len(s.SignalGainCorrectionDbi)))
 		for _, _item := range s.SignalGainCorrectionDbi {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}
@@ -65,7 +67,7 @@ func (s *IGnssAntennaInfoCallbackGnssAntennaInfo) MarshalParcel(
 		p.WriteInt32(int32(len(s.SignalGainCorrectionUncertaintyDbi)))
 		for _, _item := range s.SignalGainCorrectionUncertaintyDbi {
 			p.WriteInt32(1)
-			if _err := _item.MarshalParcel(p); _err != nil {
+			if _err := _item.MarshalParcel(ctx, p); _err != nil {
 				return _err
 			}
 		}

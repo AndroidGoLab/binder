@@ -106,6 +106,7 @@ func (p *SystemConfigProxy) GetDisabledUntilUsedPreinstalledCarrierApps(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -152,6 +153,7 @@ func (p *SystemConfigProxy) GetDisabledUntilUsedPreinstalledCarrierAssociatedApp
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -198,6 +200,7 @@ func (p *SystemConfigProxy) GetDisabledUntilUsedPreinstalledCarrierAssociatedApp
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -257,6 +260,7 @@ func (p *SystemConfigProxy) GetSystemPermissionUids(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -321,6 +325,7 @@ func (p *SystemConfigProxy) GetEnabledComponentOverrides(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -369,6 +374,7 @@ func (p *SystemConfigProxy) GetDefaultVrComponents(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -412,6 +418,7 @@ func (p *SystemConfigProxy) GetPreventUserDisablePackages(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -460,6 +467,7 @@ func (p *SystemConfigProxy) GetEnhancedConfirmationTrustedPackages(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -508,6 +516,7 @@ func (p *SystemConfigProxy) GetEnhancedConfirmationTrustedInstallers(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -626,7 +635,7 @@ func (s *SystemConfigStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -646,7 +655,7 @@ func (s *SystemConfigStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -683,7 +692,7 @@ func (s *SystemConfigStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}
@@ -703,7 +712,7 @@ func (s *SystemConfigStub) OnTransaction(
 			_reply.WriteInt32(int32(len(_result)))
 			for _, _item := range _result {
 				_reply.WriteInt32(1)
-				if _err := _item.MarshalParcel(_reply); _err != nil {
+				if _err := _item.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}

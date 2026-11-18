@@ -1,6 +1,7 @@
 package weaver
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -15,6 +16,7 @@ type WeaverConfig struct {
 var _ parcel.Parcelable = (*WeaverConfig)(nil)
 
 func (s *WeaverConfig) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

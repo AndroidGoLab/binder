@@ -3,8 +3,8 @@ package internal
 import (
 	"context"
 	"fmt"
-	app "github.com/AndroidGoLab/binder/android/app"
-	os "github.com/AndroidGoLab/binder/android/os"
+	types "github.com/AndroidGoLab/binder/android/app/types"
+	osTypes "github.com/AndroidGoLab/binder/android/os/types"
 	ims "github.com/AndroidGoLab/binder/android/telephony/ims"
 	"github.com/AndroidGoLab/binder/binder"
 	"github.com/AndroidGoLab/binder/parcel"
@@ -56,7 +56,7 @@ const (
 
 type IImsMMTelFeature interface {
 	AsBinder() binder.IBinder
-	StartSession(ctx context.Context, incomingCallIntent app.PendingIntent, listener IImsRegistrationListener) (int32, error)
+	StartSession(ctx context.Context, incomingCallIntent types.PendingIntent, listener IImsRegistrationListener) (int32, error)
 	EndSession(ctx context.Context, sessionId int32) error
 	IsConnected(ctx context.Context, callSessionType int32, callType int32) (bool, error)
 	IsOpened(ctx context.Context) (bool, error)
@@ -71,7 +71,7 @@ type IImsMMTelFeature interface {
 	TurnOnIms(ctx context.Context) error
 	TurnOffIms(ctx context.Context) error
 	GetEcbmInterface(ctx context.Context) (IImsEcbm, error)
-	SetUiTTYMode(ctx context.Context, uiTtyMode int32, onComplete os.Message) error
+	SetUiTTYMode(ctx context.Context, uiTtyMode int32, onComplete osTypes.Message) error
 	GetMultiEndpointInterface(ctx context.Context) (IImsMultiEndpoint, error)
 }
 
@@ -93,11 +93,15 @@ var _ IImsMMTelFeature = (*ImsMMTelFeatureProxy)(nil)
 
 func (p *ImsMMTelFeatureProxy) StartSession(
 	ctx context.Context,
-	incomingCallIntent app.PendingIntent,
+	incomingCallIntent types.PendingIntent,
 	listener IImsRegistrationListener,
 ) (int32, error) {
 	var _result int32
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImsMMTelFeature)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsMMTelFeature, MethodIImsMMTelFeatureStartSession)
@@ -107,21 +111,25 @@ func (p *ImsMMTelFeatureProxy) StartSession(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := incomingCallIntent.MarshalParcel(_data); _err != nil {
+		if _err := incomingCallIntent.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _result, _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := incomingCallIntent.MarshalParcel(_data); _err != nil {
+				if _err := incomingCallIntent.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _result, _err
+				}
 			}
 		}
 	}
@@ -136,6 +144,11 @@ func (p *ImsMMTelFeatureProxy) StartSession(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
@@ -145,6 +158,7 @@ func (p *ImsMMTelFeatureProxy) StartSession(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -237,6 +251,7 @@ func (p *ImsMMTelFeatureProxy) IsConnected(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -267,6 +282,7 @@ func (p *ImsMMTelFeatureProxy) IsOpened(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -297,6 +313,7 @@ func (p *ImsMMTelFeatureProxy) GetFeatureStatus(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -305,6 +322,10 @@ func (p *ImsMMTelFeatureProxy) AddRegistrationListener(
 	listener IImsRegistrationListener,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImsMMTelFeature)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsMMTelFeature, MethodIImsMMTelFeatureAddRegistrationListener)
@@ -312,13 +333,17 @@ func (p *ImsMMTelFeatureProxy) AddRegistrationListener(
 		"Lcom/android/ims/internal/IImsRegistrationListener;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -333,6 +358,11 @@ func (p *ImsMMTelFeatureProxy) AddRegistrationListener(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -346,6 +376,10 @@ func (p *ImsMMTelFeatureProxy) RemoveRegistrationListener(
 	listener IImsRegistrationListener,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImsMMTelFeature)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsMMTelFeature, MethodIImsMMTelFeatureRemoveRegistrationListener)
@@ -353,13 +387,17 @@ func (p *ImsMMTelFeatureProxy) RemoveRegistrationListener(
 		"Lcom/android/ims/internal/IImsRegistrationListener;",
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
-		binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+			return _err
+		}
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
 		for _, _pi := range _paramMap {
 			switch _pi {
 			case 0:
-				binder.WriteBinderToParcel(ctx, _data, listener.AsBinder(), p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, binder.InterfaceBinder(listener), p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			}
 		}
 	}
@@ -374,6 +412,11 @@ func (p *ImsMMTelFeatureProxy) RemoveRegistrationListener(
 		return _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _err
@@ -440,6 +483,7 @@ func (p *ImsMMTelFeatureProxy) CreateCallProfile(
 			return _result, _err
 		}
 	}
+
 	return _result, nil
 }
 
@@ -450,6 +494,10 @@ func (p *ImsMMTelFeatureProxy) CreateCallSession(
 ) (IImsCallSession, error) {
 	var _result IImsCallSession
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImsMMTelFeature)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsMMTelFeature, MethodIImsMMTelFeatureCreateCallSession)
@@ -460,7 +508,7 @@ func (p *ImsMMTelFeatureProxy) CreateCallSession(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(sessionId)
 		_data.WriteInt32(1)
-		if _err := profile.MarshalParcel(_data); _err != nil {
+		if _err := profile.MarshalParcel(ctx, _data); _err != nil {
 			return _result, _err
 		}
 	} else {
@@ -471,7 +519,7 @@ func (p *ImsMMTelFeatureProxy) CreateCallSession(
 				_data.WriteInt32(sessionId)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := profile.MarshalParcel(_data); _err != nil {
+				if _err := profile.MarshalParcel(ctx, _data); _err != nil {
 					return _result, _err
 				}
 			}
@@ -488,16 +536,24 @@ func (p *ImsMMTelFeatureProxy) CreateCallSession(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
 
-	_handle, _err := _reply.ReadStrongBinder()
+	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
 		return _result, _err
 	}
-	_result = NewImsCallSessionProxy(binder.NewProxyBinder(p.Remote.Transport(), p.Remote.Identity(), _handle))
+	if _binder != nil {
+		_result = NewImsCallSessionProxy(_binder)
+	}
+
 	return _result, nil
 }
 
@@ -508,6 +564,10 @@ func (p *ImsMMTelFeatureProxy) GetPendingCallSession(
 ) (IImsCallSession, error) {
 	var _result IImsCallSession
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImsMMTelFeature)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIImsMMTelFeature, MethodIImsMMTelFeatureGetPendingCallSession)
@@ -540,16 +600,24 @@ func (p *ImsMMTelFeatureProxy) GetPendingCallSession(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
 
-	_handle, _err := _reply.ReadStrongBinder()
+	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
 		return _result, _err
 	}
-	_result = NewImsCallSessionProxy(binder.NewProxyBinder(p.Remote.Transport(), p.Remote.Identity(), _handle))
+	if _binder != nil {
+		_result = NewImsCallSessionProxy(_binder)
+	}
+
 	return _result, nil
 }
 
@@ -558,6 +626,10 @@ func (p *ImsMMTelFeatureProxy) GetUtInterface(
 ) (IImsUt, error) {
 	var _result IImsUt
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImsMMTelFeature)
 
@@ -571,16 +643,24 @@ func (p *ImsMMTelFeatureProxy) GetUtInterface(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
 
-	_handle, _err := _reply.ReadStrongBinder()
+	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
 		return _result, _err
 	}
-	_result = NewImsUtProxy(binder.NewProxyBinder(p.Remote.Transport(), p.Remote.Identity(), _handle))
+	if _binder != nil {
+		_result = NewImsUtProxy(_binder)
+	}
+
 	return _result, nil
 }
 
@@ -589,6 +669,10 @@ func (p *ImsMMTelFeatureProxy) GetConfigInterface(
 ) (IImsConfig, error) {
 	var _result IImsConfig
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImsMMTelFeature)
 
@@ -602,16 +686,24 @@ func (p *ImsMMTelFeatureProxy) GetConfigInterface(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
 
-	_handle, _err := _reply.ReadStrongBinder()
+	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
 		return _result, _err
 	}
-	_result = NewImsConfigProxy(binder.NewProxyBinder(p.Remote.Transport(), p.Remote.Identity(), _handle))
+	if _binder != nil {
+		_result = NewImsConfigProxy(_binder)
+	}
+
 	return _result, nil
 }
 
@@ -670,6 +762,10 @@ func (p *ImsMMTelFeatureProxy) GetEcbmInterface(
 ) (IImsEcbm, error) {
 	var _result IImsEcbm
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImsMMTelFeature)
 
@@ -683,23 +779,31 @@ func (p *ImsMMTelFeatureProxy) GetEcbmInterface(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
 
-	_handle, _err := _reply.ReadStrongBinder()
+	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
 		return _result, _err
 	}
-	_result = NewImsEcbmProxy(binder.NewProxyBinder(p.Remote.Transport(), p.Remote.Identity(), _handle))
+	if _binder != nil {
+		_result = NewImsEcbmProxy(_binder)
+	}
+
 	return _result, nil
 }
 
 func (p *ImsMMTelFeatureProxy) SetUiTTYMode(
 	ctx context.Context,
 	uiTtyMode int32,
-	onComplete os.Message,
+	onComplete osTypes.Message,
 ) error {
 	_data := parcel.New()
 	defer _data.Recycle()
@@ -712,7 +816,7 @@ func (p *ImsMMTelFeatureProxy) SetUiTTYMode(
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(uiTtyMode)
 		_data.WriteInt32(1)
-		if _err := onComplete.MarshalParcel(_data); _err != nil {
+		if _err := onComplete.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
 	} else {
@@ -723,7 +827,7 @@ func (p *ImsMMTelFeatureProxy) SetUiTTYMode(
 				_data.WriteInt32(uiTtyMode)
 			case 1:
 				_data.WriteInt32(1)
-				if _err := onComplete.MarshalParcel(_data); _err != nil {
+				if _err := onComplete.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			}
@@ -753,6 +857,10 @@ func (p *ImsMMTelFeatureProxy) GetMultiEndpointInterface(
 ) (IImsMultiEndpoint, error) {
 	var _result IImsMultiEndpoint
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIImsMMTelFeature)
 
@@ -766,16 +874,24 @@ func (p *ImsMMTelFeatureProxy) GetMultiEndpointInterface(
 		return _result, _err
 	}
 	defer _reply.Recycle()
+	_reply.SetTargetAPILevel(_data.TargetAPILevel())
+	if _reply.DisplayInfoWireProfile() == parcel.DisplayInfoWireProfileUnknown {
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+	}
+	_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 
 	if _err = binder.ReadStatus(_reply); _err != nil {
 		return _result, _err
 	}
 
-	_handle, _err := _reply.ReadStrongBinder()
+	_binder, _err := binder.ReadBinderFromParcel(_reply, p.Remote.Transport(), p.Remote.Identity())
 	if _err != nil {
 		return _result, _err
 	}
-	_result = NewImsMultiEndpointProxy(binder.NewProxyBinder(p.Remote.Transport(), p.Remote.Identity(), _handle))
+	if _binder != nil {
+		_result = NewImsMultiEndpointProxy(_binder)
+	}
+
 	return _result, nil
 }
 
@@ -803,7 +919,7 @@ func (s *ImsMMTelFeatureStub) OnTransaction(
 
 	switch code {
 	case TransactionIImsMMTelFeatureStartSession:
-		var _arg_incomingCallIntent app.PendingIntent
+		var _arg_incomingCallIntent types.PendingIntent
 		{
 			_nullInd, _err := _data.ReadInt32()
 			if _err != nil {
@@ -817,20 +933,33 @@ func (s *ImsMMTelFeatureStub) OnTransaction(
 		}
 		var _arg_listener IImsRegistrationListener
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = NewImsRegistrationListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = NewImsRegistrationListenerProxy(_listenerBinder)
+			}
 		}
 		_result, _err := s.Impl.StartSession(ctx, _arg_incomingCallIntent, _arg_listener)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(_result)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIImsMMTelFeatureEndSession:
 		_arg_sessionId, _err := _data.ReadInt32()
@@ -886,36 +1015,62 @@ func (s *ImsMMTelFeatureStub) OnTransaction(
 	case TransactionIImsMMTelFeatureAddRegistrationListener:
 		var _arg_listener IImsRegistrationListener
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = NewImsRegistrationListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = NewImsRegistrationListenerProxy(_listenerBinder)
+			}
 		}
 		_err := s.Impl.AddRegistrationListener(ctx, _arg_listener)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIImsMMTelFeatureRemoveRegistrationListener:
 		var _arg_listener IImsRegistrationListener
 		{
-			_listenerHandle, _err := _data.ReadStrongBinder()
+			_listenerBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_listener = NewImsRegistrationListenerProxy(binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _listenerHandle))
+			if _listenerBinder != nil {
+				_arg_listener = NewImsRegistrationListenerProxy(_listenerBinder)
+			}
 		}
 		_err := s.Impl.RemoveRegistrationListener(ctx, _arg_listener)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIImsMMTelFeatureCreateCallProfile:
 		_arg_sessionId, _err := _data.ReadInt32()
@@ -938,7 +1093,7 @@ func (s *ImsMMTelFeatureStub) OnTransaction(
 		}
 		binder.WriteStatus(_reply, nil)
 		_reply.WriteInt32(1)
-		if _err := _result.MarshalParcel(_reply); _err != nil {
+		if _err := _result.MarshalParcel(ctx, _reply); _err != nil {
 			return nil, _err
 		}
 		return _reply, nil
@@ -961,12 +1116,25 @@ func (s *ImsMMTelFeatureStub) OnTransaction(
 		}
 		_result, _err := s.Impl.CreateCallSession(ctx, _arg_sessionId, _arg_profile)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		binder.WriteBinderToParcel(ctx, _reply, _result.AsBinder(), s.Transport)
+		if _err := binder.WriteBinderToParcel(ctx, _reply, binder.InterfaceBinder(_result), s.Transport); _err != nil {
+			return nil, _err
+		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIImsMMTelFeatureGetPendingCallSession:
 		_arg_sessionId, _err := _data.ReadInt32()
@@ -979,32 +1147,71 @@ func (s *ImsMMTelFeatureStub) OnTransaction(
 		}
 		_result, _err := s.Impl.GetPendingCallSession(ctx, _arg_sessionId, _arg_callId)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		binder.WriteBinderToParcel(ctx, _reply, _result.AsBinder(), s.Transport)
+		if _err := binder.WriteBinderToParcel(ctx, _reply, binder.InterfaceBinder(_result), s.Transport); _err != nil {
+			return nil, _err
+		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIImsMMTelFeatureGetUtInterface:
 		_result, _err := s.Impl.GetUtInterface(ctx)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		binder.WriteBinderToParcel(ctx, _reply, _result.AsBinder(), s.Transport)
+		if _err := binder.WriteBinderToParcel(ctx, _reply, binder.InterfaceBinder(_result), s.Transport); _err != nil {
+			return nil, _err
+		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIImsMMTelFeatureGetConfigInterface:
 		_result, _err := s.Impl.GetConfigInterface(ctx)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		binder.WriteBinderToParcel(ctx, _reply, _result.AsBinder(), s.Transport)
+		if _err := binder.WriteBinderToParcel(ctx, _reply, binder.InterfaceBinder(_result), s.Transport); _err != nil {
+			return nil, _err
+		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIImsMMTelFeatureTurnOnIms:
 		_err := s.Impl.TurnOnIms(ctx)
@@ -1027,19 +1234,32 @@ func (s *ImsMMTelFeatureStub) OnTransaction(
 	case TransactionIImsMMTelFeatureGetEcbmInterface:
 		_result, _err := s.Impl.GetEcbmInterface(ctx)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		binder.WriteBinderToParcel(ctx, _reply, _result.AsBinder(), s.Transport)
+		if _err := binder.WriteBinderToParcel(ctx, _reply, binder.InterfaceBinder(_result), s.Transport); _err != nil {
+			return nil, _err
+		}
+		_replyOwned = false
 		return _reply, nil
 	case TransactionIImsMMTelFeatureSetUiTTYMode:
 		_arg_uiTtyMode, _err := _data.ReadInt32()
 		if _err != nil {
 			return nil, _err
 		}
-		var _arg_onComplete os.Message
+		var _arg_onComplete osTypes.Message
 		{
 			_nullInd, _err := _data.ReadInt32()
 			if _err != nil {
@@ -1062,12 +1282,25 @@ func (s *ImsMMTelFeatureStub) OnTransaction(
 	case TransactionIImsMMTelFeatureGetMultiEndpointInterface:
 		_result, _err := s.Impl.GetMultiEndpointInterface(ctx)
 		_reply := parcel.New()
+		_replyOwned := true
+		defer func() {
+			if _replyOwned {
+				_ = _reply.Recycle()
+			}
+		}()
+		_reply.SetTargetAPILevel(_data.TargetAPILevel())
+		_reply.SetDisplayInfoWireProfile(_data.DisplayInfoWireProfile())
+		_reply.SetBinderSerializationContext(_data.BinderSerializationContext())
 		if _err != nil {
 			binder.WriteStatus(_reply, _err)
+			_replyOwned = false
 			return _reply, nil
 		}
 		binder.WriteStatus(_reply, nil)
-		binder.WriteBinderToParcel(ctx, _reply, _result.AsBinder(), s.Transport)
+		if _err := binder.WriteBinderToParcel(ctx, _reply, binder.InterfaceBinder(_result), s.Transport); _err != nil {
+			return nil, _err
+		}
+		_replyOwned = false
 		return _reply, nil
 	default:
 		return nil, fmt.Errorf("unknown transaction code %d", code)
@@ -1078,7 +1311,7 @@ func (s *ImsMMTelFeatureStub) OnTransaction(
 // provide to NewImsMMTelFeatureStub. It contains only the business methods,
 // without AsBinder (which is provided by the stub itself).
 type IImsMMTelFeatureServer interface {
-	StartSession(ctx context.Context, incomingCallIntent app.PendingIntent, listener IImsRegistrationListener) (int32, error)
+	StartSession(ctx context.Context, incomingCallIntent types.PendingIntent, listener IImsRegistrationListener) (int32, error)
 	EndSession(ctx context.Context, sessionId int32) error
 	IsConnected(ctx context.Context, callSessionType int32, callType int32) (bool, error)
 	IsOpened(ctx context.Context) (bool, error)
@@ -1093,7 +1326,7 @@ type IImsMMTelFeatureServer interface {
 	TurnOnIms(ctx context.Context) error
 	TurnOffIms(ctx context.Context) error
 	GetEcbmInterface(ctx context.Context) (IImsEcbm, error)
-	SetUiTTYMode(ctx context.Context, uiTtyMode int32, onComplete os.Message) error
+	SetUiTTYMode(ctx context.Context, uiTtyMode int32, onComplete osTypes.Message) error
 	GetMultiEndpointInterface(ctx context.Context) (IImsMultiEndpoint, error)
 }
 
@@ -1108,7 +1341,7 @@ func (w *imsMMTelFeatureStubWrapper) AsBinder() binder.IBinder {
 
 func (w *imsMMTelFeatureStubWrapper) StartSession(
 	ctx context.Context,
-	incomingCallIntent app.PendingIntent,
+	incomingCallIntent types.PendingIntent,
 	listener IImsRegistrationListener,
 ) (int32, error) {
 	return w.impl.StartSession(ctx, incomingCallIntent, listener)
@@ -1213,7 +1446,7 @@ func (w *imsMMTelFeatureStubWrapper) GetEcbmInterface(
 func (w *imsMMTelFeatureStubWrapper) SetUiTTYMode(
 	ctx context.Context,
 	uiTtyMode int32,
-	onComplete os.Message,
+	onComplete osTypes.Message,
 ) error {
 	return w.impl.SetUiTTYMode(ctx, uiTtyMode, onComplete)
 }

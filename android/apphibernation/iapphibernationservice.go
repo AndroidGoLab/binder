@@ -106,6 +106,7 @@ func (p *AppHibernationServiceProxy) IsHibernatingForUser(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -203,6 +204,7 @@ func (p *AppHibernationServiceProxy) IsHibernatingGlobally(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -308,6 +310,7 @@ func (p *AppHibernationServiceProxy) GetHibernatingPackagesForUser(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -392,6 +395,7 @@ func (p *AppHibernationServiceProxy) GetHibernationStatsForUser(
 			}
 		}
 	}
+
 	return _result, nil
 }
 
@@ -422,6 +426,7 @@ func (p *AppHibernationServiceProxy) IsOatArtifactDeletionEnabled(
 	if _err != nil {
 		return _result, _err
 	}
+
 	return _result, nil
 }
 
@@ -573,7 +578,7 @@ func (s *AppHibernationServiceStub) OnTransaction(
 			for _k, _v := range _result {
 				_reply.WriteString16(_k)
 				_reply.WriteInt32(1)
-				if _err := _v.MarshalParcel(_reply); _err != nil {
+				if _err := _v.MarshalParcel(ctx, _reply); _err != nil {
 					return nil, _err
 				}
 			}

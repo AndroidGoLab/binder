@@ -1,6 +1,7 @@
 package voice
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -24,11 +25,12 @@ const (
 var _ parcel.Parcelable = (*CdmaRedirectingNumberInfoRecord)(nil)
 
 func (s *CdmaRedirectingNumberInfoRecord) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)
 	p.WriteInt32(1) // non-null indicator
-	if _err := s.RedirectingNumber.MarshalParcel(p); _err != nil {
+	if _err := s.RedirectingNumber.MarshalParcel(ctx, p); _err != nil {
 		return _err
 	}
 	p.WriteInt32(s.RedirectingReason)

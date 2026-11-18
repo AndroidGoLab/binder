@@ -1466,11 +1466,8 @@ func newCmdAndroidHardwareRadioSimIRadioSim_SetAllowedCarriers() *cobra.Command 
 				}
 			}
 			flagCarriers.AllowedCarriersPrioritized, _ = cmd.Flags().GetBool("carriers-allowed-carriers-prioritized")
-			if _carriers_status, _ := cmd.Flags().GetString("carriers-status"); _carriers_status != "" {
-				if _err := json.Unmarshal([]byte(_carriers_status), &flagCarriers.Status); _err != nil {
-					return fmt.Errorf("invalid JSON for carriers-status: %w", _err)
-				}
-			}
+			_carriers_status, _ := cmd.Flags().GetInt32("carriers-status")
+			flagCarriers.Status = sim.CarrierRestrictionsCarrierRestrictionStatus(_carriers_status)
 			if _carriers_allowed_carrier_info_list, _ := cmd.Flags().GetString("carriers-allowed-carrier-info-list"); _carriers_allowed_carrier_info_list != "" {
 				if _err := json.Unmarshal([]byte(_carriers_allowed_carrier_info_list), &flagCarriers.AllowedCarrierInfoList); _err != nil {
 					return fmt.Errorf("invalid JSON for carriers-allowed-carrier-info-list: %w", _err)
@@ -1506,7 +1503,7 @@ func newCmdAndroidHardwareRadioSimIRadioSim_SetAllowedCarriers() *cobra.Command 
 	cmd.Flags().String("carriers-allowed-carriers", "", "carriers.AllowedCarriers (JSON)")
 	cmd.Flags().String("carriers-excluded-carriers", "", "carriers.ExcludedCarriers (JSON)")
 	cmd.Flags().Bool("carriers-allowed-carriers-prioritized", false, "carriers.AllowedCarriersPrioritized (bool)")
-	cmd.Flags().String("carriers-status", "", "carriers.Status (JSON)")
+	cmd.Flags().Int32("carriers-status", 0, "carriers.Status (enum)")
 	cmd.Flags().String("carriers-allowed-carrier-info-list", "", "carriers.AllowedCarrierInfoList (JSON)")
 	cmd.Flags().String("carriers-excluded-carrier-info-list", "", "carriers.ExcludedCarrierInfoList (JSON)")
 	cmd.Flags().Int32("multiSimPolicy", 0, "multiSimPolicy (SimLockMultiSimPolicy enum)")
@@ -3391,11 +3388,8 @@ func newCmdAndroidHardwareRadioSimIRadioSimResponse_GetAllowedCarriersResponse()
 				}
 			}
 			flagCarriers.AllowedCarriersPrioritized, _ = cmd.Flags().GetBool("carriers-allowed-carriers-prioritized")
-			if _carriers_status, _ := cmd.Flags().GetString("carriers-status"); _carriers_status != "" {
-				if _err := json.Unmarshal([]byte(_carriers_status), &flagCarriers.Status); _err != nil {
-					return fmt.Errorf("invalid JSON for carriers-status: %w", _err)
-				}
-			}
+			_carriers_status, _ := cmd.Flags().GetInt32("carriers-status")
+			flagCarriers.Status = sim.CarrierRestrictionsCarrierRestrictionStatus(_carriers_status)
 			if _carriers_allowed_carrier_info_list, _ := cmd.Flags().GetString("carriers-allowed-carrier-info-list"); _carriers_allowed_carrier_info_list != "" {
 				if _err := json.Unmarshal([]byte(_carriers_allowed_carrier_info_list), &flagCarriers.AllowedCarrierInfoList); _err != nil {
 					return fmt.Errorf("invalid JSON for carriers-allowed-carrier-info-list: %w", _err)
@@ -3432,7 +3426,7 @@ func newCmdAndroidHardwareRadioSimIRadioSimResponse_GetAllowedCarriersResponse()
 	cmd.Flags().String("carriers-allowed-carriers", "", "carriers.AllowedCarriers (JSON)")
 	cmd.Flags().String("carriers-excluded-carriers", "", "carriers.ExcludedCarriers (JSON)")
 	cmd.Flags().Bool("carriers-allowed-carriers-prioritized", false, "carriers.AllowedCarriersPrioritized (bool)")
-	cmd.Flags().String("carriers-status", "", "carriers.Status (JSON)")
+	cmd.Flags().Int32("carriers-status", 0, "carriers.Status (enum)")
 	cmd.Flags().String("carriers-allowed-carrier-info-list", "", "carriers.AllowedCarrierInfoList (JSON)")
 	cmd.Flags().String("carriers-excluded-carrier-info-list", "", "carriers.ExcludedCarrierInfoList (JSON)")
 	cmd.Flags().Int32("multiSimPolicy", 0, "multiSimPolicy (SimLockMultiSimPolicy enum)")
@@ -3444,7 +3438,7 @@ func newCmdAndroidHardwareRadioSimIRadioSimResponse_GetAllowedCarriersResponse()
 func newCmdAndroidHardwareRadioSimIRadioSimResponse_GetCdmaSubscriptionResponse() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "get-cdma-subscription-response",
-		Short: "Call GetCdmaSubscriptionResponse(info RadioResponseInfo, mdn string, hSid string, hNid string, min string, prl string)",
+		Short: "Call GetCdmaSubscriptionResponse(info RadioResponseInfo, mdn string, hSid string, hNid string, min_ string, prl string)",
 		RunE: func(cmd *cobra.Command, args []string) error {
 			ctx := context.Background()
 
@@ -3489,9 +3483,9 @@ func newCmdAndroidHardwareRadioSimIRadioSimResponse_GetCdmaSubscriptionResponse(
 				return fmt.Errorf("reading flag hNid: %w", err)
 			}
 
-			flagMin, err := cmd.Flags().GetString("min")
+			flagMin_, err := cmd.Flags().GetString("min_")
 			if err != nil {
-				return fmt.Errorf("reading flag min: %w", err)
+				return fmt.Errorf("reading flag min_: %w", err)
 			}
 
 			flagPrl, err := cmd.Flags().GetString("prl")
@@ -3499,7 +3493,7 @@ func newCmdAndroidHardwareRadioSimIRadioSimResponse_GetCdmaSubscriptionResponse(
 				return fmt.Errorf("reading flag prl: %w", err)
 			}
 
-			err = svcProxy.GetCdmaSubscriptionResponse(ctx, flagInfo, flagMdn, flagHSid, flagHNid, flagMin, flagPrl)
+			err = svcProxy.GetCdmaSubscriptionResponse(ctx, flagInfo, flagMdn, flagHSid, flagHNid, flagMin_, flagPrl)
 			if err != nil {
 				return err
 			}
@@ -3521,8 +3515,8 @@ func newCmdAndroidHardwareRadioSimIRadioSimResponse_GetCdmaSubscriptionResponse(
 	_ = cmd.MarkFlagRequired("hSid")
 	cmd.Flags().String("hNid", "", "hNid (string)")
 	_ = cmd.MarkFlagRequired("hNid")
-	cmd.Flags().String("min", "", "min (string)")
-	_ = cmd.MarkFlagRequired("min")
+	cmd.Flags().String("min_", "", "min_ (string)")
+	_ = cmd.MarkFlagRequired("min_")
 	cmd.Flags().String("prl", "", "prl (string)")
 	_ = cmd.MarkFlagRequired("prl")
 

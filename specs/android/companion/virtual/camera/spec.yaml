@@ -13,21 +13,35 @@ interfaces:
             - name: streamId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: surface
               type:
                 name: Surface
+                binding:
+                    canonical: android.view.Surface
+                    package: android.view
+                    type: Surface
               direction: in
             - name: width
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: height
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: format
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onProcessCaptureRequest
           transaction_code_offset: 1
           oneway: true
@@ -35,11 +49,17 @@ interfaces:
             - name: streamId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: frameId
               type:
                 name: long
+                binding:
+                    canonical: long
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onStreamClosed
           transaction_code_offset: 2
           oneway: true
@@ -47,8 +67,12 @@ interfaces:
             - name: streamId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
 parcelables:
     - name: VirtualCameraConfig
       java_wire_format:

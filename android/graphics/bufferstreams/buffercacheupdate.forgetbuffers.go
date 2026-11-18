@@ -1,6 +1,7 @@
 package bufferstreams
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -13,6 +14,7 @@ type BufferCacheUpdateForgetBuffers struct {
 var _ parcel.Parcelable = (*BufferCacheUpdateForgetBuffers)(nil)
 
 func (s *BufferCacheUpdateForgetBuffers) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

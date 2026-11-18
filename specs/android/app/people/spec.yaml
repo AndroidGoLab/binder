@@ -13,9 +13,15 @@ interfaces:
             - name: conversation
               type:
                 name: ConversationChannel
+                binding:
+                    canonical: android.app.people.ConversationChannel
+                    package: android.app.people
+                    type: ConversationChannel
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
     - name: IPeopleManager
       descriptor: android.app.people.IPeopleManager
       methods:
@@ -25,173 +31,271 @@ interfaces:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: shortcutId
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: ConversationChannel
+            binding:
+                canonical: android.app.people.ConversationChannel
+                package: android.app.people
+                type: ConversationChannel
         - name: getRecentConversations
           transaction_code_offset: 1
           return_type:
             name: ParceledListSlice
+            binding:
+                canonical: android.content.pm.ParceledListSlice
+                package: android.content.pm
+                type: ParceledListSlice
         - name: removeRecentConversation
           transaction_code_offset: 2
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: shortcutId
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: removeAllRecentConversations
           transaction_code_offset: 3
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: isConversation
           transaction_code_offset: 4
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: shortcutId
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: boolean
+            binding:
+                canonical: boolean
         - name: getLastInteraction
           transaction_code_offset: 5
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: shortcutId
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: long
+            binding:
+                canonical: long
         - name: addOrUpdateStatus
           transaction_code_offset: 6
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: conversationId
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: status
               type:
                 name: ConversationStatus
+                binding:
+                    canonical: android.app.people.ConversationStatus
+                    package: android.app.people
+                    type: ConversationStatus
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: clearStatus
           transaction_code_offset: 7
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: conversationId
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: statusId
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: clearStatuses
           transaction_code_offset: 8
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: conversationId
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getStatuses
           transaction_code_offset: 9
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: conversationId
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
           return_type:
             name: ParceledListSlice
+            binding:
+                canonical: android.content.pm.ParceledListSlice
+                package: android.content.pm
+                type: ParceledListSlice
         - name: registerConversationListener
           transaction_code_offset: 10
           params:
             - name: packageName
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: userId
               type:
                 name: int
+                binding:
+                    canonical: int
             - name: shortcutId
               type:
                 name: String
+                binding:
+                    canonical: String
               direction: in
             - name: callback
               type:
                 name: IConversationListener
+                binding:
+                    canonical: android.app.people.IConversationListener
+                    package: android.app.people
+                    type: IConversationListener
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: unregisterConversationListener
           transaction_code_offset: 11
           params:
             - name: callback
               type:
                 name: IConversationListener
+                binding:
+                    canonical: android.app.people.IConversationListener
+                    package: android.app.people
+                    type: IConversationListener
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
 parcelables:
     - name: ConversationChannel
       java_wire_format:

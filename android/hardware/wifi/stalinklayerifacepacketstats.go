@@ -1,6 +1,7 @@
 package wifi
 
 import (
+	"context"
 	"github.com/AndroidGoLab/binder/parcel"
 )
 
@@ -16,6 +17,7 @@ type StaLinkLayerIfacePacketStats struct {
 var _ parcel.Parcelable = (*StaLinkLayerIfacePacketStats)(nil)
 
 func (s *StaLinkLayerIfacePacketStats) MarshalParcel(
+	ctx context.Context,
 	p *parcel.Parcel,
 ) error {
 	_headerPos := parcel.WriteParcelableHeader(p)

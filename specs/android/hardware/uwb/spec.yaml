@@ -10,16 +10,26 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: List
+            binding:
+                canonical: List
             type_args:
                 - name: String
+                  binding:
+                    canonical: String
         - name: getChip
           transaction_code_offset: 1
           params:
             - name: name
               type:
                 name: String
+                binding:
+                    canonical: String
           return_type:
             name: IUwbChip
+            binding:
+                canonical: android.hardware.uwb.IUwbChip
+                package: android.hardware.uwb
+                type: IUwbChip
       annotations:
         - VintfStability
     - name: IUwbChip
@@ -29,45 +39,67 @@ interfaces:
           transaction_code_offset: 0
           return_type:
             name: String
+            binding:
+                canonical: String
         - name: open
           transaction_code_offset: 1
           params:
             - name: clientCallback
               type:
                 name: IUwbClientCallback
+                binding:
+                    canonical: android.hardware.uwb.IUwbClientCallback
+                    package: android.hardware.uwb
+                    type: IUwbClientCallback
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: close
           transaction_code_offset: 2
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: coreInit
           transaction_code_offset: 3
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: sessionInit
           transaction_code_offset: 4
           params:
             - name: sessionId
               type:
                 name: int
+                binding:
+                    canonical: int
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: getSupportedAndroidUciVersion
           transaction_code_offset: 5
           return_type:
             name: int
+            binding:
+                canonical: int
         - name: sendUciMessage
           transaction_code_offset: 6
           params:
             - name: data
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: int
+            binding:
+                canonical: int
       annotations:
         - VintfStability
     - name: IUwbClientCallback
@@ -80,23 +112,37 @@ interfaces:
             - name: data
               type:
                 name: byte
+                binding:
+                    canonical: byte
                 is_array: true
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
         - name: onHalEvent
           transaction_code_offset: 1
           params:
             - name: event
               type:
                 name: UwbEvent
+                binding:
+                    canonical: android.hardware.uwb.UwbEvent
+                    package: android.hardware.uwb
+                    type: UwbEvent
               direction: in
             - name: status
               type:
                 name: UwbStatus
+                binding:
+                    canonical: android.hardware.uwb.UwbStatus
+                    package: android.hardware.uwb
+                    type: UwbStatus
               direction: in
           return_type:
             name: void
+            binding:
+                canonical: void
       annotations:
         - VintfStability
 enums:

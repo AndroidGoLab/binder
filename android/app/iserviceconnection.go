@@ -48,6 +48,10 @@ func (p *ServiceConnectionProxy) Connected(
 	dead bool,
 ) error {
 	_data := parcel.New()
+	_capabilities := binder.ProtocolCapabilitiesFromBinder(p.Remote)
+	_data.SetTargetAPILevel(_capabilities.APILevel)
+	_data.SetDisplayInfoWireProfile(_capabilities.DisplayInfoWireProfile)
+	_data.SetBinderSerializationContext(binder.NewBinderSerializationContext(p.Remote.Transport()))
 	defer _data.Recycle()
 	_data.WriteInterfaceToken(DescriptorIServiceConnection)
 	_sig := binder.ResolveMethodSignature(p.Remote, ctx, DescriptorIServiceConnection, MethodIServiceConnectionConnected)
@@ -58,10 +62,12 @@ func (p *ServiceConnectionProxy) Connected(
 	}
 	if _sig == nil || binder.SignatureMatches(_compiledDescs, _sig) {
 		_data.WriteInt32(1)
-		if _err := name.MarshalParcel(_data); _err != nil {
+		if _err := name.MarshalParcel(ctx, _data); _err != nil {
 			return _err
 		}
-		binder.WriteBinderToParcel(ctx, _data, service, p.Remote.Transport())
+		if _err := binder.WriteBinderToParcel(ctx, _data, service, p.Remote.Transport()); _err != nil {
+			return _err
+		}
 		_data.WriteBool(dead)
 	} else {
 		_paramMap := binder.MatchParamsToSignature(_compiledDescs, _sig)
@@ -69,11 +75,13 @@ func (p *ServiceConnectionProxy) Connected(
 			switch _pi {
 			case 0:
 				_data.WriteInt32(1)
-				if _err := name.MarshalParcel(_data); _err != nil {
+				if _err := name.MarshalParcel(ctx, _data); _err != nil {
 					return _err
 				}
 			case 1:
-				binder.WriteBinderToParcel(ctx, _data, service, p.Remote.Transport())
+				if _err := binder.WriteBinderToParcel(ctx, _data, service, p.Remote.Transport()); _err != nil {
+					return _err
+				}
 			case 2:
 				_data.WriteBool(dead)
 			}
@@ -127,11 +135,11 @@ func (s *ServiceConnectionStub) OnTransaction(
 		}
 		var _arg_service binder.IBinder
 		{
-			_serviceHandle, _err := _data.ReadStrongBinder()
+			_serviceBinder, _err := binder.ReadBinderFromParcel(_data, s.Transport, binder.CallerIdentity{})
 			if _err != nil {
 				return nil, _err
 			}
-			_arg_service = binder.NewProxyBinder(s.Transport, binder.CallerIdentity{}, _serviceHandle)
+			_arg_service = _serviceBinder
 		}
 		_arg_dead, _err := _data.ReadBool()
 		if _err != nil {
